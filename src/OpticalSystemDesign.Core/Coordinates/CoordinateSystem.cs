@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using System.Text.Json.Serialization;
 using OpticalSystemDesign.Core.Backend;
 
 namespace OpticalSystemDesign.Core.Coordinates;
@@ -9,6 +10,9 @@ public sealed record CoordinateSystem(
     double RotationYDegrees = 0,
     double RotationZDegrees = 0)
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool IntrinsicXyz { get; init; }
+
     // Poses are immutable. A weak, reference-identity cache avoids rebuilding
     // the same trigonometry/matrix products for every ray without changing
     // record equality, serialized data or the behavior of a modified with-copy.
@@ -50,7 +54,7 @@ public sealed record CoordinateSystem(
     public CoordinateSystem MoveWithFrame(CoordinateSystem from, CoordinateSystem to)
     {
         if (from.RotationXDegrees == to.RotationXDegrees && from.RotationYDegrees == to.RotationYDegrees
-            && from.RotationZDegrees == to.RotationZDegrees)
+            && from.RotationZDegrees == to.RotationZDegrees && from.IntrinsicXyz == to.IntrinsicXyz)
             return this with { Origin = Origin + (to.Origin - from.Origin) };
 
         var origin = to.ToGlobalPoint(from.ToLocalPoint(Origin));
@@ -87,7 +91,7 @@ public sealed record CoordinateSystem(
         var y = new Matrix3x3(cy, 0, sy, 0, 1, 0, -sy, 0, cy);
         var z = new Matrix3x3(cz, -sz, 0, sz, cz, 0, 0, 0, 1);
 
-        return z * y * x;
+        return IntrinsicXyz ? x * y * z : z * y * x;
     }
 
     internal static CoordinateSystem FromRotation(Vector3D origin, Matrix3x3 rotation)

@@ -16,7 +16,11 @@ public sealed partial class PrescriptionReportAnalysis
     {
         var report = new StringBuilder();
         report.AppendLine("表面数据报告");
-        report.AppendLine("长度单位：mm    波长单位：µm    —：不适用或无法计算");
+        if (!string.IsNullOrWhiteSpace(Optic.SystemNotes))
+            report.AppendLine(Optic.Name).AppendLine().AppendLine("系统备注").AppendLine(Optic.SystemNotes).AppendLine();
+        var unit = Optic.LensLengthUnit;
+        var scale = unit.Millimeters();
+        report.AppendLine($"长度单位：{unit.Symbol()}    波长单位：µm    —：不适用或无法计算");
         var primary = Optic.Wavelengths.FirstOrDefault(wave => wave.IsPrimary) ?? Optic.Wavelengths.FirstOrDefault();
         for (var index = 0; index < surfaces.Count; index++)
         {
@@ -24,13 +28,13 @@ public sealed partial class PrescriptionReportAnalysis
             var surface = surfaces[index];
             var next = index + 1 < surfaces.Count ? surfaces[index + 1] : null;
             report.AppendLine().AppendLine($"表面 {surface.Number} · {surface.Label}");
-            report.AppendLine($"类型：{SurfaceType(surface)}    曲率半径：{Display(surface.Radius == 0 ? double.PositiveInfinity : surface.Radius)}    圆锥系数：{Display(surface.Conic)}");
-            report.AppendLine($"厚度：{Display(surface.Thickness)}    直径：{Display(2 * surface.SemiDiameter)}");
+            report.AppendLine($"类型：{SurfaceType(surface)}    曲率半径：{Display(surface.Radius == 0 ? double.PositiveInfinity : surface.Radius / scale)}    圆锥系数：{Display(surface.Conic)}");
+            report.AppendLine($"厚度：{Display(surface.Thickness / scale)}    直径：{Display(2 * surface.SemiDiameter / scale)}");
             report.AppendLine($"材料：{surface.Material}    光阑：{(surface.IsStop ? "是" : "否")}    镀膜：{surface.Coating}");
             if (next is not null)
             {
-                report.AppendLine($"Y 边缘厚度：{Display(EdgeThickness(surface, next, alongY: true))}    " +
-                    $"X 边缘厚度：{Display(EdgeThickness(surface, next, alongY: false))}");
+                report.AppendLine($"Y 边缘厚度：{Display(EdgeThickness(surface, next, alongY: true) / scale)}    " +
+                    $"X 边缘厚度：{Display(EdgeThickness(surface, next, alongY: false) / scale)}");
             }
 
             report.AppendLine("折射率");
@@ -47,7 +51,7 @@ public sealed partial class PrescriptionReportAnalysis
             var power = SurfacePower(surface, nBefore, nAfter);
             if (next is null || surface.MaterialAfter is AirMaterial || surface.IsReflective)
             {
-                report.AppendLine($"表面光焦度（mm⁻¹）：{Display(power)}");
+                report.AppendLine($"表面光焦度（{unit.Symbol()}⁻¹）：{Display(power * scale)}");
                 continue;
             }
 
@@ -64,7 +68,7 @@ public sealed partial class PrescriptionReportAnalysis
         return report.ToString().TrimEnd();
     }
 
-    private static void AppendElementPower(StringBuilder report, string environment, OpticalSurface front,
+    private void AppendElementPower(StringBuilder report, string environment, OpticalSurface front,
         OpticalSurface back, double nBefore, double nLens, double nAfter)
     {
         var frontPower = SurfacePower(front, nBefore, nLens);
@@ -72,9 +76,11 @@ public sealed partial class PrescriptionReportAnalysis
         var equivalentPower = frontPower + backPower - front.Thickness / nLens * frontPower * backPower;
         var focalLength = equivalentPower == 0 ? double.PositiveInfinity : nAfter / equivalentPower;
         var fNumber = front.SemiDiameter > 0 ? Math.Abs(focalLength) / (2 * front.SemiDiameter) : double.NaN;
-        report.AppendLine($"表面光焦度（{environment}，mm⁻¹）");
-        report.AppendLine($"面 {front.Number}：{Display(frontPower)}    面 {back.Number}：{Display(backPower)}");
-        report.AppendLine($"组合光焦度：{Display(equivalentPower)}    EFL（mm）：{Display(focalLength)}    F/#：{Display(fNumber)}");
+        var unit = Optic.LensLengthUnit;
+        var scale = unit.Millimeters();
+        report.AppendLine($"表面光焦度（{environment}，{unit.Symbol()}⁻¹）");
+        report.AppendLine($"S{front.Number}：{Display(frontPower * scale)}    S{back.Number}：{Display(backPower * scale)}");
+        report.AppendLine($"组合光焦度：{Display(equivalentPower * scale)}    EFL（{unit.Symbol()}）：{Display(focalLength / scale)}    F/#：{Display(fNumber)}");
     }
 
     private static double EdgeThickness(OpticalSurface surface, OpticalSurface next, bool alongY)

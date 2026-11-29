@@ -31,6 +31,48 @@ public sealed class UiAuditRegressionTests
         return builder.UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = !capture });
     }
 
+    [Theory]
+    [InlineData("Binocular_System", "Image Simulation", AnalysisOutcome.Success)]
+    [InlineData("Beam Expander", "Image Simulation", AnalysisOutcome.Unavailable)]
+    [InlineData("Binocular_System", "Relative Illumination", AnalysisOutcome.NotApplicable)]
+    public async Task AnalysisToolbarReflectsOutcomeAfterRunAndUnlock(string lens, string key, AnalysisOutcome expected)
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(UiAuditRegressionTests));
+        await session.Dispatch(async () =>
+        {
+            using var app = WorkbenchApplication.Create();
+            var example = SequentialExampleCatalog.Examples.Single(item => Path.GetFileNameWithoutExtension(item.FilePath) == lens);
+            await app.Documents.OpenAsync(example.FilePath);
+            var settings = new Dictionary<string, string>();
+            if (expected == AnalysisOutcome.Unavailable) settings["FieldHeight"] = "0";
+            if (expected == AnalysisOutcome.Success)
+            {
+                using var panels = new PanelManager(app, new AppSettings(), new WorkspaceSessionStore(
+                    Path.Combine(Path.GetTempPath(), "afocal-analysis-" + Guid.NewGuid().ToString("N"))));
+                await panels.InitializeAsync();
+                var descriptor = panels.Factory.Descriptors.Single(item => item.AnalysisName == key);
+                var restored = panels.Factory.DocumentContent<AnalysisPanel>(descriptor.Id)!;
+                Assert.True(await restored.RunForGuiCaptureAsync());
+                var view = Field<AnalysisViewDto>(restored, "_view");
+                Assert.Equal(expected, view.Outcome);
+                var image = Assert.Single(Assert.Single(view.PlotPanes).Series);
+                Assert.Equal(640 * 480, image.Points.Count);
+                Assert.True(image.Points.Max(p => p.Red) - image.Points.Min(p => p.Red) > .5);
+                Assert.Equal(OperationStatusKind.Synced, Status(restored).Kind);
+                return;
+            }
+            using var panel = new AnalysisPanel(app.Analyses, app.Visualization, app.Documents, app.Events,
+                new AppSettings(), key, initialSettings: settings, rememberSettings: false);
+            await panel.RunForGuiCaptureAsync();
+            Assert.Equal(expected, Field<AnalysisViewDto>(panel, "_view").Outcome);
+            var kind = expected == AnalysisOutcome.Unavailable ? OperationStatusKind.Failed : OperationStatusKind.Idle;
+            Assert.Equal(kind, Status(panel).Kind);
+            panel.IsLocked = true;
+            panel.IsLocked = false;
+            Assert.Equal(kind, Status(panel).Kind);
+        }, CancellationToken.None);
+    }
+
     [Fact]
     public async Task UnlockingAnOldResultRequiresSyncAndFileSwitchClearsLockedContent()
     {

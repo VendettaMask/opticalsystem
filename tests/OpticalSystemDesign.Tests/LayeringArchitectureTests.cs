@@ -98,16 +98,16 @@ public sealed class LayeringArchitectureTests
     }
 
     [Fact]
-    public void DesktopLaunchersRestorePackagesBeforeCleaningBuildOutputs()
+    public void WindowsLauncherUsesVerifiedEntriesAndMacLauncherRestoresBeforeCleaning()
     {
         var repositoryRoot = FindRepositoryRoot();
         var windowsLauncher = EvidenceFiles.ReadAllText(Path.Combine(repositoryRoot, "Run-OpticalSystemDesign.cmd"));
         var unixLauncher = EvidenceFiles.ReadAllText(Path.Combine(repositoryRoot, "Run-OpticalSystemDesign.command"));
 
-        Assert.True(
-            windowsLauncher.IndexOf("\"%DOTNET_EXE%\" restore", StringComparison.Ordinal) <
-            windowsLauncher.IndexOf("\"%DOTNET_EXE%\" clean", StringComparison.Ordinal));
-        Assert.Contains("\"%DOTNET_EXE%\" build \"%PROJECT%\" --no-restore", windowsLauncher, StringComparison.Ordinal);
+        Assert.Contains("Start-OpticalSystemDesign.ps1", windowsLauncher, StringComparison.Ordinal);
+        Assert.Contains("local-desktop.ps1", windowsLauncher, StringComparison.Ordinal);
+        Assert.Contains("-VerifyOnly", windowsLauncher, StringComparison.Ordinal);
+        Assert.DoesNotContain("dotnet", windowsLauncher, StringComparison.OrdinalIgnoreCase);
         Assert.True(
             unixLauncher.IndexOf("restore \"$PROJECT\"", StringComparison.Ordinal) <
             unixLauncher.IndexOf("clean \"$PROJECT\"", StringComparison.Ordinal));

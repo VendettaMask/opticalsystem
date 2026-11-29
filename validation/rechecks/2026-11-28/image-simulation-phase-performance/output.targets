@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == '$(PhasePerformanceProject)' and '$(PhasePerformanceOutput)' != ''">
+    <OutDir>$(PhasePerformanceOutput)</OutDir>
+  </PropertyGroup>
+</Project>

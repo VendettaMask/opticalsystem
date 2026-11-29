@@ -1,0 +1,5780 @@
+{
+  "Name": "\u60E0\u66F4\u65AF\u79BB\u7126 MTF",
+  "Rows": [
+    {
+      "Metric": "\u65B9\u6CD5",
+      "Value": "Huygens"
+    },
+    {
+      "Metric": "FrequencyInput",
+      "Value": "0.686"
+    },
+    {
+      "Metric": "\u7A7A\u95F4\u9891\u7387 (cycles/mrad)",
+      "Value": "0.686"
+    },
+    {
+      "Metric": "\u79BB\u7126\u8303\u56F4 (\u00B1D)",
+      "Value": "0.1"
+    },
+    {
+      "Metric": "DefocusUnit",
+      "Value": "D"
+    },
+    {
+      "Metric": "\u9891\u7387\u5355\u4F4D",
+      "Value": "cycles/mrad"
+    },
+    {
+      "Metric": "ImageSpaceAfocal",
+      "Value": "True"
+    },
+    {
+      "Metric": "\u6B65\u957F\u6570",
+      "Value": "5"
+    },
+    {
+      "Metric": "NumberOfSteps",
+      "Value": "5"
+    },
+    {
+      "Metric": "\u6CE2\u957F\u5E8F\u53F7",
+      "Value": "0"
+    },
+    {
+      "Metric": "\u89C6\u573A\u5E8F\u53F7",
+      "Value": "0"
+    },
+    {
+      "Metric": "Type",
+      "Value": "Modulation"
+    },
+    {
+      "Metric": "\u4F7F\u7528\u504F\u632F",
+      "Value": "False"
+    },
+    {
+      "Metric": "\u4F7F\u7528\u5149\u7EBF\u7784\u51C6",
+      "Value": "True"
+    },
+    {
+      "Metric": "\u4F7F\u7528\u865A\u7EBF",
+      "Value": "False"
+    },
+    {
+      "Metric": "ZemaxCompatible",
+      "Value": "True"
+    },
+    {
+      "Metric": "\u77B3\u9762\u91C7\u6837\u6570",
+      "Value": "64"
+    },
+    {
+      "Metric": "ImageSampling",
+      "Value": "64"
+    },
+    {
+      "Metric": "HuygensMtfTransformSize",
+      "Value": "64"
+    },
+    {
+      "Metric": "HuygensFrequencySampling",
+      "Value": "NaturalCubicEndpointSpan"
+    },
+    {
+      "Metric": "\u50CF\u9762\u91C7\u6837\u95F4\u8DDD (\u00B5m)",
+      "Value": "0"
+    },
+    {
+      "Metric": "ImageDeltaMilliradians",
+      "Value": "0"
+    },
+    {
+      "Metric": "ResolvedImageDeltaMicrometers",
+      "Value": "System.Double[]"
+    },
+    {
+      "Metric": "ResolvedImageDeltaMilliradians",
+      "Value": "System.Double[]"
+    },
+    {
+      "Metric": "\u6CE2\u957F (\u00B5m)",
+      "Value": "System.Double[]"
+    },
+    {
+      "Metric": "\u5207\u5411 MTF \u539F\u59CB\u6570\u636E",
+      "Value": "System.Object[]"
+    },
+    {
+      "Metric": "\u5F27\u77E2 MTF \u539F\u59CB\u6570\u636E",
+      "Value": "System.Object[]"
+    }
+  ],
+  "ReportText": "\u5206\u6790\uFF1A\u60E0\u66F4\u65AF\u79BB\u7126 MTF\r\n\u65B9\u6CD5\uFF1AHuygens\r\nFrequencyInput\uFF1A0.686\r\n\u7A7A\u95F4\u9891\u7387 (cycles/mrad)\uFF1A0.686\r\n\u79BB\u7126\u8303\u56F4 (\u00B1D)\uFF1A0.1\r\nDefocusUnit\uFF1AD\r\n\u9891\u7387\u5355\u4F4D\uFF1Acycles/mrad\r\nImageSpaceAfocal\uFF1ATrue\r\n\u6B65\u957F\u6570\uFF1A5\r\nNumberOfSteps\uFF1A5\r\n\u6CE2\u957F\u5E8F\u53F7\uFF1A0\r\n\u89C6\u573A\u5E8F\u53F7\uFF1A0\r\nType\uFF1AModulation\r\n\u4F7F\u7528\u504F\u632F\uFF1AFalse\r\n\u4F7F\u7528\u5149\u7EBF\u7784\u51C6\uFF1ATrue\r\n\u4F7F\u7528\u865A\u7EBF\uFF1AFalse\r\nZemaxCompatible\uFF1ATrue\r\n\u77B3\u9762\u91C7\u6837\u6570\uFF1A64\r\nImageSampling\uFF1A64\r\nHuygensMtfTransformSize\uFF1A64\r\nHuygensFrequencySampling\uFF1ANaturalCubicEndpointSpan\r\n\u50CF\u9762\u91C7\u6837\u95F4\u8DDD (\u00B5m)\uFF1A0\r\nImageDeltaMilliradians\uFF1A0\r\nResolvedImageDeltaMicrometers\uFF1ASystem.Double[]\r\nResolvedImageDeltaMilliradians\uFF1ASystem.Double[]\r\n\u6CE2\u957F (\u00B5m)\uFF1ASystem.Double[]\r\n\u5207\u5411 MTF \u539F\u59CB\u6570\u636E\uFF1ASystem.Object[]\r\n\u5F27\u77E2 MTF \u539F\u59CB\u6570\u636E\uFF1ASystem.Object[]",
+  "Series": [
+    {
+      "XAxisLabel": "Defocus (D)",
+      "YAxisLabel": "MTF",
+      "Points": [
+        {
+          "X": -0.1,
+          "Y": 0.829530576701889,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.098,
+          "Y": 0.8290919832924022,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.096,
+          "Y": 0.8286512322406325,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.094,
+          "Y": 0.8282061659042975,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.092,
+          "Y": 0.8277546266411142,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.09000000000000001,
+          "Y": 0.8272944568088,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08800000000000001,
+          "Y": 0.8268234987650722,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08600000000000001,
+          "Y": 0.826339594867648,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.084,
+          "Y": 0.8258405874742446,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.082,
+          "Y": 0.8253243189425793,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08,
+          "Y": 0.8247886316303695,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.078,
+          "Y": 0.8242313678953324,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.076,
+          "Y": 0.8236503700951852,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07400000000000001,
+          "Y": 0.8230434805876451,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07200000000000001,
+          "Y": 0.8224085417304297,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07,
+          "Y": 0.8217433958812558,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.068,
+          "Y": 0.8210458853978412,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.066,
+          "Y": 0.8203138526379026,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.064,
+          "Y": 0.8195451399591578,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.062,
+          "Y": 0.8187375897193235,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.060000000000000005,
+          "Y": 0.8178890442761175,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.058,
+          "Y": 0.8169973459872568,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.056,
+          "Y": 0.8160603372104588,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.054,
+          "Y": 0.8150758603034406,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.052,
+          "Y": 0.8140417576239196,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.05,
+          "Y": 0.812955871529613,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.048,
+          "Y": 0.8118165624767717,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.046,
+          "Y": 0.8106242633157805,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.044,
+          "Y": 0.8093799249955581,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.041999999999999996,
+          "Y": 0.808084498465023,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.04000000000000001,
+          "Y": 0.8067389346730935,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.038000000000000006,
+          "Y": 0.8053441845686885,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.036000000000000004,
+          "Y": 0.8039011991007261,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.034,
+          "Y": 0.8024109292181253,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.032,
+          "Y": 0.8008743258698041,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.03,
+          "Y": 0.7992923400046815,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.027999999999999997,
+          "Y": 0.7976659225716756,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.025999999999999995,
+          "Y": 0.7959960245197053,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.023999999999999994,
+          "Y": 0.7942835967976888,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.021999999999999992,
+          "Y": 0.7925295903545447,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.020000000000000004,
+          "Y": 0.7907349561391919,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.017999999999999988,
+          "Y": 0.7889006451005482,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.016,
+          "Y": 0.7870276081875329,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.014000000000000012,
+          "Y": 0.7851167963490641,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.011999999999999997,
+          "Y": 0.7831691605340603,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.010000000000000009,
+          "Y": 0.7811856516914398,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.007999999999999993,
+          "Y": 0.7791672207701219,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.006000000000000005,
+          "Y": 0.7771148187190242,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.00399999999999999,
+          "Y": 0.7750293964870659,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.0020000000000000018,
+          "Y": 0.7729119050231652,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0,
+          "Y": 0.7707632952762408,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.0020000000000000018,
+          "Y": 0.7685843577613427,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.0040000000000000036,
+          "Y": 0.7663752412580478,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.006000000000000005,
+          "Y": 0.7641359341120648,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.008000000000000007,
+          "Y": 0.7618664246691024,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.009999999999999995,
+          "Y": 0.759566701274869,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.01200000000000001,
+          "Y": 0.757236752275073,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.013999999999999999,
+          "Y": 0.7548765660154234,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.016000000000000014,
+          "Y": 0.7524861308416283,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.018000000000000002,
+          "Y": 0.7500654350993967,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.01999999999999999,
+          "Y": 0.747614467134437,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.022000000000000006,
+          "Y": 0.7451332152924578,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.023999999999999994,
+          "Y": 0.7426216679191675,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.025999999999999995,
+          "Y": 0.7400798133602748,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.027999999999999997,
+          "Y": 0.7375076399614883,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.03,
+          "Y": 0.7349051360685167,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.032,
+          "Y": 0.7322722900270684,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.034,
+          "Y": 0.7296090901828519,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.036000000000000004,
+          "Y": 0.7269155248815761,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.038000000000000006,
+          "Y": 0.7241915824689492,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04000000000000001,
+          "Y": 0.7214372512906799,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04200000000000001,
+          "Y": 0.7186525196924768,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04400000000000001,
+          "Y": 0.7158373760200486,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04600000000000001,
+          "Y": 0.7129918086191038,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.048000000000000015,
+          "Y": 0.7101158058353509,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04999999999999999,
+          "Y": 0.7072093560144985,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05200000000000002,
+          "Y": 0.7042726525025798,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05399999999999999,
+          "Y": 0.7013067086469258,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05600000000000002,
+          "Y": 0.698312742795192,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.057999999999999996,
+          "Y": 0.6952919732950343,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.06,
+          "Y": 0.6922456184941083,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.062,
+          "Y": 0.6891748967400696,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.06400000000000003,
+          "Y": 0.6860810263805734,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.066,
+          "Y": 0.6829652257632762,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.068,
+          "Y": 0.679828713235833,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07,
+          "Y": 0.6766727071458998,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07199999999999998,
+          "Y": 0.673498425841132,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07400000000000001,
+          "Y": 0.6703070876691851,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07600000000000001,
+          "Y": 0.667099910977715,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07800000000000001,
+          "Y": 0.6638781141143774,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07999999999999999,
+          "Y": 0.6606429154268276,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08199999999999999,
+          "Y": 0.6573955332627215,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08400000000000002,
+          "Y": 0.6541371859697148,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08600000000000002,
+          "Y": 0.6508690918954629,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.088,
+          "Y": 0.6475924693876216,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09,
+          "Y": 0.6443085367938466,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09200000000000003,
+          "Y": 0.6410185124617931,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09400000000000003,
+          "Y": 0.6377236147391173,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.096,
+          "Y": 0.6344250619734745,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.098,
+          "Y": 0.6311240725125205,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.1,
+          "Y": 0.6278218647039108,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        }
+      ],
+      "Kind": 0,
+      "Name": "Field 1, T",
+      "LineStyle": 0,
+      "ColorIndex": 0,
+      "ShowMarkers": false,
+      "LineWidth": 1.5,
+      "MarkerStyle": 0,
+      "MarkerSize": 3.2,
+      "Opacity": 1,
+      "ValueLabel": "",
+      "ColorMap": 0,
+      "ValueMinimum": null,
+      "ValueMaximum": null,
+      "LegendKey": "",
+      "LegendLabel": "",
+      "XQuantity": 9,
+      "XUnit": 19,
+      "YQuantity": 12,
+      "YUnit": 1,
+      "ValueQuantity": 0,
+      "ValueUnit": 0,
+      "ConfigurationNumber": null
+    },
+    {
+      "XAxisLabel": "Defocus (D)",
+      "YAxisLabel": "MTF",
+      "Points": [
+        {
+          "X": -0.1,
+          "Y": 0.829530576701889,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.098,
+          "Y": 0.8290919832924022,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.096,
+          "Y": 0.8286512322406325,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.094,
+          "Y": 0.8282061659042975,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.092,
+          "Y": 0.8277546266411142,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.09000000000000001,
+          "Y": 0.8272944568088,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08800000000000001,
+          "Y": 0.8268234987650722,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08600000000000001,
+          "Y": 0.826339594867648,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.084,
+          "Y": 0.8258405874742446,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.082,
+          "Y": 0.8253243189425793,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08,
+          "Y": 0.8247886316303695,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.078,
+          "Y": 0.8242313678953322,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.076,
+          "Y": 0.823650370095185,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07400000000000001,
+          "Y": 0.823043480587645,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07200000000000001,
+          "Y": 0.8224085417304295,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07,
+          "Y": 0.8217433958812558,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.068,
+          "Y": 0.8210458853978411,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.066,
+          "Y": 0.8203138526379026,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.064,
+          "Y": 0.8195451399591577,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.062,
+          "Y": 0.8187375897193235,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.060000000000000005,
+          "Y": 0.8178890442761174,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.058,
+          "Y": 0.8169973459872567,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.056,
+          "Y": 0.8160603372104587,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.054,
+          "Y": 0.8150758603034405,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.052,
+          "Y": 0.8140417576239195,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.05,
+          "Y": 0.8129558715296129,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.048,
+          "Y": 0.8118165624767716,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.046,
+          "Y": 0.8106242633157804,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.044,
+          "Y": 0.809379924995558,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.041999999999999996,
+          "Y": 0.8080844984650228,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.04000000000000001,
+          "Y": 0.8067389346730935,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.038000000000000006,
+          "Y": 0.8053441845686885,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.036000000000000004,
+          "Y": 0.8039011991007261,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.034,
+          "Y": 0.8024109292181253,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.032,
+          "Y": 0.8008743258698041,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.03,
+          "Y": 0.7992923400046814,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.027999999999999997,
+          "Y": 0.7976659225716756,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.025999999999999995,
+          "Y": 0.7959960245197051,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.023999999999999994,
+          "Y": 0.7942835967976887,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.021999999999999992,
+          "Y": 0.7925295903545447,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.020000000000000004,
+          "Y": 0.7907349561391919,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.017999999999999988,
+          "Y": 0.7889006451005482,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.016,
+          "Y": 0.7870276081875329,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.014000000000000012,
+          "Y": 0.7851167963490641,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.011999999999999997,
+          "Y": 0.7831691605340603,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.010000000000000009,
+          "Y": 0.7811856516914398,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.007999999999999993,
+          "Y": 0.7791672207701219,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.006000000000000005,
+          "Y": 0.7771148187190242,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.00399999999999999,
+          "Y": 0.7750293964870659,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.0020000000000000018,
+          "Y": 0.7729119050231652,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0,
+          "Y": 0.7707632952762408,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.0020000000000000018,
+          "Y": 0.7685843577613427,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.0040000000000000036,
+          "Y": 0.7663752412580478,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.006000000000000005,
+          "Y": 0.7641359341120649,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.008000000000000007,
+          "Y": 0.7618664246691024,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.009999999999999995,
+          "Y": 0.7595667012748691,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.01200000000000001,
+          "Y": 0.757236752275073,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.013999999999999999,
+          "Y": 0.7548765660154234,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.016000000000000014,
+          "Y": 0.7524861308416283,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.018000000000000002,
+          "Y": 0.7500654350993967,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.01999999999999999,
+          "Y": 0.7476144671344371,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.022000000000000006,
+          "Y": 0.7451332152924578,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.023999999999999994,
+          "Y": 0.7426216679191675,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.025999999999999995,
+          "Y": 0.7400798133602748,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.027999999999999997,
+          "Y": 0.7375076399614884,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.03,
+          "Y": 0.7349051360685167,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.032,
+          "Y": 0.7322722900270684,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.034,
+          "Y": 0.7296090901828519,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.036000000000000004,
+          "Y": 0.7269155248815761,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.038000000000000006,
+          "Y": 0.7241915824689492,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04000000000000001,
+          "Y": 0.7214372512906799,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04200000000000001,
+          "Y": 0.7186525196924768,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04400000000000001,
+          "Y": 0.7158373760200486,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04600000000000001,
+          "Y": 0.7129918086191038,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.048000000000000015,
+          "Y": 0.7101158058353509,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04999999999999999,
+          "Y": 0.7072093560144985,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05200000000000002,
+          "Y": 0.7042726525025798,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05399999999999999,
+          "Y": 0.7013067086469258,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05600000000000002,
+          "Y": 0.698312742795192,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.057999999999999996,
+          "Y": 0.6952919732950343,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.06,
+          "Y": 0.6922456184941083,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.062,
+          "Y": 0.6891748967400695,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.06400000000000003,
+          "Y": 0.6860810263805734,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.066,
+          "Y": 0.6829652257632762,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.068,
+          "Y": 0.679828713235833,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07,
+          "Y": 0.6766727071458998,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07199999999999998,
+          "Y": 0.673498425841132,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07400000000000001,
+          "Y": 0.6703070876691851,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07600000000000001,
+          "Y": 0.667099910977715,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07800000000000001,
+          "Y": 0.6638781141143774,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07999999999999999,
+          "Y": 0.6606429154268276,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08199999999999999,
+          "Y": 0.6573955332627215,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08400000000000002,
+          "Y": 0.6541371859697148,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08600000000000002,
+          "Y": 0.6508690918954629,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.088,
+          "Y": 0.6475924693876216,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09,
+          "Y": 0.6443085367938466,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09200000000000003,
+          "Y": 0.6410185124617931,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09400000000000003,
+          "Y": 0.6377236147391173,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.096,
+          "Y": 0.6344250619734745,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.098,
+          "Y": 0.6311240725125205,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.1,
+          "Y": 0.6278218647039108,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        }
+      ],
+      "Kind": 0,
+      "Name": "Field 1, S",
+      "LineStyle": 1,
+      "ColorIndex": 0,
+      "ShowMarkers": false,
+      "LineWidth": 1.5,
+      "MarkerStyle": 0,
+      "MarkerSize": 3.2,
+      "Opacity": 1,
+      "ValueLabel": "",
+      "ColorMap": 0,
+      "ValueMinimum": null,
+      "ValueMaximum": null,
+      "LegendKey": "",
+      "LegendLabel": "",
+      "XQuantity": 9,
+      "XUnit": 19,
+      "YQuantity": 12,
+      "YUnit": 1,
+      "ValueQuantity": 0,
+      "ValueUnit": 0,
+      "ConfigurationNumber": null
+    },
+    {
+      "XAxisLabel": "Defocus (D)",
+      "YAxisLabel": "MTF",
+      "Points": [
+        {
+          "X": -0.1,
+          "Y": 0.4896033803314105,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.098,
+          "Y": 0.4905236956483245,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.096,
+          "Y": 0.49144329595913605,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.094,
+          "Y": 0.49236146625774263,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.092,
+          "Y": 0.49327749153804173,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.09000000000000001,
+          "Y": 0.49419065679393104,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08800000000000001,
+          "Y": 0.4951002470193079,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08600000000000001,
+          "Y": 0.49600554720806994,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.084,
+          "Y": 0.4969058423541146,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.082,
+          "Y": 0.4978004174513395,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08,
+          "Y": 0.4986885574936421,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.078,
+          "Y": 0.49956954747492,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.076,
+          "Y": 0.5004426723890706,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07400000000000001,
+          "Y": 0.5013072172299915,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07200000000000001,
+          "Y": 0.5021624669915802,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07,
+          "Y": 0.5030077066677344,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.068,
+          "Y": 0.5038422212523512,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.066,
+          "Y": 0.5046652957393286,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.064,
+          "Y": 0.505476215122564,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.062,
+          "Y": 0.5062742643959546,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.060000000000000005,
+          "Y": 0.5070587285533983,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.058,
+          "Y": 0.5078288925887924,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.056,
+          "Y": 0.5085840414960346,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.054,
+          "Y": 0.5093234602690223,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.052,
+          "Y": 0.5100464339016532,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.05,
+          "Y": 0.5107522473878245,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.048,
+          "Y": 0.5114403447921024,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.046,
+          "Y": 0.5121108064617266,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.044,
+          "Y": 0.512763871814605,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.041999999999999996,
+          "Y": 0.5133997802686456,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.04000000000000001,
+          "Y": 0.5140187712417567,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.038000000000000006,
+          "Y": 0.5146210841518464,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.036000000000000004,
+          "Y": 0.5152069584168224,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.034,
+          "Y": 0.515776633454593,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.032,
+          "Y": 0.5163303486830664,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.03,
+          "Y": 0.5168683435201504,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.027999999999999997,
+          "Y": 0.5173908573837533,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.025999999999999995,
+          "Y": 0.5178981296917832,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.023999999999999994,
+          "Y": 0.5183903998621477,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.021999999999999992,
+          "Y": 0.5188679073127556,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.020000000000000004,
+          "Y": 0.5193308914615143,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.017999999999999988,
+          "Y": 0.5197795917263324,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.016,
+          "Y": 0.5202142475251176,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.014000000000000012,
+          "Y": 0.5206350982757781,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.011999999999999997,
+          "Y": 0.521042383396222,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.010000000000000009,
+          "Y": 0.5214363423043573,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.007999999999999993,
+          "Y": 0.5218172144180921,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.006000000000000005,
+          "Y": 0.5221852391553345,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.00399999999999999,
+          "Y": 0.5225406559339927,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.0020000000000000018,
+          "Y": 0.5228837041719743,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0,
+          "Y": 0.5232146232871878,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.0020000000000000018,
+          "Y": 0.5235335848283761,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.0040000000000000036,
+          "Y": 0.5238404888676216,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.006000000000000005,
+          "Y": 0.5241351676078417,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.008000000000000007,
+          "Y": 0.5244174532519538,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.009999999999999995,
+          "Y": 0.5246871780028751,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.01200000000000001,
+          "Y": 0.5249441740635232,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.013999999999999999,
+          "Y": 0.5251882736368154,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.016000000000000014,
+          "Y": 0.525419308925669,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.018000000000000002,
+          "Y": 0.5256371121330016,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.01999999999999999,
+          "Y": 0.5258415154617303,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.022000000000000006,
+          "Y": 0.5260323511147726,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.023999999999999994,
+          "Y": 0.5262094512950458,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.025999999999999995,
+          "Y": 0.5263726482054675,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.027999999999999997,
+          "Y": 0.5265217740489547,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.03,
+          "Y": 0.526656661028425,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.032,
+          "Y": 0.5267771413467959,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.034,
+          "Y": 0.5268830472069844,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.036000000000000004,
+          "Y": 0.5269742108119081,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.038000000000000006,
+          "Y": 0.5270504643644847,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04000000000000001,
+          "Y": 0.5271116400676309,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04200000000000001,
+          "Y": 0.5271575701242645,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04400000000000001,
+          "Y": 0.5271880867373027,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04600000000000001,
+          "Y": 0.5272030221096631,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.048000000000000015,
+          "Y": 0.5272022084442628,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04999999999999999,
+          "Y": 0.5271854779440194,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05200000000000002,
+          "Y": 0.5271527980089101,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05399999999999999,
+          "Y": 0.5271046768271519,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05600000000000002,
+          "Y": 0.5270417577840221,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.057999999999999996,
+          "Y": 0.5269646842647976,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.06,
+          "Y": 0.5268740996547553,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.062,
+          "Y": 0.5267706473391722,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.06400000000000003,
+          "Y": 0.5266549707033256,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.066,
+          "Y": 0.5265277131324924,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.068,
+          "Y": 0.5263895180119497,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07,
+          "Y": 0.5262410287269744,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07199999999999998,
+          "Y": 0.5260828886628437,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07400000000000001,
+          "Y": 0.5259157412048343,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07600000000000001,
+          "Y": 0.5257402297382238,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07800000000000001,
+          "Y": 0.5255569976482887,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07999999999999999,
+          "Y": 0.5253666883203062,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08199999999999999,
+          "Y": 0.5251699451395535,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08400000000000002,
+          "Y": 0.5249674114913073,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08600000000000002,
+          "Y": 0.524759730760845,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.088,
+          "Y": 0.5245475463334435,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09,
+          "Y": 0.5243315015943798,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09200000000000003,
+          "Y": 0.5241122399289309,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09400000000000003,
+          "Y": 0.5238904047223739,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.096,
+          "Y": 0.5236666393599857,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.098,
+          "Y": 0.5234415872270435,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.1,
+          "Y": 0.5232158917088242,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        }
+      ],
+      "Kind": 0,
+      "Name": "Field 2, T",
+      "LineStyle": 0,
+      "ColorIndex": 1,
+      "ShowMarkers": false,
+      "LineWidth": 1.5,
+      "MarkerStyle": 0,
+      "MarkerSize": 3.2,
+      "Opacity": 1,
+      "ValueLabel": "",
+      "ColorMap": 0,
+      "ValueMinimum": null,
+      "ValueMaximum": null,
+      "LegendKey": "",
+      "LegendLabel": "",
+      "XQuantity": 9,
+      "XUnit": 19,
+      "YQuantity": 12,
+      "YUnit": 1,
+      "ValueQuantity": 0,
+      "ValueUnit": 0,
+      "ConfigurationNumber": null
+    },
+    {
+      "XAxisLabel": "Defocus (D)",
+      "YAxisLabel": "MTF",
+      "Points": [
+        {
+          "X": -0.1,
+          "Y": 0.3630101209780706,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.098,
+          "Y": 0.3656393908735467,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.096,
+          "Y": 0.3682683205018479,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.094,
+          "Y": 0.3708965695957994,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.092,
+          "Y": 0.3735237978882263,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.09000000000000001,
+          "Y": 0.37614966511195386,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08800000000000001,
+          "Y": 0.3787738309998071,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08600000000000001,
+          "Y": 0.3813959552846111,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.084,
+          "Y": 0.38401569769919125,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.082,
+          "Y": 0.38663271797637255,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08,
+          "Y": 0.3892466758489801,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.078,
+          "Y": 0.39185723104983905,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.076,
+          "Y": 0.39446404331177465,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07400000000000001,
+          "Y": 0.39706677236761195,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07200000000000001,
+          "Y": 0.3996650779501761,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07,
+          "Y": 0.4022586197922924,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.068,
+          "Y": 0.4048470576267857,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.066,
+          "Y": 0.40743005118648135,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.064,
+          "Y": 0.4100072602042044,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.062,
+          "Y": 0.4125783444127802,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.060000000000000005,
+          "Y": 0.41514296354503355,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.058,
+          "Y": 0.4177007773337899,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.056,
+          "Y": 0.4202514455118742,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.054,
+          "Y": 0.42279462781211175,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.052,
+          "Y": 0.4253299839673277,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.05,
+          "Y": 0.4278571737103469,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.048,
+          "Y": 0.4303758941578369,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.046,
+          "Y": 0.43288599196183286,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.044,
+          "Y": 0.43538735115821214,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.041999999999999996,
+          "Y": 0.43787985578285227,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.04000000000000001,
+          "Y": 0.44036338987163065,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.038000000000000006,
+          "Y": 0.44283783746042454,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.036000000000000004,
+          "Y": 0.4453030825851115,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.034,
+          "Y": 0.44775900928156886,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.032,
+          "Y": 0.450205501585674,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.03,
+          "Y": 0.4526424435333043,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.027999999999999997,
+          "Y": 0.45506971916033717,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.025999999999999995,
+          "Y": 0.45748721250265006,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.023999999999999994,
+          "Y": 0.4598948075961203,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.021999999999999992,
+          "Y": 0.46229238847662535,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.020000000000000004,
+          "Y": 0.46467983918004263,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.017999999999999988,
+          "Y": 0.46705704374224943,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.016,
+          "Y": 0.46942388619912323,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.014000000000000012,
+          "Y": 0.4717802505865414,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.011999999999999997,
+          "Y": 0.47412602094038137,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.010000000000000009,
+          "Y": 0.4764610812965205,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.007999999999999993,
+          "Y": 0.4787853156908363,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.006000000000000005,
+          "Y": 0.4810986081592059,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.00399999999999999,
+          "Y": 0.483400842737507,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.0020000000000000018,
+          "Y": 0.48569190346161684,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0,
+          "Y": 0.48797167436741284,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.0020000000000000018,
+          "Y": 0.4902399815491585,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.0040000000000000036,
+          "Y": 0.49249641933466143,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.006000000000000005,
+          "Y": 0.4947405241101156,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.008000000000000007,
+          "Y": 0.4969718322617146,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.009999999999999995,
+          "Y": 0.49918988017565236,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.01200000000000001,
+          "Y": 0.5013942042381226,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.013999999999999999,
+          "Y": 0.503584340835319,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.016000000000000014,
+          "Y": 0.5057598263534354,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.018000000000000002,
+          "Y": 0.5079201971786658,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.01999999999999999,
+          "Y": 0.5100649896972037,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.022000000000000006,
+          "Y": 0.5121937402952429,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.023999999999999994,
+          "Y": 0.5143059853589773,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.025999999999999995,
+          "Y": 0.5164012612746005,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.027999999999999997,
+          "Y": 0.5184791044283066,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.03,
+          "Y": 0.5205390512062892,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.032,
+          "Y": 0.522580637994742,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.034,
+          "Y": 0.5246034011798587,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.036000000000000004,
+          "Y": 0.5266068771478335,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.038000000000000006,
+          "Y": 0.5285906022848598,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04000000000000001,
+          "Y": 0.5305541129771314,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04200000000000001,
+          "Y": 0.5324969456108423,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04400000000000001,
+          "Y": 0.5344186365721859,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04600000000000001,
+          "Y": 0.5363187222473565,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.048000000000000015,
+          "Y": 0.5381967390225475,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04999999999999999,
+          "Y": 0.5400522232839527,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05200000000000002,
+          "Y": 0.5418849419942512,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05399999999999999,
+          "Y": 0.5436955844220612,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05600000000000002,
+          "Y": 0.5454850704124868,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.057999999999999996,
+          "Y": 0.5472543198106314,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.06,
+          "Y": 0.5490042524615989,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.062,
+          "Y": 0.5507357882104927,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.06400000000000003,
+          "Y": 0.5524498469024167,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.066,
+          "Y": 0.5541473483824746,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.068,
+          "Y": 0.5558292124957698,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07,
+          "Y": 0.5574963590874062,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07199999999999998,
+          "Y": 0.5591497080024875,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07400000000000001,
+          "Y": 0.5607901790861174,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07600000000000001,
+          "Y": 0.5624186921833993,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07800000000000001,
+          "Y": 0.5640361671394373,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07999999999999999,
+          "Y": 0.5656435237993347,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08199999999999999,
+          "Y": 0.5672416820081952,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08400000000000002,
+          "Y": 0.5688315616111229,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08600000000000002,
+          "Y": 0.570414082453221,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.088,
+          "Y": 0.5719901643795935,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09,
+          "Y": 0.5735607272353439,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09200000000000003,
+          "Y": 0.5751266908655758,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09400000000000003,
+          "Y": 0.576688975115393,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.096,
+          "Y": 0.5782484998298991,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.098,
+          "Y": 0.5798061848541981,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.1,
+          "Y": 0.5813629500333932,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        }
+      ],
+      "Kind": 0,
+      "Name": "Field 2, S",
+      "LineStyle": 1,
+      "ColorIndex": 1,
+      "ShowMarkers": false,
+      "LineWidth": 1.5,
+      "MarkerStyle": 0,
+      "MarkerSize": 3.2,
+      "Opacity": 1,
+      "ValueLabel": "",
+      "ColorMap": 0,
+      "ValueMinimum": null,
+      "ValueMaximum": null,
+      "LegendKey": "",
+      "LegendLabel": "",
+      "XQuantity": 9,
+      "XUnit": 19,
+      "YQuantity": 12,
+      "YUnit": 1,
+      "ValueQuantity": 0,
+      "ValueUnit": 0,
+      "ConfigurationNumber": null
+    },
+    {
+      "XAxisLabel": "Defocus (D)",
+      "YAxisLabel": "MTF",
+      "Points": [
+        {
+          "X": -0.1,
+          "Y": 0.3908159559253676,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.098,
+          "Y": 0.39284752874533113,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.096,
+          "Y": 0.3948785801917922,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.094,
+          "Y": 0.39690858889124847,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.092,
+          "Y": 0.3989370334701976,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.09000000000000001,
+          "Y": 0.4009633925551371,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08800000000000001,
+          "Y": 0.4029871447725647,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08600000000000001,
+          "Y": 0.4050077687489779,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.084,
+          "Y": 0.40702474311087433,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.082,
+          "Y": 0.40903754648475166,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08,
+          "Y": 0.41104565749710736,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.078,
+          "Y": 0.41304855477443914,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.076,
+          "Y": 0.4150457169432446,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07400000000000001,
+          "Y": 0.4170366226300213,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07200000000000001,
+          "Y": 0.4190207504612669,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07,
+          "Y": 0.42099757906347895,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.068,
+          "Y": 0.4229665870631551,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.066,
+          "Y": 0.42492725308679297,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.064,
+          "Y": 0.42687905576089,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.062,
+          "Y": 0.42882147371194407,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.060000000000000005,
+          "Y": 0.43075398556645256,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.058,
+          "Y": 0.43267606995091323,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.056,
+          "Y": 0.4345872054918236,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.054,
+          "Y": 0.4364868708156812,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.052,
+          "Y": 0.43837454454898384,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.05,
+          "Y": 0.440249705318229,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.048,
+          "Y": 0.44211192340648914,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.046,
+          "Y": 0.44396113572313617,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.044,
+          "Y": 0.4457973708341171,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.041999999999999996,
+          "Y": 0.44762065730537853,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.04000000000000001,
+          "Y": 0.44943102370286736,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.038000000000000006,
+          "Y": 0.4512284985925304,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.036000000000000004,
+          "Y": 0.4530131105403145,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.034,
+          "Y": 0.45478488811216644,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.032,
+          "Y": 0.456543859874033,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.03,
+          "Y": 0.458290054391861,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.027999999999999997,
+          "Y": 0.4600235002315973,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.025999999999999995,
+          "Y": 0.4617442259591887,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.023999999999999994,
+          "Y": 0.463452260140582,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.021999999999999992,
+          "Y": 0.46514763134172404,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.020000000000000004,
+          "Y": 0.46683036812856166,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.017999999999999988,
+          "Y": 0.46850049906704166,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.016,
+          "Y": 0.4701580527231108,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.014000000000000012,
+          "Y": 0.4718030576627158,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.011999999999999997,
+          "Y": 0.47343554245180375,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.010000000000000009,
+          "Y": 0.4750555356563213,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.007999999999999993,
+          "Y": 0.47666306584221524,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.006000000000000005,
+          "Y": 0.4782581615754324,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.00399999999999999,
+          "Y": 0.4798408514219197,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.0020000000000000018,
+          "Y": 0.4814111639476238,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0,
+          "Y": 0.4829691277184916,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.0020000000000000018,
+          "Y": 0.48451470106448113,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.0040000000000000036,
+          "Y": 0.48604756137159544,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.006000000000000005,
+          "Y": 0.4875673157898487,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.008000000000000007,
+          "Y": 0.48907357146925506,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.009999999999999995,
+          "Y": 0.4905659355598289,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.01200000000000001,
+          "Y": 0.49204401521158436,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.013999999999999999,
+          "Y": 0.4935074175745357,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.016000000000000014,
+          "Y": 0.4949557497986971,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.018000000000000002,
+          "Y": 0.4963886190340829,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.01999999999999999,
+          "Y": 0.4978056324307071,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.022000000000000006,
+          "Y": 0.4992063971385841,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.023999999999999994,
+          "Y": 0.5005905203077281,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.025999999999999995,
+          "Y": 0.5019576090881533,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.027999999999999997,
+          "Y": 0.503307270629874,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.03,
+          "Y": 0.5046391120829044,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.032,
+          "Y": 0.5059527405972586,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.034,
+          "Y": 0.507247763322951,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.036000000000000004,
+          "Y": 0.5085237874099956,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.038000000000000006,
+          "Y": 0.509780420008407,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04000000000000001,
+          "Y": 0.511017268268199,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04200000000000001,
+          "Y": 0.5122339393393861,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04400000000000001,
+          "Y": 0.5134300403719825,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04600000000000001,
+          "Y": 0.5146051785160024,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.048000000000000015,
+          "Y": 0.5157589609214599,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04999999999999999,
+          "Y": 0.5168909947383693,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05200000000000002,
+          "Y": 0.5180011002013329,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05399999999999999,
+          "Y": 0.5190899498833039,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05600000000000002,
+          "Y": 0.5201584294418239,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.057999999999999996,
+          "Y": 0.5212074245344339,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.06,
+          "Y": 0.5222378208186755,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.062,
+          "Y": 0.5232505039520902,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.06400000000000003,
+          "Y": 0.5242463595922191,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.066,
+          "Y": 0.5252262733966034,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.068,
+          "Y": 0.526191131022785,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07,
+          "Y": 0.5271418181283049,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07199999999999998,
+          "Y": 0.5280792203707044,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07400000000000001,
+          "Y": 0.5290042234075251,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07600000000000001,
+          "Y": 0.5299177128963081,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07800000000000001,
+          "Y": 0.5308205744945947,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07999999999999999,
+          "Y": 0.5317136938599267,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08199999999999999,
+          "Y": 0.5325979566498449,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08400000000000002,
+          "Y": 0.5334742485218911,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08600000000000002,
+          "Y": 0.5343434551336064,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.088,
+          "Y": 0.5352064621425323,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09,
+          "Y": 0.53606415520621,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09200000000000003,
+          "Y": 0.5369174199821809,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09400000000000003,
+          "Y": 0.5377671421279865,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.096,
+          "Y": 0.5386142073011679,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.098,
+          "Y": 0.5394595011592667,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.1,
+          "Y": 0.5403039093598241,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        }
+      ],
+      "Kind": 0,
+      "Name": "Field 3, T",
+      "LineStyle": 0,
+      "ColorIndex": 2,
+      "ShowMarkers": false,
+      "LineWidth": 1.5,
+      "MarkerStyle": 0,
+      "MarkerSize": 3.2,
+      "Opacity": 1,
+      "ValueLabel": "",
+      "ColorMap": 0,
+      "ValueMinimum": null,
+      "ValueMaximum": null,
+      "LegendKey": "",
+      "LegendLabel": "",
+      "XQuantity": 9,
+      "XUnit": 19,
+      "YQuantity": 12,
+      "YUnit": 1,
+      "ValueQuantity": 0,
+      "ValueUnit": 0,
+      "ConfigurationNumber": null
+    },
+    {
+      "XAxisLabel": "Defocus (D)",
+      "YAxisLabel": "MTF",
+      "Points": [
+        {
+          "X": -0.1,
+          "Y": 0.1195793706475586,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.098,
+          "Y": 0.12137538686291308,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.096,
+          "Y": 0.1231719431743951,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.094,
+          "Y": 0.12496957967813227,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.092,
+          "Y": 0.12676883647025214,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.09000000000000001,
+          "Y": 0.12857025364688224,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08800000000000001,
+          "Y": 0.13037437130415022,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08600000000000001,
+          "Y": 0.13218172953818358,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.084,
+          "Y": 0.13399286844510988,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.082,
+          "Y": 0.13580832812105675,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.08,
+          "Y": 0.1376286486621517,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.078,
+          "Y": 0.13945437016452225,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.076,
+          "Y": 0.14128603272429607,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07400000000000001,
+          "Y": 0.14312417643760067,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07200000000000001,
+          "Y": 0.14496934140056364,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.07,
+          "Y": 0.14682206770931253,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.068,
+          "Y": 0.1486828954599749,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.066,
+          "Y": 0.15055236474867834,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.064,
+          "Y": 0.15243101567155037,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.062,
+          "Y": 0.15431938832471861,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.060000000000000005,
+          "Y": 0.15621802280431057,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.058,
+          "Y": 0.1581274592064539,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.056,
+          "Y": 0.16004823762727607,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.054,
+          "Y": 0.1619808981629047,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.052,
+          "Y": 0.16392598090946733,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.05,
+          "Y": 0.1658840259630916,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.048,
+          "Y": 0.1678554319186318,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.046,
+          "Y": 0.16984003136584971,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.044,
+          "Y": 0.17183751539323397,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.041999999999999996,
+          "Y": 0.17384757508927304,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.04000000000000001,
+          "Y": 0.17586990154245555,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.038000000000000006,
+          "Y": 0.17790418584127002,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.036000000000000004,
+          "Y": 0.17995011907420508,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.034,
+          "Y": 0.1820073923297493,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.032,
+          "Y": 0.18407569669639118,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.03,
+          "Y": 0.1861547232626194,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.027999999999999997,
+          "Y": 0.1882441631169224,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.025999999999999995,
+          "Y": 0.19034370734778885,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.023999999999999994,
+          "Y": 0.1924530470437073,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.021999999999999992,
+          "Y": 0.19457187329316625,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.020000000000000004,
+          "Y": 0.1966998771846544,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.017999999999999988,
+          "Y": 0.19883674980666022,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.016,
+          "Y": 0.20098218224767228,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.014000000000000012,
+          "Y": 0.2031358655961792,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.011999999999999997,
+          "Y": 0.2052974909406695,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.010000000000000009,
+          "Y": 0.20746674936963178,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.007999999999999993,
+          "Y": 0.20964333197155466,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.006000000000000005,
+          "Y": 0.2118269298349266,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.00399999999999999,
+          "Y": 0.21401723404823628,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": -0.0020000000000000018,
+          "Y": 0.21621393569997213,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0,
+          "Y": 0.21841672587862287,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.0020000000000000018,
+          "Y": 0.22062532168046906,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.0040000000000000036,
+          "Y": 0.22283954423295949,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.006000000000000005,
+          "Y": 0.225059240671335,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.008000000000000007,
+          "Y": 0.22728425813083653,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.009999999999999995,
+          "Y": 0.22951444374670493,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.01200000000000001,
+          "Y": 0.23174964465418102,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.013999999999999999,
+          "Y": 0.2339897079885056,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.016000000000000014,
+          "Y": 0.23623448088491963,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.018000000000000002,
+          "Y": 0.238483810478664,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.01999999999999999,
+          "Y": 0.2407375439049794,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.022000000000000006,
+          "Y": 0.24299552829910695,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.023999999999999994,
+          "Y": 0.24525761079628725,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.025999999999999995,
+          "Y": 0.2475236385317613,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.027999999999999997,
+          "Y": 0.24979345864076996,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.03,
+          "Y": 0.25206691825855404,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.032,
+          "Y": 0.25434386452035446,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.034,
+          "Y": 0.2566241445614121,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.036000000000000004,
+          "Y": 0.2589076055169677,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.038000000000000006,
+          "Y": 0.26119409452226217,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04000000000000001,
+          "Y": 0.2634834587125364,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04200000000000001,
+          "Y": 0.2657755452230312,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04400000000000001,
+          "Y": 0.26807020118898756,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04600000000000001,
+          "Y": 0.27036727374564623,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.048000000000000015,
+          "Y": 0.27266661002824805,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.04999999999999999,
+          "Y": 0.27496805717203393,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05200000000000002,
+          "Y": 0.2772714747363952,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05399999999999999,
+          "Y": 0.2795767719773243,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.05600000000000002,
+          "Y": 0.2818838705749643,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.057999999999999996,
+          "Y": 0.2841926922094582,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.06,
+          "Y": 0.28650315856094904,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.062,
+          "Y": 0.2888151913095799,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.06400000000000003,
+          "Y": 0.29112871213549363,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.066,
+          "Y": 0.2934436427188333,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.068,
+          "Y": 0.2957599047397419,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07,
+          "Y": 0.2980774198783625,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07199999999999998,
+          "Y": 0.300396109814838,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07400000000000001,
+          "Y": 0.30271589622931144,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07600000000000001,
+          "Y": 0.3050367008019259,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07800000000000001,
+          "Y": 0.3073584452128243,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.07999999999999999,
+          "Y": 0.30968105114214955,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08199999999999999,
+          "Y": 0.3120044402700449,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08400000000000002,
+          "Y": 0.3143285342766532,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.08600000000000002,
+          "Y": 0.3166532548421174,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.088,
+          "Y": 0.3189785236465807,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09,
+          "Y": 0.3213042623701859,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09200000000000003,
+          "Y": 0.32363039269307614,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.09400000000000003,
+          "Y": 0.3259568362953943,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.096,
+          "Y": 0.32828351485728346,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.098,
+          "Y": 0.33061035005888656,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        },
+        {
+          "X": 0.1,
+          "Y": 0.33293726358034675,
+          "Label": "",
+          "Value": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null
+        }
+      ],
+      "Kind": 0,
+      "Name": "Field 3, S",
+      "LineStyle": 1,
+      "ColorIndex": 2,
+      "ShowMarkers": false,
+      "LineWidth": 1.5,
+      "MarkerStyle": 0,
+      "MarkerSize": 3.2,
+      "Opacity": 1,
+      "ValueLabel": "",
+      "ColorMap": 0,
+      "ValueMinimum": null,
+      "ValueMaximum": null,
+      "LegendKey": "",
+      "LegendLabel": "",
+      "XQuantity": 9,
+      "XUnit": 19,
+      "YQuantity": 12,
+      "YUnit": 1,
+      "ValueQuantity": 0,
+      "ValueUnit": 0,
+      "ConfigurationNumber": null
+    }
+  ],
+  "PlotOptions": {
+    "Title": "Huygens Through-Focus MTF at 0.686 cycles/mrad, Polychromatic",
+    "SymmetricX": false,
+    "EqualAspect": false,
+    "ShowVerticalZeroLine": true,
+    "ShowHorizontalZeroLine": false,
+    "VerticalZeroLineStyle": 0,
+    "VerticalZeroLineWidth": 0.5,
+    "XMinimum": -0.1,
+    "XMaximum": 0.1,
+    "YMinimum": 0,
+    "YMaximum": 1.05,
+    "ShowLegend": true,
+    "HideTopAndRightAxes": false,
+    "DottedGrid": true,
+    "GridOpacity": 0.35,
+    "HideAxes": false,
+    "ReverseX": false,
+    "ShowPointLabels": false,
+    "HideTickLabels": false,
+    "LegendBelow": false,
+    "DefaultSquareViewport": false,
+    "SpatialDisplayScaleX": 1,
+    "SpatialDisplayScaleY": 1,
+    "LogarithmicIntensity": false,
+    "SpatialGeometry": null,
+    "AvoidOverlappingPointLabels": false
+  },
+  "PlotPanes": [],
+  "PlotPaneColumns": 0,
+  "Table": null,
+  "PresentationKind": 28,
+  "InterferogramSummary": null,
+  "Outcome": 0,
+  "OutcomeReason": null,
+  "ConfigurationScope": null,
+  "ReportSections": null,
+  "FullFieldSpotSummary": null,
+  "ColorFocusShiftSummary": null,
+  "FoucaultSummary": null,
+  "PsfImageSummary": null,
+  "DiffractionEnergySummary": null
+}

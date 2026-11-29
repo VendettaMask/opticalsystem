@@ -335,7 +335,12 @@ public sealed class GradientIndexTransportTests
         Assert.Throws<NotSupportedException>(() => material.RefractiveIndex(550));
         Assert.Throws<NotSupportedException>(() => material.PropagationModel.Propagate(Source, 1));
         Assert.Throws<NotSupportedException>(() => optic.Paraxial.EstimateEffectiveFocalLength());
-        Assert.Throws<OpticCapabilityException>(() => OpticCapabilityPreflight.EnsureSupported(optic, OpticCapabilityOperation.Visualization));
+        OpticCapabilityPreflight.EnsureSupported(optic, OpticCapabilityOperation.Visualization);
+        using var layoutTrace = optic.SequentialRayTracer.Trace(new RealRayBundle([Source]),Request() with { RecordCompoundInteractions=true });
+        var path = Sample(layoutTrace,2).GradientPath;
+        Assert.NotNull(path);
+        Assert.True(path.Count>2);
+        Assert.Contains(path,p=>p.Direction!=path[0].Direction);
         Assert.Throws<NotSupportedException>(() => new NonSequentialRayTracer(optic).Trace(Source));
         Assert.Throws<NotSupportedException>(() => SequentialLensDocument.FromOptic(optic));
         var exit = new OpticalSurface { CoordinateSystem = new(new(0, 0, 10)) };

@@ -255,7 +255,7 @@ public sealed class ZemaxZmxImporter : IOpticalFormatImporter
 
     public async Task<ZemaxZmxImportResult> ImportConfigurationSetFileAsync(
         string path,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default, bool openNonSequential = false)
     {
         var bytes = await BoundedFile.ReadAllBytesAsync(
             path,
@@ -263,7 +263,36 @@ public sealed class ZemaxZmxImporter : IOpticalFormatImporter
             "ZMX document",
             cancellationToken).ConfigureAwait(false);
         cancellationToken.ThrowIfCancellationRequested();
-        return ZemaxZmxReader.ImportConfigurationSet(ZemaxZmxReader.Decode(bytes), Path.GetDirectoryName(Path.GetFullPath(path)));
+        var text = ZemaxZmxReader.Decode(bytes);
+        var directory = Path.GetDirectoryName(Path.GetFullPath(path));
+        if (openNonSequential && ZemaxNonSequentialReader.IsPureNsc(text))
+            return OpenNsc();
+        try
+        {
+            var result = ZemaxZmxReader.ImportConfigurationSet(text, directory);
+            if (openNonSequential && result.Configurations.Any(o => o.SurfaceGroup.Items.Any(s =>
+                    s.Geometry is Geometries.INonComputableGeometry { OriginalType: "Zemax TYPE NONSEQCO" })))
+                return OpenNsc();
+            if (openNonSequential && result.Configurations.Any(o=>o.SurfaceGroup.Items.Any(s=>s.Geometry is Geometries.MixedGroupGeometry)))
+                return result with { NonSequentialDocument = ReadNsc() };
+            return result;
+        }
+        catch (Exception e) when (openNonSequential && e is (NotSupportedException or InvalidDataException or FormatException or ArgumentException or InvalidOperationException)
+            && text.Contains("NSOH", StringComparison.OrdinalIgnoreCase))
+        {
+            return OpenNsc();
+        }
+
+        NonSequential.NonSequentialDocument ReadNsc() =>
+            ZemaxNonSequentialReader.Parse(text,Path.GetFileName(path),directory,bytes,cancellationToken).OpenDocument();
+
+        ZemaxZmxImportResult OpenNsc()
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var nsc = ReadNsc();
+            var optic = Optic.CreateBlank(nsc.Name);
+            return new(optic, [optic], 0) { NonSequentialDocument = nsc };
+        }
     }
 }
 
@@ -272,6 +301,7 @@ public sealed record ZemaxZmxImportResult(
     IReadOnlyList<Optic> Configurations,
     int ActiveConfigurationIndex)
 {
+    public NonSequential.NonSequentialDocument? NonSequentialDocument { get; init; }
     /// <summary>The source ZMX number for each imported surface, in each configuration's order.</summary>
     public IReadOnlyList<IReadOnlyList<int>> SourceSurfaceNumbers { get; init; } = [];
     public IReadOnlyList<MultiConfigurationOperand> OperandRows { get; init; } = [];

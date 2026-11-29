@@ -9,20 +9,16 @@ Git 属性禁止处方换行规范化。构建和发布复制至 `Examples/NonSe
 非序列模式使用 **文件 → 示例 → 分类 → 示例名称**。分类显示遵循中英日界面语言，
 示例名、路径提示和动作身份保持原样。顺序模式仍使用原有 14 类、95 个顺序示例。
 
-选择示例后，支持的文件直接完整载入场景，并可撤销。
-无法导入时只显示简短提示和原文件名，当前工程保持原样。
+选择示例后，完整支持的设计进入原生场景。含待实现对象或物理模型的设计进入可编辑的源对象表，按对象显示几何预览及追迹限制。两种打开方式均支持撤销。
 
 `Objects` 保留用户提供的资源子目录、文件名大小写和原始字节，收录当前示例引用的
-26 份资源，共 3,304,662 字节。`asset-index.json` 记录每份资源的路径、哈希和引用示例。
+35 份资源，共 3,470,047 字节（含 IMAFiles 的三张位图）。`asset-index.json` 记录每份资源的路径、哈希和引用示例。
 构建及发布将资源复制到 `Examples/NonSequential/Objects`。
 
 后续文件沿用同一布局：设计文件与 `Objects` 位于共同的数据根目录下，读取器从设计目录
 向上查找配套资源。新增名字直接使用相同查找规则。完整目录示例见[导入指南](../../../../docs/NONSEQUENTIAL_IMPORT.md)。
 
-2026-11-23 接入资源后，已映射 325 个对象；Color Fringes、Two-color mixing gives white、
-Even asphere 和 sobol sampling 四个文件可完整导入并追迹。仍缺三张 BMP 图片，其他
-对象和属性的具体状态见[最新逐文件清单](../../../../validation/rechecks/2026-11-23/nsc-objects-layout/files.md)
-和[资源清单](../../../../validation/rechecks/2026-11-23/nsc-objects-layout/resources.md)。
+2026-11-29 已逐文件检查自由位姿编辑和工程重开，并用独立的 OpticStudio 核对坐标。9 个示例可原生追迹，新增的五个示例还对照了探测器全图。[逐文件记录](../../../../validation/rechecks/2026-11-29/nsc-edit-trace/README.md)
 
 `Birefringence/Color Fringes.ZMX` 支持完整记录解析、波片模式追迹和真彩色探测器显示。
 XYZ 光源按记录的非负光谱拟合导入；使用方法见[彩色波片说明](../../../../docs/NSC_COLOR_FRINGES.md)。

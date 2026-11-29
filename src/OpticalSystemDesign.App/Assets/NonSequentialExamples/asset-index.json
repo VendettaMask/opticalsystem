@@ -1,6 +1,6 @@
 {
   "Schema": 1,
-  "Source": "User-provided Objects resource tree",
+  "Source": "User-provided Zemax Objects and IMAFiles resource trees",
   "ImportedOn": "2026-11-23",
   "Layout": "Design files and Objects share a data root; original Objects subdirectories and names are retained.",
   "Assets": [
@@ -248,11 +248,90 @@
         "Scattering/Importance Sampling Demonstration.ZMX",
         "Sources/Projector Modeled Using an IES Data File.ZMX"
       ]
+    },
+    {
+      "RelativePath": "Objects/Bitmaps/LETTERF.BMP",
+      "Reference": "LETTERF.BMP",
+      "Bytes": 222,
+      "Sha256": "ae5f26bbbaa5ab881fdc8b732360420a2901028a5ab3c6e0354f4a79959d7f48",
+      "UsedBy": [
+        "Birefringence/Imaging through Birefringent Cube.ZMX"
+      ]
+    },
+    {
+      "RelativePath": "Objects/Bitmaps/barchart.BMP",
+      "Reference": "BARCHART.BMP",
+      "Bytes": 1478,
+      "Sha256": "e9b6c433d473af2240e29bf06e4d98510924290eaade71cab761f92793148310",
+      "UsedBy": [
+        "LightningTrace/Lightning Trace Demonstration 2.ZMX"
+      ]
+    },
+    {
+      "RelativePath": "Objects/Bitmaps/Alex200.BMP",
+      "Reference": "ALEX200.BMP",
+      "Bytes": 162056,
+      "Sha256": "2b89c30ec563a517511f4266aba943b472c2acb58b438c221159a22b52dafbb4",
+      "UsedBy": [
+        "Sources/Slide sample.ZMX"
+      ]
+    },
+    {
+      "RelativePath": "Objects/Tabulated Objects/fresnel.tob",
+      "Reference": "FRESNEL.TOB",
+      "Bytes": 929,
+      "Sha256": "b50a5c2ab65e013ad3a50e0ec376cb24b993f48bb45155893cb17351e3d055db",
+      "UsedBy": [
+        "Fresnel Lenses/Fresnel lens from table.zmx"
+      ]
+    },
+    {
+      "RelativePath": "Objects/Tabulated Objects/fresnel_lens.tob",
+      "Reference": "FRESNEL_LENS.TOB",
+      "Bytes": 184,
+      "Sha256": "aae7d9357f820eed7757280feb25aefbda5c35477c6a44f50565f56f58db9ed7",
+      "UsedBy": [
+        "Fresnel Lenses/Fresnel lens unfaceted table.ZMX"
+      ]
+    },
+    {
+      "RelativePath": "Objects/Tabulated Objects/fresnel_reflector.tob",
+      "Reference": "FRESNEL_REFLECTOR.TOB",
+      "Bytes": 142,
+      "Sha256": "fd951663de5efe16bae5771bd4636e5702fab59499a5924b69d8c502b1654b60",
+      "UsedBy": [
+        "Reflectors/Radial faceted reflector.ZMX"
+      ]
+    },
+    {
+      "RelativePath": "Objects/Tabulated Objects/SAMPLE.tob",
+      "Reference": "SAMPLE.TOB",
+      "Bytes": 73,
+      "Sha256": "008b33803871471a6c8d92b4fc16e0cb668c050a0dca881b46d57654c464bee3",
+      "UsedBy": [
+        "Reflectors/Lamp reflector faceted bell.ZMX"
+      ]
+    },
+    {
+      "RelativePath": "Objects/Tabulated Objects/TOROID_FRESNEL_1.TOB",
+      "Reference": "TOROID_FRESNEL_1.TOB",
+      "Bytes": 264,
+      "Sha256": "bbf5de46a8ab4b380b15500f3a919abff0d6623eb3553cf20af4ccb3f8679788",
+      "UsedBy": [
+        "Reflectors/Cylinder faceted reflector.zmx",
+        "Reflectors/Toroidal faceted reflector.ZMX"
+      ]
+    },
+    {
+      "RelativePath": "Objects/Tabulated Objects/zone3.tob",
+      "Reference": "ZONE3.TOB",
+      "Bytes": 37,
+      "Sha256": "7030d76a79ad745c227792dd599866c182a8977fe4d4e39ef3d4bb34ededd889",
+      "UsedBy": [
+        "Reflectors/3 helical lamps with reflectors.ZMX",
+        "Reflectors/Lamp reflector faceted cone.ZMX"
+      ]
     }
   ],
-  "MissingFromProvidedTree": [
-    "LETTERF.BMP",
-    "BARCHART.BMP",
-    "ALEX200.BMP"
-  ]
+  "MissingFromProvidedTree": []
 }

@@ -58,6 +58,31 @@ public sealed class DiffractionEncircledEnergyAnalysis : BaseAnalysis
     internal long NominalPupilSourceCount => Math.Max(1, AnalysisTrace.SelectWavelengths(Optic, _wavelengthNumber).Length)
         * (Math.Max(1, _fieldNumber > 0 ? 1 : SpotAnalysisEngine.DefinedFields(Optic).Count) + (IsRadialEncircledEnergy(_type) ? 1L : 0));
 
+    internal bool SupportsDensePhysicalPupil => Optic.ImageSpaceAfocal && UseFftCumulativeGrid
+        && !_type.StartsWith("X", StringComparison.OrdinalIgnoreCase) && !_type.StartsWith("Y", StringComparison.OrdinalIgnoreCase)
+        && (_reference.Equals("chief", StringComparison.OrdinalIgnoreCase) || _reference.Equals("centroid", StringComparison.OrdinalIgnoreCase));
+
+    internal AnalysisData GenerateDensePhysicalPupil(AnalysisData domain)
+    {
+        if (!SupportsDensePhysicalPupil || domain.Values.GetValueOrDefault("MaximumDistanceMilliradians") is not double maximum
+            || !(maximum > 0) || !double.IsFinite(maximum))
+            return AnalysisData.Unavailable(Name, "Dense angular energy requires a fixed complete angular interval and a scalar radial/square pupil.");
+        var fixedDomain = new DiffractionEncircledEnergyAnalysis(Optic, _pupilSampling, _imageSampling, _numPoints,
+            _wavelengthNumber, _fieldNumber, _type, _reference, maximum, _integrationConvention);
+        var wavelengths = AnalysisTrace.SelectWavelengths(Optic, _wavelengthNumber);
+        var fields = SpotAnalysisEngine.DefinedFields(Optic);
+        var data = fixedDomain.GenerateEnergyData((field, ideal) => DiffractionEngine.ComputeBoundedSpectralCumulativeEnergy(
+            Optic, fields[field], wavelengths, _pupilSampling, _reference, _type, maximum, ideal,
+            densePhysicalPupil: true), _pupilSampling);
+        return data with { Values = new Dictionary<string, object>(data.Values)
+        {
+            ["Method"] = "Dense physical angular FFT cumulative integration",
+            ["DensePhysicalAngularPupil"] = true,
+            ["PhysicalPupilSampling"] = _pupilSampling,
+            ["PhysicalPupilSamplingConvention"] = "Fixed projected pupil support; distinct from expanded native nominal sampling"
+        } };
+    }
+
     internal bool SupportsStreamedPhysicalPupil => UseFftCumulativeGrid && !Optic.ImageSpaceAfocal && !Optic.RayAimingEnabled
         && _fieldNumber > 0 && (_wavelengthNumber > 0 || Optic.Wavelengths.Count == 1)
         && _maximumDistanceMicrometers > 0 && double.IsFinite(_maximumDistanceMicrometers) && _numPoints >= 3
@@ -213,6 +238,8 @@ public sealed class DiffractionEncircledEnergyAnalysis : BaseAnalysis
                 ["BoundedFourierSampling"] = curves.Select(c => c.PixelGrid).OfType<IBoundedFftEnergyImageGrid>().Select(g => g.FourierSampling).ToArray(),
                 ["BoundedImagePitch"] = curves.Select(c => c.PixelGrid).OfType<IBoundedFftEnergyImageGrid>().Select(g => g.ImagePitch).ToArray(),
                 ["DistanceBinWidth"] = curves.Select(c => c.PixelGrid).OfType<IBoundedFftEnergyImageGrid>().Select(g => g.BinWidth).ToArray(),
+                ["StoredFourierPupilWidths"] = curves.Select(c => c.PixelGrid).OfType<IBoundedFftEnergyImageGrid>().Select(g => g.StoredPupilWidths).ToArray(),
+                ["IlluminatedFourierPupilNodes"] = curves.Select(c => c.PixelGrid).OfType<IBoundedFftEnergyImageGrid>().Select(g => g.IlluminatedPupilNodes).ToArray(),
                 ["CumulativeKnotCount"] = UseFftCumulativeGrid && !physicalSampling.HasValue ? _pupilSampling : _numPoints,
                 ["WavelengthNumber"] = _wavelengthNumber,
                 ["FieldNumber"] = _fieldNumber,
@@ -239,25 +266,25 @@ public sealed class DiffractionEncircledEnergyAnalysis : BaseAnalysis
 
     private string RadiusAxisLabel()
     {
-        var unit = Optic.ImageSpaceAfocal ? "mrad" : "\u00b5m";
         if (_type.StartsWith("X", StringComparison.OrdinalIgnoreCase))
         {
-            return $"X \u65b9\u5411\u8ddd\u79bb\uff08{unit}\uff09";
+            return "X \u65b9\u5411\u8ddd\u79bb";
         }
 
         if (_type.StartsWith("Y", StringComparison.OrdinalIgnoreCase))
         {
-            return $"Y \u65b9\u5411\u8ddd\u79bb\uff08{unit}\uff09";
+            return "Y \u65b9\u5411\u8ddd\u79bb";
         }
 
         if (_type.Contains("square", StringComparison.OrdinalIgnoreCase))
         {
-            return $"\u534a\u8fb9\u957f\uff08\u4ece\u8d28\u5fc3\u8d77\uff0c{unit}\uff09";
+            return _reference.Equals("centroid", StringComparison.OrdinalIgnoreCase)
+                ? "\u534a\u8fb9\u957f\uff08\u4ece\u8d28\u5fc3\u8d77\uff09" : "\u534a\u8fb9\u957f";
         }
 
         return _reference.Equals("centroid", StringComparison.OrdinalIgnoreCase)
-            ? $"\u534a\u5f84\uff08\u4ece\u8d28\u5fc3\u8d77\uff0c{unit}\uff09"
-            : $"\u534a\u5f84\uff08{unit}\uff09";
+            ? "\u534a\u5f84\uff08\u4ece\u8d28\u5fc3\u8d77\uff09"
+            : "\u534a\u5f84";
     }
 
     private static bool IsRadialEncircledEnergy(string type)
@@ -315,7 +342,10 @@ public sealed class DiffractionEncircledEnergyAnalysis : BaseAnalysis
             var chief = RayBundleMetrics.Trace(Optic, Optic.SurfaceGroup.Items[^1].Number,
                 waveNumber, field.Hx, field.Hy, [new PupilSample(0, 0, 1)],
                 requireUnvignetted: true, includeSurfaceTransmission: false, aimAtStop: aiming)[0];
-            center = (-chief.Position.X * 1000, -chief.Position.Y * 1000);
+            var coordinate = Optic.ImageSpaceAfocal
+                ? ImageSpaceAnalysisSupport.DirectionAnglesMilliradians(Optic.SurfaceGroup.Items[^1], chief.Direction)
+                : (X: chief.Position.X * 1000, Y: chief.Position.Y * 1000);
+            center = (-coordinate.X, -coordinate.Y);
         }
         return new PsfPixelEnergyGrid(samples, center, _type);
     }

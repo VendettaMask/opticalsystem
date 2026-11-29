@@ -1,23 +1,152 @@
-[
-  "Fourier Through Focus MTF angular physical preset",
-  "Huygens Through Focus MTF angular physical preset",
-  "Geometric Through Focus MTF angular physical preset",
-  "Fourier MTF vs Field angular field band and focal preservation",
-  "Huygens MTF vs Field angular field band and focal preservation",
-  "Geometric MTF vs Field angular field band and focal preservation",
-  "explicit out-of-band frequency preserved",
-  "explicit zero and incomplete settings",
-  "angular HorizontalAbove grid and open/closed power",
-  "angular HorizontalBelow grid and open/closed power",
-  "angular VerticalLeft grid and open/closed power",
-  "angular VerticalRight grid and open/closed power",
-  "angular knife diameter/position invariance",
-  "Riflescope angular knife and typed summary",
-  "existing focal shadow",
-  "existing focal knife position",
-  "independent Fourier sum HorizontalAbove",
-  "independent Fourier sum HorizontalBelow",
-  "independent Fourier sum VerticalLeft",
-  "independent Fourier sum VerticalRight",
-  "updated invalid data guard"
-]
+{
+  "runner": "Direct calls to xUnit assertions; not VSTest",
+  "passedCount": 24,
+  "initialPassedCount": 21,
+  "finalNewPassedCount": 3,
+  "results": [
+    {
+      "name": "Fourier Through Focus MTF angular physical preset",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "Huygens Through Focus MTF angular physical preset",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "Geometric Through Focus MTF angular physical preset",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "Fourier MTF vs Field angular field band and focal preservation",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "Huygens MTF vs Field angular field band and focal preservation",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "Geometric MTF vs Field angular field band and focal preservation",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "explicit out-of-band frequency preserved",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "explicit zero and incomplete settings",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "angular HorizontalAbove grid and open/closed power",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "angular HorizontalBelow grid and open/closed power",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "angular VerticalLeft grid and open/closed power",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "angular VerticalRight grid and open/closed power",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "angular knife diameter/position invariance",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "Riflescope angular knife and typed summary",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "existing focal shadow",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "existing focal knife position",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "independent Fourier sum HorizontalAbove",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "independent Fourier sum HorizontalBelow",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "independent Fourier sum VerticalLeft",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "independent Fourier sum VerticalRight",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "updated invalid data guard",
+      "status": "passed",
+      "phase": "initial-scoped",
+      "evidence": "checks-initial-21.json"
+    },
+    {
+      "name": "MtfRowsCarryTheActualFrequencyAndDefocusUnits",
+      "status": "passed",
+      "phase": "final-small",
+      "evidence": "checks-final-small.json"
+    },
+    {
+      "name": "PartialGeometricFieldFrequencyKeysDoNotDiscardSavedValues",
+      "status": "passed",
+      "phase": "final-small",
+      "evidence": "checks-final-small.json"
+    },
+    {
+      "name": "RiflescopeAutomaticMtfValidatesEveryFieldAndWavelengthWithoutRelaxingPhaseGate",
+      "status": "passed",
+      "phase": "final-complete-request",
+      "evidence": "mtf-automatic-check.json"
+    }
+  ]
+}

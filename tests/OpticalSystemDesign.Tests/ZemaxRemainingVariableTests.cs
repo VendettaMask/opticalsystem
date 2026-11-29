@@ -193,7 +193,7 @@ public sealed class ZemaxRemainingVariableTests
     }
 
     [Fact]
-    public async Task ConfigurationCoordinateVariablesCannotBypassAChiefRayDependencyWhenAnotherVariableHasALiveChain()
+    public async Task ConfigurationCoordinateVariablesParticipateInTheDynamicChiefRayChain()
     {
         var source = "MODE SEQ\nUNIT MM\nENPD 1\nSURF 0\nDISZ INFINITY\nSURF 1\nSTOP\nDISZ 1\nDIAM 2 1\n"
             + "SURF 2\nTYPE COORDBRK\nPARM 3 0\nVPAR 3\nDISZ 1\n"
@@ -201,25 +201,25 @@ public sealed class ZemaxRemainingVariableTests
             + "SURF 4\nTYPE COORDBRK\nPARM 1 0\nVPAR 1\nDISZ 1\nSURF 5\nDISZ 0\nDIAM 2 1\n"
             + "MNUM 2 1\nPRAM 2 1 0 1 3\nPRAM 2 2 0 1 3\n";
         var imported = new ZemaxZmxImporter().ImportConfigurationSet(source);
-        Assert.Empty(imported.OperandVariables);
-        Assert.All(imported.Configurations, optic => Assert.DoesNotContain("f2", optic.SurfaceGroup.Items[2].ShapeVariables));
-        Assert.Contains(imported.ActiveOptic.ImportVariableWarnings, warning => warning.Contains("PRAM 3", StringComparison.Ordinal) && warning.Contains("chief-ray", StringComparison.Ordinal));
+        Assert.Equal(2, imported.OperandVariables.Count);
+        Assert.All(imported.Configurations, optic => Assert.Contains("f2", optic.SurfaceGroup.Items[2].ShapeVariables));
+        Assert.Empty(imported.ActiveOptic.ImportVariableWarnings);
         var restored = await Reopen(imported);
-        Assert.All(Runtime(restored).GetMarkedOptimizationVariables(), variable => Assert.Equal("f0", variable.Parameter));
+        Assert.Contains(Runtime(restored).GetMarkedOptimizationVariables(), variable => variable.Parameter == "f2");
     }
 
     [Fact]
-    public async Task NativePrismVariablesBeforeAChiefRaySolveRemainExplicitWithTheirExactValuesAfterReopening()
+    public async Task NativePrismVariablesBeforeAChiefRaySolveKeepTheirExactValuesAfterReopening()
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
         while (root is not null && !Directory.Exists(Path.Combine(root.FullName, "src", "OpticalSystemDesign.App", "Assets", "SequentialExamples"))) root = root.Parent;
         Assert.NotNull(root);
         var path = Directory.GetFiles(Path.Combine(root.FullName, "src", "OpticalSystemDesign.App", "Assets", "SequentialExamples"), "Apochromat_prism.zmx", SearchOption.AllDirectories).Single();
         var imported = await new ZemaxZmxImporter().ImportConfigurationSetFileAsync(path);
-        Assert.DoesNotContain(new WorkbenchRuntime(imported.ActiveOptic).GetMarkedOptimizationVariables(), variable => variable.Parameter == "f2");
-        foreach (var (number, value) in new[] { (2, "4.278935018198"), (5, "-11.24974636752"), (11, "-7.42289984027") })
-            Assert.Contains(imported.ActiveOptic.ImportVariableWarnings, warning => warning.Contains($"SURF {number} TYPE COORDBRK VPAR 3", StringComparison.Ordinal)
-                && warning.Contains(value, StringComparison.Ordinal) && warning.Contains("chief-ray", StringComparison.Ordinal));
+        Assert.Equal(3, new WorkbenchRuntime(imported.ActiveOptic).GetMarkedOptimizationVariables().Count(variable => variable.Parameter == "f2"));
+        Assert.Empty(imported.ActiveOptic.ImportVariableWarnings);
+        foreach (var (number, value) in new[] { (2, 4.278935018198), (5, -11.24974636752), (11, -7.42289984027) })
+            Near(value, SurfaceShapeParameters.Read(imported.ActiveOptic.SurfaceGroup.Items[imported.SourceSurfaceNumbers[0].ToList().IndexOf(number)], "f2"));
         var restored = await Reopen(imported);
         Assert.Equal(imported.ActiveOptic.ImportVariableWarnings, restored.ActiveOptic.ImportVariableWarnings);
     }

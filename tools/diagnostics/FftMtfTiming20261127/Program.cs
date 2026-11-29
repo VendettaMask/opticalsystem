@@ -80,10 +80,14 @@ Action observe = () =>
 using var observing = profile ? (IDisposable)typeof(ComputationCancellation).GetMethod("ObserveCheckpoints", BindingFlags.Static|BindingFlags.NonPublic)!.Invoke(null, [observe])! : null;
 var rounds = new List<object>();
 var roundCount = int.Parse(args.FirstOrDefault(a => a.StartsWith("--rounds="))?[9..] ?? "2");
+var timeoutSeconds = double.Parse(args.FirstOrDefault(a => a.StartsWith("--timeout="))?[10..] ?? "35",
+    System.Globalization.CultureInfo.InvariantCulture);
+if (!double.IsFinite(timeoutSeconds) || timeoutSeconds <= 0 || timeoutSeconds > 600)
+    throw new ArgumentOutOfRangeException(nameof(timeoutSeconds));
 for (var repeat = 0; repeat < roundCount; repeat++)
 {
     observations.Clear();
-    using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(35));
+    using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(timeoutSeconds));
     using var rays = SequentialTraceMeasurement.Begin();
     var allocated = GC.GetTotalAllocatedBytes(true);
     var cpu = Process.GetCurrentProcess().TotalProcessorTime;
@@ -109,7 +113,8 @@ for (var repeat = 0; repeat < roundCount; repeat++)
     catch (OperationCanceledException)
     {
         var record = new { binary, lens, sampling, gpu, fixedSampling, profile, repeat, seconds = timer.Elapsed.TotalSeconds,
-            outcome = "cancelled", rayCount = rays.RayCount, allocatedBytes = GC.GetTotalAllocatedBytes(true)-allocated,
+            outcome = "cancelled", cpuSeconds = (Process.GetCurrentProcess().TotalProcessorTime-cpu).TotalSeconds,
+            rayCount = rays.RayCount, allocatedBytes = GC.GetTotalAllocatedBytes(true)-allocated,
             samples = observations.OrderByDescending(p => p.Value).Take(20).ToArray(), settings };
         rounds.Add(record);
         Console.WriteLine(JsonSerializer.Serialize(record));

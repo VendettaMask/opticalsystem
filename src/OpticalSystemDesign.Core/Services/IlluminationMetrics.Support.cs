@@ -12,7 +12,7 @@ public static partial class IlluminationMetrics
         {
             var source = _generate(0, 0);
             var chief = _optic.SequentialRayTracer.DiagnoseAperturesForPower(source, _cancellation, stopAtIncidentImage: true,
-                ignoreScalarTransmission: !_includeScalarTransmission).UnclippedImage
+                ignoreScalarTransmission: !_includeScalarTransmission, capabilityPreflightCompleted: true).UnclippedImage
                 ?? throw Unavailable("the geometric chief ray does not reach the image surface");
             var localHit = _image.CoordinateSystem.ToLocalPoint(chief.Position);
             var normal = Normalize(_image.Geometry.SurfaceNormal(localHit));

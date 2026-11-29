@@ -1,0 +1,97 @@
+{
+  "Status": "complete",
+  "RecordedAt": "2026-11-28T21:37:09.813753+08:00",
+  "SingleConfigurationOptions": 2,
+  "MultipleConfigurationOptions": "N + 2 when N > 1",
+  "DefaultBeams": [
+    -1,
+    0
+  ],
+  "LegacyFixedOneIdentityAndExecution": "passed for Beam1 and Beam2, before and after adding a configuration",
+  "MissingFixedConfigurationRejected": true,
+  "CoreChanged": false,
+  "Tests": {
+    "Trx": "results/beam-choices.trx",
+    "Passed": 9,
+    "Total": 9,
+    "InitialSevenNotAdded": true,
+    "Failed": 0,
+    "Skipped": 0
+  },
+  "Captures": [
+    {
+      "Sha256": "BDECA3190468037675F523EB80AF2A20D9DAC3988DF799134D803F420D045264",
+      "File": "beam-choices-en-US-Dark-default.png"
+    },
+    {
+      "Sha256": "B1065D0A2A1ECDD66B0F307768CF623D69060185351774F129A294A7A26A51AB",
+      "File": "beam-choices-en-US-Dark-saved-1.png"
+    },
+    {
+      "Sha256": "FEEA2B790728313FE1EC7A7688C01590C43CC3A33678F04094E570BF5BD514CE",
+      "File": "beam-choices-ja-JP-Light-default.png"
+    },
+    {
+      "Sha256": "B65B691477153F371A18FED37BD3F38DB717BD42F5B3FE11C6F73D159AF2CEEA",
+      "File": "beam-choices-ja-JP-Light-saved-1.png"
+    },
+    {
+      "Sha256": "9C07D6F63A27BBAD3D60A913F6D5543884710DF3382FA9E47815E3563CD22ACD",
+      "File": "beam-choices-zh-CN-Light-default.png"
+    },
+    {
+      "Sha256": "02AEC9D31BA91F91DF7935AC3F0E917D0A7888A9FFB1478CAE8C22405CCC7597",
+      "File": "beam-choices-zh-CN-Light-saved-1.png"
+    }
+  ],
+  "DefaultReleaseBuild": {
+    "Warnings": 0,
+    "Errors": 0,
+    "ExitCode": 0,
+    "Log": "default-release-build.log"
+  },
+  "SourceFiles": [
+    {
+      "Sha256": "CC8DD4E0A051E39E26631E869D2731068A524F82315B900E1532958A30D5CD4A",
+      "Path": "src/OpticalSystemDesign.Application/Runtime/WorkbenchRuntime.Analysis.Parameters.cs"
+    },
+    {
+      "Sha256": "EF88FF46D406659AEA0DF0341D47B4FB91F8F5583BAA8577814BAD28B8908A2E",
+      "Path": "src/OpticalSystemDesign.Application/Services/AnalysisService.cs"
+    },
+    {
+      "Sha256": "24E53C222706BDAAA671F5FCA36BF8D0D084B82D5E461441B2A7C8434B8526BC",
+      "Path": "src/OpticalSystemDesign.App/Panels/Analysis/AnalysisPanel.Parameters.cs"
+    },
+    {
+      "Sha256": "E01C404316C2BAE06E2246E8895097BCCA02FC1F5979F59DAA89138407AA80DA",
+      "Path": "tests/OpticalSystemDesign.Tests/InterferogramBeamChoicesTests.cs"
+    },
+    {
+      "Sha256": "F97228C71B4F78E9CEC9E7EB00326C2065662C693DFCE55E695997C384C724B7",
+      "Path": "docs/INTERFEROGRAM_2026-10-26.md"
+    },
+    {
+      "Sha256": "4CC44AC961CB6F05E80D9921BE106679D1468D1CCB46F6C10DDDBF03B0AB37C7",
+      "Path": "docs/UI_DESIGN_SPEC.md"
+    },
+    {
+      "Sha256": "4DAE3E051A33BF06A2468F6923365F0E2DBFD4B4054C3FD7F674B02B01D09444",
+      "Path": "docs/UI_DESIGN_REVIEW.md"
+    },
+    {
+      "Sha256": "F43C404B5EBA67B318E1405DAFF1F9CE84171542AE0751288C92E0193E4D1873",
+      "Path": "docs/CURRENT_STATUS.md"
+    }
+  ],
+  "ValidationScope": "Parameter identity, actual blank-workspace execution and UI only; no historical optical precision comparisons or full lens matrix",
+  "UserDesktopControlled": false,
+  "TemporaryRuntimeRemoved": true,
+  "DocumentationAudit": {
+    "Documents": 2238,
+    "BrokenLinks": 0,
+    "MarkdownFenceIssues": 0,
+    "LocalOnlyLinks": 0,
+    "Report": "documentation.json"
+  }
+}

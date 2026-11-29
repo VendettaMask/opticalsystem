@@ -1,0 +1,32 @@
+{
+  "file": "User aperture sample.zmx",
+  "rays": 1000000,
+  "detectors": [
+    {
+      "number": 4,
+      "PixelsX": 100,
+      "PixelsY": 100,
+      "hitCount": 32564,
+      "referenceHits": 32835,
+      "fraction": 0.03256399999974226,
+      "zemaxFraction": 0.032835000000000135,
+      "maxAbsPixelFraction": 2.1999999999714942E-05,
+      "rmsPixelFraction": 2.6184155514269575E-06,
+      "roundTripPixelsIdentical": true,
+      "roundTripAllDetectorChannelsIdentical": true
+    },
+    {
+      "number": 5,
+      "PixelsX": 100,
+      "PixelsY": 100,
+      "hitCount": 554132,
+      "referenceHits": 553743,
+      "fraction": 0.554131999995612,
+      "zemaxFraction": 0.5537429999999982,
+      "maxAbsPixelFraction": 7.20000000008313E-05,
+      "rmsPixelFraction": 1.0405378416907223E-05,
+      "roundTripPixelsIdentical": true,
+      "roundTripAllDetectorChannelsIdentical": true
+    }
+  ]
+}

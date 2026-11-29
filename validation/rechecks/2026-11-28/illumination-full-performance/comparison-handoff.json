@@ -1,0 +1,70 @@
+{
+  "Scope": "Completed RGB 32x32 full-illumination runs before the unverified reflected-field change. This is not the current final-source validation and not a 95-lens certification.",
+  "Worker": "BelowNormal, 4 logical processors; each stage capped at 180 seconds",
+  "Comparisons": [
+    {
+      "Source": "Image Simulation/Example 2, Double Gauss Experimental Arrangement.ZMX",
+      "SourceIdentical": true,
+      "SettingsIdentical": true,
+      "BeforeSeconds": 55.9299534,
+      "AfterSeconds": 46.5666735,
+      "BeforeCpuSeconds": 207.265625,
+      "AfterCpuSeconds": 167.1875,
+      "BeforeCompleted": true,
+      "AfterCompleted": true,
+      "Pixels": 3072,
+      "ImageIdentical": true,
+      "MaximumAbsolutePixelDifference": 0.0,
+      "BeforeCoreSha256": "F8037D487D90412E42884C0E3246E1636CA35C4C242B6D769CCF7E19B8DCAF5E",
+      "AfterCoreSha256": "27FE17353567099431B33A2DB2BDA3C94B3FAC06680838C56CA8F70E756B9C7A"
+    },
+    {
+      "Source": "Image Simulation/Example 1, A singlet eyepiece.ZMX",
+      "SourceIdentical": true,
+      "SettingsIdentical": true,
+      "BeforeSeconds": 1.7387458,
+      "AfterSeconds": 0.93797,
+      "BeforeCpuSeconds": 2.390625,
+      "AfterCpuSeconds": 1.390625,
+      "BeforeCompleted": false,
+      "AfterCompleted": false,
+      "Pixels": 0,
+      "ImageIdentical": true,
+      "MaximumAbsolutePixelDifference": 0.0,
+      "BeforeCoreSha256": "F8037D487D90412E42884C0E3246E1636CA35C4C242B6D769CCF7E19B8DCAF5E",
+      "AfterCoreSha256": "27FE17353567099431B33A2DB2BDA3C94B3FAC06680838C56CA8F70E756B9C7A"
+    },
+    {
+      "Source": "Objectives/Double Gauss 28 degree field.zmx",
+      "SourceIdentical": true,
+      "SettingsIdentical": true,
+      "BeforeSeconds": 40.9291898,
+      "AfterSeconds": 34.7156871,
+      "BeforeCpuSeconds": 155.90625,
+      "AfterCpuSeconds": 132.078125,
+      "BeforeCompleted": true,
+      "AfterCompleted": true,
+      "Pixels": 3072,
+      "ImageIdentical": true,
+      "MaximumAbsolutePixelDifference": 0.0,
+      "BeforeCoreSha256": "F8037D487D90412E42884C0E3246E1636CA35C4C242B6D769CCF7E19B8DCAF5E",
+      "AfterCoreSha256": "27FE17353567099431B33A2DB2BDA3C94B3FAC06680838C56CA8F70E756B9C7A"
+    },
+    {
+      "Source": "Image Simulation/Example 6, tilted image plane.ZMX",
+      "SourceIdentical": true,
+      "SettingsIdentical": true,
+      "BeforeSeconds": 41.6968551,
+      "AfterSeconds": 38.6993098,
+      "BeforeCpuSeconds": 158.765625,
+      "AfterCpuSeconds": 143.359375,
+      "BeforeCompleted": true,
+      "AfterCompleted": true,
+      "Pixels": 3072,
+      "ImageIdentical": true,
+      "MaximumAbsolutePixelDifference": 0.0,
+      "BeforeCoreSha256": "F8037D487D90412E42884C0E3246E1636CA35C4C242B6D769CCF7E19B8DCAF5E",
+      "AfterCoreSha256": "27FE17353567099431B33A2DB2BDA3C94B3FAC06680838C56CA8F70E756B9C7A"
+    }
+  ]
+}

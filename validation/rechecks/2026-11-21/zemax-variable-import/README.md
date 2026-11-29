@@ -1,6 +1,6 @@
 # 顺序 ZMX 变量导入修复
 
-当前实现与原22项的具体清单见[最新补齐记录](remaining-variables.md)。[全面核对记录](variable-audit.md)保留前轮347项范围，[圆锥与非球面记录](shape-variables.md)保留第二阶段范围；下文保留第一阶段半径、厚度变量修复及其198项验证范围，不代表当前能力的上限。
+当前实现见[最后六项与动态依赖](last-six/README.md)，原22项的具体清单及前阶段16项补齐见[历史记录](remaining-variables.md)。[全面核对记录](variable-audit.md)保留前轮347项范围，[圆锥与非球面记录](shape-variables.md)保留第二阶段范围；下文保留第一阶段半径、厚度变量修复及其198项验证范围，不代表当前能力的上限。
 
 ## 实现
 

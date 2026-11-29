@@ -12,7 +12,8 @@ public sealed partial class RayGenerator
     private bool TryAimStopTarget(Vector3D baseOrigin, Vector3D fixedDirection,
         double wavelengthNanometers, int stopIndex, double targetX, double targetY,
         double x, double y, bool infinite, out Vector3D aimedOrigin,
-        out Vector3D aimedDirection, out double residual, Vector3D? infiniteOriginGuess = null)
+        out Vector3D aimedDirection, out double residual, Vector3D? infiniteOriginGuess = null,
+        SequentialRayTracer.SurfaceProbe? preparedProbe = null)
     {
         var stop = _optic.SurfaceGroup.Items[stopIndex];
         // A chief target is zero but its optical stop is not: scale the solver
@@ -44,6 +45,7 @@ public sealed partial class RayGenerator
             guess += fixedDirection * (delta / (fixedAxis == 2 ? fixedDirection.Z : fixedAxis == 1 ? fixedDirection.Y : fixedDirection.X));
             (x, y) = fixedAxis == 2 ? (guess.X, guess.Y) : fixedAxis == 1 ? (guess.X, guess.Z) : (guess.Y, guess.Z);
         }
+        var probe = preparedProbe ?? _optic.SequentialRayTracer.PrepareSurfaceProbe(stopIndex, wavelengthNanometers);
         var map = new DelegateStopMap(Sample);
         if (!StopAimingSolver.Solve(ref map, targetX, targetY, tolerance, ref x, ref y, out residual)) return false;
         (aimedOrigin, aimedDirection) = Geometry(x, y);
@@ -60,9 +62,7 @@ public sealed partial class RayGenerator
             point = default;
             if (!double.IsFinite(u) || !double.IsFinite(v)) return false;
             var (origin, direction) = Geometry(u, v);
-            var sample = _optic.SequentialRayTracer.TraceToSurface(
-                new RealRay(origin, direction, wavelengthNanometers), stopIndex);
-            if (sample is null || sample.Vignetted) return false;
+            if (probe.Trace(origin, direction) is not { Vignetted: false } sample) return false;
             point = stop.CoordinateSystem.ToLocalPoint(sample.Position);
             return double.IsFinite(point.X) && double.IsFinite(point.Y);
         }

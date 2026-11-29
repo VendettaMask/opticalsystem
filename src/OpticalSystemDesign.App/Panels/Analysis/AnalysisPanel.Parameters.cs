@@ -57,6 +57,14 @@ public sealed partial class AnalysisPanel
             _parameterPanel.Children.Add(row);
         }
         var descriptors = _parameterDescriptors.Where(parameter => parameter.Key != AnalysisConfigurationSelection.Key).ToArray();
+        if (AnalysisKey == "MTF")
+        {
+            _parameterPanel.Children.Add(BuildReferenceStyleSettings(descriptors,
+                ["Sampling", "MaximumFrequency", "Type", "UsePolarization"],
+                ["WavelengthNumber", "FieldNumber", "SurfaceNumber", "ShowDiffractionLimit"],
+                stackColumnsWhenNarrow: true));
+            return;
+        }
         if (string.Equals(AnalysisKey, "Full Field Spot Diagram", StringComparison.Ordinal))
         {
             _parameterPanel.Children.Add(BuildFullFieldSpotSettings(descriptors));
@@ -658,7 +666,8 @@ public sealed partial class AnalysisPanel
                 Grid.SetColumn(child, column < 3 ? column : column - 3);
                 columns[column < 3 ? 0 : 1].Children.Add(child);
             }
-            fields = new ResponsiveSettingsGrid(columns, breakpoint: 530);
+            var breakpoint = AnalysisKey == "MTF" && UiLocalization.CurrentLanguage == UiLocalization.Chinese ? 418 : 530;
+            fields = new ResponsiveSettingsGrid(columns, breakpoint);
         }
 
         var separator = new Border
@@ -712,6 +721,12 @@ public sealed partial class AnalysisPanel
                 resetButton
             }
         };
+        if (AnalysisKey == "MTF")
+            foreach (var button in new[] { applyButton, okButton, cancelButton, saveButton, loadButton, resetButton })
+            {
+                button.MinWidth = 48;
+                button.Padding = new Thickness(6, 3);
+            }
         _parameterAutoApply.Margin = new Thickness(3, 8, 8, 4);
         return new StackPanel
         {
@@ -727,12 +742,24 @@ public sealed partial class AnalysisPanel
         int labelColumn,
         int controlColumn)
     {
-        var label = Label(descriptor.DisplayName + "：");
+        var title = (AnalysisKey, descriptor.Key) switch
+        {
+            ("MTF", "MaximumFrequency") => "最大频率",
+            ("MTF", "UsePolarization") => "使用偏振",
+            _ => descriptor.DisplayName
+        };
+        var label = Label(title + "：");
         label.Margin = new Thickness(8, 0, 8, 0);
         var value = _settings.TryGetValue(descriptor.Key, out var saved)
             ? saved
             : descriptor.DefaultValue;
         var control = CreateParameterControl(descriptor, value);
+        if (title != descriptor.DisplayName)
+        {
+            AutomationProperties.SetName(control, title);
+            AutomationProperties.SetHelpText(control, descriptor.DisplayName);
+            ToolTip.SetTip(control, descriptor.DisplayName);
+        }
         control.HorizontalAlignment = HorizontalAlignment.Stretch;
         control.Width = double.NaN;
         _parameterControls[descriptor.Key] = control;
@@ -1017,19 +1044,18 @@ public sealed partial class AnalysisPanel
         var choices = descriptor.Choices?.ToArray() ?? Array.Empty<string>();
         if (descriptor.ChoiceLabels is { } labels)
         {
+            var labeledCombo = new ComboBox { MinWidth = 104 };
             var items = choices.Select(choice =>
             {
                 var label = new TextBlock { Text = labels.GetValueOrDefault(choice, choice) };
+                label.Bind(TextBlock.ForegroundProperty, labeledCombo.GetObservable(ComboBox.ForegroundProperty));
                 UiLocalization.LocalizeChoiceLabel(label);
                 return new ComboBoxItem { Tag = choice, Content = label };
             }).ToArray();
-            return new ComboBox
-            {
-                ItemsSource = items,
-                SelectedItem = items.FirstOrDefault(item => Equals(item.Tag, value))
-                    ?? items.First(item => Equals(item.Tag, descriptor.DefaultValue)),
-                MinWidth = 104
-            };
+            labeledCombo.ItemsSource = items;
+            labeledCombo.SelectedItem = items.FirstOrDefault(item => Equals(item.Tag, value))
+                ?? items.First(item => Equals(item.Tag, descriptor.DefaultValue));
+            return labeledCombo;
         }
         var combo = new ComboBox
         {

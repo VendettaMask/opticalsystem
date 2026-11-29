@@ -1,0 +1,23 @@
+{
+    "PowerShell":  "5.1.26100.9818",
+    "Passed":  17,
+    "Checks":  [
+                   "Production launcher parses",
+                   "CP936 control reproduces UTF-8 mojibake",
+                   "success: native Chinese output is intact",
+                   "success: caller encodings restored",
+                   "success: caller directory restored",
+                   "Success: restore and build both execute",
+                   "Success: receipt committed and pending marker cleared",
+                   "restore failure: native Chinese output is intact",
+                   "restore failure: caller encodings restored",
+                   "restore failure: caller directory restored",
+                   "restore failure: native exit code preserved",
+                   "restore failure: pending marker retained without successful receipt",
+                   "build failure: native Chinese output is intact",
+                   "build failure: caller encodings restored",
+                   "build failure: caller directory restored",
+                   "build failure: native exit code preserved",
+                   "build failure: pending marker retained without successful receipt"
+               ]
+}

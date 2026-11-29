@@ -36,6 +36,7 @@ public sealed class MeasuredBsdfWindowTests
                 Assert.Equal(setup.Plane, panel.SelectedObjectIds.Single());
                 T Find<T>(string name) where T : Control
                 {
+                    NonSequentialObjectInspectorCoverageTests.ExpandAll(panel, editor);
                     var found = editor.GetVisualDescendants().OfType<T>().SingleOrDefault(c => c.Name == name);
                     Assert.True(found is not null, $"Missing {name}; selected={string.Join(',', panel.SelectedObjectIds)}; "
                         + $"logical={string.Join(',', editor.GetLogicalDescendants().OfType<Control>().Where(c => c.Name == name).Select(c => c.GetType().Name))}; "

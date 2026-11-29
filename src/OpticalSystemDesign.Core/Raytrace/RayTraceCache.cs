@@ -173,6 +173,7 @@ internal sealed class RayTraceCacheKey : IEquatable<RayTraceCacheKey>
         OpticIdentity = opticIdentity;
         BackendName = backendName;
         NormalizeOpticalPathDifference = request.NormalizeOpticalPathDifference;
+        ComputeOpticalPhase = request.ComputeOpticalPhase;
         UseBatchedBackend = request.UseBatchedBackend;
         StopAtIncidentSurfaceIndex = request.StopAtIncidentSurfaceIndex;
         _surfaceIndices = surfaceIndices.ToArray();
@@ -183,6 +184,7 @@ internal sealed class RayTraceCacheKey : IEquatable<RayTraceCacheKey>
         hash.Add(OpticIdentity, StringComparer.Ordinal);
         hash.Add(BackendName, StringComparer.Ordinal);
         hash.Add(NormalizeOpticalPathDifference);
+        hash.Add(ComputeOpticalPhase);
         hash.Add(UseBatchedBackend);
         hash.Add(StopAtIncidentSurfaceIndex);
         foreach (var surfaceIndex in _surfaceIndices)
@@ -204,6 +206,7 @@ internal sealed class RayTraceCacheKey : IEquatable<RayTraceCacheKey>
     private string BackendName { get; }
 
     private bool NormalizeOpticalPathDifference { get; }
+    private bool ComputeOpticalPhase { get; }
 
     private bool UseBatchedBackend { get; }
     private int? StopAtIncidentSurfaceIndex { get; }
@@ -224,6 +227,7 @@ internal sealed class RayTraceCacheKey : IEquatable<RayTraceCacheKey>
             && string.Equals(OpticIdentity, other.OpticIdentity, StringComparison.Ordinal)
             && string.Equals(BackendName, other.BackendName, StringComparison.Ordinal)
             && NormalizeOpticalPathDifference == other.NormalizeOpticalPathDifference
+            && ComputeOpticalPhase == other.ComputeOpticalPhase
             && UseBatchedBackend == other.UseBatchedBackend
             && StopAtIncidentSurfaceIndex == other.StopAtIncidentSurfaceIndex
             && _surfaceIndices.AsSpan().SequenceEqual(other._surfaceIndices)

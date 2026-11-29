@@ -1,6 +1,7 @@
 using System.Collections;
 using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -31,7 +32,11 @@ public sealed class SpeosV11WindowTests
             {
                 editor.Show(); editor.UpdateLayout(); var grid = editor.GetVisualDescendants().OfType<DataGrid>().Single();
                 grid.SelectedItem = ((IEnumerable)grid.ItemsSource!).Cast<object>().Single(r => (Guid)r.GetType().GetProperty("Id")!.GetValue(r)! == setup.Plane); editor.UpdateLayout();
-                T Find<T>(string name) where T : Control => editor.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
+                T Find<T>(string name) where T : Control
+                {
+                    NonSequentialObjectInspectorCoverageTests.ExpandAll(panel, editor);
+                    return editor.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
+                }
                 Find<ComboBox>("nsc-bsdf-import-side").SelectedIndex = 2;
                 if (!zemax) Find<TextBox>("nsc-bsdf-zemax-wave").Text = "unused declaration";
                 if (zemax)
@@ -49,7 +54,12 @@ public sealed class SpeosV11WindowTests
                 else Assert.NotNull(app.NonSequential.GetDocument().Objects.Single(o => o.Id == setup.Plane).SurfaceBsdf!.MeasuredData!.SpeosPeak);
                 await app.NonSequentialAnalysis.TraceAsync(new(SplittingMode: NonSequentialSplittingMode.FullFresnel));
                 camera = new CameraImagingWindow(app) { Width = 1200, Height = 1000 }; camera.Show(); camera.UpdateLayout();
-                T Camera<T>(string name) where T : Control => camera.GetVisualDescendants().OfType<T>().Single(c => c.Name == "camera-" + name);
+                T Camera<T>(string name) where T : Control
+                {
+                    var control = camera.GetLogicalDescendants().OfType<T>().Single(c => c.Name == "camera-" + name);
+                    foreach (var section in control.GetLogicalAncestors().OfType<Expander>()) section.IsExpanded = true;
+                    camera.UpdateLayout(); return control;
+                }
                 Camera<ComboBox>("source").SelectedIndex = (int)CameraSource.NonSequentialDetector; Camera<ComboBox>("nsc-detector").SelectedIndex = zemax || manual ? 1 : 0; Camera<TextBox>("nsc-filter").Text = zemax || manual ? "B2 & D4" : "S2 & R2 & D3";
                 Assert.True(await camera.CaptureNscAsync()); Assert.True(await camera.ImportResponseFromPathAsync(Path.Combine(CameraSensorFileTests.Examples, "example-qe.csv")));
                 Camera<CheckBox>("noise").IsChecked = false; await camera.RunAsync(); var run = Assert.IsType<CameraImagingResult>(camera.Result);

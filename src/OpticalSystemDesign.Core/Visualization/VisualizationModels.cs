@@ -75,6 +75,8 @@ public sealed record Layout2DLensEdge(
     Layout2DPoint Start,
     Layout2DPoint End, double Opacity = 1);
 
+public enum LayoutRayPattern { PupilRing, XYFan, XFan, YFan }
+
 public sealed record LayoutBuildOptions(
     int? FirstSurface = null,
     int? LastSurface = null,
@@ -85,7 +87,8 @@ public sealed record LayoutBuildOptions(
     double LowerPupil = -0.85,
     double UpperPupil = 0.85,
     bool DeleteVignetted = true,
-    bool MarginalAndChiefOnly = false);
+    bool MarginalAndChiefOnly = false,
+    LayoutRayPattern RayPattern = LayoutRayPattern.PupilRing);
 
 public sealed record Layout2DLensElement(
     int FrontSurfaceNumber,
@@ -259,7 +262,7 @@ public sealed partial class Layout2DBuilder
 
         foreach (var surface in _optic.SurfaceGroup.Items)
         {
-            if (surface.SemiDiameter == 0 || surface.InteractionModel is CoordinateReferenceInteractionModel && !surface.IsStop)
+            if (surface.SemiDiameter == 0 && surface.Geometry is not MixedGroupGeometry || surface.InteractionModel is CoordinateReferenceInteractionModel && !surface.IsStop)
             {
                 if (BuildLocalFrame(surface) is { } referenceFrame)
                     curves.Add(new(surface.Number, surface.Label, false, false, true, [],
@@ -273,7 +276,7 @@ public sealed partial class Layout2DBuilder
                     surface.Drawing.HideEdges, surface.Drawing.HideSurface, BuildLocalFrame(surface)));
                 continue;
             }
-            if (surface.Geometry is PolygonGroupGeometry polygon)
+            if (surface.Geometry is MixedGroupGeometry polygon)
             {
                 var contours = PolygonFaces(surface, polygon).Select(face => (IReadOnlyList<Layout2DPoint>)face.Points
                     .Append(face.Points[0]).Select(point => new Layout2DPoint(point.Z, point.Y)).ToArray()).ToArray();
@@ -395,7 +398,7 @@ public sealed partial class Layout2DBuilder
 
         foreach (var surface in _optic.SurfaceGroup.Items)
         {
-            if (surface.SemiDiameter == 0 || surface.InteractionModel is CoordinateReferenceInteractionModel && !surface.IsStop)
+            if (surface.SemiDiameter == 0 && surface.Geometry is not MixedGroupGeometry || surface.InteractionModel is CoordinateReferenceInteractionModel && !surface.IsStop)
             {
                 if (BuildLocalFrame(surface) is { } referenceFrame)
                     primitives.Add(new(surface.Number, surface.Label, false, false, true,
@@ -410,7 +413,7 @@ public sealed partial class Layout2DBuilder
                     LocalFrame: BuildLocalFrame(surface)));
                 continue;
             }
-            if (surface.Geometry is PolygonGroupGeometry polygon)
+            if (surface.Geometry is MixedGroupGeometry polygon)
             {
                 primitives.Add(new(surface.Number, surface.Label, surface.IsStop, false, false, polygon.VolumeMaterial.Name,
                     [], [], [], PolygonFaces(surface, polygon), SurfaceColor: surface.SurfaceColor,
@@ -467,7 +470,7 @@ public sealed partial class Layout2DBuilder
                 foreach (var volume in planarVolumes)
                     elements.Add(new(volume.Front.Number, volume.Back.Number, volume.Front.MaterialAfterName,
                         volume.Front.MaterialAfter is UnresolvedMaterial ? double.NaN
-                            : volume.Front.MaterialAfter.RefractiveIndex(PrimaryWavelengthNanometers()),
+                            : VertexIndex(volume.Front.MaterialAfter,PrimaryWavelengthNanometers()),
                         volume.FrontRim, volume.BackRim, volume.FrontFaces, volume.BackFaces,
                         [], // Planar sections are derived from the actual cap and side faces.
                         Math.Min(volume.Front.Drawing.Opacity, volume.Back.Drawing.Opacity)));
@@ -491,7 +494,7 @@ public sealed partial class Layout2DBuilder
                     next.Number,
                     surface.MaterialAfterName,
                     surface.MaterialAfter is UnresolvedMaterial ? double.NaN
-                        : surface.MaterialAfter.RefractiveIndex(PrimaryWavelengthNanometers()),
+                        : VertexIndex(surface.MaterialAfter,PrimaryWavelengthNanometers()),
                     front.Rim,
                     back.Rim,
                     front.Faces,
@@ -500,9 +503,9 @@ public sealed partial class Layout2DBuilder
             }
         }
 
-        foreach (var surface in _optic.SurfaceGroup.Items.Where(surface => surface.Geometry is PolygonGroupGeometry))
+        foreach (var surface in _optic.SurfaceGroup.Items.Where(surface => surface.Geometry is MixedGroupGeometry))
         {
-            var polygon = (PolygonGroupGeometry)surface.Geometry;
+            var polygon = (MixedGroupGeometry)surface.Geometry;
             elements.Add(new(surface.Number, surface.Number, polygon.VolumeMaterial.Name,
                 polygon.VolumeMaterial is UnresolvedMaterial ? double.NaN : polygon.VolumeMaterial.RefractiveIndex(PrimaryWavelengthNanometers()), [], [],
                 PolygonFaces(surface, polygon), [], [], surface.Drawing.Opacity));
@@ -510,7 +513,7 @@ public sealed partial class Layout2DBuilder
         return elements;
     }
 
-    private static IReadOnlyList<Layout3DSurfaceFace> PolygonFaces(OpticalSurface surface, PolygonGroupGeometry polygon) =>
+    private static IReadOnlyList<Layout3DSurfaceFace> PolygonFaces(OpticalSurface surface, MixedGroupGeometry polygon) =>
         polygon.Faces.Select(face => new Layout3DSurfaceFace(face.Vertices
             .Select(vertex => ToLayoutPoint(surface.CoordinateSystem.ToGlobalPoint(vertex))).ToArray())).ToArray();
 
@@ -518,7 +521,7 @@ public sealed partial class Layout2DBuilder
     {
         if (_optic.SurfaceGroup.Items.Any(surface => surface.MaterialBefore is UnresolvedMaterial
                 || surface.MaterialAfter is UnresolvedMaterial
-                || surface.Geometry is PolygonGroupGeometry { VolumeMaterial: UnresolvedMaterial }))
+                || surface.Geometry is MixedGroupGeometry group && group.VolumeMaterials.Any(m => m is UnresolvedMaterial)))
             return Array.Empty<Layout3DRayPath>();
 
         var specs = BuildViewerRays(includeDepth, options);
@@ -528,7 +531,7 @@ public sealed partial class Layout2DBuilder
         }
 
         using var trace = _optic.SequentialRayTracer.Trace(new RealRayBundle(specs.Select(spec => spec.Ray)),
-            TraceRequest.FullHistory() with { RecordCompoundInteractions = _optic.SurfaceGroup.Items.Any(surface => surface.Geometry is PolygonGroupGeometry) });
+            TraceRequest.FullHistory() with { RecordCompoundInteractions = _optic.SurfaceGroup.Items.Any(surface => surface.Geometry is MixedGroupGeometry || surface.MaterialAfter is Materials.GradientIndexMaterial) });
         var paths = new List<Layout3DRayPath>();
         var imageSurfaceNumber = _optic.SurfaceGroup.Items[^1].Number;
 
@@ -605,11 +608,11 @@ public sealed partial class Layout2DBuilder
 
         var wavelengths = SelectedWavelengths(options);
         var pupilSamples = BuildPupilSamples(includeDepth, options);
-        var fields = new List<(int Index, double NormalizedX, double NormalizedY, double Weight)>();
+        var fields = new List<(int Index, double NormalizedX, double NormalizedY)>();
         var maximumField = FieldCoordinates.MaximumRadius(_optic.Fields);
         if (_optic.Fields.Count == 0)
         {
-            fields.Add((0, 0, 0, 1));
+            fields.Add((0, 0, 0));
         }
         else
         {
@@ -624,8 +627,7 @@ public sealed partial class Layout2DBuilder
                 fields.Add((
                     fieldIndex,
                     maximumField <= 1e-12 ? 0 : field.X / maximumField,
-                    maximumField <= 1e-12 ? 0 : field.Y / maximumField,
-                    Math.Max(0.05, field.Weight)));
+                    maximumField <= 1e-12 ? 0 : field.Y / maximumField));
             }
         }
         var specs = new List<ViewerRaySpec>();
@@ -644,10 +646,6 @@ public sealed partial class Layout2DBuilder
                         sample.Y,
                         RayGenerator.NanometersToMicrometers(wavelength.Nanometers),
                         aimAtStop: _optic.RayAimingEnabled).Rays.Single();
-                    ray = ray with
-                    {
-                        Intensity = ray.Intensity * field.Weight
-                    };
                     specs.Add(new ViewerRaySpec(
                         ray,
                         field.Index,
@@ -705,16 +703,19 @@ public sealed partial class Layout2DBuilder
         }
 
         var count = Math.Clamp(options.RayCount, 1, 101);
-        if (!includeDepth)
+        if (!includeDepth || options.RayPattern != LayoutRayPattern.PupilRing)
         {
             if (count == 1)
             {
                 return new[] { (0.0, 0.0) };
             }
 
-            return Enumerable.Range(0, count)
-                .Select(index => (0.0, lower + ((upper - lower) * index / (count - 1))))
-                .ToArray();
+            var coordinates = Enumerable.Range(0, count)
+                .Select(index => lower + (upper - lower) * index / (count - 1)).ToArray();
+            var yFan = coordinates.Select(value => (0.0, value));
+            if (!includeDepth || options.RayPattern == LayoutRayPattern.YFan) return yFan.ToArray();
+            var xFan = coordinates.Select(value => (value, 0.0));
+            return options.RayPattern == LayoutRayPattern.XFan ? xFan.ToArray() : xFan.Union(yFan).ToArray();
         }
 
         if (count == 1)
@@ -765,6 +766,9 @@ public sealed partial class Layout2DBuilder
         }
         foreach (var sample in history)
         {
+            if (sample.GradientPath is { } path)
+                for (int i=1;i+1<path.Count;i++)
+                    Add(path[i].Position,sample.SurfaceNumber,null,path[i].Direction,RayInteractionKind.Transmitted);
             if (sample.CompoundInteractions is { } interactions)
                 foreach (var hit in interactions)
                     Add(hit.Position, sample.SurfaceNumber, hit.FaceIndex, hit.Direction, hit.InteractionKind);
@@ -1037,10 +1041,13 @@ public sealed partial class Layout2DBuilder
         return faces;
     }
 
+    private static double VertexIndex(IMaterial material,double wavelength) => material is GradientIndexMaterial gradient
+        ? gradient.InterfaceRefractiveIndex(Vector3D.Zero,wavelength) : material.RefractiveIndex(wavelength);
+
     private bool HasOpticalMaterialAfter(OpticalSurface surface)
     {
         return surface.MaterialAfter is UnresolvedMaterial
-            || surface.MaterialAfter.RefractiveIndex(PrimaryWavelengthNanometers()) > 1.0001;
+            || VertexIndex(surface.MaterialAfter,PrimaryWavelengthNanometers()) > 1.0001;
     }
 
     private bool IsStandaloneStop(OpticalSurface surface)
@@ -1057,8 +1064,10 @@ public sealed partial class Layout2DBuilder
             : surface.MaterialBefore;
         if (materialBefore is UnresolvedMaterial || surface.MaterialAfter is UnresolvedMaterial)
             return false;
-        var indexBefore = materialBefore.RefractiveIndex(wavelength);
-        var indexAfter = surface.MaterialAfter.RefractiveIndex(wavelength);
+        var indexBefore = surfaceIndex>0 && materialBefore is GradientIndexMaterial gradient
+            ? gradient.InterfaceRefractiveIndex(_optic.SurfaceGroup.Items[surfaceIndex-1].CoordinateSystem.ToLocalPoint(surface.CoordinateSystem.Origin),wavelength)
+            : VertexIndex(materialBefore,wavelength);
+        var indexAfter = VertexIndex(surface.MaterialAfter,wavelength);
         return Math.Abs(indexAfter - indexBefore) <= 1e-9;
     }
 

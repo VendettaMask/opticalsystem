@@ -1,0 +1,792 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c1bfd36d-4aac-4aa8-b7f2-e5eacfff4dcd" name="allen@DESKTOP-SET3SNR 2026-11-29 17:30:48" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-29T17:30:48.7915643+08:00" queuing="2026-11-29T17:30:48.7915645+08:00" start="2026-11-29T17:30:40.5168575+08:00" finish="2026-11-29T17:32:11.6201413+08:00" />
+  <TestSettings name="default" id="04b235a2-4d24-4c47-926c-3ef7998cbf50">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-11-29_17_30_48" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="deed97c8-f438-48bf-80d7-f2a21721f1c1" testId="c07ade6a-8c5e-0ec4-50f5-6b9b87ff239e" testName="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;, width: 320, fontSize: 13, scale: 2)" computerName="DESKTOP-SET3SNR" duration="00:00:02.5419524" startTime="2026-11-29T17:31:49.4630770+08:00" endTime="2026-11-29T17:31:52.0050256+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="deed97c8-f438-48bf-80d7-f2a21721f1c1" />
+    <UnitTestResult executionId="a23f3bc5-f956-4bde-abef-1b7a718e1a03" testId="3f88b566-97bf-0640-055a-2547f8b32511" testName="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Dark&quot;, language: &quot;ja-JP&quot;, width: 240, fontSize: 13, scale: 1.5, stacked: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0805899" startTime="2026-11-29T17:31:39.9764640+08:00" endTime="2026-11-29T17:31:40.0570704+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a23f3bc5-f956-4bde-abef-1b7a718e1a03">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NotSupportedException : 完整转换需要至少两个实体光学界面。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs:line 22&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 230&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 331&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 277&#xD;
+   at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs:line 210&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 274&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 316&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 327&#xD;
+   at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs:line 42&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 225&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 132&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 39&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 33&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="330b4462-b1b6-4380-8be2-fa908393406a" testId="a818344b-2013-edfe-d548-0a8b68132e35" testName="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.FlatLargeScenesCreateOnlyTheOpenedNavigationPage" computerName="DESKTOP-SET3SNR" duration="00:00:00.3299592" startTime="2026-11-29T17:30:52.8953189+08:00" endTime="2026-11-29T17:30:53.2256085+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="330b4462-b1b6-4380-8be2-fa908393406a" />
+    <UnitTestResult executionId="047b9a47-d588-4c9a-a5f4-8646990e1647" testId="f77daadc-ab85-4026-471a-96d6f866cd8b" testName="OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(zemax: False, manual: False)" computerName="DESKTOP-SET3SNR" duration="00:00:04.6812237" startTime="2026-11-29T17:30:44.0792150+08:00" endTime="2026-11-29T17:30:48.7557353+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="047b9a47-d588-4c9a-a5f4-8646990e1647">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Sequence contains no matching element</Message>
+          <StackTrace>   at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+   at OpticalSystemDesign.Tests.SpeosV11WindowTests.&lt;&gt;c__DisplayClass0_1.&lt;V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen&gt;g__Find|2[T](String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs:line 34&#xD;
+   at OpticalSystemDesign.Tests.SpeosV11WindowTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs:line 35&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(Boolean zemax, Boolean manual) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs:line 24&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ed3a87ab-88e4-4473-8dea-7b4024e58dc2" testId="de3d7e94-adeb-c7d5-78f7-9b864eaef55b" testName="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: &quot;Pixel&quot;, language: &quot;zh-CN&quot;, width: 1540, height: 1000, scale: 1)" computerName="DESKTOP-SET3SNR" duration="00:00:06.5181131" startTime="2026-11-29T17:30:53.2263694+08:00" endTime="2026-11-29T17:30:59.7438349+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ed3a87ab-88e4-4473-8dea-7b4024e58dc2" />
+    <UnitTestResult executionId="c94abd86-e969-4363-8b5b-0af3708e92d7" testId="36460c5a-495b-9341-3100-1f46358f1bdc" testName="OpticalSystemDesign.Tests.CameraBsdfWindowTests.ObjectEditorRejectsInvalidAlbedoAndPublishesScatteringToCameraOffscreen" computerName="DESKTOP-SET3SNR" duration="00:00:04.3149661" startTime="2026-11-29T17:32:03.8967301+08:00" endTime="2026-11-29T17:32:08.2111815+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c94abd86-e969-4363-8b5b-0af3708e92d7" />
+    <UnitTestResult executionId="3060bf6c-9158-4192-ac4e-f4539eb0ba47" testId="00e71c16-90ea-af27-917d-e4efdf0ee44a" testName="OpticalSystemDesign.Tests.MeasuredBsdfWindowTests.ImportEditAndClearMeasuredDataAndRunBtdfRawIspOffscreen" computerName="DESKTOP-SET3SNR" duration="00:00:05.9693935" startTime="2026-11-29T17:31:56.2728809+08:00" endTime="2026-11-29T17:32:02.2423100+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3060bf6c-9158-4192-ac4e-f4539eb0ba47" />
+    <UnitTestResult executionId="17092bc1-cc91-4fa7-998f-81059cbdb172" testId="2c245b72-793d-6d82-e96f-a82bfd593e1a" testName="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Lumen&quot;, language: &quot;en-US&quot;, width: 360, fontSize: 15, scale: 1, stacked: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0868311" startTime="2026-11-29T17:31:39.5441356+08:00" endTime="2026-11-29T17:31:39.6410464+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="17092bc1-cc91-4fa7-998f-81059cbdb172">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NotSupportedException : 完整转换需要至少两个实体光学界面。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs:line 22&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 230&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 331&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 277&#xD;
+   at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs:line 210&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 274&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 316&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 327&#xD;
+   at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs:line 42&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 225&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 132&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 39&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 33&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b342e4a9-2819-4a06-be4c-5b7eb41eea91" testId="20f016ef-95ce-fa06-10f6-a0fbe13b75a3" testName="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: &quot;Lumen&quot;, language: &quot;en-US&quot;, width: 360, fontSize: 15, scale: 1)" computerName="DESKTOP-SET3SNR" duration="00:00:01.5954167" startTime="2026-11-29T17:31:52.0053643+08:00" endTime="2026-11-29T17:31:53.6007271+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b342e4a9-2819-4a06-be4c-5b7eb41eea91" />
+    <UnitTestResult executionId="5ca288f8-21d7-4a37-91e5-dbb4841127b6" testId="107c0efc-174d-2e03-85fb-4ad5fafe1292" testName="OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(zemax: True, manual: False)" computerName="DESKTOP-SET3SNR" duration="00:00:02.2340339" startTime="2026-11-29T17:30:48.7814134+08:00" endTime="2026-11-29T17:30:50.9906027+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5ca288f8-21d7-4a37-91e5-dbb4841127b6">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Sequence contains no matching element</Message>
+          <StackTrace>   at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+   at OpticalSystemDesign.Tests.SpeosV11WindowTests.&lt;&gt;c__DisplayClass0_1.&lt;V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen&gt;g__Find|2[T](String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs:line 34&#xD;
+   at OpticalSystemDesign.Tests.SpeosV11WindowTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs:line 35&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(Boolean zemax, Boolean manual) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs:line 24&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d1d31bf9-1fdd-42c5-b658-205ec1280b06" testId="31587ed1-c196-330d-8c03-8daf1dc8bb0d" testName="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Pixel&quot;, language: &quot;zh-CN&quot;, width: 280, fontSize: 13, scale: 1, stacked: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0822900" startTime="2026-11-29T17:31:39.7211508+08:00" endTime="2026-11-29T17:31:39.8032454+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d1d31bf9-1fdd-42c5-b658-205ec1280b06">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NotSupportedException : 完整转换需要至少两个实体光学界面。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs:line 22&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 230&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 331&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 277&#xD;
+   at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs:line 210&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 274&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 316&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 327&#xD;
+   at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs:line 42&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 225&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 132&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 39&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 33&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fd519f11-3ac7-4988-9832-5168709fb064" testId="a851f5a9-cb44-f5e0-addb-1200bd41913e" testName="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.RegroupedSourceRetainsDraftsExpansionPhysicsAndAtomicUndo" computerName="DESKTOP-SET3SNR" duration="00:00:02.6715332" startTime="2026-11-29T17:31:53.6009726+08:00" endTime="2026-11-29T17:31:56.2725987+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fd519f11-3ac7-4988-9832-5168709fb064" />
+    <UnitTestResult executionId="171a6f34-f495-4a81-94ca-4b0161132fe2" testId="e159e590-ec24-4578-6efb-4eb822ac96d7" testName="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;, width: 1760, height: 1040, scale: 1)" computerName="DESKTOP-SET3SNR" duration="00:00:09.5708198" startTime="2026-11-29T17:31:27.1704909+08:00" endTime="2026-11-29T17:31:36.7411897+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="171a6f34-f495-4a81-94ca-4b0161132fe2" />
+    <UnitTestResult executionId="7c7bba14-291c-4ae6-a171-1d2d2f3d85e8" testId="08d68f31-b061-d979-ace5-ce977719c7a5" testName="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: &quot;Isekai&quot;, language: &quot;en-US&quot;, width: 950, height: 1100, scale: 2)" computerName="DESKTOP-SET3SNR" duration="00:00:10.5822009" startTime="2026-11-29T17:30:59.7441740+08:00" endTime="2026-11-29T17:31:10.3262356+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c7bba14-291c-4ae6-a171-1d2d2f3d85e8" />
+    <UnitTestResult executionId="fa8c132e-7440-4952-b6b1-4dce0c18341c" testId="95d77d3c-5411-65ef-0de2-906057ca85ae" testName="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualInspectorAppliesMixedValuesOnceAndOrganizationPersistsThroughUndo" computerName="DESKTOP-SET3SNR" duration="00:00:02.7914518" startTime="2026-11-29T17:31:36.7415048+08:00" endTime="2026-11-29T17:31:39.5330082+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fa8c132e-7440-4952-b6b1-4dce0c18341c" />
+    <UnitTestResult executionId="6a7cbdc4-ec8a-4677-9657-cf3b7b49f2b9" testId="a26f9bbd-5ed2-eff4-f11f-659ce3499ef4" testName="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: &quot;Pixel&quot;, language: &quot;zh-CN&quot;, width: 280, fontSize: 13, scale: 1)" computerName="DESKTOP-SET3SNR" duration="00:00:01.4275383" startTime="2026-11-29T17:31:46.3632218+08:00" endTime="2026-11-29T17:31:47.7907303+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6a7cbdc4-ec8a-4677-9657-cf3b7b49f2b9" />
+    <UnitTestResult executionId="8870226d-b5ca-4d29-ae31-b3bbba871c1b" testId="f60f5c82-9948-1616-c40c-db76603c21fb" testName="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Light&quot;, language: &quot;en-US&quot;, width: 320, fontSize: 13, scale: 1, stacked: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0830613" startTime="2026-11-29T17:31:39.8930535+08:00" endTime="2026-11-29T17:31:39.9760054+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8870226d-b5ca-4d29-ae31-b3bbba871c1b">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NotSupportedException : 完整转换需要至少两个实体光学界面。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs:line 22&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 230&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 331&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 277&#xD;
+   at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs:line 210&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 274&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 316&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 327&#xD;
+   at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs:line 42&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 225&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 132&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 39&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 33&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="058b9102-7e38-4439-89cf-dd7a86a715a3" testId="4f49da4e-ea9e-0f0c-b1fe-9b6cdc596fc8" testName="OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen(zemax: True)" computerName="DESKTOP-SET3SNR" duration="00:00:01.6263468" startTime="2026-11-29T17:32:09.8549784+08:00" endTime="2026-11-29T17:32:11.4810564+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="058b9102-7e38-4439-89cf-dd7a86a715a3">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Sequence contains no matching element</Message>
+          <StackTrace>   at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+   at OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.&lt;&gt;c__DisplayClass0_1.&lt;BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen&gt;g__Find|2[T](String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\BinaryZemaxBsdfWindowTests.cs:line 33&#xD;
+   at OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\BinaryZemaxBsdfWindowTests.cs:line 34&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen(Boolean zemax) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\BinaryZemaxBsdfWindowTests.cs:line 24&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ec7a276c-59e7-446c-9cb0-4fe0364e48ae" testId="50ddf78f-34b5-3999-6fc5-a365392bbb69" testName="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Isekai&quot;, language: &quot;en-US&quot;, width: 320, fontSize: 13, scale: 2, stacked: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0886677" startTime="2026-11-29T17:31:39.8037150+08:00" endTime="2026-11-29T17:31:39.8926122+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec7a276c-59e7-446c-9cb0-4fe0364e48ae">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NotSupportedException : 完整转换需要至少两个实体光学界面。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs:line 22&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 230&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 331&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 277&#xD;
+   at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs:line 210&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 274&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 316&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 327&#xD;
+   at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs:line 42&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 225&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 132&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 39&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 33&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b5f990d2-670b-4ce9-ac0f-d54b5fe7afdb" testId="09d7276b-c232-3268-6ce1-7930fb0ad549" testName="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: &quot;Isekai&quot;, language: &quot;en-US&quot;, width: 320, fontSize: 13, scale: 2)" computerName="DESKTOP-SET3SNR" duration="00:00:01.6716906" startTime="2026-11-29T17:31:47.7908337+08:00" endTime="2026-11-29T17:31:49.4627730+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b5f990d2-670b-4ce9-ac0f-d54b5fe7afdb" />
+    <UnitTestResult executionId="3c7bbc75-c026-4a22-8331-c1913d59fe22" testId="93972700-bda8-2b27-39df-e09fb6b60a99" testName="OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(zemax: False, manual: True)" computerName="DESKTOP-SET3SNR" duration="00:00:01.9013942" startTime="2026-11-29T17:30:50.9923677+08:00" endTime="2026-11-29T17:30:52.8925694+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c7bbc75-c026-4a22-8331-c1913d59fe22">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Sequence contains no matching element</Message>
+          <StackTrace>   at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+   at OpticalSystemDesign.Tests.SpeosV11WindowTests.&lt;&gt;c__DisplayClass0_1.&lt;V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen&gt;g__Find|2[T](String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs:line 34&#xD;
+   at OpticalSystemDesign.Tests.SpeosV11WindowTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs:line 35&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(Boolean zemax, Boolean manual) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs:line 24&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c1a4c7fb-6c06-4ee1-b27c-4704cfc5d767" testId="65a15131-7b67-785d-569b-a153b3efbe3d" testName="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: &quot;Dark&quot;, language: &quot;ja-JP&quot;, width: 1200, height: 950, scale: 1.5)" computerName="DESKTOP-SET3SNR" duration="00:00:10.0861316" startTime="2026-11-29T17:31:10.3265985+08:00" endTime="2026-11-29T17:31:20.4125908+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c1a4c7fb-6c06-4ee1-b27c-4704cfc5d767" />
+    <UnitTestResult executionId="1e5385fe-13e0-4648-838b-69e8ffbccbfd" testId="017ebacb-ba7b-3630-e1e6-af573b09249f" testName="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;, width: 240, fontSize: 18, scale: 1.75, stacked: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0790131" startTime="2026-11-29T17:31:39.6418288+08:00" endTime="2026-11-29T17:31:39.7205277+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1e5385fe-13e0-4648-838b-69e8ffbccbfd">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NotSupportedException : 完整转换需要至少两个实体光学界面。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs:line 22&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 230&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 331&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 277&#xD;
+   at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs:line 210&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 274&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 316&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 327&#xD;
+   at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs:line 42&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 225&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 132&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 39&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 33&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="61076a21-7699-471c-8c7c-3b68d7164638" testId="af4ca5be-cbda-7447-aeed-a7f58d5abdb8" testName="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.NonSourceObjectsKeepParametersAndOneStepUndoWhenCommonFieldsChange" computerName="DESKTOP-SET3SNR" duration="00:00:00.0843552" startTime="2026-11-29T17:31:40.1380622+08:00" endTime="2026-11-29T17:31:40.2222665+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="61076a21-7699-471c-8c7c-3b68d7164638">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NotSupportedException : 完整转换需要至少两个实体光学界面。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs:line 22&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 230&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 331&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 277&#xD;
+   at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs:line 210&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 274&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 316&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 327&#xD;
+   at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs:line 42&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 225&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 132&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c.&lt;&lt;NonSourceObjectsKeepParametersAndOneStepUndoWhenCommonFieldsChange&gt;b__1_0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 102&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.NonSourceObjectsKeepParametersAndOneStepUndoWhenCommonFieldsChange() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 100&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="98f8d1a6-810c-4fbb-af55-456a5965cb30" testId="b66813e7-d8d2-0fd5-9197-b7a62c1b0818" testName="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;, width: 240, fontSize: 18, scale: 1.75)" computerName="DESKTOP-SET3SNR" duration="00:00:02.9403518" startTime="2026-11-29T17:31:40.2228905+08:00" endTime="2026-11-29T17:31:43.1631236+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="98f8d1a6-810c-4fbb-af55-456a5965cb30" />
+    <UnitTestResult executionId="5221d73b-1a3d-4fa7-8faa-a9ecb816a2a0" testId="a256d982-73fa-83bf-bc03-53bfdb1f3fae" testName="OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen(zemax: False)" computerName="DESKTOP-SET3SNR" duration="00:00:01.6425365" startTime="2026-11-29T17:32:08.2114989+08:00" endTime="2026-11-29T17:32:09.8542808+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5221d73b-1a3d-4fa7-8faa-a9ecb816a2a0">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Sequence contains no matching element</Message>
+          <StackTrace>   at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+   at OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.&lt;&gt;c__DisplayClass0_1.&lt;BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen&gt;g__Find|2[T](String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\BinaryZemaxBsdfWindowTests.cs:line 33&#xD;
+   at OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\BinaryZemaxBsdfWindowTests.cs:line 34&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen(Boolean zemax) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\BinaryZemaxBsdfWindowTests.cs:line 24&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b1abc341-9477-4781-9f36-f4eebbdbbbb7" testId="571dcd6f-ef1e-51ac-a852-39e211eca6f1" testName="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: &quot;Lumen&quot;, language: &quot;en-US&quot;, width: 1540, height: 1000, scale: 1)" computerName="DESKTOP-SET3SNR" duration="00:00:06.7572286" startTime="2026-11-29T17:31:20.4129138+08:00" endTime="2026-11-29T17:31:27.1700887+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1abc341-9477-4781-9f36-f4eebbdbbbb7" />
+    <UnitTestResult executionId="ce2f8784-f75e-4a68-bf3e-4cf0a33b181f" testId="67f5d5a5-0c0a-729b-72a7-90afbf93cba6" testName="OpticalSystemDesign.Tests.CommercialBsdfWindowTests.CommercialSideDeclarationMaterialAxisAndCameraChainWorkOffscreen" computerName="DESKTOP-SET3SNR" duration="00:00:01.6528315" startTime="2026-11-29T17:32:02.2426112+08:00" endTime="2026-11-29T17:32:03.8959370+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce2f8784-f75e-4a68-bf3e-4cf0a33b181f">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Sequence contains no matching element</Message>
+          <StackTrace>   at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+   at OpticalSystemDesign.Tests.CommercialBsdfWindowTests.&lt;&gt;c__DisplayClass0_0.&lt;CommercialSideDeclarationMaterialAxisAndCameraChainWorkOffscreen&gt;g__Find|2[T](String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\CommercialBsdfWindowTests.cs:line 34&#xD;
+   at OpticalSystemDesign.Tests.CommercialBsdfWindowTests.&lt;&gt;c.&lt;&lt;CommercialSideDeclarationMaterialAxisAndCameraChainWorkOffscreen&gt;b__0_0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\CommercialBsdfWindowTests.cs:line 35&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.CommercialBsdfWindowTests.CommercialSideDeclarationMaterialAxisAndCameraChainWorkOffscreen() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\CommercialBsdfWindowTests.cs:line 23&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5fb8deff-5587-4ff9-9c8a-3a9c4b7dfd25" testId="e2aa3c1f-2e8d-9117-e420-699dabb5db0e" testName="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: &quot;Dark&quot;, language: &quot;ja-JP&quot;, width: 240, fontSize: 13, scale: 1.5)" computerName="DESKTOP-SET3SNR" duration="00:00:03.1994796" startTime="2026-11-29T17:31:43.1637250+08:00" endTime="2026-11-29T17:31:46.3629616+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5fb8deff-5587-4ff9-9c8a-3a9c4b7dfd25" />
+    <UnitTestResult executionId="c898840d-8e31-495a-a153-4b9aa7a8ac7a" testId="a8fdf43a-cf8c-d0a1-2886-9b02c2c3df52" testName="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;, width: 320, fontSize: 13, scale: 2, stacked: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0799396" startTime="2026-11-29T17:31:40.0578779+08:00" endTime="2026-11-29T17:31:40.1373957+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c898840d-8e31-495a-a153-4b9aa7a8ac7a">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NotSupportedException : 完整转换需要至少两个实体光学界面。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs:line 22&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 230&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 331&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 277&#xD;
+   at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs:line 210&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 274&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 316&#xD;
+   at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs:line 327&#xD;
+   at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs:line 42&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs:line 225&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 132&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 39&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs:line 33&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;, width: 240, fontSize: 18, scale: 1.75)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="b66813e7-d8d2-0fd5-9197-b7a62c1b0818">
+      <Execution id="98f8d1a6-810c-4fbb-af55-456a5965cb30" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests" name="InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;, width: 240, fontSize: 18, scale: 1.75, stacked: False)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="017ebacb-ba7b-3630-e1e6-af573b09249f">
+      <Execution id="1e5385fe-13e0-4648-838b-69e8ffbccbfd" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests" name="EverySupportedObjectHasReachableGroupsAndUncoveredEditors" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(zemax: True, manual: False)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="107c0efc-174d-2e03-85fb-4ad5fafe1292">
+      <Execution id="5ca288f8-21d7-4a37-91e5-dbb4841127b6" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SpeosV11WindowTests" name="V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualInspectorAppliesMixedValuesOnceAndOrganizationPersistsThroughUndo" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="95d77d3c-5411-65ef-0de2-906057ca85ae">
+      <Execution id="fa8c132e-7440-4952-b6b1-4dce0c18341c" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests" name="ActualInspectorAppliesMixedValuesOnceAndOrganizationPersistsThroughUndo" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CameraBsdfWindowTests.ObjectEditorRejectsInvalidAlbedoAndPublishesScatteringToCameraOffscreen" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="36460c5a-495b-9341-3100-1f46358f1bdc">
+      <Execution id="c94abd86-e969-4363-8b5b-0af3708e92d7" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CameraBsdfWindowTests" name="ObjectEditorRejectsInvalidAlbedoAndPublishesScatteringToCameraOffscreen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Light&quot;, language: &quot;en-US&quot;, width: 320, fontSize: 13, scale: 1, stacked: True)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="f60f5c82-9948-1616-c40c-db76603c21fb">
+      <Execution id="8870226d-b5ca-4d29-ae31-b3bbba871c1b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests" name="EverySupportedObjectHasReachableGroupsAndUncoveredEditors" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: &quot;Isekai&quot;, language: &quot;en-US&quot;, width: 320, fontSize: 13, scale: 2)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="09d7276b-c232-3268-6ce1-7930fb0ad549">
+      <Execution id="b5f990d2-670b-4ce9-ac0f-d54b5fe7afdb" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests" name="InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Dark&quot;, language: &quot;ja-JP&quot;, width: 240, fontSize: 13, scale: 1.5, stacked: False)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="3f88b566-97bf-0640-055a-2547f8b32511">
+      <Execution id="a23f3bc5-f956-4bde-abef-1b7a718e1a03" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests" name="EverySupportedObjectHasReachableGroupsAndUncoveredEditors" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: &quot;Lumen&quot;, language: &quot;en-US&quot;, width: 360, fontSize: 15, scale: 1)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="20f016ef-95ce-fa06-10f6-a0fbe13b75a3">
+      <Execution id="b342e4a9-2819-4a06-be4c-5b7eb41eea91" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests" name="InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.MeasuredBsdfWindowTests.ImportEditAndClearMeasuredDataAndRunBtdfRawIspOffscreen" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="00e71c16-90ea-af27-917d-e4efdf0ee44a">
+      <Execution id="3060bf6c-9158-4192-ac4e-f4539eb0ba47" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.MeasuredBsdfWindowTests" name="ImportEditAndClearMeasuredDataAndRunBtdfRawIspOffscreen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen(zemax: True)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="4f49da4e-ea9e-0f0c-b1fe-9b6cdc596fc8">
+      <Execution id="058b9102-7e38-4439-89cf-dd7a86a715a3" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests" name="BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Lumen&quot;, language: &quot;en-US&quot;, width: 360, fontSize: 15, scale: 1, stacked: False)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="2c245b72-793d-6d82-e96f-a82bfd593e1a">
+      <Execution id="17092bc1-cc91-4fa7-998f-81059cbdb172" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests" name="EverySupportedObjectHasReachableGroupsAndUncoveredEditors" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(zemax: False, manual: False)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="f77daadc-ab85-4026-471a-96d6f866cd8b">
+      <Execution id="047b9a47-d588-4c9a-a5f4-8646990e1647" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SpeosV11WindowTests" name="V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: &quot;Isekai&quot;, language: &quot;en-US&quot;, width: 950, height: 1100, scale: 2)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="08d68f31-b061-d979-ace5-ce977719c7a5">
+      <Execution id="7c7bba14-291c-4ae6-a171-1d2d2f3d85e8" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests" name="ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen(zemax: False)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="a256d982-73fa-83bf-bc03-53bfdb1f3fae">
+      <Execution id="5221d73b-1a3d-4fa7-8faa-a9ecb816a2a0" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests" name="BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Pixel&quot;, language: &quot;zh-CN&quot;, width: 280, fontSize: 13, scale: 1, stacked: False)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="31587ed1-c196-330d-8c03-8daf1dc8bb0d">
+      <Execution id="d1d31bf9-1fdd-42c5-b658-205ec1280b06" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests" name="EverySupportedObjectHasReachableGroupsAndUncoveredEditors" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;, width: 1760, height: 1040, scale: 1)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="e159e590-ec24-4578-6efb-4eb822ac96d7">
+      <Execution id="171a6f34-f495-4a81-94ca-4b0161132fe2" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests" name="ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: &quot;Dark&quot;, language: &quot;ja-JP&quot;, width: 1200, height: 950, scale: 1.5)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="65a15131-7b67-785d-569b-a153b3efbe3d">
+      <Execution id="c1a4c7fb-6c06-4ee1-b27c-4704cfc5d767" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests" name="ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Isekai&quot;, language: &quot;en-US&quot;, width: 320, fontSize: 13, scale: 2, stacked: False)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="50ddf78f-34b5-3999-6fc5-a365392bbb69">
+      <Execution id="ec7a276c-59e7-446c-9cb0-4fe0364e48ae" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests" name="EverySupportedObjectHasReachableGroupsAndUncoveredEditors" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;, width: 320, fontSize: 13, scale: 2)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="c07ade6a-8c5e-0ec4-50f5-6b9b87ff239e">
+      <Execution id="deed97c8-f438-48bf-80d7-f2a21721f1c1" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests" name="InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(zemax: False, manual: True)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="93972700-bda8-2b27-39df-e09fb6b60a99">
+      <Execution id="3c7bbc75-c026-4a22-8331-c1913d59fe22" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SpeosV11WindowTests" name="V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.FlatLargeScenesCreateOnlyTheOpenedNavigationPage" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="a818344b-2013-edfe-d548-0a8b68132e35">
+      <Execution id="330b4462-b1b6-4380-8be2-fa908393406a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests" name="FlatLargeScenesCreateOnlyTheOpenedNavigationPage" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;, width: 320, fontSize: 13, scale: 2, stacked: False)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="a8fdf43a-cf8c-d0a1-2886-9b02c2c3df52">
+      <Execution id="c898840d-8e31-495a-a153-4b9aa7a8ac7a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests" name="EverySupportedObjectHasReachableGroupsAndUncoveredEditors" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.RegroupedSourceRetainsDraftsExpansionPhysicsAndAtomicUndo" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="a851f5a9-cb44-f5e0-addb-1200bd41913e">
+      <Execution id="fd519f11-3ac7-4988-9832-5168709fb064" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests" name="RegroupedSourceRetainsDraftsExpansionPhysicsAndAtomicUndo" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.NonSourceObjectsKeepParametersAndOneStepUndoWhenCommonFieldsChange" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="af4ca5be-cbda-7447-aeed-a7f58d5abdb8">
+      <Execution id="61076a21-7699-471c-8c7c-3b68d7164638" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests" name="NonSourceObjectsKeepParametersAndOneStepUndoWhenCommonFieldsChange" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: &quot;Pixel&quot;, language: &quot;zh-CN&quot;, width: 280, fontSize: 13, scale: 1)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="a26f9bbd-5ed2-eff4-f11f-659ce3499ef4">
+      <Execution id="6a7cbdc4-ec8a-4677-9657-cf3b7b49f2b9" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests" name="InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: &quot;Lumen&quot;, language: &quot;en-US&quot;, width: 1540, height: 1000, scale: 1)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="571dcd6f-ef1e-51ac-a852-39e211eca6f1">
+      <Execution id="b1abc341-9477-4781-9f36-f4eebbdbbbb7" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests" name="ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CommercialBsdfWindowTests.CommercialSideDeclarationMaterialAxisAndCameraChainWorkOffscreen" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="67f5d5a5-0c0a-729b-72a7-90afbf93cba6">
+      <Execution id="ce2f8784-f75e-4a68-bf3e-4cf0a33b181f" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CommercialBsdfWindowTests" name="CommercialSideDeclarationMaterialAxisAndCameraChainWorkOffscreen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: &quot;Pixel&quot;, language: &quot;zh-CN&quot;, width: 1540, height: 1000, scale: 1)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="de3d7e94-adeb-c7d5-78f7-9b864eaef55b">
+      <Execution id="ed3a87ab-88e4-4473-8dea-7b4024e58dc2" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests" name="ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: &quot;Dark&quot;, language: &quot;ja-JP&quot;, width: 240, fontSize: 13, scale: 1.5)" storage="d:\projects\opticalsystem\.tmp\nsc-all-object-properties\tests\opticalsystemdesign.tests.dll" id="e2aa3c1f-2e8d-9117-e420-699dabb5db0e">
+      <Execution id="5fb8deff-5587-4ff9-9c8a-3a9c4b7dfd25" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-all-object-properties\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests" name="InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="c07ade6a-8c5e-0ec4-50f5-6b9b87ff239e" executionId="deed97c8-f438-48bf-80d7-f2a21721f1c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3f88b566-97bf-0640-055a-2547f8b32511" executionId="a23f3bc5-f956-4bde-abef-1b7a718e1a03" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a818344b-2013-edfe-d548-0a8b68132e35" executionId="330b4462-b1b6-4380-8be2-fa908393406a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f77daadc-ab85-4026-471a-96d6f866cd8b" executionId="047b9a47-d588-4c9a-a5f4-8646990e1647" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="de3d7e94-adeb-c7d5-78f7-9b864eaef55b" executionId="ed3a87ab-88e4-4473-8dea-7b4024e58dc2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="36460c5a-495b-9341-3100-1f46358f1bdc" executionId="c94abd86-e969-4363-8b5b-0af3708e92d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="00e71c16-90ea-af27-917d-e4efdf0ee44a" executionId="3060bf6c-9158-4192-ac4e-f4539eb0ba47" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2c245b72-793d-6d82-e96f-a82bfd593e1a" executionId="17092bc1-cc91-4fa7-998f-81059cbdb172" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="20f016ef-95ce-fa06-10f6-a0fbe13b75a3" executionId="b342e4a9-2819-4a06-be4c-5b7eb41eea91" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="107c0efc-174d-2e03-85fb-4ad5fafe1292" executionId="5ca288f8-21d7-4a37-91e5-dbb4841127b6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="31587ed1-c196-330d-8c03-8daf1dc8bb0d" executionId="d1d31bf9-1fdd-42c5-b658-205ec1280b06" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a851f5a9-cb44-f5e0-addb-1200bd41913e" executionId="fd519f11-3ac7-4988-9832-5168709fb064" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e159e590-ec24-4578-6efb-4eb822ac96d7" executionId="171a6f34-f495-4a81-94ca-4b0161132fe2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="08d68f31-b061-d979-ace5-ce977719c7a5" executionId="7c7bba14-291c-4ae6-a171-1d2d2f3d85e8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="95d77d3c-5411-65ef-0de2-906057ca85ae" executionId="fa8c132e-7440-4952-b6b1-4dce0c18341c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a26f9bbd-5ed2-eff4-f11f-659ce3499ef4" executionId="6a7cbdc4-ec8a-4677-9657-cf3b7b49f2b9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f60f5c82-9948-1616-c40c-db76603c21fb" executionId="8870226d-b5ca-4d29-ae31-b3bbba871c1b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4f49da4e-ea9e-0f0c-b1fe-9b6cdc596fc8" executionId="058b9102-7e38-4439-89cf-dd7a86a715a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="50ddf78f-34b5-3999-6fc5-a365392bbb69" executionId="ec7a276c-59e7-446c-9cb0-4fe0364e48ae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="09d7276b-c232-3268-6ce1-7930fb0ad549" executionId="b5f990d2-670b-4ce9-ac0f-d54b5fe7afdb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="93972700-bda8-2b27-39df-e09fb6b60a99" executionId="3c7bbc75-c026-4a22-8331-c1913d59fe22" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="65a15131-7b67-785d-569b-a153b3efbe3d" executionId="c1a4c7fb-6c06-4ee1-b27c-4704cfc5d767" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="017ebacb-ba7b-3630-e1e6-af573b09249f" executionId="1e5385fe-13e0-4648-838b-69e8ffbccbfd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="af4ca5be-cbda-7447-aeed-a7f58d5abdb8" executionId="61076a21-7699-471c-8c7c-3b68d7164638" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b66813e7-d8d2-0fd5-9197-b7a62c1b0818" executionId="98f8d1a6-810c-4fbb-af55-456a5965cb30" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a256d982-73fa-83bf-bc03-53bfdb1f3fae" executionId="5221d73b-1a3d-4fa7-8faa-a9ecb816a2a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="571dcd6f-ef1e-51ac-a852-39e211eca6f1" executionId="b1abc341-9477-4781-9f36-f4eebbdbbbb7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="67f5d5a5-0c0a-729b-72a7-90afbf93cba6" executionId="ce2f8784-f75e-4a68-bf3e-4cf0a33b181f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2aa3c1f-2e8d-9117-e420-699dabb5db0e" executionId="5fb8deff-5587-4ff9-9c8a-3a9c4b7dfd25" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a8fdf43a-cf8c-d0a1-2886-9b02c2c3df52" executionId="c898840d-8e31-495a-a153-4b9aa7a8ac7a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="30" executed="30" passed="16" failed="14" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.91]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.22]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.28]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.99]       System.InvalidOperationException : Sequence contains no matching element&#xD;
+[xUnit.net 00:00:06.99]       Stack Trace:&#xD;
+[xUnit.net 00:00:06.99]            at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+[xUnit.net 00:00:06.99]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+[xUnit.net 00:00:06.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs(34,0): at OpticalSystemDesign.Tests.SpeosV11WindowTests.&lt;&gt;c__DisplayClass0_1.&lt;V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen&gt;g__Find|2[T](String name)&#xD;
+[xUnit.net 00:00:06.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs(35,0): at OpticalSystemDesign.Tests.SpeosV11WindowTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:06.99]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:06.99]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:06.99]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:06.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs(24,0): at OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(Boolean zemax, Boolean manual)&#xD;
+[xUnit.net 00:00:06.99]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:09.22]       System.InvalidOperationException : Sequence contains no matching element&#xD;
+[xUnit.net 00:00:09.22]       Stack Trace:&#xD;
+[xUnit.net 00:00:09.22]            at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+[xUnit.net 00:00:09.22]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+[xUnit.net 00:00:09.22]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs(34,0): at OpticalSystemDesign.Tests.SpeosV11WindowTests.&lt;&gt;c__DisplayClass0_1.&lt;V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen&gt;g__Find|2[T](String name)&#xD;
+[xUnit.net 00:00:09.22]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs(35,0): at OpticalSystemDesign.Tests.SpeosV11WindowTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:09.22]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:09.22]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:09.22]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:09.22]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs(24,0): at OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(Boolean zemax, Boolean manual)&#xD;
+[xUnit.net 00:00:09.22]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:11.12]       System.InvalidOperationException : Sequence contains no matching element&#xD;
+[xUnit.net 00:00:11.12]       Stack Trace:&#xD;
+[xUnit.net 00:00:11.12]            at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+[xUnit.net 00:00:11.12]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+[xUnit.net 00:00:11.12]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs(34,0): at OpticalSystemDesign.Tests.SpeosV11WindowTests.&lt;&gt;c__DisplayClass0_1.&lt;V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen&gt;g__Find|2[T](String name)&#xD;
+[xUnit.net 00:00:11.12]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs(35,0): at OpticalSystemDesign.Tests.SpeosV11WindowTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:11.12]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:11.12]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:11.12]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:11.12]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\SpeosV11WindowTests.cs(24,0): at OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(Boolean zemax, Boolean manual)&#xD;
+[xUnit.net 00:00:11.12]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:57.87]       System.NotSupportedException : 完整转换需要至少两个实体光学界面。&#xD;
+[xUnit.net 00:00:57.87]       Stack Trace:&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs(22,0): at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings)&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(230,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0()&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(331,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(277,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs(210,0): at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action)&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(274,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:57.87]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(316,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(327,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken)&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs(42,0): at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action)&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(225,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential()&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(132,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files)&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(39,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:57.87]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:57.87]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:57.87]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:57.87]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:57.87]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(33,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked)&#xD;
+[xUnit.net 00:00:57.87]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:57.95]       System.NotSupportedException : 完整转换需要至少两个实体光学界面。&#xD;
+[xUnit.net 00:00:57.95]       Stack Trace:&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs(22,0): at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings)&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(230,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0()&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(331,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(277,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs(210,0): at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action)&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(274,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:57.95]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(316,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(327,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken)&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs(42,0): at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action)&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(225,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential()&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(132,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files)&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(39,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:57.95]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:57.95]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:57.95]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:57.95]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:57.95]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(33,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked)&#xD;
+[xUnit.net 00:00:57.95]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.03]       System.NotSupportedException : 完整转换需要至少两个实体光学界面。&#xD;
+[xUnit.net 00:00:58.03]       Stack Trace:&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs(22,0): at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings)&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(230,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0()&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(331,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(277,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs(210,0): at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action)&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(274,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:58.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(316,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(327,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken)&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs(42,0): at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action)&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(225,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential()&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(132,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files)&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(39,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:58.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:58.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.03]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:58.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.03]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(33,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked)&#xD;
+[xUnit.net 00:00:58.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.12]       System.NotSupportedException : 完整转换需要至少两个实体光学界面。&#xD;
+[xUnit.net 00:00:58.12]       Stack Trace:&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs(22,0): at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings)&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(230,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0()&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(331,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(277,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs(210,0): at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action)&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(274,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:58.12]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(316,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(327,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken)&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs(42,0): at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action)&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(225,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential()&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(132,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files)&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(39,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:58.12]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:58.12]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.12]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:58.12]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.12]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(33,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked)&#xD;
+[xUnit.net 00:00:58.12]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.21]       System.NotSupportedException : 完整转换需要至少两个实体光学界面。&#xD;
+[xUnit.net 00:00:58.21]       Stack Trace:&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs(22,0): at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings)&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(230,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0()&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(331,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(277,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs(210,0): at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action)&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(274,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:58.21]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(316,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(327,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken)&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs(42,0): at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action)&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(225,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential()&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(132,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files)&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(39,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:58.21]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:58.21]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.21]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:58.21]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.21]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(33,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked)&#xD;
+[xUnit.net 00:00:58.21]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.29]       System.NotSupportedException : 完整转换需要至少两个实体光学界面。&#xD;
+[xUnit.net 00:00:58.29]       Stack Trace:&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs(22,0): at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings)&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(230,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0()&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(331,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(277,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs(210,0): at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action)&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(274,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:58.29]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(316,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(327,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken)&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs(42,0): at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action)&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(225,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential()&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(132,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files)&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(39,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:58.29]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:58.29]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.29]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:58.29]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.29]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(33,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked)&#xD;
+[xUnit.net 00:00:58.29]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.37]       System.NotSupportedException : 完整转换需要至少两个实体光学界面。&#xD;
+[xUnit.net 00:00:58.37]       Stack Trace:&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs(22,0): at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings)&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(230,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0()&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(331,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(277,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs(210,0): at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action)&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(274,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:58.37]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(316,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(327,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken)&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs(42,0): at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action)&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(225,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential()&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(132,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files)&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(39,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;EverySupportedObjectHasReachableGroupsAndUncoveredEditors&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:58.37]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:58.37]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.37]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:58.37]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.37]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(33,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(String theme, String language, Int32 width, Int32 fontSize, Double scale, Boolean stacked)&#xD;
+[xUnit.net 00:00:58.37]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.45]       System.NotSupportedException : 完整转换需要至少两个实体光学界面。&#xD;
+[xUnit.net 00:00:58.45]       Stack Trace:&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\SequentialOpticalAssemblyConverter.cs(22,0): at OpticalSystemDesign.Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(Optic optic, NonSequentialTraceSettings settings)&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(230,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.&lt;ConvertFromSequential&gt;b__16_0()&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(331,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass39_0`1.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(277,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.&lt;&gt;c__DisplayClass38_0.&lt;MutateTransactional&gt;b__0()&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Runtime\WorkbenchRuntime.Documents.cs(210,0): at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.ExecuteTransactionalEdit(Action action)&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(274,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:58.45]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(316,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional(WorkspaceChangeCategory category, Action action, CancellationToken automaticSemiDiameterCancellationToken, Action rollbackState, Boolean refreshAutomaticSemiDiameters)&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkspaceCoordinator.cs(327,0): at OpticalSystemDesign.Application.Services.WorkspaceCoordinator.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action, CancellationToken automaticSemiDiameterCancellationToken)&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\WorkbenchServiceBase.cs(42,0): at OpticalSystemDesign.Application.Services.WorkbenchServiceBase.MutateTransactional[T](WorkspaceChangeCategory category, Func`1 action)&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialDocumentService.cs(225,0): at OpticalSystemDesign.Application.Services.NonSequentialDocumentService.ConvertFromSequential()&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(132,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.AllObjects(TemporaryFiles files)&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(102,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.&lt;&gt;c.&lt;&lt;NonSourceObjectsKeepParametersAndOneStepUndoWhenCommonFieldsChange&gt;b__1_0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:58.45]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:58.45]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.45]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:58.45]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:58.45]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialObjectInspectorCoverageTests.cs(100,0): at OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.NonSourceObjectsKeepParametersAndOneStepUndoWhenCommonFieldsChange()&#xD;
+[xUnit.net 00:00:58.45]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:22.13]       System.InvalidOperationException : Sequence contains no matching element&#xD;
+[xUnit.net 00:01:22.13]       Stack Trace:&#xD;
+[xUnit.net 00:01:22.13]            at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+[xUnit.net 00:01:22.13]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+[xUnit.net 00:01:22.13]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\CommercialBsdfWindowTests.cs(34,0): at OpticalSystemDesign.Tests.CommercialBsdfWindowTests.&lt;&gt;c__DisplayClass0_0.&lt;CommercialSideDeclarationMaterialAxisAndCameraChainWorkOffscreen&gt;g__Find|2[T](String name)&#xD;
+[xUnit.net 00:01:22.13]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\CommercialBsdfWindowTests.cs(35,0): at OpticalSystemDesign.Tests.CommercialBsdfWindowTests.&lt;&gt;c.&lt;&lt;CommercialSideDeclarationMaterialAxisAndCameraChainWorkOffscreen&gt;b__0_0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:01:22.13]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:22.13]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:01:22.13]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:22.13]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\CommercialBsdfWindowTests.cs(23,0): at OpticalSystemDesign.Tests.CommercialBsdfWindowTests.CommercialSideDeclarationMaterialAxisAndCameraChainWorkOffscreen()&#xD;
+[xUnit.net 00:01:22.13]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:28.09]       System.InvalidOperationException : Sequence contains no matching element&#xD;
+[xUnit.net 00:01:28.09]       Stack Trace:&#xD;
+[xUnit.net 00:01:28.09]            at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+[xUnit.net 00:01:28.09]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+[xUnit.net 00:01:28.09]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\BinaryZemaxBsdfWindowTests.cs(33,0): at OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.&lt;&gt;c__DisplayClass0_1.&lt;BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen&gt;g__Find|2[T](String name)&#xD;
+[xUnit.net 00:01:28.09]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\BinaryZemaxBsdfWindowTests.cs(34,0): at OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:01:28.09]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:28.09]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:01:28.09]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:28.09]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\BinaryZemaxBsdfWindowTests.cs(24,0): at OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen(Boolean zemax)&#xD;
+[xUnit.net 00:01:28.09]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:29.71]       System.InvalidOperationException : Sequence contains no matching element&#xD;
+[xUnit.net 00:01:29.71]       Stack Trace:&#xD;
+[xUnit.net 00:01:29.71]            at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+[xUnit.net 00:01:29.71]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+[xUnit.net 00:01:29.71]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\BinaryZemaxBsdfWindowTests.cs(33,0): at OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.&lt;&gt;c__DisplayClass0_1.&lt;BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen&gt;g__Find|2[T](String name)&#xD;
+[xUnit.net 00:01:29.71]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\BinaryZemaxBsdfWindowTests.cs(34,0): at OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:01:29.71]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:29.71]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:01:29.71]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:29.71]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\BinaryZemaxBsdfWindowTests.cs(24,0): at OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen(Boolean zemax)&#xD;
+[xUnit.net 00:01:29.71]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:29.72]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:30:48.7575913+08:00">
+        <Text>[xUnit.net 00:00:06.99]     OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(zemax: False, manual: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:30:50.9911510+08:00">
+        <Text>[xUnit.net 00:00:09.22]     OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(zemax: True, manual: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:30:52.8928972+08:00">
+        <Text>[xUnit.net 00:00:11.12]     OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(zemax: False, manual: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:31:39.6412806+08:00">
+        <Text>[xUnit.net 00:00:57.87]     OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: "Lumen", language: "en-US", width: 360, fontSize: 15, scale: 1, stacked: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:31:39.7207497+08:00">
+        <Text>[xUnit.net 00:00:57.95]     OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: "Light", language: "ja-JP", width: 240, fontSize: 18, scale: 1.75, stacked: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:31:39.8034146+08:00">
+        <Text>[xUnit.net 00:00:58.03]     OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: "Pixel", language: "zh-CN", width: 280, fontSize: 13, scale: 1, stacked: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:31:39.8928464+08:00">
+        <Text>[xUnit.net 00:00:58.12]     OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: "Isekai", language: "en-US", width: 320, fontSize: 13, scale: 2, stacked: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:31:39.9762655+08:00">
+        <Text>[xUnit.net 00:00:58.21]     OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: "Light", language: "en-US", width: 320, fontSize: 13, scale: 1, stacked: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:31:40.0573800+08:00">
+        <Text>[xUnit.net 00:00:58.29]     OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: "Dark", language: "ja-JP", width: 240, fontSize: 13, scale: 1.5, stacked: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:31:40.1377430+08:00">
+        <Text>[xUnit.net 00:00:58.37]     OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: "Light", language: "zh-CN", width: 320, fontSize: 13, scale: 2, stacked: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:31:40.2224975+08:00">
+        <Text>[xUnit.net 00:00:58.45]     OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.NonSourceObjectsKeepParametersAndOneStepUndoWhenCommonFieldsChange [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:32:03.8961924+08:00">
+        <Text>[xUnit.net 00:01:22.13]     OpticalSystemDesign.Tests.CommercialBsdfWindowTests.CommercialSideDeclarationMaterialAxisAndCameraChainWorkOffscreen [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:32:09.8545006+08:00">
+        <Text>[xUnit.net 00:01:28.09]     OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen(zemax: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-29T17:32:11.4812456+08:00">
+        <Text>[xUnit.net 00:01:29.71]     OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen(zemax: True) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

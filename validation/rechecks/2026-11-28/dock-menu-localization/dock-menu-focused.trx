@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="576ee6ed-3b42-4417-a185-ca8beb1a2ab9" name="allen@DESKTOP-SET3SNR 2026-11-28 21:31:19" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-28T21:31:19.4557136+08:00" queuing="2026-11-28T21:31:19.4557146+08:00" start="2026-11-28T21:31:09.7191062+08:00" finish="2026-11-28T21:31:20.5798812+08:00" />
+  <TestSettings name="default" id="37fa99fd-d503-4c83-87b9-29421446f8f9">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-11-28_21_31_19" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="fc031be3-0983-4851-9110-5633dcf2ffee" testId="4a565aa1-1ac6-8c53-7fc6-7288d626622b" testName="OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeToolMenuResourcesFollowAllSupportedLanguages" computerName="DESKTOP-SET3SNR" duration="00:00:00.9696462" startTime="2026-11-28T21:31:19.4426014+08:00" endTime="2026-11-28T21:31:20.3957439+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fc031be3-0983-4851-9110-5633dcf2ffee" />
+    <UnitTestResult executionId="df2038f3-2770-4ae7-bc17-e2304f6ff8bf" testId="0b3b2157-56e3-cbd7-e20d-c9b7a830d0bf" testName="OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening" computerName="DESKTOP-SET3SNR" duration="00:00:06.6059376" startTime="2026-11-28T21:31:12.8267942+08:00" endTime="2026-11-28T21:31:19.4241766+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="df2038f3-2770-4ae7-bc17-e2304f6ff8bf">
+      <Output>
+        <ErrorInfo>
+          <Message>System.ArgumentException : Cannot show ContentMenu on a different control to the one it is attached to. (Parameter 'control')</Message>
+          <StackTrace>   at Avalonia.Controls.ContextMenu.Open(Control control)&#xD;
+   at OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeMenu.Open(Control owner) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs:line 167&#xD;
+   at OpticalSystemDesign.Tests.DockMenuLocalizationTests.&lt;&gt;c.&lt;NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening&gt;b__0_0() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs:line 34&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs:line 19&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeToolMenuResourcesFollowAllSupportedLanguages" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4a565aa1-1ac6-8c53-7fc6-7288d626622b">
+      <Execution id="fc031be3-0983-4851-9110-5633dcf2ffee" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.DockMenuLocalizationTests" name="NativeToolMenuResourcesFollowAllSupportedLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0b3b2157-56e3-cbd7-e20d-c9b7a830d0bf">
+      <Execution id="df2038f3-2770-4ae7-bc17-e2304f6ff8bf" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.DockMenuLocalizationTests" name="NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="4a565aa1-1ac6-8c53-7fc6-7288d626622b" executionId="fc031be3-0983-4851-9110-5633dcf2ffee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b3b2157-56e3-cbd7-e20d-c9b7a830d0bf" executionId="df2038f3-2770-4ae7-bc17-e2304f6ff8bf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="2" executed="2" passed="1" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.77]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.52]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.56]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:09.22]       System.ArgumentException : Cannot show ContentMenu on a different control to the one it is attached to. (Parameter 'control')&#xD;
+[xUnit.net 00:00:09.22]       Stack Trace:&#xD;
+[xUnit.net 00:00:09.22]            at Avalonia.Controls.ContextMenu.Open(Control control)&#xD;
+[xUnit.net 00:00:09.22]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs(167,0): at OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeMenu.Open(Control owner)&#xD;
+[xUnit.net 00:00:09.22]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs(34,0): at OpticalSystemDesign.Tests.DockMenuLocalizationTests.&lt;&gt;c.&lt;NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening&gt;b__0_0()&#xD;
+[xUnit.net 00:00:09.22]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:09.22]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:09.22]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:09.22]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:09.22]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs(19,0): at OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening()&#xD;
+[xUnit.net 00:00:09.22]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:10.21]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-28T21:31:19.4263700+08:00">
+        <Text>[xUnit.net 00:00:09.22]     OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

@@ -32,15 +32,15 @@ public sealed partial class NonSequentialObjectEditorPanel
     private readonly TextBox _search = new() { Name = "nsc-search", PlaceholderText = "搜索名称、材料或编号…" };
     private readonly TextBlock _treeStatus = new() { TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _scope = new() { TextWrapping = TextWrapping.Wrap };
-    private readonly TextBlock _taskStatus = new() { TextWrapping = TextWrapping.Wrap };
-    private readonly TextBlock _propertyTitle = new() { Text = "对象属性", FontSize = DisplayTypography.CardTitle, FontWeight = FontWeight.SemiBold };
+    private readonly TextBlock _taskStatus = new() { Name = "nsc-task-status", TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _propertyTitle = new() { Text = "对象属性", FontSize = DisplayTypography.CardTitle, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap };
     private readonly OpticSceneControl _model = new()
     {
         Name = "nsc-model",
         ViewMode = OpticSceneViewMode.ThreeDimensional,
         RenderMode = OpticSceneRenderMode.Transparent,
         FitObjectBounds = true,
-        ShowRays = false
+        ShowRays = true
     };
     private readonly HashSet<Guid> _selectedIds = [];
     private readonly HashSet<string> _expandedNodes = ["structure", "optical", "simulation", "sets"];
@@ -49,6 +49,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     private readonly Dictionary<string, Control> _batchFields = [];
     private readonly HashSet<string> _batchDirty = [];
     private StackPanel _singleCommon = null!;
+    private readonly Dictionary<string, bool> _propertySectionExpansion = [];
     private Grid _workspace = null!, _center = null!;
     private Control _inspector = null!;
     private ToggleButton _modelTab = null!, _tableTab = null!;
@@ -57,6 +58,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     private SceneDto? _fullScene;
     private HashSet<Guid>? _isolatedIds;
     private CancellationTokenSource? _sceneCancellation;
+    private int _preparingLayoutSessions;
     private string _navigation = "structure";
     private bool _synchronizingSelection;
     private bool? _narrowWorkspace;
@@ -68,7 +70,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     private Control BuildWorkspace(Control inspector)
     {
         _inspector = inspector;
-        _workspace = new Grid { ColumnDefinitions = new ColumnDefinitions("272,5,*,5,320"), RowDefinitions = new RowDefinitions("*,0,0") };
+        _workspace = new Grid { Name = "nsc-workspace", ColumnDefinitions = new ColumnDefinitions("272,5,*,5,320"), RowDefinitions = new RowDefinitions("*,0,0") };
         _workspace.ColumnDefinitions[0].MinWidth = 180;
         _workspace.ColumnDefinitions[2].MinWidth = 220;
         _workspace.ColumnDefinitions[4].MinWidth = 240;
@@ -161,8 +163,14 @@ public sealed partial class NonSequentialObjectEditorPanel
         _modelTab.IsEnabled = _visualization is not null;
         foreach (var tab in new[] { _modelTab, _tableTab }) { tab.BorderThickness = new Thickness(0); tab.Padding = new Thickness(12, 5); }
         _modelTab.Click += (_, _) => ShowObjectTable(false); _tableTab.Click += (_, _) => ShowObjectTable(true);
-        var rays = new CheckBox { Content = "显示光线" };
-        rays.IsCheckedChanged += (_, _) => { _model.ShowRays = rays.IsChecked == true; _model.InvalidateVisual(); };
+        var rays = new CheckBox { Name = "nsc-show-layout-rays", Content = "显示光线", IsChecked = _model.ShowRays };
+        rays.IsCheckedChanged += (_, _) =>
+        {
+            _model.ShowRays = rays.IsChecked == true; _model.InvalidateVisual();
+            if (_model.ShowRays && _analysis is not null && _analysis.GetCurrentLayoutSession() is not
+                { IsStale: false, State: NonSequentialTraceSessionState.Completed or NonSequentialTraceSessionState.Warning })
+                SceneRefresh = RefreshModelAsync();
+        };
         var modes = new[] { new WorkspaceChoice<OpticSceneRenderMode>(OpticSceneRenderMode.Solid, "实体"),
             new(OpticSceneRenderMode.Transparent, "透明"), new(OpticSceneRenderMode.Wireframe, "线框") };
         var mode = new ComboBox { ItemsSource = modes, SelectedItem = modes[1], MinWidth = 95 };
@@ -291,6 +299,47 @@ public sealed partial class NonSequentialObjectEditorPanel
         caption.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
         row.Children.Add(caption); Grid.SetColumn(editor, 1); row.Children.Add(editor); return row;
     }
+    private static Grid InspectorLine(string label, Control editor)
+    {
+        editor.MinWidth = 0;
+        editor.HorizontalAlignment = HorizontalAlignment.Stretch;
+        var row = new Grid { ColumnSpacing = 8 };
+        row.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(.42, GridUnitType.Star)) { MaxWidth = 112 });
+        row.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(.58, GridUnitType.Star)));
+        UiLocalization.BindLanguage(editor, () => AutomationProperties.SetName(editor, UiLocalization.Text(label)));
+        if (editor is CheckBox check)
+        {
+            var caption = new TextBlock { TextWrapping = TextWrapping.Wrap };
+            UiLocalization.BindLanguage(caption, () => caption.Text = UiLocalization.Text(label));
+            check.Content = caption;
+            Grid.SetColumnSpan(check, 2); row.Children.Add(check);
+        }
+        else
+        {
+            var caption = new TextBlock { VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
+            caption.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
+            UiLocalization.BindLanguage(caption, () => caption.Text = UiLocalization.Text(label));
+            row.Children.Add(caption); Grid.SetColumn(editor, 1); row.Children.Add(editor);
+        }
+        return row;
+    }
+    private Expander PropertySection(string key, string title, Control content, bool expanded = true, Func<string>? header = null)
+    {
+        var section = new Expander
+        {
+            Name = "nsc-section-" + key,
+            HeaderTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>((text, _) => new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap }),
+            Padding = new Thickness(10, 8),
+            IsExpanded = _propertySectionExpansion.GetValueOrDefault(key, expanded),
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Stretch,
+            Content = content
+        };
+        UiLocalization.BindLanguage(section, () => section.Header = header?.Invoke() ?? UiLocalization.Text(title));
+        section.PropertyChanged += (_, args) =>
+        { if (args.Property == Expander.IsExpandedProperty) _propertySectionExpansion[key] = section.IsExpanded; };
+        return section;
+    }
     private void GroupPlacementFields()
     {
         var enabled = _fields["objectEnabled"];
@@ -300,7 +349,14 @@ public sealed partial class NonSequentialObjectEditorPanel
         _visible.Content = UiLocalization.Text("显示");
         if (_visible.Parent is Panel oldParent) oldParent.Children.Remove(_visible);
         _parameters.Children.Add(new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 14, Children = { _visible, enabled } });
-        var pose = new Grid { ColumnDefinitions = new ColumnDefinitions("16,*,44,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto"), ColumnSpacing = 6, RowSpacing = 5 };
+        var pose = new Grid { ColumnDefinitions = new ColumnDefinitions("16,*,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto"), ColumnSpacing = 8, RowSpacing = 4 };
+        foreach (var (column, label) in new[] { (1, "位置 (mm)"), (2, "倾斜 (°)") })
+        {
+            var heading = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 2) };
+            heading.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
+            UiLocalization.BindLanguage(heading, () => heading.Text = UiLocalization.Text(label));
+            Grid.SetColumn(heading, column); pose.Children.Add(heading);
+        }
         for (var i = 0; i < 3; i++)
         {
             var axis = new[] { "X", "Y", "Z" }[i];
@@ -310,36 +366,36 @@ public sealed partial class NonSequentialObjectEditorPanel
                 var old = (Grid)control.Parent!; _parameters.Children.Remove(old); old.Children.Remove(control); control.MinWidth = 0;
             }
             var axisText = new TextBlock { Text = axis, VerticalAlignment = VerticalAlignment.Center };
-            var tiltText = new TextBlock { Text = UiLocalization.Text("倾斜 " + axis), VerticalAlignment = VerticalAlignment.Center };
             axisText.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
-            tiltText.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
-            Grid.SetRow(axisText, i); pose.Children.Add(axisText);
-            Grid.SetColumn(position, 1); Grid.SetRow(position, i); pose.Children.Add(position);
-            Grid.SetColumn(tiltText, 2); Grid.SetRow(tiltText, i); pose.Children.Add(tiltText);
-            Grid.SetColumn(tilt, 3); Grid.SetRow(tilt, i); pose.Children.Add(tilt);
+            Grid.SetRow(axisText, i + 1); pose.Children.Add(axisText);
+            Grid.SetColumn(position, 1); Grid.SetRow(position, i + 1); pose.Children.Add(position);
+            Grid.SetColumn(tilt, 2); Grid.SetRow(tilt, i + 1); pose.Children.Add(tilt);
         }
-        _parameters.Children.Add(new Expander
-        {
-            Header = "位置 (mm) / 倾斜 (°)",
-            IsExpanded = true,
-            HorizontalAlignment = HorizontalAlignment.Stretch,
-            HorizontalContentAlignment = HorizontalAlignment.Stretch,
-            Content = pose
-        });
+        _parameters.Children.Add(PropertySection("placement", "位置与倾斜", pose));
     }
-    private void GroupParameterFields(int start, string title)
+    private void GroupSourceFields(int start)
     {
-        var children = _parameters.Children.Skip(start).ToArray(); if (children.Length == 0) return;
-        var content = new StackPanel { Spacing = 6 };
-        foreach (var child in children) { _parameters.Children.Remove(child); content.Children.Add(child); }
-        _parameters.Children.Add(new Expander
+        var children = _parameters.Children.Skip(start).ToArray();
+        foreach (var child in children) _parameters.Children.Remove(child);
+        var basic = new StackPanel { Spacing = 6 };
+        var geometry = new StackPanel { Spacing = 6 };
+        var angular = new StackPanel { Spacing = 6 };
+        var physics = new StackPanel { Spacing = 6 };
+        foreach (var child in children)
         {
-            Header = title,
-            IsExpanded = true,
-            HorizontalAlignment = HorizontalAlignment.Stretch,
-            HorizontalContentAlignment = HorizontalAlignment.Stretch,
-            Content = content
-        });
+            var group = (child.Tag as string) switch
+            {
+                "power" or "wavelength" or "layout" or "analysis" => basic,
+                "unpolarized" or "jx" or "jy" or "px" or "py" or "polAxis" or "coherenceGroup" or "sourcePhase" => physics,
+                "angularDistribution" or "sourceDistance" or "cosineExponent" or "gaussianX" or "gaussianY" or "sourceX" or "sourceY" or "minimumXHalfWidth" or "minimumYHalfWidth" => angular,
+                _ => geometry
+            };
+            group.Children.Add(child);
+        }
+        _parameters.Children.Add(PropertySection("source", "光源参数", basic));
+        if (geometry.Children.Count > 0) _parameters.Children.Add(PropertySection("source-geometry", "光源几何", geometry));
+        if (angular.Children.Count > 0) _parameters.Children.Add(PropertySection("source-angular", "角度分布", angular, expanded: false));
+        _parameters.Children.Add(PropertySection("source-physics", "偏振与相干", physics, expanded: false));
     }
     private void TableSelectionChanged()
     {
@@ -380,6 +436,9 @@ public sealed partial class NonSequentialObjectEditorPanel
         var ids = _selectedIds.ToArray();
         RestoreTableSelectionAfterLayout(ids);
         _grid.IsVisible = visible; _model.IsVisible = !visible; _modelTab.IsChecked = !visible; _tableTab.IsChecked = visible;
+        if (!visible && _model.ShowRays && _analysis is not null && _analysis.GetCurrentLayoutSession() is not
+            { IsStale: false, State: NonSequentialTraceSessionState.Completed or NonSequentialTraceSessionState.Warning })
+            SceneRefresh = RefreshModelAsync();
     }
     private void RestoreTableSelectionAfterLayout(Guid[] ids)
     {
@@ -639,17 +698,36 @@ public sealed partial class NonSequentialObjectEditorPanel
         _selectedIds.Clear(); _selectedIds.UnionWith(ids); RebuildNavigation();
         UpdateTaskState(); SceneRefresh = RefreshModelAsync();
     }
-    private async Task RefreshModelAsync()
+    private async Task RefreshModelAsync(bool prepareLayout = true)
     {
         _sceneCancellation?.Cancel(); _sceneCancellation?.Dispose();
         var cancel = _sceneCancellation = new CancellationTokenSource();
         _fullScene = null; _model.Scene = null; _model.ClearObjectPicking(); _model.InvalidateVisual();
-        if (_visualization is null) return;
+        if (_visualization is null || _document?.ZemaxSource is not null) return;
         try
         {
+            string? layoutWarning = null;
+            if (prepareLayout && _model.IsVisible && _model.ShowRays && _analysis is not null
+                && _document?.Objects.Any(o => o.Enabled && o.Parameters is SourceParameters) == true)
+            {
+                // Layout tracing uses the sources' layout counts and its own result session.
+                // Keep every replacement request: an older cancelled request must not suppress it.
+                Interlocked.Increment(ref _preparingLayoutSessions);
+                try
+                {
+                    _taskStatus.Text = UiLocalization.Text("正在准备布局光线…");
+                    await _analysis.PrepareLayoutSessionAsync(cancel.Token);
+                }
+                catch (OperationCanceledException) { throw; }
+                catch (Exception e) { layoutWarning = e.Message; }
+                finally { Interlocked.Decrement(ref _preparingLayoutSessions); }
+            }
+            cancel.Token.ThrowIfCancellationRequested();
             var scene = await _visualization.BuildSceneAsync(new VisualizationRequestDto(SceneDimension.ThreeDimensional), cancel.Token);
             if (_disposed || cancel.IsCancellationRequested || scene.SourceRevision != _events.Revision) return;
             _fullScene = scene; ApplyViewFilter();
+            UpdateTaskState();
+            if (layoutWarning is not null) _summary.Text = layoutWarning;
         }
         catch (OperationCanceledException) { }
         catch (Exception e) { if (!_disposed && !cancel.IsCancellationRequested) _summary.Text = e.Message; }
@@ -682,11 +760,30 @@ public sealed partial class NonSequentialObjectEditorPanel
             .Select(o => o.ToUpdate() with { Visible = visible ?? o.Visible, Enabled = enabled ?? o.Enabled }).ToArray();
         if (updates.Length > 0) _service.UpdateObjects(updates);
     }
-    private void AnalysisChanged(object? sender, NonSequentialTraceSessionDto? session) => Dispatcher.UIThread.Post(() =>
-    { if (_disposed) return; UpdateTaskState(); RebuildNavigation(); SceneRefresh = RefreshModelAsync(); });
+    private void AnalysisChanged(object? sender, NonSequentialTraceSessionDto? session)
+    {
+        // Our own session notifications must not cancel the trace that is preparing this view.
+        if (Volatile.Read(ref _preparingLayoutSessions) != 0) return;
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (_disposed || Volatile.Read(ref _preparingLayoutSessions) != 0) return;
+            UpdateTaskState(); RebuildNavigation(); SceneRefresh = RefreshModelAsync(prepareLayout: false);
+        });
+    }
     private void UpdateTaskState()
     {
+        if (Volatile.Read(ref _preparingLayoutSessions) != 0)
+        {
+            _taskStatus.Text = UiLocalization.Text("正在准备布局光线…");
+            return;
+        }
         var session = _analysis?.GetCurrentSession();
+        if (session is null && _analysis?.GetCurrentLayoutSession() is { IsStale: false } layout
+            && layout.State is NonSequentialTraceSessionState.Completed or NonSequentialTraceSessionState.Warning)
+        {
+            _taskStatus.Text = UiLocalization.Format("布局光线：{0} 条分支 · {1} 段；分析尚未运行", layout.BranchCount, layout.SegmentCount);
+            return;
+        }
         _taskStatus.Text = session is null ? UiLocalization.Text("分析尚未运行")
             : UiLocalization.Format("{0} 条分支 · {1} 段 · {2}", session.BranchCount, session.SegmentCount,
                 UiLocalization.Text(session.IsStale ? "结果需更新" : "结果可用"));
@@ -755,26 +852,40 @@ public sealed partial class NonSequentialObjectEditorPanel
         _batchFields.Clear(); _batchDirty.Clear(); _singleCommon.IsVisible = false;
         _propertyTitle.Text = UiLocalization.Format("公共属性 · {0} 个对象", _selectedIds.Count);
         var rows = (_grid.ItemsSource as IEnumerable<ObjectRow> ?? []).Where(o => _selectedIds.Contains(o.Id)).ToArray();
+        var flags = new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 14 };
+        _parameters.Children.Add(flags);
         void Boolean(string key, string label, Func<ObjectRow, bool> read)
         {
-            var values = rows.Select(read).Distinct().ToArray(); var check = new CheckBox { Content = label, IsThreeState = true, IsChecked = values.Length == 1 ? values[0] : null, Name = "nsc-batch-" + key };
+            var values = rows.Select(read).Distinct().ToArray();
+            var caption = new TextBlock { TextWrapping = TextWrapping.Wrap };
+            UiLocalization.BindLanguage(caption, () => caption.Text = UiLocalization.Text(label));
+            var check = new CheckBox { Content = caption, IsThreeState = true, IsChecked = values.Length == 1 ? values[0] : null, Name = "nsc-batch-" + key };
             var initial = check.IsChecked;
-            check.IsCheckedChanged += (_, _) => { if (!_loading) { if (check.IsChecked != initial) _batchDirty.Add(key); else _batchDirty.Remove(key); } }; _batchFields[key] = check; _parameters.Children.Add(check);
+            check.IsCheckedChanged += (_, _) => { if (!_loading) { if (check.IsChecked != initial) _batchDirty.Add(key); else _batchDirty.Remove(key); } }; _batchFields[key] = check; flags.Children.Add(check);
         }
         Boolean("visible", "显示", o => o.Visible); Boolean("enabled", "参与追迹", o => o.Enabled);
         void Text(string key, string label, IEnumerable<string> values)
         {
             var distinct = values.Distinct().ToArray(); var box = UiLocalization.Preserve(new TextBox
             { Name = "nsc-batch-" + key, Text = distinct.Length == 1 ? distinct[0] : "", PlaceholderText = distinct.Length == 1 ? "" : UiLocalization.Text("多个值") });
+            if (key != "material") box.Classes.Add("numeric-text");
+            UiLocalization.BindLanguage(box, () => box.PlaceholderText = distinct.Length == 1 ? "" : UiLocalization.Text("多个值"));
             var initial = box.Text;
             box.TextChanged += (_, _) => { if (!_loading) { if (box.Text != initial) _batchDirty.Add(key); else _batchDirty.Remove(key); } }; _batchFields[key] = box;
-            _parameters.Children.Add(new StackPanel { Spacing = 3, Children = { new TextBlock { Text = label }, box } });
+            _parameters.Children.Add(InspectorLine(label, box));
         }
+        var placementStart = _parameters.Children.Count;
         foreach (var (key, label, read) in new (string, string, Func<ObjectRow, double>)[]
         { ("x", "X (mm)", o => o.X), ("y", "Y (mm)", o => o.Y), ("z", "Z (mm)", o => o.Z),
             ("tx", "倾斜 X", o => o.TiltX), ("ty", "倾斜 Y", o => o.TiltY), ("tz", "倾斜 Z", o => o.TiltZ) })
-            Text(key, UiLocalization.Text(label), rows.Select(o => read(o).ToString("G17", CultureInfo.InvariantCulture)));
-        if (rows.All(o => SupportsMaterial(o.Parameters))) Text("material", UiLocalization.Text("材料"), rows.Select(o => o.Material));
+            Text(key, label, rows.Select(o => read(o).ToString("G17", CultureInfo.InvariantCulture)));
+        AddPropertyGroup("batch-placement", "位置与倾斜", TakePropertyFields(placementStart));
+        if (rows.All(o => SupportsMaterial(o.Parameters)))
+        {
+            var materialStart = _parameters.Children.Count;
+            Text("material", "材料", rows.Select(o => o.Material));
+            AddPropertyGroup("batch-material", "材料与交互", TakePropertyFields(materialStart));
+        }
         _parameters.Children.Add(new TextBlock { Text = UiLocalization.Text("仅应用已修改的字段。位置使用各对象的局部坐标。"), TextWrapping = TextWrapping.Wrap });
     }
     private static bool SupportsMaterial(Application.Contracts.NonSequentialObjectParameters p) => p is StandardLensParameters or SphereParameters or CylinderParameters or BoxParameters or MeshObjectParameters;
@@ -830,6 +941,7 @@ public sealed partial class NonSequentialObjectEditorPanel
         NonSequentialObjectKind.SourceRectangle => "矩形面光源",
         NonSequentialObjectKind.SourceGaussian => "高斯光源",
         NonSequentialObjectKind.SourceEllipse => "椭圆面光源",
+        NonSequentialObjectKind.SourceDiode => "二极管阵列光源",
         NonSequentialObjectKind.SourceTwoAngle => "双角度光源",
         NonSequentialObjectKind.SourceRadial => "径向光源",
         NonSequentialObjectKind.SourceVolumeRectangle => "矩形体光源",
@@ -844,6 +956,9 @@ public sealed partial class NonSequentialObjectEditorPanel
         NonSequentialObjectKind.DetectorRectangle => "矩形探测器",
         NonSequentialObjectKind.Null => "坐标参考",
         NonSequentialObjectKind.OpticalAssembly => "光学组件",
+        NonSequentialObjectKind.TorusSurface => "圆环面",
+        NonSequentialObjectKind.ConeShell => "锥形薄壳",
+        NonSequentialObjectKind.ConicSurface => "圆锥曲面",
         _ => kind.ToString()
     });
 }

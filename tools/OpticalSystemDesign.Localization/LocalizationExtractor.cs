@@ -13,17 +13,8 @@ public static class LocalizationExtractor
     private static readonly HashSet<string> Properties = ["Text", "Content", "Header", "Title", "PlaceholderText", "Watermark"];
     private static readonly Dictionary<string, int[]> Calls = new(StringComparer.Ordinal)
     {
-        ["Text"] = [0],
-        ["Format"] = [0],
-        ["Template"] = [0],
-        ["SetDefaultText"] = [1],
-        ["SetTip"] = [1],
-        ["SetName"] = [1],
-        ["SetHelpText"] = [1],
-        ["RibbonButton"] = [2],
-        ["RibbonTab"] = [0],
-        ["RibbonGroup"] = [0],
-        ["Register"] = [1, 2]
+        ["Text"] = [0], ["Format"] = [0], ["Template"] = [0], ["SetDefaultText"] = [1], ["SetTip"] = [1], ["SetName"] = [1], ["SetHelpText"] = [1],
+        ["RibbonButton"] = [2], ["RibbonTab"] = [0], ["RibbonGroup"] = [0], ["Register"] = [1, 2], ["BindMenuItem"] = [1]
     };
 
     public static IReadOnlyList<UiOccurrence> Extract(string source, string path)
@@ -148,7 +139,7 @@ public static class LocalizationExtractor
             if (name == "Add" && invocation.Expression.ToString().EndsWith(".Items.Add", StringComparison.Ordinal)
                 && invocation.ArgumentList.Arguments.Count == 1) yield return invocation.ArgumentList.Arguments[0].Expression;
             if (!calls.TryGetValue(name, out var indices)) continue;
-            if (name is "Text" or "Format" or "Template" or "SetDefaultText" && !invocation.Expression.ToString().StartsWith("UiLocalization.", StringComparison.Ordinal)) continue;
+            if (name is "Text" or "Format" or "Template" or "SetDefaultText" or "BindMenuItem" && !invocation.Expression.ToString().StartsWith("UiLocalization.", StringComparison.Ordinal)) continue;
             foreach (var index in indices)
                 if (index < invocation.ArgumentList.Arguments.Count) yield return invocation.ArgumentList.Arguments[index].Expression;
         }

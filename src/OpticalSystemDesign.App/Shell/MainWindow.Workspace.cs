@@ -1,3 +1,4 @@
+using OpticalSystemDesign.Core.Domain;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -71,10 +72,11 @@ public sealed partial class MainWindow
             + $"{UiLocalization.Count(snapshot.FieldCount, "视场")}   |   "
             + UiLocalization.Count(snapshot.WavelengthCount, "波长");
         ToolTip.SetTip(_statusText, _statusText.Text);
-        _eflText.Text = $"EFFL: {FormatMetric(snapshot.EffectiveFocalLength)}";
+        string Length(double mm) => $"{FormatMetric(mm / snapshot.LensLengthUnit.Millimeters())} {snapshot.LensLengthUnit.Symbol()}";
+        _eflText.Text = $"EFFL: {Length(snapshot.EffectiveFocalLength)}";
         _fNumberText.Text = $"F/#: {FormatMetric(snapshot.FNumber)}";
-        _apertureText.Text = $"APER: {NumericDisplayFormatter.Format(snapshot.ApertureValue)}";
-        _trackText.Text = $"TOTR: {FormatMetric(snapshot.TotalTrack)}";
+        _apertureText.Text = $"APER: {(snapshot.ApertureIsLength ? Length(snapshot.ApertureValue) : NumericDisplayFormatter.Format(snapshot.ApertureValue))}";
+        _trackText.Text = $"TOTR: {Length(snapshot.TotalTrack)}";
     }
 
     private async Task SwitchDocumentAsync(Action createDocument)
@@ -236,7 +238,7 @@ public sealed partial class MainWindow
 
     private MenuItem MenuItem(AppAction action)
     {
-        var item = new MenuItem { Header = action.Text };
+        var item = UiLocalization.BindMenuItem(new MenuItem(), action.Text);
         item.Click += async (_, _) => await _actions.ExecuteAsync(action);
         return item;
     }

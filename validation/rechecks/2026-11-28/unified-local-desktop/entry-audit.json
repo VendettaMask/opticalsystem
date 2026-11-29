@@ -1,0 +1,41 @@
+{
+  "CheckedUtc": "2026-11-28T14:27:40.1875706Z",
+  "Active": {
+    "Output": "D:\\Projects\\opticalsystem-ci-repair-20261121\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0",
+    "Script": "D:\\Projects\\opticalsystem-ci-repair-20261121\\scripts\\local-desktop.ps1",
+    "RepositoryRoot": "D:\\Projects\\opticalsystem-ci-repair-20261121"
+  },
+  "Build": {
+    "Commit": "061bac2d1182ce850c305a9ccadb785b74ae0bed",
+    "ProductVersion": "1.0.4+061bac2d1182ce850c305a9ccadb785b74ae0bed",
+    "BuiltUtc": "2026-11-28T14:22:00.1926475Z",
+    "RuntimeFiles": 1308,
+    "AppSha256": "11E5CC7E9D7D8E94FC59DB0AF30F7550126D43F77E616759D416245276BD11FB",
+    "TestedAppSha256": "11E5CC7E9D7D8E94FC59DB0AF30F7550126D43F77E616759D416245276BD11FB"
+  },
+  "Shortcuts": [
+    {
+      "Path": "C:\\Users\\19851\\Desktop\\Optical System Design.lnk",
+      "Target": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "Arguments": "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"D:\\Projects\\Start-OpticalSystemDesign.ps1\"",
+      "WorkingDirectory": "D:\\Projects"
+    },
+    {
+      "Path": "C:\\Users\\19851\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\S.T.A.R. Labs\\Optical System Design\\Optical System Design.lnk",
+      "Target": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "Arguments": "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"D:\\Projects\\Start-OpticalSystemDesign.ps1\"",
+      "WorkingDirectory": "D:\\Projects"
+    }
+  ],
+  "ProjectOpenCommand": "\"D:\\Projects\\opticalsystem-ci-repair-20261121\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe\" \"%1\"",
+  "Backups": [
+    "D:\\Projects\\.opticalsystem-local\\associations-20261128T142525876Z",
+    "D:\\Projects\\.opticalsystem-local\\shortcuts-20261128T142326861Z"
+  ],
+  "RunningProcesses": [],
+  "Samples": 95,
+  "RecordedWindows": 464,
+  "HeadlessTestsPassed": 2,
+  "NativeGuiStarted": false,
+  "HeadlessMaintenanceRegistration": true
+}

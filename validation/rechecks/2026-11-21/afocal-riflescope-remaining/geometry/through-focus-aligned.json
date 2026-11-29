@@ -3,7 +3,7 @@
   "Values": {
     "FocusStep": 5,
     "FocusStepDiopters": 5,
-    "DefocusStepMicrometers": 5000,
+    "DefocusStepMicrometers": 0,
     "DefocusStepDiopters": 5,
     "DefocusUnit": "D",
     "FocusPlaneCount": 5,
@@ -23,7 +23,7 @@
     "ImageSpaceAfocal": true,
     "ImageCoordinateUnit": "mrad",
     "DisplayScale": "\u6BD4\u4F8B\u5C3A",
-    "PlotScaleMicrometers": 48.4813681109536,
+    "PlotScaleMicrometers": 0,
     "PlotScaleMilliradians": 48.4813681109536,
     "ScaleBarMicrometers": 0,
     "ScaleBarMilliradians": 96.9627362219072,
@@ -3727,7 +3727,9 @@
       },
       "Metrics": null,
       "Footer": "Field 1",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": -10,
+      "DefocusUnit": 19
     },
     {
       "Title": "Defocus: -5.000 D\nField 1",
@@ -7270,7 +7272,9 @@
       },
       "Metrics": null,
       "Footer": "Field 1",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": -5,
+      "DefocusUnit": 19
     },
     {
       "Title": "Defocus: \u002B0.000 D\nField 1",
@@ -10824,7 +10828,9 @@
         }
       ],
       "Footer": "Field 1",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": 0,
+      "DefocusUnit": 19
     },
     {
       "Title": "Defocus: \u002B5.000 D\nField 1",
@@ -14367,7 +14373,9 @@
       },
       "Metrics": null,
       "Footer": "Field 1",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": 5,
+      "DefocusUnit": 19
     },
     {
       "Title": "Defocus: \u002B10.000 D\nField 1",
@@ -17910,7 +17918,9 @@
       },
       "Metrics": null,
       "Footer": "Field 1",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": 10,
+      "DefocusUnit": 19
     },
     {
       "Title": "Field 2",
@@ -21453,7 +21463,9 @@
       },
       "Metrics": null,
       "Footer": "Field 2",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": -10,
+      "DefocusUnit": 19
     },
     {
       "Title": "Field 2",
@@ -24996,7 +25008,9 @@
       },
       "Metrics": null,
       "Footer": "Field 2",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": -5,
+      "DefocusUnit": 19
     },
     {
       "Title": "Field 2",
@@ -28550,7 +28564,9 @@
         }
       ],
       "Footer": "Field 2",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": 0,
+      "DefocusUnit": 19
     },
     {
       "Title": "Field 2",
@@ -32093,7 +32109,9 @@
       },
       "Metrics": null,
       "Footer": "Field 2",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": 5,
+      "DefocusUnit": 19
     },
     {
       "Title": "Field 2",
@@ -35636,7 +35654,9 @@
       },
       "Metrics": null,
       "Footer": "Field 2",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": 10,
+      "DefocusUnit": 19
     },
     {
       "Title": "Field 3",
@@ -39179,7 +39199,9 @@
       },
       "Metrics": null,
       "Footer": "Field 3",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": -10,
+      "DefocusUnit": 19
     },
     {
       "Title": "Field 3",
@@ -42722,7 +42744,9 @@
       },
       "Metrics": null,
       "Footer": "Field 3",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": -5,
+      "DefocusUnit": 19
     },
     {
       "Title": "Field 3",
@@ -46276,7 +46300,9 @@
         }
       ],
       "Footer": "Field 3",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": 0,
+      "DefocusUnit": 19
     },
     {
       "Title": "Field 3",
@@ -49819,7 +49845,9 @@
       },
       "Metrics": null,
       "Footer": "Field 3",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": 5,
+      "DefocusUnit": 19
     },
     {
       "Title": "Field 3",
@@ -53362,7 +53390,9 @@
       },
       "Metrics": null,
       "Footer": "Field 3",
-      "MatrixCell": null
+      "MatrixCell": null,
+      "Defocus": 10,
+      "DefocusUnit": 19
     }
   ],
   "PlotPaneColumns": 5,

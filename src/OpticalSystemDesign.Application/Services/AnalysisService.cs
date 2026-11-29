@@ -79,10 +79,68 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
                 parameter.Maximum,
                 parameter.Increment,
                 parameter.Choices)).ToList();
+            if (CanonicalKey(analysisName) == "MTF")
+                for (var index = 0; index < parameters.Count; index++)
+                    parameters[index] = FftMtfSelector(parameters[index], worker.CurrentOptic);
+            if (navigation.Count == 1 && CanonicalKey(analysisName) == "Interferogram" && settings is not null)
+            {
+                // An older saved selection of configuration 1 remains fixed to 1.
+                // Give it the sole current-beam label without adding a duplicate item
+                // or converting its identity into the follow-current sentinel -1.
+                for (var index = 0; index < parameters.Count; index++)
+                {
+                    var parameter = parameters[index];
+                    if (parameter.Key is not ("Beam1" or "Beam2")
+                        || !settings.TryGetValue(parameter.Key, out var savedBeam) || savedBeam != "1") continue;
+                    const string current = "-1 - 当前结构";
+                    var choices = parameter.Choices!.Select(choice => choice == current ? "1" : choice).ToArray();
+                    parameters[index] = parameter with
+                    {
+                        DefaultValue = parameter.DefaultValue == current ? "1" : parameter.DefaultValue,
+                        Choices = choices,
+                        ChoiceLabels = choices.ToDictionary(choice => choice, choice => choice == "1" ? current : choice)
+                    };
+                }
+            }
             if (_modes.CurrentMode == OpticalWorkbenchMode.Sequential && navigation.Count > 1)
                 parameters.Insert(0, AnalysisConfigurationSelection.Descriptor(analysisName, navigation.Count));
             return parameters;
         }
+    }
+
+    private static ContractAnalysisParameterDescriptor FftMtfSelector(
+        ContractAnalysisParameterDescriptor parameter, Optic optic)
+    {
+        if (parameter.Key == "Sampling")
+            return parameter with { ChoiceLabels = parameter.Choices!.ToDictionary(n => n, n => $"{n} x {n}") };
+
+        IEnumerable<int> numbers;
+        string name;
+        switch (parameter.Key)
+        {
+            case "WavelengthNumber":
+                name = "波长";
+                numbers = Enumerable.Range(1, optic.Wavelengths.Count);
+                break;
+            case "FieldNumber":
+                name = "视场";
+                numbers = Enumerable.Range(1, optic.Fields.Count);
+                break;
+            case "SurfaceNumber":
+                name = "表面";
+                numbers = optic.SurfaceGroup.Items.Skip(1).Select(surface => surface.Number);
+                break;
+            default:
+                return parameter;
+        }
+        var choices = numbers.Prepend(0).Select(n => n.ToString(CultureInfo.InvariantCulture)).ToArray();
+        return parameter with
+        {
+            DisplayName = name,
+            Kind = ContractAnalysisParameterKind.Choice,
+            Choices = choices,
+            ChoiceLabels = new Dictionary<string, string> { ["0"] = parameter.Key == "SurfaceNumber" ? "像面" : "所有" }
+        };
     }
 
     public Dictionary<string, string> MergeSettings(
@@ -325,7 +383,9 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
                     number.ToString("R", CultureInfo.InvariantCulture),
                 OpticalSystemDesign.Application.Runtime.AnalysisParameterKind.Boolean when bool.TryParse(merged[key], out var flag) =>
                     flag ? "true" : "false",
-                OpticalSystemDesign.Application.Runtime.AnalysisParameterKind.Choice => NormalizeChoice(descriptor, merged[key]),
+                OpticalSystemDesign.Application.Runtime.AnalysisParameterKind.Choice => NormalizeChoice(descriptor, merged[key],
+                    canonicalAnalysisKey == "Interferogram" && key is ("Beam1" or "Beam2")
+                    && worker.GetMultiConfigurationNavigation().Count == 1),
                 OpticalSystemDesign.Application.Runtime.AnalysisParameterKind.File => merged[key].Trim(),
                 OpticalSystemDesign.Application.Runtime.AnalysisParameterKind.Text => merged[key].Trim(),
                 _ => throw InvalidParameter(descriptor, merged[key])
@@ -337,10 +397,14 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
 
         static string NormalizeChoice(
             OpticalSystemDesign.Application.Runtime.AnalysisParameterDescriptor descriptor,
-            string value)
+            string value,
+            bool allowFixedSingleBeam)
         {
             var normalized = value.Trim();
+            // Configuration 1 still exists even when the single-configuration
+            // menu omits that duplicate source. Keep legacy requests executable.
             return descriptor.Choices?.Contains(normalized, StringComparer.Ordinal) == true
+                || (allowFixedSingleBeam && normalized == "1")
                 ? normalized
                 : throw InvalidParameter(descriptor, value);
         }

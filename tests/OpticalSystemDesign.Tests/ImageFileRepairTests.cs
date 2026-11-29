@@ -71,7 +71,7 @@ public sealed class ImageFileRepairTests
         }
         else
         {
-            using var bitmap = new SKBitmap(kind == "tiny" ? 1 : 513, kind == "tiny" ? 1 : 513);
+            using var bitmap = new SKBitmap(kind == "tiny" ? 1 : 1025, kind == "tiny" ? 1 : 1025);
             bitmap.Erase(SKColors.Red);
             ImageFileTestDirectory.WriteImage(bitmap, path, SKEncodedImageFormat.Png);
         }

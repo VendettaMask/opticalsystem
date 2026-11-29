@@ -1,0 +1,61 @@
+{
+  "Theme": "Light",
+  "Language": "zh-CN",
+  "DecimalPlaces": 3,
+  "UpperScientificExponent": 6,
+  "LowerScientificExponent": -4,
+  "FontFamily": "",
+  "FontShape": "Regular",
+  "FontSize": 13,
+  "AnalysisColorMap": "Viridis",
+  "DiagramAspectRatio": "Auto",
+  "ImageExportDpi": 150,
+  "ImageExportPixelHeight": 1080,
+  "ImageExportPixelWidth": 1920,
+  "ImageExportPreserveAspectRatio": true,
+  "WindowWidth": 1280,
+  "WindowHeight": 820,
+  "LeftPaneWidth": 256,
+  "WorkbenchMode": "Sequential",
+  "LeftTabIndex": 0,
+  "RightTabIndex": 0,
+  "LayoutSlots": {},
+  "AnalysisSettings": {
+    "Matrix Spot Diagram": {
+      "RayDensity": "2",
+      "Pattern": "\u516D\u8FB9",
+      "ColorRaysBy": "\u6CE2\u957F",
+      "Reference": "\u4E3B\u5149\u7EBF",
+      "UsePolarization": "False",
+      "DirectionCosines": "False",
+      "ShowAiryDisk": "False",
+      "WavelengthNumber": "1",
+      "FieldNumber": "1",
+      "SurfaceNumber": "\u50CF\u9762",
+      "DisplayScale": "\u6BD4\u4F8B\u5C3A",
+      "PlotScaleMicrometers": "0",
+      "ScatterRays": "False",
+      "UseSymbols": "True",
+      "IgnoreLateralColor": "False"
+    }
+  },
+  "ReportExport": {
+    "AnalysisKeys": [
+      "Spot Diagram",
+      "Ray Fan",
+      "MTF",
+      "Field Curvature and Distortion"
+    ],
+    "AnalysisParameters": {},
+    "Include2DLayout": true,
+    "Include3DLayout": true,
+    "AllConfigurations": false,
+    "Format": 0,
+    "PdfIncludeDetails": false
+  },
+  "CurrentLayout": {
+    "LeftPaneWidth": 256,
+    "LeftTabIndex": 0,
+    "RightTabIndex": 0
+  }
+}

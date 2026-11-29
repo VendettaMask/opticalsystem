@@ -1,0 +1,191 @@
+{
+  "Scroll": {
+    "Width": 295,
+    "ViewportWidth": 279,
+    "ExtentWidth": 279
+  },
+  "Parts": [
+    {
+      "Name": "nsc-field-objectName",
+      "Type": "TextBox",
+      "Left": 119,
+      "Right": 273,
+      "Width": 154
+    },
+    {
+      "Name": "nsc-object-kind",
+      "Type": "ComboBox",
+      "Left": 119,
+      "Right": 273,
+      "Width": 154
+    },
+    {
+      "Name": "PART_EditableTextBox",
+      "Type": "TextBox",
+      "Left": 119,
+      "Right": 119,
+      "Width": 0
+    },
+    {
+      "Name": "nsc-object-reference",
+      "Type": "ComboBox",
+      "Left": 119,
+      "Right": 273,
+      "Width": 154
+    },
+    {
+      "Name": "PART_EditableTextBox",
+      "Type": "TextBox",
+      "Left": 119,
+      "Right": 119,
+      "Width": 0
+    },
+    {
+      "Name": "nsc-object-container",
+      "Type": "ComboBox",
+      "Left": 119,
+      "Right": 273,
+      "Width": 154
+    },
+    {
+      "Name": "PART_EditableTextBox",
+      "Type": "TextBox",
+      "Left": 119,
+      "Right": 119,
+      "Width": 0
+    },
+    {
+      "Name": "nsc-section-placement",
+      "Type": "Expander",
+      "Left": 0,
+      "Right": 273,
+      "Width": 273
+    },
+    {
+      "Name": "nsc-field-objectX",
+      "Type": "TextBox",
+      "Left": 35,
+      "Right": 145,
+      "Width": 110
+    },
+    {
+      "Name": "nsc-field-objectTiltX",
+      "Type": "TextBox",
+      "Left": 153,
+      "Right": 262,
+      "Width": 109
+    },
+    {
+      "Name": "nsc-field-objectY",
+      "Type": "TextBox",
+      "Left": 35,
+      "Right": 145,
+      "Width": 110
+    },
+    {
+      "Name": "nsc-field-objectTiltY",
+      "Type": "TextBox",
+      "Left": 153,
+      "Right": 262,
+      "Width": 109
+    },
+    {
+      "Name": "nsc-field-objectZ",
+      "Type": "TextBox",
+      "Left": 35,
+      "Right": 145,
+      "Width": 110
+    },
+    {
+      "Name": "nsc-field-objectTiltZ",
+      "Type": "TextBox",
+      "Left": 153,
+      "Right": 262,
+      "Width": 109
+    },
+    {
+      "Name": "nsc-section-source",
+      "Type": "Expander",
+      "Left": 0,
+      "Right": 273,
+      "Width": 273
+    },
+    {
+      "Name": "nsc-field-power",
+      "Type": "TextBox",
+      "Left": 121,
+      "Right": 262,
+      "Width": 141
+    },
+    {
+      "Name": "nsc-field-wavelength",
+      "Type": "TextBox",
+      "Left": 121,
+      "Right": 262,
+      "Width": 141
+    },
+    {
+      "Name": "nsc-field-layout",
+      "Type": "TextBox",
+      "Left": 121,
+      "Right": 262,
+      "Width": 141
+    },
+    {
+      "Name": "nsc-field-analysis",
+      "Type": "TextBox",
+      "Left": 121,
+      "Right": 262,
+      "Width": 141
+    },
+    {
+      "Name": "nsc-section-source-geometry",
+      "Type": "Expander",
+      "Left": 0,
+      "Right": 273,
+      "Width": 273
+    },
+    {
+      "Name": "nsc-field-width",
+      "Type": "TextBox",
+      "Left": 121,
+      "Right": 262,
+      "Width": 141
+    },
+    {
+      "Name": "nsc-field-height",
+      "Type": "TextBox",
+      "Left": 121,
+      "Right": 262,
+      "Width": 141
+    },
+    {
+      "Name": "nsc-field-cone",
+      "Type": "TextBox",
+      "Left": 121,
+      "Right": 262,
+      "Width": 141
+    },
+    {
+      "Name": "nsc-section-source-angular",
+      "Type": "Expander",
+      "Left": 0,
+      "Right": 273,
+      "Width": 273
+    },
+    {
+      "Name": "nsc-section-source-physics",
+      "Type": "Expander",
+      "Left": 0,
+      "Right": 273,
+      "Width": 273
+    },
+    {
+      "Name": "PART_VerticalScrollBar",
+      "Type": "ScrollBar",
+      "Left": 279,
+      "Right": 295,
+      "Width": 16
+    }
+  ]
+}

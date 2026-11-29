@@ -8,6 +8,21 @@ vm.createContext(context);vm.runInContext(script,context);
 vm.runInContext(`for(li=0;li<data.lenses.length;li++){for(ai=0;ai<data.analyses.length;ai++){render()}ai=0;grid=true;render();grid=false;}li=0;ai=data.analyses.findIndex(x=>x.key==='Spot Diagram');render();`,context);
 const data=JSON.parse(fs.readFileSync(path.join(root,'gallery-data.json'),'utf8'));let links=0,corrections=0,historical=0,reviews=0;
 if(vm.runInContext('JSON.stringify(data)',context)!==JSON.stringify(data))throw Error('Embedded HTML data does not match gallery-data.json');
+let deepLinks=0;
+function checkDeepLink(lensIndex,analysisIndex,invalid=false){
+  const state=new Map([...ids].map(id=>[id,{value:0,innerHTML:'',textContent:'',hidden:false,disabled:false,options:[],add(x){this.options.push(x)},close(){}}]));
+  const expected='#lens='+encodeURIComponent(data.lenses[lensIndex].name)+'&analysis='+encodeURIComponent(data.analyses[analysisIndex].key);
+  let written;
+  const selected={document:{getElementById(id){if(!state.has(id))throw Error('Missing element: '+id);return state.get(id)},addEventListener(){}},
+    window:{scrollTo(){},location:{hash:invalid?'#lens=missing&analysis=missing':expected},history:{replaceState(_state,_title,value){written=value}}},
+    URLSearchParams,Option:function(text,value){this.text=text;this.value=value},console};
+  vm.createContext(selected);vm.runInContext(script,selected);
+  const indices=vm.runInContext('[li,ai]',selected);
+  if(indices[0]!==lensIndex||indices[1]!==analysisIndex||written!==expected)throw Error('Gallery selection URL did not round-trip');
+  deepLinks++;
+}
+checkDeepLink(data.lenses.length-1,data.analyses.length-1);
+checkDeepLink(0,data.analyses.findIndex(x=>x.key==='Spot Diagram'),true);
 const manifestPath=path.join(__dirname,'..','corrections.json'),manifest=fs.existsSync(manifestPath)?JSON.parse(fs.readFileSync(manifestPath,'utf8')):{entries:[]};
 function exists(file){if(!fs.existsSync(file)||!fs.statSync(file).isFile()||fs.statSync(file).size===0)throw Error('Invalid evidence link: '+file);}
 for(const lens of data.lenses){if(!lens.sourceUnchanged)throw Error('Source changed');for(const [analysis,result] of Object.entries(lens.results)){
@@ -33,4 +48,4 @@ for(const lens of data.lenses){if(!lens.sourceUnchanged)throw Error('Source chan
   }
   for(const side of ['current','native']){if(result[side]){const file=path.resolve(root,result[side]);exists(file);if(!file.startsWith(root+path.sep)&&!(side==='current'&&declared))throw Error('Image outside gallery: '+file);links++}}
 }}
-console.log(JSON.stringify({allSelectionsRendered:data.lenses.length*data.analyses.length,localImageLinksChecked:links,allSourcesUnchanged:true,embeddedDataMatchesJson:true,scopedCorrectionsChecked:corrections,historicalImagesPreserved:historical,scopedReviewsChecked:reviews}));
+console.log(JSON.stringify({allSelectionsRendered:data.lenses.length*data.analyses.length,localImageLinksChecked:links,allSourcesUnchanged:true,embeddedDataMatchesJson:true,scopedCorrectionsChecked:corrections,historicalImagesPreserved:historical,scopedReviewsChecked:reviews,selectionLinksChecked:deepLinks}));

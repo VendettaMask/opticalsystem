@@ -230,7 +230,7 @@ internal static class ImageSpaceAnalysisSupport
 
     public static double AfocalDiffractionPupilDiameterMillimeters(Optic optic)
     {
-        if (optic.SurfaceGroup.Items.Any(s => s.Geometry is PolygonGroupGeometry))
+        if (optic.SurfaceGroup.Items.Any(s => s.Geometry is MixedGroupGeometry))
             return TangentialExitPupilDiameter(optic);
         var image = optic.SurfaceGroup.Items[^1].CoordinateSystem;
         var axis = image.ToGlobalDirection(new Vector3D(0, 0, 1));
@@ -258,7 +258,7 @@ internal static class ImageSpaceAnalysisSupport
         // Diffraction uses the traced tangential beam on the chief-normal pupil
         // plane. A geometric stop-image fit provides its axial datum, not its
         // display radius; a one-sided compound pencil avoids a seam jump.
-        var compound = optic.SurfaceGroup.Items.Any(s => s.Geometry is PolygonGroupGeometry);
+        var compound = optic.SurfaceGroup.Items.Any(s => s.Geometry is MixedGroupGeometry);
         var wave = optic.Wavelengths.FirstOrDefault(w => w.IsPrimary) ?? optic.Wavelengths[0];
         var pupils = new[] { new OpticalSystemDesign.Core.Raytrace.PupilSample(0, compound ? 0 : -probe, 1),
             new OpticalSystemDesign.Core.Raytrace.PupilSample(0, probe, 1),
@@ -313,7 +313,7 @@ internal static class ImageSpaceAnalysisSupport
         const double probe = 1e-3;
         // A finite difference across a triangulation seam mixes two paths.
         // Compound pupils use the same chief-to-positive pencil for both axes.
-        var positivePencil = optic.SurfaceGroup.Items.Any(surface => surface.Geometry is PolygonGroupGeometry);
+        var positivePencil = optic.SurfaceGroup.Items.Any(surface => surface.Geometry is MixedGroupGeometry);
         var pencil = WavefrontEngine.GenerateChiefRaySamples(optic, field, wavelength,
             positivePencil ? new[] { (0d, 0d), (probe, 0d), (0d, probe) }
                 : new[] { (-probe, 0d), (probe, 0d), (0d, -probe), (0d, probe) },

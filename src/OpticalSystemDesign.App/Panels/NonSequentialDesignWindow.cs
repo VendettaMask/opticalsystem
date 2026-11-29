@@ -29,7 +29,7 @@ internal sealed class NonSequentialDesignWindow : Window
         _compensation = Box("8"), _truncated = Box("0.001");
     private readonly TextBox _results = new() { IsReadOnly = true, AcceptsReturn = true, TextWrapping = Avalonia.Media.TextWrapping.Wrap };
     private readonly TextBlock _status = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap };
-    private readonly Button _apply = new() { Content = "应用通过验证的候选", IsEnabled = false };
+    private readonly Button _apply = new() { Name = "nsc-design-apply-candidate", Content = "应用通过验证的候选", IsEnabled = false };
     private readonly List<Control> _editable = [];
     private CancellationTokenSource? _cancellation;
     private NonSequentialDesignResult? _candidate;

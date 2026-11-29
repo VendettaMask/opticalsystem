@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b23a9658-3276-443f-a96d-f4daab97f87b" name="allen@DESKTOP-SET3SNR 2026-11-29 16:34:03" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-29T16:34:03.7176130+08:00" queuing="2026-11-29T16:34:03.7176133+08:00" start="2026-11-29T16:33:55.1628666+08:00" finish="2026-11-29T16:34:10.6921351+08:00" />
+  <TestSettings name="default" id="976eebcd-0c72-4d70-9412-34d45bbb1850">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-11-29_16_34_03" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="7a34cbad-2229-4b5f-b44f-c040e9286336" testId="95c50488-c49e-9a20-1653-79e103c47b20" testName="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ChangedSceneCancelsPendingPreviewAndPublishesReplacement(import: False)" computerName="DESKTOP-SET3SNR" duration="00:00:01.9073914" startTime="2026-11-29T16:34:08.5834945+08:00" endTime="2026-11-29T16:34:10.4906834+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7a34cbad-2229-4b5f-b44f-c040e9286336" />
+    <UnitTestResult executionId="ccf1f39f-cbd7-4884-97bc-e1c20d301b32" testId="d142ce85-7f02-9b65-f242-d9a24c046873" testName="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ChangedSceneCancelsPendingPreviewAndPublishesReplacement(import: True)" computerName="DESKTOP-SET3SNR" duration="00:00:01.9865385" startTime="2026-11-29T16:34:06.5973275+08:00" endTime="2026-11-29T16:34:08.5829733+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ccf1f39f-cbd7-4884-97bc-e1c20d301b32" />
+    <UnitTestResult executionId="f737c245-2b5a-4db7-9890-20f6bcdb27fa" testId="1b59bd9d-e041-b52f-7a46-8ca1d9d4f5e2" testName="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis(colorFringes: True)" computerName="DESKTOP-SET3SNR" duration="00:00:02.9040716" startTime="2026-11-29T16:34:03.7038225+08:00" endTime="2026-11-29T16:34:06.5951407+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f737c245-2b5a-4db7-9890-20f6bcdb27fa" />
+    <UnitTestResult executionId="20929440-a7d7-44b3-8f48-2d184c4d4de7" testId="0f9f1180-44c5-284d-3679-aa5b45877f80" testName="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.DisposingEditorCancelsPendingPreview" computerName="DESKTOP-SET3SNR" duration="00:00:00.0912893" startTime="2026-11-29T16:34:10.4912252+08:00" endTime="2026-11-29T16:34:10.5823222+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="20929440-a7d7-44b3-8f48-2d184c4d4de7" />
+    <UnitTestResult executionId="561da756-cee6-4a8a-8e71-5d55f26e5db8" testId="e0535c14-ee13-2a3d-3ebe-fb9842fce844" testName="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis(colorFringes: False)" computerName="DESKTOP-SET3SNR" duration="00:00:04.7705424" startTime="2026-11-29T16:33:58.9300396+08:00" endTime="2026-11-29T16:34:03.6903339+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="561da756-cee6-4a8a-8e71-5d55f26e5db8" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis(colorFringes: False)" storage="d:\projects\opticalsystem\.tmp\nsc-layout-preview\tests\opticalsystemdesign.tests.dll" id="e0535c14-ee13-2a3d-3ebe-fb9842fce844">
+      <Execution id="561da756-cee6-4a8a-8e71-5d55f26e5db8" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-layout-preview\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests" name="ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis(colorFringes: True)" storage="d:\projects\opticalsystem\.tmp\nsc-layout-preview\tests\opticalsystemdesign.tests.dll" id="1b59bd9d-e041-b52f-7a46-8ca1d9d4f5e2">
+      <Execution id="f737c245-2b5a-4db7-9890-20f6bcdb27fa" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-layout-preview\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests" name="ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.DisposingEditorCancelsPendingPreview" storage="d:\projects\opticalsystem\.tmp\nsc-layout-preview\tests\opticalsystemdesign.tests.dll" id="0f9f1180-44c5-284d-3679-aa5b45877f80">
+      <Execution id="20929440-a7d7-44b3-8f48-2d184c4d4de7" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-layout-preview\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests" name="DisposingEditorCancelsPendingPreview" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ChangedSceneCancelsPendingPreviewAndPublishesReplacement(import: False)" storage="d:\projects\opticalsystem\.tmp\nsc-layout-preview\tests\opticalsystemdesign.tests.dll" id="95c50488-c49e-9a20-1653-79e103c47b20">
+      <Execution id="7a34cbad-2229-4b5f-b44f-c040e9286336" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-layout-preview\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests" name="ChangedSceneCancelsPendingPreviewAndPublishesReplacement" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ChangedSceneCancelsPendingPreviewAndPublishesReplacement(import: True)" storage="d:\projects\opticalsystem\.tmp\nsc-layout-preview\tests\opticalsystemdesign.tests.dll" id="d142ce85-7f02-9b65-f242-d9a24c046873">
+      <Execution id="ccf1f39f-cbd7-4884-97bc-e1c20d301b32" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\nsc-layout-preview\tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests" name="ChangedSceneCancelsPendingPreviewAndPublishesReplacement" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="95c50488-c49e-9a20-1653-79e103c47b20" executionId="7a34cbad-2229-4b5f-b44f-c040e9286336" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d142ce85-7f02-9b65-f242-d9a24c046873" executionId="ccf1f39f-cbd7-4884-97bc-e1c20d301b32" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b59bd9d-e041-b52f-7a46-8ca1d9d4f5e2" executionId="f737c245-2b5a-4db7-9890-20f6bcdb27fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0f9f1180-44c5-284d-3679-aa5b45877f80" executionId="20929440-a7d7-44b3-8f48-2d184c4d4de7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e0535c14-ee13-2a3d-3ebe-fb9842fce844" executionId="561da756-cee6-4a8a-8e71-5d55f26e5db8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="5" executed="5" passed="5" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.92]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.40]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.43]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:14.12]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

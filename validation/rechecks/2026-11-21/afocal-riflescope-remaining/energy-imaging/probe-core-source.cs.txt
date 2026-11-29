@@ -1,0 +1,76 @@
+using System.Text.Json;
+using System.Security.Cryptography;
+using OpticalSystemDesign.Core.Analysis;
+using OpticalSystemDesign.Tests;
+if (args.Length > 0 && args[0] == "adaptive")
+{
+    var optic = AfocalEnergyWorkflowTests.Riflescope();
+    var max = args.Length > 1 ? int.Parse(args[1]) : 2048;
+    var maximumRadius = args.Length > 2 ? double.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture)
+        : 10 * Math.PI * 1000 / (180 * 60);
+    var scope = maximumRadius == 0 ? "auto-domain" : "explicit-domain";
+    var folder = Path.GetFullPath("validation/rechecks/2026-11-21/afocal-riflescope-remaining/energy-imaging");
+    var checkpointFolder = Path.Combine(folder, "checkpoints", scope + "-" + max);
+    Directory.CreateDirectory(checkpointFolder);
+    var json = new JsonSerializerOptions { WriteIndented = true,
+        NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals };
+    string Hash(string path) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
+    var identity = new { StartedUtc = DateTimeOffset.UtcNow, CommandArguments = args,
+        SourceSha256 = Hash("src/OpticalSystemDesign.App/Assets/SequentialExamples/Afocal/Afocal Riflescope.ZMX"),
+        SourceFingerprint = PupilSourceIdentity.Capture(optic)!.Fingerprint,
+        CoreAssembly = typeof(DiffractionEngine).Assembly.Location,
+        CoreSha256 = Hash(typeof(DiffractionEngine).Assembly.Location),
+        ProbeAssembly = typeof(AfocalEnergyWorkflowTests).Assembly.Location,
+        ProbeSha256 = Hash(typeof(AfocalEnergyWorkflowTests).Assembly.Location),
+        ProgramSha256 = Hash(".tmp/riflescope-energy-core/Program.cs"), RequestedSampling = 64,
+        MaximumSampling = max, MaximumDistanceMilliradians = maximumRadius };
+    File.WriteAllText(Path.Combine(folder, $"ee-angular-dense-{scope}-{max}-run-identity.json"), JsonSerializer.Serialize(identity, json));
+    var options = new FourierValidationOptions(FourierSamplingMode.Adaptive, max)
+    {
+        TrialCompleted = (step, data, phase) =>
+        {
+            var kind = step.UsesDensePhysicalPupil ? "dense" : "native";
+            File.WriteAllText(Path.Combine(checkpointFolder, $"{kind}-{step.PupilSampling}.json"),
+                JsonSerializer.Serialize(new { Step = step, Phase = phase, Data = data }, json));
+            Console.WriteLine($"{DateTimeOffset.Now:O} COMPLETE {kind}/{step.PupilSampling} phase={step.MaximumPupilPhaseStepWaves:R} rms={step.RelativeRmsChange:R}");
+        }
+    };
+    var analysis = new FourierResultValidationAnalysis(optic, "Diffraction Encircled Energy", 64,
+        n => {
+            Console.WriteLine($"{DateTimeOffset.Now:O} EE sampling {n}");
+            return new DiffractionEncircledEnergyAnalysis(optic, n, Math.Min(2 * n, 2048), 401,
+                maximumDistanceMicrometers: maximumRadius);
+        }, options);
+    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(1200));
+    var data = analysis.GenerateData(timeout.Token);
+    File.WriteAllText($"validation/rechecks/2026-11-21/afocal-riflescope-remaining/energy-imaging/ee-angular-dense-{(maximumRadius == 0 ? "auto-domain" : "explicit-domain")}-adaptive-{max}.json",
+        JsonSerializer.Serialize(data, json));
+    Console.WriteLine($"RESULT {data.Outcome}: {data.OutcomeReason}");
+    Console.WriteLine(JsonSerializer.Serialize(data.Values));
+    return;
+}
+var passed = new List<string>();
+void Run(string name, Action action) { action(); passed.Add(name); Console.WriteLine("PASS " + name); }
+var bounded = new AfocalBoundedEnergyTests();
+Run("bounded angular polychromatic chief", () => bounded.AngularWindowMatchesTheCompleteDenseFourierSum(false, "chief", "encircled", false));
+Run("bounded angular polychromatic centroid nonzero field", () => bounded.AngularWindowMatchesTheCompleteDenseFourierSum(false, "centroid", "ensquared", true));
+Run("bounded angular monochromatic chief nonzero field", () => bounded.AngularWindowMatchesTheCompleteDenseFourierSum(true, "chief", "ensquared", true));
+Run("bounded angular monochromatic centroid", () => bounded.AngularWindowMatchesTheCompleteDenseFourierSum(true, "centroid", "encircled", false));
+Run("bounded angular retained phase guard", bounded.BoundedAngularReadoutRetainsThePupilPhaseGuard);
+Run("bounded angular plane invariance", bounded.AngularWindowIsIndependentOfTheReadoutPlanePosition);
+Run("bounded angular vertex direction reference", bounded.AngularVertexReferenceUsesDirectionRatherThanReadoutHeight);
+Run("dense angular fullFFT poly centroid nonzero field", () => bounded.DenseAngularWindowMatchesAnIndependentFullFftAtNonzeroField(false, "centroid"));
+Run("dense angular fullFFT mono chief nonzero field", () => bounded.DenseAngularWindowMatchesAnIndependentFullFftAtNonzeroField(true, "chief"));
+Run("angular vertex outside independent period rejected", () => bounded.VertexWindowOutsideTheIndependentAngularPeriodIsRejected(false));
+Run("dense angular vertex outside independent period rejected", () => bounded.VertexWindowOutsideTheIndependentAngularPeriodIsRejected(true));
+Run("finite vertex outside independent period rejected", bounded.FiniteVertexWindowOutsideTheIndependentPeriodIsAlsoRejected);
+Run("pixel-area low sampling afocal vertex plane invariance", () => bounded.PixelAreaAngularVertexRetainsAnglesAndIgnoresReadoutTranslation(16, DiffractionEnergyIntegrationConvention.FftCumulative));
+Run("pixel-area explicit convention afocal vertex plane invariance", () => bounded.PixelAreaAngularVertexRetainsAnglesAndIgnoresReadoutTranslation(32, DiffractionEnergyIntegrationConvention.PsfPixelArea));
+Run("dense angular nonuniform spectral weights and wavelength reorder", bounded.DenseAngularSpectralWeightsAreIndependentOfWavelengthListOrder);
+Run("finite spectral chief", () => bounded.FiniteSpectralWindowRetainsTheDenseNormalization("chief"));
+Run("finite spectral centroid", () => bounded.FiniteSpectralWindowRetainsTheDenseNormalization("centroid"));
+var finite = new BoundedCumulativeEnergyTests();
+Run("finite monochromatic bounded centroid", () => finite.CompactPupilWindowMatchesExistingDenseImageWithFullCentroidAndNormalization(false));
+Run("finite monochromatic bounded ideal", () => finite.CompactPupilWindowMatchesExistingDenseImageWithFullCentroidAndNormalization(true));
+File.WriteAllText("validation/rechecks/2026-11-21/afocal-riflescope-remaining/energy-imaging/checks-bounded.json",
+    JsonSerializer.Serialize(passed, new JsonSerializerOptions { WriteIndented = true }));

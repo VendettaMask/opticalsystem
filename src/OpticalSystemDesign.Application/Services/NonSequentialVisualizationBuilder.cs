@@ -125,30 +125,7 @@ internal static class NonSequentialVisualizationBuilder
         NonSequentialObjectDefinition item,
         int number)
     {
-        var localFaces = item.Parameters switch
-        {
-            PlaneRectangleParameters value => Plane(value.WidthMillimeters, value.HeightMillimeters),
-            DetectorRectangleParameters value => Plane(value.WidthMillimeters, value.HeightMillimeters),
-            SphereParameters value => Sphere(value.RadiusMillimeters),
-            CylinderParameters value => Cylinder(value.RadiusMillimeters, value.LengthMillimeters),
-            BoxParameters value => Box(value.WidthMillimeters, value.HeightMillimeters, value.LengthMillimeters),
-            StandardLensParameters value => Lens(value),
-            OpticalSystemDesign.Core.NonSequential.OpticalAssemblyParameters value => OpticalAssembly(value),
-            MeshObjectParameters value => Mesh(document.FindMeshAsset(value.MeshAssetId)),
-            SourceRayParameters or SourcePointParameters or SourceRadialParameters => Plane(0.5, 0.5),
-            SourceRectangleParameters value => Plane(value.WidthMillimeters, value.HeightMillimeters),
-            SourceGaussianParameters value => Ellipse(value.WaistXMillimeters * 2, value.WaistYMillimeters * 2),
-            SourceEllipseParameters value => Ellipse(value.WidthMillimeters, value.HeightMillimeters),
-            SourceTwoAngleParameters value => value.Shape == OpticalSystemDesign.Core.NonSequential.NonSequentialSourceApertureShape.Ellipse
-                ? Ellipse(value.WidthMillimeters, value.HeightMillimeters)
-                : Plane(value.WidthMillimeters, value.HeightMillimeters),
-            SourceVolumeRectangleParameters value => Box(value.WidthMillimeters, value.HeightMillimeters, value.DepthMillimeters),
-            SourceVolumeEllipseParameters value => Ellipsoid(
-                value.SemiAxisXMillimeters, value.SemiAxisYMillimeters, value.SemiAxisZMillimeters),
-            SourceVolumeCylinderParameters value => Cylinder(
-                value.RadiusXMillimeters, value.RadiusYMillimeters, value.LengthMillimeters),
-            _ => Array.Empty<Vector3D[]>()
-        };
+        var localFaces = NonSequentialDisplayGeometry.LocalFaces(document, item);
         var faces = localFaces.Select(face => new SceneSurfaceFace3Dto(
             face.Select(point => ToPoint(document.ToWorldPoint(item.Id, point))).ToArray())).ToArray();
         var rim = localFaces.Length == 1 && localFaces[0].Length > 0
@@ -171,7 +148,7 @@ internal static class NonSequentialVisualizationBuilder
                 DetectorRectangleParameters => SceneSurfaceRenderRole.Detector,
                 _ => SceneSurfaceRenderRole.NonSequentialObject
             },
-            DisplayWavelengthNanometers: SourceDisplayWavelength(document, item));
+            DisplayWavelengthNanometers: SourceDisplayWavelength(document, item), Opacity: item.DisplayOpacity ?? 1);
     }
 
     private static double? SourceDisplayWavelength(
@@ -189,166 +166,9 @@ internal static class NonSequentialVisualizationBuilder
         return double.IsFinite(wavelength) && wavelength > 0 ? wavelength : null;
     }
 
-    private static Vector3D[][] Plane(double width, double height) => new[]
-    {
-        new[]
-        {
-            new Vector3D(-width / 2, -height / 2, 0), new Vector3D(width / 2, -height / 2, 0),
-            new Vector3D(width / 2, height / 2, 0), new Vector3D(-width / 2, height / 2, 0)
-        }
-    };
-
-    private static Vector3D[][] Ellipse(double width, double height) => new[]
-    {
-        Enumerable.Range(0, 32).Select(index => new Vector3D(
-            width / 2 * Math.Cos(2 * Math.PI * index / 32),
-            height / 2 * Math.Sin(2 * Math.PI * index / 32),
-            0)).ToArray()
-    };
-
-    private static Vector3D[][] Box(double width, double height, double length)
-    {
-        var x = width / 2; var y = height / 2; var z = length / 2;
-        var p = new[]
-        {
-            new Vector3D(-x,-y,-z), new Vector3D(x,-y,-z), new Vector3D(x,y,-z), new Vector3D(-x,y,-z),
-            new Vector3D(-x,-y,z), new Vector3D(x,-y,z), new Vector3D(x,y,z), new Vector3D(-x,y,z)
-        };
-        return new[]
-        {
-            new[] { p[0], p[3], p[2], p[1] }, new[] { p[4], p[5], p[6], p[7] },
-            new[] { p[0], p[1], p[5], p[4] }, new[] { p[1], p[2], p[6], p[5] },
-            new[] { p[2], p[3], p[7], p[6] }, new[] { p[3], p[0], p[4], p[7] }
-        };
-    }
-
-    private static Vector3D[][] Cylinder(double radius, double length)
-        => Cylinder(radius, radius, length);
-
-    private static Vector3D[][] Cylinder(double radiusX, double radiusY, double length)
-    {
-        const int count = 32;
-        var lower = Ring(radiusX, radiusY, -length / 2, count);
-        var upper = Ring(radiusX, radiusY, length / 2, count);
-        var faces = new List<Vector3D[]> { lower.Reverse().ToArray(), upper };
-        for (var index = 0; index < count; index++)
-        {
-            var next = (index + 1) % count;
-            faces.Add(new[] { lower[index], lower[next], upper[next], upper[index] });
-        }
-        return faces.ToArray();
-    }
-
-    private static Vector3D[][] Sphere(double radius)
-        => Ellipsoid(radius, radius, radius);
-
-    private static Vector3D[][] Ellipsoid(double radiusX, double radiusY, double radiusZ)
-    {
-        const int latitude = 12;
-        const int longitude = 24;
-        var faces = new List<Vector3D[]>();
-        for (var lat = 0; lat < latitude; lat++)
-        {
-            var a0 = -Math.PI / 2 + Math.PI * lat / latitude;
-            var a1 = -Math.PI / 2 + Math.PI * (lat + 1) / latitude;
-            for (var lon = 0; lon < longitude; lon++)
-            {
-                var p0 = 2 * Math.PI * lon / longitude;
-                var p1 = 2 * Math.PI * (lon + 1) / longitude;
-                faces.Add(new[] { Point(a0, p0), Point(a0, p1), Point(a1, p1), Point(a1, p0) });
-            }
-        }
-        return faces.ToArray();
-        Vector3D Point(double latitudeAngle, double longitudeAngle) => new(
-            radiusX * Math.Cos(latitudeAngle) * Math.Cos(longitudeAngle),
-            radiusY * Math.Cos(latitudeAngle) * Math.Sin(longitudeAngle),
-            radiusZ * Math.Sin(latitudeAngle));
-    }
-
-    private static Vector3D[][] Lens(StandardLensParameters lens)
-    {
-        const int radial = 5;
-        const int angular = 32;
-        var front = new StandardGeometry(lens.FrontRadiusMillimeters, lens.FrontConic);
-        var back = new StandardGeometry(lens.BackRadiusMillimeters, lens.BackConic);
-        var frontRings = Rings(front, 0);
-        var backRings = Rings(back, lens.CenterThicknessMillimeters);
-        var faces = new List<Vector3D[]>();
-        AddSurface(frontRings, reverse: true);
-        AddSurface(backRings, reverse: false);
-        var frontRim = frontRings[^1];
-        var backRim = backRings[^1];
-        for (var index = 0; index < angular; index++)
-        {
-            var next = (index + 1) % angular;
-            faces.Add(new[] { frontRim[index], frontRim[next], backRim[next], backRim[index] });
-        }
-        return faces.ToArray();
-
-        Vector3D[][] Rings(StandardGeometry geometry, double offset)
-        {
-            var values = new Vector3D[radial + 1][];
-            for (var r = 0; r <= radial; r++)
-            {
-                var radius = lens.SemiDiameterMillimeters * r / radial;
-                values[r] = Enumerable.Range(0, angular).Select(index =>
-                {
-                    var angle = 2 * Math.PI * index / angular;
-                    var x = radius * Math.Cos(angle); var y = radius * Math.Sin(angle);
-                    return new Vector3D(x, y, offset + geometry.Sag(x, y));
-                }).ToArray();
-            }
-            return values;
-        }
-        void AddSurface(Vector3D[][] rings, bool reverse)
-        {
-            for (var r = 0; r < radial; r++)
-                for (var index = 0; index < angular; index++)
-                {
-                    var next = (index + 1) % angular;
-                    var face = new[] { rings[r][index], rings[r + 1][index], rings[r + 1][next], rings[r][next] };
-                    faces.Add(reverse ? face.Reverse().ToArray() : face);
-                }
-        }
-    }
-
-    private static Vector3D[][] OpticalAssembly(OpticalSystemDesign.Core.NonSequential.OpticalAssemblyParameters assembly)
-    {
-        const int angular = 24, radial = 4; var result = new List<Vector3D[]>(); var rims = new List<Vector3D[]>();
-        for (int faceIndex = 0; faceIndex < assembly.Interfaces.Count; faceIndex++)
-        {
-            var rings = Enumerable.Range(0, radial + 1).Select(i => Enumerable.Range(0, angular).Select(j =>
-                assembly.EvaluateSurfacePoint(faceIndex, (double)i / radial, 2 * Math.PI * j / angular)).ToArray()).ToArray();
-            for (int i = 0; i < radial; i++) for (int j = 0; j < angular; j++) result.Add([rings[i][j], rings[i][(j + 1) % angular], rings[i + 1][(j + 1) % angular], rings[i + 1][j]]);
-            rims.Add(rings[^1]);
-        }
-        for (int i = 0; i < rims.Count - 1; i++)
-            if (!assembly.IsAmbientRegion(i))
-                for (int j = 0; j < angular; j++) result.Add([rims[i][j], rims[i][(j + 1) % angular], rims[i + 1][(j + 1) % angular], rims[i + 1][j]]);
-        return result.ToArray();
-    }
-
-    private static Vector3D[][] Mesh(NonSequentialMeshAsset asset)
-    {
-        const int maximumDisplayTriangles = 50_000;
-        var geometry = asset.GetGeometry();
-        var stride = Math.Max(1, (int)Math.Ceiling(geometry.Triangles.Count / (double)maximumDisplayTriangles));
-        return geometry.Triangles
-            .Where((_, index) => index % stride == 0)
-            .Select(triangle => new[]
-            {
-                geometry.Vertices[triangle.A],
-                geometry.Vertices[triangle.B],
-                geometry.Vertices[triangle.C]
-            })
-            .ToArray();
-    }
-
-    private static Vector3D[] Ring(double radiusX, double radiusY, double z, int count) => Enumerable.Range(0, count)
-        .Select(index => new Vector3D(radiusX * Math.Cos(2 * Math.PI * index / count), radiusY * Math.Sin(2 * Math.PI * index / count), z)).ToArray();
-
     private static string Material(NonSequentialObjectDefinition item) => item.Parameters switch
     {
+        OpticalSystemDesign.Core.NonSequential.TorusSurfaceParameters { Solid: true } value => value.Material,
         SphereParameters value => value.Material,
         CylinderParameters value => value.Material,
         BoxParameters value => value.Material,
@@ -358,7 +178,7 @@ internal static class NonSequentialVisualizationBuilder
         DetectorRectangleParameters => "DETECTOR",
         PlaneRectangleParameters value => value.MaterialAfter,
         SourceRayParameters or SourcePointParameters or SourceRectangleParameters or SourceGaussianParameters
-            or SourceEllipseParameters or SourceTwoAngleParameters or SourceRadialParameters
+            or SourceEllipseParameters or OpticalSystemDesign.Core.NonSequential.SourceDiodeParameters or SourceTwoAngleParameters or SourceRadialParameters
             or SourceVolumeRectangleParameters or SourceVolumeEllipseParameters
             or SourceVolumeCylinderParameters => "SOURCE",
         _ => string.Empty

@@ -1,0 +1,362 @@
+{
+  "scope": "68 unique targeted cases: first batch plus specific final caption rechecks; no duplicate counting",
+  "runs": [
+    {
+      "file": "results/afocal-audit-verified.trx",
+      "passed": 67,
+      "failed": 1,
+      "total": 68
+    },
+    {
+      "file": "results/afocal-audit-caption-recheck.trx",
+      "passed": 3,
+      "failed": 0,
+      "total": 3
+    }
+  ],
+  "unique": 68,
+  "passed": 68,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalImageSpaceAnalysisTests.RmsVsFocusUsesDioptersAndAngularSpotRadiusForAfocalImageSpace",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalImageSpaceAnalysisTests.ThroughFocusSpotUsesDioptersAndAngularSpotRadiusForAfocalImageSpace",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AnalysisGuiContractTests.ThroughFocusSpotBuildsVisibleFiveColumnMatrix",
+      "outcome": "Passed",
+      "run": "afocal-audit-caption-recheck.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.UserGuideMathematicsTests.EveryActualAnalysisHasAnExistingCalculationChapterAndEveryFormulaHasOutlines",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalImageSpaceAnalysisTests.FourierMtfUsesAngularSpatialFrequencyForAfocalImageSpace",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.ImagingParametersDeclareTheActualAngularOrLengthScale(afocal: True)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.ThroughFocusAimingTests.NominalFocusHasTheSameAcceptedRaysAsStandardSpot(aiming: False, polarized: True)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.UserGuidePanelTests.UserGuideIsAPersistableWorkspaceDocumentType",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalRelativeIlluminationTests.AfocalApplicabilityIsIndependentOfQuadratureAndPolarization(sampling: FiniteImageCosine)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.ThroughFocusHeadersUseTypedDefocusEvenWhenPaneTitlesChange(afocal: True)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.RealPsfControlAxesUseTheTypedSeriesLabel(afocal: True, analysis: \"Huygens PSF\", builder: \"BuildHuygensPsfPlot\")",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.ThroughFocusAimingTests.PhysicalObscurationStillRemovesRaysInEveryDefocusPlane",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"zh-CN\", theme: \"Dark\", width: 1200)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.PsfFooterUsesTypedExtentAndCentroidWithoutReadingFormattedRows(afocal: True, language: \"ja-JP\")",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"ja-JP\", theme: \"Light\", width: 1200)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalImageSpaceAnalysisTests.HuygensPsfUsesAngularSamplingForAfocalImageSpace",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalImageSpaceAnalysisTests.ReferenceSphereWavefrontFallsBackToChiefRayPlaneForAfocalImageSpace",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.PhysicalRayIntersectionsKeepLengthUnitsWhileGridFieldTangentsAreDimensionless",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.ThroughFocusAimingTests.NominalFocusHasTheSameAcceptedRaysAsStandardSpot(aiming: True, polarized: False)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.PsfFooterUsesTypedExtentAndCentroidWithoutReadingFormattedRows(afocal: False, language: \"zh-CN\")",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.PsfFooterUsesTypedExtentAndCentroidWithoutReadingFormattedRows(afocal: True, language: \"en-US\")",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.ManualScalesAndDefocusMetadataUseOnlyTheActiveImageUnit(afocal: True)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.RealPsfControlAxesUseTheTypedSeriesLabel(afocal: False, analysis: \"Huygens PSF\", builder: \"BuildHuygensPsfPlot\")",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.DirectImageApisRejectAfocalUnitsBeforeChangingSourcePixels",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalRelativeIlluminationTests.AfocalApplicabilityIsIndependentOfQuadratureAndPolarization(sampling: AdaptivePupil)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.ThroughFocusAimingTests.FocusMetricUsesTheSameNominalPupilAsSpotMetric(aiming: True)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.PsfFooterUsesTypedExtentAndCentroidWithoutReadingFormattedRows(afocal: True, language: \"zh-CN\")",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.ThroughFocusAimingTests.FocusMetricUsesTheSameNominalPupilAsSpotMetric(aiming: False)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.PsfFooterUsesTypedExtentAndCentroidWithoutReadingFormattedRows(afocal: False, language: \"ja-JP\")",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"en-US\", theme: \"Light\", width: 1200)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.SpreadAndHuygensMtfPublishTheirTrueManualScaleAndPitch(afocal: True)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.ThroughFocusHeadersUseTypedDefocusEvenWhenPaneTitlesChange(afocal: False)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.UserGuidePanelTests.CalculationFilterNavigationAndEmptySearchStayConsistent",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.AfocalImagePipelinesDoNotEnterLengthBasedImagingEvenWithoutIllumination(analysis: \"Partially Coherent Image Analysis\", illumination: False)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.AfocalImagePipelinesDoNotEnterLengthBasedImagingEvenWithoutIllumination(analysis: \"Geometric Bitmap Image Analysis\", illumination: True)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.AfocalImagePipelinesDoNotEnterLengthBasedImagingEvenWithoutIllumination(analysis: \"Image Simulation\", illumination: False)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.AfocalImagePipelinesDoNotEnterLengthBasedImagingEvenWithoutIllumination(analysis: \"Geometric Image Analysis\", illumination: True)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.UserGuidePanelTests.ChapterContentsMoveWithTheViewportAndKeepWorking",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalImageSpaceAnalysisTests.SpotDiagramUsesAngularCoordinatesForAfocalImageSpace",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalImageSpaceAnalysisTests.RayFanUsesAngularAberrationForAfocalImageSpace",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalRelativeIlluminationTests.RawProjectedAreaIsNotRenamedAsAfocalRelativeIllumination",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"zh-CN\", theme: \"Light\", width: 520)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.AfocalImagePipelinesDoNotEnterLengthBasedImagingEvenWithoutIllumination(analysis: \"Extended Diffraction Image Analysis\", illumination: True)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.MatrixSpotCaptionUsesTheActualCoordinateUnit(afocal: True)",
+      "outcome": "Passed",
+      "run": "afocal-audit-caption-recheck.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.AfocalImagePipelinesDoNotEnterLengthBasedImagingEvenWithoutIllumination(analysis: \"Geometric Image Analysis\", illumination: False)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.UserGuidePanelTests.GuideIsSearchableLocalizedAndCoversEveryRegisteredCommand",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.AfocalImagePipelinesDoNotEnterLengthBasedImagingEvenWithoutIllumination(analysis: \"Image Simulation\", illumination: True)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.ThroughFocusAimingTests.NominalFocusHasTheSameAcceptedRaysAsStandardSpot(aiming: True, polarized: True)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.RealPsfControlAxesUseTheTypedSeriesLabel(afocal: True, analysis: \"PSF\", builder: \"BuildFftPsfPlot\")",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.MatrixSpotCaptionUsesTheActualCoordinateUnit(afocal: False)",
+      "outcome": "Passed",
+      "run": "afocal-audit-caption-recheck.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.AfocalImagePipelinesDoNotEnterLengthBasedImagingEvenWithoutIllumination(analysis: \"Partially Coherent Image Analysis\", illumination: True)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.AfocalImagePipelinesDoNotEnterLengthBasedImagingEvenWithoutIllumination(analysis: \"Extended Diffraction Image Analysis\", illumination: False)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.AfocalImagePipelinesDoNotEnterLengthBasedImagingEvenWithoutIllumination(analysis: \"Geometric Bitmap Image Analysis\", illumination: False)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.ImagingParametersDeclareTheActualAngularOrLengthScale(afocal: False)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalImageSpaceAnalysisTests.MtfThroughFocusUsesDioptersAndAngularFrequencyForAfocalImageSpace",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.SpreadAndHuygensMtfPublishTheirTrueManualScaleAndPitch(afocal: False)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"zh-CN\", theme: \"Light\", width: 1440)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.RealPsfControlAxesUseTheTypedSeriesLabel(afocal: False, analysis: \"PSF\", builder: \"BuildFftPsfPlot\")",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalImageSpaceAnalysisTests.WavefrontUsesChiefRayPlaneForAfocalImageSpace",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalRelativeIlluminationTests.AfocalImageWeightingRejectsTheSameQuantityBeforeChangingPixels",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.ManualScalesAndDefocusMetadataUseOnlyTheActiveImageUnit(afocal: False)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.FiniteImageSimulationRemainsAvailable",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalRelativeIlluminationTests.AfocalApplicabilityIsIndependentOfQuadratureAndPolarization(sampling: UniformImageCosine)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.ThroughFocusAimingTests.NominalFocusHasTheSameAcceptedRaysAsStandardSpot(aiming: False, polarized: False)",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.UserGuidePanelTests.EveryLocalizedScreenshotIsEmbeddedAndDecodes",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalImageSpaceAnalysisTests.FftPsfUsesAngularSamplingForAfocalImageSpace",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.AfocalIntermediatePhysicalSurfaceKeepsLengthDefocus",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    },
+    {
+      "name": "OpticalSystemDesign.Tests.AfocalAnalysisAuditTests.PsfFooterUsesTypedExtentAndCentroidWithoutReadingFormattedRows(afocal: False, language: \"en-US\")",
+      "outcome": "Passed",
+      "run": "afocal-audit-verified.trx"
+    }
+  ]
+}

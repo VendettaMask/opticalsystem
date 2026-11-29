@@ -67,7 +67,7 @@ public sealed class NonSequentialImportAssetSpectrumTests
     }
 
     [Theory]
-    [InlineData("mixed")]
+    [InlineData("invalid-flag")]
     [InlineData("missing-vertex")]
     [InlineData("open-volume")]
     public void InvalidPolygonResourcesDoNotPublishPartialScenes(string fault)
@@ -75,14 +75,21 @@ public sealed class NonSequentialImportAssetSpectrumTests
         using var files = new CameraSensorFileTests.TemporaryFiles();
         var payload = fault switch
         {
-            "mixed" => Cube.Replace("R 1 2 3 4 0", "R 1 2 3 4 1"),
+            "invalid-flag" => Cube.Replace("R 1 2 3 4 0", "R 1 2 3 4 2"),
             "missing-vertex" => Cube.Replace("R 1 2 3 4", "R 99 2 3 4"),
             _ => Cube.Replace("R 1 2 3 4 0 0", "")
         };
         File.WriteAllText(files.Path("cube.pob"), payload);
         var source = files.Path("source.zmx"); File.WriteAllText(source, Header + "NSOH NSC_POBJ 0 0 cube.pob\nNSOP 0 0 0 0 0 0 N-BK7\nNSOD 1 1\nNSOD 2 1\n");
         var result = ZemaxNonSequentialReader.Read(source); Assert.False(result.CanApply); Assert.Null(result.Document);
-        Assert.Contains(result.Diagnostics, d => d.Blocking && d.Code == "ObjectDefinition");
+        var code = fault == "open-volume" ? "PolygonVolumeTopology" : "ObjectDefinition";
+        Assert.Contains(result.Diagnostics, d => d.Blocking && d.Code == code);
+        if (fault == "open-volume")
+        {
+            var preview = result.OpenDocument();
+            Assert.False(Assert.Single(preview.MeshAssets).IsClosed);
+            Assert.Throws<NotSupportedException>(preview.RequireTraceableScene);
+        }
     }
 
     [Theory]

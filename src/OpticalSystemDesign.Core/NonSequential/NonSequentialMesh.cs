@@ -16,14 +16,23 @@ public enum NonSequentialMeshUnit
     Inch
 }
 
-public readonly record struct NonSequentialMeshTriangle(int A, int B, int C, int FaceNumber = 1);
+public enum MeshFacetInteraction : byte
+{
+    Inherit,
+    Reflect,
+    Absorb
+}
+
+public readonly record struct NonSequentialMeshTriangle(int A, int B, int C, int FaceNumber = 1,
+    MeshFacetInteraction Interaction = MeshFacetInteraction.Inherit);
 
 public sealed record NonSequentialMeshHit(
     double Distance,
     Vector3D Point,
     Vector3D Normal,
     int FaceNumber,
-    bool Entering);
+    bool Entering,
+    MeshFacetInteraction Interaction = MeshFacetInteraction.Inherit);
 
 public sealed class NonSequentialMeshAsset
 {
@@ -256,7 +265,8 @@ public sealed class NonSequentialMeshGeometry
 
 public static class NonSequentialMeshCodec
 {
-    private const ushort Version = 1;
+    private const ushort GeometryVersion = 1;
+    private const ushort FacetInteractionVersion = 2;
     private const int HeaderLength = 20;
     private static readonly byte[] Magic = "STARMESH"u8.ToArray();
 
@@ -274,7 +284,9 @@ public static class NonSequentialMeshCodec
                 "STARMESH vertex or triangle count exceeds the supported range.");
         }
 
-        var length = HeaderLength + ((long)vertices.Count * 24) + ((long)triangles.Count * 16);
+        var hasInteractions = triangles.Any(t => t.Interaction != MeshFacetInteraction.Inherit);
+        var triangleStride = hasInteractions ? 17 : 16;
+        var length = HeaderLength + ((long)vertices.Count * 24) + ((long)triangles.Count * triangleStride);
         if (length > NonSequentialStlImporter.MaximumInputBytes)
         {
             throw new ArgumentOutOfRangeException(
@@ -296,7 +308,7 @@ public static class NonSequentialMeshCodec
                 || triangle.B < 0 || triangle.B >= vertices.Count
                 || triangle.C < 0 || triangle.C >= vertices.Count
                 || triangle.A == triangle.B || triangle.B == triangle.C || triangle.A == triangle.C
-                || triangle.FaceNumber <= 0)
+                || triangle.FaceNumber <= 0 || !Enum.IsDefined(triangle.Interaction))
             {
                 throw new ArgumentException(
                     $"STARMESH triangle {index + 1} has invalid indices or face number.",
@@ -306,7 +318,7 @@ public static class NonSequentialMeshCodec
 
         var data = new byte[checked((int)length)];
         Magic.CopyTo(data, 0);
-        BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(8, 2), Version);
+        BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(8, 2), hasInteractions ? FacetInteractionVersion : GeometryVersion);
         BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(10, 2), 0);
         BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(12, 4), vertices.Count);
         BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(16, 4), triangles.Count);
@@ -325,7 +337,8 @@ public static class NonSequentialMeshCodec
             BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(offset + 4, 4), triangle.B);
             BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(offset + 8, 4), triangle.C);
             BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(offset + 12, 4), triangle.FaceNumber);
-            offset += 16;
+            if (hasInteractions) data[offset + 16] = (byte)triangle.Interaction;
+            offset += triangleStride;
         }
 
         return data;
@@ -344,7 +357,7 @@ public static class NonSequentialMeshCodec
         var flags = BinaryPrimitives.ReadUInt16LittleEndian(data.Slice(10, 2));
         var vertexCount = BinaryPrimitives.ReadInt32LittleEndian(data.Slice(12, 4));
         var triangleCount = BinaryPrimitives.ReadInt32LittleEndian(data.Slice(16, 4));
-        if (version != Version || flags != 0
+        if (version is not (GeometryVersion or FacetInteractionVersion) || flags != 0
             || vertexCount <= 0 || vertexCount > NonSequentialStlImporter.MaximumVertexCount
             || triangleCount <= 0
             || triangleCount > NonSequentialStlImporter.MaximumTriangleCount)
@@ -352,7 +365,8 @@ public static class NonSequentialMeshCodec
             throw new InvalidDataException("内嵌网格数据的版本或集合大小无效。");
         }
 
-        var expectedLength = HeaderLength + ((long)vertexCount * 24) + ((long)triangleCount * 16);
+        var triangleStride = version == FacetInteractionVersion ? 17 : 16;
+        var expectedLength = HeaderLength + ((long)vertexCount * 24) + ((long)triangleCount * triangleStride);
         if (data.Length != expectedLength)
         {
             throw new InvalidDataException("内嵌网格数据已截断或包含多余字节。");
@@ -380,18 +394,19 @@ public static class NonSequentialMeshCodec
                 BinaryPrimitives.ReadInt32LittleEndian(data.Slice(offset, 4)),
                 BinaryPrimitives.ReadInt32LittleEndian(data.Slice(offset + 4, 4)),
                 BinaryPrimitives.ReadInt32LittleEndian(data.Slice(offset + 8, 4)),
-                BinaryPrimitives.ReadInt32LittleEndian(data.Slice(offset + 12, 4)));
+                BinaryPrimitives.ReadInt32LittleEndian(data.Slice(offset + 12, 4)),
+                version == FacetInteractionVersion ? (MeshFacetInteraction)data[offset + 16] : MeshFacetInteraction.Inherit);
             if (triangles[index].A < 0 || triangles[index].A >= vertexCount
                 || triangles[index].B < 0 || triangles[index].B >= vertexCount
                 || triangles[index].C < 0 || triangles[index].C >= vertexCount
                 || triangles[index].A == triangles[index].B
                 || triangles[index].B == triangles[index].C
                 || triangles[index].A == triangles[index].C
-                || triangles[index].FaceNumber <= 0)
+                || triangles[index].FaceNumber <= 0 || !Enum.IsDefined(triangles[index].Interaction))
             {
                 throw new InvalidDataException($"内嵌网格三角形 {index + 1} 的索引或面编号无效。");
             }
-            offset += 16;
+            offset += triangleStride;
         }
 
         return new NonSequentialMeshGeometry(vertices, triangles);
@@ -482,7 +497,7 @@ public static class NonSequentialStlImporter
         ArgumentNullException.ThrowIfNull(vertices); ArgumentNullException.ThrowIfNull(triangles);
         if (triangles.Any(t => t.A < 0 || t.B < 0 || t.C < 0 || t.A >= vertices.Count || t.B >= vertices.Count || t.C >= vertices.Count))
             throw new InvalidDataException("Invalid native mesh vertex index.");
-        return BuildAsset(triangles.Select(t => new RawTriangle(vertices[t.A], vertices[t.B], vertices[t.C], t.FaceNumber)).ToArray(),
+        return BuildAsset(triangles.Select(t => new RawTriangle(vertices[t.A], vertices[t.B], vertices[t.C], t.FaceNumber, t.Interaction)).ToArray(),
             name, sourceFormat, 1, CancellationToken.None);
     }
 
@@ -830,7 +845,7 @@ public static class NonSequentialStlImporter
                 duplicate++;
                 continue;
             }
-            triangles.Add(new NonSequentialMeshTriangle(a, b, c, item.FaceNumber));
+            triangles.Add(new NonSequentialMeshTriangle(a, b, c, item.FaceNumber, item.Interaction));
         }
 
         if (triangles.Count == 0)
@@ -1204,7 +1219,8 @@ public static class NonSequentialStlImporter
     private static double Dot(Vector3D left, Vector3D right) =>
         left.X * right.X + left.Y * right.Y + left.Z * right.Z;
 
-    private readonly record struct RawTriangle(Vector3D A, Vector3D B, Vector3D C, int FaceNumber = 1);
+    private readonly record struct RawTriangle(Vector3D A, Vector3D B, Vector3D C, int FaceNumber = 1,
+        MeshFacetInteraction Interaction = MeshFacetInteraction.Inherit);
     private readonly record struct Point2(double X, double Y);
     private readonly record struct VertexKey(long X, long Y, long Z);
     private readonly record struct FaceKey(int A, int B, int C)
@@ -1284,7 +1300,7 @@ internal sealed class NonSequentialTriangleBvh
                 origin + direction * distance,
                 normal,
                 triangle.FaceNumber,
-                Dot(direction, normal) < 0);
+                Dot(direction, normal) < 0, triangle.Interaction);
         }
         return hit;
     }

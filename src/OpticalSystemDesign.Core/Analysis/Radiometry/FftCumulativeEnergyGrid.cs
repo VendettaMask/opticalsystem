@@ -14,6 +14,8 @@ internal interface IBoundedFftEnergyImageGrid : IEnergyImageGrid
     int WindowSize { get; }
     double ImagePitch { get; }
     double BinWidth { get; }
+    IReadOnlyList<int> StoredPupilWidths => [];
+    IReadOnlyList<int> IlluminatedPupilNodes => [];
 }
 
 /// <summary>

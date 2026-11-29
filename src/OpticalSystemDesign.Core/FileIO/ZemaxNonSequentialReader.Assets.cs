@@ -11,11 +11,12 @@ public static partial class ZemaxNonSequentialReader
             || reference.Any(c => c < 32 || "/\\:<>\"|?*".Contains(c))) return null;
         var relativeFolders = Path.GetExtension(reference).ToLowerInvariant() switch
         {
+            ".tob" => new[] { "Objects/Tabulated Objects" },
             ".pob" => new[] { "Objects/Polygon Objects" },
             ".uda" => new[] { "Objects/Apertures" },
             ".ies" => new[] { "Objects/Sources/IESNA", "Sources/IESNA" },
             ".dat" or ".ray" => new[] { "Objects/Sources/Source Files", "Sources/Source Files" },
-            ".bmp" or ".png" or ".jpg" or ".jpeg" => new[] { "Objects/Bitmaps", "Images" },
+            ".bmp" or ".png" or ".jpg" or ".jpeg" => new[] { "Objects/Bitmaps", "IMAFiles", "Images" },
             _ => Array.Empty<string>()
         };
         var current = new DirectoryInfo(directory);
@@ -36,11 +37,51 @@ public static partial class ZemaxNonSequentialReader
         return null;
     }
 
+    private static IReadOnlyList<NscApertureVertex> ReadPolygonAperture(string encoded)
+    {
+        if (encoded.Length > 128 * 1024) throw new InvalidDataException("口径文件超过读取限额。");
+        var vertices = new List<NscApertureVertex>();
+        var closed = false;
+        var text = ZemaxZmxReader.Decode(Convert.FromBase64String(encoded));
+        foreach (var raw in text.Split('\n'))
+        {
+            var fields = Tokens(raw.Split('!', 2)[0]);
+            if (fields.Count == 0) continue;
+            if (fields[0].Equals("BRK", StringComparison.OrdinalIgnoreCase))
+            {
+                closed |= vertices.Count > 0;
+                continue;
+            }
+            if (fields[0].Equals("POL", StringComparison.OrdinalIgnoreCase) && fields.Count == 6 && vertices.Count == 0)
+            {
+                var count = Integer(fields[4]);
+                var radius = Number(fields[3]);
+                if (count is < 3 or > 256 || radius <= 0) throw new InvalidDataException("正多边形口径无效。");
+                var cx = Number(fields[1]); var cy = Number(fields[2]); var angle = Number(fields[5]) * Math.PI / 180;
+                for (var i = 0; i < count; i++)
+                    vertices.Add(new(cx + radius * Math.Cos(angle + i * 2 * Math.PI / count),
+                        cy + radius * Math.Sin(angle + i * 2 * Math.PI / count)));
+                closed = true;
+                continue;
+            }
+            if (fields[0].Equals("LIN", StringComparison.OrdinalIgnoreCase)) fields.RemoveAt(0);
+            if (fields.Count != 2) throw new InvalidDataException("尚未支持此自定义口径记录。");
+            var x = Number(fields[0]); var y = Number(fields[1]);
+            if (Math.Abs(x) < 1e-6 && Math.Abs(y) < 1e-6)
+            {
+                closed |= vertices.Count > 0;
+                continue;
+            }
+            if (closed || vertices.Count >= 256) throw new InvalidDataException("该自定义口径包含多个轮廓或过多顶点。");
+            vertices.Add(new(x, y));
+        }
+        return vertices;
+    }
+
     private static (NonSequentialMeshAsset Mesh, NonSequentialSurfaceBehavior Behavior) ReadPolygon(
-        string path, double scale, bool volume, NonSequentialSurfaceBehavior materialBehavior)
+        string text, string reference, double scale, bool volume, NonSequentialSurfaceBehavior materialBehavior)
     {
         if (!double.IsFinite(scale) || scale <= 0) throw new InvalidDataException("多边形缩放必须为正有限值。");
-        var text = BoundedFile.ReadAllText(path, 1024 * 1024, "Polygon object");
         var indices = new Dictionary<int, int>(); var vertices = new List<Vector3D>();
         var triangles = new List<NonSequentialMeshTriangle>();
         var behaviors = new HashSet<NonSequentialSurfaceBehavior>();
@@ -68,25 +109,39 @@ public static partial class ZemaxNonSequentialReader
                         _ => throw new InvalidDataException("多边形面的交互标记无效。")
                     };
                     behaviors.Add(behavior);
+                    var interaction = flag switch
+                    {
+                        -1 => MeshFacetInteraction.Absorb,
+                        1 => MeshFacetInteraction.Reflect,
+                        _ => MeshFacetInteraction.Inherit
+                    };
                     var nativeFace = t.Count == count + 3 ? Integer(t[count + 2]) : 0;
                     if (nativeFace < 0 || nativeFace == int.MaxValue) throw new InvalidDataException("多边形面编号无效。");
                     // STARMESH reserves positive face identities; native zero is represented by one.
                     int Vertex(int i) => indices.TryGetValue(Integer(t[i]), out var index) ? index
                         : throw new InvalidDataException("多边形面引用了未定义顶点。");
-                    triangles.Add(new(Vertex(1), Vertex(2), Vertex(3), nativeFace + 1));
-                    if (count == 4) triangles.Add(new(Vertex(1), Vertex(3), Vertex(4), nativeFace + 1));
+                    triangles.Add(new(Vertex(1), Vertex(2), Vertex(3), nativeFace + 1, interaction));
+                    if (count == 4) triangles.Add(new(Vertex(1), Vertex(3), Vertex(4), nativeFace + 1, interaction));
                     break;
                 case "I": case "C": case "N": break;
                 default: throw new InvalidDataException($"未知多边形资源记录：{t[0]}");
             }
             if (vertices.Count > 16384 || triangles.Count > 8192) throw new InvalidDataException("多边形资源超过几何预算。");
         }
-        if (behaviors.Count != 1) throw new InvalidDataException("多边形的混合逐面交互需要单独映射。");
-        var selected = behaviors.Single();
+        if (behaviors.Count == 0) throw new InvalidDataException("多边形资源缺少面。");
+        var uniform = behaviors.Count == 1;
+        var selected = uniform ? behaviors.Single() : materialBehavior;
+        if (uniform)
+        {
+            for (var i = 0; i < triangles.Count; i++)
+                triangles[i] = triangles[i] with { Interaction = MeshFacetInteraction.Inherit };
+        }
+        else if (!behaviors.Contains(NonSequentialSurfaceBehavior.Refractive) && selected == NonSequentialSurfaceBehavior.Refractive)
+        {
+            selected = NonSequentialSurfaceBehavior.Absorbing;
+        }
         if (!volume && selected == NonSequentialSurfaceBehavior.Refractive) throw new InvalidDataException("开放多边形不能作为体折射介质。");
-        var mesh = NonSequentialStlImporter.FromGeometry(vertices, triangles, Path.GetFileName(path), "POB/triangles/1");
-        if (volume && (!mesh.IsClosed || !mesh.IsManifold || !mesh.IsOrientable || mesh.HasSelfIntersections))
-            throw new InvalidDataException("多边形体未形成有效闭合边界。");
+        var mesh = NonSequentialStlImporter.FromGeometry(vertices, triangles, reference, uniform ? "POB/triangles/1" : "POB/triangles/2");
         return (mesh, selected);
     }
 }

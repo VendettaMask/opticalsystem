@@ -194,7 +194,7 @@ public sealed partial class MainWindow
     private IEnumerable<Control> EditorMenuItems()
     {
         MenuItem Item(string name, Func<Task> action)
-        { var item = new MenuItem { Header = UiLocalization.Text(name) }; AutomationProperties.SetName(item, name); item.Click += (_, _) => TrackOperation(action); return item; }
+        { var item = UiLocalization.BindMenuItem(new MenuItem(), name); AutomationProperties.SetName(item, name); item.Click += (_, _) => TrackOperation(action); return item; }
         var undo = Item("撤销", () => { RestoreEditorHistory(false); return Task.CompletedTask; }); _undoCommands.Add(undo); yield return undo;
         var redo = Item("重做", () => { RestoreEditorHistory(true); return Task.CompletedTask; }); _redoCommands.Add(redo); yield return redo;
         yield return new Separator();

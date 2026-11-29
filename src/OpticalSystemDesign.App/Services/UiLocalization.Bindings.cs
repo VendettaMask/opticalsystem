@@ -123,7 +123,7 @@ internal static partial class UiLocalization
             var value = line[(separator + 1)..];
             var displayKey = AnalysisMetric(key);
             var field = key.Split('.').Last();
-            if (field is "分析" or "参考" or "方法" or "颜色显示" or "显示缩放" or "显示为" or "Type" or "偏振")
+            if (field is "分析" or "参考" or "方法" or "颜色显示" or "显示缩放" or "显示为" or "Type" or "偏振" or "状态")
                 value = Text(value);
             return displayKey + (CurrentLanguage == English ? ": " : "：") + value;
         }));

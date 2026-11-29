@@ -35,8 +35,8 @@
     {
       "index": 19,
       "key": "Diffraction Encircled Energy",
-      "disposition": "unresolved",
-      "reason": "旧默认64瞳孔采样被相位保护拒绝，不能因原生显示了一条曲线就绕过保护。显式Adaptive从64到1024的最大相位步仍为0.652891波，高于0.5波保护；1024与512的相对RMS变化0.005529也高于既定0.001目标。2048此前并非超时，而是高档bounded路径只支持有限像方，错误拒绝本镜头；该缺陷正在扩展为真实角Fourier窗口，修复后须重新验证相位及收敛。自动模式的afocal排除尚未解除。",
+      "disposition": "fixed",
+      "reason": "旧64采样存在相位混叠，高档路径又错误只允许有限像方；兼容expanded网格的真实瞳孔密度仅随√N增长，盲目升名义档位仍不能在预算内收敛。已修真实mrad有界Fourier窗、非零场投影、全图Parseval/质心及谱权，并复用固定物理瞳孔支持的早恢复。正式Runtime Automatic原0–5mrad、全3场×3波长在dense512/1024两档相位0.290934/0.148031波已解析，RMS变化0.000497957923低于0.001，使用16,760,832/100,000,000 nominal cells；自动返回1024真实密度曲线，Fixed64及显式上限64仍报告诊断。当前mrad自动范围与原生10角分及原名义采样约定不同；这是全域数值自收敛证据，未冒称原生逐点认证。",
       "currentImageViewed": true,
       "nativeImageViewed": true,
       "capturedSettings": {
@@ -59,12 +59,46 @@
       "evidence": [
         "ee-adaptive-512.json",
         "ee-adaptive-1024.json",
-        "ee-adaptive-2048-interrupted.log",
+        "ee-adaptive-2048-before-fix.log",
+        "ee-angular-window-adaptive-2048.json",
+        "ee-angular-window-adaptive-2048.log",
+        "checks-bounded.json",
+        "checks-bounded.log",
+        "angular-window-source-identity.json",
+        "ee-runtime-automatic-default.json",
+        "ee-runtime-automatic-default.log",
+        "ee-runtime-automatic-default-run-identity.json",
+        "checkpoints/runtime-automatic-default/native-64.json",
+        "checkpoints/runtime-automatic-default/dense-512.json",
+        "checkpoints/runtime-automatic-default/dense-1024.json",
+        "checks-pixel-spectral.json",
+        "checks-factory-guards.json",
+        "checks-factory-guards.log",
+        "probe-runtime-source.cs.txt",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/diffraction-encircled-energy.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/diffraction-encircled-energy.JPG"
       ],
-      "updatedImage": null,
-      "validationScope": "Targeted shared-Core contracts and frozen screenshot review; no new native numerical capture"
+      "updatedImage": "diffraction-encircled-energy-recovered.png",
+      "validationScope": "One owned Runtime Automatic full 3-field x 3-wavelength 0-5 mrad run with startup Source/Core/Application identity, fixed-domain phase and RMS validation; no new native numerical capture",
+      "updatedSettings": {
+        "FourierSamplingMode": "Automatic",
+        "PupilSampling": "64",
+        "ImageSampling": "128",
+        "NumPoints": "401",
+        "WavelengthNumber": "0",
+        "FieldNumber": "0",
+        "Reference": "centroid",
+        "Type": "encircled",
+        "MaximumDistanceMicrometers": "0"
+      },
+      "validatedResult": {
+        "actualPhysicalPupilSampling": 1024,
+        "maximumDistanceMilliradians": 5,
+        "relativeRmsChange": 0.0004979579229916369,
+        "maximumAbsoluteChange": 0.0022506092697651137,
+        "evaluatedNominalPupilCells": 16760832,
+        "maximumNominalPupilCells": 100000000
+      }
     },
     {
       "index": 20,

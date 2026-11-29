@@ -44,20 +44,31 @@ public sealed class AfocalRelativeIlluminationTests
     }
 
     [Fact]
-    public void AfocalImageWeightingRejectsTheSameQuantityBeforeChangingPixels()
+    public void AngularDetectorWeightsPixelsWithTransmittedPower()
     {
-        var optic = Cone(); optic.ImageSpaceAfocal = true;
+        var optic = Cone();
+        optic.ImageSpaceAfocal = true;
         double[,] pixels = { { 1, .5 }, { .25, .75 } };
-        var original = pixels.Cast<double>().ToArray();
-        var failure = Assert.Throws<AnalysisDataUnavailableException>(() =>
-            ImageSimulationEngine.ApplyRelativeIllumination(pixels, optic, optic.Wavelengths[0], .1, .1, 10, 0, 0));
-        Assert.Equal(IlluminationMetrics.RelativeIlluminationNotApplicableReason(optic), failure.Reason);
-        Assert.Equal(original, pixels.Cast<double>());
-        var data = new ImageSimulationAnalysis(optic, new ImageSimulationConfig { ImageWidth = 16, ImageHeight = 16 }).GenerateData();
-        Assert.Equal(AnalysisOutcome.Unavailable, data.Outcome);
-        Assert.Contains(failure.Reason, data.OutcomeReason);
-        Assert.DoesNotContain("reduce the image field", data.OutcomeReason);
-        Assert.Empty(data.PlotSeries);
+        ImageSimulationEngine.ApplyRelativeIllumination(pixels, optic, optic.Wavelengths[0], .1, .1, 10, 0, 0);
+        Assert.All(pixels.Cast<double>(), power => Assert.InRange(power, 0, 1));
+        Assert.True(pixels.Cast<double>().Max() > 0);
+    }
+
+    [Fact]
+    public void AngularDetectorChangesFieldCoverageAtFixedPitchWithoutResizingTheSource()
+    {
+        var optic = Cone();
+        optic.ImageSpaceAfocal = true;
+        var wave = optic.Wavelengths[0];
+        var normal = ImageSimulationEngine.GenerateDistortionGrid(optic, wave, 31, 31, 5, 1,
+            detectorPitch: .00005);
+        var large = ImageSimulationEngine.GenerateDistortionGrid(optic, wave, 31, 31, 5, 1,
+            detectorPitch: .00005, detectorWidth: 41, detectorHeight: 41);
+        var coarse = ImageSimulationEngine.GenerateDistortionGrid(optic, wave, 31, 31, 5, 1,
+            detectorPitch: .0001);
+        Assert.Equal(normal[15, 20], large[20, 25]);
+        Assert.Equal(normal[15, 25], coarse[15, 20]);
+        Assert.True(Math.Abs(coarse[15, 20].X - coarse[15, 15].X) > 1e-5);
     }
 
     [Fact]

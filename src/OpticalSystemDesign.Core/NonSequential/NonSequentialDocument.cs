@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Coordinates;
 
@@ -24,7 +25,11 @@ public enum NonSequentialObjectKind
     SourceVolumeEllipse,
     SourceVolumeCylinder,
     OpticalAssembly,
-    Null
+    Null,
+    ConicSurface,
+    ConeShell,
+    TorusSurface,
+    SourceDiode
 }
 
 public enum NonSequentialSourceApertureShape
@@ -66,7 +71,11 @@ public sealed record NonSequentialTraceSettings(
     int RandomSeed = 1,
     bool SplitFresnelRays = true,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool UsePolarization = false,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool CoherentDetection = false);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool CoherentDetection = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? MaximumIntersectionsPerRay = null)
+{
+    public bool UseUnpolarizedFresnel { get; init; } = true;
+}
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
 [JsonDerivedType(typeof(SourceRayParameters), "source-ray")]
@@ -74,11 +83,15 @@ public sealed record NonSequentialTraceSettings(
 [JsonDerivedType(typeof(SourceRectangleParameters), "source-rectangle")]
 [JsonDerivedType(typeof(SourceGaussianParameters), "source-gaussian")]
 [JsonDerivedType(typeof(SourceEllipseParameters), "source-ellipse")]
+[JsonDerivedType(typeof(SourceDiodeParameters), "source-diode")]
 [JsonDerivedType(typeof(SourceTwoAngleParameters), "source-two-angle")]
 [JsonDerivedType(typeof(SourceRadialParameters), "source-radial")]
 [JsonDerivedType(typeof(SourceVolumeRectangleParameters), "source-volume-rectangle")]
 [JsonDerivedType(typeof(SourceVolumeEllipseParameters), "source-volume-ellipse")]
 [JsonDerivedType(typeof(SourceVolumeCylinderParameters), "source-volume-cylinder")]
+[JsonDerivedType(typeof(TorusSurfaceParameters), "torus-surface")]
+[JsonDerivedType(typeof(ConeShellParameters), "cone-shell")]
+[JsonDerivedType(typeof(ConicSurfaceParameters), "conic-sheet")]
 [JsonDerivedType(typeof(PlaneRectangleParameters), "plane-rectangle")]
 [JsonDerivedType(typeof(SphereParameters), "sphere")]
 [JsonDerivedType(typeof(CylinderParameters), "cylinder")]
@@ -93,6 +106,9 @@ public abstract record NonSequentialObjectParameters
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NonSequentialWaveplate? Waveplate { get; init; }
 }
+
+public sealed record ConeShellParameters(double Z1 = 0, double R1 = 1, double Z2 = 5, double R2 = 2,
+    NonSequentialSurfaceBehavior Behavior = NonSequentialSurfaceBehavior.Reflective) : NonSequentialObjectParameters;
 
 public sealed record NullObjectParameters : NonSequentialObjectParameters;
 public sealed record NonSequentialWaveplate(string ExtraordinaryMaterial, Vector3D LocalAxis)
@@ -125,7 +141,11 @@ public sealed record SourcePointParameters(
     int WavelengthNumber = 1,
     double ConeHalfAngleDegrees = 20,
     int LayoutRayCount = 20,
-    int AnalysisRayCount = 10_000) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
+    int AnalysisRayCount = 10_000) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public PhotometricSourceDistribution? Photometry { get; init; }
+}
 
 public sealed record SourceRectangleParameters(
     double WidthMillimeters = 10,
@@ -190,7 +210,10 @@ public sealed record SourceRadialParameters(
     double PowerWatts = 1,
     int WavelengthNumber = 1,
     int LayoutRayCount = 20,
-    int AnalysisRayCount = 10_000) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount)
+    int AnalysisRayCount = 10_000,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] double XHalfWidth = 0,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] double YHalfWidth = 0,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool CubicAngularProfile = false) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount)
 {
     private static readonly IReadOnlyList<SourceRadialSample> DefaultDistribution =
         Array.AsReadOnly(new[] { new SourceRadialSample(0, 1), new SourceRadialSample(30, 0) });
@@ -262,7 +285,10 @@ public sealed record CylinderParameters(
     double RadiusMillimeters = 10,
     double LengthMillimeters = 20,
     string Material = "N-BK7",
-    NonSequentialSurfaceBehavior Behavior = NonSequentialSurfaceBehavior.Refractive) : NonSequentialObjectParameters;
+    NonSequentialSurfaceBehavior Behavior = NonSequentialSurfaceBehavior.Refractive) : NonSequentialObjectParameters
+{
+    public CylinderEndPlanes? EndPlanes { get; init; }
+}
 
 public sealed record BoxParameters(
     double WidthMillimeters = 20,
@@ -278,7 +304,13 @@ public sealed record StandardLensParameters(
     double BackConic = 0,
     double CenterThicknessMillimeters = 5,
     double SemiDiameterMillimeters = 10,
-    string Material = "N-BK7") : NonSequentialObjectParameters;
+    string Material = "N-BK7",
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? FrontClearRadius = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? BackClearRadius = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ToroidalLensFootprint? Toroid = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] FresnelLensProfile? Fresnel = null) : NonSequentialObjectParameters;
+
+public sealed record ToroidalLensFootprint(double XHalfWidth, double FrontRotationRadius, double BackRotationRadius);
 
 public sealed record MeshObjectParameters(
     Guid MeshAssetId,
@@ -298,6 +330,10 @@ public sealed record DetectorRectangleParameters(
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool RecordColor { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public int PolarizationComponent { get; init; }
+    public double AngularXMinDegrees { get; init; } = -90;
+    public double AngularXMaxDegrees { get; init; } = 90;
+    public double AngularYMinDegrees { get; init; } = -90;
+    public double AngularYMaxDegrees { get; init; } = 90;
 }
 
 public sealed record NonSequentialObjectDefinition(
@@ -312,6 +348,9 @@ public sealed record NonSequentialObjectDefinition(
     NonSequentialObjectParameters Parameters,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] NonSequentialSurfaceBsdf? SurfaceBsdf = null)
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? DisplayOpacity { get; init; }
+
     public static NonSequentialObjectDefinition Create(NonSequentialObjectKind kind, string? name = null, Guid? id = null) => new(
         id ?? Guid.NewGuid(),
         string.IsNullOrWhiteSpace(name) ? DefaultName(kind) : name.Trim(),
@@ -334,6 +373,7 @@ public sealed record NonSequentialObjectDefinition(
         NonSequentialObjectKind.SourceEllipse => new SourceEllipseParameters(
             AngularHalfAngleDegrees: 0,
             AngularDistribution: NonSequentialSurfaceSourceAngularDistribution.VirtualPoint),
+        NonSequentialObjectKind.SourceDiode => new SourceDiodeParameters(new(), new()),
         NonSequentialObjectKind.SourceTwoAngle => new SourceTwoAngleParameters(),
         NonSequentialObjectKind.SourceRadial => new SourceRadialParameters(),
         NonSequentialObjectKind.SourceVolumeRectangle => new SourceVolumeRectangleParameters(
@@ -342,6 +382,9 @@ public sealed record NonSequentialObjectDefinition(
             AngularDistribution: NonSequentialVolumeSourceAngularDistribution.UniformSphere),
         NonSequentialObjectKind.SourceVolumeCylinder => new SourceVolumeCylinderParameters(
             AngularDistribution: NonSequentialVolumeSourceAngularDistribution.UniformSphere),
+        NonSequentialObjectKind.TorusSurface => new TorusSurfaceParameters(),
+        NonSequentialObjectKind.ConeShell => new ConeShellParameters(),
+        NonSequentialObjectKind.ConicSurface => new ConicSurfaceParameters(),
         NonSequentialObjectKind.PlaneRectangle => new PlaneRectangleParameters(),
         NonSequentialObjectKind.Sphere => new SphereParameters(),
         NonSequentialObjectKind.Cylinder => new CylinderParameters(),
@@ -360,11 +403,15 @@ public sealed record NonSequentialObjectDefinition(
         NonSequentialObjectKind.SourceRectangle => "矩形光源",
         NonSequentialObjectKind.SourceGaussian => "高斯光源",
         NonSequentialObjectKind.SourceEllipse => "椭圆面光源",
+        NonSequentialObjectKind.SourceDiode => "二极管阵列光源",
         NonSequentialObjectKind.SourceTwoAngle => "双角度面光源",
         NonSequentialObjectKind.SourceRadial => "径向分布光源",
         NonSequentialObjectKind.SourceVolumeRectangle => "矩形体光源",
         NonSequentialObjectKind.SourceVolumeEllipse => "椭球体光源",
         NonSequentialObjectKind.SourceVolumeCylinder => "圆柱体光源",
+        NonSequentialObjectKind.TorusSurface => "圆环面",
+        NonSequentialObjectKind.ConeShell => "锥形薄壳",
+        NonSequentialObjectKind.ConicSurface => "圆锥曲面",
         NonSequentialObjectKind.PlaneRectangle => "矩形平面",
         NonSequentialObjectKind.Sphere => "球体",
         NonSequentialObjectKind.Cylinder => "圆柱体",
@@ -406,8 +453,10 @@ public sealed class NonSequentialDocument
         string ambientMaterial = "Air",
         NonSequentialTraceSettings? traceSettings = null,
         IReadOnlyList<NonSequentialMeshAsset>? meshAssets = null,
-        NonSequentialOrganization? organization = null)
+        NonSequentialOrganization? organization = null,
+        ZemaxNscSource? zemaxSource = null)
     {
+        ZemaxSource = zemaxSource;
         Name = string.IsNullOrWhiteSpace(name) ? "Non-Sequential Scene" : name.Trim();
         AmbientMaterial = string.IsNullOrWhiteSpace(ambientMaterial) ? "Air" : ambientMaterial.Trim();
         TraceSettings = traceSettings ?? new NonSequentialTraceSettings();
@@ -422,6 +471,8 @@ public sealed class NonSequentialDocument
         Validate();
     }
 
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ZemaxNscSource? ZemaxSource { get; }
     public string Name { get; set; }
     public string AmbientMaterial { get; set; }
     public NonSequentialTraceSettings TraceSettings { get; set; }
@@ -447,7 +498,7 @@ public sealed class NonSequentialDocument
         AmbientMaterial,
         TraceSettings,
         _meshAssets.ToArray(),
-        Organization);
+        Organization, ZemaxSource);
 
     public NonSequentialMeshAsset FindMeshAsset(Guid id) =>
         MeshAssetLookup.TryGetValue(id, out var asset)
@@ -649,6 +700,12 @@ public sealed class NonSequentialDocument
         return direction;
     }
 
+    public void RequireTraceableScene()
+    {
+        if (ZemaxSource is { } source)
+            throw new NotSupportedException($"此文件暂不支持完整追迹。{source.Blockers[0].Message}");
+    }
+
     public void Validate()
     {
         if (_objects.Sum(o => (long)(o.SurfaceBsdf?.MeasuredData?.PayloadPointCount ?? 0)) > Scattering.MeasuredBsdfData.MaximumDocumentPoints)
@@ -737,6 +794,8 @@ public sealed class NonSequentialDocument
             throw new InvalidDataException($"非序列对象“{item.Name}”的公共数据或引用无效。");
         }
 
+        if (item.DisplayOpacity is double opacity && (!double.IsFinite(opacity) || opacity is < 0 or > 1))
+            throw new InvalidDataException("非序列对象的不透明度无效。");
         var coordinate = item.LocalCoordinateSystem;
         RequireFinite(coordinate.Origin.X, coordinate.Origin.Y, coordinate.Origin.Z,
             coordinate.RotationXDegrees, coordinate.RotationYDegrees, coordinate.RotationZDegrees);
@@ -802,11 +861,15 @@ public sealed class NonSequentialDocument
             (NonSequentialObjectKind.SourceRectangle, SourceRectangleParameters) => true,
             (NonSequentialObjectKind.SourceGaussian, SourceGaussianParameters) => true,
             (NonSequentialObjectKind.SourceEllipse, SourceEllipseParameters) => true,
+            (NonSequentialObjectKind.SourceDiode, SourceDiodeParameters) => true,
             (NonSequentialObjectKind.SourceTwoAngle, SourceTwoAngleParameters) => true,
             (NonSequentialObjectKind.SourceRadial, SourceRadialParameters) => true,
             (NonSequentialObjectKind.SourceVolumeRectangle, SourceVolumeRectangleParameters) => true,
             (NonSequentialObjectKind.SourceVolumeEllipse, SourceVolumeEllipseParameters) => true,
             (NonSequentialObjectKind.SourceVolumeCylinder, SourceVolumeCylinderParameters) => true,
+            (NonSequentialObjectKind.TorusSurface, TorusSurfaceParameters) => true,
+            (NonSequentialObjectKind.ConeShell, ConeShellParameters) => true,
+            (NonSequentialObjectKind.ConicSurface, ConicSurfaceParameters) => true,
             (NonSequentialObjectKind.PlaneRectangle, PlaneRectangleParameters) => true,
             (NonSequentialObjectKind.Sphere, SphereParameters) => true,
             (NonSequentialObjectKind.Cylinder, CylinderParameters) => true,
@@ -839,11 +902,11 @@ public sealed class NonSequentialDocument
                 break;
             case SourcePointParameters point:
                 ValidateSource(name, point);
-                RequireRange(point.ConeHalfAngleDegrees, 0, 90, name);
+                point.Photometry?.Validate();
+                RequireRange(point.ConeHalfAngleDegrees, 0, 180, name);
                 break;
             case SourceRectangleParameters rectangle:
                 ValidateSource(name, rectangle);
-                RequirePositive(rectangle.WidthMillimeters, rectangle.HeightMillimeters);
                 RequireRange(rectangle.AngularHalfAngleDegrees, 0, 90, name);
                 ValidateSurfaceSourceDistribution(
                     name,
@@ -866,7 +929,6 @@ public sealed class NonSequentialDocument
                 break;
             case SourceEllipseParameters ellipse:
                 ValidateSource(name, ellipse);
-                RequirePositive(ellipse.WidthMillimeters, ellipse.HeightMillimeters);
                 RequireRange(ellipse.AngularHalfAngleDegrees, 0, 90, name);
                 ValidateSurfaceSourceDistribution(
                     name,
@@ -882,6 +944,10 @@ public sealed class NonSequentialDocument
                     ellipse.WidthMillimeters / 2,
                     ellipse.HeightMillimeters / 2);
                 break;
+            case SourceDiodeParameters diode:
+                ValidateSource(name, diode);
+                diode.Validate();
+                break;
             case SourceTwoAngleParameters twoAngle:
                 ValidateSource(name, twoAngle);
                 RequirePositive(twoAngle.WidthMillimeters, twoAngle.HeightMillimeters);
@@ -892,7 +958,12 @@ public sealed class NonSequentialDocument
                 break;
             case SourceRadialParameters radial:
                 ValidateSource(name, radial);
-                ValidateRadialDistribution(name, radial.Distribution);
+                if (!double.IsFinite(radial.XHalfWidth) || !double.IsFinite(radial.YHalfWidth))
+                    throw new InvalidDataException($"径向光源“{name}”的发光面尺寸无效。");
+                if (radial.CubicAngularProfile && (radial.Distribution.Count is < 5 or > 181
+                    || radial.Distribution[^1].AngleDegrees > 90 || radial.Distribution[^1].AngleDegrees - radial.Distribution[0].AngleDegrees < 0.1))
+                    throw new InvalidDataException($"径向光源“{name}”的样条样本或角度范围无效。");
+                ValidateRadialDistribution(name, radial.Distribution, radial.CubicAngularProfile);
                 break;
             case SourceVolumeRectangleParameters volumeRectangle:
                 ValidateSource(name, volumeRectangle);
@@ -912,6 +983,18 @@ public sealed class NonSequentialDocument
                 RequireRange(volumeCylinder.AngularHalfAngleDegrees, 0, 90, name);
                 ValidateVolumeSourceDistribution(name, volumeCylinder.AngularDistribution);
                 break;
+            case TorusSurfaceParameters torus:
+                torus.Validate();
+                break;
+            case ConeShellParameters shell:
+                RequireFinite(shell.Z1, shell.R1, shell.Z2, shell.R2);
+                if (Math.Min(shell.R1, shell.R2) < 0 || Math.Max(shell.R1, shell.R2) == 0 ||
+                    shell.Z1 == shell.Z2 && shell.R1 == shell.R2 || !Enum.IsDefined(shell.Behavior))
+                    throw new InvalidDataException("锥形薄壳的两端坐标或交互无效。");
+                break;
+            case ConicSurfaceParameters sheet:
+                sheet.Validate();
+                break;
             case PlaneRectangleParameters plane:
                 RequirePositive(plane.WidthMillimeters, plane.HeightMillimeters);
                 RequireMaterials(name, plane.MaterialBefore, plane.MaterialAfter);
@@ -922,6 +1005,7 @@ public sealed class NonSequentialDocument
                 break;
             case CylinderParameters cylinder:
                 RequirePositive(cylinder.RadiusMillimeters, cylinder.LengthMillimeters);
+                cylinder.EndPlanes?.Validate(cylinder.RadiusMillimeters, cylinder.LengthMillimeters);
                 RequireMaterials(name, cylinder.Material);
                 break;
             case BoxParameters box:
@@ -931,6 +1015,17 @@ public sealed class NonSequentialDocument
             case StandardLensParameters lens:
                 RequireFinite(lens.FrontRadiusMillimeters, lens.BackRadiusMillimeters, lens.FrontConic, lens.BackConic);
                 RequirePositive(lens.CenterThicknessMillimeters, lens.SemiDiameterMillimeters);
+                lens.Fresnel?.Validate(lens);
+                if (lens.Toroid is { } shape)
+                {
+                    RequireFinite(shape.XHalfWidth, shape.FrontRotationRadius, shape.BackRotationRadius);
+                    if (lens.FrontClearRadius.HasValue || lens.BackClearRadius.HasValue)
+                        throw new InvalidDataException("环面透镜的净口径由其外轮廓定义。");
+                    _ = ToroidalLensBoundary.Bounds(lens);
+                }
+                foreach (var clear in new[] { lens.FrontClearRadius, lens.BackClearRadius }.OfType<double>())
+                    if (!double.IsFinite(clear) || clear <= 0 || clear > lens.SemiDiameterMillimeters)
+                        throw new InvalidDataException("透镜净口径超出机械边缘。");
                 RequireMaterials(name, lens.Material);
                 break;
             case OpticalAssemblyParameters:
@@ -941,7 +1036,9 @@ public sealed class NonSequentialDocument
                     throw new InvalidDataException($"网格对象“{name}”引用不存在的网格资产。");
                 }
                 RequireMaterials(name, mesh.Material);
-                if (mesh.Behavior == NonSequentialSurfaceBehavior.Refractive
+                // A source-backed preview can display the supplied facets of an unclosed volume.
+                // RequireTraceableScene rejects tracing until all volume boundaries are supported.
+                if (ZemaxSource is null && mesh.Behavior == NonSequentialSurfaceBehavior.Refractive
                     && (!asset.IsClosed || !asset.IsManifold || !asset.IsConnected || !asset.IsOrientable
                         || asset.HasSelfIntersections || asset.SignedVolumeCubicMillimeters <= 0))
                 {
@@ -950,6 +1047,13 @@ public sealed class NonSequentialDocument
                 break;
             case DetectorRectangleParameters detector:
                 RequirePositive(detector.WidthMillimeters, detector.HeightMillimeters);
+                if (!double.IsFinite(detector.AngularXMinDegrees) || !double.IsFinite(detector.AngularXMaxDegrees) ||
+                    !double.IsFinite(detector.AngularYMinDegrees) || !double.IsFinite(detector.AngularYMaxDegrees) ||
+                    detector.AngularXMinDegrees < -90 || detector.AngularXMaxDegrees > 90 ||
+                    detector.AngularYMinDegrees < -90 || detector.AngularYMaxDegrees > 90 ||
+                    detector.AngularXMinDegrees >= detector.AngularXMaxDegrees ||
+                    detector.AngularYMinDegrees >= detector.AngularYMaxDegrees)
+                    throw new InvalidDataException("探测器角域必须为 -90° 到 90° 内的非空区间。");
                 if (detector.PolarizationComponent is < 0 or > 9) throw new InvalidDataException("探测器偏振分量必须在0到9之间。");
                 if (detector.IncidentSurface is { } port && (port.Frame is not null || port.SurfaceGeometry is not null || port.RadiusMillimeters != 0 || port.Film is not Coatings.NoneCoatingModel
                     || NonSequentialOpticalInterface.Identity(port.MaterialBefore) != NonSequentialOpticalInterface.Identity(port.MaterialAfter)))
@@ -1057,11 +1161,11 @@ public sealed class NonSequentialDocument
             gaussianY,
             sourceX,
             sourceY,
-            minimumXHalfWidth,
-            minimumYHalfWidth);
-        if (cosineExponent is < 0 or > 100 || gaussianX < 0 || gaussianY < 0
+            minimumXHalfWidth, minimumYHalfWidth, outerXHalfWidth, outerYHalfWidth);
+        if (outerXHalfWidth < 0 || outerYHalfWidth < 0 || cosineExponent is < 0 or > 100 || gaussianX < 0 || gaussianY < 0
             || minimumXHalfWidth < 0 || minimumYHalfWidth < 0
-            || minimumXHalfWidth >= outerXHalfWidth || minimumYHalfWidth >= outerYHalfWidth
+            || minimumXHalfWidth > 0 && minimumXHalfWidth >= outerXHalfWidth
+            || minimumYHalfWidth > 0 && minimumYHalfWidth >= outerYHalfWidth
             || (minimumXHalfWidth == 0) != (minimumYHalfWidth == 0))
         {
             throw new InvalidDataException($"光源“{name}”的 Zemax 风格分布参数超出允许范围。");
@@ -1103,10 +1207,10 @@ public sealed class NonSequentialDocument
         }
     }
 
-    private static void ValidateRadialDistribution(string name, IReadOnlyList<SourceRadialSample> samples)
+    private static void ValidateRadialDistribution(string name, IReadOnlyList<SourceRadialSample> samples, bool boundedRange)
     {
         if (samples.Count is < 2 or > 4_096
-            || Math.Abs(samples[0].AngleDegrees) > 1e-12
+            || !boundedRange && Math.Abs(samples[0].AngleDegrees) > 1e-12
             || samples.Any(sample => !double.IsFinite(sample.AngleDegrees)
                 || !double.IsFinite(sample.RelativeIntensity)
                 || sample.AngleDegrees < 0 || sample.AngleDegrees > 180
@@ -1121,7 +1225,8 @@ public sealed class NonSequentialDocument
 
     private static void ValidateTraceSettings(NonSequentialTraceSettings settings)
     {
-        if (settings.LayoutRaysPerSource <= 0 || settings.LayoutRaysPerSource > 10_000
+        if (settings.MaximumIntersectionsPerRay is <= 0 or > MaximumSegmentsPerRay
+            || settings.LayoutRaysPerSource <= 0 || settings.LayoutRaysPerSource > 10_000
             || settings.AnalysisRaysPerSource <= 0 || settings.AnalysisRaysPerSource > 1_000_000
             || settings.MaximumTotalSourceRays <= 0 || settings.MaximumTotalSourceRays > 10_000_000
             || settings.MaximumSegmentsPerRay <= 0 || settings.MaximumSegmentsPerRay > MaximumSegmentsPerRay
@@ -1138,7 +1243,7 @@ public sealed class NonSequentialDocument
             ? item
             : throw new KeyNotFoundException($"Non-sequential object '{id}' was not found.");
 
-    private int IndexOf(Guid id)
+    internal int IndexOf(Guid id)
     {
         var index = _objects.FindIndex(item => item.Id == id);
         return index >= 0 ? index : throw new KeyNotFoundException($"Non-sequential object '{id}' was not found.");

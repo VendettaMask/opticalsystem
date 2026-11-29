@@ -1,0 +1,58 @@
+{
+  "Scope": "Read-only performance diagnosis, not an optimization or numerical precision acceptance. No product source changed.",
+  "SettingsSource": "Saved Image Simulation settings read once from current user preferences; no preference writes.",
+  "BackgroundExecution": "BelowNormal, restricted to two logical processors; 45-second cap per calculation. Timing differences are diagnostic, not controlled machine-wide benchmarks.",
+  "NameControls": [
+    {
+      "Source": "Image Simulation/Example 2, Double Gauss Experimental Arrangement.ZMX",
+      "OriginalSeconds": 22.6860688,
+      "RenamedSeconds": 24.8806606,
+      "IdenticalImageHash": true,
+      "ImageSha256": "9346411790C0BFE540EE1E3ECECE8C18C1F4AAEADFB4829B4385EA70864B82CF"
+    },
+    {
+      "Source": "Image Simulation/Example 1, A singlet eyepiece.ZMX",
+      "OriginalSeconds": 1.5507846,
+      "RenamedSeconds": 2.6739958,
+      "IdenticalImageHash": true,
+      "ImageSha256": "7BEB351821240926E047BBDBEDEF7B81ED7ED24B9968ED80262CC078383787FF"
+    },
+    {
+      "Source": "Objectives/Double Gauss 28 degree field.zmx",
+      "OriginalSeconds": 0.2542863,
+      "RenamedSeconds": 0.1594657,
+      "IdenticalImageHash": true,
+      "ImageSha256": "A77051DBE059C62C1A4DBBC032A9912A5730DC356C5B04B5F9DF1CB72B219E71"
+    }
+  ],
+  "Profile": {
+    "Checkpoints": 30815565,
+    "RecordedStackSamples": 3056,
+    "ParaxialPhaseStackSamples": 2832,
+    "SamplingRule": "Capture one call stack per 10000 cancellation checkpoints; counts are not CPU-time percentages."
+  },
+  "CoreHashes": {
+    "no-ri": "D245899EADA9E33AA3C99B6669089623B04ACE8C5D379A3F1FAE6784F00B555F",
+    "full": "D245899EADA9E33AA3C99B6669089623B04ACE8C5D379A3F1FAE6784F00B555F",
+    "stacks": "D245899EADA9E33AA3C99B6669089623B04ACE8C5D379A3F1FAE6784F00B555F",
+    "rename": "D245899EADA9E33AA3C99B6669089623B04ACE8C5D379A3F1FAE6784F00B555F"
+  },
+  "ApplicationHashes": {
+    "no-ri": "0940096E38FB60CE23FCA6697C56C61F2E6AD9C2ECAD8DE5A0D6515F5683AB14",
+    "full": "0940096E38FB60CE23FCA6697C56C61F2E6AD9C2ECAD8DE5A0D6515F5683AB14",
+    "stacks": "896129E8E95AAE2AF422D01E9F3E68221D7EE98AD09E8BCB8E8C6A8F7702CD04",
+    "rename": "896129E8E95AAE2AF422D01E9F3E68221D7EE98AD09E8BCB8E8C6A8F7702CD04"
+  },
+  "Verdict": "No file-name/example-number dispatch found in the audited image-simulation path. Expensive paraxial beam OPD integration runs during geometric image simulation and is repeated by relative illumination. Root cause identified; no performance fix applied.",
+  "ArtifactsSha256": {
+    "no-ri.json": "26b043a91b67a90f664fcfae15f0e3b9e8435faa39e474c110927d064da8c0c8",
+    "full.json": "c6d3df7de61155cdf55750a8f659ed9444f900f2148ea3c7d3f130c9622070c7",
+    "stacks.json": "973bf64a2fec5225631d60e7cf633a70b94f19d08a8f1212ad5bd144cfabe83c",
+    "rename.json": "12121c70ec58db686c31113f2b06ec9969977f27518665af8ffb55da7b996917",
+    "selected-settings.json": "394216fb3ac7e0e41e0aef292f67db76d94795ddb6acdeccc788891f7c14c925"
+  },
+  "DocumentationCheck": {
+    "LocalLinks": 18,
+    "Missing": []
+  }
+}

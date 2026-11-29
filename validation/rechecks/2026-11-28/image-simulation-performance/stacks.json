@@ -1,0 +1,148 @@
+{
+  "Scope": "Read-only, same-settings image simulation stage timings. No optical precision certification.",
+  "CoreSha256": "D245899EADA9E33AA3C99B6669089623B04ACE8C5D379A3F1FAE6784F00B555F",
+  "ApplicationSha256": "896129E8E95AAE2AF422D01E9F3E68221D7EE98AD09E8BCB8E8C6A8F7702CD04",
+  "Worker": "BelowNormal, two logical processors; each stage capped at 45 seconds",
+  "Mode": "stacks",
+  "Results": [
+    {
+      "Source": "Image Simulation/Example 2, Double Gauss Experimental Arrangement.ZMX",
+      "SourceSha256": "3962D9E97F2DDC49ED8ACE0B15D72014E03D7292D9CBB32880C196AB8DA3B04A",
+      "Name": "Double Gauss Experimental Arrangement",
+      "Surfaces": 14,
+      "FieldDefinition": 1,
+      "RayAimingEnabled": true,
+      "Settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5185\u7F6E\u56FE\u50CF",
+        "SourceFile": "",
+        "ImageWidth": "64",
+        "ImageHeight": "48",
+        "FieldHeight": "15",
+        "Oversampling": "\u65E0",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "\u65E0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "1 - On axis",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "3",
+        "PsfGridRows": "3",
+        "UsePolarization": "False",
+        "AberrationMode": "\u51E0\u4F55\u7684",
+        "ApplyFixedApertures": "True",
+        "RelativeIllumination": "False",
+        "DisplayAs": "\u4EFF\u771F\u56FE",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0",
+        "DetectorXPixels": "0",
+        "DetectorYPixels": "0",
+        "CompressFrame": "False",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "Seconds": 19.3006895,
+      "TimedOut": false,
+      "Measured": {
+        "Outcome": 0,
+        "OutcomeReason": null,
+        "ImageSha256": "9346411790C0BFE540EE1E3ECECE8C18C1F4AAEADFB4829B4385EA70864B82CF",
+        "Values": {
+          "Pipeline": "EigenPSF spatially variable convolution (Geometric) \u002B geometric distortion \u002B lateral color",
+          "OutputShape": "(1, 3, 48, 64)",
+          "EffectiveAberrationMode": "Geometric",
+          "MeanAbsoluteChange": 0.4250155403534332,
+          "MaximumOutputValue": 1
+        }
+      },
+      "Error": null,
+      "Checkpoints": 30815565,
+      "StackSamples": [
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceIncidentGeometry \u003C- Beam.Aim \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Integrand|1 \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Simpson|2 \u003C- ParaxialPhaseTrace.Evaluate \u003C- ParaxialLensInteractionModel.Interact \u003C- OpticalSurface.TraceRayState \u003C- SequentialRayTracer.TraceSequentialSurface \u003C- \u003C\u003Ec__DisplayClass7_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1",
+          "Value": 2087
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceIncidentGeometry \u003C- Beam.Aim \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Integrand|1 \u003C- ParaxialPhaseTrace.Evaluate \u003C- ParaxialLensInteractionModel.Interact \u003C- OpticalSurface.TraceRayState \u003C- SequentialRayTracer.TraceSequentialSurface \u003C- \u003C\u003Ec__DisplayClass7_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1",
+          "Value": 295
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Integrand|1 \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Simpson|2 \u003C- ParaxialPhaseTrace.Evaluate \u003C- ParaxialLensInteractionModel.Interact \u003C- OpticalSurface.TraceRayState \u003C- SequentialRayTracer.TraceSequentialSurface \u003C- \u003C\u003Ec__DisplayClass7_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1",
+          "Value": 121
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceIncidentGeometry \u003C- Beam.Aim \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Integrand|1 \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Simpson|2 \u003C- ParaxialPhaseTrace.Evaluate \u003C- ParaxialLensInteractionModel.Interact \u003C- OpticalSurface.TraceRayState \u003C- SequentialRayTracer.TraceSequentialSurface \u003C- \u003C\u003Ec__DisplayClass7_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1 \u003C- SequentialRayTracer.TraceSurfaceMajor \u003C- SequentialRayTracer.Trace \u003C- SpotAnalysisEngine.SelectSamples \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.GenerateBasis \u003C- ImageSimulationEngine.Simulate",
+          "Value": 111
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceToSurface \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass18_0.\u003CGenerateNormalizedPupilSamples\u003Eg__GenerateRay|1",
+          "Value": 107
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceIncidentGeometry \u003C- Beam.Aim \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Integrand|1 \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Simpson|2 \u003C- ParaxialPhaseTrace.Evaluate \u003C- ParaxialLensInteractionModel.Interact \u003C- OpticalSurface.TraceRayState \u003C- SequentialRayTracer.TraceSequentialSurface \u003C- \u003C\u003Ec__DisplayClass7_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1 \u003C- SequentialRayTracer.TraceSurfaceMajor \u003C- SequentialRayTracer.Trace \u003C- SpotAnalysisEngine.SelectSamples \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.ComputeGeometricPsf \u003C- ImageSimulationEngine.GenerateBasis",
+          "Value": 80
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceIncidentGeometry \u003C- Beam.\u003CAim\u003Eg__Evaluate|6_1 \u003C- Beam.Aim \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Integrand|1 \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Simpson|2 \u003C- ParaxialPhaseTrace.Evaluate \u003C- \u003C\u003Ec__DisplayClass28_0.\u003CTraceSequentialSurface\u003Eb__1 \u003C- ParaxialLensInteractionModel.Interact \u003C- OpticalSurface.Interact \u003C- OpticalSurface.TraceRayState \u003C- SequentialRayTracer.TraceSequentialSurface \u003C- \u003C\u003Ec__DisplayClass7_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1",
+          "Value": 73
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- ImageSimulationEngine.ConvolvePsfIntensity \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData \u003C- \u003CImportConfigurationSetFileAsync\u003Ed__9.MoveNext \u003C- \u003CReadAllBytesAsync\u003Ed__8.MoveNext",
+          "Value": 32
+        },
+        {
+          "Key": "ImageSimulationEngine.ConvolvePsfIntensity \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData \u003C- \u003CImportConfigurationSetFileAsync\u003Ed__9.MoveNext \u003C- \u003CReadAllBytesAsync\u003Ed__8.MoveNext",
+          "Value": 28
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceToSurface \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass18_0.\u003CGenerateNormalizedPupilSamples\u003Eg__GenerateRay|1 \u003C- RayGenerator.GenerateNormalizedPupilSamples \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.GenerateBasis \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData \u003C- \u003CImportConfigurationSetFileAsync\u003Ed__9.MoveNext \u003C- \u003CReadAllBytesAsync\u003Ed__8.MoveNext",
+          "Value": 21
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Integrand|1 \u003C- ParaxialPhaseTrace.Evaluate \u003C- ParaxialLensInteractionModel.Interact \u003C- OpticalSurface.TraceRayState \u003C- SequentialRayTracer.TraceSequentialSurface \u003C- \u003C\u003Ec__DisplayClass7_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1",
+          "Value": 19
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceIncidentGeometry \u003C- Beam.Aim \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Integrand|1 \u003C- ParaxialPhaseTrace.Evaluate \u003C- ParaxialLensInteractionModel.Interact \u003C- OpticalSurface.TraceRayState \u003C- SequentialRayTracer.TraceSequentialSurface \u003C- \u003C\u003Ec__DisplayClass7_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1 \u003C- SequentialRayTracer.TraceSurfaceMajor \u003C- SequentialRayTracer.Trace \u003C- SpotAnalysisEngine.SelectSamples \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.GenerateBasis \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData",
+          "Value": 18
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceToSurface \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass18_0.\u003CGenerateNormalizedPupilSamples\u003Eg__GenerateRay|1 \u003C- RayGenerator.GenerateNormalizedPupilSamples \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.ComputeGeometricPsf \u003C- ImageSimulationEngine.GenerateBasis \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData \u003C- \u003CImportConfigurationSetFileAsync\u003Ed__9.MoveNext \u003C- \u003CReadAllBytesAsync\u003Ed__8.MoveNext",
+          "Value": 12
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceToSurface \u003C- \u003C\u003Ec__DisplayClass69_0.\u003CTryAimStopTarget\u003Eg__Sample|1 \u003C- DelegateStopMap.Sample \u003C- StopAimingSolver.Solve \u003C- RayGenerator.TryAimStopTarget \u003C- RayGenerator.TryAimFiniteTarget \u003C- RayGenerator.AimFiniteRayAtStop \u003C- RayGenerator.CreateFieldRay \u003C- RayGenerator.CreateRay \u003C- \u003C\u003Ec__DisplayClass18_0.\u003CGenerateNormalizedPupilSamples\u003Eg__GenerateRay|1",
+          "Value": 12
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceIncidentGeometry \u003C- Beam.\u003CAim\u003Eg__Evaluate|6_1 \u003C- Beam.Aim \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Integrand|1 \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Simpson|2 \u003C- ParaxialPhaseTrace.Evaluate \u003C- \u003C\u003Ec__DisplayClass28_0.\u003CTraceSequentialSurface\u003Eb__1 \u003C- ParaxialLensInteractionModel.Interact \u003C- OpticalSurface.Interact \u003C- OpticalSurface.TraceRayState \u003C- SequentialRayTracer.TraceSequentialSurface \u003C- \u003C\u003Ec__DisplayClass7_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1 \u003C- SequentialRayTracer.TraceSurfaceMajor \u003C- SequentialRayTracer.Trace \u003C- SpotAnalysisEngine.SelectSamples \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate",
+          "Value": 10
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass18_0.\u003CGenerateNormalizedPupilSamples\u003Eg__GenerateRay|1",
+          "Value": 7
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceIncidentGeometry \u003C- Beam.\u003CAim\u003Eg__Evaluate|6_1 \u003C- Beam.Aim \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Integrand|1 \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Simpson|2 \u003C- ParaxialPhaseTrace.Evaluate \u003C- \u003C\u003Ec__DisplayClass28_0.\u003CTraceSequentialSurface\u003Eb__1 \u003C- ParaxialLensInteractionModel.Interact \u003C- OpticalSurface.TraceRayState \u003C- SequentialRayTracer.TraceSequentialSurface \u003C- \u003C\u003Ec__DisplayClass7_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1",
+          "Value": 7
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Integrand|1 \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Simpson|2 \u003C- ParaxialPhaseTrace.Evaluate \u003C- ParaxialLensInteractionModel.Interact \u003C- OpticalSurface.TraceRayState \u003C- SequentialRayTracer.TraceSequentialSurface \u003C- \u003C\u003Ec__DisplayClass7_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1 \u003C- SequentialRayTracer.TraceSurfaceMajor \u003C- SequentialRayTracer.Trace \u003C- SpotAnalysisEngine.SelectSamples \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.GenerateBasis \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData",
+          "Value": 7
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceToSurface \u003C- \u003C\u003Ec__DisplayClass69_0.\u003CTryAimStopTarget\u003Eg__Sample|1 \u003C- DelegateStopMap.Sample \u003C- StopAimingSolver.Solve \u003C- RayGenerator.TryAimStopTarget \u003C- RayGenerator.TryAimFiniteTarget \u003C- RayGenerator.AimFiniteRayAtStop \u003C- RayGenerator.CreateFieldRay \u003C- RayGenerator.CreateRay \u003C- \u003C\u003Ec__DisplayClass18_0.\u003CGenerateNormalizedPupilSamples\u003Eg__GenerateRay|1 \u003C- RayGenerator.GenerateNormalizedPupilSamples \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.ComputeGeometricPsf \u003C- ImageSimulationEngine.GenerateBasis \u003C- ImageSimulationEngine.Simulate",
+          "Value": 5
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceIncidentGeometry \u003C- Beam.Aim \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Integrand|1 \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluate\u003Eg__Simpson|2 \u003C- ParaxialPhaseTrace.Evaluate \u003C- \u003C\u003Ec__DisplayClass28_0.\u003CTraceSequentialSurface\u003Eb__1 \u003C- ParaxialLensInteractionModel.Interact \u003C- OpticalSurface.TraceRayState \u003C- SequentialRayTracer.TraceSequentialSurface \u003C- \u003C\u003Ec__DisplayClass7_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1",
+          "Value": 4
+        }
+      ]
+    }
+  ]
+}

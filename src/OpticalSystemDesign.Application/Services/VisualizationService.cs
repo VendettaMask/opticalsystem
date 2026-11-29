@@ -159,10 +159,17 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
             {
                 linked.Token.ThrowIfCancellationRequested();
                 using var cancellationScope = ComputationCancellation.Push(linked.Token);
+                if (request.TraceMixedSystem && document.ZemaxSource is { } source)
+                {
+                    var mixed = source.BuildMixedSystem();
+                    var selected = request.ConfigurationIndex ?? mixed.ActiveConfigurationIndex;
+                    return BuildSequentialScene(mixed.Configurations[selected], sourceRevision, summary, request,
+                        new SceneConfigurationDto(selected + 1, mixed.Configurations.Count), false, linked.Token);
+                }
                 var currentSceneHash = NonSequentialSceneHasher.Compute(document, optic.Materials);
-                var layout = layoutSession?.LoadLayoutBranches(
+                var layout = document.ZemaxSource is null ? layoutSession?.LoadLayoutBranches(
                     document,
-                    request.IncludeStaleNonSequentialRays, materials: optic.Materials);
+                    request.IncludeStaleNonSequentialRays, materials: optic.Materials) : null;
                 var scene = NonSequentialVisualizationBuilder.Build(
                     optic,
                     document,
@@ -239,17 +246,23 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
         if (resolveAutomaticApertures) AutomaticSemiDiameterSolver.Update(snapshot);
         // Geometry, rays and footer must describe the same frozen optic.
         var computable = Core.Capabilities.OpticCapabilityPreflight.Inspect(snapshot).Count == 0;
+        double FirstOrder(Func<double> calculate)
+        {
+            if (!computable) return double.NaN;
+            try { return calculate(); }
+            catch (NotSupportedException) { return double.NaN; }
+        }
         summary = summary with
         {
             Name = snapshot.Name,
-            EffectiveFocalLength = computable ? snapshot.Paraxial.EstimateEffectiveFocalLength() : double.NaN,
-            FNumber = computable ? snapshot.Paraxial.EstimateFNumber() : double.NaN,
+            EffectiveFocalLength = FirstOrder(()=>snapshot.Paraxial.EstimateEffectiveFocalLength()),
+            FNumber = FirstOrder(()=>snapshot.Paraxial.EstimateFNumber()),
             ApertureValue = snapshot.Aperture.Value,
             TotalTrack = snapshot.SurfaceGroup.TotalTrack,
             SurfaceCount = snapshot.SurfaceGroup.Items.Count,
             FieldCount = snapshot.Fields.Count,
             WavelengthCount = snapshot.Wavelengths.Count,
-            EntrancePupilDiameter = computable ? snapshot.Paraxial.EstimateEntrancePupilDiameter() : double.NaN
+            EntrancePupilDiameter = FirstOrder(()=>snapshot.Paraxial.EstimateEntrancePupilDiameter())
         };
         var builder = new Layout2DBuilder(snapshot);
         var options = new LayoutBuildOptions(
@@ -262,7 +275,8 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
             request.LowerPupil,
             request.UpperPupil,
             request.DeleteVignetted,
-            request.MarginalAndChiefOnly);
+            request.MarginalAndChiefOnly,
+            request.RayPattern);
         if (request.Dimension == SceneDimension.TwoDimensional)
         {
             var scene = builder.Build(options: options);

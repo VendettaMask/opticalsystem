@@ -1,6 +1,6 @@
 namespace OpticalSystemDesign.Core.Analysis;
 
-public sealed class GeometricImageAnalysis : BaseAnalysis
+public sealed partial class GeometricImageAnalysis : BaseAnalysis
 {
     private readonly RgbImage? _source;
     private readonly ImageSimulationSourcePattern _sourcePattern;
@@ -12,6 +12,10 @@ public sealed class GeometricImageAnalysis : BaseAnalysis
     private readonly bool _relativeIllumination;
     private readonly string _aberrationMode;
 
+    private readonly int _detectorPixels;
+    private readonly double _detectorWidth;
+    private readonly int _raysInThousands;
+
     public GeometricImageAnalysis(
         Optic optic,
         ImageSimulationSourcePattern sourcePattern = ImageSimulationSourcePattern.ResolutionTarget,
@@ -21,8 +25,12 @@ public sealed class GeometricImageAnalysis : BaseAnalysis
         int oversampling = 1,
         int guardBand = 4,
         bool relativeIllumination = true,
-        string aberrationMode = "Geometric", RgbImage? source = null) : base(optic)
+        string aberrationMode = "Geometric", RgbImage? source = null, int detectorPixels = 0,
+        double detectorWidth = 0, int raysInThousands = 50) : base(optic)
     {
+        _detectorPixels = detectorPixels;
+        _detectorWidth = detectorWidth;
+        _raysInThousands = raysInThousands;
         _source = source;
         _sourcePattern = sourcePattern;
         _imageSize = Math.Clamp(imageSize, 16, 256);
@@ -38,6 +46,7 @@ public sealed class GeometricImageAnalysis : BaseAnalysis
 
     public override AnalysisData GenerateData()
     {
+        if (_detectorPixels > 0) return TraceDetector();
         return ExtendedSceneImageSupport.Simulate(
             Optic,
             Name,

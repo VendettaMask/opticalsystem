@@ -7,7 +7,13 @@ internal static class NonSequentialFieldBudget
         foreach (var source in document.Objects.Select(o => o.Parameters).OfType<SourceParameters>())
         {
             if (source.Physics is not { } p) continue;
-            p.Polarization?.Validate();
+            var polarization = p.Polarization;
+            // Unused imported Jones amplitudes may both be zero. Preserve them,
+            // and require a nonzero field as soon as polarized/coherent tracing is enabled.
+            if (!document.TraceSettings.UsePolarization && !document.TraceSettings.CoherentDetection &&
+                polarization is { Jx: 0, Jy: 0 })
+                polarization = polarization with { Jx = 1 };
+            polarization?.Validate();
             if (!double.IsFinite(p.PhaseDegrees) || p.CoherenceGroup is { Length: > 128 }
                 || p.CoherenceGroup is not null && string.IsNullOrWhiteSpace(p.CoherenceGroup) || p.CoherenceGroup?.Any(char.IsControl) == true)
                 throw new ArgumentException("光源需要有限初相位和有效相干组标识（至多 128 字符）。");

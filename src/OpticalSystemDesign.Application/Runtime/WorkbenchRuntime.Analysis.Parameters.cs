@@ -59,6 +59,12 @@ public partial class WorkbenchRuntime
             return Array.Empty<AnalysisParameterDescriptor>();
         }
 
+        var interferogramConfigurations = descriptor.CanonicalKey == "Interferogram"
+            && _multiConfiguration.Configurations.Count > 1
+                ? Enumerable.Range(1, _multiConfiguration.Configurations.Count)
+                    .Select(i => i.ToString(CultureInfo.InvariantCulture)).ToArray()
+                : Array.Empty<string>();
+
         return descriptor.CanonicalKey switch
         {
             "Seidel Coefficients" => new[]
@@ -269,7 +275,8 @@ public partial class WorkbenchRuntime
                 ChoiceParameter("DisplayScale", "显示缩放", "比例尺", new[] { "比例尺", "坐标轴" }),
                 DoubleParameter("PlotScaleMicrometers", "图形缩放", "0", 0, 1_000_000, 0.1),
                 BoolParameter("ScatterRays", "散射光线", "false"),
-                BoolParameter("UseSymbols", "使用标注", "true")
+                BoolParameter("UseSymbols", "使用标注", "true"),
+                BoolParameter("IgnoreLateralColor", "忽略垂轴色差", "false")
             },
             "Ray Fan" => new[]
             {
@@ -594,7 +601,7 @@ public partial class WorkbenchRuntime
                 ChoiceParameter("Pattern", "样式", "六边", new[] { "六边", "矩形", "随机", "Sobol", "环形" }),
                 ChoiceParameter("ColorRaysBy", "颜色显示", "波长", new[] { "波长", "视场" }),
                 ChoiceParameter("Reference", "参照", "主光线", new[] { "主光线", "质心" }),
-                DoubleParameter("DefocusStepMicrometers", "离焦步长（有焦 µm／无焦 mD）", "50", 0, 1_000_000, 1),
+                DoubleParameter("DefocusStepMicrometers", "离焦步长（无焦像面 mD／其余 µm）", "50", 0, 1_000_000, 1),
                 BoolParameter("UsePolarization", "使用偏振", "false"),
                 BoolParameter("ShowAiryDisk", "显示艾里斑", "false"),
                 ChoiceParameter(
@@ -964,9 +971,6 @@ public partial class WorkbenchRuntime
             },
             "MTF" => new[]
             {
-                ChoiceParameter("FourierSamplingMode", "采样策略", "按需加密", new[] { "按需加密", "固定采样", "验证原采样", "自适应精度" }),
-                ChoiceParameter("FourierMaximumSampling", "验证/自适应采样上限", DefaultFourierRecoveryLimit("MTF").ToString(CultureInfo.InvariantCulture), new[] { "128", "256", "512", "1024", "2048", "4096", "6144" }),
-                DoubleParameter("FourierRelativeAccuracy", "验证/自适应相对RMS目标", "0.001", 0.000001, 0.01, 0.001),
                 ChoiceParameter("Sampling", "采样", "64", fftSamplingChoices.Concat(new[] { "1024", "2048" }).Distinct().ToArray()),
                 DoubleParameter("MaximumFrequency", $"最大频率 ({mtfFrequencyUnit}，0 为默认)", "0", 0, 10000, 10),
                 IntParameter("WavelengthNumber", "波长（0 为全部）", "0", 0, 256),
@@ -1219,8 +1223,8 @@ public partial class WorkbenchRuntime
                 ChoiceParameter("FieldNumber", "视场", "1", Enumerable.Range(1, Math.Max(1, CurrentOptic.Fields.Count)).Select(i => i.ToString(CultureInfo.InvariantCulture)).ToArray()),
                 DoubleParameter("XTilt", "X 倾斜（条纹）", "0", -1000, 1000, 0.1),
                 DoubleParameter("YTilt", "Y 倾斜（条纹）", "0", -1000, 1000, 0.1),
-                ChoiceParameter("Beam1", "光束 1", "-1 - 当前结构", new[] { "-1 - 当前结构", "0 - 参考光束" }.Concat(Enumerable.Range(1, _multiConfiguration.Configurations.Count).Select(i => i.ToString(CultureInfo.InvariantCulture))).ToArray()),
-                ChoiceParameter("Beam2", "光束 2", "0 - 参考光束", new[] { "0 - 参考光束", "-1 - 当前结构" }.Concat(Enumerable.Range(1, _multiConfiguration.Configurations.Count).Select(i => i.ToString(CultureInfo.InvariantCulture))).ToArray()),
+                ChoiceParameter("Beam1", "光束 1", "-1 - 当前结构", new[] { "-1 - 当前结构", "0 - 参考光束" }.Concat(interferogramConfigurations).ToArray()),
+                ChoiceParameter("Beam2", "光束 2", "0 - 参考光束", new[] { "0 - 参考光束", "-1 - 当前结构" }.Concat(interferogramConfigurations).ToArray()),
                 BoolParameter("RefBeamToVertex", "参考光束到顶点（倍率须为 1）", "false"),
                 BoolParameter("UseExitPupilShape", "使用出瞳形状", "true"),
                 BoolParameter("ConsiderPathLengthDifference", "考虑光程差", "false"),
@@ -1317,6 +1321,9 @@ public partial class WorkbenchRuntime
             },
             "Geometric Image Analysis" => new[]
             {
+                IntParameter("DetectorPixels", "探测器像素数（0 为模拟图）", "0", 0, 1024),
+                DoubleParameter("DetectorWidthMm", "探测器宽度 (mm)", "0", 0, 1_000_000, 0.001),
+                IntParameter("RaysX1000", "探测光线数（千条）", "50", 1, 5000),
                 FileParameter("SourceFile", "导入文件"),
                 ChoiceParameter("SourceImage", "输入图像", "分辨率靶标",
                     new[] { "彩色测试卡", "分辨率靶标", "畸变网格", "西门子星" }),
@@ -1424,7 +1431,7 @@ public partial class WorkbenchRuntime
                 ChoiceParameter("DisplayAs", "显示为", "仿真图", new[] { "仿真图", "源位图", "PSF 网格" }),
                 ChoiceParameter("Reference", "参考", "主光线", new[] { "主光线", "质心" }),
                 ChoiceParameter("ImageFlip", "翻转图像", "无", new[] { "无", "水平", "垂直", "水平和垂直" }),
-                DoubleParameter("PixelSize", "像素大小", "0", 0, 1_000_000, 0.001),
+                DoubleParameter("PixelSize", CurrentOptic.ImageSpaceAfocal ? "像素大小（方向余弦）" : "像素大小", "0", 0, 1_000_000, 0.001),
                 IntParameter("DetectorXPixels", "X 像素", "0", 0, AnalysisResourceLimits.MaximumImageDimension),
                 IntParameter("DetectorYPixels", "Y 像素", "0", 0, AnalysisResourceLimits.MaximumImageDimension),
                 BoolParameter("CompressFrame", "压缩框架", "false"),

@@ -50,6 +50,8 @@ public sealed class Optic
         }
     }
 
+    public string SystemNotes { get => _state.SystemNotes; set => _state.SystemNotes = value; }
+
     public IReadOnlyList<string> ImportVariableWarnings
     {
         get => _state.ImportVariableWarnings;
@@ -675,7 +677,7 @@ public sealed class Optic
                 Environment.PressureAtmospheres),
             GlassCatalogs: GlassCatalogs.ToList(),
             ImportVariableWarnings: ImportVariableWarnings.Count == 0 ? null : ImportVariableWarnings.ToArray(),
-            LensLengthUnit: LensLengthUnit);
+            LensLengthUnit: LensLengthUnit, SystemNotes: string.IsNullOrEmpty(SystemNotes) ? null : SystemNotes);
     }
 
     public void ApplySnapshot(OpticSnapshot snapshot)
@@ -773,6 +775,7 @@ public sealed class Optic
 
         ImportVariableWarnings = Array.AsReadOnly((snapshot.ImportVariableWarnings ?? Array.Empty<string>()).ToArray());
         LensLengthUnit = snapshot.LensLengthUnit;
+        SystemNotes = snapshot.SystemNotes ?? string.Empty;
         var surfaceSnapshots = snapshot.Surfaces ?? new List<SurfaceSnapshot>();
         SurfaceGroup.Replace(surfaceSnapshots.Select(surface =>
         {
@@ -936,6 +939,7 @@ public sealed class Optic
 
     private sealed class OpticState
     {
+        public string SystemNotes { get; set; } = string.Empty;
         public LensLengthUnit LensLengthUnit { get; set; }
         public IReadOnlyList<string> ImportVariableWarnings { get; set; } = Array.Empty<string>();
         public OpticState(Optic owner, string name)

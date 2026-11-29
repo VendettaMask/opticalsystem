@@ -26,6 +26,10 @@ public sealed partial class SequentialRayTracer
             || !double.IsFinite(conic.Radius) || Math.Abs(conic.Radius) < 1e-12)
             return null;
 
+        // A mixed entrance resets the propagation frame. Conics downstream of
+        // the port use their own physical clear aperture, not the object cone rim.
+        if (surfaceIndex > 1 && _optic.SurfaceGroup.Items.Take(surfaceIndex).Any(s => s.Geometry is MixedGroupGeometry))
+            return null;
         var frame = surface.CoordinateSystem;
         var source = _optic.SurfaceGroup.Items[0];
         var axialOrigin = frame.ToLocalPoint(source.CoordinateSystem.Origin);

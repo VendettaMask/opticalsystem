@@ -8,7 +8,7 @@ namespace OpticalSystemDesign.Core.Analysis;
 public struct GpuPsfInputs
 {
     public ArrayView<double> Source, Kernels, Coefficients;
-    public int Width, Height, KernelWidth, KernelHeight, Components, FirstPixel;
+    public int Width, Height, KernelWidth, KernelHeight, AnchorX, Components, FirstPixel;
 
     public double Reconstruct(int pixel, int tap)
     {
@@ -55,7 +55,7 @@ internal sealed partial class AnalysisGpuDevice
     private static void GatherPsf(Index1D index, GpuPsfInputs input, ArrayView<double> positive, ArrayView<double> output)
     {
         int pixel = input.FirstPixel + index;
-        var centerX = pixel % input.Width + (input.KernelWidth - 1) / 2;
+        var centerX = pixel % input.Width + input.AnchorX;
         var centerY = pixel / input.Width + (input.KernelHeight - 1) / 2;
         double sum = 0;
         for (var y = Math.Max(0, centerY - input.KernelHeight + 1); y <= Math.Min(input.Height - 1, centerY); y++)
@@ -70,7 +70,7 @@ internal sealed partial class AnalysisGpuDevice
     }
 
     internal PsfIntensityConvolutionResult Convolve(double[,] source, IReadOnlyList<double[,]> eigen,
-        double[,,] coefficients, double[,] mean)
+        double[,,] coefficients, double[,] mean, int anchorX)
     {
         var count = source.Length;
         using var pixels = _accelerator.Allocate1D<double>(count);
@@ -97,6 +97,7 @@ internal sealed partial class AnalysisGpuDevice
             Height = source.GetLength(0),
             KernelWidth = mean.GetLength(1),
             KernelHeight = mean.GetLength(0),
+            AnchorX = anchorX,
             Components = eigen.Count
         };
         // Limit work per dispatch on display adapters and allow cancellation between tiles.

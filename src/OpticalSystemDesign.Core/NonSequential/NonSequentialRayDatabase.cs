@@ -655,6 +655,7 @@ public static class NonSequentialSceneHasher
         {
             PlaneRectangleParameters p => new[] { p.MaterialBefore, p.MaterialAfter },
             SphereParameters p => new[] { p.Material },
+            TorusSurfaceParameters { Solid: true } p => new[] { p.Material },
             CylinderParameters p => new[] { p.Material },
             BoxParameters p => new[] { p.Material },
             StandardLensParameters p => new[] { p.Material },
@@ -677,6 +678,7 @@ public static class NonSequentialSceneHasher
         }
         Add("non-sequential-scene/v3");
         Add(document.Name);
+        if (document.ZemaxSource is { } source) { Add("zemax-nsc-source"); Add(source.Sha256); }
         Add(document.AmbientMaterial);
         materials ??= DefaultMaterials.Value;
         var materialNames = ReferencedMaterialNames(document);
@@ -700,6 +702,7 @@ public static class NonSequentialSceneHasher
             Add(item.Kind.ToString());
             Add(item.Enabled.ToString());
             Add(item.Visible.ToString());
+            if (item.DisplayOpacity is double opacity) { Add("opacity"); Add(JsonSerializer.Serialize(opacity)); }
             Add(JsonSerializer.Serialize(item.LocalCoordinateSystem));
             Add(item.ReferenceObjectId?.ToString("N") ?? string.Empty);
             Add(item.ContainingObjectId?.ToString("N") ?? string.Empty);

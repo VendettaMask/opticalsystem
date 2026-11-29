@@ -19,7 +19,14 @@ public static partial class ImageSimulationEngine
         double[,] source,
         IReadOnlyList<double[,]> eigenPsfs,
         double[,,] coefficientMaps,
-        double[,] meanPsf)
+        double[,] meanPsf) => ConvolvePsfIntensity(source, eigenPsfs, coefficientMaps, meanPsf, angularRaster: false);
+
+    internal static PsfIntensityConvolutionResult ConvolvePsfIntensity(
+        double[,] source,
+        IReadOnlyList<double[,]> eigenPsfs,
+        double[,,] coefficientMaps,
+        double[,] meanPsf,
+        bool angularRaster)
     {
         ComputationCancellation.ThrowIfCancellationRequested();
         ArgumentNullException.ThrowIfNull(source);
@@ -35,20 +42,28 @@ public static partial class ImageSimulationEngine
             || eigenPsfs.Any(psf => psf.GetLength(0) != kernelHeight || psf.GetLength(1) != kernelWidth))
             throw new ArgumentException("Intensity PSF components and coefficient maps must have matching dimensions.");
         // Component reconstruction plus the mean and normalized scatter passes.
-        AnalysisResourceLimits.ValidateConvolutionWork(width, height, kernelWidth, kernelHeight, 2 + eigenPsfs.Count);
+        AnalysisResourceLimits.ValidateIntensityWork(width, height, kernelWidth, kernelHeight, eigenPsfs.Count);
+        var anchorX = PsfCenterColumn(kernelWidth, angularRaster);
         if (AnalysisGpuSession.Current is { } gpu && meanPsf.Length <= 4096
             && HasDenseConvolutionWork(source, meanPsf.Length * (1 + eigenPsfs.Count)))
         {
             var bytes = sizeof(double) * (4L * source.Length + coefficientMaps.LongLength + (1L + eigenPsfs.Count) * meanPsf.Length);
             PsfIntensityConvolutionResult? accelerated = null;
-            if (gpu.TryExecute(bytes, device => accelerated = device.Convolve(source, eigenPsfs, coefficientMaps, meanPsf)))
+            if (gpu.TryExecute(bytes, device => accelerated = device.Convolve(source, eigenPsfs, coefficientMaps, meanPsf, anchorX)))
                 return accelerated!;
         }
         var output = new double[height, width];
-        var kernel = new double[kernelHeight, kernelWidth];
-        var coefficients = new double[eigenPsfs.Count];
+        // Kernels are reconstructed in row-major order. Only identically zero taps in the
+        // mean AND every component can be omitted, including at interpolated fields.
+        var taps = new List<(int X, int Y)>();
+        for (var y = 0; y < kernelHeight; y++)
+            for (var x = 0; x < kernelWidth; x++)
+                if (meanPsf[y, x] != 0 || eigenPsfs.Any(psf => psf[y, x] != 0)) taps.Add((x, y));
+        var positions = taps.ToArray();
+        var mean = positions.Select(t => meanPsf[t.Y, t.X]).ToArray();
+        var basis = eigenPsfs.Select(psf => positions.Select(t => psf[t.Y, t.X]).ToArray()).ToArray();
+        var kernel = new double[mean.Length];
         var anchorY = (kernelHeight - 1) / 2;
-        var anchorX = (kernelWidth - 1) / 2;
         var corrected = 0;
         var maximumNegativeMass = 0.0;
         for (var sourceY = 0; sourceY < height; sourceY++)
@@ -61,41 +76,33 @@ public static partial class ImageSimulationEngine
                 if (!double.IsFinite(sourcePower) || sourcePower < 0)
                     throw new ArgumentException("Source intensity must be finite and nonnegative.", nameof(source));
                 if (sourcePower == 0) continue;
-                for (var component = 0; component < coefficients.Length; component++)
-                    coefficients[component] = coefficientMaps[component, sourceY, sourceX];
+                mean.CopyTo(kernel, 0);
+                for (var component = 0; component < basis.Length; component++)
+                {
+                    var weight = coefficientMaps[component, sourceY, sourceX];
+                    if (!double.IsFinite(weight)) throw InvalidIntensityPsf();
+                    var values = basis[component];
+                    for (var tap = 0; tap < kernel.Length; tap++) kernel[tap] += weight * values[tap];
+                }
                 var positiveMass = 0.0;
                 var negativeMass = 0.0;
-                for (var y = 0; y < kernelHeight; y++)
+                foreach (var value in kernel)
                 {
-                    ComputationCancellation.ThrowIfCancellationRequested();
-                    for (var x = 0; x < kernelWidth; x++)
-                    {
-                        var value = meanPsf[y, x];
-                        for (var component = 0; component < coefficients.Length; component++)
-                            value += coefficients[component] * eigenPsfs[component][y, x];
-                        if (!double.IsFinite(value))
-                            throw InvalidIntensityPsf();
-                        kernel[y, x] = Math.Max(0, value);
-                        positiveMass += kernel[y, x];
-                        negativeMass += Math.Max(0, -value);
-                    }
+                    if (value > 0) positiveMass += value;
+                    else negativeMass -= value;
                 }
                 if (!double.IsFinite(positiveMass) || positiveMass <= 0 || !double.IsFinite(negativeMass))
                     throw InvalidIntensityPsf();
                 // Count material corrections separately from floating-point cancellation.
                 if (negativeMass > 1e-12) corrected++;
                 maximumNegativeMass = Math.Max(maximumNegativeMass, negativeMass);
-                for (var y = 0; y < kernelHeight; y++)
+                for (var tap = 0; tap < kernel.Length; tap++)
                 {
-                    ComputationCancellation.ThrowIfCancellationRequested();
-                    var targetY = sourceY + y - anchorY;
-                    if (targetY < 0 || targetY >= height) continue;
-                    for (var x = 0; x < kernelWidth; x++)
-                    {
-                        var targetX = sourceX + x - anchorX;
-                        if (targetX >= 0 && targetX < width)
-                            output[targetY, targetX] += sourcePower * (kernel[y, x] / positiveMass);
-                    }
+                    if (kernel[tap] <= 0) continue;
+                    var targetY = sourceY + positions[tap].Y - anchorY;
+                    var targetX = sourceX + positions[tap].X - anchorX;
+                    if ((uint)targetX < (uint)width && (uint)targetY < (uint)height)
+                        output[targetY, targetX] += sourcePower * (kernel[tap] / positiveMass);
                 }
             }
         }

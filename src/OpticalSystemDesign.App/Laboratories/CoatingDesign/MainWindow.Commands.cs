@@ -26,7 +26,7 @@ public sealed partial class MainWindow
         var examples = new MenuFlyout();
         foreach (var preset in ReferenceExamples.Presets)
         {
-            var item = new MenuItem { Header = UiLocalization.Text(preset.MenuLabel), Tag = preset.MenuLabel };
+            var item = UiLocalization.BindMenuItem(new MenuItem { Tag = preset.MenuLabel }, preset.MenuLabel);
             AutomationProperties.SetName(item, "示例：" + preset.Id);
             item.Click += (_, _) => TrackOperation(() => LoadReferenceExampleAsync(preset.Id));
             examples.Items.Add(item);
@@ -39,7 +39,7 @@ public sealed partial class MainWindow
                      ("窄带滤光片", "示例：窄带", DesignKind.NarrowBand)
                  })
         {
-            var item = new MenuItem { Header = UiLocalization.Text(name), Tag = name };
+            var item = UiLocalization.BindMenuItem(new MenuItem { Tag = name }, name);
             AutomationProperties.SetName(item, automation);
             item.Click += (_, _) => TrackOperation(async () =>
             {
@@ -47,11 +47,6 @@ public sealed partial class MainWindow
             });
             examples.Items.Add(item);
         }
-        examples.Opening += (_, _) =>
-        {
-            foreach (var item in examples.Items.OfType<MenuItem>())
-                item.Header = UiLocalization.Text((string)item.Tag!);
-        };
         var exampleButton = new DropDownButton { Content = ToolContent("optical-examples", "示例"), Flyout = examples };
         exampleButton.Classes.Add("coating-tool");
         AutomationProperties.SetName(exampleButton, "镀膜示例");
@@ -114,12 +109,10 @@ public sealed partial class MainWindow
         var menu = new MenuFlyout();
         foreach (var (label, action) in computations)
         {
-            var item = new MenuItem
+            var item = UiLocalization.BindMenuItem(new MenuItem
             {
-                Name = "CoatingCompute_" + action,
-                Header = UiLocalization.Text(label),
-                Tag = label
-            };
+                Name = "CoatingCompute_" + action, Tag = label
+            }, label);
             AutomationProperties.SetName(item, label);
             item.Click += (_, _) => TrackOperation(() => RunAsync(action));
             _computeControls.Add(item);
@@ -128,15 +121,11 @@ public sealed partial class MainWindow
         menu.Items.Add(new Separator());
         foreach (var (label, page) in pages)
         {
-            var item = new MenuItem { Header = UiLocalization.Text(label), Tag = label };
+            var item = UiLocalization.BindMenuItem(new MenuItem { Tag = label }, label);
             AutomationProperties.SetName(item, label);
             item.Click += async (_, _) => await Guard(() => ShowSettingsAsync(page));
             menu.Items.Add(item);
         }
-        menu.Opening += (_, _) =>
-        {
-            foreach (var item in menu.Items.OfType<MenuItem>()) item.Header = UiLocalization.Text((string)item.Tag!);
-        };
         var button = new DropDownButton { Content = ToolContent(icon, text), Flyout = menu };
         button.Classes.Add("coating-tool"); AutomationProperties.SetName(button, name); CommandTip(button, name);
         return button;

@@ -81,6 +81,10 @@ public sealed partial class UserGuidePanel
                 "The default FFTs the shared complex pupil, applies a focal knife mask, then inverse-transforms to an ideal reimaged pupil. Supported polarization channels propagate separately before power summation; unpolarized input states are incoherent. Padded-grid power, central displayed power and knife throughput are distinct. Do not remask diffracted spill outside the original circle.",
                 "既定は共通複素瞳の FFT に焦面マスクを適用し、逆変換で理想瞳を再結像します。偏光チャネルを別々に伝搬してパワーを加算します。非偏光の直交入力は非干渉です。全グリッド、中央表示、刀口透過率を区別し、円外回折を再マスクで消しません。") with
             { Formula = "foucault" },
+            S("无焦角域刀口", "Afocal angular knife edge", "アフォーカル角領域ナイフエッジ",
+                "无焦默认瞳再成像模式在角域 FFT 中施加刀口，位置使用 mrad，再逆变换到瞳孔；横向出瞳尺度和主光线法向参考平面来自实际追迹。mrad 刀口位置不等于传播距离；带有物理刀口及观察距离的角谱模式仍按其有限空间传播支持范围处理。",
+                "The afocal default pupil-reimaging mode masks the angular FFT with a knife position in mrad, then inverse-transforms to the pupil. Actual tracing supplies exit-pupil scale and the chief-normal reference plane. Angular knife position is not propagation distance; modes with physical knife/observation distances retain their finite-space propagation limits.",
+                "アフォーカルの既定瞳再結像モードは角度 FFT に mrad の刀口位置を適用し、瞳へ逆変換します。実追跡から射出瞳尺度と主光線法線基準面を求めます。角度刀口位置は伝搬距離ではありません。物理的な刀口・観察距離を使うモードは有限空間伝搬の制限に従います。"),
             S("空间与矢量角谱", "Spatial and vector angular spectrum", "空間・ベクトル角スペクトル",
                 "选择角谱模式后，刀口距离、观察距离和实际观察范围参与传播。下式为标量角谱基本关系；矢量模式还需横向投影与支持的介质约束，不等同于任意介质的通用矢量 POP。采样与窗口必须同时检查，焦面微米刀口不适用于未定义聚焦光学的无焦系统。",
                 "Angular-spectrum modes use physical knife/observation distances and window extent. The scalar relation is shown; vector mode also applies transverse projection and medium restrictions, not arbitrary-media vector POP. Check sampling and extent together. A focal knife in micrometers requires defined focusing optics.",
@@ -119,6 +123,10 @@ public sealed partial class UserGuidePanel
                 "Geometric imaging maps source samples through real rays and bins power. Incoherent diffraction adds intensity responses; coherent imaging adds complex amplitudes before squaring. The equations retain source-dependent response; convolution assumes shift invariance. Bitmap and IMA/BIM viewers display files without new optical calculations.",
                 "幾何画像は光源サンプルを実光線で像面へ写してパワーを累積します。非干渉回折は強度応答、干渉像は複素振幅を加算後に二乗します。式は光源位置依存を保持し、通常の畳込みは空間不変の場合だけです。ファイルビューアーは新たな光学計算を行いません。") with
             { Formula = "extended-imaging" },
+            S("当前无焦适用范围", "Current afocal applicability", "現在のアフォーカル対応範囲",
+                "当前图像模拟、几何图像、几何位图、部分相干图像和扩展衍射图像共用有限像面的长度像素映射，尚未实现无焦角域图像映射，因此对无焦像方明确显示不适用。关闭相对照度不会解除这一限制。可增加实际有限再成像光学，或使用已支持的角域 PSF、MTF 和能量分析；不能把 mrad 的 PSF 当作 mm 像素输入。输入光源分析及文件查看不受这项像方限制。",
+                "Image Simulation, Geometric Image, Geometric Bitmap, Partially Coherent Image and Extended Diffraction Image currently share a finite-plane, length-pixel mapping. Angular afocal image mapping is not implemented, so these return Not applicable for afocal image space, even with relative illumination disabled. Add actual finite reimaging optics or use supported angular PSF, MTF and energy analyses. A PSF in mrad cannot be used as millimeter pixels. Input-source analysis and file viewers are independent of this image-space restriction.",
+                "画像シミュレーション・幾何画像・幾何ビットマップ・部分干渉画像・拡張回折画像は現在、有限像面の長さ画素写像を共有します。アフォーカル角度画像写像は未実装のため適用不可を返し、相対照度を無効にしても解除されません。有限再結像光学を追加するか、対応する角度 PSF・MTF・エネルギー解析を使います。mrad の PSF を mm 画素として扱えません。入力光源解析とファイル表示はこの制限とは独立です。"),
             S("互强度与范围", "Mutual intensity and scope", "相互強度と範囲",
                 "部分相干通过源互强度与两点传播核计算强度，不能用清晰/模糊图片的随意混合代表全部部分相干系统。当前源模型及相干参数有明确构造、非负性与资源上限；复相位、偏振和空间传播的组合必须遵守支持范围。光源分析评价输入分布，图像模拟结果还依赖图像尺度、方向、边界和归一化。",
                 "Partial coherence propagates source mutual intensity with a two-point kernel, not an arbitrary blend of sharp/blurred images. The implemented source/coherence model has defined construction, positivity and resource bounds. Phase, polarization and spatial propagation combinations remain scoped. Image results also depend on scale, orientation, boundaries and normalization.",

@@ -286,7 +286,7 @@ public sealed class FourierResultValidationTests
     }
 
     [Fact]
-    public async Task DefaultWorkbenchMtfRecoversMeasuredPhaseRiskWithinTheSelectedBudget()
+    public async Task OrdinaryMtfReportsSamplingRiskAndExplicitValidationCanRecoverWithinBudget()
     {
         var source = Path.Combine(ProductDependencyArchitectureTests.RepositoryRoot(), "src", "OpticalSystemDesign.App",
             "Assets", "SequentialExamples", "Tilted systems & prisms", "Lens pivoted about a point.zmx");
@@ -300,7 +300,15 @@ public sealed class FourierResultValidationTests
             ["SurfaceNumber"] = "-1",
             ["UseRayAiming"] = "False"
         });
-        Assert.Equal("按需加密", settings["FourierSamplingMode"]);
+        Assert.False(settings.ContainsKey("FourierSamplingMode"));
+        var selected = runtime.BuildAnalysisData("MTF", settings);
+        Assert.Equal(AnalysisOutcome.Unavailable, selected.Outcome);
+        Assert.Contains("64×64", selected.OutcomeReason);
+        Assert.Equal(64, selected.Values["PupilSampling"]);
+        Assert.Equal(FftPhaseSamplingStatus.UndersampledPhase,
+            Assert.IsType<FftPupilSampling>(selected.Values["PupilPhaseSampling"]).Status);
+        Assert.Empty(selected.PlotSeries);
+        settings["FourierSamplingMode"] = "Automatic";
         var data = runtime.BuildAnalysisData("MTF", settings);
         Assert.Equal(AnalysisOutcome.Success, data.Outcome);
         var report = Report(data);

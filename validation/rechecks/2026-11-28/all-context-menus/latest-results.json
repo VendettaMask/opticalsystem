@@ -1,0 +1,138 @@
+[
+  {
+    "testName": "OpticalSystemDesign.Tests.ContextMenuLocalizationTests.GuidePdfContextMenuUpdatesWhileOpenAndWhenCreatedInAnotherLanguage",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.ContextMenuLocalizationTests.LensAndCoatingEditorContextMenusRoundTripWithoutEditingTheirModels",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.ContextMenuLocalizationTests.MenuBindingLabelsRemainVisibleToTheLocalizationExtractor",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: \"DefaultTextBoxContextFlyout\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: \"HorizontalScrollBarContextFlyout\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: \"HorizontalTextBoxContextFlyout\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: \"SelectableTextBlockContextFlyout\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: \"VerticalScrollBarContextFlyout\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.ContextMenuLocalizationTests.PlotMenusAndNestedSampleMenusRoundTripWithoutChangingSelectionsOrCommands",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeToolMenuResourcesFollowAllSupportedLanguages",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LensSurfaceContextMenuTests.ContextRequestCanBeInterceptedBeforeTextBoxMenu",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LensSurfaceContextMenuTests.EndpointsAreProtectedAndOpenMenuCannotUseStaleSurfaceNumbers",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LensSurfaceContextMenuTests.RightClickOperatesOnClickedRowWithOnlyThreeCommands(command: 0, selected: 3)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LensSurfaceContextMenuTests.RightClickOperatesOnClickedRowWithOnlyThreeCommands(command: 1, selected: 2)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LensSurfaceContextMenuTests.RightClickOperatesOnClickedRowWithOnlyThreeCommands(command: 2, selected: 2)",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.BundledCatalogHasCompleteLanguagesAndPreservesSlotsNumbersUnitsLinksAndFormulas",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.DynamicValuesRemainOpaqueIncludingNamesThatAreTranslatedUiWords(language: \"en-US\", prefix: \"Saved: \", save: \"Save\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.DynamicValuesRemainOpaqueIncludingNamesThatAreTranslatedUiWords(language: \"ja-JP\", prefix: \"保存完了：\", save: \"保存\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.ExtractorFindsActualLabelsChoicesAndTemplatesWithoutTreatingIdsAndDataAsCaptions",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.ExtractorFollowsHelpersAcrossPartialFilesWithoutBorrowingUnrelatedClasses",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: \"保存 {0}\", english: \"Save {1}\", japanese: \"保存 {0}\", reason: \"placeholder\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: \"厚度 1.25 nm\", english: \"Thickness 1.25 mm\", japanese: \"膜厚 1.25 nm\", reason: \"unit\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: \"来源 https://example.test/a\", english: \"Source https://example.test/b\", japanese: \"出典 https://example.test/a\", reason: \"URL\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: \"曝光 10 ms\", english: \"Exposure 11 ms\", japanese: \"露光 10 ms\", reason: \"numeric\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: \"输入 {材料ID}\", english: \"Enter {材料ID}\", japanese: \"入力 {材料ID}\", reason: \"untranslated\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: \"n = n0 + nr2·r²；说明\", english: \"n = n0 + nr3·r³; note\", japanese: \"n = n0 + nr2·r²。説明\", reason: \"formula\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.LanguageRoundTripsUpdateExistingLateAndPrelocalizedControlsButPreserveActualData",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.RealMainWindowLanguageMenuKeepsCommandAndPrescriptionIdentitiesAcrossThreeLanguages",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: \"duplicate\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: \"empty\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: \"placeholder\")",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.UiLocalizationTests.LanguageChangeUpdatesLoadedDynamicAndLaterControlsWithoutChangingUserInput",
+    "outcome": "Passed"
+  },
+  {
+    "testName": "OpticalSystemDesign.Tests.UiLocalizationTests.SettingsDefaultToChineseAndNormalizeUnsupportedLanguages",
+    "outcome": "Passed"
+  }
+]

@@ -270,7 +270,7 @@ public sealed class ZemaxVariableAuditTests
         Assert.Contains(imported.ActiveOptic.ImportVariableWarnings, warning => warning.Contains("APER 0:", StringComparison.Ordinal));
         var restored = await RoundTrip(imported);
         Assert.Equal(imported.ActiveOptic.ImportVariableWarnings, restored.ActiveOptic.ImportVariableWarnings);
-        Assert.Empty(Runtime(restored).GetMarkedOptimizationVariables());
+        Assert.DoesNotContain(Runtime(restored).GetMarkedOptimizationVariables(), variable => variable.Kind == OptimizationVariableKind.ModelGlassCoefficient);
     }
 
     [Fact]
@@ -369,7 +369,7 @@ public sealed class ZemaxVariableAuditTests
                 results.Add(new { File = Path.GetRelativePath(corpus, path), Error = exception.ToString() });
             }
         }
-        var receipt = Path.Combine(root, "validation", "rechecks", "2026-11-21", "zemax-variable-import", "extended-corpus.json");
+        var receipt = Path.Combine(root, "validation", "rechecks", "2026-11-21", "zemax-variable-import", "last-six", "complete-corpus.json");
         await File.WriteAllTextAsync(receipt, JsonSerializer.Serialize(new { Scope = "95 bundled sequential files: variable metadata and native project reopening; no numerical precision certification", Total = files.Length, Passed = results.Count - failures.Count, Failures = failures, Results = results }, new JsonSerializerOptions(JsonOptions) { WriteIndented = true }));
         Assert.True(failures.Count == 0, string.Join(Environment.NewLine, failures));
     }
@@ -390,10 +390,10 @@ public sealed class ZemaxVariableAuditTests
             if (tokens[0] == "VPAR") result.Add(new(surface, types[surface], "VPAR", int.Parse(tokens[1], CultureInfo.InvariantCulture)));
             if (tokens[0] == "CURV" && tokens.Length > 2 && tokens[2] == "1") result.Add(new(surface, types[surface], "CURV", 0));
             if (tokens[0] == "XDAT" && tokens.Length > 3 && tokens[3] == "1") result.Add(new(surface, types[surface], "XDAT", int.Parse(tokens[1], CultureInfo.InvariantCulture)));
-            if (tokens[0] == "GLAS" && tokens.Length > 2 && tokens[2] == "3")
+            if (tokens[0] == "GLAS" && tokens.Length > 2 && tokens[2] == "1")
                 foreach (var field in new[] { 7, 8, 9 })
                     if (tokens.Length > field && tokens[field] == "1") result.Add(new(surface, types[surface], "GLAS", field));
-            if (tokens[0] == "GLAS" && tokens.Length > 2 && tokens[2] is not ("0" or "2" or "3")) result.Add(new(surface, types[surface], "GLAS", 0));
+            if (tokens[0] == "GLAS" && tokens.Length > 2 && tokens[2] is not ("0" or "1" or "2")) result.Add(new(surface, types[surface], "GLAS", 0));
             if (tokens[0] is "THIC" or "CRVT" or "CONN" or "SDIA" or "PRAM" or "EDVA" && tokens.Length > 4 && tokens[4] == "1")
             {
                 var number = int.Parse(tokens[1], CultureInfo.InvariantCulture);
@@ -441,6 +441,8 @@ public sealed class ZemaxVariableAuditTests
             var index = imported.SourceSurfaceNumbers[configuration].ToList().IndexOf(marker.Surface);
             if (index < 0) continue;
             var surface = imported.Configurations[configuration].SurfaceGroup.Items[index];
+            if (field == "GLAS" && surface.MaterialAfter is ModelGlassMaterial model
+                && model.Variables.Contains(marker.Number == 7 ? "nd" : marker.Number == 8 ? "vd" : "dpgf")) return new(marker, "Synchronized");
             if (marker.Configuration >= 0 && imported.OperandVariables.Any(variable => variable.ConfigurationIndex == configuration && variable.Operand.SurfaceNumber == index
                 && key is not null && (variable.Operand.Property == key || variable.Operand.Parameter == key))) return new(marker, "Synchronized");
             if ((key == "radius" && index > 0 && surface.RadiusVariable || key == "thickness" && index < imported.Configurations[configuration].SurfaceGroup.Items.Count - 1

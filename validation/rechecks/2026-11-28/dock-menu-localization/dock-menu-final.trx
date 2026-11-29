@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f48b8371-628e-499e-a832-610dc1af46b3" name="allen@DESKTOP-SET3SNR 2026-11-28 21:32:46" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-28T21:32:46.0728977+08:00" queuing="2026-11-28T21:32:46.0728979+08:00" start="2026-11-28T21:32:27.6383288+08:00" finish="2026-11-28T21:32:46.6892329+08:00" />
+  <TestSettings name="default" id="6dc059b3-f687-47e7-bbd0-23acd9010bc0">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-11-28_21_32_46" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="9f4a08e2-b8b3-4f5a-9f13-5bb473d9a691" testId="4a565aa1-1ac6-8c53-7fc6-7288d626622b" testName="OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeToolMenuResourcesFollowAllSupportedLanguages" computerName="DESKTOP-SET3SNR" duration="00:00:00.5454597" startTime="2026-11-28T21:32:46.0528365+08:00" endTime="2026-11-28T21:32:46.5828449+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f4a08e2-b8b3-4f5a-9f13-5bb473d9a691" />
+    <UnitTestResult executionId="7187d9a3-eefe-46b4-a827-9a2496b49aa2" testId="0b3b2157-56e3-cbd7-e20d-c9b7a830d0bf" testName="OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening" computerName="DESKTOP-SET3SNR" duration="00:00:16.8666858" startTime="2026-11-28T21:32:29.1559827+08:00" endTime="2026-11-28T21:32:46.0309960+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7187d9a3-eefe-46b4-a827-9a2496b49aa2" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeToolMenuResourcesFollowAllSupportedLanguages" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4a565aa1-1ac6-8c53-7fc6-7288d626622b">
+      <Execution id="9f4a08e2-b8b3-4f5a-9f13-5bb473d9a691" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.DockMenuLocalizationTests" name="NativeToolMenuResourcesFollowAllSupportedLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0b3b2157-56e3-cbd7-e20d-c9b7a830d0bf">
+      <Execution id="7187d9a3-eefe-46b4-a827-9a2496b49aa2" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.DockMenuLocalizationTests" name="NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="4a565aa1-1ac6-8c53-7fc6-7288d626622b" executionId="9f4a08e2-b8b3-4f5a-9f13-5bb473d9a691" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b3b2157-56e3-cbd7-e20d-c9b7a830d0bf" executionId="7187d9a3-eefe-46b4-a827-9a2496b49aa2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.15]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:01.17]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:01.19]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:18.64]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -27,9 +27,9 @@ internal static partial class ZemaxZmxReader
         return ImportConfigurationSet(text).ActiveOptic;
     }
 
-    public static ZemaxZmxImportResult ImportConfigurationSet(string text, string? assetDirectory = null)
+    public static ZemaxZmxImportResult ImportConfigurationSet(string text, string? assetDirectory = null, IReadOnlyDictionary<string, string>? embeddedAssets = null)
     {
-        var document = Parse(text, assetDirectory);
+        var document = Parse(text, assetDirectory, embeddedAssets);
         Validate(document);
 
         var configurations = new Optic[Math.Max(1, document.ConfigurationCount)];
@@ -160,6 +160,12 @@ internal static partial class ZemaxZmxReader
     private static Optic BuildOptic(ZemaxDocument document, int configurationIndex, out IReadOnlyList<int> importedSourceNumbers)
     {
         var optic = new Optic(document.ConfigurationText("LTTL", 0, configurationIndex) ?? document.Name);
+        optic.LensLengthUnit = document.LengthScaleToMillimeters switch
+        {
+            1000 => LensLengthUnit.Meter, 10 => LensLengthUnit.Centimeter, 25.4 => LensLengthUnit.Inch,
+            _ => LensLengthUnit.Millimeter
+        };
+        optic.SystemNotes = document.Notes.ToString().TrimEnd();
         optic.Materials.SetPreferredGlassCatalogs(document.GlassCatalogs);
         var configuredSurfaces = ConfigureSurfaces(document, configurationIndex);
         foreach (var ignored in configuredSurfaces.Where(surface => surface.IsIgnoredSurface))
@@ -317,9 +323,9 @@ internal static partial class ZemaxZmxReader
         }
     }
 
-    private static ZemaxDocument Parse(string text, string? assetDirectory = null)
+    private static ZemaxDocument Parse(string text, string? assetDirectory = null, IReadOnlyDictionary<string, string>? embeddedAssets = null)
     {
-        var document = new ZemaxDocument();
+        var document = new ZemaxDocument { EmbeddedAssets = embeddedAssets };
         ZemaxSurface? current = null;
 
         foreach (var rawLine in text.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n'))
@@ -343,6 +349,15 @@ internal static partial class ZemaxZmxReader
             {
                 case "UNIT":
                     ReadUnit(document, tokens);
+                    break;
+                case "NOTE" when current is null && tokens.Length >= 2:
+                    if (tokens[1] == "4") document.Notes.AppendLine();
+                    else if (tokens[1] == "0")
+                    {
+                        // Long logical lines are split into contiguous NOTE 0 chunks.
+                        var match = Regex.Match(rawLine, @"^\s*NOTE\s+0(?:[ 	](.*))?$", RegexOptions.IgnoreCase);
+                        document.Notes.Append(match.Groups[1].Value);
+                    }
                     break;
                 case "NAME":
                     document.Name = tokens.Length > 1
@@ -406,31 +421,26 @@ internal static partial class ZemaxZmxReader
                     document.ReferenceOpd = (ReferenceOpdMode)referenceOpd;
                     break;
                 case "NSOH":
-                    if (current is not null) current.PolygonObjectCount++;
-                    if (current is not null && current.Type == "NONSEQCO" && tokens.Length >= 5
-                        && tokens[1] == "NSC_POBJ" && tokens[2] == "0" && tokens[3] == "0")
+                    if (current?.Type == "NONSEQCO")
                     {
-                        current.PolygonAssetDirectory = assetDirectory;
-                        current.PolygonLengthScale = document.LengthScaleToMillimeters;
-                        current.PolygonPayload = ReadPolygonAsset(assetDirectory, tokens[4]);
+                        var name = string.Join(" ", tokens.Skip(4)).Trim('"');
+                        current.PolygonObjects.Add(new PolygonObject(tokens[1], RequiredInt(tokens, 2, command),
+                            RequiredInt(tokens, 3, command), name)
+                        {
+                            Payload = tokens[1] == "NSC_POBJ" ? ReadPolygonAsset(assetDirectory, name, embeddedAssets) : null
+                        });
                     }
                     break;
-                case "NSOP":
-                    if (current?.PolygonPayload is not null)
-                    {
-                        current.PolygonPose = Enumerable.Range(1, 6).Select(i => RequiredDouble(tokens, i, command)).ToArray();
-                        current.PolygonMaterial = tokens[7];
-                    }
+                case "NSOP" when current?.PolygonObjects.LastOrDefault() is { } placed:
+                    placed.Pose = Enumerable.Range(1, 6).Select(i => RequiredDouble(tokens, i, command)).ToArray();
+                    placed.Material = tokens.ElementAtOrDefault(7) ?? "Air";
                     break;
-                case "NSOD":
-                    if (current?.PolygonPayload is not null && tokens.Length > 2 && tokens[1] == "1")
-                        current.PolygonScale = RequiredDouble(tokens, 2, command);
-                    if (current?.PolygonPayload is not null && tokens.Length > 2 && tokens[1] == "2")
-                        current.PolygonIsVolume = RequiredDouble(tokens, 2, command) != 0;
+                case "NSOD" when current?.PolygonObjects.LastOrDefault() is { Type: "NSC_POBJ" } sized:
+                    if (tokens[1] == "1") sized.Scale = RequiredDouble(tokens, 2, command);
+                    if (tokens[1] == "2") sized.IsVolume = RequiredDouble(tokens, 2, command) != 0;
                     break;
-                case "NSCS":
-                    if (current?.PolygonPayload is not null && tokens.Length > 3
-                        && ((tokens[1] == "1" && tokens[3].Trim('"') is not "_NONE_" and not "")
+                case "NSCS" when current?.PolygonObjects.LastOrDefault() is { Type: "NSC_POBJ" }:
+                    if (tokens.Length > 3 && ((tokens[1] == "1" && tokens[3].Trim('"') is not "_NONE_" and not "")
                             || (tokens[1] == "2" && tokens[3] != "0")))
                         throw new NotSupportedException("Polygon face coating/scattering overrides are not supported.");
                     break;
@@ -981,6 +991,8 @@ internal static partial class ZemaxZmxReader
             }
         }
 
+        if (document.Surfaces.Any(s => s.Type == "NONSEQCO" && !s.HasPolygonGroup && s.PolygonObjects.Count > 0))
+            MapNativePorts(document, text, assetDirectory, embeddedAssets);
         return document;
     }
 
@@ -1006,6 +1018,29 @@ internal static partial class ZemaxZmxReader
         {
             throw new InvalidDataException("A Zemax document may contain only one aperture stop.");
         }
+    }
+
+    // Linearize only the branch through the axial pupil. Subtract the chief-ray
+    // offset using symmetric probes and require convergence before using the solve.
+    private static (double Height, double Slope) MixedMarginalRay(Optic optic, int target, double wavelength)
+    {
+        var tracer = optic.SequentialRayTracer;
+        var frame = optic.SurfaceGroup.Items[target].CoordinateSystem;
+        (double H, double S) Probe(double y)
+        {
+            var ray = tracer.RayGenerator.GenerateGeneric(0, 0, 0, y, wavelength);
+            var sample = tracer.Trace(ray).RayHistories.Single().FirstOrDefault(s => s.SurfaceNumber == target && !s.Vignetted)
+                ?? throw new InvalidDataException("非序列组近轴边缘光线未到达求解面。");
+            var direction = frame.ToLocalDirection(sample.Direction);
+            return (frame.ToLocalPoint(sample.Position).Y, direction.Y / direction.Z);
+        }
+        // OpticStudio's mixed-mode parabasal marginal ray is normalized to the
+        // full pupil after tracing at one thousandth of the pupil radius.
+        const double parabasalZone = 0.001;
+        var central = Probe(0);
+        var near = Probe(parabasalZone);
+        return (central.H + (near.H - central.H) / parabasalZone,
+            central.S + (near.S - central.S) / parabasalZone);
     }
 
     private static Dictionary<int, double> ConfigureAirPressures(ZemaxDocument document, int configurationIndex)
@@ -1063,16 +1098,11 @@ internal static partial class ZemaxZmxReader
                 TypeArguments = source.TypeArguments,
                 BeforeFrameOffset = source.BeforeFrameOffset,
                 AfterFrameOffset = source.AfterFrameOffset,
-                PolygonAssetDirectory = source.PolygonAssetDirectory,
-                PolygonObjectCount = source.PolygonObjectCount,
-                PolygonIsVolume = source.PolygonIsVolume,
-                PolygonLengthScale = source.PolygonLengthScale,
-                PolygonPayload = document.ConfigurationText("NCOM", source.Number, configurationIndex) is { } polygonName
-                    ? ReadPolygonAsset(source.PolygonAssetDirectory, polygonName)
-                    : source.PolygonPayload,
-                PolygonPose = source.PolygonPose,
-                PolygonMaterial = source.PolygonMaterial,
-                PolygonScale = source.PolygonScale,
+                NativePortScene = source.NativePortScene,
+                FrontDiffractions = ConfiguredDiffractions(source, configurationIndex),
+                PortGlue = source.PortGlue,
+                PortLimitation = source.PortLimitation,
+                PolygonObjects = ConfigurePolygonObjects(source, document.ConfigurationText("NCOM", source.Number, configurationIndex), document.EmbeddedAssets),
                 // Coordinate operations are prescription rows, including zero-thickness
                 // operations. Folding them changes every downstream user-facing number.
                 RetainReferencePlane = source.Type == "COORDBRK",
@@ -1399,11 +1429,11 @@ internal static partial class ZemaxZmxReader
             }
             ApplySurfaceFrameOffset(source.BeforeFrameOffset, ref origin, ref rotation);
 
-            if (source.Type == "NONSEQCO" && source.PolygonPayload is not null)
+            if (source.HasPolygonGroup || source.NativePortScene is not null)
             {
-                if (source.PolygonLengthScale != 1)
+                if (source.HasPolygonGroup && source.LengthScaleToMillimeters != 1)
                     throw new NotSupportedException("Executable polygon groups currently require millimeter lens units; other units remain unsupported rather than being interpreted as millimeters.");
-                origin += rotation.Transform(new Vector3D(source.Parameter(0), source.Parameter(1), source.Parameter(2)));
+                origin += rotation.Transform(PortFrame(source).Origin);
                 rotation *= RotationMatrix(source.Parameter(3), source.Parameter(4), source.Parameter(5));
             }
             var index = result.Count;
@@ -1413,7 +1443,11 @@ internal static partial class ZemaxZmxReader
                 && ParaxialPhaseRules.IsPlaneWavePrefix(result.Select(s => s.Surface).ToArray());
             // A referenced coordinate break is transparent at its transformed plane.
             var referencePlane = source.RetainReferencePlane;
-            var geometry = source.Type == "NONSEQCO" && source.PolygonPayload is not null
+            var geometry = source.NativePortScene is { } scene
+                ? new NonSequentialGroupGeometry(scene, PortFrame(source), scene.Objects.Select(o => ResolveGlass(optic,NonSequential.NonSequentialDocumentTracer.SolidMaterial(o),glassCatalogs)).ToArray(),
+                    double.IsFinite(source.Radius) ? new StandardGeometry(source.Radius, source.Conic) : new PlaneGeometry(),
+                    source.Parameter(8) * source.LengthScaleToMillimeters, source.PortGlue, source.FrontDiffractions, source.Parameter(7) == 1)
+                : source.HasPolygonGroup
                 ? CreatePolygonGroup(source, optic, glassCatalogs)
                 : referencePlane ? new PlaneGeometry(rotation.Transpose().Transform(incomingRotation.Transform(new Vector3D(0, 0, 1)))) : CreateGeometry(source);
             var isReflective = !referencePlane && (source.IsMirror || source.Material.Equals("MIRROR", StringComparison.OrdinalIgnoreCase));
@@ -1445,6 +1479,7 @@ internal static partial class ZemaxZmxReader
                 {
                     _ when source.ModelGlass is not null => source.ModelGlass.Clone(),
                     "GRINSUR1" when source.Parameter(3) == 0 => CreateGradient1Material(source),
+                    "GRINSUR8" when SupportsGradium(source) => CreateGradiumMaterial(source),
                     "GRINSUR9" when IsSupportedGradient9(source) => CreateGradient9Material(source),
                     "BIRE__IN" when IsComputableBirefringent(source) => CreateBirefringentMaterial(optic, source, glassCatalogs),
                     "GRINSU11" when source.GridGradientProfile is not null => CreateGridGradientMaterial(source),
@@ -1649,6 +1684,7 @@ internal static partial class ZemaxZmxReader
             "FZERNSAG" => CreateFringeSagGeometry(surface),
             "CHEBYSHV" => CreateChebyshevSagGeometry(surface),
             "GRINSUR1" when surface.Parameter(3) == 0 => CreateGradient1Geometry(surface, radius),
+            "GRINSUR8" when SupportsGradium(surface) => radius==0 ? new PlaneGeometry() : new StandardGeometry(radius,surface.Conic),
             "GRINSUR9" when IsSupportedGradient9(surface) => CreateGradient9Geometry(surface, radius),
             "USERSURF" when surface.TypeArguments.Equals("US_MEMS.DLL", StringComparison.OrdinalIgnoreCase) => CreateMirrorArrayGeometry(surface),
             _ => CreateOpaqueZemaxGeometry(surface)
@@ -1755,6 +1791,17 @@ internal static partial class ZemaxZmxReader
         return radius == 0 ? new PlaneGeometry() : new StandardGeometry(radius, surface.Conic);
     }
 
+    private static bool SupportsGradium(ZemaxSurface source) =>
+        GradiumProfile.HasStock(source.Material) && source.Parameter(0)>0
+        && source.Parameter(7) is 0 or 1 or 2 or 3 && source.Parameters.All(p=>p.Key is >= -1 and <= 2 or 7 || p.Value==0);
+
+    private static GradientIndexMaterial CreateGradiumMaterial(ZemaxSurface source)
+    {
+        var profile=GradiumProfile.FromStock(source.Material,source.Parameter(1),source.Parameter(7));
+        var options=new GradientIndexIntegrationOptions(MaximumStep:source.Parameter(0));
+        return new GradientIndexMaterial(source.Material,profile,options.MaximumStep*options.MaximumAttempts,options);
+    }
+
     private static GradientIndexMaterial CreateGradient1Material(ZemaxSurface surface)
     {
         var step = surface.Parameter(0);
@@ -1842,7 +1889,7 @@ internal static partial class ZemaxZmxReader
             ["zemax.type"] = surface.Type,
             ["zemax.type.arguments"] = surface.TypeArguments,
             ["opticalsystemdesign.blockingReason"] =
-                $"Zemax 面型 TYPE {surface.Type} 尚未映射到可计算几何；原始曲率、圆锥常数和 PARM 参数已保留为只读数据。"
+                surface.PortLimitation ?? $"Zemax 面型 TYPE {surface.Type} 尚未映射到可计算几何；原始曲率、圆锥常数和 PARM 参数已保留为只读数据。"
         };
         return new OpaqueGeometryPayload(new ComponentSnapshot($"Zemax TYPE {surface.Type}", numbers, text));
     }
@@ -2036,9 +2083,14 @@ internal static partial class ZemaxZmxReader
             double slope;
             if (Math.Abs(solve.PupilZone) <= 1e-15)
             {
-                var marginal = optic.Paraxial.MarginalRay(wavelength);
-                height = marginal.Heights[surfaceIndex][0];
-                slope = marginal.Slopes[surfaceIndex][0];
+                if (optic.SurfaceGroup.Items.Take(surfaceIndex + 1).Any(s => s.Geometry is MixedGroupGeometry))
+                    (height, slope) = MixedMarginalRay(optic, surfaceIndex, wavelength);
+                else
+                {
+                    var marginal = optic.Paraxial.MarginalRay(wavelength);
+                    height = marginal.Heights[surfaceIndex][0];
+                    slope = marginal.Slopes[surfaceIndex][0];
+                }
             }
             else
             {
@@ -2401,7 +2453,10 @@ internal static partial class ZemaxZmxReader
     {
         var unit = RequiredToken(tokens, 1, "UNIT").Trim().Trim('"').ToUpperInvariant();
         document.UnitName = unit;
-        document.LengthScaleToMillimeters = unit switch
+        document.LengthScaleToMillimeters = MillimetersPerUnit(unit);
+    }
+
+    internal static double MillimetersPerUnit(string unit) => unit switch
         {
             "MM" or "MILLIMETER" or "MILLIMETERS" => 1.0,
             "CM" or "CENTIMETER" or "CENTIMETERS" => 10.0,
@@ -2411,7 +2466,6 @@ internal static partial class ZemaxZmxReader
             "NM" or "NANOMETER" or "NANOMETERS" => 0.000001,
             _ => throw new InvalidDataException($"Zemax UNIT '{unit}' is not supported.")
         };
-    }
 
     private static void ReadFNumber(ZemaxDocument document, IReadOnlyList<string> tokens)
     {
@@ -2536,6 +2590,11 @@ internal static partial class ZemaxZmxReader
         var material = NormalizeMaterial(surface.Material);
         if (surface.AirPressureAtmospheres != 1 && material.Equals("Air", StringComparison.OrdinalIgnoreCase))
             return new AirMaterial(surface.AirPressureAtmospheres);
+        return ResolveGlass(optic,material,glassCatalogs);
+    }
+
+    private static IMaterial ResolveGlass(Optic optic, string material, IReadOnlyList<string> glassCatalogs)
+    {
         if (optic.Materials.TryResolveExternalGlass(material, glassCatalogs, out var externalGlass))
         {
             return externalGlass;
@@ -2661,6 +2720,7 @@ internal static partial class ZemaxZmxReader
             "GRINSUR1" when zeroBasedIndex == 0 => value * scale,
             "GRINSUR1" when zeroBasedIndex == 2 => value / (scale * scale),
             "GRINSUR1" when zeroBasedIndex == 3 => value / scale,
+            "GRINSUR8" when zeroBasedIndex is -1 or 0 or 1 => value * scale,
             "GRINSUR9" when zeroBasedIndex == 0 => value * scale,
             "GRINSU11" when zeroBasedIndex == 0 => value * scale,
             "USERSURF" when zeroBasedIndex is 2 or 3 && typeArguments.Equals("US_MEMS.DLL", StringComparison.OrdinalIgnoreCase) => value * scale,
@@ -2795,7 +2855,9 @@ internal static partial class ZemaxZmxReader
 
     private sealed class ZemaxDocument
     {
+        public IReadOnlyDictionary<string, string>? EmbeddedAssets { get; init; }
         public string Name { get; set; } = "Imported Zemax ZMX";
+        public StringBuilder Notes { get; } = new();
         public bool SequentialModeSeen { get; set; }
         public bool InConfigurationTable { get; set; }
         public bool FloatingStop { get; set; }
@@ -2932,14 +2994,14 @@ internal static partial class ZemaxZmxReader
         public bool RetainReferencePlane { get; set; }
         public bool IsIgnoredSurface { get; set; }
 
-        public string? PolygonPayload { get; set; }
-        public string? PolygonAssetDirectory { get; set; }
-        public int PolygonObjectCount { get; set; }
-        public bool PolygonIsVolume { get; set; }
-        public double PolygonLengthScale { get; set; } = 1;
-        public double[] PolygonPose { get; set; } = new double[6];
-        public string PolygonMaterial { get; set; } = "Air";
-        public double PolygonScale { get; set; } = 1;
+        public NonSequential.NonSequentialDocument? NativePortScene { get; set; }
+        public Dictionary<Guid, Interactions.IInteractionModel> FrontDiffractions { get; set; } = [];
+        public Dictionary<int, Dictionary<Guid,int>> PortOrders { get; } = [];
+        public double PortGlue { get; set; } = 1e-6;
+        public string? PortLimitation { get; set; }
+        public List<PolygonObject> PolygonObjects { get; init; } = [];
+        public bool HasPolygonGroup => Type == "NONSEQCO" && Parameter(7) == 0 && PolygonObjects.Count > 0
+            && PolygonObjects.All(o => o.Type == "NSC_POBJ" && o.Payload is not null);
         public ZemaxMarginalRayHeightSolve? MarginalRayHeightSolve { get; set; }
         public ZemaxCurvatureSolve? CurvatureSolve { get; set; }
         public ZemaxCurvaturePickup? CurvaturePickup { get; set; }

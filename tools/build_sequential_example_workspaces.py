@@ -36,6 +36,11 @@ WINDOWS = {
 }
 
 
+def read_lens(path):
+    data = path.read_bytes()
+    return data.decode("utf-16" if data.startswith((b"\xff\xfe", b"\xfe\xff")) else "latin-1")
+
+
 def fields(data):
     pos = 0
     while pos < len(data):
@@ -61,9 +66,51 @@ def image_settings(blob):
                 "SourceRotation": ("无", "90°", "180°", "270°")[params[13]],
                 "AberrationMode": {0: "无", 1: "几何的", 2: "衍射"}[params[21]],
                 "DisplayAs": {0: "仿真图", 1: "源位图", 2: "PSF 网格"}[params[18]]}
+    if params[23]:
+        settings["Oversampling"] = f"{1 << params[23]} x"
     if source:
         settings.update(SourceMode="外部位图", SourceFile=source)
     return settings
+
+
+def polarization_pupil_settings(blob, configuration):
+    version, kind, _, _, _, wave, field, _ = struct.unpack_from("<8i", blob)
+    if (version, kind) != (2000, 481):
+        raise ValueError("Unrecognized polarization pupil settings")
+    jx, jy, phase_x, phase_y = struct.unpack_from("<4d", blob, 32)
+    return {"Configuration": str(configuration) if configuration else "Current",
+            "WavelengthNumber": str(wave), "FieldNumber": str(field),
+            "UseSystemPolarization": "false", "Jx": str(jx), "Jy": str(jy),
+            "XPhase": str(phase_x), "YPhase": str(phase_y)}
+
+
+def spot_settings(blob):
+    params = struct.unpack_from("<27i", blob)
+    if params[:2] != (2000, 330):
+        raise ValueError("Unrecognized standard spot settings")
+    result = {"RayDensity": str(params[7]), "UseSymbols": str(bool(params[17])).lower(),
+            "DirectionCosines": str(bool(params[19])).lower(), "UsePolarization": str(bool(params[18])).lower(),
+            "IgnoreLateralColor": str(bool(params[11])).lower(), "ShowAiryDisk": str(bool(params[26])).lower(),
+            "ColorRaysBy": ("视场", "波长")[params[21]]}
+    if params[5] in (0, 1):
+        result["Pattern"] = ("矩形", "六边")[params[5]]
+    if params[16] in (0, 1):
+        result["Reference"] = ("主光线", "质心")[params[16]]
+    return result
+
+
+def layout_3d_settings(blob):
+    params = struct.unpack_from("<27i", blob)
+    if params[:2] != (2000, 303):
+        raise ValueError("Unrecognized 3D layout settings")
+    result = dict(FirstSurface=str(params[6]), LastSurface=str(params[7]),
+                  RayCount=str(params[8]), FieldNumber=str(params[9]), WavelengthNumber=str(params[10]),
+                  ColorMode=("Field", "WaveNumber", "Configuration", "Wavelength")[params[14]],
+                  RayPattern=("XYFan", "XFan", "YFan")[params[16]],
+                  DeleteVignetted=str(bool(params[26])).lower())
+    if struct.unpack_from("<3d", blob, 72) == (0, 0, 0):
+        result["ViewPreset"] = "Front"
+    return result
 
 
 def read_workspace(path, images, used_images, lens, coatings):
@@ -79,6 +126,12 @@ def read_workspace(path, images, used_images, lens, coatings):
             window = {"kind": WINDOWS.get(kind, "unavailable"), "id": guid}
             if kind == 425:
                 window["settings"] = image_settings(f[22])
+            elif kind == 330:
+                window["settings"] = spot_settings(f[22])
+            elif kind == 303:
+                window["settings"] = layout_3d_settings(f[22])
+            elif kind == 481:
+                window["settings"] = polarization_pupil_settings(f[22], int.from_bytes(f[23], "little"))
             elif kind in (500, 501, 504, 507):
                 header = struct.unpack_from("<8i5d", f[22])
                 if header[0] != 2000 or header[1] != kind or header[7] != kind:
@@ -101,6 +154,25 @@ def read_workspace(path, images, used_images, lens, coatings):
                 source = f[22][offset:offset + 256].decode("utf-16le").split("\0")[0]
                 if source:
                     window["settings"] = {"SourceFile": source}
+                    if kind == 420:
+                        params = struct.unpack_from("<20i", f[22])
+                        field, detector, na, power = struct.unpack_from("<4d", f[22], 80)
+                        # Uniform, image-plane irradiance detector centered on field 1.
+                        if (params[5] == -1 and params[6] == 0 and params[8] == 3
+                                and not any(params[11:15]) and field > 0 and detector > 0 and na == 0 and power == 1):
+                            lines = read_lens(lens).splitlines()
+                            units = next(line.split()[1].upper() for line in lines if line.startswith("UNIT "))
+                            mm = next(scale for scale, names in (
+                                (1, ("MM", "MILLIMETER", "MILLIMETERS")),
+                                (10, ("CM", "CENTIMETER", "CENTIMETERS")), (1000, ("M", "METER", "METERS")),
+                                (25.4, ("IN", "INCH", "INCHES")),
+                                (.001, ("UM", "MICRON", "MICRONS", "MICROMETER", "MICROMETERS")),
+                                (.000001, ("NM", "NANOMETER", "NANOMETERS"))) if units in names)
+                            # FTYP 0 uses degrees; object/image heights use lens units.
+                            field_type = next(int(line.split()[1]) for line in lines if line.startswith("FTYP "))
+                            window["settings"].update(FieldHeight=str(field if field_type == 0 else field * mm),
+                                                      DetectorPixels=str(params[7]), DetectorWidthMm=str(detector * mm),
+                                                      RaysX1000=str(params[9]))
             settings = window.get("settings", {})
             if name := settings.get("SourceFile"):
                 image = images[name.casefold()]
@@ -115,10 +187,12 @@ def read_workspace(path, images, used_images, lens, coatings):
                     if settings["DisplayAs"] != "PSF 网格":
                         # Interactive convolution and detector raster limits, at native field extent.
                         dx, dy = int(settings["DetectorXPixels"]), int(settings["DetectorYPixels"])
-                        pixel_limit = 262144 if settings["DisplayAs"] == "源位图" else 19200
+                        # Default RGB image simulation uses three basis terms, a mean
+                        # and scatter pass per 32x32 kernel. Source-only display skips convolution.
+                        pixel_limit = 1_048_576 if settings["DisplayAs"] == "源位图" else 6_000_000_000 // (3 * 32**2 * 5)
                         factor = next(n for n in (1, 2, 4, 8)
                                       if ((width+n-1)//n) * ((height+n-1)//n) <= pixel_limit
-                                      and ((dx+n-1)//n) * ((dy+n-1)//n) <= 262144)
+                                      and ((dx+n-1)//n) * ((dy+n-1)//n) <= pixel_limit)
                         if factor > 1:
                             settings["PreviewReduction"] = str(factor)
                 used_images.add(image)

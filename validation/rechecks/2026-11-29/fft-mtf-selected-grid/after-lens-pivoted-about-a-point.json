@@ -1,0 +1,72 @@
+[
+  {
+    "binary": {
+      "path": "D:\\Projects\\opticalsystem\\.tmp\\mtf-selected-after\\OpticalSystemDesign.Core.dll",
+      "sha256": "4D23EEC255BE11F43EA54E5F747CD28D8EFB11142FF6429B7EE559BD53114F7F",
+      "optimized": true,
+      "processors": 20,
+      "framework": ".NET 10.0.8"
+    },
+    "lens": "Lens pivoted about a point",
+    "sampling": "64",
+    "gpu": false,
+    "gpuUsed": null,
+    "fixedSampling": false,
+    "profile": false,
+    "repeat": 0,
+    "seconds": 0.1642397,
+    "cpuSeconds": 0.140625,
+    "allocatedBytes": 13242536,
+    "rayCount": 3043,
+    "outcome": "Unavailable",
+    "reason": "FFT MTF\uFF1A64\u00D764 \u5149\u77B3\u91C7\u6837\u7684\u76F8\u90BB\u8282\u70B9\u6700\u5927\u76F8\u4F4D\u5DEE\u4E3A 0.59324 \u6CE2\uFF0C\u8D85\u8FC7 0.5 \u6CE2\u3002\u8BF7\u63D0\u9AD8\u91C7\u6837\u540E\u91CD\u65B0\u8BA1\u7B97\u3002",
+    "report": "\u5206\u6790\uFF1A\u5085\u91CC\u53F6 MTF\r\n\u77B3\u9762\u91C7\u6837\u6570\uFF1A64\r\nPupilPhaseSampling\uFF1AFftPupilSampling { Status = UndersampledPhase, ConnectedEdges = 5876, MaximumStepWaves = 0.593241105000863, Criterion = LocalUnwrappedPupilPhaseStep/v1, CertifiesConvergence = False }\r\n\u72B6\u6001\uFF1AFFT MTF\uFF1A64\u00D764 \u5149\u77B3\u91C7\u6837\u7684\u76F8\u90BB\u8282\u70B9\u6700\u5927\u76F8\u4F4D\u5DEE\u4E3A 0.59324 \u6CE2\uFF0C\u8D85\u8FC7 0.5 \u6CE2\u3002\u8BF7\u63D0\u9AD8\u91C7\u6837\u540E\u91CD\u65B0\u8BA1\u7B97\u3002",
+    "samples": [],
+    "settings": {
+      "Sampling": "64",
+      "MaximumFrequency": "50",
+      "WavelengthNumber": "2",
+      "FieldNumber": "1",
+      "SurfaceNumber": "0",
+      "Type": "\u8C03\u5236",
+      "ShowDiffractionLimit": "false",
+      "UsePolarization": "false",
+      "UseDashes": "false"
+    }
+  },
+  {
+    "binary": {
+      "path": "D:\\Projects\\opticalsystem\\.tmp\\mtf-selected-after\\OpticalSystemDesign.Core.dll",
+      "sha256": "4D23EEC255BE11F43EA54E5F747CD28D8EFB11142FF6429B7EE559BD53114F7F",
+      "optimized": true,
+      "processors": 20,
+      "framework": ".NET 10.0.8"
+    },
+    "lens": "Lens pivoted about a point",
+    "sampling": "64",
+    "gpu": false,
+    "gpuUsed": null,
+    "fixedSampling": false,
+    "profile": false,
+    "repeat": 1,
+    "seconds": 0.010897,
+    "cpuSeconds": 0.015625,
+    "allocatedBytes": 6003072,
+    "rayCount": 19,
+    "outcome": "Unavailable",
+    "reason": "FFT MTF\uFF1A64\u00D764 \u5149\u77B3\u91C7\u6837\u7684\u76F8\u90BB\u8282\u70B9\u6700\u5927\u76F8\u4F4D\u5DEE\u4E3A 0.59324 \u6CE2\uFF0C\u8D85\u8FC7 0.5 \u6CE2\u3002\u8BF7\u63D0\u9AD8\u91C7\u6837\u540E\u91CD\u65B0\u8BA1\u7B97\u3002",
+    "report": "\u5206\u6790\uFF1A\u5085\u91CC\u53F6 MTF\r\n\u77B3\u9762\u91C7\u6837\u6570\uFF1A64\r\nPupilPhaseSampling\uFF1AFftPupilSampling { Status = UndersampledPhase, ConnectedEdges = 5876, MaximumStepWaves = 0.593241105000863, Criterion = LocalUnwrappedPupilPhaseStep/v1, CertifiesConvergence = False }\r\n\u72B6\u6001\uFF1AFFT MTF\uFF1A64\u00D764 \u5149\u77B3\u91C7\u6837\u7684\u76F8\u90BB\u8282\u70B9\u6700\u5927\u76F8\u4F4D\u5DEE\u4E3A 0.59324 \u6CE2\uFF0C\u8D85\u8FC7 0.5 \u6CE2\u3002\u8BF7\u63D0\u9AD8\u91C7\u6837\u540E\u91CD\u65B0\u8BA1\u7B97\u3002",
+    "samples": [],
+    "settings": {
+      "Sampling": "64",
+      "MaximumFrequency": "50",
+      "WavelengthNumber": "2",
+      "FieldNumber": "1",
+      "SurfaceNumber": "0",
+      "Type": "\u8C03\u5236",
+      "ShowDiffractionLimit": "false",
+      "UsePolarization": "false",
+      "UseDashes": "false"
+    }
+  }
+]

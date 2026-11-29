@@ -80,7 +80,7 @@ public sealed partial class MainWindow
             var item = new MenuItem { Header = label }; AutomationProperties.SetName(item, "导出光谱 " + label);
             item.Click += (_, _) => TrackOperation(() => ExportResultDataAsync(delimiter)); menu.Items.Add(item);
         }
-        var copy = new MenuItem { Header = UiLocalization.Text("复制全部") };
+        var copy = UiLocalization.BindMenuItem(new MenuItem(), "复制全部");
         copy.Click += (_, _) => TrackOperation(async () =>
         {
             var text = _plot.ResultsSnapshot().Delimited('\t');

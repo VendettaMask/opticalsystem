@@ -1,5 +1,8 @@
+using OpticalSystemDesign.Core.Backend;
+using OpticalSystemDesign.Core.Apodization;
 using OpticalSystemDesign.Core.Domain;
 using OpticalSystemDesign.Core.Rays;
+using OpticalSystemDesign.Core.Raytrace;
 using OpticalSystemDesign.Core.Services;
 
 namespace OpticalSystemDesign.Core.Analysis;
@@ -58,6 +61,9 @@ public sealed class ImageSimulationConfig
 
     public bool NormalizeImagePeak { get; init; }
 
+    // Image Simulation displays one RGB exposure matched to the source bitmap.
+    public bool MatchSourcePeakForDisplay { get; init; }
+
     /// <summary>Optional object phase in radians, in the original source orientation; one or source-matched channels.</summary>
     public double[,,]? SourcePhaseRadians { get; init; }
 
@@ -78,6 +84,8 @@ public sealed class ImageSimulationConfig
     public int OutputHeight { get; init; }
 
     public double PixelSizeMillimeters { get; init; }
+
+    public double PixelSizeDirectionCosines { get; init; }
 
     public bool UsePolarization { get; init; }
 
@@ -141,19 +149,29 @@ public sealed record ImageSimulationResult(
     int GeometricFallbackCount = 0,
     int PsfIntensityCorrectionCount = 0,
     double MaximumPsfNegativeMass = 0,
-    CoherentImagingDiagnostics? CoherentImaging = null);
+    CoherentImagingDiagnostics? CoherentImaging = null)
+{
+    public double DetectorPixelPitch { get; init; }
+}
 
 public static partial class ImageSimulationEngine
 {
-    internal const string AfocalImageReason = "Afocal angular image simulation is not implemented; this image pipeline requires a finite image plane, length-based pixel pitch and PSF. Add finite reimaging optics or use the supported angular PSF/MTF analyses.";
+    internal const string AfocalImageReason = "This analysis requires a finite image plane and length-based sampling. Use Image Simulation for a direction-cosine detector in afocal image space.";
 
     internal static AnalysisData AfocalNotApplicable(string name) =>
         FocalImageDomain.NotApplicable(name, AfocalImageReason, "AfocalAngularImageMappingNotImplemented");
 
-    private static void RequireFiniteImageSpace(Optic optic)
+    private static double ConfiguredPitch(Optic optic, ImageSimulationConfig config)
     {
-        if (optic.ImageSpaceAfocal)
-            throw new AnalysisDataUnavailableException("Image Simulation", AfocalImageReason);
+        if (!double.IsFinite(config.PixelSizeDirectionCosines) || config.PixelSizeDirectionCosines < 0
+            || !double.IsFinite(config.PixelSizeMillimeters) || config.PixelSizeMillimeters < 0)
+            throw new ArgumentOutOfRangeException(nameof(config), "Pixel pitch must be finite and nonnegative.");
+        if (optic.ImageSpaceAfocal && (config.PixelSizeMillimeters > 0 || config.FileSizeMillimeters > 0
+            || NormalizeAberrationMode(config.AberrationMode) == "Partially Coherent"))
+            throw new AnalysisDataUnavailableException("Image Simulation", "Afocal imaging requires a direction-cosine detector and an angular PSF.");
+        if (!optic.ImageSpaceAfocal && config.PixelSizeDirectionCosines > 0)
+            throw new AnalysisDataUnavailableException("Image Simulation", "A finite image requires a length-based detector pitch.");
+        return optic.ImageSpaceAfocal ? config.PixelSizeDirectionCosines : config.PixelSizeMillimeters;
     }
 
     public static RgbImage CreateSourceImage(
@@ -161,7 +179,7 @@ public static partial class ImageSimulationEngine
         int width = 96,
         int height = 64)
     {
-        AnalysisResourceLimits.ValidateImageDimensions(width, height, "Built-in source image");
+        AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Built-in source image");
         return pattern switch
         {
             ImageSimulationSourcePattern.ResolutionTarget => CreateResolutionTarget(width, height),
@@ -173,11 +191,11 @@ public static partial class ImageSimulationEngine
 
     public static ImageSimulationResult Simulate(Optic optic, RgbImage source, ImageSimulationConfig? config = null)
     {
-        RequireFiniteImageSpace(optic);
         ComputationCancellation.ThrowIfCancellationRequested();
         config ??= new ImageSimulationConfig();
-        AnalysisResourceLimits.ValidateImageSimulation(source, config);
-        if (config.UseRelativeIllumination) IlluminationMetrics.RequireRelativeIllumination(optic);
+        AnalysisResourceLimits.ValidateImageSimulation(source, config, optic.ImageSpaceAfocal);
+        var configuredPitch = ConfiguredPitch(optic, config);
+        if (config.UseRelativeIllumination && !optic.ImageSpaceAfocal) IlluminationMetrics.RequireRelativeIllumination(optic);
         var partialCoherence = NormalizeAberrationMode(config.AberrationMode) == "Partially Coherent";
         var dimensions = AnalysisResourceLimits.ResolveImageSimulationDimensions(source.Width, source.Height, config);
 
@@ -186,7 +204,8 @@ public static partial class ImageSimulationEngine
             throw new ArgumentException("At least one wavelength is required.", nameof(config));
         }
 
-        var workingOptic = PrepareOptic(optic, config);
+        var workingOptic = PrepareOptic(optic, config, source.Width, source.Height);
+        var fieldCenter = SamplingFieldCenter(workingOptic, config);
         var orientedSource = TransformImage(
             source.Values,
             config.SourceFlip,
@@ -214,13 +233,16 @@ public static partial class ImageSimulationEngine
                 halfFieldY,
                 oversampled.GetLength(2),
                 oversampled.GetLength(1),
-                config.FieldCenterX,
-                config.FieldCenterY);
-        var output = new double[config.WavelengthsMicrometers.Count, prepared.GetLength(1), prepared.GetLength(2)];
-        var weights = config.UsePolarization
+                fieldCenter.X,
+                fieldCenter.Y);
+        var detectorPitch = configuredPitch > 0 ? configuredPitch : pixelPitch;
+        var detectorHeight = optic.ImageSpaceAfocal ? dimensions.OutputHeight : prepared.GetLength(1);
+        var detectorWidth = optic.ImageSpaceAfocal ? dimensions.OutputWidth : prepared.GetLength(2);
+        var output = new double[config.WavelengthsMicrometers.Count, detectorHeight, detectorWidth];
+        var weights = config.UsePolarization || optic.ImageSpaceAfocal
             ? config.WavelengthsMicrometers.Select(wave => ImageIlluminationGrid(workingOptic,
-                ResolveWavelength(workingOptic, wave), halfFieldX, halfFieldY, Math.Clamp(config.NumRays, 5, 33),
-                config.FieldCenterX, config.FieldCenterY, true, config.UseRelativeIllumination, config.PsfGridRows, config.PsfGridColumns)).ToArray() : null;
+                ResolveWavelength(workingOptic, wave), halfFieldX, halfFieldY, optic.ImageSpaceAfocal ? config.NumRays : Math.Clamp(config.NumRays, 5, 33),
+                fieldCenter.X, fieldCenter.Y, config.UsePolarization, config.UseRelativeIllumination, config.PsfGridRows, config.PsfGridColumns)).ToArray() : null;
         // A single exposure preserves relative spectral transmission, including a completely dark band.
         var exposure = weights?.Max(grid => grid.Cast<double>().Max()) ?? 1;
         var effectiveModes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -240,7 +262,7 @@ public static partial class ImageSimulationEngine
             if (partialCoherence)
             {
                 var kernel = DiffractionEngine.ComputeCoherentImageKernel(workingOptic,
-                    (config.FieldCenterX, config.FieldCenterY), wavelength, config.NumRays, config.PsfSize, pixelPitch,
+                    (fieldCenter.X, fieldCenter.Y), wavelength, config.NumRays, config.PsfSize, pixelPitch,
                     fourierConjugateSampling: config.CoherenceFunction != SpatialCoherenceFunction.Uniform,
                     energyWindowFraction: config.PsfEnergyFraction);
                 var coherenceSampling = config.CoherenceMethod == SpatialCoherenceMethod.FourierModes
@@ -254,7 +276,7 @@ public static partial class ImageSimulationEngine
                     ApplyIlluminationGrid(intensity, fieldWeights, exposure);
                 else if (config.UseRelativeIllumination)
                     ApplyRelativeIllumination(intensity, workingOptic, wavelength, halfFieldX, halfFieldY,
-                        Math.Max(5, Math.Min(33, config.NumRays)), config.FieldCenterX, config.FieldCenterY, false);
+                        Math.Max(5, Math.Min(33, config.NumRays)), fieldCenter.X, fieldCenter.Y, false);
                 var phase = sourcePhase is null ? null
                     : PadChannel(SliceChannel(sourcePhase, Math.Min(channel, sourcePhase.GetLength(0) - 1)), config.Padding);
                 var paddedIntensity = PadChannel(intensity, config.Padding);
@@ -287,8 +309,8 @@ public static partial class ImageSimulationEngine
                     halfFieldX,
                     halfFieldY,
                     Math.Max(5, Math.Min(33, config.NumRays)),
-                    config.FieldCenterX,
-                    config.FieldCenterY,
+                    fieldCenter.X,
+                    fieldCenter.Y,
                     config.UsePolarization);
             }
 
@@ -323,7 +345,7 @@ public static partial class ImageSimulationEngine
                     blurred,
                     basis.EigenPsfs,
                     coefficientMaps,
-                    basis.MeanPsf);
+                    basis.MeanPsf, angularRaster: optic.ImageSpaceAfocal);
                 blurred = convolution.Values;
                 correctionCount += convolution.CorrectedKernelCount;
                 maximumNegativeMass = Math.Max(maximumNegativeMass, convolution.MaximumNegativeMass);
@@ -338,10 +360,10 @@ public static partial class ImageSimulationEngine
                 halfFieldX,
                 halfFieldY,
                 referenceWavelength,
-                config.FieldCenterX,
-                config.FieldCenterY,
-                config.Padding);
-            var warped = WarpImage(blurred, distortionGrid);
+                fieldCenter.X,
+                fieldCenter.Y,
+                config.Padding, detectorPitch, detectorWidth, detectorHeight);
+            var warped = WarpImage(blurred, distortionGrid, discretePixels: optic.ImageSpaceAfocal);
             CopyChannel(output, channel, warped);
         }
 
@@ -365,7 +387,19 @@ public static partial class ImageSimulationEngine
         var outputWidth = dimensions.OutputWidth;
         var outputHeight = dimensions.OutputHeight;
         var displayedSource = ResizeRgb(prepared, outputHeight, outputWidth);
-        var displayedOutput = ResizeRgb(orientedOutput, outputHeight, outputWidth);
+        var displayedOutput = optic.ImageSpaceAfocal ? orientedOutput : ResizeRgb(orientedOutput, outputHeight, outputWidth);
+        // Extended-scene display uses one exposure across the color channels.
+        if (optic.ImageSpaceAfocal || config.MatchSourcePeakForDisplay)
+        {
+            var peak = displayedOutput.Cast<double>().Max();
+            if (peak > 0)
+            {
+                var gain = source.Values.Cast<double>().Max() / peak;
+                for (var c = 0; c < displayedOutput.GetLength(0); c++)
+                    for (var y = 0; y < outputHeight; y++)
+                        for (var x = 0; x < outputWidth; x++) displayedOutput[c, y, x] *= gain;
+            }
+        }
         var maximum = 0.0;
         var totalChange = 0.0;
         for (var channel = 0; channel < displayedOutput.GetLength(0); channel++)
@@ -401,14 +435,14 @@ public static partial class ImageSimulationEngine
                 KernelWindows = coherentWindows.ToArray(),
                 FileSizeMillimeters = config.FileSizeMillimeters,
                 NormalizedImagePeak = config.NormalizeImagePeak
-            } : null);
+            } : null) { DetectorPixelPitch = detectorPitch };
     }
 
     public static RgbImage CreateTestChart(int width = 96, int height = 64)
     {
         width = Math.Max(16, width);
         height = Math.Max(16, height);
-        AnalysisResourceLimits.ValidateImageDimensions(width, height, "Test chart");
+        AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Test chart");
         var values = new double[3, height, width];
         var patches = new[]
         {
@@ -453,7 +487,7 @@ public static partial class ImageSimulationEngine
     {
         width = Math.Max(16, width);
         height = Math.Max(16, height);
-        AnalysisResourceLimits.ValidateImageDimensions(width, height, "Resolution target");
+        AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Resolution target");
         var values = new double[3, height, width];
         for (var row = 0; row < height; row++)
         {
@@ -482,7 +516,7 @@ public static partial class ImageSimulationEngine
     {
         width = Math.Max(16, width);
         height = Math.Max(16, height);
-        AnalysisResourceLimits.ValidateImageDimensions(width, height, "Distortion grid");
+        AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Distortion grid");
         var values = new double[3, height, width];
         var spacing = Math.Max(4, Math.Min(width, height) / 8);
         for (var row = 0; row < height; row++)
@@ -509,7 +543,7 @@ public static partial class ImageSimulationEngine
     {
         width = Math.Max(16, width);
         height = Math.Max(16, height);
-        AnalysisResourceLimits.ValidateImageDimensions(width, height, "Siemens star");
+        AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Siemens star");
         var values = new double[3, height, width];
         var centerX = (width - 1) / 2.0;
         var centerY = (height - 1) / 2.0;
@@ -547,21 +581,23 @@ public static partial class ImageSimulationEngine
 
     public static PsfBasisResult GenerateBasis(Optic optic, Wavelength wavelength, ImageSimulationConfig config)
     {
-        RequireFiniteImageSpace(optic);
         ComputationCancellation.ThrowIfCancellationRequested();
         AnalysisResourceLimits.ValidatePsfConfiguration(config);
-        optic = PrepareOptic(optic, config, convertRealImageFields: false);
-        AnalysisResourceLimits.ValidateImageDimensions(
+        if (optic.ImageSpaceAfocal) AnalysisResourceLimits.ValidateAngularPupilWork(config, 1);
+        AnalysisResourceLimits.ValidateSimulationDimensions(
             Math.Max(1, config.ImageWidth),
             Math.Max(1, config.ImageHeight),
             "PSF basis image field");
+        var configuredPitch = ConfiguredPitch(optic, config);
+        optic = PrepareOptic(optic, config, Math.Max(1, config.ImageWidth), Math.Max(1, config.ImageHeight), convertRealImageFields: false);
+        var fieldCenter = SamplingFieldCenter(optic, config);
         var (halfFieldX, halfFieldY) = ResolveNormalizedFieldExtent(
             optic,
             config.FieldHeight,
             Math.Max(1, config.ImageWidth),
             Math.Max(1, config.ImageHeight));
-        var pixelPitch = config.PixelSizeMillimeters > 0
-            ? config.PixelSizeMillimeters
+        var pixelPitch = configuredPitch > 0
+            ? configuredPitch
             : EstimateDetectorPixelPitch(
                 optic,
                 wavelength,
@@ -569,19 +605,32 @@ public static partial class ImageSimulationEngine
                 halfFieldY,
                 Math.Max(1, config.ImageWidth),
                 Math.Max(1, config.ImageHeight),
-                config.FieldCenterX,
-                config.FieldCenterY);
+                fieldCenter.X,
+                fieldCenter.Y);
         return GenerateBasis(optic, wavelength, config, halfFieldX, halfFieldY, pixelPitch);
     }
 
-    private static Optic PrepareOptic(Optic optic, ImageSimulationConfig config, bool convertRealImageFields = true)
+    private static Optic PrepareOptic(Optic optic, ImageSimulationConfig config, int width, int height, bool convertRealImageFields = true)
     {
         ArgumentNullException.ThrowIfNull(optic);
-        if (!config.UsePolarization && config.ApplyFixedApertures && (!convertRealImageFields || optic.FieldDefinition != FieldDefinitionKind.RealImageHeight))
+        var radius = FieldCoordinates.MaximumRadius(optic.Fields);
+        var samplingRadius = radius;
+        if (optic.ImageSpaceAfocal)
+        {
+            if (Math.Abs(config.SourceRotationDegrees % 180) == 90) (width, height) = (height, width);
+            var halfHeight = config.FieldHeight > 0 ? config.FieldHeight / 2 : radius;
+            if (halfHeight <= 0)
+                throw new AnalysisDataUnavailableException("Image Simulation", "An on-axis-only prescription requires a positive source field height.");
+            samplingRadius = Math.Max(radius, Math.Max(Math.Abs(config.FieldCenterX) * radius + halfHeight * width / height,
+                Math.Abs(config.FieldCenterY) * radius + halfHeight));
+        }
+        var needsFieldScale = samplingRadius > radius;
+        if (!needsFieldScale && !config.UsePolarization && config.ApplyFixedApertures && (!convertRealImageFields || optic.FieldDefinition != FieldDefinitionKind.RealImageHeight))
             return optic;
 
         // Keep runtime catalogs/backends, but never share trace cache entries with a changed analysis optic.
         var working = optic.CreateMeritEvaluationCopy();
+        if (needsFieldScale) working.SequentialRayTracer.RayGenerator.ExtendedSourceFieldRadius = samplingRadius;
         if (config.UsePolarization)
         {
             var responses = new Dictionary<int, SurfaceCoatingResponse>();
@@ -613,7 +662,7 @@ public static partial class ImageSimulationEngine
         ImageSimulationConfig config,
         double halfFieldX,
         double halfFieldY,
-        double pixelPitchMillimeters, double[,]? fieldWeights = null)
+        double pixelPitch, double[,]? fieldWeights = null)
     {
         var rows = config.PsfGridRows;
         var columns = config.PsfGridColumns;
@@ -623,19 +672,20 @@ public static partial class ImageSimulationEngine
         var effectiveModes = new string[psfCount];
         var fallbackCount = 0;
         var sample = 0;
+        var fieldCenter = SamplingFieldCenter(optic, config);
         for (var row = 0; row < rows; row++)
         {
             ComputationCancellation.ThrowIfCancellationRequested();
-            var minimumY = Math.Max(-1, config.FieldCenterY - halfFieldY);
-            var maximumY = Math.Min(1, config.FieldCenterY + halfFieldY);
+            var minimumY = Math.Max(-1, fieldCenter.Y - halfFieldY);
+            var maximumY = Math.Min(1, fieldCenter.Y + halfFieldY);
             var hy = rows == 1
                 ? (minimumY + maximumY) / 2
                 : maximumY + ((minimumY - maximumY) * row / (rows - 1));
             for (var column = 0; column < columns; column++)
             {
                 ComputationCancellation.ThrowIfCancellationRequested();
-                var minimumX = Math.Max(-1, config.FieldCenterX - halfFieldX);
-                var maximumX = Math.Min(1, config.FieldCenterX + halfFieldX);
+                var minimumX = Math.Max(-1, fieldCenter.X - halfFieldX);
+                var maximumX = Math.Min(1, fieldCenter.X + halfFieldX);
                 var hx = columns == 1
                     ? (minimumX + maximumX) / 2
                     : minimumX + ((maximumX - minimumX) * column / (columns - 1));
@@ -646,18 +696,18 @@ public static partial class ImageSimulationEngine
                 {
                     // No energy is assigned to this field. Keep a normalized kernel for interpolation.
                     var center = (config.PsfSize - 1) / 2;
-                    psfs[sample, center * config.PsfSize + center] = 1;
+                    psfs[sample, center * config.PsfSize + PsfCenterColumn(config.PsfSize, optic.ImageSpaceAfocal)] = 1;
                     effectiveModes[sample++] = requestedMode;
                     continue;
                 }
-                (double[,] Psf, double RmsRadiusMillimeters)? geometric = requestedMode is "Geometric" or "Diffraction"
+                (double[,] Psf, double RmsRadius)? geometric = requestedMode is "Geometric" or "Diffraction"
                     ? ComputeGeometricPsf(
                         optic,
                         (hx, hy),
                         wavelength,
                         config.NumRays,
                         config.PsfSize,
-                        pixelPitchMillimeters,
+                        pixelPitch,
                         config.Reference,
                         config.UsePolarization)
                     : null;
@@ -665,15 +715,16 @@ public static partial class ImageSimulationEngine
                 double[,] values;
                 if (requestedMode == "None")
                 {
-                    values = DeltaPsf(config.PsfSize);
+                    values = DeltaPsf(config.PsfSize, optic.ImageSpaceAfocal);
                 }
                 else if (requestedMode == "Geometric")
                 {
                     values = geometric!.Value.Psf;
                 }
                 else if (ShouldFallbackToGeometric(
-                    geometric!.Value.RmsRadiusMillimeters,
-                    1.22 * wavelength.Micrometers * 1e-3
+                    geometric!.Value.RmsRadius,
+                    optic.ImageSpaceAfocal ? ImageSpaceAnalysisSupport.AfocalAiryRadiusMilliradians(optic, wavelength) / 1000
+                    : 1.22 * wavelength.Micrometers * 1e-3
                         * DiffractionEngine.WorkingFNumber(optic, (hx, hy), wavelength, aimAtStop: optic.RayAimingEnabled)))
                 {
                     values = geometric.Value.Psf;
@@ -698,14 +749,15 @@ public static partial class ImageSimulationEngine
                             wavelength,
                             Math.Max(2, config.NumRays),
                             physicalSize,
-                            pixelPitchMillimeters, usePolarization: config.UsePolarization,
+                            optic.ImageSpaceAfocal ? pixelPitch * 1000 : pixelPitch, usePolarization: config.UsePolarization,
                             aimAtStop: optic.RayAimingEnabled, imageCenterOffset: imageCenterOffset).Values;
                         values = new double[config.PsfSize, config.PsfSize];
                         var physicalCenter = physicalSize / 2;
-                        var anchor = (config.PsfSize - 1) / 2;
+                        var centerRow = (config.PsfSize - 1) / 2;
+                        var centerColumn = PsfCenterColumn(config.PsfSize, optic.ImageSpaceAfocal);
                         for (var y = 0; y < config.PsfSize; y++)
                             for (var x = 0; x < config.PsfSize; x++)
-                                values[y, x] = physical[physicalCenter + anchor - y, physicalCenter + x - anchor];
+                                values[y, x] = physical[physicalCenter + centerRow - y, physicalCenter + x - centerColumn];
                     }
                     catch (Exception exception) when (!config.UsePolarization && (exception is InvalidOperationException
                         or ArgumentException
@@ -744,9 +796,9 @@ public static partial class ImageSimulationEngine
         ImageSimulationConfig config,
         double halfFieldX,
         double halfFieldY,
-        double pixelPitchMillimeters, double[,]? fieldWeights = null)
+        double pixelPitch, double[,]? fieldWeights = null)
     {
-        var (psfs, effectiveModes, fallbackCount) = SamplePsfGrid(optic, wavelength, config, halfFieldX, halfFieldY, pixelPitchMillimeters, fieldWeights);
+        var (psfs, effectiveModes, fallbackCount) = SamplePsfGrid(optic, wavelength, config, halfFieldX, halfFieldY, pixelPitch, fieldWeights);
         var rows = config.PsfGridRows;
         var columns = config.PsfGridColumns;
         var psfCount = psfs.GetLength(0);
@@ -833,13 +885,13 @@ public static partial class ImageSimulationEngine
     }
 
     internal static bool ShouldFallbackToGeometric(
-        double geometricRmsRadiusMillimeters,
-        double airyRadiusMillimeters)
+        double geometricRmsRadius,
+        double airyRadius)
     {
-        return !double.IsFinite(geometricRmsRadiusMillimeters)
-            || !double.IsFinite(airyRadiusMillimeters)
-            || airyRadiusMillimeters <= 0
-            || geometricRmsRadiusMillimeters > 20 * airyRadiusMillimeters;
+        return !double.IsFinite(geometricRmsRadius)
+            || !double.IsFinite(airyRadius)
+            || airyRadius <= 0
+            || geometricRmsRadius > 20 * airyRadius;
     }
 
     private static string NormalizeAberrationMode(string mode)
@@ -860,13 +912,13 @@ public static partial class ImageSimulationEngine
         return "Diffraction";
     }
 
-    private static (double[,] Psf, double RmsRadiusMillimeters) ComputeGeometricPsf(
+    private static (double[,] Psf, double RmsRadius) ComputeGeometricPsf(
         Optic optic,
         (double Hx, double Hy) field,
         Wavelength wavelength,
         int sampleParameter,
         int size,
-        double pixelPitchMillimeters,
+        double pixelPitch,
         string reference,
         bool usePolarization)
     {
@@ -874,6 +926,7 @@ public static partial class ImageSimulationEngine
         var psf = new double[size, size];
         // Match the discrete delta and same-convolution anchor, including even-sized kernels.
         var center = (size - 1) / 2;
+        var centerColumn = PsfCenterColumn(size, optic.ImageSpaceAfocal);
         var totalWeight = 0.0;
         var secondMoment = 0.0;
         foreach (var ray in rays)
@@ -884,8 +937,8 @@ public static partial class ImageSimulationEngine
                 continue;
             }
 
-            var x = (int)Math.Round(center + (ray.X / pixelPitchMillimeters));
-            var y = (int)Math.Round(center - (ray.Y / pixelPitchMillimeters));
+            var x = (int)Math.Round(centerColumn + (ray.X / pixelPitch));
+            var y = (int)Math.Round(center - (ray.Y / pixelPitch));
             if (x >= 0 && x < size && y >= 0 && y < size)
             {
                 psf[y, x] += weight;
@@ -904,13 +957,21 @@ public static partial class ImageSimulationEngine
     private static IReadOnlyList<SpotRayData> GeometricPsfRays(Optic optic, (double Hx, double Hy) field,
         Wavelength wavelength, int sampleParameter, string reference, bool usePolarization)
     {
+        // Integrate the angular geometric PSF on both halves of each pupil axis.
+        // For apodized pupils, equal-flux nodes resolve the core of the spot
+        // without weighting the same pupil transmission a second time.
+        var axisSamples = optic.ImageSpaceAfocal ? checked(2 * sampleParameter) : sampleParameter;
+        var uniform = SpotAnalysisEngine.CreatePupilSamples(Math.Max(2, axisSamples), "uniform");
+        var equalFlux = optic.ImageSpaceAfocal && optic.Apodization is ZemaxApodization apodization
+            ? SpotAnalysisEngine.EqualFluxPupilSamples(optic, apodization, uniform) : null;
+        var pupils = equalFlux ?? uniform;
         if (usePolarization)
         {
             var image = optic.SurfaceGroup.Items.Last();
-            var descriptor = ImageSpaceAnalysisSupport.CoordinateDescriptor(optic);
+            var descriptor = ImageSpaceAnalysisSupport.CoordinateDescriptor(optic, directionCosines: optic.ImageSpaceAfocal);
             SpotRayData? Trace(RealRay ray)
             {
-                var diagnostic = optic.SequentialRayTracer.DiagnoseApertures(ray,
+                var diagnostic = optic.SequentialRayTracer.DiagnoseAperturesForPower(ray,
                     stopAtIncidentImage: true, usePolarization: true);
                 if (!diagnostic.InsideAllApertures || diagnostic.UnclippedImage is not { } hit)
                     return null;
@@ -921,13 +982,14 @@ public static partial class ImageSimulationEngine
                 { Intensity = power };
             }
 
-            var pupils = SpotAnalysisEngine.CreatePupilSamples(Math.Max(2, sampleParameter), "uniform");
             var bundle = optic.SequentialRayTracer.RayGenerator.GenerateNormalizedPupilSamples(
                 field.Hx, field.Hy, wavelength.Micrometers, pupils, aimAtStop: optic.RayAimingEnabled);
             var rays = new List<SpotRayData>();
-            foreach (var ray in bundle.Rays)
+            for (var index = 0; index < bundle.Rays.Count; index++)
             {
                 ComputationCancellation.ThrowIfCancellationRequested();
+                var ray = bundle.Rays[index];
+                if (equalFlux is not null) ray = ray with { Intensity = pupils[index].Weight };
                 if (Trace(ray) is { Intensity: > 0 } sample && double.IsFinite(sample.Intensity))
                     rays.Add(sample);
             }
@@ -947,19 +1009,34 @@ public static partial class ImageSimulationEngine
             new[] { wavelength },
             Math.Max(2, sampleParameter),
             "uniform",
+            directionCosines: optic.ImageSpaceAfocal,
             reference: string.Equals(reference, "centroid", StringComparison.OrdinalIgnoreCase)
                 ? "centroid"
                 : "chief",
-            aimAtStop: optic.RayAimingEnabled);
+            aimAtStop: optic.RayAimingEnabled,
+            explicitPupilSamples: pupils,
+            importanceSampledPupil: equalFlux is not null);
         return spot.Fields.FirstOrDefault()?.Wavelengths.FirstOrDefault()?.Rays
             ?? Array.Empty<SpotRayData>();
     }
 
-    private static double[,] DeltaPsf(int size)
+    // Angular PSF axes sample [-N/2, N/2) for even N. Reversing optical Y
+    // into bitmap row order places its zero one row above the X zero column.
+    private static int PsfCenterColumn(int width, bool angularRaster) =>
+        angularRaster ? width / 2 : (width - 1) / 2;
+
+    private static double[,] DeltaPsf(int size, bool angularRaster)
     {
         var psf = new double[size, size];
-        psf[(size - 1) / 2, (size - 1) / 2] = 1;
+        psf[(size - 1) / 2, PsfCenterColumn(size, angularRaster)] = 1;
         return psf;
+    }
+
+    private static (double X, double Y) SamplingFieldCenter(Optic optic, ImageSimulationConfig config)
+    {
+        var scale = optic.SequentialRayTracer.RayGenerator.ExtendedSourceFieldRadius is { } radius
+            ? FieldCoordinates.MaximumRadius(optic.Fields) / radius : 1;
+        return (config.FieldCenterX * scale, config.FieldCenterY * scale);
     }
 
     private static (double HalfX, double HalfY) ResolveNormalizedFieldExtent(
@@ -969,6 +1046,11 @@ public static partial class ImageSimulationEngine
         int height)
     {
         var maximumField = FieldCoordinates.MaximumRadius(optic.Fields);
+        if (optic.SequentialRayTracer.RayGenerator.ExtendedSourceFieldRadius is { } samplingRadius)
+        {
+            var halfHeight = (fieldHeight > 0 ? fieldHeight / 2 : maximumField) / samplingRadius;
+            return (halfHeight * width / height, halfHeight);
+        }
         var halfY = fieldHeight > 0 && maximumField > 1e-12
             ? Math.Clamp(fieldHeight / (2 * maximumField), 1e-9, 1)
             : 1;
@@ -976,13 +1058,49 @@ public static partial class ImageSimulationEngine
         return (halfX, halfY);
     }
 
+    private static RayTraceSample? TraceGeometricImageSample(Optic optic, double hx, double hy, double wavelength)
+    {
+        var bundle = optic.SequentialRayTracer.RayGenerator.GenerateGeneric(hx, hy, 0, 0, wavelength,
+            aimAtStop: optic.RayAimingEnabled);
+        var image = optic.SurfaceGroup.Items.Count - 1;
+        if (image < 0) return null;
+        using var trace = optic.SequentialRayTracer.Trace(bundle,
+            TraceRequest.FinalOnly(false) with { ComputeOpticalPhase = false });
+        if (trace.TryGetSample(0, image, out var sample) && !sample.Vignetted)
+            return sample.ToRayTraceSample();
+        // Distortion and detector pitch use the geometrical chief intercept even
+        // for an annular pupil. Pupil flux and PSFs still use the physical apertures.
+        return optic.SequentialRayTracer.DiagnoseAperturesForPower(bundle.Rays[0],
+            stopAtIncidentImage: true).UnclippedImage;
+    }
+
     private static Wavelength ResolveReferenceWavelength(Optic optic, ImageSimulationConfig config)
     {
+        // RGB defines its own spectral system, with green as the central band for
+        // the angular detector scale. A single-band image uses its selected chief.
+        if (optic.ImageSpaceAfocal && (config.WavelengthsMicrometers.Count == 1
+            || config.WavelengthsMicrometers.SequenceEqual(ImageSimulationConfig.RgbWavelengthsMicrometers)))
+            return ResolveWavelength(optic, config.WavelengthsMicrometers[config.WavelengthsMicrometers.Count / 2]);
         var primary = optic.Wavelengths.FirstOrDefault(item => item.IsPrimary)
             ?? optic.Wavelengths.FirstOrDefault();
         var micrometers = primary?.Micrometers
             ?? config.WavelengthsMicrometers[config.WavelengthsMicrometers.Count / 2];
         return ResolveWavelength(optic, micrometers);
+    }
+
+    // Project onto a plane, then express the local scale in direction cosines
+    // at the reference chief. At an oblique field the two detector axes are coupled.
+    internal static Vector3D ProjectAfocalDirection(Vector3D direction, Vector3D chief)
+    {
+        var nz = Math.Abs(chief.Z);
+        if (nz < 1e-12 || Math.Abs(direction.Z) < 1e-12 || direction.Z * chief.Z <= 0)
+            throw new AnalysisDataUnavailableException("Image Simulation", "The field crosses the detector horizon.");
+        var dx = direction.X / Math.Abs(direction.Z) - chief.X / nz;
+        var dy = direction.Y / Math.Abs(direction.Z) - chief.Y / nz;
+        // Jacobian of (u,v) / sqrt(1 + u² + v²) at the reference slope.
+        var radial = chief.X * dx + chief.Y * dy;
+        return new Vector3D(chief.X + nz * (dx - chief.X * radial),
+            chief.Y + nz * (dy - chief.Y * radial), 0);
     }
 
     private static double EstimateDetectorPixelPitch(
@@ -995,13 +1113,27 @@ public static partial class ImageSimulationEngine
         double fieldCenterX,
         double fieldCenterY)
     {
+        if (optic.ImageSpaceAfocal)
+        {
+            var dx = halfFieldX / width;
+            var dy = halfFieldY / height;
+            var lo = TraceGeometricImageSample(optic, Math.Max(-1, fieldCenterX - dx), Math.Max(-1, fieldCenterY - dy), wavelength.Micrometers);
+            var hi = TraceGeometricImageSample(optic, Math.Min(1, fieldCenterX + dx), Math.Min(1, fieldCenterY + dy), wavelength.Micrometers);
+            if (lo is not null && hi is not null)
+            {
+                var frame = optic.SurfaceGroup.Items[^1].CoordinateSystem;
+                var delta = frame.ToLocalDirection(hi.Direction - lo.Direction);
+                var pitch = Math.Sqrt((delta.X * delta.X + delta.Y * delta.Y) / 2);
+                if (double.IsFinite(pitch) && pitch > 0) return pitch;
+            }
+            throw new AnalysisDataUnavailableException("Image Simulation", "Could not resolve the central pixel in output direction cosines.");
+        }
         try
         {
             var imageCoordinates = optic.SurfaceGroup.Items[^1].CoordinateSystem;
             (double X, double Y)? LocalHit(double hx, double hy)
             {
-                var hit = optic.TraceGenericFinalSample(hx, hy, 0, 0, wavelength.Micrometers,
-                    aimAtStop: optic.RayAimingEnabled);
+                var hit = TraceGeometricImageSample(optic, hx, hy, wavelength.Micrometers);
                 if (hit is null) return null;
                 var local = imageCoordinates.ToLocalPoint(hit.Position);
                 return (local.X, local.Y);
@@ -1055,7 +1187,7 @@ public static partial class ImageSimulationEngine
         double halfFieldX, double halfFieldY, int rayDensity, double fieldCenterX, double fieldCenterY,
         bool usePolarization, bool relativeIllumination, int rows = 9, int columns = 9)
     {
-        if (relativeIllumination) IlluminationMetrics.RequireRelativeIllumination(optic);
+        if (relativeIllumination && !optic.ImageSpaceAfocal) IlluminationMetrics.RequireRelativeIllumination(optic);
         var fieldIndices = new int[rows, columns];
         var fields = new Dictionary<(double X, double Y), int>();
         for (var row = 0; row < rows; row++)
@@ -1078,7 +1210,9 @@ public static partial class ImageSimulationEngine
         }
 
         var ordered = fields.OrderBy(pair => pair.Value).Select(pair => pair.Key).ToArray();
-        var powers = relativeIllumination
+        var powers = optic.ImageSpaceAfocal
+            ? ordered.Select(field => AngularImagePower(optic, field, wavelength, rayDensity, usePolarization, relativeIllumination)).ToArray()
+            : relativeIllumination
             ? IlluminationMetrics.EvaluateFields(optic, ordered, wavelength.Micrometers, rayDensity,
                 usePolarization: usePolarization).Select(sample => sample.ProjectedCosineArea).ToArray()
             : ordered.Select(field =>
@@ -1093,6 +1227,34 @@ public static partial class ImageSimulationEngine
             for (var column = 0; column < columns; column++)
                 grid[row, column] = powers[fieldIndices[row, column]];
         return grid;
+    }
+
+    private static double AngularImagePower(Optic optic, (double X, double Y) field, Wavelength wavelength,
+        int density, bool polarized, bool integratePupil)
+    {
+        var tracer = optic.SequentialRayTracer;
+        var bundle = integratePupil
+            ? tracer.RayGenerator.GenerateNormalizedPupilSamples(field.X, field.Y, wavelength.Micrometers,
+                SpotAnalysisEngine.CreatePupilSamples(Math.Max(2, density), "uniform"), aimAtStop: optic.RayAimingEnabled)
+            : tracer.RayGenerator.GenerateGeneric(field.X, field.Y, 0, 0, wavelength.Micrometers, optic.RayAimingEnabled);
+        var power = 0.0;
+        if (polarized)
+        {
+            foreach (var ray in bundle.Rays)
+            {
+                ComputationCancellation.ThrowIfCancellationRequested();
+                var trace = tracer.DiagnoseAperturesForPower(ray, stopAtIncidentImage: true, usePolarization: true);
+                if (trace.InsideAllApertures) power += trace.PolarizationWeightedIntensity ?? 0;
+            }
+        }
+        else
+        {
+            using var trace = tracer.Trace(bundle, TraceRequest.FinalOnly(false) with { ComputeOpticalPhase = false });
+            var image = optic.SurfaceGroup.Items.Count - 1;
+            for (var i = 0; i < bundle.Rays.Count; i++)
+                if (trace.TryGetSample(i, image, out var hit) && !hit.Vignetted) power += hit.Intensity;
+        }
+        return power / bundle.Rays.Count;
     }
 
     private static void ApplyIlluminationGrid(double[,] source, double[,] illumination, double maximum)
@@ -1168,11 +1330,13 @@ public static partial class ImageSimulationEngine
         Wavelength? referenceWavelength = null,
         double fieldCenterX = 0,
         double fieldCenterY = 0,
-        int padding = 0)
+        int padding = 0, double detectorPitch = 0, int detectorWidth = 0, int detectorHeight = 0)
     {
-        RequireFiniteImageSpace(optic);
         ComputationCancellation.ThrowIfCancellationRequested();
-        numGridPoints = AnalysisResourceLimits.ValidateImageDistortion(width, height, numGridPoints, degree);
+        AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Distortion source");
+        detectorWidth = detectorWidth > 0 ? detectorWidth : width;
+        detectorHeight = detectorHeight > 0 ? detectorHeight : height;
+        numGridPoints = AnalysisResourceLimits.ValidateImageDistortion(detectorWidth, detectorHeight, numGridPoints, degree);
         if (padding < 0 || 2L * padding >= Math.Min(width, height))
             throw new ArgumentOutOfRangeException(nameof(padding), "The guard band must leave a nonempty active image.");
         var activeWidth = width - 2 * padding;
@@ -1182,6 +1346,15 @@ public static partial class ImageSimulationEngine
         halfFieldY = Math.Clamp(Math.Abs(halfFieldY), 1e-9, 1);
         referenceWavelength ??= wavelength;
         var imageCoordinates = optic.SurfaceGroup.Items[^1].CoordinateSystem;
+        var chiefDirection = Vector3D.Zero;
+        if (optic.ImageSpaceAfocal)
+        {
+            var chief = TraceGeometricImageSample(optic, fieldCenterX, fieldCenterY, referenceWavelength.Micrometers)
+                ?? throw new AnalysisDataUnavailableException("Image Simulation", "Missing detector reference chief ray.");
+            chiefDirection = imageCoordinates.ToLocalDirection(chief.Direction);
+            if (detectorPitch == 0) detectorPitch = EstimateDetectorPixelPitch(optic, referenceWavelength, halfFieldX, halfFieldY,
+                activeWidth, activeHeight, fieldCenterX, fieldCenterY);
+        }
         var count = checked(numGridPoints * numGridPoints);
         var realX = new double[count];
         var realY = new double[count];
@@ -1203,19 +1376,14 @@ public static partial class ImageSimulationEngine
             {
                 var normalizedX = -1.0 + (2.0 * column / (numGridPoints - 1));
                 var hx = minimumFieldX + ((maximumFieldX - minimumFieldX) * column / (numGridPoints - 1));
-                var final = optic.TraceGenericFinalSample(hx, hy, 0, 0, wavelength.Micrometers,
-                    aimAtStop: optic.RayAimingEnabled)
+                var final = TraceGeometricImageSample(optic, hx, hy, wavelength.Micrometers)
                     ?? throw new InvalidOperationException("Distortion-grid ray did not reach the image surface.");
-                var reference = optic.TraceGenericFinalSample(
-                    hx,
-                    hy,
-                    0,
-                    0,
-                    referenceWavelength.Micrometers, aimAtStop: optic.RayAimingEnabled)
+                var reference = optic.ImageSpaceAfocal || wavelength.Micrometers == referenceWavelength.Micrometers ? final
+                    : TraceGeometricImageSample(optic, hx, hy, referenceWavelength.Micrometers)
                     ?? throw new InvalidOperationException("Reference distortion-grid ray did not reach the image surface.");
                 // The detector grid and source field rotate with their frames, not global X/Y.
-                var local = imageCoordinates.ToLocalPoint(final.Position);
-                var localReference = imageCoordinates.ToLocalPoint(reference.Position);
+                var local = optic.ImageSpaceAfocal ? ProjectAfocalDirection(imageCoordinates.ToLocalDirection(final.Direction), chiefDirection) : imageCoordinates.ToLocalPoint(final.Position);
+                var localReference = optic.ImageSpaceAfocal ? local : imageCoordinates.ToLocalPoint(reference.Position);
                 realX[index] = local.X;
                 realY[index] = local.Y;
                 referenceX[index] = localReference.X;
@@ -1259,24 +1427,35 @@ public static partial class ImageSimulationEngine
         var maxX = referenceX.Max();
         var minY = referenceY.Min();
         var maxY = referenceY.Max();
-        var grid = new (double X, double Y)[height, width];
+        if (!double.IsFinite(detectorPitch) || detectorPitch < 0)
+            throw new ArgumentOutOfRangeException(nameof(detectorPitch));
+        var grid = new (double X, double Y)[detectorHeight, detectorWidth];
         var features = new double[featureCount];
-        for (var row = 0; row < height; row++)
+        for (var row = 0; row < detectorHeight; row++)
         {
             ComputationCancellation.ThrowIfCancellationRequested();
             // Fit only traced active fields. The guard extends the same detector lattice;
             // it contains PSF spillover, without adding object fields or rescaling them.
-            var y = activeHeight == 1
+            var y = optic.ImageSpaceAfocal ? chiefDirection.Y + ((detectorHeight - 1) * .5 - row) * detectorPitch
+                : activeHeight == 1
                 ? (minY + maxY) / 2 + (minY - maxY) * (row - padding)
                 : maxY + ((minY - maxY) * (row - padding) / (activeHeight - 1.0));
-            for (var column = 0; column < width; column++)
+            for (var column = 0; column < detectorWidth; column++)
             {
-                var x = activeWidth == 1
+                var x = optic.ImageSpaceAfocal ? chiefDirection.X + (column - (detectorWidth - 1) * .5) * detectorPitch
+                    : activeWidth == 1
                     ? (minX + maxX) / 2 + (maxX - minX) * (column - padding)
                     : minX + ((maxX - minX) * (column - padding) / (activeWidth - 1.0));
                 FillPolynomialFeatures(features, (x - centerX) / scaleX, (y - centerY) / scaleY, degree);
                 var sourceX = Dot(features, coefficientX);
                 var sourceY = -Dot(features, coefficientY);
+                // FieldHeight spans the outer pixel edges. WarpImage indexes pixel centers.
+                if (optic.ImageSpaceAfocal)
+                {
+                    grid[row, column] = (sourceX * activeWidth / Math.Max(1.0, width - 1),
+                        sourceY * activeHeight / Math.Max(1.0, height - 1));
+                    continue;
+                }
                 grid[row, column] = padding == 0 ? (sourceX, sourceY)
                     : (sourceX * Math.Max(1, activeWidth - 1) / (width - 1.0),
                         sourceY * Math.Max(1, activeHeight - 1) / (height - 1.0));
@@ -1287,14 +1466,17 @@ public static partial class ImageSimulationEngine
     }
 
     public static double[,] WarpImage(double[,] source, (double X, double Y)[,] grid)
+        => WarpImage(source, grid, discretePixels: false);
+
+    private static double[,] WarpImage(double[,] source, (double X, double Y)[,] grid, bool discretePixels)
     {
         ComputationCancellation.ThrowIfCancellationRequested();
         ArgumentNullException.ThrowIfNull(source);
         ArgumentNullException.ThrowIfNull(grid);
-        AnalysisResourceLimits.ValidateImageDimensions(source.GetLength(1), source.GetLength(0), "Warp source");
+        AnalysisResourceLimits.ValidateSimulationDimensions(source.GetLength(1), source.GetLength(0), "Warp source");
         var height = grid.GetLength(0);
         var width = grid.GetLength(1);
-        AnalysisResourceLimits.ValidateImageDimensions(width, height, "Warp output");
+        AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Warp output");
         var output = new double[height, width];
         for (var row = 0; row < height; row++)
         {
@@ -1312,7 +1494,15 @@ public static partial class ImageSimulationEngine
                 if (sourceX <= -1 || sourceX >= source.GetLength(1)
                     || sourceY <= -1 || sourceY >= source.GetLength(0))
                     continue;
-                output[row, column] = BilinearWithZeroPadding(source, sourceY, sourceX);
+                if (discretePixels)
+                {
+                    // Read the field pixel containing the mapped detector center after PSF convolution.
+                    var ix = (int)Math.Floor(sourceX + .5);
+                    var iy = (int)Math.Floor(sourceY + .5);
+                    if ((uint)ix < (uint)source.GetLength(1) && (uint)iy < (uint)source.GetLength(0))
+                        output[row, column] = source[iy, ix];
+                }
+                else output[row, column] = BilinearWithZeroPadding(source, sourceY, sourceX);
             }
         }
 

@@ -21,9 +21,16 @@ internal static class StopAimingSolver
         ref double x, ref double y, out double residual) where T : struct, IStopMap
     {
         residual = double.PositiveInfinity;
+        var acceptedPoint = default(Vector3D);
+        var hasAcceptedPoint = false;
         for (var iteration = 0; iteration < 24; iteration++)
         {
-            if (!map.Sample(x, y, out var point)) return false;
+            // Backtracking already traced this exact accepted launch against
+            // the same stop map. Reuse it for the next residual/Jacobian base.
+            Vector3D point;
+            if (hasAcceptedPoint) point = acceptedPoint;
+            else if (!map.Sample(x, y, out point)) return false;
+            hasAcceptedPoint = false;
             var ex = targetX - point.X; var ey = targetY - point.Y;
             residual = Hypot(ex, ey);
             if (residual <= tolerance) return true;
@@ -40,7 +47,7 @@ internal static class StopAimingSolver
             {
                 var nextX = x + scale * dx; var nextY = y + scale * dy;
                 if (!map.Sample(nextX, nextY, out var next) || Hypot(targetX - next.X, targetY - next.Y) >= residual) continue;
-                x = nextX; y = nextY; improved = true; break;
+                x = nextX; y = nextY; acceptedPoint = next; hasAcceptedPoint = true; improved = true; break;
             }
             if (!improved && (residual > 64 * tolerance || !TryRepresentableImprovement(ref map, targetX, targetY,
                     tolerance, dx != 0, dy != 0, ref x, ref y, ref residual))) return false;
@@ -59,20 +66,31 @@ internal static class StopAimingSolver
         // This is finishing recovery only (within 64 tolerance budgets), not a
         // search over missed or far-from-converged rays. Preserve stationary axes.
         const int radius = 32;
-        var radiusX = varyX ? radius : 0; var radiusY = varyY ? radius : 0;
         var bestX = x; var bestY = y; var bestResidual = residual;
-        for (var i = -radiusX; i <= radiusX; i++)
-            for (var j = -radiusY; j <= radiusY; j++)
+        // Visit the closest representable launches first. The square shells
+        // partition the original 65-by-65 stencil: no candidate or stationary
+        // axis is lost, and every acceptance still tests the actual stop map.
+        for (var shell = 1; shell <= radius; shell++)
+        {
+            var radiusX = varyX ? shell : 0; var radiusY = varyY ? shell : 0;
+            for (var i = -radiusX; i <= radiusX; i++)
             {
-                var nextX = Adjacent(x, i); var nextY = Adjacent(y, j);
-                if (i == 0 && j == 0 || !double.IsFinite(nextX) || !double.IsFinite(nextY)
-                    || !map.Sample(nextX, nextY, out var point)) continue;
-                var candidate = Hypot(targetX - point.X, targetY - point.Y);
-                if (!(candidate < bestResidual)) continue;
-                bestX = nextX; bestY = nextY; bestResidual = candidate;
-                if (candidate <= tolerance)
-                { x = bestX; y = bestY; residual = bestResidual; return true; }
+                var edge = Math.Abs(i) == shell;
+                if (!edge && radiusY == 0) continue;
+                var stepY = edge || radiusY == 0 ? 1 : 2 * radiusY;
+                for (var j = -radiusY; j <= radiusY; j += stepY)
+                {
+                    var nextX = Adjacent(x, i); var nextY = Adjacent(y, j);
+                    if (!double.IsFinite(nextX) || !double.IsFinite(nextY)
+                        || !map.Sample(nextX, nextY, out var point)) continue;
+                    var candidate = Hypot(targetX - point.X, targetY - point.Y);
+                    if (!(candidate < bestResidual)) continue;
+                    bestX = nextX; bestY = nextY; bestResidual = candidate;
+                    if (candidate <= tolerance)
+                    { x = bestX; y = bestY; residual = bestResidual; return true; }
+                }
             }
+        }
         if (!(bestResidual < residual)) return false;
         x = bestX; y = bestY; residual = bestResidual;
         return true;

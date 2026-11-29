@@ -137,7 +137,7 @@ public sealed class SingleRayTraceAnalysis : BaseAnalysis
                     row.IncidenceAngleDegrees, row.PathLength
                 }).ToArray(),
                 ["CompoundPortOpticalPathLengths"] = history.Where(sample =>
-                    Optic.SurfaceGroup.Items.Any(surface => surface.Number == sample.SurfaceNumber && surface.Geometry is PolygonGroupGeometry))
+                    Optic.SurfaceGroup.Items.Any(surface => surface.Number == sample.SurfaceNumber && surface.Geometry is MixedGroupGeometry))
                     .Select(sample => new[] { (double)sample.SurfaceNumber, sample.SegmentOpticalPathLength }).ToArray(),
                 ["GradientSegmentEndSurfaces"] = reportHistory
                     .Where(sample => !sample.Vignetted && sample.SegmentLength > 0
@@ -315,7 +315,8 @@ public sealed class SingleRayTraceAnalysis : BaseAnalysis
             // arbitrary normal orientation. This does not change the traced refraction.
             if (Dot(localIncident, localNormal) > 0) localNormal = -localNormal;
             var position = _globalCoordinates ? sample.Position : localPosition;
-            var direction = _globalCoordinates ? sample.Direction : localDirection;
+            var direction = NonSequentialGroupGeometry.SequentialDirection(Optic.SurfaceGroup.Items,
+                surface.Number, _globalCoordinates ? sample.Direction : localDirection);
             var normal = _globalCoordinates
                 ? surface.CoordinateSystem.ToGlobalDirection(localNormal)
                 : localNormal;

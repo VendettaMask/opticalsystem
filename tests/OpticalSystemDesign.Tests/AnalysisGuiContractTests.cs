@@ -285,7 +285,8 @@ public sealed class AnalysisGuiContractTests
                 "DisplayScale",
                 "PlotScaleMicrometers",
                 "ScatterRays",
-                "UseSymbols"
+                "UseSymbols",
+                "IgnoreLateralColor"
             },
             parameters.Select(parameter => parameter.Key));
         Assert.Equal("6", parameters.Single(parameter => parameter.Key == "RayDensity").DefaultValue);
@@ -1257,14 +1258,14 @@ public sealed class AnalysisGuiContractTests
     }
 
     [Fact]
-    public void StandardSpotDiagramUsesCompactRowAndThreeByThreeSymmetricGrid()
+    public void StandardSpotDiagramUsesCenteredThreeFieldAndSymmetricFiveFieldLayouts()
     {
         Assert.Equal((Columns: 1, Rows: 1), AnalysisPanel.StandardSpotGridSize(1));
         Assert.Equal((Columns: 2, Rows: 1), AnalysisPanel.StandardSpotGridSize(2));
-        Assert.Equal((Columns: 3, Rows: 1), AnalysisPanel.StandardSpotGridSize(3));
+        Assert.Equal((Columns: 2, Rows: 2), AnalysisPanel.StandardSpotGridSize(3));
         Assert.Equal((Columns: 3, Rows: 3), AnalysisPanel.StandardSpotGridSize(5));
         Assert.Equal(
-            new[] { (Column: 0, Row: 0), (Column: 1, Row: 0), (Column: 2, Row: 0) },
+            new[] { (Column: 0, Row: 0), (Column: 2, Row: 0), (Column: 1, Row: 1) },
             Enumerable.Range(0, 3)
                 .Select(index => AnalysisPanel.StandardSpotGridPosition(3, index)));
 
@@ -1306,8 +1307,9 @@ public sealed class AnalysisGuiContractTests
         Assert.Empty(fieldGrid.Children.OfType<Avalonia.Controls.Viewbox>());
         Assert.True(double.IsNaN(fieldGrid.Width));
         Assert.True(double.IsNaN(fieldGrid.Height));
-        Assert.Equal(3, fieldGrid.ColumnDefinitions.Count);
-        Assert.Single(fieldGrid.RowDefinitions);
+        Assert.Equal(4, fieldGrid.ColumnDefinitions.Count);
+        Assert.Equal(2, fieldGrid.RowDefinitions.Count);
+        Assert.All(fieldGrid.Children, card => Assert.Equal(2, Avalonia.Controls.Grid.GetColumnSpan(card)));
         Assert.Equal(viewDto.PlotPanes.Count, fieldGrid.Children.Count);
         Assert.All(fieldGrid.Children.OfType<Avalonia.Controls.Grid>(), card =>
         {
@@ -2387,9 +2389,6 @@ public sealed class AnalysisGuiContractTests
         Assert.Equal(
             new[]
             {
-                "FourierSamplingMode",
-                "FourierMaximumSampling",
-                "FourierRelativeAccuracy",
                 "Sampling",
                 "MaximumFrequency",
                 "WavelengthNumber",

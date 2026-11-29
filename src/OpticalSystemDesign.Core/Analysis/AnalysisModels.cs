@@ -162,7 +162,11 @@ public sealed record AnalysisPlotPane(
     AnalysisPlotOptions PlotOptions,
     IReadOnlyList<AnalysisPlotMetric>? Metrics = null,
     string Footer = "",
-    AnalysisMatrixCell? MatrixCell = null);
+    AnalysisMatrixCell? MatrixCell = null)
+{
+    public double? Defocus { get; init; }
+    public AnalysisAxisUnit DefocusUnit { get; init; } = AnalysisAxisUnit.Unspecified;
+}
 
 public sealed record AnalysisMatrixCell(int ConfigurationNumber, int FieldNumber, string FieldLabel);
 

@@ -1,0 +1,305 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="10a0182f-dd9c-4846-8bf1-6865dd1ec275" name="allen@DESKTOP-SET3SNR 2026-11-28 21:39:58" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-28T21:39:58.1483798+08:00" queuing="2026-11-28T21:39:58.1483801+08:00" start="2026-11-28T21:39:45.9546638+08:00" finish="2026-11-28T21:40:09.2528899+08:00" />
+  <TestSettings name="default" id="0daa11bc-c188-46d7-bd7d-e0333f57d11c">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-11-28_21_39_58" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b1022f21-c7b9-4a79-a263-1c7618b513fe" testId="f6df5891-a268-1e88-efb1-667058444935" testName="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: &quot;HorizontalTextBoxContextFlyout&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.3039347" startTime="2026-11-28T21:39:59.3410067+08:00" endTime="2026-11-28T21:39:59.6445198+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1022f21-c7b9-4a79-a263-1c7618b513fe">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+           ↓ (pos 0)&#xD;
+Expected: ["复制", "剪切", "粘贴"]&#xD;
+Actual:   ["Copy", "Cut", "Paste"]&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c__DisplayClass0_0.&lt;NativeEditingAndScrollingMenusFollowLanguageAndPreserveData&gt;b__0() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 57&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(String resource) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 30&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3c31345a-d48f-4e1e-b786-ace3b611e103" testId="3fe19b30-79fc-f660-c2c1-4bc3ebffe9ef" testName="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.GuidePdfContextMenuUpdatesWhileOpenAndWhenCreatedInAnotherLanguage" computerName="DESKTOP-SET3SNR" duration="00:00:08.9114143" startTime="2026-11-28T21:39:49.2149826+08:00" endTime="2026-11-28T21:39:58.1161339+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c31345a-d48f-4e1e-b786-ace3b611e103">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+                                                          ↓ (pos 0)&#xD;
+Expected: string[]                                       ["Export current chapter", "Export all calculation chapters", "Export the complete guide"]&#xD;
+Actual:   IEnumerableWhereSelectIterator&lt;object, object&gt; ["Export 当前章节", "Export 全部计算原理", "Export 完整指南"]&#xD;
+                                                          ↑ (pos 0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c.&lt;GuidePdfContextMenuUpdatesWhileOpenAndWhenCreatedInAnotherLanguage&gt;b__2_0() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 139&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.GuidePdfContextMenuUpdatesWhileOpenAndWhenCreatedInAnotherLanguage() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 112&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="933e738c-4646-476b-b2a8-faa8e94bef68" testId="d59f50e4-55c1-272c-69a2-cda71904b4eb" testName="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: &quot;DefaultTextBoxContextFlyout&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.2909037" startTime="2026-11-28T21:39:58.6993658+08:00" endTime="2026-11-28T21:39:58.9909649+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="933e738c-4646-476b-b2a8-faa8e94bef68">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+           ↓ (pos 0)&#xD;
+Expected: ["复制", "剪切", "粘贴"]&#xD;
+Actual:   ["Copy", "Cut", "Paste"]&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c__DisplayClass0_0.&lt;NativeEditingAndScrollingMenusFollowLanguageAndPreserveData&gt;b__0() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 57&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(String resource) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 30&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="50916856-062a-4161-aad0-9e2f244bf8fc" testId="b8def6e8-2b2f-6666-7658-e98d6584dc5b" testName="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: &quot;SelectableTextBlockContextFlyout&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.2330933" startTime="2026-11-28T21:39:58.1350799+08:00" endTime="2026-11-28T21:39:58.3509372+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="50916856-062a-4161-aad0-9e2f244bf8fc">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+           ↓ (pos 0)&#xD;
+Expected: ["复制"]&#xD;
+Actual:   ["Copy"]&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c__DisplayClass0_0.&lt;NativeEditingAndScrollingMenusFollowLanguageAndPreserveData&gt;b__0() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 57&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(String resource) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 30&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="da99f839-ae49-4bcf-8e43-8f5e46b5f606" testId="b5828530-e217-71eb-9315-21fd109015a2" testName="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.LensAndCoatingEditorContextMenusRoundTripWithoutEditingTheirModels" computerName="DESKTOP-SET3SNR" duration="00:00:09.4820229" startTime="2026-11-28T21:39:59.6466508+08:00" endTime="2026-11-28T21:40:09.1271382+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="da99f839-ae49-4bcf-8e43-8f5e46b5f606">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+                                                                           ↓ (pos 3)&#xD;
+Expected: ArraySelectIterator&lt;string, string&gt;            [···, "重做", "复制", "删除", "所选上移", "所选下移", ···]&#xD;
+Actual:   IEnumerableWhereSelectIterator&lt;object, object&gt; [···, "重做", "复制", "Delete", "所选上移", "所选下移", ···]&#xD;
+                                                                           ↑ (pos 3)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.AssertMenu(ContextMenu menu, String[] sources) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 157&#xD;
+   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c.&lt;LensAndCoatingEditorContextMenusRoundTripWithoutEditingTheirModels&gt;b__1_0() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 97&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.LensAndCoatingEditorContextMenusRoundTripWithoutEditingTheirModels() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 77&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8ed5877e-39ba-40a3-85da-007093ed276b" testId="37b8a97c-2a03-610f-e5d5-f66ce9cc38a5" testName="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: &quot;VerticalScrollBarContextFlyout&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.3462049" startTime="2026-11-28T21:39:58.3521015+08:00" endTime="2026-11-28T21:39:58.6985296+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8ed5877e-39ba-40a3-85da-007093ed276b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+           ↓ (pos 0)&#xD;
+Expected: ["滚动到此处", "滚动到底部", "滚动到顶部", "向上翻页", "向上滚动", ···]&#xD;
+Actual:   ["第Down页", "第Up页", "仰视图", "Scroll Down", "Scroll Here", ···]&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c__DisplayClass0_0.&lt;NativeEditingAndScrollingMenusFollowLanguageAndPreserveData&gt;b__0() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 57&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(String resource) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 30&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f9c28b88-d698-4b33-89c9-c48cf16beac4" testId="cb41dcee-05aa-1f67-432b-fdae7912d10b" testName="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: &quot;HorizontalScrollBarContextFlyout&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.3480958" startTime="2026-11-28T21:39:58.9917576+08:00" endTime="2026-11-28T21:39:59.3398262+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9c28b88-d698-4b33-89c9-c48cf16beac4">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+           ↓ (pos 0)&#xD;
+Expected: ["滚动到此处", "滚动到最右侧", "滚动到最左侧", "向右翻页", "向右滚动", ···]&#xD;
+Actual:   ["第Left页", "第Right页", "Left Edge", "Right Edge", "Scroll Here", ···]&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c__DisplayClass0_0.&lt;NativeEditingAndScrollingMenusFollowLanguageAndPreserveData&gt;b__0() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 57&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(String resource) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs:line 30&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: &quot;VerticalScrollBarContextFlyout&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="37b8a97c-2a03-610f-e5d5-f66ce9cc38a5">
+      <Execution id="8ed5877e-39ba-40a3-85da-007093ed276b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ContextMenuLocalizationTests" name="NativeEditingAndScrollingMenusFollowLanguageAndPreserveData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: &quot;SelectableTextBlockContextFlyout&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b8def6e8-2b2f-6666-7658-e98d6584dc5b">
+      <Execution id="50916856-062a-4161-aad0-9e2f244bf8fc" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ContextMenuLocalizationTests" name="NativeEditingAndScrollingMenusFollowLanguageAndPreserveData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: &quot;HorizontalScrollBarContextFlyout&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="cb41dcee-05aa-1f67-432b-fdae7912d10b">
+      <Execution id="f9c28b88-d698-4b33-89c9-c48cf16beac4" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ContextMenuLocalizationTests" name="NativeEditingAndScrollingMenusFollowLanguageAndPreserveData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: &quot;DefaultTextBoxContextFlyout&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d59f50e4-55c1-272c-69a2-cda71904b4eb">
+      <Execution id="933e738c-4646-476b-b2a8-faa8e94bef68" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ContextMenuLocalizationTests" name="NativeEditingAndScrollingMenusFollowLanguageAndPreserveData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.LensAndCoatingEditorContextMenusRoundTripWithoutEditingTheirModels" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b5828530-e217-71eb-9315-21fd109015a2">
+      <Execution id="da99f839-ae49-4bcf-8e43-8f5e46b5f606" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ContextMenuLocalizationTests" name="LensAndCoatingEditorContextMenusRoundTripWithoutEditingTheirModels" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.GuidePdfContextMenuUpdatesWhileOpenAndWhenCreatedInAnotherLanguage" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3fe19b30-79fc-f660-c2c1-4bc3ebffe9ef">
+      <Execution id="3c31345a-d48f-4e1e-b786-ace3b611e103" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ContextMenuLocalizationTests" name="GuidePdfContextMenuUpdatesWhileOpenAndWhenCreatedInAnotherLanguage" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: &quot;HorizontalTextBoxContextFlyout&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f6df5891-a268-1e88-efb1-667058444935">
+      <Execution id="b1022f21-c7b9-4a79-a263-1c7618b513fe" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ContextMenuLocalizationTests" name="NativeEditingAndScrollingMenusFollowLanguageAndPreserveData" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="f6df5891-a268-1e88-efb1-667058444935" executionId="b1022f21-c7b9-4a79-a263-1c7618b513fe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3fe19b30-79fc-f660-c2c1-4bc3ebffe9ef" executionId="3c31345a-d48f-4e1e-b786-ace3b611e103" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d59f50e4-55c1-272c-69a2-cda71904b4eb" executionId="933e738c-4646-476b-b2a8-faa8e94bef68" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b8def6e8-2b2f-6666-7658-e98d6584dc5b" executionId="50916856-062a-4161-aad0-9e2f244bf8fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b5828530-e217-71eb-9315-21fd109015a2" executionId="da99f839-ae49-4bcf-8e43-8f5e46b5f606" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="37b8a97c-2a03-610f-e5d5-f66ce9cc38a5" executionId="8ed5877e-39ba-40a3-85da-007093ed276b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cb41dcee-05aa-1f67-432b-fdae7912d10b" executionId="f9c28b88-d698-4b33-89c9-c48cf16beac4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="7" executed="7" passed="0" failed="7" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.03]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.63]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.69]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:11.65]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:00:11.65]                                                                 ↓ (pos 0)&#xD;
+[xUnit.net 00:00:11.65]       Expected: string[]                                       ["Export current chapter", "Export all calculation chapters", "Export the complete guide"]&#xD;
+[xUnit.net 00:00:11.65]       Actual:   IEnumerableWhereSelectIterator&lt;object, object&gt; ["Export 当前章节", "Export 全部计算原理", "Export 完整指南"]&#xD;
+[xUnit.net 00:00:11.65]                                                                 ↑ (pos 0)&#xD;
+[xUnit.net 00:00:11.65]       Stack Trace:&#xD;
+[xUnit.net 00:00:11.65]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(139,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c.&lt;GuidePdfContextMenuUpdatesWhileOpenAndWhenCreatedInAnotherLanguage&gt;b__2_0()&#xD;
+[xUnit.net 00:00:11.65]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:11.65]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:11.65]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:11.65]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:11.65]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(112,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.GuidePdfContextMenuUpdatesWhileOpenAndWhenCreatedInAnotherLanguage()&#xD;
+[xUnit.net 00:00:11.65]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:11.88]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:00:11.88]                  ↓ (pos 0)&#xD;
+[xUnit.net 00:00:11.88]       Expected: ["复制"]&#xD;
+[xUnit.net 00:00:11.88]       Actual:   ["Copy"]&#xD;
+[xUnit.net 00:00:11.88]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:11.88]       Stack Trace:&#xD;
+[xUnit.net 00:00:11.88]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(57,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c__DisplayClass0_0.&lt;NativeEditingAndScrollingMenusFollowLanguageAndPreserveData&gt;b__0()&#xD;
+[xUnit.net 00:00:11.88]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:11.88]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:11.88]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:11.88]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:11.88]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(30,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(String resource)&#xD;
+[xUnit.net 00:00:11.88]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:12.23]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:00:12.23]                  ↓ (pos 0)&#xD;
+[xUnit.net 00:00:12.23]       Expected: ["滚动到此处", "滚动到底部", "滚动到顶部", "向上翻页", "向上滚动", ···]&#xD;
+[xUnit.net 00:00:12.23]       Actual:   ["第Down页", "第Up页", "仰视图", "Scroll Down", "Scroll Here", ···]&#xD;
+[xUnit.net 00:00:12.23]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:12.23]       Stack Trace:&#xD;
+[xUnit.net 00:00:12.23]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(57,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c__DisplayClass0_0.&lt;NativeEditingAndScrollingMenusFollowLanguageAndPreserveData&gt;b__0()&#xD;
+[xUnit.net 00:00:12.23]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:12.23]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:12.23]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:12.23]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:12.23]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(30,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(String resource)&#xD;
+[xUnit.net 00:00:12.23]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:12.52]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:00:12.52]                  ↓ (pos 0)&#xD;
+[xUnit.net 00:00:12.52]       Expected: ["复制", "剪切", "粘贴"]&#xD;
+[xUnit.net 00:00:12.52]       Actual:   ["Copy", "Cut", "Paste"]&#xD;
+[xUnit.net 00:00:12.52]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:12.52]       Stack Trace:&#xD;
+[xUnit.net 00:00:12.52]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(57,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c__DisplayClass0_0.&lt;NativeEditingAndScrollingMenusFollowLanguageAndPreserveData&gt;b__0()&#xD;
+[xUnit.net 00:00:12.52]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:12.52]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:12.52]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:12.52]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:12.52]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(30,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(String resource)&#xD;
+[xUnit.net 00:00:12.52]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:12.87]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:00:12.87]                  ↓ (pos 0)&#xD;
+[xUnit.net 00:00:12.87]       Expected: ["滚动到此处", "滚动到最右侧", "滚动到最左侧", "向右翻页", "向右滚动", ···]&#xD;
+[xUnit.net 00:00:12.87]       Actual:   ["第Left页", "第Right页", "Left Edge", "Right Edge", "Scroll Here", ···]&#xD;
+[xUnit.net 00:00:12.87]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:12.87]       Stack Trace:&#xD;
+[xUnit.net 00:00:12.87]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(57,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c__DisplayClass0_0.&lt;NativeEditingAndScrollingMenusFollowLanguageAndPreserveData&gt;b__0()&#xD;
+[xUnit.net 00:00:12.87]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:12.87]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:12.87]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:12.87]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:12.87]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(30,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(String resource)&#xD;
+[xUnit.net 00:00:12.87]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:13.17]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:00:13.18]                  ↓ (pos 0)&#xD;
+[xUnit.net 00:00:13.18]       Expected: ["复制", "剪切", "粘贴"]&#xD;
+[xUnit.net 00:00:13.18]       Actual:   ["Copy", "Cut", "Paste"]&#xD;
+[xUnit.net 00:00:13.18]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:13.18]       Stack Trace:&#xD;
+[xUnit.net 00:00:13.18]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(57,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c__DisplayClass0_0.&lt;NativeEditingAndScrollingMenusFollowLanguageAndPreserveData&gt;b__0()&#xD;
+[xUnit.net 00:00:13.18]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:13.18]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:13.18]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:13.18]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:13.18]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(30,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(String resource)&#xD;
+[xUnit.net 00:00:13.18]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:22.66]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:00:22.66]                                                                                  ↓ (pos 3)&#xD;
+[xUnit.net 00:00:22.66]       Expected: ArraySelectIterator&lt;string, string&gt;            [···, "重做", "复制", "删除", "所选上移", "所选下移", ···]&#xD;
+[xUnit.net 00:00:22.66]       Actual:   IEnumerableWhereSelectIterator&lt;object, object&gt; [···, "重做", "复制", "Delete", "所选上移", "所选下移", ···]&#xD;
+[xUnit.net 00:00:22.66]                                                                                  ↑ (pos 3)&#xD;
+[xUnit.net 00:00:22.66]       Stack Trace:&#xD;
+[xUnit.net 00:00:22.66]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(157,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.AssertMenu(ContextMenu menu, String[] sources)&#xD;
+[xUnit.net 00:00:22.66]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(97,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.&lt;&gt;c.&lt;LensAndCoatingEditorContextMenusRoundTripWithoutEditingTheirModels&gt;b__1_0()&#xD;
+[xUnit.net 00:00:22.66]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:22.66]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:22.66]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:22.66]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:22.66]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ContextMenuLocalizationTests.cs(77,0): at OpticalSystemDesign.Tests.ContextMenuLocalizationTests.LensAndCoatingEditorContextMenusRoundTripWithoutEditingTheirModels()&#xD;
+[xUnit.net 00:00:22.66]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:22.66]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-28T21:39:58.1183355+08:00">
+        <Text>[xUnit.net 00:00:11.65]     OpticalSystemDesign.Tests.ContextMenuLocalizationTests.GuidePdfContextMenuUpdatesWhileOpenAndWhenCreatedInAnotherLanguage [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-28T21:39:58.3513455+08:00">
+        <Text>[xUnit.net 00:00:11.88]     OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: "SelectableTextBlockContextFlyout") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-28T21:39:58.6993312+08:00">
+        <Text>[xUnit.net 00:00:12.23]     OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: "VerticalScrollBarContextFlyout") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-28T21:39:58.9913957+08:00">
+        <Text>[xUnit.net 00:00:12.52]     OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: "DefaultTextBoxContextFlyout") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-28T21:39:59.3409862+08:00">
+        <Text>[xUnit.net 00:00:12.87]     OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: "HorizontalScrollBarContextFlyout") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-28T21:39:59.6447820+08:00">
+        <Text>[xUnit.net 00:00:13.17]     OpticalSystemDesign.Tests.ContextMenuLocalizationTests.NativeEditingAndScrollingMenusFollowLanguageAndPreserveData(resource: "HorizontalTextBoxContextFlyout") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-28T21:40:09.1274571+08:00">
+        <Text>[xUnit.net 00:00:22.66]     OpticalSystemDesign.Tests.ContextMenuLocalizationTests.LensAndCoatingEditorContextMenusRoundTripWithoutEditingTheirModels [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

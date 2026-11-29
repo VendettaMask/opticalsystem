@@ -8,6 +8,8 @@ internal static class OpticSnapshotMigration
     {
         if (snapshot.SchemaVersion < 11 && snapshot.Surfaces?.Any(s => s?.Placement?.Break?.Return is not null) == true)
             throw new InvalidDataException("Coordinate frame returns require snapshot schema 11.");
+        if (snapshot.SchemaVersion < 11 && OpticSnapshotValidator.HasDynamicVariables(snapshot))
+            throw new InvalidDataException("Dynamic coordinate solves and model glasses cannot be carried in a legacy snapshot.");
         if (snapshot.SchemaVersion is < OpticSnapshotValidator.MinimumSupportedSchemaVersion
             or > OpticSnapshotValidator.CurrentSchemaVersion)
         {

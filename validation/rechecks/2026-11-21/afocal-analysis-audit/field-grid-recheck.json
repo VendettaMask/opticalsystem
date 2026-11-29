@@ -1,0 +1,771 @@
+{
+  "source": "D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.App\\Assets\\SequentialExamples\\Afocal\\Afocal Riflescope.ZMX",
+  "afocal": true,
+  "requested": 5,
+  "completed": 5,
+  "results": [
+    {
+      "analysis": "Full Field Aberration",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.2962429,
+      "settings": {
+        "FieldShape": "\u692D\u5706",
+        "XFieldWidth": "2.5",
+        "YFieldWidth": "2.5",
+        "MaximumTerm": "37",
+        "Aberration": "\u79BB\u7126",
+        "FieldNumber": "1",
+        "WavelengthNumber": "1",
+        "XFieldSamples": "3",
+        "YFieldSamples": "3",
+        "PupilSampling": "16",
+        "DisplayAs": "\u989C\u8272\u56FE",
+        "DisplayMode": "\u7EDD\u5BF9\u503C",
+        "FieldDensity": "3",
+        "FieldPointCount": "3",
+        "FourierSamplingMode": "Fixed"
+      },
+      "parameters": [
+        {
+          "Key": "FieldShape",
+          "DisplayName": "\u89C6\u573A\u5F62\u72B6",
+          "DefaultValue": "\u692D\u5706"
+        },
+        {
+          "Key": "XFieldWidth",
+          "DisplayName": "X \u89C6\u573A\u5BBD\u5EA6",
+          "DefaultValue": "2.5"
+        },
+        {
+          "Key": "YFieldWidth",
+          "DisplayName": "Y \u89C6\u573A\u5BBD\u5EA6",
+          "DefaultValue": "2.5"
+        },
+        {
+          "Key": "MaximumTerm",
+          "DisplayName": "\u6700\u5927\u9879",
+          "DefaultValue": "37"
+        },
+        {
+          "Key": "Aberration",
+          "DisplayName": "\u50CF\u5DEE",
+          "DefaultValue": "\u79BB\u7126"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A",
+          "DefaultValue": "1 - On axis"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "2"
+        },
+        {
+          "Key": "XFieldSamples",
+          "DisplayName": "X\u89C6\u573A\u91C7\u6837",
+          "DefaultValue": "11"
+        },
+        {
+          "Key": "YFieldSamples",
+          "DisplayName": "Y\u89C6\u573A\u91C7\u6837",
+          "DefaultValue": "11"
+        },
+        {
+          "Key": "PupilSampling",
+          "DisplayName": "\u5149\u77B3\u91C7\u6837",
+          "DefaultValue": "32 x 32"
+        },
+        {
+          "Key": "DisplayAs",
+          "DisplayName": "\u663E\u793A\u4E3A",
+          "DefaultValue": "\u989C\u8272\u56FE"
+        },
+        {
+          "Key": "DisplayMode",
+          "DisplayName": "\u663E\u793A",
+          "DefaultValue": "\u7EDD\u5BF9\u503C"
+        }
+      ],
+      "scalars": {
+        "WavelengthMicrometers": 0.486,
+        "FieldShape": "\u692D\u5706",
+        "XFieldWidth": 2.5,
+        "YFieldWidth": 2.5,
+        "Decomposition": "Zernike Standard",
+        "MaximumTerm": 37,
+        "Aberration": "\u79BB\u7126",
+        "FieldNumber": 1,
+        "FieldCenterX": 0,
+        "FieldCenterY": 0,
+        "XFieldSamples": 3,
+        "YFieldSamples": 3,
+        "PupilSampling": 16,
+        "DisplayAs": "\u989C\u8272\u56FE",
+        "DisplayMode": "\u7EDD\u5BF9\u503C",
+        "FieldNormalization": "Radial",
+        "MeanAberrationWaves": 0.37638459636378674,
+        "PlotMinimumWaves": -0.08916041917140015,
+        "PlotMaximumWaves": 0.4927708502581762,
+        "ValidFieldSamples": 5,
+        "FailedFieldSamples": 0,
+        "SkippedOutsideFieldNormalization": 0
+      },
+      "series": [
+        {
+          "Name": "\u79BB\u7126",
+          "XAxisLabel": "X\u89C6\u573A\uFF0C\u5355\u4F4D\uFF1A\u5EA6",
+          "YAxisLabel": "Y\u89C6\u573A\uFF0C\u5355\u4F4D\uFF1A\u5EA6",
+          "xQuantity": "FieldAngle",
+          "xUnit": "Degree",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 5,
+          "nonfinite": 0,
+          "minimumX": -2.5,
+          "maximumX": 2.5,
+          "minimumY": -2.5,
+          "maximumY": 2.5
+        }
+      ]
+    },
+    {
+      "analysis": "RMS Field Map",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.179473,
+      "settings": {
+        "XFieldSamples": "3",
+        "YFieldSamples": "3",
+        "XFieldWidth": "0",
+        "YFieldWidth": "0",
+        "NumRings": "2",
+        "Method": "GQ",
+        "GaussianAzimuthalSamples": "12",
+        "Data": "wavefront",
+        "Distribution": "hexapolar",
+        "WavelengthNumber": "1",
+        "Reference": "chief",
+        "UsePolarization": "false",
+        "RemoveVignetting": "true",
+        "FieldDensity": "3",
+        "FieldPointCount": "3",
+        "FieldNumber": "1",
+        "FourierSamplingMode": "Fixed"
+      },
+      "parameters": [
+        {
+          "Key": "XFieldSamples",
+          "DisplayName": "X \u89C6\u573A\u91C7\u6837\u70B9\u6570",
+          "DefaultValue": "21"
+        },
+        {
+          "Key": "YFieldSamples",
+          "DisplayName": "Y \u89C6\u573A\u91C7\u6837\u70B9\u6570",
+          "DefaultValue": "21"
+        },
+        {
+          "Key": "XFieldWidth",
+          "DisplayName": "X \u89C6\u573A\u534A\u5BBD\uFF080 \u4E3A\u81EA\u52A8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "YFieldWidth",
+          "DisplayName": "Y \u89C6\u573A\u534A\u5BBD\uFF080 \u4E3A\u81EA\u52A8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "NumRings",
+          "DisplayName": "\u5149\u77B3\u91C7\u6837\uFF08GQ \u73AF\u6570 / RA \u6BCF\u8FB9\u70B9\u6570\uFF09",
+          "DefaultValue": "6"
+        },
+        {
+          "Key": "Method",
+          "DisplayName": "\u8BA1\u7B97\u65B9\u6CD5",
+          "DefaultValue": "GQ"
+        },
+        {
+          "Key": "GaussianAzimuthalSamples",
+          "DisplayName": "GQ \u89D2\u5411\u70B9\u6570",
+          "DefaultValue": "12"
+        },
+        {
+          "Key": "Data",
+          "DisplayName": "\u6570\u636E",
+          "DefaultValue": "wavefront"
+        },
+        {
+          "Key": "Distribution",
+          "DisplayName": "\u91C7\u6837\u65B9\u6CD5",
+          "DefaultValue": "hexapolar"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "Reference",
+          "DisplayName": "\u53C2\u7167",
+          "DefaultValue": "chief"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u4F7F\u7528\u504F\u632F",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "RemoveVignetting",
+          "DisplayName": "\u79FB\u9664\u6E10\u6655",
+          "DefaultValue": "true"
+        }
+      ],
+      "scalars": {
+        "XFieldSamples": 3,
+        "YFieldSamples": 3,
+        "XFieldWidth": 1.7677669529663687,
+        "YFieldWidth": 1.7677669529663687,
+        "RayDensity": 2,
+        "GaussianAzimuthalSamples": 12,
+        "Method": "GQ",
+        "Data": "wavefront",
+        "Distribution": "gaussian",
+        "WavelengthNumber": 1,
+        "Reference": "chief",
+        "ImageSpaceAfocal": false,
+        "MetricUnit": "waves",
+        "DiffractionLimitMillimeters": 0,
+        "DiffractionLimitMilliradians": 0.072,
+        "UsePolarization": false,
+        "RemoveVignetting": true,
+        "MinimumMetricValue": 0.07578915124016886,
+        "MaximumMetricValue": 0.7367748459382779,
+        "MinimumRmsWavefrontError": 0.07578915124016886,
+        "MaximumRmsWavefrontError": 0.7367748459382779
+      },
+      "series": [
+        {
+          "Name": "RMS Wavefront Error",
+          "XAxisLabel": "X Field (degrees)",
+          "YAxisLabel": "Y Field (degrees)",
+          "xQuantity": "FieldAngle",
+          "xUnit": "Degree",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 9,
+          "nonfinite": 0,
+          "minimumX": -1.7677669529663687,
+          "maximumX": 1.7677669529663687,
+          "minimumY": -1.7677669529663687,
+          "maximumY": 1.7677669529663687
+        }
+      ]
+    },
+    {
+      "analysis": "Fourier MTF vs Field",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 8.6132386,
+      "settings": {
+        "PupilSampling": "16",
+        "Frequency1": "0.0685972370729",
+        "Frequency2": "0.171493092682",
+        "Frequency3": "0.342986185365",
+        "WavelengthNumber": "1",
+        "Frequency4": "0.685972370729",
+        "Frequency5": "1.71493092682",
+        "Frequency6": "3.42986185365",
+        "XFieldSamples": "3",
+        "YFieldSamples": "3",
+        "FieldDensity": "3",
+        "FieldPointCount": "3",
+        "FieldNumber": "1",
+        "FourierSamplingMode": "Fixed"
+      },
+      "parameters": [
+        {
+          "Key": "PupilSampling",
+          "DisplayName": "\u77B3\u9762\u91C7\u6837",
+          "DefaultValue": "32"
+        },
+        {
+          "Key": "Frequency1",
+          "DisplayName": "\u7A7A\u95F4\u9891\u7387 1 (cycles/mrad)",
+          "DefaultValue": "0.0685972370729"
+        },
+        {
+          "Key": "Frequency2",
+          "DisplayName": "\u7A7A\u95F4\u9891\u7387 2 (cycles/mrad)",
+          "DefaultValue": "0.171493092682"
+        },
+        {
+          "Key": "Frequency3",
+          "DisplayName": "\u7A7A\u95F4\u9891\u7387 3 (cycles/mrad)",
+          "DefaultValue": "0.342986185365"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "Frequency4",
+          "DisplayName": "\u7A7A\u95F4\u9891\u7387 4 (cycles/mrad)",
+          "DefaultValue": "0.685972370729"
+        },
+        {
+          "Key": "Frequency5",
+          "DisplayName": "\u7A7A\u95F4\u9891\u7387 5 (cycles/mrad)",
+          "DefaultValue": "1.71493092682"
+        },
+        {
+          "Key": "Frequency6",
+          "DisplayName": "\u7A7A\u95F4\u9891\u7387 6 (cycles/mrad)",
+          "DefaultValue": "3.42986185365"
+        }
+      ],
+      "scalars": {
+        "Method": "Fourier",
+        "SpatialFrequency": 0.0685972370729,
+        "HuygensMtfTransformSize": 0,
+        "HuygensFrequencySampling": "NotApplicable",
+        "FrequencyUnit": "cycles/mrad",
+        "ImageSpaceAfocal": true,
+        "FieldPointCount": 5,
+        "FieldDensity": 3,
+        "PlotPointCount": 300,
+        "MaximumField": 2.5,
+        "FieldUnit": "",
+        "ScanType": "\u002By",
+        "RemoveVignettingFactors": true,
+        "VignettingFactorsApplied": false,
+        "WavelengthNumber": 1
+      },
+      "series": [
+        {
+          "Name": "0.069 cycles/mrad, T",
+          "XAxisLabel": "Relative Field",
+          "YAxisLabel": "MTF",
+          "xQuantity": "NormalizedField",
+          "xUnit": "Dimensionless",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 1,
+          "minimumY": 0.9099018603182747,
+          "maximumY": 0.9837806290021176
+        },
+        {
+          "Name": "0.069 cycles/mrad, S",
+          "XAxisLabel": "Relative Field",
+          "YAxisLabel": "MTF",
+          "xQuantity": "NormalizedField",
+          "xUnit": "Dimensionless",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 1,
+          "minimumY": 0.9746565487629233,
+          "maximumY": 0.9837806290021169
+        },
+        {
+          "Name": "0.171 cycles/mrad, T",
+          "XAxisLabel": "Relative Field",
+          "YAxisLabel": "MTF",
+          "xQuantity": "NormalizedField",
+          "xUnit": "Dimensionless",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 1,
+          "minimumY": 0.8266729095577043,
+          "maximumY": 0.9526383770334572
+        },
+        {
+          "Name": "0.171 cycles/mrad, S",
+          "XAxisLabel": "Relative Field",
+          "YAxisLabel": "MTF",
+          "xQuantity": "NormalizedField",
+          "xUnit": "Dimensionless",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 1,
+          "minimumY": 0.8970557939674717,
+          "maximumY": 0.9526383770334573
+        },
+        {
+          "Name": "0.343 cycles/mrad, T",
+          "XAxisLabel": "Relative Field",
+          "YAxisLabel": "MTF",
+          "xQuantity": "NormalizedField",
+          "xUnit": "Dimensionless",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 1,
+          "minimumY": 0.6574086776111725,
+          "maximumY": 0.8810235520652414
+        },
+        {
+          "Name": "0.343 cycles/mrad, S",
+          "XAxisLabel": "Relative Field",
+          "YAxisLabel": "MTF",
+          "xQuantity": "NormalizedField",
+          "xUnit": "Dimensionless",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 1,
+          "minimumY": 0.6795867165943263,
+          "maximumY": 0.8810235520652419
+        },
+        {
+          "Name": "0.686 cycles/mrad, T",
+          "XAxisLabel": "Relative Field",
+          "YAxisLabel": "MTF",
+          "xQuantity": "NormalizedField",
+          "xUnit": "Dimensionless",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 1,
+          "minimumY": 0.4464995984279727,
+          "maximumY": 0.7496884109515121
+        },
+        {
+          "Name": "0.686 cycles/mrad, S",
+          "XAxisLabel": "Relative Field",
+          "YAxisLabel": "MTF",
+          "xQuantity": "NormalizedField",
+          "xUnit": "Dimensionless",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 1,
+          "minimumY": 0.22117024909726019,
+          "maximumY": 0.7496884109515127
+        },
+        {
+          "Name": "1.715 cycles/mrad, T",
+          "XAxisLabel": "Relative Field",
+          "YAxisLabel": "MTF",
+          "xQuantity": "NormalizedField",
+          "xUnit": "Dimensionless",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 1,
+          "minimumY": 0.12058551337134647,
+          "maximumY": 0.5282524542029045
+        },
+        {
+          "Name": "1.715 cycles/mrad, S",
+          "XAxisLabel": "Relative Field",
+          "YAxisLabel": "MTF",
+          "xQuantity": "NormalizedField",
+          "xUnit": "Dimensionless",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 1,
+          "minimumY": 0.01852577129082656,
+          "maximumY": 0.5357082527242844
+        },
+        {
+          "Name": "3.43 cycles/mrad, T",
+          "XAxisLabel": "Relative Field",
+          "YAxisLabel": "MTF",
+          "xQuantity": "NormalizedField",
+          "xUnit": "Dimensionless",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 1,
+          "minimumY": 0.07216535332316021,
+          "maximumY": 0.33516023088509966
+        },
+        {
+          "Name": "3.43 cycles/mrad, S",
+          "XAxisLabel": "Relative Field",
+          "YAxisLabel": "MTF",
+          "xQuantity": "NormalizedField",
+          "xUnit": "Dimensionless",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 1,
+          "minimumY": 0.00505537812071934,
+          "maximumY": 0.3478545647445526
+        }
+      ]
+    },
+    {
+      "analysis": "FFT MTF Map",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 2.9212184,
+      "settings": {
+        "Sampling": "16",
+        "SpatialFrequency": "20",
+        "WavelengthNumber": "1",
+        "ReferenceFieldNumber": "0",
+        "Data": "Average",
+        "UsePolarization": "false",
+        "XFieldWidth": "0",
+        "YFieldWidth": "0",
+        "XFieldSamples": "3",
+        "YFieldSamples": "3",
+        "ShowAs": "\u4F2A\u5F69\u8272",
+        "RemoveVignettingFactors": "true",
+        "FixedColorScale": "false",
+        "FieldDensity": "3",
+        "FieldPointCount": "3",
+        "FieldNumber": "1",
+        "FourierSamplingMode": "Fixed"
+      },
+      "parameters": [
+        {
+          "Key": "Sampling",
+          "DisplayName": "\u77B3\u9762\u91C7\u6837",
+          "DefaultValue": "32"
+        },
+        {
+          "Key": "SpatialFrequency",
+          "DisplayName": "\u7A7A\u95F4\u9891\u7387 (cycles/mrad)",
+          "DefaultValue": "20"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "ReferenceFieldNumber",
+          "DisplayName": "\u53C2\u8003\u89C6\u573A\uFF080 \u4E3A\u539F\u70B9\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "Data",
+          "DisplayName": "MTF \u6570\u636E",
+          "DefaultValue": "Average"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u4F7F\u7528\u504F\u632F",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "XFieldWidth",
+          "DisplayName": "X \u89C6\u573A\u5168\u5BBD (\u00B0\uFF0C0 \u4E3A\u81EA\u52A8)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "YFieldWidth",
+          "DisplayName": "Y \u89C6\u573A\u5168\u9AD8 (\u00B0\uFF0C0 \u4E3A\u81EA\u52A8)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "XFieldSamples",
+          "DisplayName": "X \u89C6\u573A\u91C7\u6837\u70B9\u6570",
+          "DefaultValue": "9"
+        },
+        {
+          "Key": "YFieldSamples",
+          "DisplayName": "Y \u89C6\u573A\u91C7\u6837\u70B9\u6570",
+          "DefaultValue": "9"
+        },
+        {
+          "Key": "ShowAs",
+          "DisplayName": "\u663E\u793A\u4E3A",
+          "DefaultValue": "\u4F2A\u5F69\u8272"
+        },
+        {
+          "Key": "RemoveVignettingFactors",
+          "DisplayName": "\u79FB\u9664\u6E10\u6655\u56E0\u5B50",
+          "DefaultValue": "true"
+        },
+        {
+          "Key": "FixedColorScale",
+          "DisplayName": "\u8272\u6807\u56FA\u5B9A\u4E3A 0\u20131",
+          "DefaultValue": "false"
+        }
+      ],
+      "scalars": {
+        "MtfGridField": "\u89C6\u573A\u539F\u70B9",
+        "MtfGridData": "\u5E73\u5747 MTF",
+        "MtfGridSampling": "16 \u00D7 16",
+        "MtfGridSize": "3 \u00D7 3",
+        "MtfGridWavelengths": "0.4860 \u00B5m",
+        "MtfGridColorScale": "0\u20131",
+        "MtfGridFrequency": "20 cycles/mrad",
+        "DisplayAs": "\u4F2A\u5F69\u8272",
+        "MtfGridMinimum": 0,
+        "MtfGridMaximum": 0
+      },
+      "series": [
+        {
+          "Name": "",
+          "XAxisLabel": "X \u89C6\u573A (\u00B0)",
+          "YAxisLabel": "Y \u89C6\u573A (\u00B0)",
+          "xQuantity": "FieldAngle",
+          "xUnit": "Degree",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 9,
+          "nonfinite": 0,
+          "minimumX": -0.8333333333333333,
+          "maximumX": 0.8333333333333335,
+          "minimumY": -0.8333333333333333,
+          "maximumY": 0.8333333333333335
+        }
+      ]
+    },
+    {
+      "analysis": "Geometric MTF Map",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 2.0526692,
+      "settings": {
+        "Sampling": "16",
+        "SpatialFrequency": "20",
+        "WavelengthNumber": "1",
+        "ReferenceFieldNumber": "0",
+        "Data": "Average",
+        "UsePolarization": "false",
+        "XFieldWidth": "0",
+        "YFieldWidth": "0",
+        "XFieldSamples": "3",
+        "YFieldSamples": "3",
+        "ShowAs": "\u4F2A\u5F69\u8272",
+        "RemoveVignettingFactors": "true",
+        "FixedColorScale": "false",
+        "FieldDensity": "3",
+        "FieldPointCount": "3",
+        "FieldNumber": "1",
+        "FourierSamplingMode": "Fixed"
+      },
+      "parameters": [
+        {
+          "Key": "Sampling",
+          "DisplayName": "\u77B3\u9762\u91C7\u6837",
+          "DefaultValue": "32"
+        },
+        {
+          "Key": "SpatialFrequency",
+          "DisplayName": "\u7A7A\u95F4\u9891\u7387 (cycles/mrad)",
+          "DefaultValue": "20"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "ReferenceFieldNumber",
+          "DisplayName": "\u53C2\u8003\u89C6\u573A\uFF080 \u4E3A\u539F\u70B9\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "Data",
+          "DisplayName": "MTF \u6570\u636E",
+          "DefaultValue": "Average"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u4F7F\u7528\u504F\u632F",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "XFieldWidth",
+          "DisplayName": "X \u89C6\u573A\u5168\u5BBD (\u00B0\uFF0C0 \u4E3A\u81EA\u52A8)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "YFieldWidth",
+          "DisplayName": "Y \u89C6\u573A\u5168\u9AD8 (\u00B0\uFF0C0 \u4E3A\u81EA\u52A8)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "XFieldSamples",
+          "DisplayName": "X \u89C6\u573A\u91C7\u6837\u70B9\u6570",
+          "DefaultValue": "9"
+        },
+        {
+          "Key": "YFieldSamples",
+          "DisplayName": "Y \u89C6\u573A\u91C7\u6837\u70B9\u6570",
+          "DefaultValue": "9"
+        },
+        {
+          "Key": "ShowAs",
+          "DisplayName": "\u663E\u793A\u4E3A",
+          "DefaultValue": "\u4F2A\u5F69\u8272"
+        },
+        {
+          "Key": "RemoveVignettingFactors",
+          "DisplayName": "\u79FB\u9664\u6E10\u6655\u56E0\u5B50",
+          "DefaultValue": "true"
+        },
+        {
+          "Key": "FixedColorScale",
+          "DisplayName": "\u8272\u6807\u56FA\u5B9A\u4E3A 0\u20131",
+          "DefaultValue": "false"
+        }
+      ],
+      "scalars": {
+        "MtfGridField": "\u89C6\u573A\u539F\u70B9",
+        "MtfGridData": "\u5E73\u5747 MTF",
+        "MtfGridSampling": "16 \u00D7 16",
+        "MtfGridSize": "3 \u00D7 3",
+        "MtfGridWavelengths": "0.4860 \u00B5m",
+        "MtfGridColorScale": "0\u20131",
+        "MtfGridFrequency": "20 cycles/mrad",
+        "DisplayAs": "\u4F2A\u5F69\u8272",
+        "MtfGridMinimum": 0,
+        "MtfGridMaximum": 0
+      },
+      "series": [
+        {
+          "Name": "",
+          "XAxisLabel": "X \u89C6\u573A (\u00B0)",
+          "YAxisLabel": "Y \u89C6\u573A (\u00B0)",
+          "xQuantity": "FieldAngle",
+          "xUnit": "Degree",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 9,
+          "nonfinite": 0,
+          "minimumX": -0.8333333333333333,
+          "maximumX": 0.8333333333333335,
+          "minimumY": -0.8333333333333333,
+          "maximumY": 0.8333333333333335
+        }
+      ]
+    }
+  ]
+}

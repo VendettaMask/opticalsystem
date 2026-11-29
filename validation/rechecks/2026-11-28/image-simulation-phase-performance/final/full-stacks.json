@@ -1,0 +1,137 @@
+{
+  "Scope": "Read-only, same-settings image simulation stage timings. No optical precision certification.",
+  "CoreSha256": "5A2147D6268A948A1D3971B12975465BC6E97D14C9188EF66C133AA8ACA73175",
+  "ApplicationSha256": "896129E8E95AAE2AF422D01E9F3E68221D7EE98AD09E8BCB8E8C6A8F7702CD04",
+  "Worker": "BelowNormal, two logical processors; each stage capped at 30 seconds",
+  "Mode": "full-stacks",
+  "Results": [
+    {
+      "Source": "Image Simulation/Example 2, Double Gauss Experimental Arrangement.ZMX",
+      "SourceSha256": "3962D9E97F2DDC49ED8ACE0B15D72014E03D7292D9CBB32880C196AB8DA3B04A",
+      "Name": "Double Gauss Experimental Arrangement",
+      "Surfaces": 14,
+      "FieldDefinition": 1,
+      "RayAimingEnabled": true,
+      "Settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5185\u7F6E\u56FE\u50CF",
+        "SourceFile": "",
+        "ImageWidth": "64",
+        "ImageHeight": "48",
+        "FieldHeight": "15",
+        "Oversampling": "\u65E0",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "\u65E0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "1 - On axis",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "3",
+        "PsfGridRows": "3",
+        "UsePolarization": "False",
+        "AberrationMode": "\u51E0\u4F55\u7684",
+        "ApplyFixedApertures": "True",
+        "RelativeIllumination": "True",
+        "DisplayAs": "\u4EFF\u771F\u56FE",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0",
+        "DetectorXPixels": "0",
+        "DetectorYPixels": "0",
+        "CompressFrame": "False",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "Seconds": 30.035391,
+      "TimedOut": true,
+      "Measured": null,
+      "Error": "System.OperationCanceledException: The operation was canceled.\r\n   at System.Threading.CancellationToken.ThrowOperationCanceledException()\r\n   at OpticalSystemDesign.Core.Services.ComputationCancellation.ThrowIfCancellationRequested() in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Services\\ComputationCancellation.cs:line 27\r\n   at OpticalSystemDesign.Core.Raytrace.SequentialRayTracer.TraceToSurface(RealRay sourceRay, Int32 surfaceIndex) in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Raytrace\\SequentialRayTracer.cs:line 168\r\n   at OpticalSystemDesign.Core.Raytrace.StopAimingSolver.Solve[T](T\u0026 map, Double targetX, Double targetY, Double tolerance, Double\u0026 x, Double\u0026 y, Double\u0026 residual) in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Raytrace\\StopAimingSolver.cs:line 42\r\n   at OpticalSystemDesign.Core.Raytrace.RayGenerator.AimFiniteRayAtStop(Vector3D origin, Vector3D direction, Double normalizedPupilX, Double normalizedPupilY, Double wavelengthNanometers, Nullable\u00601 paraxialStopTarget) in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Raytrace\\RayGenerator.cs:line 748\r\n   at OpticalSystemDesign.Core.Raytrace.RayGenerator.\u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0(Double x, Double y) in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Raytrace\\RayGenerator.cs:line 243\r\n   at OpticalSystemDesign.Core.Services.IlluminationMetrics.Integrator.Sample(Double x, Double y) in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Services\\IlluminationMetrics.cs:line 288\r\n   at OpticalSystemDesign.Core.Services.IlluminationMetrics.Integrator.Integrate(Node a, Node b, Node c, Int32 depth) in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Services\\IlluminationMetrics.cs:line 352\r\n   at OpticalSystemDesign.Core.Services.IlluminationMetrics.Integrator.Evaluate(Int32 density, IlluminationSamplingKind sampling) in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Services\\IlluminationMetrics.cs:line 274\r\n   at OpticalSystemDesign.Core.Services.IlluminationMetrics.Evaluate(Optic optic, ValueTuple\u00602 normalizedField, Double wavelengthMicrometers, Int32 rayDensity, CancellationToken cancellationToken, Boolean usePolarization, IlluminationSamplingKind sampling, Boolean includeScalarTransmission) in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Services\\IlluminationMetrics.cs:line 157\r\n   at OpticalSystemDesign.Core.Services.IlluminationMetrics.\u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0(Int32 index, ParallelLoopState state) in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Services\\IlluminationMetrics.cs:line 115\r\n   at System.Threading.Tasks.Parallel.\u003C\u003Ec__DisplayClass19_0\u00602.\u003CForWorker\u003Eb__1(RangeWorker\u0026 currentWorker, Int64 timeout, Boolean\u0026 replicationDelegateYieldedBeforeCompletion)\r\n--- End of stack trace from previous location ---\r\n   at System.Threading.Tasks.Parallel.\u003C\u003Ec__DisplayClass19_0\u00602.\u003CForWorker\u003Eb__1(RangeWorker\u0026 currentWorker, Int64 timeout, Boolean\u0026 replicationDelegateYieldedBeforeCompletion)\r\n   at System.Threading.Tasks.TaskReplicator.Replica.Execute()\r\n--- End of stack trace from previous location ---\r\n   at System.Threading.Tasks.Parallel.ForWorker[TLocal,TInt](TInt fromInclusive, TInt toExclusive, ParallelOptions parallelOptions, Action\u00601 body, Action\u00602 bodyWithState, Func\u00604 bodyWithLocal, Func\u00601 localInit, Action\u00601 localFinally)\r\n   at System.Threading.Tasks.Parallel.For(Int32 fromInclusive, Int32 toExclusive, ParallelOptions parallelOptions, Action\u00602 body)\r\n   at OpticalSystemDesign.Core.Services.IlluminationMetrics.EvaluateFields(Optic optic, IReadOnlyList\u00601 fields, Double wavelengthMicrometers, Int32 rayDensity, Boolean usePolarization, IlluminationSamplingKind sampling, Boolean includeScalarTransmission) in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Services\\IlluminationMetrics.cs:line 109\r\n   at OpticalSystemDesign.Core.Analysis.ImageSimulationEngine.ApplyRelativeIllumination(Double[,] source, Optic optic, Wavelength wavelength, Double halfFieldX, Double halfFieldY, Int32 rayDensity, Double fieldCenterX, Double fieldCenterY, Boolean usePolarization) in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\ImageSimulationEngine.cs:line 1015\r\n   at OpticalSystemDesign.Core.Analysis.ImageSimulationEngine.Simulate(Optic optic, RgbImage source, ImageSimulationConfig config) in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\ImageSimulationEngine.cs:line 283\r\n   at OpticalSystemDesign.Core.Analysis.ImageSimulationAnalysis.GenerateData() in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\Extended\\ImageAndPolarizationAnalyses.cs:line 28\r\n   at OpticalSystemDesign.Core.Analysis.BaseAnalysis.GenerateData(CancellationToken cancellationToken) in D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\BaseAnalysis.cs:line 24\r\n   at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.BuildAnalysisData(String analysisName, IReadOnlyDictionary\u00602 settings, CancellationToken cancellationToken)\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Projects\\opticalsystem\\tools\\diagnostics\\ImageSimulationPerformance20261128\\Program.cs:line 106",
+      "Checkpoints": 37673712,
+      "StackSamples": [
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceToSurface \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 1044
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceToSurface \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 934
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceToSurface \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ApplyRelativeIllumination \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData",
+          "Value": 404
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceToSurface \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ApplyRelativeIllumination \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData",
+          "Value": 328
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 198
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 159
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 93
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ApplyRelativeIllumination \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData",
+          "Value": 59
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ApplyRelativeIllumination \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData",
+          "Value": 58
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 56
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 49
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 48
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceToSurface \u003C- \u003C\u003Ec__DisplayClass69_0.\u003CTryAimStopTarget\u003Eg__Sample|1 \u003C- DelegateStopMap.Sample \u003C- StopAimingSolver.Solve \u003C- RayGenerator.TryAimStopTarget \u003C- RayGenerator.TryAimFiniteTarget \u003C- RayGenerator.AimFiniteRayAtStop \u003C- RayGenerator.CreateFieldRay \u003C- RayGenerator.CreateRay \u003C- \u003C\u003Ec__DisplayClass18_0.\u003CGenerateNormalizedPupilSamples\u003Eg__GenerateRay|1",
+          "Value": 37
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceToSurface \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- RayGenerator.CreateRay \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Value \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 24
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ApplyRelativeIllumination \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData",
+          "Value": 22
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ApplyRelativeIllumination \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData",
+          "Value": 21
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 19
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- SequentialRayTracer.TraceToSurface \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- RayGenerator.CreateRay \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Midpoint \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 18
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass17_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ApplyRelativeIllumination \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData",
+          "Value": 18
+        },
+        {
+          "Key": "ComputationCancellation.ThrowIfCancellationRequested \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 15
+        }
+      ]
+    }
+  ]
+}

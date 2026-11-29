@@ -1,0 +1,116 @@
+{
+  "Date": "2026-11-21",
+  "Cases": 27,
+  "Passed": 27,
+  "Failed": 0,
+  "Results": [
+    {
+      "Name": "Two current guides fail strict repetition check",
+      "Passed": true
+    },
+    {
+      "Name": "Whitespace and CRLF normalize",
+      "Passed": true
+    },
+    {
+      "Name": "One document repeated twice is not cross-document duplication",
+      "Passed": true
+    },
+    {
+      "Name": "Below 100 characters is ignored",
+      "Passed": true
+    },
+    {
+      "Name": "Exactly 100 characters is detected",
+      "Passed": true
+    },
+    {
+      "Name": "Letter case remains distinct",
+      "Passed": true
+    },
+    {
+      "Name": "Historical notices remain reported without strict failure",
+      "Passed": true
+    },
+    {
+      "Name": "Mixed guide/history group remains visible",
+      "Passed": true
+    },
+    {
+      "Name": "Historical comparison audit is not a current guide",
+      "Passed": true
+    },
+    {
+      "Name": "Fenced code and links inside it are ignored",
+      "Passed": true
+    },
+    {
+      "Name": "Longer fence may contain shorter fence",
+      "Passed": true
+    },
+    {
+      "Name": "Indented code and Markdown tables are ignored",
+      "Passed": true
+    },
+    {
+      "Name": "Evidence and notices keep fingerprints and bytes",
+      "Passed": true
+    },
+    {
+      "Name": "Binary documents are hashed without Markdown decoding",
+      "Passed": true
+    },
+    {
+      "Name": "Chinese, duplicate and encoded anchors resolve",
+      "Passed": true
+    },
+    {
+      "Name": "Missing file is rejected",
+      "Passed": true
+    },
+    {
+      "Name": "Missing anchor is rejected",
+      "Passed": true
+    },
+    {
+      "Name": "Wrong fence type cannot close a fence",
+      "Passed": true
+    },
+    {
+      "Name": "HTML links and image source sets resolve",
+      "Passed": true
+    },
+    {
+      "Name": "Missing HTML image and anchor are rejected",
+      "Passed": true
+    },
+    {
+      "Name": "Commas inside remote and data image URLs do not become local files",
+      "Passed": true
+    },
+    {
+      "Name": "HTML examples inside code do not become live references",
+      "Passed": true
+    },
+    {
+      "Name": "Dated active plans participate in current-guide checks",
+      "Passed": true
+    },
+    {
+      "Name": "Explicit completed plan stays historical",
+      "Passed": true
+    },
+    {
+      "Name": "Retired document cannot silently return",
+      "Passed": true
+    },
+    {
+      "Name": "Retirement requires a live replacement",
+      "Passed": true
+    },
+    {
+      "Name": "Generated report formats are evidence, not current guides",
+      "Passed": true
+    }
+  ]
+}

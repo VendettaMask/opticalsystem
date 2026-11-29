@@ -124,6 +124,7 @@ internal static partial class WorkbenchMapper
         ChebyshevSagGeometry => "Chebyshev 矢高面",
         TernaryMirrorArrayGeometry => "微镜阵列",
         PolygonGroupGeometry => "非顺序多边形组",
+        NonSequentialGroupGeometry => "非序列组",
         ForbesNormalSlopeGeometry => "Forbes 法向斜率面",
         StandardGeometry => "标准球面/圆锥",
         PlaneGratingGeometry => "平面光栅",
@@ -225,7 +226,11 @@ internal static partial class WorkbenchMapper
                     metric.Unit)).ToArray(),
                 pane.Footer,
                 pane.MatrixCell is null ? null : new AnalysisMatrixCellDto(
-                    pane.MatrixCell.ConfigurationNumber, pane.MatrixCell.FieldNumber, pane.MatrixCell.FieldLabel))).ToArray(),
+                    pane.MatrixCell.ConfigurationNumber, pane.MatrixCell.FieldNumber, pane.MatrixCell.FieldLabel))
+            {
+                Defocus = pane.Defocus,
+                DefocusUnit = (ContractAnalysisAxisUnit)(int)pane.DefocusUnit
+            }).ToArray(),
             view.PlotPaneColumns,
             view.Table is null
                 ? null

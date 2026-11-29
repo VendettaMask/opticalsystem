@@ -6,7 +6,7 @@ namespace OpticalSystemDesign.Core.FileIO;
 internal static partial class ZemaxZmxReader
 {
     private static bool SupportsCoordinateVariable(ZemaxDocument document, int sourceNumber) => !document.Surfaces.Any(later => later.Number >= sourceNumber
-        && later.ParameterPickups.Values.Any(pickup => pickup.SourceSurface < 0));
+        && later.ParameterPickups.Any(pair => pair.Value.SourceSurface < 0 && (pair.Value.SourceSurface != -1 || pair.Key is < 0 or > 3)));
 
     private static void ConfigureCoordinateVariables(ZemaxDocument document, IReadOnlyList<ZemaxSurface> surfaces)
     {
@@ -14,7 +14,8 @@ internal static partial class ZemaxZmxReader
             || document.ConfigurationOperands.Any(operand => operand.Target == surface.Number && operand.Command == "PRAM" && operand.AuxiliaryIndex is >= 0 and < 5 && operand.SolveCode == 1);
         // Configured surfaces contain evaluated values; pickup declarations belong to the source document.
         bool CanUpdate(ZemaxSurface surface) => SupportsCoordinateVariable(document, surface.Number);
-        if (!surfaces.Any(surface => surface.Type == "COORDBRK" && HasVariable(surface) && CanUpdate(surface))) return;
+        if (!surfaces.Any(surface => surface.Type == "COORDBRK" && CanUpdate(surface)
+            && (HasVariable(surface) || document.Surfaces.First(original => original.Number == surface.Number).ParameterPickups.Values.Any(pickup => pickup.SourceSurface == -1)))) return;
         foreach (var surface in surfaces.Where(surface => surface.Type == "COORDBRK"))
         {
             surface.RetainReferencePlane = true;
@@ -28,6 +29,7 @@ internal static partial class ZemaxZmxReader
         var imported = sources.Where(IsImportedSurface).ToArray();
         var surfaces = optic.SurfaceGroup.Items;
         var originalCoordinates = surfaces.Select(surface => surface.CoordinateSystem).ToArray();
+        var importedNumbers = imported.Select(source => source.Number).ToList();
         for (var index = 0; index < surfaces.Count; index++)
         {
             var source = imported[index]; var surface = surfaces[index];
@@ -53,8 +55,12 @@ internal static partial class ZemaxZmxReader
                     if (document.ConfigurationOperands.Any(o => o.Target == source.Number && o.ConfigurationIndex == configurationIndex
                         && o.Command == "PRAM" && o.AuxiliaryIndex == parameter)) continue;
                     var sourceParameter = pickup.SourceColumn == 0 ? parameter : pickup.SourceColumn - 6;
-                    if (pickup.SourceSurface == -1 && parameter is 0 or 1)
+                    if (pickup.SourceSurface == -1 && parameter is >= 0 and <= 3)
+                    {
+                        if (pickup.Scale != Math.Truncate(pickup.Scale) || pickup.Offset != Math.Truncate(pickup.Offset))
+                            throw new InvalidDataException("Chief-ray solve requires integral field and wavelength references.");
                         solves.Add(new(parameter, checked((int)pickup.Scale), checked((int)pickup.Offset)));
+                    }
                     else if (pickup.SourceSurface >= 0 && pickup.SourceSurface < source.Number && sourceParameter is >= 0 and <= 4
                         && imported.Any(s => s.Number == pickup.SourceSurface && s.Type == "COORDBRK"))
                     {
@@ -69,7 +75,9 @@ internal static partial class ZemaxZmxReader
             }
             surface.Placement = SequentialSurfacePlacement.From(relative, coordinateBreak: operation);
             if (source.SupportsCoordinateVariables)
-                surface.ShapeVariables = [.. surface.ShapeVariables, .. source.VariableParameters.Where(number => number is >= 1 and <= 5).Select(number => $"f{number - 1}")];
+                surface.ShapeVariables = [.. surface.ShapeVariables, .. source.VariableParameters.Where(number => number is >= 1 and <= 5
+                    && operation?.ChiefRaySolves.Any(solve => solve.Parameter == number - 1) != true
+                    && operation?.Pickups.Any(pickup => pickup.Parameter == number - 1) != true).Select(number => $"f{number - 1}")];
         }
         optic.SurfaceGroup.Renumber();
     }

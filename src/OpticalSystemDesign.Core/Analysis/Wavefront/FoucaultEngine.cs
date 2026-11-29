@@ -26,6 +26,10 @@ public sealed record FoucaultResult(double[,] Intensity, int FourierGridSize,
 /// Jones transport comes from the formal tracer; this is not general vector POP.</summary>
 public static partial class FoucaultEngine
 {
+    /// <summary>Applies the requested physical knife to the coherent pupil.
+    /// The retained position parameter is in µm for a focal Fourier plane or
+    /// spatial propagation plane, and in mrad for an afocal Fourier plane.
+    /// <see cref="FoucaultResult.ImageCoordinateUnit"/> identifies that axis.</summary>
     public static FoucaultResult Compute(Optic optic, (double Hx, double Hy) field,
         Wavelength wavelength, int sampling, FoucaultKnifeEdge knife, double positionMicrometers,
         bool usePolarization = false,

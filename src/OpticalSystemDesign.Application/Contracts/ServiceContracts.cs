@@ -79,6 +79,8 @@ public interface INonSequentialDocumentService
 
     Task<Core.FileIO.ZemaxNscImportResult> InspectZemaxNscAsync(string path, CancellationToken cancellationToken = default);
 
+    void OpenZemaxNscDocument(Core.FileIO.ZemaxNscImportResult result, string expectedSceneIdentity, bool sourceEdit = false);
+
     void ApplyZemaxNscImport(Core.FileIO.ZemaxNscImportResult result, string expectedSceneIdentity);
 
     NonSequentialConversionResultDto ConvertFromSequential();

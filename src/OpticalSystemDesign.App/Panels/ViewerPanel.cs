@@ -1,3 +1,4 @@
+using OpticalSystemDesign.Core.Visualization;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -33,7 +34,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
     private readonly OpticSceneControl _scene;
     private readonly UniformDiagramPage? _diagramPage;
     private Control? _diagramChrome;
-    private WrapPanel? _solidModelCommands;
+    private WrapPanel? _threeDimensionalCommands;
     private readonly Dictionary<OpticSceneViewPreset, ToggleButton> _viewPresetButtons = new();
     private readonly WrapPanel _glassLegendItems = new() { Orientation = Orientation.Horizontal };
     private readonly Border _glassLegend = new() { Name = "Viewer3DGlassLegend", IsVisible = false };
@@ -44,6 +45,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
     private readonly ComboBox _wavelengthPicker = SettingPicker();
     private readonly ComboBox _fieldPicker = SettingPicker();
     private readonly ComboBox _colorModePicker = SettingPicker();
+    private readonly ComboBox _rayPatternPicker = SettingPicker();
     private readonly ComboBox _scalePicker = SettingPicker();
     private readonly ComboBox _lineWidthPicker = SettingPicker();
     private readonly ComboBox _configurationPicker = new()
@@ -99,7 +101,8 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         SceneDimension dimension,
         ViewerPresentationMode presentationMode = ViewerPresentationMode.OpticalLayout,
         IWorkbenchModeService? modes = null,
-        INonSequentialAnalysisService? nonSequentialAnalysis = null)
+        INonSequentialAnalysisService? nonSequentialAnalysis = null,
+        IReadOnlyDictionary<string, string>? layoutSettings = null)
     {
         _visualization = visualization;
         _events = events;
@@ -128,12 +131,14 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         InitializeImageExport();
 
         RefreshSelectorOptions(preserveSelection: false);
-        _colorModePicker.ItemsSource = new[] { "视场 #", "波长 #", "结构 #" };
+        _colorModePicker.ItemsSource = new[] { "视场 #", "波长", "结构 #", "波长 #" };
         _colorModePicker.SelectedIndex = 0;
         _scalePicker.ItemsSource = new[] { "启用", "关闭" };
         _scalePicker.SelectedIndex = 0;
         _lineWidthPicker.ItemsSource = new[] { "细", "标准", "粗" };
         _lineWidthPicker.SelectedIndex = DefaultLineWidthIndex;
+        _rayPatternPicker.ItemsSource = new[] { "环形", "XY 扇形", "X 扇形", "Y 扇形" };
+        _rayPatternPicker.SelectedIndex = 0;
         _rayCount.Value = DefaultRayCount;
         _deleteVignetted.IsChecked = true;
         _staleLayoutBanner = new Border
@@ -193,6 +198,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
                 background: OpticSceneControl.SolidModelBackgroundBrush);
         }
         Content = BuildDiagramWorkspace();
+        if (layoutSettings is { Count: > 0 }) RestoreLayoutSettings(layoutSettings);
 
         ApplyDisplaySettings();
         _events.Changed += OnWorkspaceChanged;
@@ -204,6 +210,34 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         QueueRefresh(TimeSpan.Zero);
     }
 
+    private void RestoreLayoutSettings(IReadOnlyDictionary<string, string> settings)
+    {
+        _updatingSettings = true;
+        try
+        {
+            void RestoreSelector(ComboBox picker, string key, bool oneBased = false)
+            {
+                if (!int.TryParse(settings.GetValueOrDefault(key), out var index)) return;
+                SelectValue(picker, oneBased ? index == 0 ? null : index - 1 : index);
+            }
+            RestoreSelector(_startSurfacePicker, "FirstSurface");
+            RestoreSelector(_endSurfacePicker, "LastSurface");
+            RestoreSelector(_fieldPicker, "FieldNumber", true);
+            RestoreSelector(_wavelengthPicker, "WavelengthNumber", true);
+            if (int.TryParse(settings.GetValueOrDefault("RayCount"), out var count)) _rayCount.Value = count;
+            if (bool.TryParse(settings.GetValueOrDefault("DeleteVignetted"), out var delete)) _deleteVignetted.IsChecked = delete;
+            if (Enum.TryParse<LayoutRayPattern>(settings.GetValueOrDefault("RayPattern"), out var pattern))
+                _rayPatternPicker.SelectedIndex = (int)pattern;
+            _colorModePicker.SelectedIndex = settings.GetValueOrDefault("ColorMode") switch
+            {
+                "WaveNumber" => 3, "Wavelength" => 1, "Configuration" => 2, _ => 0
+            };
+            if (Enum.TryParse<OpticSceneViewPreset>(settings.GetValueOrDefault("ViewPreset"), out var view))
+                _scene.SetViewPreset(view);
+        }
+        finally { _updatingSettings = false; }
+    }
+
     private Control BuildDiagramWorkspace()
     {
         var host = new ResponsiveAnalysisPlotHost { Name = "ViewerDiagramScroll", Child = _diagramPage };
@@ -213,20 +247,23 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         if (_diagramChrome is { } chrome)
             viewport.Children.Add(new DiagramOverlayPresenter(_scene, constrainToViewport: _dimension == SceneDimension.TwoDimensional)
             { Child = chrome, ClipToBounds = true });
-        if (_solidModelCommands is not { } commands) return viewport;
+        if (_threeDimensionalCommands is not { } commands) return viewport;
 
         var details = new StackPanel { HorizontalAlignment = HorizontalAlignment.Left };
-        var views = BuildSolidModelViewMenu();
-        var presets = _diagramChrome!;
-        SizeChanged += (_, e) =>
+        var views = _presentationMode == ViewerPresentationMode.SolidModel ? BuildSolidModelViewMenu() : null;
+        if (views is not null)
         {
-            var compact = e.NewSize.Width < 720 || e.NewSize.Height < 400;
-            views.IsVisible = compact;
-            presets.IsVisible = !compact;
-        };
+            var presets = _diagramChrome!;
+            SizeChanged += (_, e) =>
+            {
+                var compact = e.NewSize.Width < 720 || e.NewSize.Height < 400;
+                views.IsVisible = compact;
+                presets.IsVisible = !compact;
+            };
+        }
         var header = new ViewerToolbarLayout
         {
-            Name = "SolidModelHeader",
+            Name = UsesLayoutCaption ? "Viewer3DHeader" : "SolidModelHeader",
             Margin = new Thickness(6, 2),
             Children = { BuildSettingsOverlay(details, views), commands }
         };
@@ -380,30 +417,23 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         };
         toolbar.ClipToBounds = true;
         var sceneContent = SceneWithOverlay(_scene, _staleLayoutBanner);
-        if (_presentationMode != ViewerPresentationMode.SolidModel)
+        _threeDimensionalCommands = new WrapPanel
         {
-            var title = new TextBlock { Text = "三维布局", FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center };
-            var topOverlay = new ViewerToolbarLayout
-            {
-                VerticalAlignment = VerticalAlignment.Top,
-                Children = { BuildSettingsOverlay(), Toolbar([title, _prepareLayoutRays, _showStaleLayoutRays, cutaway, showRays, renderMode], HorizontalAlignment.Right) }
-            };
-            _diagramChrome = new Grid { Children = { topOverlay } };
+            ItemSpacing = 6,
+            Orientation = Orientation.Horizontal,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            Children = { _prepareLayoutRays, _showStaleLayoutRays, cutaway, showRays, renderMode }
+        };
+        if (UsesLayoutCaption)
+        {
+            // Navigation follows the paper scale. The window commands live in a native-size header.
             sceneContent.Children.Insert(1, toolbar);
-            void ConstrainToolbar() => toolbar.MaxHeight = Math.Max(0,
-                sceneContent.Bounds.Height - topOverlay.DesiredSize.Height - toolbar.Margin.Bottom - 8);
-            sceneContent.SizeChanged += (_, _) => ConstrainToolbar();
-            topOverlay.SizeChanged += (_, _) => ConstrainToolbar();
+            sceneContent.SizeChanged += (_, _) => toolbar.MaxHeight = Math.Max(0,
+                sceneContent.Bounds.Height - toolbar.Margin.Top - toolbar.Margin.Bottom);
             return ThemeChrome.WrapWithDecoration(sceneContent, ThemeChromeRole.Viewport);
         }
 
         _diagramChrome = new Grid { Children = { toolbar } };
-        _solidModelCommands = new WrapPanel
-        {
-            ItemSpacing = 6,
-            Orientation = Orientation.Horizontal,
-            Children = { _prepareLayoutRays, _showStaleLayoutRays, cutaway, showRays, renderMode }
-        };
         var workspace = new Grid { RowDefinitions = new RowDefinitions("*,Auto") };
         workspace.Children.Add(sceneContent);
         _glassLegend.Padding = new Thickness(10, 4);
@@ -536,7 +566,8 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
             Setting("上光瞳", _upperPupil),
             Setting("Y 拉伸", _yStretch),
             Setting("下光瞳", _lowerPupil),
-            Setting("线宽", _lineWidthPicker)
+            Setting("线宽", _lineWidthPicker),
+            .. (_dimension == SceneDimension.ThreeDimensional ? new[] { Setting("光线分布", _rayPatternPicker) } : [])
         ])
         {
             Margin = new Thickness(12, 8, 12, 4)
@@ -603,6 +634,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
                      _wavelengthPicker,
                      _fieldPicker,
                      _colorModePicker,
+                     _rayPatternPicker,
                      _scalePicker,
                      _lineWidthPicker
                  })
@@ -647,6 +679,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         {
             1 => OpticSceneRayColorMode.Wavelength,
             2 => OpticSceneRayColorMode.Configuration,
+            3 => OpticSceneRayColorMode.WaveNumber,
             _ => OpticSceneRayColorMode.Field
         };
         _scene.VerticalStretch = (double)(_yStretch.Value ?? 1);
@@ -692,7 +725,8 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
             MarginalAndChiefOnly: _marginalAndChiefOnly.IsChecked == true,
             IncludeStaleNonSequentialRays: _showStaleLayoutRays.IsChecked == true,
             ConfigurationIndex: _modes?.CurrentMode == OpticalWorkbenchMode.NonSequential || _configurationIndex == -1 ? null : _configurationIndex,
-            IncludeAllConfigurations: _modes?.CurrentMode != OpticalWorkbenchMode.NonSequential && _configurationIndex == -1);
+            IncludeAllConfigurations: _modes?.CurrentMode != OpticalWorkbenchMode.NonSequential && _configurationIndex == -1,
+            RayPattern: (LayoutRayPattern)_rayPatternPicker.SelectedIndex);
     }
 
     private void RefreshSelectorOptions(bool preserveSelection)
@@ -756,6 +790,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         {
             RefreshSelectorOptions(preserveSelection: false);
             _rayCount.Value = DefaultRayCount;
+            _rayPatternPicker.SelectedIndex = 0;
             _yStretch.Value = 1;
             _upperPupil.Value = 1;
             _lowerPupil.Value = -1;
@@ -909,6 +944,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
                 _configurationIndex = null;
                 _refreshCancellation?.Cancel();
                 _refreshGeneration++;
+                _scene.ResetView();
                 ClearScene();
             }
             if (args.Category == WorkspaceChangeCategory.NonSequential)
@@ -927,7 +963,6 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         _isRefreshing = false;
         UpdateImageExportButton();
         UpdateGlassLegend();
-        _scene.ResetView();
         _scene.InvalidateVisual();
         _summary.Text = string.Empty;
         _summaryBar.Child = _summary;

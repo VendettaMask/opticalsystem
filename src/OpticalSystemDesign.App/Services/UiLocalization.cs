@@ -1113,6 +1113,17 @@ internal static partial class UiLocalization
         Add("轴向像差", "Axial Aberration", "軸上収差");
         Add("垂轴色差", "Lateral Color", "倍率色収差");
         Add("色焦移", "Chromatic Focal Shift", "色焦点移動");
+        Add("离焦步长（无焦像面 mD／其余 µm）", "Defocus step (afocal image mD / other surfaces µm)", "デフォーカス刻み（アフォーカル像面 mD／他の面 µm）");
+        Add("惠更斯像素间距 (mrad)", "Huygens pixel pitch (mrad)", "ホイヘンス画素間隔 (mrad)");
+        Add("像面采样间距 (mrad，0 为自动)", "Image sampling interval (mrad, 0 = auto)", "像側サンプリング間隔 (mrad、0 = 自動)");
+        Add("空间频率 ({0})", "Spatial frequency ({0})", "空間周波数 ({0})");
+        Add("最大频率 ({0}，0 为默认)", "Maximum frequency ({0}, 0 = default)", "最大周波数 ({0}、0 = 既定)");
+        Add("最大频率 ({0}，0=自动)", "Maximum frequency ({0}, 0 = auto)", "最大周波数 ({0}、0 = 自動)");
+        Add("角域宽度", "Angular extent", "角領域幅");
+        Add("单位是 {0}。    图例对应于波长", "Units: {0}.    Legend identifies wavelength", "単位: {0}。    凡例は波長を示します");
+        Add("像宽", "Image width", "像幅");
+        Add("归一化视场 Hy", "Normalized field Hy", "正規化視野 Hy");
+        Add("质心偏移（相对主光线）", "Centroid offset (relative to chief ray)", "重心オフセット（主光線基準）");
         Add("焦移 (D)", "Focal shift (D)", "焦点移動 (D)");
         Add("焦移 (µm)", "Focal shift (µm)", "焦点移動 (µm)");
         Add("最大漂移 (D)", "Maximum shift (D)", "最大焦点移動 (D)");

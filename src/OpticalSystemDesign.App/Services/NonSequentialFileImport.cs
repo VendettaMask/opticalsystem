@@ -42,15 +42,15 @@ internal static class NonSequentialFileImport
             var identity = service.GetDesignSceneIdentity();
             var result = await service.InspectZemaxNscAsync(path, cancellation.Token);
             if (cancellation.IsCancellationRequested) return;
-            if (result.CanApply)
+            if (result.CanApply || result.CanOpenSource)
             {
-                service.ApplyZemaxNscImport(result, identity);
+                service.OpenZemaxNscDocument(result, identity);
                 return;
             }
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { return; }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException
-            or ArgumentException or NotSupportedException or FormatException or OverflowException)
+            or ArgumentException or NotSupportedException or FormatException or OverflowException or InvalidDataException or IndexOutOfRangeException)
         {
             // Import diagnostics remain available to the maintenance reader and audit tool.
         }

@@ -504,8 +504,10 @@ public sealed class NonSequentialRayTracerTests
         });
     }
 
-    [Fact]
-    public void SurfaceEllipseSourceSupportsZemaxStyleVirtualPointAndInnerEllipse()
+    [Theory]
+    [InlineData(40)]
+    [InlineData(-40)]
+    public void SurfaceEllipseSourceSupportsZemaxStyleVirtualPointAndInnerEllipse(double sourceDistance)
     {
         var optic = Optic.CreateBlank();
         var document = StarOptProjectStore.CreateDefaultNonSequentialDocument(optic);
@@ -518,7 +520,7 @@ public sealed class NonSequentialRayTracerTests
                 LayoutRayCount: 20,
                 AnalysisRayCount: 200,
                 AngularDistribution: CoreSurfaceSourceAngularDistribution.VirtualPoint,
-                SourceDistanceMillimeters: 40,
+                SourceDistanceMillimeters: sourceDistance,
                 SourceX: 0.5,
                 SourceY: -0.25,
                 MinimumXHalfWidthMillimeters: 1.5,
@@ -542,7 +544,9 @@ public sealed class NonSequentialRayTracerTests
 
             Assert.True(origin.X * origin.X / 25 + origin.Y * origin.Y / 16 <= 1 + 1e-12);
             Assert.True(origin.X * origin.X / 2.25 + origin.Y * origin.Y / 0.5625 >= 1 - 1e-12);
-            var expected = Normalize(origin - new Vector3D(0.5, -0.25, -40));
+            var delta = origin - new Vector3D(0.5, -0.25, -sourceDistance);
+            var expected = Normalize(sourceDistance > 0 ? delta : -delta);
+            Assert.True(direction.Z > 0);
             Assert.Equal(1, Dot(expected, Normalize(direction)), 12);
         });
     }

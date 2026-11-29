@@ -9,14 +9,108 @@ namespace OpticalSystemDesign.Core.FileIO;
 
 public sealed record ZemaxNscRecord(int Line, string Keyword, IReadOnlyList<string> Values, string Original);
 public sealed record ZemaxNscObject(int Number, int Surface, string Type, int ReferenceObject, int InsideObject,
-    IReadOnlyList<ZemaxNscRecord> Records, NonSequentialObjectDefinition? MappedObject);
+    IReadOnlyList<ZemaxNscRecord> Records, NonSequentialObjectDefinition? MappedObject)
+{
+    internal Interactions.IInteractionModel? FrontDiffraction { get; init; }
+    internal CoordinateSystem? GroupPose { get; init; }
+}
 public sealed record ZemaxNscDiagnostic(int Line, int? ObjectNumber, string Code, string Message, bool Blocking = true);
 public sealed record ZemaxNscAsset(string Reference, bool Exists);
 public sealed record ZemaxNscImportResult(string FileName, string SourceSha256, string OriginalFileBase64,
     string Mode, IReadOnlyList<ZemaxNscRecord> Records, IReadOnlyList<ZemaxNscObject> Objects,
     IReadOnlyList<ZemaxNscAsset> Assets, IReadOnlyList<ZemaxNscDiagnostic> Diagnostics, NonSequentialDocument? Document)
 {
+    internal IReadOnlyList<NonSequentialMeshAsset> MappedMeshes { get; init; } = [];
+    internal IReadOnlyDictionary<string, string>? AssetContents { get; init; }
     public bool CanApply => Document is not null && !Diagnostics.Any(d => d.Blocking);
+    public bool CanOpenSource => Mode is "NSC" or "SEQ" && Objects.Count > 0
+        && Objects.All(o => o.Surface >= 0 && o.Type.Length > 0 && o.Records[0].Values.Count >= 3
+            && o.Records.Count(r => r.Keyword == "NSOP") == 1
+            && o.Records.First(r => r.Keyword == "NSOP").Values.Take(6).Count(v =>
+                double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out var n) && double.IsFinite(n)) == 6)
+        && Records.Any(r => r.Keyword == "MODE");
+
+    public NonSequentialDocument OpenDocument()
+    {
+        if (CanApply) return Document!;
+        if (!CanOpenSource) throw new InvalidDataException("文件缺少有效的非序列对象定义。");
+        var source = new ZemaxNscSource(FileName, OriginalFileBase64, Diagnostics.Where(d => d.Blocking)
+            .DistinctBy(d => (d.Line, d.ObjectNumber, d.Code, d.Message)).ToArray(), AssetContents);
+        var primary = Records.LastOrDefault(r => r.Keyword == "PWAV")?.Values[0] ?? "1";
+        var waves = Records.Where(r => r.Keyword == "WAVM").Select(r =>
+            new NonSequentialWavelength("λ" + r.Values[0], double.Parse(r.Values[1], CultureInfo.InvariantCulture) * 1000,
+                double.Parse(r.Values[2], CultureInfo.InvariantCulture), r.Values[0] == primary)).ToArray();
+        var name = Path.GetFileNameWithoutExtension(FileName);
+        // Geometry is in the NSC group frame. Never combine separate surface frames or assume millimetres.
+        if (Objects.All(o => o.Surface == Objects[0].Surface) && Records.Any(r => r.Keyword == "UNIT"))
+        {
+            var interactionRows = Objects.SelectMany(o => o.Records)
+                .Where(r => r.Keyword == "NSOG" || r.Keyword == "NSCS" &&
+                    (r.Values.FirstOrDefault() is "1" or "2" or "6" or "7" or "55"
+                     || r.Values is ["4", _, "0", "0", "0", "0", "0", "0", "1", "0", "0"]))
+                .Select(r => r.Line).ToHashSet();
+            var blocked = Diagnostics.Where(d => d.Blocking && d.ObjectNumber.HasValue
+                && d.Code is not ("DetectorModes" or "BirefringentPropagation" or "PolygonVolumeTopology") && !(d.Code == "UnmappedObjectRecord" && interactionRows.Contains(d.Line)))
+                .Select(d => d.ObjectNumber!.Value).ToHashSet();
+            var preview = new Dictionary<int, NonSequentialObjectDefinition>();
+            foreach (var o in Objects)
+            {
+                if (o.MappedObject is not { } mapped || blocked.Contains(o.Number)) continue;
+                if (o.GroupPose is null) continue;
+                var parent = preview.GetValueOrDefault(o.ReferenceObject);
+                preview.Add(o.Number, mapped with
+                {
+                    Name = $"#{o.Number} {mapped.Name}", Enabled = false,
+                    LocalCoordinateSystem = parent is null ? o.GroupPose : mapped.LocalCoordinateSystem,
+                    ReferenceObjectId = parent?.Id,
+                    ContainingObjectId = preview.GetValueOrDefault(o.InsideObject)?.Id
+                });
+            }
+            var meshes = preview.Values.Select(o => o.Parameters).OfType<MeshObjectParameters>().Select(p => p.MeshAssetId).ToHashSet();
+            try
+            {
+                return new NonSequentialDocument(name, ZemaxNonSequentialReader.WithSourceSpectra(waves, preview.Values), preview.Values.ToArray(),
+                    meshAssets: MappedMeshes.Where(m => meshes.Contains(m.Id)).ToArray(), zemaxSource: source);
+            }
+            catch (InvalidDataException)
+            {
+                // One invalid emitter or detector must not suppress valid surfaces elsewhere in the group.
+                // Retain the absolute group pose when a reference object has to be omitted.
+                var retained = new HashSet<Guid>();
+                var valid = new List<NonSequentialObjectDefinition>();
+                var meshById = MappedMeshes.ToDictionary(m => m.Id);
+                foreach (var obj in Objects)
+                {
+                    if (!preview.TryGetValue(obj.Number, out var item)) continue;
+                    var standalone = item with { LocalCoordinateSystem = obj.GroupPose!, ReferenceObjectId = null, ContainingObjectId = null };
+                    try
+                    {
+                        _ = new NonSequentialDocument(name, ZemaxNonSequentialReader.WithSourceSpectra(waves, [standalone]),
+                            [standalone], meshAssets: item.Parameters is MeshObjectParameters m ? [meshById[m.MeshAssetId]] : [], zemaxSource: source);
+                    }
+                    catch (InvalidDataException) { continue; }
+                    if (item.ReferenceObjectId is Guid parentId && !retained.Contains(parentId))
+                        item = item with { ReferenceObjectId = null, LocalCoordinateSystem = obj.GroupPose! };
+                    if (item.ContainingObjectId is Guid medium && !retained.Contains(medium))
+                        item = item with { ContainingObjectId = null };
+                    valid.Add(item);
+                    retained.Add(item.Id);
+                }
+                if (valid.Count > 0 && valid.Count < preview.Count)
+                {
+                    var used = valid.Select(o => o.Parameters).OfType<MeshObjectParameters>().Select(o => o.MeshAssetId).ToHashSet();
+                    try
+                    {
+                        return new NonSequentialDocument(name, ZemaxNonSequentialReader.WithSourceSpectra(waves, valid), valid,
+                            meshAssets: MappedMeshes.Where(m => used.Contains(m.Id)).ToArray(), zemaxSource: source);
+                    }
+                    catch (InvalidDataException) { /* Combined geometry still exceeds the scene limits. */ }
+                }
+            }
+        }
+        return new NonSequentialDocument(name, waves, zemaxSource: source);
+    }
+
     public byte[] OriginalBytes() => Convert.FromBase64String(OriginalFileBase64);
 }
 
@@ -25,18 +119,35 @@ public sealed record ZemaxNscImportResult(string FileName, string SourceSha256, 
 public static partial class ZemaxNonSequentialReader
 {
     public const int MaximumInputBytes = 16 * 1024 * 1024;
+    internal static bool IsPureNsc(string text)
+    {
+        using var lines = new StringReader(text);
+        while (lines.ReadLine() is { } line)
+        {
+            var fields = line.AsSpan().TrimStart();
+            var end = fields.IndexOfAny(' ', '\t');
+            if (end < 0) continue;
+            if (fields[..end].Equals("SURF", StringComparison.OrdinalIgnoreCase)) break;
+            if (fields[..end].Equals("MODE", StringComparison.OrdinalIgnoreCase))
+                return fields[end..].Trim().Equals("NSC", StringComparison.OrdinalIgnoreCase);
+        }
+        return false;
+    }
+
     public static ZemaxNscImportResult Read(string path, CancellationToken cancellationToken = default)
     {
-        if (new FileInfo(path).Length > MaximumInputBytes) throw new InvalidDataException("ZMX 文件超过 16 MiB 读取限额。");
-        var bytes = File.ReadAllBytes(path); cancellationToken.ThrowIfCancellationRequested();
-        if (Path.GetExtension(path).Equals(".zar", StringComparison.OrdinalIgnoreCase)
-            || bytes.Any(b => b == 0) && !(bytes.Length > 1 && (bytes[0] == 0xff && bytes[1] == 0xfe || bytes[0] == 0xfe && bytes[1] == 0xff)))
+        var bytes = BoundedFile.ReadAllBytes(path, MaximumInputBytes, "ZMX"); cancellationToken.ThrowIfCancellationRequested();
+        var text = ZemaxZmxReader.Decode(bytes);
+        if (Path.GetExtension(path).Equals(".zar", StringComparison.OrdinalIgnoreCase) || text.Contains('\0'))
             throw new NotSupportedException("此入口读取文本 ZMX；ZAR/ZOS 二进制归档须先由原软件导出文本及完整外部资产。");
-        using var reader = new StreamReader(new MemoryStream(bytes), Encoding.UTF8, true);
-        return Parse(reader.ReadToEnd(), Path.GetFileName(path), Path.GetDirectoryName(Path.GetFullPath(path)), bytes, cancellationToken);
+        return Parse(text, Path.GetFileName(path), Path.GetDirectoryName(Path.GetFullPath(path)), bytes, cancellationToken);
     }
     public static ZemaxNscImportResult Parse(string text, string fileName = "import.zmx", string? assetDirectory = null,
-        byte[]? originalBytes = null, CancellationToken cancellationToken = default)
+        byte[]? originalBytes = null, CancellationToken cancellationToken = default) =>
+        ParseCore(text, fileName, assetDirectory, originalBytes, cancellationToken, recordsOnly: false);
+
+    internal static ZemaxNscImportResult ParseCore(string text, string fileName, string? assetDirectory,
+        byte[]? originalBytes, CancellationToken cancellationToken, bool recordsOnly, IReadOnlyDictionary<string, string>? embeddedAssets = null)
     {
         ArgumentNullException.ThrowIfNull(text); originalBytes ??= Encoding.UTF8.GetBytes(text);
         if (originalBytes.Length > MaximumInputBytes || text.Length > MaximumInputBytes) throw new InvalidDataException("ZMX 文件超过读取限额。");
@@ -63,7 +174,7 @@ public static partial class ZemaxNonSequentialReader
             if (r.Keyword == "PWAV") primary = Integer(r.Values[0]);
             if (r.Keyword == "WAVM") waves[Integer(r.Values[0])] = (Number(r.Values[1]) * 1000, Number(r.Values[2]));
             // Global execution/physics records must be mapped before a file is treated as executable.
-            if (r.Keyword == "NSCD" && (r.Values.Count != 15 || r.Values[8] != "0"))
+            if (r.Keyword == "NSCD" && (r.Values.Count != 15 || r.Values[8] is not ("0" or "1")))
                 issues.Add(new(r.Line, null, "UnmappedGlobalPhysics", "非序列追迹设置包含尚未支持的散射或扩展定义。"));
             if (r.Keyword == "TOL" && r.Values.FirstOrDefault() != "TOFF" || r.Keyword == "MCON"
                 || r.Keyword == "MNUM" && r.Values.FirstOrDefault() != "1")
@@ -71,7 +182,8 @@ public static partial class ZemaxNonSequentialReader
             if (current.Count == 0 && r.Keyword is not ("VERS" or "MODE" or "NAME" or "NOTE" or "UNIT" or "WAVM" or "PWAV"
                 or "NSCD" or "POLS" or "TOL" or "MNUM" or "MOFF" or "MCON" or "SURF" or "TYPE" or "CURV" or "HIDE"
                 or "MIRR" or "SLAB" or "DISZ" or "DIAM" or "POPS" or "STOP" or "PARM" or "BLNK"
-                or "GCAT" or "COFN") && !NativeGlobalMetadata.Contains(r.Keyword))
+                or "GCAT" or "COFN") && !NativeGlobalMetadata.Contains(r.Keyword)
+                && !(r.Keyword == "CONF" && r.Values.Count == 10 && r.Values[0] == "1" && r.Values.Skip(1).All(v => Number(v) == 0)))
                 issues.Add(new(r.Line, null, "UnmappedGlobalRecord", $"全局记录 {r.Keyword} 已保留，尚未核验其完整语义。"));
             if (r.Keyword == "PARM" && r.Values.Count > 1 && Number(r.Values[1]) != 0)
                 issues.Add(new(r.Line, null, "GroupTransform", "NSC 组变换/端口参数尚未完整映射。"));
@@ -79,17 +191,38 @@ public static partial class ZemaxNonSequentialReader
                 issues.Add(new(r.Line, null, "Environment", "非标准温度、气压或环境补偿尚未映射，未以默认环境替代。"));
         }
         Finish();
+        if (recordsOnly) return new(fileName, "", "", mode, records.AsReadOnly(), objects.AsReadOnly(), [], [], null);
         var meshAssets = new List<NonSequentialMeshAsset>();
-        MapNativeObjects(objects, records, issues, meshAssets, assetDirectory);
+
         if (objects.Count == 0) issues.Add(new(0, null, "NoNscObjects", "文件未包含 NSOH 对象记录。"));
-        if (mode != "NSC") issues.Add(new(0, null, "MixedModePorts", "混合模式的顺序入射/出射端口、变换与传播尚未完整映射；保持原场景。"));
+        if (mode != "NSC") issues.Add(new(0, null, "MixedModePorts", "请使用整机三维光线追迹，组内对象表单独追迹缺少顺序入射和出射端口。"));
         if (unit != "MM") issues.Add(new(0, null, "Units", $"当前直接映射只接受 MM；原单位 {unit} 已保留，未猜测转换。"));
         if (waves.Count == 0 || waves.Keys.Where((n, i) => n != i + 1).Any() || primary < 1 || primary > waves.Count)
             issues.Add(new(0, null, "Wavelengths", "波长表缺失、编号不连续或主波长无效。"));
-        var refs = objects.SelectMany(o => o.Records).Where(r => r.Keyword == "NSOA"
-            || r.Keyword == "NSOH" && r.Values[0] is "NSC_POBJ" or "NSC_SIES" or "NSC_SLID" or "NSC_SFIL" or "NSC_CAD" or "NSC_STL")
+        var references = objects.SelectMany(o => o.Records).Where(r => r.Keyword == "NSOA"
+            || r.Keyword == "NSOH" && r.Values[0] is "NSC_POBJ" or "NSC_SIES" or "NSC_SLID" or "NSC_SFIL" or "NSC_CAD" or "NSC_STL" or "NSC_TFRA" or "NSC_TFTO" or "NSC_TFRR")
             .SelectMany(r => r.Keyword == "NSOH" ? r.Values.Skip(3) : r.Values).Where(IsAsset).Distinct(StringComparer.OrdinalIgnoreCase)
-            .Select(p => new ZemaxNscAsset(p, FindAsset(assetDirectory, p) is not null)).ToArray();
+            .ToArray();
+        var contents = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var refs = new List<ZemaxNscAsset>();
+        var remaining = MaximumInputBytes;
+        foreach (var reference in references)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (embeddedAssets?.TryGetValue(reference, out var encoded) == true)
+            {
+                contents.Add(reference, encoded);
+                refs.Add(new(reference, true));
+                continue;
+            }
+            var path = FindAsset(assetDirectory, reference);
+            refs.Add(new(reference, path is not null));
+            if (path is null || new FileInfo(path).Length > remaining) continue;
+            var bytes = BoundedFile.ReadAllBytes(path, remaining, "NSC asset");
+            contents.Add(reference, Convert.ToBase64String(bytes));
+            remaining -= bytes.Length;
+        }
+        MapNativeObjects(objects, records, issues, meshAssets, assetDirectory, contents);
         foreach (var asset in refs.Where(a => !a.Exists)) issues.Add(new(0, null, "MissingAsset", $"缺少外部资产：{asset.Reference}"));
         NonSequentialDocument? document = null;
         if (!issues.Any(d => d.Blocking))
@@ -99,20 +232,24 @@ public static partial class ZemaxNonSequentialReader
                 var ids = objects.ToDictionary(o => o.Number, o => o.MappedObject!.Id);
                 var mapped = objects.Select(o => o.MappedObject! with
                 { ReferenceObjectId = o.ReferenceObject == 0 ? null : ids[o.ReferenceObject], ContainingObjectId = o.InsideObject == 0 ? null : ids[o.InsideObject] }).ToArray();
-                var table = waves.Select(p => new NonSequentialWavelength($"λ{p.Key}", p.Value.Wave, p.Value.Weight, p.Key == primary)).ToList();
-                foreach (var band in mapped.Select(o => o.Parameters).OfType<SourceParameters>().SelectMany(s => s.Physics?.Spectrum ?? []))
-                    if (!table.Any(w => Math.Abs(w.Nanometers - band.Nanometers) < 1e-9)) table.Add(new($"λ{table.Count + 1}", band.Nanometers, band.RelativePower, false));
+                var table = WithSourceSpectra(waves.Select(p =>
+                    new NonSequentialWavelength($"λ{p.Key}", p.Value.Wave, p.Value.Weight, p.Key == primary)), mapped);
                 var execution = records.FirstOrDefault(r => r.Keyword == "NSCD");
                 var settings = execution is null ? new NonSequentialTraceSettings() : new NonSequentialTraceSettings(
                     MaximumSegmentsPerRay: Integer(execution.Values[1]), MinimumRelativeIntensity: Number(execution.Values[3]),
-                    SplitFresnelRays: execution.Values[6] == "1", UsePolarization: execution.Values[7] == "1");
+                    SplitFresnelRays: execution.Values[6] == "1", UsePolarization: execution.Values[7] == "1",
+                    MaximumIntersectionsPerRay: Integer(execution.Values[0])) { UseUnpolarizedFresnel = false };
+                var analysisRays = mapped.Select(o => o.Parameters).OfType<SourceParameters>()
+                    .Sum(s => s is SourceRayParameters ? 1L : s.AnalysisRayCount);
+                if (analysisRays > settings.MaximumTotalSourceRays)
+                    settings = settings with { MaximumTotalSourceRays = checked((int)analysisRays) };
                 document = new(name, table, mapped, traceSettings: settings, meshAssets: meshAssets);
             }
-            catch (Exception e) when (e is ArgumentException or InvalidDataException or InvalidOperationException or KeyNotFoundException)
+            catch (Exception e) when (e is ArgumentException or InvalidDataException or InvalidOperationException or KeyNotFoundException or OverflowException)
             { issues.Add(new(0, null, "SceneValidation", e.Message)); }
         }
         return new(fileName, Convert.ToHexString(SHA256.HashData(originalBytes)), Convert.ToBase64String(originalBytes), mode,
-            Array.AsReadOnly(records.ToArray()), Array.AsReadOnly(objects.ToArray()), Array.AsReadOnly(refs), Array.AsReadOnly(issues.ToArray()), document);
+            Array.AsReadOnly(records.ToArray()), Array.AsReadOnly(objects.ToArray()), refs.AsReadOnly(), Array.AsReadOnly(issues.ToArray()), document) { MappedMeshes = meshAssets.AsReadOnly(), AssetContents = contents };
 
         void Finish()
         {
@@ -125,8 +262,11 @@ public static partial class ZemaxNonSequentialReader
                 reference = Reference(reference); inside = Reference(inside);
                 int Reference(int value)
                 {
-                    var target = value < 0 ? number + value : value;
-                    if (target < 0 || target >= number) throw new InvalidDataException("参考/包含对象必须为此前已定义的对象。");
+                    if (value == 0) return 0;
+                    var first = number;
+                    for (var j = objects.Count - 1; j >= 0 && objects[j].Surface == objectSurface; j--) first--;
+                    var target = value < 0 ? number + value : first + value - 1;
+                    if (target < first || target >= number) throw new InvalidDataException("参考/包含对象必须为此前已定义的对象。");
                     return target;
                 }
             }
@@ -159,6 +299,15 @@ public static partial class ZemaxNonSequentialReader
         var kind = NonSequentialObjectKind.PlaneRectangle; NonSequentialObjectParameters parameters; var max = 0;
         switch (type)
         {
+            case "NSC_SDIO":
+                max = 20;
+                kind = NonSequentialObjectKind.SourceDiode;
+                if (material.Length != 0) throw new InvalidDataException("二极管光源不支持该材料定义。");
+                parameters = new SourceDiodeParameters(
+                    new(P(7), P(8), I(11), P(13), P(15), P(16), P(17)),
+                    new(P(9), P(10), I(12), P(14), P(18), P(19), P(20)),
+                    P(6), P(3), I(4), I(1), I(2));
+                break;
             case "NSC_SRCP":
                 max = 6; kind = NonSequentialObjectKind.SourcePoint;
                 parameters = new SourcePointParameters(P(3), I(4), P(6), I(1), I(2));
@@ -169,6 +318,18 @@ public static partial class ZemaxNonSequentialReader
                 parameters = new SourceRayParameters(P(3), I(4), LocalDirection: new(P(6), P(7), P(8)));
                 if (P(9, 0) != 0) issues.Add(new(pose.Line, number, "SourceSeed", "光源的独立随机种子尚未映射。"));
                 if (material.Length != 0) issues.Add(new(pose.Line, number, "SourceMaterial", "非空光源材料尚未映射。"));
+                break;
+            case "NSC_SRAD":
+                var count = I(10);
+                if (count is < 5 or > 181 || P(5) != 0 || material.Length != 0)
+                    throw new InvalidDataException("径向光源的样本数、颜色编号或材料无效。");
+                max = 10 + count;
+                kind = NonSequentialObjectKind.SourceRadial;
+                var start = P(8);
+                var end = P(9);
+                var samples = Enumerable.Range(0, count).Select(i =>
+                    new SourceRadialSample(start + (end - start) * i / (count - 1), P(11 + i))).ToArray();
+                parameters = new SourceRadialParameters(samples, P(3), I(4), I(1), I(2), P(6), P(7), CubicAngularProfile: true);
                 break;
             case "NSC_SRCR":
             case "NSC_SRCE":
@@ -191,10 +352,10 @@ public static partial class ZemaxNonSequentialReader
                 max = 17; kind = NonSequentialObjectKind.DetectorRectangle;
                 if (material is not ("" or "ABSORB")) throw new InvalidDataException("反射式探测器材料尚未映射。");
                 parameters = new DetectorRectangleParameters(2 * P(1), 2 * P(2), I(3), I(4), P(10, 0) != 0, material == "ABSORB")
-                { PolarizationComponent = I(16, 0) };
-                if (P(11, 0) != 0 || P(17, 0) != 0
-                    || P(12, -90) != -90 || P(13, 90) != 90 || P(14, -90) != -90 || P(15, 90) != 90)
-                    issues.Add(new(pose.Line, number, "DetectorModes", "Huygens PSF、镜像或角域设置需要额外映射。"));
+                { PolarizationComponent = I(16, 0), AngularXMinDegrees = P(12, -90), AngularXMaxDegrees = P(13, 90),
+                    AngularYMinDegrees = P(14, -90), AngularYMaxDegrees = P(15, 90) };
+                if (P(11, 0) != 0 || P(17, 0) != 0)
+                    issues.Add(new(pose.Line, number, "DetectorModes", "Huygens PSF 或镜像设置需要额外映射。"));
                 break;
             default:
                 issues.Add(new(rows[0].Line, number, "ObjectType", $"尚未支持对象类型 {type}；保留全部记录，禁止替代几何。")); return null;
@@ -204,6 +365,16 @@ public static partial class ZemaxNonSequentialReader
             new CoordinateSystem(new(Number(pose.Values[0]), Number(pose.Values[1]), Number(pose.Values[2])),
                 Number(pose.Values[3]), Number(pose.Values[4]), Number(pose.Values[5])), null, null, parameters);
     }
+    internal static IReadOnlyList<NonSequentialWavelength> WithSourceSpectra(IEnumerable<NonSequentialWavelength> wavelengths,
+        IEnumerable<NonSequentialObjectDefinition> objects)
+    {
+        var table = wavelengths.ToList();
+        foreach (var band in objects.Select(o => o.Parameters).OfType<SourceParameters>().SelectMany(s => s.Physics?.Spectrum ?? []))
+            if (!table.Any(w => Math.Abs(w.Nanometers - band.Nanometers) < 1e-9))
+                table.Add(new($"λ{table.Count + 1}", band.Nanometers, band.RelativePower, false));
+        return table;
+    }
+
     private static List<string> Tokens(string line)
     {
         var result = new List<string>(); var value = new StringBuilder(); var quote = false; var active = false;
@@ -215,7 +386,7 @@ public static partial class ZemaxNonSequentialReader
         }
         if (quote) throw new InvalidDataException("ZMX 中存在未闭合引号。"); if (active) result.Add(value.ToString()); return result;
     }
-    private static bool IsAsset(string text) => new[] { ".dll", ".stl", ".step", ".stp", ".iges", ".igs", ".sat", ".pob", ".sdf", ".bsdf", ".brdf", ".spc", ".spcd", ".grd", ".ies", ".bmp", ".png", ".jpg", ".jpeg", ".ray", ".dat", ".uda" }.Any(e => text.EndsWith(e, StringComparison.OrdinalIgnoreCase));
+    private static bool IsAsset(string text) => new[] { ".dll", ".stl", ".step", ".stp", ".iges", ".igs", ".sat", ".pob", ".sdf", ".bsdf", ".brdf", ".spc", ".spcd", ".grd", ".ies", ".bmp", ".png", ".jpg", ".jpeg", ".ray", ".dat", ".uda", ".tob" }.Any(e => text.EndsWith(e, StringComparison.OrdinalIgnoreCase));
     private static string F(double value) => value.ToString("R", CultureInfo.InvariantCulture);
     private static int Integer(string text) { var d = Number(text); return d == Math.Truncate(d) && d >= int.MinValue && d <= int.MaxValue ? (int)d : throw new FormatException("需要整数值。"); }
     private static double Number(string text) => double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var v) && double.IsFinite(v) ? v : throw new FormatException("需要有限数值。");

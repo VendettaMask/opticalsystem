@@ -301,12 +301,17 @@ public sealed partial class MainWindow
         _application.Modes.SwitchTo(mode);
         _settings.WorkbenchMode = mode.ToString();
         _panels.SwitchMode();
-        _ribbonHost.Content = BuildRibbon();
-        DisplayTypography.Apply(this);
-        RefreshStatus();
+        RefreshModeChrome();
         if (!_settings.TrySave(out var errorMessage))
         {
             _statusText.Text = $"模式已切换；设置未保存：{errorMessage}";
         }
+    }
+
+    private void RefreshModeChrome()
+    {
+        _ribbonHost.Content = BuildRibbon();
+        DisplayTypography.Apply(this);
+        RefreshStatus();
     }
 }

@@ -1,0 +1,1052 @@
+{
+  "Status": "complete",
+  "RecordedAt": "2026-11-21T19:59:43.3718179+08:00",
+  "SourceCommitAtAudit": "fad8288ebe49a871d04921a6cedcc376420b8c27",
+  "SourceDirty": true,
+  "SourceIdentity": "source-hashes.json",
+  "CurrentVersionAuthority": "docs/STAROPT_FILE_FORMAT.md",
+  "SourceEntries": 21,
+  "GuideTests": {
+    "Passed": 15,
+    "Trx": "results/documentation-guide-final.trx",
+    "Skipped": 0,
+    "Failed": 0,
+    "Total": 15,
+    "InitialRunNotAddedToCount": true
+  },
+  "DocumentationChecker": {
+    "Passed": 27,
+    "Cases": 27,
+    "Failed": 0
+  },
+  "DocumentationAudit": {
+    "GuideRepeatedParagraphGroups": 0,
+    "Report": "after.json",
+    "StrictExitCode": 0,
+    "BrokenLinks": 0,
+    "MarkdownFenceIssues": 0,
+    "GuideBrokenLinks": 0,
+    "HistoricalEvidenceRepeatedGroupsRetained": 14,
+    "Documents": 2235,
+    "LocalOnlyLinks": 0
+  },
+  "GuideCoverage": {
+    "FormulaGroups": 39,
+    "AnalysisEntries": 80,
+    "CalculationChapters": 27,
+    "IncludesConcurrentAfocalUnits": true,
+    "RegisteredCommands": 362,
+    "FullGuideChapters": 77
+  },
+  "Pdf": {
+    "PublishedCopies": [
+      {
+        "File": "Optical-System-Design-Calculations-en-US.pdf",
+        "Sha256": "A5C99CA12885CB3806763171CBB64C1947D5E3D77FDE16D10A150005089FE585",
+        "PriorSha256": "BE8FACFB2D889F98DC7C8661B72F6F1F0D9D8D90FB2DBF6DFF79EEB22D0A0E94",
+        "Bytes": 3498066,
+        "Storage": "atomic copy of final reviewed PDF"
+      },
+      {
+        "File": "Optical-System-Design-Calculations-ja-JP.pdf",
+        "Sha256": "51DC0F1493A0A080A6D4A9EB52E9F00E2B3C3963250D639A8A280CF1B2ED0A33",
+        "PriorSha256": "C70BE87D2B8C9AFC7D598569BB7702A494E0E0F0593BAB548A1EFE21A7328B0B",
+        "Bytes": 3723940,
+        "Storage": "atomic copy of final reviewed PDF"
+      },
+      {
+        "File": "Optical-System-Design-Calculations-zh-CN.pdf",
+        "Sha256": "5D419644A3767730C9F515225CDF98FAE2CBF25FD65BC4F285380252BC78D3A0",
+        "PriorSha256": "D7663BD89F78E880D777BEDFAD13881FB9DA5C048DE0752059F4506B802D12C5",
+        "Bytes": 3713891,
+        "Storage": "atomic copy of final reviewed PDF"
+      },
+      {
+        "File": "Optical-System-Design-Complete-Guide-en-US.pdf",
+        "Sha256": "3FA215C72E1AF7811B6441F3F10995FB8F48DACB23897201B13C1BFFC3BA28AC",
+        "PriorSha256": "65DAFCC83270BCEF0D5680CD1FE85B26CBF73482A970ADA7B40EBEC26FED18C0",
+        "Bytes": 13144710,
+        "Storage": "atomic copy of final reviewed PDF"
+      },
+      {
+        "File": "Optical-System-Design-Complete-Guide-ja-JP.pdf",
+        "Sha256": "7ECA62DEC80ED8458826EFCF3017BD003B132E5B41C0E0124E7223C3B0C18970",
+        "PriorSha256": "5B1C1B18FA9FFB554FD223ACE30A540062AD48DCE15162CF8C25FE3ECB526EEF",
+        "Bytes": 13769451,
+        "Storage": "atomic copy of final reviewed PDF"
+      },
+      {
+        "File": "Optical-System-Design-Complete-Guide-zh-CN.pdf",
+        "Sha256": "215987D1EC8576BD76F37895B17F84A3318091DB3DA29999E85A10A5A56F6D40",
+        "PriorSha256": "FC05F270EC22F758A87078983D8B2BE79B911DB2B37C77E912BE37C96DCCAFB1",
+        "Bytes": 12539599,
+        "Storage": "atomic copy of final reviewed PDF"
+      }
+    ],
+    "VisualReview": "All calculation contact sheets; updated complete-guide sections, contents and reference end pages. Natural paragraph continuation across pages retained.",
+    "CompleteGuides": [
+      {
+        "language": "zh-CN",
+        "kind": "complete",
+        "pages": 131,
+        "checked_authored_chapters": 38,
+        "missing_headings": [],
+        "sha256": "215987d1ec8576bd76f37895b17f84a3318091db3da29999e85a10a5a56f6d40",
+        "bytes": 12539599,
+        "text_characters": 71117,
+        "text_engine": "PDFium full-page text; independent pypdf page count",
+        "extraction_normalization": "Unicode NFKC; same-glyph CJK horn/simplified-long radicals and middle-dot aliases",
+        "registered_commands": 362,
+        "command_identifiers_found": 346,
+        "command_identifiers_not_printed": [
+          "example-Optical testing/Offner reflecting compensator.zmx",
+          "example-Telescopes/Maksutov offset secondary.zmx",
+          "example-nsc-Birefringence/Imaging through Birefringent Cube.ZMX",
+          "example-nsc-Colorimetry/Example 1  Two-color mixing gives white.ZMX",
+          "example-nsc-Fibers/Beam delivery system.zmx",
+          "example-nsc-LightningTrace/Lightning Trace Demonstration 2.ZMX",
+          "example-nsc-Miscellaneous/Freeform optimization.zmx",
+          "example-nsc-Miscellaneous/User aperture sample.zmx",
+          "example-nsc-Prisms/Amici roof with penta prism.zmx",
+          "example-nsc-Scattering/ABg scattering surface.ZMX",
+          "viewer-ima-bim",
+          "viewer-bitmap",
+          "non-sequential-clear-detectors",
+          "non-sequential-ray-database-viewer",
+          "non-sequential-path-analysis",
+          "non-sequential-3d-layout"
+        ],
+        "runtime_export": {
+          "Pages": 131,
+          "Chapters": 77,
+          "Formulas": 39,
+          "Screenshots": 49
+        },
+        "chapter_pages": {
+          "start": [
+            1,
+            4
+          ],
+          "interface": [
+            1,
+            5
+          ],
+          "projects": [
+            1,
+            6
+          ],
+          "sequential-model": [
+            1,
+            7
+          ],
+          "non-sequential-model": [
+            1,
+            10
+          ],
+          "analyses": [
+            1,
+            12
+          ],
+          "optimization": [
+            1,
+            14
+          ],
+          "tolerancing": [
+            1,
+            15
+          ],
+          "libraries": [
+            1,
+            17
+          ],
+          "workspace": [
+            1,
+            20
+          ],
+          "help": [
+            1,
+            21
+          ],
+          "calculation-pipeline": [
+            1,
+            38
+          ],
+          "calculation-units-materials": [
+            1,
+            39
+          ],
+          "calculation-ray-tracing": [
+            1,
+            40
+          ],
+          "calculation-paraxial": [
+            1,
+            41
+          ],
+          "calculation-spot-aberrations": [
+            1,
+            43
+          ],
+          "calculation-wavefront-psf": [
+            1,
+            45
+          ],
+          "calculation-mtf-energy": [
+            1,
+            47
+          ],
+          "calculation-polarization-coatings": [
+            1,
+            49
+          ],
+          "calculation-optimization": [
+            2,
+            51
+          ],
+          "calculation-tolerance": [
+            2,
+            52
+          ],
+          "calculation-non-sequential": [
+            2,
+            54
+          ],
+          "calculation-laboratories": [
+            2,
+            55
+          ],
+          "calculation-verification": [
+            2,
+            56
+          ],
+          "calculation-surface-grin": [
+            2,
+            57
+          ],
+          "calculation-pupil-sampling": [
+            2,
+            58
+          ],
+          "calculation-seidel-field": [
+            2,
+            59
+          ],
+          "calculation-zernike": [
+            2,
+            60
+          ],
+          "calculation-interferogram": [
+            2,
+            61
+          ],
+          "calculation-foucault": [
+            2,
+            62
+          ],
+          "calculation-illumination": [
+            2,
+            63
+          ],
+          "calculation-line-edge": [
+            2,
+            64
+          ],
+          "calculation-extended-imaging": [
+            2,
+            65
+          ],
+          "calculation-scans-configurations": [
+            2,
+            66
+          ],
+          "calculation-derivatives": [
+            2,
+            67
+          ],
+          "calculation-coating-solver": [
+            2,
+            68
+          ],
+          "calculation-initial-search": [
+            2,
+            69
+          ],
+          "calculation-assembly": [
+            2,
+            70
+          ]
+        }
+      },
+      {
+        "language": "en-US",
+        "kind": "complete",
+        "pages": 141,
+        "checked_authored_chapters": 38,
+        "missing_headings": [],
+        "sha256": "3fa215c72e1af7811b6441f3f10995fb8f48dacb23897201b13c1bffc3ba28ac",
+        "bytes": 13144710,
+        "text_characters": 144525,
+        "text_engine": "PDFium full-page text; independent pypdf page count",
+        "extraction_normalization": "Unicode NFKC; same-glyph CJK horn/simplified-long radicals and middle-dot aliases",
+        "registered_commands": 362,
+        "command_identifiers_found": 356,
+        "command_identifiers_not_printed": [
+          "viewer-ima-bim",
+          "viewer-bitmap",
+          "non-sequential-clear-detectors",
+          "non-sequential-ray-database-viewer",
+          "non-sequential-path-analysis",
+          "non-sequential-3d-layout"
+        ],
+        "runtime_export": {
+          "Pages": 141,
+          "Chapters": 77,
+          "Formulas": 39,
+          "Screenshots": 49
+        },
+        "chapter_pages": {
+          "start": [
+            1,
+            4
+          ],
+          "interface": [
+            1,
+            5
+          ],
+          "projects": [
+            1,
+            6
+          ],
+          "sequential-model": [
+            1,
+            7
+          ],
+          "non-sequential-model": [
+            1,
+            10
+          ],
+          "analyses": [
+            1,
+            12
+          ],
+          "optimization": [
+            1,
+            14
+          ],
+          "tolerancing": [
+            1,
+            15
+          ],
+          "libraries": [
+            1,
+            17
+          ],
+          "workspace": [
+            1,
+            21
+          ],
+          "help": [
+            1,
+            23
+          ],
+          "calculation-pipeline": [
+            1,
+            40
+          ],
+          "calculation-units-materials": [
+            1,
+            41
+          ],
+          "calculation-ray-tracing": [
+            1,
+            42
+          ],
+          "calculation-paraxial": [
+            1,
+            43
+          ],
+          "calculation-spot-aberrations": [
+            1,
+            45
+          ],
+          "calculation-wavefront-psf": [
+            1,
+            47
+          ],
+          "calculation-mtf-energy": [
+            1,
+            49
+          ],
+          "calculation-polarization-coatings": [
+            2,
+            52
+          ],
+          "calculation-optimization": [
+            2,
+            54
+          ],
+          "calculation-tolerance": [
+            2,
+            56
+          ],
+          "calculation-non-sequential": [
+            2,
+            58
+          ],
+          "calculation-laboratories": [
+            2,
+            59
+          ],
+          "calculation-verification": [
+            2,
+            61
+          ],
+          "calculation-surface-grin": [
+            2,
+            62
+          ],
+          "calculation-pupil-sampling": [
+            2,
+            63
+          ],
+          "calculation-seidel-field": [
+            2,
+            64
+          ],
+          "calculation-zernike": [
+            2,
+            65
+          ],
+          "calculation-interferogram": [
+            2,
+            66
+          ],
+          "calculation-foucault": [
+            2,
+            67
+          ],
+          "calculation-illumination": [
+            2,
+            68
+          ],
+          "calculation-line-edge": [
+            2,
+            69
+          ],
+          "calculation-extended-imaging": [
+            2,
+            70
+          ],
+          "calculation-scans-configurations": [
+            2,
+            71
+          ],
+          "calculation-derivatives": [
+            2,
+            72
+          ],
+          "calculation-coating-solver": [
+            2,
+            73
+          ],
+          "calculation-initial-search": [
+            2,
+            74
+          ],
+          "calculation-assembly": [
+            2,
+            75
+          ]
+        }
+      },
+      {
+        "language": "ja-JP",
+        "kind": "complete",
+        "pages": 137,
+        "checked_authored_chapters": 38,
+        "missing_headings": [],
+        "sha256": "7eca62dec80ed8458826efcf3017bd003b132e5b41c0e0124e7223c3b0c18970",
+        "bytes": 13769451,
+        "text_characters": 83077,
+        "text_engine": "PDFium full-page text; independent pypdf page count",
+        "extraction_normalization": "Unicode NFKC; same-glyph CJK horn/simplified-long radicals and middle-dot aliases",
+        "registered_commands": 362,
+        "command_identifiers_found": 351,
+        "command_identifiers_not_printed": [
+          "example-Objectives/Double Gauss 28 degree field.zmx",
+          "example-nsc-Miscellaneous/User aperture sample.zmx",
+          "analysis-classified-data-report",
+          "analysis-geometric-mtf-map",
+          "viewer-ima-bim",
+          "viewer-bitmap",
+          "analysis-non-sequential-ray-trace",
+          "non-sequential-clear-detectors",
+          "non-sequential-ray-database-viewer",
+          "non-sequential-path-analysis",
+          "non-sequential-3d-layout"
+        ],
+        "runtime_export": {
+          "Pages": 137,
+          "Chapters": 77,
+          "Formulas": 39,
+          "Screenshots": 49
+        },
+        "chapter_pages": {
+          "start": [
+            1,
+            4
+          ],
+          "interface": [
+            1,
+            5
+          ],
+          "projects": [
+            1,
+            6
+          ],
+          "sequential-model": [
+            1,
+            7
+          ],
+          "non-sequential-model": [
+            1,
+            10
+          ],
+          "analyses": [
+            1,
+            12
+          ],
+          "optimization": [
+            1,
+            14
+          ],
+          "tolerancing": [
+            1,
+            15
+          ],
+          "libraries": [
+            1,
+            17
+          ],
+          "workspace": [
+            1,
+            21
+          ],
+          "help": [
+            1,
+            23
+          ],
+          "calculation-pipeline": [
+            1,
+            40
+          ],
+          "calculation-units-materials": [
+            1,
+            41
+          ],
+          "calculation-ray-tracing": [
+            1,
+            42
+          ],
+          "calculation-paraxial": [
+            1,
+            43
+          ],
+          "calculation-spot-aberrations": [
+            1,
+            45
+          ],
+          "calculation-wavefront-psf": [
+            1,
+            47
+          ],
+          "calculation-mtf-energy": [
+            1,
+            49
+          ],
+          "calculation-polarization-coatings": [
+            1,
+            51
+          ],
+          "calculation-optimization": [
+            2,
+            53
+          ],
+          "calculation-tolerance": [
+            2,
+            55
+          ],
+          "calculation-non-sequential": [
+            2,
+            57
+          ],
+          "calculation-laboratories": [
+            2,
+            58
+          ],
+          "calculation-verification": [
+            2,
+            59
+          ],
+          "calculation-surface-grin": [
+            2,
+            60
+          ],
+          "calculation-pupil-sampling": [
+            2,
+            61
+          ],
+          "calculation-seidel-field": [
+            2,
+            62
+          ],
+          "calculation-zernike": [
+            2,
+            63
+          ],
+          "calculation-interferogram": [
+            2,
+            64
+          ],
+          "calculation-foucault": [
+            2,
+            65
+          ],
+          "calculation-illumination": [
+            2,
+            66
+          ],
+          "calculation-line-edge": [
+            2,
+            67
+          ],
+          "calculation-extended-imaging": [
+            2,
+            68
+          ],
+          "calculation-scans-configurations": [
+            2,
+            69
+          ],
+          "calculation-derivatives": [
+            2,
+            70
+          ],
+          "calculation-coating-solver": [
+            2,
+            71
+          ],
+          "calculation-initial-search": [
+            2,
+            72
+          ],
+          "calculation-assembly": [
+            2,
+            73
+          ]
+        }
+      }
+    ],
+    "AllPagesRendered": true,
+    "Calculations": [
+      {
+        "language": "zh-CN",
+        "kind": "calculations",
+        "pages": 34,
+        "checked_authored_chapters": 27,
+        "missing_headings": [],
+        "sha256": "5d419644a3767730c9f515225cdf98fae2cbf25fd65bc4f285380252bc78d3a0",
+        "bytes": 3713891,
+        "text_characters": 11075,
+        "text_engine": "PDFium full-page text; independent pypdf page count",
+        "extraction_normalization": "Unicode NFKC; same-glyph CJK horn/simplified-long radicals and middle-dot aliases",
+        "chapter_pages": {
+          "pipeline": [
+            1,
+            2
+          ],
+          "units-materials": [
+            1,
+            3
+          ],
+          "ray-tracing": [
+            1,
+            4
+          ],
+          "paraxial": [
+            1,
+            5
+          ],
+          "spot-aberrations": [
+            1,
+            7
+          ],
+          "wavefront-psf": [
+            1,
+            9
+          ],
+          "mtf-energy": [
+            1,
+            11
+          ],
+          "polarization-coatings": [
+            1,
+            13
+          ],
+          "optimization": [
+            1,
+            15
+          ],
+          "tolerance": [
+            1,
+            16
+          ],
+          "non-sequential": [
+            1,
+            18
+          ],
+          "laboratories": [
+            1,
+            19
+          ],
+          "verification": [
+            1,
+            20
+          ],
+          "surface-grin": [
+            1,
+            21
+          ],
+          "pupil-sampling": [
+            1,
+            22
+          ],
+          "seidel-field": [
+            1,
+            23
+          ],
+          "zernike": [
+            1,
+            24
+          ],
+          "interferogram": [
+            1,
+            25
+          ],
+          "foucault": [
+            1,
+            26
+          ],
+          "illumination": [
+            1,
+            27
+          ],
+          "line-edge": [
+            1,
+            28
+          ],
+          "extended-imaging": [
+            1,
+            29
+          ],
+          "scans-configurations": [
+            1,
+            30
+          ],
+          "derivatives": [
+            1,
+            31
+          ],
+          "coating-solver": [
+            1,
+            32
+          ],
+          "initial-search": [
+            1,
+            33
+          ],
+          "assembly": [
+            1,
+            34
+          ]
+        }
+      },
+      {
+        "language": "en-US",
+        "kind": "calculations",
+        "pages": 37,
+        "checked_authored_chapters": 27,
+        "missing_headings": [],
+        "sha256": "a5c99ca12885cb3806763171cbb64c1947d5e3d77fde16d10a150005089fe585",
+        "bytes": 3498066,
+        "text_characters": 28595,
+        "text_engine": "PDFium full-page text; independent pypdf page count",
+        "extraction_normalization": "Unicode NFKC; same-glyph CJK horn/simplified-long radicals and middle-dot aliases",
+        "chapter_pages": {
+          "pipeline": [
+            1,
+            2
+          ],
+          "units-materials": [
+            1,
+            3
+          ],
+          "ray-tracing": [
+            1,
+            4
+          ],
+          "paraxial": [
+            1,
+            5
+          ],
+          "spot-aberrations": [
+            1,
+            7
+          ],
+          "wavefront-psf": [
+            1,
+            9
+          ],
+          "mtf-energy": [
+            1,
+            11
+          ],
+          "polarization-coatings": [
+            1,
+            14
+          ],
+          "optimization": [
+            1,
+            16
+          ],
+          "tolerance": [
+            1,
+            18
+          ],
+          "non-sequential": [
+            1,
+            20
+          ],
+          "laboratories": [
+            1,
+            21
+          ],
+          "verification": [
+            1,
+            23
+          ],
+          "surface-grin": [
+            1,
+            24
+          ],
+          "pupil-sampling": [
+            1,
+            25
+          ],
+          "seidel-field": [
+            1,
+            26
+          ],
+          "zernike": [
+            1,
+            27
+          ],
+          "interferogram": [
+            1,
+            28
+          ],
+          "foucault": [
+            1,
+            29
+          ],
+          "illumination": [
+            1,
+            30
+          ],
+          "line-edge": [
+            1,
+            31
+          ],
+          "extended-imaging": [
+            1,
+            32
+          ],
+          "scans-configurations": [
+            1,
+            33
+          ],
+          "derivatives": [
+            1,
+            34
+          ],
+          "coating-solver": [
+            1,
+            35
+          ],
+          "initial-search": [
+            1,
+            36
+          ],
+          "assembly": [
+            1,
+            37
+          ]
+        }
+      },
+      {
+        "language": "ja-JP",
+        "kind": "calculations",
+        "pages": 35,
+        "checked_authored_chapters": 27,
+        "missing_headings": [],
+        "sha256": "51dc0f1493a0a080a6d4a9eb52e9f00e2b3c3963250d639a8a280cf1b2ed0a33",
+        "bytes": 3723940,
+        "text_characters": 11225,
+        "text_engine": "PDFium full-page text; independent pypdf page count",
+        "extraction_normalization": "Unicode NFKC; same-glyph CJK horn/simplified-long radicals and middle-dot aliases",
+        "chapter_pages": {
+          "pipeline": [
+            1,
+            2
+          ],
+          "units-materials": [
+            1,
+            3
+          ],
+          "ray-tracing": [
+            1,
+            4
+          ],
+          "paraxial": [
+            1,
+            5
+          ],
+          "spot-aberrations": [
+            1,
+            7
+          ],
+          "wavefront-psf": [
+            1,
+            9
+          ],
+          "mtf-energy": [
+            1,
+            11
+          ],
+          "polarization-coatings": [
+            1,
+            13
+          ],
+          "optimization": [
+            1,
+            15
+          ],
+          "tolerance": [
+            1,
+            17
+          ],
+          "non-sequential": [
+            1,
+            19
+          ],
+          "laboratories": [
+            1,
+            20
+          ],
+          "verification": [
+            1,
+            21
+          ],
+          "surface-grin": [
+            1,
+            22
+          ],
+          "pupil-sampling": [
+            1,
+            23
+          ],
+          "seidel-field": [
+            1,
+            24
+          ],
+          "zernike": [
+            1,
+            25
+          ],
+          "interferogram": [
+            1,
+            26
+          ],
+          "foucault": [
+            1,
+            27
+          ],
+          "illumination": [
+            1,
+            28
+          ],
+          "line-edge": [
+            1,
+            29
+          ],
+          "extended-imaging": [
+            1,
+            30
+          ],
+          "scans-configurations": [
+            1,
+            31
+          ],
+          "derivatives": [
+            1,
+            32
+          ],
+          "coating-solver": [
+            1,
+            33
+          ],
+          "initial-search": [
+            1,
+            34
+          ],
+          "assembly": [
+            1,
+            35
+          ]
+        }
+      }
+    ]
+  },
+  "Ui": {
+    "InitialIdentity": "tested-app-identity.json",
+    "HorizontalOverflow": false,
+    "Captures": 24,
+    "Themes": [
+      "Light",
+      "Dark"
+    ],
+    "Widths": [
+      1440,
+      520
+    ],
+    "FinalIdentity": "final-tested-app-identity.json",
+    "Languages": [
+      "zh-CN",
+      "en-US",
+      "ja-JP"
+    ]
+  },
+  "DefaultReleaseBuild": {
+    "CurrentAppSha256": "1BA85BDCA5DDC39456772AC0AF7C39DD450E722CB897C355EB57E78CA6517FB8",
+    "Log": "default-release-build.log",
+    "Errors": 0,
+    "ExitCode": 0,
+    "Warnings": 0
+  },
+  "OpticalAlgorithmsChangedByThisTask": false,
+  "NumericalMatrixRerunByThisTask": false,
+  "HistoricalReferencesRewrittenByThisTask": false,
+  "RemoteSyncPerformedByThisTask": false,
+  "InstallerPublishedByThisTask": false,
+  "TaskRuntimesRemoved": true
+}

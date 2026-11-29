@@ -21,7 +21,7 @@ public sealed class FirstOrderAnalysis : BaseAnalysis
 
     public override AnalysisData GenerateData()
     {
-        if (Optic.SurfaceGroup.Items.Any(surface => surface.Geometry is PolygonGroupGeometry))
+        if (Optic.SurfaceGroup.Items.Any(surface => surface.Geometry is MixedGroupGeometry))
         {
             const string reason = "A mixed sequential/non-sequential polygon group has no general paraxial equivalent. EFL and F-number are not applicable; use the physical ray and angular image-space analyses.";
             var values = new Dictionary<string, object>

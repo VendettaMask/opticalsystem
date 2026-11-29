@@ -40,7 +40,7 @@ public sealed partial class MainWindow
             }
 
             await _panels.SaveCurrentSessionAsync();
-            await _application.Documents.OpenAsync(files[0].Path.LocalPath);
+            await OpenWorkbenchFileAsync(files[0].Path.LocalPath);
         }
     }
 

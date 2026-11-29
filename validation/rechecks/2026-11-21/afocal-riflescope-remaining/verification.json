@@ -1,0 +1,119 @@
+{
+  "date": "2026-11-21",
+  "reviewedCount": 69,
+  "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+  "dispositionCounts": {
+    "presentation_difference": 21,
+    "verified": 6,
+    "settings_difference": 10,
+    "fixed": 17,
+    "missing_native": 14,
+    "not_applicable": 1
+  },
+  "defaultReleaseBuild": {
+    "status": "passed",
+    "warnings": 0,
+    "errors": 0,
+    "evidence": "logs/app-release.log"
+  },
+  "earlierBuildAttempts": {
+    "logs/build-stage5-lock.log": "Concurrent compiler held the Core intermediate DLL; this attempt failed before the final successful build.",
+    "logs/build-stage8-nuget-audit.log": "Build succeeded with NU1900 because the package-audit source was unavailable; the final build is recorded separately."
+  },
+  "directAssertions": {
+    "geometry": "geometry/verification.json",
+    "diffraction": "diffraction/checks.json",
+    "energyWorkflow": "energy-imaging/checks.json",
+    "energyBounded": "energy-imaging/checks-bounded.json",
+    "energyPixelAndSpectral": "energy-imaging/checks-pixel-spectral.json",
+    "energyFactoryGuards": "energy-imaging/checks-factory-guards.json"
+  },
+  "formalEnergyRuntime": {
+    "evidence": "energy-imaging/ee-runtime-automatic-default.json",
+    "identity": "energy-imaging/ee-runtime-automatic-default-run-identity.json",
+    "build": "logs/app-release-formal-numeric.log",
+    "subsequentChange": "Only the energy axis quantity label was shortened; typed units and all numeric arrays were preserved for the final panel replay.",
+    "certificate": {
+      "Protocol": "FourierPhysicalDomainConvergence/v2",
+      "Mode": 2,
+      "RequestedPupilSampling": 64,
+      "ReturnedPupilSampling": 1024,
+      "MaximumPupilSampling": 2048,
+      "RelativeRmsAccuracy": 0.001,
+      "AbsoluteAccuracy": 1e-07,
+      "Validated": true,
+      "Steps": [
+        {
+          "PupilSampling": 64,
+          "PhaseResolved": false,
+          "RelativeRmsChange": null,
+          "MaximumAbsoluteChange": null,
+          "UsesDensePhysicalPupil": false,
+          "MaximumPupilPhaseStepWaves": 1.935964797613777
+        },
+        {
+          "PupilSampling": 128,
+          "PhaseResolved": false,
+          "RelativeRmsChange": null,
+          "MaximumAbsoluteChange": null,
+          "UsesDensePhysicalPupil": true,
+          "MaximumPupilPhaseStepWaves": 0.9537676805521107
+        },
+        {
+          "PupilSampling": 256,
+          "PhaseResolved": false,
+          "RelativeRmsChange": 0.008097299153289605,
+          "MaximumAbsoluteChange": 0.03051185821226969,
+          "UsesDensePhysicalPupil": true,
+          "MaximumPupilPhaseStepWaves": 0.5625254656303316
+        },
+        {
+          "PupilSampling": 512,
+          "PhaseResolved": true,
+          "RelativeRmsChange": 0.002053225311180998,
+          "MaximumAbsoluteChange": 0.008085541564686993,
+          "UsesDensePhysicalPupil": true,
+          "MaximumPupilPhaseStepWaves": 0.2909339594659617
+        },
+        {
+          "PupilSampling": 1024,
+          "PhaseResolved": true,
+          "RelativeRmsChange": 0.0004979579229916369,
+          "MaximumAbsoluteChange": 0.0022506092697651137,
+          "UsesDensePhysicalPupil": true,
+          "MaximumPupilPhaseStepWaves": 0.14803082950743995
+        }
+      ],
+      "Reason": "Two independently sampled phase-resolved outputs agree over every requested physical node.",
+      "EvaluatedNominalPupilCells": 16760832,
+      "MaximumNominalPupilCells": 100000000,
+      "RequestedRelativeRmsDeviation": 0.038065305095000355,
+      "RequestedMaximumAbsoluteDeviation": 0.32753277043073004
+    }
+  },
+  "imageAndReviewIntegrity": "image-and-review-verification.json",
+  "galleries": [
+    {
+      "allSelectionsRendered": 213,
+      "localImageLinksChecked": 391,
+      "allSourcesUnchanged": true,
+      "embeddedDataMatchesJson": true,
+      "scopedCorrectionsChecked": 1,
+      "historicalImagesPreserved": 1,
+      "scopedReviewsChecked": 0,
+      "selectionLinksChecked": 2
+    },
+    {
+      "allSelectionsRendered": 426,
+      "localImageLinksChecked": 780,
+      "allSourcesUnchanged": true,
+      "embeddedDataMatchesJson": true,
+      "scopedCorrectionsChecked": 25,
+      "historicalImagesPreserved": 25,
+      "scopedReviewsChecked": 69,
+      "selectionLinksChecked": 2
+    }
+  ],
+  "vstest": "Geometry testhost did not connect in 90 seconds; no complete VSTest pass claimed.",
+  "nativeNumericalAcceptance": "No new native arrays or 95-lens matrix. RMS field-map residual and missing native captures remain explicit in the report."
+}

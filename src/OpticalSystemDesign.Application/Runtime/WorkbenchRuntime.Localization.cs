@@ -268,6 +268,7 @@ public partial class WorkbenchRuntime
         ["MaximumPsfNegativeMass"] = "PSF 重建最大负强度总量",
         ["Reference"] = "参考",
         ["FieldCenter"] = "视场中心",
+        ["DetectorPixelPitchDirectionCosines"] = "像素大小（方向余弦）",
         ["PixelSizeMillimeters"] = "像素大小 (mm)",
         ["DetectorXPixels"] = "X 像素",
         ["DetectorYPixels"] = "Y 像素",

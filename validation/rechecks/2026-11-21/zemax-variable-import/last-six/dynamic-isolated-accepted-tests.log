@@ -1,0 +1,141 @@
+D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\OpticalSystemDesign.Core.csproj : warning NU1900: 获取包漏洞数据时出错: 无法加载源 https://api.nuget.org/v3/index.json 的服务索引。
+  OpticalSystemDesign.Tests -> D:\Projects\.codex-tmp\zemax-variable-tests\OpticalSystemDesign.Tests.dll
+  {
+    "materializedFiles": 524,
+    "fixtureLayout": true,
+    "destination": "D:\\Projects\\.codex-tmp\\zemax-variable-tests",
+    "manifestSha256": "bb5ad46409c5fc4fe5d7a7b11ee4fc89ab3f20fe791cada1c63845e40ff798ea",
+    "valid": true
+  }
+D:\Projects\.codex-tmp\zemax-variable-tests\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:03.48]     OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.AllSixOriginalVariablesAreEnabledAndReopenWithTheirActualDependencies [FAIL]
+  失败 OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.AllSixOriginalVariablesAreEnabledAndReopenWithTheirActualDependencies [3 ms]
+  错误消息:
+   System.IO.DirectoryNotFoundException : Repository root not found.
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Root() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 24
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Corpus(String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 27
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.AllSixOriginalVariablesAreEnabledAndReopenWithTheirActualDependencies() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 58
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:03.79]     OpticalSystemDesign.Tests.ZemaxSurfaceFrameTests.SpectrometerKeepsNativeMirrorAndGratingCoordinatesAcrossStarOptSave [FAIL]
+  失败 OpticalSystemDesign.Tests.ZemaxSurfaceFrameTests.SpectrometerKeepsNativeMirrorAndGratingCoordinatesAcrossStarOptSave [2 ms]
+  错误消息:
+   System.IO.DirectoryNotFoundException : Repository root was not found.
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ProductDependencyArchitectureTests.RepositoryRoot() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ProductDependencyArchitectureTests.cs:line 193
+   at OpticalSystemDesign.Tests.ZemaxSurfaceFrameTests.SpectrometerKeepsNativeMirrorAndGratingCoordinatesAcrossStarOptSave() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxSurfaceFrameTests.cs:line 46
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:03.81]     OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.ClearUndoAndSavingThroughTheDocumentServicePreserveAllSixVariableFamilies(name: "Apochromat_prism.zmx") [FAIL]
+[xUnit.net 00:00:03.81]     OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.ClearUndoAndSavingThroughTheDocumentServicePreserveAllSixVariableFamilies(name: "Apochromat.zmx") [FAIL]
+[xUnit.net 00:00:03.81]     OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.PrismTiltChangesRecomputeBothChiefDecenterAndChiefTiltAfterReopening [FAIL]
+[xUnit.net 00:00:03.81]     OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.InactiveConfigurationModelGlassVariablesKeepTheirOwnMaterialAndBindingIdentity [FAIL]
+  失败 OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.ClearUndoAndSavingThroughTheDocumentServicePreserveAllSixVariableFamilies(name: "Apochromat_prism.zmx") [338 ms]
+  错误消息:
+   System.IO.DirectoryNotFoundException : Repository root not found.
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Root() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 24
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Corpus(String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 27
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.ClearUndoAndSavingThroughTheDocumentServicePreserveAllSixVariableFamilies(String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 184
+--- End of stack trace from previous location ---
+  失败 OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.ClearUndoAndSavingThroughTheDocumentServicePreserveAllSixVariableFamilies(name: "Apochromat.zmx") [< 1 ms]
+  错误消息:
+   System.IO.DirectoryNotFoundException : Repository root not found.
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Root() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 24
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Corpus(String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 27
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.ClearUndoAndSavingThroughTheDocumentServicePreserveAllSixVariableFamilies(String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 184
+--- End of stack trace from previous location ---
+  失败 OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.PrismTiltChangesRecomputeBothChiefDecenterAndChiefTiltAfterReopening [1 ms]
+  错误消息:
+   System.IO.DirectoryNotFoundException : Repository root not found.
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Root() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 24
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Corpus(String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 27
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.PrismTiltChangesRecomputeBothChiefDecenterAndChiefTiltAfterReopening() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 99
+--- End of stack trace from previous location ---
+  失败 OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.InactiveConfigurationModelGlassVariablesKeepTheirOwnMaterialAndBindingIdentity [2 ms]
+  错误消息:
+   System.IO.DirectoryNotFoundException : Repository root not found.
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Root() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 24
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Corpus(String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 27
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.InactiveConfigurationModelGlassVariablesKeepTheirOwnMaterialAndBindingIdentity() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 198
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:04.15]     OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.DynamicPrismCoordinatesAndSolvedValuesMatchNativePerturbations [FAIL]
+[xUnit.net 00:00:04.16]     OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.ModelGlassMatchesIndependentNativeReferenceAcrossDescriptorsAndWavelengths [FAIL]
+  失败 OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.DynamicPrismCoordinatesAndSolvedValuesMatchNativePerturbations [1 ms]
+  错误消息:
+   System.IO.DirectoryNotFoundException : Repository root not found.
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Root() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 24
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Evidence(String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 26
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.PrismReferenceCases() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 115
+   at InvokeStub_ZemaxDynamicVariableTests.PrismReferenceCases(Object, Object, IntPtr*)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  失败 OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.ModelGlassMatchesIndependentNativeReferenceAcrossDescriptorsAndWavelengths [1 ms]
+  错误消息:
+   System.IO.DirectoryNotFoundException : Repository root not found.
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Root() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 24
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Evidence(String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 26
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.ModelReferenceCases() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 30
+   at InvokeStub_ZemaxDynamicVariableTests.ModelReferenceCases(Object, Object, IntPtr*)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:04.16]     OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.NewProtocolsAndInvalidSolveReferencesCannotPassLegacySnapshotValidation [FAIL]
+[xUnit.net 00:00:04.16]     OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.AllThreePrismTiltsJointlyOptimizeWithDynamicChiefSolvesInSnapshotEvaluation [FAIL]
+  失败 OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.NewProtocolsAndInvalidSolveReferencesCannotPassLegacySnapshotValidation [1 ms]
+  错误消息:
+   System.IO.DirectoryNotFoundException : Repository root not found.
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Root() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 24
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Corpus(String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 27
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.NewProtocolsAndInvalidSolveReferencesCannotPassLegacySnapshotValidation() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 222
+--- End of stack trace from previous location ---
+  失败 OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.AllThreePrismTiltsJointlyOptimizeWithDynamicChiefSolvesInSnapshotEvaluation [1 ms]
+  错误消息:
+   System.IO.DirectoryNotFoundException : Repository root not found.
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Root() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 24
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.Corpus(String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 27
+   at OpticalSystemDesign.Tests.ZemaxDynamicVariableTests.AllThreePrismTiltsJointlyOptimizeWithDynamicChiefSolvesInSnapshotEvaluation() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxDynamicVariableTests.cs:line 148
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:04.33]     OpticalSystemDesign.Tests.ZemaxShapeVariableImportTests.BundledLensFilesExposeTheirActualConicAndAsphereVariables(category: "Miscellaneous", name: "Optimization demo 1.zmx", count: 1) [FAIL]
+  失败 OpticalSystemDesign.Tests.ZemaxShapeVariableImportTests.BundledLensFilesExposeTheirActualConicAndAsphereVariables(category: "Miscellaneous", name: "Optimization demo 1.zmx", count: 1) [1 ms]
+  错误消息:
+   Assert.NotNull() Failure: Value is null
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxShapeVariableImportTests.BundledLensFilesExposeTheirActualConicAndAsphereVariables(String category, String name, Int32 count) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxShapeVariableImportTests.cs:line 220
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:04.33]     OpticalSystemDesign.Tests.ZemaxShapeVariableImportTests.BundledLensFilesExposeTheirActualConicAndAsphereVariables(category: "Telescopes", name: "Flat-field Schmidt.zmx", count: 2) [FAIL]
+[xUnit.net 00:00:04.33]     OpticalSystemDesign.Tests.ZemaxShapeVariableImportTests.BundledLensFilesExposeTheirActualConicAndAsphereVariables(category: "Telescopes", name: "Schmidt-Cassegrain.zmx", count: 3) [FAIL]
+  失败 OpticalSystemDesign.Tests.ZemaxShapeVariableImportTests.BundledLensFilesExposeTheirActualConicAndAsphereVariables(category: "Telescopes", name: "Flat-field Schmidt.zmx", count: 2) [< 1 ms]
+  错误消息:
+   Assert.NotNull() Failure: Value is null
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxShapeVariableImportTests.BundledLensFilesExposeTheirActualConicAndAsphereVariables(String category, String name, Int32 count) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxShapeVariableImportTests.cs:line 220
+--- End of stack trace from previous location ---
+  失败 OpticalSystemDesign.Tests.ZemaxShapeVariableImportTests.BundledLensFilesExposeTheirActualConicAndAsphereVariables(category: "Telescopes", name: "Schmidt-Cassegrain.zmx", count: 3) [< 1 ms]
+  错误消息:
+   Assert.NotNull() Failure: Value is null
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxShapeVariableImportTests.BundledLensFilesExposeTheirActualConicAndAsphereVariables(String category, String name, Int32 count) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxShapeVariableImportTests.cs:line 220
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:04.62]     OpticalSystemDesign.Tests.ZemaxRemainingVariableTests.NativePrismVariablesBeforeAChiefRaySolveKeepTheirExactValuesAfterReopening [FAIL]
+  失败 OpticalSystemDesign.Tests.ZemaxRemainingVariableTests.NativePrismVariablesBeforeAChiefRaySolveKeepTheirExactValuesAfterReopening [1 ms]
+  错误消息:
+   Assert.NotNull() Failure: Value is null
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxRemainingVariableTests.NativePrismVariablesBeforeAChiefRaySolveKeepTheirExactValuesAfterReopening() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxRemainingVariableTests.cs:line 216
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:05.13]     OpticalSystemDesign.Tests.ZemaxVariableAuditTests.EntireBundledSequentialCorpusAccountsForVariableMarkersAndKeepsSavedState [FAIL]
+  失败 OpticalSystemDesign.Tests.ZemaxVariableAuditTests.EntireBundledSequentialCorpusAccountsForVariableMarkersAndKeepsSavedState [1 ms]
+  错误消息:
+   System.IO.DirectoryNotFoundException : Repository source root not found.
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxVariableAuditTests.RepositoryRoot() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxVariableAuditTests.cs:line 442
+   at OpticalSystemDesign.Tests.ZemaxVariableAuditTests.EntireBundledSequentialCorpusAccountsForVariableMarkersAndKeepsSavedState() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxVariableAuditTests.cs:line 320
+--- End of stack trace from previous location ---
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-11-21\zemax-variable-import\last-six\dynamic-isolated-accepted.trx
+
+失败!  - 失败:    15，通过:   389，已跳过:     0，总计:   404，持续时间: 6 s - OpticalSystemDesign.Tests.dll (net10.0)

@@ -105,6 +105,14 @@ public sealed partial class AnalysisPanel
         var plotRoot = view.PlotPanes.Count > 0
             ? IsStandardSpotView(view)
                 ? BuildStandardSpotPanePlot(view.PlotPanes)
+                : view.Series.FirstOrDefault() is { Kind: AnalysisSeriesKind.Raster, ColorMap: AnalysisColorMap.Gray,
+                    ValueMaximum: not null } irradiance && irradiance.ValueLabel.StartsWith("W/", StringComparison.Ordinal)
+                ? new WavefrontSurfaceControl
+                {
+                    Series = irradiance, DisplayAs = "灰度", ColorBarTitle = "辐照度", ColorBarUnit = irradiance.ValueLabel,
+                    XAxisLabel = irradiance.XAxisLabel, YAxisLabel = irradiance.YAxisLabel, ColorBarTickFormat = "0.0E+0",
+                    ValueMinimum = 0, ValueMaximum = irradiance.ValueMaximum
+                }
                 : IsThroughFocusSpotView(view)
                 ? BuildThroughFocusSpotPanePlot(view.PlotPanes, view.PlotPaneColumns)
                 : IsConfigurationMatrixSpotView(view)
@@ -138,7 +146,8 @@ public sealed partial class AnalysisPanel
                 : BuildSinglePlot(view);
         var titleBlock = BuildAnalysisTitleBlock(view, document, generatedAt);
         var plotPage = new UniformDiagramPage(plotRoot, titleBlock,
-            preservePlotGeometry: view.PlotOptions.EqualAspect || view.PlotPanes.Any(pane => pane.PlotOptions.EqualAspect));
+            preservePlotGeometry: view.PlotOptions.EqualAspect || view.PlotPanes.Any(pane => pane.PlotOptions.EqualAspect),
+            fitPlotToSheet: IsConfigurationMatrixSpotView(view) || IsMatrixSpotView(view));
         AnalysisArtwork.SetKind(plotPage, AnalysisArtwork.For(view));
         var resultsGrid = BuildResultsGrid(view);
         var resultTabs = new AnalysisResultTabs
@@ -313,8 +322,8 @@ public sealed partial class AnalysisPanel
             DisplayAs = FindRowText(view, "显示为", "伪彩色"),
             ColorBarTitle = view.PlotOptions.Title,
             ColorBarUnit = logarithmic ? "dB" : string.Empty,
-            XAxisLabel = "X 像面（µm）",
-            YAxisLabel = "Y 像面（µm）",
+            XAxisLabel = view.Series.FirstOrDefault()?.XAxisLabel ?? string.Empty,
+            YAxisLabel = view.Series.FirstOrDefault()?.YAxisLabel ?? string.Empty,
             ValueMinimum = logarithmic ? null : 0,
             MinHeight = DisplayTypography.Scale(AnalysisPlotMinimumHeight),
             MinWidth = DisplayTypography.Scale(360)
@@ -338,8 +347,8 @@ public sealed partial class AnalysisPanel
             DisplayAs = FindRowText(view, "显示为", "伪彩色"),
             ColorBarTitle = view.PlotOptions.Title,
             ColorBarUnit = logarithmic ? "dB" : string.Empty,
-            XAxisLabel = "X 像面（µm）",
-            YAxisLabel = "Y 像面（µm）",
+            XAxisLabel = view.Series.FirstOrDefault()?.XAxisLabel ?? string.Empty,
+            YAxisLabel = view.Series.FirstOrDefault()?.YAxisLabel ?? string.Empty,
             ValueMinimum = logarithmic ? null : 0,
             MinHeight = DisplayTypography.Scale(AnalysisPlotMinimumHeight),
             MinWidth = DisplayTypography.Scale(360)
@@ -718,7 +727,9 @@ public sealed partial class AnalysisPanel
         grid.Columns.Add(new DataGridTextColumn
         {
             Header = "值",
-            Binding = new Binding(nameof(AnalysisRowDto.Value)),
+            Binding = view.Outcome == AnalysisOutcome.Success
+                ? new Binding(nameof(AnalysisRowDto.Value))
+                : UiLocalization.TranslateBinding(new Binding(nameof(AnalysisRowDto.Value))),
             Width = new DataGridLength(1, DataGridLengthUnitType.Star)
         });
         return grid;
@@ -1512,14 +1523,22 @@ public sealed partial class AnalysisPanel
 
         if (view.PresentationKind == AnalysisPresentationKind.MatrixSpot)
         {
-            var scale = view.Rows.FirstOrDefault(row =>
-                row.Metric.Contains("缩放标尺", StringComparison.Ordinal))?.Value ?? "0";
+            var sourceUnit = view.PlotPanes.SelectMany(pane => pane.Series).FirstOrDefault()?.XUnit
+                ?? AnalysisAxisUnit.Unspecified;
+            var displayUnit = AnalysisAxisFormatting.CanConvert(sourceUnit, AnalysisAxisUnit.Micrometer)
+                ? AnalysisAxisUnit.Micrometer : sourceUnit;
+            var unit = AnalysisAxisFormatting.UnitSymbol(displayUnit);
+            var scale = view.PlotPanes.Select(pane => pane.PlotOptions).DefaultIfEmpty(view.PlotOptions)
+                .Where(options => options.XMinimum.HasValue && options.XMaximum.HasValue)
+                .Select(options => AnalysisAxisFormatting.Convert(
+                    options.XMaximum!.Value - options.XMinimum!.Value, sourceUnit, displayUnit))
+                .DefaultIfEmpty(double.NaN).Max();
             var reference = view.Rows.FirstOrDefault(row =>
                 string.Equals(row.Metric, "参考", StringComparison.Ordinal))?.Value ?? "主光线";
             return new CompactAnalysisSummary(
                 "矩阵点列图",
-                $"单位是 µm。    图例对应于波长{Environment.NewLine}"
-                + $"缩放标尺：{scale}    参考：{reference}");
+                $"{UiLocalization.Format("单位是 {0}。    图例对应于波长", unit)}{Environment.NewLine}"
+                + $"缩放标尺：{NumericDisplayFormatter.Format(scale)}    参考：{reference}");
         }
 
         if (IsConfigurationMatrixSpotView(view))

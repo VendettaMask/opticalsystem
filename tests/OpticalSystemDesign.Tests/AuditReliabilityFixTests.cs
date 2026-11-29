@@ -370,27 +370,26 @@ public sealed class AuditReliabilityFixTests
     [Fact]
     public void BudgetCountsAllWavelengthsAndEigenPsfConvolutions()
     {
-        var source = new RgbImage(new double[1, 256, 256]);
+        var source = new RgbImage(new double[1, 560, 560]);
         var config = new ImageSimulationConfig
         {
             Padding = 0,
             NumRays = 2,
-            PsfSize = 32,
+            PsfSize = 64,
             PsfGridRows = 2,
             PsfGridColumns = 2,
             Components = 3,
             WavelengthsMicrometers = [.55]
         };
-        // Local PSF reconstruction and normalized scattering now require five
-        // passes for three components; the former four-pass boundary is unsafe.
+        // 560² × 64² fits four passes, but exceeds the six-billion-operation limit with five.
         Assert.Throws<ArgumentOutOfRangeException>(() => AnalysisResourceLimits.ValidateImageSimulation(source, config));
-        source = new RgbImage(new double[1, 224, 224]);
+        source = new RgbImage(new double[1, 400, 400]);
         AnalysisResourceLimits.ValidateImageSimulation(source, config);
         config = new ImageSimulationConfig
         {
             Padding = 0,
             NumRays = 2,
-            PsfSize = 32,
+            PsfSize = 64,
             PsfGridRows = 2,
             PsfGridColumns = 2,
             Components = 3,

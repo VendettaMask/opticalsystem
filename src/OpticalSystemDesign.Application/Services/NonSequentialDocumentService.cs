@@ -20,6 +20,7 @@ using CoreSourceRadialParameters = OpticalSystemDesign.Core.NonSequential.Source
 using CoreSourceRadialSample = OpticalSystemDesign.Core.NonSequential.SourceRadialSample;
 using CoreSourceRayParameters = OpticalSystemDesign.Core.NonSequential.SourceRayParameters;
 using CoreSourceRectangleParameters = OpticalSystemDesign.Core.NonSequential.SourceRectangleParameters;
+using CoreSourceDiodeParameters = OpticalSystemDesign.Core.NonSequential.SourceDiodeParameters;
 using CoreSourceTwoAngleParameters = OpticalSystemDesign.Core.NonSequential.SourceTwoAngleParameters;
 using CoreSourceVolumeCylinderParameters = OpticalSystemDesign.Core.NonSequential.SourceVolumeCylinderParameters;
 using CoreSourceVolumeEllipseParameters = OpticalSystemDesign.Core.NonSequential.SourceVolumeEllipseParameters;
@@ -61,7 +62,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
                     item.Weight,
                     item.IsPrimary)).ToArray(),
                 document.Objects.Select((item, index) => ToRow(document, item, index)).ToArray(),
-                ToDto(document.TraceSettings), document.Organization);
+                ToDto(document.TraceSettings), document.Organization, document.ZemaxSource);
         }
     }
 
@@ -126,11 +127,11 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
                     new(template.X, template.Y, template.Z),
                     template.TiltXDegrees,
                     template.TiltYDegrees,
-                    template.TiltZDegrees),
+                    template.TiltZDegrees) { IntrinsicXyz = template.IntrinsicXyz },
                 template.ReferenceObjectId,
                 template.ContainingObjectId,
                 ToCore(template.Parameters),
-                ToCore(template.SurfaceBsdf));
+                ToCore(template.SurfaceBsdf)) { DisplayOpacity = template.DisplayOpacity };
             document.Insert(insertionIndex, pasted);
             ValidateMaterials(document);
             Runtime.ReplaceNonSequentialDocument(document, $"已粘贴非序列对象“{pasted.Name}”。");
@@ -199,11 +200,11 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
                         new(update.X, update.Y, update.Z),
                         update.TiltXDegrees,
                         update.TiltYDegrees,
-                        update.TiltZDegrees),
+                        update.TiltZDegrees) { IntrinsicXyz = existing.LocalCoordinateSystem.IntrinsicXyz },
                     update.ReferenceObjectId,
                     update.ContainingObjectId,
                     parameters,
-                    ToCore(update.SurfaceBsdf));
+                    ToCore(update.SurfaceBsdf)) { DisplayOpacity = existing.DisplayOpacity };
             }).ToArray();
             document.ReplaceObjects(replacements);
             ValidateMaterials(document);
@@ -331,6 +332,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
     {
         CorePlaneRectangleParameters plane => new[] { plane.MaterialBefore, plane.MaterialAfter },
         CoreSphereParameters sphere => new[] { sphere.Material },
+        Core.NonSequential.TorusSurfaceParameters { Solid: true } torus => new[] { torus.Material },
         CoreCylinderParameters cylinder => new[] { cylinder.Material },
         CoreBoxParameters box => new[] { box.Material },
         CoreStandardLensParameters lens => new[] { lens.Material },
@@ -359,7 +361,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             : MaterialNames(item).FirstOrDefault() ?? string.Empty,
         ToDto(item.Parameters, document),
         Summary(item.Parameters) + (item.SurfaceBsdf is { } bsdf ? bsdf.MeasuredData is { } d ? $" · BSDF {d.Name}" : $" · Lambertian ρ={bsdf.Reflectance:G5}" : ""),
-        NonSequentialBsdfMapper.ToDto(item.SurfaceBsdf));
+        NonSequentialBsdfMapper.ToDto(item.SurfaceBsdf), item.DisplayOpacity, item.LocalCoordinateSystem.IntrinsicXyz);
 
     private static OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBsdf? ToCore(NonSequentialSurfaceBsdf? bsdf) =>
         NonSequentialBsdfMapper.ToCore(bsdf);
@@ -368,7 +370,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
     {
         CoreObjectKind.SourceRay or CoreObjectKind.SourcePoint
             or CoreObjectKind.SourceRectangle or CoreObjectKind.SourceGaussian
-            or CoreObjectKind.SourceEllipse or CoreObjectKind.SourceTwoAngle or CoreObjectKind.SourceRadial
+            or CoreObjectKind.SourceDiode or CoreObjectKind.SourceEllipse or CoreObjectKind.SourceTwoAngle or CoreObjectKind.SourceRadial
             or CoreObjectKind.SourceVolumeRectangle or CoreObjectKind.SourceVolumeEllipse
             or CoreObjectKind.SourceVolumeCylinder => "光源",
         CoreObjectKind.DetectorRectangle => "探测器",
@@ -399,7 +401,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         value.MaximumActiveBranches,
         value.MinimumRelativeIntensity,
         value.RandomSeed,
-        value.SplitFresnelRays, value.UsePolarization, value.CoherentDetection);
+        value.SplitFresnelRays, value.UsePolarization, value.CoherentDetection, value.MaximumIntersectionsPerRay) { UseUnpolarizedFresnel = value.UseUnpolarizedFresnel };
 
     private static NonSequentialObjectKind ToDto(CoreObjectKind value) =>
         (NonSequentialObjectKind)(int)value;
@@ -433,7 +435,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             source.PowerWatts, source.WavelengthNumber, ToDto(source.Origin), ToDto(source.Direction)),
         CoreSourcePointParameters source => new SourcePointParameters(
             source.PowerWatts, source.WavelengthNumber, source.ConeHalfAngleDegrees,
-            source.LayoutRayCount, source.AnalysisRayCount),
+            source.LayoutRayCount, source.AnalysisRayCount) { Photometry = source.Photometry },
         CoreSourceRectangleParameters source => new SourceRectangleParameters(
             source.WidthMillimeters, source.HeightMillimeters, source.AngularHalfAngleDegrees,
             source.PowerWatts, source.WavelengthNumber, source.LayoutRayCount, source.AnalysisRayCount,
@@ -449,6 +451,8 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             (NonSequentialSurfaceSourceAngularDistribution)(int)source.AngularDistribution,
             source.SourceDistanceMillimeters, source.CosineExponent, source.GaussianX, source.GaussianY,
             source.SourceX, source.SourceY, source.MinimumXHalfWidthMillimeters, source.MinimumYHalfWidthMillimeters),
+        CoreSourceDiodeParameters source => new SourceDiodeParameters(source.X, source.Y, source.Astigmatism,
+            source.PowerWatts, source.WavelengthNumber, source.LayoutRayCount, source.AnalysisRayCount),
         CoreSourceTwoAngleParameters source => new SourceTwoAngleParameters(
             source.WidthMillimeters, source.HeightMillimeters,
             (NonSequentialSourceApertureShape)(int)source.Shape,
@@ -457,7 +461,8 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         CoreSourceRadialParameters source => new SourceRadialParameters(
             source.Distribution.Select(sample => new SourceRadialSample(
                 sample.AngleDegrees, sample.RelativeIntensity)).ToArray(),
-            source.PowerWatts, source.WavelengthNumber, source.LayoutRayCount, source.AnalysisRayCount),
+            source.PowerWatts, source.WavelengthNumber, source.LayoutRayCount, source.AnalysisRayCount,
+            source.XHalfWidth, source.YHalfWidth, source.CubicAngularProfile),
         CoreSourceVolumeRectangleParameters source => new SourceVolumeRectangleParameters(
             source.WidthMillimeters, source.HeightMillimeters, source.DepthMillimeters,
             source.AngularHalfAngleDegrees, source.PowerWatts, source.WavelengthNumber,
@@ -473,24 +478,29 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             source.AngularHalfAngleDegrees, source.PowerWatts, source.WavelengthNumber,
             source.LayoutRayCount, source.AnalysisRayCount,
             (NonSequentialVolumeSourceAngularDistribution)(int)source.AngularDistribution),
+        Core.NonSequential.TorusSurfaceParameters torus => new TorusSurfaceParameters(torus),
+        Core.NonSequential.ConeShellParameters shell => new ConeShellParameters(shell),
+        Core.NonSequential.ConicSurfaceParameters sheet => new ConicSurfaceParameters(sheet),
         CorePlaneRectangleParameters plane => new PlaneRectangleParameters(
             plane.WidthMillimeters, plane.HeightMillimeters, ToDto(plane.Behavior),
             plane.MaterialBefore, plane.MaterialAfter),
         CoreSphereParameters sphere => new SphereParameters(
             sphere.RadiusMillimeters, sphere.Material, ToDto(sphere.Behavior)),
         CoreCylinderParameters cylinder => new CylinderParameters(
-            cylinder.RadiusMillimeters, cylinder.LengthMillimeters, cylinder.Material, ToDto(cylinder.Behavior)),
+            cylinder.RadiusMillimeters, cylinder.LengthMillimeters, cylinder.Material, ToDto(cylinder.Behavior)) { EndPlanes = cylinder.EndPlanes },
         CoreBoxParameters box => new BoxParameters(
             box.WidthMillimeters, box.HeightMillimeters, box.LengthMillimeters, box.Material, ToDto(box.Behavior)),
         Core.NonSequential.OpticalAssemblyParameters group => new OpticalAssemblyParameters(group),
         CoreStandardLensParameters lens => new StandardLensParameters(
             lens.FrontRadiusMillimeters, lens.BackRadiusMillimeters, lens.FrontConic, lens.BackConic,
-            lens.CenterThicknessMillimeters, lens.SemiDiameterMillimeters, lens.Material),
+            lens.CenterThicknessMillimeters, lens.SemiDiameterMillimeters, lens.Material, lens.FrontClearRadius, lens.BackClearRadius, lens.Toroid, lens.Fresnel),
         CoreMeshObjectParameters mesh when document is not null => ToMeshDto(document.FindMeshAsset(mesh.MeshAssetId), mesh),
         CoreDetectorRectangleParameters detector => new DetectorRectangleParameters(
             detector.WidthMillimeters, detector.HeightMillimeters, detector.PixelsX, detector.PixelsY,
             detector.FrontOnly, detector.Absorb, detector.IncidentSurface, detector.NormalizeCoherentPower)
-        { RecordColor = detector.RecordColor, PolarizationComponent = detector.PolarizationComponent },
+        { RecordColor = detector.RecordColor, PolarizationComponent = detector.PolarizationComponent,
+            AngularXMinDegrees = detector.AngularXMinDegrees, AngularXMaxDegrees = detector.AngularXMaxDegrees,
+            AngularYMinDegrees = detector.AngularYMinDegrees, AngularYMaxDegrees = detector.AngularYMaxDegrees },
         _ => throw new InvalidDataException($"Unsupported non-sequential parameter type '{value.GetType().Name}'.")
     };
 
@@ -508,7 +518,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             source.PowerWatts, source.WavelengthNumber, ToCore(source.Origin), ToCore(source.Direction)),
         SourcePointParameters source => new CoreSourcePointParameters(
             source.PowerWatts, source.WavelengthNumber, source.ConeHalfAngleDegrees,
-            source.LayoutRayCount, source.AnalysisRayCount),
+            source.LayoutRayCount, source.AnalysisRayCount) { Photometry = source.Photometry },
         SourceRectangleParameters source => new CoreSourceRectangleParameters(
             source.WidthMillimeters, source.HeightMillimeters, source.AngularHalfAngleDegrees,
             source.PowerWatts, source.WavelengthNumber, source.LayoutRayCount, source.AnalysisRayCount,
@@ -524,6 +534,8 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             (CoreSurfaceSourceAngularDistribution)(int)source.AngularDistribution,
             source.SourceDistanceMillimeters, source.CosineExponent, source.GaussianX, source.GaussianY,
             source.SourceX, source.SourceY, source.MinimumXHalfWidthMillimeters, source.MinimumYHalfWidthMillimeters),
+        SourceDiodeParameters source => new CoreSourceDiodeParameters(source.X, source.Y, source.Astigmatism,
+            source.PowerWatts, source.WavelengthNumber, source.LayoutRayCount, source.AnalysisRayCount),
         SourceTwoAngleParameters source => new CoreSourceTwoAngleParameters(
             source.WidthMillimeters, source.HeightMillimeters,
             (OpticalSystemDesign.Core.NonSequential.NonSequentialSourceApertureShape)(int)source.Shape,
@@ -532,7 +544,8 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         SourceRadialParameters source => new CoreSourceRadialParameters(
             source.Samples.Select(sample => new CoreSourceRadialSample(
                 sample.AngleDegrees, sample.RelativeIntensity)).ToArray(),
-            source.PowerWatts, source.WavelengthNumber, source.LayoutRayCount, source.AnalysisRayCount),
+            source.PowerWatts, source.WavelengthNumber, source.LayoutRayCount, source.AnalysisRayCount,
+            source.XHalfWidth, source.YHalfWidth, source.CubicAngularProfile),
         SourceVolumeRectangleParameters source => new CoreSourceVolumeRectangleParameters(
             source.WidthMillimeters, source.HeightMillimeters, source.DepthMillimeters,
             source.AngularHalfAngleDegrees, source.PowerWatts, source.WavelengthNumber,
@@ -548,25 +561,30 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             source.AngularHalfAngleDegrees, source.PowerWatts, source.WavelengthNumber,
             source.LayoutRayCount, source.AnalysisRayCount,
             (CoreVolumeSourceAngularDistribution)(int)source.AngularDistribution),
+        TorusSurfaceParameters torus => torus.Surface,
+        ConeShellParameters shell => shell.Shell,
+        ConicSurfaceParameters sheet => sheet.Surface,
         PlaneRectangleParameters plane => new CorePlaneRectangleParameters(
             plane.WidthMillimeters, plane.HeightMillimeters, ToCore(plane.Behavior),
             plane.MaterialBefore, plane.MaterialAfter),
         SphereParameters sphere => new CoreSphereParameters(
             sphere.RadiusMillimeters, sphere.Material, ToCore(sphere.Behavior)),
         CylinderParameters cylinder => new CoreCylinderParameters(
-            cylinder.RadiusMillimeters, cylinder.LengthMillimeters, cylinder.Material, ToCore(cylinder.Behavior)),
+            cylinder.RadiusMillimeters, cylinder.LengthMillimeters, cylinder.Material, ToCore(cylinder.Behavior)) { EndPlanes = cylinder.EndPlanes },
         BoxParameters box => new CoreBoxParameters(
             box.WidthMillimeters, box.HeightMillimeters, box.LengthMillimeters, box.Material, ToCore(box.Behavior)),
         OpticalAssemblyParameters group => group.Assembly,
         StandardLensParameters lens => new CoreStandardLensParameters(
             lens.FrontRadiusMillimeters, lens.BackRadiusMillimeters, lens.FrontConic, lens.BackConic,
-            lens.CenterThicknessMillimeters, lens.SemiDiameterMillimeters, lens.Material),
+            lens.CenterThicknessMillimeters, lens.SemiDiameterMillimeters, lens.Material, lens.FrontClearRadius, lens.BackClearRadius, lens.Toroid, lens.Fresnel),
         MeshObjectParameters mesh => new CoreMeshObjectParameters(
             mesh.MeshAssetId, ToCore(mesh.Behavior), mesh.Material, mesh.TwoSided),
         DetectorRectangleParameters detector => new CoreDetectorRectangleParameters(
             detector.WidthMillimeters, detector.HeightMillimeters, detector.PixelsX, detector.PixelsY,
             detector.FrontOnly, detector.Absorb, detector.IncidentSurface, detector.NormalizeCoherentPower)
-        { RecordColor = detector.RecordColor, PolarizationComponent = detector.PolarizationComponent },
+        { RecordColor = detector.RecordColor, PolarizationComponent = detector.PolarizationComponent,
+            AngularXMinDegrees = detector.AngularXMinDegrees, AngularXMaxDegrees = detector.AngularXMaxDegrees,
+            AngularYMinDegrees = detector.AngularYMinDegrees, AngularYMaxDegrees = detector.AngularYMaxDegrees },
         _ => throw new InvalidDataException($"Unsupported non-sequential parameter DTO '{value.GetType().Name}'.")
     };
 

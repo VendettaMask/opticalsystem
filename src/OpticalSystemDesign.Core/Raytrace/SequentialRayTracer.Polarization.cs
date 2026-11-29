@@ -46,7 +46,7 @@ public sealed partial class SequentialRayTracer
         int? targetSurfaceIndex = null, CoordinateSystem? inputCoordinates = null,
         HarmonicTimeConvention timeConvention = HarmonicTimeConvention.Positive,
         bool includePropagationPhase = true, CancellationToken cancellationToken = default,
-        bool useRealInterfaceIndicesForBulkAbsorption = false)
+        bool useRealInterfaceIndicesForBulkAbsorption = false, bool tracePolarizationAnalysisSurfaces = false)
     {
         ArgumentNullException.ThrowIfNull(sourceRay);
         ArgumentNullException.ThrowIfNull(input);
@@ -80,21 +80,36 @@ public sealed partial class SequentialRayTracer
                 || surface.MaterialAfter.PropagationModel is not HomogeneousPropagationModel)
                 throw new NotSupportedException("GRIN 连续偏振运输尚未实现，不能用直线 Jones 链替代。");
             var result = TraceSequentialSurface(surface, index, ray, material, path, opticalPath,
-                bypassCoating: surface.CoatingModel is CoherentMultilayerCoating, sourceRay: sourceRay);
+                bypassCoating: surface.CoatingModel is CoherentMultilayerCoating,
+                allowVirtualIntersection: AllowsReferenceBacktrack(surfaces, index), sourceRay: sourceRay);
             var sample = result.Sample;
             PolarizationInterfaceData? interfaceData = null;
             if (sample.Vignetted || result.StopTracing)
                 throw new InvalidOperationException($"偏振光线未有效到达表面 {surface.Number}，包括失交或孔径渐晕。");
             if (sample.InteractionKind is { } kind)
             {
-                var response = EvaluatePolarizationInterface(surface, sample, material, sourceRay.WavelengthNanometers, kind,
-                    allowHomogeneousAbsorbingPower: useRealInterfaceIndicesForBulkAbsorption,
-                    useRealCoatingExteriorIndices: useRealInterfaceIndicesForBulkAbsorption);
                 var conjugate = timeConvention == HarmonicTimeConvention.Positive;
-                interfaceData = conjugate ? response.Data.Conjugate() : response.Data;
-                transport.Apply(response.Incoming, response.Outgoing, response.Normal,
-                    conjugate ? Complex.Conjugate(response.S) : response.S,
-                    conjugate ? Complex.Conjugate(response.P) : response.P);
+                // A coordinate break carries the current medium and field through in global axes.
+                if (!tracePolarizationAnalysisSurfaces || surface.InteractionModel is not CoordinateReferenceInteractionModel
+                    || surface.CoatingModel is not NoneCoatingModel || surface.ReferencedCoating is not null
+                    || surface.ScatteringModel is not null)
+                {
+                    var response = EvaluatePolarizationInterface(surface, sample, material, sourceRay.WavelengthNanometers, kind,
+                        allowHomogeneousAbsorbingPower: useRealInterfaceIndicesForBulkAbsorption,
+                        useRealCoatingExteriorIndices: useRealInterfaceIndicesForBulkAbsorption,
+                        analysisSurfaces: tracePolarizationAnalysisSurfaces);
+                    interfaceData = conjugate ? response.Data.Conjugate() : response.Data;
+                    transport.Apply(response.Incoming, response.Outgoing, response.Normal,
+                        conjugate ? Complex.Conjugate(response.S) : response.S,
+                        conjugate ? Complex.Conjugate(response.P) : response.P,
+                        nonCoplanarExit: surface.InteractionModel is BirefringentInteractionModel or ParaxialLensInteractionModel);
+                    if (tracePolarizationAnalysisSurfaces && result.OutgoingMaterial is LocatedUniaxialMaterial crystal
+                        && surface.InteractionModel is BirefringentInteractionModel { IsExit: false })
+                    {
+                        transport.SelectCrystalMode(response.Outgoing, crystal.GlobalAxis, response.Normal,
+                            surface.CoordinateSystem, crystal.Material.TraceExtraordinary, basis.Jx, basis.Jy);
+                    }
+                }
                 if (includePropagationPhase)
                 {
                     var wavelength = sourceRay.WavelengthNanometers / 1e6;
@@ -106,7 +121,7 @@ public sealed partial class SequentialRayTracer
             }
             if (index == target)
             {
-                var field = transport.Combine(basis.Jx, basis.Jy) * Math.Sqrt(sample.Intensity);
+                var field = (transport.SelectedField ?? transport.Combine(basis.Jx, basis.Jy)) * Math.Sqrt(sample.Intensity);
                 var frame = surface.CoordinateSystem;
                 var local = new ComplexElectricField(field.Dot(frame.ToGlobalDirection(new(1, 0, 0))),
                     field.Dot(frame.ToGlobalDirection(new(0, 1, 0))), field.Dot(frame.ToGlobalDirection(new(0, 0, 1))));
@@ -130,11 +145,18 @@ public sealed partial class SequentialRayTracer
 
     private InterfaceJonesTransform EvaluatePolarizationInterface(OpticalSurface surface,
         RayTraceSampleValue sample, IMaterial incidentMaterial, double wavelength, RayInteractionKind kind,
-        bool allowHomogeneousAbsorbingPower = false, bool useRealCoatingExteriorIndices = false)
+        bool allowHomogeneousAbsorbingPower = false, bool useRealCoatingExteriorIndices = false,
+        bool analysisSurfaces = false)
     {
-        var idealLens = ImageSimulationCoatings is not null && surface.InteractionModel is ParaxialLensInteractionModel;
+        var idealLens = (analysisSurfaces || ImageSimulationCoatings is not null)
+            && surface.InteractionModel is ParaxialLensInteractionModel;
+        var bareCrystal = analysisSurfaces && surface.InteractionModel is BirefringentInteractionModel
+            && kind == RayInteractionKind.Transmitted && surface.CoatingModel is NoneCoatingModel
+            && surface.ReferencedCoating is null;
+        if (analysisSurfaces && surface.InteractionModel is BirefringentInteractionModel && !bareCrystal)
+            throw new NotSupportedException("双折射偏振追迹需要透射的无膜晶体界面。");
         if (surface.ScatteringModel is not null
-            || (!idealLens && surface.InteractionModel is not RefractiveReflectiveInteractionModel)
+            || (!bareCrystal && !idealLens && surface.InteractionModel is not RefractiveReflectiveInteractionModel)
             || surface.Geometry is OpticalSystemDesign.Core.Geometries.IGratingGeometry
             || incidentMaterial.PropagationModel is not HomogeneousPropagationModel
             || surface.MaterialAfter.PropagationModel is not HomogeneousPropagationModel)
@@ -155,11 +177,15 @@ public sealed partial class SequentialRayTracer
         {
             if (n1 != n2 || kind != RayInteractionKind.Transmitted || surface.CoatingModel is not NoneCoatingModel
                 || surface.ReferencedCoating is not null)
-                throw new AnalysisDataUnavailableException("Image Simulation", "近轴面的单位功率模型要求两侧折射率相同，且未附加界面镀膜。");
+                throw new AnalysisDataUnavailableException(analysisSurfaces ? "Polarization" : "Image Simulation", "近轴面的单位功率模型要求两侧折射率相同，且未附加界面镀膜。");
             // Transport the transverse basis by the rotation between ray directions. The
             // ideal lens changes direction and OPL in the geometric tracer, with unit throughput.
             var bend = incoming - sample.Direction;
-            return new(incoming, sample.Direction, bend.Length > 1e-12 ? bend : normal, 1, 1,
+            // At oblique incidence, the pupil analysis uses the surface's incidence
+            // plane and reprojects its s axis transverse to the ideal outgoing ray.
+            var incidenceSine = (normal - incoming * VectorDot(normal, incoming)).Length;
+            var referenceNormal = analysisSurfaces && incidenceSine > 1e-12 || bend.Length <= 1e-12 ? normal : bend;
+            return new(incoming, sample.Direction, referenceNormal, 1, 1,
                 new(Amplitude(0, 1), Amplitude(0, 1)));
         }
 

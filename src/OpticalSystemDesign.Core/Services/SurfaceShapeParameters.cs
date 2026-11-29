@@ -128,6 +128,9 @@ public static partial class SurfaceShapeParameters
 
     public static IOptimizationVariable CreateVariable(OpticalSurface surface, string parameter, Action changed)
     {
+        if (parameter.Length == 2 && parameter[0] == 'f' && surface.Placement?.Break is { } operation
+            && (operation.ChiefRaySolves.Any(solve => solve.Parameter == parameter[1] - '0') || operation.Pickups.Any(pickup => pickup.Parameter == parameter[1] - '0')))
+            throw new InvalidOperationException("坐标求解或拾取的目标不能作为独立优化变量。");
         var initial = Read(surface, parameter);
         var power = parameter == "conic" ? 0 : surface.Geometry switch
         {

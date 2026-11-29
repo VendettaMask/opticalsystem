@@ -17,6 +17,7 @@ internal sealed class UniformDiagramPage : Grid
     internal static double ExportScale => ImageExportResolution.Scale;
     private readonly Control _plot;
     private readonly Control _plotHost;
+    private readonly bool _fitPlotToSheet;
     private readonly Control _caption;
     private readonly double _captionHeight;
     private readonly bool _fillViewportAspect;
@@ -29,7 +30,7 @@ internal sealed class UniformDiagramPage : Grid
 
     internal UniformDiagramPage(Control plot, Control caption, bool preservePlotGeometry = false,
         double captionHeight = CaptionHeight, IBrush? background = null, bool fillViewportAspect = false,
-        bool fitDrawingToViewport = false)
+        bool fitDrawingToViewport = false, bool fitPlotToSheet = false)
     {
         Name = "UniformDiagramPage";
         Width = DiagramSheetLayout.Width;
@@ -43,7 +44,10 @@ internal sealed class UniformDiagramPage : Grid
         ClipToBounds = true;
         UseLayoutRounding = false;
         _plot = plot;
-        _plotHost = preservePlotGeometry ? new OriginalPlotLayout(plot) : plot;
+        _fitPlotToSheet = fitPlotToSheet;
+        _plotHost = fitPlotToSheet
+            ? new Viewbox { Child = plot, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly }
+            : preservePlotGeometry ? new OriginalPlotLayout(plot) : plot;
         _caption = caption;
         Children.Add(_plotHost);
         SetRow(caption, 1);
@@ -127,10 +131,10 @@ internal sealed class UniformDiagramPage : Grid
 
     protected override Size MeasureOverride(Size availableSize)
     {
-        _plotHost.Measure(new Size(Width, double.PositiveInfinity));
+        _plotHost.Measure(new Size(Width, _fitPlotToSheet ? Height - _captionHeight : double.PositiveInfinity));
         _caption.Measure(new Size(Width, double.PositiveInfinity));
-        HasOverflow = _plot.DesiredSize.Height > Height - _captionHeight + .5
-            || ResponsiveAnalysisPlotHost.MinimumReadableWidth(_plot) > (_plotHost == _plot ? Width : SheetWidth) + .5
+        HasOverflow = _plotHost.DesiredSize.Height > Height - _captionHeight + .5
+            || !_fitPlotToSheet && ResponsiveAnalysisPlotHost.MinimumReadableWidth(_plot) > (_plotHost == _plot ? Width : SheetWidth) + .5
             || _caption.DesiredSize.Height > _captionHeight + .5;
         _overflow.IsVisible = HasOverflow;
         base.MeasureOverride(new Size(Width, Height));

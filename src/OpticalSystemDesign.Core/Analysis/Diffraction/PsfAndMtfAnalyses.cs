@@ -472,7 +472,12 @@ public sealed class MtfAnalysis : BaseAnalysis
                     streamedDiagnostics = streamed.Diagnostics;
                     return (wavelength, streamed.Mtf);
                 }
-                if (gridSize > AnalysisResourceLimits.MaximumFftGridSize)
+                // The two axial OTFs need only row/column pupil correlations.
+                // At 128 padded cells per side or less, both axes are cheaper
+                // on the CPU than initializing and transferring a dense GPU image.
+                var canUseAxialFft = _zemaxCompatible && (gridSize <= 128 || AnalysisGpuSession.Current is null)
+                    && gridSize >= 2L * pupilSampling && (gridSize & (gridSize - 1)) == 0;
+                if (canUseAxialFft || gridSize > AnalysisResourceLimits.MaximumFftGridSize)
                     return (wavelength, DiffractionEngine.ComputeFftMtfFromPupil(
                         analysisOptic, field, wavelength, pupilSampling, gridSize, _usePolarization,
                         cellCenteredPupil: _zemaxCompatible, zemaxFftSampling: _zemaxCompatible,

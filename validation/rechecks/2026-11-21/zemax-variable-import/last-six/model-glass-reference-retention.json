@@ -1,0 +1,66 @@
+{
+  "InitialCases": 7,
+  "AuthoritativeCases": 13,
+  "InitialIsExactSubset": true,
+  "Cases": [
+    {
+      "Parameters": [
+        1.6,
+        50,
+        0
+      ],
+      "Identical": true
+    },
+    {
+      "Parameters": [
+        1.7,
+        50,
+        0
+      ],
+      "Identical": true
+    },
+    {
+      "Parameters": [
+        1.6,
+        60,
+        0
+      ],
+      "Identical": true
+    },
+    {
+      "Parameters": [
+        1.6,
+        50,
+        0.01
+      ],
+      "Identical": true
+    },
+    {
+      "Parameters": [
+        1.61340067698,
+        44.2947763681,
+        -0.0086
+      ],
+      "Identical": true
+    },
+    {
+      "Parameters": [
+        1.52,
+        64,
+        0
+      ],
+      "Identical": true
+    },
+    {
+      "Parameters": [
+        1.8,
+        25,
+        0.02
+      ],
+      "Identical": true
+    }
+  ],
+  "StageFileSha256": "408231ff18a4a89c3adbec616edf47c5cb1474e653742ab9d592bc634e264cbc",
+  "AuthoritativeFile": "model-glass-native-holdout.json",
+  "Disposition": "Removed redundant initial subset after complete case/content verification; authoritative 13-case file retains every initial value. Stage identity remains in this receipt."
+}

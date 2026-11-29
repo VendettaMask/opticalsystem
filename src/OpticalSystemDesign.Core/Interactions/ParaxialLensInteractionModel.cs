@@ -31,15 +31,25 @@ public sealed class ParaxialLensInteractionModel : IInteractionModel
 
     public RealRayInteractionResult Interact(RealRay ray, SurfaceInteractionContext context)
     {
-        if (context.Geometry is not OpticalSystemDesign.Core.Geometries.PlaneGeometry)
-            throw new NotSupportedException("近轴作用必须位于平面上。");
-        if (context.IsReflective) throw new NotSupportedException("反射近轴面的相位和方向约定尚未验证。");
-        var direction = Outgoing(ray.Direction, ray.Origin, context.RefractiveIndexBefore, context.RefractiveIndexAfter);
+        var geometry = InteractGeometry(RayState.FromRealRay(ray), context.RefractiveIndexBefore,
+            context.RefractiveIndexAfter, context.Geometry, context.IsReflective);
         var phase = PowerX == 0 && PowerY == 0 && context.RefractiveIndexBefore == context.RefractiveIndexAfter ? 0
             : context.SurfacePhaseOpticalPath?.Invoke(ray, context)
                 ?? throw new NotSupportedException("近轴面相位需要共享顺序追迹器提供物方光束及主光线，不能只用单个界面计算。");
-        return new(ray with { Direction = direction, OpticalPathDifference = ray.OpticalPathDifference + phase, IsNormalized = true },
+        return new(ray with { Direction = geometry.Direction, OpticalPathDifference = ray.OpticalPathDifference + phase, IsNormalized = true },
             RayInteractionKind.Transmitted);
+    }
+
+    // The same direction and interface checks serve explicit geometry/power
+    // traces. Their omitted scalar phase is zero, exactly as in the adapter.
+    internal RayState InteractGeometry(RayState ray, double before, double after,
+        OpticalSystemDesign.Core.Geometries.IGeometry? geometry, bool isReflective)
+    {
+        if (geometry is not OpticalSystemDesign.Core.Geometries.PlaneGeometry)
+            throw new NotSupportedException("近轴作用必须位于平面上。");
+        if (isReflective) throw new NotSupportedException("反射近轴面的相位和方向约定尚未验证。");
+        return ray with { Direction = Outgoing(ray.Direction, ray.Origin, before, after),
+            OpticalPathDifference = ray.OpticalPathDifference + 0d, IsNormalized = true };
     }
 
     public ParaxialRay Interact(ParaxialRay ray, SurfaceInteractionContext context) => ray with

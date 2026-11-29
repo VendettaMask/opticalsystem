@@ -18,6 +18,7 @@ namespace OpticalSystemDesign.Tests;
 public sealed class NonSequentialImportFlowTests
 {
     [Theory]
+    [InlineData("autoOpen", false)]
     [InlineData("editor", false)]
     [InlineData("editor", true)]
     [InlineData("ImportZemaxAsync", false)]
@@ -31,11 +32,15 @@ public sealed class NonSequentialImportFlowTests
         {
             using var files = new CameraSensorFileTests.TemporaryFiles();
             using var app = WorkbenchApplication.Create();
-            app.Modes.SwitchTo(OpticalWorkbenchMode.NonSequential);
-            app.NonSequential.AddObject(NonSequentialObjectKind.SourceRay);
+            var autoOpen = entry == "autoOpen";
+            if (!autoOpen)
+            {
+                app.Modes.SwitchTo(OpticalWorkbenchMode.NonSequential);
+                app.NonSequential.AddObject(NonSequentialObjectKind.SourceRay);
+            }
             using var editor = entry == "editor" ? new NonSequentialObjectEditorPanel(app.NonSequential, app.Events) : null;
             Window owner = editor is not null ? new Window { Content = editor } : new MainWindow(
-                new AppSettings { WorkbenchMode = "NonSequential" }, app, new WorkspaceSessionStore(files.Path("workspace")));
+                new AppSettings { WorkbenchMode = autoOpen ? "Sequential" : "NonSequential" }, app, new WorkspaceSessionStore(files.Path("workspace")));
             var ready = owner is not MainWindow;
             if (owner is MainWindow main) main.StartupCompleted += (_, _) => ready = true;
             try
@@ -45,7 +50,9 @@ public sealed class NonSequentialImportFlowTests
                 Assert.True(ready);
                 var original = app.Documents.GetRecoveryState();
                 var file = DispatchProxy.Create<IStorageFile, AnalysisImageExportTests.StorageProxy>();
-                ((AnalysisImageExportTests.StorageProxy)(object)file).Handler = method => method.Name == "get_Path" ? new Uri(NonSequentialColorFringesTests.Source) : null;
+                var source = autoOpen ? NonSequentialExampleCatalog.Examples.Single(e => e.Name == "Extraordinary dispersion").FilePath
+                    : NonSequentialColorFringesTests.Source;
+                ((AnalysisImageExportTests.StorageProxy)(object)file).Handler = method => method.Name == "get_Path" ? new Uri(source) : null;
                 var provider = DispatchProxy.Create<IStorageProvider, AnalysisImageExportTests.StorageProxy>();
                 var pickerCalls = 0;
                 ((AnalysisImageExportTests.StorageProxy)(object)provider).Handler = method =>
@@ -64,10 +71,18 @@ public sealed class NonSequentialImportFlowTests
                     Assert.True(button.IsEnabled);
                 }
                 else
-                    await (Task)typeof(MainWindow).GetMethod(entry, BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(owner, null)!;
+                    await (Task)typeof(MainWindow).GetMethod(autoOpen ? "OpenAsync" : entry, BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(owner, null)!;
                 Assert.Equal(1, pickerCalls);
                 Assert.Empty(owner.OwnedWindows);
-                Assert.Equal(cancel ? 1 : 5, app.NonSequential.GetDocument().Objects.Count);
+                if (autoOpen)
+                {
+                    Assert.Equal(OpticalWorkbenchMode.NonSequential, app.Modes.CurrentMode);
+                    Assert.Equal(4, app.NonSequential.GetDocument().ZemaxSource!.Design.Objects.Count);
+                    for (var i = 0; i < 100 && !owner.GetVisualDescendants().OfType<DataGrid>().Any(g => g.Name == "nsc-source-objects"); i++)
+                    { await Task.Delay(10); Dispatcher.UIThread.RunJobs(); owner.UpdateLayout(); }
+                    Assert.Contains(owner.GetVisualDescendants().OfType<DataGrid>(), grid => grid.Name == "nsc-source-objects");
+                }
+                else Assert.Equal(cancel ? 1 : 5, app.NonSequential.GetDocument().Objects.Count);
                 if (cancel) Assert.Equal(original, app.Documents.GetRecoveryState());
             }
             finally { foreach (var window in owner.OwnedWindows.ToArray()) window.Close(); owner.Close(); }
@@ -102,7 +117,7 @@ public sealed class NonSequentialImportFlowTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task UnsupportedOrMissingFileOnlyShowsTheShortFailureMessageAndPreservesTheScene(bool missing)
+    public async Task MalformedOrMissingFileOnlyShowsTheShortFailureMessageAndPreservesTheScene(bool missing)
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
         await session.Dispatch(async () =>
@@ -112,7 +127,8 @@ public sealed class NonSequentialImportFlowTests
             app.Modes.SwitchTo(OpticalWorkbenchMode.NonSequential);
             app.NonSequential.AddObject(NonSequentialObjectKind.SourceRay);
             var original = app.Documents.GetRecoveryState();
-            var path = missing ? files.Path("missing.zmx") : Path.Combine(Path.GetDirectoryName(NonSequentialColorFringesTests.Source)!, "Extraordinary dispersion.ZMX");
+            var path = files.Path("input.zmx");
+            if (!missing) await File.WriteAllTextAsync(path, "MODE NSC\nSURF 1\nNSOH NSC_RECT 0 0\n");
             var owner = new Window();
             try
             {
@@ -168,7 +184,7 @@ public sealed class NonSequentialImportFlowTests
             {
                 case nameof(INonSequentialDocumentService.GetDesignSceneIdentity): return "original";
                 case nameof(INonSequentialDocumentService.InspectZemaxNscAsync): Token = (CancellationToken)args![1]!; return Pending;
-                case nameof(INonSequentialDocumentService.ApplyZemaxNscImport): Applied = true; return null;
+                case nameof(INonSequentialDocumentService.OpenZemaxNscDocument): Applied = true; return null;
                 default: throw new NotSupportedException(targetMethod.Name);
             }
         }

@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="9277a283-f53f-4500-ad49-175a41f7ffa6" name="allen@DESKTOP-SET3SNR 2026-11-28 21:35:04" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-28T21:35:04.0521420+08:00" queuing="2026-11-28T21:35:04.0521424+08:00" start="2026-11-28T21:34:54.6516487+08:00" finish="2026-11-28T21:35:10.0253547+08:00" />
+  <TestSettings name="default" id="41ed4490-26df-413c-98c4-43cf7c4d2aeb">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-11-28_21_35_04" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f06a701a-5f09-4d63-bd56-5e9a23f0a23a" testId="23465d26-3170-35cf-27c8-1e8cf8b912aa" testName="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.RealSettingsControlsShowTwoSourcesAndPreserveSavedBeamIdentity(language: &quot;zh-CN&quot;, theme: &quot;Light&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:02.7446514" startTime="2026-11-28T21:35:04.0400328+08:00" endTime="2026-11-28T21:35:06.7598535+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f06a701a-5f09-4d63-bd56-5e9a23f0a23a" />
+    <UnitTestResult executionId="4133ef76-e4c3-4526-b9e8-93c8f7b49925" testId="67f8538e-1f95-7bca-018c-14c54732c9fd" testName="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.SavedConfigurationOneKeepsItsIdentityWhenAnotherConfigurationIsAdded(key: &quot;Beam1&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0655924" startTime="2026-11-28T21:35:09.8345642+08:00" endTime="2026-11-28T21:35:09.9002728+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4133ef76-e4c3-4526-b9e8-93c8f7b49925" />
+    <UnitTestResult executionId="cb49d704-5209-43d6-bdc3-f1c7a19c30f7" testId="b55bde79-a90f-10b4-36ab-423dbf1e3bf3" testName="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.RealSettingsControlsShowTwoSourcesAndPreserveSavedBeamIdentity(language: &quot;ja-JP&quot;, theme: &quot;Light&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:03.0594122" startTime="2026-11-28T21:35:06.7612454+08:00" endTime="2026-11-28T21:35:09.8197496+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb49d704-5209-43d6-bdc3-f1c7a19c30f7" />
+    <UnitTestResult executionId="b5c11536-fa89-4bc8-9b27-e73b38a6f69d" testId="697a1f2e-b87e-71ca-cb3c-e2eb1fc217f4" testName="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.SavedConfigurationOneKeepsItsIdentityWhenAnotherConfigurationIsAdded(key: &quot;Beam2&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0263456" startTime="2026-11-28T21:35:09.9005474+08:00" endTime="2026-11-28T21:35:09.9271109+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b5c11536-fa89-4bc8-9b27-e73b38a6f69d" />
+    <UnitTestResult executionId="5d281bbe-9fb4-4938-a9db-782afadee442" testId="040a3060-e883-1422-2f33-40e18464f2d9" testName="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.SingleConfigurationOffersOnlyCurrentAndReferenceWithoutEditingTheDocument" computerName="DESKTOP-SET3SNR" duration="00:00:00.0080828" startTime="2026-11-28T21:35:09.9273736+08:00" endTime="2026-11-28T21:35:09.9355888+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5d281bbe-9fb4-4938-a9db-782afadee442" />
+    <UnitTestResult executionId="c56ea01a-4453-4b83-9651-4f5adcc0e2bd" testId="b99e3efd-8c0b-4b08-4363-c54ae1429a3d" testName="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.MultipleConfigurationsRetainExplicitBeamsInAnInactiveAnalysisContext" computerName="DESKTOP-SET3SNR" duration="00:00:00.0059496" startTime="2026-11-28T21:35:09.9359398+08:00" endTime="2026-11-28T21:35:09.9420462+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c56ea01a-4453-4b83-9651-4f5adcc0e2bd" />
+    <UnitTestResult executionId="73166668-1c17-4823-9bab-28bf0dfcdb29" testId="57d32861-97c9-a259-c8f6-d93438d951e7" testName="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.RealSettingsControlsShowTwoSourcesAndPreserveSavedBeamIdentity(language: &quot;en-US&quot;, theme: &quot;Dark&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:07.1513093" startTime="2026-11-28T21:34:56.8564369+08:00" endTime="2026-11-28T21:35:04.0144018+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="73166668-1c17-4823-9bab-28bf0dfcdb29" />
+    <UnitTestResult executionId="eb8c025c-5a15-4a7f-8cb0-52ff9e73171f" testId="eac5e867-e435-b060-6535-ac7555397985" testName="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.MissingFixedConfigurationIsStillRejected(key: &quot;Beam2&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0083573" startTime="2026-11-28T21:35:09.8223959+08:00" endTime="2026-11-28T21:35:09.8313077+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eb8c025c-5a15-4a7f-8cb0-52ff9e73171f" />
+    <UnitTestResult executionId="1348caa9-8175-4dc8-a4e7-3cfb26c1b53d" testId="0e903bb3-05c0-38d7-ad9d-4e8db7b75c16" testName="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.MissingFixedConfigurationIsStillRejected(key: &quot;Beam1&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0023163" startTime="2026-11-28T21:35:09.8315408+08:00" endTime="2026-11-28T21:35:09.8340839+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1348caa9-8175-4dc8-a4e7-3cfb26c1b53d" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.SavedConfigurationOneKeepsItsIdentityWhenAnotherConfigurationIsAdded(key: &quot;Beam2&quot;)" storage="d:\projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\beamchoices\release\opticalsystemdesign.tests.dll" id="697a1f2e-b87e-71ca-cb3c-e2eb1fc217f4">
+      <Execution id="b5c11536-fa89-4bc8-9b27-e73b38a6f69d" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\BeamChoices\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests" name="SavedConfigurationOneKeepsItsIdentityWhenAnotherConfigurationIsAdded" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.MultipleConfigurationsRetainExplicitBeamsInAnInactiveAnalysisContext" storage="d:\projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\beamchoices\release\opticalsystemdesign.tests.dll" id="b99e3efd-8c0b-4b08-4363-c54ae1429a3d">
+      <Execution id="c56ea01a-4453-4b83-9651-4f5adcc0e2bd" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\BeamChoices\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests" name="MultipleConfigurationsRetainExplicitBeamsInAnInactiveAnalysisContext" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.RealSettingsControlsShowTwoSourcesAndPreserveSavedBeamIdentity(language: &quot;en-US&quot;, theme: &quot;Dark&quot;)" storage="d:\projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\beamchoices\release\opticalsystemdesign.tests.dll" id="57d32861-97c9-a259-c8f6-d93438d951e7">
+      <Execution id="73166668-1c17-4823-9bab-28bf0dfcdb29" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\BeamChoices\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests" name="RealSettingsControlsShowTwoSourcesAndPreserveSavedBeamIdentity" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.RealSettingsControlsShowTwoSourcesAndPreserveSavedBeamIdentity(language: &quot;ja-JP&quot;, theme: &quot;Light&quot;)" storage="d:\projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\beamchoices\release\opticalsystemdesign.tests.dll" id="b55bde79-a90f-10b4-36ab-423dbf1e3bf3">
+      <Execution id="cb49d704-5209-43d6-bdc3-f1c7a19c30f7" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\BeamChoices\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests" name="RealSettingsControlsShowTwoSourcesAndPreserveSavedBeamIdentity" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.SingleConfigurationOffersOnlyCurrentAndReferenceWithoutEditingTheDocument" storage="d:\projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\beamchoices\release\opticalsystemdesign.tests.dll" id="040a3060-e883-1422-2f33-40e18464f2d9">
+      <Execution id="5d281bbe-9fb4-4938-a9db-782afadee442" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\BeamChoices\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests" name="SingleConfigurationOffersOnlyCurrentAndReferenceWithoutEditingTheDocument" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.MissingFixedConfigurationIsStillRejected(key: &quot;Beam1&quot;)" storage="d:\projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\beamchoices\release\opticalsystemdesign.tests.dll" id="0e903bb3-05c0-38d7-ad9d-4e8db7b75c16">
+      <Execution id="1348caa9-8175-4dc8-a4e7-3cfb26c1b53d" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\BeamChoices\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests" name="MissingFixedConfigurationIsStillRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.RealSettingsControlsShowTwoSourcesAndPreserveSavedBeamIdentity(language: &quot;zh-CN&quot;, theme: &quot;Light&quot;)" storage="d:\projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\beamchoices\release\opticalsystemdesign.tests.dll" id="23465d26-3170-35cf-27c8-1e8cf8b912aa">
+      <Execution id="f06a701a-5f09-4d63-bd56-5e9a23f0a23a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\BeamChoices\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests" name="RealSettingsControlsShowTwoSourcesAndPreserveSavedBeamIdentity" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.SavedConfigurationOneKeepsItsIdentityWhenAnotherConfigurationIsAdded(key: &quot;Beam1&quot;)" storage="d:\projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\beamchoices\release\opticalsystemdesign.tests.dll" id="67f8538e-1f95-7bca-018c-14c54732c9fd">
+      <Execution id="4133ef76-e4c3-4526-b9e8-93c8f7b49925" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\BeamChoices\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests" name="SavedConfigurationOneKeepsItsIdentityWhenAnotherConfigurationIsAdded" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests.MissingFixedConfigurationIsStillRejected(key: &quot;Beam2&quot;)" storage="d:\projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\beamchoices\release\opticalsystemdesign.tests.dll" id="eac5e867-e435-b060-6535-ac7555397985">
+      <Execution id="eb8c025c-5a15-4a7f-8cb0-52ff9e73171f" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-11-28\interferogram-beam-choices\build\bin\BeamChoices\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.InterferogramBeamChoicesTests" name="MissingFixedConfigurationIsStillRejected" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="23465d26-3170-35cf-27c8-1e8cf8b912aa" executionId="f06a701a-5f09-4d63-bd56-5e9a23f0a23a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="67f8538e-1f95-7bca-018c-14c54732c9fd" executionId="4133ef76-e4c3-4526-b9e8-93c8f7b49925" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b55bde79-a90f-10b4-36ab-423dbf1e3bf3" executionId="cb49d704-5209-43d6-bdc3-f1c7a19c30f7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="697a1f2e-b87e-71ca-cb3c-e2eb1fc217f4" executionId="b5c11536-fa89-4bc8-9b27-e73b38a6f69d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="040a3060-e883-1422-2f33-40e18464f2d9" executionId="5d281bbe-9fb4-4938-a9db-782afadee442" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b99e3efd-8c0b-4b08-4363-c54ae1429a3d" executionId="c56ea01a-4453-4b83-9651-4f5adcc0e2bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="57d32861-97c9-a259-c8f6-d93438d951e7" executionId="73166668-1c17-4823-9bab-28bf0dfcdb29" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eac5e867-e435-b060-6535-ac7555397985" executionId="eb8c025c-5a15-4a7f-8cb0-52ff9e73171f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0e903bb3-05c0-38d7-ad9d-4e8db7b75c16" executionId="1348caa9-8175-4dc8-a4e7-3cfb26c1b53d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="9" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.65]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:00.68]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:00.70]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:13.81]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

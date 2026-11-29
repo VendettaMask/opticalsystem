@@ -197,6 +197,76 @@ public sealed class PolarizationAnalysisWindowTests
             }
         }, CancellationToken.None);
     }
+    [Fact]
+    public async Task RochonSavedPupilWindowsTraceDifferentCrystalBranchesFromTheSameDocument()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(PolarizationAnalysisWindowTests));
+        await session.Dispatch(async () =>
+        {
+            using var app = WorkbenchApplication.Create();
+            var example = SequentialExampleCatalog.Examples.Single(e => e.RelativePath.EndsWith("/Rochon prism.zmx"));
+            await app.Documents.OpenAsync(example.FilePath);
+            var layout = SequentialExampleWorkspace.ForDocument(example.FilePath)!.Layout;
+            static IEnumerable<ExampleWorkspaceWindow> Windows(ExampleWorkspacePane pane) =>
+                pane.Windows ?? pane.Children!.SelectMany(Windows).ToArray();
+            var maps = Windows(layout).Where(w => w.Kind == "Polarization Pupil Map").ToArray();
+            Assert.Equal(2, maps.Length);
+            AnalysisPanel MakePanel(ExampleWorkspaceWindow map) => new(app.Analyses, app.Visualization,
+                app.Documents, app.Events, new AppSettings(), map.Kind, initialSettings: map.Descriptor([]).Settings,
+                rememberSettings: false);
+            using var first = MakePanel(maps[0]);
+            using var second = MakePanel(maps[1]);
+            var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*") };
+            grid.Children.Add(first); Grid.SetColumn(second, 1); grid.Children.Add(second);
+            var window = new Window { Width = 1320, Height = 630, Content = grid };
+            try
+            {
+                var panels = new[] { first, second };
+                var runs = panels.Select(panel => panel.RunForGuiCaptureAsync()).ToArray();
+                window.Show(); Tick(window);
+                await Task.WhenAll(runs).WaitAsync(TimeSpan.FromSeconds(90));
+                for (var i = 0; i < panels.Length; i++)
+                {
+                    var panel = panels[i];
+                    Assert.Equal((i + 1).ToString(), panel.Settings["Configuration"]);
+                    Assert.False(bool.Parse(panel.Settings["UseSystemPolarization"]));
+                    Assert.True(await runs[i]);
+                    var view = (Dto.AnalysisViewDto)typeof(AnalysisPanel)
+                        .GetField("_view", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(panel)!;
+                    Assert.Equal(Dto.AnalysisOutcome.Success, view.Outcome);
+                    Assert.Equal(i + 1, Assert.Single(view.ConfigurationScope!.ConfigurationNumbers));
+                    Assert.Equal(197, view.Table!.Rows.Count);
+                    var chief = Assert.Single(view.Table.Rows, row => row[0] == "0" && row[1] == "0");
+                    var ex = double.Parse(chief[2], CultureInfo.InvariantCulture);
+                    var ey = double.Parse(chief[3], CultureInfo.InvariantCulture);
+                    Assert.InRange(i == 0 ? ex : ey, .675, .682);
+                    Assert.InRange(i == 0 ? ey : ex, 0, 1e-8);
+                    var file = i == 0 ? "Rochon-ec71-c1.txt" : "Rochon-9a20-c2.txt";
+                    var path = Path.Combine(ProductDependencyArchitectureTests.RepositoryRoot(),
+                        "validation/rechecks/2026-11-29/rochon-polarization-pupils/native", file);
+                    var native = OpticalSystemDesign.Validation.EvidenceFiles.ReadAllText(path)
+                        .Split('\n').Select(line => line.Trim().Split('\t'))
+                        .Where(cols => cols.Length == 7 && double.TryParse(cols[0], NumberStyles.Float,
+                            CultureInfo.InvariantCulture, out _))
+                        .Select(cols => cols.Select(s => double.Parse(s, CultureInfo.InvariantCulture)).ToArray())
+                        .ToDictionary(row => (row[0], row[1]));
+                    Assert.Equal(native.Count, view.Table.Rows.Count);
+                    foreach (var row in view.Table.Rows)
+                    {
+                        double Value(int k) => double.Parse(row[k], CultureInfo.InvariantCulture);
+                        var expected = native[(Value(0), Value(1))];
+                        Assert.InRange(Math.Abs(Value(2) - expected[2]), 0, 1e-8);
+                        Assert.InRange(Math.Abs(Value(3) - expected[3]), 0, 1e-8);
+                        Assert.InRange(Math.Abs(Math.IEEERemainder(Value(7) - expected[6], 180)), 0, 1e-6);
+                    }
+                }
+                Tick(window);
+                Capture(window, "rochon-saved-pupils");
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
+    }
+
     private static void Tick(Window window) { Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
     private static void Capture(Window window, string name)
     {

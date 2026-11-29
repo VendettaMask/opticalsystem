@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using Dock.Model.Controls;
+using Dock.Model.Core;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.Application.Services;
@@ -33,6 +34,8 @@ public sealed class SequentialExampleWorkspaceTests
                 var actual = panels.Factory.Descriptors;
                 Assert.True(expected.Length == actual.Count, example.RelativePath);
                 Assert.Equal(expected.Length, panels.Factory.OpenDocuments().Count());
+                var main = Assert.IsAssignableFrom<IDock>(Assert.Single(panels.Factory.RootLayout!.VisibleDockables!));
+                AssertSavedLayout(sample.Layout, main.VisibleDockables!.Last(), actual.ToDictionary(d => d.Id), []);
                 foreach (var w in expected.Where(w => w.Id.HasValue))
                 {
                     var descriptor = Assert.Single(actual, d => d.InstanceId == w.Id);
@@ -116,6 +119,56 @@ public sealed class SequentialExampleWorkspaceTests
             var reopened = Assert.Single(panels.Factory.Descriptors, d => d.Title == "图像模拟 3");
             Assert.NotEqual(third.InstanceId, reopened.InstanceId);
         }, CancellationToken.None);
+    }
+
+    [Theory]
+    [InlineData("Binocular_System", "2.1213203", 2.7, 3.0, 2.5)]
+    [InlineData("Beam Expander", "0.1", 0.9, 1.1, 3.0)]
+    public async Task FullResolutionAngularImageMatchesReferenceAcrossTheFrame(
+        string name, string height, double meanLimit, double borderLimit, double rightEdgeLimit)
+    {
+        var example = SequentialExampleCatalog.Examples.Single(x => Path.GetFileNameWithoutExtension(x.FilePath) == name);
+        using var app = WorkbenchApplication.Create();
+        await app.Documents.OpenAsync(example.FilePath);
+        var window = Windows(SequentialExampleWorkspace.ForDocument(example.FilePath)!.Layout)
+            .FirstOrDefault(w => w.Kind == "Image Simulation");
+        var settings = app.Analyses.MergeSettings("Image Simulation", window?.Descriptor([]).Settings);
+        Assert.Equal("1", settings["PreviewReduction"]);
+        using var files = new ImageFileTestDirectory();
+        var root = ProductDependencyArchitectureTests.RepositoryRoot();
+        settings["SourceMode"] = "外部位图";
+        settings["SourceFile"] = Path.Combine(root, "src/OpticalSystemDesign.App/Assets/SequentialExamples/Images/Demo picture -  640 x 480.bmp");
+        settings["OutputFile"] = files.PathFor("full.png");
+        settings["FieldHeight"] = height;
+        settings["WavelengthNumber"] = "RGB";
+        settings["RelativeIllumination"] = "true";
+        var result = await app.Analyses.RunAsync(new(Guid.NewGuid(), 1, "Image Simulation", settings));
+        Assert.True(result.View.Outcome == OpticalSystemDesign.Application.Contracts.AnalysisOutcome.Success, result.View.OutcomeReason);
+        Assert.Equal(640 * 480, Assert.Single(Assert.Single(result.View.PlotPanes).Series).Points.Count);
+        var reference = Path.Combine(root, "validation/rechecks/2026-11-29/full-resolution-image/native", name, "photo-on.png");
+        using var expected = SkiaSharp.SKBitmap.Decode(OpticalSystemDesign.Validation.EvidenceFiles.ReadAllBytes(reference));
+        using var actual = SkiaSharp.SKBitmap.Decode(settings["OutputFile"]);
+        Assert.Equal((640, 480), (actual.Width, actual.Height));
+        Assert.Equal((640, 480), (expected.Width, expected.Height));
+        long total = 0, border = 0, rightEdge = 0;
+        var borderPixels = 0;
+        for (var y = 0; y < actual.Height; y++)
+            for (var x = 0; x < actual.Width; x++)
+            {
+                var a = actual.GetPixel(x, y);
+                var b = expected.GetPixel(x, y);
+                var delta = Math.Abs(a.Red - b.Red) + Math.Abs(a.Green - b.Green) + Math.Abs(a.Blue - b.Blue);
+                total += delta;
+                if (x >= actual.Width - 16) rightEdge += delta;
+                if (x < 16 || y < 16 || x >= actual.Width - 16 || y >= actual.Height - 16)
+                {
+                    border += delta;
+                    borderPixels++;
+                }
+            }
+        Assert.InRange(total / (3d * actual.Width * actual.Height), 0, meanLimit);
+        Assert.InRange(border / (3d * borderPixels), 0, borderLimit);
+        Assert.InRange(rightEdge / (3d * 16 * actual.Height), 0, rightEdgeLimit);
     }
 
     [Theory]
@@ -219,12 +272,12 @@ public sealed class SequentialExampleWorkspaceTests
             if (settings["DisplayAs"] == "PSF 网格")
             {
                 Assert.Equal("PSF Grid", pane.Title);
-                Assert.Equal(7 * 32 * 7 * 32, points.Count);
+                Assert.Equal(640 * 480, points.Count);
             }
             else
             {
-                Assert.Equal("Simulated Image (1/4)", pane.Title);
-                Assert.Equal(320 * 240, points.Count);
+                Assert.Equal("Simulated Image (1/2)", pane.Title);
+                Assert.Equal(640 * 480, points.Count);
                 Assert.Equal("180°", settings["SourceRotation"]);
                 // In the original building image the blue sky is above the facade.
                 var skyAtTop = points.Count(p => p.Y >= 180 && p.Blue > p.Red + .08);
@@ -233,6 +286,49 @@ public sealed class SequentialExampleWorkspaceTests
             }
             Assert.Contains(points, p => p.Red > .01);
         }
+    }
+
+    [Fact]
+    public async Task ObscuredTelescopeRestoresDetectorSamplingAndFormsBothImages()
+    {
+        var example = SequentialExampleCatalog.Examples.Single(x => x.Name.Contains("a diffraction limited system", StringComparison.OrdinalIgnoreCase));
+        using var app = WorkbenchApplication.Create();
+        await app.Documents.OpenAsync(example.FilePath);
+        Assert.Equal(Core.Domain.LensLengthUnit.Meter, app.Documents.GetSnapshot().LensLengthUnit);
+        var report = await app.Analyses.RunAsync(new(Guid.NewGuid(), 1, "Prescription Report", new Dictionary<string, string>()));
+        Assert.Contains("because geometric calculations", report.View.ReportText);
+        Assert.Contains("长度单位：m ", report.View.ReportText);
+        var windows = Windows(SequentialExampleWorkspace.ForDocument(example.FilePath)!.Layout);
+        var tested = 0;
+        foreach (var window in windows.Where(w => w.Kind is "Geometric Image Analysis" or "Image Simulation" or "Spot Diagram"))
+        {
+            var settings = app.Analyses.MergeSettings(window.Kind, window.Descriptor([]).Settings);
+            var result = await app.Analyses.RunAsync(new(window.Id!.Value, 1, window.Kind, settings));
+            Assert.True(result.View.Outcome == Application.Contracts.AnalysisOutcome.Success, result.View.OutcomeReason);
+            if (window.Kind == "Spot Diagram")
+            {
+                // OpticStudio text export in micrometers, with the saved centroid and 11-ring pupil.
+                var expected = new[] { .000573361268, 4.20341346, 7.46890540 };
+                Assert.Equal(expected.Length, result.View.PlotPanes.Count);
+                for (var field = 0; field < expected.Length; field++)
+                {
+                    var rms = result.View.PlotPanes[field].Metrics!.Single(m => m.Label.StartsWith("RMS")).Value;
+                    Assert.InRange(Math.Abs(rms - expected[field]), 0, 1e-8);
+                }
+                Assert.Equal("11", settings["RayDensity"]);
+                Assert.Equal("true", settings["ShowAiryDisk"], ignoreCase: true);
+                continue;
+            }
+            var points = Assert.Single(Assert.Single(result.View.PlotPanes).Series).Points;
+            var n = window.Kind == "Image Simulation" ? 112 : 100;
+            Assert.Equal(n * n, points.Count);
+            Assert.Contains(points, p => p.Red > .6);
+            Assert.Contains(points, p => p.Red < .01);
+            if (window.Kind == "Geometric Image Analysis")
+                Assert.Equal("50008", result.View.Rows.Single(m => m.Metric == "LaunchedRays").Value);
+            tested++;
+        }
+        Assert.Equal(3, tested);
     }
 
     [Fact]
@@ -254,7 +350,7 @@ public sealed class SequentialExampleWorkspaceTests
         var pane = Assert.Single(result.PlotPanes!);
         Assert.Equal("PSF Grid", pane.Title);
         var points = Assert.Single(pane.Series).Points;
-        Assert.Equal(3 * 5 * 8 * 8, points.Count);
+        Assert.Equal((64 + 2 * config.Padding) * (48 + 2 * config.Padding), points.Count);
         Assert.Equal(15, points.Count(p => p.Red == 1));
     }
 
@@ -300,6 +396,36 @@ public sealed class SequentialExampleWorkspaceTests
             }
         }
         Assert.Equal(7, count);
+    }
+
+    private static void AssertSavedLayout(ExampleWorkspacePane expected, IDockable actual,
+        IReadOnlyDictionary<string, WorkspaceDocumentDescriptor> descriptors, HashSet<string> used)
+    {
+        if (expected.Windows is { } windows)
+        {
+            var pane = Assert.IsAssignableFrom<IDocumentDock>(actual);
+            Assert.Equal(windows.Length, pane.VisibleDockables!.Count);
+            for (var i = 0; i < windows.Length; i++)
+            {
+                var recorded = windows[i].Descriptor(used);
+                var restored = descriptors[pane.VisibleDockables[i].Id];
+                Assert.Equal(recorded.Id, restored.Id);
+                Assert.Equal(recorded.TypeId, restored.TypeId);
+                Assert.Equal(recorded.InstanceId, restored.InstanceId);
+            }
+            Assert.Same(pane.VisibleDockables[expected.Selected], pane.ActiveDockable);
+            return;
+        }
+        var group = Assert.IsAssignableFrom<IProportionalDock>(actual);
+        Assert.Equal(expected.Direction, group.Orientation.ToString());
+        var children = group.VisibleDockables!.Where(d => d is not IProportionalDockSplitter).ToArray();
+        Assert.Equal(expected.Children!.Length, children.Length);
+        var total = expected.Children.Sum(child => child.Weight);
+        for (var i = 0; i < children.Length; i++)
+        {
+            Assert.Equal(expected.Children[i].Weight / total, children[i].Proportion, 12);
+            AssertSavedLayout(expected.Children[i], children[i], descriptors, used);
+        }
     }
 
     private static IEnumerable<ExampleWorkspaceWindow> Windows(ExampleWorkspacePane pane) =>

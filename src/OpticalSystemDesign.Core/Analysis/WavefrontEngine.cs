@@ -527,7 +527,7 @@ public static partial class WavefrontEngine
             }
             else if (optic.ReferenceOpd == ReferenceOpdMode.ExitPupil)
             {
-                var distance = optic.SurfaceGroup.Items.Any(s => s.Geometry is PolygonGroupGeometry)
+                var distance = optic.SurfaceGroup.Items.Any(s => s.Geometry is MixedGroupGeometry)
                     ? ImageSpaceAnalysisSupport.CompoundExitPupil(optic).Position
                     // The system pupil position is evaluated at the primary
                     // wavelength. A monochromatic fan changes the reference

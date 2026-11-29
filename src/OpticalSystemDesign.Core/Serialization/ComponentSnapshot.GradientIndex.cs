@@ -26,7 +26,8 @@ public static partial class ComponentSnapshotFactory
             options.RelativeTolerance, options.SurfaceTolerance, options.MaximumAttempts };
         foreach (var pair in GradientOptionKeys.Zip(values)) numbers.Add(pair.First, pair.Second);
         var children = new Dictionary<string, ComponentSnapshot>();
-        if (material.Profile is Gradient5IndexProfile { Dispersion: { } dispersion })
+        var dispersion = (material.Profile as Gradient5IndexProfile)?.Dispersion ?? (material.Profile as GradiumProfile)?.Dispersion;
+        if (dispersion is not null)
             children.Add("dispersion", FromGradient5Dispersion(dispersion));
         if (material.Variables.Count > 0)
         {
@@ -55,7 +56,7 @@ public static partial class ComponentSnapshotFactory
         {
             foreach (var child in snapshot.Children)
             {
-                if (child.Key == "dispersion" && kind == "gradient5") dispersion = ToGradient5Dispersion(child.Value);
+                if (child.Key == "dispersion" && kind is "gradient5" or "gradium") dispersion = ToGradient5Dispersion(child.Value);
                 else if (child.Key == "variables") variables = ToGradientVariables(child.Value, kind);
                 else throw new InvalidDataException("未知或不适用于当前 GRIN 分布的子组件。");
             }

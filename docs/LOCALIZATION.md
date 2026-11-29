@@ -1,6 +1,6 @@
 # 界面语言与本地词库
 
-更新日期：2026-11-10。
+更新日期：2026-11-28。
 
 界面支持简体中文、English、日本語。运行时从应用程序集内置的 `Assets/Localization/ui.catalog.json` 读取译文，从 `ui.invariants.json` 读取保留内容声明；不联网、不调用翻译服务、不读取用户文件来生成翻译。异世界主题继续遵循已确认的 English 锁定规则，普通主题保留用户语言选择。
 
@@ -33,6 +33,7 @@ dotnet run --project tools/OpticalSystemDesign.Localization -c Release -- check 
 button.Content = UiLocalization.Text("保存");
 status.Text = UiLocalization.Format("已保存：{0}", originalPath);
 UiLocalization.Preserve(materialNameLabel);
+UiLocalization.BindMenuItem(new MenuItem(), "复制");
 ```
 
 `Format` 只翻译模板，参数不递归翻译。已有动态提示可匹配本地模板，直接保留每个捕获值，不解析或重新格式化数值，保留路径、前导零、有效位数、公式与单位。模板支持三语往返，不能以普通词语替换用户数据中的片段。
@@ -54,6 +55,10 @@ UiLocalization.Preserve(materialNameLabel);
 ## 动态呈现及导出语言
 
 `BindChoices` 为固定选项提供显示模板，不改 ItemsSource、枚举或保存键；`TranslateBinding` 只绑定明确的只读界面字段，不能用于用户名称、材料或数值。Dock 标题保留规范描述；DataGrid 表头跟踪列增加及标题变化。`BindLanguage` 持有弱生命周期关系，直接绘图在语言变化时失效重绘，不创建新计算结果。控件保存原文、上次显示及语言，重复布局可复用已翻译结果。
+
+Dock 文档标签页的右键菜单及“标签页位置 / 布局模式”子菜单通过 `UiLocalization.InstallDockResources` 接入同一语言绑定，覆盖浮动、关闭其他/全部/左侧/右侧/上方/下方标签页、新建水平/垂直文档停靠组和全部子选项。工具标签、工具标题栏和自动隐藏工具的同类菜单也使用三语资源。运行时更新原生动态文字资源，已打开、关闭后重开及随后创建的菜单均跟随软件语言；异世界主题继续锁定英文。命令、参数、菜单可见性与文档状态由原生 Dock 组件保持，不根据翻译文字选择操作。定向验证见[停靠菜单本地化记录](../validation/rechecks/2026-11-28/dock-menu-localization/README.md)。
+
+其他右键菜单也遵循同一策略。`InstallContextMenuResources` 覆盖 Avalonia 原生文本编辑（含横向菜单、可选文本复制）与横/纵滚动条的 16 个文字资源。镜头表、镀膜编辑器及相关下拉菜单的固定文字使用 `BindMenuItem` 保留原始标签；不要仅在创建或 Opening 时写入当前译文，再依赖反向匹配来切换语言。帮助 PDF 导出菜单直接绑定其已有三语文本，避免被通用“导出 {0}”模板部分翻译。绘图比例和线宽保留选中状态，示例类别及其子菜单保留原命令与文件身份。`BindMenuItem` 的标签参数也纳入静态提取；用户文字、材料名、文件名、数值、CSV/TSV 等格式标识按原有数据规则保留。范围和实测结果见[其他右键菜单复查记录](../validation/rechecks/2026-11-28/all-context-menus/README.md)。
 
 工程图默认输入通过 `SetDefaultText` 绑定；用户编辑后停止自动改写。重绘已接受图纸时，只有仍对应同一默认来源的显示文字可更新。动态模板通过 `Format` / `Template` 保留参数的原值与格式；计算记录仅翻译固定键和明确的分类值，原始报告 DTO 不改。
 

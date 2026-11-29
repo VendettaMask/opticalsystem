@@ -67,6 +67,47 @@ public sealed class NonSequentialResourceLayoutTests
         Assert.Equal(trace.Branches.SelectMany(b => b.Segments).Select(s => s.End), replay.Branches.SelectMany(b => b.Segments).Select(s => s.End));
     }
 
+    [Fact]
+    public async Task MixedPolygonFacetsWithTheSameFaceNumberTraceIndependentlyAfterReopen()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        var resource = files.Path("split.pob");
+        File.WriteAllText(resource, """
+            V 1 -1 -1 0
+            V 2  1 -1 0
+            V 3  1  1 0
+            V 4 -1  1 0
+            T 1 2 3 -1 0
+            T 1 3 4 1 0
+            """);
+        var design = files.Path("mixed.zmx");
+        File.WriteAllText(design, Header + Ray + "NSOH NSC_POBJ 0 0 split.pob\nNSOP 0 0 0 0 0 0 MIRROR\nNSOD 1 1\nNSOD 2 0\n");
+        var imported = ZemaxNonSequentialReader.Read(design);
+        Assert.True(imported.CanApply, string.Join("\n", imported.Diagnostics.Select(d => d.Message)));
+        var original = imported.Document!;
+        var native = files.Path("mixed.staropt");
+        await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()], 0, NonSequentialDocument: original), native);
+        File.Delete(resource);
+        var restored = (await StarOptProjectStore.LoadAsync(native)).NonSequentialDocument!;
+        foreach (var doc in new[] { original, restored })
+        {
+            var faces = Assert.Single(doc.MeshAssets).GetGeometry().Triangles;
+            Assert.All(faces, triangle => Assert.Equal(1, triangle.FaceNumber));
+            Assert.Contains(faces, triangle => triangle.Interaction == MeshFacetInteraction.Absorb);
+            Assert.Contains(faces, triangle => triangle.Interaction == MeshFacetInteraction.Reflect);
+            var tracer = new NonSequentialDocumentTracer();
+            var materials = Optic.CreateBlank().Materials;
+            NonSequentialDocumentTraceResult Shoot(double x) => tracer.Trace(doc, materials,
+                new(DirectRay: new OpticalSystemDesign.Core.Rays.RealRay(new(x, 0, -2), new(0, 0, 1), 550)));
+            var absorbed = Shoot(0.4);
+            Assert.Equal(1, absorbed.EnergyBalance.AbsorbedPowerWatts, 12);
+            var reflected = Shoot(-0.4);
+            Assert.Equal(0, reflected.EnergyBalance.AbsorbedPowerWatts, 12);
+            Assert.Contains(reflected.Branches.SelectMany(b => b.Segments), s =>
+                s.FaceNumber == 1 && s.InteractionKind == OpticalSystemDesign.Core.Interactions.RayInteractionKind.Reflected);
+        }
+    }
+
     [Theory]
     [InlineData("Triangle.POB")]
     [InlineData("Square.POB")]

@@ -1,0 +1,72 @@
+{
+  "key": "FFT PSF Cross Section",
+  "settings": {
+    "FourierSamplingMode": "Adaptive",
+    "FourierMaximumSampling": "1024",
+    "Sampling": "64"
+  },
+  "Outcome": 1,
+  "OutcomeReason": "The declared pupil-sampling budget did not establish result convergence.",
+  "Values": {
+    "Status": "The declared pupil-sampling budget did not establish result convergence.",
+    "FourierSamplingValidation": {
+      "Protocol": "FourierPhysicalDomainConvergence/v1",
+      "Mode": 2,
+      "RequestedPupilSampling": 64,
+      "ReturnedPupilSampling": 0,
+      "MaximumPupilSampling": 1024,
+      "RelativeRmsAccuracy": 0.001,
+      "AbsoluteAccuracy": 1E-07,
+      "Validated": false,
+      "Steps": [
+        {
+          "PupilSampling": 64,
+          "PhaseResolved": true,
+          "RelativeRmsChange": null,
+          "MaximumAbsoluteChange": null,
+          "UsesDensePhysicalPupil": false,
+          "MaximumPupilPhaseStepWaves": 0.1431598317831841
+        },
+        {
+          "PupilSampling": 128,
+          "PhaseResolved": true,
+          "RelativeRmsChange": 0.014607635710124616,
+          "MaximumAbsoluteChange": 0.010591561698852114,
+          "UsesDensePhysicalPupil": false,
+          "MaximumPupilPhaseStepWaves": 0.10487617486649287
+        },
+        {
+          "PupilSampling": 256,
+          "PhaseResolved": true,
+          "RelativeRmsChange": 0.0051140685543232586,
+          "MaximumAbsoluteChange": 0.005702728114586164,
+          "UsesDensePhysicalPupil": false,
+          "MaximumPupilPhaseStepWaves": 0.07716535339163677
+        },
+        {
+          "PupilSampling": 512,
+          "PhaseResolved": true,
+          "RelativeRmsChange": 0.003411334646041223,
+          "MaximumAbsoluteChange": 0.0021157153549123953,
+          "UsesDensePhysicalPupil": false,
+          "MaximumPupilPhaseStepWaves": 0.05599854594121523
+        },
+        {
+          "PupilSampling": 1024,
+          "PhaseResolved": true,
+          "RelativeRmsChange": 0.001889031953321103,
+          "MaximumAbsoluteChange": 0.0015912613697265376,
+          "UsesDensePhysicalPupil": false,
+          "MaximumPupilPhaseStepWaves": 0.0398439330309629
+        }
+      ],
+      "Reason": "The declared pupil-sampling budget did not establish result convergence.",
+      "EvaluatedNominalPupilCells": 8380416,
+      "MaximumNominalPupilCells": 100000000,
+      "RequestedRelativeRmsDeviation": null,
+      "RequestedMaximumAbsoluteDeviation": null
+    }
+  },
+  "series": [],
+  "elapsedSeconds": 28.3222539
+}

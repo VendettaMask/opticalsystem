@@ -27,6 +27,16 @@
 | 三语帮助与计算 PDF | [同源维护和检查方法](DOCUMENTATION_MAINTENANCE.md)、[计算目录](COMPUTATION_COVERAGE.md) |
 | 精度结论的适用范围 | [95 支复跑与专项处置](../validation/rechecks/2026-11-08/menu-all95-current-replay/README.md)、[数值验收规则](NUMERICAL_PARITY.md) |
 
+## 离线手册
+
+| 语言 | 完整指南 | 计算原理 |
+| --- | --- | --- |
+| 简体中文 | [PDF](../output/pdf/Optical-System-Design-Complete-Guide-zh-CN.pdf) | [PDF](../output/pdf/Optical-System-Design-Calculations-zh-CN.pdf) |
+| English | [PDF](../output/pdf/Optical-System-Design-Complete-Guide-en-US.pdf) | [PDF](../output/pdf/Optical-System-Design-Calculations-en-US.pdf) |
+| 日本語 | [PDF](../output/pdf/Optical-System-Design-Complete-Guide-ja-JP.pdf) | [PDF](../output/pdf/Optical-System-Design-Calculations-ja-JP.pdf) |
+
+三语 PDF 来自应用内同源章节；实际命令目录随该次导出的注册集合冻结。后续新增功能以现行正文和应用内帮助为准，重导出与核验方法见[文档维护](DOCUMENTATION_MAINTENANCE.md)。
+
 ## 当前指南与功能契约
 
 - [系统偏振分析](POLARIZATION_ANALYSES.md)：五项偏振分析、独立输入、光瞳积分和相位参考。

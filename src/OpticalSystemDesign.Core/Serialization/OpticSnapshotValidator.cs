@@ -12,6 +12,14 @@ public static class OpticSnapshotValidator
     public const int MinimumSupportedSchemaVersion = 1;
     public const int CurrentSchemaVersion = 11;
 
+    internal static bool HasDynamicVariables(OpticSnapshot snapshot)
+    {
+        bool Model(ComponentSnapshot? component) => component is not null && (component.Kind == "model_glass" || component.Children?.Values.Any(Model) == true);
+        return snapshot.Surfaces?.Any(surface => surface is not null && (surface.Placement?.Break is { } operation
+                && (operation.ChiefRaySolves.Count > 0 || operation.Pickups.Count > 0)
+            || Model(surface.Components?.MaterialBeforeComponent) || Model(surface.Components?.MaterialAfterComponent) || Model(surface.Components?.Coating))) == true;
+    }
+
     private const int MaximumTopLevelItemCount = 100_000;
     private const int MaximumComponentNumberCount = 1_000_000;
     private const int MaximumComponentTextCount = 100_000;
@@ -161,6 +169,7 @@ public static class OpticSnapshotValidator
         }
 
         RequireText(snapshot.Name, "$.name");
+        if (snapshot.SchemaVersion < 11 && HasDynamicVariables(snapshot)) Invalid("$.schemaVersion", "model glasses and dynamic coordinate solves require schema 11");
         if (!Enum.IsDefined(snapshot.LensLengthUnit)) Invalid("$.lensLengthUnit", "unknown prescription length unit");
         if (snapshot.SchemaVersion < 9 && snapshot.LensLengthUnit != LensLengthUnit.Millimeter)
             Invalid("$.lensLengthUnit", "prescription units require schema 9");
@@ -286,7 +295,7 @@ public static class OpticSnapshotValidator
             {
                 if (snapshot.SchemaVersion < 8 || blocked.Count > 8192 || blocked.Distinct(StringComparer.Ordinal).Count() != blocked.Count
                     || blocked.Any(property => property is not ("radius" or "thickness" or "conic" or "semiDiameter")
-                        && !Services.SurfaceShapeParameters.IsShapeProperty(property) && !Services.GradientIndexParameters.IsGradientProperty(property)))
+                        && !Services.SurfaceShapeParameters.IsShapeProperty(property) && !Services.GradientIndexParameters.IsGradientProperty(property) && !Services.ModelGlassParameters.IsProperty(property)))
                     Invalid($"$.surfaces[{index}].blockedVariableProperties", "invalid unsupported variable dependency");
             }
             if (surface.ShapeVariables is { Count: > 0 } shapeVariables)

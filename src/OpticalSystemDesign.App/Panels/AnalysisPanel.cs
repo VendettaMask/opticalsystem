@@ -185,9 +185,9 @@ public sealed partial class AnalysisPanel : UserControl, IDisposable, IDisplaySe
                     ? "已锁定：结果已过期，请解锁后同步"
                     : "结果已过期，请同步");
             }
-            else if (value)
+            else if (_operationStatus.Kind is OperationStatusKind.Failed or OperationStatusKind.Stale)
             {
-                _operationStatus.MarkIdle("已锁定：保留当前结果");
+                return;
             }
             else if (_view is null)
             {
@@ -195,9 +195,21 @@ public sealed partial class AnalysisPanel : UserControl, IDisposable, IDisplaySe
             }
             else
             {
-                _operationStatus.MarkSynced(SyncedStatus);
+                ShowCompletedStatus(_view);
             }
         }
+    }
+
+    private void ShowCompletedStatus(AnalysisViewDto view, string? settingsWarning = null)
+    {
+        if (view.Outcome == AnalysisOutcome.Unavailable)
+            _operationStatus.MarkFailed(UiLocalization.Text("结果不可用"));
+        else if (view.Outcome == AnalysisOutcome.NotApplicable)
+            _operationStatus.MarkIdle(UiLocalization.Text("不适用"));
+        else if (_locked)
+            _operationStatus.MarkIdle("已锁定：保留当前结果");
+        else
+            _operationStatus.MarkSynced(settingsWarning is null ? SyncedStatus : $"已同步；设置未保存：{settingsWarning}");
     }
 
     public void Dispose()
@@ -307,16 +319,7 @@ public sealed partial class AnalysisPanel : UserControl, IDisposable, IDisplaySe
                     cardinalScene);
                 _displayedSourceRevision = result.SourceRevision;
                 _displayedGpuDevice = result.Provenance.GpuDeviceUsed;
-                if (_locked)
-                {
-                    _operationStatus.MarkIdle("已锁定：保留当前结果");
-                }
-                else
-                {
-                    _operationStatus.MarkSynced(settingsPersistenceWarning is null
-                        ? SyncedStatus
-                        : $"已同步；设置未保存：{settingsPersistenceWarning}");
-                }
+                ShowCompletedStatus(result.View, settingsPersistenceWarning);
             });
         }
         catch (OperationCanceledException)
@@ -403,7 +406,8 @@ public sealed partial class AnalysisPanel : UserControl, IDisposable, IDisplaySe
             }
 
             if (args.Category is WorkspaceChangeCategory.Configuration or WorkspaceChangeCategory.Field
-                or WorkspaceChangeCategory.Wavelength or WorkspaceChangeCategory.SystemSettings)
+                or WorkspaceChangeCategory.Wavelength or WorkspaceChangeCategory.SystemSettings
+                || AnalysisKey == "MTF" && args.Category is (WorkspaceChangeCategory.Surface or WorkspaceChangeCategory.Prescription))
                 RefreshConfigurationParameters();
 
             if (_locked)

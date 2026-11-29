@@ -27,7 +27,11 @@ public enum NonSequentialObjectKind
     SourceVolumeEllipse,
     SourceVolumeCylinder,
     OpticalAssembly,
-    Null
+    Null,
+    ConicSurface,
+    ConeShell,
+    TorusSurface,
+    SourceDiode
 }
 
 public enum NonSequentialSourceApertureShape
@@ -69,7 +73,11 @@ public sealed record NonSequentialTraceSettings(
     int RandomSeed,
     bool SplitFresnelRays,
     bool UsePolarization = false,
-    bool CoherentDetection = false);
+    bool CoherentDetection = false,
+    int? MaximumIntersectionsPerRay = null)
+{
+    public bool UseUnpolarizedFresnel { get; init; } = true;
+}
 
 public abstract record NonSequentialObjectParameters
 {
@@ -101,7 +109,10 @@ public sealed record SourcePointParameters(
     int WavelengthNumber,
     double ConeHalfAngleDegrees,
     int LayoutRayCount,
-    int AnalysisRayCount) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
+    int AnalysisRayCount) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount)
+{
+    public Core.NonSequential.PhotometricSourceDistribution? Photometry { get; init; }
+}
 
 public sealed record SourceRectangleParameters(
     double WidthMillimeters,
@@ -148,6 +159,10 @@ public sealed record SourceEllipseParameters(
     double MinimumXHalfWidthMillimeters = 0,
     double MinimumYHalfWidthMillimeters = 0) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
 
+public sealed record SourceDiodeParameters(Core.NonSequential.DiodeAxis X, Core.NonSequential.DiodeAxis Y,
+    double Astigmatism, double PowerWatts, int WavelengthNumber, int LayoutRayCount, int AnalysisRayCount)
+    : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
+
 public sealed record SourceTwoAngleParameters(
     double WidthMillimeters,
     double HeightMillimeters,
@@ -166,7 +181,10 @@ public sealed record SourceRadialParameters(
     double PowerWatts,
     int WavelengthNumber,
     int LayoutRayCount,
-    int AnalysisRayCount) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
+    int AnalysisRayCount,
+    double XHalfWidth = 0,
+    double YHalfWidth = 0,
+    bool CubicAngularProfile = false) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
 
 public sealed record SourceVolumeRectangleParameters(
     double WidthMillimeters,
@@ -204,6 +222,10 @@ public sealed record SourceVolumeCylinderParameters(
     NonSequentialVolumeSourceAngularDistribution AngularDistribution = NonSequentialVolumeSourceAngularDistribution.LegacyForwardCone)
     : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
 
+public sealed record TorusSurfaceParameters(Core.NonSequential.TorusSurfaceParameters Surface) : NonSequentialObjectParameters;
+public sealed record ConeShellParameters(Core.NonSequential.ConeShellParameters Shell) : NonSequentialObjectParameters;
+public sealed record ConicSurfaceParameters(Core.NonSequential.ConicSurfaceParameters Surface) : NonSequentialObjectParameters;
+
 public sealed record PlaneRectangleParameters(
     double WidthMillimeters,
     double HeightMillimeters,
@@ -220,7 +242,10 @@ public sealed record CylinderParameters(
     double RadiusMillimeters,
     double LengthMillimeters,
     string Material,
-    NonSequentialSurfaceBehavior Behavior) : NonSequentialObjectParameters;
+    NonSequentialSurfaceBehavior Behavior) : NonSequentialObjectParameters
+{
+    public Core.NonSequential.CylinderEndPlanes? EndPlanes { get; init; }
+}
 
 public sealed record BoxParameters(
     double WidthMillimeters,
@@ -236,7 +261,11 @@ public sealed record StandardLensParameters(
     double BackConic,
     double CenterThicknessMillimeters,
     double SemiDiameterMillimeters,
-    string Material) : NonSequentialObjectParameters;
+    string Material,
+    double? FrontClearRadius=null,
+    double? BackClearRadius=null,
+    Core.NonSequential.ToroidalLensFootprint? Toroid=null,
+    Core.NonSequential.FresnelLensProfile? Fresnel=null) : NonSequentialObjectParameters;
 
 public sealed record MeshObjectParameters(
     Guid MeshAssetId,
@@ -263,6 +292,10 @@ public sealed record DetectorRectangleParameters(
 {
     public bool RecordColor { get; init; }
     public int PolarizationComponent { get; init; }
+    public double AngularXMinDegrees { get; init; } = -90;
+    public double AngularXMaxDegrees { get; init; } = 90;
+    public double AngularYMinDegrees { get; init; } = -90;
+    public double AngularYMaxDegrees { get; init; } = 90;
 }
 
 public enum OpticalWorkbenchMode
@@ -322,7 +355,7 @@ public sealed record NonSequentialObjectRowDto(
     string Material,
     NonSequentialObjectParameters Parameters,
     string ParameterSummary,
-    NonSequentialSurfaceBsdf? SurfaceBsdf = null);
+    NonSequentialSurfaceBsdf? SurfaceBsdf = null, double? DisplayOpacity = null, bool IntrinsicXyz = false);
 
 public sealed record NonSequentialWavelengthDto(
     int Index,
@@ -341,7 +374,8 @@ public sealed record NonSequentialDocumentDto(
     IReadOnlyList<NonSequentialWavelengthDto> Wavelengths,
     IReadOnlyList<NonSequentialObjectRowDto> Objects,
     NonSequentialTraceSettings TraceSettings,
-    Core.NonSequential.NonSequentialOrganization? Organization = null);
+    Core.NonSequential.NonSequentialOrganization? Organization = null,
+    Core.FileIO.ZemaxNscSource? ZemaxSource = null);
 
 public sealed record NonSequentialObjectUpdateDto(
     Guid Id,
@@ -358,7 +392,7 @@ public sealed record NonSequentialObjectUpdateDto(
     double TiltYDegrees,
     double TiltZDegrees,
     NonSequentialObjectParameters Parameters,
-    NonSequentialSurfaceBsdf? SurfaceBsdf = null);
+    NonSequentialSurfaceBsdf? SurfaceBsdf = null, double? DisplayOpacity = null, bool IntrinsicXyz = false);
 
 public sealed record NonSequentialConversionResultDto(
     int ObjectCount,
@@ -681,7 +715,8 @@ public sealed record OpticalDocumentSnapshot(
     int FieldCount,
     int WavelengthCount,
     double EntrancePupilDiameter = 0,
-    bool IsDirty = false);
+    bool IsDirty = false, LensLengthUnit LensLengthUnit = LensLengthUnit.Millimeter,
+    bool ApertureIsLength = true);
 
 public sealed record MaterialCatalogDto(
     string Manufacturer,
@@ -1008,7 +1043,8 @@ public sealed record SystemSettingsDto(
     string ApodizationKind,
     double FirstApodizationParameter,
     double SecondApodizationParameter,
-    bool ImageSpaceAfocal = false);
+    bool ImageSpaceAfocal = false,
+    LensLengthUnit LensLengthUnit = LensLengthUnit.Millimeter);
 
 public sealed record EnvironmentSettingsDto(
     bool MatchRefractiveIndexData,
@@ -1230,7 +1266,11 @@ public sealed record AnalysisPlotPaneDto(
     AnalysisPlotOptionsDto PlotOptions,
     IReadOnlyList<AnalysisPlotMetricDto>? Metrics = null,
     string Footer = "",
-    AnalysisMatrixCellDto? MatrixCell = null);
+    AnalysisMatrixCellDto? MatrixCell = null)
+{
+    public double? Defocus { get; init; }
+    public AnalysisAxisUnit DefocusUnit { get; init; } = AnalysisAxisUnit.Unspecified;
+}
 
 public sealed record AnalysisMatrixCellDto(int ConfigurationNumber, int FieldNumber, string FieldLabel);
 
@@ -1449,7 +1489,9 @@ public sealed record VisualizationRequestDto(
     bool MarginalAndChiefOnly = false,
     bool IncludeStaleNonSequentialRays = false,
     int? ConfigurationIndex = null,
-    bool IncludeAllConfigurations = false);
+    bool IncludeAllConfigurations = false,
+    Core.Visualization.LayoutRayPattern RayPattern = Core.Visualization.LayoutRayPattern.PupilRing,
+    bool TraceMixedSystem = false);
 
 public sealed record ScenePoint2Dto(double Z, double Y);
 

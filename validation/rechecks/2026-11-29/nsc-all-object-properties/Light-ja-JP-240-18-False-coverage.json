@@ -1,0 +1,278 @@
+[
+  {
+    "Kind": "OpticalAssembly",
+    "Editors": 12,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-geometry",
+      "nsc-section-assembly-face-1",
+      "nsc-section-assembly-face-2",
+      "nsc-section-assembly-face-3",
+      "nsc-section-assembly-face-4",
+      "nsc-section-assembly-face-5",
+      "nsc-section-assembly-face-6"
+    ]
+  },
+  {
+    "Kind": "DetectorRectangle",
+    "Editors": 19,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-geometry",
+      "nsc-section-detector-sampling",
+      "nsc-section-detector-behavior"
+    ]
+  },
+  {
+    "Kind": "SourceRay",
+    "Editors": 30,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-source",
+      "nsc-section-source-geometry",
+      "nsc-section-source-physics"
+    ]
+  },
+  {
+    "Kind": "SourcePoint",
+    "Editors": 25,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-source",
+      "nsc-section-source-geometry",
+      "nsc-section-source-physics"
+    ]
+  },
+  {
+    "Kind": "SourceRectangle",
+    "Editors": 36,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-source",
+      "nsc-section-source-geometry",
+      "nsc-section-source-angular",
+      "nsc-section-source-physics"
+    ]
+  },
+  {
+    "Kind": "SourceGaussian",
+    "Editors": 27,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-source",
+      "nsc-section-source-geometry",
+      "nsc-section-source-physics"
+    ]
+  },
+  {
+    "Kind": "PlaneRectangle",
+    "Editors": 35,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-geometry",
+      "nsc-section-material",
+      "nsc-section-scattering",
+      "nsc-section-bsdf-file",
+      "nsc-section-bsdf-spectrum",
+      "nsc-section-bsdf-cornell",
+      "nsc-section-bsdf-speos"
+    ]
+  },
+  {
+    "Kind": "Sphere",
+    "Editors": 33,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-geometry",
+      "nsc-section-material",
+      "nsc-section-scattering",
+      "nsc-section-bsdf-file",
+      "nsc-section-bsdf-spectrum",
+      "nsc-section-bsdf-cornell",
+      "nsc-section-bsdf-speos"
+    ]
+  },
+  {
+    "Kind": "Cylinder",
+    "Editors": 34,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-geometry",
+      "nsc-section-material",
+      "nsc-section-scattering",
+      "nsc-section-bsdf-file",
+      "nsc-section-bsdf-spectrum",
+      "nsc-section-bsdf-cornell",
+      "nsc-section-bsdf-speos"
+    ]
+  },
+  {
+    "Kind": "Box",
+    "Editors": 35,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-geometry",
+      "nsc-section-material",
+      "nsc-section-scattering",
+      "nsc-section-bsdf-file",
+      "nsc-section-bsdf-spectrum",
+      "nsc-section-bsdf-cornell",
+      "nsc-section-bsdf-speos"
+    ]
+  },
+  {
+    "Kind": "StandardLens",
+    "Editors": 19,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-geometry",
+      "nsc-section-material"
+    ]
+  },
+  {
+    "Kind": "SourceEllipse",
+    "Editors": 36,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-source",
+      "nsc-section-source-geometry",
+      "nsc-section-source-angular",
+      "nsc-section-source-physics"
+    ]
+  },
+  {
+    "Kind": "SourceTwoAngle",
+    "Editors": 29,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-source",
+      "nsc-section-source-geometry",
+      "nsc-section-source-physics"
+    ]
+  },
+  {
+    "Kind": "SourceRadial",
+    "Editors": 27,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-source",
+      "nsc-section-source-geometry",
+      "nsc-section-source-physics"
+    ]
+  },
+  {
+    "Kind": "SourceVolumeRectangle",
+    "Editors": 29,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-source",
+      "nsc-section-source-geometry",
+      "nsc-section-source-angular",
+      "nsc-section-source-physics"
+    ]
+  },
+  {
+    "Kind": "SourceVolumeEllipse",
+    "Editors": 29,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-source",
+      "nsc-section-source-geometry",
+      "nsc-section-source-angular",
+      "nsc-section-source-physics"
+    ]
+  },
+  {
+    "Kind": "SourceVolumeCylinder",
+    "Editors": 29,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-source",
+      "nsc-section-source-geometry",
+      "nsc-section-source-angular",
+      "nsc-section-source-physics"
+    ]
+  },
+  {
+    "Kind": "Null",
+    "Editors": 12,
+    "ViewportWidth": 215,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-geometry"
+    ]
+  },
+  {
+    "Kind": "ConicSurface",
+    "Editors": 19,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-geometry",
+      "nsc-section-material"
+    ]
+  },
+  {
+    "Kind": "ConeShell",
+    "Editors": 17,
+    "ViewportWidth": 199,
+    "ViewportHeight": 705,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-geometry",
+      "nsc-section-material"
+    ]
+  },
+  {
+    "Kind": "Mesh",
+    "Editors": 33,
+    "ViewportWidth": 199,
+    "ViewportHeight": 684,
+    "Sections": [
+      "nsc-section-placement",
+      "nsc-section-material",
+      "nsc-section-mesh-info",
+      "nsc-section-scattering",
+      "nsc-section-bsdf-file",
+      "nsc-section-bsdf-spectrum",
+      "nsc-section-bsdf-cornell",
+      "nsc-section-bsdf-speos"
+    ]
+  }
+]

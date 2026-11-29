@@ -1,0 +1,370 @@
+{
+  "cases": {
+    "beam-expander": {
+      "before": [
+        {
+          "outcome": "Success",
+          "seconds": 0.2568179,
+          "rayCount": 15474
+        },
+        {
+          "outcome": "Success",
+          "seconds": 0.0738436,
+          "rayCount": 15474
+        }
+      ],
+      "reference": [
+        {
+          "outcome": "Success",
+          "seconds": 0.1713403,
+          "rayCount": 3005
+        }
+      ],
+      "after": [
+        {
+          "outcome": "Success",
+          "seconds": 0.1542013,
+          "rayCount": 3005
+        },
+        {
+          "outcome": "Success",
+          "seconds": 0.0121451,
+          "rayCount": 0
+        }
+      ],
+      "nativeCapture": "validation/zemax/2026-r1/afocal-repair-2026-10-24/captures/corrected/0039-002-beam-expander-c1-primary-f0-w0-mtf",
+      "nativeDataSha256": "c5e40e649b32a27231d564abdd812859644ca10907dd324c9dd501df104d48cf",
+      "pointwise": {
+        "Field 1, T": {
+          "count": 300,
+          "maximumChangeFromPreviousFixed64": 5.551115123125783e-16,
+          "maximumDifferenceFromNative": 3.36079357829977e-05,
+          "maximumFrequencyAxisDifference": 4.440892098500626e-16
+        },
+        "Field 1, S": {
+          "count": 300,
+          "maximumChangeFromPreviousFixed64": 3.3306690738754696e-16,
+          "maximumDifferenceFromNative": 3.36079357829977e-05,
+          "maximumFrequencyAxisDifference": 4.440892098500626e-16
+        }
+      },
+      "automatic-gpu-before": [
+        {
+          "seconds": 0.7528967,
+          "outcome": "Success",
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "rayCount": 15474
+        },
+        {
+          "seconds": 0.0692774,
+          "outcome": "Success",
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "rayCount": 15474
+        }
+      ],
+      "automatic-gpu-after": [
+        {
+          "seconds": 0.6033554,
+          "outcome": "Success",
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "rayCount": 3005
+        },
+        {
+          "seconds": 0.0211965,
+          "outcome": "Success",
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "rayCount": 0
+        }
+      ],
+      "desktop-final": [
+        {
+          "seconds": 0.163721,
+          "outcome": "Success",
+          "gpuUsed": null,
+          "rayCount": 3005
+        },
+        {
+          "seconds": 0.0132992,
+          "outcome": "Success",
+          "gpuUsed": null,
+          "rayCount": 0
+        }
+      ]
+    },
+    "double-gauss-5-degree-field": {
+      "before": [
+        {
+          "outcome": "Unavailable",
+          "seconds": 0.4634988,
+          "rayCount": 66173
+        },
+        {
+          "outcome": "Unavailable",
+          "seconds": 0.2621551,
+          "rayCount": 66173
+        }
+      ],
+      "reference": [
+        {
+          "outcome": "Success",
+          "seconds": 0.205559,
+          "rayCount": 3034
+        }
+      ],
+      "after": [
+        {
+          "outcome": "Success",
+          "seconds": 0.1948457,
+          "rayCount": 3034
+        },
+        {
+          "outcome": "Success",
+          "seconds": 0.0162655,
+          "rayCount": 15
+        }
+      ],
+      "nativeCapture": "validation/zemax/2026-r1/objectives-2026-10-20/captures/10-007-double-gauss-5-degree-field-c1-primary-f1-w3-mtf",
+      "nativeDataSha256": "dc9db14e193bd5ea08ce07975341ba2b6efae816faa4028d7c38b44c3e7d9616",
+      "pointwise": {
+        "Field 1, T": {
+          "count": 300,
+          "maximumChangeFromPreviousFixed64": 1.1102230246251565e-16,
+          "maximumDifferenceFromNative": 0.0010729529172995855,
+          "maximumFrequencyAxisDifference": 7.105427357601002e-15
+        },
+        "Field 1, S": {
+          "count": 300,
+          "maximumChangeFromPreviousFixed64": 3.3306690738754696e-16,
+          "maximumDifferenceFromNative": 0.0010729529171734642,
+          "maximumFrequencyAxisDifference": 7.105427357601002e-15
+        }
+      },
+      "automatic-gpu-before": [
+        {
+          "seconds": 0.8437058,
+          "outcome": "Unavailable",
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "rayCount": 66173
+        },
+        {
+          "seconds": 0.3774907,
+          "outcome": "Unavailable",
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "rayCount": 66173
+        }
+      ],
+      "automatic-gpu-after": [
+        {
+          "seconds": 0.5670924,
+          "outcome": "Success",
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "rayCount": 3034
+        },
+        {
+          "seconds": 0.0199607,
+          "outcome": "Success",
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "rayCount": 15
+        }
+      ],
+      "desktop-final": [
+        {
+          "seconds": 0.1932095,
+          "outcome": "Success",
+          "gpuUsed": null,
+          "rayCount": 3034
+        },
+        {
+          "seconds": 0.015749,
+          "outcome": "Success",
+          "gpuUsed": null,
+          "rayCount": 15
+        }
+      ]
+    },
+    "lens-pivoted-about-a-point": {
+      "before": [
+        {
+          "outcome": "Unavailable",
+          "seconds": 0.4974758,
+          "rayCount": 66200
+        },
+        {
+          "outcome": "Unavailable",
+          "seconds": 0.3104465,
+          "rayCount": 66200
+        }
+      ],
+      "reference": [
+        {
+          "outcome": "Unavailable",
+          "seconds": 0.1644176,
+          "rayCount": 3043
+        }
+      ],
+      "after": [
+        {
+          "outcome": "Unavailable",
+          "seconds": 0.1642397,
+          "rayCount": 3043
+        },
+        {
+          "outcome": "Unavailable",
+          "seconds": 0.010897,
+          "rayCount": 19
+        }
+      ],
+      "reason": "FFT MTF：64×64 光瞳采样的相邻节点最大相位差为 0.59324 波，超过 0.5 波。请提高采样后重新计算。",
+      "desktop-final": [
+        {
+          "seconds": 0.1542818,
+          "outcome": "Unavailable",
+          "gpuUsed": null,
+          "rayCount": 3043
+        },
+        {
+          "seconds": 0.0106932,
+          "outcome": "Unavailable",
+          "gpuUsed": null,
+          "rayCount": 19
+        }
+      ]
+    }
+  },
+  "curveFiles": {
+    "after-beam-expander.round0.curves.json": {
+      "retained": "after-beam-expander.round0.curves.json",
+      "sha256": "328fd4dd77f2daed6e695657ae569b1eb6afc95e73ec305c328e16f67a5099c9"
+    },
+    "after-beam-expander.round1.curves.json": {
+      "retained": "after-beam-expander.round0.curves.json",
+      "sha256": "328fd4dd77f2daed6e695657ae569b1eb6afc95e73ec305c328e16f67a5099c9"
+    },
+    "after-double-gauss-5-degree-field.round0.curves.json": {
+      "retained": "after-double-gauss-5-degree-field.round0.curves.json",
+      "sha256": "332f70670ebaffdb4b6563728e07585686ba7899ad4f4aadb630142dcc1bcf5d"
+    },
+    "after-double-gauss-5-degree-field.round1.curves.json": {
+      "retained": "after-double-gauss-5-degree-field.round0.curves.json",
+      "sha256": "332f70670ebaffdb4b6563728e07585686ba7899ad4f4aadb630142dcc1bcf5d"
+    },
+    "after-lens-pivoted-about-a-point.round0.curves.json": {
+      "retained": "after-lens-pivoted-about-a-point.round0.curves.json",
+      "sha256": "a097e9125d906aea9dd903d4b4a3d8c89fe8ac4d33ae3876bfca457ef0a3ce74"
+    },
+    "after-lens-pivoted-about-a-point.round1.curves.json": {
+      "retained": "after-lens-pivoted-about-a-point.round0.curves.json",
+      "sha256": "a097e9125d906aea9dd903d4b4a3d8c89fe8ac4d33ae3876bfca457ef0a3ce74"
+    },
+    "reference-beam-expander.round0.curves.json": {
+      "retained": "reference-beam-expander.round0.curves.json",
+      "sha256": "3eb8d57f0e4ee1c7614706ef381363836d87b2062bdca3c1b0293614b3cecb5b"
+    },
+    "reference-double-gauss-5-degree-field.round0.curves.json": {
+      "retained": "reference-double-gauss-5-degree-field.round0.curves.json",
+      "sha256": "a24c7820a1bfe61b8f0da17d44b327864530a664f713f7e378f0c5ad487177ed"
+    },
+    "reference-lens-pivoted-about-a-point.round0.curves.json": {
+      "retained": "reference-lens-pivoted-about-a-point.round0.curves.json",
+      "sha256": "81dee4e8da33c080ccc965859a5ea6bd91f8d9adb83321b9ff01021228d1c13e"
+    },
+    "before-beam-expander.round0.curves.json": {
+      "retained": "reference-beam-expander.round0.curves.json",
+      "sha256": "3eb8d57f0e4ee1c7614706ef381363836d87b2062bdca3c1b0293614b3cecb5b"
+    },
+    "before-beam-expander.round1.curves.json": {
+      "retained": "reference-beam-expander.round0.curves.json",
+      "sha256": "3eb8d57f0e4ee1c7614706ef381363836d87b2062bdca3c1b0293614b3cecb5b"
+    },
+    "before-double-gauss-5-degree-field.round0.curves.json": {
+      "retained": "before-double-gauss-5-degree-field.round0.curves.json",
+      "sha256": "fd092862d0c6df039360b731632f07322aa55c0843472f5c148d4cc9b082b372"
+    },
+    "before-double-gauss-5-degree-field.round1.curves.json": {
+      "retained": "before-double-gauss-5-degree-field.round0.curves.json",
+      "sha256": "fd092862d0c6df039360b731632f07322aa55c0843472f5c148d4cc9b082b372"
+    },
+    "before-lens-pivoted-about-a-point.round0.curves.json": {
+      "retained": "before-double-gauss-5-degree-field.round0.curves.json",
+      "sha256": "fd092862d0c6df039360b731632f07322aa55c0843472f5c148d4cc9b082b372"
+    },
+    "before-lens-pivoted-about-a-point.round1.curves.json": {
+      "retained": "before-double-gauss-5-degree-field.round0.curves.json",
+      "sha256": "fd092862d0c6df039360b731632f07322aa55c0843472f5c148d4cc9b082b372"
+    },
+    "automatic-gpu-after-beam-expander.round0.curves.json": {
+      "retained": "automatic-gpu-after-beam-expander.round0.curves.json",
+      "sha256": "ade2b04245fe554b41735831dbde41407d18723e00a7a68579a0d6d9e7b891f0"
+    },
+    "automatic-gpu-after-beam-expander.round1.curves.json": {
+      "retained": "automatic-gpu-after-beam-expander.round0.curves.json",
+      "sha256": "ade2b04245fe554b41735831dbde41407d18723e00a7a68579a0d6d9e7b891f0"
+    },
+    "automatic-gpu-after-double-gauss-5-degree-field.round0.curves.json": {
+      "retained": "automatic-gpu-after-double-gauss-5-degree-field.round0.curves.json",
+      "sha256": "543416266249caf6c2c0a43e482f387452055405ad9752b74e9b7c1dae2dea15"
+    },
+    "automatic-gpu-after-double-gauss-5-degree-field.round1.curves.json": {
+      "retained": "automatic-gpu-after-double-gauss-5-degree-field.round0.curves.json",
+      "sha256": "543416266249caf6c2c0a43e482f387452055405ad9752b74e9b7c1dae2dea15"
+    },
+    "automatic-gpu-before-beam-expander.round0.curves.json": {
+      "retained": "automatic-gpu-after-beam-expander.round0.curves.json",
+      "sha256": "ade2b04245fe554b41735831dbde41407d18723e00a7a68579a0d6d9e7b891f0"
+    },
+    "automatic-gpu-before-beam-expander.round1.curves.json": {
+      "retained": "automatic-gpu-after-beam-expander.round0.curves.json",
+      "sha256": "ade2b04245fe554b41735831dbde41407d18723e00a7a68579a0d6d9e7b891f0"
+    },
+    "automatic-gpu-before-double-gauss-5-degree-field.round0.curves.json": {
+      "retained": "before-double-gauss-5-degree-field.round0.curves.json",
+      "sha256": "fd092862d0c6df039360b731632f07322aa55c0843472f5c148d4cc9b082b372"
+    },
+    "automatic-gpu-before-double-gauss-5-degree-field.round1.curves.json": {
+      "retained": "before-double-gauss-5-degree-field.round0.curves.json",
+      "sha256": "fd092862d0c6df039360b731632f07322aa55c0843472f5c148d4cc9b082b372"
+    },
+    "desktop-final-beam-expander.round0.curves.json": {
+      "retained": "after-beam-expander.round0.curves.json",
+      "sha256": "328fd4dd77f2daed6e695657ae569b1eb6afc95e73ec305c328e16f67a5099c9"
+    },
+    "desktop-final-beam-expander.round1.curves.json": {
+      "retained": "after-beam-expander.round0.curves.json",
+      "sha256": "328fd4dd77f2daed6e695657ae569b1eb6afc95e73ec305c328e16f67a5099c9"
+    },
+    "desktop-final-double-gauss-5-degree-field.round0.curves.json": {
+      "retained": "after-double-gauss-5-degree-field.round0.curves.json",
+      "sha256": "332f70670ebaffdb4b6563728e07585686ba7899ad4f4aadb630142dcc1bcf5d"
+    },
+    "desktop-final-double-gauss-5-degree-field.round1.curves.json": {
+      "retained": "after-double-gauss-5-degree-field.round0.curves.json",
+      "sha256": "332f70670ebaffdb4b6563728e07585686ba7899ad4f4aadb630142dcc1bcf5d"
+    },
+    "desktop-final-lens-pivoted-about-a-point.round0.curves.json": {
+      "retained": "after-lens-pivoted-about-a-point.round0.curves.json",
+      "sha256": "a097e9125d906aea9dd903d4b4a3d8c89fe8ac4d33ae3876bfca457ef0a3ce74"
+    },
+    "desktop-final-lens-pivoted-about-a-point.round1.curves.json": {
+      "retained": "after-lens-pivoted-about-a-point.round0.curves.json",
+      "sha256": "a097e9125d906aea9dd903d4b4a3d8c89fe8ac4d33ae3876bfca457ef0a3ce74"
+    }
+  },
+  "tests": {
+    "total": "46",
+    "executed": "46",
+    "passed": "46",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  }
+}

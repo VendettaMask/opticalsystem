@@ -1,0 +1,225 @@
+{
+  "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+  "scopeCount": 28,
+  "classificationCounts": {
+    "presentation_difference": 9,
+    "verified": 6,
+    "settings_difference": 5,
+    "fixed": 6,
+    "missing_native": 2
+  },
+  "unitConversions": [
+    {
+      "field": 1,
+      "nativeDisplayedArcsec": 105.308,
+      "nativeRoundedInMrad": 0.5105475913028302,
+      "currentMrad": 0.5105455143840432,
+      "differenceMrad": -2.0769187870639527e-06
+    },
+    {
+      "field": 2,
+      "nativeDisplayedArcsec": 270.864,
+      "nativeRoundedInMrad": 1.3131857292005333,
+      "currentMrad": 1.3131836346766552,
+      "differenceMrad": -2.094523878115595e-06
+    },
+    {
+      "field": 3,
+      "nativeDisplayedArcsec": 310.479,
+      "nativeRoundedInMrad": 1.505244668972076,
+      "currentMrad": 1.5052436574462624,
+      "differenceMrad": -1.0115258135545702e-06
+    }
+  ],
+  "directXunitAssertions": {
+    "runner": "direct invocation of xUnit assertions; not VSTest",
+    "results": [
+      {
+        "name": "colour field RMS cross-interface 1",
+        "status": "passed"
+      },
+      {
+        "name": "colour field RMS cross-interface 2",
+        "status": "passed"
+      },
+      {
+        "name": "colour field RMS cross-interface 3",
+        "status": "passed"
+      },
+      {
+        "name": "focal reference sphere cross-interface",
+        "status": "passed"
+      },
+      {
+        "name": "angular tangent / finite object grid units",
+        "status": "passed"
+      },
+      {
+        "name": "polychromatic common chief and independent colours",
+        "status": "passed"
+      },
+      {
+        "name": "wrapper and prescription invariance",
+        "status": "passed"
+      },
+      {
+        "name": "8 display / 37 fitted Fringe coefficients cross-interface",
+        "status": "passed"
+      },
+      {
+        "name": "Core fit default / display bounds",
+        "status": "passed"
+      }
+    ]
+  },
+  "vstest": {
+    "status": "aborted before tests connected",
+    "reason": "vstest.console could not connect to testhost after 90 seconds",
+    "evidence": [
+      "logs/vstest.log",
+      "test-results/afocal-rms-reference.trx"
+    ]
+  },
+  "pupilNoisePercent": {
+    "currentMin": -2.3384849627471013e-11,
+    "currentMax": 2.4403033658360185e-11,
+    "nativeDisplayHalfSpan": 1e-05
+  },
+  "zernikeDefinition": {
+    "basis": "Fringe",
+    "displayedTerms": 8,
+    "fittedTerms": 37,
+    "coefficientTableSameDensity": 12,
+    "nativePrivateCompleteBasisUnknown": true
+  },
+  "rmsFieldMapResidual": {
+    "currentAlignedMinWaves": 0.13692850555993924,
+    "currentAlignedMaxWaves": 0.7368608171213207,
+    "nativeDisplayedMinWaves": 0.1364,
+    "nativeDisplayedMaxWaves": 0.7385,
+    "nativeSamplingAndReferenceNotFullyIdentified": true,
+    "note": "20 samples are a check, not an identified complete native alignment; product renders 19x19 cells for 20x20 nodes."
+  },
+  "captureNote": "10 new PNGs were visually inspected with the product AnalysisPresentationKind. RMS maps reuse previously calculated unrounded AnalysisData and original Runtime formatting after the repeated 45/120-second capture work budget timed out. Other plots were calculated normally. Through Focus uses final typed-unit App DLL and its actual matrix caption was asserted D. No foreground/native environment operated.",
+  "fullFieldAberrationOriginalScalarInvariance": true,
+  "evidenceValidation": [],
+  "rms-vs-field-latest-legend-check.json": {
+    "key": "RMS vs Field",
+    "checkboxes": 4,
+    "polyToggleHiddenCurveCount": 3,
+    "polyToggleRestoredCurveCount": 4,
+    "status": "passed"
+  },
+  "rms-wavefront-vs-field-latest-legend-check.json": {
+    "key": "RMS Wavefront vs Field",
+    "checkboxes": 4,
+    "polyToggleHiddenCurveCount": 3,
+    "polyToggleRestoredCurveCount": 4,
+    "status": "passed"
+  },
+  "fieldCurvatureNativeRoundedSummary": {
+    "primaryAxialDiopters": 0.08815618497249261,
+    "primarySagittalChangeDiopters": 0.5284054701030314,
+    "nativeDisplayedSagittalChange": 0.5284,
+    "primaryTangentialChangeDiopters": 0.21941927134636702,
+    "nativeDisplayedTangentialChange": 0.2194,
+    "primaryMaximumDistortionPercent": 0.9683295816299619,
+    "nativeDisplayedMaximumDistortionPercent": 0.9683,
+    "allWavelengthsMaximumDistortionPercent": 1.1123829198896424
+  },
+  "throughFocusActualPanelUnits": {
+    "status": "passed",
+    "caption": "←  离焦：D  →",
+    "defocusUnit": "D",
+    "spotCoordinateUnit": "mrad"
+  },
+  "recordedMapRendering": [
+    {
+      "mode": "re-render recorded product AnalysisData through original Runtime formatting and product presentation kind",
+      "source": "rms-field-map-latest.json",
+      "presentationKind": "RmsFieldMap"
+    },
+    {
+      "mode": "re-render recorded product AnalysisData through original Runtime formatting and product presentation kind",
+      "source": "rms-field-map-aligned.json",
+      "presentationKind": "RmsFieldMap"
+    }
+  ],
+  "newCaptures": [
+    {
+      "path": "rms-vs-field-latest.png",
+      "width": 1260,
+      "height": 900,
+      "sha256": "ada629b6135af01cedf3f4eea558466b1d220b89672666ba1aef77cab5a2730a",
+      "visuallyInspected": true
+    },
+    {
+      "path": "rms-wavefront-vs-field-latest.png",
+      "width": 1260,
+      "height": 900,
+      "sha256": "76bf082b42d52866ac529edcb53e53e019a78635745f2edff4afda50a3bd8bcb",
+      "visuallyInspected": true
+    },
+    {
+      "path": "zernike-vs-field-latest.png",
+      "width": 1260,
+      "height": 900,
+      "sha256": "4f729f28b854e24bbf454ed7a653bce03661407d8dff5ae4b56817ab076badc5",
+      "visuallyInspected": true
+    },
+    {
+      "path": "rms-vs-focus-latest.png",
+      "width": 1260,
+      "height": 900,
+      "sha256": "b7837dc713e29f136707c2d43a1cdc2716a6daa85dc5499b579e9e0fbd7b89a9",
+      "visuallyInspected": true
+    },
+    {
+      "path": "rms-field-map-latest.png",
+      "width": 1260,
+      "height": 900,
+      "sha256": "c75be005b78bd3bad9a7c1a47a2d1ee10745975f32f1730c41a0ffe3f017504c",
+      "visuallyInspected": true
+    },
+    {
+      "path": "rms-vs-wavelength-aligned.png",
+      "width": 1260,
+      "height": 900,
+      "sha256": "c71966b0d78fcfae774ba69767613e8e5d3b0df3b018192ff9dfdcb5d03eb086",
+      "visuallyInspected": true
+    },
+    {
+      "path": "through-focus-aligned.png",
+      "width": 1260,
+      "height": 900,
+      "sha256": "0e25a7c2146de9d1f3a6b7626753f0b018068d060c794d7e698dea864562a494",
+      "visuallyInspected": true
+    },
+    {
+      "path": "full-field-aberration-aligned.png",
+      "width": 1260,
+      "height": 900,
+      "sha256": "b46a9d56d41dba0ae8699c710e6a950246802963418895e41a89bfa0c9c76b8a",
+      "visuallyInspected": true
+    },
+    {
+      "path": "grid-distortion-latest.png",
+      "width": 1260,
+      "height": 900,
+      "sha256": "ca45cc95b0737ca6f5bc5d408a079d3937a61d1782533cc8d75e982f70e93417",
+      "visuallyInspected": true
+    },
+    {
+      "path": "rms-field-map-20-sample-check.png",
+      "width": 1260,
+      "height": 900,
+      "sha256": "86992cf51a3131bfc1071442c0efd51ea8298d6094de2dc7d7efe73477c82b7b",
+      "visuallyInspected": true
+    }
+  ],
+  "runtimeAssemblyIdentityAtFinalThroughFocusCapture": {
+    "OpticalSystemDesign.App.dll": "8b404d8b2e0b06e667d6bb1ccc87cf96064c0a84161aba477b99254cc84979c0",
+    "OpticalSystemDesign.Application.dll": "c07424ffcc1fba363fe56c647c0263955cfe80a6616edb4c8c4085ebce20ab4f",
+    "OpticalSystemDesign.Core.dll": "e2b96504fba7b8f61941ee546ea3eb09c9b1758fcc68a686fe66fc0b1c064a49"
+  }
+}

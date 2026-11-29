@@ -29,6 +29,10 @@ public sealed record TraceRequest
 
     public bool NormalizeOpticalPathDifference { get; init; }
 
+    /// <summary>Evaluate surface optical-phase contributions. Set false only when consuming
+    /// intersections, directions and power; phase/OPD fields then have no phase-inclusive meaning.</summary>
+    public bool ComputeOpticalPhase { get; init; } = true;
+
     public int ParallelThreshold { get; init; } = 64;
 
     public int MaxDegreeOfParallelism { get; init; } = -1;

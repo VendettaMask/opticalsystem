@@ -37,9 +37,11 @@ public sealed class SimpleCoatingModel : ICoatingModel
 
     public RealRay Apply(RealRay ray, SurfaceInteractionContext context)
     {
-        var factor = context.IsReflective ? Reflectance : Transmittance;
-        return ray with { Intensity = ray.Intensity * factor };
+        return ray with { Intensity = ApplyIntensity(ray.Intensity, context.IsReflective) };
     }
+
+    internal double ApplyIntensity(double intensity, bool isReflective) =>
+        intensity * (isReflective ? Reflectance : Transmittance);
 
     public ICoatingModel Clone() => new SimpleCoatingModel(Transmittance, Reflectance);
 }

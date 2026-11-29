@@ -19,9 +19,9 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
     private readonly DataGrid _grid;
     private readonly TextBlock _summary = new() { TextWrapping = TextWrapping.Wrap, MaxWidth = 520 };
     private readonly ComboBox _addKind = new() { MinWidth = 145 };
-    private readonly ComboBox _kind = new() { MinWidth = 150 };
-    private readonly ComboBox _reference = new() { MinWidth = 165 };
-    private readonly ComboBox _container = new() { MinWidth = 165 };
+    private readonly ComboBox _kind = new() { Name = "nsc-object-kind" };
+    private readonly ComboBox _reference = new() { Name = "nsc-object-reference" };
+    private readonly ComboBox _container = new() { Name = "nsc-object-container" };
     private readonly CheckBox _visible = new() { Content = "可见" };
     private readonly StackPanel _parameters = new() { Spacing = 6 };
     private readonly Dictionary<string, Control> _fields = new(StringComparer.Ordinal);
@@ -40,6 +40,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         ["bsdf-speos-base"] = "550",
         ["bsdf-astm-log-scale"] = "0.000001"
     };
+    private readonly DockPanel _nativeWorkspace;
+    private NonSequentialSourcePanel? _sourcePanel;
     private bool _loading;
     private bool _disposed;
 
@@ -63,7 +65,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         foreach (var picker in new[] { _kind, _addKind })
             picker.ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<NonSequentialObjectKind>((item, _) =>
             {
-                var label = new TextBlock();
+                var label = new TextBlock { TextWrapping = TextWrapping.Wrap };
                 UiLocalization.BindLanguage(label, () => label.Text = KindLabel(item));
                 return label;
             });
@@ -80,6 +82,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         DockPanel.SetDock(status, Avalonia.Controls.Dock.Bottom);
         root.Children.Add(status);
         root.Children.Add(body);
+        _nativeWorkspace = root;
         Content = root;
 
         _grid.SelectionChanged += (_, _) => TableSelectionChanged();
@@ -90,11 +93,11 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             _analysis.LayoutSessionChanged += AnalysisChanged;
         }
         Refresh(false);
-        UiLocalization.BindLanguage(this, RefreshSelectionSummary);
+        UiLocalization.BindLanguage(this, () => { if (!_disposed) { RefreshSelectionSummary(); UpdateTaskState(); } });
         foreach (var picker in new[] { _reference, _container })
             picker.ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<ObjectChoice>((item, _) =>
             {
-                var label = UiLocalization.Preserve(new TextBlock());
+                var label = UiLocalization.Preserve(new TextBlock { TextWrapping = TextWrapping.Wrap });
                 UiLocalization.BindLanguage(label, () => label.Text = item is null ? string.Empty
                     : item.Id is null ? UiLocalization.Text("全局") : item.Label);
                 return label;
@@ -265,32 +268,44 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             Spacing = 6,
             Children =
             {
-                PropertyLine("类型", _kind), PropertyLine("参考", _reference), PropertyLine("包含于", _container)
+                InspectorLine("类型", _kind), InspectorLine("参考", _reference), InspectorLine("包含于", _container)
             }
         };
-        var apply = CommandButton("应用对象属性");
+        var apply = CommandButton("应用");
+        UiLocalization.BindLanguage(apply, () =>
+        {
+            ToolTip.SetTip(apply, UiLocalization.Text("应用对象属性"));
+            Avalonia.Automation.AutomationProperties.SetName(apply, UiLocalization.Text("应用对象属性"));
+        });
         apply.Name = "nsc-apply";
         apply.HorizontalAlignment = HorizontalAlignment.Stretch;
+        apply.HorizontalContentAlignment = HorizontalAlignment.Center;
         apply.Click += (_, _) => ApplyProperties();
         var panel = new Grid
         {
-            Margin = new Avalonia.Thickness(14, 10),
+            Margin = new Avalonia.Thickness(12, 10),
             RowDefinitions = new RowDefinitions("Auto,*,Auto"),
             Children =
             {
                 _propertyTitle
             }
         };
-        var fields = new StackPanel { Spacing = 10, Margin = new Avalonia.Thickness(0, 12, 0, 10), Children = { _parameters } };
+        var fields = new StackPanel { Margin = new Avalonia.Thickness(0, 8, 6, 12), Children = { _parameters } };
         var scroll = new ScrollViewer
         {
+            Name = "nsc-inspector-scroll",
+            ClipToBounds = true,
+            // Keep the scrollbar beside the editors rather than painted over their right edge.
+            AllowAutoHide = false,
             Content = fields,
             VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
         };
         Grid.SetRow(scroll, 1); panel.Children.Add(scroll);
-        Grid.SetRow(apply, 2); panel.Children.Add(apply);
-        var border = new Border { BorderThickness = new Avalonia.Thickness(1, 0, 0, 0), Child = panel };
+        var footer = new Border { Name = "nsc-inspector-footer", Padding = new Avalonia.Thickness(0, 8, 0, 0), BorderThickness = new Avalonia.Thickness(0, 1, 0, 0), Child = apply };
+        footer.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
+        Grid.SetRow(footer, 2); panel.Children.Add(footer);
+        var border = new Border { Name = "nsc-object-inspector", BorderThickness = new Avalonia.Thickness(1, 0, 0, 0), Child = panel };
         border.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.SubtleSurface);
         border.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
         return border;
@@ -335,11 +350,12 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             _visible.IsChecked = row.Visible;
             var geometryStart = _parameters.Children.Count;
             AddParameterFields(row.Parameters);
-            GroupParameterFields(geometryStart, row.Parameters is SourceParameters ? "光源参数"
-                : row.Kind == NonSequentialObjectKind.DetectorRectangle ? "探测器参数" : "几何与材料");
+            if (row.Parameters is SourceParameters) GroupSourceFields(geometryStart);
+            else GroupObjectFields(geometryStart, row.Parameters);
             if (row.Kind is NonSequentialObjectKind.PlaneRectangle or NonSequentialObjectKind.Sphere
                 or NonSequentialObjectKind.Cylinder or NonSequentialObjectKind.Box or NonSequentialObjectKind.Mesh)
             {
+                var scatteringStart = _parameters.Children.Count;
                 Field("lambertian", "Lambertian 方向散射", row.SurfaceBsdf?.Kind == NonSequentialBsdfKind.LambertianReflection);
                 Field("diffuseReflectance", "漫反射率 ρ (0–1)", row.SurfaceBsdf?.Kind == NonSequentialBsdfKind.LambertianReflection ? row.SurfaceBsdf.Reflectance : .5);
                 var lambertian = (CheckBox)_fields["lambertian"]; var reflectance = _fields["diffuseReflectance"];
@@ -347,12 +363,14 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                     "实测模型直接使用文件中的 BRDF/BTDF；此反射率只用于 Lambertian。");
                 lambertian.PropertyChanged += (_, args) => { if (args.Property == CheckBox.IsCheckedProperty) RefreshReflectanceAvailability(); };
                 RefreshReflectanceAvailability();
-                _parameters.Children.Add(new TextBlock { Text = "不透明表面：ρ 反射，其余吸收；替代整个表面反射，不与 Fresnel 叠加。", TextWrapping = TextWrapping.Wrap });
+                _parameters.Children.Add(new TextBlock { Tag = "bsdf-basic-note", Text = "不透明表面：ρ 反射，其余吸收；替代整个表面反射，不与 Fresnel 叠加。", TextWrapping = TextWrapping.Wrap });
                 var sideChoices = new[] { new BsdfSideChoice("仅正面", BsdfImportSides.Front), new BsdfSideChoice("仅背面", BsdfImportSides.Back), new BsdfSideChoice("正反相同（显式声明）", BsdfImportSides.BothDeclaredIdentical) };
-                var sideChoice = new ComboBox { Name = "nsc-bsdf-import-side", ItemsSource = sideChoices, SelectedItem = sideChoices.Single(c => c.Side == _bsdfImportSide), MinWidth = 200 };
+                var sideChoice = new ComboBox { Name = "nsc-bsdf-import-side", ItemsSource = sideChoices, SelectedItem = sideChoices.Single(c => c.Side == _bsdfImportSide) };
+                InspectorChoices(sideChoice, item => ((BsdfSideChoice)item).Label);
                 sideChoice.SelectionChanged += (_, _) => { if (sideChoice.SelectedItem is BsdfSideChoice choice) _bsdfImportSide = choice.Side; };
                 _fields["bsdfImportSide"] = sideChoice;
-                _parameters.Children.Add(new StackPanel { Children = { new TextBlock { Text = "商业文件入射侧（CSV 使用文件自身定义）" }, sideChoice } });
+                var sideRow = InspectorLine("商业文件入射侧（CSV 使用文件自身定义）", sideChoice);
+                sideRow.Tag = "bsdf-file-side"; _parameters.Children.Add(sideRow);
                 Field("bsdf-zemax-wave", "单色波长 / Cornell 波段 (nm)", _bsdfImportText["bsdf-zemax-wave"]);
                 Field("bsdf-astm-incidence", "Cornell 入射角 (°，空白为全部)", _bsdfImportText["bsdf-astm-incidence"]);
                 Field("bsdf-astm-log", "Cornell 对数角插值（新模型）", _bsdfImportOptions.AstmLogInterpolationScalePerSteradian is not null);
@@ -361,7 +379,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Field("bsdf-zemax-ni", "正面入射折射率（Zemax / 镜面增强）", _bsdfImportText["bsdf-zemax-ni"]);
                 Field("bsdf-zemax-nt", "正面出射折射率（Zemax / 镜面增强）", _bsdfImportText["bsdf-zemax-nt"]);
                 Field("bsdf-zemax-xyz", "XYZ 辐射度校准 JSON 路径", _bsdfImportText["bsdf-zemax-xyz"]);
-                var calibration = new Button { Content = "选择 XYZ 校准文件", HorizontalAlignment = HorizontalAlignment.Left };
+                var calibration = InspectorButton("选择 XYZ 校准文件"); calibration.Tag = "bsdf-calibration";
                 calibration.Click += async (_, _) =>
                 {
                     if (TopLevel.GetTopLevel(this)?.StorageProvider is not { } storage) return;
@@ -374,23 +392,25 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Field("bsdf-speos-height", "锥内背景高度 / 本切片峰值", _bsdfImportText["bsdf-speos-height"]);
                 Field("bsdf-speos-white", "White Specular（需镜面锥）", _bsdfImportOptions.SpeosPeak?.WhiteReferenceNanometers is not null);
                 Field("bsdf-speos-base", "White Specular 基准波长 (nm)", _bsdfImportText["bsdf-speos-base"]);
-                _parameters.Children.Add(new TextBlock { Text = "XYZ 须用实测辐射度校准；镜面峰采用守恒的斜率配准，背景固定。Cornell 光谱文件可选择原实测波段；未测极角范围按零支持保存，不代表物理散射为零。校准与散射数据随工程和相机实验冻结。", TextWrapping = TextWrapping.Wrap });
+                _parameters.Children.Add(new TextBlock { Tag = "bsdf-spectrum-note", Text = "XYZ 须用实测辐射度校准；镜面峰采用守恒的斜率配准，背景固定。Cornell 光谱文件可选择原实测波段；未测极角范围按零支持保存，不代表物理散射为零。校准与散射数据随工程和相机实验冻结。", TextWrapping = TextWrapping.Wrap });
                 if (row.SurfaceBsdf?.MeasuredData?.Coordinates == 1)
                 {
                     var axis = row.SurfaceBsdf.MaterialAxis ?? new();
                     Field("bsdf-axis-x", "局部材料轴 X", axis.X); Field("bsdf-axis-y", "局部材料轴 Y", axis.Y); Field("bsdf-axis-z", "局部材料轴 Z", axis.Z);
                 }
-                var import = CommandButton("导入 BSDF 文件"); import.Name = "nsc-bsdf-import";
+                var import = InspectorButton("导入 BSDF 文件"); import.Name = "nsc-bsdf-import";
                 import.Click += async (_, _) => await PickMeasuredBsdfAsync();
-                var clear = CommandButton("清除 BSDF"); clear.Name = "nsc-bsdf-clear";
+                var clear = InspectorButton("清除 BSDF"); clear.Name = "nsc-bsdf-clear";
                 clear.Click += (_, _) => { _service.UpdateObject(row.ToUpdate() with { SurfaceBsdf = null }); Refresh(select: row.Id); };
-                _parameters.Children.Add(new WrapPanel { Children = { import, clear } });
+                var fileActions = new Grid { Tag = "bsdf-file-actions", ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 6 };
+                Grid.SetColumn(clear, 1); fileActions.Children.Add(import); fileActions.Children.Add(clear); _parameters.Children.Add(fileActions);
                 _parameters.Children.Add(new TextBlock { Text = "BTDF 使用正反两侧数据与折射交互；测量分布包含全部反射/透射，不再叠加 Fresnel。", TextWrapping = TextWrapping.Wrap });
                 if (row.SurfaceBsdf?.MeasuredData is { } data)
                 {
                     _parameters.Children.Add(new TextBlock { Name = "nsc-bsdf-info", Text = $"{data.Name} · {data.Points.Count:N0}\n{data.SourceFileName} · {data.SourceFormat ?? "CSV v1"}\nSHA-256 {data.SourceSha256}", TextWrapping = TextWrapping.Wrap });
-                    if (data.ImportNotes is { } notes) _parameters.Children.Add(new Expander { Header = UiLocalization.Text("文件导入说明"), Content = new TextBlock { Text = notes, TextWrapping = TextWrapping.Wrap }, HorizontalContentAlignment = HorizontalAlignment.Stretch });
+                    if (data.ImportNotes is { } notes) _parameters.Children.Add(PropertySection("bsdf-notes", "文件导入说明", UiLocalization.Preserve(new TextBlock { Text = notes, TextWrapping = TextWrapping.Wrap }), expanded: false));
                 }
+                GroupScatteringFields(scatteringStart, row.SurfaceBsdf?.MeasuredData is not null);
             }
             RefreshSelectionSummary();
         }
@@ -407,7 +427,15 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             case SourceRayParameters p:
                 Source(p); Vector("origin", "局部起点", p.Origin); Vector("direction", "局部方向", p.Direction); break;
             case SourcePointParameters p:
-                Source(p); Field("cone", "圆锥半角 (°)", p.ConeHalfAngleDegrees); break;
+                Source(p);
+                if (p.Photometry is null) Field("cone", "圆锥半角 (°)", p.ConeHalfAngleDegrees);
+                else
+                {
+                    Field("photometry", "IES 配光数据", p.Photometry.Text);
+                    var text = (TextBox)_fields["photometry"];
+                    text.AcceptsReturn = true; text.TextWrapping = TextWrapping.NoWrap; text.Height = 180;
+                }
+                break;
             case SourceRectangleParameters p:
                 Source(p); Field("width", "宽度 (mm)", p.WidthMillimeters); Field("height", "高度 (mm)", p.HeightMillimeters);
                 Field("cone", "兼容圆锥半角 (°)", p.AngularHalfAngleDegrees); SurfaceSourceDistribution(p); break;
@@ -417,12 +445,27 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             case SourceEllipseParameters p:
                 Source(p); Field("width", "宽度 (mm)", p.WidthMillimeters); Field("height", "高度 (mm)", p.HeightMillimeters);
                 Field("cone", "兼容圆锥半角 (°)", p.AngularHalfAngleDegrees); SurfaceSourceDistribution(p); break;
+            case SourceDiodeParameters p:
+                Source(p);
+                Field("astigmatism", "像散距离 (mm)", p.Astigmatism);
+                foreach (var (axis, a) in new[] { ("X", p.X), ("Y", p.Y) })
+                {
+                    Field(axis + "count", axis + " 方向个数", a.Count);
+                    Field(axis + "spacing", axis + " 间距 (mm)", a.Spacing);
+                    Field(axis + "angle", axis + " 发散角 (°)", a.DivergenceDegrees);
+                    Field(axis + "angularExp", axis + " 角度超高斯因子", a.AngularExponent);
+                    Field(axis + "width", axis + " 半宽 (mm)", a.HalfWidth);
+                    Field(axis + "sigma", axis + " 空间高斯宽度 (mm)", a.SpatialWidth);
+                    Field(axis + "spatialExp", axis + " 空间超高斯因子", a.SpatialExponent);
+                }
+                break;
             case SourceTwoAngleParameters p:
                 Source(p); Field("width", "宽度 (mm)", p.WidthMillimeters); Field("height", "高度 (mm)", p.HeightMillimeters);
                 Field("shape", "发光面形状", p.Shape); Field("angleX", "X 发散半角 (°)", p.AngularHalfAngleXDegrees);
                 Field("angleY", "Y 发散半角 (°)", p.AngularHalfAngleYDegrees); break;
             case SourceRadialParameters p:
-                Source(p); Field("samples", "角度:相对强度", string.Join("; ", p.Samples.Select(sample =>
+                Source(p); Field("rx", "X 半宽 (mm)", p.XHalfWidth); Field("ry", "Y 半宽 (mm)", p.YHalfWidth);
+                Field("samples", "角度:相对强度", string.Join("; ", p.Samples.Select(sample =>
                     $"{sample.AngleDegrees.ToString("G17", CultureInfo.InvariantCulture)}:{sample.RelativeIntensity.ToString("G17", CultureInfo.InvariantCulture)}"))); break;
             case SourceVolumeRectangleParameters p:
                 Source(p); Field("width", "宽度 (mm)", p.WidthMillimeters); Field("height", "高度 (mm)", p.HeightMillimeters);
@@ -436,6 +479,19 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Source(p); Field("radiusX", "X 半径 (mm)", p.RadiusXMillimeters); Field("radiusY", "Y 半径 (mm)", p.RadiusYMillimeters);
                 Field("length", "轴向长度 (mm)", p.LengthMillimeters); Field("cone", "兼容圆锥半角 (°)", p.AngularHalfAngleDegrees);
                 VolumeSourceDistribution(p.AngularDistribution); break;
+            case TorusSurfaceParameters p:
+                Field("major", "旋转半径 (mm)", p.Surface.MajorRadius); Field("minor", "截面半径 (mm)", p.Surface.MinorRadius);
+                Field("start", "起始角 (°)", p.Surface.StartDegrees); Field("stop", "结束角 (°)", p.Surface.StopDegrees);
+                Field("behavior", "交互", p.Surface.Behavior); Field("solid", "封闭实体", p.Surface.Solid); Field("material", "材料", p.Surface.Material); break;
+            case ConeShellParameters p:
+                Field("z1", "前端 Z (mm)", p.Shell.Z1); Field("r1", "前端半径 (mm)", p.Shell.R1);
+                Field("z2", "后端 Z (mm)", p.Shell.Z2); Field("r2", "后端半径 (mm)", p.Shell.R2);
+                Field("behavior", "交互", p.Shell.Behavior); break;
+            case ConicSurfaceParameters p:
+                Field("radius", "曲率半径 (mm)", p.Surface.Radius); Field("conic", "圆锥系数", p.Surface.Conic);
+                Field("ax", "X 外半宽 (mm)", p.Surface.OuterX); Field("ay", "Y 外半宽 (mm)", p.Surface.OuterY);
+                Field("ix", "X 内半宽 (mm)", p.Surface.InnerX); Field("iy", "Y 内半宽 (mm)", p.Surface.InnerY);
+                Field("behavior", "交互", p.Surface.Behavior); break;
             case PlaneRectangleParameters p:
                 Field("width", "宽度 (mm)", p.WidthMillimeters); Field("height", "高度 (mm)", p.HeightMillimeters);
                 Field("behavior", "交互", p.Behavior); Field("before", "前侧材料", p.MaterialBefore); Field("after", "后侧材料", p.MaterialAfter); break;
@@ -443,18 +499,16 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Field("radius", "半径 (mm)", p.RadiusMillimeters); Field("material", "材料", p.Material); Field("behavior", "交互", p.Behavior); break;
             case CylinderParameters p:
                 Field("radius", "半径 (mm)", p.RadiusMillimeters); Field("length", "长度 (mm)", p.LengthMillimeters);
-                Field("material", "材料", p.Material); Field("behavior", "交互", p.Behavior); break;
+                Field("material", "材料", p.Material); Field("behavior", "交互", p.Behavior);
+                Field("endPlanes", "倾斜端面（前端为参考点）", p.EndPlanes is not null);
+                var caps = p.EndPlanes ?? new Core.NonSequential.CylinderEndPlanes();
+                Field("frontTiltX", "前端 X 方向倾斜 (°)", caps.FrontTiltXDegrees); Field("frontTiltY", "前端 Y 方向倾斜 (°)", caps.FrontTiltYDegrees);
+                Field("backTiltX", "后端 X 方向倾斜 (°)", caps.BackTiltXDegrees); Field("backTiltY", "后端 Y 方向倾斜 (°)", caps.BackTiltYDegrees); break;
             case BoxParameters p:
                 Field("width", "宽度 (mm)", p.WidthMillimeters); Field("height", "高度 (mm)", p.HeightMillimeters); Field("length", "长度 (mm)", p.LengthMillimeters);
                 Field("material", "材料", p.Material); Field("behavior", "交互", p.Behavior); break;
             case OpticalAssemblyParameters p:
-                _parameters.Children.Add(new TextBlock { Text = "完整顺序光学组件。各面处方随工程冻结；修改处方后重新转换。", TextWrapping = TextWrapping.Wrap });
-                foreach (var face in p.Assembly.Interfaces)
-                {
-                    _parameters.Children.Add(new TextBlock { Name = $"nsc-interface-{face.SourceSurfaceNumber}", Text = $"S{face.SourceSurfaceNumber} {face.SourceLabel} · z={face.VertexZMillimeters:G8} mm · SD={face.SemiDiameterMillimeters:G6} / 机械半径={face.MechanicalSemiDiameterMillimeters:G6} mm · 旋转={face.RollDegrees:G6}° · {face.MaterialBeforeName} → {face.MaterialAfterName} · {face.Coating.Kind} · {(face.Aperture?.Kind ?? "无显式光阑")}", TextWrapping = TextWrapping.Wrap });
-                    if (face.Frame is { } frame)
-                        _parameters.Children.Add(new TextBlock { Name = $"nsc-frame-{face.SourceSurfaceNumber}", Text = $"{face.GeometryKind} · {face.SurfaceGeometry!.Coefficients.Count} 个系数 · XYZ=({frame.Origin.X:G8}, {frame.Origin.Y:G8}, {frame.Origin.Z:G8}) mm · 轴=({frame.AxisZ.X:G6}, {frame.AxisZ.Y:G6}, {frame.AxisZ.Z:G6})", TextWrapping = TextWrapping.Wrap });
-                }
+                AddAssemblyProperties(p);
                 break;
             case StandardLensParameters p:
                 Field("frontRadius", "前半径 (mm)", p.FrontRadiusMillimeters); Field("backRadius", "后半径 (mm)", p.BackRadiusMillimeters);
@@ -465,6 +519,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Field("behavior", "交互", p.Behavior); Field("material", "材料", p.Material); Field("twoSided", "双面相交", p.TwoSided);
                 _parameters.Children.Add(new TextBlock
                 {
+                    Tag = "mesh-info", Name = "nsc-mesh-info",
                     Text = $"{p.OriginalFileName}\n{p.VertexCount} 顶点 · {p.TriangleCount} 三角形 · {(p.IsClosed ? "闭合" : "开放")}\nSHA-256 {p.Sha256}",
                     TextWrapping = TextWrapping.Wrap
                 });
@@ -473,14 +528,19 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Field("width", "宽度 (mm)", p.WidthMillimeters); Field("height", "高度 (mm)", p.HeightMillimeters);
                 Field("pixelsX", "X 像素", p.PixelsX); Field("pixelsY", "Y 像素", p.PixelsY);
                 Field("frontOnly", "仅接收正面", p.FrontOnly); Field("absorb", "吸收终止", p.Absorb);
-                Field("normalizeCoherent", "相干功率按总功率归一", p.NormalizeCoherentPower); break;
+                Field("normalizeCoherent", "相干功率按总功率归一", p.NormalizeCoherentPower);
+                Field("angleXMin", "X 最小角度 (°)", p.AngularXMinDegrees); Field("angleXMax", "X 最大角度 (°)", p.AngularXMaxDegrees);
+                Field("angleYMin", "Y 最小角度 (°)", p.AngularYMinDegrees); Field("angleYMax", "Y 最大角度 (°)", p.AngularYMaxDegrees);
+                Field("polarizationComponent", "偏振分量 (0–9)", p.PolarizationComponent); break;
+            case NullObjectParameters:
+                _parameters.Children.Add(new TextBlock { Text = "坐标参考仅定义位置与方向，不参与表面求交。", TextWrapping = TextWrapping.Wrap }); break;
         }
     }
 
     private void Source(SourceParameters p)
     {
         Field("power", "功率 (W)", p.PowerWatts);
-        Field("wavelength", "波长编号（0=按权重抽样）", p.WavelengthNumber);
+        Field("wavelength", "波长编号", p.WavelengthNumber, "0：按光谱权重抽样");
         Field("layout", "布局射线数", p.LayoutRayCount);
         Field("analysis", "分析射线数", p.AnalysisRayCount);
         var physics = p.Physics ?? new();
@@ -585,22 +645,36 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
     private NonSequentialObjectParameters ReadParameters(NonSequentialObjectParameters value) => value switch
     {
         SourceRayParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), Origin = V("origin"), Direction = V("direction") },
-        SourcePointParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), ConeHalfAngleDegrees = D("cone") },
+        SourcePointParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), ConeHalfAngleDegrees = p.Photometry is null ? D("cone") : p.ConeHalfAngleDegrees, Photometry = p.Photometry is null ? null : new Core.NonSequential.PhotometricSourceDistribution(S("photometry")) },
         SourceRectangleParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WidthMillimeters = D("width"), HeightMillimeters = D("height"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialSurfaceSourceAngularDistribution>("angularDistribution"), SourceDistanceMillimeters = D("sourceDistance"), CosineExponent = D("cosineExponent"), GaussianX = D("gaussianX"), GaussianY = D("gaussianY"), SourceX = D("sourceX"), SourceY = D("sourceY"), MinimumXHalfWidthMillimeters = D("minimumXHalfWidth"), MinimumYHalfWidthMillimeters = D("minimumYHalfWidth") },
         SourceGaussianParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WaistXMillimeters = D("waistX"), WaistYMillimeters = D("waistY"), DivergenceHalfAngleDegrees = D("cone") },
         SourceEllipseParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WidthMillimeters = D("width"), HeightMillimeters = D("height"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialSurfaceSourceAngularDistribution>("angularDistribution"), SourceDistanceMillimeters = D("sourceDistance"), CosineExponent = D("cosineExponent"), GaussianX = D("gaussianX"), GaussianY = D("gaussianY"), SourceX = D("sourceX"), SourceY = D("sourceY"), MinimumXHalfWidthMillimeters = D("minimumXHalfWidth"), MinimumYHalfWidthMillimeters = D("minimumYHalfWidth") },
+        SourceDiodeParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"),
+            LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), Astigmatism = D("astigmatism"),
+            X = ReadDiodeAxis("X"), Y = ReadDiodeAxis("Y") },
         SourceTwoAngleParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WidthMillimeters = D("width"), HeightMillimeters = D("height"), Shape = E<NonSequentialSourceApertureShape>("shape"), AngularHalfAngleXDegrees = D("angleX"), AngularHalfAngleYDegrees = D("angleY") },
-        SourceRadialParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), Samples = RadialSamples("samples") },
+        SourceRadialParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), Samples = RadialSamples("samples"), XHalfWidth = D("rx"), YHalfWidth = D("ry") },
         SourceVolumeRectangleParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WidthMillimeters = D("width"), HeightMillimeters = D("height"), DepthMillimeters = D("depth"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialVolumeSourceAngularDistribution>("angularDistribution") },
         SourceVolumeEllipseParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), SemiAxisXMillimeters = D("semiX"), SemiAxisYMillimeters = D("semiY"), SemiAxisZMillimeters = D("semiZ"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialVolumeSourceAngularDistribution>("angularDistribution") },
         SourceVolumeCylinderParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), RadiusXMillimeters = D("radiusX"), RadiusYMillimeters = D("radiusY"), LengthMillimeters = D("length"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialVolumeSourceAngularDistribution>("angularDistribution") },
+        TorusSurfaceParameters p => p with { Surface = p.Surface with { MajorRadius = D("major"), MinorRadius = D("minor"),
+            StartDegrees = D("start"), StopDegrees = D("stop"), Behavior = (Core.NonSequential.NonSequentialSurfaceBehavior)E<NonSequentialSurfaceBehavior>("behavior"), Solid = B("solid"), Material = S("material") } },
+        ConeShellParameters p => p with { Shell = p.Shell with {
+            Z1 = D("z1"), R1 = D("r1"), Z2 = D("z2"), R2 = D("r2"),
+            Behavior = E<OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBehavior>("behavior") } },
+        ConicSurfaceParameters p => p with { Surface = p.Surface with { Radius = D("radius"), Conic = D("conic"),
+            OuterX = D("ax"), OuterY = D("ay"), InnerX = D("ix"), InnerY = D("iy"),
+            Behavior = E<OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBehavior>("behavior") } },
         PlaneRectangleParameters p => p with { WidthMillimeters = D("width"), HeightMillimeters = D("height"), Behavior = E<NonSequentialSurfaceBehavior>("behavior"), MaterialBefore = S("before"), MaterialAfter = S("after") },
         SphereParameters p => p with { RadiusMillimeters = D("radius"), Material = S("material"), Behavior = E<NonSequentialSurfaceBehavior>("behavior") },
-        CylinderParameters p => p with { RadiusMillimeters = D("radius"), LengthMillimeters = D("length"), Material = S("material"), Behavior = E<NonSequentialSurfaceBehavior>("behavior") },
+        CylinderParameters p => p with { RadiusMillimeters = D("radius"), LengthMillimeters = D("length"), Material = S("material"), Behavior = E<NonSequentialSurfaceBehavior>("behavior"),
+            EndPlanes = B("endPlanes") ? new(D("frontTiltX"), D("frontTiltY"), D("backTiltX"), D("backTiltY")) : null },
         BoxParameters p => p with { WidthMillimeters = D("width"), HeightMillimeters = D("height"), LengthMillimeters = D("length"), Material = S("material"), Behavior = E<NonSequentialSurfaceBehavior>("behavior") },
         StandardLensParameters p => p with { FrontRadiusMillimeters = D("frontRadius"), BackRadiusMillimeters = D("backRadius"), FrontConic = D("frontConic"), BackConic = D("backConic"), CenterThicknessMillimeters = D("thickness"), SemiDiameterMillimeters = D("semiDiameter"), Material = S("material") },
         MeshObjectParameters p => p with { Behavior = E<NonSequentialSurfaceBehavior>("behavior"), Material = S("material"), TwoSided = B("twoSided") },
-        DetectorRectangleParameters p => p with { WidthMillimeters = D("width"), HeightMillimeters = D("height"), PixelsX = I("pixelsX"), PixelsY = I("pixelsY"), FrontOnly = B("frontOnly"), Absorb = B("absorb"), NormalizeCoherentPower = B("normalizeCoherent") },
+        DetectorRectangleParameters p => p with { WidthMillimeters = D("width"), HeightMillimeters = D("height"), PixelsX = I("pixelsX"), PixelsY = I("pixelsY"), FrontOnly = B("frontOnly"), Absorb = B("absorb"), NormalizeCoherentPower = B("normalizeCoherent"),
+            AngularXMinDegrees = D("angleXMin"), AngularXMaxDegrees = D("angleXMax"), AngularYMinDegrees = D("angleYMin"), AngularYMaxDegrees = D("angleYMax"),
+            PolarizationComponent = I("polarizationComponent") },
         OpticalAssemblyParameters p => p,
         NullObjectParameters p => p,
         _ => throw new InvalidOperationException("未知非序列对象参数。")
@@ -614,6 +688,17 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         {
             var selected = select ?? (preserveSelection ? (_grid.SelectedItem as ObjectRow)?.Id : null);
             var document = _service.GetDocument();
+            if (document.ZemaxSource is { } source)
+            {
+                _document = document;
+                _sceneCancellation?.Cancel();
+                if (!ReferenceEquals(_sourcePanel?.Source, source))
+                    _sourcePanel = new NonSequentialSourcePanel(document, _service, _documents, _visualization);
+                Content = _sourcePanel;
+                return;
+            }
+            _sourcePanel = null;
+            Content = _nativeWorkspace;
             var rows = document.Objects.Select(item => new ObjectRow(item)).ToArray();
             _grid.ItemsSource = rows;
             _grid.SelectedItem = rows.FirstOrDefault(item => item.Id == selected) ?? rows.FirstOrDefault();
@@ -665,7 +750,11 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
     }
     private void Vector(string key, string label, NonSequentialVector3 value) { Field(key + "X", label + " X", value.X); Field(key + "Y", label + " Y", value.Y); Field(key + "Z", label + " Z", value.Z); }
 
-    private void Field(string key, string label, object value)
+    private OpticalSystemDesign.Core.NonSequential.DiodeAxis ReadDiodeAxis(string axis) =>
+        new(D(axis + "angle"), D(axis + "angularExp"), I(axis + "count"), D(axis + "spacing"),
+            D(axis + "width"), D(axis + "sigma"), D(axis + "spatialExp"));
+
+    private void Field(string key, string label, object value, string? hint = null)
     {
         Control editor;
         if (value is bool boolean)
@@ -675,7 +764,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         else if (value.GetType().IsEnum)
         {
             var values = Enum.GetValues(value.GetType()).Cast<object>().ToArray();
-            editor = new ComboBox { ItemsSource = values, SelectedItem = value, MinWidth = 160 };
+            var choice = new ComboBox { ItemsSource = values, SelectedItem = value };
+            InspectorChoices(choice, InspectorChoiceLabel); editor = choice;
         }
         else if (key is "material" or "before" or "after")
         {
@@ -692,10 +782,17 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 SelectedItem = materials.FirstOrDefault(item => item.Equals(selected, StringComparison.OrdinalIgnoreCase)),
                 MinWidth = 160
             });
+            ((ComboBox)editor).ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>((item, _) =>
+                UiLocalization.Preserve(new TextBlock { Text = item, TextWrapping = TextWrapping.Wrap }));
         }
         else
         {
             editor = new TextBox { Text = Convert.ToString(value, CultureInfo.InvariantCulture), MinWidth = 120 };
+            if (key == "samples")
+            {
+                ((TextBox)editor).TextWrapping = TextWrapping.Wrap;
+                editor.MinHeight = 72; editor.MaxHeight = 144;
+            }
         }
         editor.Name = "nsc-field-" + key;
         if (key == "objectName") UiLocalization.Preserve(editor);
@@ -705,10 +802,16 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         if (key.StartsWith("bsdf-", StringComparison.Ordinal)) editor.Name = "nsc-" + key;
         _fields[key] = editor;
         editor.MinWidth = 0;
-        var row = new Grid { ColumnDefinitions = new ColumnDefinitions(key == "objectName" ? "74,*" : "116,*"), ColumnSpacing = 6 };
-        row.Children.Add(new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
-        Grid.SetColumn(editor, 1);
-        row.Children.Add(editor);
+        var row = InspectorLine(label, editor);
+        row.Tag = key;
+        if (hint is not null)
+        {
+            row.RowDefinitions = new RowDefinitions("Auto,Auto");
+            var help = new TextBlock { FontSize = DisplayTypography.BodySmall, TextWrapping = TextWrapping.Wrap, Margin = new Avalonia.Thickness(0, 2, 0, 2) };
+            help.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextMuted);
+            UiLocalization.BindLanguage(help, () => help.Text = UiLocalization.Text(hint));
+            Grid.SetRow(help, 1); Grid.SetColumnSpan(help, 2); row.Children.Add(help);
+        }
         _parameters.Children.Add(row);
     }
 
@@ -822,6 +925,6 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         public NonSequentialObjectParameters Parameters { get; set; }
         public NonSequentialSurfaceBsdf? SurfaceBsdf => _dto.SurfaceBsdf;
         public string Summary { get; }
-        public NonSequentialObjectUpdateDto ToUpdate() => new(Id, Enabled, Visible, Kind, Name, ReferenceId, ContainerId, X, Y, Z, TiltX, TiltY, TiltZ, Parameters, SurfaceBsdf);
+        public NonSequentialObjectUpdateDto ToUpdate() => new(Id, Enabled, Visible, Kind, Name, ReferenceId, ContainerId, X, Y, Z, TiltX, TiltY, TiltZ, Parameters, SurfaceBsdf, _dto.DisplayOpacity, _dto.IntrinsicXyz);
     }
 }

@@ -28,7 +28,7 @@ public sealed partial class SequentialRayTracer
         var cumulativePaths = states.CumulativePath;
         var cumulativeOpticalPaths = states.CumulativeOpticalPath;
         var active = states.Active;
-        var phaseTrace = surfaces.Any(s => s.InteractionModel is OpticalSystemDesign.Core.Interactions.ParaxialLensInteractionModel)
+        var phaseTrace = request.ComputeOpticalPhase && surfaces.Any(s => s.InteractionModel is OpticalSystemDesign.Core.Interactions.ParaxialLensInteractionModel)
             ? new ParaxialPhaseTrace(this) : null;
         try
         {
@@ -90,7 +90,8 @@ public sealed partial class SequentialRayTracer
                         cumulativeOpticalPaths[rayIndex],
                         stopBeforeInteraction: request.StopAtIncidentSurfaceIndex == surfaceIndex,
                         allowVirtualIntersection: allowReferenceBacktrack,
-                        sourceRay: bundle.Rays[rayIndex], phaseTrace: phaseTrace, floatingConicEdge: floatingConicEdge,
+                        sourceRay: bundle.Rays[rayIndex], geometryOnly: !request.ComputeOpticalPhase,
+                        phaseTrace: phaseTrace, floatingConicEdge: floatingConicEdge, capabilityPreflightCompleted: true,
                         recordCompoundInteractions: request.RecordCompoundInteractions && surfaceSlots[surfaceIndex] >= 0);
                     var slot = surfaceSlots[surfaceIndex];
                     if (slot >= 0)

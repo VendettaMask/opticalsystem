@@ -108,15 +108,51 @@ public sealed class AfocalDiffractionAuditTests
     }
 
     [Fact]
+    public void PartialGeometricFieldFrequencyKeysDoNotDiscardSavedValues()
+    {
+        var runtime=new WorkbenchRuntime(PlaneBeam());
+        foreach(var (key,expected,index) in new[]{("Frequency2",20d,1),("Frequency6",50d,5)})
+        {
+            var data=runtime.BuildAnalysisData("Geometric MTF vs Field",new Dictionary<string,string>
+            { [key]=expected.ToString(CultureInfo.InvariantCulture),["PupilSampling"]="8",["FieldDensity"]="2",["WavelengthNumber"]="1" });
+            var frequencies=Assert.IsType<double[]>(data.Values["SpatialFrequencies"]);
+            Assert.Equal(6,frequencies.Length);
+            Assert.Equal(expected,frequencies[index]);
+            Assert.InRange(frequencies[0],.03,.04);
+        }
+    }
+
+    [Fact]
+    public void MtfRowsCarryTheActualFrequencyAndDefocusUnits()
+    {
+        var runtime = new WorkbenchRuntime(Riflescope());
+        var view=runtime.BuildAnalysisView("Geometric Through Focus MTF",new Dictionary<string,string>
+        { ["Steps"]="1",["PupilSampling"]="8",["FieldNumber"]="1",["WavelengthNumber"]="2" });
+        Assert.Contains(view.Rows,row=>row.Metric=="空间频率 (cycles/mrad)");
+        Assert.Contains(view.Rows,row=>row.Metric=="离焦范围 (±D)");
+        Assert.DoesNotContain(view.Rows,row=>row.Metric.Contains("cycles/mm",StringComparison.Ordinal) || row.Metric.Contains("±mm",StringComparison.Ordinal));
+        var planeRuntime=new WorkbenchRuntime(PlaneBeam());
+        foreach(var method in new[]{"Fourier","Huygens","Geometric"})
+        {
+            var fieldView=planeRuntime.BuildAnalysisView(method+" MTF vs Field",new Dictionary<string,string>
+            { ["FieldDensity"]="2",["Sampling"]="8",["PupilSampling"]="8",["ImageSampling"]="8",["WavelengthNumber"]="2" });
+            Assert.Contains(fieldView.Rows,row=>row.Metric=="视场扫描频率");
+        }
+    }
+
+    [Fact]
     public void RiflescopeAutomaticMtfValidatesEveryFieldAndWavelengthWithoutRelaxingPhaseGate()
     {
         var runtime = new WorkbenchRuntime(Riflescope());
-        var fixedGrid = runtime.BuildAnalysisData("MTF", new Dictionary<string, string>
-        { ["FourierSamplingMode"] = "Fixed", ["Sampling"] = "64" });
+        using var cancellation = new CancellationTokenSource(TimeSpan.FromMinutes(8));
+        var fixedGrid = runtime.BuildAnalysisData("MTF", new Dictionary<string,string>
+        { ["FourierSamplingMode"] = "Fixed", ["Sampling"] = "64" }, cancellation.Token);
         Assert.Equal(AnalysisOutcome.Unavailable, fixedGrid.Outcome);
-        var recovered = runtime.BuildAnalysisData("MTF", new Dictionary<string, string>
-        { ["Sampling"] = "64", ["FourierMaximumSampling"] = "1024" });
+        Console.WriteLine("Fixed64 retained the phase rejection; starting Automatic on all fields/wavelengths.");
+        var recovered = runtime.BuildAnalysisData("MTF", new Dictionary<string,string>
+        { ["Sampling"] = "64", ["FourierMaximumSampling"] = "1024" }, cancellation.Token);
         Assert.Equal(AnalysisOutcome.Success, recovered.Outcome);
+        Console.WriteLine("Automatic MTF returned Success; checking physical-domain certificate.");
         var validation = Assert.IsType<FourierValidationReport>(recovered.Values["FourierSamplingValidation"]);
         Assert.True(validation.Validated);
         Assert.Equal(.001, validation.RelativeRmsAccuracy);

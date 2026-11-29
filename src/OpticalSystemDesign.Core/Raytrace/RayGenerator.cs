@@ -18,6 +18,8 @@ public sealed class RayGenerationSettings
 public sealed partial class RayGenerator
 {
     private readonly Optic _optic;
+    // Isolated extended-source analyses may span a larger field than the prescription rows.
+    internal double? ExtendedSourceFieldRadius { get; set; }
     private const double NormalizedCoordinateTolerance = 1e-12;
     private sealed record FieldRayContext(
         double NormalizedFieldX,
@@ -30,8 +32,11 @@ public sealed partial class RayGenerator
         // One immutable field/wavelength evaluation only; never retained by the
         // generator or shared across optic revisions or analysis snapshots.
         public Lazy<InfiniteChiefSolution>? InfiniteChief { get; init; }
+        public SequentialRayTracer.SurfaceProbe? StopProbe { get; init; }
+        public Lazy<FiniteChiefSolution>? FiniteChief { get; init; }
     }
     private sealed record InfiniteChiefSolution(bool Success, Vector3D Origin, double Residual);
+    private sealed record FiniteChiefSolution(bool Success, Vector3D Direction, double Residual);
 
     public RayGenerator(Optic optic)
     {
@@ -225,6 +230,7 @@ public sealed partial class RayGenerator
         var context = new FieldRayContext(normalizedFieldX, normalizedFieldY, vignetting,
             EntrancePupilGlobalCenter(), FieldOrigin(field.X, field.Y, 0, 0, apertureRadius, launch),
             ObjectConjugate.IsInfinite(_optic.SurfaceGroup.Items.FirstOrDefault()));
+        context = PrepareStopContext(context, wavelength, aimAtStop);
         context = PrepareInfiniteContinuation(context, field.X, field.Y, apertureRadius, launch, wavelength, aimAtStop);
         // Paraxial transfer and the vignetting transform are affine in pupil
         // coordinates. Resolve their basis with the existing shared calculation.
@@ -292,6 +298,7 @@ public sealed partial class RayGenerator
             EntrancePupilGlobalCenter(),
             FieldOrigin(field.X, field.Y, 0, 0, apertureRadius, realImageLaunch),
             ObjectConjugate.IsInfinite(_optic.SurfaceGroup.Items.FirstOrDefault()));
+        fieldRayContext = PrepareStopContext(fieldRayContext, wavelengthNanometers, aimAtStop);
         fieldRayContext = PrepareInfiniteContinuation(fieldRayContext, field.X, field.Y,
             apertureRadius, realImageLaunch, wavelengthNanometers, aimAtStop);
         var resolvedStopTargets = aimAtStop
@@ -415,7 +422,8 @@ public sealed partial class RayGenerator
 
     private (double X, double Y) NormalizedFieldToValues(double normalizedFieldX, double normalizedFieldY)
     {
-        return FieldCoordinates.Denormalize(_optic.Fields, normalizedFieldX, normalizedFieldY);
+        var radius = MaximumField();
+        return (normalizedFieldX * radius, normalizedFieldY * radius);
     }
 
     private RealRay CreateRay(
@@ -587,7 +595,7 @@ public sealed partial class RayGenerator
                 pupilX,
                 pupilY,
                 effectiveWavelength,
-                paraxialStopTarget);
+                paraxialStopTarget, fieldRayContext);
     }
 
     private Vector3D ObjectConeDirection(Vector3D toPupil, double pupilX, double pupilY, bool aimAtStop)
@@ -629,7 +637,8 @@ public sealed partial class RayGenerator
         (double X, double Y)? paraxialStopTarget = null,
         FieldRayContext? fieldRayContext = null)
     {
-        var stopIndex = _optic.SurfaceGroup.Items.ToList().FindIndex(surface => surface.IsStop);
+        var stopIndex = fieldRayContext?.StopProbe?.SurfaceIndex
+            ?? _optic.SurfaceGroup.Items.ToList().FindIndex(surface => surface.IsStop);
         if (stopIndex <= 0)
         {
             return (origin, direction);
@@ -638,14 +647,14 @@ public sealed partial class RayGenerator
         var stop = _optic.SurfaceGroup.Items[stopIndex];
         var target = paraxialStopTarget ?? ParaxialStopTarget(normalizedPupilX, normalizedPupilY, stopIndex);
         if (TryAimStopTarget(origin, direction, wavelengthNanometers, stopIndex, target.X, target.Y,
-                origin.X, origin.Y, infinite: true, out var aimedOrigin, out _, out var residual, origin))
+                origin.X, origin.Y, infinite: true, out var aimedOrigin, out _, out var residual, origin, fieldRayContext?.StopProbe))
             return (aimedOrigin, direction);
 
         // Continue on a traceable chief-to-marginal branch if the direct launch misses.
         var chiefOrigin = origin - new Vector3D(normalizedPupilX * EntrancePupilRadius(),
             normalizedPupilY * EntrancePupilRadius(), 0);
         if (!TryAimStopTarget(chiefOrigin, direction, wavelengthNanometers, stopIndex, 0, 0,
-                chiefOrigin.X, chiefOrigin.Y, infinite: true, out aimedOrigin, out _, out residual, chiefOrigin))
+                chiefOrigin.X, chiefOrigin.Y, infinite: true, out aimedOrigin, out _, out residual, chiefOrigin, fieldRayContext?.StopProbe))
         {
             var continued = fieldRayContext?.InfiniteChief?.Value;
             var success = continued is null
@@ -661,7 +670,7 @@ public sealed partial class RayGenerator
             var nextFraction = Math.Min(1, fraction + increment);
             if (!TryAimStopTarget(origin, direction, wavelengthNanometers, stopIndex,
                     target.X * nextFraction, target.Y * nextFraction,
-                    aimedOrigin.X, aimedOrigin.Y, infinite: true, out var nextOrigin, out _, out residual, aimedOrigin))
+                    aimedOrigin.X, aimedOrigin.Y, infinite: true, out var nextOrigin, out _, out residual, aimedOrigin, fieldRayContext?.StopProbe))
             {
                 increment /= 2;
                 if (increment < 1e-6)
@@ -746,9 +755,11 @@ public sealed partial class RayGenerator
         double normalizedPupilX,
         double normalizedPupilY,
         double wavelengthNanometers,
-        (double X, double Y)? paraxialStopTarget = null)
+        (double X, double Y)? paraxialStopTarget = null,
+        FieldRayContext? fieldRayContext = null)
     {
-        var stopIndex = _optic.SurfaceGroup.Items.ToList().FindIndex(surface => surface.IsStop);
+        var stopIndex = fieldRayContext?.StopProbe?.SurfaceIndex
+            ?? _optic.SurfaceGroup.Items.ToList().FindIndex(surface => surface.IsStop);
         if (stopIndex <= 0)
         {
             return (origin, direction);
@@ -770,7 +781,7 @@ public sealed partial class RayGenerator
                 slopeX,
                 slopeY,
                 out var aimedDirection,
-                out var residual))
+                out var residual, fieldRayContext?.StopProbe))
         {
             return (origin, aimedDirection);
         }
@@ -779,20 +790,10 @@ public sealed partial class RayGenerator
         // estimate can miss an early surface before Newton iteration obtains a
         // usable sample. Continue from the chief ray to the requested stop point
         // so every intermediate trial remains on a traceable branch.
-        var entrancePupilCenter = EntrancePupilGlobalCenter();
-        var centralDirection = PupilLaunchDirection(entrancePupilCenter - origin);
-        var centralSlopeX = centralDirection.X / Math.Max(1e-30, centralDirection.Z);
-        var centralSlopeY = centralDirection.Y / Math.Max(1e-30, centralDirection.Z);
-        if (!TryAimFiniteTarget(
-                origin,
-                wavelengthNanometers,
-                stopIndex,
-                0,
-                0,
-                centralSlopeX,
-                centralSlopeY,
-                out aimedDirection,
-                out residual))
+        var chief = fieldRayContext?.FiniteChief?.Value
+            ?? SolveFiniteChief(origin, EntrancePupilGlobalCenter(), wavelengthNanometers, stopIndex, fieldRayContext?.StopProbe);
+        (aimedDirection, residual) = (chief.Direction, chief.Residual);
+        if (!chief.Success)
         {
             throw new RayAimingException(stop.Number, 1, residual);
         }
@@ -812,13 +813,39 @@ public sealed partial class RayGenerator
                     slopeX,
                     slopeY,
                     out aimedDirection,
-                    out residual))
+                    out residual, fieldRayContext?.StopProbe))
             {
                 throw new RayAimingException(stop.Number, step, residual);
             }
         }
 
         return (origin, aimedDirection);
+    }
+
+    // Local to one immutable field/wavelength evaluation. Independent pupil
+    // launches share preparation and, only on fallback, the identical chief
+    // solve. Every marginal target retains its original Newton/continuation path.
+    private FieldRayContext PrepareStopContext(FieldRayContext context, double wavelength, bool aimAtStop)
+    {
+        if (!aimAtStop) return context;
+        var stop = _optic.SurfaceGroup.Items.ToList().FindIndex(surface => surface.IsStop);
+        if (stop <= 0) return context;
+        var probe = _optic.SequentialRayTracer.PrepareSurfaceProbe(stop, wavelength);
+        var prepared = context with { StopProbe = probe };
+        if (!context.TranslateOriginWithPupil && !_optic.SurfaceGroup.Items.Any(surface => surface.ScatteringModel is not null))
+            prepared = prepared with { FiniteChief = new Lazy<FiniteChiefSolution>(() =>
+                SolveFiniteChief(context.BaseOrigin, context.EntrancePupilGlobalCenter, wavelength, stop, probe)) };
+        return prepared;
+    }
+
+    private FiniteChiefSolution SolveFiniteChief(Vector3D origin, Vector3D pupilCenter, double wavelength,
+        int stop, SequentialRayTracer.SurfaceProbe? probe)
+    {
+        var central = PupilLaunchDirection(pupilCenter - origin);
+        var success = TryAimFiniteTarget(origin, wavelength, stop, 0, 0,
+            central.X / Math.Max(1e-30, central.Z), central.Y / Math.Max(1e-30, central.Z),
+            out var direction, out var residual, probe);
+        return new(success, direction, residual);
     }
 
     private bool TryAimFiniteTarget(
@@ -830,10 +857,11 @@ public sealed partial class RayGenerator
         double slopeX,
         double slopeY,
         out Vector3D aimedDirection,
-        out double residual)
+        out double residual,
+        SequentialRayTracer.SurfaceProbe? probe = null)
     {
         return TryAimStopTarget(origin, default, wavelengthNanometers, stopIndex, targetX, targetY,
-            slopeX, slopeY, infinite: false, out _, out aimedDirection, out residual);
+            slopeX, slopeY, infinite: false, out _, out aimedDirection, out residual, preparedProbe: probe);
     }
 
     private (double X, double Y) ParaxialStopTarget(
@@ -1356,7 +1384,7 @@ public sealed partial class RayGenerator
     private (double FirstSurfaceZ, double Offset) InfiniteObjectStart(double apertureRadius)
     {
         var physicalSurfaces = _optic.SurfaceGroup.Items.Skip(1).SkipLast(1).ToArray();
-        var firstSurfaceZ = physicalSurfaces.FirstOrDefault()?.CoordinateSystem.Origin.Z ?? 0;
+        var firstSurfaceZ = FirstEntranceZ(physicalSurfaces.FirstOrDefault());
         var clearance = Math.Max(apertureRadius * 2.0, 1e-6);
         // The launch point must precede a virtual entrance pupil as well as the
         // first surface, otherwise pupil-minus-origin reverses propagation.
@@ -1378,6 +1406,11 @@ public sealed partial class RayGenerator
         return direction;
     }
 
+    private static double FirstEntranceZ(Domain.OpticalSurface? first) =>
+        first?.Geometry is Geometries.NonSequentialGroupGeometry group
+            ? first.CoordinateSystem.ToGlobalPoint(group.Exit.ToLocalPoint(Vector3D.Zero)).Z
+            : first?.CoordinateSystem.Origin.Z ?? 0;
+
     private Vector3D EntrancePupilGlobalCenter()
     {
         // The formal paraxial pupil location is a scalar along global Z, not a
@@ -1398,10 +1431,7 @@ public sealed partial class RayGenerator
             return relativeOrGlobal;
         }
 
-        var firstSurfaceZ = _optic.SurfaceGroup.Items
-            .Skip(1)
-            .FirstOrDefault()
-            ?.CoordinateSystem.Origin.Z ?? 0;
+        var firstSurfaceZ = FirstEntranceZ(_optic.SurfaceGroup.Items.Skip(1).FirstOrDefault());
         return firstSurfaceZ + relativeOrGlobal;
     }
 
@@ -1477,7 +1507,7 @@ public sealed partial class RayGenerator
 
     private double MaximumField()
     {
-        return FieldCoordinates.MaximumRadius(_optic.Fields);
+        return ExtendedSourceFieldRadius ?? FieldCoordinates.MaximumRadius(_optic.Fields);
     }
 
     private double PrimaryWavelengthMicrometers()

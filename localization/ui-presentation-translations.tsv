@@ -1,4 +1,18 @@
 # Generated presentation labels, controls, drawings and report templates. Arguments remain opaque data.
+正在准备布局光线…	Preparing layout rays…	レイアウト光線を準備しています…
+位置与倾斜	Position and tilt	位置と傾斜
+位置 (mm)	Position (mm)	位置 (mm)
+倾斜 (°)	Tilt (°)	傾斜 (°)
+波长编号	Wavelength number	波長番号
+0：按光谱权重抽样	0: sample by spectral weight	0：スペクトル重みに従ってサンプリング
+光源几何	Source geometry	光源の形状
+角度分布	Angular distribution	角度分布
+X 扇形	X fan	X ファン
+XY 扇形	XY fan	XY ファン
+Y 扇形	Y fan	Y ファン
+光线分布	Ray distribution	光線分布
+结果不可用	Result unavailable	結果を利用できません
+布局光线：{0} 条分支 · {1} 段；分析尚未运行	Layout rays: {0} branches · {1} segments; analysis not run	レイアウト光線：分岐 {0} · 線分 {1}；解析未実行
 RMS 半径	RMS radius	RMS 半径
 GEO 半径	GEO radius	GEO 半径
 参考：主光线	Reference: chief ray	基準：主光線
@@ -1084,3 +1098,77 @@ GLSS · 材料	GLSS · Material	GLSS · 材質
 材料行使用材料名称编辑。	Edit material rows using material names.	材質行は材質名で編集します。
 绘图显示	Drawing display	図の表示
 重新取景	Frame scene	シーン全体を表示
+# Native Dock context menus and their layout submenus.
+# Native text editing and scrollbar context menus.
+剪切	Cut	切り取り
+滚动到此处	Scroll here	ここにスクロール
+滚动到顶部	Top	先頭にスクロール
+滚动到底部	Bottom	末尾にスクロール
+向上翻页	Page up	1 ページ上へ
+向下翻页	Page down	1 ページ下へ
+向上滚动	Scroll up	上にスクロール
+向下滚动	Scroll down	下にスクロール
+滚动到最左侧	Left edge	左端にスクロール
+滚动到最右侧	Right edge	右端にスクロール
+向左翻页	Page left	1 ページ左へ
+向右翻页	Page right	1 ページ右へ
+向左滚动	Scroll left	左にスクロール
+向右滚动	Scroll right	右にスクロール
+浮动	Float	フローティング
+全部浮动	Float all	すべてフローティング
+关闭其他标签页	Close other tabs	他のタブを閉じる
+关闭所有标签页	Close all tabs	すべてのタブを閉じる
+关闭左侧标签页	Close tabs to the left	左側のタブを閉じる
+关闭右侧标签页	Close tabs to the right	右側のタブを閉じる
+关闭上方标签页	Close tabs above	上のタブを閉じる
+关闭下方标签页	Close tabs below	下のタブを閉じる
+新建水平文档停靠组	New Horizontal Document Dock	新しい水平ドキュメントドック
+新建垂直文档停靠组	New Vertical Document Dock	新しい垂直ドキュメントドック
+标签页位置	Tab Layout	タブの配置
+左侧	Left	左
+顶部	Top	上
+右侧	Right	右
+布局模式	Layout Mode	レイアウトモード
+标签页模式	Tabbed	タブ形式
+多文档窗口（MDI）	Multiple documents (MDI)	マルチドキュメント（MDI）
+停靠	Dock	ドッキング
+自动隐藏	Auto hide	自動的に隠す
+停靠为文档	Dock as document	ドキュメントとしてドッキング
+Afocal angular image simulation is not implemented; this image pipeline requires a finite image plane, length-based pixel pitch and PSF. Add finite reimaging optics or use the supported angular PSF/MTF analyses.	Afocal angular image simulation is not implemented; this image pipeline requires a finite image plane, length-based pixel pitch and PSF. Add finite reimaging optics or use the supported angular PSF/MTF analyses.	アフォーカル角領域の画像シミュレーションは未実装です。この処理には有限像面、長さ単位の画素間隔とPSFが必要です。有限の再結像光学系を追加するか、対応する角領域PSF/MTF解析を使用してください。	尚未实现无焦角域图像模拟；当前流程需要有限像面、长度单位的像素间距和PSF。请添加有限再成像光学系统，或使用已支持的角域PSF/MTF分析。
+
+BSDF 光谱与校准	BSDF spectrum and calibration	BSDF のスペクトルと校正
+BSDF 文件	BSDF file	BSDF ファイル
+Cornell 导入选项	Cornell import options	Cornell インポートオプション
+Speos 导入选项	Speos import options	Speos インポートオプション
+像素采样	Pixel sampling	ピクセルサンプリング
+几何参数	Geometry parameters	形状パラメーター
+坐标参考仅定义位置与方向，不参与表面求交。	A coordinate reference defines position and orientation without surface intersections.	座標基準は位置と方向のみを定義し、表面との交差計算には参加しません。
+探测设置	Detection settings	検出設定
+散射材料轴	Scattering material axis	散乱材料軸
+材料与交互	Material and interaction	材料と相互作用
+组件处方	Assembly prescription	光学アセンブリの設計データ
+网格信息	Mesh information	メッシュ情報
+表面 {0} · {1}	Surface {0} · {1}	面 {0} · {1}
+表面处方	Surface prescription	面の設計データ
+表面散射	Surface scattering	表面散乱
+兼容均匀圆锥	Legacy uniform cone	従来の均一円錐
+虚拟点	Virtual point	仮想点
+余弦分布	Cosine distribution	余弦分布
+高斯分布	Gaussian distribution	ガウス分布
+兼容前向圆锥	Legacy forward cone	従来の前方円錐
+均匀球面分布	Uniform sphere distribution	均一球面分布
+折射	Refraction	屈折
+反射	Reflection	反射
+吸收	Absorption	吸収
+
+X 内半宽 (mm)	Inner X half-width (mm)	X 内側半幅 (mm)
+Y 内半宽 (mm)	Inner Y half-width (mm)	Y 内側半幅 (mm)
+X 外半宽 (mm)	Outer X half-width (mm)	X 外側半幅 (mm)
+Y 外半宽 (mm)	Outer Y half-width (mm)	Y 外側半幅 (mm)
+X 半宽 (mm)	X half-width (mm)	X 半幅 (mm)
+Y 半宽 (mm)	Y half-width (mm)	Y 半幅 (mm)
+圆锥曲面	Conic surface	円錐曲面
+曲率半径 (mm)	Radius of curvature (mm)	曲率半径 (mm)
+{0} 个对象 · 完整追迹不可用	{0} objects · Full tracing unavailable	{0} 個のオブジェクト · 完全な光線追跡は利用できません
+该数值由求解控制，请修改驱动参数。	This value is controlled by a solve. Edit its driving parameter.	この値はソルブで制御されています。駆動パラメーターを変更してください。
+请输入有限数值。	Enter a finite number.	有限の数値を入力してください。

@@ -80,7 +80,7 @@ public sealed class PolarizationAnalysis(Optic optic, PolarizationAnalysisKind k
         var actual = Optic.SequentialRayTracer.TracePolarized(source, input, target,
             inputCoordinates: Optic.SurfaceGroup.Items[0].CoordinateSystem,
             timeConvention: HarmonicTimeConvention.Positive, includePropagationPhase: propagation,
-            useRealInterfaceIndicesForBulkAbsorption: true);
+            useRealInterfaceIndicesForBulkAbsorption: true, tracePolarizationAnalysisSurfaces: true);
         return new(px, py, source.Intensity, actual.LocalField,
             Unpolarized ? actual.UnpolarizedIntensity : actual.PolarizedIntensity, true);
     }

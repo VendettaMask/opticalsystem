@@ -101,10 +101,11 @@ public partial class WorkbenchRuntime
             : "—";
     }
 
-    private static AnalysisRow FormatAnalysisRow(string analysisKey, KeyValuePair<string, object> item)
+    private static AnalysisRow FormatAnalysisRow(string analysisKey, KeyValuePair<string, object> item, AnalysisData data)
     {
         var (key, value) = item;
-        if (analysisKey == "Fourier MTF vs Field" && value is double[] numbers)
+        if (analysisKey is "Fourier MTF vs Field" or "Huygens MTF vs Field" or "Geometric MTF vs Field"
+            && value is double[] numbers)
         {
             if (key == "SpatialFrequencies")
                 return new AnalysisRow("视场扫描频率", string.Join("、",
@@ -116,8 +117,14 @@ public partial class WorkbenchRuntime
                     endpoints.Select(number => number.ToString("F4", CultureInfo.InvariantCulture))));
             }
         }
+        if (analysisKey == "MTF" && key == "WavelengthsMicrometers" && value is double[] wavelengths)
+            return new AnalysisRow(DisplayAnalysisKey(key), string.Join("、", wavelengths.Select(
+                wavelength => wavelength.ToString("G8", CultureInfo.InvariantCulture))));
         var label = analysisKey switch
         {
+            "MTF" when key is "CutoffFrequency" or "MaximumFrequency"
+                && data.Values.GetValueOrDefault("FrequencyUnit") is string mtfUnit =>
+                key == "CutoffFrequency" ? $"截止频率 ({mtfUnit})" : $"最大频率 ({mtfUnit})",
             "Telecentricity" => key switch
             {
                 "FieldCount" => "视场数",
@@ -139,6 +146,10 @@ public partial class WorkbenchRuntime
             "Huygens PSF Cross Section" when key == "ProfileType" => "截面方向",
             _ => DisplayAnalysisKey(key)
         };
+        if (key == "SpatialFrequency" && data.Values.GetValueOrDefault("FrequencyUnit") is string frequencyUnit)
+            label = $"空间频率 ({frequencyUnit})";
+        if (key == "DeltaFocus" && data.Values.GetValueOrDefault("DefocusUnit") is string defocusUnit)
+            label = $"离焦范围 (±{defocusUnit})";
         var format = analysisKey switch
         {
             "Full Field Spot Diagram" when key is "RmsRadius" or "GeometricRadius"
@@ -190,7 +201,7 @@ public partial class WorkbenchRuntime
     {
         var lines = new List<string> { $"分析：{DisplayAnalysisName(data.Name)}" };
         lines.AddRange(DisplayAnalysisValues(canonicalName, data).Where(item => item.Value is not IReadOnlyList<AnalysisSeries>)
-            .Select(item => FormatAnalysisRow(canonicalName, item))
+            .Select(item => FormatAnalysisRow(canonicalName, item, data))
             .Select(row => $"{row.Metric}：{row.Value}"));
         if (data.Table is not null)
         {

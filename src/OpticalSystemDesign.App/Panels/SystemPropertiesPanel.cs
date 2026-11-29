@@ -11,6 +11,7 @@ using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Formatting;
+using OpticalSystemDesign.Core.Domain;
 
 namespace OpticalSystemDesign.App.Panels;
 
@@ -1040,7 +1041,7 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
         _backendPicker.ItemsSource = options.Backends;
         _backendPicker.SelectedItem = settings.Backend;
         _apertureKindPicker.SelectedItem = settings.ApertureKind;
-        _apertureValue.Value = (decimal)settings.ApertureValue;
+        _apertureValue.Value = (decimal)(settings.ApertureValue / ApertureUnitScale(settings.ApertureKind, settings.LensLengthUnit));
         UpdateApertureValueState();
         _fieldDefinitionPicker.SelectedItem = settings.FieldDefinition;
         _objectSpaceTelecentric.IsEnabled = _fieldDefinitionPicker.SelectedIndex != 0;
@@ -1060,6 +1061,9 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
         _refreshing = false;
     }
 
+    private static double ApertureUnitScale(string kind, LensLengthUnit unit) =>
+        kind is "入瞳直径" or "按光阑面尺寸浮动" ? unit.Millimeters() : 1;
+
     private void UpdateApertureValueState()
     {
         _apertureValue.IsEnabled = !string.Equals(
@@ -1075,7 +1079,7 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
         var apertureKind = _apertureKindPicker.SelectedItem as string
             ?? current.ApertureKind;
         var value = _apertureValue.Value.HasValue
-            ? decimal.ToDouble(_apertureValue.Value.Value)
+            ? decimal.ToDouble(_apertureValue.Value.Value) * ApertureUnitScale(apertureKind, current.LensLengthUnit)
             : current.ApertureValue;
         var selectedApodization = _apodizationPicker.SelectedItem as string;
         // A legacy model is not a selectable option. Keep it intact when another system setting changes.

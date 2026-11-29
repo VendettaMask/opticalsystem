@@ -140,12 +140,6 @@ public sealed class MaterialRegistry
         out IMaterial material)
     {
         var normalized = string.IsNullOrWhiteSpace(name) ? "Air" : name.Trim();
-        var effectiveManufacturers = preferredManufacturers is { Count: > 0 }
-            ? preferredManufacturers
-                .Where(item => !string.IsNullOrWhiteSpace(item))
-                .Select(item => item.Trim())
-                .ToArray()
-            : PreferredGlassCatalogs.ToArray();
         lock (_gate)
         {
             if (_materials.TryGetValue(normalized, out var registered))
@@ -155,6 +149,12 @@ public sealed class MaterialRegistry
             }
         }
 
+        var effectiveManufacturers = preferredManufacturers is { Count: > 0 }
+            ? preferredManufacturers
+                .Where(item => !string.IsNullOrWhiteSpace(item))
+                .Select(item => item.Trim())
+                .ToArray()
+            : PreferredGlassCatalogs.ToArray();
         if (ZemaxMilMaterialProfiles.TryResolve(normalized, out material)) return true;
 
         if (Catalog.TryResolve(normalized, effectiveManufacturers, out var catalogMaterial))

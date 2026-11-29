@@ -30,7 +30,11 @@ public sealed class BinaryZemaxBsdfWindowTests
             {
                 editor.Show(); editor.UpdateLayout(); var grid = editor.GetVisualDescendants().OfType<DataGrid>().Single();
                 grid.SelectedItem = ((IEnumerable)grid.ItemsSource!).Cast<object>().Single(r => (Guid)r.GetType().GetProperty("Id")!.GetValue(r)! == setup.Plane); editor.UpdateLayout();
-                T Find<T>(string name) where T : Control => editor.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
+                T Find<T>(string name) where T : Control
+                {
+                    NonSequentialObjectInspectorCoverageTests.ExpandAll(panel, editor);
+                    return editor.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
+                }
                 Find<ComboBox>("nsc-bsdf-import-side").SelectedIndex = 2;
                 if (!zemax) Find<TextBox>("nsc-bsdf-zemax-wave").Text = "unused declaration";
                 if (zemax)

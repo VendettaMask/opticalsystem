@@ -2,6 +2,32 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using OpticalSystemDesign.Core.FileIO;
 
+if (args is [var mixedMode, var rootMixed, var referenceMixed, var outputMixed] && mixedMode is "--mixed-systems" or "--mixed-stages")
+{
+    await MixedSystemCheck.Run(rootMixed, referenceMixed, outputMixed, captureStages: mixedMode == "--mixed-stages");
+    return;
+}
+if (args is ["--catalog-roundtrip", var catalog, var reference, var editedReference, var editedDirectory, var output])
+{
+    await NscWorkspaceCheck.Catalog(catalog, reference, editedReference, editedDirectory, output);
+    return;
+}
+if (args is ["--pure-reference", var pureCatalog, var pureReference, var pureOutput])
+{
+    await NscWorkspaceCheck.Pure(pureCatalog, pureReference, pureOutput);
+    return;
+}
+if (args is ["--angular-reference", var angularReference, var angularOutput])
+{
+    await NscWorkspaceCheck.Angular(angularReference, angularOutput);
+    return;
+}
+if (args is [var detectorMode, var lens, var detectorReference, var detectorOutput] && detectorMode is "--detector-reference" or "--detector-edited-reference")
+{
+    await NscWorkspaceCheck.Detector(lens, detectorReference, detectorOutput, edited: detectorMode == "--detector-edited-reference");
+    return;
+}
+
 if (args.Length == 3 && args[0] == "--audit")
 {
     var root = Path.GetFullPath(args[1]);

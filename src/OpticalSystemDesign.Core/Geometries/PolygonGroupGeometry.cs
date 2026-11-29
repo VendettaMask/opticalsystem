@@ -8,9 +8,28 @@ using OpticalSystemDesign.Core.Services;
 namespace OpticalSystemDesign.Core.Geometries;
 
 /// <summary>A bounded, deterministic non-sequential polygon volume between sequential ports.</summary>
-public sealed class PolygonGroupGeometry : IGeometry
+public abstract class MixedGroupGeometry : IGeometry
 {
-    public sealed record Face(IReadOnlyList<Vector3D> Vertices, bool Absorbing, bool Reflective);
+    public abstract string Kind { get; }
+    public abstract IReadOnlyList<PolygonGroupGeometry.Face> Faces { get; }
+    public abstract IReadOnlyList<IMaterial> VolumeMaterials { get; }
+    public IMaterial VolumeMaterial => VolumeMaterials[0];
+    public double Sag(double x, double y) => 0;
+    public Vector3D SurfaceNormal(Vector3D point) => new(0, 0, 1);
+    public IntersectionResult DistanceToIntersection(Vector3D origin, Vector3D direction) =>
+        new PlaneGeometry().DistanceToIntersection(origin, direction);
+    public abstract IGeometry Clone();
+    internal abstract SurfaceRayTraceStateResult Trace(OpticalSurface port, RayState input, IMaterial ambient,
+        double cumulativePath, double cumulativeOpd, bool ignoreAbsorption, bool recordInteractions = false,
+        double exitPortSemiDiameter = double.PositiveInfinity);
+
+    protected static bool HitsExit(IntersectionResult hit, double radius) => hit.IsHit && hit.Distance >= 0
+        && hit.Point.X * hit.Point.X + hit.Point.Y * hit.Point.Y <= radius * radius;
+}
+
+public sealed class PolygonGroupGeometry : MixedGroupGeometry
+{
+    public sealed record Face(IReadOnlyList<Vector3D> Vertices, bool Absorbing, bool Reflective, int VolumeIndex = 0);
     // Opt-in bounded diagnostics only; async-local so unrelated traces are not observed.
     // No observer means no candidate/event allocation and identical selection arithmetic.
     private static readonly AsyncLocal<Action<object>?> DiagnosticObserverSlot = new();
@@ -19,11 +38,16 @@ public sealed class PolygonGroupGeometry : IGeometry
         get => DiagnosticObserverSlot.Value;
         set => DiagnosticObserverSlot.Value = value;
     }
-    public string Kind => "polygon_group";
-    public IReadOnlyList<Face> Faces { get; }
-    public IMaterial VolumeMaterial { get; }
-    public PolygonGroupGeometry(IReadOnlyList<Face> faces, IMaterial volumeMaterial)
+    private readonly IReadOnlyList<Face> _sharedMirrors;
+    public override string Kind => "polygon_group";
+    public override IReadOnlyList<Face> Faces { get; }
+    public override IReadOnlyList<IMaterial> VolumeMaterials { get; }
+    public PolygonGroupGeometry(IReadOnlyList<Face> faces, IMaterial volumeMaterial) : this(faces, [volumeMaterial]) { }
+
+    public PolygonGroupGeometry(IReadOnlyList<Face> faces, IReadOnlyList<IMaterial> volumeMaterials)
     {
+        if (volumeMaterials.Count == 0 || faces.Any(f => (uint)f.VolumeIndex >= volumeMaterials.Count))
+            throw new ArgumentException("Missing polygon volume material.");
         if (faces.Count is < 4 or > 8192 || faces.Any(f => f.Vertices.Count is < 3 or > 4
                 || f.Vertices.Any(v => !double.IsFinite(v.X) || !double.IsFinite(v.Y) || !double.IsFinite(v.Z))))
             throw new ArgumentException("Polygon group requires bounded triangular/quadrilateral faces.");
@@ -42,16 +66,17 @@ public sealed class PolygonGroupGeometry : IGeometry
                 throw new ArgumentException("Polygon volume contains a degenerate triangle.");
         }
         Faces = Array.AsReadOnly(triangles.Select(f => f with { Vertices = Array.AsReadOnly(f.Vertices.ToArray()) }).ToArray());
-        VolumeMaterial = volumeMaterial.Clone();
+        _sharedMirrors = Faces.Where(f => f.Reflective).GroupBy(f =>
+        {
+            var v = f.Vertices.OrderBy(p => p.X).ThenBy(p => p.Y).ThenBy(p => p.Z).ToArray();
+            return (f.VolumeIndex, v[0], v[1], v[2]);
+        }).Where(g => g.Count() > 1).Select(g => g.First()).ToArray();
+        VolumeMaterials = Array.AsReadOnly(volumeMaterials.Select(m => m.Clone()).ToArray());
     }
-    public double Sag(double x, double y) => 0;
-    public Vector3D SurfaceNormal(Vector3D point) => new(0, 0, 1);
-    public IntersectionResult DistanceToIntersection(Vector3D origin, Vector3D direction) =>
-        new PlaneGeometry().DistanceToIntersection(origin, direction);
-    public IGeometry Clone() => new PolygonGroupGeometry(Faces, VolumeMaterial);
+    public override IGeometry Clone() => new PolygonGroupGeometry(Faces, VolumeMaterials);
 
-    internal SurfaceRayTraceStateResult Trace(OpticalSurface port, RayState input,
-        IMaterial ambient, double cumulativePath, double cumulativeOpd, bool ignoreAbsorption, bool recordInteractions = false)
+    internal override SurfaceRayTraceStateResult Trace(OpticalSurface port, RayState input,
+        IMaterial ambient, double cumulativePath, double cumulativeOpd, bool ignoreAbsorption, bool recordInteractions = false, double exitPortSemiDiameter = double.PositiveInfinity)
     {
         if (input.PolarizationMatrix is not null)
             throw new NotSupportedException("Polygon-group coherent polarization transport is not implemented.");
@@ -60,6 +85,7 @@ public sealed class PolygonGroupGeometry : IGeometry
         var currentMaterial = ambient;
         var path = cumulativePath;
         var opd = cumulativeOpd;
+        var occupied = new bool[VolumeMaterials.Count];
         var inside = false;
         var observer = DiagnosticObserver;
         var interactions = recordInteractions ? new List<CompoundRayInteraction>() : null;
@@ -98,7 +124,7 @@ public sealed class PolygonGroupGeometry : IGeometry
                 if (hit.IsHit && hit.Distance > 1e-8 && hit.Distance < nearest && !tie)
                 { nearest = hit.Distance; selected = face; selectedNormal = hit.Normal; }
             }
-            if (!inside && portHit.IsHit && portHit.Distance >= 0 && portHit.Distance < nearest)
+            if (!inside && HitsExit(portHit, exitPortSemiDiameter) && portHit.Distance < nearest)
             {
                 observer?.Invoke(new
                 {
@@ -140,6 +166,11 @@ public sealed class PolygonGroupGeometry : IGeometry
                 });
                 break;
             }
+            // A grazing ray arriving at a shared internal mirror edge has no unique incident volume.
+            // Remote coplanar mirrors and ordinary internal quad diagonals do not participate.
+            if (_sharedMirrors.Count > 0 && _sharedMirrors.Any(f => f.VolumeIndex == selected.VolumeIndex
+                && new PolygonFaceGeometry(f.Vertices).ContainsGrazingPoint(ray.Origin + ray.Direction * nearest, ray.Direction)))
+                break;
             var surface = new OpticalSurface
             {
                 Geometry = new PolygonFaceGeometry(selected.Vertices),
@@ -152,7 +183,11 @@ public sealed class PolygonGroupGeometry : IGeometry
                     frame.ToGlobalDirection(ray.Direction), null));
                 break;
             }
-            var next = inside ? ambient : VolumeMaterial;
+            // At an overlap the later NSC object takes precedence.
+            var volume = selected.VolumeIndex;
+            occupied[volume] = !occupied[volume];
+            var outgoingVolume = Array.LastIndexOf(occupied, true);
+            var next = outgoingVolume < 0 ? ambient : VolumeMaterials[outgoingVolume];
             var result = surface.TraceRayState(ray, currentMaterial, next, path, opd,
                 ignorePhysicalAperture: true, ignoreMaterialAbsorption: ignoreAbsorption);
             if (interactions is not null)
@@ -179,7 +214,10 @@ public sealed class PolygonGroupGeometry : IGeometry
                 result.Sample.Intensity
             });
             if (result.StopTracing) break;
-            if (result.Sample.InteractionKind == OpticalSystemDesign.Core.Interactions.RayInteractionKind.Transmitted) inside = !inside;
+            if (result.Sample.InteractionKind == OpticalSystemDesign.Core.Interactions.RayInteractionKind.Transmitted)
+                inside = outgoingVolume >= 0;
+            else
+                occupied[volume] = !occupied[volume];
             ray = result.Ray;
             currentMaterial = result.OutgoingMaterial;
             path = result.CumulativePathLength;
@@ -205,6 +243,20 @@ internal sealed class PolygonFaceGeometry(IReadOnlyList<Vector3D> vertices) : IG
         var a = vertices[1] - vertices[0]; var b = vertices[2] - vertices[0];
         var n = Cross(a, b); return n * (1 / n.Length);
     }
+    internal bool ContainsGrazingPoint(Vector3D point, Vector3D direction)
+    {
+        var normal = SurfaceNormal(vertices[0]);
+        var tolerance = 32 * (Math.BitIncrement(1d) - 1);
+        var scale = Math.Max(1, Math.Max(point.Length, vertices[0].Length));
+        if (Math.Abs(Dot(direction, normal)) > tolerance || Math.Abs(Dot(point - vertices[0], normal)) > tolerance * scale) return false;
+        for (var i = 0; i < vertices.Count; i++)
+        {
+            var edge = vertices[(i + 1) % vertices.Count] - vertices[i];
+            if (Dot(Cross(edge, point - vertices[i]), normal) < -tolerance * scale * edge.Length) return false;
+        }
+        return true;
+    }
+
     public IntersectionResult DistanceToIntersection(Vector3D origin, Vector3D direction)
     {
         var normal = SurfaceNormal(vertices[0]);

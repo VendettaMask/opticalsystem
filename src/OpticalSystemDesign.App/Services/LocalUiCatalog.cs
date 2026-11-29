@@ -60,7 +60,8 @@ internal sealed class LocalUiCatalog
                 templates.Add((entry, new Regex(pattern, RegexOptions.CultureInvariant | (sourceTemplate.Contains('\n') ? RegexOptions.Singleline : RegexOptions.None), TimeSpan.FromMilliseconds(20)),
                     sourceTemplate[..matches[0].Index].Split('\n')[0].TrimEnd('\r'), indices.ToArray()));
             }
-        _templates = templates.OrderByDescending(x => x.Item3.Length).ToArray();
+        _templates = templates.OrderByDescending(x => x.Item3.Length)
+            .ThenByDescending(x => Slots.Replace(x.Item1.Source, string.Empty).Length).ToArray();
     }
 
     public static LocalUiCatalog Load()

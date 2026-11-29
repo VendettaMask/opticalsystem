@@ -49,10 +49,12 @@ public sealed class AnalysisGpuTests(ITestOutputHelper log)
         Assert.InRange(roundTripError, 0, 1e-11);
     }
 
-    [CudaFact]
-    public void ConvolutionPreservesEnergyCorrectionAndFiniteImageEdgesOnHardware()
+    [CudaTheory]
+    [InlineData(19, false)]
+    [InlineData(20, true)]
+    public void ConvolutionPreservesEnergyCorrectionAndFiniteImageEdgesOnHardware(int size, bool angularRaster)
     {
-        const int height = 192, width = 256, size = 19;
+        const int height = 192, width = 256;
         var source = new double[height, width];
         var maps = new double[1, height, width];
         var mean = new double[size, size];
@@ -66,12 +68,12 @@ public sealed class AnalysisGpuTests(ITestOutputHelper log)
         component[1, 2] = -.08;
         component[5, 8] = .08;
         var timer = Stopwatch.StartNew();
-        var cpu = ImageSimulationEngine.ConvolvePsfIntensity(source, [component], maps, mean);
+        var cpu = ImageSimulationEngine.ConvolvePsfIntensity(source, [component], maps, mean, angularRaster);
         var cpuMs = timer.Elapsed.TotalMilliseconds;
         using var gpu = new AnalysisGpuSession(true);
         Assert.NotNull(AnalysisGpuSession.AvailableDevice);
         timer.Restart();
-        var result = ImageSimulationEngine.ConvolvePsfIntensity(source, [component], maps, mean);
+        var result = ImageSimulationEngine.ConvolvePsfIntensity(source, [component], maps, mean, angularRaster);
         var gpuMs = timer.Elapsed.TotalMilliseconds;
         Assert.NotNull(gpu.UsedDevice);
         Assert.Equal(cpu.CorrectedKernelCount, result.CorrectedKernelCount);
@@ -80,7 +82,7 @@ public sealed class AnalysisGpuTests(ITestOutputHelper log)
         log.WriteLine($"GPU: {gpu.UsedDevice}, convolution max error {error:G5}, CPU {cpuMs:F2} ms, GPU {gpuMs:F2} ms");
         Assert.InRange(error, 0, 1e-12);
         source[3, 4] = double.NaN;
-        Assert.Throws<ArgumentException>(() => ImageSimulationEngine.ConvolvePsfIntensity(source, [component], maps, mean));
+        Assert.Throws<ArgumentException>(() => ImageSimulationEngine.ConvolvePsfIntensity(source, [component], maps, mean, angularRaster));
     }
 
     [CudaTheory]
@@ -89,7 +91,9 @@ public sealed class AnalysisGpuTests(ITestOutputHelper log)
     public async Task WorkbenchReportsOnlyExecutedGpuWork(string analysis)
     {
         using var app = WorkbenchApplication.Create("cooke");
-        var settings = app.Analyses.MergeSettings(analysis, analysis == "MTF" ? null : new Dictionary<string, string>
+        var settings = app.Analyses.MergeSettings(analysis, analysis == "MTF"
+            ? new Dictionary<string, string> { ["Sampling"] = "128" }
+            : new Dictionary<string, string>
         {
             ["Sampling"] = "64 x 64",
             ["Display"] = "128 x 128"
@@ -107,6 +111,27 @@ public sealed class AnalysisGpuTests(ITestOutputHelper log)
         var error = a.Zip(b, (p, q) => Math.Max(Math.Abs(p.Y - q.Y), Math.Abs((p.Value ?? 0) - (q.Value ?? 0)))).Max();
         log.WriteLine($"Workbench {analysis}: {gpu.Provenance.GpuDeviceUsed}, max error {error:G5}");
         Assert.InRange(error, 0, 1e-10);
+    }
+
+    [Fact]
+    public async Task SmallMtfUsesTheSameFullGridWithAutomaticHardwareEnabled()
+    {
+        using var app = WorkbenchApplication.Create("cooke");
+        var settings = app.Analyses.MergeSettings("MTF", new Dictionary<string, string>
+        {
+            ["Sampling"] = "64", ["WavelengthNumber"] = "1", ["FieldNumber"] = "1"
+        });
+        var request = new AnalysisRequestDto(Guid.NewGuid(), 1, "MTF", settings);
+        var cpu = await app.Analyses.RunAsync(request);
+        var automatic = await app.Analyses.RunAsync(request with { UseGpuAcceleration = true });
+        Assert.Equal(OpticalSystemDesign.Application.Contracts.AnalysisOutcome.Success, automatic.View.Outcome);
+        Assert.Null(automatic.Provenance.GpuDeviceUsed);
+        Assert.Equal(2, automatic.View.Series.Count);
+        for (int axis = 0; axis < 2; axis++)
+        {
+            Assert.Equal(300, automatic.View.Series[axis].Points.Count);
+            Assert.Equal(cpu.View.Series[axis].Points.ToArray(), automatic.View.Series[axis].Points.ToArray());
+        }
     }
 
     [Fact]

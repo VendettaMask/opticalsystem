@@ -205,7 +205,7 @@ public sealed partial class MainWindow : Window
                     await OpenProjectArchiveAsync(_startupDocumentPath);
                     return;
                 }
-                await _application.Documents.OpenAsync(_startupDocumentPath);
+                await OpenWorkbenchFileAsync(_startupDocumentPath);
             }
 
             await _panels.InitializeAsync();

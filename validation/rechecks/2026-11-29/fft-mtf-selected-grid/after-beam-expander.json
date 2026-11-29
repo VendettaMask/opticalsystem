@@ -1,0 +1,72 @@
+[
+  {
+    "binary": {
+      "path": "D:\\Projects\\opticalsystem\\.tmp\\mtf-selected-after\\OpticalSystemDesign.Core.dll",
+      "sha256": "4D23EEC255BE11F43EA54E5F747CD28D8EFB11142FF6429B7EE559BD53114F7F",
+      "optimized": true,
+      "processors": 20,
+      "framework": ".NET 10.0.8"
+    },
+    "lens": "Beam Expander",
+    "sampling": "64",
+    "gpu": false,
+    "gpuUsed": null,
+    "fixedSampling": false,
+    "profile": false,
+    "repeat": 0,
+    "seconds": 0.1542013,
+    "cpuSeconds": 0.140625,
+    "allocatedBytes": 10684416,
+    "rayCount": 3005,
+    "outcome": "Success",
+    "reason": null,
+    "report": "\u5206\u6790\uFF1A\u5085\u91CC\u53F6 MTF\r\n\u65B9\u6CD5\uFF1AFFT\r\n\u77B3\u9762\u91C7\u6837\u6570\uFF1A64\r\n\u7F51\u683C\u5C3A\u5BF8\uFF1A128\r\n\u6700\u5927\u9891\u7387 (cycles/mrad)\uFF1A1.719\r\n\u622A\u6B62\u9891\u7387 (cycles/mrad)\uFF1A53.76\r\n\u9891\u7387\u5355\u4F4D\uFF1Acycles/mrad\r\nImageSpaceAfocal\uFF1ATrue\r\n\u6CE2\u957F\u5E8F\u53F7\uFF1A0\r\n\u6CE2\u957F (\u00B5m)\uFF1A0.55\r\n\u89C6\u573A\u5E8F\u53F7\uFF1A0\r\n\u89C6\u573A\u6570\uFF1A1\r\n\u8868\u9762\u5E8F\u53F7\uFF1A0\r\nType\uFF1AModulation\r\n\u663E\u793A\u884D\u5C04\u6781\u9650\uFF1AFalse\r\n\u4F7F\u7528\u504F\u632F\uFF1AFalse\r\n\u4F7F\u7528\u865A\u7EBF\uFF1AFalse\r\nZemaxCompatible\uFF1ATrue\r\n\u66F2\u7EBF\u91C7\u6837\u70B9\u6570\uFF1A300",
+    "samples": [],
+    "settings": {
+      "Sampling": "64",
+      "MaximumFrequency": "1.7188733853924698",
+      "WavelengthNumber": "0",
+      "FieldNumber": "0",
+      "SurfaceNumber": "0",
+      "Type": "\u8C03\u5236",
+      "ShowDiffractionLimit": "false",
+      "UsePolarization": "false",
+      "UseDashes": "false"
+    }
+  },
+  {
+    "binary": {
+      "path": "D:\\Projects\\opticalsystem\\.tmp\\mtf-selected-after\\OpticalSystemDesign.Core.dll",
+      "sha256": "4D23EEC255BE11F43EA54E5F747CD28D8EFB11142FF6429B7EE559BD53114F7F",
+      "optimized": true,
+      "processors": 20,
+      "framework": ".NET 10.0.8"
+    },
+    "lens": "Beam Expander",
+    "sampling": "64",
+    "gpu": false,
+    "gpuUsed": null,
+    "fixedSampling": false,
+    "profile": false,
+    "repeat": 1,
+    "seconds": 0.0121451,
+    "cpuSeconds": 0.015625,
+    "allocatedBytes": 6093072,
+    "rayCount": 0,
+    "outcome": "Success",
+    "reason": null,
+    "report": "\u5206\u6790\uFF1A\u5085\u91CC\u53F6 MTF\r\n\u65B9\u6CD5\uFF1AFFT\r\n\u77B3\u9762\u91C7\u6837\u6570\uFF1A64\r\n\u7F51\u683C\u5C3A\u5BF8\uFF1A128\r\n\u6700\u5927\u9891\u7387 (cycles/mrad)\uFF1A1.719\r\n\u622A\u6B62\u9891\u7387 (cycles/mrad)\uFF1A53.76\r\n\u9891\u7387\u5355\u4F4D\uFF1Acycles/mrad\r\nImageSpaceAfocal\uFF1ATrue\r\n\u6CE2\u957F\u5E8F\u53F7\uFF1A0\r\n\u6CE2\u957F (\u00B5m)\uFF1A0.55\r\n\u89C6\u573A\u5E8F\u53F7\uFF1A0\r\n\u89C6\u573A\u6570\uFF1A1\r\n\u8868\u9762\u5E8F\u53F7\uFF1A0\r\nType\uFF1AModulation\r\n\u663E\u793A\u884D\u5C04\u6781\u9650\uFF1AFalse\r\n\u4F7F\u7528\u504F\u632F\uFF1AFalse\r\n\u4F7F\u7528\u865A\u7EBF\uFF1AFalse\r\nZemaxCompatible\uFF1ATrue\r\n\u66F2\u7EBF\u91C7\u6837\u70B9\u6570\uFF1A300",
+    "samples": [],
+    "settings": {
+      "Sampling": "64",
+      "MaximumFrequency": "1.7188733853924698",
+      "WavelengthNumber": "0",
+      "FieldNumber": "0",
+      "SurfaceNumber": "0",
+      "Type": "\u8C03\u5236",
+      "ShowDiffractionLimit": "false",
+      "UsePolarization": "false",
+      "UseDashes": "false"
+    }
+  }
+]

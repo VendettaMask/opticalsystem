@@ -1,0 +1,123 @@
+{
+  "Binocular_System": {
+    "matrix": [
+      {
+        "configuration": 1,
+        "field": 1,
+        "coordinatesCompared": 381,
+        "maxAxisDifferenceMrad": 1.5509224823156975e-06,
+        "workbenchOnly": 0
+      },
+      {
+        "configuration": 1,
+        "field": 2,
+        "coordinatesCompared": 381,
+        "maxAxisDifferenceMrad": 1.6294218814077999e-06,
+        "workbenchOnly": 0
+      },
+      {
+        "configuration": 1,
+        "field": 3,
+        "coordinatesCompared": 381,
+        "maxAxisDifferenceMrad": 1.7141754162786071e-06,
+        "workbenchOnly": 0
+      },
+      {
+        "configuration": 1,
+        "field": 4,
+        "coordinatesCompared": 381,
+        "maxAxisDifferenceMrad": 1.4814458457745872e-06,
+        "workbenchOnly": 0
+      },
+      {
+        "configuration": 1,
+        "field": 5,
+        "coordinatesCompared": 381,
+        "maxAxisDifferenceMrad": 1.419038036187814e-06,
+        "workbenchOnly": 0
+      },
+      {
+        "configuration": 2,
+        "field": 1,
+        "coordinatesCompared": 381,
+        "maxAxisDifferenceMrad": 1.9335644196871726e-12,
+        "workbenchOnly": 0
+      },
+      {
+        "configuration": 2,
+        "field": 2,
+        "coordinatesCompared": 381,
+        "maxAxisDifferenceMrad": 2.0179413695586845e-12,
+        "workbenchOnly": 0
+      },
+      {
+        "configuration": 2,
+        "field": 3,
+        "coordinatesCompared": 381,
+        "maxAxisDifferenceMrad": 2.8421709430404007e-12,
+        "workbenchOnly": 0
+      },
+      {
+        "configuration": 2,
+        "field": 4,
+        "coordinatesCompared": 381,
+        "maxAxisDifferenceMrad": 2.1789237081293322e-12,
+        "workbenchOnly": 0
+      },
+      {
+        "configuration": 2,
+        "field": 5,
+        "coordinatesCompared": 381,
+        "maxAxisDifferenceMrad": 2.2040147484858608e-12,
+        "workbenchOnly": 0
+      }
+    ],
+    "image": [
+      {
+        "relativeIllumination": true,
+        "width": 160,
+        "height": 120,
+        "meanAbsoluteError": 9.389513888888889,
+        "rootMeanSquareError": 24.26026128832453,
+        "correlation": 0.9255601565933598
+      },
+      {
+        "relativeIllumination": false,
+        "width": 160,
+        "height": 120,
+        "meanAbsoluteError": 9.390208333333334,
+        "rootMeanSquareError": 24.260409421066615,
+        "correlation": 0.9255584179246329
+      }
+    ]
+  },
+  "Beam Expander": {
+    "matrix": [
+      {
+        "configuration": 1,
+        "field": 1,
+        "coordinatesCompared": 127,
+        "maxAxisDifferenceMrad": 6.245112933733754e-14,
+        "workbenchOnly": 0
+      }
+    ],
+    "image": [
+      {
+        "relativeIllumination": true,
+        "width": 160,
+        "height": 120,
+        "meanAbsoluteError": 3.3466840277777776,
+        "rootMeanSquareError": 5.730336244254976,
+        "correlation": 0.9945849048148203
+      },
+      {
+        "relativeIllumination": false,
+        "width": 160,
+        "height": 120,
+        "meanAbsoluteError": 3.346875,
+        "rootMeanSquareError": 5.730607394605838,
+        "correlation": 0.9945846168448048
+      }
+    ]
+  }
+}

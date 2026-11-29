@@ -1,0 +1,82 @@
+{
+  "Date": "2026-11-28",
+  "Scope": "Remove analysis/layout/solid viewport mode dropdown; preserve automatic fitting",
+  "Tests": {
+    "Trx": "results/viewport-controls.trx",
+    "Passed": 4,
+    "IsolatedReleaseBuild": "passed",
+    "Captures": 13,
+    "Skipped": 0,
+    "Failed": 0
+  },
+  "DefaultReleaseBuild": {
+    "ExitCode": 1,
+    "Status": "blocked by files held by another process",
+    "Log": "default-release-build.log"
+  },
+  "Documentation": {
+    "GuideBrokenLinks": 0,
+    "MarkdownFenceIssues": 0,
+    "Log": "documentation.log",
+    "LocalOnlyLinks": 0,
+    "Documents": 2242,
+    "ExistingRepeatedParagraphGroups": 14,
+    "BrokenLinks": 0,
+    "Status": "passed"
+  },
+  "Cleanup": {
+    "Retained": [
+      "focused source project and package lock",
+      "logs",
+      "TRX",
+      "13 screenshots",
+      "verification records"
+    ],
+    "Targets": {
+      "Bytes": 1839649545.0,
+      "Removed": true,
+      "Path": "build"
+    },
+    "Status": "complete"
+  },
+  "NotRun": [
+    "95 lens precision matrix",
+    "full test suite",
+    "solid model separate UI matrix",
+    "all themes/DPI matrix",
+    "vulnerability audit"
+  ],
+  "UserAppRestarted": false,
+  "Published": false,
+  "SourceIdentities": [
+    {
+      "SHA256": "8a367c55727f0e5db56569f7dae84b26228fc896366dbca85b6aa69ee8d13a9d",
+      "Path": "src/OpticalSystemDesign.App/Panels/AnalysisPanel.cs"
+    },
+    {
+      "SHA256": "4e76f00dcad780db3e924d8e1e1ed3fb04a0b419a0685582e0303eb581a07f73",
+      "Path": "src/OpticalSystemDesign.App/Panels/Analysis/AnalysisPanel.Export.cs"
+    },
+    {
+      "SHA256": "b25be54a64de363d82e4c9d8bb8b17b763ec0fb3435f93116df2f199daa187b5",
+      "Path": "src/OpticalSystemDesign.App/Panels/ViewerPanel.cs"
+    },
+    {
+      "SHA256": "939e552775eb326506243b3dd137524c0e226d723294263cfc65b032aba5c65c",
+      "Path": "src/OpticalSystemDesign.App/Controls/ResponsiveAnalysisPlotHost.cs"
+    },
+    {
+      "SHA256": "a0c43eae923d084b99ce0b92e7f39bea0bcc4c82adc4092f5c82c31b877168bd",
+      "Path": "tests/OpticalSystemDesign.Tests/DiagramViewportFitTests.cs"
+    },
+    {
+      "SHA256": "a23962c1d769192697ae269e5629cfd79af7f096235c8b3d74d7023f11fd229d",
+      "Path": "tests/OpticalSystemDesign.Tests/ContextMenuLocalizationTests.cs"
+    }
+  ],
+  "DeletedSource": "src/OpticalSystemDesign.App/Controls/DiagramViewportModeButton.cs",
+  "TestedAssembly": {
+    "SHA256": "c8ab6697ef6663372d7fd060ea4e834019e0ba5b7a1beb4e20228a28f50502f7",
+    "Path": "build/bin/OpticalSystemDesign.App/release/OpticalSystemDesign.App.dll"
+  }
+}

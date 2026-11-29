@@ -22,7 +22,7 @@ public sealed partial class MainWindow
         var menu = new MenuFlyout();
         void Item(string title, string automation, Func<Task> action)
         {
-            var item = new MenuItem { Header = UiLocalization.Text(title), Tag = title };
+            var item = UiLocalization.BindMenuItem(new MenuItem { Tag = title }, title);
             AutomationProperties.SetName(item, automation);
             item.Click += (_, _) => TrackOperation(action);
             menu.Items.Add(item);
@@ -43,10 +43,6 @@ public sealed partial class MainWindow
         Item("保存布局", "保存镀膜布局", SaveWorkspaceLayoutAsync);
         Item("恢复布局", "恢复镀膜布局", RestoreWorkspaceLayoutAsync);
         Item("重置布局", "重置镀膜布局", () => Layout(CoatingPaneLayout.Columns, reset: true));
-        menu.Opening += (_, _) =>
-        {
-            foreach (var item in menu.Items.OfType<MenuItem>()) item.Header = UiLocalization.Text((string)item.Tag!);
-        };
         var button = new DropDownButton { Content = ToolContent("configuration-matrix", "窗口"), Flyout = menu };
         button.Classes.Add("coating-tool"); AutomationProperties.SetName(button, "镀膜窗口"); ToolTip.SetTip(button, "窗口");
         return button;

@@ -11,6 +11,27 @@ namespace OpticalSystemDesign.Tests;
 public sealed class StopAimingIntersectionTests
 {
     [Fact]
+    public void AcceptedLineSearchPointIsNotTracedAgainBeforeCheckingConvergence()
+    {
+        var points = new List<(double X, double Y)>();
+        var map = new LinearStopMap(points);
+        var x = 0d; var y = 0d;
+        Assert.True(StopAimingSolver.Solve(ref map, .25, -.5, 1e-12, ref x, ref y, out var residual));
+        Assert.InRange(residual, 0, 1e-12);
+        Assert.Equal(points.Count, points.Distinct().Count());
+    }
+
+    private readonly struct LinearStopMap(List<(double X, double Y)> points) : IStopMap
+    {
+        public bool Sample(double x, double y, out Vector3D point)
+        {
+            points.Add((x, y));
+            point = new(x, y, 0);
+            return true;
+        }
+    }
+
+    [Fact]
     public void FarFromConvergedStationaryRayDoesNotSearchThousandsOfAdjacentLaunches()
     {
         var map = new StationaryStopMap(); var x = 0d; var y = 0d;

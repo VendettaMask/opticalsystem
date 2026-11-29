@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="9da549b0-efbe-4a98-b800-c56228888db0" name="allen@DESKTOP-SET3SNR 2026-11-28 21:47:39" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-28T21:47:39.8547042+08:00" queuing="2026-11-28T21:47:39.8547047+08:00" start="2026-11-28T21:47:30.1917911+08:00" finish="2026-11-28T21:47:49.6966571+08:00" />
+  <TestSettings name="default" id="40f27e06-4bb7-4673-bca5-d7c34a33ccab">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-11-28_21_47_39" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="beef881a-f0fc-4308-92cd-2760cb80429b" testId="b5828530-e217-71eb-9315-21fd109015a2" testName="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.LensAndCoatingEditorContextMenusRoundTripWithoutEditingTheirModels" computerName="DESKTOP-SET3SNR" duration="00:00:09.7425510" startTime="2026-11-28T21:47:39.8420953+08:00" endTime="2026-11-28T21:47:49.5720618+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="beef881a-f0fc-4308-92cd-2760cb80429b" />
+    <UnitTestResult executionId="eefb1ec2-8f13-4de7-bf40-f0930e48d1e6" testId="ec05a392-51da-bfa3-d21f-f1eca1239db4" testName="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.PlotMenusAndNestedSampleMenusRoundTripWithoutChangingSelectionsOrCommands" computerName="DESKTOP-SET3SNR" duration="00:00:07.2107082" startTime="2026-11-28T21:47:32.6292263+08:00" endTime="2026-11-28T21:47:39.8280994+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eefb1ec2-8f13-4de7-bf40-f0930e48d1e6" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.PlotMenusAndNestedSampleMenusRoundTripWithoutChangingSelectionsOrCommands" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="ec05a392-51da-bfa3-d21f-f1eca1239db4">
+      <Execution id="eefb1ec2-8f13-4de7-bf40-f0930e48d1e6" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ContextMenuLocalizationTests" name="PlotMenusAndNestedSampleMenusRoundTripWithoutChangingSelectionsOrCommands" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.LensAndCoatingEditorContextMenusRoundTripWithoutEditingTheirModels" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b5828530-e217-71eb-9315-21fd109015a2">
+      <Execution id="beef881a-f0fc-4308-92cd-2760cb80429b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ContextMenuLocalizationTests" name="LensAndCoatingEditorContextMenusRoundTripWithoutEditingTheirModels" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b5828530-e217-71eb-9315-21fd109015a2" executionId="beef881a-f0fc-4308-92cd-2760cb80429b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ec05a392-51da-bfa3-d21f-f1eca1239db4" executionId="eefb1ec2-8f13-4de7-bf40-f0930e48d1e6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.81]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:01.96]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.00]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:18.98]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

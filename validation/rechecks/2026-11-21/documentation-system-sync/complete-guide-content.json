@@ -1,0 +1,1966 @@
+{
+  "registeredCommands": [
+    {
+      "Id": "new",
+      "Category": "\u6587\u4EF6",
+      "Text": "\u65B0\u5EFA\u7A7A\u767D\u7CFB\u7EDF"
+    },
+    {
+      "Id": "example-Afocal/Afocal Riflescope.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AAfocal Riflescope"
+    },
+    {
+      "Id": "example-Afocal/Beam Expander.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ABeam Expander"
+    },
+    {
+      "Id": "example-Afocal/Binocular_System.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ABinocular_System"
+    },
+    {
+      "Id": "example-Birefringent prisms/Birefringent cube.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ABirefringent cube"
+    },
+    {
+      "Id": "example-Birefringent prisms/Rochon prism.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ARochon prism"
+    },
+    {
+      "Id": "example-Birefringent prisms/Senarmont prism.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ASenarmont prism"
+    },
+    {
+      "Id": "example-Birefringent prisms/Wollaston prism.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AWollaston prism"
+    },
+    {
+      "Id": "example-Diffractive components/Achromatic singlet.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AAchromatic singlet"
+    },
+    {
+      "Id": "example-Diffractive components/Dual Zone CD-DVD lens.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ADual Zone CD-DVD lens"
+    },
+    {
+      "Id": "example-Diffractive components/Grating.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AGrating"
+    },
+    {
+      "Id": "example-Diffractive components/Reflection hologram.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AReflection hologram"
+    },
+    {
+      "Id": "example-Diffractive components/Sample Spectrometer.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ASample Spectrometer"
+    },
+    {
+      "Id": "example-Diffractive components/Transmission hologram.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ATransmission hologram"
+    },
+    {
+      "Id": "example-GRINs/Grid GRIN.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AGrid GRIN"
+    },
+    {
+      "Id": "example-GRINs/Selfoc lens.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ASelfoc lens"
+    },
+    {
+      "Id": "example-Image Simulation/Example 1, A singlet eyepiece.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AExample 1, A singlet eyepiece"
+    },
+    {
+      "Id": "example-Image Simulation/Example 2, Double Gauss Experimental Arrangement.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AExample 2, Double Gauss Experimental Arrangement"
+    },
+    {
+      "Id": "example-Image Simulation/Example 3, A blue notch filter.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AExample 3, A blue notch filter"
+    },
+    {
+      "Id": "example-Image Simulation/Example 4, a diffraction limited system.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AExample 4, a diffraction limited system"
+    },
+    {
+      "Id": "example-Image Simulation/Example 5, spatially varying resolution.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AExample 5, spatially varying resolution"
+    },
+    {
+      "Id": "example-Image Simulation/Example 6, tilted image plane.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AExample 6, tilted image plane"
+    },
+    {
+      "Id": "example-Interconnects/2 Ball lens interconnect.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1A2 Ball lens interconnect"
+    },
+    {
+      "Id": "example-Interconnects/Ball coupling.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ABall coupling"
+    },
+    {
+      "Id": "example-Interconnects/Conic interconnect.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AConic interconnect"
+    },
+    {
+      "Id": "example-Interconnects/GRIN interconnect.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AGRIN interconnect"
+    },
+    {
+      "Id": "example-Interconnects/Optical interconnect.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AOptical interconnect"
+    },
+    {
+      "Id": "example-Manufacturing/Apochromatic_for_Cost_3_TDE_defaults.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AApochromatic_for_Cost_3_TDE_defaults"
+    },
+    {
+      "Id": "example-Miscellaneous/Apochromat_prism.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AApochromat_prism"
+    },
+    {
+      "Id": "example-Miscellaneous/Axicon model.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AAxicon model"
+    },
+    {
+      "Id": "example-Miscellaneous/Beam splitter.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ABeam splitter"
+    },
+    {
+      "Id": "example-Miscellaneous/Bi-ocular lens.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ABi-ocular lens"
+    },
+    {
+      "Id": "example-Miscellaneous/Cylinder.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ACylinder"
+    },
+    {
+      "Id": "example-Miscellaneous/Diode source simulation.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ADiode source simulation"
+    },
+    {
+      "Id": "example-Miscellaneous/Doubly telecentric system.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ADoubly telecentric system"
+    },
+    {
+      "Id": "example-Miscellaneous/Elliptical reflector 320 degree light cone .zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AElliptical reflector 320 degree light cone "
+    },
+    {
+      "Id": "example-Miscellaneous/Grid Sag Example.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AGrid Sag Example"
+    },
+    {
+      "Id": "example-Miscellaneous/Grid sag surface.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AGrid sag surface"
+    },
+    {
+      "Id": "example-Miscellaneous/Irregular surface.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AIrregular surface"
+    },
+    {
+      "Id": "example-Miscellaneous/Mangin mirror.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AMangin mirror"
+    },
+    {
+      "Id": "example-Miscellaneous/MEMS DLL Sample.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AMEMS DLL Sample"
+    },
+    {
+      "Id": "example-Miscellaneous/Optimization demo 1.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AOptimization demo 1"
+    },
+    {
+      "Id": "example-Miscellaneous/Optimization demo 2.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AOptimization demo 2"
+    },
+    {
+      "Id": "example-Miscellaneous/Parabolas at 90 degrees.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AParabolas at 90 degrees"
+    },
+    {
+      "Id": "example-Miscellaneous/Telecentric system.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ATelecentric system"
+    },
+    {
+      "Id": "example-Miscellaneous/Toroid.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AToroid"
+    },
+    {
+      "Id": "example-Miscellaneous/vacuum cell.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1Avacuum cell"
+    },
+    {
+      "Id": "example-Objectives/Apochromat.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AApochromat"
+    },
+    {
+      "Id": "example-Objectives/Apochromat2.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AApochromat2"
+    },
+    {
+      "Id": "example-Objectives/Apochromat3.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AApochromat3"
+    },
+    {
+      "Id": "example-Objectives/Apochromat4.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AApochromat4"
+    },
+    {
+      "Id": "example-Objectives/Cooke 40 degree field.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ACooke 40 degree field"
+    },
+    {
+      "Id": "example-Objectives/Double Gauss 28 degree field.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ADouble Gauss 28 degree field"
+    },
+    {
+      "Id": "example-Objectives/Double Gauss 5 degree field.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ADouble Gauss 5 degree field"
+    },
+    {
+      "Id": "example-Objectives/Doublet using MIL number glasses.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ADoublet using MIL number glasses"
+    },
+    {
+      "Id": "example-Objectives/Doublet.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ADoublet"
+    },
+    {
+      "Id": "example-Objectives/Even Asphere.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AEven Asphere"
+    },
+    {
+      "Id": "example-Objectives/Gaussian Quadrature over Annular Pupils.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AGaussian Quadrature over Annular Pupils"
+    },
+    {
+      "Id": "example-Objectives/Gaussian Quadrature Over Wavelength.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AGaussian Quadrature Over Wavelength"
+    },
+    {
+      "Id": "example-Objectives/Inverse telephoto lens.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AInverse telephoto lens"
+    },
+    {
+      "Id": "example-Objectives/Petzval.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1APetzval"
+    },
+    {
+      "Id": "example-Objectives/Relay lens.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ARelay lens"
+    },
+    {
+      "Id": "example-Objectives/Tessar lens using vignetting factors.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ATessar lens using vignetting factors"
+    },
+    {
+      "Id": "example-Objectives/Wide angle lens 100 degree field.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AWide angle lens 100 degree field"
+    },
+    {
+      "Id": "example-Objectives/Wide angle lens 200 degree field.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AWide angle lens 200 degree field"
+    },
+    {
+      "Id": "example-Objectives/Wide angle lens 210 degree field.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AWide angle lens 210 degree field"
+    },
+    {
+      "Id": "example-Optical testing/Double-pass null test.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ADouble-pass null test"
+    },
+    {
+      "Id": "example-Optical testing/Mach Zender Interferometer.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AMach Zender Interferometer"
+    },
+    {
+      "Id": "example-Optical testing/Offner reflecting compensator.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AOffner reflecting compensator"
+    },
+    {
+      "Id": "example-Optical testing/Offner refracting compensator.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AOffner refracting compensator"
+    },
+    {
+      "Id": "example-Optical testing/Twyman Green Interferometer.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ATwyman Green Interferometer"
+    },
+    {
+      "Id": "example-Polarization/Etalon.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AEtalon"
+    },
+    {
+      "Id": "example-Polarization/Fabry-Perot.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AFabry-Perot"
+    },
+    {
+      "Id": "example-Telescopes/Cassegrain-type Ritchey Chretien.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ACassegrain-type Ritchey Chretien"
+    },
+    {
+      "Id": "example-Telescopes/Flat-field Schmidt.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AFlat-field Schmidt"
+    },
+    {
+      "Id": "example-Telescopes/Houghton.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AHoughton"
+    },
+    {
+      "Id": "example-Telescopes/Hubble.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AHubble"
+    },
+    {
+      "Id": "example-Telescopes/Maksutov offset secondary.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AMaksutov offset secondary"
+    },
+    {
+      "Id": "example-Telescopes/Maksutov.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AMaksutov"
+    },
+    {
+      "Id": "example-Telescopes/Schalcktelescope 10.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ASchalcktelescope 10"
+    },
+    {
+      "Id": "example-Telescopes/Schmidt-Cassegrain spider obscuration.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ASchmidt-Cassegrain spider obscuration"
+    },
+    {
+      "Id": "example-Telescopes/Schmidt-Cassegrain.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ASchmidt-Cassegrain"
+    },
+    {
+      "Id": "example-Telescopes/Unobscured Gregorian.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AUnobscured Gregorian"
+    },
+    {
+      "Id": "example-Telescopes/Yolo.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AYolo"
+    },
+    {
+      "Id": "example-Tilted systems \u0026 prisms/Beamsplitter cube.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ABeamsplitter cube"
+    },
+    {
+      "Id": "example-Tilted systems \u0026 prisms/Lens pivoted about a point.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ALens pivoted about a point"
+    },
+    {
+      "Id": "example-Tilted systems \u0026 prisms/OAP using Chebyshev Polynomial surface.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AOAP using Chebyshev Polynomial surface"
+    },
+    {
+      "Id": "example-Tilted systems \u0026 prisms/Offner relay.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AOffner relay"
+    },
+    {
+      "Id": "example-Tilted systems \u0026 prisms/Prism using tilted surface.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1APrism using tilted surface"
+    },
+    {
+      "Id": "example-Tilted systems \u0026 prisms/Prism using total internal reflection.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1APrism using total internal reflection"
+    },
+    {
+      "Id": "example-Tilted systems \u0026 prisms/Prisms using coordinate breaks.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1APrisms using coordinate breaks"
+    },
+    {
+      "Id": "example-Tilted systems \u0026 prisms/Tilted mirror.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ATilted mirror"
+    },
+    {
+      "Id": "example-Tilted systems \u0026 prisms/Tilted object.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1ATilted object"
+    },
+    {
+      "Id": "example-Zoom systems/Mirror zoom.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AMirror zoom"
+    },
+    {
+      "Id": "example-Zoom systems/Scanning mirror.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AScanning mirror"
+    },
+    {
+      "Id": "example-Zoom systems/Zoom lens.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u6253\u5F00\u793A\u4F8B\uFF1AZoom lens"
+    },
+    {
+      "Id": "example-nsc-Birefringence/Color Fringes.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AColor Fringes"
+    },
+    {
+      "Id": "example-nsc-Birefringence/Extraordinary dispersion.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AExtraordinary dispersion"
+    },
+    {
+      "Id": "example-nsc-Birefringence/Imaging through Birefringent Cube.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AImaging through Birefringent Cube"
+    },
+    {
+      "Id": "example-nsc-Birefringence/Wollaston prism using non-sequential ray-tracing.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AWollaston prism using non-sequential ray-tracing"
+    },
+    {
+      "Id": "example-nsc-Coherence Interference and Diffraction/Interference Example 1- A Simple Interferometer.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AInterference Example 1- A Simple Interferometer"
+    },
+    {
+      "Id": "example-nsc-Coherence Interference and Diffraction/Interference Example 2- A Mach-Zehnder Interferometer.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AInterference Example 2- A Mach-Zehnder Interferometer"
+    },
+    {
+      "Id": "example-nsc-Coherence Interference and Diffraction/Interference Example 3- Coherence Length Reduces Fringe Visibility.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AInterference Example 3- Coherence Length Reduces Fringe Visibility"
+    },
+    {
+      "Id": "example-nsc-Coherence Interference and Diffraction/Interference Example 4- Diffraction Limited Imaging.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AInterference Example 4- Diffraction Limited Imaging"
+    },
+    {
+      "Id": "example-nsc-Colorimetry/Example 1  Two-color mixing gives white.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AExample 1  Two-color mixing gives white"
+    },
+    {
+      "Id": "example-nsc-Colorimetry/Example 2 Black Body and Grating.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AExample 2 Black Body and Grating"
+    },
+    {
+      "Id": "example-nsc-Colorimetry/Example 3 Grating Splits up Color.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AExample 3 Grating Splits up Color"
+    },
+    {
+      "Id": "example-nsc-Colorimetry/Example 4 An Array of White LEDs Illuminates a Wineglass.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AExample 4 An Array of White LEDs Illuminates a Wineglass"
+    },
+    {
+      "Id": "example-nsc-Diffractives/Binary 2.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ABinary 2"
+    },
+    {
+      "Id": "example-nsc-Diffractives/Diffraction grating fringes.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ADiffraction grating fringes"
+    },
+    {
+      "Id": "example-nsc-Diffractives/Diffraction grating lens with hole.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ADiffraction grating lens with hole"
+    },
+    {
+      "Id": "example-nsc-Diffractives/Diffraction grating multiple orders MC model.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ADiffraction grating multiple orders MC model"
+    },
+    {
+      "Id": "example-nsc-Diffractives/Diffraction grating multiple orders.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ADiffraction grating multiple orders"
+    },
+    {
+      "Id": "example-nsc-Diffractives/Diffraction Grating.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ADiffraction Grating"
+    },
+    {
+      "Id": "example-nsc-Fibers/Beam delivery system.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ABeam delivery system"
+    },
+    {
+      "Id": "example-nsc-Fibers/Core clad fiber.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ACore clad fiber"
+    },
+    {
+      "Id": "example-nsc-Fibers/Fiber with tilted face.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AFiber with tilted face"
+    },
+    {
+      "Id": "example-nsc-Fibers/Glass rods.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AGlass rods"
+    },
+    {
+      "Id": "example-nsc-Fibers/grating-grin-fiber.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1Agrating-grin-fiber"
+    },
+    {
+      "Id": "example-nsc-Fibers/Light pipe.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ALight pipe"
+    },
+    {
+      "Id": "example-nsc-Fibers/Polygonal lightpipes.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1APolygonal lightpipes"
+    },
+    {
+      "Id": "example-nsc-Fresnel Lenses/A complex Fresnel lens with individually controllable rings.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AA complex Fresnel lens with individually controllable rings"
+    },
+    {
+      "Id": "example-nsc-Fresnel Lenses/Fresnel lens cylinder structure.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AFresnel lens cylinder structure"
+    },
+    {
+      "Id": "example-nsc-Fresnel Lenses/Fresnel lens from table.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AFresnel lens from table"
+    },
+    {
+      "Id": "example-nsc-Fresnel Lenses/Fresnel lens ideal.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AFresnel lens ideal"
+    },
+    {
+      "Id": "example-nsc-Fresnel Lenses/Fresnel lens radial structure.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AFresnel lens radial structure"
+    },
+    {
+      "Id": "example-nsc-Fresnel Lenses/Fresnel lens unfaceted table.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AFresnel lens unfaceted table"
+    },
+    {
+      "Id": "example-nsc-Geometry Creation/Array Example 1-  a three-dimensional array of lenses.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AArray Example 1-  a three-dimensional array of lenses"
+    },
+    {
+      "Id": "example-nsc-Geometry Creation/Array Example 2-  an array of GRIN lenses.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AArray Example 2-  an array of GRIN lenses"
+    },
+    {
+      "Id": "example-nsc-Geometry Creation/Array Example 3-  an array of Boolean objects.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AArray Example 3-  an array of Boolean objects"
+    },
+    {
+      "Id": "example-nsc-Geometry Creation/Boolean Example 1-  basic operations.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ABoolean Example 1-  basic operations"
+    },
+    {
+      "Id": "example-nsc-Geometry Creation/Boolean Example 2-  a lens with a hexagonal edge.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ABoolean Example 2-  a lens with a hexagonal edge"
+    },
+    {
+      "Id": "example-nsc-Geometry Creation/Boolean Example 3-  a diffractive scattering Boolean object.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ABoolean Example 3-  a diffractive scattering Boolean object"
+    },
+    {
+      "Id": "example-nsc-Geometry Creation/Boolean Example 4-  a lens mount.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ABoolean Example 4-  a lens mount"
+    },
+    {
+      "Id": "example-nsc-Geometry Creation/Boolean Example 5-  a complex light pipe.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ABoolean Example 5-  a complex light pipe"
+    },
+    {
+      "Id": "example-nsc-Geometry Creation/Ring Array Example 1- Fly\u0027s Eye Array.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ARing Array Example 1- Fly\u0027s Eye Array"
+    },
+    {
+      "Id": "example-nsc-Geometry Creation/Ring Array Example 2- Spiral of Archimedes.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ARing Array Example 2- Spiral of Archimedes"
+    },
+    {
+      "Id": "example-nsc-Geometry Creation/Ring Array Example 3- Hexapolar Array.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ARing Array Example 3- Hexapolar Array"
+    },
+    {
+      "Id": "example-nsc-Geometry Creation/Swept Object Example 1-  a ring lens.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ASwept Object Example 1-  a ring lens"
+    },
+    {
+      "Id": "example-nsc-GRINs/Gradium NSC.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AGradium NSC"
+    },
+    {
+      "Id": "example-nsc-GRINs/GRIN prism.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AGRIN prism"
+    },
+    {
+      "Id": "example-nsc-LightningTrace/Lightning Trace Demonstration 1.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ALightning Trace Demonstration 1"
+    },
+    {
+      "Id": "example-nsc-LightningTrace/Lightning Trace Demonstration 2.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ALightning Trace Demonstration 2"
+    },
+    {
+      "Id": "example-nsc-LightningTrace/Lightning Trace Optimization Demonstration.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ALightning Trace Optimization Demonstration"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Cones.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ACones"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Cylinder lens.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ACylinder lens"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Demo 1.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ADemo 1"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Demo 2.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ADemo 2"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Digital_projector_flys_eye_homogenizer.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ADigital_projector_flys_eye_homogenizer"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Embedded objects.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AEmbedded objects"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Even asphere.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AEven asphere"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Freeform optimization.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AFreeform optimization"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Integrating Sphere.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AIntegrating Sphere"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Lens in lens.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ALens in lens"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Lens with hole straddled.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ALens with hole straddled"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Lens with hole.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ALens with hole"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/MEMS device.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AMEMS device"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Mirror with hole.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AMirror with hole"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Multiple mirror telescope.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AMultiple mirror telescope"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Toroid lens.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AToroid lens"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Torus pipe.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ATorus pipe"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/User aperture sample.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AUser aperture sample"
+    },
+    {
+      "Id": "example-nsc-Miscellaneous/Voxel detector for flash lamp pumping.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AVoxel detector for flash lamp pumping"
+    },
+    {
+      "Id": "example-nsc-Phosphors and Fluorescence/Fluorescence Example using Waveshift.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AFluorescence Example using Waveshift"
+    },
+    {
+      "Id": "example-nsc-Phosphors and Fluorescence/White LED Phosphor.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AWhite LED Phosphor"
+    },
+    {
+      "Id": "example-nsc-Prisms/30 60 90 prism.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1A30 60 90 prism"
+    },
+    {
+      "Id": "example-nsc-Prisms/45 degree apex pair.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1A45 degree apex pair"
+    },
+    {
+      "Id": "example-nsc-Prisms/Abbe reversion.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AAbbe reversion"
+    },
+    {
+      "Id": "example-nsc-Prisms/Abbe roof.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AAbbe roof"
+    },
+    {
+      "Id": "example-nsc-Prisms/Amici roof with penta prism.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AAmici roof with penta prism"
+    },
+    {
+      "Id": "example-nsc-Prisms/Bauernfeind prism.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ABauernfeind prism"
+    },
+    {
+      "Id": "example-nsc-Prisms/Corner Cube using POB.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ACorner Cube using POB"
+    },
+    {
+      "Id": "example-nsc-Prisms/Double dove prism.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ADouble dove prism"
+    },
+    {
+      "Id": "example-nsc-Prisms/Half penta prisms and amici roof.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AHalf penta prisms and amici roof"
+    },
+    {
+      "Id": "example-nsc-Prisms/Leman roof.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ALeman roof"
+    },
+    {
+      "Id": "example-nsc-Prisms/Pechan prism.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1APechan prism"
+    },
+    {
+      "Id": "example-nsc-Prisms/Penta prisms.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1APenta prisms"
+    },
+    {
+      "Id": "example-nsc-Ray splitting/A simple brightness enhancement filter.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AA simple brightness enhancement filter"
+    },
+    {
+      "Id": "example-nsc-Ray splitting/Beam splitter.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ABeam splitter"
+    },
+    {
+      "Id": "example-nsc-Ray splitting/Ronchi test.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ARonchi test"
+    },
+    {
+      "Id": "example-nsc-Ray splitting/Twyman-Green.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ATwyman-Green"
+    },
+    {
+      "Id": "example-nsc-Reflectors/3 helical lamps with reflectors.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1A3 helical lamps with reflectors"
+    },
+    {
+      "Id": "example-nsc-Reflectors/Cylinder faceted reflector.zmx",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ACylinder faceted reflector"
+    },
+    {
+      "Id": "example-nsc-Reflectors/Lamp reflector faceted bell.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ALamp reflector faceted bell"
+    },
+    {
+      "Id": "example-nsc-Reflectors/Lamp reflector faceted cone.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ALamp reflector faceted cone"
+    },
+    {
+      "Id": "example-nsc-Reflectors/Lamp reflector hyperhemisphere.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ALamp reflector hyperhemisphere"
+    },
+    {
+      "Id": "example-nsc-Reflectors/Radial faceted reflector.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ARadial faceted reflector"
+    },
+    {
+      "Id": "example-nsc-Reflectors/Toroidal faceted reflector.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AToroidal faceted reflector"
+    },
+    {
+      "Id": "example-nsc-Scattering/ABg scattering surface.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AABg scattering surface"
+    },
+    {
+      "Id": "example-nsc-Scattering/Bubbles in lens.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ABubbles in lens"
+    },
+    {
+      "Id": "example-nsc-Scattering/Bulk scatter.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ABulk scatter"
+    },
+    {
+      "Id": "example-nsc-Scattering/Importance Sampling Demonstration.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AImportance Sampling Demonstration"
+    },
+    {
+      "Id": "example-nsc-Scattering/Mixed Lambertian Gaussian Specular Scattering.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AMixed Lambertian Gaussian Specular Scattering"
+    },
+    {
+      "Id": "example-nsc-Scattering/Tabular BSDF scattering surface with Importance Sampling.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ATabular BSDF scattering surface with Importance Sampling"
+    },
+    {
+      "Id": "example-nsc-Scattering/Tabular BSDF scattering surface.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ATabular BSDF scattering surface"
+    },
+    {
+      "Id": "example-nsc-Sources/Array of diodes.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AArray of diodes"
+    },
+    {
+      "Id": "example-nsc-Sources/Diode sample.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ADiode sample"
+    },
+    {
+      "Id": "example-nsc-Sources/led_model.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1Aled_model"
+    },
+    {
+      "Id": "example-nsc-Sources/Projector Modeled Using an IES Data File.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1AProjector Modeled Using an IES Data File"
+    },
+    {
+      "Id": "example-nsc-Sources/simple LXHL-BD01 LED model.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1Asimple LXHL-BD01 LED model"
+    },
+    {
+      "Id": "example-nsc-Sources/Slide sample.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1ASlide sample"
+    },
+    {
+      "Id": "example-nsc-Sources/sobol sampling.ZMX",
+      "Category": "\u793A\u4F8B",
+      "Text": "\u68C0\u67E5\u975E\u5E8F\u5217\u793A\u4F8B\uFF1Asobol sampling"
+    },
+    {
+      "Id": "open",
+      "Category": "\u6587\u4EF6",
+      "Text": "\u6253\u5F00\u5149\u5B66\u7CFB\u7EDF"
+    },
+    {
+      "Id": "import-zemax",
+      "Category": "\u6587\u4EF6",
+      "Text": "\u5BFC\u5165 Zemax ZMX"
+    },
+    {
+      "Id": "save-as",
+      "Category": "\u6587\u4EF6",
+      "Text": "\u4FDD\u5B58\u9879\u76EE"
+    },
+    {
+      "Id": "create-project-archive",
+      "Category": "\u6587\u4EF6",
+      "Text": "\u521B\u5EFA\u5DE5\u7A0B\u5F52\u6863"
+    },
+    {
+      "Id": "restore-project-archive",
+      "Category": "\u6587\u4EF6",
+      "Text": "\u6062\u590D\u5DE5\u7A0B\u5F52\u6863"
+    },
+    {
+      "Id": "export-cad",
+      "Category": "\u6587\u4EF6",
+      "Text": "\u5BFC\u51FA CAD\uFF08STEP\uFF09"
+    },
+    {
+      "Id": "exit",
+      "Category": "\u6587\u4EF6",
+      "Text": "\u9000\u51FA"
+    },
+    {
+      "Id": "undo",
+      "Category": "\u7F16\u8F91",
+      "Text": "\u64A4\u9500"
+    },
+    {
+      "Id": "redo",
+      "Category": "\u7F16\u8F91",
+      "Text": "\u91CD\u505A"
+    },
+    {
+      "Id": "show-lens-editor",
+      "Category": "\u9762\u677F",
+      "Text": "\u663E\u793A\u955C\u5934\u7F16\u8F91\u5668"
+    },
+    {
+      "Id": "show-non-sequential-objects",
+      "Category": "\u9762\u677F",
+      "Text": "\u663E\u793A\u975E\u5E8F\u5217\u5BF9\u8C61\u6570\u636E"
+    },
+    {
+      "Id": "enter-sequential-mode",
+      "Category": "\u6A21\u5F0F",
+      "Text": "\u8FDB\u5165\u987A\u5E8F\u6A21\u5F0F"
+    },
+    {
+      "Id": "enter-non-sequential-mode",
+      "Category": "\u6A21\u5F0F",
+      "Text": "\u8FDB\u5165\u975E\u5E8F\u5217\u6A21\u5F0F"
+    },
+    {
+      "Id": "show-system",
+      "Category": "\u9762\u677F",
+      "Text": "\u663E\u793A\u7CFB\u7EDF\u5C5E\u6027"
+    },
+    {
+      "Id": "display-settings",
+      "Category": "\u8BBE\u7F6E",
+      "Text": "\u663E\u793A\u683C\u5F0F\u8BBE\u7F6E"
+    },
+    {
+      "Id": "scale-lens",
+      "Category": "\u8BBE\u7F6E",
+      "Text": "\u955C\u5934\u7F29\u653E"
+    },
+    {
+      "Id": "performance-test",
+      "Category": "\u8BCA\u65AD",
+      "Text": "\u6027\u80FD\u68C0\u9A8C"
+    },
+    {
+      "Id": "show-viewer",
+      "Category": "\u9762\u677F",
+      "Text": "\u663E\u793A\u7CFB\u7EDF\u89C6\u56FE"
+    },
+    {
+      "Id": "show-viewer-2d",
+      "Category": "\u89C6\u56FE",
+      "Text": "\u663E\u793A\u4E8C\u7EF4\u5E03\u5C40"
+    },
+    {
+      "Id": "show-viewer-3d",
+      "Category": "\u89C6\u56FE",
+      "Text": "\u663E\u793A\u4E09\u7EF4\u5E03\u5C40"
+    },
+    {
+      "Id": "show-solid-model",
+      "Category": "\u89C6\u56FE",
+      "Text": "\u663E\u793A\u5B9E\u4F53\u6A21\u578B"
+    },
+    {
+      "Id": "show-material-library",
+      "Category": "\u6570\u636E\u5E93",
+      "Text": "\u6253\u5F00\u6750\u6599\u5E93"
+    },
+    {
+      "Id": "show-lens-library",
+      "Category": "\u6570\u636E\u5E93",
+      "Text": "\u6253\u5F00\u955C\u5934\u5E93"
+    },
+    {
+      "Id": "export-markdown-report",
+      "Category": "\u6570\u636E\u5E93",
+      "Text": "\u5BFC\u51FA\u62A5\u544A"
+    },
+    {
+      "Id": "show-stock-lens-catalog",
+      "Category": "\u6570\u636E\u5E93",
+      "Text": "\u6253\u5F00\u5E93\u5B58\u955C\u5934\u67E5\u770B"
+    },
+    {
+      "Id": "show-stock-lens-matching",
+      "Category": "\u6570\u636E\u5E93",
+      "Text": "\u6253\u5F00\u5E93\u5B58\u955C\u5934\u5339\u914D"
+    },
+    {
+      "Id": "show-material-dispersion-diagram",
+      "Category": "\u6570\u636E\u5E93",
+      "Text": "\u8272\u6563\u56FE"
+    },
+    {
+      "Id": "show-material-glass-map",
+      "Category": "\u6570\u636E\u5E93",
+      "Text": "\u73BB\u7483\u56FE"
+    },
+    {
+      "Id": "show-material-athermal-map",
+      "Category": "\u6570\u636E\u5E93",
+      "Text": "\u65E0\u70ED\u5316\u73BB\u7483\u56FE"
+    },
+    {
+      "Id": "show-material-transmission",
+      "Category": "\u6570\u636E\u5E93",
+      "Text": "\u5185\u90E8\u900F\u8FC7\u7387 vs. \u6CE2\u957F"
+    },
+    {
+      "Id": "show-material-dispersion-wavelength",
+      "Category": "\u6570\u636E\u5E93",
+      "Text": "\u8272\u6563 vs. \u6CE2\u957F"
+    },
+    {
+      "Id": "show-manufacturability",
+      "Category": "\u52A0\u5DE5\u4E0E\u56FE\u7EB8",
+      "Text": "\u53EF\u52A0\u5DE5\u6027\u8BC4\u4F30"
+    },
+    {
+      "Id": "show-optical-drawing",
+      "Category": "\u52A0\u5DE5\u4E0E\u56FE\u7EB8",
+      "Text": "\u5149\u5B66\u5236\u56FE"
+    },
+    {
+      "Id": "show-analysis",
+      "Category": "\u9762\u677F",
+      "Text": "\u663E\u793A\u5206\u6790\u9762\u677F"
+    },
+    {
+      "Id": "show-optimization",
+      "Category": "\u9762\u677F",
+      "Text": "\u663E\u793A\u4F18\u5316\u9762\u677F"
+    },
+    {
+      "Id": "quick-focus",
+      "Category": "\u4F18\u5316",
+      "Text": "\u5FEB\u901F\u805A\u7126"
+    },
+    {
+      "Id": "quick-adjust",
+      "Category": "\u4F18\u5316",
+      "Text": "\u5FEB\u901F\u8C03\u6574"
+    },
+    {
+      "Id": "optimization-slider",
+      "Category": "\u4F18\u5316",
+      "Text": "\u6ED1\u5757"
+    },
+    {
+      "Id": "show-visual-optimizer",
+      "Category": "\u4F18\u5316",
+      "Text": "\u53EF\u89C6\u5316\u4F18\u5316\u5668"
+    },
+    {
+      "Id": "show-merit-editor",
+      "Category": "\u4F18\u5316",
+      "Text": "\u8BC4\u4EF7\u51FD\u6570\u7F16\u8F91\u5668"
+    },
+    {
+      "Id": "show-optimization-wizard",
+      "Category": "\u4F18\u5316",
+      "Text": "\u4F18\u5316\u5411\u5BFC"
+    },
+    {
+      "Id": "run-optimization",
+      "Category": "\u4F18\u5316",
+      "Text": "\u6267\u884C\u4F18\u5316"
+    },
+    {
+      "Id": "clear-optimization-variables",
+      "Category": "\u4F18\u5316",
+      "Text": "\u79FB\u9664\u6240\u6709\u53D8\u91CF"
+    },
+    {
+      "Id": "set-all-radius-variables",
+      "Category": "\u4F18\u5316",
+      "Text": "\u8BBE\u5168\u90E8\u534A\u5F84\u53D8\u91CF"
+    },
+    {
+      "Id": "set-all-thickness-variables",
+      "Category": "\u4F18\u5316",
+      "Text": "\u8BBE\u5168\u90E8\u539A\u5EA6\u53D8\u91CF"
+    },
+    {
+      "Id": "run-random-perturbation",
+      "Category": "\u4F18\u5316",
+      "Text": "\u968F\u673A\u6270\u52A8\u641C\u7D22"
+    },
+    {
+      "Id": "glass-replacement-template",
+      "Category": "\u4F18\u5316",
+      "Text": "\u73BB\u7483\u66FF\u6362\u6A21\u677F"
+    },
+    {
+      "Id": "open-optical-assembly-lab",
+      "Category": "\u5B9E\u9A8C\u5BA4",
+      "Text": "\u5149\u5B66\u88C5\u8C03\uFF08\u5B9E\u9A8C\u5BA4\uFF09"
+    },
+    {
+      "Id": "open-camera-imaging-lab",
+      "Category": "\u5B9E\u9A8C\u5BA4",
+      "Text": "\u76F8\u673A\u6210\u50CF\u4EFF\u771F\uFF08\u5B9E\u9A8C\u5BA4\uFF09"
+    },
+    {
+      "Id": "launch-initial-structure-lab",
+      "Category": "\u5B9E\u9A8C\u5BA4",
+      "Text": "AI \u521D\u59CB\u7ED3\u6784\uFF08\u5B9E\u9A8C\u5BA4\uFF09"
+    },
+    {
+      "Id": "launch-coating-design-lab",
+      "Category": "\u5B9E\u9A8C\u5BA4",
+      "Text": "\u5149\u5B66\u9540\u819C\u8BBE\u8BA1\uFF08\u5B9E\u9A8C\u5BA4\uFF09"
+    },
+    {
+      "Id": "show-tolerancing",
+      "Category": "\u9762\u677F",
+      "Text": "\u663E\u793A\u516C\u5DEE\u9762\u677F"
+    },
+    {
+      "Id": "show-tolerance-wizard",
+      "Category": "\u516C\u5DEE",
+      "Text": "\u516C\u5DEE\u5411\u5BFC"
+    },
+    {
+      "Id": "run-tolerancing",
+      "Category": "\u516C\u5DEE",
+      "Text": "\u8FD0\u884C\u516C\u5DEE\u5206\u6790"
+    },
+    {
+      "Id": "show-tolerance-data-viewer",
+      "Category": "\u516C\u5DEE",
+      "Text": "\u663E\u793A\u516C\u5DEE\u6570\u636E\u67E5\u770B\u5668"
+    },
+    {
+      "Id": "show-tolerance-report",
+      "Category": "\u516C\u5DEE",
+      "Text": "\u663E\u793A\u516C\u5DEE\u62A5\u544A"
+    },
+    {
+      "Id": "show-tolerance-histogram",
+      "Category": "\u516C\u5DEE",
+      "Text": "\u663E\u793A\u516C\u5DEE\u76F4\u65B9\u56FE"
+    },
+    {
+      "Id": "show-tolerance-yield",
+      "Category": "\u516C\u5DEE",
+      "Text": "\u663E\u793A\u516C\u5DEE\u826F\u7387"
+    },
+    {
+      "Id": "show-multiconfig",
+      "Category": "\u9762\u677F",
+      "Text": "\u663E\u793A\u591A\u914D\u7F6E\u9762\u677F"
+    },
+    {
+      "Id": "reset-layout",
+      "Category": "\u5E03\u5C40",
+      "Text": "\u91CD\u7F6E\u4E3A\u7CFB\u7EDF\u521D\u59CB\u5E03\u5C40"
+    },
+    {
+      "Id": "save-layout-1",
+      "Category": "\u5E03\u5C40",
+      "Text": "\u4FDD\u5B58\u5E03\u5C40\u5230\u69FD\u4F4D 1"
+    },
+    {
+      "Id": "save-layout-2",
+      "Category": "\u5E03\u5C40",
+      "Text": "\u4FDD\u5B58\u5E03\u5C40\u5230\u69FD\u4F4D 2"
+    },
+    {
+      "Id": "load-layout-1",
+      "Category": "\u5E03\u5C40",
+      "Text": "\u52A0\u8F7D\u5E03\u5C40\u69FD\u4F4D 1"
+    },
+    {
+      "Id": "load-layout-2",
+      "Category": "\u5E03\u5C40",
+      "Text": "\u52A0\u8F7D\u5E03\u5C40\u69FD\u4F4D 2"
+    },
+    {
+      "Id": "analysis-dock-all",
+      "Category": "\u7A97\u53E3",
+      "Text": "\u91CD\u65B0\u505C\u9760\u6240\u6709\u9875\u9762\u5E76\u4FDD\u7559\u5206\u680F"
+    },
+    {
+      "Id": "dock-single-pane",
+      "Category": "\u7A97\u53E3",
+      "Text": "\u5408\u5E76\u6240\u6709\u9875\u9762\u5230\u5355\u4E00\u7A97\u683C"
+    },
+    {
+      "Id": "analysis-float-all",
+      "Category": "\u7A97\u53E3",
+      "Text": "\u5C06\u6240\u6709\u9875\u9762\u5206\u522B\u72EC\u7ACB\u6D6E\u52A8"
+    },
+    {
+      "Id": "analysis-tile-all",
+      "Category": "\u7A97\u53E3",
+      "Text": "\u5E73\u94FA\u6240\u6709\u9875\u9762"
+    },
+    {
+      "Id": "analysis-cascade-all",
+      "Category": "\u7A97\u53E3",
+      "Text": "\u5C42\u53E0\u6240\u6709\u9875\u9762"
+    },
+    {
+      "Id": "analysis-clone",
+      "Category": "\u7A97\u53E3",
+      "Text": "\u514B\u9686\u5F53\u524D\u5206\u6790\u9875"
+    },
+    {
+      "Id": "toggle-page-lock",
+      "Category": "\u7A97\u53E3",
+      "Text": "\u5207\u6362\u5F53\u524D\u9875\u9762\u66F4\u65B0\u9501\u5B9A"
+    },
+    {
+      "Id": "close-all-pages",
+      "Category": "\u7A97\u53E3",
+      "Text": "\u5173\u95ED\u955C\u5934\u6570\u636E\u4EE5\u5916\u7684\u9875\u9762"
+    },
+    {
+      "Id": "save-default-layout",
+      "Category": "\u7A97\u53E3",
+      "Text": "\u4FDD\u5B58\u9ED8\u8BA4\u5E03\u5C40"
+    },
+    {
+      "Id": "restore-default-layout",
+      "Category": "\u7A97\u53E3",
+      "Text": "\u8F7D\u5165\u5DF2\u4FDD\u5B58\u7684\u9ED8\u8BA4\u5E03\u5C40"
+    },
+    {
+      "Id": "command-palette",
+      "Category": "\u5DE5\u5177",
+      "Text": "\u547D\u4EE4\u9762\u677F"
+    },
+    {
+      "Id": "show-user-guide",
+      "Category": "\u5E2E\u52A9",
+      "Text": "\u7528\u6237\u6307\u5357"
+    },
+    {
+      "Id": "show-operand-help",
+      "Category": "\u5E2E\u52A9",
+      "Text": "\u64CD\u4F5C\u6570\u5E2E\u52A9"
+    },
+    {
+      "Id": "recover-document",
+      "Category": "\u5E2E\u52A9",
+      "Text": "\u6062\u590D\u672A\u4FDD\u5B58\u5DE5\u7A0B"
+    },
+    {
+      "Id": "about",
+      "Category": "\u5E2E\u52A9",
+      "Text": "\u5173\u4E8E Optical System Design"
+    },
+    {
+      "Id": "analysis-single-ray-trace",
+      "Category": "\u5206\u6790",
+      "Text": "\u5355\u5149\u7EBF\u8FFD\u8FF9"
+    },
+    {
+      "Id": "analysis-surface-data-report",
+      "Category": "\u5206\u6790",
+      "Text": "Prescription Report"
+    },
+    {
+      "Id": "analysis-system-data-report",
+      "Category": "\u5206\u6790",
+      "Text": "System Data Report"
+    },
+    {
+      "Id": "analysis-classified-data-report",
+      "Category": "\u5206\u6790",
+      "Text": "Classified Data Report"
+    },
+    {
+      "Id": "analysis-first-order",
+      "Category": "\u5206\u6790",
+      "Text": "First Order"
+    },
+    {
+      "Id": "analysis-ray-fan",
+      "Category": "\u5206\u6790",
+      "Text": "\u5149\u7EBF\u50CF\u5DEE\u56FE"
+    },
+    {
+      "Id": "analysis-spot",
+      "Category": "\u5206\u6790",
+      "Text": "\u6807\u51C6\u70B9\u5217\u56FE"
+    },
+    {
+      "Id": "analysis-footprint",
+      "Category": "\u5206\u6790",
+      "Text": "\u5149\u8FF9\u56FE"
+    },
+    {
+      "Id": "analysis-through-focus",
+      "Category": "\u5206\u6790",
+      "Text": "\u79BB\u7126\u70B9\u5217\u56FE"
+    },
+    {
+      "Id": "analysis-full-field-spot",
+      "Category": "\u5206\u6790",
+      "Text": "\u5168\u89C6\u573A\u70B9\u5217\u56FE"
+    },
+    {
+      "Id": "analysis-matrix-spot",
+      "Category": "\u5206\u6790",
+      "Text": "\u77E9\u9635\u70B9\u5217\u56FE"
+    },
+    {
+      "Id": "analysis-configuration-matrix-spot",
+      "Category": "\u5206\u6790",
+      "Text": "\u7ED3\u6784\u77E9\u9635\u70B9\u5217\u56FE"
+    },
+    {
+      "Id": "analysis-cardinal-points",
+      "Category": "\u5206\u6790",
+      "Text": "Cardinal Points Data"
+    },
+    {
+      "Id": "analysis-vignetting",
+      "Category": "\u5206\u6790",
+      "Text": "\u6E10\u6655\u56FE"
+    },
+    {
+      "Id": "analysis-grid-distortion",
+      "Category": "\u5206\u6790",
+      "Text": "\u7F51\u683C\u7578\u53D8"
+    },
+    {
+      "Id": "analysis-field-curvature",
+      "Category": "\u5206\u6790",
+      "Text": "\u573A\u66F2/\u7578\u53D8"
+    },
+    {
+      "Id": "analysis-axial-aberration",
+      "Category": "\u5206\u6790",
+      "Text": "\u8F74\u5411\u50CF\u5DEE"
+    },
+    {
+      "Id": "analysis-lateral-color",
+      "Category": "\u5206\u6790",
+      "Text": "\u5782\u8F74\u8272\u5DEE"
+    },
+    {
+      "Id": "analysis-color-focus",
+      "Category": "\u5206\u6790",
+      "Text": "\u8272\u7126\u79FB"
+    },
+    {
+      "Id": "analysis-seidel",
+      "Category": "\u5206\u6790",
+      "Text": "\u8D5B\u5FB7\u5C14\u7CFB\u6570"
+    },
+    {
+      "Id": "analysis-seidel-diagram",
+      "Category": "\u5206\u6790",
+      "Text": "\u8D5B\u5FB7\u5C14\u56FE"
+    },
+    {
+      "Id": "analysis-diffraction-encircled-energy",
+      "Category": "\u5206\u6790",
+      "Text": "\u884D\u5C04"
+    },
+    {
+      "Id": "analysis-encircled-energy",
+      "Category": "\u5206\u6790",
+      "Text": "\u51E0\u4F55"
+    },
+    {
+      "Id": "analysis-geometric-line-edge-spread",
+      "Category": "\u5206\u6790",
+      "Text": "\u51E0\u4F55\u7EBF/\u8FB9\u7F18\u6269\u6563"
+    },
+    {
+      "Id": "analysis-extended-source-encircled-energy",
+      "Category": "\u5206\u6790",
+      "Text": "\u6269\u5C55\u5149\u6E90"
+    },
+    {
+      "Id": "analysis-pupil-aberration",
+      "Category": "\u5206\u6790",
+      "Text": "\u5149\u77B3\u50CF\u5DEE"
+    },
+    {
+      "Id": "analysis-full-field-aberration",
+      "Category": "\u5206\u6790",
+      "Text": "\u5168\u89C6\u573A\u50CF\u5DEE"
+    },
+    {
+      "Id": "analysis-rms-field",
+      "Category": "\u5206\u6790",
+      "Text": "RMS vs. \u89C6\u573A"
+    },
+    {
+      "Id": "analysis-rms-wavelength",
+      "Category": "\u5206\u6790",
+      "Text": "RMS vs. \u6CE2\u957F"
+    },
+    {
+      "Id": "analysis-rms-focus",
+      "Category": "\u5206\u6790",
+      "Text": "RMS vs. \u79BB\u7126"
+    },
+    {
+      "Id": "analysis-rms-field-map",
+      "Category": "\u5206\u6790",
+      "Text": "\u4E8C\u7EF4\u89C6\u573ARMS\u56FE"
+    },
+    {
+      "Id": "analysis-angle-height",
+      "Category": "\u5206\u6790",
+      "Text": "\u5165\u5C04\u89D2 vs. \u50CF\u9AD8"
+    },
+    {
+      "Id": "analysis-psf",
+      "Category": "\u5206\u6790",
+      "Text": "FFT PSF"
+    },
+    {
+      "Id": "analysis-psf-cross-section",
+      "Category": "\u5206\u6790",
+      "Text": "FFT PSF Cross Section"
+    },
+    {
+      "Id": "analysis-line-edge-spread",
+      "Category": "\u5206\u6790",
+      "Text": "FFT Line Edge Spread"
+    },
+    {
+      "Id": "analysis-huygens-psf",
+      "Category": "\u5206\u6790",
+      "Text": "Huygens PSF"
+    },
+    {
+      "Id": "analysis-huygens-psf-cross-section",
+      "Category": "\u5206\u6790",
+      "Text": "Huygens PSF Cross Section"
+    },
+    {
+      "Id": "analysis-mtf",
+      "Category": "\u5206\u6790",
+      "Text": "MTF"
+    },
+    {
+      "Id": "analysis-fourier-through-focus-mtf",
+      "Category": "\u5206\u6790",
+      "Text": "Fourier Through Focus MTF"
+    },
+    {
+      "Id": "analysis-fourier-mtf-field",
+      "Category": "\u5206\u6790",
+      "Text": "Fourier MTF vs Field"
+    },
+    {
+      "Id": "analysis-huygens-mtf",
+      "Category": "\u5206\u6790",
+      "Text": "\u60E0\u66F4\u65AF MTF"
+    },
+    {
+      "Id": "analysis-huygens-through-focus-mtf",
+      "Category": "\u5206\u6790",
+      "Text": "Huygens Through Focus MTF"
+    },
+    {
+      "Id": "analysis-huygens-mtf-field",
+      "Category": "\u5206\u6790",
+      "Text": "Huygens MTF vs Field"
+    },
+    {
+      "Id": "analysis-geometric-mtf",
+      "Category": "\u5206\u6790",
+      "Text": "\u51E0\u4F55 MTF"
+    },
+    {
+      "Id": "analysis-geometric-through-focus-mtf",
+      "Category": "\u5206\u6790",
+      "Text": "Geometric Through Focus MTF"
+    },
+    {
+      "Id": "analysis-geometric-mtf-field",
+      "Category": "\u5206\u6790",
+      "Text": "Geometric MTF vs Field"
+    },
+    {
+      "Id": "analysis-fft-surface-mtf",
+      "Category": "\u5206\u6790",
+      "Text": "FFT Surface MTF"
+    },
+    {
+      "Id": "analysis-fft-mtf-map",
+      "Category": "\u5206\u6790",
+      "Text": "FFT MTF Map"
+    },
+    {
+      "Id": "analysis-huygens-surface-mtf",
+      "Category": "\u5206\u6790",
+      "Text": "Huygens Surface MTF"
+    },
+    {
+      "Id": "analysis-geometric-mtf-map",
+      "Category": "\u5206\u6790",
+      "Text": "Geometric MTF Map"
+    },
+    {
+      "Id": "analysis-wavefront",
+      "Category": "\u5206\u6790",
+      "Text": "\u5149\u7A0B\u5DEE\u56FE"
+    },
+    {
+      "Id": "analysis-wavefront-map",
+      "Category": "\u5206\u6790",
+      "Text": "\u6CE2\u524D\u56FE"
+    },
+    {
+      "Id": "analysis-interferogram",
+      "Category": "\u5206\u6790",
+      "Text": "\u5E72\u6D89\u56FE"
+    },
+    {
+      "Id": "analysis-foucault",
+      "Category": "\u5206\u6790",
+      "Text": "\u5085\u79D1\u5206\u6790"
+    },
+    {
+      "Id": "analysis-contrast-loss",
+      "Category": "\u5206\u6790",
+      "Text": "\u5BF9\u6BD4\u5EA6\u635F\u5931\u56FE"
+    },
+    {
+      "Id": "analysis-centroid-wavefront",
+      "Category": "\u5206\u6790",
+      "Text": "\u8D28\u5FC3\u53C2\u8003\u7403\u6CE2\u524D"
+    },
+    {
+      "Id": "analysis-best-fit-wavefront",
+      "Category": "\u5206\u6790",
+      "Text": "\u6700\u4F73\u62DF\u5408\u7403\u6CE2\u524D"
+    },
+    {
+      "Id": "analysis-zernike-fringe",
+      "Category": "\u5206\u6790",
+      "Text": "Zernike Fringe\u7CFB\u6570"
+    },
+    {
+      "Id": "analysis-zernike-standard",
+      "Category": "\u5206\u6790",
+      "Text": "Zernike Standard\u7CFB\u6570"
+    },
+    {
+      "Id": "analysis-zernike-annular",
+      "Category": "\u5206\u6790",
+      "Text": "Zernike Annular\u7CFB\u6570"
+    },
+    {
+      "Id": "analysis-zernike-field",
+      "Category": "\u5206\u6790",
+      "Text": "Zernike\u7CFB\u6570 vs. \u89C6\u573A"
+    },
+    {
+      "Id": "analysis-jones-pupil",
+      "Category": "\u5206\u6790",
+      "Text": "Jones \u77B3"
+    },
+    {
+      "Id": "analysis-image-simulation",
+      "Category": "\u5206\u6790",
+      "Text": "Image Simulation"
+    },
+    {
+      "Id": "analysis-geometric-image",
+      "Category": "\u5206\u6790",
+      "Text": "Geometric Image Analysis"
+    },
+    {
+      "Id": "analysis-geometric-bitmap-image",
+      "Category": "\u5206\u6790",
+      "Text": "Geometric Bitmap Image Analysis"
+    },
+    {
+      "Id": "analysis-light-source",
+      "Category": "\u5206\u6790",
+      "Text": "Light Source Analysis"
+    },
+    {
+      "Id": "analysis-partially-coherent-image",
+      "Category": "\u5206\u6790",
+      "Text": "Partially Coherent Image Analysis"
+    },
+    {
+      "Id": "analysis-extended-diffraction-image",
+      "Category": "\u5206\u6790",
+      "Text": "Extended Diffraction Image Analysis"
+    },
+    {
+      "Id": "analysis-relative-illumination",
+      "Category": "\u5206\u6790",
+      "Text": "Relative Illumination"
+    },
+    {
+      "Id": "analysis-incoherent-irradiance",
+      "Category": "\u5206\u6790",
+      "Text": "\u975E\u76F8\u5E72\u7167\u5EA6"
+    },
+    {
+      "Id": "analysis-radiant-intensity",
+      "Category": "\u5206\u6790",
+      "Text": "\u8F90\u5C04\u5F3A\u5EA6"
+    },
+    {
+      "Id": "viewer-ima-bim",
+      "Category": "\u5206\u6790",
+      "Text": "IMA/BIM Image Viewer"
+    },
+    {
+      "Id": "viewer-bitmap",
+      "Category": "\u5206\u6790",
+      "Text": "Bitmap File Viewer"
+    },
+    {
+      "Id": "analysis-y-ybar",
+      "Category": "\u5206\u6790",
+      "Text": "Y-Ybar"
+    },
+    {
+      "Id": "non-sequential-trace-control",
+      "Category": "\u5206\u6790",
+      "Text": "Non-Sequential Trace Control"
+    },
+    {
+      "Id": "analysis-non-sequential-ray-trace",
+      "Category": "\u5206\u6790",
+      "Text": "Non-Sequential Ray Trace"
+    },
+    {
+      "Id": "analysis-non-sequential-detector-viewer",
+      "Category": "\u5206\u6790",
+      "Text": "Non-Sequential Detector Viewer"
+    },
+    {
+      "Id": "non-sequential-clear-detectors",
+      "Category": "\u5206\u6790",
+      "Text": "Clear Non-Sequential Detectors"
+    },
+    {
+      "Id": "non-sequential-ray-database-viewer",
+      "Category": "\u5206\u6790",
+      "Text": "Non-Sequential Ray Database Viewer"
+    },
+    {
+      "Id": "non-sequential-path-analysis",
+      "Category": "\u5206\u6790",
+      "Text": "Non-Sequential Path Analysis"
+    },
+    {
+      "Id": "non-sequential-3d-layout",
+      "Category": "\u5206\u6790",
+      "Text": "Non-Sequential 3D Layout"
+    }
+  ],
+  "chapterIds": [
+    "start",
+    "interface",
+    "projects",
+    "sequential-model",
+    "non-sequential-model",
+    "analyses",
+    "optimization",
+    "tolerancing",
+    "libraries",
+    "workspace",
+    "help",
+    "tutorial-first-system",
+    "tutorial-views",
+    "tutorial-analysis",
+    "tutorial-optimization",
+    "tutorial-tolerance",
+    "tutorial-non-sequential",
+    "tutorial-libraries-initial",
+    "tutorial-camera",
+    "tutorial-coating-assembly",
+    "calculation-pipeline",
+    "calculation-units-materials",
+    "calculation-ray-tracing",
+    "calculation-paraxial",
+    "calculation-spot-aberrations",
+    "calculation-wavefront-psf",
+    "calculation-mtf-energy",
+    "calculation-polarization-coatings",
+    "calculation-optimization",
+    "calculation-tolerance",
+    "calculation-non-sequential",
+    "calculation-laboratories",
+    "calculation-verification",
+    "calculation-surface-grin",
+    "calculation-pupil-sampling",
+    "calculation-seidel-field",
+    "calculation-zernike",
+    "calculation-interferogram",
+    "calculation-foucault",
+    "calculation-illumination",
+    "calculation-line-edge",
+    "calculation-extended-imaging",
+    "calculation-scans-configurations",
+    "calculation-derivatives",
+    "calculation-coating-solver",
+    "calculation-initial-search",
+    "calculation-assembly",
+    "commands-\u6587\u4EF6",
+    "commands-\u793A\u4F8B",
+    "commands-\u7F16\u8F91",
+    "commands-\u9762\u677F",
+    "commands-\u6A21\u5F0F",
+    "commands-\u8BBE\u7F6E",
+    "commands-\u8BCA\u65AD",
+    "commands-\u89C6\u56FE",
+    "commands-\u6570\u636E\u5E93",
+    "commands-\u52A0\u5DE5\u4E0E\u56FE\u7EB8",
+    "commands-\u4F18\u5316",
+    "commands-\u5B9E\u9A8C\u5BA4",
+    "commands-\u516C\u5DEE",
+    "commands-\u5E03\u5C40",
+    "commands-\u7A97\u53E3",
+    "commands-\u5DE5\u5177",
+    "commands-\u5E2E\u52A9",
+    "analyses-\u5149\u7EBF\u8FF9\u70B9",
+    "analyses-\u62A5\u544A",
+    "analyses-\u50CF\u5DEE\u5206\u6790",
+    "analyses-\u5708\u5165\u80FD\u91CF",
+    "analyses-RMS",
+    "analyses-\u70B9\u6269\u6563\u51FD\u6570",
+    "analyses-MTF-\u66F2\u7EBF",
+    "analyses-\u6CE2\u524D",
+    "analyses-\u6269\u5C55\u56FE\u50CF\u5206\u6790",
+    "analyses-\u5149\u7EBF\u8FFD\u8FF9",
+    "analyses-\u63A2\u6D4B\u5668",
+    "analyses-\u5149\u7EBF\u6570\u636E\u5E93",
+    "analyses-\u5E03\u5C40"
+  ],
+  "calculationChapters": 27,
+  "formulaIds": [
+    "dispersion",
+    "optical-path",
+    "snell-reflection",
+    "paraxial",
+    "yybar",
+    "spot-rms",
+    "pupil-phase",
+    "psf",
+    "mtf",
+    "encircled-energy",
+    "ray-otf",
+    "contrast-loss",
+    "film-energy",
+    "jones-matrix",
+    "merit",
+    "yield",
+    "power-accounting",
+    "detector-pixel",
+    "camera-electrons",
+    "conic-sag",
+    "grin",
+    "pupil-quadrature",
+    "seidel-wavefront",
+    "distortion",
+    "zernike-fit",
+    "interferogram",
+    "foucault",
+    "angular-spectrum",
+    "relative-illumination",
+    "radiometry",
+    "line-edge",
+    "extended-imaging",
+    "mutual-intensity",
+    "scan-grid",
+    "dls-step",
+    "finite-difference",
+    "thin-film-matrix",
+    "adam",
+    "assembly-conjugate"
+  ],
+  "analysisEntries": 80,
+  "includedConcurrentSection": "Afocal image-space units",
+  "exports": [
+    {
+      "language": "zh-CN",
+      "result": {
+        "Pages": 131,
+        "Chapters": 77,
+        "Formulas": 39,
+        "Screenshots": 49
+      }
+    },
+    {
+      "language": "en-US",
+      "result": {
+        "Pages": 141,
+        "Chapters": 77,
+        "Formulas": 39,
+        "Screenshots": 49
+      }
+    },
+    {
+      "language": "ja-JP",
+      "result": {
+        "Pages": 137,
+        "Chapters": 77,
+        "Formulas": 39,
+        "Screenshots": 49
+      }
+    }
+  ]
+}

@@ -14,6 +14,24 @@ namespace OpticalSystemDesign.Tests;
 public sealed class ImageCoordinateReferenceRepairTests
 {
     [Theory]
+    [InlineData(1)]
+    [InlineData(-1)]
+    public void AngularDetectorPreservesLocalCosinePitchAtAnObliqueChief(int propagationSign)
+    {
+        static Vector3D Unit(double l, double m, int sign) => new(l, m, sign * Math.Sqrt(1 - l * l - m * m));
+        var chief = Unit(.3, -.2, propagationSign);
+        var nearby = Unit(.300001, -.199998, propagationSign);
+        var point = ImageSimulationEngine.ProjectAfocalDirection(nearby, chief);
+        Assert.InRange(Math.Abs(point.X - nearby.X), 0, 1e-11);
+        Assert.InRange(Math.Abs(point.Y - nearby.Y), 0, 1e-11);
+        var axial = ImageSimulationEngine.ProjectAfocalDirection(chief, new Vector3D(0, 0, propagationSign));
+        Assert.Equal(chief.X / Math.Abs(chief.Z), axial.X, 12);
+        Assert.Equal(chief.Y / Math.Abs(chief.Z), axial.Y, 12);
+        Assert.Throws<AnalysisDataUnavailableException>(() =>
+            ImageSimulationEngine.ProjectAfocalDirection(chief, new Vector3D(0, 0, -propagationSign)));
+    }
+
+    [Theory]
     [InlineData(15)]
     [InlineData(30)]
     [InlineData(45)]

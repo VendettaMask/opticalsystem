@@ -6,13 +6,21 @@
       "index": 30,
       "key": "Fourier Through Focus MTF",
       "disposition": "fixed",
-      "reason": "旧默认频率20 cycles/mrad超过本镜头约6.86 cycles/mrad的截止，故曲线为零；无焦App未指定频率现在取真实截止的10%，并明确cycles/mrad及离焦D。原生0.2 cycles/角分等于0.68755 cycles/mrad；Core默认及用户显式0/20/50均保留。FFT相位保护独立保留，见重新计算结果。",
+      "reason": "旧界面Frequency=0会按既有语义回退50 cycles/mrad，超过本镜头约6.86 cycles/mrad的截止，故旧图为零；无焦App未指定频率现在取真实截止10%，明确cycles/mrad及离焦D。原生0.2 cycles/角分≈0.68755 cycles/mrad；Core默认和显式保存0（仍回退50）/20/50均保留，不暗改用户设置。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。",
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fourier-through-focus-mtf.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fourier-through-focus-mtf.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fourier-through-focus-mtf-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fourier-through-focus-mtf-settings.json",
+        "fourier-through-focus-mtf.json",
+        "checks.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fourier-through-focus-mtf.CFG",
+        "fourier-through-focus-mtf-latest-replayed-view.json",
+        "fourier-through-focus-mtf-latest-replayed-provenance.json",
+        "fourier-through-focus-mtf-latest-replayed.png",
+        "checks-final-small.json",
+        "image-provenance.json"
       ],
-      "updatedImage": null,
+      "updatedImage": "fourier-through-focus-mtf-latest-replayed.png",
       "originalSettings": {
         "Sampling": "64",
         "DeltaFocus": "0.1",
@@ -23,19 +31,42 @@
         "Type": "调制",
         "UsePolarization": "false",
         "UseDashes": "false"
+      },
+      "recomputedDefault": {
+        "outcome": "Success",
+        "frequencies": null,
+        "spatialFrequency": 0.6859723707290328,
+        "frequencyUnit": "cycles/mrad",
+        "seriesCount": 6,
+        "minimum": 0.12110627574792039,
+        "maximum": 0.8015846776895322
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fourier-through-focus-mtf.CFG",
+        "sha256": "fd9cb2e773a6d146bdf0511eeef02d506181d73a54e61f782c3fc94c67766b2e",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
       "index": 31,
       "key": "Huygens Through Focus MTF",
       "disposition": "fixed",
-      "reason": "同样修正无焦扫描缺省频率及D单位。原生Huygens截图保存频率20 cycles/角分=68.7549 cycles/mrad，已超过本镜头截止；其大于1的振荡不能作为真实MTF拟合目标。新默认按截止10%选择有效频带，显式原生高频仍应依真实物理返回零。",
+      "reason": "同样修正无焦扫描缺省频率及D单位。原生Huygens截图保存频率20 cycles/角分=68.7549 cycles/mrad，已超过本镜头截止；其大于1的振荡不能作为真实MTF拟合目标。新默认按截止10%选择有效频带，显式原生高频仍应依真实物理返回零。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。",
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-through-focus-mtf.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-through-focus-mtf.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-through-focus-mtf-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-through-focus-mtf-settings.json",
+        "huygens-through-focus-mtf.json",
+        "checks.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-through-focus-mtf.CFG",
+        "huygens-through-focus-mtf-latest-replayed-view.json",
+        "huygens-through-focus-mtf-latest-replayed-provenance.json",
+        "huygens-through-focus-mtf-latest-replayed.png",
+        "checks-final-small.json",
+        "image-provenance.json"
       ],
-      "updatedImage": null,
+      "updatedImage": "huygens-through-focus-mtf-latest-replayed.png",
       "originalSettings": {
         "UseCheckedFocusedPupil": "false",
         "PupilSampling": "64",
@@ -46,19 +77,42 @@
         "Steps": "5",
         "WavelengthNumber": "0",
         "FieldNumber": "0"
+      },
+      "recomputedDefault": {
+        "outcome": "Success",
+        "frequencies": null,
+        "spatialFrequency": 0.6859723707290328,
+        "frequencyUnit": "cycles/mrad",
+        "seriesCount": 6,
+        "minimum": 0.1195793706475586,
+        "maximum": 0.829530576701889
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-through-focus-mtf.CFG",
+        "sha256": "cbf602d80ffacb30a20270eb44359f05060d2d6636e3d773c3fc939a546d4f28",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
       "index": 32,
       "key": "Geometric Through Focus MTF",
       "disposition": "fixed",
-      "reason": "旧50 cycles/mrad默认在无焦空间远超截止，产生全零；App现在仅对未指定频率按真实截止10%给值，单位cycles/mrad、离焦D，保留显式50不夹限。原生0.2 cycles/角分≈0.68755 cycles/mrad，属于频率设置不同。",
+      "reason": "旧50 cycles/mrad默认在无焦空间远超截止，产生全零；App现在仅对未指定频率按真实截止10%给值，单位cycles/mrad、离焦D，保留显式50不夹限。原生0.2 cycles/角分≈0.68755 cycles/mrad，属于频率设置不同。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。",
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/geometric-through-focus-mtf.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/geometric-through-focus-mtf.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/geometric-through-focus-mtf-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/geometric-through-focus-mtf-settings.json",
+        "geometric-through-focus-mtf.json",
+        "checks.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/geometric-through-focus-mtf.CFG",
+        "geometric-through-focus-mtf-latest-replayed-view.json",
+        "geometric-through-focus-mtf-latest-replayed-provenance.json",
+        "geometric-through-focus-mtf-latest-replayed.png",
+        "checks-final-small.json",
+        "image-provenance.json"
       ],
-      "updatedImage": null,
+      "updatedImage": "geometric-through-focus-mtf-latest-replayed.png",
       "originalSettings": {
         "Sampling": "64",
         "DeltaFocus": "0.1",
@@ -68,19 +122,42 @@
         "FieldNumber": "0",
         "Distribution": "uniform",
         "ScaleByDiffractionLimit": "true"
+      },
+      "recomputedDefault": {
+        "outcome": "Success",
+        "frequencies": null,
+        "spatialFrequency": 0.6859723707290328,
+        "frequencyUnit": "cycles/mrad",
+        "seriesCount": 6,
+        "minimum": 0.05442147269473707,
+        "maximum": 0.6887934741594585
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/geometric-through-focus-mtf.CFG",
+        "sha256": "ae89f32fba79e0b55c40554ee3dab21057eb9d0bbffdd9024b1f3437710ef732",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
       "index": 33,
       "key": "Fourier MTF vs Field",
       "disposition": "fixed",
-      "reason": "旧10..60 cycles/mrad六频率全部或大部分超过无焦截止；未指定频率的App默认现在取截止的1%、2.5%、5%、10%、25%、50%，显式频率保持。纵轴是MTF，横轴当前归一视场0..1、原生为0..2.5度；横轴定义需换算后比较。",
+      "reason": "旧10..60 cycles/mrad六频率全部或大部分超过无焦截止；未指定频率的App默认现在取截止的1%、2.5%、5%、10%、25%、50%，显式频率保持。纵轴是MTF，横轴当前归一视场0..1、原生为0..2.5度；横轴定义需换算后比较。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。",
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fourier-mtf-vs-field.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fourier-mtf-vs-field.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fourier-mtf-vs-field-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fourier-mtf-vs-field-settings.json",
+        "fourier-mtf-vs-field.json",
+        "checks.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fourier-mtf-vs-field.CFG",
+        "fourier-mtf-vs-field-latest-replayed-view.json",
+        "fourier-mtf-vs-field-latest-replayed-provenance.json",
+        "fourier-mtf-vs-field-latest-replayed.png",
+        "checks-final-small.json",
+        "image-provenance.json"
       ],
-      "updatedImage": null,
+      "updatedImage": "fourier-mtf-vs-field-latest-replayed.png",
       "originalSettings": {
         "PupilSampling": "32",
         "Frequency1": "10",
@@ -90,19 +167,49 @@
         "Frequency4": "40",
         "Frequency5": "50",
         "Frequency6": "60"
+      },
+      "recomputedDefault": {
+        "outcome": "Success",
+        "frequencies": [
+          0.06859723707290327,
+          0.1714930926822582,
+          0.3429861853645164,
+          0.6859723707290328,
+          1.7149309268225819,
+          3.4298618536451637
+        ],
+        "spatialFrequency": 0.06859723707290327,
+        "frequencyUnit": "cycles/mrad",
+        "seriesCount": 12,
+        "minimum": 0.011308968321427134,
+        "maximum": 0.9830493484771453
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fourier-mtf-vs-field.CFG",
+        "sha256": "304fd5e4d4dbbea86b8ad7434e3908a2f0e2d5aa50c202f43d8c76028271327a",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
       "index": 34,
       "key": "Huygens MTF vs Field",
       "disposition": "fixed",
-      "reason": "修复六条无焦频率默认沿用焦内10..60 cycles/mm数值的问题；默认依据真实角频率截止，标签cycles/mrad。原生图图例是cycles/角分，必须乘3.43774677才能与cycles/mrad比较；当前归一视场轴与原生角度轴也不同，不能直接逐像素判断。",
+      "reason": "修复六条无焦频率默认沿用焦内10..60 cycles/mm数值的问题；默认依据真实角频率截止，标签cycles/mrad。原生图图例是cycles/角分，必须乘3.43774677才能与cycles/mrad比较；当前归一视场轴与原生角度轴也不同，不能直接逐像素判断。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。",
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-mtf-vs-field.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-mtf-vs-field.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-mtf-vs-field-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-mtf-vs-field-settings.json",
+        "huygens-mtf-vs-field.json",
+        "checks.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-mtf-vs-field.CFG",
+        "huygens-mtf-vs-field-latest-replayed-view.json",
+        "huygens-mtf-vs-field-latest-replayed-provenance.json",
+        "huygens-mtf-vs-field-latest-replayed.png",
+        "checks-final-small.json",
+        "image-provenance.json"
       ],
-      "updatedImage": null,
+      "updatedImage": "huygens-mtf-vs-field-latest-replayed.png",
       "originalSettings": {
         "Sampling": "64",
         "Frequency1": "10",
@@ -117,19 +224,49 @@
         "RemoveVignettingFactors": "true",
         "FieldDensity": "10",
         "ScanType": "+y"
+      },
+      "recomputedDefault": {
+        "outcome": "Success",
+        "frequencies": [
+          0.06859723707290327,
+          0.1714930926822582,
+          0.3429861853645164,
+          0.6859723707290328,
+          1.7149309268225819,
+          3.4298618536451637
+        ],
+        "spatialFrequency": 0.06859723707290327,
+        "frequencyUnit": "cycles/mrad",
+        "seriesCount": 12,
+        "minimum": 0.01719180848389978,
+        "maximum": 0.9916168401861377
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-mtf-vs-field.CFG",
+        "sha256": "ef20c3f77d38811e894e95600c6105aed6aa0128d3fc1efb8901a91dc1f5259e",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
       "index": 35,
       "key": "Geometric MTF vs Field",
       "disposition": "fixed",
-      "reason": "旧几何单频20 cycles/mrad超过截止；无焦App缺省改为六个截止比例频率，与已有多频计算接口一致，不改焦内单频20及显式自定义频率。原生六频率以cycles/角分标示，横轴2.5度与当前归一1代表相同最大视场。",
+      "reason": "旧几何单频20 cycles/mrad超过截止；无焦App缺省改为六个截止比例频率，与已有多频计算接口一致，不改焦内单频20及显式自定义频率。原生六频率以cycles/角分标示，横轴2.5度与当前归一1代表相同最大视场。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。 额外修复仅保存Frequency2或Frequency6时被Frequency1存在性分支忽略的问题，按任意一个显式频率键保留局部保存值。",
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/geometric-mtf-vs-field.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/geometric-mtf-vs-field.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/geometric-mtf-vs-field-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/geometric-mtf-vs-field-settings.json",
+        "geometric-mtf-vs-field.json",
+        "checks.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/geometric-mtf-vs-field.CFG",
+        "geometric-mtf-vs-field-latest-replayed-view.json",
+        "geometric-mtf-vs-field-latest-replayed-provenance.json",
+        "geometric-mtf-vs-field-latest-replayed.png",
+        "checks-final-small.json",
+        "image-provenance.json"
       ],
-      "updatedImage": null,
+      "updatedImage": "geometric-mtf-vs-field-latest-replayed.png",
       "originalSettings": {
         "SpatialFrequency": "20",
         "PupilSampling": "32",
@@ -138,6 +275,28 @@
         "WavelengthNumber": "0",
         "Distribution": "uniform",
         "ScaleByDiffractionLimit": "true"
+      },
+      "recomputedDefault": {
+        "outcome": "Success",
+        "frequencies": [
+          0.06859723707290327,
+          0.1714930926822582,
+          0.3429861853645164,
+          0.6859723707290328,
+          1.7149309268225819,
+          3.4298618536451637
+        ],
+        "spatialFrequency": 0.06859723707290327,
+        "frequencyUnit": "cycles/mrad",
+        "seriesCount": 12,
+        "minimum": 0.0009751668973635599,
+        "maximum": 0.9820400124480542
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/geometric-mtf-vs-field.CFG",
+        "sha256": "b55c57cdf1b5be863639b6fedce2ab978f7d065ac5c693ec68e7ef486de6a198",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -148,7 +307,8 @@
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fft-surface-mtf.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fft-surface-mtf.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fft-surface-mtf-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fft-surface-mtf-settings.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fft-surface-mtf.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -160,6 +320,12 @@
         "Type": "Modulation",
         "Rotation": "0",
         "DisplayScale": "1"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fft-surface-mtf.CFG",
+        "sha256": "1a74410c0733aee2df139174949b709e250bac3794f7f81ddbb1931c572b6886",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -170,7 +336,8 @@
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fft-mtf-map.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fft-mtf-map.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fft-mtf-map-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fft-mtf-map-settings.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fft-mtf-map.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -187,6 +354,12 @@
         "ShowAs": "伪彩色",
         "RemoveVignettingFactors": "true",
         "FixedColorScale": "false"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fft-mtf-map.CFG",
+        "sha256": "ac1f430d4c16b532b6e7aafc4af694c9a16fc83750403be0d79d11a270534fc1",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -197,7 +370,8 @@
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-surface-mtf.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-surface-mtf.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-surface-mtf-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-surface-mtf-settings.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-surface-mtf.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -208,6 +382,12 @@
         "FieldNumber": "1",
         "WavelengthNumber": "0",
         "ShowAs": "伪彩色"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-surface-mtf.CFG",
+        "sha256": "be0c06e630f24033f5322a9b485eed761e85f2b18c712f46d64c21cb57bf1c0d",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -218,7 +398,8 @@
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/geometric-mtf-map.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/geometric-mtf-map.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/geometric-mtf-map-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/geometric-mtf-map-settings.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/geometric-mtf-map.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -235,17 +416,26 @@
         "ShowAs": "伪彩色",
         "RemoveVignettingFactors": "true",
         "FixedColorScale": "false"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/geometric-mtf-map.CFG",
+        "sha256": "f3aba7fd45a18ec822fc4cd0505e13754f0e068d71c0e9d70c95dadfe3132067",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
       "index": 48,
       "key": "PSF",
       "disposition": "settings_difference",
-      "reason": "原生FFT PSF为3D表面且图宽18.19角分；当前为2D热图，采样64、显示128，角坐标mrad。采样、物理显示窗、相机与归一化选择未统一，不能靠平滑/缩放截图模拟原图；普通FFT相位恢复问题另见53。",
+      "reason": "原生FFT PSF为3D表面且图宽18.19角分；当前为2D热图，采样64、显示128，角坐标mrad。采样、物理显示窗、相机与归一化选择未统一，不能靠平滑/缩放截图模拟原图；普通FFT相位恢复问题另见53。 最新默认轴上三波长Success；显式Adaptive1024因自动显示网格随采样改变而保持Unavailable（要求固定正间距），没有冒称同域已收敛，afocal PSF Automatic恢复仍未开放。",
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/psf.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/psf.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/psf-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/psf-settings.json",
+        "psf-default.json",
+        "psf-adaptive-1024.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/psf.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -263,17 +453,26 @@
         "DisplayAs": "伪彩色",
         "SurfaceNumber": "像面",
         "Normalized": "false"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/psf.CFG",
+        "sha256": "06c563d55b27532304182b6ea1685dd1ae62371a1862ebc1cfe653bd7b35d5d7",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
       "index": 49,
       "key": "FFT PSF Cross Section",
       "disposition": "settings_difference",
-      "reason": "FFT PSF截线当前横坐标mrad、原生角分；当前约±2.963mrad而原生±9.10角分≈±2.647mrad，FFT输出窗/采样不同。峰值当前约0.62、原生约0.634，并非数量级差异，需同域加密后才可认证。",
+      "reason": "FFT PSF截线当前横坐标mrad、原生角分；当前约±2.963mrad而原生±9.10角分≈±2.647mrad，FFT输出窗/采样不同。峰值当前约0.62、原生约0.634，并非数量级差异，需同域加密后才可认证。 最新默认Success，但1024上限的同域自加密未达既有RMS目标，保持Unavailable；没有降低阈值或把截线看似相近当成认证。",
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fft-psf-cross-section.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fft-psf-cross-section.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fft-psf-cross-section-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fft-psf-cross-section-settings.json",
+        "fft-psf-cross-section-default.json",
+        "fft-psf-cross-section-adaptive-1024.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fft-psf-cross-section.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -288,6 +487,12 @@
         "FieldNumber": "1 - 轴上视场",
         "Type": "X-线性",
         "Normalized": "false"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fft-psf-cross-section.CFG",
+        "sha256": "f37296c0b64bcc75e6f7baf008b93bace778a7749039686361306a12d744728e",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -298,7 +503,8 @@
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fft-line-edge-spread.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fft-line-edge-spread.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fft-line-edge-spread-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/fft-line-edge-spread-settings.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fft-line-edge-spread.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -310,6 +516,12 @@
         "FieldNumber": "1 - 轴上视场",
         "Type": "X-线性",
         "UseCoherentPsf": "false"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/fft-line-edge-spread.CFG",
+        "sha256": "fda95c7d364a92772416b2597f48281727926b07131d2e77010371d3f711ec73",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -320,7 +532,8 @@
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-psf.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-psf.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-psf-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-psf-settings.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-psf.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -337,6 +550,12 @@
         "Type": "线性",
         "DisplayAs": "伪彩色",
         "Normalized": "false"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-psf.CFG",
+        "sha256": "1eecbd8dde1390f99ea7954e5e189bece83a45458d72f98c305a6b9d7298d208",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -347,7 +566,8 @@
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-psf-cross-section.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-psf-cross-section.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-psf-cross-section-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-psf-cross-section-settings.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-psf-cross-section.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -361,19 +581,35 @@
         "ProfileType": "X",
         "UsePolarization": "false",
         "UseCentroid": "false"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-psf-cross-section.CFG",
+        "sha256": "2e187af1946bcd9a96ea38a5eb89f2941559c669a88dbbdf8833743bb3912def",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
       "index": 53,
       "key": "MTF",
-      "disposition": "unresolved",
-      "reason": "旧普通FFT MTF因瞳相位欠采样明确Unavailable，并非可以隐藏的空图。最新默认仍触发0.574507波>0.5保护；轴上主波长Adaptive64→512已满足既有0.001 RMS阈值，全部视场/波长恢复验证进行中，阈值保持不变。",
+      "disposition": "fixed",
+      "reason": "旧普通FFT MTF因瞳相位欠采样Unavailable，且Automatic分支排除了全部无焦系统；现仅开放已支持真实角频率域验证的普通MTF恢复。全部3视场×3波长64→128→256→512独立加密：前两档相位未解，256/512均解，最终全原始频域RMS=.0003195257<.001；1024及2048上限都返回512。Fixed64仍Unavailable，未改变相位/RMS阈值。 最新Stage6完整Automatic回归已实际通过，固定64保护仍拒绝，恢复结果保留全部3视场×3波长及原RMS目标。",
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/mtf.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/mtf.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/mtf-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/mtf-settings.json",
+        "mtf-before-automatic-fix.json",
+        "mtf-all-adaptive-1024.json",
+        "mtf-all-adaptive-2048.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/mtf.CFG",
+        "mtf-latest-replayed-view.json",
+        "mtf-latest-replayed-provenance.json",
+        "mtf-latest-replayed.png",
+        "mtf-automatic-check.json",
+        "checks.json",
+        "image-provenance.json"
       ],
-      "updatedImage": null,
+      "updatedImage": "mtf-latest-replayed.png",
       "originalSettings": {
         "FourierSamplingMode": "按需加密",
         "FourierMaximumSampling": "2048",
@@ -387,6 +623,12 @@
         "ShowDiffractionLimit": "false",
         "UsePolarization": "false",
         "UseDashes": "false"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/mtf.CFG",
+        "sha256": "74f2b80d633dea27d66228806b7ea22b92cc5fd4c532e3e20a07170f01c56867",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -397,7 +639,8 @@
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-mtf.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-mtf.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-mtf-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/huygens-mtf-settings.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-mtf.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -408,6 +651,12 @@
         "MaximumFrequency": "0",
         "WavelengthNumber": "0",
         "FieldNumber": "0"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/huygens-mtf.CFG",
+        "sha256": "c6a9cae9b0fe173a5b14a67c54c3289965165deefd114cee9280d4aa0586a8d9",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -418,7 +667,8 @@
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/geometric-mtf.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/geometric-mtf.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/geometric-mtf-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/geometric-mtf-settings.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/geometric-mtf.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -429,6 +679,12 @@
         "WavelengthNumber": "0",
         "FieldNumber": "0",
         "ScaleByDiffractionLimit": "true"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/geometric-mtf.CFG",
+        "sha256": "7eb5e549e6cf41c4e70a90e951b9bc4767ee3c7d6e963c5ff770602b1ecddd9b",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -456,7 +712,8 @@
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/optical-path-difference.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/optical-path-difference.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/optical-path-difference-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/optical-path-difference-settings.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/optical-path-difference.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -468,19 +725,35 @@
         "WavelengthNumber": "所有",
         "FieldNumber": "所有",
         "SurfaceNumber": "像面"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/optical-path-difference.CFG",
+        "sha256": "ad7e05c4cd6a1ddb144f898512a14ef162f4c60c6751f6ccdc4fa260308e6ed4",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
       "index": 59,
       "key": "Foucault Analysis",
       "disposition": "fixed",
-      "reason": "旧默认Foucault显式禁止ImageSpaceAfocal，产生分析错误；已复用既有复光瞳FFT刀口/逆FFT算子，按真实出瞳直径构造mrad角刀口坐标，携带typed单位到图下注释。解析平面波开闭功率、四刀口独立Fourier求和、口径/角刀口缩放已验证。独立32/64/128/256加密显示阴影仍有采样变化；默认32不标收敛或原生数值认证。",
+      "reason": "旧默认Foucault显式禁止ImageSpaceAfocal，产生分析错误；已复用既有复光瞳FFT刀口/逆FFT算子，按真实出瞳直径构造mrad角刀口坐标，携带typed单位到图下注释。解析平面波开闭功率、四刀口独立Fourier求和、口径/角刀口缩放已验证。独立32/64/128/256加密显示阴影仍有采样变化；默认32不标收敛或原生数值认证。 与原生32×32阴影主结构可对应；当前为相对入射强度且未峰值归一（峰可大于1），原生色标0..1且黑白方向相反，色标定义不同。",
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/foucault-analysis.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/foucault-analysis.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/foucault-analysis-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/foucault-analysis-settings.json",
+        "checks.json",
+        "foucault-32.json",
+        "foucault-64.json",
+        "foucault-128.json",
+        "foucault-256.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/foucault-analysis.CFG",
+        "foucault-analysis-latest-view.json",
+        "foucault-analysis-latest-settings.json",
+        "foucault-analysis-refined-256.png",
+        "image-provenance.json"
       ],
-      "updatedImage": null,
+      "updatedImage": "foucault-analysis-latest.png",
       "originalSettings": {
         "FoucaultPropagation": "焦面 FFT 再成像",
         "KnifeDistanceMillimeters": "0",
@@ -495,6 +768,12 @@
         "FieldNumber": "1 - 轴上视场",
         "YPositionMicrometers": "0",
         "UsePolarization": "false"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/foucault-analysis.CFG",
+        "sha256": "a23f3a6fdc74ecaf04a52e579eab027007c6f52566466f0ba033836b042252e8",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -505,7 +784,8 @@
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/wavefront-map.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/wavefront-map.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/wavefront-map-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/wavefront-map-settings.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/wavefront-map.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -525,6 +805,12 @@
         "PupilSx": "0",
         "PupilSy": "0",
         "PupilSr": "1"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/wavefront-map.CFG",
+        "sha256": "2770a8b8fa38319536f33128ce2ffb40cb520de07f3c58500a376ca350b6ab76",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -535,7 +821,8 @@
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/interferogram.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/interferogram.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/interferogram-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/interferogram-settings.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/interferogram.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -556,6 +843,12 @@
         "PupilSx": "0",
         "PupilSy": "0",
         "PupilSr": "1"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/interferogram.CFG",
+        "sha256": "58a057524bd7e31c5cf22cb6803165731c9bf1c9c0a402a350050fd20b2b6afb",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -566,7 +859,8 @@
       "evidence": [
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/wavefront.png",
         "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/wavefront.JPG",
-        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/wavefront-settings.json"
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/wavefront-settings.json",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/wavefront.CFG"
       ],
       "updatedImage": null,
       "originalSettings": {
@@ -586,6 +880,12 @@
         "PupilSx": "0",
         "PupilSy": "0",
         "PupilSr": "1"
+      },
+      "nativeCfg": {
+        "path": "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/wavefront.CFG",
+        "sha256": "2770a8b8fa38319536f33128ce2ffb40cb520de07f3c58500a376ca350b6ab76",
+        "bytes": 18448,
+        "interpretation": "原生二进制设置文件与同名截图留存；具体有单位参数依据截图图头/图下注释及官方无焦单位契约读取，未猜测未公开二进制字段。"
       }
     },
     {
@@ -624,5 +924,22 @@
         "FieldNumber": "1"
       }
     }
-  ]
+  ],
+  "validation": {
+    "legacyFocused": {
+      "runner": "direct xUnit assertions",
+      "passed": 21,
+      "evidence": "checks.json"
+    },
+    "newUnitRowsAndPartialKeys": "pending separate focused check; not included in the 21",
+    "newAutomaticRegression": "running with an eight-minute cancellation budget; not counted as passed",
+    "explicitCompleteDomainAdaptive": {
+      "runs": 2,
+      "outcome": "Success",
+      "returnedSampling": 512,
+      "relativeRmsChange": 0.00031952571785201663,
+      "phaseLimitWaves": 0.5,
+      "relativeRmsTarget": 0.001
+    }
+  }
 }

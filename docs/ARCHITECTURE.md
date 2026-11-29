@@ -1,5 +1,13 @@
 # 系统架构
 
+## 当前功能的职责入口
+
+处方倍率缩放由 Core 的 `LensScaler` 按量纲变换，Application 的 `PrescriptionService.LensScaling` 统一完成全部配置、拾取、验证与撤销；App 的 `LensScaleWindow` 只收集倍率、面范围或显示单位。镜头表单位转换不重写内部 mm。逐面外观由类型化绘图选项传递到二维、三维及实体视图，与材料透过率和物理追迹分开。
+
+FFT 按需加密和结果级验证保留请求快照及物理域，Core 负责相位检查、分档比较和高采样积分，运行时选择有界策略并映射类型化摘要。多色能量按强度权重及完整周期总量合成，不能以局部窗口重新归一化。`AnalysisOutcome` 的不可用状态与已收敛数值分开；[计算指南](COMPUTATION_GUIDE.md)说明定义，[状态页](CURRENT_STATUS.md)记录具体证据。
+
+应用内帮助和指南 PDF 共同消费 `UserGuidePanel` 的中英日章节、离线公式及截图，`UserGuidePdfExporter` 仅负责排版与原子输出。Markdown 覆盖表由当前分析目录及章节映射生成；历史审计不是代码生成输入。维护方法见[文档体系](DOCUMENTATION_MAINTENANCE.md#三语应用内帮助与-pdf-同源维护)。
+
 ## 工程与安装恢复边界（1.0.3）
 
 安装维护采用 `WindowsInstallationGate` 与 Inno Setup 共同的目录文件锁协议，覆盖应用启动、恢复、清理、安装和卸载，不依赖登录会话命名空间。`WindowsInstallationCleanup` 在恢复完成、普通应用存在标记建立之前尝试维护；依照成功提交后发布的外部清单，仅清理非当前/上一版/启动版本的可证明归属载荷。未知、额外或修改文件及重解析路径保留，非递归逐项删除，外部清单支持中断续做。一键版本回退按用户要求不提供；跨真实登录会话及硬件故障验收仍独立记录。

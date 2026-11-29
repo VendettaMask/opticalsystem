@@ -36,6 +36,8 @@ public sealed class App : Avalonia.Application
         WorkspaceDockGuidance.Install();
         Styles.Add(new FluentTheme());
         Styles.Add(new DockFluentTheme());
+        UiLocalization.InstallDockResources(this);
+        UiLocalization.InstallContextMenuResources(this);
         AddThemeResources();
         ThemeApplicationService.Apply(this, AppSettings.DefaultTheme);
         Styles.Add(new Style(selector => selector.Is<Window>())

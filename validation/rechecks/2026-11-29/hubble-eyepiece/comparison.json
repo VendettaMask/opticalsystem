@@ -1,0 +1,60 @@
+{
+  "衍射图像模拟": {
+    "pixels": [
+      112,
+      112
+    ],
+    "max_abs_8bit": 3,
+    "mean_abs_8bit": 0.49832589285714285,
+    "pearson_8bit": 0.9999825942788473
+  },
+  "PSF 网格": {
+    "pixels": [
+      112,
+      112
+    ],
+    "max_abs_8bit": 9,
+    "mean_abs_8bit": 0.6573660714285714,
+    "pearson_8bit": 0.9998551706974338
+  },
+  "几何图像分析": {
+    "pixels": [
+      100,
+      100
+    ],
+    "max_abs_8bit": 143,
+    "mean_abs_8bit": 10.2196,
+    "pearson_8bit": 0.923755484162336,
+    "launched_rays_each": 50008,
+    "reference_watts": 0.9651255799072144,
+    "workbench_watts": 0.9643057110862261,
+    "gray_display": "Each detector scaled linearly from zero to its peak irradiance"
+  },
+  "点列图": {
+    "field_deg": [
+      0,
+      0.06,
+      0.08
+    ],
+    "rms_um_reference": [
+      0.000573361268,
+      4.20341346,
+      7.4689054
+    ],
+    "rms_um_workbench": [
+      0.000573364282118827,
+      4.2034134589379555,
+      7.468905403510207
+    ]
+  },
+  "目镜三维布局": {
+    "validated_intercepts": 32,
+    "max_abs_component_mm": 2.035047685922109e-10,
+    "start_surface": 0,
+    "end_surface": 4,
+    "requested_rays": 9,
+    "drawn_rays": 8
+  },
+  "reference": "OpticStudio 2026 R1 standalone ZOS-API, analysis settings restored from the associated ZDA",
+  "hubble_zmx_sha256": "f62da96ae3351e40a088dedc731603c1ebfe0641ada8a8aea125a615204cea7d"
+}

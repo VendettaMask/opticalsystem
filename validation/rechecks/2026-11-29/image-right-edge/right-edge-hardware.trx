@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="15c8ba4b-cfcc-4db5-a7f0-9a2f2b5e73f5" name="allen@DESKTOP-SET3SNR 2026-11-29 14:53:36" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-29T14:53:36.2975834+08:00" queuing="2026-11-29T14:53:36.2975838+08:00" start="2026-11-29T14:53:32.9493634+08:00" finish="2026-11-29T14:53:36.9817045+08:00" />
+  <TestSettings name="default" id="52c34c52-3628-4d01-87fe-8c1e63fefa59">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-11-29_14_53_36" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ab22c41c-eb8d-4073-bad4-60cb8df126db" testId="60c7c0d4-f8ab-9c6e-4171-9d09dfa97e28" testName="OpticalSystemDesign.Tests.AnalysisGpuTests.ConvolutionPreservesEnergyCorrectionAndFiniteImageEdgesOnHardware(size: 19, angularRaster: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.4133097" startTime="2026-11-29T14:53:34.6728003+08:00" endTime="2026-11-29T14:53:35.0909380+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ab22c41c-eb8d-4073-bad4-60cb8df126db">
+      <Output>
+        <StdOut>GPU: NVIDIA GeForce RTX 4060 (CUDA), convolution max error 1.1102E-16, CPU 7.39 ms, GPU 22.13 ms</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1660a9c5-f566-401d-967e-fc7551c30593" testId="ba4a31de-0090-73ad-d229-f7bbf2db9d92" testName="OpticalSystemDesign.Tests.AnalysisGpuTests.SmallMtfUsesTheSameFullGridWithAutomaticHardwareEnabled" computerName="DESKTOP-SET3SNR" duration="00:00:00.0603105" startTime="2026-11-29T14:53:36.8162673+08:00" endTime="2026-11-29T14:53:36.8767653+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1660a9c5-f566-401d-967e-fc7551c30593" />
+    <UnitTestResult executionId="28736be4-6aed-4fe9-8e93-313ba0aa84cd" testId="af53bf6d-899c-9af1-5bb5-e513d19237d1" testName="OpticalSystemDesign.Tests.AnalysisGpuTests.ExistingSettingsEnableAutomaticHardwareAndCpuChoiceSurvivesReload" computerName="DESKTOP-SET3SNR" duration="00:00:00.0623742" startTime="2026-11-29T14:53:36.6649713+08:00" endTime="2026-11-29T14:53:36.7272894+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="28736be4-6aed-4fe9-8e93-313ba0aa84cd" />
+    <UnitTestResult executionId="90e7fb37-5039-402a-bb49-0a95130fcb60" testId="d5d93e84-37c4-4a7d-7440-d288eb521480" testName="OpticalSystemDesign.Tests.AnalysisGpuTests.AutomaticModeCompletesWithTheAvailableBackend" computerName="DESKTOP-SET3SNR" duration="00:00:00.0323231" startTime="2026-11-29T14:53:36.6324190+08:00" endTime="2026-11-29T14:53:36.6648419+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="90e7fb37-5039-402a-bb49-0a95130fcb60">
+      <Output>
+        <StdOut>Executed on NVIDIA GeForce RTX 4060 (CUDA)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6ee39e4c-2f0d-4b38-a40e-f5c1452e4b69" testId="319e3d2c-d97f-aa05-66b2-ec90386ba4be" testName="OpticalSystemDesign.Tests.AnalysisGpuTests.ConvolutionPreservesEnergyCorrectionAndFiniteImageEdgesOnHardware(size: 20, angularRaster: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0140427" startTime="2026-11-29T14:53:35.0976629+08:00" endTime="2026-11-29T14:53:35.1052111+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6ee39e4c-2f0d-4b38-a40e-f5c1452e4b69">
+      <Output>
+        <StdOut>GPU: NVIDIA GeForce RTX 4060 (CUDA), convolution max error 1.1102E-16, CPU 0.64 ms, GPU 5.06 ms</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="da5edd5f-cb63-4a09-93d3-1f2ea01d5e5d" testId="d568d8cb-847c-7adc-aaba-e77c36078bbc" testName="OpticalSystemDesign.Tests.AnalysisGpuTests.WorkbenchReportsOnlyExecutedGpuWork(analysis: &quot;PSF&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.1042265" startTime="2026-11-29T14:53:36.5272538+08:00" endTime="2026-11-29T14:53:36.6317712+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="da5edd5f-cb63-4a09-93d3-1f2ea01d5e5d">
+      <Output>
+        <StdOut>Workbench PSF: NVIDIA GeForce RTX 4060 (CUDA), max error 2.7756E-17</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f1dac6e6-7c94-4c46-959b-369f6229d438" testId="4deefac9-b575-44b2-5d59-9a5450551e99" testName="OpticalSystemDesign.Tests.AnalysisGpuTests.WorkbenchReportsOnlyExecutedGpuWork(analysis: &quot;MTF&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:01.4196066" startTime="2026-11-29T14:53:35.1062795+08:00" endTime="2026-11-29T14:53:36.5268158+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f1dac6e6-7c94-4c46-959b-369f6229d438">
+      <Output>
+        <StdOut>Workbench MTF: NVIDIA GeForce RTX 4060 (CUDA), max error 5.5511E-16</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="77632ed0-1192-4b8c-8bf9-308a1f5a368d" testId="8af94ff0-b922-98e8-234b-1acb184aeac4" testName="OpticalSystemDesign.Tests.AnalysisGpuTests.DenseFourierMatchesCpuAndInvertsOnHardware" computerName="DESKTOP-SET3SNR" duration="00:00:00.0887087" startTime="2026-11-29T14:53:36.7274852+08:00" endTime="2026-11-29T14:53:36.8161151+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="77632ed0-1192-4b8c-8bf9-308a1f5a368d">
+      <Output>
+        <StdOut>GPU: NVIDIA GeForce RTX 4060 (CUDA), FFT peak absolute error 1.458E-11, round-trip 3.0918E-14</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.AnalysisGpuTests.SmallMtfUsesTheSameFullGridWithAutomaticHardwareEnabled" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="ba4a31de-0090-73ad-d229-f7bbf2db9d92">
+      <Execution id="1660a9c5-f566-401d-967e-fc7551c30593" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AnalysisGpuTests" name="SmallMtfUsesTheSameFullGridWithAutomaticHardwareEnabled" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AnalysisGpuTests.WorkbenchReportsOnlyExecutedGpuWork(analysis: &quot;PSF&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d568d8cb-847c-7adc-aaba-e77c36078bbc">
+      <Execution id="da5edd5f-cb63-4a09-93d3-1f2ea01d5e5d" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AnalysisGpuTests" name="WorkbenchReportsOnlyExecutedGpuWork" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AnalysisGpuTests.AutomaticModeCompletesWithTheAvailableBackend" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d5d93e84-37c4-4a7d-7440-d288eb521480">
+      <Execution id="90e7fb37-5039-402a-bb49-0a95130fcb60" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AnalysisGpuTests" name="AutomaticModeCompletesWithTheAvailableBackend" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AnalysisGpuTests.ConvolutionPreservesEnergyCorrectionAndFiniteImageEdgesOnHardware(size: 20, angularRaster: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="319e3d2c-d97f-aa05-66b2-ec90386ba4be">
+      <Execution id="6ee39e4c-2f0d-4b38-a40e-f5c1452e4b69" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AnalysisGpuTests" name="ConvolutionPreservesEnergyCorrectionAndFiniteImageEdgesOnHardware" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AnalysisGpuTests.ConvolutionPreservesEnergyCorrectionAndFiniteImageEdgesOnHardware(size: 19, angularRaster: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="60c7c0d4-f8ab-9c6e-4171-9d09dfa97e28">
+      <Execution id="ab22c41c-eb8d-4073-bad4-60cb8df126db" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AnalysisGpuTests" name="ConvolutionPreservesEnergyCorrectionAndFiniteImageEdgesOnHardware" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AnalysisGpuTests.DenseFourierMatchesCpuAndInvertsOnHardware" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8af94ff0-b922-98e8-234b-1acb184aeac4">
+      <Execution id="77632ed0-1192-4b8c-8bf9-308a1f5a368d" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AnalysisGpuTests" name="DenseFourierMatchesCpuAndInvertsOnHardware" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AnalysisGpuTests.WorkbenchReportsOnlyExecutedGpuWork(analysis: &quot;MTF&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4deefac9-b575-44b2-5d59-9a5450551e99">
+      <Execution id="f1dac6e6-7c94-4c46-959b-369f6229d438" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AnalysisGpuTests" name="WorkbenchReportsOnlyExecutedGpuWork" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AnalysisGpuTests.ExistingSettingsEnableAutomaticHardwareAndCpuChoiceSurvivesReload" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="af53bf6d-899c-9af1-5bb5-e513d19237d1">
+      <Execution id="28736be4-6aed-4fe9-8e93-313ba0aa84cd" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AnalysisGpuTests" name="ExistingSettingsEnableAutomaticHardwareAndCpuChoiceSurvivesReload" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="60c7c0d4-f8ab-9c6e-4171-9d09dfa97e28" executionId="ab22c41c-eb8d-4073-bad4-60cb8df126db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba4a31de-0090-73ad-d229-f7bbf2db9d92" executionId="1660a9c5-f566-401d-967e-fc7551c30593" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="af53bf6d-899c-9af1-5bb5-e513d19237d1" executionId="28736be4-6aed-4fe9-8e93-313ba0aa84cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d5d93e84-37c4-4a7d-7440-d288eb521480" executionId="90e7fb37-5039-402a-bb49-0a95130fcb60" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="319e3d2c-d97f-aa05-66b2-ec90386ba4be" executionId="6ee39e4c-2f0d-4b38-a40e-f5c1452e4b69" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d568d8cb-847c-7adc-aaba-e77c36078bbc" executionId="da5edd5f-cb63-4a09-93d3-1f2ea01d5e5d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4deefac9-b575-44b2-5d59-9a5450551e99" executionId="f1dac6e6-7c94-4c46-959b-369f6229d438" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8af94ff0-b922-98e8-234b-1acb184aeac4" executionId="77632ed0-1192-4b8c-8bf9-308a1f5a368d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="8" executed="8" passed="8" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.17]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:01.34]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:01.37]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.59]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

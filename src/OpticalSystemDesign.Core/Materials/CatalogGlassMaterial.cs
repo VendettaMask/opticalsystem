@@ -4,6 +4,8 @@ namespace OpticalSystemDesign.Core.Materials;
 
 public sealed class CatalogGlassMaterial : IMaterial
 {
+    private readonly SpectralValueCache _indexCache = new();
+    private readonly SpectralValueCache _extinctionCache = new();
     public const string PchipTableFormula = "tabulated nk pchip-clamped/1";
     public const string PchipSellmeierFormula = "formula 2 pchip-k-clamped/1";
     // An analytic n fit keeps its declared validity range even when its k table holds endpoints.
@@ -83,6 +85,14 @@ public sealed class CatalogGlassMaterial : IMaterial
 
     public double RefractiveIndex(double wavelengthNanometers)
     {
+        if (_indexCache.TryGet(wavelengthNanometers, out var cached)) return cached;
+        var value = EvaluateRefractiveIndex(wavelengthNanometers);
+        _indexCache.Store(wavelengthNanometers, value);
+        return value;
+    }
+
+    private double EvaluateRefractiveIndex(double wavelengthNanometers)
+    {
         var wavelengthMicrometers = wavelengthNanometers / 1000.0;
         return Formula switch
         {
@@ -104,11 +114,13 @@ public sealed class CatalogGlassMaterial : IMaterial
 
     public double ExtinctionCoefficient(double wavelengthNanometers)
     {
-        if (_pchipK is not null) return _pchipK.Evaluate(wavelengthNanometers);
-        return MaterialInterpolation.Linear(
+        if (_extinctionCache.TryGet(wavelengthNanometers, out var cached)) return cached;
+        var value = _pchipK is not null ? _pchipK.Evaluate(wavelengthNanometers) : MaterialInterpolation.Linear(
             wavelengthNanometers,
             ExtinctionWavelengthsNanometers,
             ExtinctionCoefficients);
+        _extinctionCache.Store(wavelengthNanometers, value);
+        return value;
     }
 
     public IMaterial Clone() => this;

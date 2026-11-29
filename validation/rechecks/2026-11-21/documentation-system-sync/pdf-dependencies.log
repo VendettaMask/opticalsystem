@@ -1,0 +1,15 @@
+Collecting pypdf
+  Downloading pypdf-7.1.1-py3-none-any.whl.metadata (7.6 kB)
+Collecting pypdfium2
+  Downloading pypdfium2-5.15.2-py3-none-win_amd64.whl.metadata (65 kB)
+Collecting Pillow
+  Using cached pillow-13.0.0-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+Downloading pypdf-7.1.1-py3-none-any.whl (421 kB)
+Downloading pypdfium2-5.15.2-py3-none-win_amd64.whl (4.2 MB)
+   ---------------------------------------- 4.2/4.2 MB 8.4 MB/s  0:00:00
+Using cached pillow-13.0.0-cp311-cp311-win_amd64.whl (7.3 MB)
+Installing collected packages: pypdfium2, pypdf, Pillow
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+urdfpy 0.0.22 requires networkx==2.2, but you have networkx 3.6.1 which is incompatible.
+Successfully installed Pillow-13.0.0 pypdf-7.1.1 pypdfium2-5.15.2

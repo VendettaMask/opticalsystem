@@ -1,0 +1,6 @@
+<Project>
+  <!-- Only the test runner is isolated. Product references keep their default Release outputs. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'OpticalSystemDesign.Tests' and '$(ZemaxVariableTestOutput)' != ''">
+    <OutDir>$(ZemaxVariableTestOutput)</OutDir>
+  </PropertyGroup>
+</Project>

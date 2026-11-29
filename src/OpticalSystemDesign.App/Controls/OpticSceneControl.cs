@@ -39,7 +39,8 @@ public enum OpticSceneRayColorMode
 {
     Field,
     Wavelength,
-    Configuration
+    Configuration,
+    WaveNumber
 }
 
 public enum OpticSceneVisualStyle
@@ -1274,7 +1275,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
                 path.WavelengthNanometers,
                 path.Vignetted,
                 RayLineWidth,
-                RayOpacityFor(path.FinalIntensity, referenceIntensity), path.ConfigurationNumber);
+                RayOpacityFor(path.FinalIntensity, referenceIntensity), path.ConfigurationNumber, path.WavelengthIndex);
             foreach (var segment in path.Segments)
             {
                 var oriented = OrientSegment(segment);
@@ -1307,10 +1308,13 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         {
             var front = settings.GetValueOrDefault((element.ConfigurationNumber, element.FrontSurfaceNumber));
             var back = settings.GetValueOrDefault((element.ConfigurationNumber, element.BackSurfaceNumber));
+            var sideView = !solidModelStyle && showConnectors && !cutawayEnabled;
+            var frontProfile = sideView ? EdgeOnProfile(front, project) : null;
+            var backProfile = sideView ? EdgeOnProfile(back, project) : null;
             var color = GlassColorFor(element.Material);
             var edgePen = color is { } tint ? new Pen(new SolidColorBrush(tint), solidModelStyle ? 1.2 : 1.7)
                 : (IPen)(solidModelStyle ? SolidLensEdgePen : ThreeDLensEdgePen);
-            if (front is not { HideSurface: true } && (front?.Opacity ?? 1) > 0)
+            if (frontProfile is null && front is not { HideSurface: true } && (front?.Opacity ?? 1) > 0)
             {
                 using var frontOpacity = context.PushOpacity(DisplayOpacity(front?.Opacity ?? 1));
                 DrawElementRim(context, element.FrontRim, element.FrontSurfaceNumber,
@@ -1321,7 +1325,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
                             : solidModelStyle ? SolidLensHighlightPen : ThreeDLensHighlightPen,
                         element.FrontRim, project, cutawayEnabled);
             }
-            if (back is not { HideSurface: true } && (back?.Opacity ?? 1) > 0)
+            if (backProfile is null && back is not { HideSurface: true } && (back?.Opacity ?? 1) > 0)
             {
                 using var backOpacity = context.PushOpacity(DisplayOpacity(back?.Opacity ?? 1));
                 DrawElementRim(context, element.BackRim, element.BackSurfaceNumber,
@@ -1339,6 +1343,15 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
                 continue;
             }
 
+            if (frontProfile is not null && backProfile is not null)
+            {
+                var frontSpan = project(frontProfile[^1]) - project(frontProfile[0]);
+                var backSpan = project(backProfile[^1]) - project(backProfile[0]);
+                var reversed = frontSpan.X * backSpan.X + frontSpan.Y * backSpan.Y < 0;
+                DrawSegment3D(context, edgePen, frontProfile[0], reversed ? backProfile[^1] : backProfile[0], project, false);
+                DrawSegment3D(context, edgePen, frontProfile[^1], reversed ? backProfile[0] : backProfile[^1], project, false);
+                continue;
+            }
             var quarter = Math.Max(1, (count - 1) / 4);
             for (var index = 0; index < count - 1; index += quarter)
             {
@@ -1352,6 +1365,37 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
                     cutawayEnabled);
             }
         }
+    }
+
+    // In a principal side view a circular rim collapses to a chord through the
+    // curved glass. The visible outline is the perpendicular meridian.
+    private static IReadOnlyList<Layout3DPoint>? EdgeOnProfile(Layout3DSurfacePrimitive? surface,
+        Func<Layout3DPoint, Point> project)
+    {
+        if (surface is null || surface.Rim.Count < 4 || surface.MeridianX.Count < 2 || surface.MeridianY.Count < 2)
+            return null;
+        const double epsilon = 1e-6;
+        var xSpan = project(surface.MeridianX[^1]) - project(surface.MeridianX[0]);
+        var ySpan = project(surface.MeridianY[^1]) - project(surface.MeridianY[0]);
+        var profile = double.Hypot(xSpan.X, xSpan.Y) < epsilon ? surface.MeridianY
+            : double.Hypot(ySpan.X, ySpan.Y) < epsilon ? surface.MeridianX : null;
+        if (profile is null) return null;
+        var start = project(profile[0]);
+        var axis = project(profile[^1]) - start;
+        var length = double.Hypot(axis.X, axis.Y);
+        if (length < epsilon) return null;
+        var unit = new Vector(axis.X / length, axis.Y / length);
+        var minimum = double.PositiveInfinity;
+        var maximum = double.NegativeInfinity;
+        foreach (var point in surface.Rim)
+        {
+            var delta = project(point) - start;
+            var along = delta.X * unit.X + delta.Y * unit.Y;
+            if (Math.Abs(delta.X * unit.Y - delta.Y * unit.X) > epsilon) return null;
+            minimum = Math.Min(minimum, along);
+            maximum = Math.Max(maximum, along);
+        }
+        return Math.Abs(minimum) < epsilon && Math.Abs(maximum - length) < epsilon ? profile : null;
     }
 
     private static void DrawElementRim(
@@ -1800,6 +1844,12 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
                     DrawPolyline3D(context, pen, face.Append(face[0]).ToArray(), project);
             return;
         }
+        if (showMeridians && !cutawayEnabled && !solidModelStyle && !surface.IsReferencePlane
+            && EdgeOnProfile(surface, project) is { } profile)
+        {
+            DrawPolyline3D(context, pen, profile, project);
+            return;
+        }
         DrawPolyline3D(context, pen, surface.Rim, project, clipSurface);
         if (showMeridians && !surface.IsReferencePlane)
         {
@@ -1823,7 +1873,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
                 ray.WavelengthNanometers,
                 ray.Vignetted,
                 RayLineWidth,
-                RayOpacityFor(ray.FinalIntensity, referenceIntensity), ray.ConfigurationNumber);
+                RayOpacityFor(ray.FinalIntensity, referenceIntensity), ray.ConfigurationNumber, ray.WavelengthIndex);
             foreach (var segment in ray.Segments)
             {
                 var oriented = OrientSegment(segment);
@@ -1960,7 +2010,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         bool vignetted,
         double thickness,
         double opacity,
-        int configurationNumber = 1)
+        int configurationNumber = 1, int wavelengthIndex = 0)
     {
         if (vignetted)
         {
@@ -1970,7 +2020,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         var color = RayColorMode == OpticSceneRayColorMode.Wavelength
             ? SpectralColorMap.FromNanometers(wavelengthNanometers)
             : RayColors[Math.Abs(RayColorMode == OpticSceneRayColorMode.Configuration
-                ? configurationNumber - 1 : fieldIndex) % RayColors.Length];
+                ? configurationNumber - 1 : RayColorMode == OpticSceneRayColorMode.WaveNumber ? wavelengthIndex : fieldIndex) % RayColors.Length];
         return new Pen(new SolidColorBrush(color, opacity), thickness);
     }
 

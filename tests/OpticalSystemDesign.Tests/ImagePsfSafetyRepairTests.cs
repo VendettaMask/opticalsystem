@@ -64,6 +64,31 @@ public sealed class ImagePsfSafetyRepairTests
         Assert.True(actual.MaximumPsfNegativeMass > 1e-4);
     }
 
+    [Theory]
+    [InlineData(4, 2, 1)]
+    [InlineData(5, 2, 2)]
+    public void AngularPointResponseUsesOpticalZeroAndLosesOnlyPowerOutsideDetector(
+        int size, int zeroColumn, int zeroRow)
+    {
+        const int height = 11, width = 13, sourceRow = 5;
+        var kernel = new double[size, size];
+        kernel[0, 0] = .25;
+        kernel[size - 1, size - 1] = .75;
+        foreach (var sourceColumn in new[] { 0, width / 2, width - 1 })
+        {
+            var source = new double[height, width];
+            source[sourceRow, sourceColumn] = 1;
+            var actual = ImageSimulationEngine.ConvolvePsfIntensity(source, [],
+                new double[0, height, width], kernel, angularRaster: true);
+            var expected = new double[height, width];
+            var left = sourceColumn - zeroColumn;
+            var right = left + size - 1;
+            if (left >= 0) expected[sourceRow - zeroRow, left] = .25;
+            if (right < width) expected[sourceRow + size - 1 - zeroRow, right] = .75;
+            EqualPixels(expected, actual.Values);
+        }
+    }
+
     [Fact]
     public void IntensityPsfConservesPointPowerWithoutNegativePixels()
     {
@@ -142,7 +167,7 @@ public sealed class ImagePsfSafetyRepairTests
     public void IntensityConvolutionHonorsCancellationAndTheAdditionalWorkBudget()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => ImageSimulationEngine.ConvolvePsfIntensity(
-            new double[512, 512], [], new double[0, 512, 512], new double[32, 32]));
+            new double[512, 512], [], new double[0, 512, 512], new double[128, 128]));
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();
         using var scope = ComputationCancellation.Push(cancellation.Token);
@@ -242,7 +267,7 @@ public sealed class ImagePsfSafetyRepairTests
     [InlineData(450)]
     public void OversizedRotatedDetectorIsRejectedBeforeTracing(int rotation)
     {
-        var source = new RgbImage(new double[1, 256, 16]);
+        var source = new RgbImage(new double[1, 768, 16]);
         var config = SmallConfig(rotation, outputHeight: 2048);
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             AnalysisResourceLimits.ValidateImageSimulation(source, config));
@@ -271,7 +296,7 @@ public sealed class ImagePsfSafetyRepairTests
     [InlineData(270, false)]
     public void RotatedAutomaticHeightIsAlsoChecked(int rotation, bool oversized)
     {
-        var source = oversized ? new RgbImage(new double[1, 16, 256]) : new RgbImage(new double[1, 256, 16]);
+        var source = oversized ? new RgbImage(new double[1, 16, 768]) : new RgbImage(new double[1, 256, 16]);
         var config = SmallConfig(rotation, outputWidth: 2048);
         if (oversized)
             Assert.Throws<ArgumentOutOfRangeException>(() => AnalysisResourceLimits.ValidateImageSimulation(source, config));

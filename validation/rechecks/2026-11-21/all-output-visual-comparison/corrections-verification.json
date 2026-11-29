@@ -1,7 +1,7 @@
 {
   "date": "2026-11-21",
-  "scope": "gallery references and image identities only",
-  "correctionsManifestSha256": "bb98f491d1887956a4178756783b649f64c860db68c56e3801ff1db3cfba59ec",
+  "scope": "Gallery references and image identities only",
+  "correctionsManifestSha256": "ccb01dc8b4a9a13ac73b26b09b7ce8a64fd26bb666258e00da7bfd571caa59d2",
   "galleries": [
     {
       "directory": ".",
@@ -11,7 +11,9 @@
         "allSourcesUnchanged": true,
         "embeddedDataMatchesJson": true,
         "scopedCorrectionsChecked": 1,
-        "historicalImagesPreserved": 1
+        "historicalImagesPreserved": 1,
+        "scopedReviewsChecked": 0,
+        "selectionLinksChecked": 2
       },
       "corrections": [
         {
@@ -21,27 +23,15 @@
           "images": {
             "current": {
               "path": "../extended-source-area/matched-source.png",
-              "sha256": "bf538ec990b538db370f256d6f2ab3ae56b97826e5f510df61676cb805ac42a0",
-              "pixelSize": [
-                1260,
-                900
-              ]
+              "sha256": "bf538ec990b538db370f256d6f2ab3ae56b97826e5f510df61676cb805ac42a0"
             },
             "originalCurrent": {
               "path": "double-gauss/workbench/extended-source-encircled-energy.png",
-              "sha256": "8425684191efa4154bac87eefe7db2de54d375988f19c28453ba15822247a3ac",
-              "pixelSize": [
-                1600,
-                1000
-              ]
+              "sha256": "8425684191efa4154bac87eefe7db2de54d375988f19c28453ba15822247a3ac"
             },
             "native": {
               "path": "double-gauss/zemax/extended-source-encircled-energy.JPG",
-              "sha256": "f0b80b39b97eeb7eec567208f8589bbacf2ab6687bd9751e5f73781e6e8b0d4a",
-              "pixelSize": [
-                1056,
-                792
-              ]
+              "sha256": "f0b80b39b97eeb7eec567208f8589bbacf2ab6687bd9751e5f73781e6e8b0d4a"
             }
           },
           "evidence": "../extended-source-area/README.md"
@@ -55,8 +45,10 @@
         "localImageLinksChecked": 780,
         "allSourcesUnchanged": true,
         "embeddedDataMatchesJson": true,
-        "scopedCorrectionsChecked": 3,
-        "historicalImagesPreserved": 3
+        "scopedCorrectionsChecked": 25,
+        "historicalImagesPreserved": 25,
+        "scopedReviewsChecked": 69,
+        "selectionLinksChecked": 2
       },
       "corrections": [
         {
@@ -66,30 +58,58 @@
           "images": {
             "current": {
               "path": "../../extended-source-area/matched-source.png",
-              "sha256": "bf538ec990b538db370f256d6f2ab3ae56b97826e5f510df61676cb805ac42a0",
-              "pixelSize": [
-                1260,
-                900
-              ]
+              "sha256": "bf538ec990b538db370f256d6f2ab3ae56b97826e5f510df61676cb805ac42a0"
             },
             "originalCurrent": {
               "path": "double-gauss/workbench/extended-source-encircled-energy.png",
-              "sha256": "382dae363b51ca350400d89b951b9df3afba3cd772407d94b5bee9b037830d0b",
-              "pixelSize": [
-                1600,
-                1000
-              ]
+              "sha256": "382dae363b51ca350400d89b951b9df3afba3cd772407d94b5bee9b037830d0b"
             },
             "native": {
               "path": "double-gauss/zemax/extended-source-encircled-energy.JPG",
-              "sha256": "f0b80b39b97eeb7eec567208f8589bbacf2ab6687bd9751e5f73781e6e8b0d4a",
-              "pixelSize": [
-                1056,
-                792
-              ]
+              "sha256": "f0b80b39b97eeb7eec567208f8589bbacf2ab6687bd9751e5f73781e6e8b0d4a"
             }
           },
           "evidence": "../../extended-source-area/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Grid Distortion",
+          "id": "afocal-remaining-11",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/geometry/grid-distortion-latest.png",
+              "sha256": "ca45cc95b0737ca6f5bc5d408a079d3937a61d1782533cc8d75e982f70e93417"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/grid-distortion.png",
+              "sha256": "ca60f2b70f238123b74955bda8352b084c539d426a59db83517a8f056310983f"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/grid-distortion.JPG",
+              "sha256": "3f0f4497cc994cd89c6f839ad5dbbb2210d933d9db6bcc6b88541497360c158d"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Color Focus Shift",
+          "id": "afocal-remaining-14",
+          "images": {
+            "current": {
+              "path": "../../afocal-color-focus-shift/color-focus-Light-zh-CN-live.png",
+              "sha256": "9eb23db872080b5b1a05f160a36ad955b13bc599fe25a73eeeb612fb27ccec4e"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/color-focus-shift.png",
+              "sha256": "0b3289003adf5e43aadd57ac5068bb0221f8c21c22417fdbd9a1eafbd324c6d2"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/color-focus-shift.JPG",
+              "sha256": "e62cd4387661ab273ecfd99e187ae507ba03f46a2403d482893421578dc4c432"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
         },
         {
           "lens": "afocal-riflescope",
@@ -98,27 +118,15 @@
           "images": {
             "current": {
               "path": "../../afocal-lateral-color/lateral-color-native-range.png",
-              "sha256": "2b9fda2e60254b4f21c04103fdd7d3e096e4c69dd9b67bc8795758ffcbc2cf8e",
-              "pixelSize": [
-                1260,
-                900
-              ]
+              "sha256": "2b9fda2e60254b4f21c04103fdd7d3e096e4c69dd9b67bc8795758ffcbc2cf8e"
             },
             "originalCurrent": {
               "path": "afocal-riflescope/workbench/lateral-color.png",
-              "sha256": "8c4348539220fbdd6f5dc1369be00de97d2e930c547bfa767d7cc93a33212e69",
-              "pixelSize": [
-                1600,
-                1000
-              ]
+              "sha256": "8c4348539220fbdd6f5dc1369be00de97d2e930c547bfa767d7cc93a33212e69"
             },
             "native": {
               "path": "afocal-riflescope/zemax/lateral-color.JPG",
-              "sha256": "bc55a19ecac6d7bf3a54e51a9f96547492e54f8dfacfad46530a1146d8dc0f0c",
-              "pixelSize": [
-                1056,
-                792
-              ]
+              "sha256": "bc55a19ecac6d7bf3a54e51a9f96547492e54f8dfacfad46530a1146d8dc0f0c"
             }
           },
           "evidence": "../../afocal-lateral-color/README.md"
@@ -130,30 +138,418 @@
           "images": {
             "current": {
               "path": "../../afocal-axial-aberration/riflescope-axial-fixed.png",
-              "sha256": "3cee0370e4eb010105d44e10ce95b1ace465a1f719759427f3594789b948ac8c",
-              "pixelSize": [
-                1260,
-                900
-              ]
+              "sha256": "3cee0370e4eb010105d44e10ce95b1ace465a1f719759427f3594789b948ac8c"
             },
             "originalCurrent": {
               "path": "afocal-riflescope/workbench/axial-aberration.png",
-              "sha256": "f6e4e0789fec6a894c246c2a1f9c6117ca4ba41b518a9873bc628c8fdf8921b8",
-              "pixelSize": [
-                1600,
-                1000
-              ]
+              "sha256": "f6e4e0789fec6a894c246c2a1f9c6117ca4ba41b518a9873bc628c8fdf8921b8"
             },
             "native": {
               "path": "afocal-riflescope/zemax/axial-aberration.JPG",
-              "sha256": "c7d10e2ef8fb8218840e1cfbccf02e90fb54347bc12c7bebfe52319111652932",
-              "pixelSize": [
-                1056,
-                792
-              ]
+              "sha256": "c7d10e2ef8fb8218840e1cfbccf02e90fb54347bc12c7bebfe52319111652932"
             }
           },
           "evidence": "../../afocal-axial-aberration/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Full Field Aberration",
+          "id": "afocal-remaining-17",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/geometry/full-field-aberration-aligned.png",
+              "sha256": "b46a9d56d41dba0ae8699c710e6a950246802963418895e41a89bfa0c9c76b8a"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/full-field-aberration.png",
+              "sha256": "5fb8c39bf9fe213da84f0ab24b56f3645bc640405ef16c4e68d3952d7153187a"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/full-field-aberration.JPG",
+              "sha256": "481ee951f65df289abfa050e303f3c2971f5f1122aa32bbeb31f02145f550cd7"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Encircled Energy",
+          "id": "afocal-remaining-18",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/energy-imaging/encircled-energy-aligned.png",
+              "sha256": "e6d6cb6611e3ca4ac34e9ae49e49b1569ec58fd9b874bb36b5cf5faf8ee3f282"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/encircled-energy.png",
+              "sha256": "acdec5f182d8ca36ff28435664310556afe50913835f7377dcc042ff29bd3373"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/encircled-energy.JPG",
+              "sha256": "375e64a35a6f8a1250ae7a09af10d539df51b53dadf59cfec625d63a4b3c5532"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Diffraction Encircled Energy",
+          "id": "afocal-remaining-19",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/energy-imaging/diffraction-encircled-energy-recovered.png",
+              "sha256": "26e67be395b0610d13b8e83d5b5da0ba0e490866d1884309c91a40fb253fa524"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/diffraction-encircled-energy.png",
+              "sha256": "4a2757dc0286fa218847b8cc5c7a23676c07998875e254975b0b175aab520ac5"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/diffraction-encircled-energy.JPG",
+              "sha256": "5ef70fc343f242ebc492e2395110db92f72c53834ca3ef70b16f35c9f69e9465"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Geometric Line Edge Spread",
+          "id": "afocal-remaining-20",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/energy-imaging/line-edge-spread-fixed.png",
+              "sha256": "09cafe134560afd2abe70a253ef4a480ca9fdd3a58a528747544acf36921066d"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/geometric-line-edge-spread.png",
+              "sha256": "35e27a4f9cae5f70d6f02250859f0777c778f81a089a31f5fb2d43570995a3b4"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/geometric-line-edge-spread.JPG",
+              "sha256": "51dd2f0ff0ca59c38e339d5b009a5df3cb93956cc2902ed4e47e59241a26bf34"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Extended Source Encircled Energy",
+          "id": "afocal-remaining-21",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/energy-imaging/extended-source-aligned.png",
+              "sha256": "89774f0cda56e1d6e7e0ccef33b2fd9ee06af0a651834bdc4f9fd383bd301046"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/extended-source-encircled-energy.png",
+              "sha256": "d0f575dd0ab82f421f0494fc0b92880aad1a2087d039f3cdc464267fa97b5069"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/extended-source-encircled-energy.JPG",
+              "sha256": "450c8320d05a3c7b440b9b0d96d7bee26d7a9d3f979052a64173c63b1150b68d"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "RMS vs Field",
+          "id": "afocal-remaining-23",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/geometry/rms-vs-field-latest.png",
+              "sha256": "ada629b6135af01cedf3f4eea558466b1d220b89672666ba1aef77cab5a2730a"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/rms-vs-field.png",
+              "sha256": "827389f531c2e3ff77e55955849d9e35d0110e60b35416675044f1090e8edd0f"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/rms-vs-field.JPG",
+              "sha256": "fed49e5c707d73190fd5de18d1970095d381a8f4efbf6418e9896fe442ef0c79"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "RMS vs Wavelength",
+          "id": "afocal-remaining-24",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/geometry/rms-vs-wavelength-aligned.png",
+              "sha256": "c71966b0d78fcfae774ba69767613e8e5d3b0df3b018192ff9dfdcb5d03eb086"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/rms-vs-wavelength.png",
+              "sha256": "b06a07bb3c17a0addd216cc64b3bdd033c74f7aa5cadac799323ff178f825ec2"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/rms-vs-wavelength.JPG",
+              "sha256": "8c8c6ce5905aab54d0754d7e9e24abd1a2393b105b389aee1a4167f9183ad03c"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "RMS vs Focus",
+          "id": "afocal-remaining-25",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/geometry/rms-vs-focus-latest.png",
+              "sha256": "b7837dc713e29f136707c2d43a1cdc2716a6daa85dc5499b579e9e0fbd7b89a9"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/rms-vs-focus.png",
+              "sha256": "c905de07db2dd8efca2c0b967aac3480a420a97946b2c41aee58ed2c9ffcb7ae"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/rms-vs-focus.JPG",
+              "sha256": "54f4d2cf97004b75993ede43548fe20611b1717cf478cb7fb3fb67a861173693"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "RMS Field Map",
+          "id": "afocal-remaining-26",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/geometry/rms-field-map-20-sample-check.png",
+              "sha256": "86992cf51a3131bfc1071442c0efd51ea8298d6094de2dc7d7efe73477c82b7b"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/rms-field-map.png",
+              "sha256": "d1dab3064422f52a85f4fea6a4dd6d880267fd7d83d2028f006a563cc1e93e67"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/rms-field-map.JPG",
+              "sha256": "e4a849f3a80602a6d2f9d118cc22b0264e1cc87817972248cec0c3e3f524fa2a"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "RMS Wavefront vs Field",
+          "id": "afocal-remaining-27",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/geometry/rms-wavefront-vs-field-latest.png",
+              "sha256": "76bf082b42d52866ac529edcb53e53e019a78635745f2edff4afda50a3bd8bcb"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/rms-wavefront-vs-field.png",
+              "sha256": "9194ad5b46f6993dee41997748a72042e435b2fdd7b46e142546d20c681a4c95"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/rms-wavefront-vs-field.JPG",
+              "sha256": "fed49e5c707d73190fd5de18d1970095d381a8f4efbf6418e9896fe442ef0c79"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Zernike vs Field",
+          "id": "afocal-remaining-28",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/geometry/zernike-vs-field-latest.png",
+              "sha256": "4f729f28b854e24bbf454ed7a653bce03661407d8dff5ae4b56817ab076badc5"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/zernike-vs-field.png",
+              "sha256": "2b4ce46c71f68f925d4fc0004b5dd41bbf046478a27e583a8b5f1b48c2558ae9"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/zernike-vs-field.JPG",
+              "sha256": "8687d0d8e86baaa9e620a4620109d0c68c8d8f87367410a93891f9ee7f857280"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Through Focus",
+          "id": "afocal-remaining-29",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/geometry/through-focus-aligned.png",
+              "sha256": "0e25a7c2146de9d1f3a6b7626753f0b018068d060c794d7e698dea864562a494"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/through-focus.png",
+              "sha256": "e17f7a709b396a5507cdd60d93048d3d805e72be7f330cdf3cead23027fe2cce"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/through-focus.JPG",
+              "sha256": "0bd0f96a1d3b8cb54999313b3ae495d08c02a04684c7fe7fd7cd87d1e58c3a7b"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Fourier Through Focus MTF",
+          "id": "afocal-remaining-30",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/diffraction/fourier-through-focus-mtf-latest-replayed.png",
+              "sha256": "b7c477b515224a48fd4e13c794a6066a3d5c623b0c6f20376c83450b061dbadb"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/fourier-through-focus-mtf.png",
+              "sha256": "6afbeebe0a2b304eecaa51305cb654904d074773811d4ae54d92d36da07288bf"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/fourier-through-focus-mtf.JPG",
+              "sha256": "fcae3ba4743149965b70a1917cdc2d650dd11bfdab84f03ce10c2257856fb9dd"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Huygens Through Focus MTF",
+          "id": "afocal-remaining-31",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/diffraction/huygens-through-focus-mtf-latest-replayed.png",
+              "sha256": "d147c4801c4230567ef46b0f64509e85a6548b42c75e24c958053573174db712"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/huygens-through-focus-mtf.png",
+              "sha256": "8df183cd095155fbad000b350ed91cdb24d68c3cb79da875fa809f884ac23a6c"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/huygens-through-focus-mtf.JPG",
+              "sha256": "c90dd49aa74171bd62d5c927f25428cb33b691f54a82b66deb93a66b7291bca3"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Geometric Through Focus MTF",
+          "id": "afocal-remaining-32",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/diffraction/geometric-through-focus-mtf-latest-replayed.png",
+              "sha256": "8d2708f8836ceb65c0b87f7dc55bffeb041f03e5ac5203bc9c312a0d389a5d8a"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/geometric-through-focus-mtf.png",
+              "sha256": "2dc8190d92f1c48ebdd9b30c6d82816313286880a9f65bb795ccf5b13f52089a"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/geometric-through-focus-mtf.JPG",
+              "sha256": "415fda0da1b11a2e9ef9906a8ddbf46e96e2975dacf24ec4a361b34d1e6a7fbc"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Fourier MTF vs Field",
+          "id": "afocal-remaining-33",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/diffraction/fourier-mtf-vs-field-latest-replayed.png",
+              "sha256": "908b278c3f7fdd5dc7ccf0438ae43f55722fcd7347025a9151ca8b2b40cfc651"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/fourier-mtf-vs-field.png",
+              "sha256": "b7917933134986a6d6986049b36ea62eb99f32847b75fdafca2f1b073501c464"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/fourier-mtf-vs-field.JPG",
+              "sha256": "db48274c56c1598b85d21357a0c6c371a7b967082c40e5d97f90ce2bdd5e15be"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Huygens MTF vs Field",
+          "id": "afocal-remaining-34",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/diffraction/huygens-mtf-vs-field-latest-replayed.png",
+              "sha256": "a66727ef10fd12ec75f016240b324cb99fda9c0a13cef807cf983b868c767fd9"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/huygens-mtf-vs-field.png",
+              "sha256": "93c83d286b46cb536beb9c296bb599fcf8f84168ffa8d6a0c4d6b560e4d9cb00"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/huygens-mtf-vs-field.JPG",
+              "sha256": "1219428f096b8c6003ad25522fc098fc8b1180f6bd05a12eca96cbac401ff625"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Geometric MTF vs Field",
+          "id": "afocal-remaining-35",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/diffraction/geometric-mtf-vs-field-latest-replayed.png",
+              "sha256": "a68a4dae8806c0a2825bfde1f574227f5872c56edca62ec80028781ee45d9ac6"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/geometric-mtf-vs-field.png",
+              "sha256": "82f0ecde6393341b25a725e00479f4a7dae8a3f7f6c32f32bc8f9303bc76a460"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/geometric-mtf-vs-field.JPG",
+              "sha256": "6ec6e58bfb30d5c88dd885dac034aed57e1a844453798e4732ccfc4bd3b42418"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "MTF",
+          "id": "afocal-remaining-53",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/diffraction/mtf-latest-replayed.png",
+              "sha256": "3d485a7c7f68727fa849d13649810cabbf8c0841a2145b2a6ecebf999b7aa682"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/mtf.png",
+              "sha256": "964c49720b84960c058a4ec30a76388b0d9c6ce25150d9090962a0967f5cd702"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/mtf.JPG",
+              "sha256": "439c4842d3e8556bf1d4a3239a42bc9d392db6e33957935881fdd8c17a4914ec"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
+        },
+        {
+          "lens": "afocal-riflescope",
+          "analysis": "Foucault Analysis",
+          "id": "afocal-remaining-59",
+          "images": {
+            "current": {
+              "path": "../../afocal-riflescope-remaining/diffraction/foucault-analysis-latest.png",
+              "sha256": "c34d6855ed0d396c2c1ebe7d85a040e8fa5717d045a142add0058b176a423e64"
+            },
+            "originalCurrent": {
+              "path": "afocal-riflescope/workbench/foucault-analysis.png",
+              "sha256": "80a73ac94f57bd0862436ed2216baf9af2735de33764c479aac81f5871acaea9"
+            },
+            "native": {
+              "path": "afocal-riflescope/zemax/foucault-analysis.JPG",
+              "sha256": "6a61e2f80f3fba04422083b5cf35b0bdb13ccd50b1aebe4fcb4ece291afbd708"
+            }
+          },
+          "evidence": "../../afocal-riflescope-remaining/README.md"
         }
       ]
     }

@@ -39,7 +39,7 @@ public sealed class NonSequentialDesignWindowTests
             {
                 window.Show(); window.UpdateLayout(); await window.ReplayExperimentFromPathAsync(path); window.UpdateLayout();
                 Assert.Equal(before, consumer.NonSequential.GetDesignSceneIdentity()); Assert.Empty(consumer.NonSequential.GetDocument().Objects);
-                Assert.False(window.GetVisualDescendants().OfType<Button>().Single(b => b.Content?.ToString() == "应用通过验证的候选").IsEnabled);
+                Assert.False(window.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "nsc-design-apply-candidate").IsEnabled);
             }
             finally { window.Close(); }
             return true;
@@ -66,7 +66,7 @@ public sealed class NonSequentialDesignWindowTests
                     Assert.Contains(window.GetVisualDescendants().OfType<Button>(), b => b.IsVisible && b.Bounds.Width > 0);
                     if (window is NonSequentialTraceControlWindow)
                     {
-                        var check = window.GetVisualDescendants().OfType<CheckBox>().Single(c => c.Content?.ToString() == "偏振追迹（Jones / Stokes）");
+                        var check = window.GetVisualDescendants().OfType<CheckBox>().Single(c => c.Name == "nsc-trace-polarization");
                         Assert.True(check.IsEffectivelyVisible); Assert.True(check.IsEnabled);
                     }
                 }

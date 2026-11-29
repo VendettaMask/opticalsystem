@@ -91,9 +91,10 @@ public sealed partial class SequentialRayTracer
     internal ApertureRayDiagnostic DiagnoseAperturesForPower(RealRay sourceRay,
         CancellationToken cancellationToken = default, bool stopAtIncidentImage = false,
         bool usePolarization = false, bool allowHomogeneousAbsorbingPower = false,
-        bool ignoreScalarTransmission = false)
+        bool ignoreScalarTransmission = false, bool capabilityPreflightCompleted = false)
         => DiagnoseAperturesCore(sourceRay, cancellationToken, stopAtIncidentImage, usePolarization,
-            allowHomogeneousAbsorbingPower, ignoreScalarTransmission, null, includeParaxialPhase: false);
+            allowHomogeneousAbsorbingPower, ignoreScalarTransmission, null, includeParaxialPhase: false,
+            capabilityPreflightCompleted);
 
     // Full geometric report only. Original apertures are checked at every
     // intercept; samples after the first clip remain marked as vignetted.
@@ -108,7 +109,8 @@ public sealed partial class SequentialRayTracer
 
     private ApertureRayDiagnostic DiagnoseAperturesCore(RealRay sourceRay, CancellationToken cancellationToken,
         bool stopAtIncidentImage, bool usePolarization, bool allowHomogeneousAbsorbingPower,
-        bool ignoreScalarTransmission, Action<RayTraceSample>? observe, bool includeParaxialPhase)
+        bool ignoreScalarTransmission, Action<RayTraceSample>? observe, bool includeParaxialPhase,
+        bool capabilityPreflightCompleted = false)
     {
         ArgumentNullException.ThrowIfNull(sourceRay);
         if (ignoreScalarTransmission && usePolarization)
@@ -116,7 +118,7 @@ public sealed partial class SequentialRayTracer
         if (allowHomogeneousAbsorbingPower && (!usePolarization || !_optic.Polarization.Unpolarized))
             throw new ArgumentException("Homogeneous absorbing power is only defined for explicit unpolarized power tracing.");
         cancellationToken.ThrowIfCancellationRequested();
-        OpticCapabilityPreflight.EnsureSupported(_optic, OpticCapabilityOperation.RayTrace);
+        if (!capabilityPreflightCompleted) OpticCapabilityPreflight.EnsureSupported(_optic, OpticCapabilityOperation.RayTrace);
         SequentialTraceMeasurement.Record(1);
         var surfaces = _optic.SurfaceGroup.Items;
         var ray = RayState.FromRealRay(sourceRay.Normalize());
@@ -149,7 +151,7 @@ public sealed partial class SequentialRayTracer
                 allowVirtualIntersection: AllowsReferenceBacktrack(surfaces, index),
                 bypassCoating: ignoreScalarTransmission || usePolarization && surface.CoatingModel is CoherentMultilayerCoating,
                 ignoreMaterialAbsorption: ignoreScalarTransmission, sourceRay: sourceRay,
-                geometryOnly: !includeParaxialPhase);
+                geometryOnly: !includeParaxialPhase, capabilityPreflightCompleted: true);
             if (result.Sample.Vignetted || result.StopTracing)
                 return new(null, false, firstBlocked);
             if ((index != 0 || !ObjectConjugate.IsInfinite(surface))

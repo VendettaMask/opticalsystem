@@ -21,13 +21,12 @@ public sealed partial class AnalysisPanel
             (AnalysisCurveWidth.Thick, "粗")
         })
         {
-            var item = new MenuItem
+            var item = UiLocalization.BindMenuItem(new MenuItem
             {
-                Header = label,
                 ToggleType = MenuItemToggleType.Radio,
                 IsChecked = width == AnalysisCurveWidth.Standard,
                 Tag = width
-            };
+            }, label);
             AutomationProperties.SetName(item, label);
             item.Click += (_, _) =>
             {

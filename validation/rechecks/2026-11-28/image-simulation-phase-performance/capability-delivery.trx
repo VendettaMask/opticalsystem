@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="68df1c94-9a1e-4eab-bdab-255ab3409ab1" name="allen@DESKTOP-SET3SNR 2026-11-28 22:20:06" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-28T22:20:06.5902092+08:00" queuing="2026-11-28T22:20:06.5902094+08:00" start="2026-11-28T22:20:04.2644254+08:00" finish="2026-11-28T22:20:06.5948967+08:00" />
+  <TestSettings name="default" id="c72fca06-f4e8-4b98-b3e9-3dddbec20fed">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-11-28_22_20_06" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b5b0cb4d-e61b-4ed7-bd4a-129d11a1cb34" testId="fdc61da2-5e58-30ad-4839-89d03a4b0f5d" testName="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests.UnsupportedGeometryIsBlockedByEveryComputationalPreflight" computerName="DESKTOP-SET3SNR" duration="00:00:00.0069547" startTime="2026-11-28T22:20:06.5008280+08:00" endTime="2026-11-28T22:20:06.5077845+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b5b0cb4d-e61b-4ed7-bd4a-129d11a1cb34" />
+    <UnitTestResult executionId="8ba885f0-f645-4a95-bdce-a19f0124b2fd" testId="c1908f56-90ab-ca28-5ac9-e8d6a8319072" testName="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests.EveryPublicParaxialEntryPointBlocksOpaqueGeometry" computerName="DESKTOP-SET3SNR" duration="00:00:00.0110300" startTime="2026-11-28T22:20:06.4916150+08:00" endTime="2026-11-28T22:20:06.4967781+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8ba885f0-f645-4a95-bdce-a19f0124b2fd" />
+    <UnitTestResult executionId="c1b790b6-db86-4f36-8690-c2b0550dfd9e" testId="e08a80f4-85cd-4beb-1fcf-069e070f7685" testName="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests.NativeFilesPreserveOpaqueGeometryPayload" computerName="DESKTOP-SET3SNR" duration="00:00:00.5843273" startTime="2026-11-28T22:20:05.8939938+08:00" endTime="2026-11-28T22:20:06.4845937+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c1b790b6-db86-4f36-8690-c2b0550dfd9e" />
+    <UnitTestResult executionId="de19abba-1917-4677-aa64-46fe3f8c83c8" testId="c6f5c39d-4e5b-519e-f9e0-12b52342cafd" testName="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests.OpaqueGeometryRoundTripsPayloadWithoutBecomingAPlane" computerName="DESKTOP-SET3SNR" duration="00:00:00.0016689" startTime="2026-11-28T22:20:06.4981058+08:00" endTime="2026-11-28T22:20:06.4997288+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="de19abba-1917-4677-aa64-46fe3f8c83c8" />
+    <UnitTestResult executionId="b4b3c165-aa98-4a72-bb0f-a9eb1cb3b80e" testId="ce29e81c-3871-e6c2-db94-f4f171736599" testName="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests.UnknownSnapshotGeometryRequiresAndPreservesOpaquePayload" computerName="DESKTOP-SET3SNR" duration="00:00:00.0012130" startTime="2026-11-28T22:20:06.4973259+08:00" endTime="2026-11-28T22:20:06.4980218+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4b3c165-aa98-4a72-bb0f-a9eb1cb3b80e" />
+    <UnitTestResult executionId="c4e85c0f-016c-41da-942c-9640fe46611a" testId="9bea33be-d56f-a29e-2316-aa6d0cd5d2ce" testName="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests.ManufacturingRowsExposeAndBlockOpaqueGeometry" computerName="DESKTOP-SET3SNR" duration="00:00:00.0009852" startTime="2026-11-28T22:20:06.4998127+08:00" endTime="2026-11-28T22:20:06.5007538+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c4e85c0f-016c-41da-942c-9640fe46611a" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests.ManufacturingRowsExposeAndBlockOpaqueGeometry" storage="d:\projects\opticalsystem\.tmp\phase-performance-tests\opticalsystemdesign.tests.dll" id="9bea33be-d56f-a29e-2316-aa6d0cd5d2ce">
+      <Execution id="c4e85c0f-016c-41da-942c-9640fe46611a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\phase-performance-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests" name="ManufacturingRowsExposeAndBlockOpaqueGeometry" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests.NativeFilesPreserveOpaqueGeometryPayload" storage="d:\projects\opticalsystem\.tmp\phase-performance-tests\opticalsystemdesign.tests.dll" id="e08a80f4-85cd-4beb-1fcf-069e070f7685">
+      <Execution id="c1b790b6-db86-4f36-8690-c2b0550dfd9e" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\phase-performance-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests" name="NativeFilesPreserveOpaqueGeometryPayload" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests.UnsupportedGeometryIsBlockedByEveryComputationalPreflight" storage="d:\projects\opticalsystem\.tmp\phase-performance-tests\opticalsystemdesign.tests.dll" id="fdc61da2-5e58-30ad-4839-89d03a4b0f5d">
+      <Execution id="b5b0cb4d-e61b-4ed7-bd4a-129d11a1cb34" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\phase-performance-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests" name="UnsupportedGeometryIsBlockedByEveryComputationalPreflight" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests.EveryPublicParaxialEntryPointBlocksOpaqueGeometry" storage="d:\projects\opticalsystem\.tmp\phase-performance-tests\opticalsystemdesign.tests.dll" id="c1908f56-90ab-ca28-5ac9-e8d6a8319072">
+      <Execution id="8ba885f0-f645-4a95-bdce-a19f0124b2fd" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\phase-performance-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests" name="EveryPublicParaxialEntryPointBlocksOpaqueGeometry" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests.OpaqueGeometryRoundTripsPayloadWithoutBecomingAPlane" storage="d:\projects\opticalsystem\.tmp\phase-performance-tests\opticalsystemdesign.tests.dll" id="c6f5c39d-4e5b-519e-f9e0-12b52342cafd">
+      <Execution id="de19abba-1917-4677-aa64-46fe3f8c83c8" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\phase-performance-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests" name="OpaqueGeometryRoundTripsPayloadWithoutBecomingAPlane" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests.UnknownSnapshotGeometryRequiresAndPreservesOpaquePayload" storage="d:\projects\opticalsystem\.tmp\phase-performance-tests\opticalsystemdesign.tests.dll" id="ce29e81c-3871-e6c2-db94-f4f171736599">
+      <Execution id="b4b3c165-aa98-4a72-bb0f-a9eb1cb3b80e" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\phase-performance-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OpticCapabilityPreflightTests" name="UnknownSnapshotGeometryRequiresAndPreservesOpaquePayload" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="fdc61da2-5e58-30ad-4839-89d03a4b0f5d" executionId="b5b0cb4d-e61b-4ed7-bd4a-129d11a1cb34" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c1908f56-90ab-ca28-5ac9-e8d6a8319072" executionId="8ba885f0-f645-4a95-bdce-a19f0124b2fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e08a80f4-85cd-4beb-1fcf-069e070f7685" executionId="c1b790b6-db86-4f36-8690-c2b0550dfd9e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c6f5c39d-4e5b-519e-f9e0-12b52342cafd" executionId="de19abba-1917-4677-aa64-46fe3f8c83c8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ce29e81c-3871-e6c2-db94-f4f171736599" executionId="b4b3c165-aa98-4a72-bb0f-a9eb1cb3b80e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9bea33be-d56f-a29e-2316-aa6d0cd5d2ce" executionId="c4e85c0f-016c-41da-942c-9640fe46611a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.16]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:01.26]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:01.29]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:01.93]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

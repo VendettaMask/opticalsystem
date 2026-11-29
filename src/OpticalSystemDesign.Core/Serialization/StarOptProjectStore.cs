@@ -22,7 +22,7 @@ public static class StarOptProjectStore
 {
     public const string Extension = ".staropt";
     public const ushort ContainerVersion = 2;
-    public const int ProjectFormatVersion = 32;
+    public const int ProjectFormatVersion = 36;
     public const int MaximumConfigurationCount = 4096;
     public const int MaximumPayloadLength = 256 * 1024 * 1024;
 
@@ -54,9 +54,14 @@ public static class StarOptProjectStore
         }
 
         var project = new StarOptProjectSnapshot(
-            document.OperandRows?.Any(row => row.IsSystemParameter) == true ? 32
+            RequiresNscEmissionFormat(document.Configurations, document.NonSequentialDocument) ? 36
+                : RequiresMixedGroupFormat(document.Configurations, document.NonSequentialDocument) ? 35
+                : RequiresNscSourceExtensions(document.NonSequentialDocument) ? 34
+                : document.NonSequentialDocument?.ZemaxSource is not null ? 33
+                : document.OperandRows?.Any(row => row.IsSystemParameter) == true ? 32
                 : RequiresMaterialRowsOrZeroSemiDiameters(document) ? 31
                 : RequiresCoordinateReturns(document.Configurations) ? 30
+                : configurations.Any(OpticSnapshotValidator.HasDynamicVariables) ? 29
                 : document.NonSequentialDocument is { Organization: { } organization }
                 && (organization.Folders.Count > 0 || organization.SelectionSets.Count > 0) ? 29
                 : RequiresNonSequentialSampling(document.NonSequentialDocument) ? 28
@@ -264,12 +269,22 @@ public static class StarOptProjectStore
         var configurations = project.Configurations
             .Select(Optic.FromSnapshot)
             .ToArray();
+        if (project.FormatVersion < 36 && RequiresNscEmissionFormat(configurations, project.NonSequentialDocument))
+            throw new InvalidDataException("NSC emission distributions, detector angle ranges, and reverse port conventions require STAROPT project version 36.");
+        if (project.FormatVersion < 35 && RequiresMixedGroupFormat(configurations, project.NonSequentialDocument))
+            throw new InvalidDataException("Mixed object groups require STAROPT project version 35.");
+        if (project.FormatVersion < 34 && RequiresNscSourceExtensions(project.NonSequentialDocument))
+            throw new InvalidDataException("The saved non-sequential geometry, source, pose, or trace settings require STAROPT project version 34.");
+        if (project.FormatVersion < 33 && project.NonSequentialDocument?.ZemaxSource is not null)
+            throw new InvalidDataException("Embedded NSC source requires STAROPT project version 33.");
         if (project.FormatVersion < 32 && project.OperandRows?.Any(row => row.IsSystemParameter) == true)
             throw new InvalidDataException("Field and wavelength configuration rows require STAROPT project version 32.");
         if (project.FormatVersion < 31 && project.OperandRows?.Any(row => row.Kind == MultiConfigurationOperandKind.Material) == true)
             throw new InvalidDataException("Material configuration rows require STAROPT project version 31.");
         if (project.FormatVersion < 30 && RequiresCoordinateReturns(configurations))
             throw new InvalidDataException("Coordinate frame returns require STAROPT project version 30.");
+        if (project.FormatVersion < 29 && project.Configurations.Any(OpticSnapshotValidator.HasDynamicVariables))
+            throw new InvalidDataException("Model glasses and dynamic coordinate dependencies require STAROPT project version 29.");
         if (project.FormatVersion < 27 && RequiresAdditionalSurfaceVariables(configurations, includeBoundaryFlags: false))
             throw new InvalidDataException("Additional surface variables and coordinate dependencies require STAROPT project version 27.");
         if (project.FormatVersion < 25 && configurations.Any(optic => optic.LensLengthUnit != Domain.LensLengthUnit.Millimeter))
@@ -360,13 +375,31 @@ public static class StarOptProjectStore
         || document.OperandRows?.Any(row => row.Kind is MultiConfigurationOperandKind.ShapeCoefficient or MultiConfigurationOperandKind.GradientIndexCoefficient) == true
         || document.BrokenLinks?.Any(link => Services.GradientIndexParameters.IsGradientProperty(link.Property)) == true;
 
+    private static bool RequiresNscEmissionFormat(IReadOnlyList<Optic> optics, NonSequentialDocument? document) =>
+        document?.TraceSettings.UseUnpolarizedFresnel == false ||
+        document?.Objects.Any(o => o.Parameters is TorusSurfaceParameters { Solid: true } or CylinderParameters { EndPlanes: not null } or SourceDiodeParameters or SourcePointParameters { Photometry: not null }
+            or DetectorRectangleParameters { AngularXMinDegrees: not -90 } or DetectorRectangleParameters { AngularXMaxDegrees: not 90 }
+            or DetectorRectangleParameters { AngularYMinDegrees: not -90 } or DetectorRectangleParameters { AngularYMaxDegrees: not 90 }) == true ||
+        optics.Any(o => o.SurfaceGroup.Items.Any(s => s.Geometry is Geometries.NonSequentialGroupGeometry { ReverseRays: true }));
+
+    private static bool RequiresMixedGroupFormat(IReadOnlyList<Optic> optics, NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Parameters is TorusSurfaceParameters or ConicSurfaceParameters { FarRim: true } || o.Parameters is StandardLensParameters lens
+            && (lens.FrontClearRadius.HasValue || lens.BackClearRadius.HasValue || lens.Toroid != null || lens.Fresnel != null)) == true || optics.Any(o => o.SurfaceGroup.Items.Any(s =>
+        s.MaterialAfter is Materials.GradientIndexMaterial { Profile: Materials.GradiumProfile } || s.Geometry is Geometries.NonSequentialGroupGeometry or Geometries.PolygonGroupGeometry { VolumeMaterials.Count: > 1 }));
+
+    private static bool RequiresNscSourceExtensions(NonSequentialDocument? document) =>
+        document?.TraceSettings.MaximumIntersectionsPerRay is not null || document?.ZemaxSource?.AssetContents.Count > 0 || document?.Objects.Any(o => o.LocalCoordinateSystem.IntrinsicXyz || o.DisplayOpacity.HasValue || o.Parameters is ConicSurfaceParameters or ConeShellParameters || o.Parameters is SourceRadialParameters r
+            && (r.CubicAngularProfile || r.XHalfWidth != 0 || r.YHalfWidth != 0)) == true;
+
     private static bool RequiresNonSequentialSampling(NonSequentialDocument? document) => document?.Objects.Any(o =>
         o.Parameters.Waveplate is { TraceReflections: false } || o.Parameters is SourceParameters { Physics.UseSobolSampling: true }) == true;
 
     private static bool RequiresNonSequentialColor(NonSequentialDocument? document) => document?.Objects.Any(o =>
         o.Parameters.Waveplate is not null || o.Parameters is NullObjectParameters
             or SourceParameters { Physics.Spectrum: not null } or DetectorRectangleParameters { RecordColor: true }
-            or DetectorRectangleParameters { PolarizationComponent: not 0 }) == true;
+            or DetectorRectangleParameters { PolarizationComponent: not 0 }
+            or DetectorRectangleParameters { AngularXMinDegrees: not -90 } or DetectorRectangleParameters { AngularXMaxDegrees: not 90 }
+            or DetectorRectangleParameters { AngularYMinDegrees: not -90 } or DetectorRectangleParameters { AngularYMaxDegrees: not 90 }) == true;
 
     private static bool RequiresNonSequentialPhysics(NonSequentialDocument? document) => document is not null &&
         (document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection
@@ -567,7 +600,7 @@ public static class StarOptProjectStore
             if (link.ConfigurationIndex <= 0 || link.ConfigurationIndex >= configurations.Count
                 || string.IsNullOrWhiteSpace(link.Property)
                 || (link.Property.Trim().ToLowerInvariant() is not ("radius" or "thickness" or "conic" or "material" or "semidiameter")
-                    && !Services.SurfaceShapeParameters.IsShapeProperty(link.Property) && !Services.GradientIndexParameters.IsGradientProperty(link.Property))
+                    && !Services.SurfaceShapeParameters.IsShapeProperty(link.Property) && !Services.GradientIndexParameters.IsGradientProperty(link.Property) && !Services.ModelGlassParameters.IsProperty(link.Property))
                 || configurations[0].SurfaceGroup.Items.All(
                     surface => surface.Number != link.SurfaceNumber)
                 || configurations[link.ConfigurationIndex].SurfaceGroup.Items.All(

@@ -61,6 +61,53 @@ public sealed class AnalysisResponsivePlotTests
         }, CancellationToken.None);
     }
 
+    [Theory]
+    [InlineData("Binocular_System", 2, 5)]
+    [InlineData("Beam Expander", 1, 1)]
+    public async Task CompleteConfigurationMatrixFitsSheet(string lens, int columns, int rows)
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(root!.FullName, "src/OpticalSystemDesign.App/Assets/SequentialExamples/workspaces.json")))
+            root = root.Parent;
+        using var application = WorkbenchApplication.Create();
+        await application.Documents.OpenAsync(Path.Combine(root.FullName, "src/OpticalSystemDesign.App/Assets/SequentialExamples/Afocal", lens + ".ZMX"));
+        var key = "Configuration Matrix Spot Diagram";
+        var result = await application.Analyses.RunAsync(new(Guid.NewGuid(), 1, key, application.Analyses.MergeSettings(key, new Dictionary<string,string>())));
+        Assert.Equal(AnalysisOutcome.Success, result.View.Outcome);
+        Assert.Equal(columns, result.View.PlotPaneColumns);
+        Assert.Equal(rows * columns, result.View.PlotPanes.Count);
+        Assert.All(result.View.PlotPanes, pane => Assert.All(pane.Series, series => Assert.NotEmpty(series.Points)));
+
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(AnalysisResponsivePlotTests));
+        await session.Dispatch(() =>
+        {
+            var tabs = Build(result.View, application);
+            var window = new Window { Width = 520, Height = 360, Content = tabs };
+            try
+            {
+                window.Show();
+                Render(window);
+                var sheet = Assert.Single(tabs.GetVisualDescendants().OfType<UniformDiagramPage>());
+                sheet.ValidateForExport();
+                var plots = sheet.GetVisualDescendants().OfType<AnalysisPlotControl>().ToArray();
+                Assert.Equal(rows * columns, plots.Length);
+                var cells = plots.Select(plot => VisualBounds(plot, sheet)).ToArray();
+                foreach (var cell in cells)
+                {
+                    Assert.True(cell.Width > 0 && cell.Height > 0);
+                    Assert.InRange(cell.Left, -.5, sheet.Width);
+                    Assert.InRange(cell.Right, 0, sheet.Width + .5);
+                    Assert.InRange(cell.Top, -.5, UniformDiagramPage.PlotHeight);
+                    Assert.InRange(cell.Bottom, 0, UniformDiagramPage.PlotHeight + .5);
+                }
+                for (var i = 0; i < cells.Length; i++)
+                    for (var j = 0; j < i; j++) Assert.False(cells[i].Intersects(cells[j]));
+                Capture(window, lens + "-configuration-matrix.png");
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
+    }
+
     public static IEnumerable<object[]> PlotPresentations() => Enum.GetValues<AnalysisPresentationKind>()
         .Where(kind => kind is not (AnalysisPresentationKind.SeidelCoefficients or AnalysisPresentationKind.ZernikeFringe
             or AnalysisPresentationKind.ZernikeStandard or AnalysisPresentationKind.ZernikeAnnular

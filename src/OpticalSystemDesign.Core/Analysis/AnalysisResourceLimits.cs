@@ -4,6 +4,10 @@ public static class AnalysisResourceLimits
 {
     public const int MaximumFftGridSize = 2_048;
     public const long MaximumImagePixels = 262_144;
+    public const long MaximumSimulationPixels = 1_048_576;
+    // Intensity kernels use compact, contiguous reconstruction; coherent and general-purpose
+    // direct convolutions retain their original work budget.
+    internal const long MaximumIntensityConvolutionWork = 6_000_000_000;
     public const int MaximumImageDimension = 4_096;
     public const long MaximumDirectPsfOperations = 100_000_000;
     public const long MaximumDirectFourierOperations = 100_000_000;
@@ -64,15 +68,21 @@ public static class AnalysisResourceLimits
     }
 
     public static void ValidateImageDimensions(int width, int height, string description)
+        => ValidateRasterDimensions(width, height, description, MaximumImagePixels);
+
+    public static void ValidateSimulationDimensions(int width, int height, string description)
+        => ValidateRasterDimensions(width, height, description, MaximumSimulationPixels);
+
+    private static void ValidateRasterDimensions(int width, int height, string description, long maxPixels)
     {
         if (width <= 0 || height <= 0
             || width > MaximumImageDimension
             || height > MaximumImageDimension
-            || (long)width * height > MaximumImagePixels)
+            || (long)width * height > maxPixels)
         {
             throw new ArgumentOutOfRangeException(
                 description,
-                $"{description} must not exceed {MaximumImageDimension} pixels per side or {MaximumImagePixels:N0} total pixels.");
+                $"{description} must not exceed {MaximumImageDimension} pixels per side or {maxPixels:N0} total pixels.");
         }
     }
 
@@ -165,10 +175,13 @@ public static class AnalysisResourceLimits
     }
 
     public static void ValidateImageSimulation(RgbImage source, ImageSimulationConfig config)
+        => ValidateImageSimulation(source, config, angularImageSpace: false);
+
+    internal static void ValidateImageSimulation(RgbImage source, ImageSimulationConfig config, bool angularImageSpace)
     {
         ArgumentNullException.ThrowIfNull(source);
         ArgumentNullException.ThrowIfNull(config);
-        ValidateImageDimensions(source.Width, source.Height, "Source image");
+        ValidateSimulationDimensions(source.Width, source.Height, "Source image");
 
         if (source.Channels is not (1 or 3))
         {
@@ -264,11 +277,17 @@ public static class AnalysisResourceLimits
             throw new ArgumentException("Source phase is supported only by the mutual-intensity image model.", nameof(config));
 
         ValidatePsfConfiguration(config);
-        ValidateImageDistortion(preparedWidth, preparedHeight, config.DistortionGridSize,
+        var components = Math.Min(config.Components, config.PsfGridRows * config.PsfGridColumns);
+        if ((long)preparedWidth * preparedHeight * components > MaximumAggregateGridCells
+            || (long)dimensions.OutputWidth * dimensions.OutputHeight * config.WavelengthsMicrometers.Count > MaximumAggregateGridCells)
+            throw new ArgumentOutOfRangeException(nameof(config), "Image coefficient maps or spectral output exceed the allocation budget.");
+        ValidateImageDistortion(angularImageSpace ? dimensions.OutputWidth : preparedWidth,
+            angularImageSpace ? dimensions.OutputHeight : preparedHeight, config.DistortionGridSize,
             config.DistortionPolynomialDegree, config.WavelengthsMicrometers.Count);
+        if (angularImageSpace) ValidateAngularPupilWork(config, config.WavelengthsMicrometers.Count);
         if (!string.Equals(config.AberrationMode, "None", StringComparison.OrdinalIgnoreCase))
-            ValidateConvolutionWork(preparedWidth, preparedHeight, config.PsfSize, config.PsfSize,
-                2 + Math.Min(config.Components, config.PsfGridRows * config.PsfGridColumns),
+            ValidateIntensityWork(preparedWidth, preparedHeight, config.PsfSize, config.PsfSize,
+                components,
                 config.WavelengthsMicrometers.Count);
         if (checked(PsfDecompositionOperations(config) * config.WavelengthsMicrometers.Count)
             > MaximumPsfDecompositionOperations)
@@ -287,17 +306,17 @@ public static class AnalysisResourceLimits
         ResolveImageSimulationDimensions(int sourceWidth, int sourceHeight, ImageSimulationConfig config)
     {
         ArgumentNullException.ThrowIfNull(config);
-        ValidateImageDimensions(sourceWidth, sourceHeight, "Source image");
+        ValidateSimulationDimensions(sourceWidth, sourceHeight, "Source image");
         if (config.Oversampling is < 1 or > 16 || config.Padding is < 0 or > 512)
             throw new ArgumentOutOfRangeException(nameof(config), "Oversampling or padding is outside the supported range.");
         if (NormalizeImageRotation(config.SourceRotationDegrees) is 90 or 270)
             (sourceWidth, sourceHeight) = (sourceHeight, sourceWidth);
         var preparedWidth = checked(sourceWidth * config.Oversampling + 2 * config.Padding);
         var preparedHeight = checked(sourceHeight * config.Oversampling + 2 * config.Padding);
-        ValidateImageDimensions(preparedWidth, preparedHeight, "Prepared image");
+        ValidateSimulationDimensions(preparedWidth, preparedHeight, "Prepared image");
         var outputWidth = config.OutputWidth > 0 ? config.OutputWidth : preparedWidth;
         var outputHeight = config.OutputHeight > 0 ? config.OutputHeight : preparedHeight;
-        ValidateImageDimensions(outputWidth, outputHeight, "Output image");
+        ValidateSimulationDimensions(outputWidth, outputHeight, "Output image");
         return (preparedWidth, preparedHeight, outputWidth, outputHeight);
     }
 
@@ -307,7 +326,7 @@ public static class AnalysisResourceLimits
     public static int ValidateImageDistortion(int width, int height, int numGridPoints, int degree,
         int wavelengthCount = 1)
     {
-        ValidateImageDimensions(width, height, "Distortion image");
+        ValidateSimulationDimensions(width, height, "Distortion image");
         if (numGridPoints is < 2 or > MaximumImageDistortionGridSize)
             throw new ArgumentOutOfRangeException(nameof(numGridPoints),
                 $"Distortion sampling must be between 2 and {MaximumImageDistortionGridSize} points per side.");
@@ -326,6 +345,14 @@ public static class AnalysisResourceLimits
             throw new ArgumentOutOfRangeException(nameof(degree),
                 $"Image distortion exceeds the {MaximumImageDistortionOperations:N0}-operation safety budget.");
         return effectiveGrid;
+    }
+
+    internal static void ValidateAngularPupilWork(ImageSimulationConfig config, int wavelengths)
+    {
+        if (string.Equals(config.AberrationMode, "None", StringComparison.OrdinalIgnoreCase)) return;
+        var pupilSide = 2L * config.NumRays;
+        if (checked(pupilSide * pupilSide * config.PsfGridRows * config.PsfGridColumns * wavelengths) > MaximumAnalysisRayWork)
+            throw new ArgumentOutOfRangeException(nameof(config), "Angular geometric PSF sampling exceeds the ray budget.");
     }
 
     public static void ValidatePsfConfiguration(ImageSimulationConfig config)
@@ -371,6 +398,15 @@ public static class AnalysisResourceLimits
         return checked(fields * (fields + 1) / 2 * features
             + MaximumPsfEigenSweeps * (fields * (fields - 1) / 2) * (2 * fields + 1)
             + components * fields * features);
+    }
+
+    internal static void ValidateIntensityWork(int width, int height, int kernelWidth, int kernelHeight,
+        int components, int wavelengths = 1)
+    {
+        ValidateSimulationDimensions(width, height, "Intensity convolution source");
+        if (kernelWidth < 1 || kernelHeight < 1 || components < 0 || wavelengths < 1
+            || checked((long)width * height * kernelWidth * kernelHeight * (2 + components) * wavelengths) > MaximumIntensityConvolutionWork)
+            throw new ArgumentOutOfRangeException(nameof(kernelWidth), "Image intensity convolution exceeds the supported work budget.");
     }
 
     public static void ValidateConvolutionWork(int width, int height, int kernelWidth, int kernelHeight,

@@ -82,7 +82,15 @@ public static class LensScaler
                         Y = Multiply(placement.Y, f),
                         Z = Multiply(placement.Z, f),
                         ObjectDistanceAtImport = Multiply(placement.ObjectDistanceAtImport, f),
-                        Break = placement.Break is { } operation ? operation with { X = Multiply(operation.X, f), Y = Multiply(operation.Y, f) } : null
+                        Break = placement.Break is { } operation ? operation with
+                        {
+                            X = Multiply(operation.X, f), Y = Multiply(operation.Y, f),
+                            Pickups = operation.Pickups.Select(pickup => pickup with
+                            {
+                                Scale = pickup.Scale * (pickup.Parameter < 2 ? f : 1) / (pickup.SourceParameter < 2 ? F(pickup.SourceSurface) : 1),
+                                Offset = Multiply(pickup.Offset, pickup.Parameter < 2 ? f : 1)
+                            }).ToArray()
+                        } : null
                     } : null
                 });
             }

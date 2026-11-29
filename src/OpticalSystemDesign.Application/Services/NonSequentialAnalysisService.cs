@@ -176,6 +176,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         CancellationTokenSource linkedCancellation;
         lock (Gate)
         {
+            Runtime.CurrentNonSequentialDocument.RequireTraceableScene();
             document = Runtime.CurrentNonSequentialDocument.Clone();
             materials = Runtime.CurrentOptic.Materials.CreateSnapshot();
             revision = Workspace.Revision;
@@ -699,10 +700,10 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         }
         else values = BuildDetectorValues(frame, detector, request, cancellationToken,
             document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection, document.TraceSettings.CoherentDetection);
-        var xMin = request.Space == NonSequentialDetectorSpace.Position ? -detector.WidthMillimeters / 2 : -90;
-        var xMax = request.Space == NonSequentialDetectorSpace.Position ? detector.WidthMillimeters / 2 : 90;
-        var yMin = request.Space == NonSequentialDetectorSpace.Position ? -detector.HeightMillimeters / 2 : -90;
-        var yMax = request.Space == NonSequentialDetectorSpace.Position ? detector.HeightMillimeters / 2 : 90;
+        var xMin = request.Space == NonSequentialDetectorSpace.Position ? -detector.WidthMillimeters / 2 : detector.AngularXMinDegrees;
+        var xMax = request.Space == NonSequentialDetectorSpace.Position ? detector.WidthMillimeters / 2 : detector.AngularXMaxDegrees;
+        var yMin = request.Space == NonSequentialDetectorSpace.Position ? -detector.HeightMillimeters / 2 : detector.AngularYMinDegrees;
+        var yMax = request.Space == NonSequentialDetectorSpace.Position ? detector.HeightMillimeters / 2 : detector.AngularYMaxDegrees;
         var statistics = Statistics(values, frame, request, xMin, xMax, yMin, yMax, cancellationToken);
         var xProfile = new double[frame.PixelsX];
         var yProfile = new double[frame.PixelsY];
@@ -947,29 +948,15 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                 cancellationToken.ThrowIfCancellationRequested();
                 for (var x = 0; x < frame.PixelsX; x++)
                 {
-                    var solidAngle = AngularPixelSolidAngle(x, y, frame.PixelsX, frame.PixelsY);
-                    values[y * frame.PixelsX + x] /= solidAngle;
+                    var solidAngle = NonSequentialDetectorAngles.PixelSolidAngle(detector, x, y);
+                    var index = y * frame.PixelsX + x;
+                    if (solidAngle == 0 && values[index] != 0)
+                        throw new InvalidOperationException("探测器角像素超出入射半球，无法归一化其功率。");
+                    values[index] = solidAngle > 0 ? values[index] / solidAngle : 0;
                 }
             }
         }
         return values;
-    }
-
-    private static double AngularPixelSolidAngle(int x, int y, int pixelsX, int pixelsY)
-    {
-        var alpha0 = -Math.PI / 2 + x * Math.PI / pixelsX;
-        var alpha1 = -Math.PI / 2 + (x + 1) * Math.PI / pixelsX;
-        var beta0 = -Math.PI / 2 + y * Math.PI / pixelsY;
-        var beta1 = -Math.PI / 2 + (y + 1) * Math.PI / pixelsY;
-        var u0 = Math.Tan(alpha0);
-        var u1 = Math.Tan(alpha1);
-        var v0 = Math.Tan(beta0);
-        var v1 = Math.Tan(beta1);
-        var value = Corner(u1, v1) - Corner(u0, v1) - Corner(u1, v0) + Corner(u0, v0);
-        return Math.Max(1e-15, Math.Abs(value));
-
-        static double Corner(double u, double v) =>
-            Math.Atan2(u * v, Math.Sqrt(1 + u * u + v * v));
     }
 
     private static NonSequentialDetectorStatisticsDto Statistics(

@@ -22,6 +22,7 @@ public readonly record struct RayTraceSampleValue(
     double? RefractiveIndexAfter = null)
 {
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<Propagation.GradientIndexPathPoint>? GradientPath { get; init; }
     public IReadOnlyList<CompoundRayInteraction>? CompoundInteractions { get; init; }
 
     public RayTraceSample ToRayTraceSample() => new(
@@ -41,7 +42,7 @@ public readonly record struct RayTraceSampleValue(
         PhaseInclusiveOpticalPathLength,
         RefractiveIndexBefore,
         RefractiveIndexAfter)
-    { CompoundInteractions = CompoundInteractions };
+    { CompoundInteractions = CompoundInteractions, GradientPath = GradientPath };
 
     public static RayTraceSampleValue FromRayTraceSample(RayTraceSample sample) => new(
         sample.SurfaceNumber,
@@ -60,5 +61,5 @@ public readonly record struct RayTraceSampleValue(
         sample.PhaseInclusiveOpticalPathLength,
         sample.RefractiveIndexBefore,
         sample.RefractiveIndexAfter)
-    { CompoundInteractions = sample.CompoundInteractions };
+    { CompoundInteractions = sample.CompoundInteractions, GradientPath = sample.GradientPath };
 }

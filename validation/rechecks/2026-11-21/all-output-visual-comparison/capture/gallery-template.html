@@ -28,7 +28,7 @@ function render(){
   showImage('current',r.current,'当前软件未生成截图');showImage('native',r.native,r.nativeReason||'未取得对应原生图');
   document.getElementById('current-status').textContent=r.currentStatusLabel||({'captured':'本次真实界面','timeout':'本次捕获超时','analysis-error':'分析失败','unavailable':'诊断页／未生成图','not-applicable':'不适用','missing':'缺图','pending':'尚在采集'})[r.status]||r.status||'缺图';
   document.getElementById('native-status').textContent=r.nativeStatusLabel||(r.native?'本次原生窗口图片':'缺图／无对应项');
-  document.getElementById('note').textContent=(r.note||a.note||'两边均加载同一份光学文件，各自显示设置随截图保留；本页不作数值或算法一致性结论。')+(r.reason?' 页面诊断：'+r.reason:'');
+  document.getElementById('note').textContent=(r.note||a.note||'两边均加载同一份光学文件，各自显示设置随截图保留；本页不作数值或算法一致性结论。')+(r.reason?(r.review&&!r.correction?' 原始页面诊断：':' 页面诊断：')+r.reason:'');
   const correctionLinks=document.getElementById('correction-links');correctionLinks.hidden=!r.correction;correctionLinks.innerHTML=r.correction?`<a href="${escape(r.originalCurrent)}" target="_blank" rel="noopener">查看修复前原始界面</a> · <a href="${escape(r.correction.evidence)}" target="_blank" rel="noopener">查看专项设置与验证记录</a>`+(r.correction.relatedImages||[]).map(item=>` · <a href="${escape(item.path)}" target="_blank" rel="noopener">${escape(item.label)}</a>`).join(''):'';
   if(r.review){correctionLinks.hidden=false;correctionLinks.innerHTML+=(r.correction?' · ':'')+`<a href="${escape(r.review.evidence)}" target="_blank" rel="noopener">查看本项复查原因与依据</a>`;}
   document.getElementById('receipt').textContent='截图日期：2026-11-21 · 当前软件：'+data.currentVersion+' · Zemax：OpticStudio 2026 R1 · '+l.currentCount+' 张软件界面 / '+l.nativeCount+' 张原生图。';

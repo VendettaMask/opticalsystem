@@ -9,7 +9,10 @@
       "image": "../extended-source-area/matched-source.png",
       "evidence": "../extended-source-area/README.md",
       "relatedImages": [
-        {"label": "查看修复后的默认方形源", "path": "../extended-source-area/default-source.png"}
+        {
+          "label": "查看修复后的默认方形源",
+          "path": "../extended-source-area/default-source.png"
+        }
       ],
       "statusLabel": "专项修复界面 · 已对齐光源",
       "note": "本页左侧已更新为面积采样修复后的实际离屏界面，并按右侧原生 CFG 对齐 LETTERF.IMA 光源、完整源宽 19.79898987322333°、质心参照及最大距离 50000 µm；请求 100000 条光线，实际追迹 99750 条。历史左图使用 1.4° 均匀方形源，原图保留供查阅。该专项画面不再属于原默认设置对照；原生截图未重采，本页不声明完整光学精度验收。"
@@ -32,10 +35,969 @@
       "image": "../afocal-lateral-color/lateral-color-native-range.png",
       "evidence": "../afocal-lateral-color/README.md",
       "relatedImages": [
-        {"label": "查看自动量程界面", "path": "../afocal-lateral-color/lateral-color-default.png"}
+        {
+          "label": "查看自动量程界面",
+          "path": "../afocal-lateral-color/lateral-color-default.png"
+        }
       ],
       "statusLabel": "专项修复界面 · 无焦角度色差",
       "note": "左侧已改用末面局部出射方向角差及无焦艾里角参考，原先错误的像面截高 µm 图保留。产品横轴使用 mrad，右侧历史原生图使用角分；本页左图手动设为 ±0.2908882087 mrad，等效右图的 ±1 角分。色差最低点 −0.2806359652 mrad = −0.9647553830 角分，艾里参考 ±0.1778497287 mrad ≈ ±0.6114 角分。自动量程界面另附链接。该专项核对不包括新的原生逐点捕获或完整 95 镜头精度验收。"
+    },
+    {
+      "id": "afocal-remaining-11",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Grid Distortion",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。图形与最大网格畸变本已一致：主波长0.587 µm、13×13网格、物场宽3.536655979°、像场宽245.379231255 mrad、最大畸变0.961184151%（原生图签0.9612%）。发现导出轴把实际object f-tan坐标±0.03087误标成mm，已改为tan(field angle)无量纲，毫米物高分支仍为mm；未改变任何网格点或畸变数值。原生另有SMIA-TV副指标，未据缺少原生数值导出认领其无焦定义。",
+      "image": "../afocal-riflescope-remaining/geometry/grid-distortion-latest.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-14",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Color Focus Shift",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。复用已完成的afocal-color-focus-shift修复：旧图库用有限焦距-y/u再相减，出射斜率过零出现µm极点；无焦现为先求屈光度再减主波长参考，D单位。101点最大变化0.158470469044 D，原生图签0.1585 D；该独立任务15项VSTest已通过，保存460行像素数字化比较。此处引用既有新图，不重做原生捕获。",
+      "image": "../afocal-color-focus-shift/color-focus-Light-zh-CN-live.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-17",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Full Field Aberration",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：设置不同。保存的软件设置DisplayAs=颜色图，原生为图标，故一边热图、一边带圈的标量图。两者选择主波长0.587 µm、标准Zernike离焦、37项、32×32瞳采样、11×11椭圆视场；补图标显示对齐图。显示方式不改变81个有效视场的离焦系数（均值0.0210483540 waves）。原生未提供系数表，不将外观接近等同数值精度通过。补图标检查后仍有内圈大小差异：本产品按sqrt(abs(coefficient)/max)和最小3px画圈，原生图标范围从0起；该不同大小映射不改变离焦系数。当前均值.021048354/max .304321416waves与原生图签.0210/.3043相符，未宣称复制其私有图标映射。",
+      "image": "../afocal-riflescope-remaining/geometry/full-field-aberration-aligned.png",
+      "statusLabel": "专项复验界面 · 设置不同",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-18",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Encircled Energy",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：设置不同。当前图与原生图分别使用mrad和角分，旧图还使用不同自动范围与采样；最新运行时已使用显式角主光线参照。以2.9088820867 mrad（10角分）重算后，三视场的累计曲线形状和交叉次序与截图对应；字段颜色属产品分类色，不能以颜色判断Field身份。原生没有完整曲线数值和采样导出，不声明逐点数值认证。",
+      "image": "../afocal-riflescope-remaining/energy-imaging/encircled-energy-aligned.png",
+      "statusLabel": "专项复验界面 · 设置不同",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-20",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Geometric Line Edge Spread",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。确认真实单位错误：SpotAnalysisEngine在无焦像方已返回mrad，本分析仍乘1000并标作µm。已改为mrad角度坐标、角度范围与typed元数据，保留有焦µm。新图使用±1.4544410433 mrad（±5角分）及128瞳孔采样；原生把线/边分置两面板，产品仍在同一轴区叠加，两种布局与采样密度差异另行说明。",
+      "image": "../afocal-riflescope-remaining/energy-imaging/line-edge-spread-fixed.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-21",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Extended Source Encircled Energy",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。旧图来自面积采样修复前，固定5×5点且无焦坐标被错误乘1000。最新实现已对真实发光面积取样并保留mrad；默认均匀方形源宽0.25°仍保持。原生CFG实际为LETTERF.IMA、宽3.5355339059°，两侧源并不相同。专项图对齐该源及581.7764173314mrad（2000角分）范围，形状/尺度对应，保留默认图与旧图，不把专项设置改成产品默认。",
+      "image": "../afocal-riflescope-remaining/energy-imaging/extended-source-aligned.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-23",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "RMS vs Field",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。原代码无焦单色RMS沿用主波长的主光线方向，把横向色差倾斜错误计入每条单色曲线。现单色各用自己的chief方向，Poly单独保留共同主波长chief；与波长RMS/Metric同采样接口逐点一致。有焦参照球路径回归通过。另补Poly显式图例身份，真实面板4个勾选框可单独隐藏/恢复Poly。原生同一区域的曲线峰值约.76/.69/.66waves，旧蓝线约.98已消除。",
+      "image": "../afocal-riflescope-remaining/geometry/rms-vs-field-latest.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-24",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "RMS vs Wavelength",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：设置不同。旧软件选择Data=spot、Reference=centroid，量为点列RMS角度mrad；原生选择波前RMS、chief参考，量为waves。已用原有设置入口切换Data=wavefront/Reference=chief重出对齐图，保留21个波长点、6×6高斯瞳采样、0.486–0.656µm；不改点列默认，更不能把mrad数值当waves调系数。",
+      "image": "../afocal-riflescope-remaining/geometry/rms-vs-wavelength-aligned.png",
+      "statusLabel": "专项复验界面 · 设置不同",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-25",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "RMS vs Focus",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：显示方式不同。保存设置已为波前/chief、复色、离焦范围[-.01,.01]D，并非点列与波前混淆。3个视场的走势与原生相符；颜色与自动Y上限不同，当前16个焦点采样。已重出当前图和完整数据以免沿用过时图。原生仅图片和CFG，未据此称逐点数值认证。",
+      "image": "../afocal-riflescope-remaining/geometry/rms-vs-focus-latest.png",
+      "statusLabel": "专项复验界面 · 显示方式不同",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-26",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "RMS Field Map",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：设置不同。原生图约20个显示单元，但JPG/CFG未给出可确认的精确节点/积分设置；不能由单元数反推样本数。软件保存21×21采样、20×20显示单元，包含轴上点，节点最小RMS=.114926868waves。补20×20采样检查（本产品显示19×19单元）得到.136928506/.736860817waves，原生图签.1364/.7385waves；说明节点/图像汇总位置会影响最小值，但不是完整设置对齐。≤.00164waves残差及原生采样/汇总细节保持未认证，未反调算法。Viridis/彩虹为另一个显示差异。",
+      "image": "../afocal-riflescope-remaining/geometry/rms-field-map-20-sample-check.png",
+      "statusLabel": "专项复验界面 · 设置不同",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-27",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "RMS Wavefront vs Field",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。此入口与RMS vs Field共享同一Core计算，已修正无焦单色chief参考并保持复色共同参考。相同GQ6×6/chief/去渐晕设置两入口所有点完全一致；补Poly显式图例及实际隐藏/恢复GUI证据。未为复制原生截图更改波前或处方。",
+      "image": "../afocal-riflescope-remaining/geometry/rms-wavefront-vs-field-latest.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-28",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Zernike vs Field",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。旧实现把要显示1–8项同时当作仅拟合8项，高阶项在离散瞳上泄入低阶系数，使前8项随采样密度漂移。现App用产品已有完整37项Fringe基底拟合，只显示所选8项；新增fitTermCount独立参数，Core默认仍保持按请求项数拟合，且拟合项数不可小于显示项数。同参照/波长/12环采样与既有Fringe系数表37项的前8项跨接口一致，并记录Fitted/Displayed。原生私有完整拟合阶数未知，本项不宣称复现其私有算法。",
+      "image": "../afocal-riflescope-remaining/geometry/zernike-vs-field-latest.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-29",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Through Focus",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。实际产品矩阵原来各平面为D，底部箭头却硬编码µm；现复用最新共享typed Defocus/DefocusUnit修复，底部、列标题和面板数据保持D，点列坐标mrad，真实面板断言通过。另有设置差：当前默认步长.05D、范围±.1D，原生步长5D、范围±10D。补图用5D步长及20000角秒全宽=96.9627362mrad；保留默认，未改处方。历史参数键DefocusStepMicrometers=5000在无焦入口实际表示5D。",
+      "image": "../afocal-riflescope-remaining/geometry/through-focus-aligned.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-30",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Fourier Through Focus MTF",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。旧界面Frequency=0会按既有语义回退50 cycles/mrad，超过本镜头约6.86 cycles/mrad的截止，故旧图为零；无焦App未指定频率现在取真实截止10%，明确cycles/mrad及离焦D。原生0.2 cycles/角分≈0.68755 cycles/mrad；Core默认和显式保存0（仍回退50）/20/50均保留，不暗改用户设置。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。",
+      "image": "../afocal-riflescope-remaining/diffraction/fourier-through-focus-mtf-latest-replayed.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-31",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Huygens Through Focus MTF",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。同样修正无焦扫描缺省频率及D单位。原生Huygens截图保存频率20 cycles/角分=68.7549 cycles/mrad，已超过本镜头截止；其大于1的振荡不能作为真实MTF拟合目标。新默认按截止10%选择有效频带，显式原生高频仍应依真实物理返回零。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。",
+      "image": "../afocal-riflescope-remaining/diffraction/huygens-through-focus-mtf-latest-replayed.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-32",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Geometric Through Focus MTF",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。旧50 cycles/mrad默认在无焦空间远超截止，产生全零；App现在仅对未指定频率按真实截止10%给值，单位cycles/mrad、离焦D，保留显式50不夹限。原生0.2 cycles/角分≈0.68755 cycles/mrad，属于频率设置不同。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。",
+      "image": "../afocal-riflescope-remaining/diffraction/geometric-through-focus-mtf-latest-replayed.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-33",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Fourier MTF vs Field",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。旧10..60 cycles/mrad六频率全部或大部分超过无焦截止；未指定频率的App默认现在取截止的1%、2.5%、5%、10%、25%、50%，显式频率保持。纵轴是MTF，横轴当前归一视场0..1、原生为0..2.5度；横轴定义需换算后比较。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。",
+      "image": "../afocal-riflescope-remaining/diffraction/fourier-mtf-vs-field-latest-replayed.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-34",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Huygens MTF vs Field",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。修复六条无焦频率默认沿用焦内10..60 cycles/mm数值的问题；默认依据真实角频率截止，标签cycles/mrad。原生图图例是cycles/角分，必须乘3.43774677才能与cycles/mrad比较；当前归一视场轴与原生角度轴也不同，不能直接逐像素判断。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。",
+      "image": "../afocal-riflescope-remaining/diffraction/huygens-mtf-vs-field-latest-replayed.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-35",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Geometric MTF vs Field",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。旧几何单频20 cycles/mrad超过截止；无焦App缺省改为六个截止比例频率，与已有多频计算接口一致，不改焦内单频20及显式自定义频率。原生六频率以cycles/角分标示，横轴2.5度与当前归一1代表相同最大视场。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。 额外修复仅保存Frequency2或Frequency6时被Frequency1存在性分支忽略的问题，按任意一个显式频率键保留局部保存值。",
+      "image": "../afocal-riflescope-remaining/diffraction/geometric-mtf-vs-field-latest-replayed.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-53",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "MTF",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。旧普通FFT MTF因瞳相位欠采样Unavailable，且Automatic分支排除了全部无焦系统；现仅开放已支持真实角频率域验证的普通MTF恢复。全部3视场×3波长64→128→256→512独立加密：前两档相位未解，256/512均解，最终全原始频域RMS=.0003195257<.001；1024及2048上限都返回512。Fixed64仍Unavailable，未改变相位/RMS阈值。 最新Stage6完整Automatic回归已实际通过，固定64保护仍拒绝，恢复结果保留全部3视场×3波长及原RMS目标。",
+      "image": "../afocal-riflescope-remaining/diffraction/mtf-latest-replayed.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-59",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Foucault Analysis",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。旧默认Foucault显式禁止ImageSpaceAfocal，产生分析错误；已复用既有复光瞳FFT刀口/逆FFT算子，按真实出瞳直径构造mrad角刀口坐标，携带typed单位到图下注释。解析平面波开闭功率、四刀口独立Fourier求和、口径/角刀口缩放已验证。独立32/64/128/256加密显示阴影仍有采样变化；默认32不标收敛或原生数值认证。 与原生32×32阴影主结构可对应；当前为相对入射强度且未峰值归一（峰可大于1），原生色标0..1且黑白方向相反，色标定义不同。",
+      "image": "../afocal-riflescope-remaining/diffraction/foucault-analysis-latest.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    },
+    {
+      "id": "afocal-remaining-19",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Diffraction Encircled Energy",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "note": "本项复查：已修复并复验。旧64采样存在相位混叠，高档路径又错误只允许有限像方；兼容expanded网格的真实瞳孔密度仅随√N增长，盲目升名义档位仍不能在预算内收敛。已修真实mrad有界Fourier窗、非零场投影、全图Parseval/质心及谱权，并复用固定物理瞳孔支持的早恢复。正式Runtime Automatic原0–5mrad、全3场×3波长在dense512/1024两档相位0.290934/0.148031波已解析，RMS变化0.000497957923低于0.001，使用16,760,832/100,000,000 nominal cells；自动返回1024真实密度曲线，Fixed64及显式上限64仍报告诊断。当前mrad自动范围与原生10角分及原名义采样约定不同；这是全域数值自收敛证据，未冒称原生逐点认证。",
+      "image": "../afocal-riflescope-remaining/energy-imaging/diffraction-encircled-energy-recovered.png",
+      "statusLabel": "专项复验界面 · 已修复并复验",
+      "currentOutcome": "Success",
+      "currentReason": null
+    }
+  ],
+  "reviews": [
+    {
+      "id": "afocal-remaining-01",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "2D Layout",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。两边均为18面 Riflescope 的同一物理结构：总长380.51136 mm，出瞳后平行光束。左边以波长/光线组合配色，右边按视场着色；窗口留白、50/100 mm比例尺与线宽不同。未发现需要改处方或追迹的证据；布局没有独立数值导出，本项仅核对结构与单位。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-02",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "3D Layout",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。当前3D结构图采用斜视相机，原生3D图保留了接近YZ侧视的相机，因而看起来一个倾斜、一个水平。元件顺序、间隔、会聚和出射光束结构一致；没有将相机姿态差异当作光线算法误差。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-03",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Solid Model",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。当前实体模型使用深色背景及透视/斜视相机，原生图使用白底侧视、不同材质透明度。两者的镜组数、光束路径与包络相符；这是相机/实体渲染设置差异，保留用户可旋转的3D视图。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-04",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Seidel Diagram",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。两边都采用主波长0.587 µm；逐面的球差/彗差/像散等柱形分布（大贡献在中间镜组）相符。软件GridInterval=.01、自动纵轴，原生图的柱序、颜色、零线及图例位置不同。未把配色差当作系数差，也没有从截图宣称全精度系数认证。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-05",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Spot Diagram",
+      "disposition": "verified",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 历史界面",
+      "note": "本项复查：已复查。3视场×3波长的角度点列形状一致；原生使用角秒、软件使用mrad。原生RMS半径105.308/270.864/310.479角秒转换后，与当前0.5105455/1.3131836/1.5052437 mrad在图签舍入精度一致。GEO最大2050.760角秒约9.94236 mrad。差异是三列/2+1布局和自动40 mrad比例尺。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-06",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Full Field Spot Diagram",
+      "disposition": "verified",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 历史界面",
+      "note": "本项复查：已复查。全视场角度点列使用共同轴上主光线参考，不能逐视场去中心后比较。原生RMS25267.045角秒、GEO36054.244角秒分别为122.49809097/174.79590753 mrad，当前122.49809242/174.79590988 mrad，差异处于原图图签舍入量级。显示比例尺/颜色不同；保留角度坐标。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-07",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Matrix Spot Diagram",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。矩阵点列为3个视场行×3个波长列，每格同一主光线参考下的无焦角度点列，当前mrad、原生角秒；颜色和比例尺/网格/空白不同。当前与标准点列共用同一1143条有效光线，未发现矩阵特有的物理差异。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-08",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Configuration Matrix Spot Diagram",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。处方只有结构1；两边均显示一个结构列和3个视场行。当前与标准点列共用同一1143条有效光线，坐标为mrad，原生为角秒。图例、比例尺和单元间距不同，不需要伪造额外结构。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-09",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Ray Fan",
+      "disposition": "settings_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 设置不同 · 历史界面",
+      "note": "本项复查：设置不同。光线扇的轴向/离轴子午与弧矢曲线形状相符。当前每侧20条、角度mrad并自动缩放，原生固定±50角分（±14.5444104 mrad），所以同一边缘像差在图上占比不同；当前最小-9.9423643/最大4.1164726 mrad。保留实际采样与自动范围，未将图的大小解释为数值误差。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-10",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Footprint Diagram",
+      "disposition": "settings_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 设置不同 · 历史界面",
+      "note": "本项复查：设置不同。两边都为面18的物理光足迹（mm），无焦状态不把表面坐标改成角度。原生选择主波长0.587 µm、边缘光瞳轮廓；保存的软件设置选择所有3波长、密度10的填充光瞳，共2853个点。原生孔径5.1451 mm，软件按同处方给5.1450694157 mm；点云/轮廓差由波长和采样方式造成。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-11",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Grid Distortion",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。图形与最大网格畸变本已一致：主波长0.587 µm、13×13网格、物场宽3.536655979°、像场宽245.379231255 mrad、最大畸变0.961184151%（原生图签0.9612%）。发现导出轴把实际object f-tan坐标±0.03087误标成mm，已改为tan(field angle)无量纲，毫米物高分支仍为mm；未改变任何网格点或畸变数值。原生另有SMIA-TV副指标，未据缺少原生数值导出认领其无焦定义。"
+    },
+    {
+      "id": "afocal-remaining-12",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Field Curvature and Distortion",
+      "disposition": "verified",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 历史界面",
+      "note": "本项复查：已复查。两边6条D单位场曲和3条畸变曲线相符。原生图签弧矢.5284、子午.2194，是当前主色绝对D减轴上.088156185D得到.528405470/.219419271；原生图签遗留了长度术语，不能覆盖图轴明确的D。原生最大畸变.9683%=当前主色整条曲线max .968329582%；软件总值1.112382920%是3色全局最大。网格图的.9612%是不同格点位置的最大，非算法矛盾。剩余是自动范围、配色、汇总语义。以上是图签舍入与物理定义核对，并非原生raw逐点认证。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-13",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Field Curvature",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。当前独立场曲图显示同一6条D单位曲线；所谓原生Field Curvature图实际是带畸变第二栏的组合窗口，与#12原生完全同图。范围、画幅和组合/独立布局不同，当前曲线数据与组合分析场曲子图逐点共用。原生图签仍含长度术语，不能用其mm图签覆盖图中明确的D单位；未据旧截图作全精度认证。主色场曲相对轴上变化.528405470/.219419271D，与原生图签.5284/.2194在四位小数内一致。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-14",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Color Focus Shift",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。复用已完成的afocal-color-focus-shift修复：旧图库用有限焦距-y/u再相减，出射斜率过零出现µm极点；无焦现为先求屈光度再减主波长参考，D单位。101点最大变化0.158470469044 D，原生图签0.1585 D；该独立任务15项VSTest已通过，保存460行像素数字化比较。此处引用既有新图，不重做原生捕获。"
+    },
+    {
+      "id": "afocal-remaining-17",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Full Field Aberration",
+      "disposition": "settings_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 设置不同",
+      "note": "本项复查：设置不同。保存的软件设置DisplayAs=颜色图，原生为图标，故一边热图、一边带圈的标量图。两者选择主波长0.587 µm、标准Zernike离焦、37项、32×32瞳采样、11×11椭圆视场；补图标显示对齐图。显示方式不改变81个有效视场的离焦系数（均值0.0210483540 waves）。原生未提供系数表，不将外观接近等同数值精度通过。补图标检查后仍有内圈大小差异：本产品按sqrt(abs(coefficient)/max)和最小3px画圈，原生图标范围从0起；该不同大小映射不改变离焦系数。当前均值.021048354/max .304321416waves与原生图签.0210/.3043相符，未宣称复制其私有图标映射。"
+    },
+    {
+      "id": "afocal-remaining-18",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Encircled Energy",
+      "disposition": "settings_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 设置不同",
+      "note": "本项复查：设置不同。当前图与原生图分别使用mrad和角分，旧图还使用不同自动范围与采样；最新运行时已使用显式角主光线参照。以2.9088820867 mrad（10角分）重算后，三视场的累计曲线形状和交叉次序与截图对应；字段颜色属产品分类色，不能以颜色判断Field身份。原生没有完整曲线数值和采样导出，不声明逐点数值认证。"
+    },
+    {
+      "id": "afocal-remaining-19",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Diffraction Encircled Energy",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。旧64采样存在相位混叠，高档路径又错误只允许有限像方；兼容expanded网格的真实瞳孔密度仅随√N增长，盲目升名义档位仍不能在预算内收敛。已修真实mrad有界Fourier窗、非零场投影、全图Parseval/质心及谱权，并复用固定物理瞳孔支持的早恢复。正式Runtime Automatic原0–5mrad、全3场×3波长在dense512/1024两档相位0.290934/0.148031波已解析，RMS变化0.000497957923低于0.001，使用16,760,832/100,000,000 nominal cells；自动返回1024真实密度曲线，Fixed64及显式上限64仍报告诊断。当前mrad自动范围与原生10角分及原名义采样约定不同；这是全域数值自收敛证据，未冒称原生逐点认证。"
+    },
+    {
+      "id": "afocal-remaining-20",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Geometric Line Edge Spread",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。确认真实单位错误：SpotAnalysisEngine在无焦像方已返回mrad，本分析仍乘1000并标作µm。已改为mrad角度坐标、角度范围与typed元数据，保留有焦µm。新图使用±1.4544410433 mrad（±5角分）及128瞳孔采样；原生把线/边分置两面板，产品仍在同一轴区叠加，两种布局与采样密度差异另行说明。"
+    },
+    {
+      "id": "afocal-remaining-21",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Extended Source Encircled Energy",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。旧图来自面积采样修复前，固定5×5点且无焦坐标被错误乘1000。最新实现已对真实发光面积取样并保留mrad；默认均匀方形源宽0.25°仍保持。原生CFG实际为LETTERF.IMA、宽3.5355339059°，两侧源并不相同。专项图对齐该源及581.7764173314mrad（2000角分）范围，形状/尺度对应，保留默认图与旧图，不把专项设置改成产品默认。"
+    },
+    {
+      "id": "afocal-remaining-22",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Pupil Aberration",
+      "disposition": "verified",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 历史界面",
+      "note": "本项复查：已复查。当前启用实际光线瞄准，测得stop目标误差只剩求解器/浮点残差：41个采样、3视场3色，范围[-2.3385e-11,2.4403e-11]%。原生显示在±1e-5%量程的约1e-6%数值抖动。两边物理瞳像差均接近0；不人为添加抖动或将数值噪声当成需要复现的像差。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-23",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "RMS vs Field",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。原代码无焦单色RMS沿用主波长的主光线方向，把横向色差倾斜错误计入每条单色曲线。现单色各用自己的chief方向，Poly单独保留共同主波长chief；与波长RMS/Metric同采样接口逐点一致。有焦参照球路径回归通过。另补Poly显式图例身份，真实面板4个勾选框可单独隐藏/恢复Poly。原生同一区域的曲线峰值约.76/.69/.66waves，旧蓝线约.98已消除。"
+    },
+    {
+      "id": "afocal-remaining-24",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "RMS vs Wavelength",
+      "disposition": "settings_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 设置不同",
+      "note": "本项复查：设置不同。旧软件选择Data=spot、Reference=centroid，量为点列RMS角度mrad；原生选择波前RMS、chief参考，量为waves。已用原有设置入口切换Data=wavefront/Reference=chief重出对齐图，保留21个波长点、6×6高斯瞳采样、0.486–0.656µm；不改点列默认，更不能把mrad数值当waves调系数。"
+    },
+    {
+      "id": "afocal-remaining-25",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "RMS vs Focus",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同",
+      "note": "本项复查：显示方式不同。保存设置已为波前/chief、复色、离焦范围[-.01,.01]D，并非点列与波前混淆。3个视场的走势与原生相符；颜色与自动Y上限不同，当前16个焦点采样。已重出当前图和完整数据以免沿用过时图。原生仅图片和CFG，未据此称逐点数值认证。"
+    },
+    {
+      "id": "afocal-remaining-26",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "RMS Field Map",
+      "disposition": "settings_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 设置不同",
+      "note": "本项复查：设置不同。原生图约20个显示单元，但JPG/CFG未给出可确认的精确节点/积分设置；不能由单元数反推样本数。软件保存21×21采样、20×20显示单元，包含轴上点，节点最小RMS=.114926868waves。补20×20采样检查（本产品显示19×19单元）得到.136928506/.736860817waves，原生图签.1364/.7385waves；说明节点/图像汇总位置会影响最小值，但不是完整设置对齐。≤.00164waves残差及原生采样/汇总细节保持未认证，未反调算法。Viridis/彩虹为另一个显示差异。"
+    },
+    {
+      "id": "afocal-remaining-27",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "RMS Wavefront vs Field",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。此入口与RMS vs Field共享同一Core计算，已修正无焦单色chief参考并保持复色共同参考。相同GQ6×6/chief/去渐晕设置两入口所有点完全一致；补Poly显式图例及实际隐藏/恢复GUI证据。未为复制原生截图更改波前或处方。"
+    },
+    {
+      "id": "afocal-remaining-28",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Zernike vs Field",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。旧实现把要显示1–8项同时当作仅拟合8项，高阶项在离散瞳上泄入低阶系数，使前8项随采样密度漂移。现App用产品已有完整37项Fringe基底拟合，只显示所选8项；新增fitTermCount独立参数，Core默认仍保持按请求项数拟合，且拟合项数不可小于显示项数。同参照/波长/12环采样与既有Fringe系数表37项的前8项跨接口一致，并记录Fitted/Displayed。原生私有完整拟合阶数未知，本项不宣称复现其私有算法。"
+    },
+    {
+      "id": "afocal-remaining-29",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Through Focus",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。实际产品矩阵原来各平面为D，底部箭头却硬编码µm；现复用最新共享typed Defocus/DefocusUnit修复，底部、列标题和面板数据保持D，点列坐标mrad，真实面板断言通过。另有设置差：当前默认步长.05D、范围±.1D，原生步长5D、范围±10D。补图用5D步长及20000角秒全宽=96.9627362mrad；保留默认，未改处方。历史参数键DefocusStepMicrometers=5000在无焦入口实际表示5D。"
+    },
+    {
+      "id": "afocal-remaining-30",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Fourier Through Focus MTF",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。旧界面Frequency=0会按既有语义回退50 cycles/mrad，超过本镜头约6.86 cycles/mrad的截止，故旧图为零；无焦App未指定频率现在取真实截止10%，明确cycles/mrad及离焦D。原生0.2 cycles/角分≈0.68755 cycles/mrad；Core默认和显式保存0（仍回退50）/20/50均保留，不暗改用户设置。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。"
+    },
+    {
+      "id": "afocal-remaining-31",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Huygens Through Focus MTF",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。同样修正无焦扫描缺省频率及D单位。原生Huygens截图保存频率20 cycles/角分=68.7549 cycles/mrad，已超过本镜头截止；其大于1的振荡不能作为真实MTF拟合目标。新默认按截止10%选择有效频带，显式原生高频仍应依真实物理返回零。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。"
+    },
+    {
+      "id": "afocal-remaining-32",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Geometric Through Focus MTF",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。旧50 cycles/mrad默认在无焦空间远超截止，产生全零；App现在仅对未指定频率按真实截止10%给值，单位cycles/mrad、离焦D，保留显式50不夹限。原生0.2 cycles/角分≈0.68755 cycles/mrad，属于频率设置不同。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。"
+    },
+    {
+      "id": "afocal-remaining-33",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Fourier MTF vs Field",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。旧10..60 cycles/mrad六频率全部或大部分超过无焦截止；未指定频率的App默认现在取截止的1%、2.5%、5%、10%、25%、50%，显式频率保持。纵轴是MTF，横轴当前归一视场0..1、原生为0..2.5度；横轴定义需换算后比较。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。"
+    },
+    {
+      "id": "afocal-remaining-34",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Huygens MTF vs Field",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。修复六条无焦频率默认沿用焦内10..60 cycles/mm数值的问题；默认依据真实角频率截止，标签cycles/mrad。原生图图例是cycles/角分，必须乘3.43774677才能与cycles/mrad比较；当前归一视场轴与原生角度轴也不同，不能直接逐像素判断。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。"
+    },
+    {
+      "id": "afocal-remaining-35",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Geometric MTF vs Field",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。旧几何单频20 cycles/mrad超过截止；无焦App缺省改为六个截止比例频率，与已有多频计算接口一致，不改焦内单频20及显式自定义频率。原生六频率以cycles/角分标示，横轴2.5度与当前归一1代表相同最大视场。 结果行原先仍错标cycles/mm/±mm，已修复为读取实际FrequencyUnit/DefocusUnit，视场六频率摘要也统一三种算法。 额外修复仅保存Frequency2或Frequency6时被Frequency1存在性分支忽略的问题，按任意一个显式频率键保留局部保存值。"
+    },
+    {
+      "id": "afocal-remaining-36",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "FFT Surface MTF",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。原生为透视3D表面，当前为二维MTF热图；角频率cycles/角分与cycles/mrad相差3.43774677倍，颜色与相机不同。保留实际截止及数值；截图级外形不能作为严格数值一致性认证。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-37",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "FFT MTF Map",
+      "disposition": "settings_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 设置不同 · 历史界面",
+      "note": "本项复查：设置不同。旧当前固定20 cycles/mrad，原生固定10 cycles/角分=34.3775 cycles/mrad，两者均高于约6.86截止，零MTF图有物理原因。视场窗口当前±1.25度、原生±0.875度不同；不能把裁剪或虚构非零值当修复。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-38",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Huygens Surface MTF",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。当前Huygens频域范围约±6.145 cycles/mrad，原生约±1.786 cycles/角分，换算后相符；二维色标/表面相机和配色不同。未将图形配色一致外推为数值认证。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-39",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Geometric MTF Map",
+      "disposition": "settings_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 设置不同 · 历史界面",
+      "note": "本项复查：设置不同。当前20 cycles/mrad与原生10 cycles/角分都在光学截止外，零图并非漏算；当前与原生视场裁剪范围不同。已核对保存设置，保留真实频率和输出。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-40",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Angle vs Image Height",
+      "disposition": "verified",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 历史界面",
+      "note": "本项复查：已复查。原生通用三光线Angle vs Image Height与当前相同：面18、主波长0.587µm、扫视场0–2.5°、边缘/主/另一边缘光线；像高最大.4466845443 mm约原生.447，边缘角度9.97986/9.93609/9.54932°约原生10°。这里X为末面实际交点mm，Y为方向角°，即使无焦也不应把该物理面像高自动替换角度。自动Y范围与边界留白不同。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-41",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Angle vs Image Height - Through Pupil",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。旧图库的此原生JPG和CFG与#40/#42逐字节相同，实际只是通用三光线随视场扫描的Angle vs Image Height，不能作为Through Pupil原生证据。当前扩展分析固定轴上视场、面18、主波长、连续扫128个Py点，交点±1.97464675mm、角度±.04592234°符合无焦近似平行输出。明确记录错配，不把扩展模式改成通用三曲线以模仿重复截图。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-42",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Angle vs Image Height - Through Field",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。旧图库此原生JPG/CFG与#40/#41相同，缺少Through Field专属捕获。当前扩展分析固定Py=Px=0，扫描处方定义的3个视场（0/1.75/2.5°），因此3点折线是该采样语义；末点(.4466845443mm,9.9360886854°)与通用分析主光线末点一致。不是128点连续扫描，也不是三光瞳光线；保留模式并注明原生证据缺失。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-43",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Vignetting Diagram",
+      "disposition": "verified",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 历史界面",
+      "note": "本项复查：已复查。原生蓝线贴在Y=1上边框，容易误认为空图；当前21个视场、主波长每场309条有效光线，无渐晕比例恒为1。点列也有0条被渐晕光线。两边同为全视场无截光，网格深浅/边框遮盖不同，不应将结果改成0。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-44",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Relative Illumination",
+      "disposition": "not_applicable",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 适用范围说明 · 历史界面",
+      "note": "本项复查：适用范围说明。两侧实际上都拒绝此无焦相对照度：原生图片明确写“无法计算相对照度…”，产品返回NotApplicable并说明要求有限像共轭。不是曲线缺失故障。独立适用性检查证明不能把原始投影立体角面积改名为无焦相对照度。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-45",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Incoherent Irradiance",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。图册未映射原生对照项。产品本图是末端有限物理探测平面上的非相干辐照度/归一化分布，3视场×3波长，横纵坐标毫米；无焦出射并不禁止在给定物理平面统计光通量。其定义不同于以出射角为坐标的成像性能图，不应为了外观把该探测平面改成角度。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-46",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Radiant Intensity",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。图册没有对应原生窗口映射。产品统计±15°角窗中的辐射强度，单位W/sr；伴随截面取全局Y=0，所以离轴视场的主峰不一定穿过中央截面，后两行截面近零不等于缺光线。缺少同输入原生数据，不能按此图认定一致或修形。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-47",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Y-Ybar",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。两边Y-Ybar都是物理近轴边缘/主光线高度mm及按面顺序连接的多边形，不是无焦角度图。当前18面的y/ybar轨迹拓扑与原生相符；软件围绕所有高度取±20mm对称轴，原生取紧凑画幅并标面号，且颜色不同。完整逐面数值已保留，未因原生截图比例不同改动轴上光线。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-48",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "PSF",
+      "disposition": "settings_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 设置不同 · 历史界面",
+      "note": "本项复查：设置不同。原生FFT PSF为3D表面且图宽18.19角分；当前为2D热图，采样64、显示128，角坐标mrad。采样、物理显示窗、相机与归一化选择未统一，不能靠平滑/缩放截图模拟原图；普通FFT相位恢复问题另见53。 最新默认轴上三波长Success；显式Adaptive1024因自动显示网格随采样改变而保持Unavailable（要求固定正间距），没有冒称同域已收敛，afocal PSF Automatic恢复仍未开放。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-49",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "FFT PSF Cross Section",
+      "disposition": "settings_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 设置不同 · 历史界面",
+      "note": "本项复查：设置不同。FFT PSF截线当前横坐标mrad、原生角分；当前约±2.963mrad而原生±9.10角分≈±2.647mrad，FFT输出窗/采样不同。峰值当前约0.62、原生约0.634，并非数量级差异，需同域加密后才可认证。 最新默认Success，但1024上限的同域自加密未达既有RMS目标，保持Unavailable；没有降低阈值或把截线看似相近当成认证。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-50",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "FFT Line Edge Spread",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。FFT线/边扩散当前mrad、原生角分，线型、轴范围及布局不同；主峰与积分边缘阶跃形态相符。没有把纯单位/取窗差异通过强制缩放数值隐藏。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-51",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Huygens PSF",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。Huygens PSF当前2D热图、原生3D表面；原生总宽6.34角分=1.844mrad，对应当前约±0.922mrad。色标/投影选择不同，保留实际计算与采样。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-52",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Huygens PSF Cross Section",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。Huygens PSF截线当前约±0.9223mrad，原生±3.17角分，换算后同一物理域；峰值约0.739相符。单位和字体/线型不同，未伪造更细采样或外推全频认证。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-53",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "MTF",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。旧普通FFT MTF因瞳相位欠采样Unavailable，且Automatic分支排除了全部无焦系统；现仅开放已支持真实角频率域验证的普通MTF恢复。全部3视场×3波长64→128→256→512独立加密：前两档相位未解，256/512均解，最终全原始频域RMS=.0003195257<.001；1024及2048上限都返回512。Fixed64仍Unavailable，未改变相位/RMS阈值。 最新Stage6完整Automatic回归已实际通过，固定64保护仍拒绝，恢复结果保留全部3视场×3波长及原RMS目标。"
+    },
+    {
+      "id": "afocal-remaining-54",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Huygens MTF",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。Huygens MTF原生频率轴cycles/角分、当前cycles/mrad；同一截止经过3.43774677单位换算后相符。原图和当前采样/最大频率不同，按真实角频率解释，不能仅凭六条曲线颜色布局宣称认证。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-55",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Geometric MTF",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。几何MTF比较必须把原生cycles/角分转换cycles/mrad；曲线整体与截止频带形状可对应，采样和自动频域窗口不同。没有为图形相似而裁频或改数值。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-56",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Sampled MTF",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。图库没有Sampled MTF原生图。当前为独立采样MTF定义，不能用Geometric/Huygens MTF替代后标为通过；缺少原生同参数数据，保留missing_native。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-57",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Contrast Loss Map",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。原生对照未映射。产品显示单色0.587µm、轴上、97×97瞳孔采样下的子午/弧矢对比度损失，实际空间频率0.343cycles/mrad；色块为瞳点贡献，不能用原生MTF面图或MTF随场图代替本项进行比较。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-58",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Optical Path Difference",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。OPD光瞳扇形图当前把视场/切向弧矢分面排列、原生按另一布局显示；OPD单位均为波，自动纵轴/箭头和绘图分面不同。需要同一参考波长/参考平面及采样才能做数值认证，本次未改物理定义。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-59",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Foucault Analysis",
+      "disposition": "fixed",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 已修复并复验",
+      "note": "本项复查：已修复并复验。旧默认Foucault显式禁止ImageSpaceAfocal，产生分析错误；已复用既有复光瞳FFT刀口/逆FFT算子，按真实出瞳直径构造mrad角刀口坐标，携带typed单位到图下注释。解析平面波开闭功率、四刀口独立Fourier求和、口径/角刀口缩放已验证。独立32/64/128/256加密显示阴影仍有采样变化；默认32不标收敛或原生数值认证。 与原生32×32阴影主结构可对应；当前为相对入射强度且未峰值归一（峰可大于1），原生色标0..1且黑白方向相反，色标定义不同。"
+    },
+    {
+      "id": "afocal-remaining-60",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Wavefront Map",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。当前Wavefront Map对采样OPD减去最小值，色标从0到约0.3017波；原生为相同PV约0.3017波、RMS约0.0718波的有符号OPD（最小约−0.2099、最大约+0.093）。这是显示piston偏置及2D/3D相机差异，未改变PV/RMS或参考光程。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-61",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Interferogram",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。Interferogram当前灰度热图、原生黑白条纹，光瞳环形条纹位置及对称性可对应；颜色映射、绘图区大小不同。保持原波前参考及真实条纹，不以像素相似代替数值验证。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-62",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Wavefront",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。Wavefront当前二维OPD热图、原生透视表面，相机/着色与显示范围不同；OPD单位波及无焦chief-ray平面参考保留。没有添加虚假曲面或改变参考来拟合截图。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-63",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Centroid Sphere Wavefront",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。图库没有Centroid Sphere Wavefront对应原生图；它使用质心参考球定义，与普通Wavefront不同，不能借用普通波前图当验证。缺少原生同定义输出，保留missing_native。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-64",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Best Fit Sphere Wavefront",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。图库没有Best Fit Sphere Wavefront对应原生图；最佳拟合参考球与chief-ray/质心参考定义不同，不能用别的波前窗口替代认证。保留missing_native。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-65",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Image Simulation",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。原生侧本轮没有配置并导出同一物方图像/传播设置。当前默认同时请求相对照度权重；无焦RI不适用，因此本项明确Unavailable且无仿真像。不能为消除诊断自动关闭相对照度，也不能把缺少原生输入解释成原生不支持。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-66",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Geometric Image Analysis",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。当前几何图像分析走内置分辨率源和场相关实际光线核，但默认开启相对照度权重，在无焦系统被同一适用性前置条件拒绝。原生侧没有同源图输入及截图。保持显式诊断，不凭空生成图像或改成均匀照度。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-67",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Geometric Bitmap Image Analysis",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。当前入口使用内置RGB色卡替代图并默认请求相对照度，原生侧没有同一位图文件、像素尺寸或输出窗口。无焦RI请求被拒绝。源与传播设置未定义一致之前，没有可验证的位图像差对应关系。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-68",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Light Source Analysis",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。本入口复用实际顺序光线角强度统计并归一化，默认65×65角网格；不是把镜头文件解释成另一个真实发光器件。图册未配置同输入的原生光源分析窗口，因此仅能确认当前计算成功，不能判原生一致。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-69",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Partially Coherent Image Analysis",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。部分相干分析还需要源图、互强度/相干长度、窗口和采样；原生这些输入未配置。产品当前默认开启相对照度，在无焦条件明确失败；不能以不相干或关闭权重的结果冒充当前部分相干请求。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-70",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Extended Diffraction Image Analysis",
+      "disposition": "missing_native",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 缺少原生对照 · 历史界面",
+      "note": "本项复查：缺少原生对照。扩展衍射图像依赖物方图像及传播窗口，本轮原生输入和截图未取得。当前默认相对照度权重对无焦系统不适用，因此保留Unavailable。没有伪造原生结果，也没有用任意归一化图像掩盖该条件。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
+    },
+    {
+      "id": "afocal-remaining-71",
+      "sourceRelativePath": "Afocal/Afocal Riflescope.ZMX",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "analysis": "Jones Pupil",
+      "disposition": "presentation_difference",
+      "evidence": "../afocal-riflescope-remaining/README.md",
+      "statusLabel": "已复查 · 显示方式不同 · 历史界面",
+      "note": "本项复查：显示方式不同。左侧是完整Jones矩阵四分量的实/虚部（2×4热图），右侧是特定输入Jx=0、Jy=1的偏振椭圆/矢量分布；比较的是不同表示和输入。完整矩阵可用于计算该Y输入的输出，但热图数值不等同于某根矢量长度或整瞳透过率。当前三维量定义和取样保留；未把8面热图强改成原生矢量图，也未以截图宣称Jones数值认证。 本页保留原批次软件截图，具体复验数据与边界见本项记录。"
     }
   ]
 }

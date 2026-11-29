@@ -25,7 +25,7 @@
 
 完整提示词、输入角色与原生成位置见[frayed-generation.json](frayed-generation.json)、[scroll-generation.json](scroll-generation.json)及[crafter原始生成记录](crafted-generation.json)。其中`scroll-vellum-binding.png`为被用户继续否决的整齐卷边候选，未嵌入；`scroll-control-skins.png`仍作原生底板。精确字节哈希、尺寸和透明数据见[frayed-assets.json](frayed-assets.json)。素材由内置工具生成，无CLI/API回退，原PNG字节与alpha保留。
 
-完整框住真实设置/同步/文本复制与导出/PNG/线宽/适应窗口、设置弹层、结果和底部绘图/数据/文本。实际文字、选择、焦点、关闭叉、键盘与命令不烘焙到素材中。仅Isekai更换材质，其他主题沿用原布局/像素。文档选中页签用深褐文字，避免浅纸上白字。生成素材只画背景，所有曲线/数据仍来自真实C#共享Core。
+完整框住真实设置/同步/文本复制与导出/PNG/线宽、设置弹层、结果和底部绘图/数据/文本。实际文字、选择、焦点、关闭叉、键盘与命令不烘焙到素材中。仅Isekai更换材质，其他主题沿用原布局/像素。文档选中页签用深褐文字，避免浅纸上白字。生成素材只画背景，所有曲线/数据仍来自真实C#共享Core。
 
 源图默认自动按各绘图区的实际宽高选择4:3（1200×900）或16:9（1600×900），保留两种手动比例，图签160 DIP、28 DIP外部边距及逻辑字号保持；仅改变横向布局，科学数据和相机不变。纸面背景`UniformToFill`，避免将整页纹理压成图签里的横向木纹；图签文字不改变。完整透明毛边替代规整矩形边线，外部alpha不强制全不透明。原2D/3D内部角饰组合保留；分析小配饰仍按类型元数据选择并避让真实文字。PNG不导出程序操作栏/页签，报告保留所选源图比例与既定纸面图框；宽版在相同纸面宽度下的文字相应较小。[当前真实截图及验证](../../../../../validation/rechecks/2026-11-04/isekai-frayed-vellum/README.md)。
 
@@ -37,7 +37,7 @@
 
 当前版本按用户 2026-11-04 确认的[统一棕金母版](../../../../../docs/assets/themes/isekai/references/04-approved-gold-master-20261104.png)实现：暖象牙纸、棕色皮革、旧金及深褐墨色共用，不建立绿色、紫色或酒红色子主题，只按分析类型更换小配饰。此前[三张原稿与来源](../../../../../docs/assets/themes/isekai/references/README.md)继续保留，花饰位于纸内、28 DIP 窄边使用圆角包角、星芒与双层细线。
 
-当前连续书封包含真实设置/同步/复制/导出文本/PNG/线宽/适应窗口操作、设置弹层、结果和绘图/数据/文本原生页签。标题/菜单/Ribbon、文档页签使用同套棕皮和雕金材质。后续绘图版式设置支持4:3和16:9，连续书封按所选源图比例适配。文字、命令、关闭叉、箭头、焦点和键盘行为继续来自真实控件，素材不包含这些内容。
+当前连续书封包含真实设置/同步/复制/导出文本/PNG/线宽操作、设置弹层、结果和绘图/数据/文本原生页签。标题/菜单/Ribbon、文档页签使用同套棕皮和雕金材质。后续绘图版式设置支持4:3和16:9，连续书封按所选源图比例适配。文字、命令、关闭叉、箭头、焦点和键盘行为继续来自真实控件，素材不包含这些内容。
 
 本轮先准备完整素材后接入。棕皮采用 **Rob Tuytel / Poly Haven 的 CC0 Brown Leather**；[来源和原字节校验](POLY-HAVEN-NOTICE.txt)、[完整CC0授权](POLY-HAVEN-CC0-1.0.txt)随构建/发布输出。官方原JPEG保持不变，棕色叠层在程序绘制时处理。未调用运行时网络/API。网上另筛选[Kenney Fantasy UI Borders](https://kenney.nl/assets/fantasy-ui-borders)、[Buch Golden UI原版](https://opengameart.org/content/golden-ui)和[Karen Arnold金色角花](https://www.publicdomainpictures.net/en/view-image.php?image=233048&picture=corner-ornament-golden)；未将这些候选混入产品。雕金、花叶及铭牌由内置image_gen按批准母版生成，保留透明PNG原字节；没有使用CLI/API图像生成回退。生成的皮革候选未接入，改用真实扫描皮革。
 

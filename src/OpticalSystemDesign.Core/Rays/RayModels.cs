@@ -67,6 +67,7 @@ public sealed record RayTraceSample(
     double? RefractiveIndexAfter = null)
 {
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<Propagation.GradientIndexPathPoint>? GradientPath { get; init; }
     public IReadOnlyList<CompoundRayInteraction>? CompoundInteractions { get; init; }
 }
 

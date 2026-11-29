@@ -1,12 +1,14 @@
 # 构建与发布
 
-核对：2026-11-03。本文只说明当前命令和交付规则。最新验收见 [当前状态](CURRENT_STATUS.md)，历史构建验收原文已集中到 [历史账本](validation/BUILD_VERIFICATION_HISTORY_2026-10-13.json)，不作为当前通过结论或可直接执行的旧命令。
+核对：2026-11-28。本文只说明当前命令和交付规则。最新验收见 [当前状态](CURRENT_STATUS.md)，历史构建验收原文已集中到 [历史账本](validation/BUILD_VERIFICATION_HISTORY_2026-10-13.json)，不作为当前通过结论或可直接执行的旧命令。
 
 ## 唯一产品入口
 
 `OpticalSystemDesign.slnx` 是唯一产品解决方案，包含主程序、初始结构和镀膜内置模块，以及对应测试。模块 UI 在主程序进程内运行；不再维护独立 App 或解决方案，也不接受外部可执行路径。
 
 普通构建与 CI 不探测、不启动 Zemax。外部比较工具、参考捕获、第三方源归档和测试数据不进入产品运行依赖。
+
+文档改动在普通 CI 中执行链接、锚点、生命周期及检查器回归；应用内帮助变更还需离屏检查三语导航、公式覆盖和真实 PDF，命令见[文档维护](DOCUMENTATION_MAINTENANCE.md)。这些检查与安装包完整性、云端发布、外部精度验收分别记账；本地文档同步不触发发布。
 
 代码风格在根 `.editorconfig` 统一维护，SDK 分析器由 `Directory.Build.props` 启用，CI 将警告当错误并执行现有格式门禁。当前明确启用重抛堆栈和 ValueTask 使用规则；样式建议与阻断诊断分别配置，不宣称全部潜在代码问题已通过静态证明。发布工作流的外部 Actions 固定到完整 40 位提交 SHA；`scripts/verify-release-actions.ps1` 在 CI 检查引用，升级时应从对应官方仓库核对提交后修改，不能退回浮动标签。此检查不执行发布。
 
@@ -21,6 +23,30 @@ dotnet build OpticalSystemDesign.slnx -c Release --no-restore /m:1 /nr:false
 ```
 
 依赖有意变更时才使用 `dotnet restore OpticalSystemDesign.slnx --force-evaluate` 并审查锁文件。仓库通过 `Directory.Build.targets` 关闭 Avalonia 构建统计，不关闭 NuGet 安全审计。默认 App 输出被锁时先确认进程来源；仅可关闭本轮启动且不会影响用户的验证进程。用户正在使用的程序保持运行，记录未完成的默认输出验证；不能拿另一输出目录冒充默认产物更新。测试可使用独立目录避免相互占用，并注明实际使用的程序集。
+
+存在多个工作区时，构建与启动必须指向同一份已确认源码，不能用另一个旧工作区的默认输出判断当前功能。可核对运行进程的可执行路径、App程序集产品版本和实际随附资源；95个示例的逐镜头窗口恢复还要求输出包含`Examples/Sequential/workspaces.json`，目前共95份记录。文件名和相同的主版本号不足以证明两个程序相同。相关实例见[构建身份排查](../validation/rechecks/2026-11-28/sequential-workspace-build-identity/README.md)。
+
+### Windows本地构建与启动的固定入口
+
+在选定的源码根目录使用以下独立命令；构建采用正常的 `src/OpticalSystemDesign.App/bin/Release/net10.0` 输出，不复制另一套运行包：
+
+```powershell
+./scripts/local-desktop.ps1 -Action Build          # 源码变化后编译；首次可加 -Restore
+./scripts/local-desktop.ps1 -Action Verify         # 只校验，不开界面
+./scripts/local-desktop.ps1 -Action Prepare        # 按变化自动构建并校验，不开界面
+./scripts/local-desktop.ps1 -Action Start          # 按变化自动构建，成功后启动
+./scripts/set-local-desktop.ps1 -WorkspaceDirectory D:/Projects -UpdateShortcuts -RegisterFileAssociation
+```
+
+最后一条是本机入口设置，会先校验构建，生成工作区目录下的 `Build-OpticalSystemDesign.ps1`、`Start-OpticalSystemDesign.ps1` 及 `.opticalsystem-local/active.json`，备份并更新桌面／开始菜单快捷方式和 `.staropt` 文件关联。文件关联使用产品现有的无界面维护命令，不创建桌面窗口。源目录可不同，脚本始终选择自身所在的源码树；切换源码必须显式重新设置入口。
+
+日常双击仓库根目录 `Run-OpticalSystemDesign.cmd`，或使用桌面／开始菜单快捷方式及 `D:/Projects/Start-OpticalSystemDesign.ps1`。这些入口共用自动准备流程；显式构建仍可使用 `D:/Projects/Build-OpticalSystemDesign.ps1`。本机两个源码目录已合并为 `D:/Projects/opticalsystem`，旧工作区完整保存在恢复归档，最终选择由 `.opticalsystem-local/active.json` 记录。95个菜单示例仍加载各自窗口和布局。
+
+构建成功后才写入 `artifacts/local-desktop/build.json`，记录源码位置、提交、产品版本、源码指纹及运行文件哈希。启动递归检查主程序及项目引用的源码、资源、外部资源通配项和构建元数据；新增、删除、改名或内容变化都会触发构建，不依赖文件时间。依赖配置变化时先执行锁定还原。未变化时跳过编译；`bin/obj`和无关验证资料不参与源码指纹。原回执缺少源码记录、产物缺失／混用或上轮构建中断时，会尝试重新构建当前源码；失败则停止，不搜索其他目录的旧程序。
+
+构建前后再次核对源码；构建中途被改动时不启动，保留中断标记供下次重试。排他文件锁避免重复点击同时构建。同目录正在使用时拒绝覆盖，其他目录的应用仍在运行时提示用户保存关闭，不擅自结束进程。完整运行文件集及95份处方／布局继续校验；`.pdb`调试符号不参与运行文件校验。此回执用于本地构建身份核对，不替代发布签名或数值验收。见[原入口记录](../validation/rechecks/2026-11-28/unified-local-desktop/README.md)及[自动构建验证](../validation/rechecks/2026-11-28/local-auto-build/README.md)。
+
+Windows PowerShell 5.1 的本地构建流程按 UTF-8 读取 `dotnet restore/build` 输出，结束或失败后恢复调用者的编码与工作目录，避免中文构建日志乱码。`Output workspace profiles differ` 表示产物中的示例窗口记录与源码不同，启动器会重新构建并核验；应以最终退出结果判断是否成功。编码修复没有改变构建失败和源码并发修改时的启动守卫，见[定向检查](../validation/rechecks/2026-11-29/local-build-encoding/README.md)。
 
 标准锁文件的目标框架及运行平台必须与项目声明一致。`OpticalSystemDesign.ZemaxComparison` 仅声明 `net10.0`，不在入库锁文件保留临时 `win-x64` 还原段；针对特定平台发布工具时，应隔离临时还原状态，避免覆盖标准锁文件。遇到 `NU1004` 应核对并修正不一致的锁文件，再用完整解决方案的 `--locked-mode` 复验，不通过关闭 CI 的锁定还原或移除比较工具绕过检查。2026-11-02 的实际失败与修复见[定向记录](../validation/rechecks/2026-11-02/cloud-lockfile/README.md)。
 
@@ -114,14 +140,14 @@ CI 在三个系统上同时核对工作区与 HEAD 的原始字节。历史清�
 Windows 使用 `Run-OpticalSystemDesign.cmd`，macOS 使用 `Run-OpticalSystemDesign.command`，或执行：
 
 ```powershell
-dotnet run --project src/OpticalSystemDesign.App/OpticalSystemDesign.App.csproj -c Release --no-build
+./scripts/local-desktop.ps1 -Action Start
 ```
 
-Windows 脚本按 `DOTNET_ROOT_X64`、`DOTNET_ROOT`、PATH、64 位/当前程序安装目录和用户 `.dotnet` 目录查找 `dotnet.exe`，在仓库目录验证 `global.json` 所需的 SDK。找到后，依赖还原、清理、构建和启动共用该可执行文件。运行 `.\Run-OpticalSystemDesign.cmd --check` 可单独查看选中的路径和 SDK 版本；此模式检查完成后直接退出。
+Windows 的 `.cmd` 优先转发到源码父目录的 `Start-OpticalSystemDesign.ps1`，没有配置该入口时使用本源码的 `scripts/local-desktop.ps1 -Action Start`，按源码变化自动构建后启动。已经选中的入口失败会直接退出，不回退旧程序。运行 `.\Run-OpticalSystemDesign.cmd --check` 只校验实际源码、可执行路径、构建版本及95份示例布局；源码未构建时报告需更新，不自动构建、不启动界面。SDK由 `global.json` 约束。
 
 macOS 的 `.command` 启动脚本须保留可执行位（Git 文件模式 `100755`）。若 Finder 提示“无法执行，因为你没有正确的访问权限”，在仓库根目录执行 `chmod +x Run-OpticalSystemDesign.command` 后再双击；该脚本会还原依赖、清理并重建默认 Debug 输出，然后启动主程序。
 
-脚本依次还原依赖、清理构建输出、构建并启动主程序。AI 初始结构、光学镀膜设计、相机成像仿真和光学装调均从主程序「实验室」菜单打开。Windows 与 macOS 安装包校验四个实验室的计算库和同进程入口。
+macOS脚本依次还原依赖、清理构建输出、构建并启动主程序；Windows仅在源码或产物变化时构建。AI 初始结构、光学镀膜设计、相机成像仿真和光学装调均从主程序「实验室」菜单打开。Windows 与 macOS 安装包校验四个实验室的计算库和同进程入口。
 
 ## Windows 一键生成带安装向导的 EXE
 

@@ -1,0 +1,866 @@
+{
+  "scope": "geometry: 28 outputs",
+  "source": "D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.App\\Assets\\SequentialExamples\\Afocal\\Afocal Riflescope.ZMX",
+  "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+  "allOriginalImagesPreserved": true,
+  "items": [
+    {
+      "index": 1,
+      "key": "2D Layout",
+      "disposition": "presentation_difference",
+      "reason": "两边均为18面 Riflescope 的同一物理结构：总长380.51136 mm，出瞳后平行光束。左边以波长/光线组合配色，右边按视场着色；窗口留白、50/100 mm比例尺与线宽不同。未发现需要改处方或追迹的证据；布局没有独立数值导出，本项仅核对结构与单位。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/2d-layout.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/2d-layout.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/2d-layout.CFG"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": null,
+        "nativeCfgSha256": "708ccbee0095827ac18312332dd3655fba9a95f170de1f52bb54c96556a9771c",
+        "nativeImageSha256": "1043a23bd1c4bf1acc3f3b3d750ddc7e0ac9626cb425874207d7083c66ce68c2"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 2,
+      "key": "3D Layout",
+      "disposition": "presentation_difference",
+      "reason": "当前3D结构图采用斜视相机，原生3D图保留了接近YZ侧视的相机，因而看起来一个倾斜、一个水平。元件顺序、间隔、会聚和出射光束结构一致；没有将相机姿态差异当作光线算法误差。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/3d-layout.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/3d-layout.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/3d-layout.CFG"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": null,
+        "nativeCfgSha256": "ead9969dddcc0288237bdf2672b3586d9a730343adf088099cfeb9914e26be3c",
+        "nativeImageSha256": "ab37edece665958ee2495d4165f6958d3e803f5ef9e806b16844d7c426b18a30"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 3,
+      "key": "Solid Model",
+      "disposition": "presentation_difference",
+      "reason": "当前实体模型使用深色背景及透视/斜视相机，原生图使用白底侧视、不同材质透明度。两者的镜组数、光束路径与包络相符；这是相机/实体渲染设置差异，保留用户可旋转的3D视图。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/solid-model.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/solid-model.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/solid-model.CFG"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": null,
+        "nativeCfgSha256": "98db08c09827b5d09f2534b154c7ddb248315d717e3ab80acac66080c2b6ba20",
+        "nativeImageSha256": "4f9e34130f26497d53d556013b3582ac07f2df8b8c16099bbf2983cbc316fb47"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 4,
+      "key": "Seidel Diagram",
+      "disposition": "presentation_difference",
+      "reason": "两边都采用主波长0.587 µm；逐面的球差/彗差/像散等柱形分布（大贡献在中间镜组）相符。软件GridInterval=.01、自动纵轴，原生图的柱序、颜色、零线及图例位置不同。未把配色差当作系数差，也没有从截图宣称全精度系数认证。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/seidel-diagram.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/seidel-diagram.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/seidel-diagram.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/seidel-diagram-settings.json",
+        "seidel-diagram-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "WavelengthNumber": "2",
+          "MaximumAberration": "0",
+          "GridInterval": "0.01"
+        },
+        "nativeCfgSha256": "acc3430c1749b7efcba434118f42b4ea1b2e11b4594996a5402e1319affd0ec1",
+        "nativeImageSha256": "eaf1c7bbb29560d04f3d02e18d008b4900e6f3dee754c7ae2f52890e0394eeda"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 5,
+      "key": "Spot Diagram",
+      "disposition": "verified",
+      "reason": "3视场×3波长的角度点列形状一致；原生使用角秒、软件使用mrad。原生RMS半径105.308/270.864/310.479角秒转换后，与当前0.5105455/1.3131836/1.5052437 mrad在图签舍入精度一致。GEO最大2050.760角秒约9.94236 mrad。差异是三列/2+1布局和自动40 mrad比例尺。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/spot-diagram.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/spot-diagram.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/spot-diagram.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/spot-diagram-settings.json",
+        "spot-diagram-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "RayDensity": "6",
+          "Pattern": "六边",
+          "ColorRaysBy": "波长",
+          "Reference": "主光线",
+          "UsePolarization": "false",
+          "DirectionCosines": "false",
+          "ShowAiryDisk": "false",
+          "WavelengthNumber": "所有",
+          "FieldNumber": "所有",
+          "SurfaceNumber": "像面",
+          "DisplayScale": "比例尺",
+          "PlotScaleMicrometers": "0",
+          "ScatterRays": "false",
+          "UseSymbols": "true"
+        },
+        "nativeCfgSha256": "d8d7b2a0e73ef76ac1cfc41b9eb3d055f40e2f4472d6715ce15802c42262270a",
+        "nativeImageSha256": "5d737d98eaed5fe154c43e2e8b0a7ab13a492681745ef3d968d69fd756c8a5ae"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 6,
+      "key": "Full Field Spot Diagram",
+      "disposition": "verified",
+      "reason": "全视场角度点列使用共同轴上主光线参考，不能逐视场去中心后比较。原生RMS25267.045角秒、GEO36054.244角秒分别为122.49809097/174.79590753 mrad，当前122.49809242/174.79590988 mrad，差异处于原图图签舍入量级。显示比例尺/颜色不同；保留角度坐标。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/full-field-spot-diagram.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/full-field-spot-diagram.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/full-field-spot-diagram.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/full-field-spot-diagram-settings.json",
+        "full-field-spot-diagram-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "RayDensity": "6",
+          "Pattern": "六边",
+          "ColorRaysBy": "波长",
+          "Reference": "主光线",
+          "Magnification": "1",
+          "UsePolarization": "false",
+          "ShowAiryDisk": "false",
+          "WavelengthNumber": "所有",
+          "FieldNumber": "所有",
+          "SurfaceNumber": "像面",
+          "DisplayScale": "比例尺",
+          "PlotScaleMicrometers": "0",
+          "ScatterRays": "false",
+          "UseSymbols": "true"
+        },
+        "nativeCfgSha256": "87fb219366c5cec768a6f481963f349879a7fe79a5ba7966b7e4c3945ebf3aa0",
+        "nativeImageSha256": "62f742b62d4513f2620d7c3c84c2762251ed5f1c56aa7122d0e8b600952cfa39"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 7,
+      "key": "Matrix Spot Diagram",
+      "disposition": "presentation_difference",
+      "reason": "矩阵点列为3个视场行×3个波长列，每格同一主光线参考下的无焦角度点列，当前mrad、原生角秒；颜色和比例尺/网格/空白不同。当前与标准点列共用同一1143条有效光线，未发现矩阵特有的物理差异。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/matrix-spot-diagram.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/matrix-spot-diagram.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/matrix-spot-diagram.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/matrix-spot-diagram-settings.json",
+        "matrix-spot-diagram-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "RayDensity": "6",
+          "Pattern": "六边",
+          "ColorRaysBy": "波长",
+          "Reference": "主光线",
+          "UsePolarization": "false",
+          "DirectionCosines": "false",
+          "ShowAiryDisk": "false",
+          "WavelengthNumber": "所有",
+          "FieldNumber": "所有",
+          "SurfaceNumber": "像面",
+          "DisplayScale": "比例尺",
+          "PlotScaleMicrometers": "0",
+          "ScatterRays": "false",
+          "UseSymbols": "true",
+          "IgnoreLateralColor": "false"
+        },
+        "nativeCfgSha256": "777024cce5936e8a90edaf551b08c01d3044d40d28c9d1e8101cfa3e1cfb0261",
+        "nativeImageSha256": "d402bec6b3c1f30d8fb1f971af7e46115494e47379456a1cc476a5f8bc0c2a38"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 8,
+      "key": "Configuration Matrix Spot Diagram",
+      "disposition": "presentation_difference",
+      "reason": "处方只有结构1；两边均显示一个结构列和3个视场行。当前与标准点列共用同一1143条有效光线，坐标为mrad，原生为角秒。图例、比例尺和单元间距不同，不需要伪造额外结构。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/configuration-matrix-spot-diagram.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/configuration-matrix-spot-diagram.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/configuration-matrix-spot-diagram.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/configuration-matrix-spot-diagram-settings.json",
+        "configuration-matrix-spot-diagram-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "RayDensity": "6",
+          "Pattern": "六边",
+          "ColorRaysBy": "波长",
+          "Reference": "主光线",
+          "UsePolarization": "false",
+          "DirectionCosines": "false",
+          "ShowAiryDisk": "false",
+          "WavelengthNumber": "所有",
+          "FieldNumber": "所有",
+          "SurfaceNumber": "像面",
+          "DisplayScale": "比例尺",
+          "PlotScaleMicrometers": "0",
+          "ScatterRays": "false",
+          "UseSymbols": "true"
+        },
+        "nativeCfgSha256": "81c2d9c695dab6cd41088a0d19ac2d92cbaf6f9c60c0350a3e91fcb1b4273d7a",
+        "nativeImageSha256": "66b66e1ce2e34e8db2940528d9a528f79dd8ea53799e21033ea3ce9d744615f0"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 9,
+      "key": "Ray Fan",
+      "disposition": "settings_difference",
+      "reason": "光线扇的轴向/离轴子午与弧矢曲线形状相符。当前每侧20条、角度mrad并自动缩放，原生固定±50角分（±14.5444104 mrad），所以同一边缘像差在图上占比不同；当前最小-9.9423643/最大4.1164726 mrad。保留实际采样与自动范围，未将图的大小解释为数值误差。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/ray-fan.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/ray-fan.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/ray-fan.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/ray-fan-settings.json",
+        "ray-fan-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "PlotScaleMicrometers": "0",
+          "NumberOfRays": "20",
+          "UseDashes": "false",
+          "VignettedPupil": "true",
+          "CheckApertures": "true",
+          "WavelengthNumber": "所有",
+          "FieldNumber": "所有",
+          "TangentialAberration": "Y Aberration",
+          "SagittalAberration": "X Aberration",
+          "SurfaceNumber": "像面"
+        },
+        "nativeCfgSha256": "b473dadf7fa24fa9d38aa236780edc43e1c92ab1531bfc827f50cdfd58537455",
+        "nativeImageSha256": "642f1a4613626cb8cbc65bdc3c9824d0354697ec31c7bbec39f0ee6a9072a073"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 10,
+      "key": "Footprint Diagram",
+      "disposition": "settings_difference",
+      "reason": "两边都为面18的物理光足迹（mm），无焦状态不把表面坐标改成角度。原生选择主波长0.587 µm、边缘光瞳轮廓；保存的软件设置选择所有3波长、密度10的填充光瞳，共2853个点。原生孔径5.1451 mm，软件按同处方给5.1450694157 mm；点云/轮廓差由波长和采样方式造成。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/footprint-diagram.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/footprint-diagram.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/footprint-diagram.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/footprint-diagram-settings.json",
+        "footprint-diagram-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "RayDensity": "10",
+          "SurfaceNumber": "-1",
+          "WavelengthNumber": "0",
+          "FieldNumber": "0",
+          "DeleteVignetted": "false",
+          "UseSymbols": "true",
+          "ColorRaysBy": "视场"
+        },
+        "nativeCfgSha256": "eaa6ef18b51f8906e494ae9ba9c15118a7d0825b4aff529e73c6819453b56e3f",
+        "nativeImageSha256": "c912298c9cd1980a09d90a5d20aefce360bc5b3980f2c4f4979c267aa7139833"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 11,
+      "key": "Grid Distortion",
+      "disposition": "fixed",
+      "reason": "图形与最大网格畸变本已一致：主波长0.587 µm、13×13网格、物场宽3.536655979°、像场宽245.379231255 mrad、最大畸变0.961184151%（原生图签0.9612%）。发现导出轴把实际object f-tan坐标±0.03087误标成mm，已改为tan(field angle)无量纲，毫米物高分支仍为mm；未改变任何网格点或畸变数值。原生另有SMIA-TV副指标，未据缺少原生数值导出认领其无焦定义。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/grid-distortion.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/grid-distortion.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/grid-distortion.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/grid-distortion-settings.json",
+        "grid-distortion-data.json",
+        "checks.json",
+        "grid-distortion-latest.png",
+        "grid-distortion-latest.json",
+        "grid-distortion-latest-settings.json"
+      ],
+      "updatedImage": "grid-distortion-latest.png",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "DisplayMode": "截面",
+          "NumPoints": "13",
+          "Scale": "1",
+          "SymmetricMagnification": "false",
+          "WavelengthNumber": "2",
+          "ReferenceFieldNumber": "1",
+          "HeightWidthAspect": "1",
+          "FieldWidth": "0"
+        },
+        "nativeCfgSha256": "b05a65c5edf1442781f71cca85004f0fd5c2211828bce9ee583180fedd4acc3d",
+        "nativeImageSha256": "3f0f4497cc994cd89c6f839ad5dbbb2210d933d9db6bcc6b88541497360c158d"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。",
+      "updatedImageSha256": "ca45cc95b0737ca6f5bc5d408a079d3937a61d1782533cc8d75e982f70e93417"
+    },
+    {
+      "index": 12,
+      "key": "Field Curvature and Distortion",
+      "disposition": "verified",
+      "reason": "两边6条D单位场曲和3条畸变曲线相符。原生图签弧矢.5284、子午.2194，是当前主色绝对D减轴上.088156185D得到.528405470/.219419271；原生图签遗留了长度术语，不能覆盖图轴明确的D。原生最大畸变.9683%=当前主色整条曲线max .968329582%；软件总值1.112382920%是3色全局最大。网格图的.9612%是不同格点位置的最大，非算法矛盾。剩余是自动范围、配色、汇总语义。以上是图签舍入与物理定义核对，并非原生raw逐点认证。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/field-curvature-and-distortion.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/field-curvature-and-distortion.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/field-curvature-and-distortion.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/field-curvature-and-distortion-settings.json",
+        "field-curvature-and-distortion-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "MaximumCurvature": "0",
+          "MaximumDistortion": "0",
+          "WavelengthNumber": "0",
+          "DistortionType": "F-Tan(Theta)",
+          "DisplayMode": "百分比",
+          "ScanDirection": "+y",
+          "ReferenceFieldNumber": "1",
+          "ParabasalDelta": "0.0001",
+          "ChiefRayParabasal": "false",
+          "IgnoreVignettingFactors": "true"
+        },
+        "nativeCfgSha256": "a58a7ce8c375a296d69068e58c197719a7d005775796089ea055c539d4c9c4d7",
+        "nativeImageSha256": "8dc0f26539dad3baab18e8952e5c30fdd927a4112bf63a6d73b95aed5e52f6de"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 13,
+      "key": "Field Curvature",
+      "disposition": "presentation_difference",
+      "reason": "当前独立场曲图显示同一6条D单位曲线；所谓原生Field Curvature图实际是带畸变第二栏的组合窗口，与#12原生完全同图。范围、画幅和组合/独立布局不同，当前曲线数据与组合分析场曲子图逐点共用。原生图签仍含长度术语，不能用其mm图签覆盖图中明确的D单位；未据旧截图作全精度认证。主色场曲相对轴上变化.528405470/.219419271D，与原生图签.5284/.2194在四位小数内一致。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/field-curvature.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/field-curvature.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/field-curvature.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/field-curvature-settings.json",
+        "field-curvature-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "MaximumCurvature": "0",
+          "WavelengthNumber": "0",
+          "ScanDirection": "+y",
+          "ParabasalDelta": "0.0001",
+          "ChiefRayParabasal": "false",
+          "IgnoreVignettingFactors": "true"
+        },
+        "nativeCfgSha256": "a58a7ce8c375a296d69068e58c197719a7d005775796089ea055c539d4c9c4d7",
+        "nativeImageSha256": "8dc0f26539dad3baab18e8952e5c30fdd927a4112bf63a6d73b95aed5e52f6de"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 14,
+      "key": "Color Focus Shift",
+      "disposition": "fixed",
+      "reason": "复用已完成的afocal-color-focus-shift修复：旧图库用有限焦距-y/u再相减，出射斜率过零出现µm极点；无焦现为先求屈光度再减主波长参考，D单位。101点最大变化0.158470469044 D，原生图签0.1585 D；该独立任务15项VSTest已通过，保存460行像素数字化比较。此处引用既有新图，不重做原生捕获。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/color-focus-shift.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/color-focus-shift.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/color-focus-shift.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/color-focus-shift-settings.json",
+        "../../afocal-color-focus-shift/color-focus-Light-zh-CN-live.png",
+        "../../afocal-color-focus-shift/README.md",
+        "../../afocal-color-focus-shift/verification.json",
+        "../../afocal-color-focus-shift/native-curve-comparison.json"
+      ],
+      "updatedImage": "../../afocal-color-focus-shift/color-focus-Light-zh-CN-live.png",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "MaximumShift": "0",
+          "PupilZone": "0"
+        },
+        "nativeCfgSha256": "fff1d78e0708b99f7320dd234027d056b924cabfea1fc86af15698bcf2a488a0",
+        "nativeImageSha256": "e62cd4387661ab273ecfd99e187ae507ba03f46a2403d482893421578dc4c432"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。",
+      "updatedImageSha256": "9eb23db872080b5b1a05f160a36ad955b13bc599fe25a73eeeb612fb27ccec4e"
+    },
+    {
+      "index": 17,
+      "key": "Full Field Aberration",
+      "disposition": "settings_difference",
+      "reason": "保存的软件设置DisplayAs=颜色图，原生为图标，故一边热图、一边带圈的标量图。两者选择主波长0.587 µm、标准Zernike离焦、37项、32×32瞳采样、11×11椭圆视场；补图标显示对齐图。显示方式不改变81个有效视场的离焦系数（均值0.0210483540 waves）。原生未提供系数表，不将外观接近等同数值精度通过。补图标检查后仍有内圈大小差异：本产品按sqrt(abs(coefficient)/max)和最小3px画圈，原生图标范围从0起；该不同大小映射不改变离焦系数。当前均值.021048354/max .304321416waves与原生图签.0210/.3043相符，未宣称复制其私有图标映射。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/full-field-aberration.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/full-field-aberration.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/full-field-aberration.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/full-field-aberration-settings.json",
+        "full-field-aberration-data.json",
+        "full-field-aberration-aligned.png",
+        "full-field-aberration-aligned.json",
+        "full-field-aberration-aligned-settings.json"
+      ],
+      "updatedImage": "full-field-aberration-aligned.png",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "FieldShape": "椭圆",
+          "XFieldWidth": "2.5",
+          "YFieldWidth": "2.5",
+          "MaximumTerm": "37",
+          "Aberration": "离焦",
+          "FieldNumber": "1 - On axis",
+          "WavelengthNumber": "2",
+          "XFieldSamples": "11",
+          "YFieldSamples": "11",
+          "PupilSampling": "32 x 32",
+          "DisplayAs": "颜色图",
+          "DisplayMode": "绝对值"
+        },
+        "nativeCfgSha256": "c82064f15d4f1fe05f609f22c5a304d791eb95a0f8f95b7c2ec328ecc1f4d202",
+        "nativeImageSha256": "481ee951f65df289abfa050e303f3c2971f5f1122aa32bbeb31f02145f550cd7"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。",
+      "updatedImageSha256": "b46a9d56d41dba0ae8699c710e6a950246802963418895e41a89bfa0c9c76b8a"
+    },
+    {
+      "index": 22,
+      "key": "Pupil Aberration",
+      "disposition": "verified",
+      "reason": "当前启用实际光线瞄准，测得stop目标误差只剩求解器/浮点残差：41个采样、3视场3色，范围[-2.3385e-11,2.4403e-11]%。原生显示在±1e-5%量程的约1e-6%数值抖动。两边物理瞳像差均接近0；不人为添加抖动或将数值噪声当成需要复现的像差。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/pupil-aberration.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/pupil-aberration.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/pupil-aberration.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/pupil-aberration-settings.json",
+        "pupil-aberration-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "NumberOfRays": "20"
+        },
+        "nativeCfgSha256": "913dc43f7eb39184ec10f6274d8e538f354e8f261fb1e72fac4e62677e6d6d4d",
+        "nativeImageSha256": "93d94dc327ac48872e6e5cec36e2953e97ba7ac34b8049b258626ddd16d67c93"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 23,
+      "key": "RMS vs Field",
+      "disposition": "fixed",
+      "reason": "原代码无焦单色RMS沿用主波长的主光线方向，把横向色差倾斜错误计入每条单色曲线。现单色各用自己的chief方向，Poly单独保留共同主波长chief；与波长RMS/Metric同采样接口逐点一致。有焦参照球路径回归通过。另补Poly显式图例身份，真实面板4个勾选框可单独隐藏/恢复Poly。原生同一区域的曲线峰值约.76/.69/.66waves，旧蓝线约.98已消除。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/rms-vs-field.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/rms-vs-field.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/rms-vs-field.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/rms-vs-field-settings.json",
+        "rms-vs-field-data.json",
+        "checks.json",
+        "rms-vs-field-latest.png",
+        "rms-vs-field-latest.json",
+        "rms-vs-field-latest-settings.json",
+        "rms-vs-field-latest-legend-check.json"
+      ],
+      "updatedImage": "rms-vs-field-latest.png",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "FieldDensity": "15",
+          "ScanDirection": "+y",
+          "NumRings": "6",
+          "Method": "GQ",
+          "GaussianAzimuthalSamples": "6",
+          "Data": "wavefront",
+          "Distribution": "hexapolar",
+          "WavelengthNumber": "0",
+          "Reference": "chief",
+          "ShowDiffractionLimit": "false",
+          "UsePolarization": "false",
+          "RemoveVignetting": "true"
+        },
+        "nativeCfgSha256": "af3be047b406f0f7bdee0ce9ba654e52488f13f651eafcadc4bff1f8d62a4e93",
+        "nativeImageSha256": "fed49e5c707d73190fd5de18d1970095d381a8f4efbf6418e9896fe442ef0c79"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。",
+      "updatedImageSha256": "ada629b6135af01cedf3f4eea558466b1d220b89672666ba1aef77cab5a2730a"
+    },
+    {
+      "index": 24,
+      "key": "RMS vs Wavelength",
+      "disposition": "settings_difference",
+      "reason": "旧软件选择Data=spot、Reference=centroid，量为点列RMS角度mrad；原生选择波前RMS、chief参考，量为waves。已用原有设置入口切换Data=wavefront/Reference=chief重出对齐图，保留21个波长点、6×6高斯瞳采样、0.486–0.656µm；不改点列默认，更不能把mrad数值当waves调系数。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/rms-vs-wavelength.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/rms-vs-wavelength.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/rms-vs-wavelength.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/rms-vs-wavelength-settings.json",
+        "rms-vs-wavelength-data.json",
+        "rms-vs-wavelength-aligned.png",
+        "rms-vs-wavelength-aligned.json",
+        "rms-vs-wavelength-aligned-settings.json"
+      ],
+      "updatedImage": "rms-vs-wavelength-aligned.png",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "WaveDensity": "21",
+          "NumRings": "6",
+          "Method": "GQ",
+          "GaussianAzimuthalSamples": "6",
+          "Data": "spot",
+          "Distribution": "hexapolar",
+          "FieldNumber": "0",
+          "Reference": "centroid",
+          "ShowDiffractionLimit": "false",
+          "UsePolarization": "false",
+          "RemoveVignetting": "true"
+        },
+        "nativeCfgSha256": "90c0fdfdf51bf2cb7d3c2ce376366883ed35a58c39479f9d5a78fde4f43a9117",
+        "nativeImageSha256": "8c8c6ce5905aab54d0754d7e9e24abd1a2393b105b389aee1a4167f9183ad03c"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。",
+      "updatedImageSha256": "c71966b0d78fcfae774ba69767613e8e5d3b0df3b018192ff9dfdcb5d03eb086"
+    },
+    {
+      "index": 25,
+      "key": "RMS vs Focus",
+      "disposition": "presentation_difference",
+      "reason": "保存设置已为波前/chief、复色、离焦范围[-.01,.01]D，并非点列与波前混淆。3个视场的走势与原生相符；颜色与自动Y上限不同，当前16个焦点采样。已重出当前图和完整数据以免沿用过时图。原生仅图片和CFG，未据此称逐点数值认证。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/rms-vs-focus.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/rms-vs-focus.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/rms-vs-focus.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/rms-vs-focus-settings.json",
+        "rms-vs-focus-data.json",
+        "rms-vs-focus-latest.png",
+        "rms-vs-focus-latest.json",
+        "rms-vs-focus-latest-settings.json"
+      ],
+      "updatedImage": "rms-vs-focus-latest.png",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "FocusDensity": "16",
+          "MinimumFocus": "-0.01",
+          "MaximumFocus": "0.01",
+          "NumRings": "6",
+          "Method": "GQ",
+          "GaussianAzimuthalSamples": "6",
+          "Data": "wavefront",
+          "Distribution": "hexapolar",
+          "WavelengthNumber": "0",
+          "Reference": "chief",
+          "ShowDiffractionLimit": "false",
+          "UsePolarization": "false",
+          "RemoveVignetting": "true"
+        },
+        "nativeCfgSha256": "ba98f74f8e74dc261e1017ab75a6939aa98e637081269679c6bde90f3c85fe3a",
+        "nativeImageSha256": "54f4d2cf97004b75993ede43548fe20611b1717cf478cb7fb3fb67a861173693"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。",
+      "updatedImageSha256": "b7837dc713e29f136707c2d43a1cdc2716a6daa85dc5499b579e9e0fbd7b89a9"
+    },
+    {
+      "index": 26,
+      "key": "RMS Field Map",
+      "disposition": "settings_difference",
+      "reason": "原生图约20个显示单元，但JPG/CFG未给出可确认的精确节点/积分设置；不能由单元数反推样本数。软件保存21×21采样、20×20显示单元，包含轴上点，节点最小RMS=.114926868waves。补20×20采样检查（本产品显示19×19单元）得到.136928506/.736860817waves，原生图签.1364/.7385waves；说明节点/图像汇总位置会影响最小值，但不是完整设置对齐。≤.00164waves残差及原生采样/汇总细节保持未认证，未反调算法。Viridis/彩虹为另一个显示差异。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/rms-field-map.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/rms-field-map.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/rms-field-map.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/rms-field-map-settings.json",
+        "rms-field-map-data.json",
+        "rms-field-map-20-sample-check.png",
+        "rms-field-map-20-sample-check.json",
+        "rms-field-map-20-sample-check-settings.json",
+        "rms-field-map-latest.png",
+        "rms-field-map-latest.json",
+        "rms-field-map-latest-render-data-source.json",
+        "rms-field-map-20-sample-check-render-data-source.json"
+      ],
+      "updatedImage": "rms-field-map-20-sample-check.png",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "XFieldSamples": "21",
+          "YFieldSamples": "21",
+          "XFieldWidth": "0",
+          "YFieldWidth": "0",
+          "NumRings": "6",
+          "Method": "GQ",
+          "GaussianAzimuthalSamples": "12",
+          "Data": "wavefront",
+          "Distribution": "hexapolar",
+          "WavelengthNumber": "0",
+          "Reference": "chief",
+          "UsePolarization": "false",
+          "RemoveVignetting": "true"
+        },
+        "nativeCfgSha256": "2bb97ad74b561347bd00ba9ab4a198aba9d4dd2d432b6b8d64a3269d7a5e9f11",
+        "nativeImageSha256": "e4a849f3a80602a6d2f9d118cc22b0264e1cc87817972248cec0c3e3f524fa2a"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。",
+      "updatedImageSha256": "86992cf51a3131bfc1071442c0efd51ea8298d6094de2dc7d7efe73477c82b7b"
+    },
+    {
+      "index": 27,
+      "key": "RMS Wavefront vs Field",
+      "disposition": "fixed",
+      "reason": "此入口与RMS vs Field共享同一Core计算，已修正无焦单色chief参考并保持复色共同参考。相同GQ6×6/chief/去渐晕设置两入口所有点完全一致；补Poly显式图例及实际隐藏/恢复GUI证据。未为复制原生截图更改波前或处方。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/rms-wavefront-vs-field.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/rms-wavefront-vs-field.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/rms-wavefront-vs-field.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/rms-wavefront-vs-field-settings.json",
+        "rms-wavefront-vs-field-data.json",
+        "checks.json",
+        "rms-wavefront-vs-field-latest.png",
+        "rms-wavefront-vs-field-latest.json",
+        "rms-wavefront-vs-field-latest-settings.json",
+        "rms-wavefront-vs-field-latest-legend-check.json"
+      ],
+      "updatedImage": "rms-wavefront-vs-field-latest.png",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "RayDensity": "6",
+          "FieldDensity": "15",
+          "Method": "GQ",
+          "GaussianAzimuthalSamples": "6",
+          "Reference": "chief",
+          "WavelengthNumber": "0",
+          "ScanType": "+y",
+          "RemoveVignettingFactors": "true",
+          "UsePolarization": "false"
+        },
+        "nativeCfgSha256": "af3be047b406f0f7bdee0ce9ba654e52488f13f651eafcadc4bff1f8d62a4e93",
+        "nativeImageSha256": "fed49e5c707d73190fd5de18d1970095d381a8f4efbf6418e9896fe442ef0c79"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。",
+      "updatedImageSha256": "76bf082b42d52866ac529edcb53e53e019a78635745f2edff4afda50a3bd8bcb"
+    },
+    {
+      "index": 28,
+      "key": "Zernike vs Field",
+      "disposition": "fixed",
+      "reason": "旧实现把要显示1–8项同时当作仅拟合8项，高阶项在离散瞳上泄入低阶系数，使前8项随采样密度漂移。现App用产品已有完整37项Fringe基底拟合，只显示所选8项；新增fitTermCount独立参数，Core默认仍保持按请求项数拟合，且拟合项数不可小于显示项数。同参照/波长/12环采样与既有Fringe系数表37项的前8项跨接口一致，并记录Fitted/Displayed。原生私有完整拟合阶数未知，本项不宣称复现其私有算法。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/zernike-vs-field.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/zernike-vs-field.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/zernike-vs-field.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/zernike-vs-field-settings.json",
+        "zernike-vs-field-data.json",
+        "checks.json",
+        "zernike-vs-field-latest.png",
+        "zernike-vs-field-latest.json",
+        "zernike-vs-field-latest-settings.json"
+      ],
+      "updatedImage": "zernike-vs-field-latest.png",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "FieldDensity": "20",
+          "NumRings": "12",
+          "ZernikeTerms": "8",
+          "WavelengthNumber": "2"
+        },
+        "nativeCfgSha256": "08353fbca9a458ada76c5fb21a681b5fae1b4ccf0747d0a2011235015353d74d",
+        "nativeImageSha256": "8687d0d8e86baaa9e620a4620109d0c68c8d8f87367410a93891f9ee7f857280"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。",
+      "updatedImageSha256": "4f729f28b854e24bbf454ed7a653bce03661407d8dff5ae4b56817ab076badc5"
+    },
+    {
+      "index": 29,
+      "key": "Through Focus",
+      "disposition": "fixed",
+      "reason": "实际产品矩阵原来各平面为D，底部箭头却硬编码µm；现复用最新共享typed Defocus/DefocusUnit修复，底部、列标题和面板数据保持D，点列坐标mrad，真实面板断言通过。另有设置差：当前默认步长.05D、范围±.1D，原生步长5D、范围±10D。补图用5D步长及20000角秒全宽=96.9627362mrad；保留默认，未改处方。历史参数键DefocusStepMicrometers=5000在无焦入口实际表示5D。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/through-focus.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/through-focus.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/through-focus.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/through-focus-settings.json",
+        "through-focus-data.json",
+        "through-focus-aligned.png",
+        "through-focus-aligned.json",
+        "through-focus-aligned-settings.json",
+        "through-focus-aligned-unit-check.json"
+      ],
+      "updatedImage": "through-focus-aligned.png",
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "RayDensity": "6",
+          "Pattern": "六边",
+          "ColorRaysBy": "波长",
+          "Reference": "主光线",
+          "DefocusStepMicrometers": "50",
+          "UsePolarization": "false",
+          "ShowAiryDisk": "false",
+          "WavelengthNumber": "所有",
+          "FieldNumber": "所有",
+          "SurfaceNumber": "像面",
+          "DisplayScale": "比例尺",
+          "PlotScaleMicrometers": "0",
+          "ScatterRays": "false",
+          "UseSymbols": "true"
+        },
+        "nativeCfgSha256": "c0bb0f2dec5ea4828574ceeefcc33fbf7c1a3b45f8a481b846b51fbec3b32b7b",
+        "nativeImageSha256": "0bd0f96a1d3b8cb54999313b3ae495d08c02a04684c7fe7fd7cd87d1e58c3a7b"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。",
+      "updatedImageSha256": "0e25a7c2146de9d1f3a6b7626753f0b018068d060c794d7e698dea864562a494"
+    },
+    {
+      "index": 40,
+      "key": "Angle vs Image Height",
+      "disposition": "verified",
+      "reason": "原生通用三光线Angle vs Image Height与当前相同：面18、主波长0.587µm、扫视场0–2.5°、边缘/主/另一边缘光线；像高最大.4466845443 mm约原生.447，边缘角度9.97986/9.93609/9.54932°约原生10°。这里X为末面实际交点mm，Y为方向角°，即使无焦也不应把该物理面像高自动替换角度。自动Y范围与边界留白不同。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/angle-vs-image-height.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/angle-vs-image-height.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/angle-vs-image-height.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/angle-vs-image-height-settings.json",
+        "angle-vs-image-height-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "FieldDensity": "20",
+          "WavelengthNumber": "2"
+        },
+        "nativeCfgSha256": "f5c50f179d9ff1b400196ada21d6749e75e1400b077df0ec8a72449ddfb06b2f",
+        "nativeImageSha256": "2874c9c5a37c807a0267a3f10fe7597146ba45ffe148f72abffccfa79722076d"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 41,
+      "key": "Angle vs Image Height - Through Pupil",
+      "disposition": "missing_native",
+      "reason": "旧图库的此原生JPG和CFG与#40/#42逐字节相同，实际只是通用三光线随视场扫描的Angle vs Image Height，不能作为Through Pupil原生证据。当前扩展分析固定轴上视场、面18、主波长、连续扫128个Py点，交点±1.97464675mm、角度±.04592234°符合无焦近似平行输出。明确记录错配，不把扩展模式改成通用三曲线以模仿重复截图。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/angle-vs-image-height---through-pupil.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/angle-vs-image-height---through-pupil.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/angle-vs-image-height---through-pupil.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/angle-vs-image-height---through-pupil-settings.json",
+        "angle-vs-image-height---through-pupil-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "SurfaceIndex": "-1",
+          "Axis": "Y",
+          "NumPoints": "128"
+        },
+        "nativeCfgSha256": "f5c50f179d9ff1b400196ada21d6749e75e1400b077df0ec8a72449ddfb06b2f",
+        "nativeImageSha256": "2874c9c5a37c807a0267a3f10fe7597146ba45ffe148f72abffccfa79722076d"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 42,
+      "key": "Angle vs Image Height - Through Field",
+      "disposition": "missing_native",
+      "reason": "旧图库此原生JPG/CFG与#40/#41相同，缺少Through Field专属捕获。当前扩展分析固定Py=Px=0，扫描处方定义的3个视场（0/1.75/2.5°），因此3点折线是该采样语义；末点(.4466845443mm,9.9360886854°)与通用分析主光线末点一致。不是128点连续扫描，也不是三光瞳光线；保留模式并注明原生证据缺失。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/angle-vs-image-height---through-field.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/angle-vs-image-height---through-field.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/angle-vs-image-height---through-field.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/angle-vs-image-height---through-field-settings.json",
+        "angle-vs-image-height---through-field-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "SurfaceIndex": "-1",
+          "Axis": "Y"
+        },
+        "nativeCfgSha256": "f5c50f179d9ff1b400196ada21d6749e75e1400b077df0ec8a72449ddfb06b2f",
+        "nativeImageSha256": "2874c9c5a37c807a0267a3f10fe7597146ba45ffe148f72abffccfa79722076d"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 43,
+      "key": "Vignetting Diagram",
+      "disposition": "verified",
+      "reason": "原生蓝线贴在Y=1上边框，容易误认为空图；当前21个视场、主波长每场309条有效光线，无渐晕比例恒为1。点列也有0条被渐晕光线。两边同为全视场无截光，网格深浅/边框遮盖不同，不应将结果改成0。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/vignetting-diagram.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/vignetting-diagram.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/vignetting-diagram.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/vignetting-diagram-settings.json",
+        "vignetting-diagram-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {
+          "RayDensity": "10",
+          "FieldDensity": "21"
+        },
+        "nativeCfgSha256": "63785051d152bffa5c6dc8dcfdd6ff2631a67c86ca6a27d92d49356dfeb75c01",
+        "nativeImageSha256": "2d7f1553e2ff14fb5e75f9c0d70e46e3121cec02f0ebee10e65e196d702feb40"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    },
+    {
+      "index": 47,
+      "key": "Y-Ybar",
+      "disposition": "presentation_difference",
+      "reason": "两边Y-Ybar都是物理近轴边缘/主光线高度mm及按面顺序连接的多边形，不是无焦角度图。当前18面的y/ybar轨迹拓扑与原生相符；软件围绕所有高度取±20mm对称轴，原生取紧凑画幅并标面号，且颜色不同。完整逐面数值已保留，未因原生截图比例不同改动轴上光线。",
+      "evidence": [
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/y-ybar.png",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/y-ybar.JPG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/zemax/y-ybar.CFG",
+        "../../all-output-visual-comparison/representative-six/afocal-riflescope/workbench/y-ybar-settings.json",
+        "y-ybar-data.json"
+      ],
+      "updatedImage": null,
+      "sourceSha256": "36db5e0bd00f9435dbd0495d0bff5f5ccfa121ae95114dc75b11efdccf66570b",
+      "settingsIdentity": {
+        "currentSettings": {},
+        "nativeCfgSha256": "92907fdb5b9409c7feba6a596a136e261203031d85c5488bb80876432232944a",
+        "nativeImageSha256": "27d8f06db426cb3a01fe7a33f16b617873b369acc299abed41a2d2f2aa751b3b"
+      },
+      "validationLimit": "原生仅现有JPG/CFG；未新捕获原生环境。图签舍入比对和跨产品接口测试不等同原生完整精度认证。"
+    }
+  ]
+}

@@ -39,7 +39,6 @@ public sealed class ImageSimulationAnalysis : BaseAnalysis
                 ["OutputShape"] = $"(1, {image.Channels}, {image.Height}, {image.Width})"
             }, sourceSeries, [sourceSeries], PlotPanes: [RasterPane(title, sourceSeries, image)], PlotPaneColumns: 1);
         }
-        if (Optic.ImageSpaceAfocal) return ImageSimulationEngine.AfocalNotApplicable(Name);
         if (_config.DisplayAs is "PSF Grid" or "PSF 网格")
         {
             try
@@ -65,23 +64,24 @@ public sealed class ImageSimulationAnalysis : BaseAnalysis
         {
             return UnavailableSimulation(Name, exception);
         }
-        var original = RasterSeries(result.Source);
-        var simulated = RasterSeries(result.Simulated);
+        // Materialize only the requested plot. Each full-resolution series owns
+        // one typed analysis point per detector pixel.
+        static AnalysisPlotPane MakePane(string title, RgbImage image) => RasterPane(title, RasterSeries(image), image);
         var preview = _config.PreviewReduction > 1 ? $" (1/{_config.PreviewReduction})" : string.Empty;
         var panes = _config.DisplayAs switch
         {
             "Source" or "源位图" => new[]
             {
-                RasterPane("Source Bitmap" + preview, original, result.Source)
+                MakePane("Source Bitmap" + preview, result.Source)
             },
             "Simulated" or "仿真图" or "模拟图" => new[]
             {
-                RasterPane("Simulated Image" + preview, simulated, result.Simulated)
+                MakePane("Simulated Image" + preview, result.Simulated)
             },
             _ => new[]
             {
-                RasterPane("Original Image [0]", original, result.Source),
-                RasterPane("Simulated Image [0]", simulated, result.Simulated)
+                MakePane("Original Image [0]", result.Source),
+                MakePane("Simulated Image [0]", result.Simulated)
             }
         };
         var selectedSeries = panes[0].Series[0];
@@ -110,7 +110,7 @@ public sealed class ImageSimulationAnalysis : BaseAnalysis
             ["Reference"] = _config.Reference,
             ["DisplayAs"] = _config.DisplayAs,
             ["FieldCenter"] = $"({_config.FieldCenterX:0.####}, {_config.FieldCenterY:0.####})",
-            ["PixelSizeMillimeters"] = _config.PixelSizeMillimeters,
+            [Optic.ImageSpaceAfocal ? "DetectorPixelPitchDirectionCosines" : "PixelSizeMillimeters"] = Optic.ImageSpaceAfocal ? result.DetectorPixelPitch : _config.PixelSizeMillimeters,
             ["DetectorXPixels"] = _config.OutputWidth,
             ["DetectorYPixels"] = _config.OutputHeight,
             ["UsePolarization"] = _config.UsePolarization,
@@ -132,6 +132,12 @@ public sealed class ImageSimulationAnalysis : BaseAnalysis
             ["MeanAbsoluteChange"] = result.MeanAbsoluteChange,
             ["MaximumOutputValue"] = result.MaximumValue
         };
+        if (Optic.ImageSpaceAfocal)
+        {
+            values["DetectorProjection"] = "Rectilinear in the local image frame";
+            if (result.EffectiveAberrationMode.Contains("Geometric", StringComparison.OrdinalIgnoreCase))
+                values["GeometricPupilSamplesPerAxis"] = 2 * _config.NumRays;
+        }
         result.CoherentImaging?.AddValues(values);
         return new AnalysisData(Name, values, selectedSeries, new[] { selectedSeries }, PlotPanes: panes, PlotPaneColumns: panes.Length);
     }

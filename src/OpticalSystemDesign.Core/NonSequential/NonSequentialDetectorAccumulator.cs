@@ -80,10 +80,11 @@ internal sealed partial class NonSequentialDetectorAccumulator
         hitValues[y * _parameters.PixelsX + x]++;
 
         if (normalizedDirection is not Vector3D normalized) return;
-        var angleX = Math.Atan2(normalized.X, Math.Abs(normalized.Z)) * 180 / Math.PI;
-        var angleY = Math.Atan2(normalized.Y, Math.Abs(normalized.Z)) * 180 / Math.PI;
-        var angularX = Math.Clamp((int)Math.Floor((angleX / 180 + 0.5) * _parameters.PixelsX), 0, _parameters.PixelsX - 1);
-        var angularY = Math.Clamp((int)Math.Floor((angleY / 180 + 0.5) * _parameters.PixelsY), 0, _parameters.PixelsY - 1);
+        var (angleX, angleY) = NonSequentialDetectorAngles.Project(normalized);
+        if (!NonSequentialDetectorPixels.TryIndex(angleX - (_parameters.AngularXMinDegrees + _parameters.AngularXMaxDegrees) / 2,
+                _parameters.AngularXMaxDegrees - _parameters.AngularXMinDegrees, _parameters.PixelsX, out var angularX) ||
+            !NonSequentialDetectorPixels.TryIndex(angleY - (_parameters.AngularYMinDegrees + _parameters.AngularYMaxDegrees) / 2,
+                _parameters.AngularYMaxDegrees - _parameters.AngularYMinDegrees, _parameters.PixelsY, out var angularY)) return;
         if (!_angularPixels.TryGetValue(wavelength, out var angularValues))
         {
             angularValues = new double[_parameters.PixelsX * _parameters.PixelsY];

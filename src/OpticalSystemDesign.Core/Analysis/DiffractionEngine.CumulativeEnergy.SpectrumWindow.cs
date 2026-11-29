@@ -11,9 +11,10 @@ public static partial class DiffractionEngine
     /// combined about one power-weighted centroid; complex amplitudes never mix.</summary>
     internal static IBoundedFftEnergyImageGrid ComputeBoundedSpectralCumulativeEnergy(
         Optic optic, (double Hx, double Hy) field, IReadOnlyList<Wavelength> wavelengths,
-        int sampling, string referenceKind, string type, double maximumDistance, bool ignoreOpd)
+        int sampling, string referenceKind, string type, double maximumDistance, bool ignoreOpd,
+        bool densePhysicalPupil = false)
     {
-        if (wavelengths.Count < (optic.ImageSpaceAfocal ? 1 : 2) || sampling < 256
+        if (wavelengths.Count < (optic.ImageSpaceAfocal ? 1 : 2) || sampling < (densePhysicalPupil && optic.ImageSpaceAfocal ? 32 : 256)
             || (sampling & (sampling - 1)) != 0 || !(maximumDistance > 0) || !double.IsFinite(maximumDistance)
             || type.StartsWith("X", StringComparison.OrdinalIgnoreCase) || type.StartsWith("Y", StringComparison.OrdinalIgnoreCase))
             throw new AnalysisDataUnavailableException("Diffraction Encircled Energy",
@@ -24,17 +25,19 @@ public static partial class DiffractionEngine
         if (!angular && cone is null)
             throw new AnalysisDataUnavailableException("Diffraction Encircled Energy", "no finite reference marginal cone");
         var longest = wavelengths.MaxBy(w => w.Micrometers)!;
-        var nativePitch = angular ? AfocalCumulativeEnergyPitch(optic, longest, sampling)
-            : ExpandedCumulativeEnergyPitch(longest.Micrometers, cone!.Value.Rms, sampling);
+        var dense = angular && densePhysicalPupil ? DenseAngularCumulativeEnergyScale(optic, field, wavelengths, sampling) : null;
+        var nativePitch = dense?.Pitch ?? (angular ? AfocalCumulativeEnergyPitch(optic, longest, sampling)
+            : ExpandedCumulativeEnergyPitch(longest.Micrometers, cone!.Value.Rms, sampling));
         var sphere = angular ? null : CumulativeEnergyReferenceSphere(optic, field, reference);
-        var pupils = new List<(Complex[,] Values, double Scale, bool Aiming)>();
+        var pupils = new List<(Complex[,] Values, double Scale, bool Aiming, int Nodes)>();
         var maximumWeight = wavelengths.Max(w => w.Weight);
         var minimumWavelength = wavelengths.Min(w => w.Micrometers);
         long pupilCells = 0;
         foreach (var wave in wavelengths)
         {
             ComputationCancellation.ThrowIfCancellationRequested();
-            var source = angular ? AfocalCumulativeEnergyGrid(optic, field, wave, longest, sampling)
+            var source = dense is not null ? DenseAngularCumulativeEnergyGrid(optic, field, wave, longest, sampling, dense.Step)
+                : angular ? AfocalCumulativeEnergyGrid(optic, field, wave, longest, sampling)
                 : ExpandedCumulativeEnergyGrid(optic, field, wave, sampling, nativePitch,
                     cone!.Value.TangentialMean, cone.Value.SagittalMean);
             if (source.Coordinate(0) > -1 + 1e-12 || source.Coordinate(sampling - 1) < 1 - 1e-12
@@ -54,10 +57,10 @@ public static partial class DiffractionEngine
             var nonzero = pupil.Cast<Complex>().Count(value => value.Magnitude > 0);
             var weight = (maximumWeight > 0 ? Math.Max(0, wave.Weight) / maximumWeight : 1)
                 * Math.Pow(minimumWavelength / wave.Micrometers, 2);
-            pupils.Add((pupil, weight / (nonzero * (double)nonzero), metadata.UseRayAiming));
+            pupils.Add((pupil, weight / (nonzero * (double)nonzero), metadata.UseRayAiming, nonzero));
         }
 
-        var logical = checked(2 * sampling);
+        var logical = dense?.LogicalSize ?? checked(2 * sampling);
         var pitch = nativePitch;
         var largestPupil = pupils.Max(p => p.Values.GetLength(0));
         while (!FitsReadout())
@@ -99,7 +102,8 @@ public static partial class DiffractionEngine
             grids.Add((new(image, firstX, firstY, pitch, center, moments[i].Total, nativePitch,
                 maximumDistance, sampling, type, sampling), pupil.Scale * moments[i].Total / total));
         }
-        return new SpectralCumulativeWindow(grids, sampling, width, pitch, nativePitch, maximumDistance);
+        return new SpectralCumulativeWindow(grids, sampling, width, pitch, nativePitch, maximumDistance,
+            pupils.Select(p => p.Values.GetLength(0)).ToArray(), pupils.Select(p => p.Nodes).ToArray());
 
         bool FitsReadout()
         {
@@ -110,12 +114,15 @@ public static partial class DiffractionEngine
     }
 
     private sealed class SpectralCumulativeWindow(IReadOnlyList<(FftCumulativeKnotGrid Grid, double Weight)> grids,
-        int sampling, int windowSize, double pitch, double binWidth, double maximum) : IBoundedFftEnergyImageGrid
+        int sampling, int windowSize, double pitch, double binWidth, double maximum,
+        IReadOnlyList<int> storedPupilWidths, IReadOnlyList<int> illuminatedPupilNodes) : IBoundedFftEnergyImageGrid
     {
         public int FourierSampling => sampling;
         public int WindowSize => windowSize;
         public double ImagePitch => pitch;
         public double BinWidth => binWidth;
+        public IReadOnlyList<int> StoredPupilWidths => storedPupilWidths;
+        public IReadOnlyList<int> IlluminatedPupilNodes => illuminatedPupilNodes;
         public double Fraction(double distance) => grids.Sum(g => g.Weight * g.Grid.Fraction(distance));
         public double RadiusContaining(double target)
         {

@@ -109,12 +109,29 @@ public static partial class IlluminationMetrics
         var results = new IlluminationMetricResult[fields.Count];
         var errors = new Exception?[fields.Count];
         var cancellation = ComputationCancellation.Current;
-        Parallel.For(0, fields.Count, new ParallelOptions
+        var representatives = new int[fields.Count];
+        var work = new List<int>(fields.Count);
+        var reflected = CanReuseReflectedFields(optic, usePolarization, sampling, includeScalarTransmission)
+            ? new Dictionary<(double Hx, double Hy), int>() : null;
+        for (var index = 0; index < fields.Count; index++)
+        {
+            var field = fields[index];
+            var key = (Math.Abs(field.Hx), Math.Abs(field.Hy));
+            if (reflected is not null && double.IsFinite(field.Hx) && double.IsFinite(field.Hy))
+            {
+                if (reflected.TryGetValue(key, out var representative)) { representatives[index] = representative; continue; }
+                reflected.Add(key, index);
+            }
+            representatives[index] = index;
+            work.Add(index);
+        }
+        Parallel.For(0, work.Count, new ParallelOptions
         {
             CancellationToken = cancellation,
             MaxDegreeOfParallelism = Math.Min(4, Environment.ProcessorCount)
-        }, (index, state) =>
+        }, (workIndex, state) =>
         {
+            var index = work[workIndex];
             try { results[index] = Evaluate(optic, fields[index], wavelengthMicrometers, rayDensity, cancellation, usePolarization, sampling, includeScalarTransmission); }
             catch (AnalysisDataUnavailableException exception)
             {
@@ -132,6 +149,8 @@ public static partial class IlluminationMetrics
         });
         if (errors.FirstOrDefault(error => error is not null) is { } failure)
             System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
+        cancellation.ThrowIfCancellationRequested();
+        for (var index = 0; index < results.Length; index++) results[index] = results[representatives[index]];
         return results;
     }
 
@@ -303,7 +322,7 @@ public static partial class IlluminationMetrics
             }
             var diagnostic = _optic.SequentialRayTracer.DiagnoseAperturesForPower(source, _cancellation,
                 stopAtIncidentImage: true, usePolarization: _usePolarization,
-                ignoreScalarTransmission: !_includeScalarTransmission);
+                ignoreScalarTransmission: !_includeScalarTransmission, capabilityPreflightCompleted: true);
             if (diagnostic.UnclippedImage is not { } image)
                 node = new(x, y, 0, 0, 0, false, false);
             else

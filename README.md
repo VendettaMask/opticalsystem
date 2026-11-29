@@ -162,7 +162,7 @@ dotnet build OpticalSystemDesign.slnx -c Release --no-restore /m:1 /nr:false
 dotnet run --project src/OpticalSystemDesign.App/OpticalSystemDesign.App.csproj -c Release --no-build
 ```
 
-You can also build and launch the application with [Run-OpticalSystemDesign.cmd](Run-OpticalSystemDesign.cmd) on Windows (Release configuration) or [Run-OpticalSystemDesign.command](Run-OpticalSystemDesign.command) on macOS.
+On Windows, double-click [Run-OpticalSystemDesign.cmd](Run-OpticalSystemDesign.cmd). It uses the configured workspace entry when present, builds the normal Release output when product sources or resources have changed, and starts only a successful, verified build. Unchanged inputs skip compilation; a failed build never falls back to old output. `--check` verifies only, without compiling or opening the UI. On macOS, [Run-OpticalSystemDesign.command](Run-OpticalSystemDesign.command) builds and launches the application.
 
 ## Developer quick start
 

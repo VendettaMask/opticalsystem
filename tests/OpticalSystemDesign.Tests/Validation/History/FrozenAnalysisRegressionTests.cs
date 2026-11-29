@@ -40,8 +40,8 @@ public sealed class FrozenAnalysisRegressionTests
     {
         var source = ImageSimulationEngine.CreateSourceImage(
             ImageSimulationSourcePattern.ColorChart,
-            512,
-            512);
+            513,
+            513);
 
         Assert.Throws<ArgumentOutOfRangeException>(() => ImageSimulationEngine.Simulate(
             Optic.CreateCookeTriplet(),

@@ -43,7 +43,7 @@ internal static class ImageFileLoader
                 || codec.Info.Height > AnalysisResourceLimits.MaximumImageDimension
                 || (long)codec.Info.Width * codec.Info.Height > 4_194_304)
                 throw new InvalidDataException("Input bitmap exceeds the decoding limit.");
-            AnalysisResourceLimits.ValidateImageDimensions((codec.Info.Width + reduction - 1) / reduction,
+            AnalysisResourceLimits.ValidateSimulationDimensions((codec.Info.Width + reduction - 1) / reduction,
                 (codec.Info.Height + reduction - 1) / reduction, "Input bitmap");
         }
 
@@ -82,14 +82,14 @@ internal static class ImageFileLoader
             .FirstOrDefault(item => item.Kind == AnalysisSeriesKind.Raster)
             ?? data.PlotSeries.FirstOrDefault(item => item.Kind == AnalysisSeriesKind.Raster)
             ?? throw new InvalidOperationException("Image simulation did not produce a raster result.");
-        if (series.Points.Count > AnalysisResourceLimits.MaximumImagePixels
+        if (series.Points.Count > AnalysisResourceLimits.MaximumSimulationPixels
             || series.Points.Any(point => !double.IsFinite(point.X) || !double.IsFinite(point.Y)))
         {
             throw new InvalidDataException("Image simulation raster coordinates exceed the supported range.");
         }
         var width = Math.Max(1, (int)Math.Round(series.Points.Select(point => point.X).DefaultIfEmpty(0).Max()) + 1);
         var height = Math.Max(1, (int)Math.Round(series.Points.Select(point => point.Y).DefaultIfEmpty(0).Max()) + 1);
-        AnalysisResourceLimits.ValidateImageDimensions(width, height, "Analysis raster");
+        AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Analysis raster");
         using var bitmap = new SKBitmap(width, height, SKColorType.Rgba8888, SKAlphaType.Opaque);
         foreach (var point in series.Points)
         {

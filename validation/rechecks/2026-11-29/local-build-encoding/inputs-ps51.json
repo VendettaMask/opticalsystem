@@ -1,0 +1,20 @@
+{
+    "Passed":  14,
+    "Checks":  [
+                   "Missing receipt builds before proceeding",
+                   "Unchanged inputs skip compilation",
+                   "Same length and timestamp still detect changed source bytes",
+                   "Referenced project source changes rebuild",
+                   "New source files rebuild",
+                   "Source renames rebuild",
+                   "Source deletions rebuild",
+                   "External recursive resource changes rebuild",
+                   "Build metadata changes request locked restore",
+                   "Dependency lock changes request locked restore",
+                   "Generated output and unrelated documentation do not rebuild",
+                   "Interrupted build is retried rather than reused",
+                   "Build failure prevents proceeding to application launch",
+                   "Concurrent source changes prevent proceeding to application launch"
+               ],
+    "ApplicationGuiLaunched":  false
+}

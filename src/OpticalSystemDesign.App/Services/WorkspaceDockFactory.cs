@@ -758,7 +758,8 @@ public sealed partial class WorkspaceDockFactory : Factory
                 _surfaceSelection,
                 SceneDimension.ThreeDimensional,
                 modes: _application.Modes,
-                nonSequentialAnalysis: _application.NonSequentialAnalysis),
+                nonSequentialAnalysis: _application.NonSequentialAnalysis,
+                layoutSettings: descriptor.Settings),
             WorkspaceDocumentTypes.NonSequentialDetectorViewer => new NonSequentialDetectorViewerPanel(
                 _application.NonSequential,
                 _application.NonSequentialAnalysis),

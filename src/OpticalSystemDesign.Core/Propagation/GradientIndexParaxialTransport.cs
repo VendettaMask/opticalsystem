@@ -47,6 +47,7 @@ public static class GradientIndexParaxialTransport
             Gradient2IndexProfile p => p.RadialCoefficients[0] / Math.Sqrt(p.BaseIndexSquared),
             Gradient3IndexProfile p => 2 * p.Radial2,
             Gradient4IndexProfile p => 2 * (useX ? p.Quadratic.X : p.Quadratic.Y),
+            GradiumProfile => 0, // Pure axial gradient has zero transverse curvature.
             Gradient5IndexProfile => 0, // Actual curvature depends on z and wavelength; evaluated below.
             Gradient9IndexProfile p => 2 * p.Coefficients(wavelengthNanometers).RadialQuadratic,
             GridGradientIndexProfile => 0, // The spline's axial curvature is evaluated at each integration stage.

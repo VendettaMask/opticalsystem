@@ -93,7 +93,8 @@ internal sealed partial class PrescriptionService : WorkbenchServiceBase, IPresc
                 apodizationKind,
                 first,
                 second,
-                optic.ImageSpaceAfocal);
+                optic.ImageSpaceAfocal,
+                optic.LensLengthUnit);
         }
     }
 

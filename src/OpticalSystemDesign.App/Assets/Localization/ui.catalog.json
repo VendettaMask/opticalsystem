@@ -186,6 +186,12 @@
     "Japanese": "0（PSF サイズに従う）"
   },
   {
+    "Source": "0：按光谱权重抽样",
+    "Chinese": "0：按光谱权重抽样",
+    "English": "0: sample by spectral weight",
+    "Japanese": "0：スペクトル重みに従ってサンプリング"
+  },
+  {
     "Source": "1 - 轴上视场",
     "Chinese": "1 - 轴上视场",
     "English": "1 - On-axis Field",
@@ -354,6 +360,12 @@
     "Japanese": "APER は読み取り専用のシステム開口です。システムオプションで編集してください。"
   },
   {
+    "Source": "Afocal angular image simulation is not implemented; this image pipeline requires a finite image plane, length-based pixel pitch and PSF. Add finite reimaging optics or use the supported angular PSF/MTF analyses.",
+    "Chinese": "尚未实现无焦角域图像模拟；当前流程需要有限像面、长度单位的像素间距和PSF。请添加有限再成像光学系统，或使用已支持的角域PSF/MTF分析。",
+    "English": "Afocal angular image simulation is not implemented; this image pipeline requires a finite image plane, length-based pixel pitch and PSF. Add finite reimaging optics or use the supported angular PSF/MTF analyses.",
+    "Japanese": "アフォーカル角領域の画像シミュレーションは未実装です。この処理には有限像面、長さ単位の画素間隔とPSFが必要です。有限の再結像光学系を追加するか、対応する角領域PSF/MTF解析を使用してください。"
+  },
+  {
     "Source": "AutoLens 使用实体光阑和光线瞄准。",
     "Chinese": "AutoLens 使用实体光阑和光线瞄准。",
     "English": "AutoLens requires a physical stop and ray aiming.",
@@ -432,6 +444,18 @@
     "Japanese": "B 表面欠陥"
   },
   {
+    "Source": "BSDF 光谱与校准",
+    "Chinese": "BSDF 光谱与校准",
+    "English": "BSDF spectrum and calibration",
+    "Japanese": "BSDF のスペクトルと校正"
+  },
+  {
+    "Source": "BSDF 文件",
+    "Chinese": "BSDF 文件",
+    "English": "BSDF file",
+    "Japanese": "BSDF ファイル"
+  },
+  {
     "Source": "BSDF：{0}",
     "Chinese": "BSDF：{0}",
     "English": "BSDF: {0}",
@@ -508,6 +532,12 @@
     "Chinese": "Cornell 对数角插值（新模型）",
     "English": "Cornell Log-Angle Interpolation (New Model)",
     "Japanese": "Cornell対数角度補間（新モデル）"
+  },
+  {
+    "Source": "Cornell 导入选项",
+    "Chinese": "Cornell 导入选项",
+    "English": "Cornell import options",
+    "Japanese": "Cornell インポートオプション"
   },
   {
     "Source": "Cosine 指数",
@@ -1596,6 +1626,12 @@
     "Japanese": "光源 Y"
   },
   {
+    "Source": "Speos 导入选项",
+    "Chinese": "Speos 导入选项",
+    "English": "Speos import options",
+    "Japanese": "Speos インポートオプション"
+  },
+  {
     "Source": "Speos 显式镜面锥（覆盖文件设置）",
     "Chinese": "Speos 显式镜面锥（覆盖文件设置）",
     "English": "Speos explicit peak cone (override file)",
@@ -1806,10 +1842,22 @@
     "Japanese": "X 瞳（正規化）"
   },
   {
+    "Source": "X 内半宽 (mm)",
+    "Chinese": "X 内半宽 (mm)",
+    "English": "Inner X half-width (mm)",
+    "Japanese": "X 内側半幅 (mm)"
+  },
+  {
     "Source": "X 分辨率",
     "Chinese": "X 分辨率",
     "English": "X Resolution",
     "Japanese": "X 解像度"
+  },
+  {
+    "Source": "X 半宽 (mm)",
+    "Chinese": "X 半宽 (mm)",
+    "English": "X half-width (mm)",
+    "Japanese": "X 半幅 (mm)"
   },
   {
     "Source": "X 半径 (mm)",
@@ -1834,6 +1882,18 @@
     "Chinese": "X 圆锥系数",
     "English": "X Conic Constant",
     "Japanese": "X円錐定数"
+  },
+  {
+    "Source": "X 外半宽 (mm)",
+    "Chinese": "X 外半宽 (mm)",
+    "English": "Outer X half-width (mm)",
+    "Japanese": "X 外側半幅 (mm)"
+  },
+  {
+    "Source": "X 扇形",
+    "Chinese": "X 扇形",
+    "English": "X fan",
+    "Japanese": "X ファン"
   },
   {
     "Source": "X 权重",
@@ -1932,6 +1992,12 @@
     "Japanese": "XFIE · X 視野"
   },
   {
+    "Source": "XY 扇形",
+    "Chinese": "XY 扇形",
+    "English": "XY fan",
+    "Japanese": "XY ファン"
+  },
+  {
     "Source": "XYZ 辐射度校准",
     "Chinese": "XYZ 辐射度校准",
     "English": "XYZ radiometric calibration",
@@ -2028,10 +2094,22 @@
     "Japanese": "Y 瞳（正規化）"
   },
   {
+    "Source": "Y 内半宽 (mm)",
+    "Chinese": "Y 内半宽 (mm)",
+    "English": "Inner Y half-width (mm)",
+    "Japanese": "Y 内側半幅 (mm)"
+  },
+  {
     "Source": "Y 分辨率",
     "Chinese": "Y 分辨率",
     "English": "Y Resolution",
     "Japanese": "Y 解像度"
+  },
+  {
+    "Source": "Y 半宽 (mm)",
+    "Chinese": "Y 半宽 (mm)",
+    "English": "Y half-width (mm)",
+    "Japanese": "Y 半幅 (mm)"
   },
   {
     "Source": "Y 半径 (mm)",
@@ -2056,6 +2134,18 @@
     "Chinese": "Y 发散半角 (°)",
     "English": "Y Divergence Half-Angle (°)",
     "Japanese": "Y発散半角 (°)"
+  },
+  {
+    "Source": "Y 外半宽 (mm)",
+    "Chinese": "Y 外半宽 (mm)",
+    "English": "Outer Y half-width (mm)",
+    "Japanese": "Y 外側半幅 (mm)"
+  },
+  {
+    "Source": "Y 扇形",
+    "Chinese": "Y 扇形",
+    "English": "Y fan",
+    "Japanese": "Y ファン"
   },
   {
     "Source": "Y 拉伸",
@@ -2638,6 +2728,18 @@
     "Chinese": "{0} 个对象 · {1} 个光源 · {2} 个探测器",
     "English": "Objects {0} · Sources {1} · Detectors {2}",
     "Japanese": "{0} オブジェクト · {1} 光源 · {2} 検出器"
+  },
+  {
+    "Source": "整机三维光线追迹",
+    "Chinese": "整机三维光线追迹",
+    "English": "Full-system 3D ray trace",
+    "Japanese": "全系の3D光線追跡"
+  },
+  {
+    "Source": "{0} 个对象 · 完整追迹不可用",
+    "Chinese": "{0} 个对象 · 完整追迹不可用",
+    "English": "{0} objects · Full tracing unavailable",
+    "Japanese": "{0} 個のオブジェクト · 完全な光線追跡は利用できません"
   },
   {
     "Source": "{0} 个折射率样本",
@@ -4200,6 +4302,12 @@
     "Japanese": "位置 (mm) / 傾斜 (°)"
   },
   {
+    "Source": "位置与倾斜",
+    "Chinese": "位置与倾斜",
+    "English": "Position and tilt",
+    "Japanese": "位置と傾斜"
+  },
+  {
     "Source": "位置与光斑尺寸使用实际光线落点。优化后用独立种子验证；公差保留全部制造抽样和失败原因。所有追迹与补偿共用总预算。",
     "Chinese": "位置与光斑尺寸使用实际光线落点。优化后用独立种子验证；公差保留全部制造抽样和失败原因。所有追迹与补偿共用总预算。",
     "English": "Position and spot size use actual ray intersections. Optimization is verified with an independent seed; tolerancing retains all manufacturing samples and failure reasons. All tracing and compensation share one total budget.",
@@ -4216,6 +4324,12 @@
     "Chinese": "低折射率 / 第一膜料",
     "English": "Low Index / First Film Material",
     "Japanese": "低屈折率 / 第1膜材料"
+  },
+  {
+    "Source": "余弦分布",
+    "Chinese": "余弦分布",
+    "English": "Cosine distribution",
+    "Japanese": "余弦分布"
   },
   {
     "Source": "余弦立方",
@@ -4950,6 +5064,12 @@
     "Japanese": "傾き"
   },
   {
+    "Source": "倾斜 (°)",
+    "Chinese": "倾斜 (°)",
+    "English": "Tilt (°)",
+    "Japanese": "傾斜 (°)"
+  },
+  {
     "Source": "倾斜 X",
     "Chinese": "倾斜 X",
     "English": "Tilt X",
@@ -5136,6 +5256,18 @@
     "Japanese": "停止または保存が未完了のためウィンドウを保持しています。エラーを確認してから終了してください。"
   },
   {
+    "Source": "停靠",
+    "Chinese": "停靠",
+    "English": "Dock",
+    "Japanese": "ドッキング"
+  },
+  {
+    "Source": "停靠为文档",
+    "Chinese": "停靠为文档",
+    "English": "Dock as document",
+    "Japanese": "ドキュメントとしてドッキング"
+  },
+  {
     "Source": "停靠全部镀膜面板",
     "Chinese": "停靠全部镀膜面板",
     "English": "Dock All Coating Panels",
@@ -5298,6 +5430,12 @@
     "Japanese": "画素面積とQE"
   },
   {
+    "Source": "像宽",
+    "Chinese": "像宽",
+    "English": "Image width",
+    "Japanese": "像幅"
+  },
+  {
     "Source": "像差",
     "Chinese": "像差",
     "English": "Aberration",
@@ -5436,6 +5574,12 @@
     "Japanese": "ピクセル幅"
   },
   {
+    "Source": "像素采样",
+    "Chinese": "像素采样",
+    "English": "Pixel sampling",
+    "Japanese": "ピクセルサンプリング"
+  },
+  {
     "Source": "像素间距 mm（0 自动）",
     "Chinese": "像素间距 mm（0 自动）",
     "English": "Pixel Pitch mm (0 = auto)",
@@ -5500,6 +5644,12 @@
     "Chinese": "像面采样间距",
     "English": "Image Sampling Pitch",
     "Japanese": "像面標本間隔"
+  },
+  {
+    "Source": "像面采样间距 (mrad，0 为自动)",
+    "Chinese": "像面采样间距 (mrad，0 为自动)",
+    "English": "Image sampling interval (mrad, 0 = auto)",
+    "Japanese": "像側サンプリング間隔 (mrad、0 = 自動)"
   },
   {
     "Source": "像面采样间距 (µm)",
@@ -5958,6 +6108,12 @@
     "Japanese": "光源とシーンのスペクトル"
   },
   {
+    "Source": "光源几何",
+    "Chinese": "光源几何",
+    "English": "Source geometry",
+    "Japanese": "光源の形状"
+  },
+  {
     "Source": "光源分析",
     "Chinese": "光源分析",
     "English": "Light Source Analysis",
@@ -6088,6 +6244,12 @@
     "Chinese": "光线像差图",
     "English": "Ray Fan",
     "Japanese": "光線収差図"
+  },
+  {
+    "Source": "光线分布",
+    "Chinese": "光线分布",
+    "English": "Ray distribution",
+    "Japanese": "光線分布"
   },
   {
     "Source": "光线分裂",
@@ -6516,6 +6678,12 @@
     "Japanese": "すべての面タイプ"
   },
   {
+    "Source": "全部浮动",
+    "Chinese": "全部浮动",
+    "English": "Float all",
+    "Japanese": "すべてフローティング"
+  },
+  {
     "Source": "全部独立浮动",
     "Chinese": "全部独立浮动",
     "English": "Float All",
@@ -6846,6 +7014,24 @@
     "Japanese": "閉じる"
   },
   {
+    "Source": "关闭上方标签页",
+    "Chinese": "关闭上方标签页",
+    "English": "Close tabs above",
+    "Japanese": "上のタブを閉じる"
+  },
+  {
+    "Source": "关闭下方标签页",
+    "Chinese": "关闭下方标签页",
+    "English": "Close tabs below",
+    "Japanese": "下のタブを閉じる"
+  },
+  {
+    "Source": "关闭其他标签页",
+    "Chinese": "关闭其他标签页",
+    "English": "Close other tabs",
+    "Japanese": "他のタブを閉じる"
+  },
+  {
     "Source": "关闭其他页",
     "Chinese": "关闭其他页",
     "English": "Close Other Pages",
@@ -6862,6 +7048,24 @@
     "Chinese": "关闭原图",
     "English": "Close Image",
     "Japanese": "原図を閉じる"
+  },
+  {
+    "Source": "关闭右侧标签页",
+    "Chinese": "关闭右侧标签页",
+    "English": "Close tabs to the right",
+    "Japanese": "右側のタブを閉じる"
+  },
+  {
+    "Source": "关闭左侧标签页",
+    "Chinese": "关闭左侧标签页",
+    "English": "Close tabs to the left",
+    "Japanese": "左側のタブを閉じる"
+  },
+  {
+    "Source": "关闭所有标签页",
+    "Chinese": "关闭所有标签页",
+    "English": "Close all tabs",
+    "Japanese": "すべてのタブを閉じる"
   },
   {
     "Source": "关闭未完成：{0}",
@@ -6924,10 +7128,22 @@
     "Japanese": "互換用に保持"
   },
   {
+    "Source": "兼容前向圆锥",
+    "Chinese": "兼容前向圆锥",
+    "English": "Legacy forward cone",
+    "Japanese": "従来の前方円錐"
+  },
+  {
     "Source": "兼容圆锥半角 (°)",
     "Chinese": "兼容圆锥半角 (°)",
     "English": "Compatibility Cone Half-Angle (°)",
     "Japanese": "互換円錐半角 (°)"
+  },
+  {
+    "Source": "兼容均匀圆锥",
+    "Chinese": "兼容均匀圆锥",
+    "English": "Legacy uniform cone",
+    "Japanese": "従来の均一円錐"
   },
   {
     "Source": "内容",
@@ -7170,6 +7386,12 @@
     "Japanese": "加工形状の指標"
   },
   {
+    "Source": "几何参数",
+    "Chinese": "几何参数",
+    "English": "Geometry parameters",
+    "Japanese": "形状パラメーター"
+  },
+  {
     "Source": "几何图像分析",
     "Chinese": "几何图像分析",
     "English": "Geometric Image Analysis",
@@ -7228,6 +7450,12 @@
     "Chinese": "几何结果乘以衍射极限包络",
     "English": "Multiply Geometric Result by Diffraction Envelope",
     "Japanese": "幾何結果に回折限界包絡線を乗算"
+  },
+  {
+    "Source": "几何预览",
+    "Chinese": "几何预览",
+    "English": "Geometry preview",
+    "Japanese": "形状プレビュー"
   },
   {
     "Source": "出射介质",
@@ -7728,6 +7956,18 @@
     "Japanese": "前側円錐定数"
   },
   {
+    "Source": "前端 Z (mm)",
+    "Chinese": "前端 Z (mm)",
+    "English": "Front Z (mm)",
+    "Japanese": "前端 Z (mm)"
+  },
+  {
+    "Source": "前端半径 (mm)",
+    "Chinese": "前端半径 (mm)",
+    "English": "Front Radius (mm)",
+    "Japanese": "前端半径 (mm)"
+  },
+  {
     "Source": "前表面",
     "Chinese": "前表面",
     "English": "Front surface",
@@ -7792,6 +8032,12 @@
     "Chinese": "剩余预算不足完整试验与终验",
     "English": "Insufficient Budget for a Complete Trial and Validation",
     "Japanese": "完全な試行と最終検証の予算が不足"
+  },
+  {
+    "Source": "剪切",
+    "Chinese": "剪切",
+    "English": "Cut",
+    "Japanese": "切り取り"
   },
   {
     "Source": "剪切膜层",
@@ -7902,6 +8148,12 @@
     "Japanese": "内容"
   },
   {
+    "Source": "包含对象",
+    "Chinese": "包含对象",
+    "English": "Inside object",
+    "Japanese": "包含物体"
+  },
+  {
     "Source": "包含测试版",
     "Chinese": "包含测试版",
     "English": "Include test releases",
@@ -7990,6 +8242,12 @@
     "Chinese": "单位换算保持实际尺寸不变，镜头数据表使用新单位；分析使用各自标注的单位。",
     "English": "Unit conversion keeps physical dimensions unchanged. The lens data editor uses the new units; each analysis keeps its stated units.",
     "Japanese": "単位換算では実際の寸法は変わりません。レンズデータ表には新しい単位を使い、解析は各表示単位を維持します。"
+  },
+  {
+    "Source": "单位是 {0}。    图例对应于波长",
+    "Chinese": "单位是 {0}。    图例对应于波长",
+    "English": "Units: {0}.    Legend identifies wavelength",
+    "Japanese": "単位: {0}。    凡例は波長を示します"
   },
   {
     "Source": "单位：DIP",
@@ -8248,6 +8506,12 @@
     "Chinese": "原始尺寸 100%",
     "English": "Actual Size 100%",
     "Japanese": "原寸 100%"
+  },
+  {
+    "Source": "原始文件",
+    "Chinese": "原始文件",
+    "English": "Source file",
+    "Japanese": "元のファイル"
   },
   {
     "Source": "原始设计流程",
@@ -8514,6 +8778,12 @@
     "Japanese": "基準光路長"
   },
   {
+    "Source": "参考对象",
+    "Chinese": "参考对象",
+    "English": "Reference object",
+    "Japanese": "参照物体"
+  },
+  {
     "Source": "参考成本",
     "Chinese": "参考成本",
     "English": "Relative Cost",
@@ -8722,6 +8992,12 @@
     "Chinese": "反向极限：RMS 和系统评价函数为上限，MTF 为下限。反向增量：RMS 和系统评价值允许增加，MTF 允许下降；逐视场模式按每个视场的名义值反求。满足目标的公差不会放宽。",
     "English": "Inverse limits are upper bounds for RMS and system merit and lower bounds for MTF. Increments allow RMS and merit to increase or MTF to decrease. Per-field mode uses each field’s nominal value. Passing tolerances are retained.",
     "Japanese": "逆解析の限界は RMS とシステム評価値では上限、MTF では下限です。増分は RMS と評価値の増加、または MTF の低下を許容します。視野別モードでは各視野の公称値を使います。合格した公差は維持します。"
+  },
+  {
+    "Source": "反射",
+    "Chinese": "反射",
+    "English": "Reflection",
+    "Japanese": "反射"
   },
   {
     "Source": "反射器",
@@ -8988,6 +9264,12 @@
     "Japanese": "読み取り専用グラフです。全サンプルは解析結果のデータページで確認できます。"
   },
   {
+    "Source": "只读对象表 · {0} 个对象 · 完整追迹不可用",
+    "Chinese": "只读对象表 · {0} 个对象 · 完整追迹不可用",
+    "English": "Read-only object table · {0} objects · full tracing unavailable",
+    "Japanese": "読み取り専用の物体表 · {0} 個の物体 · 完全な追跡は使用不可"
+  },
+  {
     "Source": "只读记录已载入，当前搜索任务保持不变",
     "Chinese": "只读记录已载入，当前搜索任务保持不变",
     "English": "Read-only record loaded; current search is unchanged",
@@ -9082,6 +9364,12 @@
     "Chinese": "可选阶段验收挤占补偿额度时延后检查，仍保留最终独立验收",
     "English": "Defer an optional stage check when it would consume compensation budget; retain independent final validation",
     "Japanese": "任意の段階検証が補償枠を消費する場合は延期します。最終の独立検証は保持します"
+  },
+  {
+    "Source": "右侧",
+    "Chinese": "右侧",
+    "English": "Right",
+    "Japanese": "右"
   },
   {
     "Source": "右表面（S2）",
@@ -9228,6 +9516,18 @@
     "Japanese": "後側円錐定数"
   },
   {
+    "Source": "后端 Z (mm)",
+    "Chinese": "后端 Z (mm)",
+    "English": "Rear Z (mm)",
+    "Japanese": "後端 Z (mm)"
+  },
+  {
+    "Source": "后端半径 (mm)",
+    "Chinese": "后端半径 (mm)",
+    "English": "Rear Radius (mm)",
+    "Japanese": "後端半径 (mm)"
+  },
+  {
     "Source": "后表面",
     "Chinese": "后表面",
     "English": "Back surface",
@@ -9270,10 +9570,58 @@
     "Japanese": "背面"
   },
   {
+    "Source": "向上滚动",
+    "Chinese": "向上滚动",
+    "English": "Scroll up",
+    "Japanese": "上にスクロール"
+  },
+  {
+    "Source": "向上翻页",
+    "Chinese": "向上翻页",
+    "English": "Page up",
+    "Japanese": "1 ページ上へ"
+  },
+  {
+    "Source": "向下滚动",
+    "Chinese": "向下滚动",
+    "English": "Scroll down",
+    "Japanese": "下にスクロール"
+  },
+  {
+    "Source": "向下翻页",
+    "Chinese": "向下翻页",
+    "English": "Page down",
+    "Japanese": "1 ページ下へ"
+  },
+  {
+    "Source": "向右滚动",
+    "Chinese": "向右滚动",
+    "English": "Scroll right",
+    "Japanese": "右にスクロール"
+  },
+  {
+    "Source": "向右翻页",
+    "Chinese": "向右翻页",
+    "English": "Page right",
+    "Japanese": "1 ページ右へ"
+  },
+  {
     "Source": "向导摘要",
     "Chinese": "向导摘要",
     "English": "Wizard Summary",
     "Japanese": "ウィザードの概要"
+  },
+  {
+    "Source": "向左滚动",
+    "Chinese": "向左滚动",
+    "English": "Scroll left",
+    "Japanese": "左にスクロール"
+  },
+  {
+    "Source": "向左翻页",
+    "Chinese": "向左翻页",
+    "English": "Page left",
+    "Japanese": "1 ページ左へ"
   },
   {
     "Source": "向量",
@@ -9340,6 +9688,12 @@
     "Chinese": "启用瞳倍率恢复会同时启用矩阵自动求导；关闭自动求导会关闭瞳倍率恢复",
     "English": "Enabling pupil restoration also enables automatic matrix derivatives; disabling those derivatives turns pupil restoration off",
     "Japanese": "瞳倍率の復元は行列の自動微分も有効にします。自動微分を解除すると瞳倍率の復元も解除します"
+  },
+  {
+    "Source": "吸收",
+    "Chinese": "吸收",
+    "English": "Absorption",
+    "Japanese": "吸収"
   },
   {
     "Source": "吸收率",
@@ -9702,6 +10056,12 @@
     "Japanese": "円錐半角 (°)"
   },
   {
+    "Source": "圆锥曲面",
+    "Chinese": "圆锥曲面",
+    "English": "Conic surface",
+    "Japanese": "円錐曲面"
+  },
+  {
     "Source": "圆锥系数",
     "Chinese": "圆锥系数",
     "English": "Conic",
@@ -9888,6 +10248,12 @@
     "Japanese": "均質性と脈理"
   },
   {
+    "Source": "均匀球面分布",
+    "Chinese": "均匀球面分布",
+    "English": "Uniform sphere distribution",
+    "Japanese": "均一球面分布"
+  },
+  {
     "Source": "均匀：±范围；正态：1σ。所有膜层参与制造公差，固定设置仅限制优化。",
     "Chinese": "均匀：±范围；正态：1σ。所有膜层参与制造公差，固定设置仅限制优化。",
     "English": "Uniform: ±range; normal: 1σ. Manufacturing tolerances include all layers; fixed settings constrain optimization only.",
@@ -9910,6 +10276,12 @@
     "Chinese": "坐标参考",
     "English": "Coordinate reference",
     "Japanese": "座標参照"
+  },
+  {
+    "Source": "坐标参考仅定义位置与方向，不参与表面求交。",
+    "Chinese": "坐标参考仅定义位置与方向，不参与表面求交。",
+    "English": "A coordinate reference defines position and orientation without surface intersections.",
+    "Japanese": "座標基準は位置と方向のみを定義し、表面との交差計算には参加しません。"
   },
   {
     "Source": "坐标模式搜索",
@@ -10312,6 +10684,12 @@
     "Chinese": "多布局厚透镜构造：先通过几何再补偿",
     "English": "Thick Layout Search: Geometry before Refinement",
     "Japanese": "厚レンズ配置探索：幾何条件を満たしてから補償"
+  },
+  {
+    "Source": "多文档窗口（MDI）",
+    "Chinese": "多文档窗口（MDI）",
+    "English": "Multiple documents (MDI)",
+    "Japanese": "マルチドキュメント（MDI）"
   },
   {
     "Source": "多结构候选竞争与分阶段优化",
@@ -12042,6 +12420,12 @@
     "Japanese": "加工注記"
   },
   {
+    "Source": "左侧",
+    "Chinese": "左侧",
+    "English": "Left",
+    "Japanese": "左"
+  },
+  {
     "Source": "左列（从 0 起）",
     "Chinese": "左列（从 0 起）",
     "English": "Left column (from 0)",
@@ -12474,6 +12858,12 @@
     "Japanese": "レイアウト光線の準備失敗：{0}"
   },
   {
+    "Source": "布局光线：{0} 条分支 · {1} 段；分析尚未运行",
+    "Chinese": "布局光线：{0} 条分支 · {1} 段；分析尚未运行",
+    "English": "Layout rays: {0} branches · {1} segments; analysis not run",
+    "Japanese": "レイアウト光線：分岐 {0} · 線分 {1}；解析未実行"
+  },
+  {
     "Source": "布局射线数",
     "Chinese": "布局射线数",
     "English": "Layout Ray Count",
@@ -12490,6 +12880,12 @@
     "Chinese": "布局未完成：{0}",
     "English": "Layout incomplete: {0}",
     "Japanese": "レイアウト未完了：{0}"
+  },
+  {
+    "Source": "布局模式",
+    "Chinese": "布局模式",
+    "English": "Layout Mode",
+    "Japanese": "レイアウトモード"
   },
   {
     "Source": "布局结果与当前场景一致",
@@ -13686,6 +14082,12 @@
     "Japanese": "Huygens 画素間隔 (mm)"
   },
   {
+    "Source": "惠更斯像素间距 (mrad)",
+    "Chinese": "惠更斯像素间距 (mrad)",
+    "English": "Huygens pixel pitch (mrad)",
+    "Japanese": "ホイヘンス画素間隔 (mrad)"
+  },
+  {
     "Source": "惠更斯离焦 MTF",
     "Chinese": "惠更斯离焦 MTF",
     "English": "Huygens Through-Focus MTF",
@@ -14220,6 +14622,12 @@
     "Japanese": "投影：第一角法"
   },
   {
+    "Source": "折射",
+    "Chinese": "折射",
+    "English": "Refraction",
+    "Japanese": "屈折"
+  },
+  {
     "Source": "折射率",
     "Chinese": "折射率",
     "English": "Refractive Index",
@@ -14730,6 +15138,12 @@
     "Japanese": "検出器の選択が変更されました。NSC結果を読み込んでください。"
   },
   {
+    "Source": "探测设置",
+    "Chinese": "探测设置",
+    "English": "Detection settings",
+    "Japanese": "検出設定"
+  },
+  {
     "Source": "探测面宽度 (mm)",
     "Chinese": "探测面宽度 (mm)",
     "English": "Detector width (mm)",
@@ -15034,6 +15448,12 @@
     "Chinese": "散射光线",
     "English": "Scatter rays",
     "Japanese": "散乱光線"
+  },
+  {
+    "Source": "散射材料轴",
+    "Chinese": "散射材料轴",
+    "English": "Scattering material axis",
+    "Japanese": "散乱材料軸"
   },
   {
     "Source": "散射统计为筛选前全部交互，含重复反弹。",
@@ -15366,10 +15786,22 @@
     "Japanese": "新規グループ"
   },
   {
+    "Source": "新建垂直文档停靠组",
+    "Chinese": "新建垂直文档停靠组",
+    "English": "New Vertical Document Dock",
+    "Japanese": "新しい垂直ドキュメントドック"
+  },
+  {
     "Source": "新建子分组",
     "Chinese": "新建子分组",
     "English": "New subfolder",
     "Japanese": "新規サブグループ"
+  },
+  {
+    "Source": "新建水平文档停靠组",
+    "Chinese": "新建水平文档停靠组",
+    "English": "New Horizontal Document Dock",
+    "Japanese": "新しい水平ドキュメントドック"
   },
   {
     "Source": "新建示例任务",
@@ -16230,6 +16662,12 @@
     "Japanese": "曲率半径"
   },
   {
+    "Source": "曲率半径 (mm)",
+    "Chinese": "曲率半径 (mm)",
+    "English": "Radius of curvature (mm)",
+    "Japanese": "曲率半径 (mm)"
+  },
+  {
     "Source": "曲率半径 mm",
     "Chinese": "曲率半径 mm",
     "English": "Radius of Curvature mm",
@@ -16702,6 +17140,18 @@
     "Chinese": "最大频率 (cycles/mm，0=自动)",
     "English": "Maximum Frequency (cycles/mm, 0 = auto)",
     "Japanese": "最大空間周波数 (cycles/mm、0 = 自動)"
+  },
+  {
+    "Source": "最大频率 ({0}，0 为默认)",
+    "Chinese": "最大频率 ({0}，0 为默认)",
+    "English": "Maximum frequency ({0}, 0 = default)",
+    "Japanese": "最大周波数 ({0}、0 = 既定)"
+  },
+  {
+    "Source": "最大频率 ({0}，0=自动)",
+    "Chinese": "最大频率 ({0}，0=自动)",
+    "English": "Maximum frequency ({0}, 0 = auto)",
+    "Japanese": "最大周波数 ({0}、0 = 自動)"
   },
   {
     "Source": "最大频率（0=截止）",
@@ -17286,6 +17736,12 @@
     "Japanese": "材料ID"
   },
   {
+    "Source": "材料与交互",
+    "Chinese": "材料与交互",
+    "English": "Material and interaction",
+    "Japanese": "材料と相互作用"
+  },
+  {
     "Source": "材料公差",
     "Chinese": "材料公差",
     "English": "Material Tolerances",
@@ -17656,6 +18112,18 @@
     "Chinese": "标签布局",
     "English": "Tabbed Layout",
     "Japanese": "タブ表示"
+  },
+  {
+    "Source": "标签页位置",
+    "Chinese": "标签页位置",
+    "English": "Tab Layout",
+    "Japanese": "タブの配置"
+  },
+  {
+    "Source": "标签页模式",
+    "Chinese": "标签页模式",
+    "English": "Tabbed",
+    "Japanese": "タブ形式"
   },
   {
     "Source": "标记 * 的项为源记录额外系数，未参与当前公式计算。",
@@ -18052,6 +18520,12 @@
     "Chinese": "正在准备原版随机起点…",
     "English": "Preparing the original-protocol random start…",
     "Japanese": "原版フローのランダム初期形状を準備中…"
+  },
+  {
+    "Source": "正在准备布局光线…",
+    "Chinese": "正在准备布局光线…",
+    "English": "Preparing layout rays…",
+    "Japanese": "レイアウト光線を準備しています…"
   },
   {
     "Source": "正在准备更新，请稍候。",
@@ -19058,7 +19532,7 @@
   {
     "Source": "波长编号",
     "Chinese": "波长编号",
-    "English": "Wavelength Number",
+    "English": "Wavelength number",
     "Japanese": "波長番号"
   },
   {
@@ -19228,6 +19702,12 @@
     "Chinese": "浏览文件",
     "English": "Browse Files",
     "Japanese": "ファイルを参照"
+  },
+  {
+    "Source": "浮动",
+    "Chinese": "浮动",
+    "English": "Float",
+    "Japanese": "フローティング"
   },
   {
     "Source": "浮动当前镀膜面板",
@@ -19504,6 +19984,36 @@
     "Chinese": "滑块",
     "English": "Slider",
     "Japanese": "スライダー"
+  },
+  {
+    "Source": "滚动到底部",
+    "Chinese": "滚动到底部",
+    "English": "Bottom",
+    "Japanese": "末尾にスクロール"
+  },
+  {
+    "Source": "滚动到最右侧",
+    "Chinese": "滚动到最右侧",
+    "English": "Right edge",
+    "Japanese": "右端にスクロール"
+  },
+  {
+    "Source": "滚动到最左侧",
+    "Chinese": "滚动到最左侧",
+    "English": "Left edge",
+    "Japanese": "左端にスクロール"
+  },
+  {
+    "Source": "滚动到此处",
+    "Chinese": "滚动到此处",
+    "English": "Scroll here",
+    "Japanese": "ここにスクロール"
+  },
+  {
+    "Source": "滚动到顶部",
+    "Chinese": "滚动到顶部",
+    "English": "Top",
+    "Japanese": "先頭にスクロール"
   },
   {
     "Source": "滚轮缩放 · 拖动平移 · 双击复位 · 悬停读数",
@@ -20790,6 +21300,12 @@
     "Japanese": "デフォーカス密度"
   },
   {
+    "Source": "离焦步长（无焦像面 mD／其余 µm）",
+    "Chinese": "离焦步长（无焦像面 mD／其余 µm）",
+    "English": "Defocus step (afocal image mD / other surfaces µm)",
+    "Japanese": "デフォーカス刻み（アフォーカル像面 mD／他の面 µm）"
+  },
+  {
     "Source": "离焦点列图",
     "Chinese": "离焦点列图",
     "English": "Through-Focus Spot Diagram",
@@ -20932,6 +21448,12 @@
     "Chinese": "空间频率 (cycles/mm，0=5%截止)",
     "English": "Spatial Frequency (cycles/mm, 0 = 5% cutoff)",
     "Japanese": "空間周波数 (cycles/mm、0 = 遮断の 5%)"
+  },
+  {
+    "Source": "空间频率 ({0})",
+    "Chinese": "空间频率 ({0})",
+    "English": "Spatial frequency ({0})",
+    "Japanese": "空間周波数 ({0})"
   },
   {
     "Source": "空间频率 1 (cycles/mm)",
@@ -21486,6 +22008,18 @@
     "Japanese": "ワイヤーフレーム"
   },
   {
+    "Source": "组件处方",
+    "Chinese": "组件处方",
+    "English": "Assembly prescription",
+    "Japanese": "光学アセンブリの設計データ"
+  },
+  {
+    "Source": "组内坐标 · 显示 {0}/{1} 个对象",
+    "Chinese": "组内坐标 · 显示 {0}/{1} 个对象",
+    "English": "Group coordinates · showing {0} of {1} objects",
+    "Japanese": "グループ座標 · {1} 個中 {0} 個の物体を表示"
+  },
+  {
     "Source": "细",
     "Chinese": "细",
     "English": "Thin",
@@ -21676,6 +22210,12 @@
     "Chinese": "结果 · 0 行",
     "English": "Results · 0 Rows",
     "Japanese": "結果 · 0行"
+  },
+  {
+    "Source": "结果不可用",
+    "Chinese": "结果不可用",
+    "English": "Result unavailable",
+    "Japanese": "結果を利用できません"
   },
   {
     "Source": "结果代码",
@@ -21946,6 +22486,12 @@
     "Chinese": "网格",
     "English": "Grid",
     "Japanese": "グリッド"
+  },
+  {
+    "Source": "网格信息",
+    "Chinese": "网格信息",
+    "English": "Mesh information",
+    "Japanese": "メッシュ情報"
   },
   {
     "Source": "网格尺寸",
@@ -22362,6 +22908,12 @@
     "Japanese": "自動範囲"
   },
   {
+    "Source": "自动隐藏",
+    "Chinese": "自动隐藏",
+    "English": "Auto hide",
+    "Japanese": "自動的に隠す"
+  },
+  {
     "Source": "自动（优先 GPU）",
     "Chinese": "自动（优先 GPU）",
     "English": "Automatic (Prefer GPU)",
@@ -22540,6 +23092,12 @@
     "Chinese": "蓝色",
     "English": "Blue",
     "Japanese": "青"
+  },
+  {
+    "Source": "虚拟点",
+    "Chinese": "虚拟点",
+    "English": "Virtual point",
+    "Japanese": "仮想点"
   },
   {
     "Source": "虚拟点距离 (mm)",
@@ -22782,6 +23340,12 @@
     "Japanese": "面 {0} · GRIN材料"
   },
   {
+    "Source": "表面 {0} · {1}",
+    "Chinese": "表面 {0} · {1}",
+    "English": "Surface {0} · {1}",
+    "Japanese": "面 {0} · {1}"
+  },
+  {
     "Source": "表面 {0} · {1}\n{2}：{3}",
     "Chinese": "表面 {0} · {1}\n{2}：{3}",
     "English": "Surface {0} · {1}\n{2}: {3}",
@@ -23010,6 +23574,12 @@
     "Japanese": "面座標：—"
   },
   {
+    "Source": "表面处方",
+    "Chinese": "表面处方",
+    "English": "Surface prescription",
+    "Japanese": "面の設計データ"
+  },
+  {
     "Source": "表面属性",
     "Chinese": "表面属性",
     "English": "Surface Properties",
@@ -23020,6 +23590,12 @@
     "Chinese": "表面序号",
     "English": "Surface Number",
     "Japanese": "面番号"
+  },
+  {
+    "Source": "表面散射",
+    "Chinese": "表面散射",
+    "English": "Surface scattering",
+    "Japanese": "表面散乱"
   },
   {
     "Source": "表面数",
@@ -23478,6 +24054,12 @@
     "Japanese": "角度"
   },
   {
+    "Source": "角域宽度",
+    "Chinese": "角域宽度",
+    "English": "Angular extent",
+    "Japanese": "角領域幅"
+  },
+  {
     "Source": "角度",
     "Chinese": "角度",
     "English": "Angle",
@@ -23494,6 +24076,12 @@
     "Chinese": "角度公差 (°)",
     "English": "Angular Tolerance (°)",
     "Japanese": "角度公差 (°)"
+  },
+  {
+    "Source": "角度分布",
+    "Chinese": "角度分布",
+    "English": "Angular distribution",
+    "Japanese": "角度分布"
   },
   {
     "Source": "角色",
@@ -24114,6 +24702,12 @@
     "Japanese": "このパラメータはピックアップまたはソルブで制御されています。"
   },
   {
+    "Source": "该数值由求解控制，请修改驱动参数。",
+    "Chinese": "该数值由求解控制，请修改驱动参数。",
+    "English": "This value is controlled by a solve. Edit its driving parameter.",
+    "Japanese": "この値はソルブで制御されています。駆動パラメーターを変更してください。"
+  },
+  {
     "Source": "该表面正被坐标返回或参数拾取引用，请先修改引用。",
     "Chinese": "该表面正被坐标返回或参数拾取引用，请先修改引用。",
     "English": "This surface is referenced by a coordinate return or parameter pickup. Update the reference first.",
@@ -24426,6 +25020,12 @@
     "Japanese": "有効な整数を入力してください。"
   },
   {
+    "Source": "请输入有限数值。",
+    "Chinese": "请输入有限数值。",
+    "English": "Enter a finite number.",
+    "Japanese": "有限の数値を入力してください。"
+  },
+  {
     "Source": "请输入有限数值；曲率单位为 mm⁻¹，厚度和半口径为 mm。",
     "Chinese": "请输入有限数值；曲率单位为 mm⁻¹，厚度和半口径为 mm。",
     "English": "Enter a finite number; curvature is in mm⁻¹, thickness and semi-diameter in mm.",
@@ -24580,6 +25180,12 @@
     "Chinese": "质心",
     "English": "Centroid",
     "Japanese": "重心"
+  },
+  {
+    "Source": "质心偏移（相对主光线）",
+    "Chinese": "质心偏移（相对主光线）",
+    "English": "Centroid offset (relative to chief ray)",
+    "Japanese": "重心オフセット（主光線基準）"
   },
   {
     "Source": "质心参考球波前",
@@ -25434,6 +26040,12 @@
     "Japanese": "追跡制限"
   },
   {
+    "Source": "追迹限制",
+    "Chinese": "追迹限制",
+    "English": "Trace limitations",
+    "Japanese": "追跡の制限"
+  },
+  {
     "Source": "退出",
     "Chinese": "退出",
     "English": "Exit",
@@ -26188,6 +26800,12 @@
     "Chinese": "锥形到下表面",
     "English": "Tapered to next surface",
     "Japanese": "次の面までテーパー状に"
+  },
+  {
+    "Source": "锥形薄壳",
+    "Chinese": "锥形薄壳",
+    "English": "Conical Shell",
+    "Japanese": "円錐シェル"
   },
   {
     "Source": "镀膜",
@@ -27276,6 +27894,12 @@
     "Japanese": "上端行（0 始まり）"
   },
   {
+    "Source": "顶部",
+    "Chinese": "顶部",
+    "English": "Top",
+    "Japanese": "上"
+  },
+  {
     "Source": "项目",
     "Chinese": "项目",
     "English": "Item",
@@ -27556,6 +28180,12 @@
     "Chinese": "高斯光源",
     "English": "Gaussian source",
     "Japanese": "ガウス光源"
+  },
+  {
+    "Source": "高斯分布",
+    "Chinese": "高斯分布",
+    "English": "Gaussian distribution",
+    "Japanese": "ガウス分布"
   },
   {
     "Source": "高斯同心环 · 旧实验",

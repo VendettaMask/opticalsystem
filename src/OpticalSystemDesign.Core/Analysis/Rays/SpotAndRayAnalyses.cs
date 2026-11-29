@@ -191,34 +191,8 @@ public sealed class SpotDiagramAnalysis : BaseAnalysis
         if (!_settings.Pattern.Equals("hexapolar", StringComparison.OrdinalIgnoreCase)
             || optic.Apodization is not ZemaxApodization apodization) return null;
 
-        Func<double, double> radiusScale;
-        if (apodization is { Type: ZemaxApodizationType.Gaussian, Factor: > 0 })
-        {
-            var exponent = 2 * apodization.Factor;
-            var enclosed = -double.ExpM1(-exponent);
-            radiusScale = u => Math.Sqrt((-double.LogP1(-u * enclosed) / exponent) / u);
-        }
-        else if (apodization.Type == ZemaxApodizationType.CosineCubed
-            && optic.Aperture.Kind != ApertureKind.ObjectConeAngle)
-        {
-            var hypotenuse = double.Hypot(1, optic.SequentialRayTracer.RayGenerator.ApodizationMarginalSlope());
-            if (!(hypotenuse > 1) || !double.IsFinite(hypotenuse)) return null;
-            // Equal solid angle in a finite planar pupil. Invert the normalized
-            // radial CDF of (1 + slope² r²)^(-3/2), keeping the edge at r = 1.
-            var edgeCosine = 1 / hypotenuse;
-            radiusScale = u => Math.Sqrt((2 - u * (1 - edgeCosine)) / (1 + edgeCosine))
-                / (hypotenuse * (1 - u) + u);
-        }
-        else return null;
-
-        // SpotAnalysisEngine compensates the physical apodization in the
-        // statistics, because the remapped nodes already represent equal flux.
-        return ApertureSampler.GenerateHexapolarRings(_settings.RayDensity).Select(sample =>
-        {
-            var u = sample.X * sample.X + sample.Y * sample.Y;
-            var scale = u >= 1 ? 1 / Math.Sqrt(u) : u > 0 ? radiusScale(u) : 1;
-            return new PupilSample(sample.X * scale, sample.Y * scale, sample.Weight);
-        }).ToArray();
+        return SpotAnalysisEngine.EqualFluxPupilSamples(optic, apodization,
+            ApertureSampler.GenerateHexapolarRings(_settings.RayDensity));
     }
 
     private bool IsColorByField()

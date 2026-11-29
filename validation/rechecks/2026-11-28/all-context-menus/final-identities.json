@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-28",
+  "distinctTests": 34,
+  "passed": 34,
+  "latestFullBuild": "Blocked by running application file locks",
+  "files": [
+    {
+      "path": "src/OpticalSystemDesign.App/App.cs",
+      "sha256": "aad44c49ea1684b8827361c4f99866ba9f0553e72092452d175d832dd635f22a"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Services/UiLocalization.ContextMenuResources.cs",
+      "sha256": "6a860869458398ed6a4f37ffe4f180b6e47299a9852b046efbd97039eb382288"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Controls/DiagramViewportModeButton.cs",
+      "sha256": "6c60ba4161df19912f627fe12e0f9199a9407dd0cfd359016eb286ac47a7f37f"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Panels/LensEditorPanel.ContextMenu.cs",
+      "sha256": "f3419452af02dec1a82926b24c43c9fdc6ba481ba3f44d4fc41b334e4031d999"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Panels/UserGuidePanel.Pdf.cs",
+      "sha256": "599e303a45790f9d89ffded5a9b2e73eac7b72931b1cf04fe1279d196b20c34b"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Panels/Analysis/AnalysisPanel.CurveWidth.cs",
+      "sha256": "4e10d7aa9071bc63f8d27831798ec32af31f8261a6bcd4dda3bd38a6dec8dd2d"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Commands.cs",
+      "sha256": "05d350146c3c5f50b018477a7e9eaa2fb939abc638523b1cc71dd4cb3d31555e"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Docking.cs",
+      "sha256": "8e044615295a51ecb035f61d0bf4d4184d1b6db93c5009968868ac6aecdff8a7"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs",
+      "sha256": "66ddaa746e44ece7eb1bbbe563eb55f3e34110caf8016a91cda688d98f4d344e"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Results.cs",
+      "sha256": "c66a0b9885b1c60e1e15172e8020bb106b0ae35bea735a801e7d6c9eced3c0f4"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Spectrum.cs",
+      "sha256": "21f2da7066a633de245db2cdaab64fe44d93879d7f20396a3804291fbb835322"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Shell/MainWindow.Examples.cs",
+      "sha256": "bb9610e67aca126c9396d0792fcfb33b151529e2f8b9aaf4b34937f58d97acaa"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Shell/MainWindow.Workspace.cs",
+      "sha256": "65ea48faf6acb9677ef5b0206ed8816bada2f64105536259705c1ea6310ada29"
+    },
+    {
+      "path": "tools/OpticalSystemDesign.Localization/LocalizationExtractor.cs",
+      "sha256": "abad1784a4f891d0f3543123556df00b8a430a1d9a75fff3d5d5e8fd30248579"
+    },
+    {
+      "path": "tests/OpticalSystemDesign.Tests/ContextMenuLocalizationTests.cs",
+      "sha256": "d989d53ddec254bfb3452cc22b096867756454ed83906a2267b6129ed73da559"
+    },
+    {
+      "path": "localization/ui-presentation-translations.tsv",
+      "sha256": "62197855bcfe41cbfa97c2eb168b997cac61cbe3a1f2c05d0ec1c3b67318db51"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Assets/Localization/ui.catalog.json",
+      "sha256": "70892998f392c6c9c729a90b8cd5a5e3e21a4b64a5217d397789147a6c3bf625"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/bin/Release/net10.0/OpticalSystemDesign.App.dll",
+      "sha256": "5ba691970c6943ad215ebf0e7b6d3cae5d4defa84cc4c2a93eb0bff760b3e240"
+    },
+    {
+      "path": "tests/OpticalSystemDesign.Tests/bin/Release/net10.0/OpticalSystemDesign.App.dll",
+      "sha256": "5ba691970c6943ad215ebf0e7b6d3cae5d4defa84cc4c2a93eb0bff760b3e240"
+    },
+    {
+      "path": "tests/OpticalSystemDesign.Tests/bin/Release/net10.0/OpticalSystemDesign.Tests.dll",
+      "sha256": "fe2ceb1a52a631530baf4cad0db158e2173aa321b66c575d656d16c3da3964ec"
+    }
+  ]
+}

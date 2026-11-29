@@ -19,7 +19,7 @@ public sealed class GradientIndexMaterial : IMaterial
         if (name.Trim().Equals("Air", StringComparison.OrdinalIgnoreCase) || name.Trim().Equals("MIRROR", StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("GRIN 材料不能使用保留名称 Air 或 MIRROR。", nameof(name));
         ArgumentNullException.ThrowIfNull(profile);
-        if (profile is not (Gradient1IndexProfile or Gradient2IndexProfile or Gradient3IndexProfile or Gradient4IndexProfile or Gradient5IndexProfile or Gradient9IndexProfile or GridGradientIndexProfile))
+        if (profile is not (Gradient1IndexProfile or Gradient2IndexProfile or Gradient3IndexProfile or Gradient4IndexProfile or Gradient5IndexProfile or Gradient9IndexProfile or GradiumProfile or GridGradientIndexProfile))
             throw new NotSupportedException("GRIN 材料当前只接受可严格保存、不可变的 Gradient 1～5、9 分布。");
         if (!double.IsFinite(maximumPathLength) || maximumPathLength <= 0)
             throw new ArgumentOutOfRangeException(nameof(maximumPathLength));

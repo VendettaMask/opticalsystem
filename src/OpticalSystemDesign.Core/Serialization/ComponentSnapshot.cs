@@ -20,6 +20,35 @@ public sealed record ComponentSnapshot(
 
 public static partial class ComponentSnapshotFactory
 {
+    private static ComponentSnapshot WritePortGroup(NonSequentialGroupGeometry group)
+    {
+        var scene = group.CopyScene();
+        var text = scene.MeshAssets.ToDictionary(m => m.Id.ToString(), m => Convert.ToBase64String(m.CanonicalData.Span));
+        text["scene"] = System.Text.Json.JsonSerializer.Serialize(scene);
+        text["exit"] = System.Text.Json.JsonSerializer.Serialize(group.Exit);
+        var parts = group.VolumeMaterials.Select((m, i) => (Key: $"v{i}", Value: FromMaterial(m))).ToDictionary(p => p.Key, p => p.Value);
+        parts["entrance"] = FromGeometry(group.Entrance);
+        foreach (var (id, phase) in group.FrontDiffractions) parts[$"phase:{id}"] = FromInteraction(phase);
+        return new("nsc_group", new() { ["backPropagation"] = group.BackPropagation, ["glue"] = group.Glue, ["reverseRays"] = group.ReverseRays ? 1 : 0 }, text, parts);
+    }
+
+    private static NonSequentialGroupGeometry ReadPortGroup(ComponentSnapshot snapshot)
+    {
+        var scene = System.Text.Json.JsonSerializer.Deserialize<NonSequential.NonSequentialDocument>(snapshot.Text["scene"])
+            ?? throw new InvalidDataException("Missing NSC scene.");
+        foreach (var mesh in scene.MeshAssets.ToArray())
+            scene.AttachMeshAssetData(mesh.Id, Convert.FromBase64String(snapshot.Text[mesh.Id.ToString()]));
+        var exit = System.Text.Json.JsonSerializer.Deserialize<Coordinates.CoordinateSystem>(snapshot.Text["exit"])
+            ?? throw new InvalidDataException("Missing NSC exit port.");
+        return new(scene, exit, Enumerable.Range(0, scene.Objects.Count)
+            .Select(i => ToMaterial(snapshot.Children![$"v{i}"], "Air", new MaterialRegistry())).ToArray(),
+            snapshot.Children!.TryGetValue("entrance", out var entrance) ? ToGeometry(entrance, 0, 0) : new PlaneGeometry(),
+            snapshot.Numbers.GetValueOrDefault("backPropagation"), snapshot.Numbers.GetValueOrDefault("glue", 1e-6),
+            snapshot.Children.Where(k => k.Key.StartsWith("phase:", StringComparison.Ordinal))
+                .ToDictionary(k => Guid.Parse(k.Key[6..]), k => ToInteraction(k.Value, false)),
+            snapshot.Numbers.GetValueOrDefault("reverseRays") == 1);
+    }
+
     public static ComponentSnapshot? FromApodization(IApodizationModel? apodization)
     {
         return apodization switch
@@ -99,9 +128,11 @@ public static partial class ComponentSnapshotFactory
     {
         return geometry switch
         {
+            NonSequentialGroupGeometry group => WritePortGroup(group),
             PolygonGroupGeometry group => new ComponentSnapshot("polygon_group", new(),
                 new() { ["faces"] = System.Text.Json.JsonSerializer.Serialize(group.Faces) },
-                new() { ["volume"] = FromMaterial(group.VolumeMaterial) }),
+                group.VolumeMaterials.Select((m, i) => (Key: i == 0 ? "volume" : $"volume{i}", Value: FromMaterial(m)))
+                    .ToDictionary(v => v.Key, v => v.Value)),
             PlaneGeometry { ReferenceIncidenceNormal: { } referenceNormal } => new ComponentSnapshot("plane",
                 new() { ["referenceIncidenceNormalX"] = referenceNormal.X, ["referenceIncidenceNormalY"] = referenceNormal.Y, ["referenceIncidenceNormalZ"] = referenceNormal.Z }, new()),
             PlaneGeometry => ComponentSnapshot.Empty("plane"),
@@ -280,10 +311,12 @@ public static partial class ComponentSnapshotFactory
         var n = snapshot.Numbers;
         return snapshot.Kind switch
         {
+            "nsc_group" => ReadPortGroup(snapshot),
             "polygon_group" => new PolygonGroupGeometry(
                 System.Text.Json.JsonSerializer.Deserialize<PolygonGroupGeometry.Face[]>(snapshot.Text["faces"])
                     ?? throw new InvalidDataException("Missing polygon-group faces."),
-                ToMaterial(snapshot.Children!["volume"], "Air", new MaterialRegistry())),
+                Enumerable.Range(0, snapshot.Children!.Count).Select(i =>
+                    ToMaterial(snapshot.Children[i == 0 ? "volume" : $"volume{i}"], "Air", new MaterialRegistry())).ToArray()),
             "plane" => new PlaneGeometry(n.ContainsKey("referenceIncidenceNormalZ")
                 ? new Backend.Vector3D(n["referenceIncidenceNormalX"], n["referenceIncidenceNormalY"], n["referenceIncidenceNormalZ"]) : null),
             "concentric_zones" => ReadConcentricZones(snapshot),

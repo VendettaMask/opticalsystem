@@ -47,13 +47,14 @@ public sealed partial class OpticalSurface
         bool ignoreMaterialAbsorption = false,
         Func<RealRay, SurfaceInteractionContext, double>? surfacePhaseOpticalPath = null,
         bool useObjectConeIntersection = false,
-        FloatingConicEdge? floatingConicEdge = null, bool recordCompoundInteractions = false)
+        FloatingConicEdge? floatingConicEdge = null, bool recordCompoundInteractions = false,
+        bool capabilityPreflightCompleted = false, bool geometryOnly = false, double exitPortSemiDiameter = double.PositiveInfinity)
     {
-        OpticCapabilityPreflight.EnsureSurfaceSupported(this, OpticCapabilityOperation.RayTrace);
+        if (!capabilityPreflightCompleted) OpticCapabilityPreflight.EnsureSurfaceSupported(this, OpticCapabilityOperation.RayTrace);
         var ray = inputRay.Normalize();
         var continuesMedium = InteractionModel is CoordinateReferenceInteractionModel;
-        if (Geometry is OpticalSystemDesign.Core.Geometries.PolygonGroupGeometry group)
-            return group.Trace(this, ray, materialBefore, cumulativePathLength, cumulativeOpticalPathLength, ignoreMaterialAbsorption, recordCompoundInteractions);
+        if (Geometry is OpticalSystemDesign.Core.Geometries.MixedGroupGeometry group)
+            return group.Trace(this, ray, materialBefore, cumulativePathLength, cumulativeOpticalPathLength, ignoreMaterialAbsorption, recordCompoundInteractions, exitPortSemiDiameter);
         if (materialBefore is GradientIndexMaterial unlocated)
         {
             if (materialBeforeCoordinates is null)
@@ -83,21 +84,24 @@ public sealed partial class OpticalSurface
         double segmentOpticalPathLength;
         double refractiveIndexBefore;
         Vector3D localHit;
+        IReadOnlyList<GradientIndexPathPoint>? gradientPath = null;
         Vector3D? profileHit = null;
         double? incidenceCosineSquared = null;
         RayState propagated;
         if (materialBefore is LocatedGradientIndexMaterial located)
         {
             var material = located.Material;
+            var options = recordCompoundInteractions ? material.IntegrationOptions with { RetainPath = true } : material.IntegrationOptions;
             var result = located.LocalPosition is { } localStart
                 ? GradientIndexRayIntegrator.TraceToSurfaceFromLocal(material.Profile, located.Coordinates,
                     localStart, ray.Direction, ray.WavelengthNanometers, Geometry, CoordinateSystem,
-                    material.MaximumPathLength, material.IntegrationOptions, ComputationCancellation.Current)
+                    material.MaximumPathLength, options, ComputationCancellation.Current)
                 : GradientIndexRayIntegrator.TraceToSurface(material.Profile, located.Coordinates,
                     ray.Origin, ray.Direction, ray.WavelengthNanometers, Geometry, CoordinateSystem,
-                    material.MaximumPathLength, material.IntegrationOptions, ComputationCancellation.Current);
+                    material.MaximumPathLength, options, ComputationCancellation.Current);
             if (result.Termination != GradientIndexTermination.SurfaceReached)
                 return Miss(result.End.RefractiveIndex);
+            if (recordCompoundInteractions) gradientPath = result.Path;
             segmentLength = result.End.PathLength;
             segmentOpticalPathLength = result.End.OpticalPathLength;
             refractiveIndexBefore = result.End.RefractiveIndex;
@@ -197,7 +201,7 @@ public sealed partial class OpticalSurface
                     nextCumulativePathLength,
                     nextCumulativeOpticalPathLength,
                     RefractiveIndexBefore: refractiveIndexBefore,
-                    RefractiveIndexAfter: refractiveIndexAfter),
+                    RefractiveIndexAfter: refractiveIndexAfter) { GradientPath = gradientPath },
                 refractiveIndexBefore,
                 materialBefore,
                 null,
@@ -218,7 +222,7 @@ public sealed partial class OpticalSurface
                     nextCumulativePathLength, nextCumulativeOpticalPathLength,
                     IncidentDirection: propagated.Direction,
                     PhaseInclusiveOpticalPathLength: propagated.OpticalPathDifference,
-                    RefractiveIndexBefore: refractiveIndexBefore),
+                    RefractiveIndexBefore: refractiveIndexBefore) { GradientPath = gradientPath },
                 refractiveIndexBefore, materialBefore, null,
                 nextCumulativePathLength, nextCumulativeOpticalPathLength, !propagated.CanTrace);
         }
@@ -250,7 +254,7 @@ public sealed partial class OpticalSurface
             Origin = localHit,
             Direction = CoordinateSystem.ToLocalDirection(propagated.Direction)
         };
-        var interaction = Interact(localRay, context);
+        var interaction = Interact(localRay, context, geometryOnly);
         var coated = bypassCoating ? interaction.Ray : ApplyCoating(interaction.Ray,
             context with { IsReflective = interaction.Kind is RayInteractionKind.Reflected or RayInteractionKind.TotalInternalReflection });
         var outgoingMaterial = interaction.Kind == RayInteractionKind.Transmitted
@@ -294,7 +298,7 @@ public sealed partial class OpticalSurface
                 IncidentDirection: propagated.Direction,
                 PhaseInclusiveOpticalPathLength: traced.OpticalPathDifference,
                 RefractiveIndexBefore: refractiveIndexBefore,
-                RefractiveIndexAfter: refractiveIndexAfter),
+                RefractiveIndexAfter: refractiveIndexAfter) { GradientPath = gradientPath },
             interaction.Kind == RayInteractionKind.Transmitted ? refractiveIndexAfter : refractiveIndexBefore,
             outgoingMaterial,
             interaction.Kind,
@@ -310,7 +314,7 @@ public sealed partial class OpticalSurface
             : RayState.FromRealRay(propagation.Propagate(ray.ToRealRay(), distance));
     }
 
-    private RayStateInteractionResult Interact(RayState ray, SurfaceInteractionStateContext context)
+    private RayStateInteractionResult Interact(RayState ray, SurfaceInteractionStateContext context, bool geometryOnly)
     {
         if (InteractionModel is RefractiveReflectiveInteractionModel refractive)
         {
@@ -319,6 +323,9 @@ public sealed partial class OpticalSurface
                 context.IsReflective, context.IncidenceCosineSquared);
             return new(ray with { Direction = value.Direction }, value.Kind);
         }
+        if (geometryOnly && InteractionModel is ParaxialLensInteractionModel paraxial)
+            return new(paraxial.InteractGeometry(ray, context.RefractiveIndexBefore, context.RefractiveIndexAfter,
+                context.Geometry, context.IsReflective), RayInteractionKind.Transmitted);
         var result = InteractionModel.Interact(ray.ToRealRay(), context.ToPublic());
         return new RayStateInteractionResult(RayState.FromRealRay(result.Ray), result.Kind);
     }
@@ -326,6 +333,8 @@ public sealed partial class OpticalSurface
     private RayState ApplyCoating(RayState ray, SurfaceInteractionStateContext context)
     {
         if (CoatingModel is OpticalSystemDesign.Core.Coatings.NoneCoatingModel) return ray;
+        if (CoatingModel is OpticalSystemDesign.Core.Coatings.SimpleCoatingModel simple)
+            return ray with { Intensity = simple.ApplyIntensity(ray.Intensity, context.IsReflective) };
         return RayState.FromRealRay(CoatingModel.Apply(ray.ToRealRay(), context.ToPublic()));
     }
 

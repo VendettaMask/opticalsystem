@@ -1,6 +1,18 @@
 # 全仓库代码阅读地图
 
-更新：2026-10-13。按职责定位当前代码；旧静态逐文件/行数表已经移除，使用下方命令获取实际文件。验证结果统一见 [当前状态](CURRENT_STATUS.md)。
+核对：2026-11-21。按职责定位当前代码；旧静态逐文件/行数表已经移除，使用下方命令获取实际文件。验证结果统一见 [当前状态](CURRENT_STATUS.md)。
+
+## 常用维护入口
+
+| 修改内容 | 源码与文档 |
+| --- | --- |
+| 镜头倍率及单位 | `Core/Services/LensScaler.cs`、`Application/Services/PrescriptionService.LensScaling.cs`、`App/LensScaleWindow.cs`；[操作](USER_GUIDE.md#镜头缩放与长度单位) |
+| 逐面外观 | `App/Panels/LensEditorPanel.SurfaceProperties.cs`、`App/Panels/LensEditorPanel.Drawing.cs`、`App/Controls/OpticSceneControl.cs` 与共享绘图契约；[属性契约](SURFACE_PROPERTIES_EDITOR.md) |
+| 玻璃公式与参数展示 | `Core/Materials/`、`Application/Services/MaterialCatalogService.Analysis.cs`、`App/Panels/MaterialDatabasePanels.cs`；[材料库](USER_GUIDE.md#材料库目录与参数) |
+| FFT 结果验证和高采样能量 | `Core/Analysis/FourierResultValidation.cs`、`DiffractionEngine.CumulativeEnergy.SpectrumWindow.cs`、`Application/Runtime/WorkbenchRuntime.Analysis.cs`；[计算](COMPUTATION_GUIDE.md) |
+| 三语帮助、公式、PDF、覆盖表 | `App/Panels/UserGuidePanel*.cs`、`App/Assets/UserGuideMath/`、`tools/user-guide/`；[同源维护](DOCUMENTATION_MAINTENANCE.md#三语应用内帮助与-pdf-同源维护) |
+
+上表源码路径均相对 `src/OpticalSystemDesign.*` 的对应项目；定位实际文件时使用下文命令，不按静态行号修改。
 
 ## 1. 工程边界
 

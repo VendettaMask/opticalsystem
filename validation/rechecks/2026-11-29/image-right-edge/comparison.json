@@ -1,0 +1,416 @@
+{
+  "Binocular_System": {
+    "before": {
+      "pixels": 307200,
+      "channel_values": 921600,
+      "maximum": 184,
+      "peaks": [
+        {
+          "x": 638,
+          "y": 245,
+          "channel": "B",
+          "workbench": 184,
+          "zemax": 0
+        }
+      ],
+      "mae": 2.426588541666667,
+      "right16_mae": 2.354123263888889,
+      "perimeter16_mae": 2.5790632659313726,
+      "rmse": 6.921200352750718,
+      "channel_mae": [
+        2.1461881510416667,
+        2.338896484375,
+        2.7946809895833336
+      ],
+      "percentiles": {
+        "P95": 10.0,
+        "P99": 31.0
+      }
+    },
+    "after": {
+      "pixels": 307200,
+      "channel_values": 921600,
+      "maximum": 184,
+      "peaks": [
+        {
+          "x": 638,
+          "y": 245,
+          "channel": "B",
+          "workbench": 184,
+          "zemax": 0
+        }
+      ],
+      "mae": 2.426588541666667,
+      "right16_mae": 2.354123263888889,
+      "perimeter16_mae": 2.5790632659313726,
+      "rmse": 6.921200352750718,
+      "channel_mae": [
+        2.1461881510416667,
+        2.338896484375,
+        2.7946809895833336
+      ],
+      "percentiles": {
+        "P95": 10.0,
+        "P99": 31.0
+      }
+    },
+    "detector_control": {
+      "xy": [
+        638,
+        245
+      ],
+      "wide_xy": [
+        670,
+        277
+      ],
+      "auto_before": [
+        83,
+        132,
+        184
+      ],
+      "auto_after": [
+        83,
+        132,
+        184
+      ],
+      "native_auto": [
+        90,
+        140,
+        0
+      ],
+      "native_640": [
+        90,
+        140,
+        0
+      ],
+      "native_704": [
+        90,
+        140,
+        185
+      ],
+      "sides_640": [
+        47,
+        47,
+        0
+      ],
+      "sides_704": [
+        47,
+        47,
+        47
+      ],
+      "workbench_640": [
+        83,
+        132,
+        184
+      ],
+      "workbench_704": [
+        83,
+        132,
+        184
+      ],
+      "workbench_same_position_all_channel_max": 0
+    },
+    "green_impulse_support": {
+      "before": {
+        "dx": [
+          -2,
+          2
+        ],
+        "dy": [
+          -2,
+          2
+        ]
+      },
+      "after": {
+        "dx": [
+          -2,
+          2
+        ],
+        "dy": [
+          -2,
+          2
+        ]
+      },
+      "zemax": {
+        "dx": [
+          -1,
+          1
+        ],
+        "dy": [
+          -1,
+          1
+        ]
+      }
+    }
+  },
+  "Beam Expander": {
+    "before": {
+      "pixels": 307200,
+      "channel_values": 921600,
+      "maximum": 95,
+      "peaks": [
+        {
+          "x": 639,
+          "y": 205,
+          "channel": "G",
+          "workbench": 95,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 206,
+          "channel": "G",
+          "workbench": 95,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 207,
+          "channel": "G",
+          "workbench": 95,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 208,
+          "channel": "G",
+          "workbench": 95,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 209,
+          "channel": "G",
+          "workbench": 95,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 210,
+          "channel": "G",
+          "workbench": 95,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 211,
+          "channel": "G",
+          "workbench": 95,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 212,
+          "channel": "G",
+          "workbench": 95,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 213,
+          "channel": "G",
+          "workbench": 95,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 214,
+          "channel": "G",
+          "workbench": 95,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 215,
+          "channel": "G",
+          "workbench": 95,
+          "zemax": 0
+        }
+      ],
+      "mae": 1.487021484375,
+      "right16_mae": 4.260546875,
+      "perimeter16_mae": 1.8923483455882353,
+      "rmse": 2.9044776928740177,
+      "channel_mae": [
+        2.196119791666667,
+        0.9747623697916666,
+        1.2901822916666668
+      ],
+      "percentiles": {
+        "P95": 5.0,
+        "P99": 9.0
+      }
+    },
+    "after": {
+      "pixels": 307200,
+      "channel_values": 921600,
+      "maximum": 92,
+      "peaks": [
+        {
+          "x": 639,
+          "y": 206,
+          "channel": "G",
+          "workbench": 92,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 207,
+          "channel": "G",
+          "workbench": 92,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 208,
+          "channel": "G",
+          "workbench": 92,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 209,
+          "channel": "G",
+          "workbench": 92,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 210,
+          "channel": "G",
+          "workbench": 92,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 211,
+          "channel": "G",
+          "workbench": 92,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 212,
+          "channel": "G",
+          "workbench": 92,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 213,
+          "channel": "G",
+          "workbench": 92,
+          "zemax": 0
+        },
+        {
+          "x": 639,
+          "y": 214,
+          "channel": "G",
+          "workbench": 92,
+          "zemax": 0
+        }
+      ],
+      "mae": 0.7713400607638888,
+      "right16_mae": 2.8270399305555554,
+      "perimeter16_mae": 0.9962086397058824,
+      "rmse": 2.2236655740172453,
+      "channel_mae": [
+        0.77857421875,
+        0.3255533854166667,
+        1.209892578125
+      ],
+      "percentiles": {
+        "P95": 2.0,
+        "P99": 6.0
+      }
+    },
+    "detector_control": {
+      "xy": [
+        639,
+        205
+      ],
+      "wide_xy": [
+        671,
+        237
+      ],
+      "auto_before": [
+        67,
+        95,
+        0
+      ],
+      "auto_after": [
+        63,
+        91,
+        0
+      ],
+      "native_auto": [
+        44,
+        0,
+        0
+      ],
+      "native_640": [
+        44,
+        0,
+        0
+      ],
+      "native_704": [
+        63,
+        92,
+        0
+      ],
+      "sides_640": [
+        239,
+        0,
+        0
+      ],
+      "sides_704": [
+        48,
+        47,
+        0
+      ],
+      "workbench_640": [
+        63,
+        91,
+        0
+      ],
+      "workbench_704": [
+        63,
+        91,
+        0
+      ],
+      "workbench_same_position_all_channel_max": 0
+    },
+    "green_impulse_support": {
+      "before": {
+        "dx": [
+          -15,
+          16
+        ],
+        "dy": [
+          -15,
+          16
+        ]
+      },
+      "after": {
+        "dx": [
+          -16,
+          15
+        ],
+        "dy": [
+          -15,
+          16
+        ]
+      },
+      "zemax": {
+        "dx": [
+          -16,
+          15
+        ],
+        "dy": [
+          -15,
+          16
+        ]
+      }
+    }
+  }
+}

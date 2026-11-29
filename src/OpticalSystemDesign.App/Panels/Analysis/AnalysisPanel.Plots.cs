@@ -244,10 +244,11 @@ public sealed partial class AnalysisPanel
         }
 
         var gridSize = StandardSpotGridSize(panes.Count);
-        var fieldGrid = new ResponsiveAnalysisPaneGrid(gridSize.Columns, DisplayTypography.Scale(200))
+        var columnUnits = panes.Count == 3 ? 2 : 1;
+        var fieldGrid = new ResponsiveAnalysisPaneGrid(gridSize.Columns, DisplayTypography.Scale(200), columnUnits)
         {
             ColumnDefinitions = new ColumnDefinitions(
-                string.Join(',', Enumerable.Repeat("*", gridSize.Columns))),
+                string.Join(',', Enumerable.Repeat("*", gridSize.Columns * columnUnits))),
             RowDefinitions = new RowDefinitions(
                 string.Join(',', Enumerable.Repeat("*", gridSize.Rows)))
         };
@@ -289,6 +290,7 @@ public sealed partial class AnalysisPanel
             };
             var card = new TitledSquarePlotCard(title, plotHost) { Margin = new Thickness(4) };
             var position = StandardSpotGridPosition(panes.Count, paneIndex);
+            Grid.SetColumnSpan(card, columnUnits);
             Grid.SetColumn(card, position.Column);
             Grid.SetRow(card, position.Row);
             fieldGrid.Children.Add(card);
@@ -314,7 +316,7 @@ public sealed partial class AnalysisPanel
         {
             1 => new[] { (0, 0) },
             2 => new[] { (0, 0), (1, 0) },
-            3 => new[] { (0, 0), (1, 0), (2, 0) },
+            3 => new[] { (0, 0), (2, 0), (1, 1) },
             4 => new[] { (0, 0), (2, 0), (0, 2), (2, 2) },
             5 => new[] { (0, 0), (2, 0), (1, 1), (0, 2), (2, 2) },
             6 => new[] { (0, 0), (2, 0), (0, 1), (2, 1), (0, 2), (2, 2) },
@@ -337,9 +339,7 @@ public sealed partial class AnalysisPanel
             throw new ArgumentOutOfRangeException(nameof(paneCount));
         }
 
-        return paneCount <= 3
-            ? (paneCount, 1)
-            : (3, 3);
+        return paneCount switch { 1 or 2 => (paneCount, 1), 3 => (2, 2), _ => (3, 3) };
     }
 
     private static Control BuildMatrixSpotPanePlot(
@@ -672,7 +672,10 @@ public sealed partial class AnalysisPanel
         {
             var header = new TextBlock
             {
-                Text = DefocusMicrometersLabel(panes[column].Title),
+                Text = panes[column].Defocus is { } defocus
+                    ? (panes[column].DefocusUnit == AnalysisAxisUnit.Millimeter ? defocus * 1000 : defocus)
+                        .ToString("+0.###;-0.###;0", CultureInfo.InvariantCulture)
+                    : "—",
                 FontSize = DisplayTypography.CompactBody,
                 TextWrapping = TextWrapping.Wrap,
                 Classes = { ProductFonts.NumericClass },
@@ -686,7 +689,7 @@ public sealed partial class AnalysisPanel
 
         var axisCaption = new TextBlock
         {
-            Text = "←  离焦：µm  →",
+            Text = $"←  {UiLocalization.Text("离焦")}：{AnalysisAxisFormatting.UnitSymbol(panes[0].DefocusUnit == AnalysisAxisUnit.Millimeter ? AnalysisAxisUnit.Micrometer : panes[0].DefocusUnit)}  →",
             FontSize = DisplayTypography.CompactBody,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Top
@@ -697,22 +700,6 @@ public sealed partial class AnalysisPanel
         matrix.Children.Add(axisCaption);
 
         return BuildPanePlotContent(matrix, panes, plots);
-    }
-
-    private static string DefocusMicrometersLabel(string title)
-    {
-        var firstLine = title.Split('\n').FirstOrDefault() ?? title;
-        var valueText = firstLine
-            .Replace("Defocus:", string.Empty, StringComparison.OrdinalIgnoreCase)
-            .Replace("mm", string.Empty, StringComparison.OrdinalIgnoreCase)
-            .Trim();
-        return double.TryParse(
-            valueText,
-            NumberStyles.Float,
-            CultureInfo.InvariantCulture,
-            out var millimeters)
-                ? (millimeters * 1000).ToString("+0;-0;0", CultureInfo.InvariantCulture)
-                : valueText;
     }
 
     private static Control BuildPairedFanPanePlot(

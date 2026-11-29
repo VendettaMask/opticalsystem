@@ -56,7 +56,20 @@ public sealed partial class MainWindow
             }
 
             await _panels.SaveCurrentSessionAsync();
-            await _application.Documents.OpenAsync(files[0].Path.LocalPath);
+            await OpenWorkbenchFileAsync(files[0].Path.LocalPath);
+        }
+    }
+
+    private async Task OpenWorkbenchFileAsync(string path)
+    {
+        await _application.Documents.OpenAsync(path);
+        var scene = _application.NonSequential.GetDocument();
+        if (_application.Modes.CurrentMode == OpticalWorkbenchMode.Sequential &&
+            (scene.ZemaxSource is not null || path.EndsWith(".zmx", StringComparison.OrdinalIgnoreCase) && scene.Objects.Count > 0))
+        {
+            _application.Modes.SwitchTo(OpticalWorkbenchMode.NonSequential);
+            await _panels.RestoreCurrentSessionAsync();
+            RefreshModeChrome();
         }
     }
 

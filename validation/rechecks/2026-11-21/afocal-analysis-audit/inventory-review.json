@@ -1,0 +1,857 @@
+{
+  "scope": "Unit/applicability smoke; not result-level parity",
+  "counts": {
+    "NotApplicable": 8,
+    "Success": 72
+  },
+  "results": [
+    {
+      "analysis": "Single Ray Trace",
+      "outcome": "Success",
+      "units": [
+        "Millimeter / Millimeter"
+      ],
+      "decision": "Physical intersections/pupil geometry; keep length or prescribed angular units",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Non-Sequential Ray Trace",
+      "outcome": "NotApplicable",
+      "units": [],
+      "decision": "No NSC objects/detectors in this sequential prescription; unrelated applicability",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Non-Sequential Detector Viewer",
+      "outcome": "NotApplicable",
+      "units": [],
+      "decision": "No NSC objects/detectors in this sequential prescription; unrelated applicability",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "First Order",
+      "outcome": "Success",
+      "units": [],
+      "decision": "Prescribed paraxial/report quantities; lengths and waves remain meaningful by definition",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Seidel Coefficients",
+      "outcome": "Success",
+      "units": [],
+      "decision": "Prescribed paraxial/report quantities; lengths and waves remain meaningful by definition",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Seidel Diagram",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Millimeter"
+      ],
+      "decision": "Prescribed paraxial/report quantities; lengths and waves remain meaningful by definition",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Spot Diagram",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Milliradian"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Full Field Spot Diagram",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Milliradian"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Matrix Spot Diagram",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Milliradian"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Configuration Matrix Spot Diagram",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Milliradian"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Ray Fan",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Milliradian"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Footprint Diagram",
+      "outcome": "Success",
+      "units": [
+        "Millimeter / Millimeter"
+      ],
+      "decision": "Physical intersections/pupil geometry; keep length or prescribed angular units",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Grid Distortion",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Object-field inverse mapping: angle-field tangents are dimensionless; concurrent geometry fix",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Field Curvature and Distortion",
+      "outcome": "Success",
+      "units": [
+        "Diopter / Degree",
+        "Percent / Degree"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Field Curvature",
+      "outcome": "Success",
+      "units": [
+        "Diopter / Degree"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Color Focus Shift",
+      "outcome": "Success",
+      "units": [
+        "Diopter / Micrometer"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Lateral Color",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Degree"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Axial Aberration",
+      "outcome": "Success",
+      "units": [
+        "Diopter / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Full Field Aberration",
+      "outcome": "Success",
+      "units": [
+        "Degree / Degree"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "15 s initial limit; explicit 3-point/3×3 recheck",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Encircled Energy",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Diffraction Encircled Energy",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Geometric Line Edge Spread",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Extended Source Encircled Energy",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Pupil Aberration",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Percent"
+      ],
+      "decision": "Physical intersections/pupil geometry; keep length or prescribed angular units",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "RMS vs Field",
+      "outcome": "Success",
+      "units": [
+        "Degree / Wave"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "RMS vs Wavelength",
+      "outcome": "Success",
+      "units": [
+        "Micrometer / Milliradian"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "RMS vs Focus",
+      "outcome": "Success",
+      "units": [
+        "Diopter / Wave"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "RMS Field Map",
+      "outcome": "Success",
+      "units": [
+        "Degree / Degree"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "15 s initial limit; explicit 3-point/3×3 recheck",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "RMS Wavefront vs Field",
+      "outcome": "Success",
+      "units": [
+        "Degree / Wave"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Zernike vs Field",
+      "outcome": "Success",
+      "units": [
+        "Degree / Wave"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Through Focus",
+      "outcome": "Success",
+      "units": [
+        "Diopter / Milliradian",
+        "Milliradian / Milliradian"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Fourier Through Focus MTF",
+      "outcome": "Success",
+      "units": [
+        "Diopter / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Huygens Through Focus MTF",
+      "outcome": "Success",
+      "units": [
+        "Diopter / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Geometric Through Focus MTF",
+      "outcome": "Success",
+      "units": [
+        "Diopter / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Fourier MTF vs Field",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "15 s initial limit; explicit 3-point/3×3 recheck",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Huygens MTF vs Field",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Geometric MTF vs Field",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "FFT Surface MTF",
+      "outcome": "Success",
+      "units": [
+        "CyclesPerMilliradian / CyclesPerMilliradian"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "FFT MTF Map",
+      "outcome": "Success",
+      "units": [
+        "Degree / Degree"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "15 s initial limit; explicit 3-point/3×3 recheck",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Huygens Surface MTF",
+      "outcome": "Success",
+      "units": [
+        "CyclesPerMilliradian / CyclesPerMilliradian"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Geometric MTF Map",
+      "outcome": "Success",
+      "units": [
+        "Degree / Degree"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "15 s initial limit; explicit 3-point/3×3 recheck",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Angle vs Image Height",
+      "outcome": "Success",
+      "units": [
+        "Millimeter / Degree"
+      ],
+      "decision": "Physical intersections/pupil geometry; keep length or prescribed angular units",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Angle vs Image Height - Through Pupil",
+      "outcome": "Success",
+      "units": [
+        "Millimeter / Degree"
+      ],
+      "decision": "Physical intersections/pupil geometry; keep length or prescribed angular units",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Angle vs Image Height - Through Field",
+      "outcome": "Success",
+      "units": [
+        "Millimeter / Degree"
+      ],
+      "decision": "Physical intersections/pupil geometry; keep length or prescribed angular units",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Cardinal Points Data",
+      "outcome": "Success",
+      "units": [],
+      "decision": "Prescribed paraxial/report quantities; lengths and waves remain meaningful by definition",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Vignetting Diagram",
+      "outcome": "Success",
+      "units": [
+        "Degree / Dimensionless"
+      ],
+      "decision": "Physical intersections/pupil geometry; keep length or prescribed angular units",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Relative Illumination",
+      "outcome": "NotApplicable",
+      "units": [],
+      "decision": "Existing finite-conjugate irradiance definition; not applicable",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Incoherent Irradiance",
+      "outcome": "Success",
+      "units": [
+        "Millimeter / Millimeter"
+      ],
+      "decision": "Physical intersections/pupil geometry; keep length or prescribed angular units",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Radiant Intensity",
+      "outcome": "Success",
+      "units": [
+        "Degree / Degree",
+        "Degree / WattsPerSteradian"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Y-Ybar",
+      "outcome": "Success",
+      "units": [
+        "Millimeter / Millimeter"
+      ],
+      "decision": "Physical intersections/pupil geometry; keep length or prescribed angular units",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "PSF",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Milliradian"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "FFT PSF Cross Section",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "FFT Line Edge Spread",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Huygens PSF",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Milliradian"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Huygens PSF Cross Section",
+      "outcome": "Success",
+      "units": [
+        "Milliradian / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "MTF",
+      "outcome": "Success",
+      "units": [
+        "CyclesPerMilliradian / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Huygens MTF",
+      "outcome": "Success",
+      "units": [
+        "CyclesPerMilliradian / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Geometric MTF",
+      "outcome": "Success",
+      "units": [
+        "CyclesPerMilliradian / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Sampled MTF",
+      "outcome": "Success",
+      "units": [
+        "CyclesPerMilliradian / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Contrast Loss Map",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Optical Path Difference",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Wave"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Foucault Analysis",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Angular FFT knife position plus pupil-plane output; concurrent Foucault implementation",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Wavefront Map",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Interferogram",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Wavefront",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Centroid Sphere Wavefront",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Best Fit Sphere Wavefront",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Zernike Fringe",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Zernike Standard",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Zernike Annular",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Image Simulation",
+      "outcome": "NotApplicable",
+      "units": [],
+      "decision": "Finite image-pixel pipeline; now explicitly not applicable in afocal space",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Geometric Image Analysis",
+      "outcome": "NotApplicable",
+      "units": [],
+      "decision": "Finite image-pixel pipeline; now explicitly not applicable in afocal space",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Geometric Bitmap Image Analysis",
+      "outcome": "NotApplicable",
+      "units": [],
+      "decision": "Finite image-pixel pipeline; now explicitly not applicable in afocal space",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Light Source Analysis",
+      "outcome": "Success",
+      "units": [
+        "Degree / Degree",
+        "Degree / Dimensionless"
+      ],
+      "decision": "Input-source distribution; does not imply angular image mapping is implemented",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Partially Coherent Image Analysis",
+      "outcome": "NotApplicable",
+      "units": [],
+      "decision": "Finite image-pixel pipeline; now explicitly not applicable in afocal space",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Extended Diffraction Image Analysis",
+      "outcome": "NotApplicable",
+      "units": [],
+      "decision": "Finite image-pixel pipeline; now explicitly not applicable in afocal space",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Jones Pupil",
+      "outcome": "Success",
+      "units": [
+        "Dimensionless / Dimensionless"
+      ],
+      "decision": "Uses existing afocal angular/diopter or normalized/wavefront domain; unit smoke only",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Prescription Report",
+      "outcome": "Success",
+      "units": [],
+      "decision": "Prescribed paraxial/report quantities; lengths and waves remain meaningful by definition",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "System Data Report",
+      "outcome": "Success",
+      "units": [],
+      "decision": "Prescribed paraxial/report quantities; lengths and waves remain meaningful by definition",
+      "budget": "",
+      "nonfinite": 0
+    },
+    {
+      "analysis": "Classified Data Report",
+      "outcome": "Success",
+      "units": [],
+      "decision": "Prescribed paraxial/report quantities; lengths and waves remain meaningful by definition",
+      "budget": "",
+      "nonfinite": 0
+    }
+  ],
+  "initialSummaryChanges": [
+    {
+      "analysis": "Full Field Aberration",
+      "beforeOutcome": "Success",
+      "afterOutcome": "Exception",
+      "changedSettingKeys": [],
+      "rangeSummaryChanged": true
+    },
+    {
+      "analysis": "RMS Field Map",
+      "beforeOutcome": "Success",
+      "afterOutcome": "Exception",
+      "changedSettingKeys": [],
+      "rangeSummaryChanged": true
+    },
+    {
+      "analysis": "Fourier MTF vs Field",
+      "beforeOutcome": "Success",
+      "afterOutcome": "Exception",
+      "changedSettingKeys": [],
+      "rangeSummaryChanged": true
+    },
+    {
+      "analysis": "FFT MTF Map",
+      "beforeOutcome": "Success",
+      "afterOutcome": "Exception",
+      "changedSettingKeys": [],
+      "rangeSummaryChanged": true
+    },
+    {
+      "analysis": "Geometric MTF Map",
+      "beforeOutcome": "Success",
+      "afterOutcome": "Exception",
+      "changedSettingKeys": [],
+      "rangeSummaryChanged": true
+    },
+    {
+      "analysis": "Image Simulation",
+      "beforeOutcome": "Unavailable",
+      "afterOutcome": "NotApplicable",
+      "changedSettingKeys": [],
+      "rangeSummaryChanged": false
+    },
+    {
+      "analysis": "Geometric Image Analysis",
+      "beforeOutcome": "Unavailable",
+      "afterOutcome": "NotApplicable",
+      "changedSettingKeys": [],
+      "rangeSummaryChanged": false
+    },
+    {
+      "analysis": "Geometric Bitmap Image Analysis",
+      "beforeOutcome": "Unavailable",
+      "afterOutcome": "NotApplicable",
+      "changedSettingKeys": [],
+      "rangeSummaryChanged": false
+    },
+    {
+      "analysis": "Partially Coherent Image Analysis",
+      "beforeOutcome": "Unavailable",
+      "afterOutcome": "NotApplicable",
+      "changedSettingKeys": [],
+      "rangeSummaryChanged": false
+    },
+    {
+      "analysis": "Extended Diffraction Image Analysis",
+      "beforeOutcome": "Unavailable",
+      "afterOutcome": "NotApplicable",
+      "changedSettingKeys": [],
+      "rangeSummaryChanged": false
+    }
+  ]
+}

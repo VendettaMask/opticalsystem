@@ -87,7 +87,8 @@ internal sealed class WorkspaceCoordinator : IWorkspaceEventStream, IDisposable
                 optic.Fields.Count,
                 optic.Wavelengths.Count,
                 EstimateParaxial(optic.Paraxial.EstimateEntrancePupilDiameter),
-                Revision != Interlocked.Read(ref _savedRevision));
+                Revision != Interlocked.Read(ref _savedRevision), optic.LensLengthUnit,
+                optic.Aperture.Kind is Core.Apertures.ApertureKind.EntrancePupilDiameter or Core.Apertures.ApertureKind.FloatByStopSize);
 
             double EstimateParaxial(Func<double> estimate)
             {

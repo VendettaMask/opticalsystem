@@ -20,7 +20,8 @@ public sealed partial class UserGuidePanel
             var menu = new ContextMenu();
             foreach (var scope in Enum.GetValues<UserGuidePdfScope>())
             {
-                var item = new MenuItem { Header = PdfScopeText(scope), IsEnabled = scope != UserGuidePdfScope.CurrentChapter || _selectedChapterId is not null };
+                var item = new MenuItem { IsEnabled = scope != UserGuidePdfScope.CurrentChapter || _selectedChapterId is not null };
+                UiLocalization.BindLanguage(item, () => item.Header = PdfScopeText(scope));
                 item.Click += async (_, _) => await ExportPdfAsync(scope);
                 menu.Items.Add(item);
             }

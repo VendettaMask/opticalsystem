@@ -1,0 +1,204 @@
+using System.Reflection;
+using System.Text.Json;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Media.Imaging;
+using Avalonia.Threading;
+using OpticalSystemDesign.App.Panels;
+using OpticalSystemDesign.App.Theming;
+using OpticalSystemDesign.Application.Runtime;
+using OpticalSystemDesign.Application.Services;
+using OpticalSystemDesign.Core;
+using OpticalSystemDesign.Core.Analysis;
+using OpticalSystemDesign.Core.FileIO;
+using OpticalSystemDesign.Tests;
+
+var output = Path.GetFullPath("validation/rechecks/2026-11-21/afocal-riflescope-remaining/energy-imaging");
+Directory.CreateDirectory(output);
+var json = new JsonSerializerOptions { WriteIndented = true,
+    NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals };
+var optic = AfocalEnergyWorkflowTests.Riflescope();
+var runtime = new WorkbenchRuntime(optic);
+if (args[0] == "runtime-auto")
+{
+    var folder = Path.Combine(output, "checkpoints", "runtime-automatic-default");
+    Directory.CreateDirectory(folder);
+    string Hash(string path) => Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(path)));
+    var identity = new { StartedUtc = DateTimeOffset.UtcNow, CommandArguments = args,
+        SourceSha256 = Hash("src/OpticalSystemDesign.App/Assets/SequentialExamples/Afocal/Afocal Riflescope.ZMX"),
+        SourceFingerprint = PupilSourceIdentity.Capture(optic)!.Fingerprint,
+        CoreAssembly = typeof(DiffractionEngine).Assembly.Location,
+        CoreSha256 = Hash(typeof(DiffractionEngine).Assembly.Location),
+        ApplicationAssembly = typeof(WorkbenchRuntime).Assembly.Location,
+        ApplicationSha256 = Hash(typeof(WorkbenchRuntime).Assembly.Location),
+        ProbeSha256 = Hash(typeof(Probe).Assembly.Location), ProgramSha256 = Hash(".tmp/riflescope-energy-audit/Program.cs") };
+    File.WriteAllText(Path.Combine(output, "ee-runtime-automatic-default-run-identity.json"), JsonSerializer.Serialize(identity, json));
+    FourierValidationOptions.TrialObservation.Value = (step, data, phase) =>
+    {
+        var kind = step.UsesDensePhysicalPupil ? "dense" : "native";
+        File.WriteAllText(Path.Combine(folder, $"{kind}-{step.PupilSampling}.json"), JsonSerializer.Serialize(new { Step = step, Phase = phase, Data = data }, json));
+        Console.WriteLine($"{DateTimeOffset.Now:O} COMPLETE {kind}/{step.PupilSampling} phase={step.MaximumPupilPhaseStepWaves:R} rms={step.RelativeRmsChange:R}");
+    };
+    try
+    {
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(1200));
+        var data = runtime.BuildAnalysisData("Diffraction Encircled Energy", null, timeout.Token);
+        File.WriteAllText(Path.Combine(output, "ee-runtime-automatic-default.json"), JsonSerializer.Serialize(data, json));
+        var validation = (FourierValidationReport)data.Values["FourierSamplingValidation"];
+        Assert.Equal(AnalysisOutcome.Success, data.Outcome);
+        Assert.True(validation.Validated);
+        Assert.Equal(3, data.Values["FieldCount"]);
+        Assert.Equal(0, data.Values["WavelengthNumber"]);
+        Assert.Equal(5d, data.Values["MaximumDistanceMilliradians"]);
+        Assert.All(data.PlotSeries, s => Assert.Equal(AnalysisAxisUnit.Milliradian, s.XUnit));
+        Assert.True(validation.EvaluatedNominalPupilCells <= 100_000_000);
+        Console.WriteLine("RESULT " + data.Outcome + ": " + JsonSerializer.Serialize(validation));
+    }
+    finally { FourierValidationOptions.TrialObservation.Value = null; }
+    return;
+}
+if (args[0] == "adaptive")
+{
+    var key = args.Length > 1 ? args[1] : "Diffraction Encircled Energy";
+    var max = args.Length > 2 ? args[2] : "512";
+    var sampling = args.Length > 3 ? args[3] : "64";
+    var settings = new Dictionary<string, string> { ["FourierSamplingMode"] = "Adaptive", ["FourierMaximumSampling"] = max,
+        ["PupilSampling"] = sampling, ["Sampling"] = sampling, ["MaximumDistanceMicrometers"] = (10 * Math.PI * 1000 / (180 * 60)).ToString("R", System.Globalization.CultureInfo.InvariantCulture) };
+    using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(args.Length > 4 ? int.Parse(args[4]) : 55));
+    var data = runtime.BuildAnalysisData(key, settings, cancellation.Token);
+    File.WriteAllText(Path.Combine(output, key == "MTF" ? "mtf-adaptive-"+max+".json" : "ee-adaptive-"+max+".json"), JsonSerializer.Serialize(data, json));
+    Console.WriteLine($"{key}: {data.Outcome}, {data.OutcomeReason}, curves {data.PlotSeries.Count}");
+    foreach (var row in data.Values.Where(x => x.Key.Contains("Fourier") || x.Key.Contains("Sampling"))) Console.WriteLine(row.Key + ": " + JsonSerializer.Serialize(row.Value));
+    return;
+}
+if (args[0] == "checks")
+{
+    var passed = new List<string>();
+    void Run(string name, Action action) { action(); passed.Add(name); Console.WriteLine("PASS " + name); }
+    var tests = new AfocalEnergyWorkflowTests();
+    var bounded = new AfocalBoundedEnergyTests();
+    Run("bounded angular polychromatic chief", () => bounded.AngularWindowMatchesTheCompleteDenseFourierSum(false, "chief", "encircled", false));
+    Run("bounded angular polychromatic centroid nonzero field", () => bounded.AngularWindowMatchesTheCompleteDenseFourierSum(false, "centroid", "ensquared", true));
+    Run("bounded angular monochromatic chief nonzero field", () => bounded.AngularWindowMatchesTheCompleteDenseFourierSum(true, "chief", "ensquared", true));
+    Run("bounded angular monochromatic centroid", () => bounded.AngularWindowMatchesTheCompleteDenseFourierSum(true, "centroid", "encircled", false));
+    Run("bounded angular retained phase guard", bounded.BoundedAngularReadoutRetainsThePupilPhaseGuard);
+    Run("bounded angular plane invariance", bounded.AngularWindowIsIndependentOfTheReadoutPlanePosition);
+    Run("bounded angular vertex direction reference", bounded.AngularVertexReferenceUsesDirectionRatherThanReadoutHeight);
+    Run("dense angular fullFFT poly centroid nonzero field", () => bounded.DenseAngularWindowMatchesAnIndependentFullFftAtNonzeroField(false, "centroid"));
+    Run("dense angular fullFFT mono chief nonzero field", () => bounded.DenseAngularWindowMatchesAnIndependentFullFftAtNonzeroField(true, "chief"));
+    Run("finite spectral chief normalization", () => bounded.FiniteSpectralWindowRetainsTheDenseNormalization("chief"));
+    Run("finite spectral centroid normalization", () => bounded.FiniteSpectralWindowRetainsTheDenseNormalization("centroid"));
+    var finiteBounded = new BoundedCumulativeEnergyTests();
+    Run("finite bounded full centroid false", () => finiteBounded.CompactPupilWindowMatchesExistingDenseImageWithFullCentroidAndNormalization(false));
+    Run("finite bounded full centroid true", () => finiteBounded.CompactPupilWindowMatchesExistingDenseImageWithFullCentroidAndNormalization(true));
+    foreach(var orientation in new[] { "X", "Y" }) Run("afocal line/edge direction and plane invariance " + orientation,
+        () => tests.AfocalLineEdgeSpreadUsesAnglesAndIgnoresReadoutPlaneTranslation(orientation));
+    Run("manual line/edge angular window", tests.ManualLineEdgeWindowUsesTheDeclaredAngularHalfWidth);
+    Run("focal line/edge micrometers", tests.FocalLineEdgeSpreadRetainsTheMicrometerContract);
+    var existing = new EncircledEnergyVariantTests();
+    Run("existing line/edge shape", existing.GeometricLineEdgeSpreadProducesLineAndMonotonicEdgeResponses);
+    Run("existing central energy symmetry", existing.SymmetricLineSpreadPlacesHalfTheEnergyAtTheCentralBin);
+    var relative = new AfocalRelativeIlluminationTests();
+    Run("relative illumination rejection before pixels", relative.AfocalImageWeightingRejectsTheSameQuantityBeforeChangingPixels);
+    Run("raw pupil area not afocal illumination", relative.RawProjectedAreaIsNotRenamedAsAfocalRelativeIllumination);
+    File.WriteAllText(Path.Combine(output,"checks.json"),JsonSerializer.Serialize(passed,json));
+    return;
+}
+if(args[0] == "data")
+{
+    foreach(var key in new[] { "Encircled Energy", "Relative Illumination", "Incoherent Irradiance", "Radiant Intensity", "Contrast Loss Map", "Light Source Analysis", "Jones Pupil" })
+    {
+        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(45));
+        var existingSlug = string.Concat(key.Select(c => char.IsAsciiLetterOrDigit(c) ? char.ToLowerInvariant(c) : '-'));
+        if (File.Exists(Path.Combine(output, existingSlug+"-latest.json"))) continue;
+        var data = runtime.BuildAnalysisData(key, null, cancellation.Token);
+        var slug = string.Concat(key.Select(c => char.IsAsciiLetterOrDigit(c) ? char.ToLowerInvariant(c) : '-'));
+        File.WriteAllText(Path.Combine(output,slug+"-latest.json"),JsonSerializer.Serialize(data,json));
+        Console.WriteLine($"DATA {key}: {data.Outcome}, curves {data.PlotSeries.Count}, panes {data.PlotPanes?.Count}");
+    }
+    return;
+}
+using var session = SafeHeadlessUnitTestSession.StartNew(typeof(Probe));
+await session.Dispatch(() =>
+{
+    ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+    using var app = WorkbenchApplication.Create();
+    if (args[0] == "render-saved")
+    {
+        var data = JsonSerializer.Deserialize<AnalysisData>(File.ReadAllText(args[1]), json)!;
+        if (data.Name == "Diffraction Encircled Energy" && data.Outcome == AnalysisOutcome.Success)
+        {
+            var builder = new DiffractionEncircledEnergyAnalysis(optic, reference: data.Values["Reference"].ToString()!, type: data.Values["Type"].ToString()!);
+            var caption = (string)typeof(DiffractionEncircledEnergyAnalysis).GetMethod("RadiusAxisLabel", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(builder, null)!;
+            data = data with { SeriesList = data.PlotSeries.Select(s => s with { XAxisLabel = caption }).ToArray() };
+            var label = OpticalSystemDesign.Application.Formatting.AnalysisAxisFormatting.FormatLabel(caption,
+                (OpticalSystemDesign.Application.Contracts.AnalysisAxisQuantity)(int)data.PlotSeries[0].XQuantity,
+                (OpticalSystemDesign.Application.Contracts.AnalysisAxisUnit)(int)data.PlotSeries[0].XUnit);
+            Assert.Equal("半径（从质心起） (mrad)", label);
+            Console.WriteLine("REPLAY typed axis: " + label);
+        }
+        var rows = new List<AnalysisRow>();
+        foreach (var key in new[] { "Method", "PupilSampling", "PhysicalPupilSampling", "MaximumDistanceMilliradians", "FieldCount", "PhysicalPupilSamplingConvention" })
+            if (data.Values.TryGetValue(key, out var value)) rows.Add(new(key, value.ToString()!));
+        var sourceView = new AnalysisView(data.Name, rows, data.ExportText(), data.PlotSeries.FirstOrDefault(),
+            data.PlotSeries, data.PlotOptions ?? new AnalysisPlotOptions(), data.PlotPanes ?? [], data.PlotPaneColumns,
+            Outcome: data.Outcome, OutcomeReason: data.OutcomeReason);
+        if (data.Name == "Diffraction Encircled Energy" && data.Outcome == AnalysisOutcome.Success)
+        {
+            var typed = data.Values.ToDictionary(kv => kv.Key, kv => kv.Value);
+            foreach (var key in new[] { "PupilSampling", "FieldCount", "WavelengthNumber" })
+                typed[key] = ((JsonElement)typed[key]).GetInt32();
+            foreach (var key in new[] { "MaximumDistanceMilliradians", "MaximumDistanceMicrometers" })
+                typed[key] = ((JsonElement)typed[key]).GetDouble();
+            typed["Reference"] = ((JsonElement)typed["Reference"]).GetString()!;
+            typed["FourierSamplingValidation"] = JsonSerializer.Deserialize<FourierValidationReport>(((JsonElement)typed["FourierSamplingValidation"]).GetRawText(), json)!;
+            var summary = (OpticalSystemDesign.Application.Contracts.DiffractionEnergySummaryDto)typeof(WorkbenchRuntime)
+                .GetMethod("BuildDiffractionEnergySummary", BindingFlags.NonPublic | BindingFlags.Instance)!
+                .Invoke(runtime, [data with { Values = typed }])!;
+            sourceView = sourceView with { DiffractionEnergySummary = summary };
+        }
+        var view = WorkbenchMapper.ToAnalysisViewDto(sourceView) with
+        { PresentationKind = WorkbenchAnalysisCatalog.PresentationKind(data.Name) };
+        var content = (Control)typeof(AnalysisPanel).GetMethod("BuildResultContent", BindingFlags.NonPublic | BindingFlags.Static)!
+            .Invoke(null, [view, app.Documents.GetSnapshot() with { Name = "Afocal Riflescope.ZMX" }, DateTimeOffset.Now, null])!;
+        var window = new Window { Width = 1260, Height = 900, Content = content };
+        try
+        {
+            window.Show(); Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); Dispatcher.UIThread.RunJobs();
+            using var capture = new RenderTargetBitmap(new PixelSize(1260, 900), new Vector(96, 96)); capture.Render(window);
+            capture.Save(args[2], PngBitmapEncoderOptions.Default);
+            Console.WriteLine("SAVED DATA CAPTURE " + data.Outcome + " -> " + args[2]);
+        }
+        finally { window.Close(); }
+        return;
+    }
+    foreach (var (key, slug, settings) in new[]
+    {
+        ("Encircled Energy", "encircled-energy-aligned", new Dictionary<string,string> { ["MaximumDistanceMicrometers"] = (10*Math.PI*1000/(180*60)).ToString("R",System.Globalization.CultureInfo.InvariantCulture) }),
+        ("Geometric Line Edge Spread", "line-edge-spread-fixed", new Dictionary<string,string> { ["PupilSampling"]="128", ["MaximumRadiusMicrometers"]=(5*Math.PI*1000/(180*60)).ToString("R",System.Globalization.CultureInfo.InvariantCulture) }),
+        ("Extended Source Encircled Energy", "extended-source-default", new Dictionary<string,string>()),
+        ("Extended Source Encircled Energy", "extended-source-aligned", new Dictionary<string,string> { ["SourceFile"] = Path.GetFullPath("artifacts/zemax/123456-zemax-2026-r1-baseline/source/LETTERF.IMA"), ["FieldSize"]="3.5355339059327378", ["NumRays"]="100000", ["MaximumDistanceMicrometers"]=(2000*Math.PI*1000/(180*60)).ToString("R",System.Globalization.CultureInfo.InvariantCulture) })
+    })
+    {
+        var data=runtime.BuildAnalysisData(key,settings);
+        File.WriteAllText(Path.Combine(output,slug+".json"),JsonSerializer.Serialize(data,json));
+        var view=WorkbenchMapper.ToAnalysisViewDto(runtime.BuildAnalysisView(key,settings));
+        var content=(Control)typeof(AnalysisPanel).GetMethod("BuildResultContent",BindingFlags.NonPublic|BindingFlags.Static)!
+            .Invoke(null,[view,app.Documents.GetSnapshot() with { Name="Afocal Riflescope.ZMX" },DateTimeOffset.Now,null])!;
+        var window=new Window { Width=1260,Height=900,Content=content };
+        try
+        {
+            window.Show(); Dispatcher.UIThread.RunJobs();window.UpdateLayout();AvaloniaHeadlessPlatform.ForceRenderTimerTick();Dispatcher.UIThread.RunJobs();
+            using var image=new RenderTargetBitmap(new PixelSize(1260,900),new Vector(96,96));image.Render(window);
+            image.Save(Path.Combine(output,slug+".png"),PngBitmapEncoderOptions.Default);
+            Console.WriteLine("CAPTURE "+slug+": "+data.Outcome+", max="+data.PlotOptions?.XMaximum);
+        }
+        finally {window.Close();}
+    }
+},CancellationToken.None);
+public sealed class Probe
+{
+    public static AppBuilder BuildAvaloniaApp()=>AppBuilder.Configure<global::OpticalSystemDesign.App.App>().UseSkia()
+        .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing=false });
+}

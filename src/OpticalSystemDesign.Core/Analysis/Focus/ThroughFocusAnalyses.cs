@@ -86,6 +86,8 @@ public sealed class ThroughFocusAnalysis : BaseAnalysis
             analysisOptic,
             _settings.SurfaceNumber);
         var deltaFocus = _settings.DefocusStepMicrometers / 1000.0;
+        var defocusUnit = imageSpace.IsAfocalAngle ? AnalysisAxisUnit.Diopter : AnalysisAxisUnit.Millimeter;
+        var defocusUnitLabel = imageSpace.IsAfocalAngle ? "D" : "mm";
         var sweep = FocusSweepEvaluator.Evaluate(
             analysisOptic,
             fields,
@@ -125,7 +127,7 @@ public sealed class ThroughFocusAnalysis : BaseAnalysis
                 var field = fields[fieldIndex];
                 var fieldTitle = MtfPresentation.FieldName(analysisOptic, field);
                 var title = fieldIndex == 0
-                    ? $"Defocus: {offsets[stepIndex]:+0.000;-0.000;+0.000} {ImageSpaceAnalysisSupport.DefocusUnitLabel(analysisOptic)}\n{fieldTitle}"
+                    ? $"Defocus: {offsets[stepIndex]:+0.000;-0.000;+0.000} {defocusUnitLabel}\n{fieldTitle}"
                     : fieldTitle;
                 var series = results[stepIndex].Fields[fieldIndex].Wavelengths
                     .Select((wavelength, wavelengthIndex) => new AnalysisSeries(
@@ -180,18 +182,22 @@ public sealed class ThroughFocusAnalysis : BaseAnalysis
                     GridOpacity: 0.25,
                     HideTickLabels: true),
                     metrics,
-                    Footer: fieldTitle));
+                    Footer: fieldTitle)
+                {
+                    Defocus = offsets[stepIndex],
+                    DefocusUnit = defocusUnit
+                });
             }
         }
 
         var points = sweep.Points;
         var best = sweep.Best;
         var metricSeries = new AnalysisSeries(
-            ImageSpaceAnalysisSupport.DefocusLabel(analysisOptic),
+            $"Defocus ({defocusUnitLabel})",
             $"RMS spot radius ({imageSpace.AxisUnitLabel})",
             points.Select(point => new AnalysisPoint(point.FocusShift, point.RmsSpotRadius)).ToArray(),
             XQuantity: AnalysisAxisQuantity.Defocus,
-            XUnit: ImageSpaceAnalysisSupport.DefocusUnit(analysisOptic),
+            XUnit: defocusUnit,
             YQuantity: AnalysisAxisQuantity.Radius,
             YUnit: imageSpace.Unit);
         return new AnalysisData(Name, new Dictionary<string, object>
@@ -200,7 +206,7 @@ public sealed class ThroughFocusAnalysis : BaseAnalysis
             ["FocusStepDiopters"] = imageSpace.IsAfocalAngle ? deltaFocus : 0,
             ["DefocusStepMicrometers"] = imageSpace.IsAfocalAngle ? 0 : _settings.DefocusStepMicrometers,
             ["DefocusStepDiopters"] = imageSpace.IsAfocalAngle ? deltaFocus : 0,
-            ["DefocusUnit"] = ImageSpaceAnalysisSupport.DefocusUnitLabel(analysisOptic),
+            ["DefocusUnit"] = defocusUnitLabel,
             ["FocusPlaneCount"] = _settings.FocusPlaneCount,
             ["NumRings"] = _settings.RayDensity,
             ["RayDensity"] = _settings.RayDensity,

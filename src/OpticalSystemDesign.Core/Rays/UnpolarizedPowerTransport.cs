@@ -1,5 +1,6 @@
 using System.Numerics;
 using OpticalSystemDesign.Core.Backend;
+using OpticalSystemDesign.Core.Coordinates;
 
 namespace OpticalSystemDesign.Core.Rays;
 
@@ -36,12 +37,48 @@ internal sealed class UnpolarizedPowerTransport
     {
         _first *= phase;
         _second *= phase;
+        if (SelectedField is { } field) SelectedField = field * phase;
+    }
+
+    // On a degenerate crystal axis the selected transverse basis can depend on the
+    // incident Jones state. Transport the coherent input and the two incoherent
+    // inputs independently from the first such boundary onwards.
+    internal ComplexElectricField? SelectedField { get; private set; }
+
+    internal void SelectCrystalMode(Vector3D outgoing, Vector3D axis, Vector3D normal,
+        CoordinateSystem frame, bool extraordinary, Complex jx, Complex jy)
+    {
+        var ordinary = Cross(outgoing, axis);
+        if (ordinary.Length <= 1e-12) ordinary = Cross(outgoing, normal);
+        if (ordinary.Length > 1e-12)
+        {
+            var mode = Normalize(extraordinary ? Cross(ordinary, outgoing) : ordinary);
+            _first = Project(_first, mode);
+            _second = Project(_second, mode);
+            if (SelectedField is { } field) SelectedField = Project(field, mode);
+            return;
+        }
+
+        var xAxis = frame.ToGlobalDirection(new(1, 0, 0));
+        var yAxis = frame.ToGlobalDirection(new(0, 1, 0));
+        SelectedField = SelectAtNormalIncidence(SelectedField ?? Combine(jx, jy));
+        _first = SelectAtNormalIncidence(_first);
+        _second = SelectAtNormalIncidence(_second);
+
+        ComplexElectricField SelectAtNormalIncidence(ComplexElectricField field)
+        {
+            var transverse = Cross(outgoing, field.Dot(yAxis).Magnitude > 0 ? yAxis : xAxis);
+            if (transverse.Length <= 1e-12) transverse = Perpendicular(outgoing);
+            return Project(field, Normalize(extraordinary ? Cross(transverse, outgoing) : transverse));
+        }
+        static ComplexElectricField Project(ComplexElectricField field, Vector3D mode) =>
+            ComplexElectricField.FromReal(mode) * field.Dot(mode);
     }
 
     internal double Power => (_first.SquaredNorm + _second.SquaredNorm) / 2;
 
     internal void Apply(Vector3D incoming, Vector3D outgoing, Vector3D normal,
-        Complex sAmplitude, Complex pAmplitude)
+        Complex sAmplitude, Complex pAmplitude, bool nonCoplanarExit = false)
     {
         incoming = Normalize(incoming);
         outgoing = Normalize(outgoing);
@@ -49,14 +86,20 @@ internal sealed class UnpolarizedPowerTransport
         var s = Cross(incoming, normal);
         s = s.Length > 1e-12 ? Normalize(s) : Perpendicular(incoming);
         var pIn = Normalize(Cross(s, incoming));
-        var pOut = Normalize(Cross(s, outgoing));
+        // A crystal's energy ray can leave the incidence plane. Preserve a
+        // transverse orthonormal output basis when carrying interface flux.
+        var sOut = nonCoplanarExit ? s - outgoing * Dot(s, outgoing) : s;
+        if (nonCoplanarExit)
+            sOut = sOut.Length > 1e-12 ? Normalize(sOut) : Perpendicular(outgoing);
+        var pOut = Normalize(Cross(sOut, outgoing));
         _first = Transform(_first);
         _second = Transform(_second);
+        if (SelectedField is { } coherent) SelectedField = Transform(coherent);
         if (!double.IsFinite(Power) || Power < 0)
             throw new ArithmeticException("Polarization transport produced non-finite power.");
 
         ComplexElectricField Transform(ComplexElectricField field) =>
-            ComplexElectricField.FromReal(s) * (field.Dot(s) * sAmplitude)
+            ComplexElectricField.FromReal(sOut) * (field.Dot(s) * sAmplitude)
             + ComplexElectricField.FromReal(pOut) * (field.Dot(pIn) * pAmplitude);
     }
 

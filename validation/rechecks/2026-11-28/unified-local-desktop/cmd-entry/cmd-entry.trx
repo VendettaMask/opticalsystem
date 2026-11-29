@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="3fa230fe-98ac-4238-adf7-316a3a6b7d65" name="allen@DESKTOP-SET3SNR 2026-11-28 22:31:33" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-28T22:31:33.4051279+08:00" queuing="2026-11-28T22:31:33.4051280+08:00" start="2026-11-28T22:31:30.1757486+08:00" finish="2026-11-28T22:31:33.4100236+08:00" />
+  <TestSettings name="default" id="b8eb2e94-a451-47bd-88e1-577c6483932f">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-11-28_22_31_33" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="e69ca4f4-b398-41db-8f2b-c09ff6d83917" testId="9b1a75e1-435d-aff1-6847-861d07e67c31" testName="OpticalSystemDesign.Tests.LayeringArchitectureTests.WindowsLauncherUsesVerifiedEntriesAndMacLauncherRestoresBeforeCleaning" computerName="DESKTOP-SET3SNR" duration="00:00:00.0430428" startTime="2026-11-28T22:31:32.6109003+08:00" endTime="2026-11-28T22:31:32.6339878+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e69ca4f4-b398-41db-8f2b-c09ff6d83917" />
+    <UnitTestResult executionId="8892b781-c71e-44b4-8f89-efe0c47afee7" testId="0d81aea7-acb0-9e48-d1ae-3c2fb0f3dcf9" testName="OpticalSystemDesign.Tests.DesktopLauncherTests.WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack(scenario: &quot;workspace&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.1820598" startTime="2026-11-28T22:31:32.9713082+08:00" endTime="2026-11-28T22:31:33.1491320+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8892b781-c71e-44b4-8f89-efe0c47afee7" />
+    <UnitTestResult executionId="475f9908-1119-40e1-80dd-c03862413864" testId="012dcc16-7cf9-5ceb-eec2-7fbed5fea4b9" testName="OpticalSystemDesign.Tests.DesktopLauncherTests.WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack(scenario: &quot;workspace-failure&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.2751337" startTime="2026-11-28T22:31:32.6865202+08:00" endTime="2026-11-28T22:31:32.9672795+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="475f9908-1119-40e1-80dd-c03862413864">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found&#xD;
+String:    "C:\\Users\\19851\\AppData\\Local\\Temp\\camera-"···&#xD;
+Not found: "SELECTED_WORKSPACE_FAILED"</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.DesktopLauncherTests.WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack(String scenario) in D:\Projects\opticalsystem-ci-repair-20261121\tests\OpticalSystemDesign.Tests\DesktopLauncherTests.cs:line 58&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="cfbb1727-480e-42aa-a8a8-589afd5e5108" testId="38ee8059-ed12-db3f-fbd2-1f09224b85d0" testName="OpticalSystemDesign.Tests.DesktopLauncherTests.WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack(scenario: &quot;missing&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0948418" startTime="2026-11-28T22:31:32.6099513+08:00" endTime="2026-11-28T22:31:32.6858848+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cfbb1727-480e-42aa-a8a8-589afd5e5108" />
+    <UnitTestResult executionId="fa37662c-c86e-40a9-bbfd-9c7fd47d9031" testId="d038dae9-d672-4463-b2f6-2e0dcad7719e" testName="OpticalSystemDesign.Tests.DesktopLauncherTests.WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack(scenario: &quot;local&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.1770720" startTime="2026-11-28T22:31:33.1492683+08:00" endTime="2026-11-28T22:31:33.3265117+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fa37662c-c86e-40a9-bbfd-9c7fd47d9031" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.DesktopLauncherTests.WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack(scenario: &quot;missing&quot;)" storage="d:\projects\opticalsystem-ci-repair-20261121\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="38ee8059-ed12-db3f-fbd2-1f09224b85d0">
+      <Execution id="cfbb1727-480e-42aa-a8a8-589afd5e5108" />
+      <TestMethod codeBase="D:\Projects\opticalsystem-ci-repair-20261121\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.DesktopLauncherTests" name="WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LayeringArchitectureTests.WindowsLauncherUsesVerifiedEntriesAndMacLauncherRestoresBeforeCleaning" storage="d:\projects\opticalsystem-ci-repair-20261121\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9b1a75e1-435d-aff1-6847-861d07e67c31">
+      <Execution id="e69ca4f4-b398-41db-8f2b-c09ff6d83917" />
+      <TestMethod codeBase="D:\Projects\opticalsystem-ci-repair-20261121\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LayeringArchitectureTests" name="WindowsLauncherUsesVerifiedEntriesAndMacLauncherRestoresBeforeCleaning" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.DesktopLauncherTests.WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack(scenario: &quot;workspace&quot;)" storage="d:\projects\opticalsystem-ci-repair-20261121\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0d81aea7-acb0-9e48-d1ae-3c2fb0f3dcf9">
+      <Execution id="8892b781-c71e-44b4-8f89-efe0c47afee7" />
+      <TestMethod codeBase="D:\Projects\opticalsystem-ci-repair-20261121\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.DesktopLauncherTests" name="WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.DesktopLauncherTests.WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack(scenario: &quot;local&quot;)" storage="d:\projects\opticalsystem-ci-repair-20261121\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d038dae9-d672-4463-b2f6-2e0dcad7719e">
+      <Execution id="fa37662c-c86e-40a9-bbfd-9c7fd47d9031" />
+      <TestMethod codeBase="D:\Projects\opticalsystem-ci-repair-20261121\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.DesktopLauncherTests" name="WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.DesktopLauncherTests.WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack(scenario: &quot;workspace-failure&quot;)" storage="d:\projects\opticalsystem-ci-repair-20261121\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="012dcc16-7cf9-5ceb-eec2-7fbed5fea4b9">
+      <Execution id="475f9908-1119-40e1-80dd-c03862413864" />
+      <TestMethod codeBase="D:\Projects\opticalsystem-ci-repair-20261121\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.DesktopLauncherTests" name="WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="9b1a75e1-435d-aff1-6847-861d07e67c31" executionId="e69ca4f4-b398-41db-8f2b-c09ff6d83917" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0d81aea7-acb0-9e48-d1ae-3c2fb0f3dcf9" executionId="8892b781-c71e-44b4-8f89-efe0c47afee7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="012dcc16-7cf9-5ceb-eec2-7fbed5fea4b9" executionId="475f9908-1119-40e1-80dd-c03862413864" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="38ee8059-ed12-db3f-fbd2-1f09224b85d0" executionId="cfbb1727-480e-42aa-a8a8-589afd5e5108" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d038dae9-d672-4463-b2f6-2e0dcad7719e" executionId="fa37662c-c86e-40a9-bbfd-9c7fd47d9031" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="5" executed="5" passed="4" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.17]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.04]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.07]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.47]       Assert.Contains() Failure: Sub-string not found&#xD;
+[xUnit.net 00:00:02.47]       String:    "C:\\Users\\19851\\AppData\\Local\\Temp\\camera-"···&#xD;
+[xUnit.net 00:00:02.47]       Not found: "SELECTED_WORKSPACE_FAILED"&#xD;
+[xUnit.net 00:00:02.47]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.47]         D:\Projects\opticalsystem-ci-repair-20261121\tests\OpticalSystemDesign.Tests\DesktopLauncherTests.cs(58,0): at OpticalSystemDesign.Tests.DesktopLauncherTests.WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack(String scenario)&#xD;
+[xUnit.net 00:00:02.47]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.83]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-28T22:31:32.9693600+08:00">
+        <Text>[xUnit.net 00:00:02.47]     OpticalSystemDesign.Tests.DesktopLauncherTests.WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack(scenario: "workspace-failure") [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

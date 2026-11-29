@@ -81,7 +81,7 @@ public sealed class NonSequentialExampleTests
             Assert.Equal(16, flyout.Items.Count);
             foreach (var (category, group) in flyout.Items.Cast<MenuItem>().Zip(NonSequentialExampleCatalog.Groups))
             {
-                Assert.Equal(group.DisplayName, category.Header);
+                Assert.Equal(UiLocalization.Text(group.DisplayName), category.Header);
                 Assert.NotEqual(group.DisplayName, UiLocalization.Text(group.DisplayName, UiLocalization.English));
                 Assert.False(string.IsNullOrWhiteSpace(UiLocalization.Text(group.DisplayName, UiLocalization.Japanese)));
                 foreach (var (item, example) in category.Items.Cast<MenuItem>().Zip(group.Examples))
@@ -104,8 +104,8 @@ public sealed class NonSequentialExampleTests
     [InlineData("Light", "zh-CN", 1, true)]
     [InlineData("Dark", "ja-JP", 1.5, true)]
     [InlineData("Isekai", "en-US", 2, true)]
-    public async Task NonSequentialFileRibbonDirectlyImportsSupportedSamplesAndOnlyReportsUnavailableFiles(
-        string theme, string language, double scaling, bool unavailable)
+    public async Task NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(
+        string theme, string language, double scaling, bool sourceView)
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
         await session.Dispatch(async () =>
@@ -122,7 +122,6 @@ public sealed class NonSequentialExampleTests
                 WindowHeight = 1000
             };
             var window = new MainWindow(settings, application, new WorkspaceSessionStore(files.Path("workspace")));
-            var original = application.Documents.GetRecoveryState();
             var originalScene = application.NonSequential.GetDesignSceneIdentity();
             try
             {
@@ -140,7 +139,7 @@ public sealed class NonSequentialExampleTests
                 flyout.ShowAt(button); Tick(window);
                 var category = flyout.Items.Cast<MenuItem>().First();
                 category.IsSubMenuOpen = true; Tick(window);
-                var index = unavailable ? 1 : 0;
+                var index = sourceView ? 1 : 0;
                 var item = category.Items.Cast<MenuItem>().ElementAt(index);
                 var example = NonSequentialExampleCatalog.Examples[index];
                 var categoryRoot = TopLevel.GetTopLevel(category)!;
@@ -150,29 +149,31 @@ public sealed class NonSequentialExampleTests
                 item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
                 flyout.Hide();
                 Assert.Equal(OpticalWorkbenchMode.NonSequential, application.Modes.CurrentMode);
-                if (unavailable)
+                for (var n = 0; n < 250 && originalScene == application.NonSequential.GetDesignSceneIdentity(); n++)
+                { await Task.Delay(10); Tick(window); }
+                var scene = application.NonSequential.GetDocument();
+                if (sourceView)
                 {
-                    for (var n = 0; n < 250 && !window.OwnedWindows.Any(); n++) { await Task.Delay(10); Tick(window); }
-                    var failure = Assert.Single(window.OwnedWindows);
-                    Assert.Equal("nsc-import-unavailable", AutomationProperties.GetAutomationId(failure));
-                    failure.SetRenderScaling(scaling); Tick(failure);
-                    Assert.Contains(failure.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == UiLocalization.Text("无法导入此文件。"));
-                    Assert.Empty(failure.GetVisualDescendants().OfType<TextBox>());
-                    Assert.Equal(original, application.Documents.GetRecoveryState());
-                    Capture(failure, $"{theme}-unavailable.png");
-                    var close = failure.GetVisualDescendants().OfType<Button>().Single();
-                    Assert.True(close.IsEffectivelyVisible); Assert.True(close.Bounds.Width > 0);
-                    close.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                }
-                else
-                {
-                    for (var n = 0; n < 250 && application.NonSequential.GetDocument().Objects.Count != 5; n++) { await Task.Delay(10); Tick(window); }
-                    Assert.Equal(5, application.NonSequential.GetDocument().Objects.Count);
-                    Assert.Empty(window.OwnedWindows);
-                    Capture(window, $"{theme}-imported.png");
+                    Assert.Equal(4, scene.ZemaxSource!.Design.Objects.Count);
+                    var table = Assert.Single(window.GetVisualDescendants().OfType<DataGrid>(), g => g.Name == "nsc-source-objects");
+                    Assert.Equal(4, table.ItemsSource.Cast<object>().Count());
+                    var column = window.GetVisualDescendants().OfType<ComboBox>().Single(c=>c.Name=="nsc-source-column");
+                    Assert.NotNull(column.SelectedItem);
+                    var value = window.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-source-value");
+                    var apply = window.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-source-apply");
+                    value.Text = "0.125";
+                    apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    for (var n = 0; n < 250 && ReferenceEquals(scene.ZemaxSource, application.NonSequential.GetDocument().ZemaxSource); n++)
+                    { await Task.Delay(10); Tick(window); }
+                    Assert.Equal(0.125, application.NonSequential.GetDocument().ZemaxSource!.NumericCells(1)[0].Value);
                     Assert.True(application.Documents.Undo());
-                    Assert.Equal(originalScene, application.NonSequential.GetDesignSceneIdentity());
+                    Assert.Equal(scene.ZemaxSource.Sha256, application.NonSequential.GetDocument().ZemaxSource!.Sha256);
                 }
+                else Assert.Equal(5, scene.Objects.Count);
+                Assert.Empty(window.OwnedWindows);
+                Capture(window, $"{theme}-{(sourceView ? "objects" : "imported")}.png");
+                Assert.True(application.Documents.Undo());
+                Assert.Equal(originalScene, application.NonSequential.GetDesignSceneIdentity());
             }
             finally { foreach (var child in window.OwnedWindows.ToArray()) child.Close(); window.Close(); }
         }, CancellationToken.None);

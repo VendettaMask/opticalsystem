@@ -77,7 +77,7 @@ internal sealed class NonSequentialTraceControlWindow : Window
     private readonly Button _pause = new() { Content = "暂停", IsEnabled = false, Name = "nsc-trace-pause" };
     private readonly ProgressBar _progress = new() { Minimum = 0, Maximum = 100, IsVisible = false, Name = "nsc-trace-progress" };
     private readonly DispatcherTimer _progressTimer = new() { Interval = TimeSpan.FromMilliseconds(100) };
-    private readonly CheckBox _polarization = new() { Content = "偏振追迹（Jones / Stokes）" };
+    private readonly CheckBox _polarization = new() { Name = "nsc-trace-polarization", Content = "偏振追迹（Jones / Stokes）" };
     private readonly CheckBox _coherent = new() { Content = "相干探测（同波长、同相干组）" };
     private readonly ComboBox _source = new();
     private readonly CheckBox _analysis = new() { Content = "使用分析射线数量", IsChecked = true };

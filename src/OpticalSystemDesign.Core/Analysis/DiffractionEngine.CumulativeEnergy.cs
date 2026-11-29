@@ -7,19 +7,22 @@ public static partial class DiffractionEngine
 {
     internal static (Wavelength Wavelength, PsfResult Result)[] ComputeFftCumulativeEnergySpectrum(
         Optic optic, (double Hx, double Hy) field, IReadOnlyList<Wavelength> wavelengths,
-        int pupilSampling, bool ignoreOpd)
+        int pupilSampling, bool ignoreOpd, bool densePhysicalPupil = false)
     {
         var reference = optic.Wavelengths.FirstOrDefault(w => w.IsPrimary) ?? optic.Wavelengths[0];
         var longest = wavelengths.MaxBy(w => w.Nanometers)!;
         if (optic.ImageSpaceAfocal)
         {
-            var angularPitch = AfocalCumulativeEnergyPitch(optic, longest, pupilSampling);
+            var dense = densePhysicalPupil ? DenseAngularCumulativeEnergyScale(optic, field, wavelengths, pupilSampling) : null;
+            var angularPitch = dense?.Pitch ?? AfocalCumulativeEnergyPitch(optic, longest, pupilSampling);
             return wavelengths.Select(wave =>
             {
-                var grid = AfocalCumulativeEnergyGrid(optic, field, wave, longest, pupilSampling);
+                var grid = dense is not null
+                    ? DenseAngularCumulativeEnergyGrid(optic, field, wave, longest, pupilSampling, dense.Step)
+                    : AfocalCumulativeEnergyGrid(optic, field, wave, longest, pupilSampling);
                 // Share the scalar FFT amplitude rule with afocal PSF displays;
                 // cumulative integration must receive the same apodized pupil.
-                var result = ComputeFftPsfCore(optic, field, wave, pupilSampling, 2 * pupilSampling,
+                var result = ComputeFftPsfCore(optic, field, wave, pupilSampling, dense?.LogicalSize ?? 2 * pupilSampling,
                     false, true, 0, null, null, true, ignoreOpd, optic.RayAimingEnabled,
                     reference, angularPitch, true, out _, explicitPupilGrid: grid,
                     interpolateScalarPupilAmplitude: true);

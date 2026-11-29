@@ -54,7 +54,7 @@ public partial class WorkbenchRuntime
         var rows = DisplayAnalysisValues(canonicalName, data)
             .Where(item => item.Value is not IReadOnlyList<AnalysisSeries>)
             .Where(item => canonicalName != "Interferogram" || item.Key is not ("ContourLevels" or "FieldIsAngular"))
-            .Select(item => FormatAnalysisRow(canonicalName, item))
+            .Select(item => FormatAnalysisRow(canonicalName, item, data))
             .ToArray();
         var plotSeries = data.PlotSeries;
         var view = new AnalysisView(
@@ -122,7 +122,11 @@ public partial class WorkbenchRuntime
         var supportsPhaseRecovery = energyAnalysis || canonicalName is "PSF" or "MTF" or "FFT PSF Cross Section";
         var pupilSamplingKey = energyAnalysis ? "PupilSampling" : "Sampling";
         var samplingMode = settings.GetValueOrDefault("FourierSamplingMode");
-        var automatic = supportsPhaseRecovery && (samplingMode is null or "Automatic" or "按需加密");
+        // Desktop FFT MTF computes the selected grid once. The numerical API
+        // can still explicitly request recovery or supply a legacy recovery budget.
+        var defaultRecovery = canonicalName != "MTF" || settings.ContainsKey("FourierMaximumSampling");
+        var automatic = supportsPhaseRecovery && (samplingMode is "Automatic" or "按需加密"
+            || samplingMode is null && defaultRecovery);
         if (!automatic && samplingMode is not (null or "Fixed" or "固定采样"))
         {
             var mode = samplingMode switch
@@ -151,10 +155,10 @@ public partial class WorkbenchRuntime
         try { data = analysis.GenerateData(cancellationToken); }
         catch (FftPupilSamplingException error)
         {
-            // Angular MTF uses the same typed, fixed physical frequency domain
-            // in result validation. Other angular Fourier outputs retain their
+            // Angular MTF and cumulative energy validate their own fixed
+            // physical domains. Other angular Fourier outputs retain their
             // separate eligibility gates until their domain recovery is proven.
-            if (automatic && (!CurrentOptic.ImageSpaceAfocal || canonicalName == "MTF")
+            if (automatic && (!CurrentOptic.ImageSpaceAfocal || canonicalName is "MTF" or "Diffraction Encircled Energy")
                 && error.Diagnostics is { Status: FftPhaseSamplingStatus.UndersampledPhase } measured
                 && double.IsFinite(measured.MaximumStepWaves))
             {
@@ -173,6 +177,16 @@ public partial class WorkbenchRuntime
                         }
                     };
                 }
+            }
+            if (canonicalName == "MTF" && !automatic && error.Diagnostics.Status == FftPhaseSamplingStatus.UndersampledPhase
+                && !settings.ContainsKey("NumRays"))
+            {
+                var n = SettingInt("Sampling", 64);
+                var reason = FormattableString.Invariant($"FFT MTF：{n}×{n} 光瞳采样的相邻节点最大相位差为 {error.Diagnostics.MaximumStepWaves:G5} 波，超过 {FftPupilSampling.MaximumAdjacentStepWaves:G2} 波。请提高采样后重新计算。");
+                return new AnalysisData(canonicalName, new Dictionary<string, object>
+                {
+                    ["PupilSampling"] = n, ["PupilPhaseSampling"] = error.Diagnostics, ["Status"] = reason
+                }, Outcome: AnalysisOutcome.Unavailable, OutcomeReason: reason);
             }
             data = new AnalysisData(canonicalName, new Dictionary<string, object>
             {
@@ -842,7 +856,8 @@ public partial class WorkbenchRuntime
             "Geometric MTF vs Field" => new MtfVsFieldAnalysis(CurrentOptic, MtfComputationMethod.Geometric,
                 Double("Frequency1", Double("SpatialFrequency", MtfScanFrequencyPreset(20))), Int("FieldDensity", Int("FieldPointCount", 21)), MtfScanSettings(),
                 Int("WavelengthNumber", 0),
-                settings.ContainsKey("Frequency1") ? Enumerable.Range(1, 6).Select(i => Double("Frequency" + i, MtfFieldFrequencyPreset(i))).ToArray()
+                Enumerable.Range(1, 6).Any(i => settings.ContainsKey($"Frequency{i}"))
+                    ? Enumerable.Range(1, 6).Select(i => Double("Frequency" + i, MtfFieldFrequencyPreset(i))).ToArray()
                     : CurrentOptic.ImageSpaceAfocal && !settings.ContainsKey("SpatialFrequency") ? Enumerable.Range(1, 6).Select(MtfFieldFrequencyPreset).ToArray() : null,
                 Text("ScanType", "+y"), Bool("RemoveVignettingFactors", true), zemaxCompatibleOutput: true),
             "FFT Surface MTF" => new MtfSurfaceAnalysis(CurrentOptic, MtfComputationMethod.Fourier, MtfScanSettings(),
@@ -989,7 +1004,8 @@ public partial class WorkbenchRuntime
             "MTF" => new MtfAnalysis(
                 CurrentOptic,
                 Int("Sampling", Int("NumRays", 64)),
-                settings.ContainsKey("Sampling") ? Int("Sampling", 64) * 2 : OptionalGridSize(),
+                settings.ContainsKey("Sampling") ? checked(Int("Sampling", 64) * 2)
+                    : OptionalGridSize() ?? (settings.ContainsKey("NumRays") ? null : 128),
                 OptionalFrequency(),
                 Int("WavelengthNumber", 0),
                 Int("FieldNumber", 0),
@@ -1162,7 +1178,8 @@ public partial class WorkbenchRuntime
                 Int("Oversampling", 1),
                 Int("GuardBand", 4),
                 Bool("RelativeIllumination", true),
-                Text("AberrationMode", "Geometric"), OptionalImageSource()),
+                Text("AberrationMode", "Geometric"), OptionalImageSource(), Int("DetectorPixels", 0),
+                Double("DetectorWidthMm", 0), Int("RaysX1000", 50)),
             "Geometric Bitmap Image Analysis" => new GeometricBitmapImageAnalysis(
                 CurrentOptic,
                 Int("ImageSize", 64),
@@ -1228,6 +1245,7 @@ public partial class WorkbenchRuntime
                     "西门子星" => ImageSimulationSourcePattern.SiemensStar,
                     _ => ImageSimulationSourcePattern.ColorChart
                 },
+                MatchSourcePeakForDisplay = true,
                 SourceFile = imageSimulationSourceFile ?? string.Empty,
                 SourceImage = imageSimulationSourceFile is null || Text("DisplayAs", "仿真图") == "PSF 网格"
                     ? null
@@ -1264,7 +1282,8 @@ public partial class WorkbenchRuntime
                 ImageHeight = Int("ImageHeight", 48),
                 OutputWidth = (Int("DetectorXPixels", 0) + previewReduction - 1) / previewReduction,
                 OutputHeight = (Int("DetectorYPixels", 0) + previewReduction - 1) / previewReduction,
-                PixelSizeMillimeters = Double("PixelSize", 0) * previewReduction,
+                PixelSizeMillimeters = CurrentOptic.ImageSpaceAfocal ? 0 : Double("PixelSize", 0) * previewReduction,
+                PixelSizeDirectionCosines = CurrentOptic.ImageSpaceAfocal ? Double("PixelSize", 0) * previewReduction : 0,
                 WavelengthsMicrometers = ImageSimulationWavelengths(),
                 ResolveCoating = reference => ReadImageCoating(reference, ImageSimulationWavelengths()),
                 UsePolarization = Bool("UsePolarization", false),

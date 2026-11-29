@@ -1,0 +1,767 @@
+{
+  "date": "2026-11-28",
+  "notVerified": [
+    "full 95-lens numerical matrix",
+    "new external numerical certification",
+    "installer release",
+    "native interactive acceptance"
+  ],
+  "finalCoreSha256": "76e6ab458b7790e751b8070f62aa8f65243041f22cfb018c16f0043c421b9510",
+  "tests": [
+    {
+      "run": "mtf-targeted",
+      "passed": 70,
+      "skipped": 0,
+      "failed": 0
+    },
+    {
+      "run": "mtf-finite-material",
+      "passed": 40,
+      "skipped": 0,
+      "failed": 0
+    }
+  ],
+  "schemaVersion": 1,
+  "archive": {
+    "logicalFiles": 41,
+    "path": "evidence.zip",
+    "sha256": "2bf91a6dfc1a972aae5dbaea6e0400b60eee2dc19f17dfee812f1aaa9ee0f8c7",
+    "uniquePayloads": 29
+  },
+  "distinctPassingTests": 105,
+  "sources": [
+    {
+      "sha256": "3953eddce2a567f7356907ca2e6914f2bc4ec1d48b6816cb7ad6a1a945c5cc09",
+      "path": "src/OpticalSystemDesign.Core/Materials/MaterialRegistry.cs"
+    },
+    {
+      "sha256": "78938f2b86b1b965011e7bc6793a4de92af3789b806b5790d2b0fc544d9e079a",
+      "path": "src/OpticalSystemDesign.Core/Raytrace/SequentialRayTracer.cs"
+    },
+    {
+      "sha256": "54387530abc744fc55d1fdccd2243c7ce23d2126a00e3779906daaa9ade9e9b1",
+      "path": "src/OpticalSystemDesign.Core/Raytrace/RayGenerator.StopAiming.cs"
+    },
+    {
+      "sha256": "cc829bc67f1017f5ab1e1ef3c226e95cd1573960c20ac55c81c969dc527d5cf3",
+      "path": "src/OpticalSystemDesign.Core/Raytrace/StopAimingSolver.cs"
+    },
+    {
+      "sha256": "ea1efc7da05779d146a6ea44f421b1b80a495b32bbe85813334bf98deadd9467",
+      "path": "tests/OpticalSystemDesign.Tests/SurfaceProbeTests.cs"
+    },
+    {
+      "sha256": "1a38a71279a307e5f6c97a7c07eeba36842ea3928a69a009aaf4d93e6e529830",
+      "path": "tests/OpticalSystemDesign.Tests/StopAimingIntersectionTests.cs"
+    },
+    {
+      "sha256": "a7c3c00fc1331a6ba2bc797fe07fbe41763b8c32739f21a54e1170fe90ac8e45",
+      "path": "tools/diagnostics/FftMtfTiming20261127/Program.cs"
+    }
+  ],
+  "build": {
+    "errors": 0,
+    "configuration": "Release",
+    "warnings": 0,
+    "normalOutput": true
+  },
+  "timings": [
+    {
+      "after": [
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\tools\\diagnostics\\FftMtfTiming20261127\\bin\\Release\\net10.0\\OpticalSystemDesign.Core.dll",
+            "sha256": "76E6AB458B7790E751B8070F62AA8F65243041F22CFB018C16F0043C421B9510",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "Afocal Riflescope",
+          "sampling": "64",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 0,
+          "seconds": 20.1419205,
+          "cpuSeconds": 218.109375,
+          "allocatedBytes": 7623314784,
+          "rayCount": 25665422,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：512\r\n网格尺寸：1024\r\nMaximumFrequency：8.285\r\n截止频率 (cycles/mm)：8.285\r\n频率单位：cycles/mrad\r\nImageSpaceAfocal：True\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300\r\n傅里叶采样验证：自适应精度：请求 64，返回 512，实际最高 512，相对RMS目标 0.10%；验证通过\r\nRequestedPupilPhaseSampling：FftPupilSampling { Status = UndersampledPhase, ConnectedEdges = 5876, MaximumStepWaves = 1.5181477719065866, Criterion = LocalUnwrappedPupilPhaseStep/v1, CertifiesConvergence = False }",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "64",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        },
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\tools\\diagnostics\\FftMtfTiming20261127\\bin\\Release\\net10.0\\OpticalSystemDesign.Core.dll",
+            "sha256": "76E6AB458B7790E751B8070F62AA8F65243041F22CFB018C16F0043C421B9510",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "Afocal Riflescope",
+          "sampling": "64",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 1,
+          "seconds": 18.0295728,
+          "cpuSeconds": 163.140625,
+          "allocatedBytes": 7572034880,
+          "rayCount": 25665418,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：512\r\n网格尺寸：1024\r\nMaximumFrequency：8.285\r\n截止频率 (cycles/mm)：8.285\r\n频率单位：cycles/mrad\r\nImageSpaceAfocal：True\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300\r\n傅里叶采样验证：自适应精度：请求 64，返回 512，实际最高 512，相对RMS目标 0.10%；验证通过\r\nRequestedPupilPhaseSampling：FftPupilSampling { Status = UndersampledPhase, ConnectedEdges = 5876, MaximumStepWaves = 1.5181477719065866, Criterion = LocalUnwrappedPupilPhaseStep/v1, CertifiesConvergence = False }",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "64",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        }
+      ],
+      "case": "riflescope",
+      "before": [
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\.git\\mtf-baseline-runtime\\OpticalSystemDesign.Core.dll",
+            "sha256": "295094AC8E9AE41CF01F7ED3607DD0F26351BDEF710EAD2FC27B5CCBAA31387B",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "Afocal Riflescope",
+          "sampling": "64",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 0,
+          "seconds": 27.0583947,
+          "cpuSeconds": 290.4375,
+          "allocatedBytes": 52803859376,
+          "rayCount": 32597663,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：512\r\n网格尺寸：1024\r\nMaximumFrequency：8.285\r\n截止频率 (cycles/mm)：8.285\r\n频率单位：cycles/mrad\r\nImageSpaceAfocal：True\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300\r\n傅里叶采样验证：自适应精度：请求 64，返回 512，实际最高 512，相对RMS目标 0.10%；验证通过\r\nRequestedPupilPhaseSampling：FftPupilSampling { Status = UndersampledPhase, ConnectedEdges = 5876, MaximumStepWaves = 1.5181477719065866, Criterion = LocalUnwrappedPupilPhaseStep/v1, CertifiesConvergence = False }",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "64",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        },
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\.git\\mtf-baseline-runtime\\OpticalSystemDesign.Core.dll",
+            "sha256": "295094AC8E9AE41CF01F7ED3607DD0F26351BDEF710EAD2FC27B5CCBAA31387B",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "Afocal Riflescope",
+          "sampling": "64",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 1,
+          "seconds": 23.7918152,
+          "cpuSeconds": 249.0625,
+          "allocatedBytes": 52750405480,
+          "rayCount": 32597659,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：512\r\n网格尺寸：1024\r\nMaximumFrequency：8.285\r\n截止频率 (cycles/mm)：8.285\r\n频率单位：cycles/mrad\r\nImageSpaceAfocal：True\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300\r\n傅里叶采样验证：自适应精度：请求 64，返回 512，实际最高 512，相对RMS目标 0.10%；验证通过\r\nRequestedPupilPhaseSampling：FftPupilSampling { Status = UndersampledPhase, ConnectedEdges = 5876, MaximumStepWaves = 1.5181477719065866, Criterion = LocalUnwrappedPupilPhaseStep/v1, CertifiesConvergence = False }",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "64",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        }
+      ]
+    },
+    {
+      "after": [
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\tools\\diagnostics\\FftMtfTiming20261127\\bin\\Release\\net10.0\\OpticalSystemDesign.Core.dll",
+            "sha256": "76E6AB458B7790E751B8070F62AA8F65243041F22CFB018C16F0043C421B9510",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "cooke",
+          "sampling": "256",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 0,
+          "seconds": 2.7801359,
+          "cpuSeconds": 17.6875,
+          "allocatedBytes": 812514504,
+          "rayCount": 455697,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：256\r\n网格尺寸：512\r\nMaximumFrequency：346.137\r\n截止频率 (cycles/mm)：346.137\r\n频率单位：cycles/mm\r\nImageSpaceAfocal：False\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "256",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        },
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\tools\\diagnostics\\FftMtfTiming20261127\\bin\\Release\\net10.0\\OpticalSystemDesign.Core.dll",
+            "sha256": "76E6AB458B7790E751B8070F62AA8F65243041F22CFB018C16F0043C421B9510",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "cooke",
+          "sampling": "256",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 1,
+          "seconds": 1.2004582,
+          "cpuSeconds": 1.671875,
+          "allocatedBytes": 689502784,
+          "rayCount": 135,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：256\r\n网格尺寸：512\r\nMaximumFrequency：346.137\r\n截止频率 (cycles/mm)：346.137\r\n频率单位：cycles/mm\r\nImageSpaceAfocal：False\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "256",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        }
+      ],
+      "case": "cooke",
+      "before": [
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\.git\\mtf-baseline-runtime\\OpticalSystemDesign.Core.dll",
+            "sha256": "295094AC8E9AE41CF01F7ED3607DD0F26351BDEF710EAD2FC27B5CCBAA31387B",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "cooke",
+          "sampling": "256",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 0,
+          "seconds": 2.3328199,
+          "cpuSeconds": 10.5625,
+          "allocatedBytes": 811779688,
+          "rayCount": 455697,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：256\r\n网格尺寸：512\r\nMaximumFrequency：346.137\r\n截止频率 (cycles/mm)：346.137\r\n频率单位：cycles/mm\r\nImageSpaceAfocal：False\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "256",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        },
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\.git\\mtf-baseline-runtime\\OpticalSystemDesign.Core.dll",
+            "sha256": "295094AC8E9AE41CF01F7ED3607DD0F26351BDEF710EAD2FC27B5CCBAA31387B",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "cooke",
+          "sampling": "256",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 1,
+          "seconds": 1.0934104,
+          "cpuSeconds": 1.515625,
+          "allocatedBytes": 689601864,
+          "rayCount": 135,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：256\r\n网格尺寸：512\r\nMaximumFrequency：346.137\r\n截止频率 (cycles/mm)：346.137\r\n频率单位：cycles/mm\r\nImageSpaceAfocal：False\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "256",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        }
+      ]
+    },
+    {
+      "after": [
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\tools\\diagnostics\\FftMtfTiming20261127\\bin\\Release\\net10.0\\OpticalSystemDesign.Core.dll",
+            "sha256": "76E6AB458B7790E751B8070F62AA8F65243041F22CFB018C16F0043C421B9510",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "Wide angle lens 100",
+          "sampling": "64",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 0,
+          "seconds": 2.5678057,
+          "cpuSeconds": 26.84375,
+          "allocatedBytes": 192580376,
+          "rayCount": 1748801,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：64\r\n网格尺寸：128\r\nMaximumFrequency：1000.856\r\n截止频率 (cycles/mm)：1000.856\r\n频率单位：cycles/mm\r\nImageSpaceAfocal：False\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "64",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        },
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\tools\\diagnostics\\FftMtfTiming20261127\\bin\\Release\\net10.0\\OpticalSystemDesign.Core.dll",
+            "sha256": "76E6AB458B7790E751B8070F62AA8F65243041F22CFB018C16F0043C421B9510",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "Wide angle lens 100",
+          "sampling": "64",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 1,
+          "seconds": 0.2521033,
+          "cpuSeconds": 0.34375,
+          "allocatedBytes": 61955032,
+          "rayCount": 21887,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：64\r\n网格尺寸：128\r\nMaximumFrequency：1000.856\r\n截止频率 (cycles/mm)：1000.856\r\n频率单位：cycles/mm\r\nImageSpaceAfocal：False\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "64",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        }
+      ],
+      "case": "wide-angle",
+      "before": [
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\.git\\mtf-baseline-runtime\\OpticalSystemDesign.Core.dll",
+            "sha256": "295094AC8E9AE41CF01F7ED3607DD0F26351BDEF710EAD2FC27B5CCBAA31387B",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "Wide angle lens 100",
+          "sampling": "64",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 0,
+          "seconds": 3.6431779,
+          "cpuSeconds": 43.40625,
+          "allocatedBytes": 3928653704,
+          "rayCount": 2257966,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：64\r\n网格尺寸：128\r\nMaximumFrequency：1000.856\r\n截止频率 (cycles/mm)：1000.856\r\n频率单位：cycles/mm\r\nImageSpaceAfocal：False\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "64",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        },
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\.git\\mtf-baseline-runtime\\OpticalSystemDesign.Core.dll",
+            "sha256": "295094AC8E9AE41CF01F7ED3607DD0F26351BDEF710EAD2FC27B5CCBAA31387B",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "Wide angle lens 100",
+          "sampling": "64",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 1,
+          "seconds": 0.2503695,
+          "cpuSeconds": 0.296875,
+          "allocatedBytes": 113954624,
+          "rayCount": 28274,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：64\r\n网格尺寸：128\r\nMaximumFrequency：1000.856\r\n截止频率 (cycles/mm)：1000.856\r\n频率单位：cycles/mm\r\nImageSpaceAfocal：False\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "64",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        }
+      ]
+    },
+    {
+      "after": [
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\tools\\diagnostics\\FftMtfTiming20261127\\bin\\Release\\net10.0\\OpticalSystemDesign.Core.dll",
+            "sha256": "76E6AB458B7790E751B8070F62AA8F65243041F22CFB018C16F0043C421B9510",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "Hubble",
+          "sampling": "64",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 0,
+          "seconds": 0.5851782,
+          "cpuSeconds": 0.75,
+          "allocatedBytes": 27486328,
+          "rayCount": 9057,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：64\r\n网格尺寸：128\r\nMaximumFrequency：83.334\r\n截止频率 (cycles/mm)：83.334\r\n频率单位：cycles/mm\r\nImageSpaceAfocal：False\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "64",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        },
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\tools\\diagnostics\\FftMtfTiming20261127\\bin\\Release\\net10.0\\OpticalSystemDesign.Core.dll",
+            "sha256": "76E6AB458B7790E751B8070F62AA8F65243041F22CFB018C16F0043C421B9510",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "Hubble",
+          "sampling": "64",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 1,
+          "seconds": 0.0571549,
+          "cpuSeconds": 0.0625,
+          "allocatedBytes": 17020392,
+          "rayCount": 51,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：64\r\n网格尺寸：128\r\nMaximumFrequency：83.334\r\n截止频率 (cycles/mm)：83.334\r\n频率单位：cycles/mm\r\nImageSpaceAfocal：False\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "64",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        }
+      ],
+      "case": "reflective",
+      "before": [
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\.git\\mtf-baseline-runtime\\OpticalSystemDesign.Core.dll",
+            "sha256": "295094AC8E9AE41CF01F7ED3607DD0F26351BDEF710EAD2FC27B5CCBAA31387B",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "Hubble",
+          "sampling": "64",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 0,
+          "seconds": 0.5230351,
+          "cpuSeconds": 0.625,
+          "allocatedBytes": 27409240,
+          "rayCount": 9057,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：64\r\n网格尺寸：128\r\nMaximumFrequency：83.334\r\n截止频率 (cycles/mm)：83.334\r\n频率单位：cycles/mm\r\nImageSpaceAfocal：False\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "64",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        },
+        {
+          "binary": {
+            "path": "D:\\Projects\\opticalsystem-ci-repair-20261121\\.git\\mtf-baseline-runtime\\OpticalSystemDesign.Core.dll",
+            "sha256": "295094AC8E9AE41CF01F7ED3607DD0F26351BDEF710EAD2FC27B5CCBAA31387B",
+            "optimized": true,
+            "processors": 20,
+            "framework": ".NET 10.0.8"
+          },
+          "lens": "Hubble",
+          "sampling": "64",
+          "gpu": true,
+          "gpuUsed": "NVIDIA GeForce RTX 4060 (CUDA)",
+          "fixedSampling": false,
+          "profile": false,
+          "repeat": 1,
+          "seconds": 0.0502536,
+          "cpuSeconds": 0.078125,
+          "allocatedBytes": 17032368,
+          "rayCount": 51,
+          "outcome": "Success",
+          "reason": null,
+          "report": "分析：傅里叶 MTF\r\n方法：FFT\r\n瞳面采样数：64\r\n网格尺寸：128\r\nMaximumFrequency：83.334\r\n截止频率 (cycles/mm)：83.334\r\n频率单位：cycles/mm\r\nImageSpaceAfocal：False\r\n波长序号：0\r\n波长 (µm)：System.Double[]\r\n视场序号：0\r\n视场数：3\r\n表面序号：0\r\nType：Modulation\r\n显示衍射极限：False\r\n使用偏振：False\r\n使用虚线：False\r\nZemaxCompatible：True\r\n曲线采样点数：300",
+          "samples": [],
+          "settings": {
+            "FourierSamplingMode": "按需加密",
+            "FourierMaximumSampling": "2048",
+            "FourierRelativeAccuracy": "0.001",
+            "Sampling": "64",
+            "MaximumFrequency": "0",
+            "WavelengthNumber": "0",
+            "FieldNumber": "0",
+            "SurfaceNumber": "0",
+            "Type": "调制",
+            "ShowDiffractionLimit": "false",
+            "UsePolarization": "false",
+            "UseDashes": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "baseCommit": "061bac2d1182ce850c305a9ccadb785b74ae0bed",
+  "comparisons": [
+    {
+      "byteIdentical": true,
+      "case": "riflescope",
+      "round": 0,
+      "sha256": "9eefe4006cf7fdcbde607bc00616a6e6bf8f617ebd1edaf8ed42a3cfbb28eeb4",
+      "points": 1800.0
+    },
+    {
+      "byteIdentical": true,
+      "case": "riflescope",
+      "round": 1,
+      "sha256": "9eefe4006cf7fdcbde607bc00616a6e6bf8f617ebd1edaf8ed42a3cfbb28eeb4",
+      "points": 1800.0
+    },
+    {
+      "byteIdentical": true,
+      "case": "cooke",
+      "round": 0,
+      "sha256": "11d3f83fbccd14d03090c684f40140bb1ea464a7c03996a616e55b0e4ad0d312",
+      "points": 1800.0
+    },
+    {
+      "byteIdentical": true,
+      "case": "cooke",
+      "round": 1,
+      "sha256": "11d3f83fbccd14d03090c684f40140bb1ea464a7c03996a616e55b0e4ad0d312",
+      "points": 1800.0
+    },
+    {
+      "byteIdentical": true,
+      "case": "wide-angle",
+      "round": 0,
+      "sha256": "d65c0d49cbb527afe2385bfdc501ee25e1ebbe1ba7ab4fa32f54b1df291b5278",
+      "points": 1800.0
+    },
+    {
+      "byteIdentical": true,
+      "case": "wide-angle",
+      "round": 1,
+      "sha256": "d65c0d49cbb527afe2385bfdc501ee25e1ebbe1ba7ab4fa32f54b1df291b5278",
+      "points": 1800.0
+    },
+    {
+      "byteIdentical": true,
+      "case": "reflective",
+      "round": 0,
+      "sha256": "0db1546d0dae6076aeeebf3305152be293ae7df94b6f2cef6949bd622d9815ff",
+      "points": 1800.0
+    },
+    {
+      "byteIdentical": true,
+      "case": "reflective",
+      "round": 1,
+      "sha256": "0db1546d0dae6076aeeebf3305152be293ae7df94b6f2cef6949bd622d9815ff",
+      "points": 1800.0
+    }
+  ],
+  "curvePoints": 14400.0,
+  "scope": "Shared exact stop-map preparation and accepted-point reuse; no change to optical sampling or thresholds"
+}

@@ -1,0 +1,32 @@
+{
+  "file": "Integrating Sphere.zmx",
+  "rays": 1000000,
+  "detectors": [
+    {
+      "number": 5,
+      "PixelsX": 101,
+      "PixelsY": 101,
+      "hitCount": 445792,
+      "referenceHits": 446492,
+      "fraction": 0.4457919999964595,
+      "zemaxFraction": 0.4464920000000012,
+      "maxAbsPixelFraction": 4.945722724984036E-05,
+      "rmsPixelFraction": 7.925259453877604E-06,
+      "roundTripPixelsIdentical": true,
+      "roundTripAllDetectorChannelsIdentical": true
+    },
+    {
+      "number": 6,
+      "PixelsX": 101,
+      "PixelsY": 101,
+      "hitCount": 447200,
+      "referenceHits": 446352,
+      "fraction": 0.4471999999964464,
+      "zemaxFraction": 0.4463520000000001,
+      "maxAbsPixelFraction": 4.186522309762134E-05,
+      "rmsPixelFraction": 7.779945361315327E-06,
+      "roundTripPixelsIdentical": true,
+      "roundTripAllDetectorChannelsIdentical": true
+    }
+  ]
+}

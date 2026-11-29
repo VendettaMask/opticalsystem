@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d55b44ba-8fff-4e71-933e-f25f4fa5b6fa" name="allen@DESKTOP-SET3SNR 2026-11-28 21:29:27" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-28T21:29:27.1756891+08:00" queuing="2026-11-28T21:29:27.1756893+08:00" start="2026-11-28T21:29:22.8307597+08:00" finish="2026-11-28T21:29:57.9386018+08:00" />
+  <TestSettings name="default" id="89c3d72a-a58c-4205-b5fe-4229b7ccbf49">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-11-28_21_29_27" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="73968f40-4570-4ee9-aac9-7ce415e9f8f7" testId="6902be13-55fd-e2b1-1d01-2c0883ccdceb" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: &quot;输入 {材料ID}&quot;, english: &quot;Enter {材料ID}&quot;, japanese: &quot;入力 {材料ID}&quot;, reason: &quot;untranslated&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000334" startTime="2026-11-28T21:29:27.1629053+08:00" endTime="2026-11-28T21:29:27.1629557+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="73968f40-4570-4ee9-aac9-7ce415e9f8f7" />
+    <UnitTestResult executionId="cb96326a-cf65-44ac-8af8-66641754b1d9" testId="7127f759-2ead-c385-b711-9d937cfc303f" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: &quot;placeholder&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0001020" startTime="2026-11-28T21:29:27.1625383+08:00" endTime="2026-11-28T21:29:27.1625703+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb96326a-cf65-44ac-8af8-66641754b1d9" />
+    <UnitTestResult executionId="1f32cbe4-ac19-4b86-a599-338a4f24841c" testId="0b3b2157-56e3-cbd7-e20d-c9b7a830d0bf" testName="OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening" computerName="DESKTOP-SET3SNR" duration="00:00:04.1582431" startTime="2026-11-28T21:29:53.4983571+08:00" endTime="2026-11-28T21:29:57.6670255+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1f32cbe4-ac19-4b86-a599-338a4f24841c">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.IsType() Failure: Value is null&#xD;
+Expected: typeof(Avalonia.Controls.MenuFlyout)&#xD;
+Actual:   null</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.DockMenuLocalizationTests.&lt;&gt;c.&lt;NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening&gt;b__0_0() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs:line 33&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs:line 19&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ad6612e3-a0fa-4f1b-96c2-acb26a31670e" testId="4a565aa1-1ac6-8c53-7fc6-7288d626622b" testName="OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeToolMenuResourcesFollowAllSupportedLanguages" computerName="DESKTOP-SET3SNR" duration="00:00:00.1430214" startTime="2026-11-28T21:29:57.6777328+08:00" endTime="2026-11-28T21:29:57.8115324+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ad6612e3-a0fa-4f1b-96c2-acb26a31670e">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.IsType() Failure: Value is not the exact type&#xD;
+Expected: typeof(Avalonia.Controls.MenuFlyout)&#xD;
+Actual:   typeof(Avalonia.Controls.ContextMenu)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.DockMenuLocalizationTests.&lt;&gt;c.&lt;NativeToolMenuResourcesFollowAllSupportedLanguages&gt;b__1_0() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs:line 102&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeToolMenuResourcesFollowAllSupportedLanguages() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs:line 87&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c341fe35-ca89-40bf-affd-fb990c7e2d41" testId="987c3a10-b574-45a6-578d-6eb33349eb29" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: &quot;duplicate&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0022488" startTime="2026-11-28T21:29:27.1622665+08:00" endTime="2026-11-28T21:29:27.1622980+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c341fe35-ca89-40bf-affd-fb990c7e2d41" />
+    <UnitTestResult executionId="3b1f702c-8925-4f78-ba4b-b7d2e6fa39af" testId="954e1fe5-88e8-6bbf-e1ce-7b6a0b301bcb" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: &quot;保存 {0}&quot;, english: &quot;Save {1}&quot;, japanese: &quot;保存 {0}&quot;, reason: &quot;placeholder&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000324" startTime="2026-11-28T21:29:27.1649365+08:00" endTime="2026-11-28T21:29:27.1650025+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b1f702c-8925-4f78-ba4b-b7d2e6fa39af" />
+    <UnitTestResult executionId="093b003a-a35f-44dd-8bbb-cadca80835df" testId="3ba27f7e-18d6-a1de-2016-f9ffff221a5f" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: &quot;来源 https://example.test/a&quot;, english: &quot;Source https://example.test/b&quot;, japanese: &quot;出典 https://example.test/a&quot;, reason: &quot;URL&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000287" startTime="2026-11-28T21:29:27.1630222+08:00" endTime="2026-11-28T21:29:27.1630530+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="093b003a-a35f-44dd-8bbb-cadca80835df" />
+    <UnitTestResult executionId="82c4f8da-5bd9-4d1c-9797-cadf6a9984da" testId="ff74eed7-9dca-3e4d-0cf3-150c03a23959" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.RealMainWindowLanguageMenuKeepsCommandAndPrescriptionIdentitiesAcrossThreeLanguages" computerName="DESKTOP-SET3SNR" duration="00:00:23.5291051" startTime="2026-11-28T21:29:28.0052043+08:00" endTime="2026-11-28T21:29:51.5349108+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="82c4f8da-5bd9-4d1c-9797-cadf6a9984da" />
+    <UnitTestResult executionId="32e1c30b-85b0-41d0-8bcb-6c347b222a23" testId="efd7bb6f-2c68-d587-3c2f-909404cf0192" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.BundledCatalogHasCompleteLanguagesAndPreservesSlotsNumbersUnitsLinksAndFormulas" computerName="DESKTOP-SET3SNR" duration="00:00:01.1659276" startTime="2026-11-28T21:29:52.3268607+08:00" endTime="2026-11-28T21:29:53.4925962+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="32e1c30b-85b0-41d0-8bcb-6c347b222a23" />
+    <UnitTestResult executionId="b51df1dc-2c14-49af-8e98-6c29191c6d61" testId="2cff87af-0d31-bc9a-ea42-0761b0a6d3a8" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.DynamicValuesRemainOpaqueIncludingNamesThatAreTranslatedUiWords(language: &quot;en-US&quot;, prefix: &quot;Saved: &quot;, save: &quot;Save&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.4181704" startTime="2026-11-28T21:29:51.9080740+08:00" endTime="2026-11-28T21:29:52.3265274+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b51df1dc-2c14-49af-8e98-6c29191c6d61" />
+    <UnitTestResult executionId="8745e6f0-6aae-4857-90ba-a27083a9ec34" testId="1938ea6b-f373-37fa-122f-d447aaac9b3c" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: &quot;厚度 1.25 nm&quot;, english: &quot;Thickness 1.25 mm&quot;, japanese: &quot;膜厚 1.25 nm&quot;, reason: &quot;unit&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0002766" startTime="2026-11-28T21:29:27.1627488+08:00" endTime="2026-11-28T21:29:27.1627831+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8745e6f0-6aae-4857-90ba-a27083a9ec34" />
+    <UnitTestResult executionId="9e6b4c80-fe15-4d1f-b37c-3eaecad0083d" testId="e56f591f-7a2e-34a1-0532-0fc53aac3c73" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.DynamicValuesRemainOpaqueIncludingNamesThatAreTranslatedUiWords(language: &quot;ja-JP&quot;, prefix: &quot;保存完了：&quot;, save: &quot;保存&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.3723256" startTime="2026-11-28T21:29:51.5559886+08:00" endTime="2026-11-28T21:29:51.9076587+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9e6b4c80-fe15-4d1f-b37c-3eaecad0083d" />
+    <UnitTestResult executionId="a81d2023-3c2c-42df-9daa-20b8b7ca5772" testId="6cec2fb4-4b19-9e49-abda-867b555f566f" testName="OpticalSystemDesign.Tests.UiLocalizationTests.SettingsDefaultToChineseAndNormalizeUnsupportedLanguages" computerName="DESKTOP-SET3SNR" duration="00:00:00.0037213" startTime="2026-11-28T21:29:27.1608802+08:00" endTime="2026-11-28T21:29:27.1609741+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a81d2023-3c2c-42df-9daa-20b8b7ca5772" />
+    <UnitTestResult executionId="a4615844-eb71-4e34-9771-ae71fc2299b6" testId="bddc9c9e-050c-382d-87e2-bdf0cd4c77d9" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: &quot;empty&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0003688" startTime="2026-11-28T21:29:27.1624225+08:00" endTime="2026-11-28T21:29:27.1624525+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a4615844-eb71-4e34-9771-ae71fc2299b6" />
+    <UnitTestResult executionId="e12a67fc-ae40-42d7-9b59-e2494f80084a" testId="811bb97a-6ee7-b47d-8f1c-19dfc112f04f" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.ExtractorFindsActualLabelsChoicesAndTemplatesWithoutTreatingIdsAndDataAsCaptions" computerName="DESKTOP-SET3SNR" duration="00:00:00.0088702" startTime="2026-11-28T21:29:27.9960944+08:00" endTime="2026-11-28T21:29:28.0049728+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e12a67fc-ae40-42d7-9b59-e2494f80084a" />
+    <UnitTestResult executionId="33ce7274-de9c-4d9f-b6b1-6faabd0e5cd1" testId="777a8334-75a2-c10a-b591-43ae7d2ab68e" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: &quot;n = n0 + nr2·r²；说明&quot;, english: &quot;n = n0 + nr3·r³; note&quot;, japanese: &quot;n = n0 + nr2·r²。説明&quot;, reason: &quot;formula&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000621" startTime="2026-11-28T21:29:27.1628423+08:00" endTime="2026-11-28T21:29:27.1628641+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="33ce7274-de9c-4d9f-b6b1-6faabd0e5cd1" />
+    <UnitTestResult executionId="bd294488-f193-4ed2-b145-ad372a4d6e62" testId="0ddd53d3-d2f3-a75b-50e5-45122f2482b0" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.LanguageRoundTripsUpdateExistingLateAndPrelocalizedControlsButPreserveActualData" computerName="DESKTOP-SET3SNR" duration="00:00:00.7228934" startTime="2026-11-28T21:29:27.1651440+08:00" endTime="2026-11-28T21:29:27.8840757+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bd294488-f193-4ed2-b145-ad372a4d6e62" />
+    <UnitTestResult executionId="35419b5c-3c90-4d14-8a0a-6560eaafec5c" testId="a3dce4fe-ccdc-73d4-8c79-bdc111a2abf2" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: &quot;曝光 10 ms&quot;, english: &quot;Exposure 11 ms&quot;, japanese: &quot;露光 10 ms&quot;, reason: &quot;numeric&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0036412" startTime="2026-11-28T21:29:27.1626528+08:00" endTime="2026-11-28T21:29:27.1626775+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="35419b5c-3c90-4d14-8a0a-6560eaafec5c" />
+    <UnitTestResult executionId="e4510057-a313-4e0c-a43e-05686fd48bcb" testId="eb9345ca-0d55-9c08-7f90-a9cf1cb857ae" testName="OpticalSystemDesign.Tests.LocalUiCatalogTests.ExtractorFollowsHelpersAcrossPartialFilesWithoutBorrowingUnrelatedClasses" computerName="DESKTOP-SET3SNR" duration="00:00:00.1113502" startTime="2026-11-28T21:29:27.8844241+08:00" endTime="2026-11-28T21:29:27.9959356+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e4510057-a313-4e0c-a43e-05686fd48bcb" />
+    <UnitTestResult executionId="33f86801-7e60-49ec-bd16-ebadf440ed53" testId="09717f3c-5585-0d52-f0e1-433abc5b904b" testName="OpticalSystemDesign.Tests.UiLocalizationTests.LanguageChangeUpdatesLoadedDynamicAndLaterControlsWithoutChangingUserInput" computerName="DESKTOP-SET3SNR" duration="00:00:01.7700013" startTime="2026-11-28T21:29:25.3924151+08:00" endTime="2026-11-28T21:29:27.1449607+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="33f86801-7e60-49ec-bd16-ebadf440ed53" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: &quot;保存 {0}&quot;, english: &quot;Save {1}&quot;, japanese: &quot;保存 {0}&quot;, reason: &quot;placeholder&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="954e1fe5-88e8-6bbf-e1ce-7b6a0b301bcb">
+      <Execution id="3b1f702c-8925-4f78-ba4b-b7d2e6fa39af" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="InvalidTranslationsAreRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: &quot;placeholder&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7127f759-2ead-c385-b711-9d937cfc303f">
+      <Execution id="cb96326a-cf65-44ac-8af8-66641754b1d9" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: &quot;duplicate&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="987c3a10-b574-45a6-578d-6eb33349eb29">
+      <Execution id="c341fe35-ca89-40bf-affd-fb990c7e2d41" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.BundledCatalogHasCompleteLanguagesAndPreservesSlotsNumbersUnitsLinksAndFormulas" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="efd7bb6f-2c68-d587-3c2f-909404cf0192">
+      <Execution id="32e1c30b-85b0-41d0-8bcb-6c347b222a23" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="BundledCatalogHasCompleteLanguagesAndPreservesSlotsNumbersUnitsLinksAndFormulas" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: &quot;n = n0 + nr2·r²；说明&quot;, english: &quot;n = n0 + nr3·r³; note&quot;, japanese: &quot;n = n0 + nr2·r²。説明&quot;, reason: &quot;formula&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="777a8334-75a2-c10a-b591-43ae7d2ab68e">
+      <Execution id="33ce7274-de9c-4d9f-b6b1-6faabd0e5cd1" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="InvalidTranslationsAreRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: &quot;曝光 10 ms&quot;, english: &quot;Exposure 11 ms&quot;, japanese: &quot;露光 10 ms&quot;, reason: &quot;numeric&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a3dce4fe-ccdc-73d4-8c79-bdc111a2abf2">
+      <Execution id="35419b5c-3c90-4d14-8a0a-6560eaafec5c" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="InvalidTranslationsAreRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.RealMainWindowLanguageMenuKeepsCommandAndPrescriptionIdentitiesAcrossThreeLanguages" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="ff74eed7-9dca-3e4d-0cf3-150c03a23959">
+      <Execution id="82c4f8da-5bd9-4d1c-9797-cadf6a9984da" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="RealMainWindowLanguageMenuKeepsCommandAndPrescriptionIdentitiesAcrossThreeLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.DynamicValuesRemainOpaqueIncludingNamesThatAreTranslatedUiWords(language: &quot;en-US&quot;, prefix: &quot;Saved: &quot;, save: &quot;Save&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="2cff87af-0d31-bc9a-ea42-0761b0a6d3a8">
+      <Execution id="b51df1dc-2c14-49af-8e98-6c29191c6d61" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="DynamicValuesRemainOpaqueIncludingNamesThatAreTranslatedUiWords" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.ExtractorFollowsHelpersAcrossPartialFilesWithoutBorrowingUnrelatedClasses" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="eb9345ca-0d55-9c08-7f90-a9cf1cb857ae">
+      <Execution id="e4510057-a313-4e0c-a43e-05686fd48bcb" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="ExtractorFollowsHelpersAcrossPartialFilesWithoutBorrowingUnrelatedClasses" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: &quot;厚度 1.25 nm&quot;, english: &quot;Thickness 1.25 mm&quot;, japanese: &quot;膜厚 1.25 nm&quot;, reason: &quot;unit&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1938ea6b-f373-37fa-122f-d447aaac9b3c">
+      <Execution id="8745e6f0-6aae-4857-90ba-a27083a9ec34" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="InvalidTranslationsAreRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: &quot;输入 {材料ID}&quot;, english: &quot;Enter {材料ID}&quot;, japanese: &quot;入力 {材料ID}&quot;, reason: &quot;untranslated&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6902be13-55fd-e2b1-1d01-2c0883ccdceb">
+      <Execution id="73968f40-4570-4ee9-aac9-7ce415e9f8f7" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="InvalidTranslationsAreRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.ExtractorFindsActualLabelsChoicesAndTemplatesWithoutTreatingIdsAndDataAsCaptions" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="811bb97a-6ee7-b47d-8f1c-19dfc112f04f">
+      <Execution id="e12a67fc-ae40-42d7-9b59-e2494f80084a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="ExtractorFindsActualLabelsChoicesAndTemplatesWithoutTreatingIdsAndDataAsCaptions" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.DynamicValuesRemainOpaqueIncludingNamesThatAreTranslatedUiWords(language: &quot;ja-JP&quot;, prefix: &quot;保存完了：&quot;, save: &quot;保存&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e56f591f-7a2e-34a1-0532-0fc53aac3c73">
+      <Execution id="9e6b4c80-fe15-4d1f-b37c-3eaecad0083d" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="DynamicValuesRemainOpaqueIncludingNamesThatAreTranslatedUiWords" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.UiLocalizationTests.LanguageChangeUpdatesLoadedDynamicAndLaterControlsWithoutChangingUserInput" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="09717f3c-5585-0d52-f0e1-433abc5b904b">
+      <Execution id="33f86801-7e60-49ec-bd16-ebadf440ed53" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.UiLocalizationTests" name="LanguageChangeUpdatesLoadedDynamicAndLaterControlsWithoutChangingUserInput" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.UiLocalizationTests.SettingsDefaultToChineseAndNormalizeUnsupportedLanguages" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6cec2fb4-4b19-9e49-abda-867b555f566f">
+      <Execution id="a81d2023-3c2c-42df-9daa-20b8b7ca5772" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.UiLocalizationTests" name="SettingsDefaultToChineseAndNormalizeUnsupportedLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: &quot;empty&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="bddc9c9e-050c-382d-87e2-bdf0cd4c77d9">
+      <Execution id="a4615844-eb71-4e34-9771-ae71fc2299b6" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeToolMenuResourcesFollowAllSupportedLanguages" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4a565aa1-1ac6-8c53-7fc6-7288d626622b">
+      <Execution id="ad6612e3-a0fa-4f1b-96c2-acb26a31670e" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.DockMenuLocalizationTests" name="NativeToolMenuResourcesFollowAllSupportedLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0b3b2157-56e3-cbd7-e20d-c9b7a830d0bf">
+      <Execution id="1f32cbe4-ac19-4b86-a599-338a4f24841c" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.DockMenuLocalizationTests" name="NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: &quot;来源 https://example.test/a&quot;, english: &quot;Source https://example.test/b&quot;, japanese: &quot;出典 https://example.test/a&quot;, reason: &quot;URL&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3ba27f7e-18d6-a1de-2016-f9ffff221a5f">
+      <Execution id="093b003a-a35f-44dd-8bbb-cadca80835df" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="InvalidTranslationsAreRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiCatalogTests.LanguageRoundTripsUpdateExistingLateAndPrelocalizedControlsButPreserveActualData" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0ddd53d3-d2f3-a75b-50e5-45122f2482b0">
+      <Execution id="bd294488-f193-4ed2-b145-ad372a4d6e62" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiCatalogTests" name="LanguageRoundTripsUpdateExistingLateAndPrelocalizedControlsButPreserveActualData" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="6902be13-55fd-e2b1-1d01-2c0883ccdceb" executionId="73968f40-4570-4ee9-aac9-7ce415e9f8f7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7127f759-2ead-c385-b711-9d937cfc303f" executionId="cb96326a-cf65-44ac-8af8-66641754b1d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b3b2157-56e3-cbd7-e20d-c9b7a830d0bf" executionId="1f32cbe4-ac19-4b86-a599-338a4f24841c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4a565aa1-1ac6-8c53-7fc6-7288d626622b" executionId="ad6612e3-a0fa-4f1b-96c2-acb26a31670e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="987c3a10-b574-45a6-578d-6eb33349eb29" executionId="c341fe35-ca89-40bf-affd-fb990c7e2d41" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="954e1fe5-88e8-6bbf-e1ce-7b6a0b301bcb" executionId="3b1f702c-8925-4f78-ba4b-b7d2e6fa39af" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3ba27f7e-18d6-a1de-2016-f9ffff221a5f" executionId="093b003a-a35f-44dd-8bbb-cadca80835df" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ff74eed7-9dca-3e4d-0cf3-150c03a23959" executionId="82c4f8da-5bd9-4d1c-9797-cadf6a9984da" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="efd7bb6f-2c68-d587-3c2f-909404cf0192" executionId="32e1c30b-85b0-41d0-8bcb-6c347b222a23" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2cff87af-0d31-bc9a-ea42-0761b0a6d3a8" executionId="b51df1dc-2c14-49af-8e98-6c29191c6d61" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1938ea6b-f373-37fa-122f-d447aaac9b3c" executionId="8745e6f0-6aae-4857-90ba-a27083a9ec34" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e56f591f-7a2e-34a1-0532-0fc53aac3c73" executionId="9e6b4c80-fe15-4d1f-b37c-3eaecad0083d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6cec2fb4-4b19-9e49-abda-867b555f566f" executionId="a81d2023-3c2c-42df-9daa-20b8b7ca5772" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bddc9c9e-050c-382d-87e2-bdf0cd4c77d9" executionId="a4615844-eb71-4e34-9771-ae71fc2299b6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="811bb97a-6ee7-b47d-8f1c-19dfc112f04f" executionId="e12a67fc-ae40-42d7-9b59-e2494f80084a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="777a8334-75a2-c10a-b591-43ae7d2ab68e" executionId="33ce7274-de9c-4d9f-b6b1-6faabd0e5cd1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ddd53d3-d2f3-a75b-50e5-45122f2482b0" executionId="bd294488-f193-4ed2-b145-ad372a4d6e62" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a3dce4fe-ccdc-73d4-8c79-bdc111a2abf2" executionId="35419b5c-3c90-4d14-8a0a-6560eaafec5c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eb9345ca-0d55-9c08-7f90-a9cf1cb857ae" executionId="e4510057-a313-4e0c-a43e-05686fd48bcb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="09717f3c-5585-0d52-f0e1-433abc5b904b" executionId="33f86801-7e60-49ec-bd16-ebadf440ed53" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="20" executed="20" passed="18" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.34]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:01.95]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.03]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:34.36]       Assert.IsType() Failure: Value is null&#xD;
+[xUnit.net 00:00:34.36]       Expected: typeof(Avalonia.Controls.MenuFlyout)&#xD;
+[xUnit.net 00:00:34.36]       Actual:   null&#xD;
+[xUnit.net 00:00:34.36]       Stack Trace:&#xD;
+[xUnit.net 00:00:34.36]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs(33,0): at OpticalSystemDesign.Tests.DockMenuLocalizationTests.&lt;&gt;c.&lt;NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening&gt;b__0_0()&#xD;
+[xUnit.net 00:00:34.36]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:34.37]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:34.37]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:34.37]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:34.37]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs(19,0): at OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening()&#xD;
+[xUnit.net 00:00:34.37]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:34.50]       Assert.IsType() Failure: Value is not the exact type&#xD;
+[xUnit.net 00:00:34.50]       Expected: typeof(Avalonia.Controls.MenuFlyout)&#xD;
+[xUnit.net 00:00:34.50]       Actual:   typeof(Avalonia.Controls.ContextMenu)&#xD;
+[xUnit.net 00:00:34.50]       Stack Trace:&#xD;
+[xUnit.net 00:00:34.50]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs(102,0): at OpticalSystemDesign.Tests.DockMenuLocalizationTests.&lt;&gt;c.&lt;NativeToolMenuResourcesFollowAllSupportedLanguages&gt;b__1_0()&#xD;
+[xUnit.net 00:00:34.50]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:34.50]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:34.50]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:34.50]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:34.50]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\DockMenuLocalizationTests.cs(87,0): at OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeToolMenuResourcesFollowAllSupportedLanguages()&#xD;
+[xUnit.net 00:00:34.50]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:34.51]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-28T21:29:57.6705008+08:00">
+        <Text>[xUnit.net 00:00:34.36]     OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeDocumentMenuAndSubmenusFollowLanguageWhileOpenAndAfterReopening [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-11-28T21:29:57.8120056+08:00">
+        <Text>[xUnit.net 00:00:34.50]     OpticalSystemDesign.Tests.DockMenuLocalizationTests.NativeToolMenuResourcesFollowAllSupportedLanguages [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

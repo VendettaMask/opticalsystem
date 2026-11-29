@@ -96,6 +96,8 @@ public sealed partial class SequentialRayTracer
                 return new(surface.CoordinateSystem.ToLocalPoint(sample.Position),
                     surface.CoordinateSystem.ToLocalDirection(sample.Direction));
             }, LazyThreadSafetyMode.ExecutionAndPublication)).Value;
+            if (model.OpdMode == 0 && (localRay.Direction - chief.Direction).Length > 1e-10)
+                throw new NotSupportedException("模式 0 的光线在近轴面上不属于同一准直光束。");
             var delta = localRay.Origin - chief.Position;
             if (delta.X == 0 && delta.Y == 0) return 0;
             var values = new Dictionary<double, double>();

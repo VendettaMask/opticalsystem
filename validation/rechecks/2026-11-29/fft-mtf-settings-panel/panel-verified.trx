@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c53576dd-4974-4f8c-b73b-2bd399971b5e" name="allen@DESKTOP-SET3SNR 2026-11-29 00:20:48" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-29T00:20:48.0882824+08:00" queuing="2026-11-29T00:20:48.0882832+08:00" start="2026-11-29T00:20:43.0434220+08:00" finish="2026-11-29T00:20:59.8678352+08:00" />
+  <TestSettings name="default" id="a5d23d9f-0efa-4cd1-93ea-8e92c2b293c4">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-11-29_00_20_48" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="375b25e1-0d36-4873-8cbf-e66e0e1cc5ec" testId="5aaa9bbe-24a1-bd0e-1b76-ded53e4a8e1a" testName="OpticalSystemDesign.Tests.CalculationPathPanelTests.CheckedFocalPupilIsAnOptInAnalysisSetting(name: &quot;Huygens PSF&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:01.0088930" startTime="2026-11-29T00:20:53.9106400+08:00" endTime="2026-11-29T00:20:54.9195858+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="375b25e1-0d36-4873-8cbf-e66e0e1cc5ec" />
+    <UnitTestResult executionId="aa786df7-b899-4789-85b9-7a5fd7d72006" testId="4881a7e2-a11f-d215-e5d9-8e47a2476bae" testName="OpticalSystemDesign.Tests.FourierResultValidationTests.OrdinaryMtfReportsSamplingRiskAndExplicitValidationCanRecoverWithinBudget" computerName="DESKTOP-SET3SNR" duration="00:00:03.0239015" startTime="2026-11-29T00:20:45.0201197+08:00" endTime="2026-11-29T00:20:48.0349092+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa786df7-b899-4789-85b9-7a5fd7d72006" />
+    <UnitTestResult executionId="4f8c14b7-5625-4425-a08c-24fb488de460" testId="f6e4320e-6bb1-ba20-e3d2-92564905a4d6" testName="OpticalSystemDesign.Tests.AnalysisGuiContractTests.ConnectorExposesAndAppliesAnalysisParameters" computerName="DESKTOP-SET3SNR" duration="00:00:01.8824258" startTime="2026-11-29T00:20:57.8545943+08:00" endTime="2026-11-29T00:20:59.7371907+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f8c14b7-5625-4425-a08c-24fb488de460" />
+    <UnitTestResult executionId="1324585a-98c5-427c-ae2a-2725309410aa" testId="e836371f-f708-987b-8729-bc5cd42256b3" testName="OpticalSystemDesign.Tests.CalculationPathPanelTests.CheckedFocalPupilIsAnOptInAnalysisSetting(name: &quot;Huygens PSF Cross Section&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:01.0397990" startTime="2026-11-29T00:20:54.9197768+08:00" endTime="2026-11-29T00:20:55.9602011+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1324585a-98c5-427c-ae2a-2725309410aa" />
+    <UnitTestResult executionId="20a6779f-fee4-4672-82ad-b451b90ff32f" testId="8ca54d36-1223-09e5-408b-dca469a18705" testName="OpticalSystemDesign.Tests.CalculationPathPanelTests.FftMtfSettingsFitThePanelAndKeepNumericSelectorValues(width: 360, twoColumns: False)" computerName="DESKTOP-SET3SNR" duration="00:00:02.6126347" startTime="2026-11-29T00:20:48.0672686+08:00" endTime="2026-11-29T00:20:50.6567576+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="20a6779f-fee4-4672-82ad-b451b90ff32f" />
+    <UnitTestResult executionId="1c7e1b83-3157-4022-a422-7c85992f095a" testId="f12b78a7-a314-b2be-7043-f5b02e11354f" testName="OpticalSystemDesign.Tests.CalculationPathPanelTests.CheckedFocalPupilIsAnOptInAnalysisSetting(name: &quot;Huygens Through Focus MTF&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.9149490" startTime="2026-11-29T00:20:55.9604058+08:00" endTime="2026-11-29T00:20:56.8756851+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1c7e1b83-3157-4022-a422-7c85992f095a" />
+    <UnitTestResult executionId="e10bfb50-4ce6-4578-93dd-7430035775c1" testId="af20f396-0c88-c565-9c80-bf844162f896" testName="OpticalSystemDesign.Tests.CalculationPathPanelTests.FourierPanelExposesAutomaticRecoveryAndTheAdaptivePupilLimit(name: &quot;FFT PSF Cross Section&quot;, automaticLimit: &quot;4096&quot;, adaptiveLimit: &quot;4096&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:01.0127257" startTime="2026-11-29T00:20:52.7577984+08:00" endTime="2026-11-29T00:20:53.7708909+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e10bfb50-4ce6-4578-93dd-7430035775c1" />
+    <UnitTestResult executionId="34ddbe00-cf23-41b7-bdd1-b51186ded933" testId="b7683ef5-cf0d-dfe1-0655-4ce0836989a7" testName="OpticalSystemDesign.Tests.CalculationPathPanelTests.FftMtfSettingsFitThePanelAndKeepNumericSelectorValues(width: 520, twoColumns: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.9806999" startTime="2026-11-29T00:20:50.6594483+08:00" endTime="2026-11-29T00:20:51.6408654+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="34ddbe00-cf23-41b7-bdd1-b51186ded933" />
+    <UnitTestResult executionId="d27bf678-4a19-4b20-8092-dfcea8dd36a2" testId="be868e9e-3f53-1626-99dc-483897e2f6ae" testName="OpticalSystemDesign.Tests.CalculationPathPanelTests.UnsupportedFoucaultPolarizationExplainsWhyOnlyThatControlIsDisabled" computerName="DESKTOP-SET3SNR" duration="00:00:00.9768884" startTime="2026-11-29T00:20:56.8758976+08:00" endTime="2026-11-29T00:20:57.8531294+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d27bf678-4a19-4b20-8092-dfcea8dd36a2" />
+    <UnitTestResult executionId="c838b401-fb9d-4a34-aa9c-12e77dcc9df3" testId="7b5721b1-defe-7914-c6d3-1cc8b13b57c4" testName="OpticalSystemDesign.Tests.CalculationPathPanelTests.FourierPanelExposesAutomaticRecoveryAndTheAdaptivePupilLimit(name: &quot;PSF&quot;, automaticLimit: &quot;2048&quot;, adaptiveLimit: &quot;8192&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:01.1145484" startTime="2026-11-29T00:20:51.6424639+08:00" endTime="2026-11-29T00:20:52.7575842+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c838b401-fb9d-4a34-aa9c-12e77dcc9df3" />
+    <UnitTestResult executionId="5dc6ae84-d9a4-458c-a078-7e157f80e007" testId="87d460b9-45d2-9282-0fb1-b7ca8bf242e6" testName="OpticalSystemDesign.Tests.CalculationPathPanelTests.MtfPanelRestoresTheSelectedSamplingWithoutLegacyValidationOptions" computerName="DESKTOP-SET3SNR" duration="00:00:00.1386197" startTime="2026-11-29T00:20:53.7711193+08:00" endTime="2026-11-29T00:20:53.9101006+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5dc6ae84-d9a4-458c-a078-7e157f80e007" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.AnalysisGuiContractTests.ConnectorExposesAndAppliesAnalysisParameters" storage="d:\projects\opticalsystem\.tmp\mtf-selected-tests\opticalsystemdesign.tests.dll" id="f6e4320e-6bb1-ba20-e3d2-92564905a4d6">
+      <Execution id="4f8c14b7-5625-4425-a08c-24fb488de460" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\mtf-selected-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AnalysisGuiContractTests" name="ConnectorExposesAndAppliesAnalysisParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CalculationPathPanelTests.CheckedFocalPupilIsAnOptInAnalysisSetting(name: &quot;Huygens PSF&quot;)" storage="d:\projects\opticalsystem\.tmp\mtf-selected-tests\opticalsystemdesign.tests.dll" id="5aaa9bbe-24a1-bd0e-1b76-ded53e4a8e1a">
+      <Execution id="375b25e1-0d36-4873-8cbf-e66e0e1cc5ec" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\mtf-selected-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CalculationPathPanelTests" name="CheckedFocalPupilIsAnOptInAnalysisSetting" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CalculationPathPanelTests.MtfPanelRestoresTheSelectedSamplingWithoutLegacyValidationOptions" storage="d:\projects\opticalsystem\.tmp\mtf-selected-tests\opticalsystemdesign.tests.dll" id="87d460b9-45d2-9282-0fb1-b7ca8bf242e6">
+      <Execution id="5dc6ae84-d9a4-458c-a078-7e157f80e007" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\mtf-selected-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CalculationPathPanelTests" name="MtfPanelRestoresTheSelectedSamplingWithoutLegacyValidationOptions" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.FourierResultValidationTests.OrdinaryMtfReportsSamplingRiskAndExplicitValidationCanRecoverWithinBudget" storage="d:\projects\opticalsystem\.tmp\mtf-selected-tests\opticalsystemdesign.tests.dll" id="4881a7e2-a11f-d215-e5d9-8e47a2476bae">
+      <Execution id="aa786df7-b899-4789-85b9-7a5fd7d72006" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\mtf-selected-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.FourierResultValidationTests" name="OrdinaryMtfReportsSamplingRiskAndExplicitValidationCanRecoverWithinBudget" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CalculationPathPanelTests.FourierPanelExposesAutomaticRecoveryAndTheAdaptivePupilLimit(name: &quot;PSF&quot;, automaticLimit: &quot;2048&quot;, adaptiveLimit: &quot;8192&quot;)" storage="d:\projects\opticalsystem\.tmp\mtf-selected-tests\opticalsystemdesign.tests.dll" id="7b5721b1-defe-7914-c6d3-1cc8b13b57c4">
+      <Execution id="c838b401-fb9d-4a34-aa9c-12e77dcc9df3" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\mtf-selected-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CalculationPathPanelTests" name="FourierPanelExposesAutomaticRecoveryAndTheAdaptivePupilLimit" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CalculationPathPanelTests.FftMtfSettingsFitThePanelAndKeepNumericSelectorValues(width: 360, twoColumns: False)" storage="d:\projects\opticalsystem\.tmp\mtf-selected-tests\opticalsystemdesign.tests.dll" id="8ca54d36-1223-09e5-408b-dca469a18705">
+      <Execution id="20a6779f-fee4-4672-82ad-b451b90ff32f" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\mtf-selected-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CalculationPathPanelTests" name="FftMtfSettingsFitThePanelAndKeepNumericSelectorValues" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CalculationPathPanelTests.UnsupportedFoucaultPolarizationExplainsWhyOnlyThatControlIsDisabled" storage="d:\projects\opticalsystem\.tmp\mtf-selected-tests\opticalsystemdesign.tests.dll" id="be868e9e-3f53-1626-99dc-483897e2f6ae">
+      <Execution id="d27bf678-4a19-4b20-8092-dfcea8dd36a2" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\mtf-selected-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CalculationPathPanelTests" name="UnsupportedFoucaultPolarizationExplainsWhyOnlyThatControlIsDisabled" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CalculationPathPanelTests.CheckedFocalPupilIsAnOptInAnalysisSetting(name: &quot;Huygens Through Focus MTF&quot;)" storage="d:\projects\opticalsystem\.tmp\mtf-selected-tests\opticalsystemdesign.tests.dll" id="f12b78a7-a314-b2be-7043-f5b02e11354f">
+      <Execution id="1c7e1b83-3157-4022-a422-7c85992f095a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\mtf-selected-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CalculationPathPanelTests" name="CheckedFocalPupilIsAnOptInAnalysisSetting" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CalculationPathPanelTests.FourierPanelExposesAutomaticRecoveryAndTheAdaptivePupilLimit(name: &quot;FFT PSF Cross Section&quot;, automaticLimit: &quot;4096&quot;, adaptiveLimit: &quot;4096&quot;)" storage="d:\projects\opticalsystem\.tmp\mtf-selected-tests\opticalsystemdesign.tests.dll" id="af20f396-0c88-c565-9c80-bf844162f896">
+      <Execution id="e10bfb50-4ce6-4578-93dd-7430035775c1" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\mtf-selected-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CalculationPathPanelTests" name="FourierPanelExposesAutomaticRecoveryAndTheAdaptivePupilLimit" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CalculationPathPanelTests.FftMtfSettingsFitThePanelAndKeepNumericSelectorValues(width: 520, twoColumns: True)" storage="d:\projects\opticalsystem\.tmp\mtf-selected-tests\opticalsystemdesign.tests.dll" id="b7683ef5-cf0d-dfe1-0655-4ce0836989a7">
+      <Execution id="34ddbe00-cf23-41b7-bdd1-b51186ded933" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\mtf-selected-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CalculationPathPanelTests" name="FftMtfSettingsFitThePanelAndKeepNumericSelectorValues" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CalculationPathPanelTests.CheckedFocalPupilIsAnOptInAnalysisSetting(name: &quot;Huygens PSF Cross Section&quot;)" storage="d:\projects\opticalsystem\.tmp\mtf-selected-tests\opticalsystemdesign.tests.dll" id="e836371f-f708-987b-8729-bc5cd42256b3">
+      <Execution id="1324585a-98c5-427c-ae2a-2725309410aa" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\.tmp\mtf-selected-tests\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CalculationPathPanelTests" name="CheckedFocalPupilIsAnOptInAnalysisSetting" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="5aaa9bbe-24a1-bd0e-1b76-ded53e4a8e1a" executionId="375b25e1-0d36-4873-8cbf-e66e0e1cc5ec" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4881a7e2-a11f-d215-e5d9-8e47a2476bae" executionId="aa786df7-b899-4789-85b9-7a5fd7d72006" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f6e4320e-6bb1-ba20-e3d2-92564905a4d6" executionId="4f8c14b7-5625-4425-a08c-24fb488de460" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e836371f-f708-987b-8729-bc5cd42256b3" executionId="1324585a-98c5-427c-ae2a-2725309410aa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8ca54d36-1223-09e5-408b-dca469a18705" executionId="20a6779f-fee4-4672-82ad-b451b90ff32f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f12b78a7-a314-b2be-7043-f5b02e11354f" executionId="1c7e1b83-3157-4022-a422-7c85992f095a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="af20f396-0c88-c565-9c80-bf844162f896" executionId="e10bfb50-4ce6-4578-93dd-7430035775c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b7683ef5-cf0d-dfe1-0655-4ce0836989a7" executionId="34ddbe00-cf23-41b7-bdd1-b51186ded933" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="be868e9e-3f53-1626-99dc-483897e2f6ae" executionId="d27bf678-4a19-4b20-8092-dfcea8dd36a2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b5721b1-defe-7914-c6d3-1cc8b13b57c4" executionId="c838b401-fb9d-4a34-aa9c-12e77dcc9df3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="87d460b9-45d2-9282-0fb1-b7ca8bf242e6" executionId="5dc6ae84-d9a4-458c-a078-7e157f80e007" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="11" executed="11" passed="11" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.16]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:01.52]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:01.56]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:16.31]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

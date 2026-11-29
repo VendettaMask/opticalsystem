@@ -20,6 +20,11 @@ public sealed partial class LensEditorPanel
 
     private void ConfigureSurfaceContextMenu()
     {
+        UiLocalization.BindMenuItem(_insertSurfaceBelow, "下插入");
+        UiLocalization.BindMenuItem(_insertSurfaceAbove, "上插入");
+        UiLocalization.BindMenuItem(_deleteSurface, "删除");
+        UiLocalization.BindMenuItem(_insertCoordinateBelowMenu, "下插入坐标间断");
+        UiLocalization.BindMenuItem(_insertCoordinateAboveMenu, "上插入坐标间断");
         _surfaceContextMenu.ItemsSource = new[] { _insertSurfaceBelow, _insertSurfaceAbove, _insertCoordinateBelowMenu, _insertCoordinateAboveMenu, _deleteSurface };
         _insertSurfaceBelow.Click += (_, _) => EditContextSurface(after: true);
         _insertSurfaceAbove.Click += (_, _) => EditContextSurface(after: false);

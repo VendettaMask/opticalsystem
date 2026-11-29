@@ -156,17 +156,45 @@ public sealed partial class SequentialRayTracer
 
         return samples;
     }
-    internal RayTraceSample? TraceToSurface(RealRay sourceRay, int surfaceIndex)
+    internal RayTraceSample? TraceToSurface(RealRay sourceRay, int surfaceIndex, bool capabilityPreflightCompleted = false)
     {
-        OpticCapabilityPreflight.EnsureSupported(_optic, OpticCapabilityOperation.RayTrace);
+        if (!capabilityPreflightCompleted) OpticCapabilityPreflight.EnsureSupported(_optic, OpticCapabilityOperation.RayTrace);
         if (surfaceIndex < 0 || surfaceIndex >= _optic.SurfaceGroup.Items.Count)
         {
             return null;
         }
 
+        return TraceSurfaceProbe(RayState.FromRealRay(sourceRay.Normalize()), surfaceIndex,
+            ResolveMaterial("Air"))?.ToRayTraceSample();
+    }
+
+    // A stop solver evaluates many launches against one unchanged optic and
+    // wavelength. Resolve its ambient material once and keep trial rays/results
+    // as values; the physical surface transport remains the ordinary tracer.
+    // This probe belongs to that evaluation, never to a mutable-optic cache.
+    internal SurfaceProbe PrepareSurfaceProbe(int surfaceIndex, double wavelengthNanometers)
+    {
+        OpticCapabilityPreflight.EnsureSupported(_optic, OpticCapabilityOperation.RayTrace);
+        if (surfaceIndex < 0 || surfaceIndex >= _optic.SurfaceGroup.Items.Count)
+            throw new ArgumentOutOfRangeException(nameof(surfaceIndex));
+        var backtrack = new bool[surfaceIndex + 1];
+        for (var index = 0; index < backtrack.Length; index++)
+            backtrack[index] = AllowsReferenceBacktrack(_optic.SurfaceGroup.Items, index);
+        return new(this, surfaceIndex, wavelengthNanometers, ResolveMaterial("Air"), backtrack);
+    }
+
+    internal readonly record struct SurfaceProbe(SequentialRayTracer Tracer, int SurfaceIndex,
+        double WavelengthNanometers, IMaterial AmbientMaterial, bool[] AllowReferenceBacktrack)
+    {
+        internal RayTraceSampleValue? Trace(Vector3D origin, Vector3D direction) =>
+            Tracer.TraceSurfaceProbe(new RayState(origin, direction, WavelengthNanometers,
+                1, 0, null, IsNormalized: false).Normalize(), SurfaceIndex, AmbientMaterial, AllowReferenceBacktrack);
+    }
+
+    private RayTraceSampleValue? TraceSurfaceProbe(RayState ray, int surfaceIndex, IMaterial currentMaterial,
+        bool[]? allowReferenceBacktrack = null)
+    {
         SequentialTraceMeasurement.Record(1);
-        var ray = RayState.FromRealRay(sourceRay.Normalize());
-        var currentMaterial = ResolveMaterial("Air");
         var cumulativePathLength = 0.0;
         var cumulativeOpticalPathLength = 0.0;
 
@@ -182,11 +210,11 @@ public sealed partial class SequentialRayTracer
                 cumulativePathLength,
                 cumulativeOpticalPathLength,
                 ignorePhysicalAperture: true,
-                allowVirtualIntersection: AllowsReferenceBacktrack(_optic.SurfaceGroup.Items, index),
-                geometryOnly: true);
+                allowVirtualIntersection: allowReferenceBacktrack?[index] ?? AllowsReferenceBacktrack(_optic.SurfaceGroup.Items, index),
+                geometryOnly: true, capabilityPreflightCompleted: true);
             if (index == surfaceIndex)
             {
-                return result.Sample.ToRayTraceSample();
+                return result.Sample;
             }
 
             if (result.StopTracing)
@@ -217,10 +245,14 @@ public sealed partial class SequentialRayTracer
             || previous.CoatingModel is not NoneCoatingModel || previous.ScatteringModel is not null
             || previous.MaterialBefore.PropagationModel is not HomogeneousPropagationModel
             || previous.MaterialAfter.PropagationModel is not HomogeneousPropagationModel) return false;
-        return _optic.Wavelengths.All(w =>
-            previous.MaterialBefore.RefractiveIndex(w.Micrometers * 1000) == previous.MaterialAfter.RefractiveIndex(w.Micrometers * 1000)
-            && previous.MaterialBefore.ExtinctionCoefficient(w.Micrometers * 1000) == 0
-            && previous.MaterialAfter.ExtinctionCoefficient(w.Micrometers * 1000) == 0);
+        for (var wave = 0; wave < _optic.Wavelengths.Count; wave++)
+        {
+            var wavelength = _optic.Wavelengths[wave].Micrometers * 1000;
+            if (previous.MaterialBefore.RefractiveIndex(wavelength) != previous.MaterialAfter.RefractiveIndex(wavelength)
+                || previous.MaterialBefore.ExtinctionCoefficient(wavelength) != 0
+                || previous.MaterialAfter.ExtinctionCoefficient(wavelength) != 0) return false;
+        }
+        return true;
     }
 
     private SurfaceRayTraceStateResult TraceSequentialSurface(
@@ -238,7 +270,8 @@ public sealed partial class SequentialRayTracer
         RealRay? sourceRay = null,
         bool geometryOnly = false,
         ParaxialPhaseTrace? phaseTrace = null,
-        FloatingConicEdge? floatingConicEdge = null, bool recordCompoundInteractions = false)
+        FloatingConicEdge? floatingConicEdge = null, bool recordCompoundInteractions = false,
+        bool capabilityPreflightCompleted = false)
     {
         var objectCone = _optic.Aperture.Kind == ApertureKind.ObjectConeAngle;
         if (surfaceIndex == 0 && (ObjectConjugate.IsInfinite(surface)
@@ -268,8 +301,11 @@ public sealed partial class SequentialRayTracer
             cumulativePathLength, cumulativeOpticalPathLength, ignorePhysicalAperture, stopBeforeInteraction, bypassCoating,
             allowVirtualIntersection: allowVirtualIntersection, ignoreMaterialAbsorption: ignoreMaterialAbsorption,
             useObjectConeIntersection: objectCone, recordCompoundInteractions: recordCompoundInteractions,
+            capabilityPreflightCompleted: capabilityPreflightCompleted, geometryOnly: geometryOnly,
             floatingConicEdge: ignorePhysicalAperture ? null : floatingConicEdge ?? ResolveFloatingConicEdge(surface, surfaceIndex),
-            surfacePhaseOpticalPath: PhaseEvaluator(surface, geometryOnly, sourceRay, surfaceIndex, phaseTrace));
+            surfacePhaseOpticalPath: PhaseEvaluator(surface, geometryOnly, sourceRay, surfaceIndex, phaseTrace),
+            exitPortSemiDiameter: surface.Geometry is Geometries.MixedGroupGeometry && surfaceIndex + 1 < _optic.SurfaceGroup.Items.Count
+                ? _optic.SurfaceGroup.Items[surfaceIndex + 1].SemiDiameter : double.PositiveInfinity);
     }
 
     private Func<RealRay, SurfaceInteractionContext, double>? PhaseEvaluator(OpticalSurface surface,
@@ -299,6 +335,9 @@ public sealed partial class SequentialRayTracer
         ArgumentNullException.ThrowIfNull(bundle);
         ArgumentNullException.ThrowIfNull(request);
         OpticCapabilityPreflight.EnsureSupported(_optic, OpticCapabilityOperation.RayTrace);
+
+        if (!request.ComputeOpticalPhase && (request.NormalizeOpticalPathDifference || request.RecordSurfaceData))
+            throw new ArgumentException("OPD normalization and surface-data recording require optical phase.", nameof(request));
 
         if (request.MaxDegreeOfParallelism is 0 or < -1)
         {
@@ -348,7 +387,7 @@ public sealed partial class SequentialRayTracer
         }
 
         if (request.RecordCompoundInteractions && requestedSampleCount + (long)rayCount
-            * retainedSurfaceIndices.Count(index => surfaces[index].Geometry is OpticalSystemDesign.Core.Geometries.PolygonGroupGeometry) * 128
+            * retainedSurfaceIndices.Count(index => surfaces[index].Geometry is OpticalSystemDesign.Core.Geometries.MixedGroupGeometry) * 128
             > SequentialTraceLimits.MaximumRetainedSamples)
             throw new ArgumentOutOfRangeException(nameof(request), "Compound interaction paths exceed the retained sample budget.");
         var sampleCount = checked((int)requestedSampleCount);

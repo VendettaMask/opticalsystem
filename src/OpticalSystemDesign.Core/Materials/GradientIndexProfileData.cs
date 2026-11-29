@@ -11,6 +11,7 @@ public static class GradientIndexProfileData
         "gradient4" => ["n0", "nx1", "nx2", "ny1", "ny2", "nz1", "nz2"],
         "gradient5" => ["n0", "nr2", "nr4", "nz1", "nz2", "nz3", "nz4"],
         "gradient9" => ["b", "c", "k0", "k1", "k2"],
+        "gradium" => new[] { "stockThickness", "offset", "cap" }.Concat(Enumerable.Range(0,12).Select(i=>$"a{i}")).ToArray(),
         "grid_gradient" => [],
         _ => throw new ArgumentException("未知的 GRIN 分布类型。", nameof(kind))
     });
@@ -23,6 +24,7 @@ public static class GradientIndexProfileData
         Gradient4IndexProfile => "gradient4",
         Gradient5IndexProfile => "gradient5",
         Gradient9IndexProfile => "gradient9",
+        GradiumProfile => "gradium",
         GridGradientIndexProfile => "grid_gradient",
         _ => throw new NotSupportedException("此空间分布没有可编辑的系数映射。")
     };
@@ -37,6 +39,7 @@ public static class GradientIndexProfileData
             Gradient4IndexProfile p => [p.BaseIndex, p.Linear.X, p.Quadratic.X, p.Linear.Y, p.Quadratic.Y, p.Linear.Z, p.Quadratic.Z],
             Gradient5IndexProfile p => [p.BaseIndex, p.Radial2, p.Radial4, p.Axial1, p.Axial2, p.Axial3, p.Axial4],
             Gradient9IndexProfile p => [p.B, p.C, p.K0, p.K1, p.K2],
+            GradiumProfile p => new[] {p.Thickness,p.Offset,(double)p.Cap}.Concat(p.Coefficients).ToArray(),
             GridGradientIndexProfile => [],
             _ => throw new NotSupportedException("此空间分布没有可编辑的系数映射。")
         };
@@ -51,7 +54,7 @@ public static class GradientIndexProfileData
         if (!Keys(kind).ToHashSet(StringComparer.Ordinal).SetEquals(values.Keys)
             || values.Values.Any(value => !double.IsFinite(value)))
             throw new ArgumentException("GRIN 系数必须完整、有限且不含未知项。", nameof(values));
-        if (kind != "gradient5" && dispersion is not null) throw new ArgumentException("只有 Gradient 5 支持此色散模型。");
+        if (kind is not ("gradient5" or "gradium") && dispersion is not null) throw new ArgumentException("只有 Gradient 5 支持此色散模型。");
         var n = values;
         return kind switch
         {
@@ -59,6 +62,8 @@ public static class GradientIndexProfileData
             "gradient2" => new Gradient2IndexProfile(n["n0Squared"], n["nr2"], n["nr4"], n["nr6"], n["nr8"], n["nr10"], n["nr12"]),
             "gradient3" => new Gradient3IndexProfile(n["n0"], n["nr2"], n["nr4"], n["nr6"], n["nz1"], n["nz2"], n["nz3"]),
             "gradient4" => new Gradient4IndexProfile(n["n0"], n["nx1"], n["nx2"], n["ny1"], n["ny2"], n["nz1"], n["nz2"]),
+            "gradium" => new GradiumProfile(n["stockThickness"],n["offset"],n["cap"],Enumerable.Range(0,12).Select(i=>n[$"a{i}"]).ToArray(),
+                dispersion ?? throw new InvalidDataException("GRADIUM 必须包含坯料色散。")),
             "gradient5" => new Gradient5IndexProfile(n["n0"], n["nr2"], n["nr4"], n["nz1"], n["nz2"], n["nz3"], n["nz4"], dispersion),
             "gradient9" => new Gradient9IndexProfile(n["b"], n["c"], n["k0"], n["k1"], n["k2"]),
             _ => throw new ArgumentException("未知的 GRIN 分布类型。", nameof(kind))

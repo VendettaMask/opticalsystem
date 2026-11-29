@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="98d524e0-04fe-4367-95a7-1a870099cc9e" name="allen@DESKTOP-SET3SNR 2026-11-28 21:54:15" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-28T21:54:15.3971722+08:00" queuing="2026-11-28T21:54:15.3971725+08:00" start="2026-11-28T21:54:03.6738572+08:00" finish="2026-11-28T21:54:22.2376610+08:00" />
+  <TestSettings name="default" id="d8e3395f-3dee-4d9b-ae72-b3f448ca2b47">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-11-28_21_54_15" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="46b43ac0-567e-4251-9e03-b354a7d48b5c" testId="c16369b4-40e7-cbdf-8d75-7861948bf00c" testName="OpticalSystemDesign.Tests.DiagramViewportFitTests.LayoutUsesTheSameFitHostAndKeepsCameraAndExportAcrossResize(dimension: ThreeDimensional)" computerName="DESKTOP-SET3SNR" duration="00:00:01.9908322" startTime="2026-11-28T21:54:15.3865829+08:00" endTime="2026-11-28T21:54:17.3672148+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="46b43ac0-567e-4251-9e03-b354a7d48b5c" />
+    <UnitTestResult executionId="e6899fec-7559-4d1c-8f17-89eb37412698" testId="ee61131b-4bb0-864e-7958-704fa3231a3f" testName="OpticalSystemDesign.Tests.DiagramViewportFitTests.AnalysisFitsAcrossResizeAndRefreshWithoutModeControlOrExportChanges" computerName="DESKTOP-SET3SNR" duration="00:00:03.5913214" startTime="2026-11-28T21:54:18.5151169+08:00" endTime="2026-11-28T21:54:22.1064778+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6899fec-7559-4d1c-8f17-89eb37412698" />
+    <UnitTestResult executionId="76136dc9-f16a-40f7-a63c-d2a4ef57c1ed" testId="29b9c7cb-eda3-9f4a-bf98-ca6b6b7f9476" testName="OpticalSystemDesign.Tests.DiagramViewportFitTests.LayoutUsesTheSameFitHostAndKeepsCameraAndExportAcrossResize(dimension: TwoDimensional)" computerName="DESKTOP-SET3SNR" duration="00:00:01.1472461" startTime="2026-11-28T21:54:17.3686360+08:00" endTime="2026-11-28T21:54:18.5147649+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="76136dc9-f16a-40f7-a63c-d2a4ef57c1ed" />
+    <UnitTestResult executionId="255997fd-9ede-40cc-b5fe-77159659baa9" testId="ec05a392-51da-bfa3-d21f-f1eca1239db4" testName="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.PlotMenusAndNestedSampleMenusRoundTripWithoutChangingSelectionsOrCommands" computerName="DESKTOP-SET3SNR" duration="00:00:09.2814488" startTime="2026-11-28T21:54:06.0852158+08:00" endTime="2026-11-28T21:54:15.3735141+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="255997fd-9ede-40cc-b5fe-77159659baa9" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.ContextMenuLocalizationTests.PlotMenusAndNestedSampleMenusRoundTripWithoutChangingSelectionsOrCommands" storage="d:\projects\opticalsystem\validation\rechecks\2026-11-28\remove-diagram-fit-dropdown\build\bin\viewportcontrols\release\opticalsystemdesign.tests.dll" id="ec05a392-51da-bfa3-d21f-f1eca1239db4">
+      <Execution id="255997fd-9ede-40cc-b5fe-77159659baa9" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-11-28\remove-diagram-fit-dropdown\build\bin\ViewportControls\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ContextMenuLocalizationTests" name="PlotMenusAndNestedSampleMenusRoundTripWithoutChangingSelectionsOrCommands" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.DiagramViewportFitTests.LayoutUsesTheSameFitHostAndKeepsCameraAndExportAcrossResize(dimension: ThreeDimensional)" storage="d:\projects\opticalsystem\validation\rechecks\2026-11-28\remove-diagram-fit-dropdown\build\bin\viewportcontrols\release\opticalsystemdesign.tests.dll" id="c16369b4-40e7-cbdf-8d75-7861948bf00c">
+      <Execution id="46b43ac0-567e-4251-9e03-b354a7d48b5c" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-11-28\remove-diagram-fit-dropdown\build\bin\ViewportControls\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.DiagramViewportFitTests" name="LayoutUsesTheSameFitHostAndKeepsCameraAndExportAcrossResize" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.DiagramViewportFitTests.AnalysisFitsAcrossResizeAndRefreshWithoutModeControlOrExportChanges" storage="d:\projects\opticalsystem\validation\rechecks\2026-11-28\remove-diagram-fit-dropdown\build\bin\viewportcontrols\release\opticalsystemdesign.tests.dll" id="ee61131b-4bb0-864e-7958-704fa3231a3f">
+      <Execution id="e6899fec-7559-4d1c-8f17-89eb37412698" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-11-28\remove-diagram-fit-dropdown\build\bin\ViewportControls\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.DiagramViewportFitTests" name="AnalysisFitsAcrossResizeAndRefreshWithoutModeControlOrExportChanges" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.DiagramViewportFitTests.LayoutUsesTheSameFitHostAndKeepsCameraAndExportAcrossResize(dimension: TwoDimensional)" storage="d:\projects\opticalsystem\validation\rechecks\2026-11-28\remove-diagram-fit-dropdown\build\bin\viewportcontrols\release\opticalsystemdesign.tests.dll" id="29b9c7cb-eda3-9f4a-bf98-ca6b6b7f9476">
+      <Execution id="76136dc9-f16a-40f7-a63c-d2a4ef57c1ed" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-11-28\remove-diagram-fit-dropdown\build\bin\ViewportControls\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.DiagramViewportFitTests" name="LayoutUsesTheSameFitHostAndKeepsCameraAndExportAcrossResize" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="c16369b4-40e7-cbdf-8d75-7861948bf00c" executionId="46b43ac0-567e-4251-9e03-b354a7d48b5c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ee61131b-4bb0-864e-7958-704fa3231a3f" executionId="e6899fec-7559-4d1c-8f17-89eb37412698" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29b9c7cb-eda3-9f4a-bf98-ca6b6b7f9476" executionId="76136dc9-f16a-40f7-a63c-d2a4ef57c1ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ec05a392-51da-bfa3-d21f-f1eca1239db4" executionId="255997fd-9ede-40cc-b5fe-77159659baa9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.63]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:00.67]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:00.69]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:16.73]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

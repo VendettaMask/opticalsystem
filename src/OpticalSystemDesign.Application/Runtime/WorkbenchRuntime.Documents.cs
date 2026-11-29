@@ -144,12 +144,13 @@ public partial class WorkbenchRuntime
         if (Path.GetExtension(path).Equals(".zmx", StringComparison.OrdinalIgnoreCase))
         {
             var imported = await new ZemaxZmxImporter()
-                .ImportConfigurationSetFileAsync(path, cancellationToken)
+                .ImportConfigurationSetFileAsync(path, cancellationToken, openNonSequential: true)
                 .ConfigureAwait(false);
             return new LoadedOpticalDocument(
                 imported.ActiveOptic,
                 imported.Configurations,
                 imported.ActiveConfigurationIndex,
+                NonSequentialDocument: imported.NonSequentialDocument,
                 BrokenLinks: imported.BrokenLinks,
                 OperandRows: imported.OperandRows,
                 OperandVariables: imported.OperandVariables,

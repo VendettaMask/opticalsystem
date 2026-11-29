@@ -12,6 +12,12 @@ public sealed record FourierValidationOptions(
     double AbsoluteAccuracy = 1e-7,
     long MaximumNominalPupilCells = AnalysisResourceLimits.MaximumAnalysisRayWork)
 {
+    // Validation tools may persist completed trials. This has no public
+    // setting or serialized representation, and cannot replace validation.
+    [JsonIgnore]
+    internal Action<FourierValidationStep, AnalysisData, IReadOnlyList<FftPupilSampling>>? TrialCompleted { get; init; }
+    internal static readonly AsyncLocal<Action<FourierValidationStep, AnalysisData, IReadOnlyList<FftPupilSampling>>?> TrialObservation = new();
+
     internal void Validate(int requested)
     {
         if (Mode == FourierSamplingMode.Fixed)
@@ -126,6 +132,20 @@ public sealed class FourierResultValidationAnalysis : BaseAnalysis
             if (initial is not null) return initial;
             return original is null || streamedEnergy is null ? Unavailable("No original physical energy interval is available.")
                 : StreamedPupil(original, energy: streamedEnergy);
+        }
+        if (options.Mode == FourierSamplingMode.Adaptive && requested <= denseLimit / 4
+            && create(requested) is DiffractionEncircledEnergyAnalysis { SupportsDensePhysicalPupil: true })
+        {
+            // Preserve the requested physical radii once. Expanded angular
+            // grids spend most high-tier nominal cells outside the pupil;
+            // use the existing dense recovery strategy before that work can
+            // consume the two real-density reference trials' shared budget.
+            var initial = Scan(requested, requested, densePhysicalPupil: false);
+            if (initial is not null) return initial;
+            if (original is null) return Unavailable("No original physical angular energy interval is available.");
+            usedDensePupil = true;
+            return Scan(checked(requested * 2), denseLimit, densePhysicalPupil: true)
+                ?? Unavailable("The dense angular pupil budget did not establish result convergence.");
         }
         var result = Scan(requested, allowStreamedPupil ? denseLimit : options.MaximumPupilSampling, densePhysicalPupil: false);
         if (result is not null) return result;
@@ -310,6 +330,8 @@ public sealed class FourierResultValidationAnalysis : BaseAnalysis
                                 data = section.GenerateDensePhysicalPupil();
                             else if (analysis is PsfAnalysis { SupportsDensePhysicalPupil: true } psf)
                                 data = psf.GenerateDensePhysicalPupil(original?.Values.GetValueOrDefault("DisplaySize") as int?);
+                            else if (analysis is DiffractionEncircledEnergyAnalysis { SupportsDensePhysicalPupil: true } energy && original is not null)
+                                data = energy.GenerateDensePhysicalPupil(original);
                             else
                                 return Unavailable("Dense pupil refinement requires an eligible scalar focal FFT analysis.");
                         }
@@ -320,7 +342,8 @@ public sealed class FourierResultValidationAnalysis : BaseAnalysis
                                 if (allowStreamedEnergy && analysis is DiffractionEncircledEnergyAnalysis { SupportsStreamedPhysicalPupil: true } selectedEnergy)
                                     streamedEnergy = selectedEnergy;
                                 supportsDensePupil = analysis is FftPsfCrossSectionAnalysis { SupportsDensePhysicalPupil: true }
-                                    or PsfAnalysis { SupportsDensePhysicalPupil: true };
+                                    or PsfAnalysis { SupportsDensePhysicalPupil: true }
+                                    or DiffractionEncircledEnergyAnalysis { SupportsDensePhysicalPupil: true };
                                 supportsPhysicalPsfWindow = analysis is PsfAnalysis { SupportsPhysicalPsfWindow: true };
                                 supportsStreamedPsf = analysis is PsfAnalysis { SupportsStreamedPhysicalPupil: true };
                                 supportsStreamedProfile = analysis is FftPsfCrossSectionAnalysis { SupportsStreamedPhysicalPupil: true };
@@ -424,12 +447,11 @@ public sealed class FourierResultValidationAnalysis : BaseAnalysis
                     continue;
                 }
                 var error = previous is null ? ((double Rms, double Max)?)null : Difference(previous, projected);
-                steps.Add(new(n, resolved, error?.Rms, error?.Max)
-                {
-                    UsesDensePhysicalPupil = densePhysicalPupil,
+                var completedStep = new FourierValidationStep(n, resolved, error?.Rms, error?.Max) { UsesDensePhysicalPupil = densePhysicalPupil,
                     UsesPhysicalPsfWindow = physicalPsfWindow,
-                    MaximumPupilPhaseStepWaves = phase.Count > 0 ? phase.Max(p => p.MaximumStepWaves) : null
-                });
+                    MaximumPupilPhaseStepWaves = phase.Count > 0 ? phase.Max(p => p.MaximumStepWaves) : null };
+                steps.Add(completedStep);
+                (options.TrialCompleted ?? FourierValidationOptions.TrialObservation.Value)?.Invoke(completedStep, projected, phase.ToArray());
                 if (previousResolved && resolved && error is { } delta && Accept(delta))
                 {
                     var candidate = options.Mode == FourierSamplingMode.ValidateRequested ? Project(original, original) : projected;

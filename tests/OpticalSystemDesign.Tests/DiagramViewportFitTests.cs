@@ -25,7 +25,7 @@ public sealed class DiagramViewportFitTests
         .UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 
     [Fact]
-    public async Task AnalysisFitsBothWindowSizesAndModeSurvivesRefreshWithoutChangingExport()
+    public async Task AnalysisFitsAcrossResizeAndRefreshWithoutModeControlOrExportChanges()
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(DiagramViewportFitTests));
         await session.Dispatch(async () =>
@@ -198,6 +198,111 @@ public sealed class DiagramViewportFitTests
                 Assert.Equal(view, (viewport.Zoom, viewport.Pan));
             }
             finally { window.Close(); ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light"); ImageExportResolution.Configure(new()); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task RestoredEyepieceShowsAllFieldsAndEndsAtTheStop()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(DiagramViewportFitTests));
+        await session.Dispatch(async () =>
+        {
+            using var app = WorkbenchApplication.Create();
+            var example = SequentialExampleCatalog.Examples.Single(e => e.Name.Contains("a singlet eyepiece", StringComparison.OrdinalIgnoreCase));
+            await app.Documents.OpenAsync(example.FilePath);
+            using var panels = new PanelManager(app, new AppSettings(), new WorkspaceSessionStore(
+                Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"))));
+            await panels.InitializeAsync();
+            var viewer = Assert.Single(panels.Factory.OpenDocuments().Select(d => d.Context).OfType<ViewerPanel>());
+            var window = new Window { Width = 900, Height = 650, Content = viewer };
+            try
+            {
+                window.Show();
+                var scene = viewer.GetVisualDescendants().OfType<OpticSceneControl>().Single();
+                for (var pass = 0; pass < 400 && scene.Scene?.ThreeDimensional is null; pass++)
+                {
+                    await Task.Delay(10);
+                    Render(window);
+                }
+                var model = Assert.IsType<Scene3Dto>(scene.Scene?.ThreeDimensional);
+                Assert.Equal(4, model.Surfaces.Max(s => s.SurfaceNumber));
+                Assert.Equal(OpticSceneViewPreset.Front, scene.ActiveViewPreset);
+                Assert.Equal(8, model.Rays.Count);
+                Assert.Equal(3, model.Rays.Select(r => r.FieldIndex).Distinct().Count());
+                Assert.All(model.Rays, ray =>
+                {
+                    Assert.Equal(1, ray.WavelengthIndex);
+                    Assert.True(ray.FinalIntensity > .5);
+                });
+                Capture(window, "eyepiece-restored");
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task Spectrometer3DCommandsStayAboveTheDrawingWhenDocked()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(DiagramViewportFitTests));
+        await session.Dispatch(async () =>
+        {
+            ImageExportResolution.Configure(new AppSettings());
+            DisplayTypography.Configure(new AppSettings());
+            using var app = WorkbenchApplication.Create();
+            var example = SequentialExampleCatalog.Examples.Single(e => e.RelativePath.EndsWith("/Sample Spectrometer.ZMX"));
+            await app.Documents.OpenAsync(example.FilePath);
+            using var viewer = new ViewerPanel(app.Visualization, app.Events, new SurfaceSelectionService(),
+                SceneDimension.ThreeDimensional);
+            var window = new Window { Width = 242, Height = 510, Content = viewer };
+            var previousLanguage = UiLocalization.CurrentLanguage;
+            try
+            {
+                UiLocalization.Apply(UiLocalization.Chinese);
+                window.Show();
+                var scene = viewer.GetVisualDescendants().OfType<OpticSceneControl>().Single();
+                for (var i = 0; i < 300 && scene.Scene is null; i++) { await Task.Delay(20); Render(window); }
+                var model = Assert.IsType<Scene3Dto>(scene.Scene?.ThreeDimensional);
+                Assert.NotEmpty(model.Rays);
+                var export = viewer.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "ExportViewerImage");
+                var rays = viewer.GetVisualDescendants().OfType<CheckBox>().Single(b => b.Name == "Viewer3DShowRays");
+                var host = viewer.GetVisualDescendants().OfType<ResponsiveAnalysisPlotHost>().Single();
+                Assert.Equal(2, model.Rays.Select(r => r.FieldIndex).Distinct().Count());
+                Assert.Equal(3, model.Rays.Select(r => r.WavelengthIndex).Distinct().Count());
+                foreach (var ray in model.Rays)
+                {
+                    var path = ray.Segments.Where(s => s.SourceSurfaceNumber is >= 1 && s.TargetSurfaceNumber is <= 5).ToArray();
+                    Assert.Equal(new int?[] { 2, 3, 4, 5 }, path.Select(s => s.TargetSurfaceNumber));
+                    Assert.Equal(new[] { 1, -1, 1, -1 }, path.Select(s => Math.Sign(s.End.Z - s.Start.Z)));
+                }
+                var camera = scene.OrientationAxesForRendering();
+                foreach (var size in new[] { (242, 510), (460, 500), (980, 640) })
+                {
+                    window.Width = size.Item1; window.Height = size.Item2; Render(window);
+                    Capture(window, $"spectrometer-3d-{size.Item1}x{size.Item2}");
+                    var plot = InWindow(host);
+                    foreach (var command in new Control[] { export, rays })
+                    {
+                        var bounds = InWindow(command);
+                        Assert.InRange(bounds.Left, 0, window.Width);
+                        Assert.InRange(bounds.Right, bounds.Left, window.Width);
+                        Assert.True(bounds.Bottom <= plot.Top + 1, $"Command {bounds} overlaps the drawing host {plot}.");
+                    }
+                    Assert.Same(model, scene.Scene!.ThreeDimensional);
+                    Assert.Equal(camera, scene.OrientationAxesForRendering());
+                    Assert.Same(scene, window.InputHitTest(InWindow(scene).Center));
+                }
+                rays.IsChecked = false;
+                Assert.False(scene.ShowRays);
+                rays.IsChecked = true;
+                Assert.True(scene.ShowRays);
+                window.Width = 242; window.Height = 510;
+                scene.SetViewPreset(OpticSceneViewPreset.Front);
+                Render(window);
+                Capture(window, "spectrometer-3d-front");
+
+                Rect InWindow(Control control) => new Rect(control.Bounds.Size).TransformToAABB(control.TransformToVisual(window)!.Value);
+            }
+            finally { window.Close(); UiLocalization.Apply(previousLanguage); }
         }, CancellationToken.None);
     }
 

@@ -1,0 +1,3013 @@
+{
+  "source": "D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.App\\Assets\\SequentialExamples\\Afocal\\Beam Expander.ZMX",
+  "afocal": true,
+  "requested": 24,
+  "completed": 24,
+  "results": [
+    {
+      "analysis": "Spot Diagram",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0616324,
+      "settings": {
+        "RayDensity": "2",
+        "Pattern": "\u516D\u8FB9",
+        "ColorRaysBy": "\u6CE2\u957F",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "UsePolarization": "false",
+        "DirectionCosines": "false",
+        "ShowAiryDisk": "false",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "SurfaceNumber": "\u50CF\u9762",
+        "DisplayScale": "\u6BD4\u4F8B\u5C3A",
+        "PlotScaleMicrometers": "0",
+        "ScatterRays": "false",
+        "UseSymbols": "true"
+      },
+      "parameters": [
+        {
+          "Key": "RayDensity",
+          "DisplayName": "\u5149\u7EBF\u5BC6\u5EA6",
+          "DefaultValue": "6"
+        },
+        {
+          "Key": "Pattern",
+          "DisplayName": "\u6837\u5F0F",
+          "DefaultValue": "\u516D\u8FB9"
+        },
+        {
+          "Key": "ColorRaysBy",
+          "DisplayName": "\u989C\u8272\u663E\u793A",
+          "DefaultValue": "\u6CE2\u957F"
+        },
+        {
+          "Key": "Reference",
+          "DisplayName": "\u53C2\u7167",
+          "DefaultValue": "\u4E3B\u5149\u7EBF"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u4F7F\u7528\u504F\u632F",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "DirectionCosines",
+          "DisplayName": "\u65B9\u5411\u4F59\u5F26",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "ShowAiryDisk",
+          "DisplayName": "\u663E\u793A\u827E\u91CC\u6591",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "\u6240\u6709"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A",
+          "DefaultValue": "\u6240\u6709"
+        },
+        {
+          "Key": "SurfaceNumber",
+          "DisplayName": "\u8868\u9762",
+          "DefaultValue": "\u50CF\u9762"
+        },
+        {
+          "Key": "DisplayScale",
+          "DisplayName": "\u663E\u793A\u7F29\u653E",
+          "DefaultValue": "\u6BD4\u4F8B\u5C3A"
+        },
+        {
+          "Key": "PlotScaleMicrometers",
+          "DisplayName": "\u56FE\u5F62\u7F29\u653E",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "ScatterRays",
+          "DisplayName": "\u6563\u5C04\u5149\u7EBF",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "UseSymbols",
+          "DisplayName": "\u4F7F\u7528\u6807\u6CE8",
+          "DefaultValue": "true"
+        }
+      ],
+      "scalars": {
+        "RayCount": 19,
+        "VignettedRayCount": 0,
+        "FieldCount": 1,
+        "WavelengthCount": 1,
+        "NumRings": 2,
+        "RayDensity": 2,
+        "Distribution": "hexapolar",
+        "Pattern": "hexapolar",
+        "WavelengthNumber": 1,
+        "FieldNumber": 1,
+        "SurfaceNumber": -1,
+        "ColorRaysBy": "\u6CE2\u957F",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "UsePolarization": false,
+        "DirectionCosines": false,
+        "ImageSpaceAfocal": true,
+        "ImageCoordinateUnit": "mrad",
+        "ShowAiryDisk": false,
+        "AiryRadius": 0,
+        "DisplayScale": "\u6BD4\u4F8B\u5C3A",
+        "PlotScaleMicrometers": 0,
+        "PlotScaleMilliradians": 0,
+        "ScatterRays": false,
+        "UseSymbols": true,
+        "IgnoreLateralColor": false,
+        "MaximumGeometricSpotRadius": 0.0023739148485353756
+      },
+      "series": [
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "X (mrad)",
+          "YAxisLabel": "Y (mrad)",
+          "xQuantity": "IncidentAngle",
+          "xUnit": "Milliradian",
+          "yQuantity": "IncidentAngle",
+          "yUnit": "Milliradian",
+          "count": 19,
+          "nonfinite": 0,
+          "minimumX": -0.0023739148485324526,
+          "maximumX": 0.0023739148485324526,
+          "minimumY": -0.0023739148485324526,
+          "maximumY": 0.0023739148485324526
+        },
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "X (mrad)",
+          "YAxisLabel": "Y (mrad)",
+          "xQuantity": "IncidentAngle",
+          "xUnit": "Milliradian",
+          "yQuantity": "IncidentAngle",
+          "yUnit": "Milliradian",
+          "count": 19,
+          "nonfinite": 0,
+          "minimumX": -0.0023739148485324526,
+          "maximumX": 0.0023739148485324526,
+          "minimumY": -0.0023739148485324526,
+          "maximumY": 0.0023739148485324526
+        }
+      ]
+    },
+    {
+      "analysis": "Ray Fan",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0103127,
+      "settings": {
+        "PlotScaleMicrometers": "0",
+        "NumberOfRays": "20",
+        "UseDashes": "false",
+        "VignettedPupil": "true",
+        "CheckApertures": "true",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "TangentialAberration": "Y Aberration",
+        "SagittalAberration": "X Aberration",
+        "SurfaceNumber": "\u50CF\u9762"
+      },
+      "parameters": [
+        {
+          "Key": "PlotScaleMicrometers",
+          "DisplayName": "\u56FE\u5F62\u7F29\u653E (\u00B5m\uFF0C0 \u4E3A\u81EA\u52A8)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "NumberOfRays",
+          "DisplayName": "\u5149\u7EBF\u6570",
+          "DefaultValue": "20"
+        },
+        {
+          "Key": "UseDashes",
+          "DisplayName": "\u4F7F\u7528\u865A\u7EBF",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "VignettedPupil",
+          "DisplayName": "\u6E10\u6655\u5149\u77B3",
+          "DefaultValue": "true"
+        },
+        {
+          "Key": "CheckApertures",
+          "DisplayName": "\u68C0\u67E5\u5B54\u5F84",
+          "DefaultValue": "true"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "\u6240\u6709"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A",
+          "DefaultValue": "\u6240\u6709"
+        },
+        {
+          "Key": "TangentialAberration",
+          "DisplayName": "\u5B50\u5348",
+          "DefaultValue": "Y Aberration"
+        },
+        {
+          "Key": "SagittalAberration",
+          "DisplayName": "\u5F27\u77E2",
+          "DefaultValue": "X Aberration"
+        },
+        {
+          "Key": "SurfaceNumber",
+          "DisplayName": "\u8868\u9762",
+          "DefaultValue": "\u50CF\u9762"
+        }
+      ],
+      "scalars": {
+        "Samples": 41,
+        "NumberOfRaysEachSide": 20,
+        "FieldCount": 1,
+        "WavelengthCount": 1,
+        "FieldNumber": 1,
+        "WavelengthNumber": 1,
+        "TangentialAberration": "Y Aberration",
+        "SagittalAberration": "X Aberration",
+        "SurfaceNumber": 6,
+        "SurfaceLabel": "Image",
+        "PlotScaleMicrometers": 0,
+        "PlotScaleMilliradians": 0,
+        "ImageSpaceAfocal": true,
+        "RayAberrationUnit": "mrad",
+        "UseDashes": false,
+        "VignettedPupil": true,
+        "CheckApertures": true,
+        "MinimumRayAberration": -0.0023739148485324526,
+        "MaximumRayAberration": 0.0023739148485324526
+      },
+      "series": [
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "P_y",
+          "YAxisLabel": "epsilon_y (mrad)",
+          "xQuantity": "PupilCoordinate",
+          "xUnit": "Dimensionless",
+          "yQuantity": "IncidentAngle",
+          "yUnit": "Milliradian",
+          "count": 41,
+          "nonfinite": 0,
+          "minimumX": -1,
+          "maximumX": 1,
+          "minimumY": -0.0023739148485324526,
+          "maximumY": 0.0023739148485324526
+        },
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "P_y",
+          "YAxisLabel": "epsilon_y (mrad)",
+          "xQuantity": "PupilCoordinate",
+          "xUnit": "Dimensionless",
+          "yQuantity": "IncidentAngle",
+          "yUnit": "Milliradian",
+          "count": 41,
+          "nonfinite": 0,
+          "minimumX": -1,
+          "maximumX": 1,
+          "minimumY": -0.0023739148485324526,
+          "maximumY": 0.0023739148485324526
+        },
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "P_x",
+          "YAxisLabel": "epsilon_x (mrad)",
+          "xQuantity": "PupilCoordinate",
+          "xUnit": "Dimensionless",
+          "yQuantity": "IncidentAngle",
+          "yUnit": "Milliradian",
+          "count": 41,
+          "nonfinite": 0,
+          "minimumX": -1,
+          "maximumX": 1,
+          "minimumY": -0.0023739148485324526,
+          "maximumY": 0.0023739148485324526
+        }
+      ]
+    },
+    {
+      "analysis": "Field Curvature and Distortion",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0708147,
+      "settings": {
+        "MaximumCurvature": "0",
+        "MaximumDistortion": "0",
+        "WavelengthNumber": "1",
+        "DistortionType": "F-Tan(Theta)",
+        "DisplayMode": "\u767E\u5206\u6BD4",
+        "ScanDirection": "\u002By",
+        "ReferenceFieldNumber": "1",
+        "ParabasalDelta": "0.0001",
+        "ChiefRayParabasal": "false",
+        "IgnoreVignettingFactors": "true"
+      },
+      "parameters": [
+        {
+          "Key": "MaximumCurvature",
+          "DisplayName": "\u6700\u5927\u573A\u66F2\uFF080=\u81EA\u52A8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "MaximumDistortion",
+          "DisplayName": "\u6700\u5927\u7578\u53D8\uFF080=\u81EA\u52A8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F\uFF080=\u6240\u6709\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "DistortionType",
+          "DisplayName": "\u7578\u53D8\u6A21\u578B",
+          "DefaultValue": "F-Tan(Theta)"
+        },
+        {
+          "Key": "DisplayMode",
+          "DisplayName": "\u7578\u53D8\u663E\u793A\u4E3A",
+          "DefaultValue": "\u767E\u5206\u6BD4"
+        },
+        {
+          "Key": "ScanDirection",
+          "DisplayName": "\u626B\u63CF\u65B9\u5411",
+          "DefaultValue": "\u002By"
+        },
+        {
+          "Key": "ReferenceFieldNumber",
+          "DisplayName": "\u53C2\u8003\u89C6\u573A",
+          "DefaultValue": "1"
+        },
+        {
+          "Key": "ParabasalDelta",
+          "DisplayName": "\u508D\u8F74\u5149\u77B3\u95F4\u9694",
+          "DefaultValue": "0.0001"
+        },
+        {
+          "Key": "ChiefRayParabasal",
+          "DisplayName": "\u4EE5\u4E3B\u5149\u7EBF\u4E3A\u508D\u8F74\u53C2\u8003",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "IgnoreVignettingFactors",
+          "DisplayName": "\u5FFD\u7565\u6E10\u6655\u56E0\u6570",
+          "DefaultValue": "true"
+        }
+      ],
+      "scalars": {
+        "FieldCurvature.MaxFieldDegrees": 0,
+        "FieldCurvature.Samples": 128,
+        "FieldCurvature.ParabasalDelta": 0.0001,
+        "FieldCurvature.ParabasalRayPair": "Symmetric",
+        "FieldCurvature.MaximumCurvatureScale": 0,
+        "FieldCurvature.WavelengthCount": 1,
+        "FieldCurvature.WavelengthNumber": 1,
+        "FieldCurvature.ScanDirection": "\u002By",
+        "FieldCurvature.IgnoreVignettingFactors": true,
+        "FieldCurvature.VignettingFactorsApplied": false,
+        "FieldCurvature.Applicability": "Strictly valid for rotationally symmetric systems with plane object and image surfaces; generalized otherwise.",
+        "FieldCurvature.MaximumTangentialFieldCurvatureDiopters": 0.00010276762816347307,
+        "FieldCurvature.MaximumSagittalFieldCurvatureDiopters": 0.00010276762816347307,
+        "FieldCurvature.MaximumAbsoluteImagePlaneDelta": 0.00010276762816347307,
+        "Distortion.MaxFieldDegrees": 0,
+        "Distortion.DistortionType": "f-tan",
+        "Distortion.DisplayMode": "percent",
+        "Distortion.ScanDirection": "\u002By",
+        "Distortion.ReferenceFieldNumber": 1,
+        "Distortion.WavelengthNumber": 1,
+        "Distortion.IgnoreVignettingFactors": true,
+        "Distortion.VignettingFactorsApplied": false,
+        "Distortion.Applicability": "Strictly valid for rotationally symmetric systems with plane object and image surfaces; generalized otherwise.",
+        "Distortion.Samples": 128,
+        "Distortion.WavelengthCount": 1,
+        "Distortion.MaximumAbsoluteDistortionPercent": 0
+      },
+      "series": [
+        {
+          "Name": "0.5500 \u00B5m, Tangential",
+          "XAxisLabel": "Vergence (D)",
+          "YAxisLabel": "Field Angle (deg)",
+          "xQuantity": "Defocus",
+          "xUnit": "Diopter",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 128,
+          "nonfinite": 0,
+          "minimumX": 0.00010276762816347307,
+          "maximumX": 0.00010276762816347307,
+          "minimumY": 0,
+          "maximumY": 0
+        },
+        {
+          "Name": "0.5500 \u00B5m, Sagittal",
+          "XAxisLabel": "Vergence (D)",
+          "YAxisLabel": "Field Angle (deg)",
+          "xQuantity": "Defocus",
+          "xUnit": "Diopter",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 128,
+          "nonfinite": 0,
+          "minimumX": 0.00010276762816347307,
+          "maximumX": 0.00010276762816347307,
+          "minimumY": 0,
+          "maximumY": 0
+        },
+        {
+          "Name": "0.5500 \u00B5m, Tangential",
+          "XAxisLabel": "Vergence (D)",
+          "YAxisLabel": "Field Angle (deg)",
+          "xQuantity": "Defocus",
+          "xUnit": "Diopter",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 128,
+          "nonfinite": 0,
+          "minimumX": 0.00010276762816347307,
+          "maximumX": 0.00010276762816347307,
+          "minimumY": 0,
+          "maximumY": 0
+        },
+        {
+          "Name": "0.5500 \u00B5m, Sagittal",
+          "XAxisLabel": "Vergence (D)",
+          "YAxisLabel": "Field Angle (deg)",
+          "xQuantity": "Defocus",
+          "xUnit": "Diopter",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 128,
+          "nonfinite": 0,
+          "minimumX": 0.00010276762816347307,
+          "maximumX": 0.00010276762816347307,
+          "minimumY": 0,
+          "maximumY": 0
+        },
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "Distortion (%)",
+          "YAxisLabel": "Field Angle (deg)",
+          "xQuantity": "Distortion",
+          "xUnit": "Percent",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 128,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 0,
+          "minimumY": 0,
+          "maximumY": 0
+        }
+      ]
+    },
+    {
+      "analysis": "Color Focus Shift",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.004437,
+      "settings": {
+        "MaximumShift": "0",
+        "PupilZone": "0"
+      },
+      "parameters": [
+        {
+          "Key": "MaximumShift",
+          "DisplayName": "\u6700\u5927\u6F02\u79FB (D)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "PupilZone",
+          "DisplayName": "\u5149\u77B3",
+          "DefaultValue": "0"
+        }
+      ],
+      "scalars": {
+        "MaximumFocalShiftChangeDiopters": 0.02201513772682437,
+        "PupilZone": 0,
+        "Reference": "PrimaryParaxialVergence",
+        "PrimaryParaxialVergenceDiopters": 0.00010276763390029608,
+        "MaximumShiftDiopters": 0,
+        "ImageSpaceAfocal": true,
+        "FocusShiftUnit": "D",
+        "MinimumWavelengthMicrometers": 0.49500000000000005,
+        "MaximumWavelengthMicrometers": 0.6050000000000001,
+        "SampleCount": 101
+      },
+      "series": [
+        {
+          "Name": "\u8272\u7126\u79FB",
+          "XAxisLabel": "\u7126\u79FB\uFF1AD",
+          "YAxisLabel": "\u6CE2\u957F\uFF1A\u00B5m",
+          "xQuantity": "Defocus",
+          "xUnit": "Diopter",
+          "yQuantity": "Wavelength",
+          "yUnit": "Micrometer",
+          "count": 101,
+          "nonfinite": 0,
+          "minimumX": -0.009418295859242583,
+          "maximumX": 0.012596841867581787,
+          "minimumY": 0.49500000000000005,
+          "maximumY": 0.6050000000000001
+        }
+      ]
+    },
+    {
+      "analysis": "Lateral Color",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0182193,
+      "settings": {
+        "GraphScale": "0",
+        "AllWavelengths": "false",
+        "UseRealRays": "true",
+        "ShowAiryDisk": "true"
+      },
+      "parameters": [
+        {
+          "Key": "GraphScale",
+          "DisplayName": "\u56FE\u5F62\u7F29\u653E (mrad)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "AllWavelengths",
+          "DisplayName": "\u6240\u6709\u6CE2\u957F",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "UseRealRays",
+          "DisplayName": "\u4F7F\u7528\u5B9E\u9645\u5149\u7EBF",
+          "DefaultValue": "true"
+        },
+        {
+          "Key": "ShowAiryDisk",
+          "DisplayName": "\u663E\u793A\u827E\u91CC\u6591",
+          "DefaultValue": "true"
+        }
+      ],
+      "scalars": {
+        "ShortestWavelengthMicrometers": 0.55,
+        "LongestWavelengthMicrometers": 0.55,
+        "UseRealRays": true,
+        "AllWavelengths": false,
+        "ShowAiryDisk": true,
+        "AiryRadiusMilliradians": 0.02269350002027193,
+        "GraphScaleMilliradians": 0,
+        "ImageSpaceAfocal": true,
+        "LateralColorUnit": "mrad",
+        "MaxFieldDegrees": 0
+      },
+      "series": [
+        {
+          "Name": "\u6700\u77ED\u7684-\u6700\u957F\u7684",
+          "XAxisLabel": "mrad",
+          "YAxisLabel": "\u89C6\u573A\uFF1A\u89D2\u5EA6 \u5355\u4F4D\uFF1A\u5EA6",
+          "xQuantity": "Angle",
+          "xUnit": "Milliradian",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 101,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 0,
+          "minimumY": 0,
+          "maximumY": 0
+        },
+        {
+          "Name": "\u827E\u91CC\u6591",
+          "XAxisLabel": "mrad",
+          "YAxisLabel": "\u89C6\u573A\uFF1A\u89D2\u5EA6 \u5355\u4F4D\uFF1A\u5EA6",
+          "xQuantity": "Angle",
+          "xUnit": "Milliradian",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 101,
+          "nonfinite": 0,
+          "minimumX": -0.02269350002027193,
+          "maximumX": -0.02269350002027193,
+          "minimumY": 0,
+          "maximumY": 0
+        },
+        {
+          "Name": "",
+          "XAxisLabel": "mrad",
+          "YAxisLabel": "\u89C6\u573A\uFF1A\u89D2\u5EA6 \u5355\u4F4D\uFF1A\u5EA6",
+          "xQuantity": "Angle",
+          "xUnit": "Milliradian",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 101,
+          "nonfinite": 0,
+          "minimumX": 0.02269350002027193,
+          "maximumX": 0.02269350002027193,
+          "minimumY": 0,
+          "maximumY": 0
+        }
+      ]
+    },
+    {
+      "analysis": "Axial Aberration",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0077766,
+      "settings": {
+        "GraphScale": "0",
+        "WavelengthNumber": "1",
+        "UseDashes": "false"
+      },
+      "parameters": [
+        {
+          "Key": "GraphScale",
+          "DisplayName": "\u56FE\u5F62\u7F29\u653E (D)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "\u6240\u6709"
+        },
+        {
+          "Key": "UseDashes",
+          "DisplayName": "\u4F7F\u7528\u865A\u7EBF",
+          "DefaultValue": "false"
+        }
+      ],
+      "scalars": {
+        "PupilRadiusMillimeters": 5,
+        "ShortestWavelengthMicrometers": 0.55,
+        "LongestWavelengthMicrometers": 0.55,
+        "WavelengthCount": 1,
+        "GraphScaleDiopters": 0,
+        "ImageSpaceAfocal": true,
+        "DefocusUnit": "D",
+        "UseDashes": false
+      },
+      "series": [
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "D",
+          "YAxisLabel": "\u5F52\u4E00\u5316\u5149\u77B3\u5750\u6807",
+          "xQuantity": "Defocus",
+          "xUnit": "Diopter",
+          "yQuantity": "PupilCoordinate",
+          "yUnit": "Dimensionless",
+          "count": 101,
+          "nonfinite": 0,
+          "minimumX": -3.1553736577386135E-05,
+          "maximumX": 0.00015826099395752901,
+          "minimumY": 0,
+          "maximumY": 1
+        }
+      ]
+    },
+    {
+      "analysis": "Encircled Energy",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0197609,
+      "settings": {
+        "NumRays": "16",
+        "NumPoints": "16",
+        "Distribution": "sobol",
+        "WavelengthNumber": "1",
+        "Reference": "centroid",
+        "MaximumDistanceMicrometers": "0",
+        "MultiplyByDiffractionLimit": "true"
+      },
+      "parameters": [
+        {
+          "Key": "NumRays",
+          "DisplayName": "\u5149\u7EBF\u6570",
+          "DefaultValue": "10000"
+        },
+        {
+          "Key": "NumPoints",
+          "DisplayName": "\u66F2\u7EBF\u91C7\u6837\u70B9\u6570",
+          "DefaultValue": "256"
+        },
+        {
+          "Key": "Distribution",
+          "DisplayName": "\u77B3\u5B54\u91C7\u6837\u5206\u5E03",
+          "DefaultValue": "sobol"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "Reference",
+          "DisplayName": "\u53C2\u7167",
+          "DefaultValue": "centroid"
+        },
+        {
+          "Key": "MaximumDistanceMicrometers",
+          "DisplayName": "\u6700\u5927\u8DDD\u79BB (mrad)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "MultiplyByDiffractionLimit",
+          "DisplayName": "\u4E58\u4EE5\u884D\u5C04\u6781\u9650",
+          "DefaultValue": "true"
+        }
+      ],
+      "scalars": {
+        "RayCount": 16,
+        "VignettedRayCount": 0,
+        "FieldCount": 1,
+        "WavelengthNumber": 1,
+        "WavelengthCount": 1,
+        "WavelengthMicrometers": 0.55,
+        "NumRays": 16,
+        "Distribution": "sobol",
+        "Reference": "centroid",
+        "ReferenceConvention": "Native2026R1AfocalReferenceRay",
+        "EffectiveAngularReference": "chief",
+        "ZeroRadiusPlotConvention": "OpenBoundary",
+        "MaximumAngularReferenceShiftMilliradians": 5.633821430517086E-05,
+        "MultiplyByDiffractionLimit": true,
+        "PlotPointCount": 396,
+        "ZemaxCompatibleOutput": true,
+        "PupilGridConvention": "sobol",
+        "MaximumDistanceMicrometers": 0,
+        "MaximumDistanceMilliradians": 0.001770092293890993,
+        "RadiusUnit": "mrad",
+        "MaximumGeometricSpotRadius": 0.0016858021846580884,
+        "TotalWeight": 4.320507012847152,
+        "Radius50": 0.00022334289754328296,
+        "Radius80": 0.0002561934285476609,
+        "Radius95": 0.00032299665920168487
+      },
+      "series": [
+        {
+          "Name": "Field 1",
+          "XAxisLabel": "Radius (mrad)",
+          "YAxisLabel": "Fraction of Energy",
+          "xQuantity": "Radius",
+          "xUnit": "Milliradian",
+          "yQuantity": "EnergyFraction",
+          "yUnit": "Dimensionless",
+          "count": 396,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 0.0017656223638559147,
+          "minimumY": 0,
+          "maximumY": 0.02198508349479166
+        }
+      ]
+    },
+    {
+      "analysis": "Diffraction Encircled Energy",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0893715,
+      "settings": {
+        "PupilSampling": "16",
+        "ImageSampling": "16",
+        "NumPoints": "16",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "Type": "encircled",
+        "Reference": "centroid",
+        "MaximumDistanceMicrometers": "0",
+        "FourierSamplingMode": "Fixed",
+        "FourierMaximumSampling": "2048",
+        "FourierRelativeAccuracy": "0.001"
+      },
+      "parameters": [
+        {
+          "Key": "PupilSampling",
+          "DisplayName": "\u77B3\u9762\u91C7\u6837",
+          "DefaultValue": "64 x 64"
+        },
+        {
+          "Key": "ImageSampling",
+          "DisplayName": "\u50CF\u9762\u91C7\u6837",
+          "DefaultValue": "128 x 128"
+        },
+        {
+          "Key": "NumPoints",
+          "DisplayName": "\u66F2\u7EBF\u91C7\u6837\u70B9\u6570",
+          "DefaultValue": "401"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "Type",
+          "DisplayName": "\u7C7B\u578B",
+          "DefaultValue": "encircled"
+        },
+        {
+          "Key": "Reference",
+          "DisplayName": "\u53C2\u7167",
+          "DefaultValue": "centroid"
+        },
+        {
+          "Key": "MaximumDistanceMicrometers",
+          "DisplayName": "\u6700\u5927\u8DDD\u79BB (mrad)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "FourierSamplingMode",
+          "DisplayName": "\u91C7\u6837\u7B56\u7565",
+          "DefaultValue": "\u6309\u9700\u52A0\u5BC6"
+        },
+        {
+          "Key": "FourierMaximumSampling",
+          "DisplayName": "\u9A8C\u8BC1/\u81EA\u9002\u5E94\u91C7\u6837\u4E0A\u9650",
+          "DefaultValue": "2048"
+        },
+        {
+          "Key": "FourierRelativeAccuracy",
+          "DisplayName": "\u9A8C\u8BC1/\u81EA\u9002\u5E94\u76F8\u5BF9RMS\u76EE\u6807",
+          "DefaultValue": "0.001"
+        }
+      ],
+      "scalars": {
+        "Method": "FFT PSF pixel-area integration",
+        "PupilSampling": 16,
+        "ImageSampling": 16,
+        "EffectiveImageSampling": 16,
+        "CumulativeKnotCount": 16,
+        "WavelengthNumber": 1,
+        "FieldNumber": 1,
+        "FieldCount": 1,
+        "Reference": "centroid",
+        "Type": "encircled",
+        "MaximumDistanceMicrometers": 0,
+        "MaximumDistanceMilliradians": 0.05,
+        "DiffractionLimit": true
+      },
+      "series": [
+        {
+          "Name": "\u884D\u5C04\u6781\u9650",
+          "XAxisLabel": "\u534A\u5F84\uFF08\u4ECE\u8D28\u5FC3\u8D77\uFF0Cmrad\uFF09",
+          "YAxisLabel": "\u5708\u5165\u80FD\u91CF\u5206\u6570",
+          "xQuantity": "Radius",
+          "xUnit": "Milliradian",
+          "yQuantity": "EnergyFraction",
+          "yUnit": "Dimensionless",
+          "count": 16,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 0.05,
+          "minimumY": 0,
+          "maximumY": 0.9939957679620484
+        },
+        {
+          "Name": "Field 1",
+          "XAxisLabel": "\u534A\u5F84\uFF08\u4ECE\u8D28\u5FC3\u8D77\uFF0Cmrad\uFF09",
+          "YAxisLabel": "\u5708\u5165\u80FD\u91CF\u5206\u6570",
+          "xQuantity": "Radius",
+          "xUnit": "Milliradian",
+          "yQuantity": "EnergyFraction",
+          "yUnit": "Dimensionless",
+          "count": 16,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 0.05,
+          "minimumY": 0,
+          "maximumY": 0.9939856601847196
+        }
+      ]
+    },
+    {
+      "analysis": "Through Focus",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0080393,
+      "settings": {
+        "RayDensity": "2",
+        "Pattern": "\u516D\u8FB9",
+        "ColorRaysBy": "\u6CE2\u957F",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "DefocusStepMicrometers": "50",
+        "UsePolarization": "false",
+        "ShowAiryDisk": "false",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "SurfaceNumber": "\u50CF\u9762",
+        "DisplayScale": "\u6BD4\u4F8B\u5C3A",
+        "PlotScaleMicrometers": "0",
+        "ScatterRays": "false",
+        "UseSymbols": "true"
+      },
+      "parameters": [
+        {
+          "Key": "RayDensity",
+          "DisplayName": "\u5149\u7EBF\u5BC6\u5EA6",
+          "DefaultValue": "6"
+        },
+        {
+          "Key": "Pattern",
+          "DisplayName": "\u6837\u5F0F",
+          "DefaultValue": "\u516D\u8FB9"
+        },
+        {
+          "Key": "ColorRaysBy",
+          "DisplayName": "\u989C\u8272\u663E\u793A",
+          "DefaultValue": "\u6CE2\u957F"
+        },
+        {
+          "Key": "Reference",
+          "DisplayName": "\u53C2\u7167",
+          "DefaultValue": "\u4E3B\u5149\u7EBF"
+        },
+        {
+          "Key": "DefocusStepMicrometers",
+          "DisplayName": "\u79BB\u7126\u6B65\u957F\uFF08\u6709\u7126 \u00B5m\uFF0F\u65E0\u7126 mD\uFF09",
+          "DefaultValue": "50"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u4F7F\u7528\u504F\u632F",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "ShowAiryDisk",
+          "DisplayName": "\u663E\u793A\u827E\u91CC\u6591",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "\u6240\u6709"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A",
+          "DefaultValue": "\u6240\u6709"
+        },
+        {
+          "Key": "SurfaceNumber",
+          "DisplayName": "\u8868\u9762",
+          "DefaultValue": "\u50CF\u9762"
+        },
+        {
+          "Key": "DisplayScale",
+          "DisplayName": "\u663E\u793A\u7F29\u653E",
+          "DefaultValue": "\u6BD4\u4F8B\u5C3A"
+        },
+        {
+          "Key": "PlotScaleMicrometers",
+          "DisplayName": "\u56FE\u5F62\u7F29\u653E",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "ScatterRays",
+          "DisplayName": "\u6563\u5C04\u5149\u7EBF",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "UseSymbols",
+          "DisplayName": "\u4F7F\u7528\u6807\u6CE8",
+          "DefaultValue": "true"
+        }
+      ],
+      "scalars": {
+        "FocusStep": 0.05,
+        "FocusStepDiopters": 0.05,
+        "DefocusStepMicrometers": 0,
+        "DefocusStepDiopters": 0.05,
+        "DefocusUnit": "D",
+        "FocusPlaneCount": 5,
+        "NumRings": 2,
+        "RayDensity": 2,
+        "Distribution": "hexapolar",
+        "Pattern": "hexapolar",
+        "WavelengthNumber": 1,
+        "FieldNumber": 1,
+        "SurfaceNumber": -1,
+        "ColorRaysBy": "\u6CE2\u957F",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "UsePolarization": false,
+        "UseRayAiming": false,
+        "ShowAiryDisk": false,
+        "AiryRadius": 0,
+        "ImageSpaceAfocal": true,
+        "ImageCoordinateUnit": "mrad",
+        "DisplayScale": "\u6BD4\u4F8B\u5C3A",
+        "PlotScaleMicrometers": 0,
+        "PlotScaleMilliradians": 0,
+        "ScaleBarMicrometers": 0,
+        "ScaleBarMilliradians": 3.1549851404705285,
+        "ScatterRays": false,
+        "UseSymbols": true,
+        "Minus2StepRms": 0.7065274621213006,
+        "Minus1StepRms": 0.3534187470687242,
+        "NominalRms": 0.0006014255651587069,
+        "Plus1StepRms": 0.35279981226017776,
+        "Plus2StepRms": 0.7059085268177072,
+        "BestFocusShift": 0,
+        "BestRmsSpotRadius": 0.0006014255651587069,
+        "Radius80AtBest": 2.057525858236244E-05
+      },
+      "series": [
+        {
+          "Name": "",
+          "XAxisLabel": "Defocus (D)",
+          "YAxisLabel": "RMS spot radius (mrad)",
+          "xQuantity": "Defocus",
+          "xUnit": "Diopter",
+          "yQuantity": "Radius",
+          "yUnit": "Milliradian",
+          "count": 5,
+          "nonfinite": 0,
+          "minimumX": -0.1,
+          "maximumX": 0.1,
+          "minimumY": 0.0006014255651587069,
+          "maximumY": 0.7065274621213006
+        },
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "X (mrad)",
+          "YAxisLabel": "Y (mrad)",
+          "xQuantity": "IncidentAngle",
+          "xUnit": "Milliradian",
+          "yQuantity": "IncidentAngle",
+          "yUnit": "Milliradian",
+          "count": 19,
+          "nonfinite": 0,
+          "minimumX": -1.5023738764145371,
+          "maximumX": 1.5023738764145371,
+          "minimumY": -1.5023738764145371,
+          "maximumY": 1.5023738764145371
+        },
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "X (mrad)",
+          "YAxisLabel": "",
+          "xQuantity": "IncidentAngle",
+          "xUnit": "Milliradian",
+          "yQuantity": "IncidentAngle",
+          "yUnit": "Milliradian",
+          "count": 19,
+          "nonfinite": 0,
+          "minimumX": -0.7523738956315348,
+          "maximumX": 0.7523738956315348,
+          "minimumY": -0.7523738956315348,
+          "maximumY": 0.7523738956315348
+        },
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "X (mrad)",
+          "YAxisLabel": "",
+          "xQuantity": "IncidentAngle",
+          "xUnit": "Milliradian",
+          "yQuantity": "IncidentAngle",
+          "yUnit": "Milliradian",
+          "count": 19,
+          "nonfinite": 0,
+          "minimumX": -0.0023739148485324526,
+          "maximumX": 0.0023739148485324526,
+          "minimumY": -0.0023739148485324526,
+          "maximumY": 0.0023739148485324526
+        },
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "X (mrad)",
+          "YAxisLabel": "",
+          "xQuantity": "IncidentAngle",
+          "xUnit": "Milliradian",
+          "yQuantity": "IncidentAngle",
+          "yUnit": "Milliradian",
+          "count": 19,
+          "nonfinite": 0,
+          "minimumX": -0.7476260659344699,
+          "maximumX": 0.7476260659344699,
+          "minimumY": -0.7476260659344699,
+          "maximumY": 0.7476260659344699
+        },
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "X (mrad)",
+          "YAxisLabel": "",
+          "xQuantity": "IncidentAngle",
+          "xUnit": "Milliradian",
+          "yQuantity": "IncidentAngle",
+          "yUnit": "Milliradian",
+          "count": 19,
+          "nonfinite": 0,
+          "minimumX": -1.4976260467174722,
+          "maximumX": 1.4976260467174722,
+          "minimumY": -1.4976260467174722,
+          "maximumY": 1.4976260467174722
+        }
+      ]
+    },
+    {
+      "analysis": "Fourier Through Focus MTF",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0668821,
+      "settings": {
+        "Sampling": "16",
+        "DeltaFocus": "0.1",
+        "Frequency": "5.37598871443",
+        "NumberOfSteps": "3",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "Type": "\u8C03\u5236",
+        "UsePolarization": "false",
+        "UseDashes": "false"
+      },
+      "parameters": [
+        {
+          "Key": "Sampling",
+          "DisplayName": "\u91C7\u6837",
+          "DefaultValue": "64"
+        },
+        {
+          "Key": "DeltaFocus",
+          "DisplayName": "\u79BB\u7126\u8303\u56F4 (\u00B1D)",
+          "DefaultValue": "0.1"
+        },
+        {
+          "Key": "Frequency",
+          "DisplayName": "\u9891\u7387 (cycles/mrad)",
+          "DefaultValue": "5.37598871443"
+        },
+        {
+          "Key": "NumberOfSteps",
+          "DisplayName": "\u6B65\u957F\u6570",
+          "DefaultValue": "5"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "Type",
+          "DisplayName": "\u7C7B\u578B",
+          "DefaultValue": "\u8C03\u5236"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u4F7F\u7528\u504F\u632F",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "UseDashes",
+          "DisplayName": "\u4F7F\u7528\u865A\u7EBF",
+          "DefaultValue": "false"
+        }
+      ],
+      "scalars": {
+        "Method": "Fourier",
+        "FrequencyInput": 5.37598871443,
+        "SpatialFrequency": 5.37598871443,
+        "DeltaFocus": 0.1,
+        "DefocusUnit": "D",
+        "FrequencyUnit": "cycles/mrad",
+        "ImageSpaceAfocal": true,
+        "Steps": 3,
+        "NumberOfSteps": 3,
+        "WavelengthNumber": 1,
+        "FieldNumber": 1,
+        "Type": "Modulation",
+        "UsePolarization": false,
+        "UseRayAiming": false,
+        "UseDashes": false,
+        "ZemaxCompatible": true,
+        "PupilSampling": 16,
+        "ImageSampling": 32,
+        "HuygensMtfTransformSize": 0,
+        "HuygensFrequencySampling": "NotApplicable",
+        "ImageDeltaMicrometers": 0,
+        "ImageDeltaMilliradians": 0.005
+      },
+      "series": [
+        {
+          "Name": "Field 1, T",
+          "XAxisLabel": "Defocus (D)",
+          "YAxisLabel": "MTF",
+          "xQuantity": "Defocus",
+          "xUnit": "Diopter",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": -0.1,
+          "maximumX": 0.1,
+          "minimumY": 0.9667426650384507,
+          "maximumY": 0.9796963000104907
+        },
+        {
+          "Name": "Field 1, S",
+          "XAxisLabel": "Defocus (D)",
+          "YAxisLabel": "MTF",
+          "xQuantity": "Defocus",
+          "xUnit": "Diopter",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": -0.1,
+          "maximumX": 0.1,
+          "minimumY": 0.9667426650384512,
+          "maximumY": 0.9796963000104907
+        }
+      ]
+    },
+    {
+      "analysis": "Huygens Through Focus MTF",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0381902,
+      "settings": {
+        "UseCheckedFocusedPupil": "false",
+        "PupilSampling": "16",
+        "ImageSampling": "16",
+        "ImageDeltaMicrometers": "0",
+        "DeltaFocus": "0.1",
+        "SpatialFrequency": "5.37598871443",
+        "Steps": "3",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1"
+      },
+      "parameters": [
+        {
+          "Key": "UseCheckedFocusedPupil",
+          "DisplayName": "\u6821\u9A8C\u8F74\u5BF9\u79F0\u77B3\u5B54\u79EF\u5206",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "PupilSampling",
+          "DisplayName": "\u77B3\u9762\u91C7\u6837",
+          "DefaultValue": "64"
+        },
+        {
+          "Key": "ImageSampling",
+          "DisplayName": "\u56FE\u50CF\u91C7\u6837",
+          "DefaultValue": "32"
+        },
+        {
+          "Key": "ImageDeltaMicrometers",
+          "DisplayName": "\u56FE\u50CF\u95F4\u9694 (mrad\uFF0C0 \u4E3A\u81EA\u52A8)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "DeltaFocus",
+          "DisplayName": "\u79BB\u7126\u8303\u56F4 (\u00B1D)",
+          "DefaultValue": "0.1"
+        },
+        {
+          "Key": "SpatialFrequency",
+          "DisplayName": "\u7A7A\u95F4\u9891\u7387 (cycles/mrad)",
+          "DefaultValue": "5.37598871443"
+        },
+        {
+          "Key": "Steps",
+          "DisplayName": "\u6B65\u957F\u6570",
+          "DefaultValue": "5"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        }
+      ],
+      "scalars": {
+        "Method": "Huygens",
+        "FrequencyInput": 5.37598871443,
+        "SpatialFrequency": 5.37598871443,
+        "DeltaFocus": 0.1,
+        "DefocusUnit": "D",
+        "FrequencyUnit": "cycles/mrad",
+        "ImageSpaceAfocal": true,
+        "Steps": 3,
+        "NumberOfSteps": 3,
+        "WavelengthNumber": 1,
+        "FieldNumber": 1,
+        "Type": "Modulation",
+        "UsePolarization": false,
+        "UseRayAiming": false,
+        "UseDashes": false,
+        "ZemaxCompatible": true,
+        "PupilSampling": 16,
+        "ImageSampling": 16,
+        "HuygensMtfTransformSize": 16,
+        "HuygensFrequencySampling": "NaturalCubicEndpointSpan",
+        "ImageDeltaMicrometers": 0,
+        "ImageDeltaMilliradians": 0
+      },
+      "series": [
+        {
+          "Name": "Field 1, T",
+          "XAxisLabel": "Defocus (D)",
+          "YAxisLabel": "MTF",
+          "xQuantity": "Defocus",
+          "xUnit": "Diopter",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 101,
+          "nonfinite": 0,
+          "minimumX": -0.1,
+          "maximumX": 0.1,
+          "minimumY": 0.28054881396084297,
+          "maximumY": 0.9521574939770177
+        },
+        {
+          "Name": "Field 1, S",
+          "XAxisLabel": "Defocus (D)",
+          "YAxisLabel": "MTF",
+          "xQuantity": "Defocus",
+          "xUnit": "Diopter",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 101,
+          "nonfinite": 0,
+          "minimumX": -0.1,
+          "maximumX": 0.1,
+          "minimumY": 0.280548813961893,
+          "maximumY": 0.9521574939770399
+        }
+      ]
+    },
+    {
+      "analysis": "PSF",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0051486,
+      "settings": {
+        "FourierSamplingMode": "Fixed",
+        "FourierMaximumSampling": "2048",
+        "FourierRelativeAccuracy": "0.001",
+        "Sampling": "16",
+        "Display": "128 x 128",
+        "Rotation": "0",
+        "ImageDeltaMicrometers": "0",
+        "UsePolarization": "false",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "Type": "\u7EBF\u6027",
+        "DisplayAs": "\u4F2A\u5F69\u8272",
+        "SurfaceNumber": "\u50CF\u9762",
+        "Normalized": "false"
+      },
+      "parameters": [
+        {
+          "Key": "FourierSamplingMode",
+          "DisplayName": "\u91C7\u6837\u7B56\u7565",
+          "DefaultValue": "\u6309\u9700\u52A0\u5BC6"
+        },
+        {
+          "Key": "FourierMaximumSampling",
+          "DisplayName": "\u9A8C\u8BC1/\u81EA\u9002\u5E94\u91C7\u6837\u4E0A\u9650",
+          "DefaultValue": "2048"
+        },
+        {
+          "Key": "FourierRelativeAccuracy",
+          "DisplayName": "\u9A8C\u8BC1/\u81EA\u9002\u5E94\u76F8\u5BF9RMS\u76EE\u6807",
+          "DefaultValue": "0.001"
+        },
+        {
+          "Key": "Sampling",
+          "DisplayName": "\u91C7\u6837",
+          "DefaultValue": "64 x 64"
+        },
+        {
+          "Key": "Display",
+          "DisplayName": "\u663E\u793A",
+          "DefaultValue": "128 x 128"
+        },
+        {
+          "Key": "Rotation",
+          "DisplayName": "\u65CB\u8F6C",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "ImageDeltaMicrometers",
+          "DisplayName": "\u50CF\u9762\u95F4\u8DDD\uFF080 \u81EA\u52A8\uFF0C\u8D1F\u6570\u4E0D\u62C9\u4F38\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u504F\u632F\u52A0\u6743\uFF08\u6807\u91CF\u8FD1\u4F3C\uFF0CExperimental\uFF09",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "\u6240\u6709"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A",
+          "DefaultValue": "1 - \u8F74\u4E0A\u89C6\u573A"
+        },
+        {
+          "Key": "Type",
+          "DisplayName": "\u7C7B\u578B",
+          "DefaultValue": "\u7EBF\u6027"
+        },
+        {
+          "Key": "DisplayAs",
+          "DisplayName": "\u663E\u793A\u4E3A",
+          "DefaultValue": "\u4F2A\u5F69\u8272"
+        },
+        {
+          "Key": "SurfaceNumber",
+          "DisplayName": "\u8868\u9762",
+          "DefaultValue": "\u50CF\u9762"
+        },
+        {
+          "Key": "Normalized",
+          "DisplayName": "\u5F52\u4E00\u5316",
+          "DefaultValue": "false"
+        }
+      ],
+      "scalars": {
+        "Method": "FFT",
+        "PupilSampling": 16,
+        "GridSize": 32,
+        "CroppedFourierReadout": false,
+        "DisplaySize": 32,
+        "RequestedDisplaySize": 128,
+        "RequestedImageDelta": 0,
+        "StopAimingFallbackUsed": false,
+        "ImageDeltaMicrometers": 0,
+        "ImageDeltaMilliradians": 0.008138037917105712,
+        "ImageSpaceAfocal": true,
+        "ImageCoordinateUnit": "mrad",
+        "WorkingFNumber": "\u221E",
+        "StrehlRatio": 0.9999781898529808,
+        "PeakStrehlRatio": 0.9999781898529808,
+        "DisplayedWindowPeakRatio": 0.9999781898529808,
+        "WavelengthNumber": 1,
+        "WavelengthRange": "0.5500\u20130.5500 \u00B5m",
+        "FieldNumber": 1,
+        "FieldHx": 0,
+        "FieldHy": 0,
+        "SurfaceNumber": -1,
+        "RotationDegrees": 0,
+        "Type": "\u7EBF\u6027",
+        "DisplayAs": "\u4F2A\u5F69\u8272",
+        "UsePolarization": false,
+        "PolarizationModel": "Scalar",
+        "PolarizationLimit": "",
+        "Normalized": false,
+        "UnaberratedPeakRatio": 0.772370745615457
+      },
+      "series": [
+        {
+          "Name": "",
+          "XAxisLabel": "X (mrad)",
+          "YAxisLabel": "Y (mrad)",
+          "xQuantity": "IncidentAngle",
+          "xUnit": "Milliradian",
+          "yQuantity": "IncidentAngle",
+          "yUnit": "Milliradian",
+          "count": 1024,
+          "nonfinite": 0,
+          "minimumX": -0.12207056875658567,
+          "maximumX": 0.13020860667369138,
+          "minimumY": -0.12207056875658567,
+          "maximumY": 0.13020860667369138
+        }
+      ]
+    },
+    {
+      "analysis": "FFT PSF Cross Section",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0160921,
+      "settings": {
+        "FourierSamplingMode": "Fixed",
+        "FourierMaximumSampling": "4096",
+        "FourierRelativeAccuracy": "0.001",
+        "Sampling": "16",
+        "Row": "\u4E2D\u5FC3",
+        "GraphScaleMicrometers": "0",
+        "UsePolarization": "false",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "Type": "X-\u7EBF\u6027",
+        "Normalized": "false"
+      },
+      "parameters": [
+        {
+          "Key": "FourierSamplingMode",
+          "DisplayName": "\u91C7\u6837\u7B56\u7565",
+          "DefaultValue": "\u6309\u9700\u52A0\u5BC6"
+        },
+        {
+          "Key": "FourierMaximumSampling",
+          "DisplayName": "\u9A8C\u8BC1/\u81EA\u9002\u5E94\u91C7\u6837\u4E0A\u9650",
+          "DefaultValue": "4096"
+        },
+        {
+          "Key": "FourierRelativeAccuracy",
+          "DisplayName": "\u9A8C\u8BC1/\u81EA\u9002\u5E94\u76F8\u5BF9RMS\u76EE\u6807",
+          "DefaultValue": "0.001"
+        },
+        {
+          "Key": "Sampling",
+          "DisplayName": "\u91C7\u6837",
+          "DefaultValue": "64 x 64"
+        },
+        {
+          "Key": "Row",
+          "DisplayName": "\u884C",
+          "DefaultValue": "\u4E2D\u5FC3"
+        },
+        {
+          "Key": "GraphScaleMicrometers",
+          "DisplayName": "\u56FE\u5F62\u7F29\u653E",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u504F\u632F\u52A0\u6743\uFF08\u6807\u91CF\u8FD1\u4F3C\uFF0CExperimental\uFF09",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "\u6240\u6709"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A",
+          "DefaultValue": "1 - \u8F74\u4E0A\u89C6\u573A"
+        },
+        {
+          "Key": "Type",
+          "DisplayName": "\u7C7B\u578B",
+          "DefaultValue": "X-\u7EBF\u6027"
+        },
+        {
+          "Key": "Normalized",
+          "DisplayName": "\u5F52\u4E00\u5316",
+          "DefaultValue": "false"
+        }
+      ],
+      "scalars": {
+        "Method": "FFT",
+        "PupilSampling": 16,
+        "GridSize": 32,
+        "CroppedFourierReadout": false,
+        "DisplaySize": 32,
+        "RequestedDisplaySize": 32,
+        "RequestedImageDelta": 0,
+        "StopAimingFallbackUsed": false,
+        "ImageDeltaMicrometers": 0,
+        "ImageDeltaMilliradians": 0.008138037917105712,
+        "ImageSpaceAfocal": true,
+        "ImageCoordinateUnit": "mrad",
+        "WorkingFNumber": "\u221E",
+        "StrehlRatio": 0.9999781898529817,
+        "PeakStrehlRatio": 0.9999781898529808,
+        "DisplayedWindowPeakRatio": 0.9999781898529808,
+        "WavelengthNumber": 1,
+        "WavelengthRange": "0.5500\u20130.5500 \u00B5m",
+        "FieldNumber": 1,
+        "FieldHx": 0,
+        "FieldHy": 0,
+        "SurfaceNumber": -1,
+        "RotationDegrees": 0,
+        "Type": "X-\u7EBF\u6027",
+        "DisplayAs": "\u622A\u9762",
+        "UsePolarization": false,
+        "PolarizationModel": "Scalar",
+        "PolarizationLimit": "",
+        "Normalized": false,
+        "UnaberratedPeakRatio": 0.772370745615457,
+        "Display": "Cross Section",
+        "Row": "\u4E2D\u5FC3",
+        "ProfileIdealPeak": 0.9999999999999991,
+        "GraphScaleMicrometers": 0,
+        "GraphScaleMilliradians": 0,
+        "ProfileType": "X-\u7EBF\u6027"
+      },
+      "series": [
+        {
+          "Name": "X \u622A\u9762",
+          "XAxisLabel": "X-\u4F4D\u7F6E mrad",
+          "YAxisLabel": "\u76F8\u5BF9\u8F90\u5C04\u7167\u5EA6",
+          "xQuantity": "IncidentAngle",
+          "xUnit": "Milliradian",
+          "yQuantity": "Irradiance",
+          "yUnit": "Dimensionless",
+          "count": 201,
+          "nonfinite": 0,
+          "minimumX": -0.13020860667369138,
+          "maximumX": 0.13020860667369138,
+          "minimumY": 0,
+          "maximumY": 0.9999781898529817
+        }
+      ]
+    },
+    {
+      "analysis": "FFT Line Edge Spread",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0084384,
+      "settings": {
+        "Sampling": "16",
+        "Spread": "\u7EBF",
+        "GraphScaleMicrometers": "0",
+        "UsePolarization": "false",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "Type": "X-\u7EBF\u6027",
+        "UseCoherentPsf": "false"
+      },
+      "parameters": [
+        {
+          "Key": "Sampling",
+          "DisplayName": "\u91C7\u6837",
+          "DefaultValue": "64 x 64"
+        },
+        {
+          "Key": "Spread",
+          "DisplayName": "\u6269\u6563",
+          "DefaultValue": "\u7EBF"
+        },
+        {
+          "Key": "GraphScaleMicrometers",
+          "DisplayName": "\u56FE\u5F62\u7F29\u653E",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u504F\u632F\u52A0\u6743\uFF08\u6807\u91CF\u8FD1\u4F3C\uFF0CExperimental\uFF09",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "\u6240\u6709"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A",
+          "DefaultValue": "1 - \u8F74\u4E0A\u89C6\u573A"
+        },
+        {
+          "Key": "Type",
+          "DisplayName": "\u7C7B\u578B",
+          "DefaultValue": "X-\u7EBF\u6027"
+        },
+        {
+          "Key": "UseCoherentPsf",
+          "DisplayName": "\u4F7F\u7528\u76F8\u5E72 PSF",
+          "DefaultValue": "false"
+        }
+      ],
+      "scalars": {
+        "Method": "FFT",
+        "PupilSampling": 16,
+        "GridSize": 32,
+        "CroppedFourierReadout": false,
+        "DisplaySize": 32,
+        "RequestedDisplaySize": 32,
+        "RequestedImageDelta": 0,
+        "StopAimingFallbackUsed": false,
+        "ImageDeltaMicrometers": 0,
+        "ImageDeltaMilliradians": 0.008138037917105712,
+        "ImageSpaceAfocal": true,
+        "ImageCoordinateUnit": "mrad",
+        "WorkingFNumber": "\u221E",
+        "StrehlRatio": 0.9999781898529808,
+        "PeakStrehlRatio": 0.9999781898529808,
+        "DisplayedWindowPeakRatio": 0.9999781898529808,
+        "WavelengthNumber": 1,
+        "WavelengthRange": "0.5500\u20130.5500 \u00B5m",
+        "FieldNumber": 1,
+        "FieldHx": 0,
+        "FieldHy": 0,
+        "SurfaceNumber": -1,
+        "RotationDegrees": 0,
+        "Type": "\u7EBF\u6027",
+        "DisplayAs": "\u622A\u9762",
+        "UsePolarization": false,
+        "PolarizationModel": "Scalar",
+        "PolarizationLimit": "",
+        "Normalized": false,
+        "UnaberratedPeakRatio": 0.772370745615457,
+        "Display": "\u7EBF\u6269\u6563\u51FD\u6570",
+        "Spread": "\u7EBF",
+        "GraphScaleMicrometers": 0,
+        "GraphScaleMilliradians": 0,
+        "ProfileType": "X-\u7EBF\u6027",
+        "UseCoherentPsf": false
+      },
+      "series": [
+        {
+          "Name": "\u7EBF\u6269\u6563\u51FD\u6570",
+          "XAxisLabel": "Y-\u4F4D\u7F6E mrad",
+          "YAxisLabel": "\u76F8\u5BF9\u8F90\u5C04\u7167\u5EA6",
+          "xQuantity": "IncidentAngle",
+          "xUnit": "Milliradian",
+          "yQuantity": "Irradiance",
+          "yUnit": "Dimensionless",
+          "count": 201,
+          "nonfinite": 0,
+          "minimumX": -0.13020860667369138,
+          "maximumX": 0.13020860667369138,
+          "minimumY": 0.00022561582199550197,
+          "maximumY": 1
+        }
+      ]
+    },
+    {
+      "analysis": "Huygens PSF",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0062022,
+      "settings": {
+        "AfocalIntegration": "\u539F\u751F\u6709\u9650\u5355\u5143",
+        "UseCheckedFocusedPupil": "false",
+        "PupilSampling": "16",
+        "ImageSampling": "16",
+        "ImageDeltaMicrometers": "0",
+        "Rotation": "0",
+        "UsePolarization": "false",
+        "UseCentroid": "false",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "Type": "\u7EBF\u6027",
+        "DisplayAs": "\u4F2A\u5F69\u8272",
+        "Normalized": "false"
+      },
+      "parameters": [
+        {
+          "Key": "AfocalIntegration",
+          "DisplayName": "\u65E0\u7126\u77B3\u5B54\u79EF\u5206\uFF08\u6807\u91CF\uFF09",
+          "DefaultValue": "\u539F\u751F\u6709\u9650\u5355\u5143"
+        },
+        {
+          "Key": "UseCheckedFocusedPupil",
+          "DisplayName": "\u6821\u9A8C\u8F74\u5BF9\u79F0\u77B3\u5B54\u79EF\u5206",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "PupilSampling",
+          "DisplayName": "\u5149\u77B3\u91C7\u6837",
+          "DefaultValue": "32 x 32"
+        },
+        {
+          "Key": "ImageSampling",
+          "DisplayName": "\u50CF\u9762\u91C7\u6837",
+          "DefaultValue": "32 x 32"
+        },
+        {
+          "Key": "ImageDeltaMicrometers",
+          "DisplayName": "\u50CF\u9762\u91C7\u6837\u95F4\u8DDD (mrad\uFF0C0 \u4E3A\u81EA\u52A8)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "Rotation",
+          "DisplayName": "\u65CB\u8F6C",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u4F7F\u7528\u504F\u632F\uFF08\u6309\u7CFB\u7EDF\u8F93\u5165\uFF0C\u53D7\u9650\uFF09",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "UseCentroid",
+          "DisplayName": "\u4F7F\u7528\u8D28\u5FC3",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "\u6240\u6709"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A",
+          "DefaultValue": "1 - \u8F74\u4E0A\u89C6\u573A"
+        },
+        {
+          "Key": "Type",
+          "DisplayName": "\u7C7B\u578B",
+          "DefaultValue": "\u7EBF\u6027"
+        },
+        {
+          "Key": "DisplayAs",
+          "DisplayName": "\u663E\u793A\u4E3A",
+          "DefaultValue": "\u4F2A\u5F69\u8272"
+        },
+        {
+          "Key": "Normalized",
+          "DisplayName": "\u5F52\u4E00\u5316",
+          "DefaultValue": "false"
+        }
+      ],
+      "scalars": {
+        "Method": "Huygens-Fresnel",
+        "PropagationModel": "Afocal scalar plane waves",
+        "FiniteCellHuygensUsed": true,
+        "AfocalIntegration": "NativeFiniteCell",
+        "PupilQuadratureNodeCount": 137,
+        "GeometricChiefReferenceUsed": false,
+        "SamplingStatus": "NotAssessed",
+        "ImagePlane": "Chief ray tangent plane",
+        "PupilSampling": 16,
+        "ImageSize": 16,
+        "GridSize": 16,
+        "ImageDeltaMicrometers": 0,
+        "PixelPitchMicrometers": 0,
+        "ImageExtentMicrometers": 0,
+        "ImageDeltaMilliradians": 0.009300614762406527,
+        "PixelPitchMilliradians": 0.009300614762406527,
+        "ImageExtentMilliradians": 0.14880983619850444,
+        "ImageSpaceAfocal": true,
+        "ImageCoordinateUnit": "mrad",
+        "WorkingFNumber": 10000,
+        "SpectralWeighting": "Configured flux weights times squared shortest/selected wavelength ratio",
+        "ReferenceWavelengthNanometers": 550,
+        "StrehlRatio": 0.9999825406891658,
+        "PeakStrehlRatio": 0.9999825406891658,
+        "WavelengthNumber": 1,
+        "WavelengthRange": "0.5500\u20130.5500 \u00B5m",
+        "FieldNumber": 1,
+        "FieldHx": 0,
+        "FieldHy": 0,
+        "RotationDegrees": 0,
+        "Type": "\u7EBF\u6027",
+        "DisplayAs": "\u4F2A\u5F69\u8272",
+        "UsePolarization": false,
+        "PolarizationModel": "Scalar",
+        "PolarizationMode": "None",
+        "PolarizationLimit": "",
+        "Normalized": false,
+        "UseCentroid": false,
+        "CenterReference": "Chief ray",
+        "GeometricCenterOffsetXMicrometers": 0,
+        "GeometricCenterOffsetYMicrometers": 0,
+        "GeometricCenterOffsetXMilliradians": 0,
+        "GeometricCenterOffsetYMilliradians": 0,
+        "PsfCentroidOffsetXMicrometers": 0,
+        "PsfCentroidOffsetYMicrometers": 0,
+        "PsfCentroidOffsetXMilliradians": -5.587117466311736E-06,
+        "PsfCentroidOffsetYMilliradians": -5.5871174900361945E-06,
+        "CentroidXMicrometers": 0,
+        "CentroidYMicrometers": 0,
+        "CentroidXMilliradians": -5.587117466311736E-06,
+        "CentroidYMilliradians": -5.5871174900361945E-06
+      },
+      "series": [
+        {
+          "Name": "",
+          "XAxisLabel": "X (mrad)",
+          "YAxisLabel": "Y (mrad)",
+          "xQuantity": "IncidentAngle",
+          "xUnit": "Milliradian",
+          "yQuantity": "IncidentAngle",
+          "yUnit": "Milliradian",
+          "count": 256,
+          "nonfinite": 0,
+          "minimumX": -0.07440491809925222,
+          "maximumX": 0.06510430333684569,
+          "minimumY": -0.07440491809925222,
+          "maximumY": 0.06510430333684569
+        }
+      ]
+    },
+    {
+      "analysis": "Huygens PSF Cross Section",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0052282,
+      "settings": {
+        "AfocalIntegration": "\u539F\u751F\u6709\u9650\u5355\u5143",
+        "UseCheckedFocusedPupil": "false",
+        "PupilSampling": "16",
+        "ImageSampling": "16",
+        "ImageDeltaMicrometers": "0",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "ProfileType": "X",
+        "UsePolarization": "false",
+        "UseCentroid": "false"
+      },
+      "parameters": [
+        {
+          "Key": "AfocalIntegration",
+          "DisplayName": "\u65E0\u7126\u77B3\u5B54\u79EF\u5206\uFF08\u6807\u91CF\uFF09",
+          "DefaultValue": "\u539F\u751F\u6709\u9650\u5355\u5143"
+        },
+        {
+          "Key": "UseCheckedFocusedPupil",
+          "DisplayName": "\u6821\u9A8C\u8F74\u5BF9\u79F0\u77B3\u5B54\u79EF\u5206",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "PupilSampling",
+          "DisplayName": "\u5149\u77B3\u91C7\u6837",
+          "DefaultValue": "32"
+        },
+        {
+          "Key": "ImageSampling",
+          "DisplayName": "\u50CF\u9762\u91C7\u6837",
+          "DefaultValue": "32"
+        },
+        {
+          "Key": "ImageDeltaMicrometers",
+          "DisplayName": "\u50CF\u9762\u91C7\u6837\u95F4\u8DDD (mrad\uFF0C0 \u4E3A\u81EA\u52A8)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A",
+          "DefaultValue": "1"
+        },
+        {
+          "Key": "ProfileType",
+          "DisplayName": "\u622A\u9762",
+          "DefaultValue": "X"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u4F7F\u7528\u504F\u632F\uFF08\u6309\u7CFB\u7EDF\u8F93\u5165\uFF0C\u53D7\u9650\uFF09",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "UseCentroid",
+          "DisplayName": "\u4F7F\u7528\u8D28\u5FC3",
+          "DefaultValue": "false"
+        }
+      ],
+      "scalars": {
+        "Method": "Huygens-Fresnel",
+        "PropagationModel": "Afocal scalar plane waves",
+        "FiniteCellHuygensUsed": true,
+        "AfocalIntegration": "NativeFiniteCell",
+        "PupilQuadratureNodeCount": 137,
+        "GeometricChiefReferenceUsed": false,
+        "SamplingStatus": "NotAssessed",
+        "ImagePlane": "Chief ray tangent plane",
+        "PupilSampling": 16,
+        "ImageSize": 16,
+        "GridSize": 16,
+        "ImageDeltaMicrometers": 0,
+        "PixelPitchMicrometers": 0,
+        "ImageExtentMicrometers": 0,
+        "ImageDeltaMilliradians": 0.009300614762406527,
+        "PixelPitchMilliradians": 0.009300614762406527,
+        "ImageExtentMilliradians": 0.14880983619850444,
+        "ImageSpaceAfocal": true,
+        "ImageCoordinateUnit": "mrad",
+        "WorkingFNumber": 10000,
+        "SpectralWeighting": "Configured flux weights times squared shortest/selected wavelength ratio",
+        "ReferenceWavelengthNanometers": 550,
+        "StrehlRatio": 0.9999825406891658,
+        "PeakStrehlRatio": 0.9999825406891658,
+        "WavelengthNumber": 1,
+        "WavelengthRange": "0.5500 \u00B5m",
+        "FieldNumber": 1,
+        "FieldHx": 0,
+        "FieldHy": 0,
+        "RotationDegrees": 0,
+        "Type": "\u7EBF\u6027",
+        "DisplayAs": "\u622A\u9762",
+        "UsePolarization": false,
+        "PolarizationModel": "Scalar",
+        "PolarizationMode": "None",
+        "PolarizationLimit": "",
+        "Normalized": false,
+        "UseCentroid": false,
+        "CenterReference": "Chief ray",
+        "GeometricCenterOffsetXMicrometers": 0,
+        "GeometricCenterOffsetYMicrometers": 0,
+        "GeometricCenterOffsetXMilliradians": 0,
+        "GeometricCenterOffsetYMilliradians": 0,
+        "PsfCentroidOffsetXMicrometers": 0,
+        "PsfCentroidOffsetYMicrometers": 0,
+        "PsfCentroidOffsetXMilliradians": -5.587117466311736E-06,
+        "PsfCentroidOffsetYMilliradians": -5.5871174900361945E-06,
+        "CentroidXMicrometers": 0,
+        "CentroidYMicrometers": 0,
+        "CentroidXMilliradians": -5.587117466311736E-06,
+        "CentroidYMilliradians": -5.5871174900361945E-06,
+        "PsfFieldX": 0,
+        "PsfFieldY": 0,
+        "PsfFieldUnit": "\u00B0",
+        "PsfImageCenterX": 0,
+        "PsfImageCenterY": 0,
+        "PsfImageCenterUnit": "mrad",
+        "Display": "Cross Section",
+        "Row": "\u4E2D\u5FC3",
+        "ProfileIdealPeak": 1,
+        "GraphScaleMicrometers": 0,
+        "GraphScaleMilliradians": 0.07440491809925222,
+        "ProfileType": "X"
+      },
+      "series": [
+        {
+          "Name": "X \u622A\u9762",
+          "XAxisLabel": "X-\u4F4D\u7F6E mrad",
+          "YAxisLabel": "\u76F8\u5BF9\u8F90\u5C04\u7167\u5EA6",
+          "xQuantity": "IncidentAngle",
+          "xUnit": "Milliradian",
+          "yQuantity": "Irradiance",
+          "yUnit": "Dimensionless",
+          "count": 16,
+          "nonfinite": 0,
+          "minimumX": -0.07440491809925222,
+          "maximumX": 0.06510430333684569,
+          "minimumY": 1.6427338720920735E-07,
+          "maximumY": 0.9999825406891658
+        }
+      ]
+    },
+    {
+      "analysis": "MTF",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0202104,
+      "settings": {
+        "FourierSamplingMode": "Fixed",
+        "FourierMaximumSampling": "2048",
+        "FourierRelativeAccuracy": "0.001",
+        "Sampling": "16",
+        "MaximumFrequency": "0",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "SurfaceNumber": "0",
+        "Type": "\u8C03\u5236",
+        "ShowDiffractionLimit": "false",
+        "UsePolarization": "false",
+        "UseDashes": "false"
+      },
+      "parameters": [
+        {
+          "Key": "FourierSamplingMode",
+          "DisplayName": "\u91C7\u6837\u7B56\u7565",
+          "DefaultValue": "\u6309\u9700\u52A0\u5BC6"
+        },
+        {
+          "Key": "FourierMaximumSampling",
+          "DisplayName": "\u9A8C\u8BC1/\u81EA\u9002\u5E94\u91C7\u6837\u4E0A\u9650",
+          "DefaultValue": "2048"
+        },
+        {
+          "Key": "FourierRelativeAccuracy",
+          "DisplayName": "\u9A8C\u8BC1/\u81EA\u9002\u5E94\u76F8\u5BF9RMS\u76EE\u6807",
+          "DefaultValue": "0.001"
+        },
+        {
+          "Key": "Sampling",
+          "DisplayName": "\u91C7\u6837",
+          "DefaultValue": "64"
+        },
+        {
+          "Key": "MaximumFrequency",
+          "DisplayName": "\u6700\u5927\u9891\u7387 (cycles/mrad\uFF0C0 \u4E3A\u9ED8\u8BA4)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "SurfaceNumber",
+          "DisplayName": "\u8868\u9762\uFF080 \u4E3A\u50CF\u9762\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "Type",
+          "DisplayName": "\u7C7B\u578B",
+          "DefaultValue": "\u8C03\u5236"
+        },
+        {
+          "Key": "ShowDiffractionLimit",
+          "DisplayName": "\u663E\u793A\u884D\u5C04\u6781\u9650",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u504F\u632F\u52A0\u6743\uFF08\u6807\u91CF\u8FD1\u4F3C\uFF0CExperimental\uFF09",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "UseDashes",
+          "DisplayName": "\u4F7F\u7528\u865A\u7EBF",
+          "DefaultValue": "false"
+        }
+      ],
+      "scalars": {
+        "Method": "FFT",
+        "PupilSampling": 16,
+        "GridSize": 32,
+        "MaximumFrequency": 53.75988714434457,
+        "CutoffFrequency": 53.75988714434457,
+        "FrequencyUnit": "cycles/mrad",
+        "ImageSpaceAfocal": true,
+        "WavelengthNumber": 1,
+        "FieldNumber": 1,
+        "FieldCount": 1,
+        "SurfaceNumber": 0,
+        "Type": "Modulation",
+        "ShowDiffractionLimit": false,
+        "UsePolarization": false,
+        "UseDashes": false,
+        "ZemaxCompatible": true,
+        "PlotPointCount": 300
+      },
+      "series": [
+        {
+          "Name": "Field 1, T",
+          "XAxisLabel": "Frequency (cycles/mrad)",
+          "YAxisLabel": "Modulation",
+          "xQuantity": "SpatialFrequency",
+          "xUnit": "CyclesPerMilliradian",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 53.75988714434457,
+          "minimumY": 4.963786432402374E-16,
+          "maximumY": 1
+        },
+        {
+          "Name": "Field 1, S",
+          "XAxisLabel": "Frequency (cycles/mrad)",
+          "YAxisLabel": "Modulation",
+          "xQuantity": "SpatialFrequency",
+          "xUnit": "CyclesPerMilliradian",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 53.75988714434457,
+          "minimumY": 3.057940578039951E-16,
+          "maximumY": 1
+        }
+      ]
+    },
+    {
+      "analysis": "Huygens MTF",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0115088,
+      "settings": {
+        "AfocalIntegration": "\u539F\u751F\u6709\u9650\u5355\u5143",
+        "PupilSampling": "16",
+        "ImageSampling": "16",
+        "ImageDeltaMicrometers": "0",
+        "MaximumFrequency": "0",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1"
+      },
+      "parameters": [
+        {
+          "Key": "AfocalIntegration",
+          "DisplayName": "\u65E0\u7126\u77B3\u5B54\u79EF\u5206\uFF08\u6807\u91CF\uFF09",
+          "DefaultValue": "\u539F\u751F\u6709\u9650\u5355\u5143"
+        },
+        {
+          "Key": "PupilSampling",
+          "DisplayName": "\u77B3\u9762\u91C7\u6837",
+          "DefaultValue": "32"
+        },
+        {
+          "Key": "ImageSampling",
+          "DisplayName": "\u56FE\u50CF\u91C7\u6837",
+          "DefaultValue": "32"
+        },
+        {
+          "Key": "ImageDeltaMicrometers",
+          "DisplayName": "\u56FE\u50CF\u95F4\u9694 (mrad\uFF0C0 \u4E3A\u81EA\u52A8)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "MaximumFrequency",
+          "DisplayName": "\u6700\u5927\u9891\u7387 (cycles/mrad\uFF0C0=\u81EA\u52A8)",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        }
+      ],
+      "scalars": {
+        "Method": "Huygens-Fresnel",
+        "PropagationModel": "Afocal scalar plane waves",
+        "ImagePlane": "Chief ray tangent plane",
+        "NumRays": 16,
+        "ImageSize": 16,
+        "PixelPitchMillimeters": 0,
+        "PixelPitchMilliradians": 0.009300614762406527,
+        "MtfTransformSize": 32,
+        "FrequencySampling": "NaturalCubicEndpointSpan",
+        "AfocalIntegration": "NativeFiniteCell",
+        "SamplingStatus": "NotAssessed",
+        "ImageDeltaMicrometers": 0,
+        "ImageDeltaMilliradians": 0.009300614762406527,
+        "MaximumFrequency": 52.025697236462484,
+        "CutoffFrequency": 52.025697236462484,
+        "FrequencyUnit": "cycles/mrad",
+        "ImageSpaceAfocal": true,
+        "WavelengthNumber": 1,
+        "FieldNumber": 1,
+        "FieldCount": 1,
+        "ZemaxCompatible": true
+      },
+      "series": [
+        {
+          "Name": "Field 1, T",
+          "XAxisLabel": "Frequency (cycles/mrad)",
+          "YAxisLabel": "Modulation",
+          "xQuantity": "SpatialFrequency",
+          "xUnit": "CyclesPerMilliradian",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 52.025697236462484,
+          "minimumY": 0.0013181002039955602,
+          "maximumY": 1
+        },
+        {
+          "Name": "Field 1, S",
+          "XAxisLabel": "Frequency (cycles/mrad)",
+          "YAxisLabel": "Modulation",
+          "xQuantity": "SpatialFrequency",
+          "xUnit": "CyclesPerMilliradian",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 300,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 52.025697236462484,
+          "minimumY": 0.0013181002040024451,
+          "maximumY": 1
+        }
+      ]
+    },
+    {
+      "analysis": "Geometric MTF",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0063377,
+      "settings": {
+        "NumRays": "16",
+        "PlotPointCount": "16",
+        "Distribution": "uniform",
+        "MaximumFrequency": "0",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "ScaleByDiffractionLimit": "true"
+      },
+      "parameters": [
+        {
+          "Key": "NumRays",
+          "DisplayName": "\u5149\u7EBF\u6570",
+          "DefaultValue": "32"
+        },
+        {
+          "Key": "PlotPointCount",
+          "DisplayName": "\u66F2\u7EBF\u91C7\u6837\u70B9\u6570",
+          "DefaultValue": "128"
+        },
+        {
+          "Key": "Distribution",
+          "DisplayName": "\u77B3\u5B54\u91C7\u6837\u5206\u5E03",
+          "DefaultValue": "uniform"
+        },
+        {
+          "Key": "MaximumFrequency",
+          "DisplayName": "\u6700\u5927\u9891\u7387\uFF080=\u622A\u6B62\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A\uFF080 \u4E3A\u5168\u90E8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "ScaleByDiffractionLimit",
+          "DisplayName": "\u4E58\u4EE5\u884D\u5C04\u6781\u9650\u5305\u7EDC",
+          "DefaultValue": "true"
+        }
+      ],
+      "scalars": {
+        "Method": "Geometric",
+        "RayWeighting": "Image-plane intensity",
+        "NumRays": 16,
+        "Distribution": "uniform",
+        "UseRayAiming": false,
+        "PlotPointCount": 16,
+        "ScaleByDiffractionLimit": true,
+        "MaximumFrequency": 53.75988714434457,
+        "CutoffFrequency": 53.75988714434457,
+        "FrequencyUnit": "cycles/mrad",
+        "ImageSpaceAfocal": true,
+        "FNumber": 329117.9388535387,
+        "WavelengthNumber": 1,
+        "FieldNumber": 1,
+        "FieldCount": 1
+      },
+      "series": [
+        {
+          "Name": "Field 1, T",
+          "XAxisLabel": "Frequency (cycles/mrad)",
+          "YAxisLabel": "Modulation",
+          "xQuantity": "SpatialFrequency",
+          "xUnit": "CyclesPerMilliradian",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 16,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 53.75988714434457,
+          "minimumY": 0,
+          "maximumY": 1
+        },
+        {
+          "Name": "Field 1, S",
+          "XAxisLabel": "Frequency (cycles/mrad)",
+          "YAxisLabel": "Modulation",
+          "xQuantity": "SpatialFrequency",
+          "xUnit": "CyclesPerMilliradian",
+          "yQuantity": "Modulation",
+          "yUnit": "Dimensionless",
+          "count": 16,
+          "nonfinite": 0,
+          "minimumX": 0,
+          "maximumX": 53.75988714434457,
+          "minimumY": 0,
+          "maximumY": 1
+        }
+      ]
+    },
+    {
+      "analysis": "Optical Path Difference",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0058075,
+      "settings": {
+        "GraphScale": "0",
+        "NumberOfRays": "20",
+        "UseDashes": "false",
+        "VignettedPupil": "true",
+        "CheckApertures": "true",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "SurfaceNumber": "\u50CF\u9762"
+      },
+      "parameters": [
+        {
+          "Key": "GraphScale",
+          "DisplayName": "\u56FE\u5F62\u7F29\u653E",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "NumberOfRays",
+          "DisplayName": "\u5149\u7EBF\u6570",
+          "DefaultValue": "20"
+        },
+        {
+          "Key": "UseDashes",
+          "DisplayName": "\u4F7F\u7528\u865A\u7EBF",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "VignettedPupil",
+          "DisplayName": "\u6E10\u6655\u5149\u77B3",
+          "DefaultValue": "true"
+        },
+        {
+          "Key": "CheckApertures",
+          "DisplayName": "\u68C0\u67E5\u5B54\u5F84",
+          "DefaultValue": "true"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "\u6240\u6709"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A",
+          "DefaultValue": "\u6240\u6709"
+        },
+        {
+          "Key": "SurfaceNumber",
+          "DisplayName": "\u8868\u9762",
+          "DefaultValue": "\u50CF\u9762"
+        }
+      ],
+      "scalars": {
+        "GraphScaleWaves": 0.005,
+        "NumberOfRaysEachSide": 20,
+        "SampleCount": 41,
+        "FieldCount": 1,
+        "WavelengthCount": 1,
+        "WavelengthNumber": 1,
+        "FieldNumber": 1,
+        "SurfaceNumber": 6,
+        "ImageSpaceAfocal": true,
+        "ReferenceOpdMode": "ExitPupil",
+        "ReferenceGeometry": "chief-ray plane",
+        "UseDashes": false,
+        "VignettedPupil": true,
+        "UseRayAiming": false,
+        "CheckApertures": true,
+        "MinimumOpticalPathDifferenceWaves": 0,
+        "MaximumOpticalPathDifferenceWaves": 0.004769930538631425
+      },
+      "series": [
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "P_y",
+          "YAxisLabel": "W (waves)",
+          "xQuantity": "PupilCoordinate",
+          "xUnit": "Dimensionless",
+          "yQuantity": "WavefrontError",
+          "yUnit": "Wave",
+          "count": 41,
+          "nonfinite": 0,
+          "minimumX": -1,
+          "maximumX": 1,
+          "minimumY": 0,
+          "maximumY": 0.004769930538631425
+        },
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "P_y",
+          "YAxisLabel": "W (waves)",
+          "xQuantity": "PupilCoordinate",
+          "xUnit": "Dimensionless",
+          "yQuantity": "WavefrontError",
+          "yUnit": "Wave",
+          "count": 41,
+          "nonfinite": 0,
+          "minimumX": -1,
+          "maximumX": 1,
+          "minimumY": 0,
+          "maximumY": 0.004769930538631425
+        },
+        {
+          "Name": "0.5500 \u00B5m",
+          "XAxisLabel": "P_x",
+          "YAxisLabel": "W (waves)",
+          "xQuantity": "PupilCoordinate",
+          "xUnit": "Dimensionless",
+          "yQuantity": "WavefrontError",
+          "yUnit": "Wave",
+          "count": 41,
+          "nonfinite": 0,
+          "minimumX": -1,
+          "maximumX": 1,
+          "minimumY": 0,
+          "maximumY": 0.004769930538631425
+        }
+      ]
+    },
+    {
+      "analysis": "Foucault Analysis",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0112727,
+      "settings": {
+        "FoucaultPropagation": "\u7126\u9762 FFT \u518D\u6210\u50CF",
+        "KnifeDistanceMillimeters": "0",
+        "ObservationDistanceMillimeters": "0",
+        "ObservationHalfWidthMillimeters": "0",
+        "Sampling": "16",
+        "Type": "\u7EBF\u6027",
+        "DisplayAs": "\u7070\u5EA6",
+        "KnifeEdge": "\u6C34\u5E73\u7EBF\u4E0A",
+        "DataSource": "\u8BA1\u7B97\u7684",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "YPositionMicrometers": "0",
+        "UsePolarization": "false"
+      },
+      "parameters": [
+        {
+          "Key": "FoucaultPropagation",
+          "DisplayName": "\u4F20\u64AD\u65B9\u5F0F",
+          "DefaultValue": "\u7126\u9762 FFT \u518D\u6210\u50CF"
+        },
+        {
+          "Key": "KnifeDistanceMillimeters",
+          "DisplayName": "\u53C2\u8003\u9762\u81F3\u5200\u53E3\uFF1Amm",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "ObservationDistanceMillimeters",
+          "DisplayName": "\u5200\u53E3\u81F3\u89C2\u5BDF\u9762\uFF1Amm",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "ObservationHalfWidthMillimeters",
+          "DisplayName": "\u89C2\u5BDF\u534A\u5BBD\uFF1Amm\uFF080 \u81EA\u52A8\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "Sampling",
+          "DisplayName": "\u91C7\u6837",
+          "DefaultValue": "32 x 32"
+        },
+        {
+          "Key": "Type",
+          "DisplayName": "\u7C7B\u578B",
+          "DefaultValue": "\u7EBF\u6027"
+        },
+        {
+          "Key": "DisplayAs",
+          "DisplayName": "\u663E\u793A\u4E3A",
+          "DefaultValue": "\u7070\u5EA6"
+        },
+        {
+          "Key": "KnifeEdge",
+          "DisplayName": "\u5200\u53E3",
+          "DefaultValue": "\u6C34\u5E73\u7EBF\u4E0A"
+        },
+        {
+          "Key": "DataSource",
+          "DisplayName": "\u6570\u636E",
+          "DefaultValue": "\u8BA1\u7B97\u7684"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "1"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A",
+          "DefaultValue": "1 - \u8F74\u4E0A\u89C6\u573A"
+        },
+        {
+          "Key": "YPositionMicrometers",
+          "DisplayName": "\u5200\u53E3\u4F4D\u7F6E\uFF1Amrad\uFF08FFT\uFF09/\u00B5m\uFF08\u7269\u7406\u5E73\u9762\uFF09",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u4F7F\u7528\u504F\u632F",
+          "DefaultValue": "false"
+        }
+      ],
+      "scalars": {
+        "Sampling": "16 x 16",
+        "Type": "\u7EBF\u6027",
+        "DisplayAs": "\u7070\u5EA6",
+        "KnifeEdge": "\u6C34\u5E73\u7EBF\u4E0A",
+        "KnifeAxis": "Y",
+        "DataSource": "\u8BA1\u7B97\u7684",
+        "WavelengthMicrometers": 0.55,
+        "WavelengthNumber": 1,
+        "FieldNumber": 1,
+        "FieldHx": 0,
+        "FieldHy": 0,
+        "KnifePositionMilliradians": 0,
+        "UsePolarization": false,
+        "UseRayAiming": false,
+        "ComputationModel": "FFT complex-field knife filtering and inverse-FFT ideal pupil reimaging",
+        "PropagationMode": "FocalFourierReimage",
+        "KnifeDistanceMillimeters": 0,
+        "ObservationDistanceMillimeters": 0,
+        "ObservationHalfWidthMillimeters": 0,
+        "TransverseProjectionDifferenceNormIntegral": 0,
+        "SpatialFieldBoundary": "Angular Fourier plane relative to the chief direction",
+        "SpatialPowerModel": "Discrete pupil power sums",
+        "PolarizationModel": "Scalar ray amplitude",
+        "Normalization": "Unit incident ray power; no shadowgram peak normalization",
+        "FieldConvention": "Conjugated positive-time pupil; -2pi OPD; negative-exponent focal FFT",
+        "FourierGridSize": 64,
+        "ImageSpacingXMilliradians": 0.0046503073812032645,
+        "ImageSpacingYMilliradians": 0.0046503073812032645,
+        "InputPupilPowerSum": 49.31442107529913,
+        "OutputNearFieldPowerSum": 22.224282752782766,
+        "DisplayedNearFieldPowerSum": 19.543040203282033,
+        "KnifeThroughput": 0.45066498334935506,
+        "CoherentChannels": 1,
+        "IlluminatedSamples": 208,
+        "VignettedRayCount": 0,
+        "MinimumResponse": 0.0004662163192643202,
+        "MaximumResponse": 0.2446553487624781
+      },
+      "series": [
+        {
+          "Name": "",
+          "XAxisLabel": "\u76F8\u5BF9\u5149\u77B3\u4F4D\u7F6E",
+          "YAxisLabel": "\u76F8\u5BF9\u5149\u77B3\u4F4D\u7F6E",
+          "xQuantity": "PupilCoordinate",
+          "xUnit": "Dimensionless",
+          "yQuantity": "PupilCoordinate",
+          "yUnit": "Dimensionless",
+          "count": 256,
+          "nonfinite": 0,
+          "minimumX": -0.9375,
+          "maximumX": 0.9375,
+          "minimumY": -0.9375,
+          "maximumY": 0.9375
+        }
+      ]
+    },
+    {
+      "analysis": "Image Simulation",
+      "outcome": "NotApplicable",
+      "OutcomeReason": "Afocal angular image simulation is not implemented; this image pipeline requires a finite image plane, length-based pixel pitch and PSF. Add finite reimaging optics or use the supported angular PSF/MTF analyses.",
+      "seconds": 0.001914,
+      "settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5185\u7F6E\u56FE\u50CF",
+        "SourceFile": "",
+        "ImageWidth": "16",
+        "ImageHeight": "16",
+        "FieldHeight": "0",
+        "Oversampling": "\u65E0",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "\u65E0",
+        "WavelengthNumber": "1",
+        "FieldNumber": "1",
+        "NumRays": "16",
+        "PsfSize": "8",
+        "PsfGridColumns": "3",
+        "PsfGridRows": "3",
+        "UsePolarization": "false",
+        "AberrationMode": "\u51E0\u4F55\u7684",
+        "ApplyFixedApertures": "true",
+        "RelativeIllumination": "true",
+        "DisplayAs": "\u4EFF\u771F\u56FE",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0",
+        "DetectorXPixels": "0",
+        "DetectorYPixels": "0",
+        "CompressFrame": "false",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "parameters": [
+        {
+          "Key": "SourceImage",
+          "DisplayName": "\u8F93\u5165\u56FE\u50CF",
+          "DefaultValue": "\u5F69\u8272\u6D4B\u8BD5\u5361"
+        },
+        {
+          "Key": "SourceMode",
+          "DisplayName": "\u6E90\u7C7B\u578B",
+          "DefaultValue": "\u5185\u7F6E\u56FE\u50CF"
+        },
+        {
+          "Key": "SourceFile",
+          "DisplayName": "\u5BFC\u5165\u6587\u4EF6",
+          "DefaultValue": ""
+        },
+        {
+          "Key": "ImageWidth",
+          "DisplayName": "\u56FE\u50CF\u5BBD\u5EA6",
+          "DefaultValue": "64"
+        },
+        {
+          "Key": "ImageHeight",
+          "DisplayName": "\u56FE\u50CF\u9AD8\u5EA6",
+          "DefaultValue": "48"
+        },
+        {
+          "Key": "FieldHeight",
+          "DisplayName": "\u89C6\u573A\u9AD8\u5EA6",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "Oversampling",
+          "DisplayName": "\u8FC7\u91C7\u6837",
+          "DefaultValue": "\u65E0"
+        },
+        {
+          "Key": "SourceFlip",
+          "DisplayName": "\u7FFB\u8F6C\u4F4D\u56FE",
+          "DefaultValue": "\u65E0"
+        },
+        {
+          "Key": "GuardBand",
+          "DisplayName": "\u5B89\u5168\u5BBD\u5EA6",
+          "DefaultValue": "\u65E0"
+        },
+        {
+          "Key": "SourceRotation",
+          "DisplayName": "\u65CB\u8F6C\u4F4D\u56FE",
+          "DefaultValue": "\u65E0"
+        },
+        {
+          "Key": "WavelengthNumber",
+          "DisplayName": "\u6CE2\u957F",
+          "DefaultValue": "RGB"
+        },
+        {
+          "Key": "FieldNumber",
+          "DisplayName": "\u89C6\u573A",
+          "DefaultValue": "1 - On axis"
+        },
+        {
+          "Key": "NumRays",
+          "DisplayName": "\u5149\u77B3\u91C7\u6837",
+          "DefaultValue": "32 x 32"
+        },
+        {
+          "Key": "PsfSize",
+          "DisplayName": "\u50CF\u9762\u91C7\u6837",
+          "DefaultValue": "32 x 32"
+        },
+        {
+          "Key": "PsfGridColumns",
+          "DisplayName": "PSF-X\u70B9\u6570",
+          "DefaultValue": "3"
+        },
+        {
+          "Key": "PsfGridRows",
+          "DisplayName": "PSF-Y\u70B9\u6570",
+          "DefaultValue": "3"
+        },
+        {
+          "Key": "UsePolarization",
+          "DisplayName": "\u4F7F\u7528\u504F\u632F",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "AberrationMode",
+          "DisplayName": "\u50CF\u5DEE",
+          "DefaultValue": "\u51E0\u4F55\u7684"
+        },
+        {
+          "Key": "ApplyFixedApertures",
+          "DisplayName": "\u5E94\u7528\u56FA\u5B9A\u5B54\u5F84",
+          "DefaultValue": "true"
+        },
+        {
+          "Key": "RelativeIllumination",
+          "DisplayName": "\u4F7F\u7528\u76F8\u5BF9\u7167\u5EA6",
+          "DefaultValue": "true"
+        },
+        {
+          "Key": "DisplayAs",
+          "DisplayName": "\u663E\u793A\u4E3A",
+          "DefaultValue": "\u4EFF\u771F\u56FE"
+        },
+        {
+          "Key": "Reference",
+          "DisplayName": "\u53C2\u8003",
+          "DefaultValue": "\u4E3B\u5149\u7EBF"
+        },
+        {
+          "Key": "ImageFlip",
+          "DisplayName": "\u7FFB\u8F6C\u56FE\u50CF",
+          "DefaultValue": "\u65E0"
+        },
+        {
+          "Key": "PixelSize",
+          "DisplayName": "\u50CF\u7D20\u5927\u5C0F",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "DetectorXPixels",
+          "DisplayName": "X \u50CF\u7D20",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "DetectorYPixels",
+          "DisplayName": "Y \u50CF\u7D20",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "CompressFrame",
+          "DisplayName": "\u538B\u7F29\u6846\u67B6",
+          "DefaultValue": "false"
+        },
+        {
+          "Key": "OutputFile",
+          "DisplayName": "\u8F93\u51FA\u6587\u4EF6",
+          "DefaultValue": ""
+        },
+        {
+          "Key": "EigenPsfComponents",
+          "DisplayName": "EigenPSF \u5206\u91CF\u6570",
+          "DefaultValue": "3"
+        },
+        {
+          "Key": "DistortionGridSize",
+          "DisplayName": "\u7578\u53D8\u91C7\u6837\u7F51\u683C",
+          "DefaultValue": "9"
+        },
+        {
+          "Key": "DistortionPolynomialDegree",
+          "DisplayName": "\u7578\u53D8\u62DF\u5408\u9636\u6570",
+          "DefaultValue": "5"
+        }
+      ],
+      "scalars": {
+        "Status": "Afocal angular image simulation is not implemented; this image pipeline requires a finite image plane, length-based pixel pitch and PSF. Add finite reimaging optics or use the supported angular PSF/MTF analyses.",
+        "FocalImageDomain": "AfocalAngularImageMappingNotImplemented"
+      },
+      "series": []
+    },
+    {
+      "analysis": "Geometric Image Analysis",
+      "outcome": "NotApplicable",
+      "OutcomeReason": "Afocal angular image simulation is not implemented; this image pipeline requires a finite image plane, length-based pixel pitch and PSF. Add finite reimaging optics or use the supported angular PSF/MTF analyses.",
+      "seconds": 0.0008683,
+      "settings": {
+        "SourceImage": "\u5206\u8FA8\u7387\u9776\u6807",
+        "ImageSize": "16",
+        "NumRays": "16",
+        "FieldHeight": "0",
+        "Oversampling": "1",
+        "GuardBand": "4",
+        "RelativeIllumination": "true",
+        "AberrationMode": "Geometric"
+      },
+      "parameters": [
+        {
+          "Key": "SourceImage",
+          "DisplayName": "\u8F93\u5165\u56FE\u50CF",
+          "DefaultValue": "\u5206\u8FA8\u7387\u9776\u6807"
+        },
+        {
+          "Key": "ImageSize",
+          "DisplayName": "\u56FE\u50CF\u5C3A\u5BF8",
+          "DefaultValue": "64"
+        },
+        {
+          "Key": "NumRays",
+          "DisplayName": "\u6BCF\u70B9\u5149\u7EBF\u6570",
+          "DefaultValue": "8"
+        },
+        {
+          "Key": "FieldHeight",
+          "DisplayName": "\u89C6\u573A\u9AD8\u5EA6",
+          "DefaultValue": "0"
+        },
+        {
+          "Key": "Oversampling",
+          "DisplayName": "\u8FC7\u91C7\u6837",
+          "DefaultValue": "1"
+        },
+        {
+          "Key": "GuardBand",
+          "DisplayName": "\u4FDD\u62A4\u5E26",
+          "DefaultValue": "4"
+        },
+        {
+          "Key": "RelativeIllumination",
+          "DisplayName": "\u76F8\u5BF9\u7167\u5EA6",
+          "DefaultValue": "true"
+        },
+        {
+          "Key": "AberrationMode",
+          "DisplayName": "\u50CF\u5DEE\u6A21\u5F0F",
+          "DefaultValue": "Geometric"
+        }
+      ],
+      "scalars": {
+        "Status": "Afocal angular image simulation is not implemented; this image pipeline requires a finite image plane, length-based pixel pitch and PSF. Add finite reimaging optics or use the supported angular PSF/MTF analyses.",
+        "FocalImageDomain": "AfocalAngularImageMappingNotImplemented"
+      },
+      "series": []
+    },
+    {
+      "analysis": "Light Source Analysis",
+      "outcome": "Success",
+      "OutcomeReason": null,
+      "seconds": 0.0037997,
+      "settings": {
+        "Resolution": "16",
+        "NumRays": "16"
+      },
+      "parameters": [
+        {
+          "Key": "Resolution",
+          "DisplayName": "\u91C7\u6837\u5206\u8FA8\u7387",
+          "DefaultValue": "65"
+        },
+        {
+          "Key": "NumRays",
+          "DisplayName": "\u5149\u7EBF\u6570",
+          "DefaultValue": "2048"
+        }
+      ],
+      "scalars": {
+        "ReferenceSurfaceIndex": 6,
+        "AngularBins": "16 x 16",
+        "AngleXRange": "[-15, 15] deg",
+        "AngleYRange": "[-15, 15] deg",
+        "UseAbsoluteUnits": false,
+        "Normalized": true,
+        "AngularPowerNormalization": "Unscaled ray power",
+        "NumRays": 32,
+        "Distribution": "sobol",
+        "UseRayAiming": false,
+        "ValidRayCount": 32,
+        "PeakRadiantIntensity": 2.4827735301339655,
+        "FieldCount": 1,
+        "WavelengthCount": 1,
+        "Method": "Sequential source-ray angular intensity"
+      },
+      "series": [
+        {
+          "Name": "",
+          "XAxisLabel": "X-Angle (degrees)",
+          "YAxisLabel": "Y-Angle (degrees)",
+          "xQuantity": "FieldAngle",
+          "xUnit": "Degree",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 256,
+          "nonfinite": 0,
+          "minimumX": -14.0625,
+          "maximumX": 14.0625,
+          "minimumY": -14.0625,
+          "maximumY": 14.0625
+        },
+        {
+          "Name": "",
+          "XAxisLabel": "X-Angle (degrees)",
+          "YAxisLabel": "Y-Angle (degrees)",
+          "xQuantity": "FieldAngle",
+          "xUnit": "Degree",
+          "yQuantity": "FieldAngle",
+          "yUnit": "Degree",
+          "count": 256,
+          "nonfinite": 0,
+          "minimumX": -14.0625,
+          "maximumX": 14.0625,
+          "minimumY": -14.0625,
+          "maximumY": 14.0625
+        },
+        {
+          "Name": "",
+          "XAxisLabel": "X-Angle (degrees)",
+          "YAxisLabel": "Normalized Intensity",
+          "xQuantity": "FieldAngle",
+          "xUnit": "Degree",
+          "yQuantity": "Intensity",
+          "yUnit": "Dimensionless",
+          "count": 16,
+          "nonfinite": 0,
+          "minimumX": -14.0625,
+          "maximumX": 14.0625,
+          "minimumY": 0,
+          "maximumY": 0.9723675105963666
+        }
+      ]
+    }
+  ]
+}
