@@ -17,6 +17,16 @@ public static partial class MeritFunctionCatalog
         private bool _refocus;
         private Dictionary<int, FieldPoint> _originalFields = new();
         public Optic Current => _current ?? source;
+        private int _configurationIndex = configurations.ActiveConfigurationIndex;
+        public MeritConfigurationContext EffectiveConfigurations
+        {
+            get
+            {
+                var items = configurations.Configurations.ToArray();
+                items[_configurationIndex] = Current;
+                return new(items, _configurationIndex, configurations.OperandRows, configurations.EvaluationServices);
+            }
+        }
 
         public void Apply(MeritOperandDefinition definition)
         {
@@ -30,6 +40,7 @@ public static partial class MeritFunctionCatalog
                     throw new NotSupportedException("PRIM/SVIG/CVIG/IMSF 后再执行 CONF 的状态组合尚未核实，不能切换配置。");
                 // Selecting even the same configuration discards all temporary FDMO changes.
                 source = configurations.Configurations[number - 1];
+                _configurationIndex = number - 1;
                 _full = null; _current = null; _originalFields.Clear();
                 ActiveEvaluationBatch.Value = new EvaluationBatch();
                 return;

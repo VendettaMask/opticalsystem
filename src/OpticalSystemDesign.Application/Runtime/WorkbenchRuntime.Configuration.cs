@@ -26,7 +26,8 @@ public partial class WorkbenchRuntime
 {
     public MeritConfigurationContext CreateMeritConfigurationContext() => new(
         _multiConfiguration.Configurations.Select((optic, index) =>
-            index == _activeConfigurationIndex ? CurrentOptic : optic), _activeConfigurationIndex, _multiConfiguration.OperandRows);
+            index == _activeConfigurationIndex ? CurrentOptic : optic), _activeConfigurationIndex, _multiConfiguration.OperandRows,
+        MeritRuntimeEvaluationServices.Instance);
 
     public IReadOnlyList<MultiConfigurationOperand> GetMultiConfigurationOperands() => _multiConfiguration.OperandRows.ToArray();
 
@@ -42,7 +43,10 @@ public partial class WorkbenchRuntime
 
     private void EnsureSystemTargetRemovalAllowed(int oneBasedTarget, bool wavelength)
     {
-        if (_multiConfiguration.OperandRows.Any(row => row.IsSystemParameter && row.SurfaceNumber >= oneBasedTarget
+        if (wavelength && _multiConfiguration.OperandRows.Where(row => row.Kind == MultiConfigurationOperandKind.PrimaryWavelength)
+            .Any(row => _multiConfiguration.Configurations.Any(optic => row.Read(optic) >= oneBasedTarget)))
+            throw new InvalidOperationException("Remove PRWV before deleting a wavelength referenced by the primary-wavelength operand.");
+        if (_multiConfiguration.OperandRows.Any(row => row.IsSystemParameter && !row.IsGlobalParameter && !row.IsSurfaceDrawing && row.SurfaceNumber >= oneBasedTarget
             && (row.Kind is MultiConfigurationOperandKind.Wavelength or MultiConfigurationOperandKind.WavelengthWeight) == wavelength))
             throw new InvalidOperationException("删除会改变多配置操作数引用的编号，请先移除相关行。");
     }

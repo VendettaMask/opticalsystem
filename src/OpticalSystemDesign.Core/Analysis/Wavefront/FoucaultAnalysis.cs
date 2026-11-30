@@ -13,6 +13,8 @@ public sealed class FoucaultAnalysis : BaseAnalysis
     private readonly bool _usePolarization;
     private readonly FoucaultPropagationMode _propagationMode;
     private readonly double _knifeDistance, _observationDistance, _observationHalfWidth;
+    private readonly FoucaultReference? _reference;
+    private readonly string _dataSource;
 
     public FoucaultAnalysis(Optic optic, int sampling = 32, string type = "线性",
         string displayAs = "灰度", string knifeEdge = "水平线上", string dataSource = "计算的",
@@ -20,7 +22,7 @@ public sealed class FoucaultAnalysis : BaseAnalysis
         bool usePolarization = false,
         FoucaultPropagationMode propagationMode = FoucaultPropagationMode.FocalFourierReimage,
         double knifeDistanceMillimeters = 0, double observationDistanceMillimeters = 0,
-        double observationHalfWidthMillimeters = 0) : base(optic)
+        double observationHalfWidthMillimeters = 0, FoucaultReference? reference = null) : base(optic)
     {
         if (sampling is < 8 or > 512) throw new ArgumentOutOfRangeException(nameof(sampling));
         if (!double.IsFinite(positionMicrometers)) throw new ArgumentOutOfRangeException(nameof(positionMicrometers));
@@ -28,7 +30,10 @@ public sealed class FoucaultAnalysis : BaseAnalysis
         if (fieldNumber < 1) throw new ArgumentOutOfRangeException(nameof(fieldNumber));
         if (type is not ("线性" or "对数")) throw new ArgumentException("Foucault 支持线性或对数显示。", nameof(type));
         if (displayAs is not ("灰度" or "伪彩色")) throw new ArgumentException("Unsupported Foucault display.", nameof(displayAs));
-        if (dataSource != "计算的") throw new NotSupportedException("Foucault 参考位图及配准差值尚未实现。");
+        if (dataSource is not ("计算的" or "参考图" or "差异")) throw new NotSupportedException("Unknown Foucault data source.");
+        if (reference is not null && reference.Size != sampling || reference is null && dataSource != "计算的")
+            throw new ArgumentException("Foucault 参考图须与计算网格一致，不自动配准或缩放。");
+        _reference = reference; _dataSource = dataSource;
         _knife = knifeEdge switch
         {
             "水平线上" => FoucaultKnifeEdge.HorizontalAbove,
@@ -68,28 +73,39 @@ public sealed class FoucaultAnalysis : BaseAnalysis
         var extent = spatial ? result.ObservationHalfWidthMicrometers : 1;
         var points = Enumerable.Range(0, _sampling).SelectMany(row => Enumerable.Range(0, _sampling)
             .Select(column => new AnalysisPoint(extent * (-1 + (2d * column + 1) / _sampling),
-                extent * (-1 + (2d * row + 1) / _sampling), Value: result.Intensity[row, column]))).ToArray();
+                extent * (-1 + (2d * row + 1) / _sampling), Value: _dataSource switch
+                {
+                    "参考图" => _reference!.Value(row, column),
+                    "差异" => result.Intensity[row, column] - _reference!.Value(row, column),
+                    _ => result.Intensity[row, column]
+                }))).ToArray();
         // Display modes do not peak-normalize, clip or fabricate the physical intensity.
         var series = new AnalysisSeries(spatial ? "观察平面 X（µm）" : "相对光瞳位置",
             spatial ? "观察平面 Y（µm）" : "相对光瞳位置", points,
             AnalysisSeriesKind.Heatmap,
             ValueLabel: !spatial ? "相对入射强度"
                 : _propagationMode == FoucaultPropagationMode.VectorAngularSpectrum ? "相对电场能量密度" : "相对标量强度密度",
-            ValueMinimum: 0,
+            ValueMinimum: _dataSource == "差异" ? Math.Min(0, points.Min(point => point.Value!.Value)) : 0,
             ValueMaximum: Math.Max(1, points.Max(point => point.Value!.Value)),
             XQuantity: spatial ? AnalysisAxisQuantity.Coordinate : AnalysisAxisQuantity.PupilCoordinate,
             XUnit: spatial ? AnalysisAxisUnit.Micrometer : AnalysisAxisUnit.Dimensionless,
             YQuantity: spatial ? AnalysisAxisQuantity.Coordinate : AnalysisAxisQuantity.PupilCoordinate,
             YUnit: spatial ? AnalysisAxisUnit.Micrometer : AnalysisAxisUnit.Dimensionless,
             ValueQuantity: AnalysisAxisQuantity.Intensity, ValueUnit: AnalysisAxisUnit.Dimensionless);
-        return new AnalysisData(Name, new Dictionary<string, object>
+        Dictionary<string, object> WithReference(Dictionary<string, object> values)
+        {
+            if (_reference is not null) values["RmsDifference"] = _reference.RmsDifference(result.Intensity);
+            return values;
+        }
+        return new AnalysisData(Name, WithReference(new Dictionary<string, object>
         {
             ["Sampling"] = $"{_sampling} x {_sampling}",
             ["Type"] = _type,
             ["DisplayAs"] = _displayAs,
             ["KnifeEdge"] = _knifeEdge,
             ["KnifeAxis"] = _knife is FoucaultKnifeEdge.HorizontalAbove or FoucaultKnifeEdge.HorizontalBelow ? "Y" : "X",
-            ["DataSource"] = "计算的",
+            ["DataSource"] = _dataSource,
+            ["ReferenceAvailable"] = _reference is not null,
             ["WavelengthMicrometers"] = wavelength.Micrometers,
             ["WavelengthNumber"] = Array.IndexOf(wavelengths, wavelength) + 1,
             ["FieldNumber"] = _fieldNumber,
@@ -134,8 +150,8 @@ public sealed class FoucaultAnalysis : BaseAnalysis
             ["VignettedRayCount"] = result.VignettedSamples,
             ["MinimumResponse"] = points.Min(point => point.Value!.Value),
             ["MaximumResponse"] = points.Max(point => point.Value!.Value)
-        }, series, new[] { series }, new AnalysisPlotOptions(Title: spatial ? "Foucault 物理平面刀口（角谱传播）" : "Foucault 物理刀口阴影图（FFT）",
+        }), series, new[] { series }, new AnalysisPlotOptions(Title: spatial ? "Foucault 物理平面刀口（角谱传播）" : "Foucault 物理刀口阴影图（FFT）",
             EqualAspect: true, XMinimum: -extent, XMaximum: extent, YMinimum: -extent, YMaximum: extent,
-            LogarithmicIntensity: _type == "对数"));
+            LogarithmicIntensity: _type == "对数" && _dataSource != "差异"));
     }
 }

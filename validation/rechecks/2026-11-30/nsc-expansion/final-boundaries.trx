@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="20272f59-3676-46d5-b43f-16a92d36f5e6" name="optics@LAPTOP-G4BBBCS0 2026-11-30 11:47:46" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T11:47:46.8218418+08:00" queuing="2026-11-30T11:47:46.8218419+08:00" start="2026-11-30T11:47:41.4090802+08:00" finish="2026-11-30T11:47:46.8263618+08:00" />
+  <TestSettings name="default" id="198605d0-5a6b-4cd0-87b5-939102bd3593">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_11_47_46" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d9c6e3ce-2e82-430c-8130-7eff40135e9f" testId="2c42697d-2b30-1377-d1aa-bc6cea53de0d" testName="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.DuplicateWavelengthBudgetPreservesRowsAndUsesTheDetectorsPhysicalBins" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0020312" startTime="2026-11-30T11:47:46.7429971+08:00" endTime="2026-11-30T11:47:46.7449255+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d9c6e3ce-2e82-430c-8130-7eff40135e9f" />
+    <UnitTestResult executionId="5c99dcf1-f2dc-4d68-a4e5-2d3d081b1f2c" testId="47c52e64-1142-fc4f-900e-bb54fa3a5af8" testName="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource(transmission: 0.5, polarized: False)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0107047" startTime="2026-11-30T11:47:46.7183783+08:00" endTime="2026-11-30T11:47:46.7294546+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c99dcf1-f2dc-4d68-a4e5-2d3d081b1f2c" />
+    <UnitTestResult executionId="fe9677c5-425c-4b30-8536-d5181b5b0960" testId="d2d54750-82f5-9509-a368-6e77d6c85e6e" testName="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource(transmission: 0.20000000000000001, polarized: False)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0210109" startTime="2026-11-30T11:47:46.6794469+08:00" endTime="2026-11-30T11:47:46.7000770+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe9677c5-425c-4b30-8536-d5181b5b0960" />
+    <UnitTestResult executionId="fe3cd5d6-bde4-4ed3-8c41-c246815a3a82" testId="85940ac8-ec80-19b8-7ef8-0a3ffc0e77e5" testName="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.DisablingSurfaceScatteringPreservesTheModelAndUsesSpecularReflection" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0131010" startTime="2026-11-30T11:47:46.7296593+08:00" endTime="2026-11-30T11:47:46.7428653+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe3cd5d6-bde4-4ed3-8c41-c246815a3a82" />
+    <UnitTestResult executionId="ad9cc003-7d22-41f3-8cc2-fb19764bfc68" testId="dce14f8b-36e6-f669-a2df-5dc8d13a9c26" testName="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.OriginalInterferometersOpenTraceEditAndReopenThroughTheWorkspace(relative: &quot;Coherence Interference and Diffraction/Interferenc&quot;···)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.8080632" startTime="2026-11-30T11:47:45.3953231+08:00" endTime="2026-11-30T11:47:46.1951816+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ad9cc003-7d22-41f3-8cc2-fb19764bfc68" />
+    <UnitTestResult executionId="2ea1e6dd-81e6-41c0-9656-8c143cb0f81f" testId="e7f896a6-fdb7-bf38-d29a-2e01af38e5d8" testName="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.OriginalInterferometersOpenTraceEditAndReopenThroughTheWorkspace(relative: &quot;Ray splitting/Twyman-Green.ZMX&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.4823063" startTime="2026-11-30T11:47:46.2013149+08:00" endTime="2026-11-30T11:47:46.6780802+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2ea1e6dd-81e6-41c0-9656-8c143cb0f81f" />
+    <UnitTestResult executionId="ad8daafa-328c-4b81-b318-2d76564c79ed" testId="ab47122a-7b8a-0432-f57a-ca4819080c36" testName="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource(transmission: 0.80000000000000004, polarized: True)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0179781" startTime="2026-11-30T11:47:46.7002590+08:00" endTime="2026-11-30T11:47:46.7182688+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ad8daafa-328c-4b81-b318-2d76564c79ed" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.OriginalInterferometersOpenTraceEditAndReopenThroughTheWorkspace(relative: &quot;Ray splitting/Twyman-Green.ZMX&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e7f896a6-fdb7-bf38-d29a-2e01af38e5d8">
+      <Execution id="2ea1e6dd-81e6-41c0-9656-8c143cb0f81f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests" name="OriginalInterferometersOpenTraceEditAndReopenThroughTheWorkspace" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource(transmission: 0.20000000000000001, polarized: False)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d2d54750-82f5-9509-a368-6e77d6c85e6e">
+      <Execution id="fe9677c5-425c-4b30-8536-d5181b5b0960" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests" name="ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource(transmission: 0.5, polarized: False)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="47c52e64-1142-fc4f-900e-bb54fa3a5af8">
+      <Execution id="5c99dcf1-f2dc-4d68-a4e5-2d3d081b1f2c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests" name="ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.DuplicateWavelengthBudgetPreservesRowsAndUsesTheDetectorsPhysicalBins" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="2c42697d-2b30-1377-d1aa-bc6cea53de0d">
+      <Execution id="d9c6e3ce-2e82-430c-8130-7eff40135e9f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests" name="DuplicateWavelengthBudgetPreservesRowsAndUsesTheDetectorsPhysicalBins" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.DisablingSurfaceScatteringPreservesTheModelAndUsesSpecularReflection" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="85940ac8-ec80-19b8-7ef8-0a3ffc0e77e5">
+      <Execution id="fe3cd5d6-bde4-4ed3-8c41-c246815a3a82" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests" name="DisablingSurfaceScatteringPreservesTheModelAndUsesSpecularReflection" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource(transmission: 0.80000000000000004, polarized: True)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="ab47122a-7b8a-0432-f57a-ca4819080c36">
+      <Execution id="ad8daafa-328c-4b81-b318-2d76564c79ed" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests" name="ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.OriginalInterferometersOpenTraceEditAndReopenThroughTheWorkspace(relative: &quot;Coherence Interference and Diffraction/Interferenc&quot;···)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="dce14f8b-36e6-f669-a2df-5dc8d13a9c26">
+      <Execution id="ad9cc003-7d22-41f3-8cc2-fb19764bfc68" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests" name="OriginalInterferometersOpenTraceEditAndReopenThroughTheWorkspace" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="2c42697d-2b30-1377-d1aa-bc6cea53de0d" executionId="d9c6e3ce-2e82-430c-8130-7eff40135e9f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="47c52e64-1142-fc4f-900e-bb54fa3a5af8" executionId="5c99dcf1-f2dc-4d68-a4e5-2d3d081b1f2c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d2d54750-82f5-9509-a368-6e77d6c85e6e" executionId="fe9677c5-425c-4b30-8536-d5181b5b0960" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="85940ac8-ec80-19b8-7ef8-0a3ffc0e77e5" executionId="fe3cd5d6-bde4-4ed3-8c41-c246815a3a82" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dce14f8b-36e6-f669-a2df-5dc8d13a9c26" executionId="ad9cc003-7d22-41f3-8cc2-fb19764bfc68" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e7f896a6-fdb7-bf38-d29a-2e01af38e5d8" executionId="2ea1e6dd-81e6-41c0-9656-8c143cb0f81f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ab47122a-7b8a-0432-f57a-ca4819080c36" executionId="ad8daafa-328c-4b81-b318-2d76564c79ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="7" executed="7" passed="7" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.10]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.51]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.53]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.92]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

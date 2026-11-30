@@ -1,5 +1,23 @@
 # STAROPT 工程格式
 
+2026-11-30 按需载荷 v45 保存矩形探测器 `PsfWavelengthNumber`，0 省略并保持原逐像素模式，正数为一基波长编号。禁用对象的数据也保留并要求该版本；低版本夹带 PSF 参数会拒绝。当前传播限定活动光源具有相同选定中心波长、探测器偏振分量为 0，镜像及未知散射相位仍阻断。STARRDB v4 以 `HasGeometricPhase` 明确保存逐段 `GeometricPhase`（初相位与光程合成的相位、相位波长、相干组和入射折射率）；该通道独立于 Jones 模态，不能伪装成较早协议。无 PSF 场景继续按原条件写 v1／v2／v3。标量模式、功率、相位及波元回放见[PSF 验证](../validation/rechecks/2026-11-30/nsc-psf/README.md)。
+
+2026-11-30 按需载荷 v46 保存评价上下文的 `ZplMacros` 编号／源码表，顺序快照 schema 14，容器保持 v2。编号唯一且在 0..99，源码逐份编译验证并受长度／总量限制，读取时冻结列表。低于 v46 或 schema 14 的载荷夹带宏会拒绝。无宏文档继续使用原最低所需版本，包括 NSC 探测 PSF 波长 v45、POP v44、透镜边缘 v43；宏不替换其他分析输入。[语言和调用契约](ZPL_MERIT_MACROS.md)。
+
+2026-11-30 按需载荷 v43 保存旋转标准透镜可空的 `BackMechanicalRadius`（mm）；省略时后机械半径继承原 `SemiDiameterMillimeters`，旧工程语义不变。前后净半径各自受对应机械半径约束，平面环带接在净半径弧高处，侧壁连接前后机械边缘。读取时验证曲面实数域、厚度及侧壁交叉，低版本夹带该字段拒绝。色温模型保存已求出的光谱权重及拟合协议，沿用显式光谱的版本契约，无需额外温度字段。本次几何参数扩展不增加容器、顺序快照或 STARRDB 字段。[实现与证据](../validation/rechecks/2026-11-30/nsc-lens-color/README.md)
+
+2026-11-30 按需载荷 v42 保存非序列 `SourceParameters.Physics.CoherenceLengthMillimeters`。0 为旧单色相位语义，字段为默认零时省略；非零值须有限、非负且使实际发射波段的相位波长带宽保持正值。含非零相干长度的低版本载荷拒绝，普通容器仍为 v2。STARRDB v3 在复场状态保存可空 `PhaseWavelengthNanometers`，保持几何中心波长与相位波长分离，随分支、像素中心换算及数据库重建保留。未启用复场继续写 v1，普通复场继续写 v2；新读写器拒绝 v1／v2 夹带相位波长数据。[实现、边界与证据](../validation/rechecks/2026-11-30/nsc-coherence/README.md)
+
+2026-11-30 按需载荷 v40／光学快照 schema 12 保存可选 `MeritAnalysisContext`：扩展光源面积与冻结像素、傅科传播／刀口及相同采样参考像素、几何图像源与场点／波长／表面／采样，以及编号公差方案的 JSON 和结构号。缺省为空，旧 schema 或低于 v40 的工程夹带该数据拒绝；设置与其他模型一起进入撤销、候选副本和原生往返。容器 v2 不变；其他功能需要更高版本时按其上限保存。普通文本导出拒绝丢失此上下文。[实际计算与保存边界](MERIT_ANALYSIS_OPERANDS_2026-11-30.md)
+
+2026-11-30 按需载荷 v41 保存 `Parameters.GaussianScattering.Faces`（正面号、模型、散射比例、两个投影方向余弦宽度、散射射线数、存活功率比例和三个未使用原参数槽），以及单光线源的非默认布局／分析光线数和超过旧单源 100 万上限的分析数量。逐面记录不可变，面号唯一且实际存在，宽度有限且在 0 到 5 之间；活动追迹组合另按实际能力验证，两个宽度均零时按镜面方向执行，只有一个宽度为零时保留数据但阻断活动传播。缺省单光线源数量仍为 1，较早工程保持原语义；低版本夹带新数据拒绝。总源数量预算仍为 1000 万，容器 v2 不变。较低功能版本仍按需选择。[实现、功能边界及证据](../validation/rechecks/2026-11-30/nsc-gaussian/README.md)
+
+2026-11-30 按需载荷 v39 保存 `SourceFilament` 对象及 `source-filament` 参数。参数为轴向长度和半径（mm）、圈数、功率、波长号及布局／分析光线数，偏振和光谱沿用已有光源物理字段。圈数可为负数或分数，半径非负，全部几何参数须有限。低版本夹带灯丝对象会拒绝，较早对象枚举值及工程容器保留。[实现与验证](../validation/rechecks/2026-11-30/nsc-filament/README.md)
+
+2026-11-30 按需载荷 v38 保存新增渐晕、主波长、光阑、视场类型、无焦、远心、变迹、孔径类型和表面显示的多配置绑定。枚举在原有类型后追加，视场绑定仍使用一基编号，全局绑定使用目标 0，SDRW／SRTS 绑定真实表面号。值保存在每个结构的实际模型中；变量与拾取保留类型身份。低版本夹带新行会拒绝。原五类视场／波长行仍可使用 v32，容器继续为 v2。详见[系统行契约](MULTI_CONFIGURATION_SYSTEM_OPERANDS.md)。
+
+2026-11-30 按需载荷 v37 保存纯非序列网格 `IdealCoatings.Faces` 中的正面号及无损理想膜透射率，并保存 `TraceSettings.TraceSurfaceScattering=false`。逐面记录不可重复，必须指向实际继承材料交互的网格面，透射率为有限的 0 到 1 开区间值。网格几何恢复后再次验证面号。低版本夹带这些设置会拒绝。旧工程缺少散射开关时按原行为启用表面 BSDF，几何容器继续使用 v2。[功能与验证](../validation/rechecks/2026-11-30/nsc-expansion/README.md)
+
 2026-11-29 按需载荷 v36 保存二极管阵列、IES 配光文本与分布、探测器角域、倾斜圆柱端面、封闭圆环体、反向端口约定及未偏振 Fresnel 功率选项。含这些扩展的低版本载荷会被拒绝。验证记录见 [混合模式与非序列后续验证](../validation/rechecks/2026-11-29/nsc-followup/README.md)。
 
 2026-11-29 增加非序列按需载荷 v34，涵盖源对象配套资源、解析曲面、锥形薄壳、显示不透明度、局部 XYZ 复合倾斜、有限径向发光面及独立相交次数上限。v33 源对象工程仍按原记录读取。[非序列导入与验证](NONSEQUENTIAL_IMPORT.md)
@@ -20,7 +38,7 @@
 
 2026-11-01 遮挡补充：顺序快照支持孔径组件 `circular_obscuration`，以有限、有序的 `innerRadius/outerRadius` 和有限 `offsetX/offsetY` 保存圆形/环带的补集。沿用现有组件表、容器和工程版本选择，不覆盖旧快照；未知孔径类型按既有校验拒绝。对应 ZMX 为 OBSC/OBDC，保存往返和物理接受验证见[专题](OBSCURED_REFERENCE_REPAIR_2026-11-01.md)。
 
-更新：2026-11-27。本页是容器、工程负载和快照版本的唯一文档来源：当前分别为 **2 / 最大 32 / 11**，与 `StarOptProjectStore`、`OpticSnapshotValidator` 一致。带SurfaceGeometry/Frame的旋转非球面或逐面偏心/倾斜组件（包括禁用对象）写v21，旧共轴模型不升级。复合光学组件或像面口径端口（包括禁用对象）写v20；原有无BSDF场景仍写v7。绝对正值XYZ径向基模型（MeasuredBsdfGrid/11，含禁用对象）写v19；显式对数角插值（Grid/10）写v18；显式实测极角支持域（Grid/9）写v17；正值XYZ颜色模型（Grid/8）写v16；有域XYZ校准（Grid/7）写v15；Speos White运行时（Grid/6）写v14；θ线性v11（Grid/5）写v13；原镜面增强/可分光谱/XYZ（Grid/4）写v12；投影数量或Zemax镜面中心表格写v11；商业文本/固定轴写v10，各向同性CSV实测写v9；仅Lambertian写v8，无BSDF仍v7。读取支持v1–32，低版本夹带新模型拒绝；旧Grid/1–11及冻结摘要不升级。当前范围见[全入射角重建与绝对XYZ校准](XYZ_LOG_RECONSTRUCTION_2026-11-01.md)，此前[有限角表](XYZ_MEASURED_ANGULAR_2026-11-01.md)、[已知条件XYZ](XYZ_KNOWN_CONDITIONS_2026-11-01.md)、[White实际功率](WHITE_SPECULAR_RUNTIME_2026-10-31.md)保留原阶段范围。文件入口与交换限制见[文件格式指南](FILE_FORMATS_AND_PLUGINS.md)。
+更新：2026-11-30。本页是容器、工程负载和快照版本的唯一文档来源：当前分别为 **2 / 最大 46 / 14**，与 `StarOptProjectStore`、`OpticSnapshotValidator` 一致。带SurfaceGeometry/Frame的旋转非球面或逐面偏心/倾斜组件（包括禁用对象）写v21，旧共轴模型不升级。复合光学组件或像面口径端口（包括禁用对象）写v20；原有无BSDF场景仍写v7。绝对正值XYZ径向基模型（MeasuredBsdfGrid/11，含禁用对象）写v19；显式对数角插值（Grid/10）写v18；显式实测极角支持域（Grid/9）写v17；正值XYZ颜色模型（Grid/8）写v16；有域XYZ校准（Grid/7）写v15；Speos White运行时（Grid/6）写v14；θ线性v11（Grid/5）写v13；原镜面增强/可分光谱/XYZ（Grid/4）写v12；投影数量或Zemax镜面中心表格写v11；商业文本/固定轴写v10，各向同性CSV实测写v9；仅Lambertian写v8，无BSDF仍v7。读取支持v1–46，低版本夹带新模型拒绝；旧Grid/1–11及冻结摘要不升级。当前范围见[全入射角重建与绝对XYZ校准](XYZ_LOG_RECONSTRUCTION_2026-11-01.md)，此前[有限角表](XYZ_MEASURED_ANGULAR_2026-11-01.md)、[已知条件XYZ](XYZ_KNOWN_CONDITIONS_2026-11-01.md)、[White实际功率](WHITE_SPECULAR_RUNTIME_2026-10-31.md)保留原阶段范围。文件入口与交换限制见[文件格式指南](FILE_FORMATS_AND_PLUGINS.md)。
 
 1.0.2 恢复副本使用正式 STAROPT 完整工程序列化，不是镜头表局部导出；原子写入副本后才发布独立 SHA-256 元数据。恢复打开不使用副本位置作为用户保存路径，而是保持未保存并要求另存。新增容器 1 / 载荷版本 1–7 与旧 JSON 版本 1–6 的读取、当前格式另存及原字节保留回归；不承诺未知或任意损坏格式迁移，见[恢复与迁移验收](WINDOWS_INSTALLATION_UPGRADE_2026-10-12.md)。
 

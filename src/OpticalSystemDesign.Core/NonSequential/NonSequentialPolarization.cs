@@ -14,6 +14,8 @@ public sealed record NonSequentialSourcePhysics(SystemPolarization? Polarization
     public string? SpectrumProtocol { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool UseSobolSampling { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public double CoherenceLengthMillimeters { get; init; }
 }
 public sealed record NonSequentialSpectralSample(double Nanometers, double RelativePower);
 
@@ -29,6 +31,8 @@ public sealed record NonSequentialComplexVector(Vector3D Real, Vector3D Imaginar
 /// declared coherence group and wavelength interfere with their matching mode, never with each other.</summary>
 public sealed record NonSequentialFieldState(NonSequentialComplexVector First, NonSequentialComplexVector Second, string CoherenceGroup)
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? PhaseWavelengthNanometers { get; init; }
     [JsonIgnore] public double Power => First.Field.SquaredNorm + Second.Field.SquaredNorm;
     internal static NonSequentialFieldState Create(Vector3D direction, NonSequentialSourcePhysics? source, string defaultGroup,
         Func<Vector3D, Vector3D>? toLocal = null, Func<Vector3D, Vector3D>? toWorld = null)
@@ -59,7 +63,7 @@ public sealed record NonSequentialFieldState(NonSequentialComplexVector First, N
 
     internal NonSequentialFieldState Propagate(double opticalDistanceMillimeters, double wavelengthNanometers)
     {
-        var wavelength = wavelengthNanometers * 1e-6;
+        var wavelength = (PhaseWavelengthNanometers ?? wavelengthNanometers) * 1e-6;
         // Same negative-time convention as the shared n+ik coating solver: exp(+i k.OPL).
         var phase = Complex.FromPolarCoordinates(1, 2 * Math.PI * Math.IEEERemainder(opticalDistanceMillimeters, wavelength) / wavelength);
         return this with { First = NonSequentialComplexVector.From(First.Field * phase), Second = NonSequentialComplexVector.From(Second.Field * phase) };
@@ -71,7 +75,7 @@ public sealed record NonSequentialFieldState(NonSequentialComplexVector First, N
         var p = axis - direction * (axis.X * direction.X + axis.Y * direction.Y + axis.Z * direction.Z);
         if (p.Length < 1e-14) return this;
         p /= p.Length;
-        var wavelength = wavelengthNanometers * 1e-6;
+        var wavelength = (PhaseWavelengthNanometers ?? wavelengthNanometers) * 1e-6;
         var phase = Complex.FromPolarCoordinates(1, 2 * Math.PI * Math.IEEERemainder(differentialOpticalPath, wavelength) / wavelength);
         ComplexElectricField Rotate(ComplexElectricField e)
         {
@@ -108,6 +112,7 @@ public sealed record NonSequentialCoherentFrame(IReadOnlyList<double> RawPowerWa
     bool NormalizeTotalPower, string Protocol = "NscJonesCoherence/1; mode sums; wavelength/group separation; pixel-centre phase")
 {
     public IReadOnlyList<NonSequentialCoherentModeFrame> Modes { get; init; } = [];
+    public IReadOnlyList<NonSequentialScalarCoherentModeFrame> ScalarModes { get; init; } = [];
 }
 public sealed record NonSequentialCoherentModeFrame(string CoherenceGroup,
     IReadOnlyList<NonSequentialComplexVector> First, IReadOnlyList<NonSequentialComplexVector> Second)

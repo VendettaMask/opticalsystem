@@ -14,12 +14,14 @@ internal sealed partial class NonSequentialDetectorAccumulator
     private readonly Dictionary<int, long[]> _angularHits = new();
     private readonly bool _collectMoments;
     private readonly Dictionary<int, NonSequentialMomentAccumulator> _moments = [];
+    private readonly NonSequentialPsfWork _psfWork;
 
-    public NonSequentialDetectorAccumulator(NonSequentialObjectDefinition item, bool collectMoments = false)
+    public NonSequentialDetectorAccumulator(NonSequentialObjectDefinition item, bool collectMoments = false, NonSequentialPsfWork? psfWork = null)
     {
         _item = item;
         _parameters = (DetectorRectangleParameters)item.Parameters;
         _collectMoments = collectMoments;
+        _psfWork = psfWork ?? new();
     }
 
     public bool Accepts(Vector3D direction) =>
@@ -27,7 +29,7 @@ internal sealed partial class NonSequentialDetectorAccumulator
 
     public void Add(Vector3D point, Vector3D? normalizedDirection, int wavelength, double power,
         NonSequentialIncidentField? field = null, NonSequentialDocument? document = null, Vector3D? worldDirection = null,
-        double wavelengthNanometers = 0, bool coherent = false)
+        double wavelengthNanometers = 0, bool coherent = false, NonSequentialScalarPhase? geometricPhase = null)
     {
         if (_parameters.PolarizationComponent != 0)
         {
@@ -69,9 +71,11 @@ internal sealed partial class NonSequentialDetectorAccumulator
             if (!_moments.TryGetValue(wavelength, out var moments)) _moments.Add(wavelength, moments = new());
             moments.Add(point.X, point.Y, power);
         }
+        if (_parameters.PsfWavelengthNumber > 0)
+            AddPsf(point, normalizedDirection, wavelength, power, geometricPhase, document, wavelengthNanometers);
         if (field is not null)
             AddField(x, y, point, normalizedDirection, wavelength, power, field,
-                document ?? throw new ArgumentNullException(nameof(document)), wavelengthNanometers, coherent);
+                document ?? throw new ArgumentNullException(nameof(document)), wavelengthNanometers, coherent && _parameters.PsfWavelengthNumber == 0);
         if (!_hits.TryGetValue(wavelength, out var hitValues))
         {
             hitValues = new long[_parameters.PixelsX * _parameters.PixelsY];
@@ -114,7 +118,7 @@ internal sealed partial class NonSequentialDetectorAccumulator
             Snapshot(_angularHits))
         {
             StokesByWavelength = StokesSnapshot(),
-            CoherentByWavelength = CoherentSnapshot(),
+            CoherentByWavelength = _parameters.PsfWavelengthNumber > 0 ? PsfSnapshot() : CoherentSnapshot(),
             MomentsByWavelength = _collectMoments ? new System.Collections.ObjectModel.ReadOnlyDictionary<int, NonSequentialDetectorMoments>(
                 _moments.ToDictionary(p => p.Key, p => p.Value.Snapshot())) : null
         };

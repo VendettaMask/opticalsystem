@@ -184,6 +184,26 @@ public static partial class MeritFunctionCatalog
         new MeritOperandType("SCRV", "指定点曲率", "指定坐标及方向的解析法曲率，mm⁻¹"),
         new MeritOperandType("GENC", "几何圈入能量距离", "加权几何能量分位距离，µm，可乘理想 Airy 极限"),
         new MeritOperandType("GENF", "几何圈入能量分数", "给定距离内的圆/狭缝/方框能量分数"),
+        new MeritOperandType("XENC", "扩展光源能量距离", "使用保存的实际扩展光源设置计算能量分位距离，狭缝返回全宽"),
+        new MeritOperandType("XENF", "扩展光源能量分数", "使用保存的实际扩展光源设置计算给定距离内的能量分数"),
+        new MeritOperandType("FOUC", "傅科参考图差异", "计算阴影图与已保存参考图的逐像素 RMS 强度差"),
+        new MeritOperandType("TOLR", "公差灵敏度数据", "使用工程内保存的公差方案计算名义值、RSS 变化与估计性能"),
+        new MeritOperandType("GPRT", "鬼像光线透过率", "双反射物理路径的非偏振功率透过率"),
+        new MeritOperandType("GPRX", "鬼像光线 X", "双反射实光线在像面局部坐标中的 X 位置，mm"),
+        new MeritOperandType("GPRY", "鬼像光线 Y", "双反射实光线在像面局部坐标中的 Y 位置，mm"),
+        new MeritOperandType("GAOI", "鬼像入射角", "双反射后指定面上实光线的入射角，deg"),
+        new MeritOperandType("GPSX", "鬼像近轴 X", "双反射近轴光线在像面处的 X 坐标，mm"),
+        new MeritOperandType("GPSY", "鬼像近轴 Y", "双反射近轴光线在像面处的 Y 坐标，mm"),
+        new MeritOperandType("GPIM", "鬼像瞳与像位置", "扫描实际双反射组合的近轴鬼瞳、鬼像位置或瞳放大率"),
+        new MeritOperandType("IMAE", "几何图像评价数据", "实际面积光源追迹的效率、像面质心与 RMS 尺寸"),
+        new MeritOperandType("RGLA", "模型玻璃合理性", "当前选用目录中最近玻璃的折射率、阿贝数与部分色散加权距离"),
+        new MeritOperandType("DISC", "校准 F-θ 畸变", "完整 Y 视场实主光线相对极小极大校准直线的最大偏差"),
+        new MeritOperandType("POWF", "视场方向光焦度", "真实主光线处的切向、弧矢与 X/Y 方向光焦度或有效焦距"),
+        new MeritOperandType("POPD", "物理光学传播数据", "保存的复场传播功率、耦合、质心及二阶矩半宽"),
+        new MeritOperandType("ZPLM", "ZPL 宏评价数据", "执行工程内保存的受支持 ZPL 宏，并按 OPTRETURN 返回槽读取结果"),
+        new MeritOperandType("POPI", "物理光学复场像素", "保存的复场传播像素强度、复振幅及相位"),
+        new MeritOperandType("FICP", "物理光学光纤耦合", "传播复场与归一化高斯接收模式的相干功率耦合"),
+        new MeritOperandType("POWP", "光瞳方向光焦度", "真实指定光瞳光线处的切向、弧矢与 X/Y 方向光焦度或有效焦距"),
         new MeritOperandType("ERFP", "边缘响应位置", "几何边缘响应的加权位置分位，mm"),
         new MeritOperandType("VOLU", "元件体积", "指定闭区间内的旋转对称元件与空气间隙体积，cm³"),
         new MeritOperandType("TMAS", "玻璃总质量", "真实元件体积乘以玻璃目录密度，g；缺少密度明确报错"),
@@ -322,6 +342,16 @@ public static partial class MeritFunctionCatalog
         new MeritOperandType("TRCY", "横向像差 Y（质心）", "相对于质心的有符号 Y 横向像差"),
         new MeritOperandType("TRAX", "横向像差 X（主光线）", "相对于主波长主光线的有符号 X 横向像差"),
         new MeritOperandType("TRAY", "横向像差 Y（主光线）", "相对于主波长主光线的有符号 Y 横向像差"),
+        new MeritOperandType("TRAD", "横向像差 X 分量", "TRAR 的有符号 X 分量，采用主波长主光线参考"),
+        new MeritOperandType("TRAE", "横向像差 Y 分量", "TRAR 的有符号 Y 分量，采用主波长主光线参考"),
+        new MeritOperandType("HHCN", "超半球条件", "比较实光线交点与面形矢高，识别超半球分支"),
+        new MeritOperandType("BIOC", "双目会聚角", "匹配同一像点的双目主光线水平会聚角，mrad"),
+        new MeritOperandType("BIOD", "双目垂直视差角", "匹配同一像点的右眼相对左眼垂直视差角，mrad"),
+        new MeritOperandType("GBSD", "斜高斯束发散角", "沿真实主光线传播的高斯束半发散角，rad"),
+        new MeritOperandType("GBSP", "斜高斯束位置", "沿真实主光线传播后的束腰至表面距离，mm"),
+        new MeritOperandType("GBSR", "斜高斯束相位曲率", "沿真实主光线传播后的相位曲率半径，mm"),
+        new MeritOperandType("GBSS", "斜高斯束半径", "沿真实主光线传播后的光束半径，mm"),
+        new MeritOperandType("GBSW", "斜高斯束束腰", "沿真实主光线传播后的束腰半径，mm"),
         new MeritOperandType("ANAC", "角像差半径（质心）", "相对于方向余弦质心的角像差半径"),
         new MeritOperandType("ANAR", "角像差半径（主光线）", "相对于主波长主光线的角像差半径"),
         new MeritOperandType("ANCX", "角像差 X（质心）", "相对于方向余弦质心的有符号 X 角像差"),
@@ -472,6 +502,16 @@ public static partial class MeritFunctionCatalog
 
     private sealed class EvaluationBatch
     {
+        public Dictionary<Optic, IReadOnlyList<GlassMapCoordinates>>? GlassMaps { get; set; }
+        public Dictionary<(Optic, int, int, double, double, double, double), DirectionalRayPower>? RealRayPowers { get; set; }
+        public Dictionary<(Optic, int), CalibratedFThetaResult>? CalibratedDistortions { get; set; }
+        public Dictionary<(Optic, int, EnergyRegion, ExtendedSourceEnergySettings), GeometricEnergyDistribution>? ExtendedSourceEnergy { get; set; }
+        public Dictionary<(Optic, int, int, int, int, double, double), SkewGaussianBeamData>? SkewGaussianBeams { get; set; }
+        public Dictionary<(Optic, FoucaultMeritSettings), double>? FoucaultDifferences { get; set; }
+        public Dictionary<(Optic, PhysicalOpticsSettings), PhysicalOpticsResult>? PhysicalOpticsResults { get; set; }
+        public Dictionary<(Optic, int, int), MeritToleranceResult>? ToleranceResults { get; set; }
+        public Dictionary<(Optic, int, int, int, bool, double, double, double, double), GhostRayResult>? GhostRays { get; set; }
+        public Dictionary<(Optic, GeometricImageMeritSettings, int, int, int, double), GeometricImageMetricsResult>? GeometricImages { get; set; }
         public Dictionary<MeritConfigurationContext, IReadOnlyList<MeritOperandEvaluation>>? ToleranceTables { get; set; }
 
         public Dictionary<RaySampleCacheKey, RayTraceSample> RaySamples { get; } = new();
@@ -1400,6 +1440,8 @@ public static partial class MeritFunctionCatalog
             "TRCY" => EvaluateRayAberration(optic, definition),
             "TRAX" => EvaluateRayAberration(optic, definition),
             "TRAY" => EvaluateRayAberration(optic, definition),
+            "TRAD" or "TRAE" => EvaluateChiefTransverseComponent(optic, definition),
+            "HHCN" => EvaluateHyperhemisphereCondition(optic, definition),
             "ANAC" => EvaluateAngularAberration(optic, definition),
             "ANAR" => EvaluateAngularAberration(optic, definition),
             "ANCX" => EvaluateAngularAberration(optic, definition),
@@ -1441,6 +1483,17 @@ public static partial class MeritFunctionCatalog
             "SSAG" or "SSLP" or "SCRV" => EvaluateSurfacePoint(optic, definition),
             "TSAG" => EvaluateDirectionalSag(optic, definition),
             "GENC" or "GENF" or "ERFP" => EvaluateGeometricEnergy(optic, definition),
+            "XENC" or "XENF" => EvaluateExtendedSourceEnergy(optic, definition),
+            "FOUC" => EvaluateFoucaultReference(optic),
+            "TOLR" => EvaluateSavedTolerance(optic, context?.Configurations, definition),
+            "GPRT" or "GPRX" or "GPRY" or "GAOI" or "GPSX" or "GPSY" or "GPIM" => EvaluateGhostRay(optic, definition),
+            "IMAE" => EvaluateGeometricImage(optic, definition),
+            "RGLA" => EvaluateReasonableGlass(optic, definition),
+            "DISC" => EvaluateCalibratedDistortion(optic, definition),
+            "POWF" or "POWP" => EvaluateRealPower(optic, definition),
+            "POPD" or "POPI" or "FICP" => EvaluatePhysicalOptics(optic, definition),
+            "ZPLM" => EvaluateZplMacro(optic, definition, context),
+            "BIOC" or "BIOD" => EvaluateBiocular(context?.SystemState.EffectiveConfigurations, definition),
             "VOLU" or "TMAS" => EvaluateElementVolumeOrMass(optic, definition),
             "DSAG" or "DSLP" or "DCRV" => EvaluateSurfaceProfile(optic, definition),
             "CARD" => EvaluateCardinalData(optic, definition),
@@ -1471,6 +1524,7 @@ public static partial class MeritFunctionCatalog
             "ISFN" => optic.Paraxial.EstimateFNumber(),
             "SFNO" or "TFNO" => EvaluateDirectionalWorkingFNumber(optic, definition),
             "GBPD" or "GBPP" or "GBPR" or "GBPS" or "GBPW" or "GBPZ" => EvaluateParaxialGaussianBeam(optic, definition),
+            "GBSD" or "GBSP" or "GBSR" or "GBSS" or "GBSW" => EvaluateSkewGaussianBeam(optic, definition),
             "STRH" or "CEHX" or "CEHY" => EvaluateHuygensPsfMetric(optic, definition),
             "MTHA" or "MTHS" or "MTHT" or "MTHN" or "MTHX" => EvaluateHuygensMtfMetric(optic, definition),
             "RRET" => EvaluateRmsRetardance(optic, definition),
@@ -2753,8 +2807,8 @@ public static partial class MeritFunctionCatalog
         var y = sample.Position.Y - reference.Y;
         return CanonicalType(definition.Type) switch
         {
-            "TRCX" or "TRAX" => x,
-            "TRCY" or "TRAY" => y,
+            "TRCX" or "TRAX" or "TRAD" => x,
+            "TRCY" or "TRAY" or "TRAE" => y,
             _ => Math.Sqrt((x * x) + (y * y))
         };
     }
@@ -2779,7 +2833,7 @@ public static partial class MeritFunctionCatalog
         bool angular)
     {
         var type = CanonicalType(definition.Type);
-        var chiefReference = type is "TRAR" or "TRAX" or "TRAY" or "ANAR" or "ANAX" or "ANAY";
+        var chiefReference = type is "TRAR" or "TRAX" or "TRAY" or "TRAD" or "TRAE" or "ANAR" or "ANAX" or "ANAY";
         var cacheKey = new AberrationReferenceCacheKey(
             optic,
             angular,

@@ -13,7 +13,9 @@ internal static class OperandRowColors
     [
         Color.Parse("#4285D4"), Color.Parse("#369B68"), Color.Parse("#9762C5"), Color.Parse("#CD873C"),
         Color.Parse("#BC6187"), Color.Parse("#279BA7"), Color.Parse("#8C963E"), Color.Parse("#AB7351"),
-        Color.Parse("#6277AA"), Color.Parse("#8E759B"), Color.Parse("#397F83"), Color.Parse("#A06C69")
+        Color.Parse("#6277AA"), Color.Parse("#8E759B"), Color.Parse("#397F83"), Color.Parse("#A06C69"),
+        Color.Parse("#597938"), Color.Parse("#4A6D9C"), Color.Parse("#956329"), Color.Parse("#805D91"),
+        Color.Parse("#347C72"), Color.Parse("#9C6A46"), Color.Parse("#6C659C"), Color.Parse("#3A778A"), Color.Parse("#A35360"), Color.Parse("#647541"), Color.Parse("#6B7699"), Color.Parse("#916149"), Color.Parse("#756B8B"), Color.Parse("#3D7A82")
     ];
 
     internal static string Background(int index) => index < 0 ? ThemeResourceBindings.Surface
@@ -33,6 +35,20 @@ internal static class OperandRowColors
         MultiConfigurationParameterKind.FieldWeight => 9,
         MultiConfigurationParameterKind.Wavelength => 10,
         MultiConfigurationParameterKind.WavelengthWeight => 11,
+        MultiConfigurationParameterKind.VignetteDecenterX => 12,
+        MultiConfigurationParameterKind.VignetteDecenterY => 13,
+        MultiConfigurationParameterKind.VignetteCompressionX => 14,
+        MultiConfigurationParameterKind.VignetteCompressionY => 15,
+        MultiConfigurationParameterKind.PrimaryWavelength => 16,
+        MultiConfigurationParameterKind.StopSurface => 17,
+        MultiConfigurationParameterKind.FieldDefinition => 18,
+        MultiConfigurationParameterKind.AfocalImageSpace => 19,
+        MultiConfigurationParameterKind.ObjectSpaceTelecentric => 20,
+        MultiConfigurationParameterKind.ApodizationType => 21,
+        MultiConfigurationParameterKind.ApodizationFactor => 22,
+        MultiConfigurationParameterKind.ApertureType => 23,
+        MultiConfigurationParameterKind.HideSurface => 24,
+        MultiConfigurationParameterKind.SkipRayDrawing => 25,
         _ => -1
     };
 

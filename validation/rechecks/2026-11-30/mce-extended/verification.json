@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-30",
+  "defaultReleaseOutput": "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0",
+  "builtUtc": "2026-11-30T04:27:28.1590784Z",
+  "productVersion": "1.0.4+6b632510cd797a138e0e802fa2568b6910b4d954",
+  "inputsSha256": "99371ce888c0eb12e33a7d952bab201e0b816e812df54dc9e558c2eebcac2cb3",
+  "samples": 95,
+  "windows": 464,
+  "latestTests": 218,
+  "additionalDisjointTests": 77,
+  "postFixFailures": 0,
+  "skipped": 0,
+  "normalBuildWarnings": 0,
+  "normalBuildErrors": 0,
+  "localization": {
+    "translations": 4758,
+    "occurrences": 4245,
+    "missing": 0,
+    "errors": 0
+  },
+  "implementationSha256": {
+    "src/OpticalSystemDesign.Core/Multiconfig/MultiConfigurationOperand.cs": "a5beb70a036fc31938b77dd63a8e17ea618e59ebc057740b3f9a4087029a33e7",
+    "src/OpticalSystemDesign.Core/Multiconfig/MultiConfigurationVariable.cs": "bd41e42060882e1a5d8180bb34358c68f12c12e3c0495eab84842759387ceb16",
+    "src/OpticalSystemDesign.Core/Multiconfig/MultiConfiguration.Operands.cs": "4c4d1f62bba749642b0407f80ececb0e9eeed604a9d9f0894be15bddf2271a02",
+    "src/OpticalSystemDesign.Core/Multiconfig/MultiConfiguration.Variables.cs": "cbccaeb33a1661d9536a96249933914f8a9a577219663366ee9ac8e09b6a6863",
+    "src/OpticalSystemDesign.Core/Multiconfig/MultiConfiguration.cs": "0ee649be0ee779e181e881c6ad5ad28800e104a9153fb989190711aee4a2f9a7",
+    "src/OpticalSystemDesign.Core/FileIO/ZemaxZmxReader.cs": "5a7e2e3614252ec14bf9a8da285d519c59f84c4c2d88788e163fdaadda00e7ce",
+    "src/OpticalSystemDesign.Core/Serialization/StarOptProjectStore.cs": "c62c7fec7b78d90a7820a4908ea395ca60ab4a0de5e472fc3a0e1ab469d9a83d",
+    "src/OpticalSystemDesign.Application/Contracts/WorkspaceContracts.cs": "80735e4b02357d222363f882b0ecae49dc305416339f736450f93d2f72d2f4dd",
+    "src/OpticalSystemDesign.Application/Runtime/WorkbenchRuntime.Configuration.cs": "e694813f23e729bf86a79a62f162bb4f5791c461396cdf91ad4b9bbf475713d4",
+    "src/OpticalSystemDesign.Application/Runtime/WorkbenchRuntime.Components.cs": "655414cf9daf33068126db9b35f77674c6d7a09a06ab2389f199ef8cadfe5905",
+    "src/OpticalSystemDesign.Application/Runtime/WorkbenchRuntime.Prescription.cs": "b6354f962cf42df17f031324863e8505ad6c6b2f625bee3b5653561862f5a601",
+    "src/OpticalSystemDesign.Application/Runtime/WorkbenchRuntime.Optimization.cs": "64ce0c1851aa20890de4ae62c74aa35a9f57f61885928ad102147deeedffb6ea",
+    "src/OpticalSystemDesign.Application/Services/PrescriptionService.cs": "4d3856dae1b966475960af5057378431fa3fcbea88a3946ada116bcb54b50c41",
+    "src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Operands.cs": "6463031d2a4e09abb5dee209f411cc5dec656f6b1409afe7f54cd08efda0ad91",
+    "src/OpticalSystemDesign.App/Theming/OperandRowColors.cs": "4e0df69c5980fe6aab04bc144ce603aed3feda00626fdf579c768527375e4a73",
+    "localization/invariant-text.tsv": "47e1ceb11158f14165893cd4a0f97a7e334e82af6e9e17e92e03b37ea52c1b46",
+    "localization/ui-presentation-translations.tsv": "4b59632c80e033a8f3b9e80c50eac339cb747b9f0aaa6cdffaf36e7598296c56",
+    "src/OpticalSystemDesign.App/Assets/Localization/ui.catalog.json": "f2ac87499f5b51e1a2d17ee07be259fc68d55a44fde66696daed759a8cb3219b",
+    "src/OpticalSystemDesign.App/Assets/Localization/ui.invariants.json": "e032ff6cfdbf146bd07ba4f349bd605c6d3f7286ae86d3b407067432d48f8580",
+    "tests/OpticalSystemDesign.Tests/MultiConfigurationExtendedSystemTests.cs": "37b92493d90561338b64010cfbf3ed8c15737ff99df72432260382170d758b71",
+    "tests/OpticalSystemDesign.Tests/MultiConfigurationSystemOperandTests.cs": "9637e0f8bac6a489770a45e5ee1805ceec5bb8aae304169e5c177a1cbef8da1c",
+    "tests/OpticalSystemDesign.Tests/MultiConfigurationSystemPanelTests.cs": "323235ad34144f792415cd1c25cb8f97ec4f7426e42170d9d07881ee836ebd98"
+  },
+  "productSha256": {
+    "src/OpticalSystemDesign.App/bin/Release/net10.0/OpticalSystemDesign.App.dll": "53c4bd5faeaa0b3122641f3f249b0b6b766e6ee05dbdac0218d64012c13e79f9",
+    "src/OpticalSystemDesign.App/bin/Release/net10.0/OpticalSystemDesign.Application.dll": "daed6f4ce43e932705e37d38be0426c35fd1444a9dfa10c0744d3fe570e856f7",
+    "src/OpticalSystemDesign.App/bin/Release/net10.0/OpticalSystemDesign.Core.dll": "038fc9b956ead34576a7b38fb7ac5bed7374be2179eab88ddae41b5cd6748d22"
+  }
+}

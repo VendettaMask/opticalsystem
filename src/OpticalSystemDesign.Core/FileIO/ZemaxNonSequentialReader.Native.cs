@@ -40,6 +40,8 @@ public static partial class ZemaxNonSequentialReader
             return target;
         }
         var unit = records.FirstOrDefault(r => r.Keyword == "UNIT")?.Values.FirstOrDefault() ?? "MM";
+        var pureNonSequential = records.FirstOrDefault(r => r.Keyword == "MODE")?.Values.FirstOrDefault() == "NSC";
+        var coherenceGroup = "nsc-" + Guid.NewGuid().ToString("N");
         var visiting = new HashSet<(int Object, int Column)>();
         var resolved = new Dictionary<(int Object, int Column), double>();
         var catalogs = records.Where(r => r.Keyword == "GCAT").SelectMany(r => r.Values).ToArray();
@@ -99,15 +101,22 @@ public static partial class ZemaxNonSequentialReader
             try
             {
                 var rows = source.Records.ToArray(); var header = rows[0];
+                var gaussian = MapGaussianScattering(source.Type, rows, pureNonSequential);
                 var scatterRows = rows.Where(r => r.Keyword == "NSCS" && r.Values.Count >= 3 && r.Values[0] == "2" && r.Values[2] != "0").ToArray();
                 var execution = records.FirstOrDefault(r => r.Keyword == "NSCD");
-                var diffuse = scatterRows.Length == 1 && source.Type is "NSC_SPHE" or "NSC_SSUR" or "NSC_ANNU" or "NSC_RECT" or "NSC_ELLI"
+                var diffuse = scatterRows.Length > 0 && source.Type is "NSC_SPHE" or "NSC_SSUR" or "NSC_ANNU" or "NSC_RECT" or "NSC_ELLI"
                     && rows.Single(r => r.Keyword == "NSOP").Values.ElementAtOrDefault(6) == "MIRROR"
                     && scatterRows[0].Values is { Count: 10 } v && v[1] == "0" && v[2] == "1" && Number(v[3]) == 1
                     && Number(v[4]) == 0 && v[5] == "1" && v.Skip(6).All(s => Number(s) == 0)
-                    && execution?.Values.ElementAtOrDefault(7) == "0" && execution.Values.ElementAtOrDefault(8) == "1";
+                    && (scatterRows.Length == 1 || source.Type == "NSC_RECT" && scatterRows.Length == 3
+                        && scatterRows.Select(r => r.Values[1]).Distinct().Count() == 3 && scatterRows.All(r =>
+                        r.Values.Count == 10 && Integer(r.Values[1]) is >= 0 and <= 2
+                        && r.Values.Skip(2).SequenceEqual(v.Skip(2))))
+                    && execution is not null && (execution.Values[7] == "0" || execution.Values[8] == "0");
                 foreach (var row in rows.Where(r => r.Keyword is not ("NSOH" or "NSOP" or "NSOD")))
-                    if (!diffuse || row != scatterRows[0]) CheckNativeProperty(row, source.Number, issues);
+                    if (!(diffuse && scatterRows.Contains(row)) && !gaussian.Rows.Contains(row)
+                        && !(pureNonSequential && source.Type == "NSC_POBJ" && IsIdealCoatingRow(row)))
+                        CheckNativeProperty(row, source.Number, issues);
                 var pose = rows.Single(r => r.Keyword == "NSOP");
                 double scale = ZemaxZmxReader.MillimetersPerUnit(unit);
                 var poseValues = Enumerable.Range(1, 6).Select(c => F(Value(source.Number, c) * (c <= 3 ? scale : 1))).Concat(pose.Values.Skip(6)).ToArray();
@@ -115,8 +124,11 @@ public static partial class ZemaxNonSequentialReader
                     Number(poseValues[3]), Number(poseValues[4]), Number(poseValues[5])) { IntrinsicXyz = true };
                 var parent = source.ReferenceObject == 0 ? Coordinates.CoordinateSystem.Global : objects[source.ReferenceObject - 1].GroupPose;
                 source = objects[i] = source with { GroupPose = parent is null ? null : local.MoveWithFrame(Coordinates.CoordinateSystem.Global, parent) };
-                if (scale != 1 && source.Type is not ("NSC_SSUR" or "NSC_ANNU" or "NSC_ELLI" or "NSC_CONE" or "NSC_CPIP" or "NSC_NULL"))
-                    throw new InvalidDataException($"该对象类型尚未支持 {unit} 到 mm 的单位换算。");
+                if (scale != 1 && source.Type is not ("NSC_SSUR" or "NSC_ANNU" or "NSC_ELLI" or "NSC_CONE" or "NSC_CPIP" or "NSC_NULL" or "NSC_SHLX" or "NSC_SRAY"))
+                {
+                    issues.Add(new(header.Line, source.Number, "Units", $"该对象类型尚未支持 {unit} 到 mm 的单位换算。"));
+                    continue;
+                }
                 var materialSolve = rows.FirstOrDefault(r => r.Keyword == "NSOV");
                 if (materialSolve?.Values.Count > 6 && Integer(materialSolve.Values[6]) != 0)
                     throw new InvalidDataException("材料求解需要单独映射。");
@@ -282,11 +294,12 @@ public static partial class ZemaxNonSequentialReader
                             new Phase.NormalizedRadialPhaseProfile(P(11), Enumerable.Range(13, (int)count).Select(P).ToArray(), checked((int)P(10))));
                     }
                     if (source.Type == "NSC_SLEN" && parameters.Count != 9 || P(3) <= 0 || P(8) <= 0 || P(4) < P(3) || P(9) < P(8)
-                        || P(4) != P(9) && (P(3) != P(4) || P(8) != P(9))
                         || behavior != NonSequentialSurfaceBehavior.Refractive)
-                        throw new InvalidDataException("标准透镜的净口径与机械口径分离、超半球或反射/吸收材料尚未映射。");
-                    mapped = P(4) == P(9) ? NativeObject(new StandardLensParameters(P(1), P(6), P(2), P(7), P(5), P(4), Medium(),
-                        P(3) == P(4) ? null : P(3), P(8) == P(9) ? null : P(8)), NonSequentialObjectKind.StandardLens)
+                        throw new InvalidDataException("标准透镜的口径无效、超半球或反射/吸收材料尚未映射。");
+                    mapped = P(4) == P(9) || P(3) != P(4) || P(8) != P(9)
+                        ? NativeObject(new StandardLensParameters(P(1), P(6), P(2), P(7), P(5), P(4), Medium(),
+                            P(3) == P(4) ? null : P(3), P(8) == P(9) ? null : P(8))
+                            { BackMechanicalRadius = P(4) == P(9) ? null : P(9) }, NonSequentialObjectKind.StandardLens)
                         : NativeObject(RotationalLens(P(1), P(6), P(2), P(7), P(5), P(3), P(8)), NonSequentialObjectKind.OpticalAssembly);
                 }
                 else if (source.Type == "NSC_TLEN")
@@ -318,6 +331,8 @@ public static partial class ZemaxNonSequentialReader
                     foreach (var row in rows.Where(r => r.Keyword == "NSOD"))
                     {
                         var values = row.Values.ToArray(); values[1] = F(P(Integer(values[0])));
+                        if (source.Type == "NSC_SHLX" && Integer(values[0]) is 6 or 7)
+                            values[1] = F(P(Integer(values[0])) * scale);
                         if (values.Length > 2) values[2] = "0"; if (values.Length > 6) values[6] = "0";
                         mapRows.Add(row with { Values = values });
                     }
@@ -331,7 +346,8 @@ public static partial class ZemaxNonSequentialReader
                     var physics = pol is null ? emitter.Physics : new NonSequentialSourcePhysics(Integer(pol.Values[1]) != 0
                         ? new SystemPolarization(true) : new SystemPolarization(false,
                             Number(pol.Values[2]), Number(pol.Values[3]), Number(pol.Values[4]), Number(pol.Values[5])), PhaseDegrees: Number(pol.Values[6]))
-                    { UseSobolSampling = pol.Values[10] == "1" };
+                    { UseSobolSampling = pol.Values[10] == "1", CoherenceLengthMillimeters = Number(pol.Values[7]) * scale };
+                    if (pureNonSequential) physics = (physics ?? new()) with { CoherenceGroup = coherenceGroup };
                     var spectrum = rows.FirstOrDefault(r => r.Keyword == "NSCS" && r.Values[0] == "7" && r.Values.ElementAtOrDefault(1) == "3");
                     if (spectrum is not null && Integer(spectrum.Values[2]) != 0)
                     {
@@ -355,6 +371,13 @@ public static partial class ZemaxNonSequentialReader
                 }
                 if (mapped is not null)
                 {
+                    if (pureNonSequential && mapped.Parameters is MeshObjectParameters mesh && source.Type == "NSC_POBJ")
+                    {
+                        var coatings = rows.Where(IsIdealCoatingRow).Select(row => new NonSequentialIdealFaceCoating(
+                            checked(Integer(row.Values[1]) + 1), Number(row.Values[2][1..]))).ToArray();
+                        if (coatings.Length > 0)
+                            mapped = mapped with { Parameters = mesh with { IdealCoatings = new(coatings) } };
+                    }
                     var draw = rows.LastOrDefault(r => r.Keyword == "NSCS" && r.Values.FirstOrDefault() == "8");
                     if (draw is not null && HasMappedOpacity(draw.Values) && Integer(draw.Values[1]) != 0)
                         mapped = mapped with { DisplayOpacity = (10 - Integer(draw.Values[1])) / 10.0 };
@@ -385,6 +408,8 @@ public static partial class ZemaxNonSequentialReader
                 }
                 if (diffuse && mapped is not null)
                     mapped = mapped with { SurfaceBsdf = new NonSequentialSurfaceBsdf(NonSequentialBsdfKind.LambertianReflection, 1) };
+                if (gaussian.Model is not null && mapped is not null)
+                    mapped = mapped with { Parameters = mapped.Parameters with { GaussianScattering = gaussian.Model } };
                 objects[i] = source with { MappedObject = mapped, FrontDiffraction = frontDiffraction };
 
                 NonSequentialObjectDefinition NativeObject(NonSequentialObjectParameters p, NonSequentialObjectKind? kind = null) => new(Guid.NewGuid(), $"{source.Number} {source.Type}",
@@ -406,8 +431,14 @@ public static partial class ZemaxNonSequentialReader
         }
     }
 
+    private static bool IsIdealCoatingRow(ZemaxNscRecord row) => row.Keyword == "NSCS"
+        && row.Values is ["1", var face, var name] && Integer(face) >= 0
+        && name.StartsWith("I.", StringComparison.OrdinalIgnoreCase)
+        && double.TryParse(name[1..], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
+            out var transmission) && double.IsFinite(transmission) && transmission is > 0 and < 1;
+
     private static bool HasMappedOpacity(IReadOnlyList<string> v) => v.Count == 5 &&
-        Integer(v[1]) is >= 0 and <= 10 && v[2] == "0" && Number(v[3]) == 1 && v[4] == "0";
+        Integer(v[1]) is >= 0 and <= 10 && Integer(v[2]) is >= 0 and <= 255 && Number(v[3]) == 1 && v[4] == "0";
 
     private static void CheckNativeProperty(ZemaxNscRecord row, int number, List<ZemaxNscDiagnostic> issues)
     {
@@ -423,12 +454,13 @@ public static partial class ZemaxNonSequentialReader
                 "1" => v.Count == 3 && v[2] is "_NONE_" or "",
                 "2" => v.Count >= 6 && v[2] == "0" && Number(v[3]) == 0 && Number(v[4]) == 0 && Number(v[5]) == 1 && v.Skip(6).All(s => Number(s) == 0),
                 "4" => v.Count == 11 && v[2] == "0" && v[3] == "0" && v[4] is "0" or "2" && v[5] == "0" && v[6] == "0" && v[7] == "0" && v[8] == "1" && v[9] == "0" && v[10] == "0",
-                "6" => v.Count == 12 && v.Skip(7).Take(3).All(s => Number(s) == 0) && v[10] is "0" or "1" && v[11] == "0",
+                "6" => v.Count == 12 && Number(v[7]) >= 0 && v.Skip(8).Take(2).All(s => Number(s) == 0)
+                    && v[10] is "0" or "1" && v[11] == "0",
                 "7" => v.Count >= 2 && v[1] switch
                 {
                     "1" => v.SequenceEqual(new[] { "7", "1", "0", "1", "1" }),
                     "2" => v.Count == 4 && Number(v[2]) == 0 && Number(v[3]) == 0,
-                    "3" => v.Count == 10 && Integer(v[2]) is 0 or 1 or 2 or 4 or 5 or 7 or 9,
+                    "3" => v.Count == 10 && Integer(v[2]) is 0 or 1 or 2 or 4 or 5 or 6 or 7 or 9,
                     _ => false
                 },
                 "8" => HasMappedOpacity(v),

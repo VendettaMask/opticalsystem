@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="52972ac3-ef3d-4c74-9e77-11c8380acb25" name="optics@LAPTOP-G4BBBCS0 2026-11-30 16:09:39" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T16:09:39.3882958+08:00" queuing="2026-11-30T16:09:39.3882959+08:00" start="2026-11-30T16:09:20.9445961+08:00" finish="2026-11-30T16:09:51.8234906+08:00" />
+  <TestSettings name="default" id="5c2a3acb-9620-432a-bc50-b9cd16c9f06f">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_16_09_39" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="26881abb-4fec-4446-8c6e-8320322f6604" testId="00cc3532-ffb0-d49b-d049-a15f89a5ee02" testName="OpticalSystemDesign.Tests.PhysicalOpticsPresentationTests.RealWindowParametersAndResultsRetainDataAcrossThemesAndLanguages(width: 680)" computerName="LAPTOP-G4BBBCS0" duration="00:00:15.2232256" startTime="2026-11-30T16:09:24.1441012+08:00" endTime="2026-11-30T16:09:39.3472568+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="26881abb-4fec-4446-8c6e-8320322f6604" />
+    <UnitTestResult executionId="82ef5891-2ddb-4690-9a8d-671cd0c3f800" testId="a9832045-0d53-16f4-3424-47918d30e55a" testName="OpticalSystemDesign.Tests.AnalysisSettingsFooterLayoutTests.SettingsActionsAreCompactCenteredAndGrowWithLargerText(analysisName: &quot;Spot Diagram&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.9362086" startTime="2026-11-30T16:09:49.8054854+08:00" endTime="2026-11-30T16:09:50.7419429+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="82ef5891-2ddb-4690-9a8d-671cd0c3f800" />
+    <UnitTestResult executionId="8a30bce7-9fc3-4d42-8f9f-b026c7104ab8" testId="295d7d9a-8ee4-3cc5-48f2-3b8aea22a219" testName="OpticalSystemDesign.Tests.AnalysisSettingsFooterLayoutTests.SettingsActionsAreCompactCenteredAndGrowWithLargerText(analysisName: &quot;Physical Optics Propagation&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.9462356" startTime="2026-11-30T16:09:50.7421784+08:00" endTime="2026-11-30T16:09:51.6886370+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8a30bce7-9fc3-4d42-8f9f-b026c7104ab8" />
+    <UnitTestResult executionId="55d67eaf-f317-435d-b8b9-9d012a5cef32" testId="1e15138e-2eaf-8649-e088-de0a295c0881" testName="OpticalSystemDesign.Tests.PhysicalOpticsPresentationTests.RealWindowParametersAndResultsRetainDataAcrossThemesAndLanguages(width: 1200)" computerName="LAPTOP-G4BBBCS0" duration="00:00:09.1005163" startTime="2026-11-30T16:09:39.3716877+08:00" endTime="2026-11-30T16:09:48.4499777+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="55d67eaf-f317-435d-b8b9-9d012a5cef32" />
+    <UnitTestResult executionId="29265382-8d11-4415-bfeb-f08d8ef86044" testId="8a5d5ed0-beb1-8954-323f-2fd9a22460a6" testName="OpticalSystemDesign.Tests.AnalysisSettingsFooterLayoutTests.SettingsActionsAreCompactCenteredAndGrowWithLargerText(analysisName: &quot;Image Simulation&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:01.3500334" startTime="2026-11-30T16:09:48.4562569+08:00" endTime="2026-11-30T16:09:49.8053133+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="29265382-8d11-4415-bfeb-f08d8ef86044" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.PhysicalOpticsPresentationTests.RealWindowParametersAndResultsRetainDataAcrossThemesAndLanguages(width: 1200)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1e15138e-2eaf-8649-e088-de0a295c0881">
+      <Execution id="55d67eaf-f317-435d-b8b9-9d012a5cef32" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.PhysicalOpticsPresentationTests" name="RealWindowParametersAndResultsRetainDataAcrossThemesAndLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AnalysisSettingsFooterLayoutTests.SettingsActionsAreCompactCenteredAndGrowWithLargerText(analysisName: &quot;Spot Diagram&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a9832045-0d53-16f4-3424-47918d30e55a">
+      <Execution id="82ef5891-2ddb-4690-9a8d-671cd0c3f800" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AnalysisSettingsFooterLayoutTests" name="SettingsActionsAreCompactCenteredAndGrowWithLargerText" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AnalysisSettingsFooterLayoutTests.SettingsActionsAreCompactCenteredAndGrowWithLargerText(analysisName: &quot;Physical Optics Propagation&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="295d7d9a-8ee4-3cc5-48f2-3b8aea22a219">
+      <Execution id="8a30bce7-9fc3-4d42-8f9f-b026c7104ab8" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AnalysisSettingsFooterLayoutTests" name="SettingsActionsAreCompactCenteredAndGrowWithLargerText" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AnalysisSettingsFooterLayoutTests.SettingsActionsAreCompactCenteredAndGrowWithLargerText(analysisName: &quot;Image Simulation&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8a5d5ed0-beb1-8954-323f-2fd9a22460a6">
+      <Execution id="29265382-8d11-4415-bfeb-f08d8ef86044" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AnalysisSettingsFooterLayoutTests" name="SettingsActionsAreCompactCenteredAndGrowWithLargerText" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.PhysicalOpticsPresentationTests.RealWindowParametersAndResultsRetainDataAcrossThemesAndLanguages(width: 680)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="00cc3532-ffb0-d49b-d049-a15f89a5ee02">
+      <Execution id="26881abb-4fec-4446-8c6e-8320322f6604" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.PhysicalOpticsPresentationTests" name="RealWindowParametersAndResultsRetainDataAcrossThemesAndLanguages" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="00cc3532-ffb0-d49b-d049-a15f89a5ee02" executionId="26881abb-4fec-4446-8c6e-8320322f6604" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a9832045-0d53-16f4-3424-47918d30e55a" executionId="82ef5891-2ddb-4690-9a8d-671cd0c3f800" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="295d7d9a-8ee4-3cc5-48f2-3b8aea22a219" executionId="8a30bce7-9fc3-4d42-8f9f-b026c7104ab8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e15138e-2eaf-8649-e088-de0a295c0881" executionId="55d67eaf-f317-435d-b8b9-9d012a5cef32" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8a5d5ed0-beb1-8954-323f-2fd9a22460a6" executionId="29265382-8d11-4415-bfeb-f08d8ef86044" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="5" executed="5" passed="5" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.33]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.73]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.77]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:30.39]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -70,7 +70,7 @@ public sealed class UserGuideMathematicsTests
                 var path = Path.Combine(output, $"Optical-System-Design-Calculations-{language}.pdf");
                 var result = UserGuidePdfExporter.Export(path, chapters, language);
                 WriteAudit(language + ".json", result);
-                Assert.Equal(27, result.Chapters);
+                Assert.Equal(28, result.Chapters);
                 Assert.Equal(chapters.Sum(c => c.Sections.Count(s => s.Formula is not null)), result.Formulas);
                 Assert.True(result.Screenshots > 5);
                 Assert.True(result.Pages >= 27);

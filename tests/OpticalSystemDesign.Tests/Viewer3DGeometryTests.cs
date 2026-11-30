@@ -18,6 +18,7 @@ using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core;
 using OpticalSystemDesign.Core.Coordinates;
+using OpticalSystemDesign.Core.Domain;
 using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.Geometries;
 using OpticalSystemDesign.Core.Visualization;
@@ -860,6 +861,93 @@ public sealed class Viewer3DGeometryTests
                 window.Close(); UiLocalization.Apply(previousLanguage); DisplayTypography.Configure(new AppSettings());
             }
             return true;
+        }, CancellationToken.None);
+    }
+
+    [Theory]
+    [InlineData(OpticSceneViewPreset.Front, SurfaceEdgeMode.SquareToNext)]
+    [InlineData(OpticSceneViewPreset.Back, SurfaceEdgeMode.SquareToNext)]
+    [InlineData(OpticSceneViewPreset.Front, SurfaceEdgeMode.DirectToNext)]
+    [InlineData(OpticSceneViewPreset.Back, SurfaceEdgeMode.DirectToNext)]
+    public async Task SideViewConnectsTheActualMechanicalRims(OpticSceneViewPreset preset, SurfaceEdgeMode edgeMode)
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(Viewer3DGeometryTests));
+        await session.Dispatch(async () =>
+        {
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+            using var app = WorkbenchApplication.Create();
+            var dto = await app.Visualization.BuildSceneAsync(new VisualizationRequestDto(
+                SceneDimension.ThreeDimensional, RayCount: 0));
+            var optic = Optic.CreateDemo();
+            var front = optic.SurfaceGroup.Items[2];
+            var back = optic.SurfaceGroup.Items[3];
+            front.SemiDiameter = 5; back.SemiDiameter = 3;
+            front.MechanicalSemiDiameter = back.MechanicalSemiDiameter = 7;
+            front.ChipZone = back.ChipZone = 0;
+            front.Drawing = new(EdgeMode: edgeMode);
+            var source = WorkbenchMapper.ToScene3Dto(new Layout2DBuilder(optic).Build3D(
+                options: new LayoutBuildOptions(FirstSurface: 2, LastSurface: 3, RayCount: 0)));
+            dto = dto with { ThreeDimensional = source };
+            var element = Assert.Single(source.LensElements);
+            var control = new OpticSceneControl
+            {
+                Scene = dto, ViewMode = OpticSceneViewMode.ThreeDimensional,
+                VisualStyle = OpticSceneVisualStyle.OpticalLayout,
+                RenderMode = OpticSceneRenderMode.Wireframe, ShowRays = false, ShowScaleBar = false
+            };
+            var window = new Window { Content = control, Width = 800, Height = 420 };
+            try
+            {
+                window.Show(); control.SetViewPreset(preset); Tick(window);
+                var fit = control.SequentialFit(source, control.Bounds.Width - 68, control.Bounds.Height - 68)!;
+                Point Project(ScenePoint3Dto point)
+                {
+                    var direction = control.ProjectDirectionToView(new(point.X - fit.Center.X,
+                        point.Y - fit.Center.Y, point.Z - fit.Center.Z));
+                    return new Point(control.Bounds.Width / 2 + direction.X * fit.Scale,
+                        control.Bounds.Height / 2 + direction.Y * fit.Scale);
+                }
+                var visible = RenderPixels(control);
+                Capture(window, $"mechanical-edges-{edgeMode}-{preset}.png");
+                control.Scene = dto with { ThreeDimensional = source with
+                { Surfaces = source.Surfaces.Select(s => s with { HideEdges = true }).ToArray() } };
+                Tick(window);
+                var hidden = RenderPixels(control);
+                foreach (var upper in new[] { true, false })
+                {
+                    var start = upper ? element.FrontRim.MaxBy(p => p.Y)! : element.FrontRim.MinBy(p => p.Y)!;
+                    var end = upper ? element.BackRim.MaxBy(p => p.Y)! : element.BackRim.MinBy(p => p.Y)!;
+                    AssertSegmentVisible(Project(start), Project(end));
+                    if (edgeMode == SurfaceEdgeMode.SquareToNext)
+                    {
+                        var clear = source.Surfaces.Single(s => s.SurfaceNumber == 3).MeridianY;
+                        AssertSegmentVisible(Project(upper ? clear[^1] : clear[0]), Project(end));
+                        var frontClear = source.Surfaces.Single(s => s.SurfaceNumber == 2).MeridianY;
+                        var first = Project(upper ? frontClear[^1] : frontClear[0]);
+                        var last = Project(upper ? clear[^1] : clear[0]);
+                        for (var index = 1; index < 5; index++)
+                        {
+                            var point = first + (last - first) * (index / 5d);
+                            Assert.Equal(0, ChangedPixels(visible, hidden, 800,
+                                new PixelRect((int)point.X - 1, (int)point.Y - 1, 3, 3)));
+                        }
+                    }
+                }
+                // Rendering and hiding edges must retain the original optical geometry.
+                Assert.Same(element, control.Scene.ThreeDimensional!.LensElements[0]);
+                Assert.Equal(5, front.SemiDiameter); Assert.Equal(3, back.SemiDiameter);
+                void AssertSegmentVisible(Point start, Point end)
+                {
+                    for (var index = 1; index < 5; index++)
+                    {
+                        var point = start + (end - start) * (index / 5d);
+                        var region = new PixelRect((int)point.X - 1, (int)point.Y - 1, 3, 3);
+                        Assert.True(ChangedPixels(visible, hidden, 800, region) > 0,
+                            $"Missing mechanical edge at {point}, {edgeMode}/{preset}.");
+                    }
+                }
+            }
+            finally { window.Close(); }
         }, CancellationToken.None);
     }
 

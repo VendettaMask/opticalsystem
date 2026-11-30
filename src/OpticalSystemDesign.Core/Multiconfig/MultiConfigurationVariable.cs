@@ -17,6 +17,7 @@ public sealed record MultiConfigurationVariable(int ConfigurationIndex, MultiCon
             if (variable is null || variable.Operand is null || !rows.Contains(variable.Operand)
                 || variable.ConfigurationIndex < 0 || variable.ConfigurationIndex >= configurations.Count)
                 throw new ArgumentException("多配置变量必须引用现有行和配置。");
+            if (variable.Operand.IsDiscrete) throw new NotSupportedException("Discrete system operands cannot be continuous optimization variables.");
             EnsureEditable(variable.Operand, configurations[variable.ConfigurationIndex]);
         }
     }
@@ -59,6 +60,7 @@ public sealed record MultiConfigurationVariable(int ConfigurationIndex, MultiCon
 
     public IOptimizationVariable Create(Optic optic, Action changed)
     {
+        if (Operand.IsDiscrete) throw new NotSupportedException("Discrete system operands cannot be continuous optimization variables.");
         EnsureEditable(Operand, optic);
         if (Operand.IsSystemParameter)
         {
@@ -66,7 +68,7 @@ public sealed record MultiConfigurationVariable(int ConfigurationIndex, MultiCon
             var range = Math.Max(Operand.Kind is MultiConfigurationOperandKind.FieldX or MultiConfigurationOperandKind.FieldY ? 10 : 1,
                 2 * Math.Abs(initialValue));
             var minimum = Operand.Kind == MultiConfigurationOperandKind.Wavelength ? .001
-                : Operand.Kind is MultiConfigurationOperandKind.FieldWeight or MultiConfigurationOperandKind.WavelengthWeight ? 0 : initialValue - range;
+                : Operand.Kind is MultiConfigurationOperandKind.FieldWeight or MultiConfigurationOperandKind.WavelengthWeight or MultiConfigurationOperandKind.ApodizationFactor ? 0 : initialValue - range;
             var maximum = initialValue + range;
             return new DelegateVariable($"配置 {ConfigurationIndex + 1} {MultiConfigurationOperand.Code(Operand.Kind)} {Operand.SurfaceNumber}",
                 () => Operand.Read(optic), value => { Operand.WriteSystemValue(optic, value); changed(); },

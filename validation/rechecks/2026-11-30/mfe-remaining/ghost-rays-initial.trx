@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b26ae657-3fe8-4ac4-a39a-d86f0b6126b2" name="optics@LAPTOP-G4BBBCS0 2026-11-30 13:39:18" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T13:39:18.0568637+08:00" queuing="2026-11-30T13:39:18.0568638+08:00" start="2026-11-30T13:39:13.7725331+08:00" finish="2026-11-30T13:39:18.1224548+08:00" />
+  <TestSettings name="default" id="d9bbab48-8982-4181-8679-9233a312fd87">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_13_39_18" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="fb322601-2f98-4411-bd0a-e64a0e69f4b0" testId="d13f9a79-bf1a-e0f7-6b1f-ef0893e9ea51" testName="OpticalSystemDesign.Tests.GhostRayOperandTests.ParallelPlateGhostHasAnalyticalCoordinatesAndFresnelPower(code: &quot;GPRX&quot;, expected: 0.29999999999999999)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0003766" startTime="2026-11-30T13:39:18.0410110+08:00" endTime="2026-11-30T13:39:18.0413342+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb322601-2f98-4411-bd0a-e64a0e69f4b0" />
+    <UnitTestResult executionId="363d3174-060d-4815-9f44-f01541bd990b" testId="4bdfdbed-fdf1-d25d-abbc-73bb67926ebe" testName="OpticalSystemDesign.Tests.GhostRayOperandTests.InvalidBounceOrderAndVignettedPathsNeverReturnADirectRay" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0006695" startTime="2026-11-30T13:39:18.0459723+08:00" endTime="2026-11-30T13:39:18.0459998+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="363d3174-060d-4815-9f44-f01541bd990b" />
+    <UnitTestResult executionId="eaa53d08-8439-4a88-bb53-f25a2aac06e3" testId="77e31d87-cc40-9385-2741-d9a2bd5de129" testName="OpticalSystemDesign.Tests.GhostRayOperandTests.IncidenceCanAddressTheOriginalFinalLegOrAnExplicitGhostSurface(target: 3, expected: 6.6477770928286137)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0008299" startTime="2026-11-30T13:39:17.7749824+08:00" endTime="2026-11-30T13:39:17.7750748+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eaa53d08-8439-4a88-bb53-f25a2aac06e3" />
+    <UnitTestResult executionId="e29f3a39-df4a-46b0-8a42-ec692844be06" testId="7ea433c5-597f-c16c-6d6d-13634681377f" testName="OpticalSystemDesign.Tests.GhostRayOperandTests.ParallelPlateGhostHasAnalyticalCoordinatesAndFresnelPower(code: &quot;GPRT&quot;, expected: 0.00147456)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0001766" startTime="2026-11-30T13:39:18.0458352+08:00" endTime="2026-11-30T13:39:18.0458802+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e29f3a39-df4a-46b0-8a42-ec692844be06" />
+    <UnitTestResult executionId="2f0a5075-1d83-4c18-8a04-da4075219058" testId="7d539523-2152-f472-0613-08db3444c080" testName="OpticalSystemDesign.Tests.GhostRayOperandTests.ParallelPlateGhostHasAnalyticalCoordinatesAndFresnelPower(code: &quot;GPRY&quot;, expected: -0.40000000000000002)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0003208" startTime="2026-11-30T13:39:18.0406049+08:00" endTime="2026-11-30T13:39:18.0409245+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f0a5075-1d83-4c18-8a04-da4075219058" />
+    <UnitTestResult executionId="37a6a581-b38d-4a53-9f7a-84c375353e6d" testId="8e63aebb-e3ed-c50c-089b-0be3722afc3a" testName="OpticalSystemDesign.Tests.GhostRayOperandTests.ProjectAndEditorKeepThePhysicalGhostParameters(code: &quot;GPRY&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0075673" startTime="2026-11-30T13:39:18.0244050+08:00" endTime="2026-11-30T13:39:18.0321060+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="37a6a581-b38d-4a53-9f7a-84c375353e6d" />
+    <UnitTestResult executionId="9de6d26c-583d-4b65-9fb3-8f9dc9dd78b8" testId="f427d9de-1545-0a27-65c6-fb067ae69a56" testName="OpticalSystemDesign.Tests.GhostRayOperandTests.IncidenceCanAddressTheOriginalFinalLegOrAnExplicitGhostSurface(target: 0, expected: 10)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002335" startTime="2026-11-30T13:39:17.7755026+08:00" endTime="2026-11-30T13:39:17.7755393+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9de6d26c-583d-4b65-9fb3-8f9dc9dd78b8" />
+    <UnitTestResult executionId="8498edbf-cb53-4590-8f64-0c9279c6a069" testId="740492a2-32a9-6ef2-cf7f-8489385a2889" testName="OpticalSystemDesign.Tests.GhostRayOperandTests.IncidenceCanAddressTheOriginalFinalLegOrAnExplicitGhostSurface(target: -5, expected: 6.6477770928286137)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0745049" startTime="2026-11-30T13:39:17.7047375+08:00" endTime="2026-11-30T13:39:17.7684460+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8498edbf-cb53-4590-8f64-0c9279c6a069" />
+    <UnitTestResult executionId="207fcd9c-22aa-4b35-833e-d6cddd6cf268" testId="c2f2960e-77c8-3f8a-4634-bab2d0ba9ed6" testName="OpticalSystemDesign.Tests.GhostRayOperandTests.ProjectAndEditorKeepThePhysicalGhostParameters(code: &quot;GPRX&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0090442" startTime="2026-11-30T13:39:18.0150080+08:00" endTime="2026-11-30T13:39:18.0243062+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="207fcd9c-22aa-4b35-833e-d6cddd6cf268" />
+    <UnitTestResult executionId="a760f4b0-54ec-4e7e-a3ca-3a94ae146176" testId="23533724-3bb4-8e1e-1fa0-3a63abe3d165" testName="OpticalSystemDesign.Tests.GhostRayOperandTests.ProjectAndEditorKeepThePhysicalGhostParameters(code: &quot;GAOI&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.2432469" startTime="2026-11-30T13:39:17.7762133+08:00" endTime="2026-11-30T13:39:18.0146801+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a760f4b0-54ec-4e7e-a3ca-3a94ae146176" />
+    <UnitTestResult executionId="51a9ff88-1e17-4992-8690-be9c5035d875" testId="3b90e01f-5996-893c-42cb-68f500b94718" testName="OpticalSystemDesign.Tests.GhostRayOperandTests.ProjectAndEditorKeepThePhysicalGhostParameters(code: &quot;GPRT&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0075821" startTime="2026-11-30T13:39:18.0322146+08:00" endTime="2026-11-30T13:39:18.0399462+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="51a9ff88-1e17-4992-8690-be9c5035d875" />
+    <UnitTestResult executionId="30e87133-fe0d-4678-a27a-e29228013438" testId="2a2bb915-be76-7f36-7995-48a81c07ac14" testName="OpticalSystemDesign.Tests.GhostRayOperandTests.RealGhostRayTraversesTheGlassThreeTimesAndLeavesThePrescriptionUntouched" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0038630" startTime="2026-11-30T13:39:18.0460677+08:00" endTime="2026-11-30T13:39:18.0461384+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="30e87133-fe0d-4678-a27a-e29228013438" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.GhostRayOperandTests.ParallelPlateGhostHasAnalyticalCoordinatesAndFresnelPower(code: &quot;GPRX&quot;, expected: 0.29999999999999999)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d13f9a79-bf1a-e0f7-6b1f-ef0893e9ea51">
+      <Execution id="fb322601-2f98-4411-bd0a-e64a0e69f4b0" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GhostRayOperandTests" name="ParallelPlateGhostHasAnalyticalCoordinatesAndFresnelPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GhostRayOperandTests.IncidenceCanAddressTheOriginalFinalLegOrAnExplicitGhostSurface(target: 0, expected: 10)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f427d9de-1545-0a27-65c6-fb067ae69a56">
+      <Execution id="9de6d26c-583d-4b65-9fb3-8f9dc9dd78b8" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GhostRayOperandTests" name="IncidenceCanAddressTheOriginalFinalLegOrAnExplicitGhostSurface" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GhostRayOperandTests.ProjectAndEditorKeepThePhysicalGhostParameters(code: &quot;GAOI&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="23533724-3bb4-8e1e-1fa0-3a63abe3d165">
+      <Execution id="a760f4b0-54ec-4e7e-a3ca-3a94ae146176" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GhostRayOperandTests" name="ProjectAndEditorKeepThePhysicalGhostParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GhostRayOperandTests.ProjectAndEditorKeepThePhysicalGhostParameters(code: &quot;GPRY&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8e63aebb-e3ed-c50c-089b-0be3722afc3a">
+      <Execution id="37a6a581-b38d-4a53-9f7a-84c375353e6d" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GhostRayOperandTests" name="ProjectAndEditorKeepThePhysicalGhostParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GhostRayOperandTests.ParallelPlateGhostHasAnalyticalCoordinatesAndFresnelPower(code: &quot;GPRT&quot;, expected: 0.00147456)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7ea433c5-597f-c16c-6d6d-13634681377f">
+      <Execution id="e29f3a39-df4a-46b0-8a42-ec692844be06" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GhostRayOperandTests" name="ParallelPlateGhostHasAnalyticalCoordinatesAndFresnelPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GhostRayOperandTests.ProjectAndEditorKeepThePhysicalGhostParameters(code: &quot;GPRT&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3b90e01f-5996-893c-42cb-68f500b94718">
+      <Execution id="51a9ff88-1e17-4992-8690-be9c5035d875" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GhostRayOperandTests" name="ProjectAndEditorKeepThePhysicalGhostParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GhostRayOperandTests.RealGhostRayTraversesTheGlassThreeTimesAndLeavesThePrescriptionUntouched" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="2a2bb915-be76-7f36-7995-48a81c07ac14">
+      <Execution id="30e87133-fe0d-4678-a27a-e29228013438" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GhostRayOperandTests" name="RealGhostRayTraversesTheGlassThreeTimesAndLeavesThePrescriptionUntouched" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GhostRayOperandTests.IncidenceCanAddressTheOriginalFinalLegOrAnExplicitGhostSurface(target: 3, expected: 6.6477770928286137)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="77e31d87-cc40-9385-2741-d9a2bd5de129">
+      <Execution id="eaa53d08-8439-4a88-bb53-f25a2aac06e3" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GhostRayOperandTests" name="IncidenceCanAddressTheOriginalFinalLegOrAnExplicitGhostSurface" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GhostRayOperandTests.InvalidBounceOrderAndVignettedPathsNeverReturnADirectRay" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4bdfdbed-fdf1-d25d-abbc-73bb67926ebe">
+      <Execution id="363d3174-060d-4815-9f44-f01541bd990b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GhostRayOperandTests" name="InvalidBounceOrderAndVignettedPathsNeverReturnADirectRay" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GhostRayOperandTests.ParallelPlateGhostHasAnalyticalCoordinatesAndFresnelPower(code: &quot;GPRY&quot;, expected: -0.40000000000000002)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7d539523-2152-f472-0613-08db3444c080">
+      <Execution id="2f0a5075-1d83-4c18-8a04-da4075219058" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GhostRayOperandTests" name="ParallelPlateGhostHasAnalyticalCoordinatesAndFresnelPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GhostRayOperandTests.ProjectAndEditorKeepThePhysicalGhostParameters(code: &quot;GPRX&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c2f2960e-77c8-3f8a-4634-bab2d0ba9ed6">
+      <Execution id="207fcd9c-22aa-4b35-833e-d6cddd6cf268" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GhostRayOperandTests" name="ProjectAndEditorKeepThePhysicalGhostParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GhostRayOperandTests.IncidenceCanAddressTheOriginalFinalLegOrAnExplicitGhostSurface(target: -5, expected: 6.6477770928286137)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="740492a2-32a9-6ef2-cf7f-8489385a2889">
+      <Execution id="8498edbf-cb53-4590-8f64-0c9279c6a069" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GhostRayOperandTests" name="IncidenceCanAddressTheOriginalFinalLegOrAnExplicitGhostSurface" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="d13f9a79-bf1a-e0f7-6b1f-ef0893e9ea51" executionId="fb322601-2f98-4411-bd0a-e64a0e69f4b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4bdfdbed-fdf1-d25d-abbc-73bb67926ebe" executionId="363d3174-060d-4815-9f44-f01541bd990b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="77e31d87-cc40-9385-2741-d9a2bd5de129" executionId="eaa53d08-8439-4a88-bb53-f25a2aac06e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7ea433c5-597f-c16c-6d6d-13634681377f" executionId="e29f3a39-df4a-46b0-8a42-ec692844be06" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7d539523-2152-f472-0613-08db3444c080" executionId="2f0a5075-1d83-4c18-8a04-da4075219058" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8e63aebb-e3ed-c50c-089b-0be3722afc3a" executionId="37a6a581-b38d-4a53-9f7a-84c375353e6d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f427d9de-1545-0a27-65c6-fb067ae69a56" executionId="9de6d26c-583d-4b65-9fb3-8f9dc9dd78b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="740492a2-32a9-6ef2-cf7f-8489385a2889" executionId="8498edbf-cb53-4590-8f64-0c9279c6a069" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c2f2960e-77c8-3f8a-4634-bab2d0ba9ed6" executionId="207fcd9c-22aa-4b35-833e-d6cddd6cf268" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="23533724-3bb4-8e1e-1fa0-3a63abe3d165" executionId="a760f4b0-54ec-4e7e-a3ca-3a94ae146176" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3b90e01f-5996-893c-42cb-68f500b94718" executionId="51a9ff88-1e17-4992-8690-be9c5035d875" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2a2bb915-be76-7f36-7995-48a81c07ac14" executionId="30e87133-fe0d-4678-a27a-e29228013438" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="12" executed="12" passed="12" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.98]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.53]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.55]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.93]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

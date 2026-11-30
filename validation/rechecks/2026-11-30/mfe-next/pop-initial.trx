@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="57dce2dc-26eb-418e-9ced-2ba4bd5504af" name="optics@LAPTOP-G4BBBCS0 2026-11-30 15:48:32" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T15:48:32.4511027+08:00" queuing="2026-11-30T15:48:32.4511029+08:00" start="2026-11-30T15:48:27.7388849+08:00" finish="2026-11-30T15:48:32.4556018+08:00" />
+  <TestSettings name="default" id="80448053-9a27-4b98-8b09-f3b4af89c94b">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_15_48_32" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="8189c924-6430-47d3-b1c8-b4f514a281a6" testId="12cdfb1c-aa03-176e-def4-551463dbd787" testName="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.GaussianFreePropagationConservesPowerAndMatchesIndependentWaistLaw(distance: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0009547" startTime="2026-11-30T15:48:32.1954142+08:00" endTime="2026-11-30T15:48:32.1962995+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8189c924-6430-47d3-b1c8-b4f514a281a6" />
+    <UnitTestResult executionId="9be8e8a9-0ea4-4164-83ab-6c92c8054907" testId="b19a55e2-49a3-3a86-08a3-b06e14ec1829" testName="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.GaussianFreePropagationConservesPowerAndMatchesIndependentWaistLaw(distance: 20)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0267579" startTime="2026-11-30T15:48:32.1686553+08:00" endTime="2026-11-30T15:48:32.1952955+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9be8e8a9-0ea4-4164-83ab-6c92c8054907" />
+    <UnitTestResult executionId="179321ba-023f-4c13-b6bc-2bbd124f24a1" testId="0e296744-4e20-da39-8c9b-9d4d43170f46" testName="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.SharedModeTwoPhaseFocusesActualComplexField" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1154615" startTime="2026-11-30T15:48:32.2591395+08:00" endTime="2026-11-30T15:48:32.3745272+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="179321ba-023f-4c13-b6bc-2bbd124f24a1" />
+    <UnitTestResult executionId="c3631611-f4a7-4461-af6e-19ddaf667d51" testId="088aec83-36fc-bf5f-dfa2-7e9e0c347936" testName="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.RealApertureReducesPowerInsteadOfNormalizingItAway" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0513676" startTime="2026-11-30T15:48:31.9892780+08:00" endTime="2026-11-30T15:48:32.0303433+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c3631611-f4a7-4461-af6e-19ddaf667d51" />
+    <UnitTestResult executionId="dfb393dd-e25d-497e-86b2-01b8a1992767" testId="55f63b0c-6da2-7f58-44fe-1d8722f41c13" testName="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.CoherentOverlapUsesNormalizedReceiverWithoutRenormalizingSource(receiverRadius: 0.10000000000000001, offset: 0.029999999999999999)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0017486" startTime="2026-11-30T15:48:32.0375224+08:00" endTime="2026-11-30T15:48:32.0375498+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dfb393dd-e25d-497e-86b2-01b8a1992767" />
+    <UnitTestResult executionId="a55c16a7-3bee-426a-b2a3-d1342d7e317c" testId="a5ae5789-9550-4cf6-4128-5a9610ac5754" testName="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.GaussianFreePropagationConservesPowerAndMatchesIndependentWaistLaw(distance: 50)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0625883" startTime="2026-11-30T15:48:32.1963587+08:00" endTime="2026-11-30T15:48:32.2589961+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a55c16a7-3bee-426a-b2a3-d1342d7e317c" />
+    <UnitTestResult executionId="7b0007f7-4d35-4c1c-a922-82d26cbe3e34" testId="939a2d7e-2add-0397-479a-62e3a9ca08da" testName="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.PhysicalInterfacesAndUnresolvedDomainsFailExplicitly" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1314345" startTime="2026-11-30T15:48:32.0376279+08:00" endTime="2026-11-30T15:48:32.1685043+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7b0007f7-4d35-4c1c-a922-82d26cbe3e34" />
+    <UnitTestResult executionId="f4a8bf91-d4ac-4e70-9e17-8965764c0aff" testId="47be9fad-79c3-d154-a8fe-5a4c7094864e" testName="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.CoherentOverlapUsesNormalizedReceiverWithoutRenormalizingSource(receiverRadius: 0.10000000000000001, offset: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0020255" startTime="2026-11-30T15:48:32.0374312+08:00" endTime="2026-11-30T15:48:32.0374639+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f4a8bf91-d4ac-4e70-9e17-8965764c0aff" />
+    <UnitTestResult executionId="443a0ad6-3092-41dc-88ce-7ad313d72dff" testId="c6634b14-f5ca-ecf8-6f9b-aeef53210043" testName="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.CoherentOverlapUsesNormalizedReceiverWithoutRenormalizingSource(receiverRadius: 0.20000000000000001, offset: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0025499" startTime="2026-11-30T15:48:32.0368861+08:00" endTime="2026-11-30T15:48:32.0369448+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="443a0ad6-3092-41dc-88ce-7ad313d72dff" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.SharedModeTwoPhaseFocusesActualComplexField" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0e296744-4e20-da39-8c9b-9d4d43170f46">
+      <Execution id="179321ba-023f-4c13-b6bc-2bbd124f24a1" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests" name="SharedModeTwoPhaseFocusesActualComplexField" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.GaussianFreePropagationConservesPowerAndMatchesIndependentWaistLaw(distance: 50)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a5ae5789-9550-4cf6-4128-5a9610ac5754">
+      <Execution id="a55c16a7-3bee-426a-b2a3-d1342d7e317c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests" name="GaussianFreePropagationConservesPowerAndMatchesIndependentWaistLaw" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.GaussianFreePropagationConservesPowerAndMatchesIndependentWaistLaw(distance: 20)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b19a55e2-49a3-3a86-08a3-b06e14ec1829">
+      <Execution id="9be8e8a9-0ea4-4164-83ab-6c92c8054907" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests" name="GaussianFreePropagationConservesPowerAndMatchesIndependentWaistLaw" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.CoherentOverlapUsesNormalizedReceiverWithoutRenormalizingSource(receiverRadius: 0.10000000000000001, offset: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="47be9fad-79c3-d154-a8fe-5a4c7094864e">
+      <Execution id="f4a8bf91-d4ac-4e70-9e17-8965764c0aff" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests" name="CoherentOverlapUsesNormalizedReceiverWithoutRenormalizingSource" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.GaussianFreePropagationConservesPowerAndMatchesIndependentWaistLaw(distance: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="12cdfb1c-aa03-176e-def4-551463dbd787">
+      <Execution id="8189c924-6430-47d3-b1c8-b4f514a281a6" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests" name="GaussianFreePropagationConservesPowerAndMatchesIndependentWaistLaw" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.PhysicalInterfacesAndUnresolvedDomainsFailExplicitly" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="939a2d7e-2add-0397-479a-62e3a9ca08da">
+      <Execution id="7b0007f7-4d35-4c1c-a922-82d26cbe3e34" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests" name="PhysicalInterfacesAndUnresolvedDomainsFailExplicitly" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.CoherentOverlapUsesNormalizedReceiverWithoutRenormalizingSource(receiverRadius: 0.10000000000000001, offset: 0.029999999999999999)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="55f63b0c-6da2-7f58-44fe-1d8722f41c13">
+      <Execution id="dfb393dd-e25d-497e-86b2-01b8a1992767" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests" name="CoherentOverlapUsesNormalizedReceiverWithoutRenormalizingSource" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.CoherentOverlapUsesNormalizedReceiverWithoutRenormalizingSource(receiverRadius: 0.20000000000000001, offset: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c6634b14-f5ca-ecf8-6f9b-aeef53210043">
+      <Execution id="443a0ad6-3092-41dc-88ce-7ad313d72dff" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests" name="CoherentOverlapUsesNormalizedReceiverWithoutRenormalizingSource" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests.RealApertureReducesPowerInsteadOfNormalizingItAway" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="088aec83-36fc-bf5f-dfa2-7e9e0c347936">
+      <Execution id="c3631611-f4a7-4461-af6e-19ddaf667d51" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.PhysicalOpticsPropagationTests" name="RealApertureReducesPowerInsteadOfNormalizingItAway" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="12cdfb1c-aa03-176e-def4-551463dbd787" executionId="8189c924-6430-47d3-b1c8-b4f514a281a6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b19a55e2-49a3-3a86-08a3-b06e14ec1829" executionId="9be8e8a9-0ea4-4164-83ab-6c92c8054907" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0e296744-4e20-da39-8c9b-9d4d43170f46" executionId="179321ba-023f-4c13-b6bc-2bbd124f24a1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="088aec83-36fc-bf5f-dfa2-7e9e0c347936" executionId="c3631611-f4a7-4461-af6e-19ddaf667d51" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="55f63b0c-6da2-7f58-44fe-1d8722f41c13" executionId="dfb393dd-e25d-497e-86b2-01b8a1992767" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a5ae5789-9550-4cf6-4128-5a9610ac5754" executionId="a55c16a7-3bee-426a-b2a3-d1342d7e317c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="939a2d7e-2add-0397-479a-62e3a9ca08da" executionId="7b0007f7-4d35-4c1c-a922-82d26cbe3e34" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="47be9fad-79c3-d154-a8fe-5a4c7094864e" executionId="f4a8bf91-d4ac-4e70-9e17-8965764c0aff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c6634b14-f5ca-ecf8-6f9b-aeef53210043" executionId="443a0ad6-3092-41dc-88ce-7ad313d72dff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="9" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.30]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.88]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.90]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.32]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

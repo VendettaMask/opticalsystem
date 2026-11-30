@@ -474,13 +474,13 @@ public sealed class ZemaxImportTests
                 .Distinct(StringComparer.Ordinal)
                 .Count());
         Assert.Equal(
-            341,
+            371,
             ZemaxOperandRegistry.Descriptors.Count(
                 descriptor => descriptor.SupportLevel == ZemaxOperandSupportLevel.Executable));
         Assert.True(ZemaxOperandRegistry.TryGet("DISA", out var descriptor));
         Assert.Equal(ZemaxOperandSupportLevel.Executable, descriptor.SupportLevel);
         Assert.Equal(8, descriptor.Parameters.Count);
-        Assert.Equal(ZemaxOperandSupportLevel.CompatibilityOnly, ZemaxOperandRegistry.Get("DISC").SupportLevel);
+        Assert.Equal(ZemaxOperandSupportLevel.Executable, ZemaxOperandRegistry.Get("DISC").SupportLevel);
         var thicknessDescriptor = ZemaxOperandRegistry.Get("TTHI");
         Assert.Equal(ZemaxOperandSupportLevel.Executable, thicknessDescriptor.SupportLevel);
         Assert.Equal(new[] { "Int1", "Int2", "Data1", "Data2", "Data3", "Data4" }, thicknessDescriptor.ParameterSlots);
@@ -2101,11 +2101,10 @@ public sealed class ZemaxImportTests
         Assert.Equal(ApertureKind.FloatByStopSize, optic.Aperture.Kind);
         Assert.Equal(4, optic.Aperture.Value, precision: 12);
         Assert.Equal(8, optic.Paraxial.EstimateEntrancePupilDiameter(), precision: 12);
-        var exported = OpticalFormatCatalog.Export(optic, ".zmx");
-        Assert.Contains("FLOA", exported, StringComparison.Ordinal);
-        Assert.Equal(
-            ApertureKind.FloatByStopSize,
-            OpticalFormatCatalog.Import(exported, ".zmx").Aperture.Kind);
+        // Imported coordinate dependencies now survive natively; the existing text exporter
+        // explicitly refuses to discard them. A plain floating stop still round-trips below.
+        Assert.Contains("STAROPT", Assert.Throws<NotSupportedException>(() => OpticalFormatCatalog.Export(optic, ".zmx")).Message);
+        Assert.Equal(ApertureKind.FloatByStopSize, Optic.FromSnapshot(optic.ToSnapshot()).Aperture.Kind);
         var reference = optic.SurfaceGroup.Items[2];
         Assert.IsType<CoordinateReferenceInteractionModel>(reference.InteractionModel);
         Assert.Equal("N-BK7", reference.MaterialBefore.Name);

@@ -1,0 +1,2882 @@
+[
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"wavelength\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008941",
+    "Run": "psf-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0015119",
+    "Run": "psf-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase",
+    "Outcome": "Passed",
+    "Duration": "00:00:02.0185124",
+    "Run": "psf-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 23)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0036814",
+    "Run": "psf-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.NativeLensMapsItsFourIndependentRadiiAndRetainsTheOriginalPsfMode",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0250245",
+    "Run": "psf-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CancelledFieldsAreNotAmplifiedFromRoundoffToFullPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0108754",
+    "Run": "psf-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.IndependentSourcesDoNotInterfereAndPsfNormalizationDoesNotDependOnTheOrdinaryPixelCheckbox",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0022632",
+    "Run": "psf-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.ScalarPhaseSamplingSurvivesSplitsAndDatabaseReplayWithoutEnablingJonesTransport",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2032312",
+    "Run": "psf-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"polarization\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0009851",
+    "Run": "psf-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.9776327",
+    "Run": "psf-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"index\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002298",
+    "Run": "psf-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PixelCentreScalarPhaseUsesOpticalPathAndDoesNotPretendToBeAJonesComponent",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0028120",
+    "Run": "psf-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.StokesRotationCircularStateAndUnpolarizedModesArePhysical",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007887",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"thickness\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0000764",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.FiniteCoherenceDoesNotConsumeGeometricSpectralOrSobolEmissionSamples",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0143687",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CircularAngularPupilProducesTheAnalyticalAiryProfile",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.3452351",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BulkAbsorptionIsBeerLambertAndUnpolarizedTransverseBasisIsNonsingular",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007231",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 160)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4619602",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0785512",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 3.5, firstFace: 1, lastFace: 5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0217809",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"polarization\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005509",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2875624",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"negative\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0000213",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"zh-CN\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:04.3817430",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfSwitchDoesNotEnableJonesFresnelLossesOrAlterGeometry",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0826029",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.ExactCancellationAndInvalidSelectionsHaveNoFabricatedPhase",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010544",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: -179)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005615",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.DatabaseV3PreservesPhaseWavelengthsAndReconstructsExactlyTheSameDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2426970",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ActivePhaseBandwidthIgnoresZeroWeightAndUnusedSpectralBands",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0319658",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"CM\", scale: 10)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0009448",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 0, expected: 2)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002897",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.DisplayUsesFlatAnnuliAndBothFullRims",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0085459",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.ScalarPhaseSamplingSurvivesSplitsAndDatabaseReplayWithoutEnablingJonesTransport",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0705028",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 179)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002768",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.TotalInternalReflectionRetainsDifferentialJonesPhaseAndUnitPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0012482",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 90, expected: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0449306",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"index\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0001399",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 8)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003115",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DifferentSourcesAndDifferentWavelengthsDoNotInterfereWithoutAnExplicitSharedGroup",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0011449",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DatabaseV2ReconstructsJonesAndCoherentPixelsWhileLegacyV1RemainsReadable",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0016699",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 0.01)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4444655",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0015701",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.2187011",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.HighSagCapsRemainInsideTheAccelerationBounds",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005744",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 120)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5913581",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhaseRealizationsAreUniformAndSurviveInterfacesWithoutChangingNominalGeometry",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1320162",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolychromaticSourceSamplesDeclaredWeightsWithoutCrossWavelengthInterference",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1855901",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PixelCentrePhaseCancelsDifferentIntersectionsOnOnePlaneWave",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005454",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 2, firstFace: 1, lastFace: 2)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004579",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ImportedSourcesInterfereThroughTheirExplicitCommonGroup",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0446993",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PixelCentreScalarPhaseUsesOpticalPathAndDoesNotPretendToBeAJonesComponent",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0020106",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 30)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0706958",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PixelCentreCorrectionUsesTheStoredPhaseWavelength",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005356",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 5.5, firstFace: 4, lastFace: 3)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002642",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PhysicsBudgetAndUnsupportedRandomAmplitudePolicyFailExplicitly",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0443995",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhysicalWavelengthGroupBudgetDoesNotCountRepeatedRowsOrUnusedSpectralMetadata",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0020148",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalSavedRayCountCompletesWithEveryDetectorAndConservedPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:02.8611947",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.InvalidBandwidthIsRejectedAndZeroCoherenceKeepsTheLegacyDatabaseVersion",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0080546",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfWorkAndCancellationUseBoundedSceneWideControls",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005334",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: True)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1209659",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0074885",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003790",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.TaperIntersectionsWithTheCurvedCapAreRejectedEvenWhenTheTwoFacesDoNotOverlap",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0099954",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: True)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010738",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"MM\", scale: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003994",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"nan\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0000279",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.IndependentSourcesDoNotInterfereAndPsfNormalizationDoesNotDependOnTheOrdinaryPixelCheckbox",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0013103",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 180, expected: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005548",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.5806146",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.NativeLensMapsItsFourIndependentRadiiAndRetainsTheOriginalPsfMode",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0048424",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.MechanicalRadiusParticipatesInSceneIdentityAndNullDefaultsRemainCanonical",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0863549",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"ja-JP\")",
+    "Outcome": "Failed",
+    "Duration": "00:00:05.3023781",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"clear\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0033064",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"wavelength\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004472",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseDisplayKeepsWrappedAnglesHolesAndRawCsvMetadata",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0082618",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.SelectingOneSourceRetainsItsPhaseRealizationFromTheWholeSceneTrace",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0332649",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007607",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 23)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0024502",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 4.5, firstFace: 4, lastFace: 5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002175",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"domain\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0001861",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Dark\", language: \"en-US\")",
+    "Outcome": "Failed",
+    "Duration": "00:00:01.8333697",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CancelledFieldsAreNotAmplifiedFromRoundoffToFullPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0044165",
+    "Run": "psf-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateAcceptsLongReferenceChainThroughIndexedGraphPass",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0060038",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: \"MIRROR\", expected: Reflective)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0006661",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_CBLK\", parameters: \"NSOD 1 2\\nNSOD 2 3\\nNSOD 3 2\\n\", firstZ: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008593",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.OrdinaryRectangularDetectorsRetainSupportedPolarizationComponents",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005639",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: 3)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0522267",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0104002",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorAndSurfaceSourceBudgetsRejectUnsafeDocuments",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004706",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExampleTests.EveryBundledFileUsesLosslessNscInspectionAndReportsItsActualImportBoundary",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.8372231",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SeededRectangleSourceIsDeterministic",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0040022",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionDoesNotAllocateEmptyWavelengthPlanes",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0018377",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Cylinder)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0027154",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SourceSpectrumSamplingAndCrystalBranchSelectionMatchTheNativePrescription",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0063069",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: -3)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0046990",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NewTracerTerminatesMirrorCavityAtMaximumSegments",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007871",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.CancellationInterruptsAPausedTrace",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0043589",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StandardLensProducesTwoSolidBoundaryHitsAndReachesDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0023802",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.BranchLookupHandlesNonMonotonicChunksAndIndexesOnlyTheMatchingDatabase",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1223717",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.FrontOnlyDetectorIgnoresBacksideRay",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004328",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RepairedBundledScenesTraceWithFunctionalSamplingAndReopenTheirNativeSnapshots",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2610670",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonAbsorbingDetectorRecordsPowerAndAllowsRayToReachFollowingDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0021740",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Dark\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5020005",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ParameterPickupColumnZeroUsesTheSameParameterInsteadOfItsStaleCache",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004373",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Dark\", language: \"en-US\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:02.5796246",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonSequentialVisualizationReadsIndependentObjectsAndTraceTree",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0416168",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.AnalysisAndLayoutSessionsRemainIndependent",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1787062",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SobolDirectionsHaveKnownPointsAndDyadicStratification",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0082999",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Sphere)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003545",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitLayoutSessionIsCreatedOnceAndReusedUntilSceneChanges",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0208279",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.PausedTraceResumesWithExactlyTheSamePhysicalResult",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0039599",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.VariableCellsImportCurrentValuesAndKeepTheOriginalFlags",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0023910",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_SLEN\", parameters: \"NSOD 1 0\\nNSOD 2 0\\nNSOD 3 2\\nNSOD 4 2\\nNSOD 5 3\\n\"···, firstZ: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0048578",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceTransformUsesStableIdsAndZyxRotationChain",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002754",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ObjectHeaderAssetsAndInvalidReferencesAreDiagnosedWithoutPartialScenePublication",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0046872",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SwitchingModesDoesNotDirtyOrConvertScene",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010681",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.VisualizationDrawsEscapedSourceOnlyLayoutRays",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0157076",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"zh-CN\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:04.6437897",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceCyclesAndReferencedDeletesAreRejectedWithoutMutation",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0054121",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Box)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0006274",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Light\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5173141",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SequentialConversionPreservesCementedGlassGroupAsSharedInterfaces",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0634691",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SourceRadialSamplesAreDefensivelyCopied",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010238",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.ApplicationBranchNavigationReturnsParentChildrenAndRejectsAMissingId",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0125620",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionHonorsCancellation",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010705",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorPixelWavelengthBudgetRejectsUnsafeDocuments",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004626",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.CommentsRelativeReferencesAndPointSourcesPreserveWorldCoordinatesAndPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0318667",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"ja-JP\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:06.5097279",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StaleLayoutRaysAreHiddenUntilExplicitlyRequested",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2331367",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitSequentialConversionCreatesIndependentLensAndDetectorWithoutSource",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0083158",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DocumentCollectionsDoNotExposeMutableBackingLists",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003237",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.InvalidMaterialEditRollsBackAndSingleUndoRestoresAdd",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0047930",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.RefreshLayoutSessionRetracesEvenWhenCurrentSessionIsValid",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0259439",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateDetectsReferenceAndContainmentCyclesWithIndexedGraphPass",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004020",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.ApplicationPauseResumeAndCancellationPreserveThePublishedDatabase",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4196082",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StarOptVersionOneMigratesToEmptyIndependentScene",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0159596",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: \"ABSORB\", expected: Absorbing)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0021977",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.NativeTrueColorRgbIsRecoveredFromItsActualTristimulusData",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0339412",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_SPHE\", parameters: \"NSOD 1 2\\nNSOD 2 1\\n\", firstZ: -2)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004640",
+    "Run": "psf-regression.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"wavelength\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005648",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseDisplayKeepsWrappedAnglesHolesAndRawCsvMetadata",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0115288",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.DuplicateEditorWavelengthNumbersSelectTheSamePhysicalPsfBin",
+    "Outcome": "Failed",
+    "Duration": "00:00:00.1100112",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 179)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002584",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CircularAngularPupilProducesTheAnalyticalAiryProfile",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0496723",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.IndependentSourcesDoNotInterfereAndPsfNormalizationDoesNotDependOnTheOrdinaryPixelCheckbox",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0023362",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfWorkAndCancellationUseBoundedSceneWideControls",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008364",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Dark\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2929860",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"polarization\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0015106",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.2425696",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CancelledFieldsAreNotAmplifiedFromRoundoffToFullPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0037050",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.ScalarPhaseSamplingSurvivesDatabaseReplayWithoutEnablingJonesTransport",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0120261",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.ExactCancellationAndInvalidSelectionsHaveNoFabricatedPhase",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0014156",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.1373676",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Light\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.8450518",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfSwitchDoesNotEnableJonesFresnelLossesOrAlterGeometry",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0788355",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.FresnelChildrenInheritOneScalarCarrierAndUseThePhysicalIndexForOpticalPath",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0025899",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0017718",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 23)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0148984",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"index\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0001672",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 30)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0839651",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PixelCentreScalarPhaseUsesOpticalPathAndDoesNotPretendToBeAJonesComponent",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0014591",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: -179)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0006751",
+    "Run": "psf-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0017157",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.FresnelChildrenInheritOneScalarCarrierAndUseThePhysicalIndexForOpticalPath",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0025144",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"polarization\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0016005",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 23)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0151225",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 179)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002512",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.IndependentSourcesDoNotInterfereAndPsfNormalizationDoesNotDependOnTheOrdinaryPixelCheckbox",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0022813",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Dark\", language: \"en-US\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:02.1406404",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CancelledFieldsAreNotAmplifiedFromRoundoffToFullPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0043842",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.LocalUiTemplateReplacementTests.CompiledReplacementPreservesOpaqueValuesRepeatedSlotsAndLiteralBraces",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0159237",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.ExactCancellationAndInvalidSelectionsHaveNoFabricatedPhase",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0016028",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.DuplicateEditorWavelengthNumbersSelectTheSamePhysicalPsfBin",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5342829",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"wavelength\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005249",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Dark\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5286908",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: -179)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005843",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.ScalarPhaseSamplingSurvivesDatabaseReplayWithoutEnablingJonesTransport",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0064314",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 30)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0785956",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfSwitchDoesNotEnableJonesFresnelLossesOrAlterGeometry",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0860312",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"index\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0001477",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfWorkAndCancellationUseBoundedSceneWideControls",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008514",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PixelCentreScalarPhaseUsesOpticalPathAndDoesNotPretendToBeAJonesComponent",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0012224",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseDisplayKeepsWrappedAnglesHolesAndRawCsvMetadata",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0117395",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.9844253",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"ja-JP\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:06.5035489",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"zh-CN\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:04.0569829",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.1221998",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CircularAngularPupilProducesTheAnalyticalAiryProfile",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0462974",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Light\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5138227",
+    "Run": "psf-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.FresnelChildrenInheritOneScalarCarrierAndUseThePhysicalIndexForOpticalPath",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0017477",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 0, expected: 2)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002034",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"nan\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0000244",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitSequentialConversionCreatesIndependentLensAndDetectorWithoutSource",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0088936",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionDoesNotAllocateEmptyWavelengthPlanes",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0012802",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StaleLayoutRaysAreHiddenUntilExplicitlyRequested",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.3451960",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Dark\", language: \"en-US\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:02.1929873",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"thickness\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0001950",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SequentialConversionPreservesCementedGlassGroupAsSharedInterfaces",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0381767",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.DisplayUsesFlatAnnuliAndBothFullRims",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0173848",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorAndSurfaceSourceBudgetsRejectUnsafeDocuments",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0006012",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: \"ABSORB\", expected: Absorbing)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0021371",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RepairedBundledScenesTraceWithFunctionalSamplingAndReopenTheirNativeSnapshots",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.3667324",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ImportedSourcesInterfereThroughTheirExplicitCommonGroup",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0500693",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"polarization\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005051",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 0.10000000000000001)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0025382",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DatabaseV2ReconstructsJonesAndCoherentPixelsWhileLegacyV1RemainsReadable",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0028983",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.ExactCancellationAndInvalidSelectionsHaveNoFabricatedPhase",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0116104",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SourceRadialSamplesAreDefensivelyCopied",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0009657",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"index\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0001350",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterCompletesTheSavedRayBudgetAndConservesPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0151920",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.VariableCellsImportCurrentValuesAndKeepTheOriginalFlags",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0025311",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CancelledFieldsAreNotAmplifiedFromRoundoffToFullPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0041174",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"negative\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0000145",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Sphere)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003983",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolychromaticSourceSamplesDeclaredWeightsWithoutCrossWavelengthInterference",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2198717",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.StokesRotationCircularStateAndUnpolarizedModesArePhysical",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007485",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SourceSpectrumSamplingAndCrystalBranchSelectionMatchTheNativePrescription",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0052561",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.AnisotropicSamplingUsesThePlaneOfIncidenceAndUnchangedDirectionCosineWidths",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0087841",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateAcceptsLongReferenceChainThroughIndexedGraphPass",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0100560",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"zh-CN\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:03.9301894",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfSwitchDoesNotEnableJonesFresnelLossesOrAlterGeometry",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0792009",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OrdinaryPolarizationStillAllowsStochasticPowerTracingWhenPsfIsOff",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0467889",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.OrdinaryRectangularDetectorsRetainSupportedPolarizationComponents",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007857",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StandardLensProducesTwoSolidBoundaryHitsAndReachesDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0014888",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.LocalUiTemplateReplacementTests.CompiledReplacementPreservesOpaqueValuesRepeatedSlotsAndLiteralBraces",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0178268",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SobolDirectionsHaveKnownPointsAndDyadicStratification",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0180312",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NewTracerTerminatesMirrorCavityAtMaximumSegments",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0013574",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ActivePhaseBandwidthIgnoresZeroWeightAndUnusedSpectralBands",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0363223",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.InvalidAndUnimplementedScatteringCannotBecomeAnExecutableScene",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0100667",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0131347",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SeededRectangleSourceIsDeterministic",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0021007",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0094645",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorPixelWavelengthBudgetRejectsUnsafeDocuments",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003623",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.HighSagCapsRemainInsideTheAccelerationBounds",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0006334",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 5.5, firstFace: 4, lastFace: 3)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002037",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1630029",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 3.5, firstFace: 1, lastFace: 5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0356705",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.ScalarPhaseSamplingSurvivesDatabaseReplayWithoutEnablingJonesTransport",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0507618",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Light\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5127502",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExampleTests.EveryBundledFileUsesLosslessNscInspectionAndReportsItsActualImportBoundary",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4344213",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.3679445",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 2, firstFace: 1, lastFace: 2)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004968",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.NativeLensMapsItsFourIndependentRadiiAndRetainsTheOriginalPsfMode",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0060340",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonSequentialVisualizationReadsIndependentObjectsAndTraceTree",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0411749",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0268152",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PhysicsBudgetAndUnsupportedRandomAmplitudePolicyFailExplicitly",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0186153",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitLayoutSessionIsCreatedOnceAndReusedUntilSceneChanges",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0318154",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: 3)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0688648",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PixelCentrePhaseCancelsDifferentIntersectionsOnOnePlaneWave",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005192",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"ja-JP\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:07.3904353",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.CancellationInterruptsAPausedTrace",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0055885",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: True)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1342311",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.InvalidBandwidthIsRejectedAndZeroCoherenceKeepsTheLegacyDatabaseVersion",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0088543",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.ZeroWidthsAreSpecularAndGrazingScatteringStaysInTheOutgoingHemisphere",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0011571",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.CommentsRelativeReferencesAndPointSourcesPreserveWorldCoordinatesAndPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0397729",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 120)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.7081343",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 90, expected: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0500672",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceCyclesAndReferencedDeletesAreRejectedWithoutMutation",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0035884",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"clear\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0038753",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 4.5, firstFace: 4, lastFace: 5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0001649",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BulkAbsorptionIsBeerLambertAndUnpolarizedTransverseBasisIsNonsingular",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0035325",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SwitchingModesDoesNotDirtyOrConvertScene",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0016583",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Dark\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5044298",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhysicalWavelengthGroupBudgetDoesNotCountRepeatedRowsOrUnusedSpectralMetadata",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008270",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.ApplicationBranchNavigationReturnsParentChildrenAndRejectsAMissingId",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0181634",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_CBLK\", parameters: \"NSOD 1 2\\nNSOD 2 3\\nNSOD 3 2\\n\", firstZ: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0041247",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 160)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4921791",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.IndependentSourcesDoNotInterfereAndPsfNormalizationDoesNotDependOnTheOrdinaryPixelCheckbox",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0013286",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007524",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 23)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0121047",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonAbsorbingDetectorRecordsPowerAndAllowsRayToReachFollowingDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0045692",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_SPHE\", parameters: \"NSOD 1 2\\nNSOD 2 1\\n\", firstZ: -2)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0006299",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnknownScatteringPhaseIsBlockedAndDisabledScatteringDataIsRetained",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0006387",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ObjectHeaderAssetsAndInvalidReferencesAreDiagnosedWithoutPartialScenePublication",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0051505",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.NativeTrueColorRgbIsRecoveredFromItsActualTristimulusData",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0648584",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 179)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004978",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.MechanicalRadiusParticipatesInSceneIdentityAndNullDefaultsRemainCanonical",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1064345",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: -3)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0049876",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.PausedTraceResumesWithExactlyTheSamePhysicalResult",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0032256",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003496",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhaseRealizationsAreUniformAndSurviveInterfacesWithoutChangingNominalGeometry",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0986416",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.FiniteCoherenceDoesNotConsumeGeometricSpectralOrSobolEmissionSamples",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0150493",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 180, expected: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004277",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.1788870",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.KnownGaussianDirectionModelImportsItsActualParametersAndRetainsUnusedSavedSlots",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0462016",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0783580",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Box)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0006946",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 30)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0938127",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionHonorsCancellation",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008210",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PixelCentreScalarPhaseUsesOpticalPathAndDoesNotPretendToBeAJonesComponent",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0018199",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseDisplayKeepsWrappedAnglesHolesAndRawCsvMetadata",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0117514",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Cylinder)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0024362",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CircularAngularPupilProducesTheAnalyticalAiryProfile",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2701145",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: True)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005099",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.FrontOnlyDetectorIgnoresBacksideRay",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003908",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceTransformUsesStableIdsAndZyxRotationChain",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002075",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"wavelength\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004142",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterRetainsEveryInactiveGaussianFaceThroughEditingAndNativeReopen",
+    "Outcome": "Passed",
+    "Duration": "00:00:04.1121046",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0016429",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.VisualizationDrawsEscapedSourceOnlyLayoutRays",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0227973",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.AnalysisAndLayoutSessionsRemainIndependent",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1934045",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 0.01)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4622688",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"MM\", scale: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003937",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"domain\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0001632",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.TotalInternalReflectionRetainsDifferentialJonesPhaseAndUnitPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010372",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.6065761",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"CM\", scale: 10)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0006267",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateDetectsReferenceAndContainmentCyclesWithIndexedGraphPass",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003773",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 8)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003264",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_SLEN\", parameters: \"NSOD 1 0\\nNSOD 2 0\\nNSOD 3 2\\nNSOD 4 2\\nNSOD 5 3\\n\"···, firstZ: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0014303",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.TaperIntersectionsWithTheCurvedCapAreRejectedEvenWhenTheTwoFacesDoNotOverlap",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0063992",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DifferentSourcesAndDifferentWavelengthsDoNotInterfereWithoutAnExplicitSharedGroup",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0049930",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PixelCentreCorrectionUsesTheStoredPhaseWavelength",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004822",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: \"MIRROR\", expected: Reflective)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0006843",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DocumentCollectionsDoNotExposeMutableBackingLists",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003909",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.ApplicationPauseResumeAndCancellationPreserveThePublishedDatabase",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4352486",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfWorkAndCancellationUseBoundedSceneWideControls",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005201",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalSavedRayCountCompletesWithEveryDetectorAndConservedPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:03.4453491",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.DatabaseV3PreservesPhaseWavelengthsAndReconstructsExactlyTheSameDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2329439",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StarOptVersionOneMigratesToEmptyIndependentScene",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0153324",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.DuplicateEditorWavelengthNumbersSelectTheSamePhysicalPsfBin",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2547574",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.InvalidMaterialEditRollsBackAndSingleUndoRestoresAdd",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0094521",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.SelectingOneSourceRetainsItsPhaseRealizationFromTheWholeSceneTrace",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0300111",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: -179)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010450",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 0.25)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1891358",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.BranchLookupHandlesNonMonotonicChunksAndIndexesOnlyTheMatchingDatabase",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2083788",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ParameterPickupColumnZeroUsesTheSameParameterInsteadOfItsStaleCache",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004349",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.RefreshLayoutSessionRetracesEvenWhenCurrentSessionIsValid",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0238437",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1533628",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 0.5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0086538",
+    "Run": "psf-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Light\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5369815",
+    "Run": "psf-captures.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Dark\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5111548",
+    "Run": "psf-captures.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"zh-CN\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:04.6733872",
+    "Run": "psf-captures.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"ja-JP\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:06.8212325",
+    "Run": "psf-captures.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Dark\", language: \"en-US\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:02.5064457",
+    "Run": "psf-captures.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 30)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1528535",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"ja-JP\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:10.6717435",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 90, expected: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0876514",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StaleLayoutRaysAreHiddenUntilExplicitlyRequested",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5511822",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhysicalWavelengthGroupBudgetDoesNotCountRepeatedRowsOrUnusedSpectralMetadata",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007605",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonAbsorbingDetectorRecordsPowerAndAllowsRayToReachFollowingDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0054756",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_CBLK\", parameters: \"NSOD 1 2\\nNSOD 2 3\\nNSOD 3 2\\n\", firstZ: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0012566",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterCompletesTheSavedRayBudgetAndConservesPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0203498",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Sphere)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005089",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionDoesNotAllocateEmptyWavelengthPlanes",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0021049",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase(kind: \"medium\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0014143",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnknownScatteringPhaseIsBlockedAndDisabledScatteringDataIsRetained",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0013770",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.3065827",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SourceSpectrumSamplingAndCrystalBranchSelectionMatchTheNativePrescription",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0080427",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.AnalysisAndLayoutSessionsRemainIndependent",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4215394",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 0.25)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.3371030",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0291381",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitLayoutSessionIsCreatedOnceAndReusedUntilSceneChanges",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0355824",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.OrdinaryRectangularDetectorsRetainSupportedPolarizationComponents",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0009632",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.NativeTrueColorRgbIsRecoveredFromItsActualTristimulusData",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0896136",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.FrontOnlyDetectorIgnoresBacksideRay",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005508",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 8)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005401",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.FiniteCoherenceDoesNotConsumeGeometricSpectralOrSobolEmissionSamples",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0333595",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SourceRadialSamplesAreDefensivelyCopied",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0013966",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DifferentSourcesAndDifferentWavelengthsDoNotInterfereWithoutAnExplicitSharedGroup",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0022859",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.ApplicationBranchNavigationReturnsParentChildrenAndRejectsAMissingId",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0177699",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 23)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0025682",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.VisualizationDrawsEscapedSourceOnlyLayoutRays",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0241280",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterRetainsEveryInactiveGaussianFaceThroughEditingAndNativeReopen",
+    "Outcome": "Passed",
+    "Duration": "00:00:05.8699688",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0012464",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PixelCentreCorrectionUsesTheStoredPhaseWavelength",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007843",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"MM\", scale: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005754",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005185",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonSequentialVisualizationReadsIndependentObjectsAndTraceTree",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0461767",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfWorkAndCancellationUseBoundedSceneWideControls",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0009617",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 120)",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.0236000",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ImportedSourcesInterfereThroughTheirExplicitCommonGroup",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0806489",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ActivePhaseBandwidthIgnoresZeroWeightAndUnusedSpectralBands",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0947055",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0481966",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OrdinaryPolarizationStillAllowsStochasticPowerTracingWhenPsfIsOff",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0780230",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"clear\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0057750",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.ZeroWidthsAreSpecularAndGrazingScatteringStaysInTheOutgoingHemisphere",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0044001",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorAndSurfaceSourceBudgetsRejectUnsafeDocuments",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0031024",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: \"ABSORB\", expected: Absorbing)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0059649",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 0, expected: 2)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003458",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 2, firstFace: 1, lastFace: 2)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0006542",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StarOptVersionOneMigratesToEmptyIndependentScene",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0263058",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: \"MIRROR\", expected: Reflective)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010767",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.LocalUiTemplateReplacementTests.CompiledReplacementPreservesOpaqueValuesRepeatedSlotsAndLiteralBraces",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0301747",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"nan\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0000408",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.DatabaseV3PreservesPhaseWavelengthsAndReconstructsExactlyTheSameDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4170625",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PhysicsBudgetAndUnsupportedRandomAmplitudePolicyFailExplicitly",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0569698",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"wavelength\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007822",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfSwitchDoesNotEnableJonesFresnelLossesOrAlterGeometry",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0869062",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.DisplayUsesFlatAnnuliAndBothFullRims",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0222750",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.SelectingOneSourceRetainsItsPhaseRealizationFromTheWholeSceneTrace",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0760694",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SeededRectangleSourceIsDeterministic",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0067904",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NewTracerTerminatesMirrorCavityAtMaximumSegments",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0011915",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Dark\", language: \"en-US\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:03.7517270",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.DuplicateEditorWavelengthNumbersSelectTheSamePhysicalPsfBin",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0832843",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.NativeLensMapsItsFourIndependentRadiiAndRetainsTheOriginalPsfMode",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0120202",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 5.5, firstFace: 4, lastFace: 3)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003619",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 180, expected: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008167",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.InvalidBandwidthIsRejectedAndZeroCoherenceKeepsTheLegacyDatabaseVersion",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0217901",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.ExactCancellationAndInvalidSelectionsHaveNoFabricatedPhase",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0084169",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PixelCentrePhaseCancelsDifferentIntersectionsOnOnePlaneWave",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007914",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolychromaticSourceSamplesDeclaredWeightsWithoutCrossWavelengthInterference",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.3157392",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DocumentCollectionsDoNotExposeMutableBackingLists",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005264",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0012530",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Box)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0009905",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5335271",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 0.5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0162029",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.9273925",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhaseRealizationsAreUniformAndSurviveInterfacesWithoutChangingNominalGeometry",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2260798",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_SPHE\", parameters: \"NSOD 1 2\\nNSOD 2 1\\n\", firstZ: -2)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007923",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.CommentsRelativeReferencesAndPointSourcesPreserveWorldCoordinatesAndPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0623880",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.CancellationInterruptsAPausedTrace",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0068101",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.InvalidAndUnimplementedScatteringCannotBecomeAnExecutableScene",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0205516",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 160)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.6633859",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.4733871",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"zh-CN\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:06.3135053",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SwitchingModesDoesNotDirtyOrConvertScene",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0020065",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PixelCentreScalarPhaseUsesOpticalPathAndDoesNotPretendToBeAJonesComponent",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0018788",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.ScalarPhaseSamplingSurvivesDatabaseReplayWithoutEnablingJonesTransport",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0114596",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.InvalidMaterialEditRollsBackAndSingleUndoRestoresAdd",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0099658",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0130382",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"domain\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002925",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase(kind: \"phase\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0226363",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalSavedRayCountCompletesWithEveryDetectorAndConservedPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:05.1799959",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseDisplayKeepsWrappedAnglesHolesAndRawCsvMetadata",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0137848",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.TotalInternalReflectionRetainsDifferentialJonesPhaseAndUnitPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010575",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.RefreshLayoutSessionRetracesEvenWhenCurrentSessionIsValid",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0265806",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.ApplicationPauseResumeAndCancellationPreserveThePublishedDatabase",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4487664",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Cylinder)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0023151",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"CM\", scale: 10)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010158",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.IndependentSourcesDoNotInterfereAndPsfNormalizationDoesNotDependOnTheOrdinaryPixelCheckbox",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0022044",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceTransformUsesStableIdsAndZyxRotationChain",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0003691",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Light\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.8021561",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase(kind: \"carrier\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008904",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateDetectsReferenceAndContainmentCyclesWithIndexedGraphPass",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007190",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.HighSagCapsRemainInsideTheAccelerationBounds",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0012882",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: -179)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0009560",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.MechanicalRadiusParticipatesInSceneIdentityAndNullDefaultsRemainCanonical",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1488078",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BulkAbsorptionIsBeerLambertAndUnpolarizedTransverseBasisIsNonsingular",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0012410",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CircularAngularPupilProducesTheAnalyticalAiryProfile",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1191173",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_SLEN\", parameters: \"NSOD 1 0\\nNSOD 2 0\\nNSOD 3 2\\nNSOD 4 2\\nNSOD 5 3\\n\"···, firstZ: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0026640",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Dark\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.7689880",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"thickness\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0000972",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorPixelWavelengthBudgetRejectsUnsafeDocuments",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0006209",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateAcceptsLongReferenceChainThroughIndexedGraphPass",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0117393",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RepairedBundledScenesTraceWithFunctionalSamplingAndReopenTheirNativeSnapshots",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5594812",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.BranchLookupHandlesNonMonotonicChunksAndIndexesOnlyTheMatchingDatabase",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.3599177",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 4.5, firstFace: 4, lastFace: 5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002928",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: True)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007079",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionHonorsCancellation",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007783",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1169575",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2491839",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.TaperIntersectionsWithTheCurvedCapAreRejectedEvenWhenTheTwoFacesDoNotOverlap",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0092380",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: \"negative\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0000383",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 3.5, firstFace: 1, lastFace: 5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0648494",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.KnownGaussianDirectionModelImportsItsActualParametersAndRetainsUnusedSavedSlots",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1017887",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: True)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1870244",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 179)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004745",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase(kind: \"group\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0009299",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitSequentialConversionCreatesIndependentLensAndDetectorWithoutSource",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0143214",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.VariableCellsImportCurrentValuesAndKeepTheOriginalFlags",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0043069",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ObjectHeaderAssetsAndInvalidReferencesAreDiagnosedWithoutPartialScenePublication",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0081195",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DatabaseV2ReconstructsJonesAndCoherentPixelsWhileLegacyV1RemainsReadable",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0041163",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StandardLensProducesTwoSolidBoundaryHitsAndReachesDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0026206",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.FresnelChildrenInheritOneScalarCarrierAndUseThePhysicalIndexForOpticalPath",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0034191",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"index\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002679",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.StokesRotationCircularStateAndUnpolarizedModesArePhysical",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0011494",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SobolDirectionsHaveKnownPointsAndDyadicStratification",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0252863",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CancelledFieldsAreNotAmplifiedFromRoundoffToFullPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0040143",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.AnisotropicSamplingUsesThePlaneOfIncidenceAndUnchangedDirectionCosineWidths",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0177291",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: -3)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0086399",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExecutionTests.PausedTraceResumesWithExactlyTheSamePhysicalResult",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0041085",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: 3)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1105674",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"polarization\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0011016",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 0.01)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5941543",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ParameterPickupColumnZeroUsesTheSameParameterInsteadOfItsStaleCache",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008752",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 0.10000000000000001)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0057570",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExampleTests.EveryBundledFileUsesLosslessNscInspectionAndReportsItsActualImportBoundary",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.8138676",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SequentialConversionPreservesCementedGlassGroupAsSharedInterfaces",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0847949",
+    "Run": "psf-current-build.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceCyclesAndReferencedDeletesAreRejectedWithoutMutation",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0073820",
+    "Run": "psf-current-build.trx"
+  }
+]

@@ -1,0 +1,211 @@
+{
+  "Date": "2026-11-30",
+  "Scope": "Monochromatic scalar Huygens PSF, separate geometric phase and native detector workflow",
+  "Files": 106,
+  "PureFiles": 64,
+  "ExecutablePureFiles": 20,
+  "PendingPureFiles": 44,
+  "OriginalSourceHashesMatched": 106,
+  "NewExecutableFiles": [
+    "Coherence Interference and Diffraction/Interference Example 4- Diffraction Limited Imaging.ZMX"
+  ],
+  "Tests": {
+    "CurrentBuild": 145,
+    "Passed": 145,
+    "Failed": 0,
+    "Runs": [
+      {
+        "Run": "psf-boundaries.trx",
+        "Total": 23,
+        "Passed": 22,
+        "Failed": 1
+      },
+      {
+        "Run": "psf-captures.trx",
+        "Total": 5,
+        "Passed": 5,
+        "Failed": 0
+      },
+      {
+        "Run": "psf-current-build.trx",
+        "Total": 145,
+        "Passed": 145,
+        "Failed": 0
+      },
+      {
+        "Run": "psf-final.trx",
+        "Total": 141,
+        "Passed": 141,
+        "Failed": 0
+      },
+      {
+        "Run": "psf-focused.trx",
+        "Total": 12,
+        "Passed": 12,
+        "Failed": 0
+      },
+      {
+        "Run": "psf-integration.trx",
+        "Total": 70,
+        "Passed": 68,
+        "Failed": 2
+      },
+      {
+        "Run": "psf-regression.trx",
+        "Total": 57,
+        "Passed": 57,
+        "Failed": 0
+      },
+      {
+        "Run": "psf-ui-final.trx",
+        "Total": 27,
+        "Passed": 27,
+        "Failed": 0
+      }
+    ]
+  },
+  "Controls": [
+    {
+      "Rays": 1000,
+      "TotalBranchCount": 1000,
+      "TotalSegmentCount": 8000,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.0000000000000007,
+        "DetectorPowerWatts": 0.9965687773772698,
+        "AbsorbedPowerWatts": 0.0034312226227310675,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 1.0000000000000009
+      },
+      "Detectors": [
+        {
+          "DetectorName": "INCOHERENT INTENSITY",
+          "TotalPowerWatts": 0.9965687773772698
+        },
+        {
+          "DetectorName": "COHERENT PSF",
+          "TotalPowerWatts": 0.9965687773772698
+        }
+      ],
+      "PsfTotal": 0.9965687773772569,
+      "PsfPeak": 0.0034795796359437937
+    },
+    {
+      "Mode": "original settings",
+      "TotalBranchCount": 100000,
+      "TotalSegmentCount": 300000,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.9999999999961675,
+        "DetectorPowerWatts": 1.9999999999961675,
+        "AbsorbedPowerWatts": 0,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 1.9999999999961675
+      },
+      "Detectors": [
+        {
+          "DetectorName": "zero distance",
+          "TotalPowerWatts": 2.000000000000014
+        },
+        {
+          "DetectorName": "3/4 coherence length",
+          "TotalPowerWatts": 2.000000000000014
+        },
+        {
+          "DetectorName": "coherence length",
+          "TotalPowerWatts": 2.0000000000000036
+        }
+      ]
+    },
+    {
+      "Mode": "coherent detection enabled",
+      "TotalBranchCount": 100000,
+      "TotalSegmentCount": 300000,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.9999999999961675,
+        "DetectorPowerWatts": 1.9999999999961675,
+        "AbsorbedPowerWatts": 0,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 1.9999999999961675
+      },
+      "Detectors": [
+        {
+          "DetectorName": "zero distance",
+          "TotalPowerWatts": 2.000000000000014,
+          "CoherentPower": 1.0726026701443951
+        },
+        {
+          "DetectorName": "3/4 coherence length",
+          "TotalPowerWatts": 2.000000000000014,
+          "CoherentPower": 0.5860890611878835
+        },
+        {
+          "DetectorName": "coherence length",
+          "TotalPowerWatts": 2.0000000000000036,
+          "CoherentPower": 0.5197264654483343
+        }
+      ]
+    },
+    {
+      "AirySources": 2821,
+      "Pixels": 129,
+      "MaximumProfileError": 0.0011148093456635755
+    }
+  ],
+  "BinaryIdentities": {
+    "OpticalSystemDesign.Core.dll": {
+      "ProductSha256": "143e82a4d83403627871fb48a362e51560c3d78db4c60445f31c9d8fa06791bd",
+      "TestSha256": "143e82a4d83403627871fb48a362e51560c3d78db4c60445f31c9d8fa06791bd",
+      "Equal": true
+    },
+    "OpticalSystemDesign.Application.dll": {
+      "ProductSha256": "c591778a6daec8004951cd6febc7b766e05f055040bd35be4b5c2a401128bd5d",
+      "TestSha256": "c591778a6daec8004951cd6febc7b766e05f055040bd35be4b5c2a401128bd5d",
+      "Equal": true
+    },
+    "OpticalSystemDesign.App.dll": {
+      "ProductSha256": "c70a33275d42a0dd96266e24e4b2f8575ea10f6627f3afa0d9d87ab42924f7dc",
+      "TestSha256": "c70a33275d42a0dd96266e24e4b2f8575ea10f6627f3afa0d9d87ab42924f7dc",
+      "Equal": true
+    }
+  },
+  "Prepare": {
+    "Action": "Prepare",
+    "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+    "Executable": "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+    "ProductVersion": "1.0.4+6b632510cd797a138e0e802fa2568b6910b4d954",
+    "BuiltUtc": "2026-11-30T08:56:32.2824191Z",
+    "Samples": 95,
+    "Windows": 464,
+    "AlreadyRunning": false,
+    "Rebuilt": true
+  },
+  "Verify": {
+    "Action": "Verify",
+    "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+    "Executable": "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+    "ProductVersion": "1.0.4+6b632510cd797a138e0e802fa2568b6910b4d954",
+    "BuiltUtc": "2026-11-30T08:56:32.2824191Z",
+    "Samples": 95,
+    "Windows": 464,
+    "AlreadyRunning": false,
+    "Rebuilt": false
+  },
+  "ProjectFeatureVersion": 45,
+  "GeometricPhaseDatabaseVersion": 4,
+  "LegacyDatabaseVersions": [
+    1,
+    2,
+    3
+  ],
+  "IndependentVendorPixelNumericalParity": "Pending",
+  "ManagedCpu": true,
+  "MaximumWaveletPixelContributions": 100000000,
+  "Notes": [
+    "All active sources must emit the selected central wavelength; PSF polarization flag is zero.",
+    "Geometric phase is independent of Jones interface phase and does not enable polarized Fresnel power.",
+    "Unknown scattering phases, PSF mirroring and multi-band active emission remain blocked.",
+    "Raw TRXs retain initial selector and invalid duplicate-wavelength fixture failures; totals are not added across runs."
+  ]
+}

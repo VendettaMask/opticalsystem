@@ -100,6 +100,9 @@ public sealed partial class SequentialRayTracer
                 throw new NotSupportedException("模式 0 的光线在近轴面上不属于同一准直光束。");
             var delta = localRay.Origin - chief.Position;
             if (delta.X == 0 && delta.Y == 0) return 0;
+            if (model.OpdMode == 2 && chief.Position.X == 0 && chief.Position.Y == 0
+                && chief.Direction.X == 0 && chief.Direction.Y == 0 && chief.Direction.Z == 1)
+                return model.AxialPlaneWavePhaseMillimeters(delta.X, delta.Y, context.RefractiveIndexAfter);
             var values = new Dictionary<double, double>();
             double Integrand(double t)
             {

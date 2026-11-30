@@ -10,6 +10,30 @@ namespace OpticalSystemDesign.Core.Optimization;
 
 public static partial class MeritFunctionCatalog
 {
+    private static double EvaluateChiefTransverseComponent(Optic optic, MeritOperandDefinition definition)
+    {
+        var target = ZemaxIntegerParameter(definition, 0, definition.Surface);
+        var ray = SequentialRayDefinition(optic, definition, surface: target == 0 ? ResolveImageSurfaceNumber(optic) : target);
+        var sample = RequireRaySample(optic, ray);
+        var chief = ray.Clone();
+        chief.Wavelength = PrimaryWavelengthIndex(optic) + 1;
+        chief.Px = chief.Py = 0;
+        var reference = RequireRaySample(optic, chief);
+        var surface = ResolveSurface(optic, ray.Surface);
+        var difference = surface.CoordinateSystem.ToLocalDirection(new Vector3D(
+            sample.Position.X - reference.Position.X, sample.Position.Y - reference.Position.Y,
+            sample.Position.Z - reference.Position.Z));
+        return CanonicalType(definition.Type) == "TRAD" ? difference.X : difference.Y;
+    }
+
+    private static double EvaluateHyperhemisphereCondition(Optic optic, MeritOperandDefinition definition)
+    {
+        var ray = SequentialRayDefinition(optic, definition);
+        var surface = ResolveSurface(optic, ray.Surface);
+        var sample = RequireRaySample(optic, ray);
+        return Services.RayIntersectionMetrics.IsHyperhemisphere(surface, sample.Position) ? 1 : 0;
+    }
+
     private static double EvaluateLocalRayData(Optic optic, MeritOperandDefinition definition)
     {
         var ray = SequentialRayDefinition(optic, definition);

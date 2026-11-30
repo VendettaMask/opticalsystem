@@ -47,7 +47,25 @@ try {
     Remove-Item -LiteralPath (Join-Path $fixture 'old.Core.dll')
     # A complete-looking build with no workspace catalog must also fail closed.
     Expect-Rejection { Assert-LocalDesktopReceipt $testPaths } 'workspaces.json'
-    [pscustomobject]@{ Passed = 8; RejectedInvalidStates = $rejected; Samples = $verified.Samples; Windows = $verified.Windows; ApplicationLaunched = $false } | ConvertTo-Json
+    $lockFile = Join-Path $scratch 'launch.lock'
+    $holder = [IO.File]::Open($lockFile, 'OpenOrCreate', 'ReadWrite', 'None')
+    try {
+        Expect-Rejection { Invoke-WithLocalDesktopLock $lockFile { throw 'Entered a busy lock' } ([TimeSpan]::Zero) } 'still in progress'
+        $worker = [PowerShell]::Create()
+        try {
+            $null = $worker.AddScript('param($file) Start-Sleep -Milliseconds 500; $file.Dispose()').AddArgument($holder)
+            $release = $worker.BeginInvoke()
+            $result = Invoke-WithLocalDesktopLock $lockFile { 'acquired' } ([TimeSpan]::FromSeconds(10))
+            $null = $worker.EndInvoke($release)
+            if ($result -ne 'acquired') { throw 'Waiting launcher did not resume.' }
+        }
+        finally { $worker.Dispose() }
+    }
+    finally { $holder.Dispose() }
+    Expect-Rejection { Invoke-WithLocalDesktopLock $lockFile { throw 'Preparation failed' } } 'Preparation failed'
+    # The outer error handler can display a modal dialog without retaining the lock.
+    $null = Invoke-WithLocalDesktopLock $lockFile { 'available' } ([TimeSpan]::Zero)
+    [pscustomobject]@{ Passed = 12; RejectedInvalidStates = $rejected; Samples = $verified.Samples; Windows = $verified.Windows; ApplicationLaunched = $false } | ConvertTo-Json
 }
 finally {
     # Only individual fixture files are removed; never recurse over a computed directory.

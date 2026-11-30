@@ -22,9 +22,14 @@ public sealed class MultiConfigurationSystemOperandTests
     [InlineData(MultiConfigurationOperandKind.FieldWeight, .2, 1.1)]
     [InlineData(MultiConfigurationOperandKind.Wavelength, .45, .65)]
     [InlineData(MultiConfigurationOperandKind.WavelengthWeight, .2, 1.1)]
+    [InlineData(MultiConfigurationOperandKind.VignetteDecenterX, .1, .3)]
+    [InlineData(MultiConfigurationOperandKind.VignetteDecenterY, .1, .3)]
+    [InlineData(MultiConfigurationOperandKind.VignetteCompressionX, .1, .3)]
+    [InlineData(MultiConfigurationOperandKind.VignetteCompressionY, .1, .3)]
+    [InlineData(MultiConfigurationOperandKind.ApodizationFactor, .1, .3)]
     public void IndependentCellsVariablesPickupsAndSurfaceInsertionKeepTheirActualTarget(MultiConfigurationOperandKind kind, double first, double second)
     {
-        var row = new MultiConfigurationOperand(kind, 9);
+        var row = new MultiConfigurationOperand(kind, kind == MultiConfigurationOperandKind.ApodizationFactor ? 0 : 9);
         var system = new MultiConfiguration([OpticWithNineTargets(), OpticWithNineTargets()], operandRows: [row]);
         var original = row.Read(system.Configurations[1]);
         system.SetOperandValue(1, 0, first); Assert.Equal(original, row.Read(system.Configurations[1]));
@@ -53,10 +58,15 @@ public sealed class MultiConfigurationSystemOperandTests
     [InlineData(MultiConfigurationOperandKind.FieldWeight, .2, 1.1)]
     [InlineData(MultiConfigurationOperandKind.Wavelength, .45, .65)]
     [InlineData(MultiConfigurationOperandKind.WavelengthWeight, .2, 1.1)]
+    [InlineData(MultiConfigurationOperandKind.VignetteDecenterX, .1, .3)]
+    [InlineData(MultiConfigurationOperandKind.VignetteDecenterY, .1, .3)]
+    [InlineData(MultiConfigurationOperandKind.VignetteCompressionX, .1, .3)]
+    [InlineData(MultiConfigurationOperandKind.VignetteCompressionY, .1, .3)]
+    [InlineData(MultiConfigurationOperandKind.ApodizationFactor, .1, .3)]
     public void ProductionDlsOptimizesBothConfigurationsAndUndoRestoresTheWholeDocument(MultiConfigurationOperandKind kind, double first, double second)
     {
         var runtime = new WorkbenchRuntime(OpticWithNineTargets()); runtime.AddMultiConfiguration();
-        var row = new MultiConfigurationOperand(kind, 9);
+        var row = new MultiConfigurationOperand(kind, kind == MultiConfigurationOperandKind.ApodizationFactor ? 0 : 9);
         runtime.ReplaceMultiConfigurationOperands([row]);
         runtime.SetMultiConfigurationOperandVariable(1, 0, true); runtime.SetMultiConfigurationOperandVariable(1, 1, true);
         Assert.Equal(2, runtime.GetMarkedOptimizationVariables().Count);
@@ -79,7 +89,7 @@ public sealed class MultiConfigurationSystemOperandTests
     [InlineData(MultiConfigurationOperandKind.FieldY, double.PositiveInfinity)]
     public void InvalidEditsAndFailedPickupPropagationAreAtomic(MultiConfigurationOperandKind kind, double value)
     {
-        var row = new MultiConfigurationOperand(kind, 9);
+        var row = new MultiConfigurationOperand(kind, kind == MultiConfigurationOperandKind.ApodizationFactor ? 0 : 9);
         var system = new MultiConfiguration([OpticWithNineTargets(), OpticWithNineTargets()], operandRows: [row]);
         var initial = row.Read(system.Configurations[0]);
         Assert.ThrowsAny<ArgumentException>(() => system.SetOperandValue(1, 0, value));

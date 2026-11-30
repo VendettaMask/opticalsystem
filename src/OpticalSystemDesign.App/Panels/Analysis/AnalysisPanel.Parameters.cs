@@ -29,6 +29,7 @@ public sealed partial class AnalysisPanel
 
     private void RebuildParameterPanel()
     {
+        if (AnalysisKey == "Physical Optics Propagation") _parameterPanel.HorizontalAlignment = HorizontalAlignment.Stretch;
         if (_parameterAutoApply.Parent is Panel previousFooter)
             previousFooter.Children.Remove(_parameterAutoApply);
         _parameterPanel.Children.Clear();
@@ -309,7 +310,7 @@ public sealed partial class AnalysisPanel
             descriptors,
             keys.Take(split).ToArray(),
             keys.Skip(split).ToArray(),
-            stackColumnsWhenNarrow: AnalysisKey == "Fourier MTF vs Field"
+            stackColumnsWhenNarrow: AnalysisKey is "Fourier MTF vs Field" or "Physical Optics Propagation"
                 || _parameterControls.ContainsKey("UseSystemPolarization") || keys.Contains("UseSystemPolarization")
                 || WorkbenchAnalysisCatalog.PresentationKind(AnalysisKey) == AnalysisPresentationKind.MtfGrid);
     }
@@ -666,7 +667,8 @@ public sealed partial class AnalysisPanel
                 Grid.SetColumn(child, column < 3 ? column : column - 3);
                 columns[column < 3 ? 0 : 1].Children.Add(child);
             }
-            var breakpoint = AnalysisKey == "MTF" && UiLocalization.CurrentLanguage == UiLocalization.Chinese ? 418 : 530;
+            var breakpoint = AnalysisKey == "Physical Optics Propagation" ? 1000
+                : AnalysisKey == "MTF" && UiLocalization.CurrentLanguage == UiLocalization.Chinese ? 418 : 530;
             fields = new ResponsiveSettingsGrid(columns, breakpoint);
         }
 
@@ -730,7 +732,7 @@ public sealed partial class AnalysisPanel
         _parameterAutoApply.Margin = new Thickness(3, 8, 8, 4);
         return new StackPanel
         {
-            HorizontalAlignment = HorizontalAlignment.Left,
+            HorizontalAlignment = AnalysisKey == "Physical Optics Propagation" ? HorizontalAlignment.Stretch : HorizontalAlignment.Left,
             Children = { fields, separator, footer }
         };
     }
@@ -754,6 +756,7 @@ public sealed partial class AnalysisPanel
             ? saved
             : descriptor.DefaultValue;
         var control = CreateParameterControl(descriptor, value);
+        if (AnalysisKey == "Physical Optics Propagation" && control is NumericUpDown) control.MinWidth = 120;
         if (title != descriptor.DisplayName)
         {
             AutomationProperties.SetName(control, title);

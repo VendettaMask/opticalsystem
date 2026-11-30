@@ -63,14 +63,14 @@ public static class ZemaxOperandRegistry
             "ZERN",
             "DENC", "DENF",
             "SSAG", "SSLP", "SCRV",
-            "GENC", "GENF", "ERFP",
+            "GENC", "GENF", "ERFP", "XENC", "XENF", "FOUC", "BIOC", "BIOD", "TOLR", "GPRT", "GPRX", "GPRY", "GAOI", "GPSX", "GPSY", "GPIM", "IMAE", "RGLA", "DISC", "POWF", "POWP", "POPD", "POPI", "FICP", "ZPLM",
             "VOLU", "TMAS", "DSAG", "DSLP", "DCRV",
             "STRH", "CEHX", "CEHY",
             "MTHA", "MTHS", "MTHT", "MTHN", "MTHX",
-            "GBPD", "GBPP", "GBPR", "GBPS", "GBPW", "GBPZ",
+            "GBPD", "GBPP", "GBPR", "GBPS", "GBPW", "GBPZ", "GBSD", "GBSP", "GBSR", "GBSS", "GBSW",
             "BLNK", "DMFS", "RSCE", "RSCH", "RSRE", "RSRH",
             "OPDX", "OPDM", "OPDC", "TRAC", "TRAR", "TRCX", "TRCY",
-            "TRAX", "TRAY", "ANAC", "ANAR", "ANCX", "ANCY", "ANAX", "ANAY",
+            "TRAX", "TRAY", "TRAD", "TRAE", "HHCN", "ANAC", "ANAR", "ANCX", "ANCY", "ANAX", "ANAY",
             "MECA", "MECS", "MECT", "REAX", "REAY", "REAR", "RANG", "EFFL", "TOTR", "TTHI",
             "TCVA", "TCGT", "TCLT",
             "CTGT", "MXEG", "PMAG", "PETZ",
@@ -106,10 +106,10 @@ public static class ZemaxOperandRegistry
 
     private static readonly string[] PupilRayOperandCodes =
     [
-        "HYLD",
+        "HYLD", "HHCN",
         "OPDX", "OPDM", "OPDC",
         "RAGX", "RAGY", "RAGZ", "RAGA", "RAGB", "RAGC",
-        "TRAC", "TRAR", "TRCX", "TRCY", "TRAX", "TRAY", "TRAI",
+        "TRAC", "TRAR", "TRCX", "TRCY", "TRAX", "TRAY", "TRAD", "TRAE", "TRAI",
         "ANAC", "ANAR", "ANCX", "ANCY", "ANAX", "ANAY",
         "REAX", "REAY", "REAR", "RANG", "REAZ", "REAA", "REAB", "REAC",
         "RENA", "RENB", "RENC", "RETX", "RETY", "RAID", "RAIN", "RAED", "RAEN", "OPTH",
@@ -401,6 +401,139 @@ public static class ZemaxOperandRegistry
                 new("Data5", "BFS", ZemaxOperandParameterValueKind.Integer),
                 .. code == "SSAG" ? Array.Empty<ZemaxOperandParameterDescriptor>() : new[]
                 { new ZemaxOperandParameterDescriptor("Data6", code == "SSLP" ? "Orientation (0..4)" : "Orientation (0..3)", ZemaxOperandParameterValueKind.Integer) }
+            ];
+        if (code is "GBSD" or "GBSP" or "GBSR" or "GBSS" or "GBSW")
+            return
+            [
+                new("Int1", "Start surface", ZemaxOperandParameterValueKind.Surface),
+                new("Int2", "End surface", ZemaxOperandParameterValueKind.EndSurface),
+                new("Data1", "Wavelength (>0)", ZemaxOperandParameterValueKind.Integer),
+                new("Data2", "Field", ZemaxOperandParameterValueKind.Field),
+                new("Data3", "Surface to waist", ZemaxOperandParameterValueKind.Numeric, "mm"),
+                new("Data4", "Waist (positive Y, negative X)", ZemaxOperandParameterValueKind.Numeric, "mm")
+            ];
+        if (code == "ZPLM")
+            return
+            [
+                new("Int1", "Macro (0..99)", ZemaxOperandParameterValueKind.Integer),
+                new("Int2", "Data (0=execute, 1..50=read)", ZemaxOperandParameterValueKind.Integer),
+                new("Data1", "Hx / PVHX", ZemaxOperandParameterValueKind.Numeric),
+                new("Data2", "Hy / PVHY", ZemaxOperandParameterValueKind.Numeric),
+                new("Data3", "Px / PVPX", ZemaxOperandParameterValueKind.Numeric),
+                new("Data4", "Py / PVPY", ZemaxOperandParameterValueKind.Numeric),
+                new("Data5", "Ex / PVEX", ZemaxOperandParameterValueKind.Numeric),
+                new("Data6", "Ey / PVEY", ZemaxOperandParameterValueKind.Numeric)
+            ];
+        if (code is "POPD" or "POPI" or "FICP")
+            return
+            [
+                new("Int1", "Surface (0=saved)", ZemaxOperandParameterValueKind.Surface),
+                new("Int2", "Wavelength (0=saved)", ZemaxOperandParameterValueKind.Wavelength),
+                new("Data1", "Field (0=saved)", ZemaxOperandParameterValueKind.Field),
+                new("Data2", "Data", ZemaxOperandParameterValueKind.Integer),
+                new("Data3", code == "POPI" ? "Pixel (zero based)" : code == "POPD" ? "Xtr1 (currently 0)" : "Unused", ZemaxOperandParameterValueKind.Integer),
+                new("Data4", code == "POPD" ? "Xtr2 (currently 0)" : "Unused", ZemaxOperandParameterValueKind.Integer)
+            ];
+        if (code is "POWF" or "POWP")
+            return
+            [
+                new("Int1", "Surface (0=image)", ZemaxOperandParameterValueKind.Surface),
+                new("Int2", "Wavelength", ZemaxOperandParameterValueKind.Wavelength),
+                new("Data1", "Data (4..7 power, 13..16 EFL)", ZemaxOperandParameterValueKind.Integer),
+                new("Data2", "Hx", ZemaxOperandParameterValueKind.NormalizedField),
+                new("Data3", "Hy", ZemaxOperandParameterValueKind.NormalizedField),
+                .. code == "POWF" ? new[] { new ZemaxOperandParameterDescriptor("Data4", "Unused", ZemaxOperandParameterValueKind.Numeric) }
+                    : new[] { new ZemaxOperandParameterDescriptor("Data4", "Px", ZemaxOperandParameterValueKind.PupilCoordinate),
+                        new ZemaxOperandParameterDescriptor("Data5", "Py", ZemaxOperandParameterValueKind.PupilCoordinate),
+                        new ZemaxOperandParameterDescriptor("Data6", "Unused", ZemaxOperandParameterValueKind.Numeric) }
+            ];
+        if (code == "DISC")
+            return
+            [
+                new("Int1", "Wavelength", ZemaxOperandParameterValueKind.Wavelength),
+                new("Int2", "Absolute (0 percent, 1 length)", ZemaxOperandParameterValueKind.Integer),
+                new("Data1", "Unused", ZemaxOperandParameterValueKind.Numeric),
+                new("Data2", "Unused", ZemaxOperandParameterValueKind.Numeric),
+                new("Data3", "Unused", ZemaxOperandParameterValueKind.Numeric),
+                new("Data4", "Unused", ZemaxOperandParameterValueKind.Numeric)
+            ];
+        if (code == "RGLA")
+            return
+            [
+                new("Int1", "First surface", ZemaxOperandParameterValueKind.Surface),
+                new("Int2", "Last surface (currently equal to first)", ZemaxOperandParameterValueKind.EndSurface),
+                new("Data1", "Index weight (0=1)", ZemaxOperandParameterValueKind.Numeric),
+                new("Data2", "Abbe weight (0=0.0001)", ZemaxOperandParameterValueKind.Numeric),
+                new("Data3", "Partial-dispersion weight (0=100)", ZemaxOperandParameterValueKind.Numeric),
+                new("Data4", "Unused", ZemaxOperandParameterValueKind.Numeric)
+            ];
+        if (code == "IMAE")
+            return
+            [
+                new("Int1", "Surface (0=saved)", ZemaxOperandParameterValueKind.Surface),
+                new("Int2", "Wavelength (0=saved)", ZemaxOperandParameterValueKind.Wavelength),
+                new("Data1", "Field (0=saved)", ZemaxOperandParameterValueKind.Field),
+                new("Data2", "Data (0 efficiency, 1/2 centroid, 3..5 RMS)", ZemaxOperandParameterValueKind.Integer),
+                new("Data3", "Field size (0=saved)", ZemaxOperandParameterValueKind.Numeric),
+                new("Data4", "Unused", ZemaxOperandParameterValueKind.Numeric)
+            ];
+        if (code == "GPIM")
+            return
+            [
+                new("Int1", "First bounce (-1=all)", ZemaxOperandParameterValueKind.Integer),
+                new("Int2", "Second bounce (-1=all)", ZemaxOperandParameterValueKind.Integer),
+                new("Data1", "Mode (0 pupil, 1 image, 2 magnification)", ZemaxOperandParameterValueKind.Integer),
+                new("Data2", "Unused", ZemaxOperandParameterValueKind.Numeric),
+                new("Data3", "Unused", ZemaxOperandParameterValueKind.Numeric),
+                new("Data4", "Unused", ZemaxOperandParameterValueKind.Numeric)
+            ];
+        if (code is "GPRT" or "GPRX" or "GPRY" or "GAOI" or "GPSX" or "GPSY")
+            return
+            [
+                new("Int1", "First bounce", ZemaxOperandParameterValueKind.Surface),
+                new("Int2", "Second bounce", ZemaxOperandParameterValueKind.EndSurface),
+                .. code == "GAOI" ? new[]
+                {
+                    new ZemaxOperandParameterDescriptor("Data1", "Incidence surface (0=last, negative=ghost index)", ZemaxOperandParameterValueKind.Integer),
+                    new ZemaxOperandParameterDescriptor("Data2", "Set vignetting", ZemaxOperandParameterValueKind.Flag)
+                } : Array.Empty<ZemaxOperandParameterDescriptor>(),
+                new(code == "GAOI" ? "Data3" : "Data1", "Hx", ZemaxOperandParameterValueKind.NormalizedField),
+                new(code == "GAOI" ? "Data4" : "Data2", "Hy", ZemaxOperandParameterValueKind.NormalizedField),
+                new(code == "GAOI" ? "Data5" : "Data3", "Px", ZemaxOperandParameterValueKind.PupilCoordinate),
+                new(code == "GAOI" ? "Data6" : "Data4", "Py", ZemaxOperandParameterValueKind.PupilCoordinate)
+            ];
+        if (code is "BIOC" or "BIOD")
+            return
+            [
+                new("Int1", "Left configuration", ZemaxOperandParameterValueKind.Integer),
+                new("Int2", "Right configuration", ZemaxOperandParameterValueKind.Integer),
+                new("Data1", "Wavelength (>0)", ZemaxOperandParameterValueKind.Integer),
+                new("Data2", "Use direction cosines", ZemaxOperandParameterValueKind.Flag),
+                new("Data3", "X angle / cosine", ZemaxOperandParameterValueKind.Numeric),
+                new("Data4", "Y angle / cosine", ZemaxOperandParameterValueKind.Numeric)
+            ];
+        if (code == "TOLR")
+            return
+            [
+                new("Int1", "Data (0 RSS, 1 nominal, 2 estimated)", ZemaxOperandParameterValueKind.Integer),
+                new("Int2", "Saved tolerance file", ZemaxOperandParameterValueKind.Integer),
+                new("Data1", "Configuration (-2=current, 0=saved, >0=specific)", ZemaxOperandParameterValueKind.Integer),
+                new("Data2", "Unused", ZemaxOperandParameterValueKind.Numeric),
+                new("Data3", "Unused", ZemaxOperandParameterValueKind.Numeric),
+                new("Data4", "Unused", ZemaxOperandParameterValueKind.Numeric)
+            ];
+        if (code == "FOUC")
+            return new[] { "Int1", "Int2", "Data1", "Data2", "Data3", "Data4" }
+                .Select(slot => new ZemaxOperandParameterDescriptor(slot, "Unused", ZemaxOperandParameterValueKind.Numeric)).ToArray();
+        if (code is "XENC" or "XENF")
+            return
+            [
+                new("Int1", "Type (1..4)", ZemaxOperandParameterValueKind.Integer),
+                new("Int2", "Wavelength (0=all)", ZemaxOperandParameterValueKind.Wavelength),
+                new("Data1", code == "XENC" ? "Fraction" : "Distance", ZemaxOperandParameterValueKind.Numeric, code == "XENC" ? "" : "µm"),
+                new("Data2", "Max Radius (0=saved)", ZemaxOperandParameterValueKind.Numeric, "µm"),
+                new("Data3", "Unused", ZemaxOperandParameterValueKind.Numeric),
+                new("Data4", "Unused", ZemaxOperandParameterValueKind.Numeric)
             ];
         if (code is "GENC" or "GENF" or "ERFP")
             return

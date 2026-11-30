@@ -28,7 +28,7 @@ public sealed class NonSequentialImportAssetSpectrumTests
         """;
 
     [Fact]
-    public void ReferencedSourceAssetsAreLocatedInTheObjectsDataTreeWithoutEnablingUnknownModels()
+    public void ReferencedSourceAssetsAreLocatedInTheObjectsDataTreeWithoutEnablingIncompleteSources()
     {
         using var files = new CameraSensorFileTests.TemporaryFiles();
         var root = files.Path("Data"); var sources = Path.Combine(root, "Objects", "Sources", "IESNA"); Directory.CreateDirectory(sources);
@@ -38,7 +38,9 @@ public sealed class NonSequentialImportAssetSpectrumTests
         File.WriteAllText(source, Header + "NSOH NSC_SIES 0 0 fixture.ies\nNSOP 0 0 0 0 0 0\n");
         var result = ZemaxNonSequentialReader.Read(source);
         Assert.True(Assert.Single(result.Assets).Exists); Assert.DoesNotContain(result.Diagnostics, d => d.Code == "MissingAsset");
-        Assert.False(result.CanApply); Assert.Contains(result.Diagnostics, d => d.Code == "ObjectType");
+        // IES is a supported source family; finding its file does not make this
+        // deliberately incomplete object definition traceable.
+        Assert.False(result.CanApply); Assert.Contains(result.Diagnostics, d => d.Code == "ObjectDefinition" && d.Blocking);
     }
 
     [Fact]

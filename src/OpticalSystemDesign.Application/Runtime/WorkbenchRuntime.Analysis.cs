@@ -1084,6 +1084,7 @@ public partial class WorkbenchRuntime
                     "F 数近似" => ExitPupilGeometryMode.WorkingFNumber,
                     _ => throw new ArgumentException("Unknown exit-pupil geometry mode.")
                 }),
+            "Physical Optics Propagation" => new PhysicalOpticsAnalysis(CurrentOptic, CapturePhysicalOpticsSettings(settings)),
             "Foucault Analysis" => new FoucaultAnalysis(
                 CurrentOptic,
                 sampling: LeadingInt("Sampling", 32),
@@ -1104,7 +1105,8 @@ public partial class WorkbenchRuntime
                 },
                 knifeDistanceMillimeters: Double("KnifeDistanceMillimeters", 0),
                 observationDistanceMillimeters: Double("ObservationDistanceMillimeters", 0),
-                observationHalfWidthMillimeters: Double("ObservationHalfWidthMillimeters", 0)),
+                observationHalfWidthMillimeters: Double("ObservationHalfWidthMillimeters", 0),
+                reference: LoadFoucaultReference(Text("ReferenceFile", ""), LeadingInt("Sampling", 32))),
             "Interferogram" => new InterferogramAnalysis(CurrentOptic, new InterferogramSettings(
                 Sampling: LeadingInt("Sampling", 64), SurfaceNumber: SignedLeadingInt("SurfaceNumber", -1),
                 ScaleFactor: Double("ScaleFactor", 1), ShowAs: Text("ShowAs", "灰度"),
@@ -1179,7 +1181,8 @@ public partial class WorkbenchRuntime
                 Int("GuardBand", 4),
                 Bool("RelativeIllumination", true),
                 Text("AberrationMode", "Geometric"), OptionalImageSource(), Int("DetectorPixels", 0),
-                Double("DetectorWidthMm", 0), Int("RaysX1000", 50)),
+                Double("DetectorWidthMm", 0), Int("RaysX1000", 50),
+                LeadingInt("FieldNumber", 1), LeadingInt("WavelengthNumber", 0), LeadingInt("SurfaceNumber", 0)),
             "Geometric Bitmap Image Analysis" => new GeometricBitmapImageAnalysis(
                 CurrentOptic,
                 Int("ImageSize", 64),

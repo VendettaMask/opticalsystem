@@ -4,6 +4,19 @@ namespace OpticalSystemDesign.Core.Optimization;
 
 public static partial class MeritFunctionCatalog
 {
+    private static double EvaluateBiocular(MeritConfigurationContext? configurations, MeritOperandDefinition definition)
+    {
+        if (configurations is null) throw new InvalidOperationException("Biocular operands require the configuration list.");
+        var left = ZemaxIntegerParameter(definition, 0, 1); var right = ZemaxIntegerParameter(definition, 1, 2);
+        if (left < 1 || right < 1 || left > configurations.Configurations.Count || right > configurations.Configurations.Count)
+            throw new ArgumentOutOfRangeException(nameof(definition), "Invalid eye configuration number.");
+        var useCos = IntegerDataParameter(definition, 1, 0);
+        if (useCos is not (0 or 1)) throw new ArgumentOutOfRangeException(nameof(definition), "UseCos must be 0 or 1.");
+        var value = BiocularMetrics.Compute(configurations.Configurations[left - 1], configurations.Configurations[right - 1],
+            IntegerDataParameter(definition, 0, 1), useCos == 1, FiniteParameter(definition, 2, 0), FiniteParameter(definition, 3, 0));
+        return CanonicalType(definition.Type) == "BIOC" ? value.ConvergenceMilliradians : value.DipvergenceMilliradians;
+    }
+
     private static double EvaluateConfigurationOperand(MeritConfigurationContext? configurations, MeritOperandDefinition definition)
     {
         if (configurations is null) throw new InvalidOperationException("MCO 操作数需要包含行表的有序配置评价上下文。");

@@ -1,0 +1,1316 @@
+[
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolychromaticSourceSamplesDeclaredWeightsWithoutCrossWavelengthInterference",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2949670",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: True)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0017918",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0830335",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.KnownGaussianDirectionModelImportsItsActualParametersAndRetainsUnusedSavedSlots",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0949627",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2992889",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhaseRealizationsAreUniformAndSurviveInterfacesWithoutChangingNominalGeometry",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1987639",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.SelectingOneSourceRetainsItsPhaseRealizationFromTheWholeSceneTrace",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0683581",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DifferentSourcesAndDifferentWavelengthsDoNotInterfereWithoutAnExplicitSharedGroup",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0017116",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.TotalInternalReflectionRetainsDifferentialJonesPhaseAndUnitPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0065480",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialRaySourceCountTests.ImportedFixedDirectionSourceEmitsTheRequestedCountAndDividesTotalPower(purpose: Layout, rayOverride: null, expected: 3)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005888",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.ZeroWidthsAreSpecularAndGrazingScatteringStaysInTheOutgoingHemisphere",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0043744",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BulkAbsorptionIsBeerLambertAndUnpolarizedTransverseBasisIsNonsingular",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010144",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0106673",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 30)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0729253",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialRaySourceCountTests.SavedCountsUseTheExistingTenMillionSceneBudgetAndRejectInvalidValues",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0015458",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 0.10000000000000001)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0047821",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 90, expected: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0370856",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 0.25)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.3013951",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.StokesRotationCircularStateAndUnpolarizedModesArePhysical",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0011946",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: -179)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005074",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhysicalWavelengthGroupBudgetDoesNotCountRepeatedRowsOrUnusedSpectralMetadata",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0031503",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Dark\", language: \"en-US\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:04.4770055",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004797",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 0.5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0148431",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialRaySourceCountTests.ImportedFixedDirectionSourceEmitsTheRequestedCountAndDividesTotalPower(purpose: Analysis, rayOverride: 17, expected: 17)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0368253",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0538614",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialRaySourceCountTests.CountsAreEditableAndUndoableAndSurviveNativeSaveReopenWithTheVersionGate",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5301806",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.ExactCancellationAndInvalidSelectionsHaveNoFabricatedPhase",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010815",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ImportedSourcesInterfereThroughTheirExplicitCommonGroup",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0375318",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Light\", language: \"zh-CN\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:02.5486280",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DatabaseV2ReconstructsJonesAndCoherentPixelsWhileLegacyV1RemainsReadable",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0027788",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 120)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.8097107",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PixelCentrePhaseCancelsDifferentIntersectionsOnOnePlaneWave",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007269",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PixelCentreCorrectionUsesTheStoredPhaseWavelength",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007981",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 179)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0002414",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.AnisotropicSamplingUsesThePlaneOfIncidenceAndUnchangedDirectionCosineWidths",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0167632",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.InvalidAndUnimplementedScatteringCannotBecomeAnExecutableScene",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0145773",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PhysicsBudgetAndUnsupportedRandomAmplitudePolicyFailExplicitly",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0442159",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"MM\", scale: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004986",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialRaySourceCountTests.ImportedFixedDirectionSourceEmitsTheRequestedCountAndDividesTotalPower(purpose: Analysis, rayOverride: null, expected: 257)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0014541",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2419558",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"CM\", scale: 10)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008646",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.DatabaseV3PreservesPhaseWavelengthsAndReconstructsExactlyTheSameDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.3982635",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.InvalidBandwidthIsRejectedAndZeroCoherenceKeepsTheLegacyDatabaseVersion",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0177392",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalSavedRayCountCompletesWithEveryDetectorAndConservedPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:04.3386364",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 0, expected: 2)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0001691",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialExampleTests.EveryBundledFileUsesLosslessNscInspectionAndReportsItsActualImportBoundary",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.8897288",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Lumen\", language: \"ja-JP\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:04.3900623",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 0.01)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5446343",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 160)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5862268",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: True)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1547999",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 180, expected: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005597",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseDisplayKeepsWrappedAnglesHolesAndRawCsvMetadata",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0125002",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterRetainsEveryInactiveGaussianFaceThroughEditingAndNativeReopen",
+    "Outcome": "Passed",
+    "Duration": "00:00:05.1588768",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterCompletesTheSavedRayBudgetAndConservesPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0338602",
+    "Run": "coherence-focused.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Dark\", language: \"ja-JP\", width: 240, fontSize: 13, scale: 1.5, stacked: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:28.6415889",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.WorkspaceCommandOpensTheSameEditablePanelWithoutAnExtraPermanentSidebar",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5413909",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"Field Curvature and Distortion\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.3675493",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SourceRadialSamplesAreDefensivelyCopied",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0052034",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateAcceptsLongReferenceChainThroughIndexedGraphPass",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0186432",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialIntegrationTests.ApplicationDesignIsFrozenStaleApplyIsRejectedAndValidApplyCanBeUndone",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1410532",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"Wavefront Map\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.8916028",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceCyclesAndReferencedDeletesAreRejectedWithoutMutation",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0104242",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Lumen\", language: \"en-US\", width: 360, height: 950, scale: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.2051297",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionHonorsCancellation",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010672",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.WorkspaceAndDrawingDefaultsFollowLanguageWhileEditedFieldsRemainData(theme: \"Light\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:07.6236636",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SeededRectangleSourceIsDeterministic",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0074897",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialIntegrationTests.UnknownParametersMissingAssetsAndInvalidUnitsRemainExplicitBlockingDiagnostics",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0017951",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Box)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0013991",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.CachedDrawingDefaultsNeverBorrowAnotherSelectedElementsText",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1318361",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Light\", language: \"ja-JP\", width: 240, fontSize: 18, scale: 1.75, stacked: False)",
+    "Outcome": "Failed",
+    "Duration": "00:00:26.3942856",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Light\", language: \"zh-CN\", width: 320, fontSize: 13, scale: 2, stacked: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:28.8563560",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"MTF\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.2739021",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly",
+    "Outcome": "Failed",
+    "Duration": "00:00:06.9679132",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SwitchingModesDoesNotDirtyOrConvertScene",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0016671",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NewTracerTerminatesMirrorCavityAtMaximumSegments",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0013391",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"RMS vs Field\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.4363503",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialIntegrationTests.TextNscIntakeRetainsAllBytesAndMapsExplicitNativeSubsetWithoutPartialScenePublication",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0424217",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DocumentCollectionsDoNotExposeMutableBackingLists",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005632",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: -3)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0144604",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.InvalidMaterialEditRollsBackAndSingleUndoRestoresAdd",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0131636",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StarOptVersionOneMigratesToEmptyIndependentScene",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0248963",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SobolDirectionsHaveKnownPointsAndDyadicStratification",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0145913",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitLayoutSessionIsCreatedOnceAndReusedUntilSceneChanges",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0347377",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.AnalysisAndLayoutSessionsRemainIndependent",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4183910",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.InterpolatedTemplatesRetainOpaqueArgumentsFormatsAndEscapedBraces",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0090787",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StandardLensProducesTwoSolidBoundaryHitsAndReachesDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0081875",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Dark\", language: \"ja-JP\", width: 360, height: 950, scale: 1.5)",
+    "Outcome": "Passed",
+    "Duration": "00:00:03.0033125",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Isekai\", language: \"en-US\", width: 320, fontSize: 13, scale: 2, stacked: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:23.1207664",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"PSF\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:02.2572975",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.VisualizationDrawsEscapedSourceOnlyLayoutRays",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0230278",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorPixelWavelengthBudgetRejectsUnsafeDocuments",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008473",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Light\", language: \"en-US\", width: 320, fontSize: 13, scale: 1, stacked: True)",
+    "Outcome": "Passed",
+    "Duration": "00:00:15.0175816",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonSequentialVisualizationReadsIndependentObjectsAndTraceTree",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0653144",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Lumen\", language: \"en-US\", width: 360, fontSize: 15, scale: 1, stacked: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:22.6196879",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonAbsorbingDetectorRecordsPowerAndAllowsRayToReachFollowingDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0040020",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.NonSourceObjectsKeepParametersAndOneStepUndoWhenCommonFieldsChange",
+    "Outcome": "Passed",
+    "Duration": "00:00:22.0440805",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitSequentialConversionCreatesIndependentLensAndDetectorWithoutSource",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0157763",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.LoadedGridAndChoiceBindingsRoundTripWithoutChangingDataOrSelection",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.8010472",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Pixel\", language: \"zh-CN\", width: 360, height: 950, scale: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.3220204",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"Interferogram\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.6799653",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.WorkspaceAndDrawingDefaultsFollowLanguageWhileEditedFieldsRemainData(theme: \"Dark\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:07.6143911",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.OutputLanguageScopeDoesNotRetargetExistingUiOrFollowLaterUiChanges",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1330838",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Pixel\", language: \"zh-CN\", width: 280, fontSize: 13, scale: 1, stacked: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:22.0706773",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.WorkspaceAndDrawingDefaultsFollowLanguageWhileEditedFieldsRemainData(theme: \"Isekai\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:09.2098681",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Isekai\", language: \"en-US\", width: 340, height: 1080, scale: 2)",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.4098658",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionDoesNotAllocateEmptyWavelengthPlanes",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0196503",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: 3)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0484509",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Light\", language: \"zh-CN\", width: 256, height: 1080, scale: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.9250856",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.FrontOnlyDetectorIgnoresBacksideRay",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0005485",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SourceSpectrumSamplingAndCrystalBranchSelectionMatchTheNativePrescription",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0124908",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"Spot Diagram\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.9796328",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateDetectsReferenceAndContainmentCyclesWithIndexedGraphPass",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007062",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"Relative Illumination\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.9830959",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.NativeTrueColorRgbIsRecoveredFromItsActualTristimulusData",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0807707",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.EveryRegisteredAnalysisParameterAndChoiceHasEnglishPresentationWithoutChangingItsIdentity",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0179581",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialSourceDocumentTests.EveryPackagedFileOpensInTheWorkspaceAndRoundTripsAllSourceObjects",
+    "Outcome": "Passed",
+    "Duration": "00:00:11.0629945",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SequentialConversionPreservesCementedGlassGroupAsSharedInterfaces",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0718987",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: 0)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0034816",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorAndSurfaceSourceBudgetsRejectUnsafeDocuments",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008904",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Sphere)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0007168",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Cylinder)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0090557",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialIntegrationTests.ApplicationPhysicsDtoProjectRoundTripAndUndoPreserveSourceJonesAndDetectorNormalization",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5323058",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.EditingIsAtomicKeepsInvalidInputsAndReloadsOnFileSwitch",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.6770021",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceTransformUsesStableIdsAndZyxRotationChain",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004346",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.ConnectedOperandTitlesAndTheRealOptimizationEditorUseTheSelectedLanguage",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.3704411",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.RefreshLayoutSessionRetracesEvenWhenCurrentSessionIsValid",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0382918",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"Encircled Energy\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.5433065",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Light\", language: \"zh-CN\", width: 360, height: 1080, scale: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.9183205",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StaleLayoutRaysAreHiddenUntilExplicitlyRequested",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4914090",
+    "Run": "coherence-integration.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 160)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5159060",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.SelectingOneSourceRetainsItsPhaseRealizationFromTheWholeSceneTrace",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1140330",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.6028023",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhysicalWavelengthGroupBudgetDoesNotCountRepeatedRowsOrUnusedSpectralMetadata",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0057237",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PixelCentreCorrectionUsesTheStoredPhaseWavelength",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010673",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ActivePhaseBandwidthIgnoresZeroWeightAndUnusedSpectralBands",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1174848",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalSavedRayCountCompletesWithEveryDetectorAndConservedPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:03.5034839",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.InvalidBandwidthIsRejectedAndZeroCoherenceKeepsTheLegacyDatabaseVersion",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0234201",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Dark\", language: \"en-US\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.6299083",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ImportedSourcesInterfereThroughTheirExplicitCommonGroup",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0860273",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly",
+    "Outcome": "Failed",
+    "Duration": "00:00:10.7304485",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.DatabaseV3PreservesPhaseWavelengthsAndReconstructsExactlyTheSameDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.6158247",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Lumen\", language: \"ja-JP\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:03.1049342",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Light\", language: \"zh-CN\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:02.5813381",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 0.01)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5535692",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"CM\", scale: 10)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010045",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhaseRealizationsAreUniformAndSurviveInterfacesWithoutChangingNominalGeometry",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2657358",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"MM\", scale: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004949",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.LocalUiTemplateReplacementTests.CompiledReplacementPreservesOpaqueValuesRepeatedSlotsAndLiteralBraces",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0299970",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 120)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.6001214",
+    "Run": "coherence-boundaries.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.LocalUiTemplateReplacementTests.CompiledReplacementPreservesOpaqueValuesRepeatedSlotsAndLiteralBraces",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0282505",
+    "Run": "coherence-localization-repair.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly",
+    "Outcome": "Failed",
+    "Duration": "00:00:33.9491284",
+    "Run": "coherence-localization-repair.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"Interferogram\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.6060276",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.DatabaseV3PreservesPhaseWavelengthsAndReconstructsExactlyTheSameDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5684783",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ActivePhaseBandwidthIgnoresZeroWeightAndUnusedSpectralBands",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0733792",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"CM\", scale: 10)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008650",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Lumen\", language: \"en-US\", width: 360, fontSize: 15, scale: 1, stacked: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:23.8944243",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Dark\", language: \"ja-JP\", width: 240, fontSize: 13, scale: 1.5, stacked: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:29.2094997",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 160)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5139872",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.LoadedGridAndChoiceBindingsRoundTripWithoutChangingDataOrSelection",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.7520046",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.WorkspaceAndDrawingDefaultsFollowLanguageWhileEditedFieldsRemainData(theme: \"Isekai\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:07.5459251",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"Wavefront Map\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.9092397",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Isekai\", language: \"en-US\", width: 320, fontSize: 13, scale: 2, stacked: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:23.6429256",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.NonSourceObjectsKeepParametersAndOneStepUndoWhenCommonFieldsChange",
+    "Outcome": "Passed",
+    "Duration": "00:00:23.2876298",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Light\", language: \"ja-JP\", width: 240, fontSize: 18, scale: 1.75, stacked: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:28.3477911",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Light\", language: \"zh-CN\", width: 320, fontSize: 13, scale: 2, stacked: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:31.5750558",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5377502",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Light\", language: \"en-US\", width: 320, fontSize: 13, scale: 1, stacked: True)",
+    "Outcome": "Passed",
+    "Duration": "00:00:15.2433172",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"Spot Diagram\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.7771911",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhaseRealizationsAreUniformAndSurviveInterfacesWithoutChangingNominalGeometry",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.3311367",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalSavedRayCountCompletesWithEveryDetectorAndConservedPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:03.2309583",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"MM\", scale: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004264",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Pixel\", language: \"zh-CN\", width: 280, fontSize: 13, scale: 1, stacked: False)",
+    "Outcome": "Passed",
+    "Duration": "00:00:23.9020278",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Dark\", language: \"en-US\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.3755792",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PixelCentreCorrectionUsesTheStoredPhaseWavelength",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0009420",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.CachedDrawingDefaultsNeverBorrowAnotherSelectedElementsText",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1218560",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.OutputLanguageScopeDoesNotRetargetExistingUiOrFollowLaterUiChanges",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1646433",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Lumen\", language: \"ja-JP\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:03.0629806",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ImportedSourcesInterfereThroughTheirExplicitCommonGroup",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0400577",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.WorkspaceAndDrawingDefaultsFollowLanguageWhileEditedFieldsRemainData(theme: \"Light\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:06.9381089",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.WorkspaceAndDrawingDefaultsFollowLanguageWhileEditedFieldsRemainData(theme: \"Dark\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:07.3067978",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"RMS vs Field\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.4352773",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.LocalUiTemplateReplacementTests.CompiledReplacementPreservesOpaqueValuesRepeatedSlotsAndLiteralBraces",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0149353",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 120)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5981326",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.ConnectedOperandTitlesAndTheRealOptimizationEditorUseTheSelectedLanguage",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.2443340",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.SelectingOneSourceRetainsItsPhaseRealizationFromTheWholeSceneTrace",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0687770",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"PSF\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:02.2162266",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"MTF\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.2463742",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 0.01)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.5443455",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"Field Curvature and Distortion\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.3633764",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.InvalidBandwidthIsRejectedAndZeroCoherenceKeepsTheLegacyDatabaseVersion",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0169551",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Light\", language: \"zh-CN\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:02.4698973",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.EveryRegisteredAnalysisParameterAndChoiceHasEnglishPresentationWithoutChangingItsIdentity",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0179566",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly",
+    "Outcome": "Passed",
+    "Duration": "00:00:35.9177613",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.InterpolatedTemplatesRetainOpaqueArgumentsFormatsAndEscapedBraces",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0010968",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"Relative Illumination\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.8533998",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhysicalWavelengthGroupBudgetDoesNotCountRepeatedRowsOrUnusedSpectralMetadata",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0053879",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.PresentationLocalizationTests.RealAnalysisCaptionsParametersMetricsAndTextRoundTripWithoutRecalculation(key: \"Encircled Energy\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:01.5193484",
+    "Run": "coherence-ui-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhysicalWavelengthGroupBudgetDoesNotCountRepeatedRowsOrUnusedSpectralMetadata",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0039479",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 0.01)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.6095675",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Light\", language: \"zh-CN\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:03.6841878",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalSavedRayCountCompletesWithEveryDetectorAndConservedPower",
+    "Outcome": "Passed",
+    "Duration": "00:00:08.5713232",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"MM\", scale: 1)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0004379",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.InvalidBandwidthIsRejectedAndZeroCoherenceKeepsTheLegacyDatabaseVersion",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0532227",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialSourceDocumentTests.EveryPackagedFileOpensInTheWorkspaceAndRoundTripsAllSourceObjects",
+    "Outcome": "Passed",
+    "Duration": "00:00:11.9315638",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.DatabaseV3PreservesPhaseWavelengthsAndReconstructsExactlyTheSameDetector",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4750493",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.SelectingOneSourceRetainsItsPhaseRealizationFromTheWholeSceneTrace",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1907643",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ImportedSourcesInterfereThroughTheirExplicitCommonGroup",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0430376",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Lumen\", language: \"ja-JP\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:04.2864620",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ActivePhaseBandwidthIgnoresZeroWeightAndUnusedSpectralBands",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.2000884",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 120)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.7176739",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PixelCentreCorrectionUsesTheStoredPhaseWavelength",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0011513",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.LocalUiTemplateReplacementTests.CompiledReplacementPreservesOpaqueValuesRepeatedSlotsAndLiteralBraces",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0148271",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.1816168",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: \"CM\", scale: 10)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0008656",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.FiniteCoherenceDoesNotConsumeGeometricSpectralOrSobolEmissionSamples",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.0778713",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 160)",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.6644222",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Dark\", language: \"en-US\")",
+    "Outcome": "Passed",
+    "Duration": "00:00:04.4970869",
+    "Run": "coherence-final.trx"
+  },
+  {
+    "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhaseRealizationsAreUniformAndSurviveInterfacesWithoutChangingNominalGeometry",
+    "Outcome": "Passed",
+    "Duration": "00:00:00.4147626",
+    "Run": "coherence-final.trx"
+  }
+]

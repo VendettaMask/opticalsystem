@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -17,6 +18,7 @@ internal sealed class LocalUiCatalog
     private readonly IReadOnlyDictionary<string, LocalUiTranslation[]> _aliases;
     private readonly HashSet<string> _invariants;
     private readonly (LocalUiTranslation Entry, Regex Pattern, string Prefix, int[] Indices)[] _templates;
+    private readonly Dictionary<string, (string Literal, int? Index)[]> _replacements = new(StringComparer.Ordinal);
     private static readonly Regex Slots = new(@"(?<!\{)\{(\d+)(?:,[^{}:]+)?(?::[^{}]+)?\}(?!\})", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(50));
     private static readonly Regex ConfigurationNumberCaption = new(
         @"\A(?:结构 |配置 |Configuration |構成 )[0-9]+(?:/[0-9]+)?\*?\z",
@@ -44,6 +46,17 @@ internal sealed class LocalUiCatalog
             {
                 var matches = Slots.Matches(sourceTemplate);
                 if (matches.Count == 0) continue;
+                if (!_replacements.ContainsKey(sourceTemplate))
+                {
+                    var parts = new List<(string Literal, int? Index)>(); var position = 0;
+                    foreach (Match slot in matches)
+                    {
+                        parts.Add((sourceTemplate[position..slot.Index], int.Parse(slot.Groups[1].Value, CultureInfo.InvariantCulture)));
+                        position = slot.Index + slot.Length;
+                    }
+                    parts.Add((sourceTemplate[position..], null));
+                    _replacements.Add(sourceTemplate, parts.ToArray());
+                }
                 // Only fixed UI sentences are candidates. A bare value or unit is never a template.
                 var fixedText = Slots.Replace(sourceTemplate, "");
                 if (!fixedText.Any(c => c is >= '\u4e00' and <= '\u9fff') && fixedText.Count(char.IsAsciiLetter) < 3) continue;
@@ -119,7 +132,13 @@ internal sealed class LocalUiCatalog
             }
             if (!valid) continue;
             // Captures already contain the original formatting: never parse/reformat/translate them.
-            result = Slots.Replace(entry.In(language), slot => values[int.Parse(slot.Groups[1].Value, CultureInfo.InvariantCulture)]);
+            var builder = new StringBuilder();
+            foreach (var (literal, index) in _replacements[entry.In(language)])
+            {
+                builder.Append(literal);
+                if (index is { } argument) builder.Append(values[argument]);
+            }
+            result = builder.ToString();
             return true;
         }
         return false;

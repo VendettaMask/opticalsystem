@@ -178,7 +178,8 @@ internal static class NonSequentialVisualizationBuilder
         DetectorRectangleParameters => "DETECTOR",
         PlaneRectangleParameters value => value.MaterialAfter,
         SourceRayParameters or SourcePointParameters or SourceRectangleParameters or SourceGaussianParameters
-            or SourceEllipseParameters or OpticalSystemDesign.Core.NonSequential.SourceDiodeParameters or SourceTwoAngleParameters or SourceRadialParameters
+            or SourceEllipseParameters or OpticalSystemDesign.Core.NonSequential.SourceDiodeParameters
+            or OpticalSystemDesign.Core.NonSequential.SourceFilamentParameters or SourceTwoAngleParameters or SourceRadialParameters
             or SourceVolumeRectangleParameters or SourceVolumeEllipseParameters
             or SourceVolumeCylinderParameters => "SOURCE",
         _ => string.Empty

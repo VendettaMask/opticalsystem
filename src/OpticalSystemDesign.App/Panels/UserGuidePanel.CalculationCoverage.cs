@@ -27,6 +27,7 @@ public sealed partial class UserGuidePanel
             "Optical Path Difference" or "Wavefront Map" or "Wavefront" => "wavefront-psf",
         "Interferogram" => "interferogram",
         "Foucault Analysis" => "foucault",
+        "Physical Optics Propagation" => "physical-optics",
         "Zernike Fringe" or "Zernike Standard" or "Zernike Annular" or "Zernike vs Field" => "zernike",
         "Image Simulation" or "Geometric Image Analysis" or "Geometric Bitmap Image Analysis" or "Light Source Analysis" or
             "Partially Coherent Image Analysis" or "Extended Diffraction Image Analysis" => "extended-imaging",

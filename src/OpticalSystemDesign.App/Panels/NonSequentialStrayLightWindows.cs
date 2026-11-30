@@ -621,7 +621,14 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
     private readonly ComboBox _fieldComponent = new()
     {
         ItemsSource = Enum.GetValues<Core.NonSequential.NonSequentialFieldComponent>(),
-        SelectedItem = Core.NonSequential.NonSequentialFieldComponent.X
+        SelectedItem = Core.NonSequential.NonSequentialFieldComponent.X,
+        ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<Core.NonSequential.NonSequentialFieldComponent>((value, _) =>
+        {
+            var text = new TextBlock();
+            UiLocalization.BindLanguage(text, () => text.Text = value == Core.NonSequential.NonSequentialFieldComponent.Scalar
+                ? UiLocalization.Text("标量") : value.ToString());
+            return text;
+        })
     };
     private readonly TextBox _filter = new() { PlaceholderText = "可选路径筛选" };
     private readonly CheckBox _logarithmic = new() { Content = "对数显示" };
@@ -822,7 +829,7 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
             var groups = document.Objects.Where(o => o.Enabled && o.Parameters is SourceParameters)
                 .GroupBy(o => ((SourceParameters)o.Parameters).Physics?.CoherenceGroup ?? o.Id.ToString("N"), StringComparer.Ordinal)
                 .Select(g => new CoherenceChoice(g.Key, ((SourceParameters)g.First().Parameters).Physics?.CoherenceGroup ?? $"{g.First().ObjectNumber} {g.First().Name}（独立）"))
-                .Prepend(new CoherenceChoice(null, "自动（仅单组）")).ToArray();
+                .Prepend(new CoherenceChoice(null, UiLocalization.Text("自动（仅单组）"))).ToArray();
             _coherenceGroup.ItemsSource = groups;
             _coherenceGroup.SelectedItem = groups.FirstOrDefault(g => g.Id == selectedGroup) ?? groups[0];
         }
@@ -841,13 +848,26 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
     }
     private void UpdateFieldControls()
     {
+        var psf = _detector.SelectedItem is DetectorChoice selectedDetector
+            ? (_documentService.GetDocument().Objects.SingleOrDefault(o => o.Id == selectedDetector.Id)?.Parameters as DetectorRectangleParameters)?.PsfWavelengthNumber ?? 0 : 0;
+        var components = psf > 0 ? new[] { Core.NonSequential.NonSequentialFieldComponent.Scalar }
+            : new[] { Core.NonSequential.NonSequentialFieldComponent.X, Core.NonSequential.NonSequentialFieldComponent.Y, Core.NonSequential.NonSequentialFieldComponent.Z };
+        if (!_fieldComponent.Items.Cast<Core.NonSequential.NonSequentialFieldComponent>().SequenceEqual(components))
+        {
+            var current = _fieldComponent.SelectedItem;
+            _fieldComponent.ItemsSource = components;
+            _fieldComponent.SelectedItem = current is Core.NonSequential.NonSequentialFieldComponent c && components.Contains(c) ? c : components[0];
+        }
         var type = _dataType.SelectedItem is NonSequentialDetectorDataType t ? t : NonSequentialDetectorDataType.IncoherentIrradiance;
         var field = type is NonSequentialDetectorDataType.FieldReal or NonSequentialDetectorDataType.FieldImaginary
             or NonSequentialDetectorDataType.FieldMagnitude or NonSequentialDetectorDataType.FieldPhase;
         ControlAvailability.Set(_coherenceGroup, field, "复振幅/相位需要选择一个相干组。");
-        ControlAvailability.Set(_coherentMode, field, "两个互不相干的 Jones 模态不能相加为一个相位。");
+        ControlAvailability.Set(_coherentMode, field && psf == 0, "两个互不相干的 Jones 模态不能相加为一个相位。");
+        if (psf > 0 && _coherentMode.SelectedIndex != 0) _coherentMode.SelectedIndex = 0;
         ControlAvailability.Set(_fieldComponent, field, "分量使用探测器的局部 X/Y/Z 轴。");
         if (field && (_wavelength.SelectedItem as WavelengthChoice)?.Number == 0 && _wavelength.ItemCount > 1) _wavelength.SelectedIndex = 1;
+        if (field && psf > 0 && (_wavelength.SelectedItem as WavelengthChoice)?.Number != psf)
+            _wavelength.SelectedItem = _wavelength.Items.Cast<WavelengthChoice>().FirstOrDefault(w => w.Number == psf);
         var domain = NonSequentialDetectorDisplay.Domain(type);
         var choices = domain == DetectorDisplayDomain.Phase ? new[] { DetectorDisplayNormalization.Absolute }
             : domain == DetectorDisplayDomain.Signed ? new[] { DetectorDisplayNormalization.Absolute, DetectorDisplayNormalization.Peak }
@@ -1019,7 +1039,7 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         var transformed = !trueColor && (normalization != DetectorDisplayNormalization.Absolute
             || _logarithmic.IsChecked == true);
         var (valueQuantity, valueUnit) = NonSequentialDetectorDisplay.ValueAxis(dataType, transformed);
-        var dataLabel = dataType >= NonSequentialDetectorDataType.CoherentPower ? NonSequentialDetectorDisplay.DataLabel(dataType) : "";
+        var dataLabel = dataType >= NonSequentialDetectorDataType.CoherentPower ? UiLocalization.Text(NonSequentialDetectorDisplay.DataLabel(dataType)) : "";
         var valueLabel = dataLabel.Length > 0 ? dataLabel + (transformed ? $"（{display.ValueUnit}）" : "") : display.ValueUnit;
         var axisQuantity = angle ? AnalysisAxisQuantity.IncidentAngle : AnalysisAxisQuantity.Coordinate;
         var axisUnit = angle ? AnalysisAxisUnit.Degree : AnalysisAxisUnit.Millimeter;
@@ -1042,9 +1062,11 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
             YUnit: axisUnit,
             ValueQuantity: valueQuantity,
             ValueUnit: valueUnit);
-        var fieldLabel = view.FieldSelection is { } f ? $" · λ{f.WavelengthNumber} / {f.CoherenceGroup} / 模态 {f.Mode + 1} / {f.Component}" : "";
+        var fieldLabel = view.FieldSelection is { } f ? UiLocalization.Format(" · λ{0} / {1} / 模态 {2} / {3}",
+            f.WavelengthNumber, f.CoherenceGroup, f.Mode + 1,
+            f.Component == Core.NonSequential.NonSequentialFieldComponent.Scalar ? UiLocalization.Text("标量") : f.Component.ToString()) : "";
         _plot.PlotOptions = new AnalysisPlotOptionsDto(
-            $"探测器：{view.DetectorName}{(dataLabel.Length > 0 ? " · " + dataLabel : "")}{fieldLabel}",
+            UiLocalization.Format("探测器：{0}{1}{2}", view.DetectorName, dataLabel.Length > 0 ? " · " + UiLocalization.Text(dataLabel) : "", fieldLabel),
             EqualAspect: true,
             XMinimum: view.XMinimum,
             XMaximum: view.XMaximum,
@@ -1066,8 +1088,8 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
             profileIndex);
         _profilePlot.PlotOptions = new AnalysisPlotOptionsDto(
             profileAxis == DetectorProfileAxis.X
-                ? $"X 剖面，行 {profileIndex}"
-                : $"Y 剖面，列 {profileIndex}",
+                ? UiLocalization.Format("X 剖面，行 {0}", profileIndex)
+                : UiLocalization.Format("Y 剖面，列 {0}", profileIndex),
             XMinimum: profileAxis == DetectorProfileAxis.X ? view.XMinimum : view.YMinimum,
             XMaximum: profileAxis == DetectorProfileAxis.X ? view.XMaximum : view.YMaximum,
             YMinimum: display.ValueMinimum,
@@ -1079,7 +1101,7 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
                 valueLabel,
                 profile,
                 AnalysisSeriesKind.Line,
-                "剖面",
+                UiLocalization.Text("剖面"),
                 XQuantity: axisQuantity,
                 XUnit: axisUnit,
                 YQuantity: valueQuantity,
@@ -1087,16 +1109,18 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         };
 
         var stats = view.Statistics;
-        var validLabel = view.ValidPixels is { } valid ? $" · 有效像素 {valid.Count(v => v)}/{valid.Count}" : "";
+        var validLabel = view.ValidPixels is { } valid ? UiLocalization.Format(" · 有效像素 {0}/{1}", valid.Count(v => v), valid.Count) : "";
         var fieldNote = view.FieldSelection is { Kind: Core.NonSequential.NonSequentialFieldViewKind.PhaseDegrees }
-            ? "包裹相位（−180°…180°）；零幅值/数值抵消处留空。"
-            : view.FieldSelection is not null ? "原始射线复幅和（√W，随采样变化），不是 V/m 电场。" : "";
-        var peak = view.ValidPixels is { } mask && !mask.Any(v => v) ? "数据峰值无定义"
-            : $"数据峰值 {stats.PeakValue:G6} {view.ValueUnit}";
-        _statistics.Text = fieldNote + fieldLabel + validLabel + (fieldNote.Length > 0 ? "\n全部匹配路径的非相干统计：" : "原始物理统计：")
-            + $"总功率 {stats.TotalPowerWatts:G6} W · 命中 {stats.TotalHits:N0} · {peak} · "
-            + $"质心 ({stats.CentroidX:G5}, {stats.CentroidY:G5}) {view.XUnit} · RMS ({stats.RmsX:G5}, {stats.RmsY:G5}) {view.XUnit} · 均匀度 {stats.Uniformity:P2}"
-            + (view.IsStale ? " · 结果已过期" : string.Empty);
+            ? UiLocalization.Text("包裹相位（−180°…180°）；零幅值/数值抵消处留空。")
+            : view.FieldSelection is not null ? UiLocalization.Text("原始射线复幅和（√W，随采样变化），不是 V/m 电场。") : "";
+        var peak = view.ValidPixels is { } mask && !mask.Any(v => v) ? UiLocalization.Text("数据峰值无定义")
+            : UiLocalization.Format("数据峰值 {0} {1}", stats.PeakValue.ToString("G6"), view.ValueUnit);
+        _statistics.Text = UiLocalization.Format("{0}{1}{2}{3}总功率 {4} W · 命中 {5} · {6} · 质心 ({7}, {8}) {9} · RMS ({10}, {11}) {12} · 均匀度 {13}{14}",
+            fieldNote, fieldLabel, validLabel, UiLocalization.Text(fieldNote.Length > 0 ? "\n全部匹配路径的非相干统计：" : "原始物理统计："),
+            stats.TotalPowerWatts.ToString("G6"), stats.TotalHits.ToString("N0"), peak,
+            stats.CentroidX.ToString("G5"), stats.CentroidY.ToString("G5"), view.XUnit,
+            stats.RmsX.ToString("G5"), stats.RmsY.ToString("G5"), view.XUnit, stats.Uniformity.ToString("P2"),
+            view.IsStale ? UiLocalization.Text(" · 结果已过期") : string.Empty);
         UpdateCursorValue();
     }
 

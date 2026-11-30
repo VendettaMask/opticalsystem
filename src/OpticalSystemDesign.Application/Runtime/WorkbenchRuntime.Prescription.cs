@@ -211,6 +211,13 @@ public partial class WorkbenchRuntime
 
         var normalizedColor = SurfaceDisplayColor.Normalize(surfaceColor);
         var normalizedDrawing = drawing?.Validated();
+        if (isStop == true)
+            EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.StopSurface, 0, surface.Number);
+        if (normalizedDrawing is not null)
+        {
+            EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.HideSurface, surface.Number, normalizedDrawing.HideSurface ? 1 : 0);
+            EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.SkipRayDrawing, surface.Number, normalizedDrawing.SkipRayDrawing ? 1 : 0);
+        }
         CaptureCurrentState();
         if (surfaceColor is not null) surface.SurfaceColor = normalizedColor;
         if (normalizedDrawing is not null) surface.Drawing = normalizedDrawing;
@@ -268,9 +275,12 @@ public partial class WorkbenchRuntime
     public void ApplySurfaceDrawingSettings(OpticalSurface surface, SurfaceDrawingOptions drawing, string? surfaceColor)
     {
         drawing = drawing.Validated();
+        EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.HideSurface, surface.Number, drawing.HideSurface ? 1 : 0);
+        EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.SkipRayDrawing, surface.Number, drawing.SkipRayDrawing ? 1 : 0);
         if (surface.Drawing == drawing && (surfaceColor is null || surface.SurfaceColor == SurfaceDisplayColor.Normalize(surfaceColor))) return;
         CaptureCurrentState();
         surface.Drawing = drawing;
+        SynchronizeConfigurationPickups();
         if (surfaceColor is not null) surface.SurfaceColor = surfaceColor;
         SetStatus($"表面 {surface.Number} 绘图设置已更新。");
         SurfaceDataChanged?.Invoke(this, EventArgs.Empty);
@@ -398,6 +408,7 @@ public partial class WorkbenchRuntime
         ApplySystemApertureValue(apertureKindName, apertureValue);
         ApplyFieldDefinitionValue(fieldDefinitionName, objectSpaceTelecentric);
         ApplyApodizationValue(apodizationKind, firstApodizationParameter, secondApodizationParameter);
+        EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.AfocalImageSpace, 0, imageSpaceAfocal ? 1 : 0);
         CurrentOptic.ImageSpaceAfocal = imageSpaceAfocal;
         SetStatus("系统设置已更新。");
         OpticChanged?.Invoke(this, EventArgs.Empty);

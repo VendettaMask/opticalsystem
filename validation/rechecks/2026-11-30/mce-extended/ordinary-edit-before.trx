@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="2553c59c-3de8-4e88-b40c-00b63c3e094c" name="optics@LAPTOP-G4BBBCS0 2026-11-30 12:22:53" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T12:22:53.3502356+08:00" queuing="2026-11-30T12:22:53.3502358+08:00" start="2026-11-30T12:22:49.9412142+08:00" finish="2026-11-30T12:22:53.3544618+08:00" />
+  <TestSettings name="default" id="3dd3cc11-b221-4d83-beda-e935631e54fe">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_12_22_53" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="edbf641e-e7ab-42e6-8b3d-335bbf67ef7c" testId="b93bbddd-449e-1828-674f-4b027515ed74" testName="OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.TelecentricSettingsCannotOverrideAnApertureTypePickup" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0611399" startTime="2026-11-30T12:22:53.2148570+08:00" endTime="2026-11-30T12:22:53.2752470+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="edbf641e-e7ab-42e6-8b3d-335bbf67ef7c">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown&#xD;
+Expected: typeof(System.InvalidOperationException)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.TelecentricSettingsCannotOverrideAnApertureTypePickup() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\MultiConfigurationExtendedSystemTests.cs:line 231&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2fc442cf-b27b-4cf8-9bcf-d977d66a6d07" testId="e67f1fbc-ef14-42c3-ade9-87dc59cb5e6c" testName="OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(kind: SkipRayDrawing)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0752144" startTime="2026-11-30T12:22:53.1392829+08:00" endTime="2026-11-30T12:22:53.2137491+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2fc442cf-b27b-4cf8-9bcf-d977d66a6d07">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown&#xD;
+Expected: typeof(System.InvalidOperationException)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(MultiConfigurationParameterKind kind) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\MultiConfigurationExtendedSystemTests.cs:line 258&#xD;
+   at InvokeStub_MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3f61507c-00ec-4717-8fb8-2f5967cd5aac" testId="44b92dd4-d235-84dc-463c-0f5d18de5a70" testName="OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(kind: StopSurface)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.2183544" startTime="2026-11-30T12:22:52.8381683+08:00" endTime="2026-11-30T12:22:53.0510714+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3f61507c-00ec-4717-8fb8-2f5967cd5aac">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown&#xD;
+Expected: typeof(System.InvalidOperationException)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(MultiConfigurationParameterKind kind) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\MultiConfigurationExtendedSystemTests.cs:line 258&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3e6acc16-d512-4094-94e3-ba9c8fa17d83" testId="604f4606-0e3c-8bf4-0a4d-1906b2aaac0f" testName="OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(kind: HideSurface)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0872622" startTime="2026-11-30T12:22:53.0601797+08:00" endTime="2026-11-30T12:22:53.1383823+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3e6acc16-d512-4094-94e3-ba9c8fa17d83">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown&#xD;
+Expected: typeof(System.InvalidOperationException)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(MultiConfigurationParameterKind kind) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\MultiConfigurationExtendedSystemTests.cs:line 258&#xD;
+   at InvokeStub_MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.TelecentricSettingsCannotOverrideAnApertureTypePickup" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b93bbddd-449e-1828-674f-4b027515ed74">
+      <Execution id="edbf641e-e7ab-42e6-8b3d-335bbf67ef7c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests" name="TelecentricSettingsCannotOverrideAnApertureTypePickup" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(kind: SkipRayDrawing)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e67f1fbc-ef14-42c3-ade9-87dc59cb5e6c">
+      <Execution id="2fc442cf-b27b-4cf8-9bcf-d977d66a6d07" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests" name="SurfacePropertiesCannotOverrideControlledConfigurationCells" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(kind: StopSurface)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="44b92dd4-d235-84dc-463c-0f5d18de5a70">
+      <Execution id="3f61507c-00ec-4717-8fb8-2f5967cd5aac" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests" name="SurfacePropertiesCannotOverrideControlledConfigurationCells" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(kind: HideSurface)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="604f4606-0e3c-8bf4-0a4d-1906b2aaac0f">
+      <Execution id="3e6acc16-d512-4094-94e3-ba9c8fa17d83" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests" name="SurfacePropertiesCannotOverrideControlledConfigurationCells" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b93bbddd-449e-1828-674f-4b027515ed74" executionId="edbf641e-e7ab-42e6-8b3d-335bbf67ef7c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e67f1fbc-ef14-42c3-ade9-87dc59cb5e6c" executionId="2fc442cf-b27b-4cf8-9bcf-d977d66a6d07" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="44b92dd4-d235-84dc-463c-0f5d18de5a70" executionId="3f61507c-00ec-4717-8fb8-2f5967cd5aac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="604f4606-0e3c-8bf4-0a4d-1906b2aaac0f" executionId="3e6acc16-d512-4094-94e3-ba9c8fa17d83" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="4" executed="4" passed="0" failed="4" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.16]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.52]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.55]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.79]       Assert.Throws() Failure: No exception was thrown&#xD;
+[xUnit.net 00:00:02.79]       Expected: typeof(System.InvalidOperationException)&#xD;
+[xUnit.net 00:00:02.79]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.79]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\MultiConfigurationExtendedSystemTests.cs(258,0): at OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(MultiConfigurationParameterKind kind)&#xD;
+[xUnit.net 00:00:02.79]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:02.79]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:02.88]       Assert.Throws() Failure: No exception was thrown&#xD;
+[xUnit.net 00:00:02.88]       Expected: typeof(System.InvalidOperationException)&#xD;
+[xUnit.net 00:00:02.88]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.88]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\MultiConfigurationExtendedSystemTests.cs(258,0): at OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(MultiConfigurationParameterKind kind)&#xD;
+[xUnit.net 00:00:02.88]            at InvokeStub_MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(Object, Span`1)&#xD;
+[xUnit.net 00:00:02.88]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:02.95]       Assert.Throws() Failure: No exception was thrown&#xD;
+[xUnit.net 00:00:02.95]       Expected: typeof(System.InvalidOperationException)&#xD;
+[xUnit.net 00:00:02.95]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.95]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\MultiConfigurationExtendedSystemTests.cs(258,0): at OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(MultiConfigurationParameterKind kind)&#xD;
+[xUnit.net 00:00:02.95]            at InvokeStub_MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(Object, Span`1)&#xD;
+[xUnit.net 00:00:02.95]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:03.01]       Assert.Throws() Failure: No exception was thrown&#xD;
+[xUnit.net 00:00:03.01]       Expected: typeof(System.InvalidOperationException)&#xD;
+[xUnit.net 00:00:03.02]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.02]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\MultiConfigurationExtendedSystemTests.cs(231,0): at OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.TelecentricSettingsCannotOverrideAnApertureTypePickup()&#xD;
+[xUnit.net 00:00:03.02]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:03.02]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:03.02]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T12:22:53.0527718+08:00">
+        <Text>[xUnit.net 00:00:02.79]     OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(kind: StopSurface) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T12:22:53.1390541+08:00">
+        <Text>[xUnit.net 00:00:02.88]     OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(kind: HideSurface) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T12:22:53.2143079+08:00">
+        <Text>[xUnit.net 00:00:02.95]     OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.SurfacePropertiesCannotOverrideControlledConfigurationCells(kind: SkipRayDrawing) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T12:22:53.2756090+08:00">
+        <Text>[xUnit.net 00:00:03.01]     OpticalSystemDesign.Tests.MultiConfigurationExtendedSystemTests.TelecentricSettingsCannotOverrideAnApertureTypePickup [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

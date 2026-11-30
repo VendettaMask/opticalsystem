@@ -5,6 +5,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
+using Avalonia.VisualTree;
 using OpticalSystemDesign.App.Theming;
 
 namespace OpticalSystemDesign.App.Services;
@@ -327,7 +328,10 @@ internal static partial class UiLocalization
     {
         Track(window);
         LocalizeControl(window);
-        foreach (var control in window.GetLogicalDescendants().OfType<Control>())
+        // Dock presenters may host controls outside the window's logical descendants.
+        // Snapshot before changing text, since a localized header may recreate its presenter.
+        foreach (var control in window.GetLogicalDescendants().OfType<Control>()
+            .Concat(window.GetVisualDescendants().OfType<Control>()).Distinct().ToArray())
         {
             Track(control);
             LocalizeControl(control);

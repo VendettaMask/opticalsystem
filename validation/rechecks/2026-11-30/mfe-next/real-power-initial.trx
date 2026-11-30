@@ -1,0 +1,511 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="9789435d-8ba9-4643-9bd6-c2371abc5dd8" name="optics@LAPTOP-G4BBBCS0 2026-11-30 15:28:47" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T15:28:47.1463936+08:00" queuing="2026-11-30T15:28:47.1464007+08:00" start="2026-11-30T15:28:42.8751486+08:00" finish="2026-11-30T15:28:47.2466255+08:00" />
+  <TestSettings name="default" id="cf2d0014-61c2-4709-ac75-6a24595dc114">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_15_28_47" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="428dda79-ba83-4bfd-9f77-3561a33984ad" testId="e90edaf3-5d1f-af69-a15f-258ccecb8104" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.ObliquePlaneRefractionHasThePhysicalTangentialAndSagittalBeamSizes(signedWaist: 0.20000000000000001)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0009055" startTime="2026-11-30T15:28:47.1721847+08:00" endTime="2026-11-30T15:28:47.1730213+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="428dda79-ba83-4bfd-9f77-3561a33984ad" />
+    <UnitTestResult executionId="a9b49aa5-b367-4ba5-89d4-9929263afcdc" testId="48c330b6-71f8-1322-c074-fb727d04c94e" testName="OpticalSystemDesign.Tests.RealPowerOperandTests.ThickSystemReturnsEffectiveRatherThanBackFocalLengthAndReevaluatesMaterialChanges" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0106410" startTime="2026-11-30T15:28:46.8772340+08:00" endTime="2026-11-30T15:28:46.8879269+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a9b49aa5-b367-4ba5-89d4-9929263afcdc">
+      <Output>
+        <ErrorInfo>
+          <Message>System.Collections.Generic.KeyNotFoundException : Optical material 'Lens' was not found in the local glass catalog.</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.Materials.MaterialRegistry.Resolve(String name, IReadOnlyList`1 preferredManufacturers) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Materials\MaterialRegistry.cs:line 150&#xD;
+   at OpticalSystemDesign.Core.Materials.MaterialRegistry.Resolve(String name) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Materials\MaterialRegistry.cs:line 130&#xD;
+   at OpticalSystemDesign.Core.Domain.OpticalSurface.InitializeFromLegacyProperties(Double zPosition, MaterialRegistry materials) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\OpticalSurface.cs:line 449&#xD;
+   at OpticalSystemDesign.Core.Domain.SurfaceGroup.InitializeLegacyCompositionAndRenumber(MaterialRegistry materials) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\SurfaceGroup.cs:line 213&#xD;
+   at OpticalSystemDesign.Core.Domain.SurfaceGroup.ReplaceCore(IEnumerable`1 surfaces, Boolean initializeLegacyComposition, MaterialRegistry materials) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\SurfaceGroup.cs:line 154&#xD;
+   at OpticalSystemDesign.Core.Domain.SurfaceGroup.ImportLegacySurfaces(IEnumerable`1 surfaces, MaterialRegistry materials) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\SurfaceGroup.cs:line 131&#xD;
+   at OpticalSystemDesign.Tests.RealPowerOperandTests.ThickLens(Double index) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs:line 145&#xD;
+   at OpticalSystemDesign.Tests.RealPowerOperandTests.ThickSystemReturnsEffectiveRatherThanBackFocalLengthAndReevaluatesMaterialChanges() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs:line 73&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7c3092d1-34bb-4724-9f34-45c23a3e9f60" testId="55b4b42b-6eab-40b4-fa90-0868591be850" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.InvalidSurfaceWaveFieldAndWaistFail(parameter: 1, value: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000340" startTime="2026-11-30T15:28:47.1748656+08:00" endTime="2026-11-30T15:28:47.1748942+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c3092d1-34bb-4724-9f34-45c23a3e9f60" />
+    <UnitTestResult executionId="5382c08d-6066-481f-871f-46bc4a13c63f" testId="3a239a5e-6f76-a5c9-fe13-7ab8dea9440f" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.NativeProjectAndEditorPreserveTheSixTypedParameters(code: &quot;GBSP&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0116924" startTime="2026-11-30T15:28:47.1360460+08:00" endTime="2026-11-30T15:28:47.1440806+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5382c08d-6066-481f-871f-46bc4a13c63f" />
+    <UnitTestResult executionId="b4ddf84a-1856-484b-98ae-e56fd2da6e70" testId="1eff80f7-e285-afa7-864b-ec5be6f3d6f1" testName="OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(code: &quot;POWF&quot;, finite: False)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0043347" startTime="2026-11-30T15:28:47.1358057+08:00" endTime="2026-11-30T15:28:47.1360809+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4ddf84a-1856-484b-98ae-e56fd2da6e70">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.All() Failure: 4 out of 8 items in the collection did not pass.&#xD;
+[4]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[5]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[6]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[7]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(String code, Boolean finite) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs:line 27&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ec516460-38f7-47f8-868b-f1a4f718bb88" testId="747464f1-1b38-c84f-b36f-7df2376f7d31" testName="OpticalSystemDesign.Tests.RealPowerOperandTests.NativeProjectAndEditorPreserveTypedColumnsWhileUnverifiedSourceStaysReadOnly(code: &quot;POWP&quot;, slots: 8)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.2083270" startTime="2026-11-30T15:28:46.8992375+08:00" endTime="2026-11-30T15:28:47.1173173+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec516460-38f7-47f8-868b-f1a4f718bb88">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 6 decimal places&#xD;
+Expected: 30 (rounded from 30)&#xD;
+Actual:   -0 (rounded from -0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.RealPowerOperandTests.NativeProjectAndEditorPreserveTypedColumnsWhileUnverifiedSourceStaysReadOnly(String code, Int32 slots) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs:line 122&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="53b37872-bee5-44ac-8435-e926b0f8e079" testId="cb67601b-653d-3626-fd41-766104860165" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.InvalidSurfaceWaveFieldAndWaistFail(parameter: 3, value: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002255" startTime="2026-11-30T15:28:47.1746702+08:00" endTime="2026-11-30T15:28:47.1747080+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="53b37872-bee5-44ac-8435-e926b0f8e079" />
+    <UnitTestResult executionId="5379cd33-a455-4691-abb1-5881a4d4d173" testId="a6503528-9c52-316f-0ebb-7e1d296f9f52" testName="OpticalSystemDesign.Tests.RealPowerOperandTests.NativeProjectAndEditorPreserveTypedColumnsWhileUnverifiedSourceStaysReadOnly(code: &quot;POWF&quot;, slots: 6)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0116388" startTime="2026-11-30T15:28:47.1178298+08:00" endTime="2026-11-30T15:28:47.1299538+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5379cd33-a455-4691-abb1-5881a4d4d173">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 6 decimal places&#xD;
+Expected: 30 (rounded from 30)&#xD;
+Actual:   -0 (rounded from -0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.RealPowerOperandTests.NativeProjectAndEditorPreserveTypedColumnsWhileUnverifiedSourceStaysReadOnly(String code, Int32 slots) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs:line 122&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="35cb433d-93f4-4f02-92fe-2cd5cf83264a" testId="68f9385f-3610-edec-03e6-8f485c686b0a" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.OffAxisFreeSpaceUsesTheRealChiefRayPathLength(code: &quot;GBSP&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0720520" startTime="2026-11-30T15:28:46.8781852+08:00" endTime="2026-11-30T15:28:46.9371859+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="35cb433d-93f4-4f02-92fe-2cd5cf83264a" />
+    <UnitTestResult executionId="ecd50517-7cac-4f30-bb9c-181e4241ae88" testId="04cbe119-8b9d-443d-d435-763c254d564a" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.NativeProjectAndEditorPreserveTheSixTypedParameters(code: &quot;GBSD&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0064243" startTime="2026-11-30T15:28:47.1654639+08:00" endTime="2026-11-30T15:28:47.1720345+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ecd50517-7cac-4f30-bb9c-181e4241ae88" />
+    <UnitTestResult executionId="7623cb4f-c372-429f-aa1b-abd456ff05b2" testId="3aba175c-bfd9-a3b4-f43a-5e139d16a9d3" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.ObliquePlaneRefractionHasThePhysicalTangentialAndSagittalBeamSizes(signedWaist: -0.20000000000000001)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0007245" startTime="2026-11-30T15:28:47.1730844+08:00" endTime="2026-11-30T15:28:47.1737734+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7623cb4f-c372-429f-aa1b-abd456ff05b2" />
+    <UnitTestResult executionId="0e951c93-80cb-4490-a475-c129090de0c2" testId="f390d461-72cf-72e7-3b9c-f0cf5f9f9786" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.InvalidSurfaceWaveFieldAndWaistFail(parameter: 2, value: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000407" startTime="2026-11-30T15:28:47.1747775+08:00" endTime="2026-11-30T15:28:47.1748100+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0e951c93-80cb-4490-a475-c129090de0c2" />
+    <UnitTestResult executionId="e646f7d6-806d-48b7-a340-b6f7a2470062" testId="0481c3f4-c069-d9bc-7bfe-6fc0fb4c2a59" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.NativeProjectAndEditorPreserveTheSixTypedParameters(code: &quot;GBSW&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1902207" startTime="2026-11-30T15:28:46.9407703+08:00" endTime="2026-11-30T15:28:47.1358586+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e646f7d6-806d-48b7-a340-b6f7a2470062" />
+    <UnitTestResult executionId="f4b46d36-94a2-4612-bad4-5ad9c9d4308c" testId="e6e93542-4ebe-635d-eaf6-40edf598ac20" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.OffAxisFreeSpaceUsesTheRealChiefRayPathLength(code: &quot;GBSW&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0007398" startTime="2026-11-30T15:28:46.9392329+08:00" endTime="2026-11-30T15:28:46.9399157+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f4b46d36-94a2-4612-bad4-5ad9c9d4308c" />
+    <UnitTestResult executionId="697e3347-8b8d-4f9c-b47a-290ca90a9261" testId="51a7ab3f-ea93-8770-6316-de8f5e4a3e12" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.BothAxesAgreeWithTheSharedParaxialMatrixOnlyInItsPhysicalOnAxisLimit" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0058637" startTime="2026-11-30T15:28:47.1749799+08:00" endTime="2026-11-30T15:28:47.1803271+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="697e3347-8b8d-4f9c-b47a-290ca90a9261" />
+    <UnitTestResult executionId="71e82b60-8492-4b5e-af9a-4a9ea3c872fd" testId="f53b9638-d9e1-37d3-1168-50327c7c9b90" testName="OpticalSystemDesign.Tests.RealPowerOperandTests.UnverifiedAggregatesBadReferencesAndDegeneratePowerAreExplicitErrors" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0076466" startTime="2026-11-30T15:28:47.1434339+08:00" endTime="2026-11-30T15:28:47.1502435+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="71e82b60-8492-4b5e-af9a-4a9ea3c872fd" />
+    <UnitTestResult executionId="be230a59-c697-4e4c-9d52-2055607ce194" testId="87448c2c-50c3-0ac4-36cb-b4decca817c4" testName="OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(code: &quot;POWF&quot;, finite: True)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0007648" startTime="2026-11-30T15:28:47.1376927+08:00" endTime="2026-11-30T15:28:47.1381183+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be230a59-c697-4e4c-9d52-2055607ce194">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.All() Failure: 4 out of 8 items in the collection did not pass.&#xD;
+[4]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[5]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[6]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[7]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(String code, Boolean finite) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs:line 27&#xD;
+   at InvokeStub_RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1036a5dd-fd8c-445e-96ae-6e19a41431a5" testId="3df1d087-5022-a5df-27af-fc027979093b" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.OffAxisFreeSpaceUsesTheRealChiefRayPathLength(code: &quot;GBSD&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0008079" startTime="2026-11-30T15:28:46.9383587+08:00" endTime="2026-11-30T15:28:46.9391376+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1036a5dd-fd8c-445e-96ae-6e19a41431a5" />
+    <UnitTestResult executionId="3cb25c19-1530-4c80-bc74-2b1cff8a3428" testId="8276feeb-048f-de74-25d0-0206e1c01199" testName="OpticalSystemDesign.Tests.RealPowerOperandTests.OffAxisRealAngularResponseIsNotTheParaxialPower" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0009258" startTime="2026-11-30T15:28:47.1430567+08:00" endTime="2026-11-30T15:28:47.1430990+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3cb25c19-1530-4c80-bc74-2b1cff8a3428">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 5 decimal places&#xD;
+Expected: 29.544229999999999 (rounded from 29.544232590366242)&#xD;
+Actual:   -0 (rounded from -0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.RealPowerOperandTests.OffAxisRealAngularResponseIsNotTheParaxialPower() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs:line 41&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9d1702af-1ed6-4d6a-bdfc-790e8d314ed8" testId="10ac5a33-23ce-e9ab-caf9-4e5b0355b04b" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.NativeProjectAndEditorPreserveTheSixTypedParameters(code: &quot;GBSR&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0058237" startTime="2026-11-30T15:28:47.1441683+08:00" endTime="2026-11-30T15:28:47.1490520+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d1702af-1ed6-4d6a-bdfc-790e8d314ed8" />
+    <UnitTestResult executionId="49b1699a-c367-4116-94b6-7c7aff2452f4" testId="a7032781-4936-04dd-951d-e91ca6e3fa9a" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.OffAxisFreeSpaceUsesTheRealChiefRayPathLength(code: &quot;GBSR&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0012618" startTime="2026-11-30T15:28:46.9381531+08:00" endTime="2026-11-30T15:28:46.9382093+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="49b1699a-c367-4116-94b6-7c7aff2452f4" />
+    <UnitTestResult executionId="246f16df-7b28-4e75-99fa-c094f68c717a" testId="7d33e0d6-e541-4ea3-8b05-28a7673ca91f" testName="OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(code: &quot;POWP&quot;, finite: True)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0008083" startTime="2026-11-30T15:28:47.1368055+08:00" endTime="2026-11-30T15:28:47.1372891+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="246f16df-7b28-4e75-99fa-c094f68c717a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.All() Failure: 4 out of 8 items in the collection did not pass.&#xD;
+[4]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[5]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[6]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[7]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(String code, Boolean finite) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs:line 27&#xD;
+   at InvokeStub_RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="efc7eda7-7ca7-4ed1-9c60-c611131e58f8" testId="29a56637-b341-b919-4994-c831959a8993" testName="OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(code: &quot;POWP&quot;, finite: False)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0010999" startTime="2026-11-30T15:28:47.1364897+08:00" endTime="2026-11-30T15:28:47.1365221+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="efc7eda7-7ca7-4ed1-9c60-c611131e58f8">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.All() Failure: 4 out of 8 items in the collection did not pass.&#xD;
+[4]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[5]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[6]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[7]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+     Error: Near-zero directional power has no numerically resolved finite EFL.</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(String code, Boolean finite) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs:line 27&#xD;
+   at InvokeStub_RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ae6ec279-ad27-4ec2-a6ea-a7619fde98ed" testId="0d5725c2-a65e-105c-094a-201b1abb4e7c" testName="OpticalSystemDesign.Tests.RealPowerOperandTests.PupilPowerUsesItsActualReferenceRayAndNotTheChiefRayResult" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0007654" startTime="2026-11-30T15:28:47.1410745+08:00" endTime="2026-11-30T15:28:47.1415648+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ae6ec279-ad27-4ec2-a6ea-a7619fde98ed">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 6 decimal places&#xD;
+Expected: 29.993251999999998 (rounded from 29.993251518408361)&#xD;
+Actual:   -0 (rounded from -0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.RealPowerOperandTests.PupilPowerUsesItsActualReferenceRayAndNotTheChiefRayResult() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs:line 51&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="32ade8b3-5601-49b8-9924-4e8e7c15b53c" testId="4e62e228-08e2-e6b8-09b7-c7247c63f3cf" testName="OpticalSystemDesign.Tests.RealPowerOperandTests.DiagonalFieldThroughRotatedAstigmaticLensRetainsTheCrossAxisPower" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0016713" startTime="2026-11-30T15:28:47.1394296+08:00" endTime="2026-11-30T15:28:47.1407223+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="32ade8b3-5601-49b8-9924-4e8e7c15b53c">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.InRange() Failure: Value not in range&#xD;
+Range:  (0 - 2.0000000000000002E-05)&#xD;
+Actual: 20</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.RealPowerOperandTests.DiagonalFieldThroughRotatedAstigmaticLensRetainsTheCrossAxisPower() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs:line 67&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b6198e14-1ff9-45e3-81d3-2197f63a5aa8" testId="7aec8c00-9894-a8fc-40a2-4f594c1299d0" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.InvalidSurfaceWaveFieldAndWaistFail(parameter: 0, value: 1)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002416" startTime="2026-11-30T15:28:47.1738552+08:00" endTime="2026-11-30T15:28:47.1740202+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b6198e14-1ff9-45e3-81d3-2197f63a5aa8" />
+    <UnitTestResult executionId="edd796e4-ba15-4a74-a64b-a379fe8a5b44" testId="16342c2f-0718-b3b0-8a67-e593be1e8369" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.OffAxisFreeSpaceUsesTheRealChiefRayPathLength(code: &quot;GBSS&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0007383" startTime="2026-11-30T15:28:46.9400214+08:00" endTime="2026-11-30T15:28:46.9406367+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="edd796e4-ba15-4a74-a64b-a379fe8a5b44" />
+    <UnitTestResult executionId="a6f19057-f0b9-4e86-a86d-0f4f92c1dad6" testId="31cf0a57-d9cb-af74-9fbb-dbb596fe3b1f" testName="OpticalSystemDesign.Tests.RealPowerOperandTests.NewPowerDrivesFormalDampedLeastSquaresOnTheActualSurfaceRadius" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0006812" startTime="2026-11-30T15:28:47.1386418+08:00" endTime="2026-11-30T15:28:47.1389157+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a6f19057-f0b9-4e86-a86d-0f4f92c1dad6">
+      <Output>
+        <ErrorInfo>
+          <Message>System.Collections.Generic.KeyNotFoundException : Optical material 'Lens' was not found in the local glass catalog.</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.Materials.MaterialRegistry.Resolve(String name, IReadOnlyList`1 preferredManufacturers) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Materials\MaterialRegistry.cs:line 150&#xD;
+   at OpticalSystemDesign.Core.Materials.MaterialRegistry.Resolve(String name) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Materials\MaterialRegistry.cs:line 130&#xD;
+   at OpticalSystemDesign.Core.Domain.OpticalSurface.InitializeFromLegacyProperties(Double zPosition, MaterialRegistry materials) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\OpticalSurface.cs:line 449&#xD;
+   at OpticalSystemDesign.Core.Domain.SurfaceGroup.InitializeLegacyCompositionAndRenumber(MaterialRegistry materials) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\SurfaceGroup.cs:line 213&#xD;
+   at OpticalSystemDesign.Core.Domain.SurfaceGroup.ReplaceCore(IEnumerable`1 surfaces, Boolean initializeLegacyComposition, MaterialRegistry materials) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\SurfaceGroup.cs:line 154&#xD;
+   at OpticalSystemDesign.Core.Domain.SurfaceGroup.ImportLegacySurfaces(IEnumerable`1 surfaces, MaterialRegistry materials) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\SurfaceGroup.cs:line 131&#xD;
+   at OpticalSystemDesign.Tests.RealPowerOperandTests.ThickLens(Double index) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs:line 145&#xD;
+   at OpticalSystemDesign.Tests.RealPowerOperandTests.NewPowerDrivesFormalDampedLeastSquaresOnTheActualSurfaceRadius() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs:line 88&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="39375f0f-a840-4c62-ac9c-b32e816fb90b" testId="7335e2ff-904c-0b76-0169-6ecc79313086" testName="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.NativeProjectAndEditorPreserveTheSixTypedParameters(code: &quot;GBSS&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0159465" startTime="2026-11-30T15:28:47.1491747+08:00" endTime="2026-11-30T15:28:47.1653154+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="39375f0f-a840-4c62-ac9c-b32e816fb90b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.NativeProjectAndEditorPreserveTheSixTypedParameters(code: &quot;GBSW&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0481c3f4-c069-d9bc-7bfe-6fc0fb4c2a59">
+      <Execution id="e646f7d6-806d-48b7-a340-b6f7a2470062" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="NativeProjectAndEditorPreserveTheSixTypedParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.InvalidSurfaceWaveFieldAndWaistFail(parameter: 1, value: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="55b4b42b-6eab-40b4-fa90-0868591be850">
+      <Execution id="7c3092d1-34bb-4724-9f34-45c23a3e9f60" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="InvalidSurfaceWaveFieldAndWaistFail" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.InvalidSurfaceWaveFieldAndWaistFail(parameter: 2, value: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f390d461-72cf-72e7-3b9c-f0cf5f9f9786">
+      <Execution id="0e951c93-80cb-4490-a475-c129090de0c2" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="InvalidSurfaceWaveFieldAndWaistFail" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.RealPowerOperandTests.NewPowerDrivesFormalDampedLeastSquaresOnTheActualSurfaceRadius" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="31cf0a57-d9cb-af74-9fbb-dbb596fe3b1f">
+      <Execution id="a6f19057-f0b9-4e86-a86d-0f4f92c1dad6" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.RealPowerOperandTests" name="NewPowerDrivesFormalDampedLeastSquaresOnTheActualSurfaceRadius" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.OffAxisFreeSpaceUsesTheRealChiefRayPathLength(code: &quot;GBSS&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="16342c2f-0718-b3b0-8a67-e593be1e8369">
+      <Execution id="edd796e4-ba15-4a74-a64b-a379fe8a5b44" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="OffAxisFreeSpaceUsesTheRealChiefRayPathLength" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.ObliquePlaneRefractionHasThePhysicalTangentialAndSagittalBeamSizes(signedWaist: 0.20000000000000001)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e90edaf3-5d1f-af69-a15f-258ccecb8104">
+      <Execution id="428dda79-ba83-4bfd-9f77-3561a33984ad" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="ObliquePlaneRefractionHasThePhysicalTangentialAndSagittalBeamSizes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.RealPowerOperandTests.DiagonalFieldThroughRotatedAstigmaticLensRetainsTheCrossAxisPower" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4e62e228-08e2-e6b8-09b7-c7247c63f3cf">
+      <Execution id="32ade8b3-5601-49b8-9924-4e8e7c15b53c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.RealPowerOperandTests" name="DiagonalFieldThroughRotatedAstigmaticLensRetainsTheCrossAxisPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.RealPowerOperandTests.PupilPowerUsesItsActualReferenceRayAndNotTheChiefRayResult" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0d5725c2-a65e-105c-094a-201b1abb4e7c">
+      <Execution id="ae6ec279-ad27-4ec2-a6ea-a7619fde98ed" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.RealPowerOperandTests" name="PupilPowerUsesItsActualReferenceRayAndNotTheChiefRayResult" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(code: &quot;POWP&quot;, finite: True)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7d33e0d6-e541-4ea3-8b05-28a7673ca91f">
+      <Execution id="246f16df-7b28-4e75-99fa-c094f68c717a" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.RealPowerOperandTests" name="DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.NativeProjectAndEditorPreserveTheSixTypedParameters(code: &quot;GBSP&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3a239a5e-6f76-a5c9-fe13-7ab8dea9440f">
+      <Execution id="5382c08d-6066-481f-871f-46bc4a13c63f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="NativeProjectAndEditorPreserveTheSixTypedParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.RealPowerOperandTests.OffAxisRealAngularResponseIsNotTheParaxialPower" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8276feeb-048f-de74-25d0-0206e1c01199">
+      <Execution id="3cb25c19-1530-4c80-bc74-2b1cff8a3428" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.RealPowerOperandTests" name="OffAxisRealAngularResponseIsNotTheParaxialPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.BothAxesAgreeWithTheSharedParaxialMatrixOnlyInItsPhysicalOnAxisLimit" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="51a7ab3f-ea93-8770-6316-de8f5e4a3e12">
+      <Execution id="697e3347-8b8d-4f9c-b47a-290ca90a9261" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="BothAxesAgreeWithTheSharedParaxialMatrixOnlyInItsPhysicalOnAxisLimit" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.ObliquePlaneRefractionHasThePhysicalTangentialAndSagittalBeamSizes(signedWaist: -0.20000000000000001)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3aba175c-bfd9-a3b4-f43a-5e139d16a9d3">
+      <Execution id="7623cb4f-c372-429f-aa1b-abd456ff05b2" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="ObliquePlaneRefractionHasThePhysicalTangentialAndSagittalBeamSizes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.OffAxisFreeSpaceUsesTheRealChiefRayPathLength(code: &quot;GBSW&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e6e93542-4ebe-635d-eaf6-40edf598ac20">
+      <Execution id="f4b46d36-94a2-4612-bad4-5ad9c9d4308c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="OffAxisFreeSpaceUsesTheRealChiefRayPathLength" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.NativeProjectAndEditorPreserveTheSixTypedParameters(code: &quot;GBSD&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="04cbe119-8b9d-443d-d435-763c254d564a">
+      <Execution id="ecd50517-7cac-4f30-bb9c-181e4241ae88" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="NativeProjectAndEditorPreserveTheSixTypedParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(code: &quot;POWF&quot;, finite: True)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="87448c2c-50c3-0ac4-36cb-b4decca817c4">
+      <Execution id="be230a59-c697-4e4c-9d52-2055607ce194" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.RealPowerOperandTests" name="DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.RealPowerOperandTests.NativeProjectAndEditorPreserveTypedColumnsWhileUnverifiedSourceStaysReadOnly(code: &quot;POWP&quot;, slots: 8)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="747464f1-1b38-c84f-b36f-7df2376f7d31">
+      <Execution id="ec516460-38f7-47f8-868b-f1a4f718bb88" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.RealPowerOperandTests" name="NativeProjectAndEditorPreserveTypedColumnsWhileUnverifiedSourceStaysReadOnly" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.OffAxisFreeSpaceUsesTheRealChiefRayPathLength(code: &quot;GBSP&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="68f9385f-3610-edec-03e6-8f485c686b0a">
+      <Execution id="35cb433d-93f4-4f02-92fe-2cd5cf83264a" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="OffAxisFreeSpaceUsesTheRealChiefRayPathLength" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.InvalidSurfaceWaveFieldAndWaistFail(parameter: 0, value: 1)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7aec8c00-9894-a8fc-40a2-4f594c1299d0">
+      <Execution id="b6198e14-1ff9-45e3-81d3-2197f63a5aa8" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="InvalidSurfaceWaveFieldAndWaistFail" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.OffAxisFreeSpaceUsesTheRealChiefRayPathLength(code: &quot;GBSD&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3df1d087-5022-a5df-27af-fc027979093b">
+      <Execution id="1036a5dd-fd8c-445e-96ae-6e19a41431a5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="OffAxisFreeSpaceUsesTheRealChiefRayPathLength" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.NativeProjectAndEditorPreserveTheSixTypedParameters(code: &quot;GBSS&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7335e2ff-904c-0b76-0169-6ecc79313086">
+      <Execution id="39375f0f-a840-4c62-ac9c-b32e816fb90b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="NativeProjectAndEditorPreserveTheSixTypedParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.NativeProjectAndEditorPreserveTheSixTypedParameters(code: &quot;GBSR&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="10ac5a33-23ce-e9ab-caf9-4e5b0355b04b">
+      <Execution id="9d1702af-1ed6-4d6a-bdfc-790e8d314ed8" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="NativeProjectAndEditorPreserveTheSixTypedParameters" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.InvalidSurfaceWaveFieldAndWaistFail(parameter: 3, value: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="cb67601b-653d-3626-fd41-766104860165">
+      <Execution id="53b37872-bee5-44ac-8435-e926b0f8e079" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="InvalidSurfaceWaveFieldAndWaistFail" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.RealPowerOperandTests.NativeProjectAndEditorPreserveTypedColumnsWhileUnverifiedSourceStaysReadOnly(code: &quot;POWF&quot;, slots: 6)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a6503528-9c52-316f-0ebb-7e1d296f9f52">
+      <Execution id="5379cd33-a455-4691-abb1-5881a4d4d173" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.RealPowerOperandTests" name="NativeProjectAndEditorPreserveTypedColumnsWhileUnverifiedSourceStaysReadOnly" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests.OffAxisFreeSpaceUsesTheRealChiefRayPathLength(code: &quot;GBSR&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a7032781-4936-04dd-951d-e91ca6e3fa9a">
+      <Execution id="49b1699a-c367-4116-94b6-7c7aff2452f4" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SkewGaussianBeamOperandTests" name="OffAxisFreeSpaceUsesTheRealChiefRayPathLength" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.RealPowerOperandTests.ThickSystemReturnsEffectiveRatherThanBackFocalLengthAndReevaluatesMaterialChanges" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="48c330b6-71f8-1322-c074-fb727d04c94e">
+      <Execution id="a9b49aa5-b367-4ba5-89d4-9929263afcdc" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.RealPowerOperandTests" name="ThickSystemReturnsEffectiveRatherThanBackFocalLengthAndReevaluatesMaterialChanges" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(code: &quot;POWP&quot;, finite: False)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="29a56637-b341-b919-4994-c831959a8993">
+      <Execution id="efc7eda7-7ca7-4ed1-9c60-c611131e58f8" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.RealPowerOperandTests" name="DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.RealPowerOperandTests.UnverifiedAggregatesBadReferencesAndDegeneratePowerAreExplicitErrors" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f53b9638-d9e1-37d3-1168-50327c7c9b90">
+      <Execution id="71e82b60-8492-4b5e-af9a-4a9ea3c872fd" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.RealPowerOperandTests" name="UnverifiedAggregatesBadReferencesAndDegeneratePowerAreExplicitErrors" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(code: &quot;POWF&quot;, finite: False)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1eff80f7-e285-afa7-864b-ec5be6f3d6f1">
+      <Execution id="b4ddf84a-1856-484b-98ae-e56fd2da6e70" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.RealPowerOperandTests" name="DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="e90edaf3-5d1f-af69-a15f-258ccecb8104" executionId="428dda79-ba83-4bfd-9f77-3561a33984ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="48c330b6-71f8-1322-c074-fb727d04c94e" executionId="a9b49aa5-b367-4ba5-89d4-9929263afcdc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="55b4b42b-6eab-40b4-fa90-0868591be850" executionId="7c3092d1-34bb-4724-9f34-45c23a3e9f60" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a239a5e-6f76-a5c9-fe13-7ab8dea9440f" executionId="5382c08d-6066-481f-871f-46bc4a13c63f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1eff80f7-e285-afa7-864b-ec5be6f3d6f1" executionId="b4ddf84a-1856-484b-98ae-e56fd2da6e70" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="747464f1-1b38-c84f-b36f-7df2376f7d31" executionId="ec516460-38f7-47f8-868b-f1a4f718bb88" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cb67601b-653d-3626-fd41-766104860165" executionId="53b37872-bee5-44ac-8435-e926b0f8e079" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a6503528-9c52-316f-0ebb-7e1d296f9f52" executionId="5379cd33-a455-4691-abb1-5881a4d4d173" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="68f9385f-3610-edec-03e6-8f485c686b0a" executionId="35cb433d-93f4-4f02-92fe-2cd5cf83264a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="04cbe119-8b9d-443d-d435-763c254d564a" executionId="ecd50517-7cac-4f30-bb9c-181e4241ae88" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3aba175c-bfd9-a3b4-f43a-5e139d16a9d3" executionId="7623cb4f-c372-429f-aa1b-abd456ff05b2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f390d461-72cf-72e7-3b9c-f0cf5f9f9786" executionId="0e951c93-80cb-4490-a475-c129090de0c2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0481c3f4-c069-d9bc-7bfe-6fc0fb4c2a59" executionId="e646f7d6-806d-48b7-a340-b6f7a2470062" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e6e93542-4ebe-635d-eaf6-40edf598ac20" executionId="f4b46d36-94a2-4612-bad4-5ad9c9d4308c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="51a7ab3f-ea93-8770-6316-de8f5e4a3e12" executionId="697e3347-8b8d-4f9c-b47a-290ca90a9261" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f53b9638-d9e1-37d3-1168-50327c7c9b90" executionId="71e82b60-8492-4b5e-af9a-4a9ea3c872fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="87448c2c-50c3-0ac4-36cb-b4decca817c4" executionId="be230a59-c697-4e4c-9d52-2055607ce194" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3df1d087-5022-a5df-27af-fc027979093b" executionId="1036a5dd-fd8c-445e-96ae-6e19a41431a5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8276feeb-048f-de74-25d0-0206e1c01199" executionId="3cb25c19-1530-4c80-bc74-2b1cff8a3428" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="10ac5a33-23ce-e9ab-caf9-4e5b0355b04b" executionId="9d1702af-1ed6-4d6a-bdfc-790e8d314ed8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a7032781-4936-04dd-951d-e91ca6e3fa9a" executionId="49b1699a-c367-4116-94b6-7c7aff2452f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7d33e0d6-e541-4ea3-8b05-28a7673ca91f" executionId="246f16df-7b28-4e75-99fa-c094f68c717a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29a56637-b341-b919-4994-c831959a8993" executionId="efc7eda7-7ca7-4ed1-9c60-c611131e58f8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0d5725c2-a65e-105c-094a-201b1abb4e7c" executionId="ae6ec279-ad27-4ec2-a6ea-a7619fde98ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4e62e228-08e2-e6b8-09b7-c7247c63f3cf" executionId="32ade8b3-5601-49b8-9924-4e8e7c15b53c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7aec8c00-9894-a8fc-40a2-4f594c1299d0" executionId="b6198e14-1ff9-45e3-81d3-2197f63a5aa8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="16342c2f-0718-b3b0-8a67-e593be1e8369" executionId="edd796e4-ba15-4a74-a64b-a379fe8a5b44" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="31cf0a57-d9cb-af74-9fbb-dbb596fe3b1f" executionId="a6f19057-f0b9-4e86-a86d-0f4f92c1dad6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7335e2ff-904c-0b76-0169-6ecc79313086" executionId="39375f0f-a840-4c62-ac9c-b32e816fb90b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="29" executed="29" passed="18" failed="11" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.05]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.56]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.60]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.64]       System.Collections.Generic.KeyNotFoundException : Optical material 'Lens' was not found in the local glass catalog.&#xD;
+[xUnit.net 00:00:03.64]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.64]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Materials\MaterialRegistry.cs(150,0): at OpticalSystemDesign.Core.Materials.MaterialRegistry.Resolve(String name, IReadOnlyList`1 preferredManufacturers)&#xD;
+[xUnit.net 00:00:03.64]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Materials\MaterialRegistry.cs(130,0): at OpticalSystemDesign.Core.Materials.MaterialRegistry.Resolve(String name)&#xD;
+[xUnit.net 00:00:03.64]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\OpticalSurface.cs(449,0): at OpticalSystemDesign.Core.Domain.OpticalSurface.InitializeFromLegacyProperties(Double zPosition, MaterialRegistry materials)&#xD;
+[xUnit.net 00:00:03.64]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\SurfaceGroup.cs(213,0): at OpticalSystemDesign.Core.Domain.SurfaceGroup.InitializeLegacyCompositionAndRenumber(MaterialRegistry materials)&#xD;
+[xUnit.net 00:00:03.64]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\SurfaceGroup.cs(154,0): at OpticalSystemDesign.Core.Domain.SurfaceGroup.ReplaceCore(IEnumerable`1 surfaces, Boolean initializeLegacyComposition, MaterialRegistry materials)&#xD;
+[xUnit.net 00:00:03.64]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\SurfaceGroup.cs(131,0): at OpticalSystemDesign.Core.Domain.SurfaceGroup.ImportLegacySurfaces(IEnumerable`1 surfaces, MaterialRegistry materials)&#xD;
+[xUnit.net 00:00:03.64]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs(145,0): at OpticalSystemDesign.Tests.RealPowerOperandTests.ThickLens(Double index)&#xD;
+[xUnit.net 00:00:03.64]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs(73,0): at OpticalSystemDesign.Tests.RealPowerOperandTests.ThickSystemReturnsEffectiveRatherThanBackFocalLengthAndReevaluatesMaterialChanges()&#xD;
+[xUnit.net 00:00:03.64]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:03.64]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:03.64]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:03.87]       Assert.Equal() Failure: Values are not within 6 decimal places&#xD;
+[xUnit.net 00:00:03.87]       Expected: 30 (rounded from 30)&#xD;
+[xUnit.net 00:00:03.87]       Actual:   -0 (rounded from -0)&#xD;
+[xUnit.net 00:00:03.87]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.87]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs(122,0): at OpticalSystemDesign.Tests.RealPowerOperandTests.NativeProjectAndEditorPreserveTypedColumnsWhileUnverifiedSourceStaysReadOnly(String code, Int32 slots)&#xD;
+[xUnit.net 00:00:03.87]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.88]       Assert.Equal() Failure: Values are not within 6 decimal places&#xD;
+[xUnit.net 00:00:03.88]       Expected: 30 (rounded from 30)&#xD;
+[xUnit.net 00:00:03.88]       Actual:   -0 (rounded from -0)&#xD;
+[xUnit.net 00:00:03.88]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.88]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs(122,0): at OpticalSystemDesign.Tests.RealPowerOperandTests.NativeProjectAndEditorPreserveTypedColumnsWhileUnverifiedSourceStaysReadOnly(String code, Int32 slots)&#xD;
+[xUnit.net 00:00:03.88]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.89]       Assert.All() Failure: 4 out of 8 items in the collection did not pass.&#xD;
+[xUnit.net 00:00:03.89]       [4]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       [5]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       [6]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       [7]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs(27,0): at OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(String code, Boolean finite)&#xD;
+[xUnit.net 00:00:03.89]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:03.89]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:03.89]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:03.89]       Assert.All() Failure: 4 out of 8 items in the collection did not pass.&#xD;
+[xUnit.net 00:00:03.89]       [4]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       [5]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       [6]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       [7]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs(27,0): at OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(String code, Boolean finite)&#xD;
+[xUnit.net 00:00:03.89]            at InvokeStub_RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(Object, Span`1)&#xD;
+[xUnit.net 00:00:03.89]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:03.89]       Assert.All() Failure: 4 out of 8 items in the collection did not pass.&#xD;
+[xUnit.net 00:00:03.89]       [4]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       [5]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       [6]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       [7]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs(27,0): at OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(String code, Boolean finite)&#xD;
+[xUnit.net 00:00:03.89]            at InvokeStub_RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(Object, Span`1)&#xD;
+[xUnit.net 00:00:03.89]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:03.89]       Assert.All() Failure: 4 out of 8 items in the collection did not pass.&#xD;
+[xUnit.net 00:00:03.89]       [4]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       [5]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       [6]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       [7]: Item:  MeritOperandEvaluation { Value = NaN, Contribution = ∞, Error = Near-zero directional power has no numerically resolved finite EFL. }&#xD;
+[xUnit.net 00:00:03.89]            Error: Near-zero directional power has no numerically resolved finite EFL.&#xD;
+[xUnit.net 00:00:03.89]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs(27,0): at OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(String code, Boolean finite)&#xD;
+[xUnit.net 00:00:03.89]            at InvokeStub_RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(Object, Span`1)&#xD;
+[xUnit.net 00:00:03.89]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:03.89]       System.Collections.Generic.KeyNotFoundException : Optical material 'Lens' was not found in the local glass catalog.&#xD;
+[xUnit.net 00:00:03.89]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Materials\MaterialRegistry.cs(150,0): at OpticalSystemDesign.Core.Materials.MaterialRegistry.Resolve(String name, IReadOnlyList`1 preferredManufacturers)&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Materials\MaterialRegistry.cs(130,0): at OpticalSystemDesign.Core.Materials.MaterialRegistry.Resolve(String name)&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\OpticalSurface.cs(449,0): at OpticalSystemDesign.Core.Domain.OpticalSurface.InitializeFromLegacyProperties(Double zPosition, MaterialRegistry materials)&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\SurfaceGroup.cs(213,0): at OpticalSystemDesign.Core.Domain.SurfaceGroup.InitializeLegacyCompositionAndRenumber(MaterialRegistry materials)&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\SurfaceGroup.cs(154,0): at OpticalSystemDesign.Core.Domain.SurfaceGroup.ReplaceCore(IEnumerable`1 surfaces, Boolean initializeLegacyComposition, MaterialRegistry materials)&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\Domain\SurfaceGroup.cs(131,0): at OpticalSystemDesign.Core.Domain.SurfaceGroup.ImportLegacySurfaces(IEnumerable`1 surfaces, MaterialRegistry materials)&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs(145,0): at OpticalSystemDesign.Tests.RealPowerOperandTests.ThickLens(Double index)&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs(88,0): at OpticalSystemDesign.Tests.RealPowerOperandTests.NewPowerDrivesFormalDampedLeastSquaresOnTheActualSurfaceRadius()&#xD;
+[xUnit.net 00:00:03.89]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:03.89]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:03.89]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:03.89]       Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:03.89]       Range:  (0 - 2.0000000000000002E-05)&#xD;
+[xUnit.net 00:00:03.89]       Actual: 20&#xD;
+[xUnit.net 00:00:03.89]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs(67,0): at OpticalSystemDesign.Tests.RealPowerOperandTests.DiagonalFieldThroughRotatedAstigmaticLensRetainsTheCrossAxisPower()&#xD;
+[xUnit.net 00:00:03.89]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:03.89]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:03.89]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:03.89]       Assert.Equal() Failure: Values are not within 6 decimal places&#xD;
+[xUnit.net 00:00:03.89]       Expected: 29.993251999999998 (rounded from 29.993251518408361)&#xD;
+[xUnit.net 00:00:03.89]       Actual:   -0 (rounded from -0)&#xD;
+[xUnit.net 00:00:03.89]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs(51,0): at OpticalSystemDesign.Tests.RealPowerOperandTests.PupilPowerUsesItsActualReferenceRayAndNotTheChiefRayResult()&#xD;
+[xUnit.net 00:00:03.89]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:03.89]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:03.89]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:03.89]       Assert.Equal() Failure: Values are not within 5 decimal places&#xD;
+[xUnit.net 00:00:03.89]       Expected: 29.544229999999999 (rounded from 29.544232590366242)&#xD;
+[xUnit.net 00:00:03.89]       Actual:   -0 (rounded from -0)&#xD;
+[xUnit.net 00:00:03.89]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.89]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\RealPowerOperandTests.cs(41,0): at OpticalSystemDesign.Tests.RealPowerOperandTests.OffAxisRealAngularResponseIsNotTheParaxialPower()&#xD;
+[xUnit.net 00:00:03.89]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:03.89]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:03.89]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:03.93]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:28:46.8899325+08:00">
+        <Text>[xUnit.net 00:00:03.64]     OpticalSystemDesign.Tests.RealPowerOperandTests.ThickSystemReturnsEffectiveRatherThanBackFocalLengthAndReevaluatesMaterialChanges [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:28:47.1176687+08:00">
+        <Text>[xUnit.net 00:00:03.87]     OpticalSystemDesign.Tests.RealPowerOperandTests.NativeProjectAndEditorPreserveTypedColumnsWhileUnverifiedSourceStaysReadOnly(code: "POWP", slots: 8) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:28:47.1303063+08:00">
+        <Text>[xUnit.net 00:00:03.88]     OpticalSystemDesign.Tests.RealPowerOperandTests.NativeProjectAndEditorPreserveTypedColumnsWhileUnverifiedSourceStaysReadOnly(code: "POWF", slots: 6) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:28:47.1514265+08:00">
+        <Text>[xUnit.net 00:00:03.89]     OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(code: "POWF", finite: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:28:47.1514897+08:00">
+        <Text>[xUnit.net 00:00:03.89]     OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(code: "POWP", finite: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:28:47.1515115+08:00">
+        <Text>[xUnit.net 00:00:03.89]     OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(code: "POWP", finite: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:28:47.1515803+08:00">
+        <Text>[xUnit.net 00:00:03.89]     OpticalSystemDesign.Tests.RealPowerOperandTests.DirectionalPowerDisentanglesActualFiniteOrInfiniteObjectVergence(code: "POWF", finite: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:28:47.1516432+08:00">
+        <Text>[xUnit.net 00:00:03.89]     OpticalSystemDesign.Tests.RealPowerOperandTests.NewPowerDrivesFormalDampedLeastSquaresOnTheActualSurfaceRadius [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:28:47.1516837+08:00">
+        <Text>[xUnit.net 00:00:03.89]     OpticalSystemDesign.Tests.RealPowerOperandTests.DiagonalFieldThroughRotatedAstigmaticLensRetainsTheCrossAxisPower [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:28:47.1518171+08:00">
+        <Text>[xUnit.net 00:00:03.89]     OpticalSystemDesign.Tests.RealPowerOperandTests.PupilPowerUsesItsActualReferenceRayAndNotTheChiefRayResult [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:28:47.1524577+08:00">
+        <Text>[xUnit.net 00:00:03.89]     OpticalSystemDesign.Tests.RealPowerOperandTests.OffAxisRealAngularResponseIsNotTheParaxialPower [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

@@ -1174,6 +1174,7 @@ public partial class WorkbenchRuntime
                 DoubleParameter("PupilSy", "Sy", "0", -10, 10, 0.01),
                 DoubleParameter("PupilSr", "Sr", "1", 0.000001, 10, 0.01)
             },
+            "Physical Optics Propagation" => PhysicalOpticsParameters(),
             "Foucault Analysis" => new[]
             {
                 ChoiceParameter("FoucaultPropagation", "传播方式", "焦面 FFT 再成像",
@@ -1193,7 +1194,8 @@ public partial class WorkbenchRuntime
                     "刀口",
                     "水平线上",
                     new[] { "水平线上", "水平线下", "垂直线左", "垂直线右" }),
-                ChoiceParameter("DataSource", "数据", "计算的", new[] { "计算的" }),
+                FileParameter("ReferenceFile", "参考阴影图"),
+                ChoiceParameter("DataSource", "数据", "计算的", new[] { "计算的", "参考图", "差异" }),
                 ChoiceParameter(
                     "WavelengthNumber",
                     "波长",
@@ -1324,6 +1326,9 @@ public partial class WorkbenchRuntime
                 IntParameter("DetectorPixels", "探测器像素数（0 为模拟图）", "0", 0, 1024),
                 DoubleParameter("DetectorWidthMm", "探测器宽度 (mm)", "0", 0, 1_000_000, 0.001),
                 IntParameter("RaysX1000", "探测光线数（千条）", "50", 1, 5000),
+                IntParameter("FieldNumber", "视场（探测模式）", "1", 1, Math.Max(1, CurrentOptic.Fields.Count)),
+                IntParameter("WavelengthNumber", "波长（探测模式，0 全部）", "0", 0, CurrentOptic.Wavelengths.Count),
+                IntParameter("SurfaceNumber", "表面（探测模式，0 像面）", "0", 0, CurrentOptic.SurfaceGroup.Items.Count - 1),
                 FileParameter("SourceFile", "导入文件"),
                 ChoiceParameter("SourceImage", "输入图像", "分辨率靶标",
                     new[] { "彩色测试卡", "分辨率靶标", "畸变网格", "西门子星" }),

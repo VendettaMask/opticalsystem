@@ -183,10 +183,15 @@ public sealed class PresentationLocalizationTests
             using var nsc = WorkbenchApplication.Create(); nsc.Modes.SwitchTo(OpticalWorkbenchMode.NonSequential);
             if (nsc.NonSequential.GetDocument().Objects.Count == 0)
             { nsc.NonSequential.AddObject(NonSequentialObjectKind.SourcePoint); nsc.NonSequential.AddObject(NonSequentialObjectKind.DetectorRectangle); }
-            var names = nsc.NonSequential.GetDocument().Objects.Select(item => item.Name).ToArray();
-            await Inspect(new NonSequentialObjectEditorPanel(nsc.NonSequential, nsc.Events), names);
-            await Inspect(new NonSequentialModePanel(nsc.NonSequential, nsc.Events), names);
+            var nscDocument = nsc.NonSequential.GetDocument();
+            var names = nscDocument.Objects.Select(item => item.Name).ToArray();
+            // Document names and numbered object choices are opaque data, including default CJK names.
+            var dataLabels = names.Concat(names.Select((name, index) => $"{index + 1}  {name}"))
+                .Append(nscDocument.Name).ToArray();
+            await Inspect(new NonSequentialObjectEditorPanel(nsc.NonSequential, nsc.Events), dataLabels);
+            await Inspect(new NonSequentialModePanel(nsc.NonSequential, nsc.Events), dataLabels);
             Assert.Equal(names, nsc.NonSequential.GetDocument().Objects.Select(item => item.Name));
+            Assert.Equal(nscDocument.Name, nsc.NonSequential.GetDocument().Name);
             foreach (var standard in Enum.GetValues<OpticalDrawingStandard>())
             {
                 var template = OpticalDrawingTemplateCatalog.For(standard);
@@ -218,6 +223,39 @@ public sealed class PresentationLocalizationTests
                 }
                 finally { window.Close(); (content as IDisposable)?.Dispose(); }
             }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task ConnectedOperandTitlesAndTheRealOptimizationEditorUseTheSelectedLanguage()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
+        await session.Dispatch(() =>
+        {
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+            UiLocalization.InstallGlobalHooks(); UiLocalization.Apply(UiLocalization.English);
+            using var app = WorkbenchApplication.Create("cooke");
+            var codes = new HashSet<string>("TRAD TRAE HHCN XENC XENF GBSD GBSP GBSR GBSS GBSW FOUC BIOC BIOD TOLR GPRT GPRX GPRY GAOI GPSX GPSY GPIM IMAE RGLA DISC".Split(' '));
+            var types = app.Optimization.GetMeritOperandTypes().Where(type => codes.Contains(type.Code)).ToArray();
+            Assert.Equal(24, types.Length);
+            Assert.All(types, type =>
+            {
+                Assert.False(type.CompatibilityOnly);
+                Assert.False(Cjk(UiLocalization.Text(type.DisplayName)), type.DisplayName);
+                Assert.False(Cjk(UiLocalization.Text(type.Description)), type.Description);
+            });
+            using var panel = new OptimizationPanel(app.Prescription, app.Optimization, app.Events);
+            var window = new Window { Width = 1500, Height = 1000, Content = panel };
+            try
+            {
+                window.Show(); Tick(window);
+                Assert.DoesNotContain(Text(window), Cjk);
+                var revision = app.Events.Revision;
+                UiLocalization.Apply(UiLocalization.Japanese); Tick(window);
+                UiLocalization.Apply(UiLocalization.English); Tick(window);
+                Assert.DoesNotContain(Text(window), Cjk); Assert.Equal(revision, app.Events.Revision);
+            }
+            finally { window.Close(); UiLocalization.Apply(UiLocalization.Chinese); }
         }, CancellationToken.None);
     }
 

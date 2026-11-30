@@ -15,6 +15,7 @@ public sealed partial class MultiConfiguration
         {
             if (enabled)
             {
+                if (row.IsDiscrete) throw new NotSupportedException("Discrete system operands cannot be continuous optimization variables.");
                 if (IsOperandPickupTarget(configurationIndex, row.SurfaceNumber, row.Property))
                     throw new InvalidOperationException("该单元格由多配置拾取控制，请先移除拾取。");
                 MultiConfigurationVariable.EnsureEditable(row, Configurations[configurationIndex]);

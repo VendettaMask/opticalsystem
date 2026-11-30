@@ -1,0 +1,62 @@
+{
+  "Date": "2026-11-30",
+  "Files": 106,
+  "PureFiles": 64,
+  "ExecutablePureFiles": 17,
+  "PendingPureFiles": 47,
+  "OriginalSourceHashesMatched": 106,
+  "NewExecutableFiles": [
+    "Reflectors/3 helical lamps with reflectors.ZMX"
+  ],
+  "Tests": {
+    "Unique": 77,
+    "Passed": 77,
+    "Failed": 0
+  },
+  "FullOriginalTrace": {
+    "SourceRays": 3000000,
+    "EnergyBalance": {
+      "SourcePowerWatts": 3.0000000000654294,
+      "DetectorPowerWatts": 1.9461179999300842,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 1.0538820000034854,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 2.9999999999335696
+    },
+    "TotalBranchCount": 3000000,
+    "TotalSegmentCount": 4278731,
+    "Detectors": [
+      {
+        "DetectorName": "10 NSC_DETE",
+        "TotalPowerWatts": 1.0627599999999993
+      },
+      {
+        "DetectorName": "11 NSC_DETE",
+        "TotalPowerWatts": 0.20495200000000052
+      },
+      {
+        "DetectorName": "12 NSC_DETE",
+        "TotalPowerWatts": 0.6784059999999976
+      }
+    ]
+  },
+  "BinaryIdentities": {
+    "OpticalSystemDesign.Core.dll": {
+      "ProductSha256": "2b14d6f019e4c85bf6e1013927a86416f0972a71e75db920642c50926f9c18f3",
+      "TestSha256": "2b14d6f019e4c85bf6e1013927a86416f0972a71e75db920642c50926f9c18f3",
+      "Equal": true
+    },
+    "OpticalSystemDesign.Application.dll": {
+      "ProductSha256": "b6a89f153872c3f2b645fdf3479db9a02ffce6e1248a80bf180fa7557bc67630",
+      "TestSha256": "b6a89f153872c3f2b645fdf3479db9a02ffce6e1248a80bf180fa7557bc67630",
+      "Equal": true
+    },
+    "OpticalSystemDesign.App.dll": {
+      "ProductSha256": "bb98564f6324f99787f61bfab5cb86a892e351e50dfecc907fe3b254fb34abbf",
+      "TestSha256": "bb98564f6324f99787f61bfab5cb86a892e351e50dfecc907fe3b254fb34abbf",
+      "Equal": true
+    }
+  },
+  "IndependentPixelNumericalParity": "Pending",
+  "FilamentStartAngleConvention": "Positive local X axis"
+}

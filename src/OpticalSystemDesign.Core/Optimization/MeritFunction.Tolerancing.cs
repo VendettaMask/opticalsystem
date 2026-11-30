@@ -2,6 +2,26 @@ namespace OpticalSystemDesign.Core.Optimization;
 
 public static partial class MeritFunctionCatalog
 {
+    private static double EvaluateSavedTolerance(Optic optic, MeritConfigurationContext? configurations, MeritOperandDefinition definition)
+    {
+        var data = ZemaxIntegerParameter(definition, 0, 0);
+        if (data is < 0 or > 2) throw new ArgumentOutOfRangeException(nameof(definition), "TOLR Data must be 0..2.");
+        var file = ZemaxIntegerParameter(definition, 1, 1);
+        var configuration = IntegerDataParameter(definition, 0, -2);
+        if (configurations?.EvaluationServices is not { } services)
+            throw new InvalidOperationException("TOLR needs a saved tolerance plan and the application tolerance executor.");
+        var cache = ActiveEvaluationBatch.Value is { } batch ? batch.ToleranceResults ??= new() : null;
+        var key = (optic, file, configuration);
+        MeritToleranceResult? result = null;
+        cache?.TryGetValue(key, out result);
+        if (result is null)
+        {
+            result = services.EvaluateTolerance(configurations, optic, file, configuration);
+            cache?.Add(key, result);
+        }
+        return data switch { 0 => result.RssEstimatedChange, 1 => result.Nominal, _ => result.Estimated };
+    }
+
     /// <summary>Creates signed residuals from the ordered table without turning skipped rows into target errors.</summary>
     public static IReadOnlyList<Operand> CreateToleranceResiduals(Optic optic, IReadOnlyList<MeritOperandDefinition> definitions)
     {

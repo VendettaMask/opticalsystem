@@ -40,7 +40,8 @@ internal sealed partial class NonSequentialDetectorAccumulator
             ((y + .5) / _parameters.PixelsY - .5) * _parameters.HeightMillimeters, 0);
         var delta = centre - point;
         var opticalOffset = incident.RefractiveIndex * (k.X * delta.X + k.Y * delta.Y + k.Z * delta.Z);
-        var phase = Complex.FromPolarCoordinates(Math.Sqrt(power), 2 * Math.PI * Math.IEEERemainder(opticalOffset, wavelength * 1e-6) / (wavelength * 1e-6));
+        var phaseWave = (incident.State.PhaseWavelengthNanometers ?? wavelength) * 1e-6;
+        var phase = Complex.FromPolarCoordinates(Math.Sqrt(power), 2 * Math.PI * Math.IEEERemainder(opticalOffset, phaseWave) / phaseWave);
         if (!_fields.TryGetValue((wave, incident.State.CoherenceGroup), out var bins))
             _fields.Add((wave, incident.State.CoherenceGroup), bins = new(count));
         bins.First[index] += a * phase; bins.Second[index] += b * phase;

@@ -1004,6 +1004,23 @@ public sealed partial class ExtendedSourceEncircledEnergyAnalysis : BaseAnalysis
 
     public override string Name => "Extended Source Encircled Energy";
 
+    /// <summary>Uses the same emitting areas and ray transport as the analysis, without plot-bin interpolation.</summary>
+    public GeometricEnergyDistribution GenerateMetricDistribution(EnergyRegion region)
+    {
+        if (Optic.ImageSpaceAfocal)
+            throw new NotSupportedException("Extended-source merit distances currently require focal image space.");
+        if (!Enum.IsDefined(region) || _fieldNumber > Optic.Fields.Count || _wavelengthNumber > Optic.Wavelengths.Count)
+            throw new ArgumentOutOfRangeException(nameof(region), "Invalid extended-source field, wavelength or region.");
+        IReadOnlyList<Wavelength> wavelengths = AnalysisTrace.SelectWavelengths(Optic, _wavelengthNumber);
+        if (wavelengths.Count == 0) throw new InvalidOperationException("No wavelengths for extended-source energy.");
+        var size = _fieldSize > 0 ? _fieldSize : Math.Max(1e-9, FieldCoordinates.MaximumRadius(Optic.Fields)) * .1;
+        var result = TraceSourceCells(CreateSourceCells(size), wavelengths);
+        var center = EnergyCurveSupport.ReferencePoint(Optic,
+            EnergyCurveSupport.SelectedField(Optic, _fieldNumber), wavelengths, result.Samples, _reference);
+        return new GeometricEnergyDistribution(result.Samples.Select(sample =>
+            new WeightedEnergyPoint(sample.X, sample.Y, sample.Weight)).ToArray(), center, region, []);
+    }
+
     public override AnalysisData GenerateData()
     {
         IReadOnlyList<Wavelength> wavelengths = AnalysisTrace.SelectWavelengths(Optic, _wavelengthNumber);

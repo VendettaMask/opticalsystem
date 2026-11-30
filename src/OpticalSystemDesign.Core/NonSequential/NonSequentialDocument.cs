@@ -29,7 +29,8 @@ public enum NonSequentialObjectKind
     ConicSurface,
     ConeShell,
     TorusSurface,
-    SourceDiode
+    SourceDiode,
+    SourceFilament
 }
 
 public enum NonSequentialSourceApertureShape
@@ -75,6 +76,7 @@ public sealed record NonSequentialTraceSettings(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? MaximumIntersectionsPerRay = null)
 {
     public bool UseUnpolarizedFresnel { get; init; } = true;
+    public bool TraceSurfaceScattering { get; init; } = true;
 }
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
@@ -84,6 +86,7 @@ public sealed record NonSequentialTraceSettings(
 [JsonDerivedType(typeof(SourceGaussianParameters), "source-gaussian")]
 [JsonDerivedType(typeof(SourceEllipseParameters), "source-ellipse")]
 [JsonDerivedType(typeof(SourceDiodeParameters), "source-diode")]
+[JsonDerivedType(typeof(SourceFilamentParameters), "source-filament")]
 [JsonDerivedType(typeof(SourceTwoAngleParameters), "source-two-angle")]
 [JsonDerivedType(typeof(SourceRadialParameters), "source-radial")]
 [JsonDerivedType(typeof(SourceVolumeRectangleParameters), "source-volume-rectangle")]
@@ -105,6 +108,8 @@ public abstract record NonSequentialObjectParameters
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NonSequentialWaveplate? Waveplate { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialGaussianScattering? GaussianScattering { get; init; }
 }
 
 public sealed record ConeShellParameters(double Z1 = 0, double R1 = 1, double Z2 = 5, double R2 = 2,
@@ -130,7 +135,9 @@ public sealed record SourceRayParameters(
     double PowerWatts = 1,
     int WavelengthNumber = 1,
     Vector3D? LocalOrigin = null,
-    Vector3D? LocalDirection = null) : SourceParameters(PowerWatts, WavelengthNumber, 1, 1)
+    Vector3D? LocalDirection = null,
+    int LayoutRayCount = 1,
+    int AnalysisRayCount = 1) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount)
 {
     public Vector3D Origin => LocalOrigin ?? Vector3D.Zero;
     public Vector3D Direction => LocalDirection ?? new Vector3D(0, 0, 1);
@@ -308,7 +315,11 @@ public sealed record StandardLensParameters(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? FrontClearRadius = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? BackClearRadius = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ToroidalLensFootprint? Toroid = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] FresnelLensProfile? Fresnel = null) : NonSequentialObjectParameters;
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] FresnelLensProfile? Fresnel = null) : NonSequentialObjectParameters
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? BackMechanicalRadius { get; init; }
+}
 
 public sealed record ToroidalLensFootprint(double XHalfWidth, double FrontRotationRadius, double BackRotationRadius);
 
@@ -316,7 +327,11 @@ public sealed record MeshObjectParameters(
     Guid MeshAssetId,
     NonSequentialSurfaceBehavior Behavior = NonSequentialSurfaceBehavior.Absorbing,
     string Material = "Air",
-    bool TwoSided = true) : NonSequentialObjectParameters;
+    bool TwoSided = true) : NonSequentialObjectParameters
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialMeshCoatings? IdealCoatings { get; init; }
+}
 
 public sealed record DetectorRectangleParameters(
     double WidthMillimeters = 20,
@@ -328,6 +343,7 @@ public sealed record DetectorRectangleParameters(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] NonSequentialOpticalInterface? IncidentSurface = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool NormalizeCoherentPower = false) : NonSequentialObjectParameters
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public int PsfWavelengthNumber { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool RecordColor { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public int PolarizationComponent { get; init; }
     public double AngularXMinDegrees { get; init; } = -90;
@@ -374,6 +390,7 @@ public sealed record NonSequentialObjectDefinition(
             AngularHalfAngleDegrees: 0,
             AngularDistribution: NonSequentialSurfaceSourceAngularDistribution.VirtualPoint),
         NonSequentialObjectKind.SourceDiode => new SourceDiodeParameters(new(), new()),
+        NonSequentialObjectKind.SourceFilament => new SourceFilamentParameters(),
         NonSequentialObjectKind.SourceTwoAngle => new SourceTwoAngleParameters(),
         NonSequentialObjectKind.SourceRadial => new SourceRadialParameters(),
         NonSequentialObjectKind.SourceVolumeRectangle => new SourceVolumeRectangleParameters(
@@ -404,6 +421,7 @@ public sealed record NonSequentialObjectDefinition(
         NonSequentialObjectKind.SourceGaussian => "高斯光源",
         NonSequentialObjectKind.SourceEllipse => "椭圆面光源",
         NonSequentialObjectKind.SourceDiode => "二极管阵列光源",
+        NonSequentialObjectKind.SourceFilament => "螺旋灯丝光源",
         NonSequentialObjectKind.SourceTwoAngle => "双角度面光源",
         NonSequentialObjectKind.SourceRadial => "径向分布光源",
         NonSequentialObjectKind.SourceVolumeRectangle => "矩形体光源",
@@ -429,6 +447,7 @@ public sealed class NonSequentialDocument
 {
     public const int MaximumObjectCount = 100_000;
     public const int MaximumWavelengthCount = 1_024;
+    public const int MaximumAnalysisRaysPerSource = 10_000_000;
     public const int MaximumSegmentsPerRay = 100_000;
     public const int MaximumMeshAssetCount = 4_096;
     public const long MaximumMeshAssetBytes = 512L * 1024 * 1024;
@@ -808,6 +827,7 @@ public sealed class NonSequentialDocument
         if (item.Parameters is OpticalAssemblyParameters && (item.SurfaceBsdf is not null || item.ContainingObjectId is not null))
             throw new InvalidDataException("复合光学组件使用逐面光学属性，不接受对象级 BSDF 或包含介质覆盖。");
         item.SurfaceBsdf?.Validate(item.Parameters);
+        item.Parameters.GaussianScattering?.Validate(item, TraceSettings, meshAssetsById);
     }
 
     private static void ValidateAcyclicLinks(
@@ -862,6 +882,7 @@ public sealed class NonSequentialDocument
             (NonSequentialObjectKind.SourceGaussian, SourceGaussianParameters) => true,
             (NonSequentialObjectKind.SourceEllipse, SourceEllipseParameters) => true,
             (NonSequentialObjectKind.SourceDiode, SourceDiodeParameters) => true,
+            (NonSequentialObjectKind.SourceFilament, SourceFilamentParameters) => true,
             (NonSequentialObjectKind.SourceTwoAngle, SourceTwoAngleParameters) => true,
             (NonSequentialObjectKind.SourceRadial, SourceRadialParameters) => true,
             (NonSequentialObjectKind.SourceVolumeRectangle, SourceVolumeRectangleParameters) => true,
@@ -948,6 +969,12 @@ public sealed class NonSequentialDocument
                 ValidateSource(name, diode);
                 diode.Validate();
                 break;
+            case SourceFilamentParameters filament:
+                ValidateSource(name, filament);
+                RequireFinite(filament.LengthMillimeters, filament.RadiusMillimeters, filament.Turns);
+                if (filament.RadiusMillimeters < 0)
+                    throw new InvalidDataException("灯丝半径必须大于等于零。");
+                break;
             case SourceTwoAngleParameters twoAngle:
                 ValidateSource(name, twoAngle);
                 RequirePositive(twoAngle.WidthMillimeters, twoAngle.HeightMillimeters);
@@ -1019,12 +1046,19 @@ public sealed class NonSequentialDocument
                 if (lens.Toroid is { } shape)
                 {
                     RequireFinite(shape.XHalfWidth, shape.FrontRotationRadius, shape.BackRotationRadius);
-                    if (lens.FrontClearRadius.HasValue || lens.BackClearRadius.HasValue)
+                    if (lens.FrontClearRadius.HasValue || lens.BackClearRadius.HasValue || lens.BackMechanicalRadius.HasValue)
                         throw new InvalidDataException("环面透镜的净口径由其外轮廓定义。");
                     _ = ToroidalLensBoundary.Bounds(lens);
                 }
-                foreach (var clear in new[] { lens.FrontClearRadius, lens.BackClearRadius }.OfType<double>())
-                    if (!double.IsFinite(clear) || clear <= 0 || clear > lens.SemiDiameterMillimeters)
+                if (lens.BackMechanicalRadius is { } rearEdge)
+                {
+                    RequirePositive(rearEdge);
+                    if (lens.Fresnel is not null) throw new InvalidDataException("菲涅耳透镜的边缘由其剖面定义。");
+                    StandardLensBoundary.Validate(lens);
+                }
+                foreach (var (clear, edge) in new[] { (lens.FrontClearRadius, lens.SemiDiameterMillimeters),
+                    (lens.BackClearRadius, lens.BackMechanicalRadius ?? lens.SemiDiameterMillimeters) })
+                    if (clear is { } radius && (!double.IsFinite(radius) || radius <= 0 || radius > edge))
                         throw new InvalidDataException("透镜净口径超出机械边缘。");
                 RequireMaterials(name, lens.Material);
                 break;
@@ -1036,6 +1070,7 @@ public sealed class NonSequentialDocument
                     throw new InvalidDataException($"网格对象“{name}”引用不存在的网格资产。");
                 }
                 RequireMaterials(name, mesh.Material);
+                mesh.IdealCoatings?.Validate(mesh.Behavior, asset);
                 // A source-backed preview can display the supplied facets of an unclosed volume.
                 // RequireTraceableScene rejects tracing until all volume boundaries are supported.
                 if (ZemaxSource is null && mesh.Behavior == NonSequentialSurfaceBehavior.Refractive
@@ -1055,6 +1090,18 @@ public sealed class NonSequentialDocument
                     detector.AngularYMinDegrees >= detector.AngularYMaxDegrees)
                     throw new InvalidDataException("探测器角域必须为 -90° 到 90° 内的非空区间。");
                 if (detector.PolarizationComponent is < 0 or > 9) throw new InvalidDataException("探测器偏振分量必须在0到9之间。");
+                if (detector.PsfWavelengthNumber < 0 || detector.PsfWavelengthNumber > Wavelengths.Count)
+                    throw new InvalidDataException("PSF 波长编号须为 0 或有效的一基波长号。");
+                if (detector.PsfWavelengthNumber > 0)
+                {
+                    if (detector.PolarizationComponent != 0)
+                        throw new NotSupportedException("PSF 模式目前需要标量探测（偏振分量 0）。");
+                    var target = Wavelengths[detector.PsfWavelengthNumber - 1].Nanometers;
+                    if (Objects.Where(o => o.Enabled).Select(o => o.Parameters).OfType<SourceParameters>()
+                        .Where(s => s.AnalysisRayCount > 0 || s.LayoutRayCount > 0)
+                        .SelectMany(s => NonSequentialFieldBudget.SourceWavelengths(this, s)).Any(w => w != target))
+                        throw new NotSupportedException("PSF 模式目前需要所有活动光源发射选定的同一中心波长。");
+                }
                 if (detector.IncidentSurface is { } port && (port.Frame is not null || port.SurfaceGeometry is not null || port.RadiusMillimeters != 0 || port.Film is not Coatings.NoneCoatingModel
                     || NonSequentialOpticalInterface.Identity(port.MaterialBefore) != NonSequentialOpticalInterface.Identity(port.MaterialAfter)))
                     throw new InvalidDataException("入射像面探测端口只接受无独立光学作用的平面；镀膜或介质界面须显式建模。");
@@ -1129,7 +1176,7 @@ public sealed class NonSequentialDocument
             || source.WavelengthNumber < 0 || source.WavelengthNumber > _wavelengths.Count
             || source.WavelengthNumber == 0 && !_wavelengths.Any(w => w.Weight > 0)
             || source.LayoutRayCount <= 0 || source.LayoutRayCount > 10_000
-            || source.AnalysisRayCount <= 0 || source.AnalysisRayCount > 1_000_000)
+            || source.AnalysisRayCount <= 0 || source.AnalysisRayCount > MaximumAnalysisRaysPerSource)
         {
             throw new InvalidDataException($"光源“{name}”的功率、波长或射线数量无效。");
         }

@@ -11,7 +11,7 @@ public sealed partial class NonSequentialDocumentTracer
 {
     private static (NonSequentialFieldState? R, NonSequentialFieldState? T, double Reflection, double Transmission) InterfaceFields(
         BranchState state, Vector3D normal, Vector3D reflection, Vector3D transmission, IMaterial before, IMaterial after,
-        bool tir, ICoatingModel? coating = null, bool reverse = false)
+        bool tir, ICoatingModel? coating = null, bool reverse = false, double? idealTransmission = null)
     {
         if (state.Field is not { } field) throw new InvalidOperationException("Missing polarization state.");
         var wave = state.Ray.WavelengthNanometers; var n1 = before.RefractiveIndex(wave); var n2 = after.RefractiveIndex(wave);
@@ -20,10 +20,24 @@ public sealed partial class NonSequentialDocumentTracer
         var context = new SurfaceInteractionContext(normal, n1, n2, wave, false, IncidentDirection: state.Ray.Direction,
             ExtinctionCoefficientBefore: k1, ExtinctionCoefficientAfter: k2);
         Complex rs, rp, ts, tp;
-        if (coating is null or NoneCoatingModel)
+        if (idealTransmission is { } transmittance && !tir)
+        {
+            // IDEAL convention: zero transmission phase, reflection changes sign
+            // on the lower-to-higher-index boundary. The p basis reverses on reflection.
+            var amplitude = (n1 > n2 ? 1 : -1) * Math.Sqrt(1 - transmittance);
+            rs = amplitude; rp = -amplitude; ts = tp = Math.Sqrt(transmittance);
+        }
+        else if (coating is null or NoneCoatingModel)
         {
             var f = FresnelPower.EvaluateHomogeneousPower(new(n1, k1), new(n2, k2), Math.Clamp(Math.Abs(Dot(state.Ray.Direction, normal)), 1e-15, 1));
             rs = f.ReflectionS; rp = f.ReflectionP; ts = f.TransmissionS; tp = f.TransmissionP;
+            if (tir && idealTransmission.HasValue)
+            {
+                // Lossless ideal coatings specify unit TIR power. Bulk attenuation
+                // has already been accounted for along the incident segment.
+                rs /= rs.Magnitude;
+                rp /= rp.Magnitude;
+            }
         }
         else if (coating is CoherentMultilayerCoating film)
         {

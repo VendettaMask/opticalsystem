@@ -86,6 +86,7 @@ public static partial class WorkbenchAnalysisCatalog
         new("analysis-wavefront-map", "波前图", "波前图", "wavefront-map", "波前"),
         new("analysis-interferogram", "干涉图", "干涉图", "wavefront-interferogram", "波前"),
         new("analysis-foucault", "傅科分析", "傅科分析", "wavefront-foucault", "波前"),
+        new("analysis-physical-optics", "Physical Optics Propagation", "物理光学传播", "wavefront-map", "波前"),
         new("analysis-contrast-loss", "对比度损失图", "对比度损失图", "contrast-loss", "波前"),
         new("analysis-centroid-wavefront", "质心参考球波前", "质心球波前", "circle-dot", "波前"),
         new("analysis-best-fit-wavefront", "最佳拟合球波前", "最佳拟合波前", "focus", "波前"),

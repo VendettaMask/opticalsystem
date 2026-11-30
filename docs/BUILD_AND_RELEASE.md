@@ -44,7 +44,7 @@ dotnet build OpticalSystemDesign.slnx -c Release --no-restore /m:1 /nr:false
 
 构建成功后才写入 `artifacts/local-desktop/build.json`，记录源码位置、提交、产品版本、源码指纹及运行文件哈希。启动递归检查主程序及项目引用的源码、资源、外部资源通配项和构建元数据；新增、删除、改名或内容变化都会触发构建，不依赖文件时间。依赖配置变化时先执行锁定还原。未变化时跳过编译；`bin/obj`和无关验证资料不参与源码指纹。原回执缺少源码记录、产物缺失／混用或上轮构建中断时，会尝试重新构建当前源码；失败则停止，不搜索其他目录的旧程序。
 
-构建前后再次核对源码；构建中途被改动时不启动，保留中断标记供下次重试。排他文件锁避免重复点击同时构建。同目录正在使用时拒绝覆盖，其他目录的应用仍在运行时提示用户保存关闭，不擅自结束进程。完整运行文件集及95份处方／布局继续校验；`.pdb`调试符号不参与运行文件校验。此回执用于本地构建身份核对，不替代发布签名或数值验收。见[原入口记录](../validation/rechecks/2026-11-28/unified-local-desktop/README.md)及[自动构建验证](../validation/rechecks/2026-11-28/local-auto-build/README.md)。
+构建前后再次核对源码；构建中途被改动时不启动，保留中断标记供下次重试。重复启动或并行校验时，后一个启动器最多等待 10 分钟取得同一个排他锁，再核对构建和进程状态。构建或校验失败时先释放锁，再显示错误。同目录正在使用时拒绝覆盖，其他目录的应用仍在运行时提示用户保存关闭，不擅自结束进程。完整运行文件集及95份处方／布局继续校验；`.pdb`调试符号不参与运行文件校验。此回执用于本地构建身份核对，不替代发布签名或数值验收。见[原入口记录](../validation/rechecks/2026-11-28/unified-local-desktop/README.md)及[自动构建验证](../validation/rechecks/2026-11-28/local-auto-build/README.md)。
 
 Windows PowerShell 5.1 的本地构建流程按 UTF-8 读取 `dotnet restore/build` 输出，结束或失败后恢复调用者的编码与工作目录，避免中文构建日志乱码。`Output workspace profiles differ` 表示产物中的示例窗口记录与源码不同，启动器会重新构建并核验；应以最终退出结果判断是否成功。编码修复没有改变构建失败和源码并发修改时的启动守卫，见[定向检查](../validation/rechecks/2026-11-29/local-build-encoding/README.md)。
 

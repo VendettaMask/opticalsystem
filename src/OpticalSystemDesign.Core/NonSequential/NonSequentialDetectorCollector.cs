@@ -15,8 +15,9 @@ public sealed class NonSequentialDetectorCollector : INonSequentialTraceSink
     {
         _document = document ?? throw new ArgumentNullException(nameof(document)); _source = sourceObjectId;
         _matches = NonSequentialPathFilter.Parse(pathFilter).Bind(document);
+        var psfWork = new NonSequentialPsfWork();
         _detectors = document.Objects.Where(o => o.Enabled && o.Kind == NonSequentialObjectKind.DetectorRectangle
-            && (detectorId is null || detectorId == o.Id)).ToDictionary(o => o.Id, o => new NonSequentialDetectorAccumulator(o, collectMoments));
+            && (detectorId is null || detectorId == o.Id)).ToDictionary(o => o.Id, o => new NonSequentialDetectorAccumulator(o, collectMoments, psfWork));
         _wavelengths = new(document.Wavelengths);
     }
     public void OnBranch(NonSequentialRayBranch branch)
@@ -37,7 +38,7 @@ public sealed class NonSequentialDetectorCollector : INonSequentialTraceSink
             var length = direction.Length;
             detector.Add(point, length > 1e-15 && double.IsFinite(length) ? direction / length : null,
                 _wavelengths.FindNearestNumber(wave), segment.Intensity, segment.IncidentField, _document, segment.OutgoingDirection,
-                wave, _document.TraceSettings.CoherentDetection);
+                wave, _document.TraceSettings.CoherentDetection, segment.GeometricPhase);
         }
     }
     public IReadOnlyList<NonSequentialDetectorFrame> Snapshot() => Array.AsReadOnly(_detectors.Values.Select(d => d.ToFrame()).ToArray());

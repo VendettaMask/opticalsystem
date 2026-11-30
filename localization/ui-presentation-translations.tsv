@@ -1,4 +1,90 @@
 # Generated presentation labels, controls, drawings and report templates. Arguments remain opaque data.
+PSF 模式始终按入射总功率归一；此选项仅作用于普通逐像素相干模式。	PSF mode always normalizes to total incident power; this option applies only to ordinary per-pixel coherence.	PSF モードは常に入射総パワーで正規化します。この設定は通常の画素別コヒーレンスにのみ適用されます。
+剖面	Cross section	断面
+Macro (0..99)	Macro (0..99)	マクロ（0..99）	宏编号（0..99）
+Data (0=execute, 1..50=read)	Data (0=execute, 1..50=read)	Data（0=実行、1..50=読出）	Data（0=执行，1..50=读取）
+自动（仅单组）	Auto (single group only)	自動（単一グループのみ）
+ · λ{0} / {1} / 模态 {2} / {3}	 · λ{0} / {1} / Mode {2} / {3}	 · λ{0} / {1} / モード {2} / {3}
+探测器：{0}{1}{2}	Detector: {0}{1}{2}	検出器：{0}{1}{2}
+X 剖面，行 {0}	X profile, row {0}	X 断面、行 {0}
+Y 剖面，列 {0}	Y profile, column {0}	Y 断面、列 {0}
+ · 有效像素 {0}/{1}	 · Valid pixels {0}/{1}	 · 有効画素 {0}/{1}
+包裹相位（−180°…180°）；零幅值/数值抵消处留空。	Wrapped phase (−180°…180°); zero-amplitude and numerically cancelled pixels are left blank.	折り返し位相（−180°…180°）。振幅ゼロや数値相殺の画素は空欄です。
+原始射线复幅和（√W，随采样变化），不是 V/m 电场。	Raw ray amplitude sum (√W, sampling-dependent), not an electric field in V/m.	生の光線複素振幅和（√W、サンプリング依存）。V/m の電場ではありません。
+数据峰值无定义	Data peak is undefined	データピークは未定義
+数据峰值 {0} {1}	Data peak {0} {1}	データピーク {0} {1}
+\n全部匹配路径的非相干统计：	\nIncoherent statistics for all matching paths: 	\n全一致経路の非干渉統計：
+原始物理统计：	Raw physical statistics: 	元の物理統計：
+ · 结果已过期	 · Result is stale	 · 結果は期限切れです
+ZPL 评价宏	ZPL Merit Macros	ZPL 評価マクロ
+宏编号	Macro number	マクロ番号
+宏源码	Macro source	マクロソース
+载入 ZPL 文件	Load ZPL file	ZPL ファイルを読み込む
+移除已存宏	Remove saved macro	保存マクロを削除
+宏已保存到工程。	Macro saved in the project.	マクロをプロジェクトに保存しました。
+已载入草稿；应用后存入工程。	Draft loaded; apply to store it in the project.	下書きを読み込みました。適用するとプロジェクトに保存します。
+宏文件过大。	The macro file is too large.	マクロファイルが大きすぎます。
+文件名必须为 ZPL00.ZPL 至 ZPL99.ZPL。	The filename must be ZPL00.ZPL through ZPL99.ZPL.	ファイル名は ZPL00.ZPL から ZPL99.ZPL にしてください。
+Data=0 执行宏；Data=1..50 读取本轮已写入的返回槽。源码随工程保存。	Data=0 executes the macro; Data=1..50 reads a slot written in this evaluation. Source persists in the project.	Data=0 はマクロ実行、Data=1..50 は今回の評価で書き込んだ戻り値を取得します。ソースはプロジェクトに保存されます。
+支持赋值、IF、FOR/NEXT、OPTRETURN、数学函数及共享光学查询；其他语句明确报错。	Supports assignments, IF, FOR/NEXT, OPTRETURN, math functions and shared optical queries. Other statements report errors.	代入、IF、FOR/NEXT、OPTRETURN、数学関数、共通光学クエリに対応します。その他の文はエラーになります。
+ZPL 宏评价数据	ZPL macro merit data	ZPL マクロ評価データ
+执行工程内保存的受支持 ZPL 宏，并按 OPTRETURN 返回槽读取结果	Execute supported ZPL macros stored in the project and read OPTRETURN result slots	プロジェクト内の対応 ZPL マクロを実行し、OPTRETURN の戻り値を取得
+ZPL 宏	ZPL macros	ZPL マクロ
+Mac# 为工程内保存的 ZPL00.ZPL 至 ZPL99.ZPL。Data=0 执行宏；Data=1..50 只读取同一次有序评价中、同一镜头此前成功 OPTRETURN 写入的槽，不重新执行。Hx/Hy/Px/Py/Ex/Ey 通过 PVHX/PVHY/PVPX/PVPY/PVEX/PVEY 传入，不限于归一化坐标。支持赋值、IF/ELSE/ENDIF、单行 IF THEN、FOR/NEXT、END、OPTRETURN、有限数学及只读光学函数；OPEV/OPEW 由 OCOD 的名称调用正式 Core，不能传未经核实的数字类型编号。未知语句、未定义变量、缺少返回、无效引用和预算超限均报错。源码随工程保存并支持撤销，执行不读取外部文件；原始导入行继续只读，完整语言及外部协议未认证。	Mac# selects project-stored ZPL00.ZPL through ZPL99.ZPL. Data=0 executes; Data=1..50 only reads slots previously written by successful OPTRETURN for the same lens in this ordered evaluation. Hx/Hy/Px/Py/Ex/Ey pass through PVHX/PVHY/PVPX/PVPY/PVEX/PVEY without normalized-coordinate limits. Supports assignment, IF/ELSE/ENDIF, single-line IF THEN, FOR/NEXT, END, OPTRETURN, finite math and read-only optical queries. OPEV/OPEW call the production Core by OCOD names, rejecting unverified numeric type IDs. Unsupported statements, undefined variables, missing returns, invalid references and exhausted budgets report errors. Source persists with project undo; evaluation reads no external files. Imported rows stay read-only; the full language and external protocol are uncertified.	Mac# はプロジェクト内の ZPL00.ZPL から ZPL99.ZPL を選択。Data=0 で実行し、Data=1..50 は今回の順序付き評価で同じレンズの OPTRETURN が正常に書き込んだ値のみ取得します。Hx/Hy/Px/Py/Ex/Ey は PVHX/PVHY/PVPX/PVPY/PVEX/PVEY で渡し、正規化座標に限定しません。代入、IF/ELSE/ENDIF、単行 IF THEN、FOR/NEXT、END、OPTRETURN、有限数学、読み取り専用光学クエリに対応。OPEV/OPEW は OCOD 名で本番 Core を呼び、未検証の数値型 ID は拒否。未対応文、未定義変数、戻り値欠落、無効参照、予算超過はエラー。ソースは元に戻せるプロジェクト入力で、実行時に外部ファイルを読みません。インポート行は読み取り専用で、言語全体と外部プロトコルは未認証です。
+PSF 波长编号（0 为关闭）	PSF wavelength number (0 = off)	PSF 波長番号（0 は無効）
+标量	Scalar	スカラー
+已锁定：保留当前结果	Locked: keeping current results	ロック中：現在の結果を保持
+真实指定光瞳光线处的切向、弧矢与 X/Y 方向光焦度或有效焦距	Tangential, sagittal and X/Y power or EFL at the specified real pupil ray	指定した実瞳光線でのタンジェンシャル、サジタル、X/Y パワーまたは有効焦点距離
+Surf/Wave/Data/Hx/Hy，POWP 另有 Px/Py。共用收敛复验的四维实光线传递，以主光线法平面上的真实入射位置与出射角响应求方向功率，保留两个交叉项；不是后焦距或表面曲率。当前支持 Data=4/5/6/7 的切向/弧矢/Y/X 功率（D）及 13/14/15/16 的相应有效焦距（工程长度）。有限及无限物距均用实际处方，当前限透射、首尾折射率为 1、光瞳内部且所有微分光线有效。近零功率无可分辨有限焦距时报错；环形汇总模式及外部参数列未认证。	Surf/Wave/Data/Hx/Hy; POWP also uses Px/Py. Convergence-checked four-dimensional real-ray transport derives directional power from incident-position and outgoing-angle response on chief-normal planes, retaining both cross terms. This is neither back focal length nor surface curvature. Data 4/5/6/7 return T/S/Y/X power in D; 13/14/15/16 return corresponding EFL in project length units. Finite and infinite objects use the actual prescription. Requires transmission, input/output index 1, an interior pupil and valid differential rays. Unresolved near-zero-power EFL is an error. Ring aggregates and external column mapping are unverified.	Surf/Wave/Data/Hx/Hy、POWP は Px/Py も使用。収束確認した四次元実光線伝達から主光線法線面の入射位置と出射角応答を求め、両交差項を保持して方向パワーを計算します。後側焦点距離や面曲率ではありません。Data 4/5/6/7 は T/S/Y/X パワー（D）、13/14/15/16 は対応する有効焦点距離（プロジェクト長さ単位）。有限・無限物体とも実処方を使い、透過系、入出力屈折率 1、瞳内部、有効な微分光線に限定。ゼロ付近の未解像焦点距離はエラー。環状集計と外部列の対応は未検証です。
+先在物理光学传播窗口设置并运行，输入随工程保存。Surf/Wave/Field 的 0 使用保存值。共用实际复场的逐面标量角谱、实体孔径和归一化接收模式相干积分；限均匀介质、轴上平行平面及模式 2 理想相位透镜，不能计算普通曲面玻璃链。POPD 支持 Data=0..4、11..13、21..24，Xtr1/Xtr2=0；半宽为 2σ，坐标及半宽用工程长度，峰值 W/mm²。POPI 支持 Data=0..8，像素从 0 开始逐行排列；强度 W/mm²、振幅 √W/mm、相位 rad，空分量相位报错。FICP 仅支持 Data=0 总功率耦合。当前只支持单个相干 X 或 Y 分量；未支持模式、欠采样及边界溢出均报错，导入参数协议仍只读保留。	Configure and run Physical Optics Propagation; inputs persist in the project. Surf/Wave/Field value 0 uses saved values. Shared scalar angular spectrum propagates the actual complex field with physical apertures and coherent normalized-receiver overlap. Limited to homogeneous media, axial parallel planes and mode-2 ideal phase lenses; ordinary curved glass chains are unsupported. POPD supports Data 0..4, 11..13 and 21..24 with Xtr1=Xtr2=0. Half-width is 2σ; coordinates and widths use project length, peak irradiance W/mm². POPI supports Data 0..8 with 0-based row-major pixels; irradiance W/mm², amplitude √W/mm, phase rad. Zero-component phase is an error. FICP supports Data=0 total power coupling only. A single coherent X or Y component is supported. Unsupported modes, undersampling and boundary overflow are errors; imported column protocols remain read-only.	物理光学伝搬を設定して実行すると入力をプロジェクトに保存します。Surf/Wave/Field の 0 は保存値を使用。実複素場の面ごとのスカラー角スペクトル、物理開口、正規化受信モードとのコヒーレント積分を共用します。均質媒質、軸上平行平面、モード 2 理想位相レンズに限定し、通常の曲面ガラス系は未対応。POPD は Data 0..4、11..13、21..24、Xtr1=Xtr2=0。半幅は 2σ、座標と半幅はプロジェクト長さ単位、ピーク照度は W/mm²。POPI は Data 0..8、0 始まり行優先ピクセル、照度 W/mm²、振幅 √W/mm、位相 rad。ゼロ成分の位相はエラー。FICP は Data=0 の総パワー結合のみ。単一コヒーレント X/Y 成分に対応し、未対応モード、サンプリング不足、境界超過はエラー。インポート列のプロトコルは読み取り専用で保持します。
+物理光学传播	Physical Optics Propagation	物理光学伝搬
+Physical Optics Propagation	Physical Optics Propagation	物理光学伝搬	物理光学传播
+终止面（0 像面）	End surface (0=image)	終端面（0=像面）
+计算半宽 (mm)	Grid half-width (mm)	計算半幅 (mm)
+源功率 (W)	Source power (W)	光源パワー (W)
+相干场分量	Coherent field component	コヒーレント場の成分
+启用高斯接收模式	Enable Gaussian receiver mode	ガウシアン受信モードを使用
+源半径 X (mm)	Source radius X (mm)	光源半径 X (mm)
+源半径 Y (mm)	Source radius Y (mm)	光源半径 Y (mm)
+源中心 X (mm)	Source center X (mm)	光源中心 X (mm)
+源中心 Y (mm)	Source center Y (mm)	光源中心 Y (mm)
+源曲率半径 X（0 平面，mm）	Source curvature radius X (0=plane, mm)	光源曲率半径 X（0=平面、mm）
+源曲率半径 Y（0 平面，mm）	Source curvature radius Y (0=plane, mm)	光源曲率半径 Y（0=平面、mm）
+接收半径 X (mm)	Receiver radius X (mm)	受信半径 X (mm)
+接收半径 Y (mm)	Receiver radius Y (mm)	受信半径 Y (mm)
+接收中心 X (mm)	Receiver center X (mm)	受信中心 X (mm)
+接收中心 Y (mm)	Receiver center Y (mm)	受信中心 Y (mm)
+接收曲率半径 X（0 平面，mm）	Receiver curvature radius X (0=plane, mm)	受信曲率半径 X（0=平面、mm）
+接收曲率半径 Y（0 平面，mm）	Receiver curvature radius Y (0=plane, mm)	受信曲率半径 Y（0=平面、mm）
+辐照度 (W/mm²)	Irradiance (W/mm²)	放射照度 (W/mm²)
+功率 (W)	Power (W)	パワー (W)
+峰值辐照度 (W/mm²)	Peak irradiance (W/mm²)	ピーク放射照度 (W/mm²)
+质心 X (mm)	Centroid X (mm)	重心 X (mm)
+质心 Y (mm)	Centroid Y (mm)	重心 Y (mm)
+二阶矩半宽 X (mm)	Second-moment half-width X (mm)	二次モーメント半幅 X (mm)
+二阶矩半宽 Y (mm)	Second-moment half-width Y (mm)	二次モーメント半幅 Y (mm)
+系统效率	System efficiency	システム効率
+接收效率	Receiver efficiency	受信効率
+总耦合效率	Total coupling efficiency	総結合効率
+视场方向光焦度	Directional power by field	視野方向パワー
+光瞳方向光焦度	Directional power by pupil	瞳方向パワー
+实光线方向功率	Directional real-ray power	実光線の方向パワー
+真实主光线处的切向、弧矢与 X/Y 方向光焦度或有效焦距	Tangential, sagittal and X/Y power or EFL at the real chief ray	実主光線でのタンジェンシャル、サジタル、X/Y パワーまたは有効焦点距離
+真实瞳内光线处的切向、弧矢与 X/Y 方向光焦度或有效焦距	Tangential, sagittal and X/Y power or EFL at the real pupil ray	実瞳光線でのタンジェンシャル、サジタル、X/Y パワーまたは有効焦点距離
+物理光学传播数据	Physical optics propagation data	物理光学伝搬データ
+物理光学复场像素	Physical optics complex-field pixel	物理光学の複素場ピクセル
+物理光学光纤耦合	Physical optics fiber coupling	物理光学ファイバー結合
+保存的复场传播功率、耦合、质心及二阶矩半宽	Saved complex-field propagation power, coupling, centroid and second-moment half-width	保存した複素場伝搬のパワー、結合、重心、二次モーメント半幅
+保存的复场传播像素强度、复振幅及相位	Saved propagated pixel irradiance, complex amplitude and phase	保存した伝搬ピクセルの照度、複素振幅、位相
+传播复场与归一化高斯接收模式的相干功率耦合	Coherent power coupling between the propagated field and a normalized Gaussian receiver mode	伝搬場と正規化ガウシアン受信モード間のコヒーレントパワー結合
+标量角谱逐面传播；当前限均匀介质、轴上平行平面、实体孔径及模式 2 理想相位透镜。二阶矩半宽为 2σ；耦合使用归一化接收模式的相干重叠积分。	Surface-by-surface scalar angular spectrum, limited to homogeneous media, axial parallel planes, physical apertures and mode-2 ideal phase lenses. Second-moment half-width is 2σ; coupling uses the coherent overlap with a normalized receiver mode.	面ごとのスカラー角スペクトル伝搬。均質媒質、軸上平行平面、物理開口、モード 2 理想位相レンズに限定。二次モーメント半幅は 2σ、結合は正規化受信モードとのコヒーレント重なり積分です。
+前机械半径 (mm)	Front mechanical radius (mm)	前面機械半径 (mm)
+后机械半径 (mm)	Rear mechanical radius (mm)	後面機械半径 (mm)
+前净半径 (mm)	Front clear radius (mm)	前面有効半径 (mm)
+后净半径 (mm)	Rear clear radius (mm)	後面有効半径 (mm)
+相干长度 (mm)	Coherence length (mm)	コヒーレンス長 (mm)
+螺旋灯丝光源	Helical filament source	螺旋フィラメント光源
+圈数	Turns	巻き数
 正在准备布局光线…	Preparing layout rays…	レイアウト光線を準備しています…
 位置与倾斜	Position and tilt	位置と傾斜
 位置 (mm)	Position (mm)	位置 (mm)
@@ -1172,3 +1258,125 @@ Y 半宽 (mm)	Y half-width (mm)	Y 半幅 (mm)
 {0} 个对象 · 完整追迹不可用	{0} objects · Full tracing unavailable	{0} 個のオブジェクト · 完全な光線追跡は利用できません
 该数值由求解控制，请修改驱动参数。	This value is controlled by a solve. Edit its driving parameter.	この値はソルブで制御されています。駆動パラメーターを変更してください。
 请输入有限数值。	Enter a finite number.	有限の数値を入力してください。
+离散系统行仅支持固定值或拾取。	Discrete system operands support fixed values or pickups.	離散システムオペランドは固定値またはピックアップを使用します。
+FVDX · 渐晕 X 偏心	FVDX · Vignetting X decenter	FVDX · ケラレ X 偏心
+FVDY · 渐晕 Y 偏心	FVDY · Vignetting Y decenter	FVDY · ケラレ Y 偏心
+FVCX · 渐晕 X 压缩	FVCX · Vignetting X compression	FVCX · ケラレ X 圧縮
+FVCY · 渐晕 Y 压缩	FVCY · Vignetting Y compression	FVCY · ケラレ Y 圧縮
+PRWV · 主波长号	PRWV · Primary wavelength number	PRWV · 主波長番号
+STPS · 光阑面号	STPS · Stop surface number	STPS · 絞り面番号
+FLTP · 视场类型	FLTP · Field type	FLTP · 視野タイプ
+AFOC · 无焦像空间	AFOC · Afocal image space	AFOC · アフォーカル像空間
+TELE · 物方远心	TELE · Object-space telecentric	TELE · 物体側テレセントリック
+APDT · 变迹类型	APDT · Apodization type	APDT · アポダイゼーションタイプ
+APDF · 变迹因子	APDF · Apodization factor	APDF · アポダイゼーション係数
+IES 配光数据	IES photometric data	IES 配光データ
+X 最大角度 (°)	Maximum X angle (°)	X 最大角度 (°)
+X 最小角度 (°)	Minimum X angle (°)	X 最小角度 (°)
+Y 最大角度 (°)	Maximum Y angle (°)	Y 最大角度 (°)
+Y 最小角度 (°)	Minimum Y angle (°)	Y 最小角度 (°)
+{0} 半宽 (mm)	{0} half-width (mm)	{0} 半幅 (mm)
+{0} 发散角 (°)	{0} divergence angle (°)	{0} 発散角 (°)
+{0} 方向个数	{0} direction count	{0} 方向数
+{0} 空间超高斯因子	{0} spatial super-Gaussian factor	{0} 空間スーパーガウス係数
+{0} 空间高斯宽度 (mm)	{0} spatial Gaussian width (mm)	{0} 空間ガウス幅 (mm)
+{0} 角度超高斯因子	{0} angular super-Gaussian factor	{0} 角度スーパーガウス係数
+{0} 间距 (mm)	{0} spacing (mm)	{0} 間隔 (mm)
+二极管阵列光源	Diode array source	ダイオードアレイ光源
+倾斜端面（前端为参考点）	Tilted end faces (front reference point)	傾斜端面（前端を基準）
+偏振分量 (0–9)	Polarization component (0–9)	偏光成分 (0–9)
+像散距离 (mm)	Astigmatism distance (mm)	非点収差距離 (mm)
+前端 X 方向倾斜 (°)	Front X tilt (°)	前端 X 傾斜 (°)
+前端 Y 方向倾斜 (°)	Front Y tilt (°)	前端 Y 傾斜 (°)
+后端 X 方向倾斜 (°)	Rear X tilt (°)	後端 X 傾斜 (°)
+后端 Y 方向倾斜 (°)	Rear Y tilt (°)	後端 Y 傾斜 (°)
+圆环面	Torus	トーラス
+封闭实体	Closed solid	閉じたソリッド
+截面半径 (mm)	Cross-section radius (mm)	断面半径 (mm)
+整机三维光线追迹	Full-system 3D ray trace	全系 3D 光線追跡
+旋转半径 (mm)	Revolution radius (mm)	回転半径 (mm)
+未偏振时计入 Fresnel 损耗	Include Fresnel losses for unpolarized light	無偏光時に Fresnel 損失を含める
+结束角 (°)	End angle (°)	終了角 (°)
+起始角 (°)	Start angle (°)	開始角 (°)
+SATP · 系统孔径类型	SATP · System aperture type	SATP · システム開口タイプ
+SDRW · 隐藏表面	SDRW · Hide surface	SDRW · 面を非表示
+SRTS · 跳过绘图节点	SRTS · Skip drawing node	SRTS · 描画ノードをスキップ
+# Connected merit operands, 2026-11-30
+横向像差 X 分量	Transverse aberration X component	横収差 X 成分
+横向像差 Y 分量	Transverse aberration Y component	横収差 Y 成分
+超半球条件	Hyperhemisphere condition	超半球条件
+双目会聚角	Biocular convergence	両眼輻輳角
+双目垂直视差角	Biocular dipvergence	両眼上下偏差角
+斜高斯束发散角	Skew Gaussian divergence	スキューガウシアン発散角
+斜高斯束位置	Skew Gaussian position	スキューガウシアン位置
+斜高斯束相位曲率	Skew Gaussian phase curvature	スキューガウシアン位相曲率
+斜高斯束半径	Skew Gaussian beam radius	スキューガウシアンビーム半径
+斜高斯束束腰	Skew Gaussian waist	スキューガウシアンウエスト
+扩展光源能量距离	Extended-source energy distance	拡張光源エネルギー距離
+扩展光源能量分数	Extended-source energy fraction	拡張光源エネルギー比率
+傅科参考图差异	Foucault reference difference	フーコー参照画像差
+公差灵敏度数据	Tolerance sensitivity data	公差感度データ
+鬼像光线透过率	Ghost ray transmission	ゴースト光線透過率
+鬼像光线 X	Ghost ray X	ゴースト光線 X
+鬼像光线 Y	Ghost ray Y	ゴースト光線 Y
+鬼像入射角	Ghost incidence angle	ゴースト入射角
+鬼像近轴 X	Ghost paraxial X	ゴースト近軸 X
+鬼像近轴 Y	Ghost paraxial Y	ゴースト近軸 Y
+鬼像瞳与像位置	Ghost pupil and image location	ゴースト瞳と像の位置
+几何图像评价数据	Geometric image merit data	幾何画像評価データ
+模型玻璃合理性	Reasonable model glass	モデルガラスの妥当性
+校准 F-θ 畸变	Calibrated F-theta distortion	校正 F-θ ディストーション
+斜高斯光束	Skew Gaussian beam	スキューガウシアンビーム
+双目像差	Biocular aberrations	両眼収差
+傅科检测	Foucault test	フーコーテスト
+几何图像	Geometric image	幾何画像
+公差灵敏度	Tolerance sensitivity	公差感度
+双反射鬼像	Double-bounce ghosts	二重反射ゴースト
+视场（探测模式）	Field (detector mode)	視野（検出器モード）
+波长（探测模式，0 全部）	Wavelength (detector mode, 0 all)	波長（検出器モード、0 は全て）
+表面（探测模式，0 像面）	Surface (detector mode, 0 image)	面（検出器モード、0 は像面）
+TRAR 的有符号 X 分量，采用主波长主光线参考	Signed X component of TRAR, referenced to the primary-wavelength chief ray	主波長主光線を基準とする TRAR の符号付き X 成分
+TRAR 的有符号 Y 分量，采用主波长主光线参考	Signed Y component of TRAR, referenced to the primary-wavelength chief ray	主波長主光線を基準とする TRAR の符号付き Y 成分
+比较实光线交点与面形矢高，识别超半球分支	Compare the real-ray intercept with surface sag to detect the hyperhemispheric branch	実光線交点と面のサグを比較して超半球分岐を検出
+匹配同一像点的双目主光线水平会聚角，mrad	Horizontal convergence of binocular chief rays matched to one image point, mrad	同一像点に一致する両眼主光線の水平輻輳角、mrad
+匹配同一像点的右眼相对左眼垂直视差角，mrad	Vertical dipvergence of the right chief ray relative to the left at the same image point, mrad	同一像点での左眼に対する右眼主光線の上下偏差角、mrad
+沿真实主光线传播的高斯束半发散角，rad	Gaussian half-divergence along the real chief ray, rad	実主光線に沿うガウシアンビームの半発散角、rad
+沿真实主光线传播后的束腰至表面距离，mm	Waist-to-surface distance after transport along the real chief ray, mm	実主光線に沿った伝搬後のウエストから面までの距離、mm
+沿真实主光线传播后的相位曲率半径，mm	Phase curvature radius after transport along the real chief ray, mm	実主光線に沿った伝搬後の位相曲率半径、mm
+沿真实主光线传播后的光束半径，mm	Beam radius after transport along the real chief ray, mm	実主光線に沿った伝搬後のビーム半径、mm
+沿真实主光线传播后的束腰半径，mm	Waist radius after transport along the real chief ray, mm	実主光線に沿った伝搬後のウエスト半径、mm
+使用保存的实际扩展光源设置计算能量分位距离，狭缝返回全宽	Energy quantile distance from the saved extended source; slits return full width	保存した拡張光源によるエネルギー分位距離。スリットは全幅
+使用保存的实际扩展光源设置计算给定距离内的能量分数	Energy fraction within the requested distance using the saved extended source	保存した拡張光源を用いた指定距離内のエネルギー比率
+计算阴影图与已保存参考图的逐像素 RMS 强度差	Pixelwise RMS intensity difference between the calculated and saved reference shadowgrams	計算した陰影画像と保存した参照画像の画素ごとの RMS 強度差
+使用工程内保存的公差方案计算名义值、RSS 变化与估计性能	Nominal performance, RSS change and estimated performance from the saved tolerance plan	工程内の公差計画による公称性能、RSS 変化および推定性能
+双反射物理路径的非偏振功率透过率	Unpolarized power transmission along the physical double-bounce path	実際の二重反射経路に沿う無偏光パワー透過率
+双反射实光线在像面局部坐标中的 X 位置，mm	Double-bounce real-ray X in image-local coordinates, mm	二重反射実光線の像面局所 X 座標、mm
+双反射实光线在像面局部坐标中的 Y 位置，mm	Double-bounce real-ray Y in image-local coordinates, mm	二重反射実光線の像面局所 Y 座標、mm
+双反射后指定面上实光线的入射角，deg	Real-ray incidence angle on the selected double-bounce surface, deg	二重反射経路の指定面における実光線入射角、deg
+双反射近轴光线在像面处的 X 坐标，mm	Double-bounce paraxial-ray X at the image, mm	像面における二重反射近軸光線の X 座標、mm
+双反射近轴光线在像面处的 Y 坐标，mm	Double-bounce paraxial-ray Y at the image, mm	像面における二重反射近軸光線の Y 座標、mm
+扫描实际双反射组合的近轴鬼瞳、鬼像位置或瞳放大率	Paraxial ghost pupil or image location and pupil magnification over actual double-bounce pairs	実際の二重反射組合せによる近軸ゴースト瞳、像位置または瞳倍率
+实际面积光源追迹的效率、像面质心与 RMS 尺寸	Efficiency, image centroid and RMS sizes from actual area-source tracing	実際の面光源追跡による効率、像面重心および RMS 寸法
+当前选用目录中最近玻璃的折射率、阿贝数与部分色散加权距离	Weighted index, Abbe and partial-dispersion distance to the nearest glass in the selected catalogs	選択したカタログ内の最も近いガラスへの屈折率、アッベ数および部分分散の加重距離
+完整 Y 视场实主光线相对极小极大校准直线的最大偏差	Maximum real-chief-ray deviation over the full Y field from a minimax calibrated line	Y 全視野の実主光線とミニマックス校正直線との最大偏差
+# Dynamic analysis and laboratory strings verified by the presentation regression
+参考阴影图	Reference shadowgram	参照陰影画像
+参考图	Reference image	参照画像
+差异	Difference	差分
+探测器像素数（0 为模拟图）	Detector pixels (0 simulated image)	検出器画素数（0 は模擬画像）
+探测器宽度 (mm)	Detector width (mm)	検出器幅 (mm)
+探测光线数（千条）	Detector rays (thousands)	検出光線数（千本）
+起始波长 (nm)	Start wavelength (nm)	開始波長 (nm)
+终止波长 (nm)	End wavelength (nm)	終了波長 (nm)
+视场（0=全部）	Field (0=all)	視野（0=全て）
+最大频率 (cycles/mm)	Maximum frequency (cycles/mm)	最大周波数 (cycles/mm)
+正面镀膜	Front coating	前面コーティング
+背面镀膜	Rear coating	背面コーティング
+表面：	Surface:	表面：
+忽略另一面	Ignore the other side	反対面を無視
+复制到背面	Copy to rear	背面へコピー
+工具…	Tools…	ツール…
+材料	Material	材料
+介质与基板设置	Media and substrate settings	媒質と基板の設定
+平均	Average	平均
+线宽	Line width	線幅

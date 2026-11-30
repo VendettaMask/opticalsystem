@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="86fd45f8-ab84-496b-a123-bdba375391af" name="optics@LAPTOP-G4BBBCS0 2026-11-30 17:02:38" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T17:02:38.9458814+08:00" queuing="2026-11-30T17:02:38.9458816+08:00" start="2026-11-30T17:02:33.9429259+08:00" finish="2026-11-30T17:02:47.0514338+08:00" />
+  <TestSettings name="default" id="bf7d9085-6776-4dcf-a11c-8ad9bed700e9">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_17_02_38" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b7480042-54a2-47a9-98e8-c2412f7cf588" testId="629aa539-36d2-fd14-341b-43df9bdcbd1c" testName="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 820)" computerName="LAPTOP-G4BBBCS0" duration="00:00:03.0637864" startTime="2026-11-30T17:02:43.8818746+08:00" endTime="2026-11-30T17:02:46.9461998+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b7480042-54a2-47a9-98e8-c2412f7cf588" />
+    <UnitTestResult executionId="6bfc28b3-a8ed-4259-902c-caeb56397d06" testId="fa8e02b9-0f52-e814-b384-1d6d1f8a8c9f" testName="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 420)" computerName="LAPTOP-G4BBBCS0" duration="00:00:05.2670045" startTime="2026-11-30T17:02:38.6128741+08:00" endTime="2026-11-30T17:02:43.8804672+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6bfc28b3-a8ed-4259-902c-caeb56397d06" />
+    <UnitTestResult executionId="acfd56a1-c71b-40a6-b0d1-fd1958bc8da7" testId="98aa5cb5-5e8f-26db-740e-d354600d926a" testName="OpticalSystemDesign.Tests.ZplMeritOperandTests.FailedInvocationDoesNotPublishItsPartialReturnSlots" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0007654" startTime="2026-11-30T17:02:38.4787364+08:00" endTime="2026-11-30T17:02:38.4792505+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="acfd56a1-c71b-40a6-b0d1-fd1958bc8da7" />
+    <UnitTestResult executionId="6cbad954-884d-4d73-a57b-c3cacbe3a195" testId="f7468c08-6d9c-c048-5b9c-7a795325744c" testName="OpticalSystemDesign.Tests.ZplMeritOperandTests.SavingAndRemovingMacrosUpdatesEveryConfigurationWithoutDroppingOtherInputs" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1241602" startTime="2026-11-30T17:02:38.4795311+08:00" endTime="2026-11-30T17:02:38.6043288+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6cbad954-884d-4d73-a57b-c3cacbe3a195" />
+    <UnitTestResult executionId="4f00d9c1-791f-4dbc-bd55-148021f7781b" testId="45eeb921-d662-97e8-f3cb-f31abf11c261" testName="OpticalSystemDesign.Tests.ZplMeritOperandTests.MacroCoreQueryDrivesFormalDampedLeastSquares" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0472068" startTime="2026-11-30T17:02:38.4310393+08:00" endTime="2026-11-30T17:02:38.4784459+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f00d9c1-791f-4dbc-bd55-148021f7781b" />
+    <UnitTestResult executionId="615e9000-81d6-49c0-9726-8b11159936a9" testId="a1a7d196-5ffb-cc11-e729-09eb26cac024" testName="OpticalSystemDesign.Tests.ZplMeritOperandTests.ReturnArrayBelongsToTheLensAndDoesNotCrossCandidateOrConfigurationBoundaries" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0775069" startTime="2026-11-30T17:02:37.5012328+08:00" endTime="2026-11-30T17:02:37.5656780+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="615e9000-81d6-49c0-9726-8b11159936a9" />
+    <UnitTestResult executionId="03da610e-bf38-4964-b52b-adda894bc395" testId="73e5f1f4-8fca-1719-293b-0e1c31cb5e6d" testName="OpticalSystemDesign.Tests.ZplMeritOperandTests.NormalMacroServiceIsAtomicUndoablePortableAndKeepsImportedRowsReadOnly" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.8581425" startTime="2026-11-30T17:02:37.5667086+08:00" endTime="2026-11-30T17:02:38.4286911+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="03da610e-bf38-4964-b52b-adda894bc395" />
+    <UnitTestResult executionId="68d35d25-d5d3-4501-bd14-749f2a2389a9" testId="c7fa1165-9c5f-d615-8010-2d268166c3e7" testName="OpticalSystemDesign.Tests.ZplMeritOperandTests.OnlyDataZeroExecutesAndAllSixPassValuesAreIndependentNumbers" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0901585" startTime="2026-11-30T17:02:37.4207884+08:00" endTime="2026-11-30T17:02:37.4860854+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="68d35d25-d5d3-4501-bd14-749f2a2389a9" />
+    <UnitTestResult executionId="48b5161c-ae46-4578-9ac8-1fb8810cdd0a" testId="dc4a95d8-ff39-280d-8469-1c7a12c5949a" testName="OpticalSystemDesign.Tests.ZplMeritOperandTests.MacroTablesFreezeTheirSourceListAndRejectDuplicateOrInvalidEntries" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0008443" startTime="2026-11-30T17:02:38.6045733+08:00" endTime="2026-11-30T17:02:38.6052590+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="48b5161c-ae46-4578-9ac8-1fb8810cdd0a" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMeritOperandTests.MacroCoreQueryDrivesFormalDampedLeastSquares" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="45eeb921-d662-97e8-f3cb-f31abf11c261">
+      <Execution id="4f00d9c1-791f-4dbc-bd55-148021f7781b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMeritOperandTests" name="MacroCoreQueryDrivesFormalDampedLeastSquares" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMeritOperandTests.MacroTablesFreezeTheirSourceListAndRejectDuplicateOrInvalidEntries" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="dc4a95d8-ff39-280d-8469-1c7a12c5949a">
+      <Execution id="48b5161c-ae46-4578-9ac8-1fb8810cdd0a" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMeritOperandTests" name="MacroTablesFreezeTheirSourceListAndRejectDuplicateOrInvalidEntries" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMeritOperandTests.OnlyDataZeroExecutesAndAllSixPassValuesAreIndependentNumbers" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c7fa1165-9c5f-d615-8010-2d268166c3e7">
+      <Execution id="68d35d25-d5d3-4501-bd14-749f2a2389a9" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMeritOperandTests" name="OnlyDataZeroExecutesAndAllSixPassValuesAreIndependentNumbers" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMeritOperandTests.ReturnArrayBelongsToTheLensAndDoesNotCrossCandidateOrConfigurationBoundaries" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a1a7d196-5ffb-cc11-e729-09eb26cac024">
+      <Execution id="615e9000-81d6-49c0-9726-8b11159936a9" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMeritOperandTests" name="ReturnArrayBelongsToTheLensAndDoesNotCrossCandidateOrConfigurationBoundaries" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMeritOperandTests.FailedInvocationDoesNotPublishItsPartialReturnSlots" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="98aa5cb5-5e8f-26db-740e-d354600d926a">
+      <Execution id="acfd56a1-c71b-40a6-b0d1-fd1958bc8da7" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMeritOperandTests" name="FailedInvocationDoesNotPublishItsPartialReturnSlots" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 420)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fa8e02b9-0f52-e814-b384-1d6d1f8a8c9f">
+      <Execution id="6bfc28b3-a8ed-4259-902c-caeb56397d06" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMacroWindowTests" name="NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMeritOperandTests.NormalMacroServiceIsAtomicUndoablePortableAndKeepsImportedRowsReadOnly" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="73e5f1f4-8fca-1719-293b-0e1c31cb5e6d">
+      <Execution id="03da610e-bf38-4964-b52b-adda894bc395" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMeritOperandTests" name="NormalMacroServiceIsAtomicUndoablePortableAndKeepsImportedRowsReadOnly" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 820)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="629aa539-36d2-fd14-341b-43df9bdcbd1c">
+      <Execution id="b7480042-54a2-47a9-98e8-c2412f7cf588" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMacroWindowTests" name="NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMeritOperandTests.SavingAndRemovingMacrosUpdatesEveryConfigurationWithoutDroppingOtherInputs" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f7468c08-6d9c-c048-5b9c-7a795325744c">
+      <Execution id="6cbad954-884d-4d73-a57b-c3cacbe3a195" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMeritOperandTests" name="SavingAndRemovingMacrosUpdatesEveryConfigurationWithoutDroppingOtherInputs" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="629aa539-36d2-fd14-341b-43df9bdcbd1c" executionId="b7480042-54a2-47a9-98e8-c2412f7cf588" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fa8e02b9-0f52-e814-b384-1d6d1f8a8c9f" executionId="6bfc28b3-a8ed-4259-902c-caeb56397d06" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="98aa5cb5-5e8f-26db-740e-d354600d926a" executionId="acfd56a1-c71b-40a6-b0d1-fd1958bc8da7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f7468c08-6d9c-c048-5b9c-7a795325744c" executionId="6cbad954-884d-4d73-a57b-c3cacbe3a195" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="45eeb921-d662-97e8-f3cb-f31abf11c261" executionId="4f00d9c1-791f-4dbc-bd55-148021f7781b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a1a7d196-5ffb-cc11-e729-09eb26cac024" executionId="615e9000-81d6-49c0-9726-8b11159936a9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="73e5f1f4-8fca-1719-293b-0e1c31cb5e6d" executionId="03da610e-bf38-4964-b52b-adda894bc395" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c7fa1165-9c5f-d615-8010-2d268166c3e7" executionId="68d35d25-d5d3-4501-bd14-749f2a2389a9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dc4a95d8-ff39-280d-8469-1c7a12c5949a" executionId="48b5161c-ae46-4578-9ac8-1fb8810cdd0a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="9" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.39]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.06]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.11]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:12.71]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

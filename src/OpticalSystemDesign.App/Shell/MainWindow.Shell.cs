@@ -3,6 +3,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Shapes;
+using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
@@ -292,26 +293,31 @@ public sealed partial class MainWindow
 
     private static TabItem RibbonTab(string title, Control content)
     {
+        var header = new AccessText
+        {
+            Text = title switch
+            {
+                "文件" => "文件(_F)",
+                "设置" => "设置(_S)",
+                "视图" => "视图(_V)",
+                "分析" => "分析(_A)",
+                "优化" => "优化(_O)",
+                "公差" => "公差(_T)",
+                "加工与图纸" => "加工与图纸(_M)",
+                "数据库" => "数据库(_D)",
+                "实验室" => "实验室(_L)",
+                "窗口" => "窗口(_W)",
+                "帮助" => "帮助(_H)",
+                _ => title
+            }
+        };
+        // The Fluent tab template supplies its own light weight to the header.
+        var window = new RelativeSource(RelativeSourceMode.FindAncestor) { AncestorType = typeof(Window) };
+        header.Bind(TextBlock.FontWeightProperty, new Binding(nameof(Window.FontWeight)) { RelativeSource = window });
+        header.Bind(TextBlock.FontStyleProperty, new Binding(nameof(Window.FontStyle)) { RelativeSource = window });
         var tab = new TabItem
         {
-            Header = new AccessText
-            {
-                Text = title switch
-                {
-                    "文件" => "文件(_F)",
-                    "设置" => "设置(_S)",
-                    "视图" => "视图(_V)",
-                    "分析" => "分析(_A)",
-                    "优化" => "优化(_O)",
-                    "公差" => "公差(_T)",
-                    "加工与图纸" => "加工与图纸(_M)",
-                    "数据库" => "数据库(_D)",
-                    "实验室" => "实验室(_L)",
-                    "窗口" => "窗口(_W)",
-                    "帮助" => "帮助(_H)",
-                    _ => title
-                }
-            },
+            Header = header,
             Content = content,
             FontSize = DisplayTypography.Body,
             MinHeight = 30

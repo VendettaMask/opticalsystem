@@ -42,6 +42,12 @@ public sealed record SequentialLensDocument(string Name, IReadOnlyList<Sequentia
 {
     public static SequentialLensDocument FromOptic(Optic optic, bool retainExtendedGeometry = false)
     {
+        if (optic.MeritAnalysisContext is not null)
+            throw new NotSupportedException("此文本格式不能保留评价函数的分析光源、参考图和公差方案；请保存 STAROPT 或原生光学快照。");
+        if (optic.MeritFunctionOperands.Any(operand => !operand.CompatibilityOnly
+            && Optimization.MeritFunctionCatalog.CanonicalType(operand.Type) is "GBSD" or "GBSP" or "GBSR" or "GBSS" or "GBSW"
+                or "BIOC" or "BIOD" or "GPRT" or "GPRX" or "GPRY" or "GAOI" or "GPSX" or "GPSY" or "GPIM" or "RGLA" or "DISC" or "POWF" or "POWP" or "POPD" or "POPI" or "FICP" or "ZPLM"))
+            throw new NotSupportedException("这些评价函数的外部参数列尚未核实；请保存 STAROPT 或原生光学快照，避免丢失本地计算定义。");
         if (optic.HasImportedSurfaceTiltDecenter)
             throw new NotSupportedException("此文本导出尚未映射逐面偏心和倾斜（SCBD）。请保存 STAROPT 以保留各面的实际姿态。");
         if (!retainExtendedGeometry && optic.SurfaceGroup.Items.Any(surface =>

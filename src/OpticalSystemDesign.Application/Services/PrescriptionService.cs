@@ -257,6 +257,8 @@ internal sealed partial class PrescriptionService : WorkbenchServiceBase, IPresc
             if (surface.ChipZone is { } chipZone) target.ChipZone = chipZone;
             if (surface.ThermalExpansionPpmPerC is { } thermalExpansion)
                 target.ThermalExpansionPpmPerC = thermalExpansion;
+            if (surface.IsStop)
+                Runtime.EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.StopSurface, 0, surface.Number);
             target.IsStop = surface.IsStop;
             target.RadiusVariable = surface.RadiusVariable && !hasRadiusPickup;
             target.ThicknessVariable = !isImageSurface && surface.ThicknessVariable && !hasThicknessPickup;
@@ -380,6 +382,10 @@ internal sealed partial class PrescriptionService : WorkbenchServiceBase, IPresc
             Runtime.EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.FieldX, field.Index + 1, field.X);
             Runtime.EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.FieldY, field.Index + 1, field.Y);
             Runtime.EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.FieldWeight, field.Index + 1, field.Weight);
+            Runtime.EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.VignetteDecenterX, field.Index + 1, field.VignetteDecenterX);
+            Runtime.EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.VignetteDecenterY, field.Index + 1, field.VignetteDecenterY);
+            Runtime.EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.VignetteCompressionX, field.Index + 1, field.VignetteFactorX);
+            Runtime.EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.VignetteCompressionY, field.Index + 1, field.VignetteFactorY);
             target.Label = field.Label;
             target.X = field.X;
             target.Y = field.Y;
@@ -415,6 +421,10 @@ internal sealed partial class PrescriptionService : WorkbenchServiceBase, IPresc
             target.Label = wavelength.Label;
             target.Nanometers = wavelength.Nanometers;
             target.Weight = wavelength.Weight;
+            var primary = wavelength.IsPrimary ? wavelength.Index + 1
+                : Runtime.Wavelengths.Select((wave, index) => (wave, index))
+                    .FirstOrDefault(p => p.index != wavelength.Index && p.wave.IsPrimary).index + 1;
+            Runtime.EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.PrimaryWavelength, 0, primary);
             target.IsPrimary = wavelength.IsPrimary;
             Runtime.CommitSystemEdit(target);
         });

@@ -459,6 +459,12 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                     Field(axis + "spatialExp", axis + " 空间超高斯因子", a.SpatialExponent);
                 }
                 break;
+            case SourceFilamentParameters p:
+                Source(p);
+                Field("length", "轴向长度 (mm)", p.LengthMillimeters);
+                Field("radius", "半径 (mm)", p.RadiusMillimeters);
+                Field("turns", "圈数", p.Turns);
+                break;
             case SourceTwoAngleParameters p:
                 Source(p); Field("width", "宽度 (mm)", p.WidthMillimeters); Field("height", "高度 (mm)", p.HeightMillimeters);
                 Field("shape", "发光面形状", p.Shape); Field("angleX", "X 发散半角 (°)", p.AngularHalfAngleXDegrees);
@@ -513,7 +519,14 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             case StandardLensParameters p:
                 Field("frontRadius", "前半径 (mm)", p.FrontRadiusMillimeters); Field("backRadius", "后半径 (mm)", p.BackRadiusMillimeters);
                 Field("frontConic", "前圆锥系数", p.FrontConic); Field("backConic", "后圆锥系数", p.BackConic);
-                Field("thickness", "中心厚度 (mm)", p.CenterThicknessMillimeters); Field("semiDiameter", "半口径 (mm)", p.SemiDiameterMillimeters);
+                Field("thickness", "中心厚度 (mm)", p.CenterThicknessMillimeters);
+                Field("semiDiameter", p.Toroid is null && p.Fresnel is null ? "前机械半径 (mm)" : "半口径 (mm)", p.SemiDiameterMillimeters);
+                if (p.Toroid is null && p.Fresnel is null)
+                {
+                    Field("backMechanical", "后机械半径 (mm)", p.BackMechanicalRadius ?? p.SemiDiameterMillimeters);
+                    Field("frontClear", "前净半径 (mm)", p.FrontClearRadius ?? p.SemiDiameterMillimeters);
+                    Field("backClear", "后净半径 (mm)", p.BackClearRadius ?? p.BackMechanicalRadius ?? p.SemiDiameterMillimeters);
+                }
                 Field("material", "材料", p.Material); break;
             case MeshObjectParameters p:
                 Field("behavior", "交互", p.Behavior); Field("material", "材料", p.Material); Field("twoSided", "双面相交", p.TwoSided);
@@ -529,6 +542,9 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Field("pixelsX", "X 像素", p.PixelsX); Field("pixelsY", "Y 像素", p.PixelsY);
                 Field("frontOnly", "仅接收正面", p.FrontOnly); Field("absorb", "吸收终止", p.Absorb);
                 Field("normalizeCoherent", "相干功率按总功率归一", p.NormalizeCoherentPower);
+                ControlAvailability.Set(_fields["normalizeCoherent"], p.PsfWavelengthNumber == 0,
+                    "PSF 模式始终按入射总功率归一；此选项仅作用于普通逐像素相干模式。");
+                Field("psfWave", "PSF 波长编号（0 为关闭）", p.PsfWavelengthNumber);
                 Field("angleXMin", "X 最小角度 (°)", p.AngularXMinDegrees); Field("angleXMax", "X 最大角度 (°)", p.AngularXMaxDegrees);
                 Field("angleYMin", "Y 最小角度 (°)", p.AngularYMinDegrees); Field("angleYMax", "Y 最大角度 (°)", p.AngularYMaxDegrees);
                 Field("polarizationComponent", "偏振分量 (0–9)", p.PolarizationComponent); break;
@@ -551,6 +567,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         Field("polAxis", "偏振参考轴（局部）", polarization.ReferenceAxis);
         Field("coherenceGroup", "相干组（留空为独立光源）", physics.CoherenceGroup ?? "");
         Field("sourcePhase", "初始相位 (°)", physics.PhaseDegrees);
+        Field("coherenceLength", "相干长度 (mm)", physics.CoherenceLengthMillimeters);
     }
 
     private void SurfaceSourceDistribution(SourceRectangleParameters p) => SurfaceSourceDistribution(
@@ -606,7 +623,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                         Polarization = new OpticalSystemDesign.Core.Rays.SystemPolarization(B("unpolarized"), D("jx"), D("jy"), D("px"), D("py"),
                         E<OpticalSystemDesign.Core.Rays.PolarizationReferenceAxis>("polAxis")),
                         CoherenceGroup = group.Length == 0 ? null : group,
-                        PhaseDegrees = D("sourcePhase")
+                        PhaseDegrees = D("sourcePhase"),
+                        CoherenceLengthMillimeters = D("coherenceLength")
                     }
                 };
             }
@@ -644,7 +662,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
 
     private NonSequentialObjectParameters ReadParameters(NonSequentialObjectParameters value) => value switch
     {
-        SourceRayParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), Origin = V("origin"), Direction = V("direction") },
+        SourceRayParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), Origin = V("origin"), Direction = V("direction"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis") },
         SourcePointParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), ConeHalfAngleDegrees = p.Photometry is null ? D("cone") : p.ConeHalfAngleDegrees, Photometry = p.Photometry is null ? null : new Core.NonSequential.PhotometricSourceDistribution(S("photometry")) },
         SourceRectangleParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WidthMillimeters = D("width"), HeightMillimeters = D("height"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialSurfaceSourceAngularDistribution>("angularDistribution"), SourceDistanceMillimeters = D("sourceDistance"), CosineExponent = D("cosineExponent"), GaussianX = D("gaussianX"), GaussianY = D("gaussianY"), SourceX = D("sourceX"), SourceY = D("sourceY"), MinimumXHalfWidthMillimeters = D("minimumXHalfWidth"), MinimumYHalfWidthMillimeters = D("minimumYHalfWidth") },
         SourceGaussianParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WaistXMillimeters = D("waistX"), WaistYMillimeters = D("waistY"), DivergenceHalfAngleDegrees = D("cone") },
@@ -652,6 +670,9 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         SourceDiodeParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"),
             LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), Astigmatism = D("astigmatism"),
             X = ReadDiodeAxis("X"), Y = ReadDiodeAxis("Y") },
+        SourceFilamentParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"),
+            LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"),
+            LengthMillimeters = D("length"), RadiusMillimeters = D("radius"), Turns = D("turns") },
         SourceTwoAngleParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WidthMillimeters = D("width"), HeightMillimeters = D("height"), Shape = E<NonSequentialSourceApertureShape>("shape"), AngularHalfAngleXDegrees = D("angleX"), AngularHalfAngleYDegrees = D("angleY") },
         SourceRadialParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), Samples = RadialSamples("samples"), XHalfWidth = D("rx"), YHalfWidth = D("ry") },
         SourceVolumeRectangleParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WidthMillimeters = D("width"), HeightMillimeters = D("height"), DepthMillimeters = D("depth"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialVolumeSourceAngularDistribution>("angularDistribution") },
@@ -670,9 +691,12 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         CylinderParameters p => p with { RadiusMillimeters = D("radius"), LengthMillimeters = D("length"), Material = S("material"), Behavior = E<NonSequentialSurfaceBehavior>("behavior"),
             EndPlanes = B("endPlanes") ? new(D("frontTiltX"), D("frontTiltY"), D("backTiltX"), D("backTiltY")) : null },
         BoxParameters p => p with { WidthMillimeters = D("width"), HeightMillimeters = D("height"), LengthMillimeters = D("length"), Material = S("material"), Behavior = E<NonSequentialSurfaceBehavior>("behavior") },
-        StandardLensParameters p => p with { FrontRadiusMillimeters = D("frontRadius"), BackRadiusMillimeters = D("backRadius"), FrontConic = D("frontConic"), BackConic = D("backConic"), CenterThicknessMillimeters = D("thickness"), SemiDiameterMillimeters = D("semiDiameter"), Material = S("material") },
+        StandardLensParameters p => p with { FrontRadiusMillimeters = D("frontRadius"), BackRadiusMillimeters = D("backRadius"), FrontConic = D("frontConic"), BackConic = D("backConic"), CenterThicknessMillimeters = D("thickness"), SemiDiameterMillimeters = D("semiDiameter"), Material = S("material"),
+            FrontClearRadius = p.Toroid is not null || p.Fresnel is not null ? p.FrontClearRadius : D("frontClear") == D("semiDiameter") ? null : D("frontClear"),
+            BackClearRadius = p.Toroid is not null || p.Fresnel is not null ? p.BackClearRadius : D("backClear") == D("backMechanical") ? null : D("backClear"),
+            BackMechanicalRadius = p.Toroid is not null || p.Fresnel is not null ? p.BackMechanicalRadius : D("backMechanical") == D("semiDiameter") ? null : D("backMechanical") },
         MeshObjectParameters p => p with { Behavior = E<NonSequentialSurfaceBehavior>("behavior"), Material = S("material"), TwoSided = B("twoSided") },
-        DetectorRectangleParameters p => p with { WidthMillimeters = D("width"), HeightMillimeters = D("height"), PixelsX = I("pixelsX"), PixelsY = I("pixelsY"), FrontOnly = B("frontOnly"), Absorb = B("absorb"), NormalizeCoherentPower = B("normalizeCoherent"),
+        DetectorRectangleParameters p => p with { WidthMillimeters = D("width"), HeightMillimeters = D("height"), PixelsX = I("pixelsX"), PixelsY = I("pixelsY"), FrontOnly = B("frontOnly"), Absorb = B("absorb"), NormalizeCoherentPower = B("normalizeCoherent"), PsfWavelengthNumber = I("psfWave"),
             AngularXMinDegrees = D("angleXMin"), AngularXMaxDegrees = D("angleXMax"), AngularYMinDegrees = D("angleYMin"), AngularYMaxDegrees = D("angleYMax"),
             PolarizationComponent = I("polarizationComponent") },
         OpticalAssemblyParameters p => p,

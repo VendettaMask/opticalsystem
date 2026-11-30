@@ -15,6 +15,26 @@ function Get-LocalDesktopPaths([string]$RepositoryRoot) {
     }
 }
 
+function Invoke-WithLocalDesktopLock([string]$Path, [scriptblock]$Operation, [TimeSpan]$Timeout = [TimeSpan]::FromMinutes(10)) {
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    while ($true) {
+        try {
+            $gate = [IO.File]::Open($Path, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+            break
+        }
+        catch [IO.IOException] {
+            $code = $_.Exception.GetBaseException().HResult -band 0xffff
+            if ($code -notin @(32, 33)) { throw }
+            if ($timer.Elapsed -ge $Timeout) {
+                throw 'Another local build or launch is still in progress. Wait for it to finish, then try again.'
+            }
+            Start-Sleep -Milliseconds 250
+        }
+    }
+    try { & $Operation }
+    finally { $gate.Dispose() }
+}
+
 function Get-LocalDesktopHash([string]$Path) {
     (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
 }

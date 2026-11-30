@@ -101,7 +101,7 @@ public sealed partial class AnalysisPanel : UserControl, IDisposable, IDisplaySe
         _settingsHost = new Border
         {
             IsVisible = false,
-            HorizontalAlignment = HorizontalAlignment.Left,
+            HorizontalAlignment = AnalysisKey == "Physical Optics Propagation" ? HorizontalAlignment.Stretch : HorizontalAlignment.Left,
             VerticalAlignment = VerticalAlignment.Top,
             Margin = new Thickness(12, 0, 12, 0),
             Padding = new Thickness(12, 10),
@@ -255,6 +255,7 @@ public sealed partial class AnalysisPanel : UserControl, IDisposable, IDisplaySe
         try
         {
             _settings = CaptureParameterSettings();
+            if (_rememberSettings) _analyses.SaveMeritAnalysisSettings(AnalysisKey, _settings);
             settingsPersistenceWarning = _rememberSettings ? SaveAnalysisSettings() : null;
         }
         catch (Exception exception)

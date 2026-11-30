@@ -31,7 +31,8 @@ public enum NonSequentialObjectKind
     ConicSurface,
     ConeShell,
     TorusSurface,
-    SourceDiode
+    SourceDiode,
+    SourceFilament
 }
 
 public enum NonSequentialSourceApertureShape
@@ -77,12 +78,15 @@ public sealed record NonSequentialTraceSettings(
     int? MaximumIntersectionsPerRay = null)
 {
     public bool UseUnpolarizedFresnel { get; init; } = true;
+    public bool TraceSurfaceScattering { get; init; } = true;
 }
 
 public abstract record NonSequentialObjectParameters
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Core.NonSequential.NonSequentialWaveplate? Waveplate { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Core.NonSequential.NonSequentialGaussianScattering? GaussianScattering { get; init; }
 }
 public sealed record NullObjectParameters : NonSequentialObjectParameters;
 
@@ -102,7 +106,9 @@ public sealed record SourceRayParameters(
     double PowerWatts,
     int WavelengthNumber,
     NonSequentialVector3 Origin,
-    NonSequentialVector3 Direction) : SourceParameters(PowerWatts, WavelengthNumber, 1, 1);
+    NonSequentialVector3 Direction,
+    int LayoutRayCount = 1,
+    int AnalysisRayCount = 1) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
 
 public sealed record SourcePointParameters(
     double PowerWatts,
@@ -161,6 +167,10 @@ public sealed record SourceEllipseParameters(
 
 public sealed record SourceDiodeParameters(Core.NonSequential.DiodeAxis X, Core.NonSequential.DiodeAxis Y,
     double Astigmatism, double PowerWatts, int WavelengthNumber, int LayoutRayCount, int AnalysisRayCount)
+    : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
+
+public sealed record SourceFilamentParameters(double LengthMillimeters, double RadiusMillimeters, double Turns,
+    double PowerWatts, int WavelengthNumber, int LayoutRayCount, int AnalysisRayCount)
     : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
 
 public sealed record SourceTwoAngleParameters(
@@ -265,7 +275,10 @@ public sealed record StandardLensParameters(
     double? FrontClearRadius=null,
     double? BackClearRadius=null,
     Core.NonSequential.ToroidalLensFootprint? Toroid=null,
-    Core.NonSequential.FresnelLensProfile? Fresnel=null) : NonSequentialObjectParameters;
+    Core.NonSequential.FresnelLensProfile? Fresnel=null) : NonSequentialObjectParameters
+{
+    public double? BackMechanicalRadius { get; init; }
+}
 
 public sealed record MeshObjectParameters(
     Guid MeshAssetId,
@@ -277,7 +290,10 @@ public sealed record MeshObjectParameters(
     int VertexCount,
     int TriangleCount,
     bool IsClosed,
-    IReadOnlyList<string> Warnings) : NonSequentialObjectParameters;
+    IReadOnlyList<string> Warnings) : NonSequentialObjectParameters
+{
+    public Core.NonSequential.NonSequentialMeshCoatings? IdealCoatings { get; init; }
+}
 
 public sealed record DetectorRectangleParameters(
     double WidthMillimeters,
@@ -290,6 +306,7 @@ public sealed record DetectorRectangleParameters(
     Core.NonSequential.NonSequentialOpticalInterface? IncidentSurface = null,
     bool NormalizeCoherentPower = false) : NonSequentialObjectParameters
 {
+    public int PsfWavelengthNumber { get; init; }
     public bool RecordColor { get; init; }
     public int PolarizationComponent { get; init; }
     public double AngularXMinDegrees { get; init; } = -90;
@@ -1783,6 +1800,8 @@ public sealed record OptimizationWizardSettingsDto(
     double YWeight = 1,
     bool IgnoreLateralColor = false);
 
+public sealed record MeritMacroDto(int Number, string Source);
+
 public sealed record MeritOperandTypeDto(
     string Code,
     string DisplayName,
@@ -1849,7 +1868,7 @@ public enum OptimizationVariableKind
     SurfaceParameter,
     ObjectDistance,
     ModelGlassCoefficient,
-    FieldX, FieldY, FieldWeight, Wavelength, WavelengthWeight
+    FieldX, FieldY, FieldWeight, Wavelength, WavelengthWeight, VignetteDecenterX, VignetteDecenterY, VignetteCompressionX, VignetteCompressionY, ApodizationFactor
 }
 
 public sealed record OptimizationVariableResultDto(
@@ -2142,7 +2161,36 @@ public sealed record MultiConfigurationRowDto(
     public int Number => Index + 1;
 }
 
-public enum MultiConfigurationParameterKind { Thickness, Curvature, Conic, SemiDiameter, ShapeCoefficient, GradientIndexCoefficient, ModelGlassCoefficient, Material, FieldX, FieldY, FieldWeight, Wavelength, WavelengthWeight }
+public enum MultiConfigurationParameterKind
+{
+    Thickness,
+    Curvature,
+    Conic,
+    SemiDiameter,
+    ShapeCoefficient,
+    GradientIndexCoefficient,
+    ModelGlassCoefficient,
+    Material,
+    FieldX,
+    FieldY,
+    FieldWeight,
+    Wavelength,
+    WavelengthWeight,
+    VignetteDecenterX,
+    VignetteDecenterY,
+    VignetteCompressionX,
+    VignetteCompressionY,
+    PrimaryWavelength,
+    StopSurface,
+    FieldDefinition,
+    AfocalImageSpace,
+    ObjectSpaceTelecentric,
+    ApodizationType,
+    ApodizationFactor,
+    ApertureType,
+    HideSurface,
+    SkipRayDrawing
+}
 public sealed record MultiConfigurationOperandRowDto(int Number, MultiConfigurationParameterKind Kind, int SurfaceNumber, IReadOnlyList<double> Values, IReadOnlyList<bool> Variables, IReadOnlyList<MultiConfigurationPickupDto?> Pickups, string? Parameter = null)
 {
     public IReadOnlyList<string>? TextValues { get; init; }

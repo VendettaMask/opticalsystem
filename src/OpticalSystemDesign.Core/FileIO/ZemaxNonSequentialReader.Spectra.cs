@@ -14,6 +14,7 @@ public static partial class ZemaxNonSequentialReader
         double x, y, z;
         if (mode == 1) { x = Number(v[3]); y = Number(v[4]); z = Number(v[5]); }
         else if (mode == 5) { x = .9505; y = 1; z = 1.089; }
+        else if (mode == 6) { (x, y, z) = NonSequentialColorimetry.ColorTemperatureTristimulus(Number(v[3])); }
         else if (mode is 2 or 9)
         {
             var a = Number(v[3]); var b = Number(v[4]);

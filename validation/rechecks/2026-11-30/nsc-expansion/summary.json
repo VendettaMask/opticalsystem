@@ -1,0 +1,64 @@
+{
+  "Date": "2026-11-30",
+  "Scope": "Functional native NSC execution and internal physical regression",
+  "Files": 106,
+  "PureFiles": 64,
+  "NativeExecutable": 16,
+  "PendingPure": 48,
+  "OriginalFileHashesMatched": 106,
+  "ExecutableFiles": [
+    "Birefringence/Color Fringes.ZMX",
+    "Coherence Interference and Diffraction/Interference Example 1- A Simple Interferometer.ZMX",
+    "Colorimetry/Example 1  Two-color mixing gives white.ZMX",
+    "Fibers/Fiber with tilted face.ZMX",
+    "Fibers/Light pipe.ZMX",
+    "Fibers/Polygonal lightpipes.ZMX",
+    "Miscellaneous/Cones.zmx",
+    "Miscellaneous/Even asphere.zmx",
+    "Miscellaneous/Integrating Sphere.zmx",
+    "Miscellaneous/User aperture sample.zmx",
+    "Ray splitting/Twyman-Green.ZMX",
+    "Sources/Array of diodes.ZMX",
+    "Sources/Diode sample.ZMX",
+    "Sources/Projector Modeled Using an IES Data File.ZMX",
+    "Sources/simple LXHL-BD01 LED model.ZMX",
+    "Sources/sobol sampling.ZMX"
+  ],
+  "Tests": {
+    "Unique": 125,
+    "Passed": 125,
+    "Failed": 0,
+    "LatestBoundaryRerun": 7
+  },
+  "CompleteOriginalRayCounts": [
+    {
+      "File": "Ray splitting/Twyman-Green.ZMX",
+      "Rays": 1000000,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.000000000007918,
+        "DetectorPowerWatts": 0.49754208983059867,
+        "AbsorbedPowerWatts": 0.0031781575996441026,
+        "EscapedPowerWatts": 0.499279712627475,
+        "TruncatedPowerWatts": 3.9934332778600095e-08,
+        "AccountedPowerWatts": 0.9999999999920506
+      },
+      "TotalBranchCount": 15984521,
+      "TotalSegmentCount": 88900647
+    },
+    {
+      "File": "Coherence Interference and Diffraction/Interference Example 1- A Simple Interferometer.ZMX",
+      "Rays": 300000,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.0000000000045934,
+        "DetectorPowerWatts": 0.9995684273720042,
+        "AbsorbedPowerWatts": 0.0004315576314750948,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 1.4995684414372868e-08,
+        "AccountedPowerWatts": 0.9999999999991637
+      },
+      "TotalBranchCount": 3300000,
+      "TotalSegmentCount": 13800000
+    }
+  ],
+  "IndependentNewNumericalParity": "Pending"
+}

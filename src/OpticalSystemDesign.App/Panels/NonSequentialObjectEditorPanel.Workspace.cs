@@ -386,7 +386,7 @@ public sealed partial class NonSequentialObjectEditorPanel
             var group = (child.Tag as string) switch
             {
                 "power" or "wavelength" or "layout" or "analysis" => basic,
-                "unpolarized" or "jx" or "jy" or "px" or "py" or "polAxis" or "coherenceGroup" or "sourcePhase" => physics,
+                "unpolarized" or "jx" or "jy" or "px" or "py" or "polAxis" or "coherenceGroup" or "sourcePhase" or "coherenceLength" => physics,
                 "angularDistribution" or "sourceDistance" or "cosineExponent" or "gaussianX" or "gaussianY" or "sourceX" or "sourceY" or "minimumXHalfWidth" or "minimumYHalfWidth" => angular,
                 _ => geometry
             };
@@ -942,6 +942,7 @@ public sealed partial class NonSequentialObjectEditorPanel
         NonSequentialObjectKind.SourceGaussian => "高斯光源",
         NonSequentialObjectKind.SourceEllipse => "椭圆面光源",
         NonSequentialObjectKind.SourceDiode => "二极管阵列光源",
+        NonSequentialObjectKind.SourceFilament => "螺旋灯丝光源",
         NonSequentialObjectKind.SourceTwoAngle => "双角度光源",
         NonSequentialObjectKind.SourceRadial => "径向光源",
         NonSequentialObjectKind.SourceVolumeRectangle => "矩形体光源",

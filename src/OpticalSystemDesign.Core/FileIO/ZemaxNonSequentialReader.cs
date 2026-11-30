@@ -196,7 +196,8 @@ public static partial class ZemaxNonSequentialReader
 
         if (objects.Count == 0) issues.Add(new(0, null, "NoNscObjects", "文件未包含 NSOH 对象记录。"));
         if (mode != "NSC") issues.Add(new(0, null, "MixedModePorts", "请使用整机三维光线追迹，组内对象表单独追迹缺少顺序入射和出射端口。"));
-        if (unit != "MM") issues.Add(new(0, null, "Units", $"当前直接映射只接受 MM；原单位 {unit} 已保留，未猜测转换。"));
+        try { _ = ZemaxZmxReader.MillimetersPerUnit(unit); }
+        catch (InvalidDataException error) { issues.Add(new(0, null, "Units", error.Message)); }
         if (waves.Count == 0 || waves.Keys.Where((n, i) => n != i + 1).Any() || primary < 1 || primary > waves.Count)
             issues.Add(new(0, null, "Wavelengths", "波长表缺失、编号不连续或主波长无效。"));
         var references = objects.SelectMany(o => o.Records).Where(r => r.Keyword == "NSOA"
@@ -238,9 +239,10 @@ public static partial class ZemaxNonSequentialReader
                 var settings = execution is null ? new NonSequentialTraceSettings() : new NonSequentialTraceSettings(
                     MaximumSegmentsPerRay: Integer(execution.Values[1]), MinimumRelativeIntensity: Number(execution.Values[3]),
                     SplitFresnelRays: execution.Values[6] == "1", UsePolarization: execution.Values[7] == "1",
-                    MaximumIntersectionsPerRay: Integer(execution.Values[0])) { UseUnpolarizedFresnel = false };
+                    MaximumIntersectionsPerRay: Integer(execution.Values[0]))
+                    { UseUnpolarizedFresnel = false, TraceSurfaceScattering = execution.Values[8] == "1" };
                 var analysisRays = mapped.Select(o => o.Parameters).OfType<SourceParameters>()
-                    .Sum(s => s is SourceRayParameters ? 1L : s.AnalysisRayCount);
+                    .Sum(s => (long)s.AnalysisRayCount);
                 if (analysisRays > settings.MaximumTotalSourceRays)
                     settings = settings with { MaximumTotalSourceRays = checked((int)analysisRays) };
                 document = new(name, table, mapped, traceSettings: settings, meshAssets: meshAssets);
@@ -299,6 +301,13 @@ public static partial class ZemaxNonSequentialReader
         var kind = NonSequentialObjectKind.PlaneRectangle; NonSequentialObjectParameters parameters; var max = 0;
         switch (type)
         {
+            case "NSC_SHLX":
+                max = 8;
+                kind = NonSequentialObjectKind.SourceFilament;
+                if (material.Length != 0 || P(5, 0) != 0)
+                    throw new InvalidDataException("灯丝光源的材料或颜色编号尚未映射。");
+                parameters = new SourceFilamentParameters(P(6), P(7), P(8), P(3), I(4), I(1), I(2));
+                break;
             case "NSC_SDIO":
                 max = 20;
                 kind = NonSequentialObjectKind.SourceDiode;
@@ -315,7 +324,8 @@ public static partial class ZemaxNonSequentialReader
                 break;
             case "NSC_SRAY":
                 max = 9; kind = NonSequentialObjectKind.SourceRay;
-                parameters = new SourceRayParameters(P(3), I(4), LocalDirection: new(P(6), P(7), P(8)));
+                parameters = new SourceRayParameters(P(3), I(4), LocalDirection: new(P(6), P(7), P(8)),
+                    LayoutRayCount: I(1), AnalysisRayCount: I(2));
                 if (P(9, 0) != 0) issues.Add(new(pose.Line, number, "SourceSeed", "光源的独立随机种子尚未映射。"));
                 if (material.Length != 0) issues.Add(new(pose.Line, number, "SourceMaterial", "非空光源材料尚未映射。"));
                 break;
@@ -352,10 +362,10 @@ public static partial class ZemaxNonSequentialReader
                 max = 17; kind = NonSequentialObjectKind.DetectorRectangle;
                 if (material is not ("" or "ABSORB")) throw new InvalidDataException("反射式探测器材料尚未映射。");
                 parameters = new DetectorRectangleParameters(2 * P(1), 2 * P(2), I(3), I(4), P(10, 0) != 0, material == "ABSORB")
-                { PolarizationComponent = I(16, 0), AngularXMinDegrees = P(12, -90), AngularXMaxDegrees = P(13, 90),
+                { PolarizationComponent = I(16, 0), PsfWavelengthNumber = I(11, 0), AngularXMinDegrees = P(12, -90), AngularXMaxDegrees = P(13, 90),
                     AngularYMinDegrees = P(14, -90), AngularYMaxDegrees = P(15, 90) };
-                if (P(11, 0) != 0 || P(17, 0) != 0)
-                    issues.Add(new(pose.Line, number, "DetectorModes", "Huygens PSF 或镜像设置需要额外映射。"));
+                if (P(17, 0) != 0)
+                    issues.Add(new(pose.Line, number, "DetectorModes", "探测器镜像设置需要额外映射。"));
                 break;
             default:
                 issues.Add(new(rows[0].Line, number, "ObjectType", $"尚未支持对象类型 {type}；保留全部记录，禁止替代几何。")); return null;

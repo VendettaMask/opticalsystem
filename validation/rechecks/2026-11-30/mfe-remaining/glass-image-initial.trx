@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="91cad20a-80b5-4fa1-8419-c4f8845e2952" name="optics@LAPTOP-G4BBBCS0 2026-11-30 14:06:47" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T14:06:47.4551012+08:00" queuing="2026-11-30T14:06:47.4551014+08:00" start="2026-11-30T14:06:43.1257394+08:00" finish="2026-11-30T14:06:47.8161387+08:00" />
+  <TestSettings name="default" id="56327de8-5ada-4cb6-849e-53f3b31ecb3e">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_14_06_47" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="a2cf8997-7a1f-4a7e-9d65-14b5ae773bd1" testId="19ff22b1-4c4d-5eee-9459-595b454e524b" testName="OpticalSystemDesign.Tests.GeometricImageOperandTests.AreaSourceMomentsMatchTheIndependentUnitMagnificationRelay(x: 0.5, y: 1)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1733193" startTime="2026-11-30T14:06:47.1284898+08:00" endTime="2026-11-30T14:06:47.3018139+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a2cf8997-7a1f-4a7e-9d65-14b5ae773bd1" />
+    <UnitTestResult executionId="c34a34f9-cf05-4d0a-94fa-25d52d8d0f6c" testId="b3419056-f052-8236-13e8-23d3d47c8a96" testName="OpticalSystemDesign.Tests.ReasonableGlassOperandTests.SelectedCatalogCoordinatesUseTheDocumentedWeightedEuclideanDistance(wn: 4, wa: 0.01, wp: 25, expected: 0.2040220576)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0123922" startTime="2026-11-30T14:06:47.1074417+08:00" endTime="2026-11-30T14:06:47.1131690+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c34a34f9-cf05-4d0a-94fa-25d52d8d0f6c" />
+    <UnitTestResult executionId="a57f0de1-527b-4296-b885-5d8ee676e821" testId="35713183-3da5-6308-64ca-fc223c907742" testName="OpticalSystemDesign.Tests.GeometricImageOperandTests.NormalAnalysisSaveFreezesPixelsSupportsUndoAndReopensWithoutTheBitmap" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1446917" startTime="2026-11-30T14:06:47.4443007+08:00" endTime="2026-11-30T14:06:47.5844407+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a57f0de1-527b-4296-b885-5d8ee676e821" />
+    <UnitTestResult executionId="9f3e26d1-a474-4858-aad6-be29ff24c006" testId="43871060-7a3d-64c5-6150-c9aa606b28fe" testName="OpticalSystemDesign.Tests.ReasonableGlassOperandTests.RealBundledGlassUsesItsActualNominalAndPartialDispersionData" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0098817" startTime="2026-11-30T14:06:47.1141361+08:00" endTime="2026-11-30T14:06:47.1233388+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f3e26d1-a474-4858-aad6-be29ff24c006" />
+    <UnitTestResult executionId="04bb65d0-994b-4b4d-a3fa-580f5b2dab7f" testId="cb2c222e-37a5-af23-e2f1-acabf7afab3b" testName="OpticalSystemDesign.Tests.ReasonableGlassOperandTests.NativeProjectAndEditorPreserveTheLocalContract" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.2196142" startTime="2026-11-30T14:06:47.2171052+08:00" endTime="2026-11-30T14:06:47.4497492+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="04bb65d0-994b-4b4d-a3fa-580f5b2dab7f">
+      <Output>
+        <ErrorInfo>
+          <Message>System.IO.InvalidDataException : The Zemax document does not declare MODE SEQ.</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.FileIO.ZemaxZmxReader.Validate(ZemaxDocument document) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\FileIO\ZemaxZmxReader.cs:line 1079&#xD;
+   at OpticalSystemDesign.Core.FileIO.ZemaxZmxReader.ImportConfigurationSet(String text, String assetDirectory, IReadOnlyDictionary`2 embeddedAssets) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\FileIO\ZemaxZmxReader.cs:line 33&#xD;
+   at OpticalSystemDesign.Core.FileIO.ZemaxZmxReader.Import(String text) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\FileIO\ZemaxZmxReader.cs:line 27&#xD;
+   at OpticalSystemDesign.Core.FileIO.ZemaxZmxImporter.Import(String text) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\FileIO\CommercialFormatIO.cs:line 228&#xD;
+   at OpticalSystemDesign.Core.FileIO.OpticalFormatCatalog.Import(String text, String extension) in D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\FileIO\CommercialFormatIO.cs:line 137&#xD;
+   at OpticalSystemDesign.Tests.ReasonableGlassOperandTests.NativeProjectAndEditorPreserveTheLocalContract() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ReasonableGlassOperandTests.cs:line 82&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="455aab2e-bc05-46ea-b93d-0f12ad5d7cfc" testId="7019af54-f069-5deb-feac-966e2ac5c8e8" testName="OpticalSystemDesign.Tests.ReasonableGlassOperandTests.InvalidRangesMaterialsAndWeightsAreExplicitErrors" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0031692" startTime="2026-11-30T14:06:47.2139549+08:00" endTime="2026-11-30T14:06:47.2169875+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="455aab2e-bc05-46ea-b93d-0f12ad5d7cfc" />
+    <UnitTestResult executionId="5488a8ec-856e-4638-a46a-c45b12831303" testId="0ae857dc-5db3-8886-e02b-50866b12b856" testName="OpticalSystemDesign.Tests.ReasonableGlassOperandTests.FormalDampedLeastSquaresOptimizesActualModelGlassCoordinates" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0904219" startTime="2026-11-30T14:06:47.1234622+08:00" endTime="2026-11-30T14:06:47.2138195+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5488a8ec-856e-4638-a46a-c45b12831303" />
+    <UnitTestResult executionId="641cf813-4b5e-47dd-985f-d380f07297d0" testId="2f0d00a7-d848-6195-bd44-cf91d4cc4eea" testName="OpticalSystemDesign.Tests.GeometricImageOperandTests.AreaSourceMomentsMatchTheIndependentUnitMagnificationRelay(x: 0, y: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1376395" startTime="2026-11-30T14:06:47.3019408+08:00" endTime="2026-11-30T14:06:47.4394640+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="641cf813-4b5e-47dd-985f-d380f07297d0" />
+    <UnitTestResult executionId="905ea3f8-c6fd-497a-ae4a-0b3d9c26272b" testId="83930294-f2e8-b11f-b6a5-151ca3f773b2" testName="OpticalSystemDesign.Tests.GeometricImageOperandTests.SelectorsOverrideSavedInputsAndLengthsUseTheProjectUnit" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1678970" startTime="2026-11-30T14:06:47.5845685+08:00" endTime="2026-11-30T14:06:47.7524321+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="905ea3f8-c6fd-497a-ae4a-0b3d9c26272b" />
+    <UnitTestResult executionId="178e294a-276c-45b6-a633-f3470fd0a669" testId="7a3578d1-b350-27db-4add-a707b0a13b50" testName="OpticalSystemDesign.Tests.GeometricImageOperandTests.MissingContextBadSelectorsAndBlockedCentroidsRemainErrors" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1041748" startTime="2026-11-30T14:06:47.0370616+08:00" endTime="2026-11-30T14:06:47.1283862+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="178e294a-276c-45b6-a633-f3470fd0a669" />
+    <UnitTestResult executionId="9b0f9298-09b4-4750-ad4e-5abdfbdb3f4e" testId="cb0332df-873f-4630-91b2-4348098054e4" testName="OpticalSystemDesign.Tests.ReasonableGlassOperandTests.SelectedCatalogCoordinatesUseTheDocumentedWeightedEuclideanDistance(wn: 0, wa: 0, wp: 0, expected: 0.029999999999999999)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0750321" startTime="2026-11-30T14:06:47.0380568+08:00" endTime="2026-11-30T14:06:47.1008162+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9b0f9298-09b4-4750-ad4e-5abdfbdb3f4e" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.ReasonableGlassOperandTests.NativeProjectAndEditorPreserveTheLocalContract" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="cb2c222e-37a5-af23-e2f1-acabf7afab3b">
+      <Execution id="04bb65d0-994b-4b4d-a3fa-580f5b2dab7f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ReasonableGlassOperandTests" name="NativeProjectAndEditorPreserveTheLocalContract" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GeometricImageOperandTests.AreaSourceMomentsMatchTheIndependentUnitMagnificationRelay(x: 0.5, y: 1)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="19ff22b1-4c4d-5eee-9459-595b454e524b">
+      <Execution id="a2cf8997-7a1f-4a7e-9d65-14b5ae773bd1" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GeometricImageOperandTests" name="AreaSourceMomentsMatchTheIndependentUnitMagnificationRelay" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GeometricImageOperandTests.AreaSourceMomentsMatchTheIndependentUnitMagnificationRelay(x: 0, y: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="2f0d00a7-d848-6195-bd44-cf91d4cc4eea">
+      <Execution id="641cf813-4b5e-47dd-985f-d380f07297d0" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GeometricImageOperandTests" name="AreaSourceMomentsMatchTheIndependentUnitMagnificationRelay" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ReasonableGlassOperandTests.RealBundledGlassUsesItsActualNominalAndPartialDispersionData" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="43871060-7a3d-64c5-6150-c9aa606b28fe">
+      <Execution id="9f3e26d1-a474-4858-aad6-be29ff24c006" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ReasonableGlassOperandTests" name="RealBundledGlassUsesItsActualNominalAndPartialDispersionData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GeometricImageOperandTests.SelectorsOverrideSavedInputsAndLengthsUseTheProjectUnit" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="83930294-f2e8-b11f-b6a5-151ca3f773b2">
+      <Execution id="905ea3f8-c6fd-497a-ae4a-0b3d9c26272b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GeometricImageOperandTests" name="SelectorsOverrideSavedInputsAndLengthsUseTheProjectUnit" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ReasonableGlassOperandTests.FormalDampedLeastSquaresOptimizesActualModelGlassCoordinates" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0ae857dc-5db3-8886-e02b-50866b12b856">
+      <Execution id="5488a8ec-856e-4638-a46a-c45b12831303" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ReasonableGlassOperandTests" name="FormalDampedLeastSquaresOptimizesActualModelGlassCoordinates" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ReasonableGlassOperandTests.SelectedCatalogCoordinatesUseTheDocumentedWeightedEuclideanDistance(wn: 4, wa: 0.01, wp: 25, expected: 0.2040220576)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b3419056-f052-8236-13e8-23d3d47c8a96">
+      <Execution id="c34a34f9-cf05-4d0a-94fa-25d52d8d0f6c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ReasonableGlassOperandTests" name="SelectedCatalogCoordinatesUseTheDocumentedWeightedEuclideanDistance" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GeometricImageOperandTests.NormalAnalysisSaveFreezesPixelsSupportsUndoAndReopensWithoutTheBitmap" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="35713183-3da5-6308-64ca-fc223c907742">
+      <Execution id="a57f0de1-527b-4296-b885-5d8ee676e821" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GeometricImageOperandTests" name="NormalAnalysisSaveFreezesPixelsSupportsUndoAndReopensWithoutTheBitmap" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GeometricImageOperandTests.MissingContextBadSelectorsAndBlockedCentroidsRemainErrors" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7a3578d1-b350-27db-4add-a707b0a13b50">
+      <Execution id="178e294a-276c-45b6-a633-f3470fd0a669" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GeometricImageOperandTests" name="MissingContextBadSelectorsAndBlockedCentroidsRemainErrors" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ReasonableGlassOperandTests.InvalidRangesMaterialsAndWeightsAreExplicitErrors" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7019af54-f069-5deb-feac-966e2ac5c8e8">
+      <Execution id="455aab2e-bc05-46ea-b93d-0f12ad5d7cfc" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ReasonableGlassOperandTests" name="InvalidRangesMaterialsAndWeightsAreExplicitErrors" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ReasonableGlassOperandTests.SelectedCatalogCoordinatesUseTheDocumentedWeightedEuclideanDistance(wn: 0, wa: 0, wp: 0, expected: 0.029999999999999999)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="cb0332df-873f-4630-91b2-4348098054e4">
+      <Execution id="9b0f9298-09b4-4750-ad4e-5abdfbdb3f4e" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ReasonableGlassOperandTests" name="SelectedCatalogCoordinatesUseTheDocumentedWeightedEuclideanDistance" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="19ff22b1-4c4d-5eee-9459-595b454e524b" executionId="a2cf8997-7a1f-4a7e-9d65-14b5ae773bd1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b3419056-f052-8236-13e8-23d3d47c8a96" executionId="c34a34f9-cf05-4d0a-94fa-25d52d8d0f6c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="35713183-3da5-6308-64ca-fc223c907742" executionId="a57f0de1-527b-4296-b885-5d8ee676e821" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="43871060-7a3d-64c5-6150-c9aa606b28fe" executionId="9f3e26d1-a474-4858-aad6-be29ff24c006" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cb2c222e-37a5-af23-e2f1-acabf7afab3b" executionId="04bb65d0-994b-4b4d-a3fa-580f5b2dab7f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7019af54-f069-5deb-feac-966e2ac5c8e8" executionId="455aab2e-bc05-46ea-b93d-0f12ad5d7cfc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ae857dc-5db3-8886-e02b-50866b12b856" executionId="5488a8ec-856e-4638-a46a-c45b12831303" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2f0d00a7-d848-6195-bd44-cf91d4cc4eea" executionId="641cf813-4b5e-47dd-985f-d380f07297d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="83930294-f2e8-b11f-b6a5-151ca3f773b2" executionId="905ea3f8-c6fd-497a-ae4a-0b3d9c26272b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7a3578d1-b350-27db-4add-a707b0a13b50" executionId="178e294a-276c-45b6-a633-f3470fd0a669" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cb0332df-873f-4630-91b2-4348098054e4" executionId="9b0f9298-09b4-4750-ad4e-5abdfbdb3f4e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="11" executed="11" passed="10" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.16]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.56]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.59]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.03]       System.IO.InvalidDataException : The Zemax document does not declare MODE SEQ.&#xD;
+[xUnit.net 00:00:04.03]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.03]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\FileIO\ZemaxZmxReader.cs(1079,0): at OpticalSystemDesign.Core.FileIO.ZemaxZmxReader.Validate(ZemaxDocument document)&#xD;
+[xUnit.net 00:00:04.03]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\FileIO\ZemaxZmxReader.cs(33,0): at OpticalSystemDesign.Core.FileIO.ZemaxZmxReader.ImportConfigurationSet(String text, String assetDirectory, IReadOnlyDictionary`2 embeddedAssets)&#xD;
+[xUnit.net 00:00:04.03]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\FileIO\ZemaxZmxReader.cs(27,0): at OpticalSystemDesign.Core.FileIO.ZemaxZmxReader.Import(String text)&#xD;
+[xUnit.net 00:00:04.03]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\FileIO\CommercialFormatIO.cs(228,0): at OpticalSystemDesign.Core.FileIO.ZemaxZmxImporter.Import(String text)&#xD;
+[xUnit.net 00:00:04.03]         D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\FileIO\CommercialFormatIO.cs(137,0): at OpticalSystemDesign.Core.FileIO.OpticalFormatCatalog.Import(String text, String extension)&#xD;
+[xUnit.net 00:00:04.03]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ReasonableGlassOperandTests.cs(82,0): at OpticalSystemDesign.Tests.ReasonableGlassOperandTests.NativeProjectAndEditorPreserveTheLocalContract()&#xD;
+[xUnit.net 00:00:04.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.33]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T14:06:47.4596783+08:00">
+        <Text>[xUnit.net 00:00:04.03]     OpticalSystemDesign.Tests.ReasonableGlassOperandTests.NativeProjectAndEditorPreserveTheLocalContract [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

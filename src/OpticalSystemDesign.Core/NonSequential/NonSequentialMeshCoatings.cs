@@ -1,0 +1,36 @@
+using System.Text.Json.Serialization;
+
+namespace OpticalSystemDesign.Core.NonSequential;
+
+/// <summary>A lossless ideal coating on an explicit positive mesh face identity.</summary>
+public sealed record NonSequentialIdealFaceCoating(int FaceNumber, double Transmittance);
+
+public sealed class NonSequentialMeshCoatings
+{
+    public IReadOnlyList<NonSequentialIdealFaceCoating> Faces { get; }
+
+    [JsonConstructor]
+    public NonSequentialMeshCoatings(IReadOnlyList<NonSequentialIdealFaceCoating> faces)
+    {
+        ArgumentNullException.ThrowIfNull(faces);
+        if (faces.Count is < 1 or > 1024 || faces.Any(f => f is null || f.FaceNumber <= 0
+            || !double.IsFinite(f.Transmittance) || f.Transmittance <= 0 || f.Transmittance >= 1)
+            || faces.Select(f => f.FaceNumber).Distinct().Count() != faces.Count)
+            throw new InvalidDataException("逐面理想膜需要唯一的正面号及 0 到 1 之间的透射率。");
+        Faces = Array.AsReadOnly(faces.OrderBy(f => f.FaceNumber).ToArray());
+    }
+
+    internal double? Transmission(int faceNumber) => Faces.FirstOrDefault(f => f.FaceNumber == faceNumber)?.Transmittance;
+
+    internal void Validate(NonSequentialSurfaceBehavior behavior, NonSequentialMeshAsset asset)
+    {
+        if (behavior != NonSequentialSurfaceBehavior.Refractive)
+            throw new InvalidDataException("逐面理想膜需要折射网格。");
+        // STAROPT attaches canonical mesh data after the JSON metadata is read.
+        if (!asset.HasGeometry) return;
+        var faces = asset.GetGeometry().Triangles.GroupBy(t => t.FaceNumber)
+            .ToDictionary(g => g.Key, g => g.All(t => t.Interaction == MeshFacetInteraction.Inherit));
+        if (Faces.Any(f => !faces.GetValueOrDefault(f.FaceNumber)))
+            throw new InvalidDataException("逐面理想膜需要实际存在且继承材料交互的面号。");
+    }
+}

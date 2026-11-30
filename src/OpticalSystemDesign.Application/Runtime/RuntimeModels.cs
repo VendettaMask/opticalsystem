@@ -86,6 +86,8 @@ public sealed record TolerancingView(
     {
         return new TolerancingView(message, Array.Empty<TolerancingSensitivityRow>(), Array.Empty<TolerancingTrialRow>(), message);
     }
+    [System.Text.Json.Serialization.JsonIgnore]
+    public OpticalSystemDesign.Core.Optimization.MeritToleranceResult? NumericSensitivity { get; init; }
 }
 
 public sealed record TolerancingSensitivityRow(

@@ -37,7 +37,7 @@ public sealed partial class NonSequentialObjectEditorPanel
             {
                 "material" or "before" or "after" or "behavior" or "twoSided" => material,
                 "pixelsX" or "pixelsY" => sampling,
-                "frontOnly" or "absorb" or "normalizeCoherent" => detection,
+                "frontOnly" or "absorb" or "normalizeCoherent" or "psfWave" => detection,
                 "mesh-info" => info,
                 _ => geometry
             };

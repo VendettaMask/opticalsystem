@@ -60,7 +60,7 @@ internal static partial class ZemaxZmxReader
         var variables = new List<MultiConfigurationVariable>();
         var links = new HashSet<MultiConfigurationLinkOverride>();
         foreach (var group in document.ConfigurationOperands.Where(operand => operand.Command is "THIC" or "CRVT" or "CONN" or "SDIA" or "PRAM" or "EDVA" or "GLSS"
-                     or "XFIE" or "YFIE" or "FLWT" or "WAVE" or "WLWT")
+                     or "XFIE" or "YFIE" or "FLWT" or "WAVE" or "WLWT" or "FVDX" or "FVDY" or "FVCX" or "FVCY" or "PRWV" or "STPS" or "FLTP" or "AFOC" or "TELE" or "APDF" or "APDT" or "SATP" or "SDRW" or "SRTS")
                      .GroupBy(operand => (operand.Command, operand.Target, operand.AuxiliaryIndex)))
         {
             var systemKind = group.Key.Command switch
@@ -70,9 +70,26 @@ internal static partial class ZemaxZmxReader
                 "FLWT" => MultiConfigurationOperandKind.FieldWeight,
                 "WAVE" => MultiConfigurationOperandKind.Wavelength,
                 "WLWT" => MultiConfigurationOperandKind.WavelengthWeight,
+                "FVDX" => MultiConfigurationOperandKind.VignetteDecenterX,
+                "FVDY" => MultiConfigurationOperandKind.VignetteDecenterY,
+                "FVCX" => MultiConfigurationOperandKind.VignetteCompressionX,
+                "FVCY" => MultiConfigurationOperandKind.VignetteCompressionY,
+                "PRWV" => MultiConfigurationOperandKind.PrimaryWavelength,
+                "STPS" => MultiConfigurationOperandKind.StopSurface,
+                "FLTP" => MultiConfigurationOperandKind.FieldDefinition,
+                "AFOC" => MultiConfigurationOperandKind.AfocalImageSpace,
+                "TELE" => MultiConfigurationOperandKind.ObjectSpaceTelecentric,
+                "APDT" => MultiConfigurationOperandKind.ApodizationType,
+                "SATP" => MultiConfigurationOperandKind.ApertureType,
+                "SDRW" => MultiConfigurationOperandKind.HideSurface,
+                "SRTS" => MultiConfigurationOperandKind.SkipRayDrawing,
+                "APDF" => MultiConfigurationOperandKind.ApodizationFactor,
                 _ => null
             };
-            var surface = systemKind.HasValue ? group.Key.Target : sourceSurfaceNumbers[0].ToList().IndexOf(group.Key.Target);
+            var drawing = group.Key.Command is "SDRW" or "SRTS";
+            var surface = systemKind.HasValue && !drawing ? group.Key.Target : sourceSurfaceNumbers[0].ToList().IndexOf(group.Key.Target);
+            if (drawing && sourceSurfaceNumbers.Any(numbers => numbers.ToList().IndexOf(group.Key.Target) != surface || surface < 0))
+                throw new NotSupportedException("Surface drawing rows require the same imported surface identity in every configuration.");
             var source = document.Surfaces.FirstOrDefault(item => item.Number == group.Key.Target) ?? document.Surfaces[0];
             MultiConfigurationOperand? row = group.Key.Command switch
             {
@@ -89,7 +106,7 @@ internal static partial class ZemaxZmxReader
                 foreach (var optic in configurations) _ = row.Read(optic);
             try
             {
-                if (surface < 0 || surface == 0 && group.Key.Command != "THIC"
+                if (surface < 0 || surface == 0 && group.Key.Command != "THIC" && !systemKind.HasValue
                     || !systemKind.HasValue && sourceSurfaceNumbers.Any(numbers => numbers.ToList().IndexOf(group.Key.Target) != surface) || row is null)
                     throw new NotSupportedException("parameter or surface has no supported optimization binding");
                 foreach (var optic in configurations)
@@ -112,7 +129,10 @@ internal static partial class ZemaxZmxReader
             foreach (var operand in group.Where(operand => operand.ConfigurationIndex > 0 && !row!.IsSystemParameter))
                 links.Add(new(operand.ConfigurationIndex, surface, row!.Property));
             foreach (var operand in group.Where(operand => operand.SolveCode == 1 && row!.IsNumeric))
-                variables.Add(new MultiConfigurationVariable(operand.ConfigurationIndex, row!));
+                if (row!.IsDiscrete)
+                    ImportVariableWarning(configurations[operand.ConfigurationIndex], source, operand.Command, 0,
+                        "discrete system values are retained as fixed values; continuous optimization is unavailable");
+                else variables.Add(new MultiConfigurationVariable(operand.ConfigurationIndex, row!));
             foreach (var operand in group.Where(operand => operand.SolveCode is not (0 or 1)))
             {
                 ImportVariableWarning(configurations[operand.ConfigurationIndex], source, group.Key.Command, group.Key.AuxiliaryIndex + 1,
@@ -121,7 +141,7 @@ internal static partial class ZemaxZmxReader
             }
         }
         foreach (var operand in document.ConfigurationOperands.Where(operand => operand.SolveCode == 1
-                     && operand.Command is not ("THIC" or "CRVT" or "CONN" or "SDIA" or "PRAM" or "EDVA" or "XFIE" or "YFIE" or "FLWT" or "WAVE" or "WLWT")))
+                     && operand.Command is not ("THIC" or "CRVT" or "CONN" or "SDIA" or "PRAM" or "EDVA" or "XFIE" or "YFIE" or "FLWT" or "WAVE" or "WLWT" or "FVDX" or "FVDY" or "FVCX" or "FVCY" or "PRWV" or "STPS" or "FLTP" or "AFOC" or "TELE" or "APDF" or "APDT" or "SATP" or "SDRW" or "SRTS")))
         {
             var source = document.Surfaces.FirstOrDefault(surface => surface.Number == operand.Target) ?? document.Surfaces[0];
             ImportVariableWarning(configurations[operand.ConfigurationIndex], source, operand.Command, operand.AuxiliaryIndex + 1,
@@ -186,6 +206,15 @@ internal static partial class ZemaxZmxReader
             .Where(IsImportedSurface)
             .Select(surface => surface.Number).ToArray();
         importedSourceNumbers = Array.AsReadOnly(sourceSurfaceNumbers);
+        foreach (var operand in document.ConfigurationOperands.Where(operand => operand.ConfigurationIndex == configurationIndex
+            && operand.Command is "SDRW" or "SRTS"))
+        {
+            var surface = Array.IndexOf(sourceSurfaceNumbers, operand.Target);
+            if (surface < 0) throw new InvalidDataException("Surface drawing operand targets a missing imported surface.");
+            var kind = operand.Command == "SDRW" ? MultiConfigurationOperandKind.HideSurface : MultiConfigurationOperandKind.SkipRayDrawing;
+            new MultiConfigurationOperand(kind, surface).WriteSystemValue(optic,
+                document.ConfigurationDouble(operand.Command, operand.Target, configurationIndex)!.Value);
+        }
         optic.GlobalReferenceSurfaceNumber = Array.IndexOf(sourceSurfaceNumbers, document.GlobalReferenceSurfaceNumber);
         if (optic.GlobalReferenceSurfaceNumber < 0)
             throw new NotSupportedException($"全局参考面 {document.GlobalReferenceSurfaceNumber} 不存在或为坐标断点；不能转换到物理表面。");
@@ -195,6 +224,16 @@ internal static partial class ZemaxZmxReader
 
         ConfigureAperture(optic, document, configurationIndex);
         optic.Apodization = document.Apodization?.Clone();
+        var configuredApodizationType = document.ConfigurationDouble("APDT", 0, configurationIndex);
+        var configuredApodizationFactor = document.ConfigurationDouble("APDF", 0, configurationIndex);
+        if (configuredApodizationType.HasValue || configuredApodizationFactor.HasValue)
+        {
+            var type = configuredApodizationType ?? (double)(document.Apodization?.Type ?? ZemaxApodizationType.Uniform);
+            if (!double.IsFinite(type) || type != Math.Truncate(type) || type is < 0 or > 2)
+                throw new InvalidDataException("APDT requires an integer type from 0 through 2.");
+            optic.Apodization = new ZemaxApodization((ZemaxApodizationType)(int)type,
+                configuredApodizationFactor ?? document.Apodization?.Factor ?? 0);
+        }
         optic.RayAimingEnabled = document.RayAimingEnabled;
         var configuredAfocal = document.ConfigurationDouble("AFOC", 0, configurationIndex);
         if (configuredAfocal.HasValue && configuredAfocal.Value is not 0 and not 1)
@@ -548,6 +587,35 @@ internal static partial class ZemaxZmxReader
                             : string.Empty
                     });
                     break;
+                case "XENC":
+                case "XENF":
+                case "FOUC":
+                case "TOLR":
+                case "GPRT":
+                case "GPRX":
+                case "GPRY":
+                case "GAOI":
+                case "GPSX":
+                case "GPSY":
+                case "GPIM":
+                case "IMAE":
+                case "RGLA":
+                case "DISC":
+                case "POWF":
+                case "POPD":
+                case "POPI":
+                case "FICP":
+                case "ZPLM":
+                case "POWP":
+                case "BIOC":
+                case "BIOD":
+                case "GBSD":
+                case "GBSP":
+                case "GBSR":
+                case "GBSS":
+                case "GBSW":
+                    ReadPreservedMeritOperand(document, tokens, command);
+                    break;
                 case "OPDX":
                 case "OPDM":
                 case "OPDC":
@@ -557,6 +625,9 @@ internal static partial class ZemaxZmxReader
                 case "TRCY":
                 case "TRAX":
                 case "TRAY":
+                case "TRAD":
+                case "TRAE":
+                case "HHCN":
                 case "ANAC":
                 case "ANAR":
                 case "ANCX":
@@ -798,10 +869,22 @@ internal static partial class ZemaxZmxReader
                 case "FLWT":
                 case "WAVE":
                 case "WLWT":
+                case "FVDX":
+                case "FVDY":
+                case "FVCX":
+                case "FVCY":
                 case "GLSS":
                 case "PRES":
                 case "TEMP":
                 case "STPS":
+                case "PRWV":
+                case "FLTP":
+                case "TELE":
+                case "SDRW":
+                case "SRTS":
+                case "SATP":
+                case "APDT":
+                case "APDF":
                 case "IGNR":
                 case "PRAM":
                 case "PAR1":
@@ -1087,6 +1170,10 @@ internal static partial class ZemaxZmxReader
         int configurationIndex)
     {
         var configuredStop = document.ConfigurationDouble("STPS", 0, configurationIndex);
+        if (configuredStop.HasValue && (!double.IsFinite(configuredStop.Value)
+            || configuredStop.Value != Math.Truncate(configuredStop.Value)
+            || !document.Surfaces.Skip(1).SkipLast(1).Any(s => s.Number == configuredStop.Value && !s.IsIgnoredSurface)))
+            throw new InvalidDataException("STPS requires an existing non-object, non-image surface number.");
         var airPressures = ConfigureAirPressures(document, configurationIndex);
         var configuredSurfaces = document.Surfaces.Select(source =>
         {
@@ -1929,7 +2016,12 @@ internal static partial class ZemaxZmxReader
         ZemaxDocument document,
         int configurationIndex)
     {
-        if (document.FloatingStop)
+        var configuredType = document.ConfigurationDouble("SATP", 0, configurationIndex);
+        var baseAperture = document.Apertures.FirstOrDefault() ?? new ZemaxAperture("FLOA", ApertureKind.FloatByStopSize,
+            optic.SurfaceGroup.ApertureRadius());
+        var kind = document.FloatingStop ? ApertureKind.FloatByStopSize : baseAperture.Kind;
+        if (configuredType.HasValue) kind = MultiConfigurationOperand.ApertureKindFromCode(configuredType.Value);
+        if (kind == ApertureKind.FloatByStopSize)
         {
             var stop = optic.SurfaceGroup.Items.FirstOrDefault(surface => surface.IsStop)
                 ?? throw new InvalidDataException("FLOA requires a Zemax STOP surface.");
@@ -1938,12 +2030,12 @@ internal static partial class ZemaxZmxReader
             return;
         }
 
-        var aperture = document.Apertures[0];
-        optic.Aperture.Kind = aperture.Kind;
+        optic.Aperture.Kind = kind;
         var configuredValue = document.ConfigurationDouble("APER", 0, configurationIndex);
-        optic.Aperture.Value = configuredValue.HasValue
-            ? ScaleApertureValue(document, aperture.Kind, configuredValue.Value)
-            : aperture.Value;
+        var baseValue = baseAperture.Kind is ApertureKind.EntrancePupilDiameter or ApertureKind.FloatByStopSize
+            ? baseAperture.Value / document.LengthScaleToMillimeters : baseAperture.Value;
+        optic.Aperture.Value = configuredType.HasValue || configuredValue.HasValue
+            ? ScaleApertureValue(document, kind, configuredValue ?? baseValue) : baseAperture.Value;
         if (optic.Aperture.Kind == ApertureKind.ObjectConeAngle
             && (!double.IsFinite(optic.Aperture.Value) || optic.Aperture.Value is <= 0 or > 180))
             throw new InvalidDataException("Zemax object cone half-angle must be in (0, 180] degrees.");
@@ -1954,7 +2046,11 @@ internal static partial class ZemaxZmxReader
         ZemaxDocument document,
         int configurationIndex)
     {
-        optic.FieldDefinition = document.FieldType switch
+        var configuredFieldType = document.ConfigurationDouble("FLTP", 0, configurationIndex);
+        if (configuredFieldType.HasValue && (!double.IsFinite(configuredFieldType.Value)
+            || configuredFieldType.Value != Math.Truncate(configuredFieldType.Value) || configuredFieldType.Value is < 0 or > 3))
+            throw new NotSupportedException("FLTP supports field types 0 through 3.");
+        optic.FieldDefinition = (configuredFieldType.HasValue ? (int)configuredFieldType.Value : document.FieldType) switch
         {
             0 => FieldDefinitionKind.Angle,
             1 => FieldDefinitionKind.ObjectHeight,
@@ -1963,7 +2059,11 @@ internal static partial class ZemaxZmxReader
             4 => throw new NotSupportedException("Zemax theodolite-angle fields are not supported."),
             _ => FieldDefinitionKind.Angle
         };
-        optic.ObjectSpaceTelecentric = document.ObjectSpaceTelecentric;
+        var configuredTelecentric = document.ConfigurationDouble("TELE", 0, configurationIndex);
+        if (configuredTelecentric.HasValue && configuredTelecentric.Value is not 0 and not 1)
+            throw new InvalidDataException("TELE requires zero or one.");
+        optic.ObjectSpaceTelecentric = configuredTelecentric.HasValue ? configuredTelecentric.Value == 1 : document.ObjectSpaceTelecentric;
+        optic.Aperture.ObjectSpaceTelecentric = optic.ObjectSpaceTelecentric;
 
         var count = Math.Max(document.FieldCount, Math.Max(document.FieldX.Count, document.FieldY.Count));
         if (count == 0)
@@ -1977,11 +2077,11 @@ internal static partial class ZemaxZmxReader
                 ScaleFieldValue(
                     document,
                     document.ConfigurationDouble("XFIE", index + 1, configurationIndex)
-                        ?? ValueAt(document.FieldX, index)),
+                        ?? ValueAt(document.FieldX, index), configurationIndex),
                 ScaleFieldValue(
                     document,
                     document.ConfigurationDouble("YFIE", index + 1, configurationIndex)
-                        ?? ValueAt(document.FieldY, index)),
+                        ?? ValueAt(document.FieldY, index), configurationIndex),
                 ValueAt(document.FieldWeights, index, 1),
                 ValueAt(document.VignetteX, index),
                 ValueAt(document.VignetteY, index),
@@ -2004,10 +2104,10 @@ internal static partial class ZemaxZmxReader
                 X = field.X,
                 Y = field.Y,
                 Weight = document.ConfigurationDouble("FLWT", index + 1, configurationIndex) ?? field.Weight,
-                VignetteFactorX = field.VignetteX,
-                VignetteFactorY = field.VignetteY,
-                VignetteDecenterX = field.VignetteDecenterX,
-                VignetteDecenterY = field.VignetteDecenterY,
+                VignetteFactorX = document.ConfigurationDouble("FVCX", index + 1, configurationIndex) ?? field.VignetteX,
+                VignetteFactorY = document.ConfigurationDouble("FVCY", index + 1, configurationIndex) ?? field.VignetteY,
+                VignetteDecenterX = document.ConfigurationDouble("FVDX", index + 1, configurationIndex) ?? field.VignetteDecenterX,
+                VignetteDecenterY = document.ConfigurationDouble("FVDY", index + 1, configurationIndex) ?? field.VignetteDecenterY,
                 VignetteAngleDegrees = field.VignetteAngle
             });
         }
@@ -2034,7 +2134,12 @@ internal static partial class ZemaxZmxReader
             return;
         }
 
-        var primary = document.PrimaryWavelengthIndex;
+        var configuredPrimary = document.ConfigurationDouble("PRWV", 0, configurationIndex);
+        if (configuredPrimary.HasValue && (!double.IsFinite(configuredPrimary.Value)
+            || configuredPrimary.Value != Math.Truncate(configuredPrimary.Value)
+            || configuredPrimary.Value < 1 || configuredPrimary.Value > wavelengths.Length))
+            throw new InvalidDataException("PRWV requires an existing one-based wavelength number.");
+        var primary = configuredPrimary.HasValue ? (int)configuredPrimary.Value - 1 : document.PrimaryWavelengthIndex;
         if (primary < 0 || primary >= wavelengths.Length)
         {
             primary = 0;
@@ -2399,6 +2504,7 @@ internal static partial class ZemaxZmxReader
         string command)
     {
         var target = RequiredInt(tokens, 1, command);
+        if (command is "PRWV" or "STPS" or "FLTP" or "AFOC" or "TELE" or "APDF" or "APDT" or "SATP") target = 0;
         var configurationIndex = RequiredInt(tokens, 2, command) - 1;
         if (configurationIndex < 0)
         {
@@ -2406,7 +2512,7 @@ internal static partial class ZemaxZmxReader
         }
 
         var value = RequiredToken(tokens, 3, command).Trim('"');
-        if (command is "XFIE" or "YFIE" or "FLWT" or "WAVE" or "WLWT")
+        if (command is "XFIE" or "YFIE" or "FLWT" or "WAVE" or "WLWT" or "FVDX" or "FVDY" or "FVCX" or "FVCY")
         {
             var scalar = RequiredDouble(tokens, 3, command);
             if (target < 1 || !double.IsFinite(scalar) || command == "WAVE" && scalar < .001
@@ -2684,8 +2790,8 @@ internal static partial class ZemaxZmxReader
     private static double ScaleLength(ZemaxDocument document, double value) =>
         value * document.LengthScaleToMillimeters;
 
-    private static double ScaleFieldValue(ZemaxDocument document, double value) =>
-        document.FieldType is 1 or 2 or 3 ? ScaleLength(document, value) : value;
+    private static double ScaleFieldValue(ZemaxDocument document, double value, int configurationIndex) =>
+        (document.ConfigurationDouble("FLTP", 0, configurationIndex) ?? document.FieldType) is 1 or 2 or 3 ? ScaleLength(document, value) : value;
 
     private static double ScaleApertureValue(
         ZemaxDocument document,

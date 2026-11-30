@@ -1,9 +1,19 @@
 using OpticalSystemDesign.Core.Services;
+using OpticalSystemDesign.Core.Domain;
 
 namespace OpticalSystemDesign.Core.Optimization;
 
 public static partial class MeritFunctionCatalog
 {
+    private static double EvaluateCalibratedDistortion(Optic optic, MeritOperandDefinition definition)
+    {
+        var wave = ZemaxIntegerParameter(definition, 0, 1); var absolute = ZemaxIntegerParameter(definition, 1, 0);
+        if (absolute is not (0 or 1)) throw new ArgumentOutOfRangeException(nameof(definition));
+        var cache = ActiveEvaluationBatch.Value is { } batch ? batch.CalibratedDistortions ??= new() : null;
+        CalibratedFThetaResult? result = null; cache?.TryGetValue((optic, wave), out result);
+        if (result is null) { result = CalibratedFThetaMetrics.Compute(optic, wave); cache?.Add((optic, wave), result); }
+        return absolute == 0 ? result.MaximumPercent : result.MaximumMillimeters / optic.LensLengthUnit.Millimeters();
+    }
     private static double EvaluateDistortionMetric(Optic optic, MeritOperandDefinition definition)
     {
         var type = CanonicalType(definition.Type);

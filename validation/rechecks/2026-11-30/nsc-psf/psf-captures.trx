@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="3ac3714b-a474-4f5e-8059-b1d67256c325" name="optics@LAPTOP-G4BBBCS0 2026-11-30 16:52:27" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T16:52:27.7422750+08:00" queuing="2026-11-30T16:52:27.7422753+08:00" start="2026-11-30T16:52:17.5925012+08:00" finish="2026-11-30T16:52:36.0486574+08:00" />
+  <TestSettings name="default" id="2bdf81f2-53c3-44dc-b2d8-1acac9604ff5">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_16_52_27" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f53eb3f9-717f-4618-9faa-6c881f3ffac6" testId="c1790292-d853-1de9-81f1-ea3e0f71822d" testName="OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: &quot;Light&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.5369815" startTime="2026-11-30T16:52:34.9049515+08:00" endTime="2026-11-30T16:52:35.4416571+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f53eb3f9-717f-4618-9faa-6c881f3ffac6" />
+    <UnitTestResult executionId="362b63c8-544d-4800-b8ba-3b93793ea06d" testId="b89b5fc0-13cf-44e6-6deb-7fda3fcb9671" testName="OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: &quot;Dark&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.5111548" startTime="2026-11-30T16:52:35.4417775+08:00" endTime="2026-11-30T16:52:35.9530951+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="362b63c8-544d-4800-b8ba-3b93793ea06d" />
+    <UnitTestResult executionId="5a03bf1b-dc36-4368-ba00-c84756684243" testId="80be79b3-287b-47ff-9c0d-71f99f0ddd8e" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:04.6733872" startTime="2026-11-30T16:52:27.7315037+08:00" endTime="2026-11-30T16:52:32.3954008+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5a03bf1b-dc36-4368-ba00-c84756684243" />
+    <UnitTestResult executionId="e96ca35c-f909-4b4a-8c54-1f8e0b248b9f" testId="7bc7393a-9bb4-35c0-4f2d-64b0bff9504a" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:06.8212325" startTime="2026-11-30T16:52:20.9114380+08:00" endTime="2026-11-30T16:52:27.7210121+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e96ca35c-f909-4b4a-8c54-1f8e0b248b9f" />
+    <UnitTestResult executionId="35e82b3a-2421-4e9d-9bcf-95a8b650cebc" testId="09d0b888-7e75-df02-fc61-db4fe0030c14" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:02.5064457" startTime="2026-11-30T16:52:32.3967067+08:00" endTime="2026-11-30T16:52:34.9020726+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="35e82b3a-2421-4e9d-9bcf-95a8b650cebc" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: &quot;Light&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c1790292-d853-1de9-81f1-ea3e0f71822d">
+      <Execution id="f53eb3f9-717f-4618-9faa-6c881f3ffac6" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests" name="ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="09d0b888-7e75-df02-fc61-db4fe0030c14">
+      <Execution id="35e82b3a-2421-4e9d-9bcf-95a8b650cebc" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests" name="NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="80be79b3-287b-47ff-9c0d-71f99f0ddd8e">
+      <Execution id="5a03bf1b-dc36-4368-ba00-c84756684243" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests" name="NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: &quot;Dark&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b89b5fc0-13cf-44e6-6deb-7fda3fcb9671">
+      <Execution id="362b63c8-544d-4800-b8ba-3b93793ea06d" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests" name="ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7bc7393a-9bb4-35c0-4f2d-64b0bff9504a">
+      <Execution id="e96ca35c-f909-4b4a-8c54-1f8e0b248b9f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests" name="NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="c1790292-d853-1de9-81f1-ea3e0f71822d" executionId="f53eb3f9-717f-4618-9faa-6c881f3ffac6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b89b5fc0-13cf-44e6-6deb-7fda3fcb9671" executionId="362b63c8-544d-4800-b8ba-3b93793ea06d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="80be79b3-287b-47ff-9c0d-71f99f0ddd8e" executionId="5a03bf1b-dc36-4368-ba00-c84756684243" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7bc7393a-9bb4-35c0-4f2d-64b0bff9504a" executionId="e96ca35c-f909-4b4a-8c54-1f8e0b248b9f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="09d0b888-7e75-df02-fc61-db4fe0030c14" executionId="35e82b3a-2421-4e9d-9bcf-95a8b650cebc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="5" executed="5" passed="5" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.37]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.95]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.97]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:18.05]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

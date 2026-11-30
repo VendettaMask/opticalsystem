@@ -60,6 +60,12 @@ public sealed class Optic
 
     public SystemAperture Aperture => _state.Aperture;
 
+    public MeritAnalysisContext? MeritAnalysisContext
+    {
+        get => _state.MeritAnalysisContext;
+        set { value?.Validate(); _state.MeritAnalysisContext = value?.Freeze(); }
+    }
+
     public OpticalEnvironment Environment => _state.Environment;
 
     public SystemPolarization Polarization
@@ -232,6 +238,7 @@ public sealed class Optic
             {
                 Name = "",
                 MeritOperands = null,
+                MeritAnalysisContext = null,
                 Fields = snapshot.Fields.Select(field => field with { Label = "" }).ToList(),
                 Wavelengths = snapshot.Wavelengths.Select(wave => wave with { Label = "" }).ToList(),
                 Surfaces = snapshot.Surfaces.Select(surface => surface with { Label = "" }).ToList()
@@ -677,7 +684,8 @@ public sealed class Optic
                 Environment.PressureAtmospheres),
             GlassCatalogs: GlassCatalogs.ToList(),
             ImportVariableWarnings: ImportVariableWarnings.Count == 0 ? null : ImportVariableWarnings.ToArray(),
-            LensLengthUnit: LensLengthUnit, SystemNotes: string.IsNullOrEmpty(SystemNotes) ? null : SystemNotes);
+            LensLengthUnit: LensLengthUnit, SystemNotes: string.IsNullOrEmpty(SystemNotes) ? null : SystemNotes,
+            MeritAnalysisContext: MeritAnalysisContext);
     }
 
     public void ApplySnapshot(OpticSnapshot snapshot)
@@ -878,6 +886,7 @@ public sealed class Optic
         Solves.KeepImageAtBackFocus = snapshot.SolveSettings?.KeepImageAtBackFocus ?? true;
 
         MeritFunctionOperands.Clear();
+        MeritAnalysisContext = snapshot.MeritAnalysisContext;
         var availableSurfaceNumbers = SurfaceGroup.Items.Select(surface => surface.Number).ToHashSet();
         foreach (var operand in snapshot.MeritOperands ?? new List<MeritOperandSnapshot>())
         {
@@ -885,6 +894,7 @@ public sealed class Optic
             definition.CompatibilityOnly = operand.CompatibilityOnly
                 && (!ZemaxOperandRegistry.TryGet(operand.Type, out var descriptor)
                     || descriptor.SupportLevel != ZemaxOperandSupportLevel.Executable
+                    || MeritFunctionCatalog.RequiresSavedAnalysisContext(operand.Type) && MeritAnalysisContext?.Supports(operand.Type) != true
                     || !OpticSnapshotValidator.CanUpgradeMeritOperand(operand, availableSurfaceNumbers, Fields.Count, Wavelengths.Count, SurfaceGroup.Items));
             MeritFunctionOperands.Add(definition);
         }
@@ -991,5 +1001,7 @@ public sealed class Optic
         public SolveManager Solves { get; }
 
         public ObservableCollection<MeritOperandDefinition> MeritFunctionOperands { get; } = new();
+
+        public MeritAnalysisContext? MeritAnalysisContext { get; set; }
     }
 }

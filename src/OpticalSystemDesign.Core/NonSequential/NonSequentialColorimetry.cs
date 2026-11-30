@@ -67,6 +67,24 @@ public static class NonSequentialColorimetry
         (3.2406255 * x - 1.537208 * y - .4986286 * z,
             -.9689307 * x + 1.8757561 * y + .0415175 * z, .0557101 * x - .2040211 * y + 1.0569959 * z);
 
+    /// <summary>Planckian color from the complete CIE observer, independent of the
+    /// requested emission bands. This specifies a color, not a blackbody SPD.</summary>
+    public static (double X, double Y, double Z) ColorTemperatureTristimulus(double kelvin)
+    {
+        var spectrum = SampleSpectrum(360, 830, 471, kelvin);
+        double x = 0, y = 0, z = 0;
+        for (var i = 0; i < spectrum.Count; i++)
+        {
+            // Composite trapezoid integration on the observer's original 1 nm grid.
+            var weight = spectrum[i].RelativePower * (i == 0 || i == spectrum.Count - 1 ? .5 : 1);
+            x += Observer[i].X * weight; y += Observer[i].Y * weight; z += Observer[i].Z * weight;
+        }
+        var total = x + y + z;
+        if (!double.IsFinite(total) || total <= 0)
+            throw new InvalidDataException("Color temperature has no finite visible response.");
+        return (x / total, y / total, z / total);
+    }
+
     public static IReadOnlyList<NonSequentialSpectralSample> SampleSpectrum(double fromNm, double toNm, int count, double? blackBodyKelvin = null)
     {
         if (!double.IsFinite(fromNm) || !double.IsFinite(toNm) || fromNm < 200 || toNm > 20_000 || fromNm >= toNm || count is < 2 or > 4096

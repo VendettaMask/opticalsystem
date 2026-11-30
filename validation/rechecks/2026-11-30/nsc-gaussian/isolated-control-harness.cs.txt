@@ -1,0 +1,56 @@
+using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text.Json;
+using OpticalSystemDesign.Core;
+using OpticalSystemDesign.Core.FileIO;
+using OpticalSystemDesign.Core.NonSequential;
+using OpticalSystemDesign.Core.Serialization;
+
+var root = Path.GetFullPath(args[0]);
+var evidence = Path.GetFullPath(args[1]);
+Directory.CreateDirectory(evidence);
+var json = new JsonSerializerOptions { WriteIndented = true };
+var audit = Directory.GetFiles(Path.Combine(root, "src/OpticalSystemDesign.App/Assets/NonSequentialExamples"), "*", SearchOption.AllDirectories)
+    .Where(p => Path.GetExtension(p).Equals(".zmx", StringComparison.OrdinalIgnoreCase)).OrderBy(p => p).Select(p =>
+    {
+        var r = ZemaxNonSequentialReader.Read(p);
+        return new { File = Path.GetRelativePath(Path.Combine(root, "src/OpticalSystemDesign.App/Assets/NonSequentialExamples"), p).Replace('\\', '/'),
+            Sha256 = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(p))), r.Mode, r.CanApply,
+            Blockers = r.Diagnostics.Where(d => d.Blocking).Select(d => new { d.Code, d.Message, d.ObjectNumber }).ToArray() };
+    }).ToArray();
+await File.WriteAllTextAsync(Path.Combine(evidence, "audit-after.json"), JsonSerializer.Serialize(audit, json));
+Console.WriteLine(JsonSerializer.Serialize(new { Files = audit.Length, Pure = audit.Count(a => a.Mode == "NSC"), Runnable = audit.Count(a => a.Mode == "NSC" && a.CanApply) }));
+using var zip = ZipFile.OpenRead(Path.Combine(evidence, "official-samples.zip"));
+var entry = zip.Entries.Single(e => e.FullName.EndsWith("Gaussian_XY.ZMX", StringComparison.OrdinalIgnoreCase));
+var original = Path.Combine(evidence, "official-Gaussian_XY.zmx"); entry.ExtractToFile(original, true);
+var originalImport = ZemaxNonSequentialReader.Read(original);
+// The public sample also carries three unrelated unsupported NSCS 4 flags.
+// Keep the original intact and isolate the Gaussian direction model explicitly.
+if (originalImport.Diagnostics.Where(d => d.Blocking).Any(d => d.Code != "UnmappedObjectRecord"
+    || !d.Message.Contains("NSCS 4 0 0"))) throw new Exception(string.Join("\n", originalImport.Diagnostics));
+var control = Path.Combine(evidence, "isolated-Gaussian_XY.zmx");
+var originalText = File.ReadAllText(original);
+await File.WriteAllTextAsync(control, string.Join("\n", originalText.Split('\n')
+    .Where(line => !line.TrimStart().StartsWith("NSCS 4 ", StringComparison.Ordinal))));
+var imported = ZemaxNonSequentialReader.Read(control);
+if (!imported.CanApply) throw new Exception(string.Join("\n", imported.Diagnostics));
+var scene = imported.Document!;
+var native = Path.Combine(evidence, "official-control.staropt");
+await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()], 0, NonSequentialDocument: scene), native);
+var restored = (await StarOptProjectStore.LoadAsync(native)).NonSequentialDocument!;
+var tracer = new NonSequentialDocumentTracer(); var materials = Optic.CreateBlank().Materials;
+var before = tracer.Trace(scene, materials, new(RayCountOverride: 4096));
+var after = tracer.Trace(restored, materials, new(RayCountOverride: 4096));
+if (JsonSerializer.Serialize(before.Detectors) != JsonSerializer.Serialize(after.Detectors)) throw new Exception("Reopen detector mismatch");
+var clock = System.Diagnostics.Stopwatch.StartNew();
+var result = tracer.Trace(restored, materials, new(OutputMode: NonSequentialTraceOutputMode.SummaryOnly));
+if (result.TotalBranchCount != 10_000_000 || result.EnergyBalance.DetectorPowerWatts <= 0
+    || Math.Abs(result.EnergyBalance.SourcePowerWatts - result.EnergyBalance.AccountedPowerWatts) > 1e-8) throw new Exception("External control failed");
+var summary = new { File = entry.FullName, OriginalSha256 = originalImport.SourceSha256,
+    ExcludedRecords = originalImport.Diagnostics.Where(d => d.Blocking).Select(d => d.Message),
+    IsolatedControlSha256 = imported.SourceSha256, SourceRays = NonSequentialDocumentTracer.SourceRayCount(scene),
+    result.TotalBranchCount, result.TotalSegmentCount, result.EnergyBalance, Seconds = clock.Elapsed.TotalSeconds,
+    Detectors = result.Detectors.Select(d => new { d.DetectorName, d.TotalPowerWatts }), NativeReopen4096 = true,
+    CoreSha256 = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(typeof(Optic).Assembly.Location))) };
+await File.WriteAllTextAsync(Path.Combine(evidence, "official-control.json"), JsonSerializer.Serialize(summary, json));
+Console.WriteLine(JsonSerializer.Serialize(summary, json));

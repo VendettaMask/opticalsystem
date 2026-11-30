@@ -1,0 +1,148 @@
+{
+  "Date": "2026-11-30",
+  "Scope": "NSC Gaussian scattering parameters and fixed-direction source counts",
+  "Files": 106,
+  "PureFiles": 64,
+  "ExecutablePureFiles": 18,
+  "PendingPureFiles": 46,
+  "OriginalSourceHashesMatched": 106,
+  "NewExecutableFiles": [
+    "Ray splitting/Beam splitter.ZMX"
+  ],
+  "Tests": {
+    "Unique": 109,
+    "Passed": 109,
+    "Failed": 0,
+    "CurrentBuildRecheck": 20,
+    "Runs": [
+      {
+        "Run": "gaussian-boundaries.trx",
+        "Passed": 19,
+        "Failed": 0
+      },
+      {
+        "Run": "gaussian-current.trx",
+        "Passed": 20,
+        "Failed": 0
+      },
+      {
+        "Run": "gaussian-final.trx",
+        "Passed": 56,
+        "Failed": 0
+      },
+      {
+        "Run": "gaussian-focused.trx",
+        "Passed": 69,
+        "Failed": 0
+      }
+    ]
+  },
+  "FullOriginalBeamSplitterTrace": {
+    "SourceRays": 1,
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 0.9967936904487057,
+      "AbsorbedPowerWatts": 0.0032060174056028124,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 2.9214569033737885E-07,
+      "AccountedPowerWatts": 0.9999999999999988
+    },
+    "TotalBranchCount": 157,
+    "TotalSegmentCount": 1479,
+    "Detectors": [
+      {
+        "DetectorName": "4 NSC_DETE",
+        "TotalPowerWatts": 0.4509231229893881
+      },
+      {
+        "DetectorName": "5 NSC_DETE",
+        "TotalPowerWatts": 0.4509231229893884
+      },
+      {
+        "DetectorName": "6 NSC_DETE",
+        "TotalPowerWatts": 0.022473722234965316
+      },
+      {
+        "DetectorName": "7 NSC_DETE",
+        "TotalPowerWatts": 0.07247372223496536
+      }
+    ]
+  },
+  "OriginalScatteringEnabled": false,
+  "IsolatedGaussianControl": {
+    "File": "Gaussian_XY.ZMX",
+    "OriginalSha256": "D3592045FC0F6557763E8D5B016AC8F05A6F5CC7143EA475EC860CD955530B45",
+    "ExcludedRecords": [
+      "对象属性 NSCS 4 0 0 的有效设置尚未映射。",
+      "对象属性 NSCS 4 0 0 的有效设置尚未映射。",
+      "对象属性 NSCS 4 0 0 的有效设置尚未映射。"
+    ],
+    "IsolatedControlSha256": "5E4D2141A2AC7FF0E02BC39CFC737637D2CE126D4D122234D48AAA3BE3F1243E",
+    "SourceRays": 10000000,
+    "TotalBranchCount": 10000000,
+    "TotalSegmentCount": 19999763,
+    "EnergyBalance": {
+      "SourcePowerWatts": 0.99999999975017,
+      "DetectorPowerWatts": 0.9999762997501824,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 2.369999999999997E-05,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 0.9999999997501824
+    },
+    "Seconds": 17.3221115,
+    "Detectors": [
+      {
+        "DetectorName": "3 NSC_DETE",
+        "TotalPowerWatts": 0.9999763000100221
+      }
+    ],
+    "NativeReopen4096": true,
+    "CoreSha256": "033e8ec9a55205a5a230faa540fa2ce06d769d17d3ef0d1f0a90dae5b99f7b35"
+  },
+  "BinaryIdentities": {
+    "OpticalSystemDesign.Core.dll": {
+      "ProductSha256": "033e8ec9a55205a5a230faa540fa2ce06d769d17d3ef0d1f0a90dae5b99f7b35",
+      "TestSha256": "033e8ec9a55205a5a230faa540fa2ce06d769d17d3ef0d1f0a90dae5b99f7b35",
+      "Equal": true
+    },
+    "OpticalSystemDesign.Application.dll": {
+      "ProductSha256": "cb1936b3d9294b56718852b45d971e517de780401e4b602112b8e069b25e809d",
+      "TestSha256": "cb1936b3d9294b56718852b45d971e517de780401e4b602112b8e069b25e809d",
+      "Equal": true
+    },
+    "OpticalSystemDesign.App.dll": {
+      "ProductSha256": "065eb96258d0f6b8d3d5818e8b44994ed96e2acf3e400f4a89a2c8273f992853",
+      "TestSha256": "065eb96258d0f6b8d3d5818e8b44994ed96e2acf3e400f4a89a2c8273f992853",
+      "Equal": true
+    }
+  },
+  "Prepare": {
+    "Action": "Prepare",
+    "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+    "Executable": "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+    "ProductVersion": "1.0.4+6b632510cd797a138e0e802fa2568b6910b4d954",
+    "BuiltUtc": "2026-11-30T06:07:05.4257425Z",
+    "Samples": 95,
+    "Windows": 464,
+    "AlreadyRunning": false,
+    "Rebuilt": true
+  },
+  "Verify": {
+    "Action": "Verify",
+    "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+    "Executable": "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+    "ProductVersion": "1.0.4+6b632510cd797a138e0e802fa2568b6910b4d954",
+    "BuiltUtc": "2026-11-30T06:07:05.4257425Z",
+    "Samples": 95,
+    "Windows": 464,
+    "AlreadyRunning": false,
+    "Rebuilt": false
+  },
+  "IndependentPixelNumericalParity": "Pending",
+  "Boundaries": [
+    "Original public Gaussian sample remains blocked by three NSCS 4 flags; only the separately documented isolated control ran.",
+    "Original mixed-scattering built-in file remains blocked by its zero direction vector.",
+    "Active Gaussian transport: scalar incoherent rectangular mirror, full fraction, one scatter ray; both widths positive or both zero.",
+    "Polarized/coherent, refractive, partial-fraction, multi-scatter-ray and single-zero-axis active combinations remain unsupported."
+  ]
+}

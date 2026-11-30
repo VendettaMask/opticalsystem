@@ -82,6 +82,12 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         wizardButton.Click += async (_, _) => await ShowWizardAsync();
         var refreshButton = CommandButton("action-recalculate", "重新计算");
         refreshButton.Click += (_, _) => Refresh();
+        var macrosButton = CommandButton("merit-function-editor", "ZPL 评价宏");
+        macrosButton.Click += async (_, _) =>
+        {
+            if (TopLevel.GetTopLevel(this) is Window owner)
+                await new MeritMacroWindow(_optimization, _events).ShowDialog(owner);
+        };
         var runButton = CommandButton("action-run", "执行优化");
         runButton.Classes.Add("accent");
         runButton.Click += async (_, _) => await RunAsync();
@@ -97,6 +103,7 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
                 downButton,
                 Separator(),
                 wizardButton,
+                macrosButton,
                 refreshButton
             }
         };

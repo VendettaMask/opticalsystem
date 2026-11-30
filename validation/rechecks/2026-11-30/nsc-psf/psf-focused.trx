@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="cb3c312a-3f79-4d31-ad5d-d9c5f0aa3ba1" name="optics@LAPTOP-G4BBBCS0 2026-11-30 16:34:32" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T16:34:32.9451787+08:00" queuing="2026-11-30T16:34:32.9451789+08:00" start="2026-11-30T16:34:27.4254907+08:00" finish="2026-11-30T16:34:35.0399794+08:00" />
+  <TestSettings name="default" id="483e19fc-5002-4b7e-a0ab-a0513a4b0b73">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_16_34_32" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d4843b23-8ce5-4a18-aff4-a619810605cd" testId="6549ad47-fae9-f2a0-3cdf-dece4a914c6c" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: &quot;wavelength&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0008941" startTime="2026-11-30T16:34:32.9030416+08:00" endTime="2026-11-30T16:34:32.9040733+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d4843b23-8ce5-4a18-aff4-a619810605cd" />
+    <UnitTestResult executionId="6fa20c33-d325-48b5-a547-f7b0d8a900ee" testId="a804e602-ca0e-9d39-98ae-228949ccb688" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0015119" startTime="2026-11-30T16:34:32.9089401+08:00" endTime="2026-11-30T16:34:32.9105871+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6fa20c33-d325-48b5-a547-f7b0d8a900ee" />
+    <UnitTestResult executionId="17c70a28-2785-4e47-a451-648695d87a18" testId="9b41ccec-9565-dd92-92d2-e5b48154b6c6" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase" computerName="LAPTOP-G4BBBCS0" duration="00:00:02.0185124" startTime="2026-11-30T16:34:32.9259304+08:00" endTime="2026-11-30T16:34:34.9457386+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="17c70a28-2785-4e47-a451-648695d87a18" />
+    <UnitTestResult executionId="a9831ee9-8468-4487-b425-b03181d414c9" testId="53061736-692e-0161-1da9-4f8d2cfda138" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 23)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0036814" startTime="2026-11-30T16:34:32.9049201+08:00" endTime="2026-11-30T16:34:32.9087307+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a9831ee9-8468-4487-b425-b03181d414c9" />
+    <UnitTestResult executionId="be8d2bea-227d-4252-824b-2ddf51923571" testId="c16d81fb-82f5-3108-b3f9-38ade84febf5" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.NativeLensMapsItsFourIndependentRadiiAndRetainsTheOriginalPsfMode" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0250245" startTime="2026-11-30T16:34:31.7433588+08:00" endTime="2026-11-30T16:34:31.7479189+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be8d2bea-227d-4252-824b-2ddf51923571" />
+    <UnitTestResult executionId="40adcb4d-0602-41b5-bbe7-7399092af3f5" testId="74204a1e-5f81-45d4-7963-db136e8746f2" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CancelledFieldsAreNotAmplifiedFromRoundoffToFullPower" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0108754" startTime="2026-11-30T16:34:32.9256465+08:00" endTime="2026-11-30T16:34:32.9257233+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="40adcb4d-0602-41b5-bbe7-7399092af3f5" />
+    <UnitTestResult executionId="31c422d4-ca32-49b6-9f59-58809996310d" testId="c5e6bc8d-83bd-fb78-e215-4949a48c8969" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.IndependentSourcesDoNotInterfereAndPsfNormalizationDoesNotDependOnTheOrdinaryPixelCheckbox" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0022632" startTime="2026-11-30T16:34:32.9133248+08:00" endTime="2026-11-30T16:34:32.9134008+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="31c422d4-ca32-49b6-9f59-58809996310d" />
+    <UnitTestResult executionId="bc23df3e-3127-414f-8d38-09f2e5e6f56d" testId="eb67e7dd-539b-d20e-52e5-9e44c9bab122" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.ScalarPhaseSamplingSurvivesSplitsAndDatabaseReplayWithoutEnablingJonesTransport" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.2032312" startTime="2026-11-30T16:34:32.7003174+08:00" endTime="2026-11-30T16:34:32.9016168+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bc23df3e-3127-414f-8d38-09f2e5e6f56d" />
+    <UnitTestResult executionId="874abad9-943a-4fc3-b901-e40ef3f7663b" testId="36bccc14-38df-254b-f584-1f8e2d6e4dba" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: &quot;polarization&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0009851" startTime="2026-11-30T16:34:32.9019699+08:00" endTime="2026-11-30T16:34:32.9028385+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="874abad9-943a-4fc3-b901-e40ef3f7663b" />
+    <UnitTestResult executionId="a0c0a0a1-d816-4b73-94a1-f32b40d93180" testId="19d77623-f071-6c1c-c7e5-4e022aa5f747" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.9776327" startTime="2026-11-30T16:34:31.7457023+08:00" endTime="2026-11-30T16:34:32.6988820+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a0c0a0a1-d816-4b73-94a1-f32b40d93180">
+      <Output>
+        <StdOut>{"Rays":1000,"TotalBranchCount":1000,"TotalSegmentCount":8000,"EnergyBalance":{"SourcePowerWatts":1.0000000000000007,"DetectorPowerWatts":0.9965687773772698,"AbsorbedPowerWatts":0.0034312226227310675,"EscapedPowerWatts":0,"TruncatedPowerWatts":0,"AccountedPowerWatts":1.0000000000000009},"Detectors":[{"DetectorName":"INCOHERENT INTENSITY","TotalPowerWatts":0.9965687773772698},{"DetectorName":"COHERENT PSF","TotalPowerWatts":0.9965687773772698}],"PsfTotal":0.9965687773772569,"PsfPeak":0.0034795796359437937}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c5a04f02-17b2-4d4c-88b0-720d07836379" testId="307d744d-3210-6ffd-0c3d-1e5bbfb6542a" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: &quot;index&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002298" startTime="2026-11-30T16:34:32.9042857+08:00" endTime="2026-11-30T16:34:32.9046327+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c5a04f02-17b2-4d4c-88b0-720d07836379" />
+    <UnitTestResult executionId="0abe82dc-11cf-46dd-8d16-dec4ed556ec6" testId="aa7f4d70-cbf5-67d0-ed30-9e7adaf8f5b6" testName="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PixelCentreScalarPhaseUsesOpticalPathAndDoesNotPretendToBeAJonesComponent" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0028120" startTime="2026-11-30T16:34:34.9475552+08:00" endTime="2026-11-30T16:34:34.9503776+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0abe82dc-11cf-46dd-8d16-dec4ed556ec6" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: &quot;wavelength&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6549ad47-fae9-f2a0-3cdf-dece4a914c6c">
+      <Execution id="d4843b23-8ce5-4a18-aff4-a619810605cd" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests" name="UnimplementedPsfCombinationsAreRejectedExplicitly" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9b41ccec-9565-dd92-92d2-e5b48154b6c6">
+      <Execution id="17c70a28-2785-4e47-a451-648695d87a18" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests" name="NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.NativeLensMapsItsFourIndependentRadiiAndRetainsTheOriginalPsfMode" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c16d81fb-82f5-3108-b3f9-38ade84febf5">
+      <Execution id="be8d2bea-227d-4252-824b-2ddf51923571" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="NativeLensMapsItsFourIndependentRadiiAndRetainsTheOriginalPsfMode" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: &quot;index&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="307d744d-3210-6ffd-0c3d-1e5bbfb6542a">
+      <Execution id="c5a04f02-17b2-4d4c-88b0-720d07836379" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests" name="UnimplementedPsfCombinationsAreRejectedExplicitly" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PixelCentreScalarPhaseUsesOpticalPathAndDoesNotPretendToBeAJonesComponent" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="aa7f4d70-cbf5-67d0-ed30-9e7adaf8f5b6">
+      <Execution id="0abe82dc-11cf-46dd-8d16-dec4ed556ec6" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests" name="PixelCentreScalarPhaseUsesOpticalPathAndDoesNotPretendToBeAJonesComponent" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 23)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="53061736-692e-0161-1da9-4f8d2cfda138">
+      <Execution id="a9831ee9-8468-4487-b425-b03181d414c9" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests" name="AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.ScalarPhaseSamplingSurvivesSplitsAndDatabaseReplayWithoutEnablingJonesTransport" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="eb67e7dd-539b-d20e-52e5-9e44c9bab122">
+      <Execution id="bc23df3e-3127-414f-8d38-09f2e5e6f56d" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests" name="ScalarPhaseSamplingSurvivesSplitsAndDatabaseReplayWithoutEnablingJonesTransport" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.IndependentSourcesDoNotInterfereAndPsfNormalizationDoesNotDependOnTheOrdinaryPixelCheckbox" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c5e6bc8d-83bd-fb78-e215-4949a48c8969">
+      <Execution id="31c422d4-ca32-49b6-9f59-58809996310d" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests" name="IndependentSourcesDoNotInterfereAndPsfNormalizationDoesNotDependOnTheOrdinaryPixelCheckbox" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: &quot;polarization&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="36bccc14-38df-254b-f584-1f8e2d6e4dba">
+      <Execution id="874abad9-943a-4fc3-b901-e40ef3f7663b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests" name="UnimplementedPsfCombinationsAreRejectedExplicitly" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a804e602-ca0e-9d39-98ae-228949ccb688">
+      <Execution id="6fa20c33-d325-48b5-a547-f7b0d8a900ee" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests" name="AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="19d77623-f071-6c1c-c7e5-4e022aa5f747">
+      <Execution id="a0c0a0a1-d816-4b73-94a1-f32b40d93180" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests" name="OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CancelledFieldsAreNotAmplifiedFromRoundoffToFullPower" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="74204a1e-5f81-45d4-7963-db136e8746f2">
+      <Execution id="40adcb4d-0602-41b5-bbe7-7399092af3f5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests" name="CancelledFieldsAreNotAmplifiedFromRoundoffToFullPower" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="6549ad47-fae9-f2a0-3cdf-dece4a914c6c" executionId="d4843b23-8ce5-4a18-aff4-a619810605cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a804e602-ca0e-9d39-98ae-228949ccb688" executionId="6fa20c33-d325-48b5-a547-f7b0d8a900ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9b41ccec-9565-dd92-92d2-e5b48154b6c6" executionId="17c70a28-2785-4e47-a451-648695d87a18" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="53061736-692e-0161-1da9-4f8d2cfda138" executionId="a9831ee9-8468-4487-b425-b03181d414c9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c16d81fb-82f5-3108-b3f9-38ade84febf5" executionId="be8d2bea-227d-4252-824b-2ddf51923571" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="74204a1e-5f81-45d4-7963-db136e8746f2" executionId="40adcb4d-0602-41b5-bbe7-7399092af3f5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c5e6bc8d-83bd-fb78-e215-4949a48c8969" executionId="31c422d4-ca32-49b6-9f59-58809996310d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eb67e7dd-539b-d20e-52e5-9e44c9bab122" executionId="bc23df3e-3127-414f-8d38-09f2e5e6f56d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="36bccc14-38df-254b-f584-1f8e2d6e4dba" executionId="874abad9-943a-4fc3-b901-e40ef3f7663b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19d77623-f071-6c1c-c7e5-4e022aa5f747" executionId="a0c0a0a1-d816-4b73-94a1-f32b40d93180" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="307d744d-3210-6ffd-0c3d-1e5bbfb6542a" executionId="c5a04f02-17b2-4d4c-88b0-720d07836379" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aa7f4d70-cbf5-67d0-ed30-9e7adaf8f5b6" executionId="0abe82dc-11cf-46dd-8d16-dec4ed556ec6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="12" executed="12" passed="12" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.75]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.88]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.93]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:07.20]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

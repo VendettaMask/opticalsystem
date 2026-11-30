@@ -116,6 +116,11 @@ public partial class WorkbenchRuntime
                 MultiConfigurationOperandKind.FieldY => OptimizationVariableKind.FieldY,
                 MultiConfigurationOperandKind.FieldWeight => OptimizationVariableKind.FieldWeight,
                 MultiConfigurationOperandKind.Wavelength => OptimizationVariableKind.Wavelength,
+                MultiConfigurationOperandKind.VignetteDecenterX => OptimizationVariableKind.VignetteDecenterX,
+                MultiConfigurationOperandKind.VignetteDecenterY => OptimizationVariableKind.VignetteDecenterY,
+                MultiConfigurationOperandKind.VignetteCompressionX => OptimizationVariableKind.VignetteCompressionX,
+                MultiConfigurationOperandKind.VignetteCompressionY => OptimizationVariableKind.VignetteCompressionY,
+                MultiConfigurationOperandKind.ApodizationFactor => OptimizationVariableKind.ApodizationFactor,
                 _ => OptimizationVariableKind.WavelengthWeight
             };
             return new OptimizationVariableResultDto(systemRow.SurfaceNumber, systemKind,
@@ -306,7 +311,7 @@ public partial class WorkbenchRuntime
 
             SynchronizeOptimizationState(configurations, bindings, activeIndex);
             return MeritFunctionCatalog.EvaluateOptimizationValues(
-                new MeritConfigurationContext(configurations.Configurations, activeIndex, configurations.OperandRows), definitions);
+                new MeritConfigurationContext(configurations.Configurations, activeIndex, configurations.OperandRows, MeritRuntimeEvaluationServices.Instance), definitions);
         });
         return optics;
     }

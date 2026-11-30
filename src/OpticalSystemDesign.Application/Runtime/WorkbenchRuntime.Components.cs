@@ -101,6 +101,7 @@ public partial class WorkbenchRuntime
 
     private void ApplySystemApertureValue(ApertureKind kind, double value)
     {
+        EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.ApertureType, 0, kind == ApertureKind.ObjectConeAngle ? 5 : (int)kind);
         CurrentOptic.Aperture.Kind = kind;
         CurrentOptic.Aperture.Value = kind switch
         {
@@ -121,8 +122,13 @@ public partial class WorkbenchRuntime
         };
         var telecentric = objectSpaceTelecentric && fieldDefinition != FieldDefinitionKind.Angle;
 
+        EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.FieldDefinition, 0, (int)fieldDefinition);
+        EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.ObjectSpaceTelecentric, 0, telecentric ? 1 : 0);
+        if (telecentric)
+            EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.ApertureType, 0, 2);
         CurrentOptic.FieldDefinition = fieldDefinition;
         CurrentOptic.ObjectSpaceTelecentric = telecentric;
+        CurrentOptic.Aperture.ObjectSpaceTelecentric = telecentric;
         if (telecentric)
         {
             CurrentOptic.Aperture.Kind = ApertureKind.NumericalAperture;
@@ -132,7 +138,7 @@ public partial class WorkbenchRuntime
 
     private void ApplyApodizationValue(string apodizationKind, double firstParameter, double secondParameter)
     {
-        CurrentOptic.Apodization = CanonicalApodizationKind(apodizationKind) switch
+        IApodizationModel? apodization = CanonicalApodizationKind(apodizationKind) switch
         {
             "均匀（Zemax）" => new ZemaxApodization(ZemaxApodizationType.Uniform, firstParameter),
             "高斯（Zemax）" => new ZemaxApodization(ZemaxApodizationType.Gaussian, firstParameter),
@@ -153,6 +159,15 @@ public partial class WorkbenchRuntime
                 Math.Clamp(secondParameter, 0, 1)),
             _ => null
         };
+        var bindings = _multiConfiguration.OperandRows.Where(row => row.Kind is MultiConfigurationOperandKind.ApodizationType
+            or MultiConfigurationOperandKind.ApodizationFactor).ToArray();
+        if (bindings.Length > 0)
+        {
+            var candidate = CurrentOptic.Clone();
+            candidate.Apodization = apodization;
+            foreach (var row in bindings) EnsureSystemOperandEditAllowed(row.Kind, 0, row.Read(candidate));
+        }
+        CurrentOptic.Apodization = apodization;
     }
 
     private static void ApplyGeometry(OpticalSurface surface, string geometryKind)

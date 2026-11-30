@@ -15,6 +15,7 @@ public sealed partial class GeometricImageAnalysis : BaseAnalysis
     private readonly int _detectorPixels;
     private readonly double _detectorWidth;
     private readonly int _raysInThousands;
+    private readonly int _fieldNumber, _wavelengthNumber, _surfaceNumber;
 
     public GeometricImageAnalysis(
         Optic optic,
@@ -26,11 +27,13 @@ public sealed partial class GeometricImageAnalysis : BaseAnalysis
         int guardBand = 4,
         bool relativeIllumination = true,
         string aberrationMode = "Geometric", RgbImage? source = null, int detectorPixels = 0,
-        double detectorWidth = 0, int raysInThousands = 50) : base(optic)
+        double detectorWidth = 0, int raysInThousands = 50,
+        int fieldNumber = 1, int wavelengthNumber = 0, int surfaceNumber = 0) : base(optic)
     {
         _detectorPixels = detectorPixels;
         _detectorWidth = detectorWidth;
         _raysInThousands = raysInThousands;
+        _fieldNumber = fieldNumber; _wavelengthNumber = wavelengthNumber; _surfaceNumber = surfaceNumber;
         _source = source;
         _sourcePattern = sourcePattern;
         _imageSize = Math.Clamp(imageSize, 16, 256);
@@ -46,7 +49,9 @@ public sealed partial class GeometricImageAnalysis : BaseAnalysis
 
     public override AnalysisData GenerateData()
     {
-        if (_detectorPixels > 0) return TraceDetector();
+        if (_detectorPixels > 0) return TraceDetector(fieldNumber: _fieldNumber, wavelengthNumber: _wavelengthNumber, surfaceNumber: _surfaceNumber);
+        if (_fieldNumber != 1 || _wavelengthNumber != 0 || _surfaceNumber != 0)
+            throw new AnalysisDataUnavailableException(Name, "Explicit field, wavelength and surface selections require detector mode.");
         return ExtendedSceneImageSupport.Simulate(
             Optic,
             Name,

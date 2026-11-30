@@ -43,7 +43,7 @@ public sealed class UserGuidePanelTests
                 Assert.All(actions.Actions, action => Assert.Contains(action.Id, panel.CoveredCommandIds));
                 Assert.True(panel.ChapterCount >= 20);
                 Assert.Equal(panel.ChapterCount, panel.IllustratedChapterCount);
-                Assert.Equal(27, panel.CalculationChapterCount);
+                Assert.Equal(28, panel.CalculationChapterCount);
                 Assert.Equal(9, panel.TutorialChapterCount);
                 Assert.Equal("推荐工作流", Named<TextBlock>(panel, "UserGuideTitle").Text);
                 Assert.False(Named<Expander>(panel, "UserGuideWorkflowDiagram").IsExpanded);
@@ -112,7 +112,7 @@ public sealed class UserGuidePanelTests
             {
                 window.Show(); Tick(window);
                 Named<ComboBox>(panel, "UserGuideKindFilter").SelectedIndex = 2; Tick(window);
-                Assert.Contains("27 /", Named<TextBlock>(panel, "UserGuideResultCount").Text);
+                Assert.Contains("28 /", Named<TextBlock>(panel, "UserGuideResultCount").Text);
                 Assert.Equal("计算总览：从处方到结果", Named<TextBlock>(panel, "UserGuideTitle").Text);
                 Click(Named<Button>(panel, "UserGuideNext")); Tick(window);
                 Assert.Equal("单位、坐标与材料色散", Named<TextBlock>(panel, "UserGuideTitle").Text);

@@ -257,6 +257,8 @@ public interface IPrescriptionService
 
 public interface IAnalysisService
 {
+    void SaveMeritAnalysisSettings(string analysisName, IReadOnlyDictionary<string, string> settings);
+
     IReadOnlyList<string> AnalysisNames { get; }
 
     string CanonicalKey(string analysisName);
@@ -290,6 +292,12 @@ public interface ICadExportService
 
 public interface IOptimizationService
 {
+    IReadOnlyList<MeritMacroDto> GetMeritMacros();
+
+    void SaveMeritMacro(int number, string source);
+
+    void RemoveMeritMacro(int number);
+
     IReadOnlyList<OptimizationVariableResultDto> GetMarkedVariables();
     IReadOnlyList<string> OptimizerNames { get; }
 
@@ -323,6 +331,7 @@ public interface IOptimizationService
 
 public interface ITolerancingService
 {
+    void SaveMeritSettings(int fileNumber, TolerancingRequestDto request);
     ToleranceMeritTableDto CaptureMeritTable(string name);
     ToleranceValidationResultDto ValidateStudy(TolerancingRequestDto request);
     IReadOnlyList<ToleranceOperandDto> GenerateWizard(ToleranceWizardSettingsDto settings);

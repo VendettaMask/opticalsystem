@@ -76,6 +76,22 @@ public sealed class MaterialRegistry
 
     public int CatalogGlassCount => Catalog.Count;
 
+    internal IReadOnlyList<CatalogGlassMaterial> PreferredCatalogGlasses()
+    {
+        var preferred = PreferredGlassCatalogs.Select(ExternalGlassCatalogDatabase.CanonicalCatalogName)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var result = new List<CatalogGlassMaterial>();
+        foreach (var name in Catalog.QualifiedNames.Concat(ExternalGlassCatalogDatabase.Names)
+            .Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase))
+        {
+            var separator = name.IndexOf(':');
+            if (separator < 1 || !preferred.Contains(ExternalGlassCatalogDatabase.CanonicalCatalogName(name[..separator]))) continue;
+            if (ExternalGlassCatalogDatabase.TryResolve(name, PreferredGlassCatalogs, out var external)) result.Add(external);
+            else if (Catalog.TryResolve(name, PreferredGlassCatalogs, out var bundled)) result.Add(bundled);
+        }
+        return result;
+    }
+
     public void SetPreferredGlassCatalogs(IEnumerable<string>? catalogs)
     {
         var normalized = (catalogs ?? Array.Empty<string>())

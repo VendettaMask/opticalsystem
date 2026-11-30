@@ -19,6 +19,17 @@ public sealed class ParaxialLensInteractionModel : IInteractionModel
     public double PowerY { get; }
     public int OpdMode { get; }
 
+    /// <summary>Exact radial line integral of the direction-cosine change for an axial plane wave,
+    /// referenced to the lens vertex. Shared by mode-2 ray phase and the corresponding coherent phase screen.</summary>
+    public double AxialPlaneWavePhaseMillimeters(double x, double y, double refractiveIndexAfter)
+    {
+        if (!double.IsFinite(x) || !double.IsFinite(y) || !double.IsFinite(refractiveIndexAfter) || refractiveIndexAfter <= 0)
+            throw new ArgumentOutOfRangeException(nameof(refractiveIndexAfter));
+        var u = PowerX * x / refractiveIndexAfter; var v = PowerY * y / refractiveIndexAfter;
+        var phase = -(PowerX * x * x + PowerY * y * y) / (1 + double.Hypot(1, double.Hypot(u, v)));
+        return double.IsFinite(phase) ? phase : throw new ArithmeticException("Nonfinite plane-wave lens phase.");
+    }
+
     internal Vector3D Outgoing(Vector3D incident, Vector3D position, double before, double after)
     {
         if (Math.Abs(incident.Z) < 1e-14 || before <= 0 || after <= 0)

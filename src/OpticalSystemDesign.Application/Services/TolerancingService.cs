@@ -411,6 +411,12 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
     {
         ArgumentNullException.ThrowIfNull(request);
         request = FreezeRequest(request);
+        lock (Gate)
+        {
+            if ((request.ConfigurationSettings is null or { Scope: ToleranceConfigurationScope.Current })
+                && Runtime.CurrentOptic.MeritFunctionOperands.Any(row => row.Type == "TOLR"))
+                SaveMeritSettings(1, request);
+        }
         if (request.ConfigurationSettings is { Scope: not ToleranceConfigurationScope.Current })
         {
             JointToleranceSnapshot joint;

@@ -29,6 +29,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
     private readonly CheckBox _coherent = new() { Name = "nsc-scene-coherent", Content = "相干探测" };
     private readonly CheckBox _split = new() { Name = "nsc-scene-split", Content = "Fresnel 分裂" };
     private readonly CheckBox _unpolarizedFresnel = new() { Name = "nsc-scene-unpolarized-fresnel", Content = "未偏振时计入 Fresnel 损耗" };
+    private readonly CheckBox _surfaceScattering = new() { Name = "nsc-scene-surface-scattering", Content = "表面散射" };
     private readonly Dictionary<string, TextBox> _numbers = [];
     private readonly ObservableCollection<WaveRow> _waves = [];
     private readonly DataGrid _waveGrid;
@@ -74,7 +75,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
             var input = new TextBox { Name = "nsc-scene-" + key, MinWidth = 0, Classes = { "numeric-text" } };
             _numbers[key] = input; input.TextChanged += (_, _) => MarkDirty(); limits.Children.Add(Field(title, input));
         }
-        var physics = new StackPanel { Spacing = 6, Children = { _polarized, _coherent, _unpolarizedFresnel } };
+        var physics = new StackPanel { Spacing = 6, Children = { _polarized, _coherent, _unpolarizedFresnel, _surfaceScattering } };
         var body = new StackPanel
         {
             Margin = new Thickness(10),
@@ -101,7 +102,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
         root.Children.Add(new ScrollViewer { Content = body, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
         Content = root;
         _name.TextChanged += (_, _) => MarkDirty(); _ambient.SelectionChanged += (_, _) => MarkDirty();
-        foreach (var check in new[] { _polarized, _coherent, _split, _unpolarizedFresnel }) check.IsCheckedChanged += (_, _) => MarkDirty();
+        foreach (var check in new[] { _polarized, _coherent, _split, _unpolarizedFresnel, _surfaceScattering }) check.IsCheckedChanged += (_, _) => MarkDirty();
         _events.Changed += Changed;
         UiLocalization.BindLanguage(this, UpdateWaveSummary);
         Reload();
@@ -209,6 +210,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
         Coherent = _coherent.IsChecked,
         Split = _split.IsChecked,
         UnpolarizedFresnel = _unpolarizedFresnel.IsChecked,
+        SurfaceScattering = _surfaceScattering.IsChecked,
         Waves = _waves.Select(w => new { w.Label, w.Nanometers, w.Weight, w.Primary }).ToArray()
     });
     private void Changed(object? sender, WorkspaceChangedEventArgs args) => Dispatcher.UIThread.Post(() =>
@@ -240,6 +242,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
             _numbers["total"].Text = t.MaximumTotalSourceRays.ToString(CultureInfo.InvariantCulture);
             _numbers["seed"].Text = t.RandomSeed.ToString(CultureInfo.InvariantCulture);
             _polarized.IsChecked = t.UsePolarization; _coherent.IsChecked = t.CoherentDetection; _split.IsChecked = t.SplitFresnelRays; _unpolarizedFresnel.IsChecked = t.UseUnpolarizedFresnel;
+            _surfaceScattering.IsChecked = t.TraceSurfaceScattering;
             _counts.Text = UiLocalization.Format("{0} 个对象 · {1} 个光源 · {2} 个探测器", _document.Objects.Count,
                 _document.Objects.Count(o => o.Parameters is SourceParameters), _document.Objects.Count(o => o.Kind == NonSequentialObjectKind.DetectorRectangle));
             UpdateWaveSummary(); _baselineDraft = CaptureDraft(); _dirty = false; _apply.IsEnabled = false; _status.Text = "";
@@ -263,6 +266,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
                 RandomSeed = Integer("seed"),
                 SplitFresnelRays = _split.IsChecked == true,
                 UseUnpolarizedFresnel = _unpolarizedFresnel.IsChecked == true,
+                TraceSurfaceScattering = _surfaceScattering.IsChecked == true,
                 UsePolarization = _polarized.IsChecked == true,
                 CoherentDetection = _coherent.IsChecked == true
             };

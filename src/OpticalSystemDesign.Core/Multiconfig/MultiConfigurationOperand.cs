@@ -3,7 +3,36 @@ using OpticalSystemDesign.Core.Services;
 
 namespace OpticalSystemDesign.Core.Multiconfig;
 
-public enum MultiConfigurationOperandKind { Thickness, Curvature, Conic, SemiDiameter, ShapeCoefficient, GradientIndexCoefficient, ModelGlassCoefficient, Material, FieldX, FieldY, FieldWeight, Wavelength, WavelengthWeight }
+public enum MultiConfigurationOperandKind
+{
+    Thickness,
+    Curvature,
+    Conic,
+    SemiDiameter,
+    ShapeCoefficient,
+    GradientIndexCoefficient,
+    ModelGlassCoefficient,
+    Material,
+    FieldX,
+    FieldY,
+    FieldWeight,
+    Wavelength,
+    WavelengthWeight,
+    VignetteDecenterX,
+    VignetteDecenterY,
+    VignetteCompressionX,
+    VignetteCompressionY,
+    PrimaryWavelength,
+    StopSurface,
+    FieldDefinition,
+    AfocalImageSpace,
+    ObjectSpaceTelecentric,
+    ApodizationType,
+    ApodizationFactor,
+    ApertureType,
+    HideSurface,
+    SkipRayDrawing
+}
 
 /// <summary>One editor row; numeric or material values belong to the corresponding configuration surfaces.</summary>
 public sealed record MultiConfigurationOperand(MultiConfigurationOperandKind Kind, int SurfaceNumber,
@@ -23,17 +52,46 @@ public sealed record MultiConfigurationOperand(MultiConfigurationOperandKind Kin
         MultiConfigurationOperandKind.FieldWeight => "FLWT",
         MultiConfigurationOperandKind.Wavelength => "WAVE",
         MultiConfigurationOperandKind.WavelengthWeight => "WLWT",
+        MultiConfigurationOperandKind.VignetteDecenterX => "FVDX",
+        MultiConfigurationOperandKind.VignetteDecenterY => "FVDY",
+        MultiConfigurationOperandKind.VignetteCompressionX => "FVCX",
+        MultiConfigurationOperandKind.VignetteCompressionY => "FVCY",
+        MultiConfigurationOperandKind.PrimaryWavelength => "PRWV",
+        MultiConfigurationOperandKind.StopSurface => "STPS",
+        MultiConfigurationOperandKind.FieldDefinition => "FLTP",
+        MultiConfigurationOperandKind.AfocalImageSpace => "AFOC",
+        MultiConfigurationOperandKind.ObjectSpaceTelecentric => "TELE",
+        MultiConfigurationOperandKind.ApodizationType => "APDT",
+        MultiConfigurationOperandKind.ApodizationFactor => "APDF",
+        MultiConfigurationOperandKind.ApertureType => "SATP",
+        MultiConfigurationOperandKind.HideSurface => "SDRW",
+        MultiConfigurationOperandKind.SkipRayDrawing => "SRTS",
         _ => throw new ArgumentOutOfRangeException(nameof(kind))
     };
 
     [System.Text.Json.Serialization.JsonIgnore]
     public bool IsNumeric => Kind != MultiConfigurationOperandKind.Material;
 
-    // The persisted SurfaceNumber slot is a one-based field/wavelength number
-    // for these typed bindings; it must never participate in surface remapping.
+    // Field/wavelength bindings use a one-based target in SurfaceNumber. Global
+    // bindings use zero. Drawing rows keep a real surface target; only these
+    // system-backed rows participate in surface remapping.
     [System.Text.Json.Serialization.JsonIgnore]
     public bool IsSystemParameter => Kind is MultiConfigurationOperandKind.FieldX or MultiConfigurationOperandKind.FieldY
-        or MultiConfigurationOperandKind.FieldWeight or MultiConfigurationOperandKind.Wavelength or MultiConfigurationOperandKind.WavelengthWeight;
+        or MultiConfigurationOperandKind.FieldWeight or MultiConfigurationOperandKind.Wavelength or MultiConfigurationOperandKind.WavelengthWeight
+        or MultiConfigurationOperandKind.VignetteDecenterX or MultiConfigurationOperandKind.VignetteDecenterY
+        or MultiConfigurationOperandKind.VignetteCompressionX or MultiConfigurationOperandKind.VignetteCompressionY || IsGlobalParameter || IsSurfaceDrawing;
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsGlobalParameter => Kind is MultiConfigurationOperandKind.PrimaryWavelength or MultiConfigurationOperandKind.StopSurface
+        or MultiConfigurationOperandKind.FieldDefinition or MultiConfigurationOperandKind.AfocalImageSpace
+        or MultiConfigurationOperandKind.ObjectSpaceTelecentric or MultiConfigurationOperandKind.ApodizationType
+        or MultiConfigurationOperandKind.ApodizationFactor or MultiConfigurationOperandKind.ApertureType;
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsDiscrete => (IsGlobalParameter && Kind != MultiConfigurationOperandKind.ApodizationFactor) || IsSurfaceDrawing;
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsSurfaceDrawing => Kind is MultiConfigurationOperandKind.HideSurface or MultiConfigurationOperandKind.SkipRayDrawing;
 
     [System.Text.Json.Serialization.JsonIgnore]
     public string Property => Kind switch
@@ -62,6 +120,20 @@ public sealed record MultiConfigurationOperand(MultiConfigurationOperandKind Kin
                 MultiConfigurationOperandKind.FieldY => optic.Fields[SurfaceNumber - 1].Y,
                 MultiConfigurationOperandKind.FieldWeight => optic.Fields[SurfaceNumber - 1].Weight,
                 MultiConfigurationOperandKind.Wavelength => optic.Wavelengths[SurfaceNumber - 1].Micrometers,
+                MultiConfigurationOperandKind.VignetteDecenterX => optic.Fields[SurfaceNumber - 1].VignetteDecenterX,
+                MultiConfigurationOperandKind.VignetteDecenterY => optic.Fields[SurfaceNumber - 1].VignetteDecenterY,
+                MultiConfigurationOperandKind.VignetteCompressionX => optic.Fields[SurfaceNumber - 1].VignetteFactorX,
+                MultiConfigurationOperandKind.VignetteCompressionY => optic.Fields[SurfaceNumber - 1].VignetteFactorY,
+                MultiConfigurationOperandKind.PrimaryWavelength => PrimaryWavelengthNumber(optic),
+                MultiConfigurationOperandKind.StopSurface => optic.SurfaceGroup.Items.Single(s => s.IsStop).Number,
+                MultiConfigurationOperandKind.FieldDefinition => (int)optic.FieldDefinition,
+                MultiConfigurationOperandKind.AfocalImageSpace => optic.ImageSpaceAfocal ? 1 : 0,
+                MultiConfigurationOperandKind.ObjectSpaceTelecentric => optic.ObjectSpaceTelecentric ? 1 : 0,
+                MultiConfigurationOperandKind.ApertureType => optic.Aperture.Kind == Apertures.ApertureKind.ObjectConeAngle ? 5 : (int)optic.Aperture.Kind,
+                MultiConfigurationOperandKind.ApodizationType => ApodizationState(optic).Type,
+                MultiConfigurationOperandKind.ApodizationFactor => ApodizationState(optic).Factor,
+                MultiConfigurationOperandKind.HideSurface => ValidateSurface(optic).Drawing.HideSurface ? 1 : 0,
+                MultiConfigurationOperandKind.SkipRayDrawing => ValidateSurface(optic).Drawing.SkipRayDrawing ? 1 : 0,
                 _ => optic.Wavelengths[SurfaceNumber - 1].Weight
             };
         }
@@ -90,8 +162,24 @@ public sealed record MultiConfigurationOperand(MultiConfigurationOperandKind Kin
     public void ValidateSystemValue(Optic optic, double value)
     {
         ValidateSystemTarget(optic);
+        if (IsDiscrete)
+        {
+            var maximum = Kind switch
+            {
+                MultiConfigurationOperandKind.PrimaryWavelength => optic.Wavelengths.Count,
+                MultiConfigurationOperandKind.StopSurface => optic.SurfaceGroup.Items.Count - 2,
+                MultiConfigurationOperandKind.FieldDefinition => 3,
+                MultiConfigurationOperandKind.ApodizationType => 2,
+                MultiConfigurationOperandKind.ApertureType => 5,
+                _ => 1
+            };
+            var minimum = Kind is MultiConfigurationOperandKind.PrimaryWavelength or MultiConfigurationOperandKind.StopSurface ? 1 : 0;
+            if (!double.IsFinite(value) || value != Math.Truncate(value) || value < minimum || value > maximum)
+                throw new ArgumentOutOfRangeException(nameof(value), $"{Code(Kind)} requires an integer in [{minimum}, {maximum}].");
+        }
+        if (Kind == MultiConfigurationOperandKind.ApertureType) _ = ApertureKindFromCode(value);
         if (!double.IsFinite(value) || Kind == MultiConfigurationOperandKind.Wavelength && value < .001
-            || Kind is MultiConfigurationOperandKind.FieldWeight or MultiConfigurationOperandKind.WavelengthWeight && value < 0)
+            || Kind is MultiConfigurationOperandKind.FieldWeight or MultiConfigurationOperandKind.WavelengthWeight or MultiConfigurationOperandKind.ApodizationFactor && value < 0)
             throw new ArgumentOutOfRangeException(nameof(value), "波长必须至少为 0.001 µm，权重不能为负数，所有值必须有限。");
     }
 
@@ -100,30 +188,96 @@ public sealed record MultiConfigurationOperand(MultiConfigurationOperandKind Kin
         ValidateSystemValue(optic, value);
         switch (Kind)
         {
+            case MultiConfigurationOperandKind.PrimaryWavelength:
+                for (var i = 0; i < optic.Wavelengths.Count; i++) optic.Wavelengths[i].IsPrimary = i + 1 == value;
+                break;
+            case MultiConfigurationOperandKind.StopSurface:
+                foreach (var surface in optic.SurfaceGroup.Items) surface.IsStop = surface.Number == value;
+                if (optic.Aperture.Kind == Apertures.ApertureKind.FloatByStopSize)
+                    optic.Aperture.Value = optic.SurfaceGroup.Items.Single(s => s.IsStop).SemiDiameter;
+                break;
+            case MultiConfigurationOperandKind.FieldDefinition: optic.FieldDefinition = (Domain.FieldDefinitionKind)(int)value; break;
+            case MultiConfigurationOperandKind.AfocalImageSpace: optic.ImageSpaceAfocal = value == 1; break;
+            case MultiConfigurationOperandKind.ObjectSpaceTelecentric:
+                optic.ObjectSpaceTelecentric = optic.Aperture.ObjectSpaceTelecentric = value == 1; break;
+            case MultiConfigurationOperandKind.HideSurface:
+                var hidden = ValidateSurface(optic);
+                hidden.Drawing = hidden.Drawing with { HideSurface = value == 1 };
+                return;
+            case MultiConfigurationOperandKind.SkipRayDrawing:
+                var skipped = ValidateSurface(optic);
+                skipped.Drawing = skipped.Drawing with { SkipRayDrawing = value == 1 };
+                return;
+            case MultiConfigurationOperandKind.ApertureType:
+                optic.Aperture.Kind = ApertureKindFromCode(value);
+                if (optic.Aperture.Kind == Apertures.ApertureKind.FloatByStopSize)
+                    optic.Aperture.Value = optic.SurfaceGroup.ApertureRadius();
+                break;
+            case MultiConfigurationOperandKind.ApodizationType:
+                optic.Apodization = new Apodization.ZemaxApodization((Apodization.ZemaxApodizationType)(int)value, ApodizationState(optic).Factor);
+                break;
+            case MultiConfigurationOperandKind.ApodizationFactor:
+                optic.Apodization = new Apodization.ZemaxApodization((Apodization.ZemaxApodizationType)ApodizationState(optic).Type, value);
+                break;
             case MultiConfigurationOperandKind.FieldX: optic.Fields[SurfaceNumber - 1].X = value; break;
             case MultiConfigurationOperandKind.FieldY: optic.Fields[SurfaceNumber - 1].Y = value; break;
             case MultiConfigurationOperandKind.FieldWeight: optic.Fields[SurfaceNumber - 1].Weight = value; break;
             case MultiConfigurationOperandKind.Wavelength: optic.Wavelengths[SurfaceNumber - 1].Micrometers = value; break;
             case MultiConfigurationOperandKind.WavelengthWeight: optic.Wavelengths[SurfaceNumber - 1].Weight = value; break;
+            case MultiConfigurationOperandKind.VignetteDecenterX: optic.Fields[SurfaceNumber - 1].VignetteDecenterX = value; break;
+            case MultiConfigurationOperandKind.VignetteDecenterY: optic.Fields[SurfaceNumber - 1].VignetteDecenterY = value; break;
+            case MultiConfigurationOperandKind.VignetteCompressionX: optic.Fields[SurfaceNumber - 1].VignetteFactorX = value; break;
+            case MultiConfigurationOperandKind.VignetteCompressionY: optic.Fields[SurfaceNumber - 1].VignetteFactorY = value; break;
         }
         optic.InvalidateRayTraceCache();
     }
 
     private void ValidateSystemTarget(Optic optic)
     {
+        if (IsSurfaceDrawing) { _ = ValidateSurface(optic); return; }
+        if (IsGlobalParameter)
+        {
+            if (SurfaceNumber != 0 || Parameter is not null)
+                throw new ArgumentException("Global configuration operands use target 0 and no surface parameter.");
+            return;
+        }
         if (!IsSystemParameter || Parameter is not null || SurfaceNumber < 1 || SurfaceNumber >
             (Kind is MultiConfigurationOperandKind.Wavelength or MultiConfigurationOperandKind.WavelengthWeight
                 ? optic.Wavelengths.Count : optic.Fields.Count))
             throw new ArgumentException("多配置行必须引用有效的一基视场号或波长号，且不能附带表面参数。");
     }
 
+    public static Apertures.ApertureKind ApertureKindFromCode(double value) => value switch
+    {
+        0 => Apertures.ApertureKind.EntrancePupilDiameter,
+        1 => Apertures.ApertureKind.FNumber,
+        2 => Apertures.ApertureKind.NumericalAperture,
+        3 => Apertures.ApertureKind.FloatByStopSize,
+        4 => throw new NotSupportedException("SATP 4 requires a paraxial working-F-number aperture model."),
+        5 => Apertures.ApertureKind.ObjectConeAngle,
+        _ => throw new ArgumentOutOfRangeException(nameof(value), "Unknown system aperture type.")
+    };
+
+    private static (int Type, double Factor) ApodizationState(Optic optic) => optic.Apodization switch
+    {
+        null => (0, 0),
+        Apodization.ZemaxApodization model => ((int)model.Type, model.Factor),
+        _ => throw new NotSupportedException("APDT/APDF require the system's Zemax pupil apodization model.")
+    };
+
+    private static int PrimaryWavelengthNumber(Optic optic)
+    {
+        var primary = optic.Wavelengths.Select((wave, index) => (wave, index)).FirstOrDefault(p => p.wave.IsPrimary);
+        return primary.wave is null ? 1 : primary.index + 1;
+    }
+
     private Domain.OpticalSurface ValidateSurface(Optic optic)
     {
-        if (!Enum.IsDefined(Kind) || SurfaceNumber < 0 || SurfaceNumber == 0 && Kind != MultiConfigurationOperandKind.Thickness)
+        if (!Enum.IsDefined(Kind) || SurfaceNumber < 0 || SurfaceNumber == 0 && Kind != MultiConfigurationOperandKind.Thickness && !IsSurfaceDrawing)
             throw new ArgumentException("多配置行类型或表面号无效；物面仅支持有限物距。");
         var surface = optic.SurfaceGroup.Items.SingleOrDefault(surface => surface.Number == SurfaceNumber)
             ?? throw new ArgumentOutOfRangeException(nameof(SurfaceNumber), "多配置行引用的表面不存在。");
-        if (SurfaceNumber == 0 && !double.IsFinite(surface.Thickness))
+        if (SurfaceNumber == 0 && Kind == MultiConfigurationOperandKind.Thickness && !double.IsFinite(surface.Thickness))
             throw new ArgumentException("物面多配置行仅支持有限物距。");
         if (Kind is MultiConfigurationOperandKind.ShapeCoefficient or MultiConfigurationOperandKind.GradientIndexCoefficient or MultiConfigurationOperandKind.ModelGlassCoefficient
             ? string.IsNullOrWhiteSpace(Parameter) : Parameter is not null)

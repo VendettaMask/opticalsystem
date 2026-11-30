@@ -80,6 +80,7 @@ public sealed class AnalysisCatalog
         "Contrast Loss Map",
         "Optical Path Difference",
         "Foucault Analysis",
+        "Physical Optics Propagation",
         "Wavefront",
         "Interferogram",
         "Centroid Sphere Wavefront",
@@ -176,6 +177,7 @@ public sealed class AnalysisCatalog
             "Contrast Loss Map" => new ContrastLossMapAnalysis(_optic),
             "Optical Path Difference" => new OpticalPathDifferenceAnalysis(_optic),
             "Foucault Analysis" => new FoucaultAnalysis(_optic),
+            "Physical Optics Propagation" => new PhysicalOpticsAnalysis(_optic),
             "Wavefront" => new WavefrontAnalysis(_optic),
             "Interferogram" => new InterferogramAnalysis(_optic),
             "Centroid Sphere Wavefront" => new ReferenceSphereWavefrontAnalysis(

@@ -76,7 +76,7 @@ internal static class MeritOperandRowPalette
     internal static MeritOperandRowVisual ResolveToleranceVisual(ToleranceOperandKind kind, ThemeDefinition theme,
         bool hovered = false, bool selected = false, bool enabled = true) =>
         ResolveVisual(ToleranceOperandEditorRow.CodeFor(kind), ToleranceCategoryFor(kind), theme,
-            shadeCount: 7, shadeStep: 0.018, hasError: false, hovered, selected, enabled);
+            shadeCount: 32, shadeStep: 0.007, hasError: false, hovered, selected, enabled, fixedShade: (uint)kind);
 
     internal static Color Resolve(string? operandType, bool hasError = false) =>
         ResolveVisual(operandType, ThemeRegistry.FromSettings("Light"), hasError).Background;
@@ -88,13 +88,15 @@ internal static class MeritOperandRowPalette
             shadeCount: 4, shadeStep: 0.025, hasError, hovered, selected, enabled);
 
     private static MeritOperandRowVisual ResolveVisual(string code, MeritOperandRowCategory category,
-        ThemeDefinition theme, uint shadeCount, double shadeStep, bool hasError, bool hovered, bool selected, bool enabled)
+        ThemeDefinition theme, uint shadeCount, double shadeStep, bool hasError, bool hovered, bool selected, bool enabled,
+        uint? fixedShade = null)
     {
         var palette = theme.Palette!;
         // An explicitly specified, process-independent hash gives a code its fixed shade.
         // This is not row-index striping; insertion, sorting and recycling cannot change it.
         uint shade = 2166136261;
         foreach (var ch in code) shade = unchecked((shade ^ ch) * 16777619);
+        if (fixedShade.HasValue) shade = fixedShade.Value;
         var neutral = category.Id is "comment" or "unclassified";
         var baseStrength = theme.SettingsValue == "Light" ? 0.34 : theme.IsDarkLike ? 0.30 : 0.15;
         var strength = neutral ? 0.04 : baseStrength + (shade % shadeCount) * shadeStep;

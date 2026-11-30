@@ -74,6 +74,17 @@ public sealed partial class UserGuidePanel
                 "The model assumes equal-strength beams with fully overlapping normalized pupils and uses common valid traced samples. A grayscale palette can map intensity one to black without reversing physical data. Subapertures, small-angle vertex reference and intermediate surfaces have explicit limits. An OPD heatmap is not this interferogram.",
                 "等強・完全に重なる正規化瞳を仮定し、共通の有効サンプルだけを使います。グレースケールで強度一が黒でも物理値は反転しません。部分開口、微小角頂点基準、中間面には個別制限があります。OPD ヒートマップとは異なります。"));
 
+        yield return Calculation("physical-optics", "物理光学传播与模式耦合", "Physical optics propagation and mode coupling", "物理光学伝搬とモード結合",
+            "传播完整复振幅，再计算功率、像素、质心、半宽与接收模式耦合。", "Propagate the complex amplitude before computing power, pixels, centroid, half-width and receiver coupling.", "複素振幅を伝搬し、パワー、ピクセル、重心、半幅、受信モード結合を計算します。",
+            S("逐面角谱与适用范围", "Surface-by-surface angular spectrum and scope", "面ごとの角スペクトルと適用範囲",
+                "起始面的相干高斯场按真实平面间距作标量角谱传播，逐面施加实体孔径和模式 2 理想透镜的共享相位。当前要求轴上、平行平面及同一均匀被动介质；普通曲面玻璃、变折射率界面、反射、镀膜和散射尚未接入。X 或 Y 为一个相干标量分量，强度单位 W/mm²。",
+                "A coherent Gaussian at the start plane propagates by scalar angular spectrum over actual plane separations, with physical apertures and the shared mode-2 ideal-lens phase. The solver requires axial parallel planes in one passive homogeneous medium. Curved glass, index-changing interfaces, reflection, coatings and scattering are unsupported. X or Y selects one coherent scalar component; irradiance is W/mm².",
+                "始端面のコヒーレントガウシアン場を実際の面間隔でスカラー角スペクトル伝搬し、物理開口と共通のモード 2 理想レンズ位相を適用します。同一の均質受動媒質内の軸上平行平面に限定され、曲面ガラス、屈折率境界、反射、コーティング、散乱は未対応です。X/Y は単一コヒーレント成分、照度は W/mm² です。"),
+            S("半宽、耦合与评价函数", "Half-width, coupling and merit operands", "半幅、結合、評価オペランド",
+                "半宽为强度质心附近的 2σ，不是全宽或试探光束尺寸。输入高斯模式在无限平面上归一化；截断和吸收损失不重新归一化。接收模式用相干重叠积分，保留相位影响。窗口运行时将相应评价行需要的设置存入工程，支持撤销和重开。POPD 支持 0..4、11..13、21..24，POPI 支持 0..8，FICP 当前仅总功率耦合。源与接收半径至少覆盖四个像素，窗口需容纳四倍半径；边界溢出或相位欠采样时增大窗口并提高采样。",
+                "Half-width is 2σ about the irradiance centroid, not full width or pilot size. Input Gaussian modes are normalized on the infinite plane; clipping and absorption losses are retained. Receiver coupling is a coherent overlap, including phase. Running the window saves required operand settings in the project with undo and reopen. POPD supports 0..4, 11..13 and 21..24, POPI 0..8, and FICP total power coupling only. Each radius needs four pixels and the window must contain four radii. Increase width and sampling if boundaries or phase resolution fail.",
+                "半幅は照度重心まわりの 2σ で、全幅やパイロット径ではありません。入力モードは無限平面で正規化し、開口・吸収損失を保持します。受信結合は位相を含むコヒーレント積分です。実行時に必要な設定をプロジェクトに保存し、元に戻す操作と再読込に対応します。POPD は 0..4、11..13、21..24、POPI は 0..8、FICP は総パワー結合のみ対応。各半径は 4 ピクセル以上、計算窓は半径の 4 倍を含む必要があります。境界や位相解像度のエラー時は計算幅とサンプリングを増やします。"));
+
         yield return Calculation("foucault", "傅科刀口与角谱传播", "Foucault knife edge and angular spectrum", "Foucault ナイフエッジと角スペクトル",
             "刀口遮挡复场后传播，显示强度与总透过功率要分别读取。", "Propagate a masked complex field and distinguish displayed intensity from total throughput.", "複素場を遮って伝搬し、表示強度と全透過パワーを区別します。",
             S("焦面刀口与理想瞳再成像", "Focal knife and ideal pupil reimaging", "焦面刀口と理想瞳再結像",

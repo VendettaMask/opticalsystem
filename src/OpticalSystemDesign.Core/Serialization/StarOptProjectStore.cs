@@ -22,7 +22,7 @@ public static class StarOptProjectStore
 {
     public const string Extension = ".staropt";
     public const ushort ContainerVersion = 2;
-    public const int ProjectFormatVersion = 36;
+    public const int ProjectFormatVersion = 46;
     public const int MaximumConfigurationCount = 4096;
     public const int MaximumPayloadLength = 256 * 1024 * 1024;
 
@@ -54,7 +54,17 @@ public static class StarOptProjectStore
         }
 
         var project = new StarOptProjectSnapshot(
-            RequiresNscEmissionFormat(document.Configurations, document.NonSequentialDocument) ? 36
+            document.Configurations.Any(optic => optic.MeritAnalysisContext?.ZplMacros is not null) ? 46
+                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { PsfWavelengthNumber: > 0 }) == true ? 45
+                : document.Configurations.Any(optic => optic.MeritAnalysisContext?.PhysicalOptics is not null) ? 44
+                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is StandardLensParameters { BackMechanicalRadius: not null }) == true ? 43
+                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is SourceParameters { Physics.CoherenceLengthMillimeters: > 0 }) == true ? 42
+                : RequiresNscGaussianOrRayCounts(document.NonSequentialDocument) ? 41
+                : document.Configurations.Any(optic => optic.MeritAnalysisContext is not null) ? 40
+                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is SourceFilamentParameters) == true ? 39
+                : RequiresExtendedSystemRows(document.OperandRows) ? 38
+                : RequiresNscFaceCoatings(document.NonSequentialDocument) ? 37
+                : RequiresNscEmissionFormat(document.Configurations, document.NonSequentialDocument) ? 36
                 : RequiresMixedGroupFormat(document.Configurations, document.NonSequentialDocument) ? 35
                 : RequiresNscSourceExtensions(document.NonSequentialDocument) ? 34
                 : document.NonSequentialDocument?.ZemaxSource is not null ? 33
@@ -269,6 +279,27 @@ public static class StarOptProjectStore
         var configurations = project.Configurations
             .Select(Optic.FromSnapshot)
             .ToArray();
+        if (project.FormatVersion < 46 && configurations.Any(optic => optic.MeritAnalysisContext?.ZplMacros is not null))
+            throw new InvalidDataException("Saved ZPL macros require STAROPT project version 46.");
+        if (project.FormatVersion < 45 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { PsfWavelengthNumber: > 0 }) == true)
+            throw new InvalidDataException("Scalar Huygens PSF detectors require STAROPT project version 45.");
+        if (project.FormatVersion < 44 && configurations.Any(optic => optic.MeritAnalysisContext?.PhysicalOptics is not null))
+            throw new InvalidDataException("Physical-optics settings require STAROPT project version 44.");
+        if (project.FormatVersion < 43 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is StandardLensParameters { BackMechanicalRadius: not null }) == true)
+            throw new InvalidDataException("Independent lens mechanical radii require STAROPT project version 43.");
+        if (project.FormatVersion < 42 && project.NonSequentialDocument?.Objects.Any(o =>
+            o.Parameters is SourceParameters { Physics.CoherenceLengthMillimeters: > 0 }) == true)
+            throw new InvalidDataException("Source coherence lengths require STAROPT project version 42.");
+        if (project.FormatVersion < 41 && RequiresNscGaussianOrRayCounts(project.NonSequentialDocument))
+            throw new InvalidDataException("NSC Gaussian scattering and explicit ray-source counts require STAROPT project version 41.");
+        if (project.FormatVersion < 40 && configurations.Any(optic => optic.MeritAnalysisContext is not null))
+            throw new InvalidDataException("Saved merit analysis inputs require STAROPT project version 40.");
+        if (project.FormatVersion < 39 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is SourceFilamentParameters) == true)
+            throw new InvalidDataException("Filament sources require STAROPT project version 39.");
+        if (project.FormatVersion < 38 && RequiresExtendedSystemRows(project.OperandRows))
+            throw new InvalidDataException("Extended configuration system rows require STAROPT project version 38.");
+        if (project.FormatVersion < 37 && RequiresNscFaceCoatings(project.NonSequentialDocument))
+            throw new InvalidDataException("NSC face coatings and disabled surface scattering require STAROPT project version 37.");
         if (project.FormatVersion < 36 && RequiresNscEmissionFormat(configurations, project.NonSequentialDocument))
             throw new InvalidDataException("NSC emission distributions, detector angle ranges, and reverse port conventions require STAROPT project version 36.");
         if (project.FormatVersion < 35 && RequiresMixedGroupFormat(configurations, project.NonSequentialDocument))
@@ -359,6 +390,9 @@ public static class StarOptProjectStore
             nonSequentialDocument, project.OperandRows, project.OperandVariables, project.OperandPickups);
     }
 
+    private static bool RequiresExtendedSystemRows(IReadOnlyList<MultiConfigurationOperand>? rows) =>
+        rows?.Any(row => (int)row.Kind >= (int)MultiConfigurationOperandKind.VignetteDecenterX) == true;
+
     private static bool RequiresMaterialRowsOrZeroSemiDiameters(StarOptProjectDocument document) =>
         document.OperandRows?.Any(row => row.Kind == MultiConfigurationOperandKind.Material) == true
         || document.Configurations.Any(optic => optic.SurfaceGroup.Items.Any(surface => surface.SemiDiameter == 0));
@@ -404,6 +438,15 @@ public static class StarOptProjectStore
     private static bool RequiresNonSequentialPhysics(NonSequentialDocument? document) => document is not null &&
         (document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection
         || document.Objects.Any(o => o.Parameters is SourceParameters { Physics: not null } or SourceParameters { WavelengthNumber: 0 } or DetectorRectangleParameters { NormalizeCoherentPower: true }));
+
+    private static bool RequiresNscGaussianOrRayCounts(NonSequentialDocument? document) => document?.Objects.Any(o =>
+        o.Parameters.GaussianScattering is not null || o.Parameters is SourceParameters { AnalysisRayCount: > 1_000_000 }
+        or SourceRayParameters { LayoutRayCount: not 1 }
+        or SourceRayParameters { AnalysisRayCount: not 1 }) == true;
+
+    private static bool RequiresNscFaceCoatings(NonSequentialDocument? document) => document is not null
+        && (!document.TraceSettings.TraceSurfaceScattering
+            || document.Objects.Any(o => o.Parameters is MeshObjectParameters { IdealCoatings: not null }));
 
     private static byte[] BuildHeader(ReadOnlySpan<byte> json, int compressedLength, ushort containerVersion)
     {

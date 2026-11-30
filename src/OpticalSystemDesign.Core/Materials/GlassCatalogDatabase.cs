@@ -51,6 +51,7 @@ internal sealed class GlassCatalogDatabase
     public IReadOnlyList<string> Manufacturers { get; }
 
     public int Count => _qualified.Count;
+    internal IEnumerable<string> QualifiedNames => _qualified.Keys;
 
     public bool TryResolve(
         string name,

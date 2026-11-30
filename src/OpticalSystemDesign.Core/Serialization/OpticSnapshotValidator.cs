@@ -10,7 +10,7 @@ namespace OpticalSystemDesign.Core.Serialization;
 public static class OpticSnapshotValidator
 {
     public const int MinimumSupportedSchemaVersion = 1;
-    public const int CurrentSchemaVersion = 11;
+    public const int CurrentSchemaVersion = 14;
 
     internal static bool HasDynamicVariables(OpticSnapshot snapshot)
     {
@@ -137,6 +137,11 @@ public static class OpticSnapshotValidator
         // Preserve imported compatibility rows; locally authored executable rows remain executable.
         if (ZemaxOperandRegistry.IsCoatingLayerConstraint(operand.Type.ToUpperInvariant())) return false;
         if (ZemaxOperandRegistry.IsGradientIndexControl(operand.Type.ToUpperInvariant())) return false;
+        if (operand.Type.ToUpperInvariant() is "GBSD" or "GBSP" or "GBSR" or "GBSS" or "GBSW") return false;
+        if (operand.Type.ToUpperInvariant() is "BIOC" or "BIOD") return false;
+        if (operand.Type.ToUpperInvariant() is "RGLA" or "DISC") return false;
+        if (operand.Type.ToUpperInvariant() is "POWF" or "POWP" or "POPD" or "POPI" or "FICP" or "ZPLM") return false;
+        if (operand.Type.ToUpperInvariant() is "GPRT" or "GPRX" or "GPRY" or "GAOI" or "GPSX" or "GPSY" or "GPIM") return false;
         if (operand.Type.ToUpperInvariant() is "MCOV" or "MCOG" or "MCOL" or "CONF" or "ZTHI" or "SVIG" or "CODA" or "RRET" or "HYLD" or "BFSD" or "TSAG") return false;
         if (operand.Type.ToUpperInvariant() is "RELI" or "EFNO" or "DIST" or "DISA" or "MECA" or "ZERN" or "FDMO" or "FDRE" or "SPHS" or "PSLP" or "DPHS" or "QSLP" or "DENC" or "DENF" or "SSAG" or "SSLP" or "SCRV" or "GENC" or "GENF" or "ERFP" or "PRIM" or "IMSF" or "VOLU" or "TMAS" or "DSAG" or "DSLP" or "DCRV") return false;
         if (operand.Type.ToUpperInvariant() is "TCVA" or "TCGT" or "TCLT")
@@ -169,6 +174,14 @@ public static class OpticSnapshotValidator
         }
 
         RequireText(snapshot.Name, "$.name");
+        if (snapshot.SchemaVersion < 14 && snapshot.MeritAnalysisContext?.ZplMacros is not null)
+            Invalid("$.schemaVersion", "saved ZPL macros require schema 14");
+        if (snapshot.SchemaVersion < 13 && snapshot.MeritAnalysisContext?.PhysicalOptics is not null)
+            Invalid("$.schemaVersion", "physical-optics settings require schema 13");
+        if (snapshot.SchemaVersion < 12 && snapshot.MeritAnalysisContext is not null)
+            Invalid("$.schemaVersion", "saved merit analysis inputs require schema 12");
+        try { snapshot.MeritAnalysisContext?.Validate(); }
+        catch (ArgumentException exception) { Invalid("$.meritAnalysisContext", exception.Message); }
         if (snapshot.SchemaVersion < 11 && HasDynamicVariables(snapshot)) Invalid("$.schemaVersion", "model glasses and dynamic coordinate solves require schema 11");
         if (!Enum.IsDefined(snapshot.LensLengthUnit)) Invalid("$.lensLengthUnit", "unknown prescription length unit");
         if (snapshot.SchemaVersion < 9 && snapshot.LensLengthUnit != LensLengthUnit.Millimeter)

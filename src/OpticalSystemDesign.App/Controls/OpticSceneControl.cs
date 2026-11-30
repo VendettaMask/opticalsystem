@@ -1345,11 +1345,19 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
 
             if (frontProfile is not null && backProfile is not null)
             {
-                var frontSpan = project(frontProfile[^1]) - project(frontProfile[0]);
+                // The optical profiles can have different clear apertures. Follow
+                // the actual body rims and include their flat shoulders.
+                var axis = project(frontProfile[^1]) - project(frontProfile[0]);
+                var frontEnds = RimProfileEnds(element.FrontRim, axis, project);
+                var backEnds = RimProfileEnds(element.BackRim, axis, project);
                 var backSpan = project(backProfile[^1]) - project(backProfile[0]);
-                var reversed = frontSpan.X * backSpan.X + frontSpan.Y * backSpan.Y < 0;
-                DrawSegment3D(context, edgePen, frontProfile[0], reversed ? backProfile[^1] : backProfile[0], project, false);
-                DrawSegment3D(context, edgePen, frontProfile[^1], reversed ? backProfile[0] : backProfile[^1], project, false);
+                var reversed = axis.X * backSpan.X + axis.Y * backSpan.Y < 0;
+                DrawSegment3D(context, edgePen, frontProfile[0], frontEnds.Start, project, false);
+                DrawSegment3D(context, edgePen, frontProfile[^1], frontEnds.End, project, false);
+                DrawSegment3D(context, edgePen, reversed ? backProfile[^1] : backProfile[0], backEnds.Start, project, false);
+                DrawSegment3D(context, edgePen, reversed ? backProfile[0] : backProfile[^1], backEnds.End, project, false);
+                DrawSegment3D(context, edgePen, frontEnds.Start, backEnds.Start, project, false);
+                DrawSegment3D(context, edgePen, frontEnds.End, backEnds.End, project, false);
                 continue;
             }
             var quarter = Math.Max(1, (count - 1) / 4);
@@ -1365,6 +1373,17 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
                     cutawayEnabled);
             }
         }
+    }
+
+    private static (Layout3DPoint Start, Layout3DPoint End) RimProfileEnds(
+        IReadOnlyList<Layout3DPoint> rim, Vector axis, Func<Layout3DPoint, Point> project)
+    {
+        double Position(Layout3DPoint point)
+        {
+            var projected = project(point);
+            return projected.X * axis.X + projected.Y * axis.Y;
+        }
+        return (rim.MinBy(Position)!, rim.MaxBy(Position)!);
     }
 
     // In a principal side view a circular rim collapses to a chord through the

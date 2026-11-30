@@ -6,6 +6,12 @@ internal static class OpticSnapshotMigration
 {
     public static OpticSnapshot Upgrade(OpticSnapshot snapshot)
     {
+        if (snapshot.SchemaVersion < 14 && snapshot.MeritAnalysisContext?.ZplMacros is not null)
+            throw new InvalidDataException("Saved ZPL macros require snapshot schema 14.");
+        if (snapshot.SchemaVersion < 13 && snapshot.MeritAnalysisContext?.PhysicalOptics is not null)
+            throw new InvalidDataException("Physical-optics settings require snapshot schema 13.");
+        if (snapshot.SchemaVersion < 12 && snapshot.MeritAnalysisContext is not null)
+            throw new InvalidDataException("Saved merit analysis inputs require snapshot schema 12.");
         if (snapshot.SchemaVersion < 11 && snapshot.Surfaces?.Any(s => s?.Placement?.Break?.Return is not null) == true)
             throw new InvalidDataException("Coordinate frame returns require snapshot schema 11.");
         if (snapshot.SchemaVersion < 11 && OpticSnapshotValidator.HasDynamicVariables(snapshot))
@@ -16,7 +22,7 @@ internal static class OpticSnapshotMigration
             return snapshot;
         }
 
-        var migrateLegacySchema = snapshot.SchemaVersion < OpticSnapshotValidator.CurrentSchemaVersion;
+        var migrateLegacySchema = snapshot.SchemaVersion < 11;
         var surfaces = migrateLegacySchema
             ? snapshot.Surfaces?.Select((surface, index) =>
             {

@@ -1,0 +1,51 @@
+{
+  "CompletedUtc": "2026-11-30T06:47:03.9235742Z",
+  "Scope": "24 newly executable, restricted merit operands; no new native capture",
+  "RegistryTotal": 383,
+  "RegistryExecutable": 365,
+  "RegistryReserved": 18,
+  "FunctionalPending": 11,
+  "DefinitionPending": 2,
+  "Unused": 5,
+  "Tests": {
+    "Total": 389,
+    "Passed": 389,
+    "Failed": 0,
+    "Skipped": 0
+  },
+  "ExcludedKnownFailure": "PresentationLocalizationTests.RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly",
+  "Assemblies": [
+    {
+      "File": "OpticalSystemDesign.App.dll",
+      "AppSha256": "1A8D9A3D036BFA1D40C85CFED4ECBD41C3502F59C3247D734113A7EAB2CADA55",
+      "TestedSha256": "1A8D9A3D036BFA1D40C85CFED4ECBD41C3502F59C3247D734113A7EAB2CADA55",
+      "Equal": true
+    },
+    {
+      "File": "OpticalSystemDesign.Application.dll",
+      "AppSha256": "D469F5A51DFA81767A97AF9ED5E401B703D1F9F2D687E8DF2FADDCFB99B3CFDF",
+      "TestedSha256": "D469F5A51DFA81767A97AF9ED5E401B703D1F9F2D687E8DF2FADDCFB99B3CFDF",
+      "Equal": true
+    },
+    {
+      "File": "OpticalSystemDesign.Core.dll",
+      "AppSha256": "8AD75E87BD99C7727C2145D23A96519428F0FDF1235A5207CCBCF2A9355C6780",
+      "TestedSha256": "8AD75E87BD99C7727C2145D23A96519428F0FDF1235A5207CCBCF2A9355C6780",
+      "Equal": true
+    }
+  ],
+  "SourceFixture": {
+    "File": "src/OpticalSystemDesign.App/Assets/SequentialExamples/Miscellaneous/Elliptical reflector 320 degree light cone .zmx",
+    "Sha256": "7ABBD48E52C9F2C9473411D28FA8AFAC3EC212C89F62783FDA74C2364BA7383C"
+  },
+  "ProductOutput": "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0",
+  "NoUiLaunch": true,
+  "ProductInputsSha256": "4b900b69ab049ebd0d7fbfb9566f222bb5846db5895980eee970d1b3f3519637",
+  "BuildReceiptUtc": "2026-11-30T06:44:57.6739838Z",
+  "UiFollowupTests": {
+    "Total": 31,
+    "Passed": 31,
+    "Failed": 0,
+    "Scope": "Current App UI follow-up after concurrent resource update; not an independent additional count"
+  }
+}

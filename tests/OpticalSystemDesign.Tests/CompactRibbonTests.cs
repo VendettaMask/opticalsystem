@@ -29,6 +29,53 @@ public sealed class CompactRibbonTests
     }
 
     [Theory]
+    [InlineData("Light")]
+    [InlineData("Dark")]
+    [InlineData("Lumen")]
+    [InlineData("Pixel")]
+    [InlineData("Isekai")]
+    public async Task RibbonTabLabelsFollowTheConfiguredFontShape(string theme)
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(CompactRibbonTests));
+        await session.Dispatch(() =>
+        {
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, theme);
+            var reference = new TextBlock { Text = "文件(F)" };
+            var items = new[] { "文件", "设置" }.Select(title =>
+                (TabItem)Invoke("RibbonTab", title, new Border())).ToArray();
+            var tabs = new TabControl { ItemsSource = items, SelectedIndex = 0 };
+            var window = new Window { Width = 600, Height = 250,
+                Content = new StackPanel { Children = { MainWindow.BuildRibbonFrame(tabs), reference } } };
+            try
+            {
+                window.Show();
+                foreach (var shape in new[] { "Bold", "Italic", "BoldItalic", "Regular" })
+                {
+                    DisplayTypography.Configure(new AppSettings { Theme = theme, FontShape = shape });
+                    DisplayTypography.ApplyRecursively(window, AppSettings.DefaultFontSize);
+                    tabs.SelectedIndex = 1 - tabs.SelectedIndex;
+                    Tick(window);
+                    foreach (var item in items)
+                    {
+                        var label = Assert.IsType<Avalonia.Controls.Primitives.AccessText>(item.Header);
+                        reference.Text = label.Text!.Replace("_", "");
+                        Assert.Equal(window.FontWeight, label.FontWeight);
+                        Assert.Equal(window.FontStyle, label.FontStyle);
+                        Assert.Equal(Faces(reference), Faces(label));
+                    }
+                }
+            }
+            finally { window.Close(); DisplayTypography.Configure(new AppSettings()); }
+        }, CancellationToken.None);
+
+        static (string, FontWeight, FontSimulations)[] Faces(TextBlock text) =>
+            text.TextLayout.TextLines.SelectMany(line => line.TextRuns)
+                .OfType<Avalonia.Media.TextFormatting.ShapedTextRun>()
+                .Select(run => run.GlyphRun.GlyphTypeface)
+                .Select(face => (face.FamilyName, face.Weight, face.FontSimulations)).ToArray();
+    }
+
+    [Theory]
     [InlineData("Light", 736, 13)]
     [InlineData("Light", 640, 13)]
     [InlineData("Light", 640, 18)]

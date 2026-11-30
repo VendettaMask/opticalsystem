@@ -27,6 +27,7 @@ public sealed class AnalysisSettingsFooterLayoutTests
     [Theory]
     [InlineData("Spot Diagram")]
     [InlineData("Image Simulation")]
+    [InlineData("Physical Optics Propagation")]
     public async Task SettingsActionsAreCompactCenteredAndGrowWithLargerText(string analysisName)
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(AnalysisSettingsFooterLayoutTests));

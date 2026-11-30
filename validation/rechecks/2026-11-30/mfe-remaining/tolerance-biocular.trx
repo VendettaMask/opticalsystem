@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d2509bd8-c84c-42ee-8e0e-d14177484e51" name="optics@LAPTOP-G4BBBCS0 2026-11-30 13:26:57" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T13:26:57.1261508+08:00" queuing="2026-11-30T13:26:57.1261510+08:00" start="2026-11-30T13:26:51.2662856+08:00" finish="2026-11-30T13:26:58.3970628+08:00" />
+  <TestSettings name="default" id="6b26b7af-8358-40ce-b969-ba7dfc0a5f49">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_13_26_57" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b22f4014-d17a-42fe-956f-e5d19c2b3b0d" testId="218944c0-fa0f-12e3-23ea-676d76f7b060" testName="OpticalSystemDesign.Tests.BiocularOperandTests.ActualRightChiefRayIsMatchedToTheLeftImagePoint(code: &quot;BIOC&quot;, x: -0.25, y: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1244540" startTime="2026-11-30T13:26:55.6064983+08:00" endTime="2026-11-30T13:26:55.6938884+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b22f4014-d17a-42fe-956f-e5d19c2b3b0d" />
+    <UnitTestResult executionId="fe3d40f5-9971-4ade-acfc-7350d5466612" testId="d203d367-03f1-b78f-c2f8-93dc85d889f6" testName="OpticalSystemDesign.Tests.ToleranceOperandTests.InvalidFileAndUnsupportedJointModeRemainExplicit" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1821219" startTime="2026-11-30T13:26:57.1723800+08:00" endTime="2026-11-30T13:26:57.3542697+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe3d40f5-9971-4ade-acfc-7350d5466612" />
+    <UnitTestResult executionId="ad9a828f-7680-4147-a25b-20bdd7c5a139" testId="45576464-a672-f7c0-24b4-81a0d4bb8703" testName="OpticalSystemDesign.Tests.ToleranceOperandTests.SavedPlanUsesTheSameUnformattedSensitivityValuesAsTheFormalStudy" computerName="LAPTOP-G4BBBCS0" duration="00:00:01.6053827" startTime="2026-11-30T13:26:55.6033059+08:00" endTime="2026-11-30T13:26:57.1719561+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ad9a828f-7680-4147-a25b-20bdd7c5a139" />
+    <UnitTestResult executionId="e0dfb9e0-6102-4f2f-b94f-8cd15876acd4" testId="d982c884-20df-009b-415f-939edb987255" testName="OpticalSystemDesign.Tests.ToleranceOperandTests.OrdinaryToleranceRunCapturesThePlanAndCanBeUndone" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.9633628" startTime="2026-11-30T13:26:57.3545555+08:00" endTime="2026-11-30T13:26:58.3181090+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e0dfb9e0-6102-4f2f-b94f-8cd15876acd4" />
+    <UnitTestResult executionId="c7641b30-8d79-4e22-b64f-6867516271d0" testId="9a017732-fd07-9c33-7ed2-d09da5f421c5" testName="OpticalSystemDesign.Tests.BiocularOperandTests.ActualRightChiefRayIsMatchedToTheLeftImagePoint(code: &quot;BIOD&quot;, x: 0, y: 0.5)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0019972" startTime="2026-11-30T13:26:55.7076794+08:00" endTime="2026-11-30T13:26:55.7077964+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c7641b30-8d79-4e22-b64f-6867516271d0" />
+    <UnitTestResult executionId="fe8f95de-44d8-4766-ab24-9592d8d12fd7" testId="01be530d-3d92-8536-adcc-31e38bc791ab" testName="OpticalSystemDesign.Tests.BiocularOperandTests.DirectionCosinesAndAnglesDescribeTheSameFieldAndDoNotMutateTheConfigurations" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1137972" startTime="2026-11-30T13:26:55.7102073+08:00" endTime="2026-11-30T13:26:55.8135553+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe8f95de-44d8-4766-ab24-9592d8d12fd7" />
+    <UnitTestResult executionId="0b8a1778-bcf0-4ba4-85d1-d2548b567b40" testId="ee8fca35-9f0f-269b-3d96-bb5390826ae9" testName="OpticalSystemDesign.Tests.BiocularOperandTests.NativeProjectPreservesTheCrossConfigurationEvaluation(code: &quot;BIOD&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0098332" startTime="2026-11-30T13:26:56.1176101+08:00" endTime="2026-11-30T13:26:56.1276423+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0b8a1778-bcf0-4ba4-85d1-d2548b567b40" />
+    <UnitTestResult executionId="b55bced2-8cef-45b8-abc2-6b7f60026a92" testId="fb188bec-750b-0e39-5565-ea980644ec9e" testName="OpticalSystemDesign.Tests.BiocularOperandTests.MissingConfigurationInvalidCosinesAndBlockedRaysAreErrors" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0025769" startTime="2026-11-30T13:26:55.7098575+08:00" endTime="2026-11-30T13:26:55.7099579+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b55bced2-8cef-45b8-abc2-6b7f60026a92" />
+    <UnitTestResult executionId="5f684f7a-9ba8-4910-a589-e7a800f0d71e" testId="f0b99913-b404-46e0-dabd-29364e60b119" testName="OpticalSystemDesign.Tests.BiocularOperandTests.NativeProjectPreservesTheCrossConfigurationEvaluation(code: &quot;BIOC&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.2992767" startTime="2026-11-30T13:26:55.8147206+08:00" endTime="2026-11-30T13:26:56.1165807+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5f684f7a-9ba8-4910-a589-e7a800f0d71e" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.ToleranceOperandTests.InvalidFileAndUnsupportedJointModeRemainExplicit" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d203d367-03f1-b78f-c2f8-93dc85d889f6">
+      <Execution id="fe3d40f5-9971-4ade-acfc-7350d5466612" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ToleranceOperandTests" name="InvalidFileAndUnsupportedJointModeRemainExplicit" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.BiocularOperandTests.ActualRightChiefRayIsMatchedToTheLeftImagePoint(code: &quot;BIOD&quot;, x: 0, y: 0.5)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9a017732-fd07-9c33-7ed2-d09da5f421c5">
+      <Execution id="c7641b30-8d79-4e22-b64f-6867516271d0" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.BiocularOperandTests" name="ActualRightChiefRayIsMatchedToTheLeftImagePoint" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.BiocularOperandTests.NativeProjectPreservesTheCrossConfigurationEvaluation(code: &quot;BIOC&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f0b99913-b404-46e0-dabd-29364e60b119">
+      <Execution id="5f684f7a-9ba8-4910-a589-e7a800f0d71e" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.BiocularOperandTests" name="NativeProjectPreservesTheCrossConfigurationEvaluation" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ToleranceOperandTests.SavedPlanUsesTheSameUnformattedSensitivityValuesAsTheFormalStudy" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="45576464-a672-f7c0-24b4-81a0d4bb8703">
+      <Execution id="ad9a828f-7680-4147-a25b-20bdd7c5a139" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ToleranceOperandTests" name="SavedPlanUsesTheSameUnformattedSensitivityValuesAsTheFormalStudy" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.BiocularOperandTests.NativeProjectPreservesTheCrossConfigurationEvaluation(code: &quot;BIOD&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="ee8fca35-9f0f-269b-3d96-bb5390826ae9">
+      <Execution id="0b8a1778-bcf0-4ba4-85d1-d2548b567b40" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.BiocularOperandTests" name="NativeProjectPreservesTheCrossConfigurationEvaluation" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ToleranceOperandTests.OrdinaryToleranceRunCapturesThePlanAndCanBeUndone" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d982c884-20df-009b-415f-939edb987255">
+      <Execution id="e0dfb9e0-6102-4f2f-b94f-8cd15876acd4" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ToleranceOperandTests" name="OrdinaryToleranceRunCapturesThePlanAndCanBeUndone" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.BiocularOperandTests.DirectionCosinesAndAnglesDescribeTheSameFieldAndDoNotMutateTheConfigurations" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="01be530d-3d92-8536-adcc-31e38bc791ab">
+      <Execution id="fe8f95de-44d8-4766-ab24-9592d8d12fd7" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.BiocularOperandTests" name="DirectionCosinesAndAnglesDescribeTheSameFieldAndDoNotMutateTheConfigurations" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.BiocularOperandTests.ActualRightChiefRayIsMatchedToTheLeftImagePoint(code: &quot;BIOC&quot;, x: -0.25, y: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="218944c0-fa0f-12e3-23ea-676d76f7b060">
+      <Execution id="b22f4014-d17a-42fe-956f-e5d19c2b3b0d" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.BiocularOperandTests" name="ActualRightChiefRayIsMatchedToTheLeftImagePoint" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.BiocularOperandTests.MissingConfigurationInvalidCosinesAndBlockedRaysAreErrors" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fb188bec-750b-0e39-5565-ea980644ec9e">
+      <Execution id="b55bced2-8cef-45b8-abc2-6b7f60026a92" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.BiocularOperandTests" name="MissingConfigurationInvalidCosinesAndBlockedRaysAreErrors" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="218944c0-fa0f-12e3-23ea-676d76f7b060" executionId="b22f4014-d17a-42fe-956f-e5d19c2b3b0d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d203d367-03f1-b78f-c2f8-93dc85d889f6" executionId="fe3d40f5-9971-4ade-acfc-7350d5466612" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="45576464-a672-f7c0-24b4-81a0d4bb8703" executionId="ad9a828f-7680-4147-a25b-20bdd7c5a139" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d982c884-20df-009b-415f-939edb987255" executionId="e0dfb9e0-6102-4f2f-b94f-8cd15876acd4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9a017732-fd07-9c33-7ed2-d09da5f421c5" executionId="c7641b30-8d79-4e22-b64f-6867516271d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="01be530d-3d92-8536-adcc-31e38bc791ab" executionId="fe8f95de-44d8-4766-ab24-9592d8d12fd7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ee8fca35-9f0f-269b-3d96-bb5390826ae9" executionId="0b8a1778-bcf0-4ba4-85d1-d2548b567b40" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fb188bec-750b-0e39-5565-ea980644ec9e" executionId="b55bced2-8cef-45b8-abc2-6b7f60026a92" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f0b99913-b404-46e0-dabd-29364e60b119" executionId="5f684f7a-9ba8-4910-a589-e7a800f0d71e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="9" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.86]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.92]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.97]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.77]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

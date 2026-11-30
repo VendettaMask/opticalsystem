@@ -1,0 +1,167 @@
+{
+  "Date": "2026-11-30",
+  "Scope": "NSC coherence length, imported coherence groups and localization regressions",
+  "Files": 106,
+  "PureFiles": 64,
+  "ExecutablePureFiles": 19,
+  "PendingPureFiles": 45,
+  "OriginalSourceHashesMatched": 106,
+  "NewExecutableFiles": [
+    "Coherence Interference and Diffraction/Interference Example 3- Coherence Length Reduces Fringe Visibility.ZMX"
+  ],
+  "Tests": {
+    "Unique": 133,
+    "Passed": 133,
+    "Failed": 0,
+    "FinalBuildChecks": 21,
+    "Runs": [
+      {
+        "Run": "coherence-boundaries.trx",
+        "Total": 20,
+        "Passed": 19,
+        "Failed": 1
+      },
+      {
+        "Run": "coherence-final.trx",
+        "Total": 21,
+        "Passed": 21,
+        "Failed": 0
+      },
+      {
+        "Run": "coherence-focused.trx",
+        "Total": 55,
+        "Passed": 55,
+        "Failed": 0
+      },
+      {
+        "Run": "coherence-integration.trx",
+        "Total": 75,
+        "Passed": 73,
+        "Failed": 2
+      },
+      {
+        "Run": "coherence-localization-repair.trx",
+        "Total": 2,
+        "Passed": 1,
+        "Failed": 1
+      },
+      {
+        "Run": "coherence-ui-final.trx",
+        "Total": 46,
+        "Passed": 46,
+        "Failed": 0
+      }
+    ]
+  },
+  "Traces": [
+    {
+      "Mode": "original settings",
+      "TotalBranchCount": 100000,
+      "TotalSegmentCount": 300000,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.9999999999961675,
+        "DetectorPowerWatts": 1.9999999999961675,
+        "AbsorbedPowerWatts": 0,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 1.9999999999961675
+      },
+      "Detectors": [
+        {
+          "DetectorName": "zero distance",
+          "TotalPowerWatts": 2.000000000000014
+        },
+        {
+          "DetectorName": "3/4 coherence length",
+          "TotalPowerWatts": 2.000000000000014
+        },
+        {
+          "DetectorName": "coherence length",
+          "TotalPowerWatts": 2.0000000000000036
+        }
+      ]
+    },
+    {
+      "Mode": "coherent detection enabled",
+      "TotalBranchCount": 100000,
+      "TotalSegmentCount": 300000,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.9999999999961675,
+        "DetectorPowerWatts": 1.9999999999961675,
+        "AbsorbedPowerWatts": 0,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 1.9999999999961675
+      },
+      "Detectors": [
+        {
+          "DetectorName": "zero distance",
+          "TotalPowerWatts": 2.000000000000014,
+          "CoherentPower": 1.0726026701443951
+        },
+        {
+          "DetectorName": "3/4 coherence length",
+          "TotalPowerWatts": 2.000000000000014,
+          "CoherentPower": 0.5860890611878835
+        },
+        {
+          "DetectorName": "coherence length",
+          "TotalPowerWatts": 2.0000000000000036,
+          "CoherentPower": 0.5197264654483343
+        }
+      ]
+    }
+  ],
+  "BinaryIdentities": {
+    "OpticalSystemDesign.Core.dll": {
+      "ProductSha256": "0745b5724e62f4ed0e86b5851869a95dc3d16e6eae45b075015885c46025f0f9",
+      "TestSha256": "0745b5724e62f4ed0e86b5851869a95dc3d16e6eae45b075015885c46025f0f9",
+      "Equal": true
+    },
+    "OpticalSystemDesign.Application.dll": {
+      "ProductSha256": "222021a9e36b73007d96f4eea53323dcc122b4fba010dbc48d547f944d1ee981",
+      "TestSha256": "222021a9e36b73007d96f4eea53323dcc122b4fba010dbc48d547f944d1ee981",
+      "Equal": true
+    },
+    "OpticalSystemDesign.App.dll": {
+      "ProductSha256": "de4ab1887f30cfad71f5fe0d89bf0593f2c22fd82a6edf36e7e819f3f4fd66b1",
+      "TestSha256": "de4ab1887f30cfad71f5fe0d89bf0593f2c22fd82a6edf36e7e819f3f4fd66b1",
+      "Equal": true
+    }
+  },
+  "Prepare": {
+    "Action": "Prepare",
+    "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+    "Executable": "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+    "ProductVersion": "1.0.4+6b632510cd797a138e0e802fa2568b6910b4d954",
+    "BuiltUtc": "2026-11-30T07:04:58.9543669Z",
+    "Samples": 95,
+    "Windows": 464,
+    "AlreadyRunning": false,
+    "Rebuilt": true
+  },
+  "Verify": {
+    "Action": "Verify",
+    "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+    "Executable": "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+    "ProductVersion": "1.0.4+6b632510cd797a138e0e802fa2568b6910b4d954",
+    "BuiltUtc": "2026-11-30T07:04:58.9543669Z",
+    "Samples": 95,
+    "Windows": 464,
+    "AlreadyRunning": false,
+    "Rebuilt": false
+  },
+  "Formats": {
+    "CoherenceProject": 42,
+    "FiniteCoherenceDatabase": 3,
+    "LegacyScalarDatabase": 1,
+    "LegacyJonesDatabase": 2
+  },
+  "IndependentPixelNumericalParity": "Pending",
+  "Boundaries": [
+    "Uniform phase-only wavelength bandwidth; central wavelengths retain material/geometry/bin identity.",
+    "Positive carrier bandwidth requires nonzero L greater than half the largest emitted central wavelength.",
+    "Imported sources share one explicit group; different nominal bands remain separate; saved groups are not automatically migrated.",
+    "Initial UI localization failures and opaque-name test correction are retained; final verdicts all pass."
+  ]
+}

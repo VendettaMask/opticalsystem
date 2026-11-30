@@ -673,12 +673,18 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         }
         var frame = frames
             .Single(item => item.DetectorId == request.DetectorId);
+        // PSF wavelength numbers select a physical wavelength. Duplicate editor
+        // rows retain their identities but use the accumulator's canonical bin.
+        var dataRequest = request;
+        if (detector.PsfWavelengthNumber > 0 && request.WavelengthNumber > 0 && request.WavelengthNumber <= document.Wavelengths.Count)
+            dataRequest = request with { WavelengthNumber = new NonSequentialWavelengthIndex(document.Wavelengths)
+                .FindNumber(document.Wavelengths[request.WavelengthNumber - 1].Nanometers) };
         NonSequentialFieldView? fieldView = null;
         double[] values;
         if (request.DataType is NonSequentialDetectorDataType.FieldReal or NonSequentialDetectorDataType.FieldImaginary
             or NonSequentialDetectorDataType.FieldMagnitude or NonSequentialDetectorDataType.FieldPhase)
         {
-            if (!document.TraceSettings.CoherentDetection || request.Space != NonSequentialDetectorSpace.Position)
+            if ((!document.TraceSettings.CoherentDetection && detector.PsfWavelengthNumber == 0) || request.Space != NonSequentialDetectorSpace.Position)
                 throw new InvalidOperationException("复振幅/相位需要相干追迹数据库和位置空间。");
             if (request.WavelengthNumber < 1 || request.WavelengthNumber > document.Wavelengths.Count)
                 throw new ArgumentException("复振幅/相位必须选择单个波长。");
@@ -694,12 +700,15 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                 NonSequentialDetectorDataType.FieldMagnitude => NonSequentialFieldViewKind.Magnitude,
                 _ => NonSequentialFieldViewKind.PhaseDegrees
             };
-            fieldView = NonSequentialFieldViewBuilder.Extract(frame, request.WavelengthNumber, group,
+            fieldView = NonSequentialFieldViewBuilder.Extract(frame, dataRequest.WavelengthNumber, group,
                 request.CoherentMode, request.FieldComponent, kind, cancellationToken);
+            if (dataRequest.WavelengthNumber != request.WavelengthNumber)
+                fieldView = fieldView with { Selection = fieldView.Selection with { WavelengthNumber = request.WavelengthNumber } };
             values = fieldView.Values.ToArray();
         }
-        else values = BuildDetectorValues(frame, detector, request, cancellationToken,
-            document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection, document.TraceSettings.CoherentDetection);
+        else values = BuildDetectorValues(frame, detector, dataRequest, cancellationToken,
+            document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection,
+            document.TraceSettings.CoherentDetection || detector.PsfWavelengthNumber > 0);
         var xMin = request.Space == NonSequentialDetectorSpace.Position ? -detector.WidthMillimeters / 2 : detector.AngularXMinDegrees;
         var xMax = request.Space == NonSequentialDetectorSpace.Position ? detector.WidthMillimeters / 2 : detector.AngularXMaxDegrees;
         var yMin = request.Space == NonSequentialDetectorSpace.Position ? -detector.HeightMillimeters / 2 : detector.AngularYMinDegrees;

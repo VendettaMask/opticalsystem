@@ -22,13 +22,18 @@ namespace OpticalSystemDesign.App.Panels;
 
 public sealed partial class MultiConfigurationPanel
 {
-    private sealed record ParameterChoice(MultiConfigurationParameterKind Kind, string Label)
-    { public override string ToString() => UiLocalization.Text(Label); }
+    private sealed record ParameterChoice(MultiConfigurationParameterKind Kind, string Label, bool Global = false)
+    {
+        public bool IsDrawing => Kind is MultiConfigurationParameterKind.HideSurface or MultiConfigurationParameterKind.SkipRayDrawing;
+        public override string ToString() => UiLocalization.Text(Label);
+    }
     private sealed record OperandDisplay(MultiConfigurationOperandRowDto? Row, string Code, string[] Values, IReadOnlyList<double> NumericValues, int? ThicknessSurface = null)
     {
         public int ColorIndex => OperandRowColors.Category(Binding?.Kind);
         public string Number => Row?.Number.ToString(CultureInfo.InvariantCulture) ?? "—";
-        public string Surface => Row?.Kind is MultiConfigurationParameterKind.FieldX or MultiConfigurationParameterKind.FieldY or MultiConfigurationParameterKind.FieldWeight
+        public string Surface => Row?.Kind is MultiConfigurationParameterKind.PrimaryWavelength or MultiConfigurationParameterKind.StopSurface or MultiConfigurationParameterKind.FieldDefinition or MultiConfigurationParameterKind.AfocalImageSpace or MultiConfigurationParameterKind.ObjectSpaceTelecentric or MultiConfigurationParameterKind.ApodizationType or MultiConfigurationParameterKind.ApodizationFactor or MultiConfigurationParameterKind.ApertureType
+            ? "—" : Row?.Kind is MultiConfigurationParameterKind.FieldX or MultiConfigurationParameterKind.FieldY or MultiConfigurationParameterKind.FieldWeight
+            or MultiConfigurationParameterKind.VignetteDecenterX or MultiConfigurationParameterKind.VignetteDecenterY or MultiConfigurationParameterKind.VignetteCompressionX or MultiConfigurationParameterKind.VignetteCompressionY
             ? $"F{Row.SurfaceNumber}" : Row?.Kind is MultiConfigurationParameterKind.Wavelength or MultiConfigurationParameterKind.WavelengthWeight
             ? $"λ{Row.SurfaceNumber}" : Row?.ParameterNumber is { } parameter ? $"{Row.SurfaceNumber}/{parameter}"
             : (Row?.SurfaceNumber ?? ThicknessSurface)?.ToString(CultureInfo.InvariantCulture) ?? "—";
@@ -87,7 +92,28 @@ public sealed partial class MultiConfigurationPanel
             new ParameterChoice(MultiConfigurationParameterKind.FieldY, "YFIE · 视场 Y"),
             new ParameterChoice(MultiConfigurationParameterKind.FieldWeight, "FLWT · 视场权重"),
             new ParameterChoice(MultiConfigurationParameterKind.Wavelength, "WAVE · 波长（µm）"),
-            new ParameterChoice(MultiConfigurationParameterKind.WavelengthWeight, "WLWT · 波长权重")
+            new ParameterChoice(MultiConfigurationParameterKind.WavelengthWeight, "WLWT · 波长权重"),
+            new ParameterChoice(MultiConfigurationParameterKind.VignetteDecenterX, "FVDX · 渐晕 X 偏心"),
+            new ParameterChoice(MultiConfigurationParameterKind.VignetteDecenterY, "FVDY · 渐晕 Y 偏心"),
+            new ParameterChoice(MultiConfigurationParameterKind.VignetteCompressionX, "FVCX · 渐晕 X 压缩"),
+            new ParameterChoice(MultiConfigurationParameterKind.VignetteCompressionY, "FVCY · 渐晕 Y 压缩"),
+            new ParameterChoice(MultiConfigurationParameterKind.PrimaryWavelength, "PRWV · 主波长号", Global: true),
+            new ParameterChoice(MultiConfigurationParameterKind.StopSurface, "STPS · 光阑面号", Global: true),
+            new ParameterChoice(MultiConfigurationParameterKind.FieldDefinition, "FLTP · 视场类型", Global: true),
+            new ParameterChoice(MultiConfigurationParameterKind.AfocalImageSpace, "AFOC · 无焦像空间", Global: true),
+            new ParameterChoice(MultiConfigurationParameterKind.ObjectSpaceTelecentric, "TELE · 物方远心", Global: true),
+            new ParameterChoice(MultiConfigurationParameterKind.ApodizationType, "APDT · 变迹类型", Global: true),
+            new ParameterChoice(MultiConfigurationParameterKind.ApodizationFactor, "APDF · 变迹因子", Global: true),
+            new ParameterChoice(MultiConfigurationParameterKind.ApertureType, "SATP · 系统孔径类型", Global: true),
+            new ParameterChoice(MultiConfigurationParameterKind.HideSurface, "SDRW · 隐藏表面"),
+            new ParameterChoice(MultiConfigurationParameterKind.SkipRayDrawing, "SRTS · 跳过绘图节点")
+        };
+        _operandKind.SelectionChanged += (_, _) =>
+        {
+            var global = (_operandKind.SelectedItem as ParameterChoice)?.Global == true;
+            _operandSurface.IsReadOnly = global;
+            if (global) _operandSurface.Text = "—";
+            else if (_operandSurface.Text == "—") _operandSurface.Text = "1";
         };
         _operandKind.SelectedIndex = 0;
         AutomationProperties.SetName(_operandKind, "多配置行类型");
@@ -117,7 +143,8 @@ public sealed partial class MultiConfigurationPanel
         toolbar.Children.Add(ActionButton("新增行", "AddMultiConfigurationOperand", () =>
         {
             if (_operandKind.SelectedItem is not ParameterChoice choice) throw new InvalidOperationException("请选择行类型。");
-            var rows = Bindings(); rows.Add(new(choice.Kind, PositiveInteger(_operandSurface.Text, "表面号")));
+            var target = choice.Global || choice.IsDrawing && _operandSurface.Text?.Trim() == "0" ? 0 : PositiveInteger(_operandSurface.Text, "表面号");
+            var rows = Bindings(); rows.Add(new(choice.Kind, target));
             _configurations.ReplaceOperandRows(rows, _events.Revision);
             _operandGrid.SelectedItem = null;
         }));
@@ -300,6 +327,9 @@ public sealed partial class MultiConfigurationPanel
             selected.Row is not null && selected.Row.Kind != MultiConfigurationParameterKind.Material,
             selected.Row?.Kind == MultiConfigurationParameterKind.Material ? "材料行使用材料名称编辑。" :
             editable ? "厚度差异尚未登记为操作数行；可新增相同类型和表面号后设置变量或拾取。" : "APER 为只读系统孔径，请在系统选项中修改。");
+        if (selected.Row?.Kind is MultiConfigurationParameterKind.PrimaryWavelength or MultiConfigurationParameterKind.StopSurface or MultiConfigurationParameterKind.FieldDefinition or MultiConfigurationParameterKind.AfocalImageSpace or MultiConfigurationParameterKind.ObjectSpaceTelecentric or MultiConfigurationParameterKind.ApodizationType or MultiConfigurationParameterKind.ApertureType or MultiConfigurationParameterKind.HideSurface or MultiConfigurationParameterKind.SkipRayDrawing)
+            foreach (var control in _operandNumericControls.Where(c => c.Name is "SetMultiConfigurationVariable" or "ClearMultiConfigurationVariable"))
+                ControlAvailability.Set(control, false, "离散系统行仅支持固定值或拾取。");
         _applyOperandValue!.Content = selected.Row?.Kind == MultiConfigurationParameterKind.Material ? "应用材料" : "应用数值";
         if (!int.TryParse(_operandConfiguration.Text, out var number) || number < 1 || number > selected.Values.Length)
         {
@@ -329,6 +359,20 @@ public sealed partial class MultiConfigurationPanel
             MultiConfigurationParameterKind.FieldWeight => "FLWT",
             MultiConfigurationParameterKind.Wavelength => "WAVE",
             MultiConfigurationParameterKind.WavelengthWeight => "WLWT",
+        MultiConfigurationParameterKind.VignetteDecenterX => "FVDX",
+        MultiConfigurationParameterKind.VignetteDecenterY => "FVDY",
+        MultiConfigurationParameterKind.VignetteCompressionX => "FVCX",
+        MultiConfigurationParameterKind.VignetteCompressionY => "FVCY",
+        MultiConfigurationParameterKind.PrimaryWavelength => "PRWV",
+        MultiConfigurationParameterKind.StopSurface => "STPS",
+        MultiConfigurationParameterKind.FieldDefinition => "FLTP",
+        MultiConfigurationParameterKind.AfocalImageSpace => "AFOC",
+        MultiConfigurationParameterKind.ObjectSpaceTelecentric => "TELE",
+        MultiConfigurationParameterKind.ApodizationType => "APDT",
+        MultiConfigurationParameterKind.ApodizationFactor => "APDF",
+        MultiConfigurationParameterKind.ApertureType => "SATP",
+        MultiConfigurationParameterKind.HideSurface => "SDRW",
+        MultiConfigurationParameterKind.SkipRayDrawing => "SRTS",
             MultiConfigurationParameterKind.ShapeCoefficient when selected.Row?.ParameterNumber is { } parameter => $"参数 {parameter}",
             MultiConfigurationParameterKind.ShapeCoefficient or MultiConfigurationParameterKind.GradientIndexCoefficient or MultiConfigurationParameterKind.ModelGlassCoefficient => $"系数 {selected.Binding.Parameter}",
             _ => "半口径（mm）"
@@ -355,6 +399,20 @@ public sealed partial class MultiConfigurationPanel
         MultiConfigurationParameterKind.FieldWeight => "FLWT",
         MultiConfigurationParameterKind.Wavelength => "WAVE",
         MultiConfigurationParameterKind.WavelengthWeight => "WLWT",
+        MultiConfigurationParameterKind.VignetteDecenterX => "FVDX",
+        MultiConfigurationParameterKind.VignetteDecenterY => "FVDY",
+        MultiConfigurationParameterKind.VignetteCompressionX => "FVCX",
+        MultiConfigurationParameterKind.VignetteCompressionY => "FVCY",
+        MultiConfigurationParameterKind.PrimaryWavelength => "PRWV",
+        MultiConfigurationParameterKind.StopSurface => "STPS",
+        MultiConfigurationParameterKind.FieldDefinition => "FLTP",
+        MultiConfigurationParameterKind.AfocalImageSpace => "AFOC",
+        MultiConfigurationParameterKind.ObjectSpaceTelecentric => "TELE",
+        MultiConfigurationParameterKind.ApodizationType => "APDT",
+        MultiConfigurationParameterKind.ApodizationFactor => "APDF",
+        MultiConfigurationParameterKind.ApertureType => "SATP",
+        MultiConfigurationParameterKind.HideSurface => "SDRW",
+        MultiConfigurationParameterKind.SkipRayDrawing => "SRTS",
         MultiConfigurationParameterKind.ModelGlassCoefficient => $"GLAS {row.Parameter}",
         _ => row.ParameterNumber.HasValue ? "PRAM" : $"PRAM {row.Parameter}"
     };

@@ -35,7 +35,9 @@ public sealed record OpticSnapshot(
     IReadOnlyList<string>? ImportVariableWarnings = null,
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
     OpticalSystemDesign.Core.Domain.LensLengthUnit LensLengthUnit = default,
-    string? SystemNotes = null);
+    string? SystemNotes = null,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    MeritAnalysisContext? MeritAnalysisContext = null);
 
 public sealed record PolarizationSnapshot(bool Unpolarized, double Jx, double Jy,
     double XPhaseDegrees, double YPhaseDegrees, string ReferenceAxis);

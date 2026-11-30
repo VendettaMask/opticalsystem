@@ -1,0 +1,259 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="1675c7ac-5e5e-4d5d-b5a0-19b550e1361c" name="optics@LAPTOP-G4BBBCS0 2026-11-30 15:34:47" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T15:34:47.1804967+08:00" queuing="2026-11-30T15:34:47.1804970+08:00" start="2026-11-30T15:34:43.3809847+08:00" finish="2026-11-30T15:34:47.5843098+08:00" />
+  <TestSettings name="default" id="64d29d6b-d9ad-4ce8-b17e-8b870cbd8d05">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_15_34_47" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="a9db20c9-432c-412c-beac-a90175a5cc9b" testId="b6dd2f1b-c9df-2cdc-2f71-95f29bbf07a3" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InvalidTemperaturesAreRejected(temperature: -1)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0022797" startTime="2026-11-30T15:34:47.1503367+08:00" endTime="2026-11-30T15:34:47.1524254+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a9db20c9-432c-412c-beac-a90175a5cc9b" />
+    <UnitTestResult executionId="ab9f2669-e719-4ec2-aede-fb2ed1b3c1d2" testId="7b2b2b2f-3803-36ef-f30b-06ad9753a323" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;domain&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002587" startTime="2026-11-30T15:34:47.1608778+08:00" endTime="2026-11-30T15:34:47.1612451+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ab9f2669-e719-4ec2-aede-fb2ed1b3c1d2" />
+    <UnitTestResult executionId="5d6c119f-0204-4c18-b377-32d1c26c5ff9" testId="95c8ed1e-6e04-cd8b-84dc-b6d8583d77b0" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedLumenSourceTracesAndReopensWithItsExactWeights" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0350066" startTime="2026-11-30T15:34:47.1753505+08:00" endTime="2026-11-30T15:34:47.2017446+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5d6c119f-0204-4c18-b377-32d1c26c5ff9">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.NotNull() Failure: Value is null</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedLumenSourceTracesAndReopensWithItsExactWeights() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialColorTemperatureTests.cs:line 96&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="33c37973-c394-426a-8b74-081318886bbf" testId="9663f127-1462-d26a-d3bf-4dbee0e8eb48" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 2, firstFace: 1, lastFace: 2)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004733" startTime="2026-11-30T15:34:47.1952744+08:00" endTime="2026-11-30T15:34:47.1955819+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="33c37973-c394-426a-8b74-081318886bbf" />
+    <UnitTestResult executionId="d6328a97-844c-432f-96d9-2c8c9fd73694" testId="1247967a-8ca4-6f2a-7fff-595808fb1f80" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InvalidTemperaturesAreRejected(temperature: ∞)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000206" startTime="2026-11-30T15:34:47.1611712+08:00" endTime="2026-11-30T15:34:47.1612037+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d6328a97-844c-432f-96d9-2c8c9fd73694" />
+    <UnitTestResult executionId="68540930-d9b0-4514-a43d-d4b0ce1b632a" testId="27374c0d-d543-a522-9e5e-756b17153779" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.NativeLensMapsItsFourIndependentRadiiWhileOriginalPsfDetectorRemainsBlocked" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0092914" startTime="2026-11-30T15:34:47.1979500+08:00" endTime="2026-11-30T15:34:47.2068064+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="68540930-d9b0-4514-a43d-d4b0ce1b632a" />
+    <UnitTestResult executionId="563c333b-ecd0-40e3-a174-50bde699d60c" testId="e7354efb-614c-5490-d527-65a11c50bd79" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(temperature: 2000, x: 0.52667699999999995, y: 0.41329700000000003)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004167" startTime="2026-11-30T15:34:47.1718368+08:00" endTime="2026-11-30T15:34:47.1719175+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="563c333b-ecd0-40e3-a174-50bde699d60c" />
+    <UnitTestResult executionId="62ec3769-87bb-4b64-a45c-51fa8d3a17bd" testId="5aef1620-93f2-9189-0333-87b967ffdc2e" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(temperature: 10000, x: 0.280698, y: 0.28830600000000001)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0015472" startTime="2026-11-30T15:34:47.1673003+08:00" endTime="2026-11-30T15:34:47.1679127+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62ec3769-87bb-4b64-a45c-51fa8d3a17bd">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.InRange() Failure: Value not in range&#xD;
+Range:  (0 - 5.0000000000000002E-05)&#xD;
+Actual: 6.4215410374712789E-05</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(Double temperature, Double x, Double y) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialColorTemperatureTests.cs:line 36&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3151f424-af86-4e78-93b3-e8dacc7fc8e1" testId="7777bc81-91ce-ecc9-928d-0a28445c0731" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(temperature: 2856, x: 0.44757000000000002, y: 0.40744999999999998)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000947" startTime="2026-11-30T15:34:47.1721299+08:00" endTime="2026-11-30T15:34:47.1721770+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3151f424-af86-4e78-93b3-e8dacc7fc8e1" />
+    <UnitTestResult executionId="b8f2aead-f981-4bde-b06e-23b65c39366c" testId="c56da5f5-e7aa-e5f2-35fa-5de344e01fe7" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedTemperaturePreservesColorAcrossBandGridsWithoutReplacingItWithABlackbodySpectrum(temperature: 2000)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0009692" startTime="2026-11-30T15:34:47.1724413+08:00" endTime="2026-11-30T15:34:47.1724946+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b8f2aead-f981-4bde-b06e-23b65c39366c" />
+    <UnitTestResult executionId="f6fc413d-7c77-4aaa-9e7c-5514ee606f49" testId="add9230c-050e-d5ed-d1ac-24008ef7107d" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 5.5, firstFace: 4, lastFace: 3)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0011832" startTime="2026-11-30T15:34:47.1957845+08:00" endTime="2026-11-30T15:34:47.1974720+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f6fc413d-7c77-4aaa-9e7c-5514ee606f49">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Sequence contains more than one element</Message>
+          <StackTrace>   at System.Linq.ThrowHelper.ThrowMoreThanOneElementException()&#xD;
+   at System.Linq.Enumerable.TryGetSingle[TSource](IEnumerable`1 source, Boolean&amp; found)&#xD;
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(Double x, Int32 firstFace, Int32 lastFace) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialLensRimTests.cs:line 34&#xD;
+   at InvokeStub_NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="42a16846-358b-42d2-b3a5-7efb7a60709b" testId="0d6a64f8-5c3d-ad34-8ae9-3ce96a26a074" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;thickness&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000574" startTime="2026-11-30T15:34:47.1673253+08:00" endTime="2026-11-30T15:34:47.1673895+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="42a16846-358b-42d2-b3a5-7efb7a60709b" />
+    <UnitTestResult executionId="212e6161-05f4-4f6c-afe1-485fbb924c16" testId="76bf2205-f84b-eb3b-7f87-da3383c3e8b6" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.OriginalLightingFilesRetainUnmappedDetectorSettingsAfterTheirColorIsRecovered" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0058583" startTime="2026-11-30T15:34:47.1748143+08:00" endTime="2026-11-30T15:34:47.1749585+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="212e6161-05f4-4f6c-afe1-485fbb924c16" />
+    <UnitTestResult executionId="bb843ceb-ca4f-4756-9bed-08d3099a58b0" testId="3a76ea2b-8566-ea0d-ca70-f32b1c0944a1" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(temperature: 6500, x: 0.313525, y: 0.32362800000000003)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0001110" startTime="2026-11-30T15:34:47.1720136+08:00" endTime="2026-11-30T15:34:47.1720614+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb843ceb-ca4f-4756-9bed-08d3099a58b0" />
+    <UnitTestResult executionId="53b0467c-3e73-4c80-9237-95e204561dd5" testId="fa6aaefe-7ef9-7ad3-31ed-743458bf96dd" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InfeasibleBandsRemainBlockedInsteadOfSubstitutingAColor" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0018289" startTime="2026-11-30T15:34:47.1742694+08:00" endTime="2026-11-30T15:34:47.1743474+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="53b0467c-3e73-4c80-9237-95e204561dd5" />
+    <UnitTestResult executionId="0e35aabe-5ad8-4845-bfc2-a84b51c04ae6" testId="919ae09d-c42a-e2b0-f397-9b0b382b5985" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.DisplayUsesFlatAnnuliAndBothFullRims" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0069033" startTime="2026-11-30T15:34:47.2069484+08:00" endTime="2026-11-30T15:34:47.2137959+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0e35aabe-5ad8-4845-bfc2-a84b51c04ae6" />
+    <UnitTestResult executionId="08ffd4af-5ed3-479a-81a2-341f2e938d80" testId="63116d7c-c7b8-73eb-0751-8b5601e92cff" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InvalidTemperaturesAreRejected(temperature: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0001451" startTime="2026-11-30T15:34:47.1608945+08:00" endTime="2026-11-30T15:34:47.1609597+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="08ffd4af-5ed3-479a-81a2-341f2e938d80" />
+    <UnitTestResult executionId="d0f726a8-496a-4547-921b-f0a5c63f4cc5" testId="346bb142-3c91-601f-fff9-3e024dd1eb3c" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 8)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0003245" startTime="2026-11-30T15:34:47.2151444+08:00" endTime="2026-11-30T15:34:47.2154114+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d0f726a8-496a-4547-921b-f0a5c63f4cc5" />
+    <UnitTestResult executionId="3f80a090-5168-46b9-bf78-b74c3775b3db" testId="5fbe317c-5f85-f0cb-7b46-d54cff6cbaba" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedTemperaturePreservesColorAcrossBandGridsWithoutReplacingItWithABlackbodySpectrum(temperature: 10000)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0069910" startTime="2026-11-30T15:34:47.1723036+08:00" endTime="2026-11-30T15:34:47.1723687+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3f80a090-5168-46b9-bf78-b74c3775b3db" />
+    <UnitTestResult executionId="d19d9312-40a1-49c4-912a-231f573431ec" testId="da1f3c9d-2765-58ca-dd75-eff8ca352780" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InvalidTemperaturesAreRejected(temperature: NaN)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000067" startTime="2026-11-30T15:34:47.1610673+08:00" endTime="2026-11-30T15:34:47.1611077+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d19d9312-40a1-49c4-912a-231f573431ec" />
+    <UnitTestResult executionId="8bbbc998-72ae-4b81-9ba4-16896a5da3b5" testId="6b40c7b7-b07f-cc3a-1382-43b06537b50b" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 5)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0011792" startTime="2026-11-30T15:34:47.2144951+08:00" endTime="2026-11-30T15:34:47.2150474+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8bbbc998-72ae-4b81-9ba4-16896a5da3b5" />
+    <UnitTestResult executionId="2f59da0a-8736-4706-a651-e7726a9a0a48" testId="294713a9-a382-dc6d-f5c5-d73f7df0ca48" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.3005195" startTime="2026-11-30T15:34:47.2155162+08:00" endTime="2026-11-30T15:34:47.5176251+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f59da0a-8736-4706-a651-e7726a9a0a48" />
+    <UnitTestResult executionId="d5ef9fc3-21c9-455e-ba9a-0ebfe1193ba9" testId="808b2984-0e3d-a566-df8f-a4dde447ae5e" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedTemperaturePreservesColorAcrossBandGridsWithoutReplacingItWithABlackbodySpectrum(temperature: 6500)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0007362" startTime="2026-11-30T15:34:47.1725955+08:00" endTime="2026-11-30T15:34:47.1726481+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d5ef9fc3-21c9-455e-ba9a-0ebfe1193ba9" />
+    <UnitTestResult executionId="a5f3a937-10ca-4737-95de-6ce0cbbaf60e" testId="0c20066d-19bb-2679-8950-9a61705e4185" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;nan&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000359" startTime="2026-11-30T15:34:47.1613214+08:00" endTime="2026-11-30T15:34:47.1613639+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a5f3a937-10ca-4737-95de-6ce0cbbaf60e" />
+    <UnitTestResult executionId="7b0f629c-bd2a-47c7-8877-46bc900c3d5b" testId="dee464f7-3dab-78e4-f830-bb169b022461" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;negative&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000208" startTime="2026-11-30T15:34:47.1614425+08:00" endTime="2026-11-30T15:34:47.1620767+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7b0f629c-bd2a-47c7-8877-46bc900c3d5b" />
+    <UnitTestResult executionId="2d7dd5eb-87a4-4386-9830-a40e1b5cafbe" testId="13d9a578-f5d2-927c-15ba-be7b073954bf" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 3.5, firstFace: 1, lastFace: 5)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0530526" startTime="2026-11-30T15:34:47.1675165+08:00" endTime="2026-11-30T15:34:47.1951429+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2d7dd5eb-87a4-4386-9830-a40e1b5cafbe" />
+    <UnitTestResult executionId="f767d1b6-9f99-438b-b8f2-3ab4111783c8" testId="e06b3ea8-dcef-a1da-0897-f7ff911feb6c" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;clear&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0036014" startTime="2026-11-30T15:34:47.1512990+08:00" endTime="2026-11-30T15:34:47.1547463+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f767d1b6-9f99-438b-b8f2-3ab4111783c8" />
+    <UnitTestResult executionId="45ddb02a-37ae-4408-b5d7-eb6fb36e2019" testId="78a6a436-a12d-b778-0cd2-1d04e9cb0905" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 4.5, firstFace: 4, lastFace: 5)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0001276" startTime="2026-11-30T15:34:47.1956930+08:00" endTime="2026-11-30T15:34:47.1957290+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="45ddb02a-37ae-4408-b5d7-eb6fb36e2019" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(temperature: 6500, x: 0.313525, y: 0.32362800000000003)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3a76ea2b-8566-ea0d-ca70-f32b1c0944a1">
+      <Execution id="bb843ceb-ca4f-4756-9bed-08d3099a58b0" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="PlanckianColorsUseTheFullVisibleObserver" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 2, firstFace: 1, lastFace: 2)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9663f127-1462-d26a-d3bf-4dbee0e8eb48">
+      <Execution id="33c37973-c394-426a-8b74-081318886bbf" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedLumenSourceTracesAndReopensWithItsExactWeights" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="95c8ed1e-6e04-cd8b-84dc-b6d8583d77b0">
+      <Execution id="5d6c119f-0204-4c18-b377-32d1c26c5ff9" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="FittedLumenSourceTracesAndReopensWithItsExactWeights" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InvalidTemperaturesAreRejected(temperature: NaN)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="da1f3c9d-2765-58ca-dd75-eff8ca352780">
+      <Execution id="d19d9312-40a1-49c4-912a-231f573431ec" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="InvalidTemperaturesAreRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;nan&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0c20066d-19bb-2679-8950-9a61705e4185">
+      <Execution id="a5f3a937-10ca-4737-95de-6ce0cbbaf60e" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="InvalidMechanicalGeometryIsRejectedBeforeTracing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InvalidTemperaturesAreRejected(temperature: -1)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b6dd2f1b-c9df-2cdc-2f71-95f29bbf07a3">
+      <Execution id="a9db20c9-432c-412c-beac-a90175a5cc9b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="InvalidTemperaturesAreRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 8)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="346bb142-3c91-601f-fff9-3e024dd1eb3c">
+      <Execution id="d0f726a8-496a-4547-921b-f0a5c63f4cc5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InvalidTemperaturesAreRejected(temperature: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="63116d7c-c7b8-73eb-0751-8b5601e92cff">
+      <Execution id="08ffd4af-5ed3-479a-81a2-341f2e938d80" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="InvalidTemperaturesAreRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;negative&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="dee464f7-3dab-78e4-f830-bb169b022461">
+      <Execution id="7b0f629c-bd2a-47c7-8877-46bc900c3d5b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="InvalidMechanicalGeometryIsRejectedBeforeTracing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InfeasibleBandsRemainBlockedInsteadOfSubstitutingAColor" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fa6aaefe-7ef9-7ad3-31ed-743458bf96dd">
+      <Execution id="53b0467c-3e73-4c80-9237-95e204561dd5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="InfeasibleBandsRemainBlockedInsteadOfSubstitutingAColor" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.DisplayUsesFlatAnnuliAndBothFullRims" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="919ae09d-c42a-e2b0-f397-9b0b382b5985">
+      <Execution id="0e35aabe-5ad8-4845-bfc2-a84b51c04ae6" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="DisplayUsesFlatAnnuliAndBothFullRims" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(temperature: 2856, x: 0.44757000000000002, y: 0.40744999999999998)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7777bc81-91ce-ecc9-928d-0a28445c0731">
+      <Execution id="3151f424-af86-4e78-93b3-e8dacc7fc8e1" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="PlanckianColorsUseTheFullVisibleObserver" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedTemperaturePreservesColorAcrossBandGridsWithoutReplacingItWithABlackbodySpectrum(temperature: 6500)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="808b2984-0e3d-a566-df8f-a4dde447ae5e">
+      <Execution id="d5ef9fc3-21c9-455e-ba9a-0ebfe1193ba9" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="FittedTemperaturePreservesColorAcrossBandGridsWithoutReplacingItWithABlackbodySpectrum" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 5.5, firstFace: 4, lastFace: 3)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="add9230c-050e-d5ed-d1ac-24008ef7107d">
+      <Execution id="f6fc413d-7c77-4aaa-9e7c-5514ee606f49" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InvalidTemperaturesAreRejected(temperature: ∞)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1247967a-8ca4-6f2a-7fff-595808fb1f80">
+      <Execution id="d6328a97-844c-432f-96d9-2c8c9fd73694" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="InvalidTemperaturesAreRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;thickness&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0d6a64f8-5c3d-ad34-8ae9-3ce96a26a074">
+      <Execution id="42a16846-358b-42d2-b3a5-7efb7a60709b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="InvalidMechanicalGeometryIsRejectedBeforeTracing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(temperature: 10000, x: 0.280698, y: 0.28830600000000001)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5aef1620-93f2-9189-0333-87b967ffdc2e">
+      <Execution id="62ec3769-87bb-4b64-a45c-51fa8d3a17bd" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="PlanckianColorsUseTheFullVisibleObserver" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;clear&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e06b3ea8-dcef-a1da-0897-f7ff911feb6c">
+      <Execution id="f767d1b6-9f99-438b-b8f2-3ab4111783c8" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="InvalidMechanicalGeometryIsRejectedBeforeTracing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;domain&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7b2b2b2f-3803-36ef-f30b-06ad9753a323">
+      <Execution id="ab9f2669-e719-4ec2-aede-fb2ed1b3c1d2" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="InvalidMechanicalGeometryIsRejectedBeforeTracing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(temperature: 2000, x: 0.52667699999999995, y: 0.41329700000000003)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e7354efb-614c-5490-d527-65a11c50bd79">
+      <Execution id="563c333b-ecd0-40e3-a174-50bde699d60c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="PlanckianColorsUseTheFullVisibleObserver" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 5)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6b40c7b7-b07f-cc3a-1382-43b06537b50b">
+      <Execution id="8bbbc998-72ae-4b81-9ba4-16896a5da3b5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="294713a9-a382-dc6d-f5c5-d73f7df0ca48">
+      <Execution id="2f59da0a-8736-4706-a651-e7726a9a0a48" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 4.5, firstFace: 4, lastFace: 5)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="78a6a436-a12d-b778-0cd2-1d04e9cb0905">
+      <Execution id="45ddb02a-37ae-4408-b5d7-eb6fb36e2019" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 3.5, firstFace: 1, lastFace: 5)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="13d9a578-f5d2-927c-15ba-be7b073954bf">
+      <Execution id="2d7dd5eb-87a4-4386-9830-a40e1b5cafbe" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedTemperaturePreservesColorAcrossBandGridsWithoutReplacingItWithABlackbodySpectrum(temperature: 2000)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c56da5f5-e7aa-e5f2-35fa-5de344e01fe7">
+      <Execution id="b8f2aead-f981-4bde-b06e-23b65c39366c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="FittedTemperaturePreservesColorAcrossBandGridsWithoutReplacingItWithABlackbodySpectrum" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedTemperaturePreservesColorAcrossBandGridsWithoutReplacingItWithABlackbodySpectrum(temperature: 10000)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5fbe317c-5f85-f0cb-7b46-d54cff6cbaba">
+      <Execution id="3f80a090-5168-46b9-bf78-b74c3775b3db" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="FittedTemperaturePreservesColorAcrossBandGridsWithoutReplacingItWithABlackbodySpectrum" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.NativeLensMapsItsFourIndependentRadiiWhileOriginalPsfDetectorRemainsBlocked" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="27374c0d-d543-a522-9e5e-756b17153779">
+      <Execution id="68540930-d9b0-4514-a43d-d4b0ce1b632a" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="NativeLensMapsItsFourIndependentRadiiWhileOriginalPsfDetectorRemainsBlocked" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.OriginalLightingFilesRetainUnmappedDetectorSettingsAfterTheirColorIsRecovered" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="76bf2205-f84b-eb3b-7f87-da3383c3e8b6">
+      <Execution id="212e6161-05f4-4f6c-afe1-485fbb924c16" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="OriginalLightingFilesRetainUnmappedDetectorSettingsAfterTheirColorIsRecovered" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b6dd2f1b-c9df-2cdc-2f71-95f29bbf07a3" executionId="a9db20c9-432c-412c-beac-a90175a5cc9b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b2b2b2f-3803-36ef-f30b-06ad9753a323" executionId="ab9f2669-e719-4ec2-aede-fb2ed1b3c1d2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="95c8ed1e-6e04-cd8b-84dc-b6d8583d77b0" executionId="5d6c119f-0204-4c18-b377-32d1c26c5ff9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9663f127-1462-d26a-d3bf-4dbee0e8eb48" executionId="33c37973-c394-426a-8b74-081318886bbf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1247967a-8ca4-6f2a-7fff-595808fb1f80" executionId="d6328a97-844c-432f-96d9-2c8c9fd73694" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="27374c0d-d543-a522-9e5e-756b17153779" executionId="68540930-d9b0-4514-a43d-d4b0ce1b632a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e7354efb-614c-5490-d527-65a11c50bd79" executionId="563c333b-ecd0-40e3-a174-50bde699d60c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5aef1620-93f2-9189-0333-87b967ffdc2e" executionId="62ec3769-87bb-4b64-a45c-51fa8d3a17bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7777bc81-91ce-ecc9-928d-0a28445c0731" executionId="3151f424-af86-4e78-93b3-e8dacc7fc8e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c56da5f5-e7aa-e5f2-35fa-5de344e01fe7" executionId="b8f2aead-f981-4bde-b06e-23b65c39366c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="add9230c-050e-d5ed-d1ac-24008ef7107d" executionId="f6fc413d-7c77-4aaa-9e7c-5514ee606f49" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0d6a64f8-5c3d-ad34-8ae9-3ce96a26a074" executionId="42a16846-358b-42d2-b3a5-7efb7a60709b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="76bf2205-f84b-eb3b-7f87-da3383c3e8b6" executionId="212e6161-05f4-4f6c-afe1-485fbb924c16" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a76ea2b-8566-ea0d-ca70-f32b1c0944a1" executionId="bb843ceb-ca4f-4756-9bed-08d3099a58b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fa6aaefe-7ef9-7ad3-31ed-743458bf96dd" executionId="53b0467c-3e73-4c80-9237-95e204561dd5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="919ae09d-c42a-e2b0-f397-9b0b382b5985" executionId="0e35aabe-5ad8-4845-bfc2-a84b51c04ae6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="63116d7c-c7b8-73eb-0751-8b5601e92cff" executionId="08ffd4af-5ed3-479a-81a2-341f2e938d80" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="346bb142-3c91-601f-fff9-3e024dd1eb3c" executionId="d0f726a8-496a-4547-921b-f0a5c63f4cc5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5fbe317c-5f85-f0cb-7b46-d54cff6cbaba" executionId="3f80a090-5168-46b9-bf78-b74c3775b3db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="da1f3c9d-2765-58ca-dd75-eff8ca352780" executionId="d19d9312-40a1-49c4-912a-231f573431ec" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6b40c7b7-b07f-cc3a-1382-43b06537b50b" executionId="8bbbc998-72ae-4b81-9ba4-16896a5da3b5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="294713a9-a382-dc6d-f5c5-d73f7df0ca48" executionId="2f59da0a-8736-4706-a651-e7726a9a0a48" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="808b2984-0e3d-a566-df8f-a4dde447ae5e" executionId="d5ef9fc3-21c9-455e-ba9a-0ebfe1193ba9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0c20066d-19bb-2679-8950-9a61705e4185" executionId="a5f3a937-10ca-4737-95de-6ce0cbbaf60e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dee464f7-3dab-78e4-f830-bb169b022461" executionId="7b0f629c-bd2a-47c7-8877-46bc900c3d5b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13d9a578-f5d2-927c-15ba-be7b073954bf" executionId="2d7dd5eb-87a4-4386-9830-a40e1b5cafbe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e06b3ea8-dcef-a1da-0897-f7ff911feb6c" executionId="f767d1b6-9f99-438b-b8f2-3ab4111783c8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="78a6a436-a12d-b778-0cd2-1d04e9cb0905" executionId="45ddb02a-37ae-4408-b5d7-eb6fb36e2019" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="28" executed="28" passed="25" failed="3" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.81]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.33]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.37]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.42]       Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:03.42]       Range:  (0 - 5.0000000000000002E-05)&#xD;
+[xUnit.net 00:00:03.42]       Actual: 6.4215410374712789E-05&#xD;
+[xUnit.net 00:00:03.42]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.42]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialColorTemperatureTests.cs(36,0): at OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(Double temperature, Double x, Double y)&#xD;
+[xUnit.net 00:00:03.42]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:03.42]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:03.42]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:03.45]       System.InvalidOperationException : Sequence contains more than one element&#xD;
+[xUnit.net 00:00:03.45]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.45]            at System.Linq.ThrowHelper.ThrowMoreThanOneElementException()&#xD;
+[xUnit.net 00:00:03.45]            at System.Linq.Enumerable.TryGetSingle[TSource](IEnumerable`1 source, Boolean&amp; found)&#xD;
+[xUnit.net 00:00:03.45]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)&#xD;
+[xUnit.net 00:00:03.45]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialLensRimTests.cs(34,0): at OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(Double x, Int32 firstFace, Int32 lastFace)&#xD;
+[xUnit.net 00:00:03.45]            at InvokeStub_NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(Object, Span`1)&#xD;
+[xUnit.net 00:00:03.45]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:03.45]       Assert.NotNull() Failure: Value is null&#xD;
+[xUnit.net 00:00:03.45]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.45]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialColorTemperatureTests.cs(96,0): at OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedLumenSourceTracesAndReopensWithItsExactWeights()&#xD;
+[xUnit.net 00:00:03.45]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.77]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:34:47.1855406+08:00">
+        <Text>[xUnit.net 00:00:03.42]     OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(temperature: 10000, x: 0.280698, y: 0.28830600000000001) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:34:47.1978166+08:00">
+        <Text>[xUnit.net 00:00:03.45]     OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 5.5, firstFace: 4, lastFace: 3) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T15:34:47.2019491+08:00">
+        <Text>[xUnit.net 00:00:03.45]     OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedLumenSourceTracesAndReopensWithItsExactWeights [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

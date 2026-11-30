@@ -30,12 +30,15 @@ public sealed record NonSequentialRayDatabaseHeader(
     NonSequentialSplittingMode? SplittingMode = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? SurfaceBsdfProtocol = null)
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool HasGeometricPhase { get; init; }
     public static NonSequentialRayDatabaseHeader Create(
         NonSequentialDocument document,
         long sourceRevision = 0,
         string? pathFilterExpression = null,
         MaterialRegistry? materials = null) => new(
-            document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection ? 2 : 1,
+            NonSequentialFieldBudget.HasPsf(document) ? 4 : document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection
+                ? document.Objects.Any(o => o.Enabled && o.Parameters is SourceParameters { Physics.CoherenceLengthMillimeters: > 0 }) ? 3 : 2 : 1,
             NonSequentialSceneHasher.Compute(document, materials),
             sourceRevision,
             DateTimeOffset.UtcNow,
@@ -52,12 +55,12 @@ public sealed record NonSequentialRayDatabaseHeader(
             document.TraceSettings.SplitFresnelRays
                 ? NonSequentialSplittingMode.FullFresnel
                 : NonSequentialSplittingMode.None,
-            NonSequentialSurfaceBsdf.Protocol(document));
+            NonSequentialSurfaceBsdf.Protocol(document)) { HasGeometricPhase = NonSequentialFieldBudget.HasPsf(document) };
 }
 
 public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, IDisposable
 {
-    public const int CurrentVersion = 2;
+    public const int CurrentVersion = 4;
     public const int MaximumHeaderUncompressedBytes = 64 * 1024 * 1024;
     public const int MaximumChunkUncompressedBytes = 256 * 1024 * 1024;
     public static readonly int MaximumHeaderCompressedBytes = BrotliEncoder.GetMaxCompressedLength(MaximumHeaderUncompressedBytes);
@@ -79,6 +82,7 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
     private readonly Stream _stream;
     private readonly int _version;
     private readonly bool _fieldsExpected;
+    private readonly bool _geometricPhaseExpected;
     private readonly bool _leaveOpen;
     private readonly List<NonSequentialRayBranch> _pending = new(BranchesPerChunk);
     private readonly List<ChunkIndex> _index = new();
@@ -98,13 +102,15 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
             throw new ArgumentException("光线数据库输出流必须可写且可定位。", nameof(stream));
         }
         if (header.FormatVersion is < 1 or > CurrentVersion
-            || header.FormatVersion == 1 && (header.TraceSettings.UsePolarization || header.TraceSettings.CoherentDetection))
+            || header.FormatVersion == 1 && (header.TraceSettings.UsePolarization || header.TraceSettings.CoherentDetection)
+            || header.HasGeometricPhase != (header.FormatVersion == 4))
         {
             throw new ArgumentOutOfRangeException(nameof(header), "光线数据库文件头版本无效。");
         }
 
         _version = header.FormatVersion;
         _fieldsExpected = header.TraceSettings.UsePolarization || header.TraceSettings.CoherentDetection;
+        _geometricPhaseExpected = header.HasGeometricPhase;
         _stream = stream;
         _leaveOpen = leaveOpen;
         WriteHeader(header);
@@ -126,6 +132,11 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
             if (_fieldsExpected != (segment.IncidentField is not null) || _version == 1 && segment.IncidentField is not null)
                 throw new InvalidDataException("偏振光线不能写入不匹配的数据库协议。");
             if (segment.IncidentField is { } field) NonSequentialFieldValidation.Validate(field);
+            if (_geometricPhaseExpected != (segment.GeometricPhase is not null))
+                throw new InvalidDataException("Scalar geometric phase requires matching STARRDB version 4 metadata.");
+            segment.GeometricPhase?.Validate();
+            if (_version < 3 && segment.IncidentField?.State.PhaseWavelengthNanometers is not null)
+                throw new InvalidDataException("Phase-only wavelengths require STARRDB version 3.");
         }
         if (branch.Segments.Count > NonSequentialDocument.MaximumSegmentsPerRay)
         {
@@ -529,6 +540,11 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
                 var expected = Header.TraceSettings.UsePolarization || Header.TraceSettings.CoherentDetection;
                 if (expected != (segment.IncidentField is not null)) throw new InvalidDataException("光线数据库偏振状态与协议不一致。");
                 if (segment.IncidentField is { } field) NonSequentialFieldValidation.Validate(field);
+                if (Header.HasGeometricPhase != (segment.GeometricPhase is not null))
+                    throw new InvalidDataException("Scalar geometric phase requires matching STARRDB version 4 metadata.");
+                segment.GeometricPhase?.Validate();
+                if (Header.FormatVersion < 3 && segment.IncidentField?.State.PhaseWavelengthNanometers is not null)
+                    throw new InvalidDataException("Phase-only wavelengths require STARRDB version 3.");
             }
         }
         return branches;
@@ -538,6 +554,7 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
     {
         if (header.FormatVersion is < 1 or > NonSequentialRayDatabaseWriter.CurrentVersion
             || header.FormatVersion == 1 && (header.TraceSettings.UsePolarization || header.TraceSettings.CoherentDetection)
+            || header.HasGeometricPhase != (header.FormatVersion == 4)
             || header.SceneHash is not { Length: 64 } || !header.SceneHash.All(Uri.IsHexDigit)
             || header.SourceRevision < 0 || header.LengthUnit != "mm" || header.TraceSettings is null
             || header.Wavelengths is null || header.Wavelengths.Any(w => w is null)

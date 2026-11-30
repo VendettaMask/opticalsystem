@@ -138,6 +138,6 @@ public sealed partial class MultiConfiguration
         }
         for (var index = 0; index < _operandRows.Count; index++)
             _operandRows[index] = Remap(_operandRows[index]);
-        MultiConfigurationOperand Remap(MultiConfigurationOperand row) => row.IsSystemParameter ? row : row with { SurfaceNumber = remap(row.SurfaceNumber) };
+        MultiConfigurationOperand Remap(MultiConfigurationOperand row) => row.IsSystemParameter && !row.IsSurfaceDrawing ? row : row with { SurfaceNumber = remap(row.SurfaceNumber) };
     }
 }

@@ -63,44 +63,44 @@ function Build-LocalDesktop($inputs, [bool]$restoreDependencies) {
         Remove-Item -LiteralPath $paths.Pending
 }
 
-$gate = $null
 try {
     $null = New-Item -ItemType Directory -Path (Split-Path $paths.Receipt -Parent) -Force
-    $gate = [IO.File]::Open($paths.Lock, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
-    $rebuilt = $false
-    if ($Action -eq 'Build') {
-        Build-LocalDesktop (Get-LocalDesktopInputs $paths) ([bool]$Restore)
-        $rebuilt = $true
-        $verified = Assert-LocalDesktopReceipt $paths
-    }
-    elseif ($Action -in @('Start', 'Prepare')) {
-        $prepared = Invoke-LocalDesktopPreparation $paths { param($inputs, $restoreDependencies) Build-LocalDesktop $inputs $restoreDependencies }
-        $rebuilt = $prepared.Rebuilt
-        $verified = $prepared.Receipt
-    }
-    else {
-        $verified = Assert-LocalDesktopReceipt $paths
-        if (-not $verified.PSObject.Properties['Inputs'] -or $verified.Inputs.Sha256 -ne (Get-LocalDesktopInputs $paths).Sha256) {
-            throw 'Source differs from the successful build. Run the launcher to rebuild before starting.'
+    Invoke-WithLocalDesktopLock $paths.Lock {
+        $rebuilt = $false
+        if ($Action -eq 'Build') {
+            Build-LocalDesktop (Get-LocalDesktopInputs $paths) ([bool]$Restore)
+            $rebuilt = $true
+            $verified = Assert-LocalDesktopReceipt $paths
         }
-    }
-    $alreadyRunning = $false
-    if ($Action -eq 'Start') {
-        foreach ($process in @(Get-Process -Name 'OpticalSystemDesign.App' -ErrorAction SilentlyContinue)) {
-            if (-not $process.Path -or $process.Path -ne $paths.Executable) {
-                throw "Another application build is still running (PID $($process.Id)). Save and close it before using the unified launcher."
+        elseif ($Action -in @('Start', 'Prepare')) {
+            $prepared = Invoke-LocalDesktopPreparation $paths { param($inputs, $restoreDependencies) Build-LocalDesktop $inputs $restoreDependencies }
+            $rebuilt = $prepared.Rebuilt
+            $verified = $prepared.Receipt
+        }
+        else {
+            $verified = Assert-LocalDesktopReceipt $paths
+            if (-not $verified.PSObject.Properties['Inputs'] -or $verified.Inputs.Sha256 -ne (Get-LocalDesktopInputs $paths).Sha256) {
+                throw 'Source differs from the successful build. Run the launcher to rebuild before starting.'
             }
-            $alreadyRunning = $true
         }
-        if (-not $alreadyRunning) {
-            Start-Process -FilePath $paths.Executable -WorkingDirectory $paths.Output | Out-Null
+        $alreadyRunning = $false
+        if ($Action -eq 'Start') {
+            foreach ($process in @(Get-Process -Name 'OpticalSystemDesign.App' -ErrorAction SilentlyContinue)) {
+                if (-not $process.Path -or $process.Path -ne $paths.Executable) {
+                    throw "Another application build is still running (PID $($process.Id)). Save and close it before using the unified launcher."
+                }
+                $alreadyRunning = $true
+            }
+            if (-not $alreadyRunning) {
+                Start-Process -FilePath $paths.Executable -WorkingDirectory $paths.Output | Out-Null
+            }
         }
+        [pscustomobject]@{
+            Action = $Action; RepositoryRoot = $paths.Root; Executable = $verified.Executable
+            ProductVersion = $verified.ProductVersion; BuiltUtc = $verified.BuiltUtc
+            Samples = $verified.Samples; Windows = $verified.Windows; AlreadyRunning = $alreadyRunning; Rebuilt = $rebuilt
+        } | ConvertTo-Json
     }
-    [pscustomobject]@{
-        Action = $Action; RepositoryRoot = $paths.Root; Executable = $verified.Executable
-        ProductVersion = $verified.ProductVersion; BuiltUtc = $verified.BuiltUtc
-        Samples = $verified.Samples; Windows = $verified.Windows; AlreadyRunning = $alreadyRunning; Rebuilt = $rebuilt
-    } | ConvertTo-Json
 }
 catch {
     if ($ShowErrors) {
@@ -109,4 +109,3 @@ catch {
     }
     throw
 }
-finally { if ($gate) { $gate.Dispose() } }

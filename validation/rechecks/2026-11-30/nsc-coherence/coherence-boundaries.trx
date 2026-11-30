@@ -1,0 +1,220 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a1242283-e9e4-4f02-8f28-3fadcf46587a" name="optics@LAPTOP-G4BBBCS0 2026-11-30 14:54:47" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T14:54:47.2661069+08:00" queuing="2026-11-30T14:54:47.2661071+08:00" start="2026-11-30T14:54:41.1431063+08:00" finish="2026-11-30T14:55:10.8985258+08:00" />
+  <TestSettings name="default" id="3947efeb-ec35-4ea3-bf62-eb455129fd36">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_14_54_47" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="3d248902-4802-459f-b68e-c20f7c9a1485" testId="d3d11143-a11d-161b-f322-3b7cc041de85" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 160)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.5159060" startTime="2026-11-30T14:54:46.4015915+08:00" endTime="2026-11-30T14:54:46.9171393+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d248902-4802-459f-b68e-c20f7c9a1485">
+      <Output>
+        <StdOut>{"distance":160,"length":160,"count":32768,"mean":0.005965051033947711,"envelope":3.8981718325193755E-17}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="882ce031-71e0-4b87-969a-5a42ebc68263" testId="3b95fa6c-8b69-0ce0-0fc1-a0c301e03106" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.SelectingOneSourceRetainsItsPhaseRealizationFromTheWholeSceneTrace" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1140330" startTime="2026-11-30T14:54:51.6202634+08:00" endTime="2026-11-30T14:54:51.7341836+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="882ce031-71e0-4b87-969a-5a42ebc68263" />
+    <UnitTestResult executionId="db9cfc0f-98b2-4b47-be6c-0319033663b3" testId="0f932de2-fc4d-567a-6ad9-13e8e0b780e0" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.6028023" startTime="2026-11-30T14:54:51.7370798+08:00" endTime="2026-11-30T14:54:52.3431244+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="db9cfc0f-98b2-4b47-be6c-0319033663b3" />
+    <UnitTestResult executionId="aaa74e62-817f-4c10-8cdf-7e8a76545d9d" testId="1ee18d6c-0644-843b-7de7-35d03184657c" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhysicalWavelengthGroupBudgetDoesNotCountRepeatedRowsOrUnusedSpectralMetadata" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0057237" startTime="2026-11-30T14:54:47.4708815+08:00" endTime="2026-11-30T14:54:47.4765687+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aaa74e62-817f-4c10-8cdf-7e8a76545d9d" />
+    <UnitTestResult executionId="1b305d0f-5f9a-4d50-8e5e-e34df9decfa7" testId="e1c85d56-8fae-9a5a-03b9-11b1ffce40fd" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PixelCentreCorrectionUsesTheStoredPhaseWavelength" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0010673" startTime="2026-11-30T14:54:51.7359669+08:00" endTime="2026-11-30T14:54:51.7369420+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1b305d0f-5f9a-4d50-8e5e-e34df9decfa7" />
+    <UnitTestResult executionId="383d4088-90a0-49b1-a6cf-5f88d8d824e1" testId="1ef9d189-a826-7f33-8203-95174f373b5b" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ActivePhaseBandwidthIgnoresZeroWeightAndUnusedSpectralBands" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1174848" startTime="2026-11-30T14:54:52.6108359+08:00" endTime="2026-11-30T14:54:52.7285268+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="383d4088-90a0-49b1-a6cf-5f88d8d824e1" />
+    <UnitTestResult executionId="a8b3bc15-4f31-447f-8d66-207d7e3380c1" testId="0a6344f4-2c0b-691a-c10d-d2efb94b4f93" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalSavedRayCountCompletesWithEveryDetectorAndConservedPower" computerName="LAPTOP-G4BBBCS0" duration="00:00:03.5034839" startTime="2026-11-30T14:54:48.0928801+08:00" endTime="2026-11-30T14:54:51.5964843+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a8b3bc15-4f31-447f-8d66-207d7e3380c1">
+      <Output>
+        <StdOut>{"Mode":"original settings","TotalBranchCount":100000,"TotalSegmentCount":300000,"EnergyBalance":{"SourcePowerWatts":1.9999999999961675,"DetectorPowerWatts":1.9999999999961675,"AbsorbedPowerWatts":0,"EscapedPowerWatts":0,"TruncatedPowerWatts":0,"AccountedPowerWatts":1.9999999999961675},"Detectors":[{"DetectorName":"zero distance","TotalPowerWatts":2.000000000000014},{"DetectorName":"3/4 coherence length","TotalPowerWatts":2.000000000000014},{"DetectorName":"coherence length","TotalPowerWatts":2.0000000000000036}]}&#xD;
+{"Mode":"coherent detection enabled","TotalBranchCount":100000,"TotalSegmentCount":300000,"EnergyBalance":{"SourcePowerWatts":1.9999999999961675,"DetectorPowerWatts":1.9999999999961675,"AbsorbedPowerWatts":0,"EscapedPowerWatts":0,"TruncatedPowerWatts":0,"AccountedPowerWatts":1.9999999999961675},"Detectors":[{"DetectorName":"zero distance","TotalPowerWatts":2.000000000000014,"CoherentPower":1.0726026701443951},{"DetectorName":"3/4 coherence length","TotalPowerWatts":2.000000000000014,"CoherentPower":0.5860890611878835},{"DetectorName":"coherence length","TotalPowerWatts":2.0000000000000036,"CoherentPower":0.5197264654483343}]}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6ecc5f7f-b3d7-42d5-ab8c-d46f454a6e30" testId="00307850-551d-9f5d-9215-278d1974275b" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.InvalidBandwidthIsRejectedAndZeroCoherenceKeepsTheLegacyDatabaseVersion" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0234201" startTime="2026-11-30T14:54:51.5976079+08:00" endTime="2026-11-30T14:54:51.6200101+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6ecc5f7f-b3d7-42d5-ab8c-d46f454a6e30" />
+    <UnitTestResult executionId="d86749b9-235a-4a35-9877-ad83444556d5" testId="ad382500-8c4b-0189-0b8f-f1f115601e14" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:01.6299083" startTime="2026-11-30T14:55:03.4777986+08:00" endTime="2026-11-30T14:55:05.1016439+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d86749b9-235a-4a35-9877-ad83444556d5" />
+    <UnitTestResult executionId="545922e9-2c4c-457e-b6ca-476574b361e7" testId="ef776ef7-52a4-f22a-ce3c-5739de4a3789" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ImportedSourcesInterfereThroughTheirExplicitCommonGroup" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0860273" startTime="2026-11-30T14:54:45.7432591+08:00" endTime="2026-11-30T14:54:45.7995607+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="545922e9-2c4c-457e-b6ca-476574b361e7" />
+    <UnitTestResult executionId="ff6de1a6-8a14-462c-a4ed-608c1a7301d5" testId="77eae118-bbe5-dedb-d44d-0fd045c9969e" testName="OpticalSystemDesign.Tests.PresentationLocalizationTests.RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly" computerName="LAPTOP-G4BBBCS0" duration="00:00:10.7304485" startTime="2026-11-30T14:54:52.7318819+08:00" endTime="2026-11-30T14:55:03.4718225+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ff6de1a6-8a14-462c-a4ed-608c1a7301d5">
+      <Output>
+        <ErrorInfo>
+          <Message>MainWindow
+正面镀膜
+背面镀膜
+表面：
+忽略另一面
+复制到背面
+工具…
+材料
+介质与基板设置
+平均
+平均
+平均
+线宽</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.PresentationLocalizationTests.&lt;RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly&gt;g__Inspect|5_5(Control content, String[] dataNames) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\PresentationLocalizationTests.cs:line 215&#xD;
+   at OpticalSystemDesign.Tests.PresentationLocalizationTests.&lt;&gt;c.&lt;&lt;RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly&gt;b__5_0&gt;d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\PresentationLocalizationTests.cs:line 175&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.PresentationLocalizationTests.RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\PresentationLocalizationTests.cs:line 168&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a985eb63-9a3a-44ea-b0be-50c132e91f1f" testId="dce0f5e3-c7ef-f967-e522-2b4361981bfc" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.DatabaseV3PreservesPhaseWavelengthsAndReconstructsExactlyTheSameDetector" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.6158247" startTime="2026-11-30T14:54:47.4767853+08:00" endTime="2026-11-30T14:54:48.0925129+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a985eb63-9a3a-44ea-b0be-50c132e91f1f" />
+    <UnitTestResult executionId="99d5abc4-9fab-4c44-beb6-f946b0183362" testId="75ac045e-94d4-faa6-a4dd-e49d943b5788" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: &quot;Lumen&quot;, language: &quot;ja-JP&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:03.1049342" startTime="2026-11-30T14:55:05.1020497+08:00" endTime="2026-11-30T14:55:08.2072548+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="99d5abc4-9fab-4c44-beb6-f946b0183362" />
+    <UnitTestResult executionId="69593545-3cbc-4858-b955-7021a828b4c1" testId="744b51b0-4bf9-3302-d8b9-fd81feaee397" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:02.5813381" startTime="2026-11-30T14:55:08.2076614+08:00" endTime="2026-11-30T14:55:10.7889248+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="69593545-3cbc-4858-b955-7021a828b4c1" />
+    <UnitTestResult executionId="33eeca1f-6b07-4c79-b000-75c37fd2dd4f" testId="aac7ab88-5b14-7125-7f81-dbc53fd36822" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 0.01)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.5535692" startTime="2026-11-30T14:54:46.9173401+08:00" endTime="2026-11-30T14:54:47.4706206+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="33eeca1f-6b07-4c79-b000-75c37fd2dd4f">
+      <Output>
+        <StdOut>{"distance":0.01,"length":160,"count":32768,"mean":0.9999999935168926,"envelope":0.9999999935744762}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f3beb127-b638-4ce1-adec-ae2dbf849359" testId="9aea3754-f25e-7322-3fb9-d8c0ea62c539" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: &quot;CM&quot;, scale: 10)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0010045" startTime="2026-11-30T14:54:51.7343845+08:00" endTime="2026-11-30T14:54:51.7352568+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f3beb127-b638-4ce1-adec-ae2dbf849359" />
+    <UnitTestResult executionId="78846ba7-7340-48b7-8c06-0d5fd8ce8fec" testId="78366327-30c3-6296-50ba-69e68bb44e63" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhaseRealizationsAreUniformAndSurviveInterfacesWithoutChangingNominalGeometry" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.2657358" startTime="2026-11-30T14:54:52.3447317+08:00" endTime="2026-11-30T14:54:52.6105324+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="78846ba7-7340-48b7-8c06-0d5fd8ce8fec" />
+    <UnitTestResult executionId="b1629366-67ad-44c8-b0ba-3d97c763f970" testId="707ad445-fcfe-935c-957d-321fe2afd42b" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: &quot;MM&quot;, scale: 1)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004949" startTime="2026-11-30T14:54:51.7353839+08:00" endTime="2026-11-30T14:54:51.7358029+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1629366-67ad-44c8-b0ba-3d97c763f970" />
+    <UnitTestResult executionId="8077ba3e-6c4f-4e19-b4d1-baf8f326b942" testId="6f56cb44-3cb4-181c-7521-aac5044f90a1" testName="OpticalSystemDesign.Tests.LocalUiTemplateReplacementTests.CompiledReplacementPreservesOpaqueValuesRepeatedSlotsAndLiteralBraces" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0299970" startTime="2026-11-30T14:54:45.7402444+08:00" endTime="2026-11-30T14:54:45.7467340+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8077ba3e-6c4f-4e19-b4d1-baf8f326b942" />
+    <UnitTestResult executionId="3cfc5d9e-6197-47b0-b712-c63271798a98" testId="c3acfadb-d261-5fbf-7166-cc711e2c2f0c" testName="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 120)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.6001214" startTime="2026-11-30T14:54:45.8006389+08:00" endTime="2026-11-30T14:54:46.4010849+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3cfc5d9e-6197-47b0-b712-c63271798a98">
+      <Output>
+        <StdOut>{"distance":120,"length":160,"count":32768,"mean":0.29494013305372,"envelope":0.3001054387190354}</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: &quot;MM&quot;, scale: 1)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="707ad445-fcfe-935c-957d-321fe2afd42b">
+      <Execution id="b1629366-67ad-44c8-b0ba-3d97c763f970" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.SelectingOneSourceRetainsItsPhaseRealizationFromTheWholeSceneTrace" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3b95fa6c-8b69-0ce0-0fc1-a0c301e03106">
+      <Execution id="882ce031-71e0-4b87-969a-5a42ebc68263" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="SelectingOneSourceRetainsItsPhaseRealizationFromTheWholeSceneTrace" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup(unit: &quot;CM&quot;, scale: 10)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9aea3754-f25e-7322-3fb9-d8c0ea62c539">
+      <Execution id="f3beb127-b638-4ce1-adec-ae2dbf849359" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalSavedRayCountCompletesWithEveryDetectorAndConservedPower" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0a6344f4-2c0b-691a-c10d-d2efb94b4f93">
+      <Execution id="a8b3bc15-4f31-447f-8d66-207d7e3380c1" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="OriginalSavedRayCountCompletesWithEveryDetectorAndConservedPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PixelCentreCorrectionUsesTheStoredPhaseWavelength" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e1c85d56-8fae-9a5a-03b9-11b1ffce40fd">
+      <Execution id="1b305d0f-5f9a-4d50-8e5e-e34df9decfa7" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="PixelCentreCorrectionUsesTheStoredPhaseWavelength" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 0.01)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="aac7ab88-5b14-7125-7f81-dbc53fd36822">
+      <Execution id="33eeca1f-6b07-4c79-b000-75c37fd2dd4f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.InvalidBandwidthIsRejectedAndZeroCoherenceKeepsTheLegacyDatabaseVersion" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="00307850-551d-9f5d-9215-278d1974275b">
+      <Execution id="6ecc5f7f-b3d7-42d5-ab8c-d46f454a6e30" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="InvalidBandwidthIsRejectedAndZeroCoherenceKeepsTheLegacyDatabaseVersion" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0f932de2-fc4d-567a-6ad9-13e8e0b780e0">
+      <Execution id="db9cfc0f-98b2-4b47-be6c-0319033663b3" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ImportedSourcesInterfereThroughTheirExplicitCommonGroup" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="ef776ef7-52a4-f22a-ce3c-5739de4a3789">
+      <Execution id="545922e9-2c4c-457e-b6ca-476574b361e7" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="ImportedSourcesInterfereThroughTheirExplicitCommonGroup" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="ad382500-8c4b-0189-0b8f-f1f115601e14">
+      <Execution id="d86749b9-235a-4a35-9877-ad83444556d5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests" name="CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.DatabaseV3PreservesPhaseWavelengthsAndReconstructsExactlyTheSameDetector" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="dce0f5e3-c7ef-f967-e522-2b4361981bfc">
+      <Execution id="a985eb63-9a3a-44ea-b0be-50c132e91f1f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="DatabaseV3PreservesPhaseWavelengthsAndReconstructsExactlyTheSameDetector" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhysicalWavelengthGroupBudgetDoesNotCountRepeatedRowsOrUnusedSpectralMetadata" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1ee18d6c-0644-843b-7de7-35d03184657c">
+      <Execution id="aaa74e62-817f-4c10-8cdf-7e8a76545d9d" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="PhysicalWavelengthGroupBudgetDoesNotCountRepeatedRowsOrUnusedSpectralMetadata" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="744b51b0-4bf9-3302-d8b9-fd81feaee397">
+      <Execution id="69593545-3cbc-4858-b955-7021a828b4c1" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests" name="CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.PresentationLocalizationTests.RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="77eae118-bbe5-dedb-d44d-0fd045c9969e">
+      <Execution id="ff6de1a6-8a14-462c-a4ed-608c1a7301d5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.PresentationLocalizationTests" name="RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ActivePhaseBandwidthIgnoresZeroWeightAndUnusedSpectralBands" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1ef9d189-a826-7f33-8203-95174f373b5b">
+      <Execution id="383d4088-90a0-49b1-a6cf-5f88d8d824e1" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="ActivePhaseBandwidthIgnoresZeroWeightAndUnusedSpectralBands" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LocalUiTemplateReplacementTests.CompiledReplacementPreservesOpaqueValuesRepeatedSlotsAndLiteralBraces" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6f56cb44-3cb4-181c-7521-aac5044f90a1">
+      <Execution id="8077ba3e-6c4f-4e19-b4d1-baf8f326b942" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LocalUiTemplateReplacementTests" name="CompiledReplacementPreservesOpaqueValuesRepeatedSlotsAndLiteralBraces" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 120)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c3acfadb-d261-5fbf-7166-cc711e2c2f0c">
+      <Execution id="3cfc5d9e-6197-47b0-b712-c63271798a98" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope(distance: 160)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d3d11143-a11d-161b-f322-3b7cc041de85">
+      <Execution id="3d248902-4802-459f-b68e-c20f7c9a1485" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhaseRealizationsAreUniformAndSurviveInterfacesWithoutChangingNominalGeometry" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="78366327-30c3-6296-50ba-69e68bb44e63">
+      <Execution id="78846ba7-7340-48b7-8c06-0d5fd8ce8fec" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests" name="PhaseRealizationsAreUniformAndSurviveInterfacesWithoutChangingNominalGeometry" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: &quot;Lumen&quot;, language: &quot;ja-JP&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="75ac045e-94d4-faa6-a4dd-e49d943b5788">
+      <Execution id="99d5abc4-9fab-4c44-beb6-f946b0183362" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests" name="CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="d3d11143-a11d-161b-f322-3b7cc041de85" executionId="3d248902-4802-459f-b68e-c20f7c9a1485" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3b95fa6c-8b69-0ce0-0fc1-a0c301e03106" executionId="882ce031-71e0-4b87-969a-5a42ebc68263" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0f932de2-fc4d-567a-6ad9-13e8e0b780e0" executionId="db9cfc0f-98b2-4b47-be6c-0319033663b3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ee18d6c-0644-843b-7de7-35d03184657c" executionId="aaa74e62-817f-4c10-8cdf-7e8a76545d9d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e1c85d56-8fae-9a5a-03b9-11b1ffce40fd" executionId="1b305d0f-5f9a-4d50-8e5e-e34df9decfa7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ef9d189-a826-7f33-8203-95174f373b5b" executionId="383d4088-90a0-49b1-a6cf-5f88d8d824e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0a6344f4-2c0b-691a-c10d-d2efb94b4f93" executionId="a8b3bc15-4f31-447f-8d66-207d7e3380c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="00307850-551d-9f5d-9215-278d1974275b" executionId="6ecc5f7f-b3d7-42d5-ab8c-d46f454a6e30" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ad382500-8c4b-0189-0b8f-f1f115601e14" executionId="d86749b9-235a-4a35-9877-ad83444556d5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ef776ef7-52a4-f22a-ce3c-5739de4a3789" executionId="545922e9-2c4c-457e-b6ca-476574b361e7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="77eae118-bbe5-dedb-d44d-0fd045c9969e" executionId="ff6de1a6-8a14-462c-a4ed-608c1a7301d5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dce0f5e3-c7ef-f967-e522-2b4361981bfc" executionId="a985eb63-9a3a-44ea-b0be-50c132e91f1f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="75ac045e-94d4-faa6-a4dd-e49d943b5788" executionId="99d5abc4-9fab-4c44-beb6-f946b0183362" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="744b51b0-4bf9-3302-d8b9-fd81feaee397" executionId="69593545-3cbc-4858-b955-7021a828b4c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aac7ab88-5b14-7125-7f81-dbc53fd36822" executionId="33eeca1f-6b07-4c79-b000-75c37fd2dd4f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9aea3754-f25e-7322-3fb9-d8c0ea62c539" executionId="f3beb127-b638-4ce1-adec-ae2dbf849359" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="78366327-30c3-6296-50ba-69e68bb44e63" executionId="78846ba7-7340-48b7-8c06-0d5fd8ce8fec" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="707ad445-fcfe-935c-957d-321fe2afd42b" executionId="b1629366-67ad-44c8-b0ba-3d97c763f970" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6f56cb44-3cb4-181c-7521-aac5044f90a1" executionId="8077ba3e-6c4f-4e19-b4d1-baf8f326b942" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c3acfadb-d261-5fbf-7166-cc711e2c2f0c" executionId="3cfc5d9e-6197-47b0-b712-c63271798a98" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="20" executed="20" passed="19" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.02]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.16]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.23]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:22.03]       MainWindow
+正面镀膜
+背面镀膜
+表面：
+忽略另一面
+复制到背面
+工具…
+材料
+介质与基板设置
+平均
+平均
+平均
+线宽&#xD;
+[xUnit.net 00:00:22.03]       Stack Trace:&#xD;
+[xUnit.net 00:00:22.03]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\PresentationLocalizationTests.cs(215,0): at OpticalSystemDesign.Tests.PresentationLocalizationTests.&lt;RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly&gt;g__Inspect|5_5(Control content, String[] dataNames)&#xD;
+[xUnit.net 00:00:22.03]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\PresentationLocalizationTests.cs(175,0): at OpticalSystemDesign.Tests.PresentationLocalizationTests.&lt;&gt;c.&lt;&lt;RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly&gt;b__5_0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:22.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:22.03]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:22.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:22.03]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:22.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:22.03]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\PresentationLocalizationTests.cs(168,0): at OpticalSystemDesign.Tests.PresentationLocalizationTests.RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly()&#xD;
+[xUnit.net 00:00:22.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:29.35]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T14:55:03.4745002+08:00">
+        <Text>[xUnit.net 00:00:22.03]     OpticalSystemDesign.Tests.PresentationLocalizationTests.RealLaboratoriesDatabaseAndEditorsBindVisiblePresentationOnly [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

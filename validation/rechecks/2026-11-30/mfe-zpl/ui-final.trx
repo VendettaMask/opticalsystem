@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="7e03daff-80ad-4d4f-91fa-462b390ac865" name="optics@LAPTOP-G4BBBCS0 2026-11-30 16:48:01" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T16:48:01.7539479+08:00" queuing="2026-11-30T16:48:01.7539480+08:00" start="2026-11-30T16:47:55.4119825+08:00" finish="2026-11-30T16:48:02.7340894+08:00" />
+  <TestSettings name="default" id="e2b70655-98f8-4353-9563-42fc5eefe565">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-11-30_16_48_01" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b10b17a3-19d7-4db7-b1f5-7ac5169d5f5f" testId="fa8e02b9-0f52-e814-b384-1d6d1f8a8c9f" testName="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 420)" computerName="LAPTOP-G4BBBCS0" duration="00:00:02.0052096" startTime="2026-11-30T16:47:59.7319980+08:00" endTime="2026-11-30T16:48:01.7304794+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b10b17a3-19d7-4db7-b1f5-7ac5169d5f5f">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+           ↓ (pos 0)&#xD;
+Expected: "宏编号（0..99）"&#xD;
+Actual:   "Macro (0..99)"&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.ZplMacroWindowTests.&lt;&gt;c__DisplayClass1_0.&lt;NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages&gt;b__0() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ZplMacroWindowTests.cs:line 59&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(Int32 width) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ZplMacroWindowTests.cs:line 29&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c5a9c881-664b-4b50-88cc-516f9584f943" testId="629aa539-36d2-fd14-341b-43df9bdcbd1c" testName="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 820)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.9261531" startTime="2026-11-30T16:48:01.7446988+08:00" endTime="2026-11-30T16:48:02.6574444+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c5a9c881-664b-4b50-88cc-516f9584f943">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+           ↓ (pos 0)&#xD;
+Expected: "宏编号（0..99）"&#xD;
+Actual:   "Macro (0..99)"&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.ZplMacroWindowTests.&lt;&gt;c__DisplayClass1_0.&lt;NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages&gt;b__0() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ZplMacroWindowTests.cs:line 59&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(Int32 width) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ZplMacroWindowTests.cs:line 29&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 820)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="629aa539-36d2-fd14-341b-43df9bdcbd1c">
+      <Execution id="c5a9c881-664b-4b50-88cc-516f9584f943" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMacroWindowTests" name="NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 420)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fa8e02b9-0f52-e814-b384-1d6d1f8a8c9f">
+      <Execution id="b10b17a3-19d7-4db7-b1f5-7ac5169d5f5f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMacroWindowTests" name="NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="fa8e02b9-0f52-e814-b384-1d6d1f8a8c9f" executionId="b10b17a3-19d7-4db7-b1f5-7ac5169d5f5f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="629aa539-36d2-fd14-341b-43df9bdcbd1c" executionId="c5a9c881-664b-4b50-88cc-516f9584f943" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="2" executed="2" passed="0" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.30]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.90]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.93]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.96]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:05.96]                  ↓ (pos 0)&#xD;
+[xUnit.net 00:00:05.96]       Expected: "宏编号（0..99）"&#xD;
+[xUnit.net 00:00:05.96]       Actual:   "Macro (0..99)"&#xD;
+[xUnit.net 00:00:05.96]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:05.96]       Stack Trace:&#xD;
+[xUnit.net 00:00:05.96]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ZplMacroWindowTests.cs(59,0): at OpticalSystemDesign.Tests.ZplMacroWindowTests.&lt;&gt;c__DisplayClass1_0.&lt;NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages&gt;b__0()&#xD;
+[xUnit.net 00:00:05.96]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:05.96]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:05.96]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:05.96]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:05.96]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ZplMacroWindowTests.cs(29,0): at OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(Int32 width)&#xD;
+[xUnit.net 00:00:05.96]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:06.89]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:06.89]                  ↓ (pos 0)&#xD;
+[xUnit.net 00:00:06.89]       Expected: "宏编号（0..99）"&#xD;
+[xUnit.net 00:00:06.89]       Actual:   "Macro (0..99)"&#xD;
+[xUnit.net 00:00:06.89]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:06.89]       Stack Trace:&#xD;
+[xUnit.net 00:00:06.89]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ZplMacroWindowTests.cs(59,0): at OpticalSystemDesign.Tests.ZplMacroWindowTests.&lt;&gt;c__DisplayClass1_0.&lt;NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages&gt;b__0()&#xD;
+[xUnit.net 00:00:06.89]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:06.89]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:06.89]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:06.89]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:06.89]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ZplMacroWindowTests.cs(29,0): at OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(Int32 width)&#xD;
+[xUnit.net 00:00:06.89]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:06.89]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T16:48:01.7323362+08:00">
+        <Text>[xUnit.net 00:00:05.96]     OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 420) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-11-30T16:48:02.6577900+08:00">
+        <Text>[xUnit.net 00:00:06.89]     OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 820) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

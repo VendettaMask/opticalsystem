@@ -76,6 +76,7 @@ public static partial class WorkbenchAnalysisCatalog
         ["Contrast Loss Map"] = "对比度损失图",
         ["Optical Path Difference"] = "光程差图",
         ["Foucault Analysis"] = "傅科分析",
+        ["Physical Optics Propagation"] = "物理光学传播",
         ["Wavefront Map"] = "波前图",
         ["Interferogram"] = "干涉图",
         ["Wavefront"] = "波前",

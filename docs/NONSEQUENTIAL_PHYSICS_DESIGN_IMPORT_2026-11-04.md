@@ -1,5 +1,7 @@
 # 非序列偏振、相干、设计与 Zemax 导入
 
+2026-11-30 补充：现行实现增加均匀相位波长相干长度、纯非序列导入的明确同源文件相干组及 STARRDB v3 重放；中心波长继续用于几何和材料。下文 11 月 4 日阶段的 STARRDB v2 为普通复场协议，有限相干长度使用按需 v3，参数保存为 STAROPT v42。详见[现行导入与边界](NONSEQUENTIAL_IMPORT.md)和[本批验证](../validation/rechecks/2026-11-30/nsc-coherence/README.md)。
+
 2026-11-23：非序列导入的现行支持与直接导入流程以[导入指南](NONSEQUENTIAL_IMPORT.md)及[106 文件逐项检查](../validation/rechecks/2026-11-23/nsc-objects-layout/files.md)为准；下文表格和通过数保留本阶段记录。
 
 2026-11-04，通用本机链路交付；按用户后续决定，跳过需要 Zemax/OpticStudio 安装、专有归档解包及新增原生对照的工作。完整商业兼容保持未认证，现有导入诊断和拒绝门槛保留。既有“不导入 Zemax NSC”范围此前已被用户请求取代，此次是跳过依赖原软件的部分，不把未覆盖类型标成已支持。
