@@ -2,7 +2,7 @@
 
 源码、依赖锁文件、Windows 安装器、Apple Silicon Mac DMG 及全部打包脚本均随仓库维护，不需要维护者电脑持续开机。入口是 [Desktop build and publish](https://github.com/VendettaMask/opticalsystem/actions/workflows/release.yml)。该流程生成完整安装包及两端 OTA 元数据；软件中的下载与安装均由用户发起。
 
-2026-11-27 已从 `92e0183d` 完成三平台公开测试发布，今天的标签固定到本次源码；Windows OTA 和 Mac 公开签名更新源均已复核。[发布页](https://github.com/VendettaMask/opticalsystem/releases/tag/v1.0.4-test.20261127) · [本轮交付回执](../validation/rechecks/2026-11-27/public-release/README.md)。较早批次的验证范围保留在[原批次账目](validation/CLOUD_RELEASE_2026-10-27.json)，当前交付范围以[状态页](CURRENT_STATUS.md)为准。
+2026-11-30 正在准备新的三平台测试发布 `v1.0.4-test.20261130`，包含已同步至 `main` 的操作数、非序列物理和桌面修复；完成公开附件与 OTA 核对前不计为已交付。最近已核验的交付仍是 2026-11-27 从 `92e0183d` 发布的[三平台测试版](https://github.com/VendettaMask/opticalsystem/releases/tag/v1.0.4-test.20261127) · [交付回执](../validation/rechecks/2026-11-27/public-release/README.md)。较早批次的验证范围保留在[原批次账目](validation/CLOUD_RELEASE_2026-10-27.json)，当前交付范围以[状态页](CURRENT_STATUS.md)为准。
 
 ## 仅打包与公开发布
 
