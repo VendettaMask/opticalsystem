@@ -1,0 +1,510 @@
+{
+  "verifiedAtUtc": "2026-11-30T09:53:23.9187755Z",
+  "sourceCommit": "6ddb22a76b8a4e5bcfa6245dd3bda74e8277cc30",
+  "runId": 46389013431,
+  "runUrl": "https://github.com/VendettaMask/opticalsystem/actions/runs/46389013431",
+  "releaseTag": "v1.0.4-test.20261130",
+  "releaseUrl": "https://github.com/VendettaMask/opticalsystem/releases/tag/v1.0.4-test.20261130",
+  "prerelease": true,
+  "tagMatchesSource": true,
+  "jobs": [
+    {
+      "id": 141746478790,
+      "name": "plan",
+      "conclusion": "success"
+    },
+    {
+      "id": 141749067218,
+      "name": "package (osx-arm64)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141749067227,
+      "name": "package (win-arm64)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141749067304,
+      "name": "package (win-x64)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141762204203,
+      "name": "publish",
+      "conclusion": "success"
+    }
+  ],
+  "assets": [
+    {
+      "name": "OpticalSystemDesign-1.0.4-osx-arm64-AdHocTest.dmg",
+      "size": 159807489,
+      "digest": "sha256:6fbe8a8e44516a77d681d77537f2821686502809c468f6567c84f892da092f77",
+      "browser_download_url": "https://github.com/VendettaMask/opticalsystem/releases/download/v1.0.4-test.20261130/OpticalSystemDesign-1.0.4-osx-arm64-AdHocTest.dmg"
+    },
+    {
+      "name": "OpticalSystemDesign-1.0.4-win-arm64-UnsignedTest-Setup-6ddb22a7.exe",
+      "size": 387353405,
+      "digest": "sha256:c44a426380bf8b9c7d501073669cfca14c5680d8fcb0765e7dde40f5f847c353",
+      "browser_download_url": "https://github.com/VendettaMask/opticalsystem/releases/download/v1.0.4-test.20261130/OpticalSystemDesign-1.0.4-win-arm64-UnsignedTest-Setup-6ddb22a7.exe"
+    },
+    {
+      "name": "OpticalSystemDesign-1.0.4-win-x64-UnsignedTest-Setup-6ddb22a7.exe",
+      "size": 377770873,
+      "digest": "sha256:e9df65d29183a2e761e8121859a3dfa038f787761935b40f2690e4f3e2f2d86a",
+      "browser_download_url": "https://github.com/VendettaMask/opticalsystem/releases/download/v1.0.4-test.20261130/OpticalSystemDesign-1.0.4-win-x64-UnsignedTest-Setup-6ddb22a7.exe"
+    }
+  ],
+  "productParserAssemblySha256": "aed38a877c10cbd762679415408177da3c10dda5afb9a8746da009ab9ba1c1fb",
+  "windowsProductParserChecks": [
+    {
+      "runtime": "win-x64",
+      "installedBuildSequence": 0,
+      "status": "UpdateAvailable",
+      "signatureVerifiedByProduct": true,
+      "payload": {
+        "Format": 2,
+        "ProductAppId": "OpticalSystemDesign-8D387EA8-F349-447F-B5D3-B58E27F46D4A",
+        "Repository": "VendettaMask/opticalsystem",
+        "Version": "1.0.4",
+        "Runtime": "win-x64",
+        "Name": "OpticalSystemDesign-1.0.4-win-x64-UnsignedTest-Setup-6ddb22a7.exe",
+        "Size": 377770873,
+        "Sha256": "e9df65d29183a2e761e8121859a3dfa038f787761935b40f2690e4f3e2f2d86a",
+        "Tag": "v1.0.4-test.20261130",
+        "ReleaseId": "1.0.4-win-x64-573e4a6127ea",
+        "SourceCommit": "6ddb22a76b8a4e5bcfa6245dd3bda74e8277cc30",
+        "BuildSequence": 46389013431
+      }
+    },
+    {
+      "runtime": "win-x64",
+      "installedBuildSequence": 45929502122,
+      "status": "UpdateAvailable",
+      "signatureVerifiedByProduct": true,
+      "payload": {
+        "Format": 2,
+        "ProductAppId": "OpticalSystemDesign-8D387EA8-F349-447F-B5D3-B58E27F46D4A",
+        "Repository": "VendettaMask/opticalsystem",
+        "Version": "1.0.4",
+        "Runtime": "win-x64",
+        "Name": "OpticalSystemDesign-1.0.4-win-x64-UnsignedTest-Setup-6ddb22a7.exe",
+        "Size": 377770873,
+        "Sha256": "e9df65d29183a2e761e8121859a3dfa038f787761935b40f2690e4f3e2f2d86a",
+        "Tag": "v1.0.4-test.20261130",
+        "ReleaseId": "1.0.4-win-x64-573e4a6127ea",
+        "SourceCommit": "6ddb22a76b8a4e5bcfa6245dd3bda74e8277cc30",
+        "BuildSequence": 46389013431
+      }
+    },
+    {
+      "runtime": "win-x64",
+      "installedBuildSequence": 45940664796,
+      "status": "UpdateAvailable",
+      "signatureVerifiedByProduct": true,
+      "payload": {
+        "Format": 2,
+        "ProductAppId": "OpticalSystemDesign-8D387EA8-F349-447F-B5D3-B58E27F46D4A",
+        "Repository": "VendettaMask/opticalsystem",
+        "Version": "1.0.4",
+        "Runtime": "win-x64",
+        "Name": "OpticalSystemDesign-1.0.4-win-x64-UnsignedTest-Setup-6ddb22a7.exe",
+        "Size": 377770873,
+        "Sha256": "e9df65d29183a2e761e8121859a3dfa038f787761935b40f2690e4f3e2f2d86a",
+        "Tag": "v1.0.4-test.20261130",
+        "ReleaseId": "1.0.4-win-x64-573e4a6127ea",
+        "SourceCommit": "6ddb22a76b8a4e5bcfa6245dd3bda74e8277cc30",
+        "BuildSequence": 46389013431
+      }
+    },
+    {
+      "runtime": "win-x64",
+      "installedBuildSequence": 46389013431,
+      "status": "UpToDate",
+      "signatureVerifiedByProduct": true,
+      "payload": null
+    },
+    {
+      "runtime": "win-arm64",
+      "installedBuildSequence": 0,
+      "status": "UpdateAvailable",
+      "signatureVerifiedByProduct": true,
+      "payload": {
+        "Format": 2,
+        "ProductAppId": "OpticalSystemDesign-8D387EA8-F349-447F-B5D3-B58E27F46D4A",
+        "Repository": "VendettaMask/opticalsystem",
+        "Version": "1.0.4",
+        "Runtime": "win-arm64",
+        "Name": "OpticalSystemDesign-1.0.4-win-arm64-UnsignedTest-Setup-6ddb22a7.exe",
+        "Size": 387353405,
+        "Sha256": "c44a426380bf8b9c7d501073669cfca14c5680d8fcb0765e7dde40f5f847c353",
+        "Tag": "v1.0.4-test.20261130",
+        "ReleaseId": "1.0.4-win-arm64-f29e5240b3b4",
+        "SourceCommit": "6ddb22a76b8a4e5bcfa6245dd3bda74e8277cc30",
+        "BuildSequence": 46389013431
+      }
+    },
+    {
+      "runtime": "win-arm64",
+      "installedBuildSequence": 45929502122,
+      "status": "UpdateAvailable",
+      "signatureVerifiedByProduct": true,
+      "payload": {
+        "Format": 2,
+        "ProductAppId": "OpticalSystemDesign-8D387EA8-F349-447F-B5D3-B58E27F46D4A",
+        "Repository": "VendettaMask/opticalsystem",
+        "Version": "1.0.4",
+        "Runtime": "win-arm64",
+        "Name": "OpticalSystemDesign-1.0.4-win-arm64-UnsignedTest-Setup-6ddb22a7.exe",
+        "Size": 387353405,
+        "Sha256": "c44a426380bf8b9c7d501073669cfca14c5680d8fcb0765e7dde40f5f847c353",
+        "Tag": "v1.0.4-test.20261130",
+        "ReleaseId": "1.0.4-win-arm64-f29e5240b3b4",
+        "SourceCommit": "6ddb22a76b8a4e5bcfa6245dd3bda74e8277cc30",
+        "BuildSequence": 46389013431
+      }
+    },
+    {
+      "runtime": "win-arm64",
+      "installedBuildSequence": 45940664796,
+      "status": "UpdateAvailable",
+      "signatureVerifiedByProduct": true,
+      "payload": {
+        "Format": 2,
+        "ProductAppId": "OpticalSystemDesign-8D387EA8-F349-447F-B5D3-B58E27F46D4A",
+        "Repository": "VendettaMask/opticalsystem",
+        "Version": "1.0.4",
+        "Runtime": "win-arm64",
+        "Name": "OpticalSystemDesign-1.0.4-win-arm64-UnsignedTest-Setup-6ddb22a7.exe",
+        "Size": 387353405,
+        "Sha256": "c44a426380bf8b9c7d501073669cfca14c5680d8fcb0765e7dde40f5f847c353",
+        "Tag": "v1.0.4-test.20261130",
+        "ReleaseId": "1.0.4-win-arm64-f29e5240b3b4",
+        "SourceCommit": "6ddb22a76b8a4e5bcfa6245dd3bda74e8277cc30",
+        "BuildSequence": 46389013431
+      }
+    },
+    {
+      "runtime": "win-arm64",
+      "installedBuildSequence": 46389013431,
+      "status": "UpToDate",
+      "signatureVerifiedByProduct": true,
+      "payload": null
+    }
+  ],
+  "publicUnauthenticatedDownloads": [
+    {
+      "name": "OpticalSystemDesign-1.0.4-osx-arm64-AdHocTest.dmg",
+      "status": 200,
+      "contentLength": 159807489,
+      "wholeFileDownloaded": false
+    },
+    {
+      "name": "OpticalSystemDesign-1.0.4-win-arm64-UnsignedTest-Setup-6ddb22a7.exe",
+      "status": 200,
+      "contentLength": 387353405,
+      "wholeFileDownloaded": false
+    },
+    {
+      "name": "OpticalSystemDesign-1.0.4-win-x64-UnsignedTest-Setup-6ddb22a7.exe",
+      "status": 200,
+      "contentLength": 377770873,
+      "wholeFileDownloaded": false
+    }
+  ],
+  "macPublicFeed": {
+    "FeedSignatureVerified": true,
+    "PublicKeySha256": "7265b54952ef38fa8ee4ea6369d88fb43d269a26bdb083f6d46cbf27198aaa0e",
+    "FeedSha256": "dc3ad3cc43292db9fa66e441c2c14eb59334474c8158b384d87ce8eab8b26c0b",
+    "Items": 1
+  },
+  "macApiAndRawBytesEqual": true,
+  "macBundleVersion": "1.59.1",
+  "installersExecuted": false,
+  "localInstallationChanged": false,
+  "maintainerDesktopControlled": false,
+  "cloudVerification": {
+    "windowsX64": {
+      "jobId": 141749067304,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "releaseTests": {
+        "passed": 237,
+        "failed": 0,
+        "skipped": 0
+      },
+      "packageChecksPassed": 16,
+      "packageOtaRuntimeTests": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "installerSha256": "e9df65d29183a2e761e8121859a3dfa038f787761935b40f2690e4f3e2f2d86a"
+    },
+    "windowsArm64": {
+      "jobId": 141749067227,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "releaseTests": {
+        "passed": 237,
+        "failed": 0,
+        "skipped": 0
+      },
+      "crossCompiledOnWindowsX64": true,
+      "installerSha256": "c44a426380bf8b9c7d501073669cfca14c5680d8fcb0765e7dde40f5f847c353"
+    },
+    "macArm64": {
+      "jobId": 141749067218,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "releaseTests": {
+        "passed": 153,
+        "failed": 0,
+        "skipped": 0
+      },
+      "bundleFileCount": 1822,
+      "nativeOtaFixtureCases": {
+        "cancelDownload": "passed",
+        "cancelReady": "passed",
+        "tamperedArchive": "passed",
+        "apply": "passed"
+      },
+      "installerSha256": "6fbe8a8e44516a77d681d77537f2821686502809c468f6567c84f892da092f77"
+    },
+    "publish": {
+      "jobId": 141762204203,
+      "conclusion": "success",
+      "verifiedUploadedInstallerDigests": true,
+      "macArchiveSignatureVerified": true,
+      "macFeedSignatureVerified": true,
+      "feedCommit": "a70a6c668a183f85224c3bb58dd7a5bfe4cb23b5",
+      "validationRecords": [
+        {
+          "id": 15364833030,
+          "name": "cloud-checks-osx-arm64",
+          "digest": "sha256:3515f8bf30bccc4c5c03f75ebd50df1603ea021a75644be92fd840ea971e7732",
+          "expiresAt": "2026-12-30T09:46:15Z"
+        },
+        {
+          "id": 15364655356,
+          "name": "cloud-checks-win-x64",
+          "digest": "sha256:ff1c1c57cacc496bbbf629d6b671529c4914160fe7845452378730f8ec0bf955",
+          "expiresAt": "2026-12-30T09:32:00Z"
+        },
+        {
+          "id": 15363746558,
+          "name": "cloud-checks-win-arm64",
+          "digest": "sha256:1d41fec347819752f4535f5e2f48925922e5d5739b5f7a0699d8f219950dd15e",
+          "expiresAt": "2026-12-30T09:33:31Z"
+        }
+      ]
+    },
+    "independentCi": {
+      "checkedAt": "2026-11-30T09:53:53.907Z",
+      "runId": 46389013540,
+      "runUrl": "https://github.com/VendettaMask/opticalsystem/actions/runs/46389013540",
+      "jobs": [
+        {
+          "id": 141746478786,
+          "name": "Frozen evidence (windows-latest)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141746478879,
+          "name": "Main tests (windows)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 141746478940,
+          "name": "Local UI catalog (ubuntu-22.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746478951,
+          "name": "Documentation (ubuntu-22.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746478953,
+          "name": "Documentation (windows-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746478960,
+          "name": "Performance smoke",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746478977,
+          "name": "Frozen evidence (macos-latest)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141746478982,
+          "name": "Built-in module tests (windows-latest, contracts)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 141746479015,
+          "name": "Generate STEP fixtures",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746479024,
+          "name": "Local UI catalog (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746479032,
+          "name": "Documentation (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746479083,
+          "name": "Built-in module tests (windows-latest, survey-second)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746479112,
+          "name": "Build main",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746479119,
+          "name": "Frozen evidence (ubuntu-22.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141746479126,
+          "name": "Built-in module tests (macos-latest, survey-first)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746479131,
+          "name": "Built-in module tests (ubuntu-22.04, contracts)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141746479156,
+          "name": "Built-in module tests (macos-latest, contracts)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 141746479171,
+          "name": "Dependency vulnerability audit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746479174,
+          "name": "Built-in module tests (ubuntu-22.04, survey-first)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746479193,
+          "name": "Built-in module tests (ubuntu-22.04, survey-second)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746479268,
+          "name": "Main tests (linux)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 141746479294,
+          "name": "Built-in module tests (windows-latest, survey-first)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746479330,
+          "name": "Built-in module tests (macos-latest, survey-second)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746479407,
+          "name": "Local UI catalog (windows-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141746479458,
+          "name": "Repository quality",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141746479853,
+          "name": "Main tests (macos)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 141753464498,
+          "name": "STEP OpenCascade validation",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "cancelledDuplicateCiRuns": [
+      46388222516,
+      46389012864
+    ],
+    "scope": {
+      "fullPrecisionMatrixRun": false,
+      "maintainerGuiControlled": false,
+      "localOtaInstalled": false,
+      "publicDownloads": "Unauthenticated HTTP 200 and exact Content-Length; complete installers were not downloaded again locally. Cloud upload digests match source build logs and signed update metadata.",
+      "tests": "Release test counts repeat per platform; they are not summed as distinct cases."
+    }
+  },
+  "verificationMethod": "Actual default-Release product GitHubReleaseUpdateService.ParseReleases and embedded RSA public key; independent Ed25519 public-feed verification; unauthenticated download headers. For an up-to-date build the product returns no installer/payload.",
+  "auditScriptSha256": "bcffbc6173c52d7fa7cec2a4da2db77cbb8e4e27946a04c74345029c0ff1d37e",
+  "macCloudSignedReceipt": {
+    "SourceCommit": "6ddb22a76b8a4e5bcfa6245dd3bda74e8277cc30",
+    "ArchiveSignatureVerified": true,
+    "Published": true,
+    "FeedCommit": "a70a6c668a183f85224c3bb58dd7a5bfe4cb23b5",
+    "FeedSha256": "dc3ad3cc43292db9fa66e441c2c14eb59334474c8158b384d87ce8eab8b26c0b",
+    "PublicKey": "X7XWrFoGozehnhldAQUxuWhHpWZba2OkdRDVXDTNzNk=",
+    "BundleVersion": "1.59.1",
+    "ArchiveSha256": "6fbe8a8e44516a77d681d77537f2821686502809c468f6567c84f892da092f77",
+    "Feed": "https://raw.githubusercontent.com/VendettaMask/opticalsystem/main/updates/macos/appcast.xml",
+    "FeedSignatureVerified": true,
+    "Archive": "OpticalSystemDesign-1.0.4-osx-arm64-AdHocTest.dmg"
+  },
+  "releaseReceiptArtifact": {
+    "id": 15365154148,
+    "sha256": "6defebd17c73e29b22a0b2fe322f2f9adce76c01b532a841025020d424f2fbe2",
+    "size": 4521
+  },
+  "documentation": {
+    "brokenLinks": 0,
+    "markdownFenceIssues": 0,
+    "strict": "passed",
+    "documents": 2254,
+    "localOnlyLinks": 0,
+    "guideRepeatedParagraphGroups": 0
+  }
+}
