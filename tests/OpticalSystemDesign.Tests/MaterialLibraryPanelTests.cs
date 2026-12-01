@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Avalonia;
@@ -203,7 +203,7 @@ public sealed class MaterialLibraryPanelTests
         public IReadOnlyList<GlassMaterialDto> GetGlasses() => glasses;
         public GlassMaterialDto? FindGlass(string materialName) => glasses.FirstOrDefault(g => g.Name == materialName);
         public GlassConstantsDto? CalculateGlassConstants(string materialName, bool useCatalogDefinition = false) => throw new NotSupportedException();
-        public AnalysisViewDto Analyze(MaterialAnalysisRequestDto request) => throw new NotSupportedException();
+        public AnalysisViewDto Analyze(MaterialAnalysisRequestDto request, CancellationToken cancellationToken = default) => throw new NotSupportedException();
         public Task<MaterialCatalogImportResultDto> ImportZemaxCatalogAsync(string path, CancellationToken cancellationToken = default) => throw new NotSupportedException();
     }
 }

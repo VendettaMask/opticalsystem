@@ -1,6 +1,20 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using OpticalSystemDesign.Core.FileIO;
+using OpticalSystemDesign.Core.NonSequential;
+using OpticalSystemDesign.Core;
+
+if (args is ["--trace-sample", var sampleInput, var sampleOutput])
+{
+    var import = ZemaxNonSequentialReader.Read(sampleInput);
+    if (!import.CanApply) throw new InvalidDataException(string.Join("\n",import.Diagnostics));
+    var scene = import.Document!;
+    var trace = new NonSequentialDocumentTracer().Trace(scene,Optic.CreateBlank().Materials,new(RayCountOverride:25));
+    await File.WriteAllTextAsync(sampleOutput,JsonSerializer.Serialize(new {scene.Name,Objects=scene.Objects.Select(o=>new {o.Name,o.Kind,o.LocalCoordinateSystem,o.Parameters}),
+        trace.EnergyBalance,trace.TotalBranchCount,trace.TotalSegmentCount,Detectors=trace.Detectors.Select(d=>new {d.DetectorName,d.TotalPowerWatts}),
+        trace.Branches},new JsonSerializerOptions {WriteIndented=true}));
+    return;
+}
 
 if (args is [var mixedMode, var rootMixed, var referenceMixed, var outputMixed] && mixedMode is "--mixed-systems" or "--mixed-stages")
 {

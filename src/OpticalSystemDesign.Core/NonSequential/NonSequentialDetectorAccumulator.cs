@@ -15,19 +15,48 @@ internal sealed partial class NonSequentialDetectorAccumulator
     private readonly bool _collectMoments;
     private readonly Dictionary<int, NonSequentialMomentAccumulator> _moments = [];
     private readonly NonSequentialPsfWork _psfWork;
+    private readonly NonSequentialStokesStorage? _stokesStorage;
 
-    public NonSequentialDetectorAccumulator(NonSequentialObjectDefinition item, bool collectMoments = false, NonSequentialPsfWork? psfWork = null)
+    public NonSequentialDetectorAccumulator(NonSequentialObjectDefinition item, bool collectMoments = false, NonSequentialPsfWork? psfWork = null,
+        NonSequentialStokesStorage? stokesStorage = null)
     {
         _item = item;
         _parameters = (DetectorRectangleParameters)item.Parameters;
         _collectMoments = collectMoments;
         _psfWork = psfWork ?? new();
+        _stokesStorage = stokesStorage;
     }
 
     public bool Accepts(Vector3D direction) =>
         !_parameters.FrontOnly || direction.Z > 0;
 
     public void Add(Vector3D point, Vector3D? normalizedDirection, int wavelength, double power,
+        NonSequentialIncidentField? field = null, NonSequentialDocument? document = null, Vector3D? worldDirection = null,
+        double wavelengthNanometers = 0, bool coherent = false, NonSequentialScalarPhase? geometricPhase = null)
+    {
+        if (_parameters.Mirroring == NonSequentialDetectorMirroring.None)
+        {
+            AddSingle(point, normalizedDirection, wavelength, power, field, document, worldDirection, wavelengthNanometers, coherent, geometricPhase);
+            return;
+        }
+        if (field is not null || coherent || _parameters.PsfWavelengthNumber > 0 || _parameters.PolarizationComponent != 0)
+            throw new NotSupportedException("Detector mirroring cannot infer Jones or coherent phase symmetry.");
+        var mode = (int)_parameters.Mirroring;
+        if (mode is < 1 or > 6) throw new InvalidDataException("Invalid detector mirroring mode.");
+        var axes = (mode - 1) % 3 + 1;
+        var nx = (axes & 1) != 0 ? 2 : 1; var ny = (axes & 2) != 0 ? 2 : 1;
+        var share = mode <= 3 ? power / (nx * ny) : power;
+        // Copies are detector samples, never additional propagated rays. Keep
+        // coincident copies on symmetry axes and transform angular directions too.
+        for (var iy = 0; iy < ny; iy++) for (var ix = 0; ix < nx; ix++)
+        {
+            var sx = ix == 0 ? 1 : -1; var sy = iy == 0 ? 1 : -1;
+            AddSingle(new(sx * point.X, sy * point.Y, point.Z), normalizedDirection is { } k ? new(sx * k.X, sy * k.Y, k.Z) : null,
+                wavelength, share, document: document, wavelengthNanometers: wavelengthNanometers);
+        }
+    }
+
+    private void AddSingle(Vector3D point, Vector3D? normalizedDirection, int wavelength, double power,
         NonSequentialIncidentField? field = null, NonSequentialDocument? document = null, Vector3D? worldDirection = null,
         double wavelengthNanometers = 0, bool coherent = false, NonSequentialScalarPhase? geometricPhase = null)
     {

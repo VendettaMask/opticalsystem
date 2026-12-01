@@ -37,7 +37,7 @@ public static partial class ZemaxNonSequentialReader
         return null;
     }
 
-    private static IReadOnlyList<NscApertureVertex> ReadPolygonAperture(string encoded)
+    private static IReadOnlyList<NscApertureVertex> ReadPolygonAperture(string encoded, bool retainOrigin = false)
     {
         if (encoded.Length > 128 * 1024) throw new InvalidDataException("口径文件超过读取限额。");
         var vertices = new List<NscApertureVertex>();
@@ -67,7 +67,7 @@ public static partial class ZemaxNonSequentialReader
             if (fields[0].Equals("LIN", StringComparison.OrdinalIgnoreCase)) fields.RemoveAt(0);
             if (fields.Count != 2) throw new InvalidDataException("尚未支持此自定义口径记录。");
             var x = Number(fields[0]); var y = Number(fields[1]);
-            if (Math.Abs(x) < 1e-6 && Math.Abs(y) < 1e-6)
+            if (!retainOrigin && Math.Abs(x) < 1e-6 && Math.Abs(y) < 1e-6)
             {
                 closed |= vertices.Count > 0;
                 continue;
@@ -75,6 +75,7 @@ public static partial class ZemaxNonSequentialReader
             if (closed || vertices.Count >= 256) throw new InvalidDataException("该自定义口径包含多个轮廓或过多顶点。");
             vertices.Add(new(x, y));
         }
+        if(retainOrigin&&vertices.Count>2&&vertices[0]==vertices[^1])vertices.RemoveAt(vertices.Count-1);
         return vertices;
     }
 

@@ -45,7 +45,7 @@ internal static class SurfaceMetricSampling
         if (samples == 0) throw new InvalidOperationException("孔径内没有可用面形采样点。");
         return new(scale * Math.Sqrt(scaledSquares / samples), minimum, maximum, minX, minY, maxX, maxY, samples);
     }
-    private static (double X, double Y, double RadiusX, double RadiusY) Bounds(IPhysicalAperture aperture) => aperture switch
+    internal static (double X, double Y, double RadiusX, double RadiusY) Bounds(IPhysicalAperture aperture) => aperture switch
     {
         CircularAperture c => (0, 0, c.Radius, c.Radius),
         AnnularAperture a => (0, 0, a.OuterRadius, a.OuterRadius),

@@ -820,7 +820,7 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
                 ?? detectors.FirstOrDefault();
             var wavelengths = document.Wavelengths
                 .Select(item => new WavelengthChoice(item.Index + 1, $"{item.Index + 1} - {item.Label} {item.Nanometers:G7} nm"))
-                .Prepend(new WavelengthChoice(0, "全部波长"))
+                .Prepend(new WavelengthChoice(0, UiLocalization.Text("全部波长")))
                 .ToArray();
             _wavelength.ItemsSource = wavelengths;
             _wavelength.SelectedItem = wavelengths.FirstOrDefault(item => item.Number == selectedWavelength)
@@ -1115,8 +1115,11 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
             : view.FieldSelection is not null ? UiLocalization.Text("原始射线复幅和（√W，随采样变化），不是 V/m 电场。") : "";
         var peak = view.ValidPixels is { } mask && !mask.Any(v => v) ? UiLocalization.Text("数据峰值无定义")
             : UiLocalization.Format("数据峰值 {0} {1}", stats.PeakValue.ToString("G6"), view.ValueUnit);
+        var statisticsLabel = view.Mirroring != Core.NonSequential.NonSequentialDetectorMirroring.None
+            ? UiLocalization.Format("镜像探测器统计（{0}）：", UiLocalization.Text(NonSequentialDetectorDisplay.MirroringLabel(view.Mirroring)))
+            : UiLocalization.Text(fieldNote.Length > 0 ? "\n全部匹配路径的非相干统计：" : "原始物理统计：");
         _statistics.Text = UiLocalization.Format("{0}{1}{2}{3}总功率 {4} W · 命中 {5} · {6} · 质心 ({7}, {8}) {9} · RMS ({10}, {11}) {12} · 均匀度 {13}{14}",
-            fieldNote, fieldLabel, validLabel, UiLocalization.Text(fieldNote.Length > 0 ? "\n全部匹配路径的非相干统计：" : "原始物理统计："),
+            fieldNote, fieldLabel, validLabel, statisticsLabel,
             stats.TotalPowerWatts.ToString("G6"), stats.TotalHits.ToString("N0"), peak,
             stats.CentroidX.ToString("G5"), stats.CentroidY.ToString("G5"), view.XUnit,
             stats.RmsX.ToString("G5"), stats.RmsY.ToString("G5"), view.XUnit, stats.Uniformity.ToString("P2"),

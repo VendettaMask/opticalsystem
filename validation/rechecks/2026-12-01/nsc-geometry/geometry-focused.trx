@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="dd312a9a-6805-4b5a-b321-b23a44b01cf6" name="optics@LAPTOP-G4BBBCS0 2026-12-01 12:54:46" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-01T12:54:46.7314884+08:00" queuing="2026-12-01T12:54:46.7314886+08:00" start="2026-12-01T12:54:41.5446923+08:00" finish="2026-12-01T12:54:46.7881763+08:00" />
+  <TestSettings name="default" id="9f481e26-f66e-4d30-83d3-6e9397b9b45b">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-01_12_54_46" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="0644f087-2115-4d56-b4e9-499459af52d9" testId="122cffaf-9322-c4a9-26d9-fea4c101aee4" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.UndefinedMemsStateDigitsAreRejected(state: -1)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000083" startTime="2026-12-01T12:54:45.5328216+08:00" endTime="2026-12-01T12:54:45.5328619+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0644f087-2115-4d56-b4e9-499459af52d9" />
+    <UnitTestResult executionId="21ac0444-14db-4c1f-9083-167fa14d75ae" testId="9d6a5c55-7362-ccea-10d7-9e0d8b31d88c" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.LensInstancesUseTheLiveTemplateExactFacesAndParentRayIdentity" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0152874" startTime="2026-12-01T12:54:45.5329706+08:00" endTime="2026-12-01T12:54:45.5466353+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="21ac0444-14db-4c1f-9083-167fa14d75ae">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 12 decimal places&#xD;
+Expected: 1 (rounded from 1)&#xD;
+Actual:   0.99966944435399996 (rounded from 0.99966944435413185)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.LensInstancesUseTheLiveTemplateExactFacesAndParentRayIdentity() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryTests.cs:line 70&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e220f380-4593-4c13-b74c-1935a63dc7ee" testId="ade78d7a-d023-8bdf-e825-f88935e7e95e" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.ClockedMemsMirrorsHaveRealGapsAndFinitePixelEdges" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0294031" startTime="2026-12-01T12:54:45.5068832+08:00" endTime="2026-12-01T12:54:45.5258596+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e220f380-4593-4c13-b74c-1935a63dc7ee" />
+    <UnitTestResult executionId="d57ee560-d23d-4e49-8662-4eb5763cf79e" testId="a042217c-8f84-896b-5e79-0a79e997434b" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.OriginalParametricFilesOpenAndCompleteAllSavedSourceRays(relative: &quot;Miscellaneous/MEMS device.zmx&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:01.1469886" startTime="2026-12-01T12:54:45.5508926+08:00" endTime="2026-12-01T12:54:46.6933269+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d57ee560-d23d-4e49-8662-4eb5763cf79e">
+      <Output>
+        <StdOut>{"File":"Miscellaneous/MEMS device.zmx","SourceRays":100000,"TotalBranchCount":100000,"TotalSegmentCount":197338,"EnergyBalance":{"SourcePowerWatts":0.9999999999980838,"DetectorPowerWatts":0.974889999998198,"AbsorbedPowerWatts":0,"EscapedPowerWatts":0.025109999999999147,"TruncatedPowerWatts":0,"AccountedPowerWatts":0.9999999999981972},"DetectorFrames":[{"DetectorName":"6 NSC_DETE","TotalPowerWatts":0.2973300000000005},{"DetectorName":"7 NSC_DETE","TotalPowerWatts":0.07997000000000014},{"DetectorName":"8 NSC_DETE","TotalPowerWatts":0.5975900000000005}]}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="850cb5de-f59e-44e3-9a31-98748c94be31" testId="aec62f87-d4ef-1811-dc37-fec5de0cf7dc" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.UndefinedMemsStateDigitsAreRejected(state: 14348907)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0006040" startTime="2026-12-01T12:54:45.5322250+08:00" endTime="2026-12-01T12:54:45.5322890+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="850cb5de-f59e-44e3-9a31-98748c94be31" />
+    <UnitTestResult executionId="9aa3bd14-b97b-4dd0-88b5-f68c145a115c" testId="359bfb4e-ac91-5f7a-c4c1-a6014b6c6aec" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.MemsPackedTernaryStatesAddressRowsColumnsAndPixelsWithExactReflections(mode: 2)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0034849" startTime="2026-12-01T12:54:46.7108065+08:00" endTime="2026-12-01T12:54:46.7142753+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9aa3bd14-b97b-4dd0-88b5-f68c145a115c" />
+    <UnitTestResult executionId="7c3829b3-422f-41ef-a98a-3d65272f4749" testId="830c6cf6-60d8-b6e7-bb48-a8bc5299eed9" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.OverlappingArraysAndUnsupportedTemplatePhysicsRemainRejected" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0008624" startTime="2026-12-01T12:54:46.7211859+08:00" endTime="2026-12-01T12:54:46.7212169+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c3829b3-422f-41ef-a98a-3d65272f4749" />
+    <UnitTestResult executionId="9d065594-b39f-4dea-a4ea-1956bb5eedb8" testId="15cc133a-52bd-3c8f-1fb1-ec8a08e910fd" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.MemsPackedTernaryStatesAddressRowsColumnsAndPixelsWithExactReflections(mode: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002562" startTime="2026-12-01T12:54:46.7210837+08:00" endTime="2026-12-01T12:54:46.7211126+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d065594-b39f-4dea-a4ea-1956bb5eedb8" />
+    <UnitTestResult executionId="b38ded04-4ec8-437b-b819-2c15fe716770" testId="51ae3c3c-2c9c-9579-819a-182a8c8ab643" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.OriginalParametricFilesOpenAndCompleteAllSavedSourceRays(relative: &quot;Geometry Creation/Array Example 1-  a three-dimens&quot;···)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0133539" startTime="2026-12-01T12:54:46.6936710+08:00" endTime="2026-12-01T12:54:46.7067097+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b38ded04-4ec8-437b-b819-2c15fe716770">
+      <Output>
+        <StdOut>{"File":"Geometry Creation/Array Example 1-  a three-dimensional array of lenses.ZMX","SourceRays":0,"TotalBranchCount":0,"TotalSegmentCount":0,"EnergyBalance":{"SourcePowerWatts":0,"DetectorPowerWatts":0,"AbsorbedPowerWatts":0,"EscapedPowerWatts":0,"TruncatedPowerWatts":0,"AccountedPowerWatts":0},"DetectorFrames":[]}&#xD;
+Original geometry-only file: all 30 instances independently probed; no saved sources were added.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="89bce347-81f5-482d-b2da-47ea014d3bce" testId="589280c8-5ba8-ee3c-4d37-8b86161060c0" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.ArrayNonorthogonalAxesAndNonlinearSpacingRemainActualRigidPlacements" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0038920" startTime="2026-12-01T12:54:46.7068329+08:00" endTime="2026-12-01T12:54:46.7106687+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="89bce347-81f5-482d-b2da-47ea014d3bce" />
+    <UnitTestResult executionId="88604209-11e5-4969-baf1-7a35d43dae13" testId="6d43e19d-5372-32c3-176d-4cde6e38f9ce" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.MemsPackedTernaryStatesAddressRowsColumnsAndPixelsWithExactReflections(mode: 1)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0005185" startTime="2026-12-01T12:54:46.7209523+08:00" endTime="2026-12-01T12:54:46.7210002+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="88604209-11e5-4969-baf1-7a35d43dae13" />
+    <UnitTestResult executionId="718ba560-8243-4bc6-9142-0334be1e138f" testId="b560d59d-71a0-1514-0573-139a3010f502" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.UndefinedMemsStateDigitsAreRejected(state: 3)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0001168" startTime="2026-12-01T12:54:45.5326977+08:00" endTime="2026-12-01T12:54:45.5327403+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="718ba560-8243-4bc6-9142-0334be1e138f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.ArrayNonorthogonalAxesAndNonlinearSpacingRemainActualRigidPlacements" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="589280c8-5ba8-ee3c-4d37-8b86161060c0">
+      <Execution id="89bce347-81f5-482d-b2da-47ea014d3bce" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests" name="ArrayNonorthogonalAxesAndNonlinearSpacingRemainActualRigidPlacements" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.UndefinedMemsStateDigitsAreRejected(state: 14348907)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="aec62f87-d4ef-1811-dc37-fec5de0cf7dc">
+      <Execution id="850cb5de-f59e-44e3-9a31-98748c94be31" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests" name="UndefinedMemsStateDigitsAreRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.OriginalParametricFilesOpenAndCompleteAllSavedSourceRays(relative: &quot;Geometry Creation/Array Example 1-  a three-dimens&quot;···)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="51ae3c3c-2c9c-9579-819a-182a8c8ab643">
+      <Execution id="b38ded04-4ec8-437b-b819-2c15fe716770" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests" name="OriginalParametricFilesOpenAndCompleteAllSavedSourceRays" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.MemsPackedTernaryStatesAddressRowsColumnsAndPixelsWithExactReflections(mode: 2)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="359bfb4e-ac91-5f7a-c4c1-a6014b6c6aec">
+      <Execution id="9aa3bd14-b97b-4dd0-88b5-f68c145a115c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests" name="MemsPackedTernaryStatesAddressRowsColumnsAndPixelsWithExactReflections" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.UndefinedMemsStateDigitsAreRejected(state: -1)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="122cffaf-9322-c4a9-26d9-fea4c101aee4">
+      <Execution id="0644f087-2115-4d56-b4e9-499459af52d9" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests" name="UndefinedMemsStateDigitsAreRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.ClockedMemsMirrorsHaveRealGapsAndFinitePixelEdges" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="ade78d7a-d023-8bdf-e825-f88935e7e95e">
+      <Execution id="e220f380-4593-4c13-b74c-1935a63dc7ee" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests" name="ClockedMemsMirrorsHaveRealGapsAndFinitePixelEdges" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.MemsPackedTernaryStatesAddressRowsColumnsAndPixelsWithExactReflections(mode: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="15cc133a-52bd-3c8f-1fb1-ec8a08e910fd">
+      <Execution id="9d065594-b39f-4dea-a4ea-1956bb5eedb8" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests" name="MemsPackedTernaryStatesAddressRowsColumnsAndPixelsWithExactReflections" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.UndefinedMemsStateDigitsAreRejected(state: 3)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b560d59d-71a0-1514-0573-139a3010f502">
+      <Execution id="718ba560-8243-4bc6-9142-0334be1e138f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests" name="UndefinedMemsStateDigitsAreRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.LensInstancesUseTheLiveTemplateExactFacesAndParentRayIdentity" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9d6a5c55-7362-ccea-10d7-9e0d8b31d88c">
+      <Execution id="21ac0444-14db-4c1f-9083-167fa14d75ae" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests" name="LensInstancesUseTheLiveTemplateExactFacesAndParentRayIdentity" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.OriginalParametricFilesOpenAndCompleteAllSavedSourceRays(relative: &quot;Miscellaneous/MEMS device.zmx&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a042217c-8f84-896b-5e79-0a79e997434b">
+      <Execution id="d57ee560-d23d-4e49-8662-4eb5763cf79e" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests" name="OriginalParametricFilesOpenAndCompleteAllSavedSourceRays" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.OverlappingArraysAndUnsupportedTemplatePhysicsRemainRejected" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="830c6cf6-60d8-b6e7-bb48-a8bc5299eed9">
+      <Execution id="7c3829b3-422f-41ef-a98a-3d65272f4749" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests" name="OverlappingArraysAndUnsupportedTemplatePhysicsRemainRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.MemsPackedTernaryStatesAddressRowsColumnsAndPixelsWithExactReflections(mode: 1)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6d43e19d-5372-32c3-176d-4cde6e38f9ce">
+      <Execution id="88604209-11e5-4969-baf1-7a35d43dae13" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests" name="MemsPackedTernaryStatesAddressRowsColumnsAndPixelsWithExactReflections" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="122cffaf-9322-c4a9-26d9-fea4c101aee4" executionId="0644f087-2115-4d56-b4e9-499459af52d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9d6a5c55-7362-ccea-10d7-9e0d8b31d88c" executionId="21ac0444-14db-4c1f-9083-167fa14d75ae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ade78d7a-d023-8bdf-e825-f88935e7e95e" executionId="e220f380-4593-4c13-b74c-1935a63dc7ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a042217c-8f84-896b-5e79-0a79e997434b" executionId="d57ee560-d23d-4e49-8662-4eb5763cf79e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aec62f87-d4ef-1811-dc37-fec5de0cf7dc" executionId="850cb5de-f59e-44e3-9a31-98748c94be31" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="359bfb4e-ac91-5f7a-c4c1-a6014b6c6aec" executionId="9aa3bd14-b97b-4dd0-88b5-f68c145a115c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="830c6cf6-60d8-b6e7-bb48-a8bc5299eed9" executionId="7c3829b3-422f-41ef-a98a-3d65272f4749" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="15cc133a-52bd-3c8f-1fb1-ec8a08e910fd" executionId="9d065594-b39f-4dea-a4ea-1956bb5eedb8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="51ae3c3c-2c9c-9579-819a-182a8c8ab643" executionId="b38ded04-4ec8-437b-b819-2c15fe716770" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="589280c8-5ba8-ee3c-4d37-8b86161060c0" executionId="89bce347-81f5-482d-b2da-47ea014d3bce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6d43e19d-5372-32c3-176d-4cde6e38f9ce" executionId="88604209-11e5-4969-baf1-7a35d43dae13" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b560d59d-71a0-1514-0573-139a3010f502" executionId="718ba560-8243-4bc6-9142-0334be1e138f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="12" executed="12" passed="11" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.09]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.59]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.61]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.68]       Assert.Equal() Failure: Values are not within 12 decimal places&#xD;
+[xUnit.net 00:00:03.68]       Expected: 1 (rounded from 1)&#xD;
+[xUnit.net 00:00:03.68]       Actual:   0.99966944435399996 (rounded from 0.99966944435413185)&#xD;
+[xUnit.net 00:00:03.68]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.68]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryTests.cs(70,0): at OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.LensInstancesUseTheLiveTemplateExactFacesAndParentRayIdentity()&#xD;
+[xUnit.net 00:00:03.68]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:03.68]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:04.86]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T12:54:45.5485748+08:00">
+        <Text>[xUnit.net 00:00:03.68]     OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.LensInstancesUseTheLiveTemplateExactFacesAndParentRayIdentity [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

@@ -235,7 +235,7 @@ public sealed class SolidModelAspectTests
                 var scene = Assert.Single(viewer.GetVisualDescendants().OfType<OpticSceneControl>());
                 var source = scene.Scene;
                 var pose = CameraState(scene);
-                var controls = viewer.GetVisualDescendants().OfType<Border>().Single(b => b.Name == "SolidModelViewPresets");
+                var controls = viewer.GetVisualDescendants().OfType<DropDownButton>().Single(b => b.Name == "SolidModelViewMenu");
                 Assert.InRange(controls.TransformToVisual(viewer)!.Value.M11, .999, 1.001);
                 var legend = viewer.GetVisualDescendants().OfType<Border>().Single(b => b.Name == "Viewer3DGlassLegend");
                 Assert.True(legend.IsVisible);

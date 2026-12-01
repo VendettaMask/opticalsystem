@@ -100,6 +100,17 @@ public static partial class WorkbenchAnalysisCatalog
         new("analysis-polarization-phase-aberration", "Polarization Phase Aberration", "偏振相位像差", "wavefront-opd", "偏振"),
         new("analysis-transmission-fan", "Transmission Fan", "透射光瞳像差图", "aberration-pupil", "偏振"),
         new("analysis-jones-pupil", "Jones 瞳", "Jones 瞳", "scan", "偏振"),
+        new("analysis-surface-sag-table", "Surface Sag Table", "矢高表", "surface-sag-table", "表面"),
+        new("analysis-surface-sag", "Surface Sag", "矢高图", "surface-sag", "表面"),
+        new("analysis-surface-curvature", "Surface Curvature", "曲率图", "surface-curvature", "表面"),
+        new("analysis-surface-slope", "Surface Slope", "表面斜率", "surface-slope", "表面"),
+        new("analysis-surface-sag-section", "Surface Sag Cross Section", "矢高截面图", "surface-sag-section", "表面"),
+        new("analysis-surface-curvature-section", "Surface Curvature Cross Section", "曲率截面图", "surface-curvature-section", "表面"),
+        new("analysis-surface-slope-section", "Surface Slope Cross Section", "斜率截面", "surface-slope-section", "表面"),
+        new("analysis-surface-phase", "Surface Phase", "相位", "surface-phase", "表面"),
+        new("analysis-surface-phase-slope", "Surface Phase Slope", "相位斜率", "surface-phase-slope", "表面"),
+        new("analysis-surface-phase-section", "Surface Phase Cross Section", "相位截面图", "surface-phase-section", "表面"),
+        new("analysis-surface-phase-slope-section", "Surface Phase Slope Cross Section", "相位斜率截面图", "surface-phase-slope-section", "表面"),
         new("analysis-coating-spectrum", "Transmission vs. Wavelength", "透射光谱", "coating-spectrum", "表面镀膜"),
         new("analysis-coating-transmission-angle", "Transmission vs. Angle", "透射率随入射角", "material-transmission", "表面镀膜"),
         new("analysis-coating-reflection-angle", "Reflection vs. Angle", "反射率随入射角", "coating-design", "表面镀膜"),
@@ -184,6 +195,7 @@ public static partial class WorkbenchAnalysisCatalog
         "RMS",
         "圈入能量",
         "偏振",
+        "表面",
         "表面镀膜",
         "扩展图像分析"
     };
@@ -297,6 +309,24 @@ public static partial class WorkbenchAnalysisCatalog
         {
             "analysis-polarization-ray-trace", "analysis-polarization-pupil-map", "analysis-polarization-transmission",
             "analysis-polarization-phase-aberration", "analysis-transmission-fan", "-", "analysis-jones-pupil"
+        }),
+        new("表面", "表面", "surface-sag", new[]
+        {
+            "analysis-surface-sag-table",
+            "-",
+            "analysis-surface-sag",
+            "analysis-surface-curvature",
+            "analysis-surface-slope",
+            "-",
+            "analysis-surface-sag-section",
+            "analysis-surface-curvature-section",
+            "analysis-surface-slope-section",
+            "-",
+            "analysis-surface-phase",
+            "analysis-surface-phase-slope",
+            "-",
+            "analysis-surface-phase-section",
+            "analysis-surface-phase-slope-section",
         }),
         new("表面镀膜", "表面镀膜", "coating-stack", new[]
         {

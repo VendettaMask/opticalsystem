@@ -60,7 +60,7 @@ public sealed class ZplMeritProgramTests
     [InlineData("OPTRETURN 0, FROBNICATE(1)")]
     [InlineData("OPTRETURN 0, OCOD(\"ZPLM\")")]
     [InlineData("OPTRETURN 0, OCOD(\"CONF\")")]
-    [InlineData("OPTRETURN 0, OCOD(\"LPTD\")")]
+    [InlineData("OPTRETURN 0, OCOD(\"OGSS\")")]
     [InlineData("OPTRETURN 0, 1.2.3")]
     [InlineData("OPTRETURN 0, 1e999")]
     [InlineData("NEXT")]

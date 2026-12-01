@@ -150,6 +150,7 @@ public sealed partial class AnalysisPanel : UserControl, IDisposable, IDisplaySe
             Children =
             {
                 _resultHost,
+                _operationStatus.CreateProgressOverlay(AnalysisName),
                 _settingsHost
             }
         };
@@ -273,13 +274,14 @@ public sealed partial class AnalysisPanel : UserControl, IDisposable, IDisplaySe
         UpdateImageExportButton();
         _syncButton.IsEnabled = true;
         _operationStatus.Start("正在计算…", () => _runCancellation?.Cancel());
+        var progress = new AnalysisProgressObserver(this, generation);
 
         try
         {
             var result = await _analyses.RunAsync(
                 new AnalysisRequestDto(InstanceId, generation, AnalysisKey, _settings)
                 { UseGpuAcceleration = _appSettings.UseGpuAcceleration },
-                cancellationToken);
+                cancellationToken, progress);
             var cardinalScene = result.ReferenceScene ?? (IsCardinalPointsView(result.View)
                 ? await _visualization.BuildSceneAsync(
                     new VisualizationRequestDto(

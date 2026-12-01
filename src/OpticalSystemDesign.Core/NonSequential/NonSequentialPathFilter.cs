@@ -125,10 +125,12 @@ public sealed class NonSequentialPathFilter
                 {
                     result.Add(new PathEvent(AtomKind.Transmitted, number));
                 }
-                if (segment.InteractionKind is RayInteractionKind.DiffuseReflection or RayInteractionKind.DiffuseTransmission)
+                if (segment.InteractionKind is RayInteractionKind.DiffuseReflection or RayInteractionKind.DiffuseTransmission or RayInteractionKind.VolumeScattered)
                     result.Add(new PathEvent(AtomKind.Scattered, number));
                 if (segment.InteractionKind == RayInteractionKind.DiffuseTransmission)
                     result.Add(new PathEvent(AtomKind.ScatteredTransmission, number));
+                if (segment.InteractionKind == RayInteractionKind.VolumeScattered)
+                    result.Add(new PathEvent(AtomKind.VolumeScattered, number));
             }
 
             result.Add(new PathEvent(branch.TerminationReason switch
@@ -208,6 +210,7 @@ public sealed class NonSequentialPathFilter
         Reflected,
         Scattered,
         ScatteredTransmission,
+        VolumeScattered,
         Transmitted,
         Detected,
         Miss,
@@ -320,6 +323,7 @@ public sealed class NonSequentialPathFilter
                 'R' => AtomKind.Reflected,
                 'S' => AtomKind.Scattered,
                 'B' => AtomKind.ScatteredTransmission,
+                'V' => AtomKind.VolumeScattered,
                 'T' => AtomKind.Transmitted,
                 'D' => AtomKind.Detected,
                 'M' => AtomKind.Miss,
@@ -461,6 +465,7 @@ public static class NonSequentialPathAnalyzer
                     RayInteractionKind.Reflected or RayInteractionKind.TotalInternalReflection => "R",
                     RayInteractionKind.DiffuseReflection => "S",
                     RayInteractionKind.DiffuseTransmission => "B",
+                    RayInteractionKind.VolumeScattered => "V",
                     RayInteractionKind.Transmitted => "T",
                     _ => "H"
                 };

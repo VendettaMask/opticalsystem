@@ -69,11 +69,14 @@ internal sealed partial class MaterialCatalogService : IMaterialCatalogService
         }
     }
 
-    public AnalysisViewDto Analyze(MaterialAnalysisRequestDto request)
+    public AnalysisViewDto Analyze(MaterialAnalysisRequestDto request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
+        using var cancellation = ComputationCancellation.Push(cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
         lock (_gate)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             var glasses = CatalogGlasses()
                 .Where(glass => string.IsNullOrWhiteSpace(request.Manufacturer)
                     || glass.Manufacturer.Equals(request.Manufacturer, StringComparison.OrdinalIgnoreCase))

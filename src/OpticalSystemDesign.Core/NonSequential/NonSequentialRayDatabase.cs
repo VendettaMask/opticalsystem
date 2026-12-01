@@ -32,12 +32,14 @@ public sealed record NonSequentialRayDatabaseHeader(
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool HasGeometricPhase { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool HasBulkEvents { get; init; }
     public static NonSequentialRayDatabaseHeader Create(
         NonSequentialDocument document,
         long sourceRevision = 0,
         string? pathFilterExpression = null,
         MaterialRegistry? materials = null) => new(
-            NonSequentialFieldBudget.HasPsf(document) ? 4 : document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection
+            HasBulk(document) ? 5 : NonSequentialFieldBudget.HasPsf(document) ? 4 : document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection
                 ? document.Objects.Any(o => o.Enabled && o.Parameters is SourceParameters { Physics.CoherenceLengthMillimeters: > 0 }) ? 3 : 2 : 1,
             NonSequentialSceneHasher.Compute(document, materials),
             sourceRevision,
@@ -55,12 +57,15 @@ public sealed record NonSequentialRayDatabaseHeader(
             document.TraceSettings.SplitFresnelRays
                 ? NonSequentialSplittingMode.FullFresnel
                 : NonSequentialSplittingMode.None,
-            NonSequentialSurfaceBsdf.Protocol(document)) { HasGeometricPhase = NonSequentialFieldBudget.HasPsf(document) };
+            NonSequentialSurfaceBsdf.Protocol(document)) { HasGeometricPhase = NonSequentialFieldBudget.HasPsf(document), HasBulkEvents = HasBulk(document) };
+
+    private static bool HasBulk(NonSequentialDocument document) => document.TraceSettings.TraceSurfaceScattering
+        && document.Objects.Any(o => o.Enabled && o.Parameters.BulkScatter is not null);
 }
 
 public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, IDisposable
 {
-    public const int CurrentVersion = 4;
+    public const int CurrentVersion = 5;
     public const int MaximumHeaderUncompressedBytes = 64 * 1024 * 1024;
     public const int MaximumChunkUncompressedBytes = 256 * 1024 * 1024;
     public static readonly int MaximumHeaderCompressedBytes = BrotliEncoder.GetMaxCompressedLength(MaximumHeaderUncompressedBytes);
@@ -103,7 +108,8 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
         }
         if (header.FormatVersion is < 1 or > CurrentVersion
             || header.FormatVersion == 1 && (header.TraceSettings.UsePolarization || header.TraceSettings.CoherentDetection)
-            || header.HasGeometricPhase != (header.FormatVersion == 4))
+            || header.FormatVersion < 4 && header.HasGeometricPhase || header.FormatVersion == 4 && !header.HasGeometricPhase
+            || header.HasBulkEvents != (header.FormatVersion == 5))
         {
             throw new ArgumentOutOfRangeException(nameof(header), "光线数据库文件头版本无效。");
         }
@@ -129,6 +135,8 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
         foreach (var segment in branch.Segments)
         {
             if (segment is null) throw new InvalidDataException("光线分支包含空分段。");
+            if (segment.InteractionKind == Interactions.RayInteractionKind.VolumeScattered && (_version < 5 || segment.FaceNumber != 0))
+                throw new InvalidDataException("体散射事件需要 STARRDB 5 和体内事件面号 0。");
             if (_fieldsExpected != (segment.IncidentField is not null) || _version == 1 && segment.IncidentField is not null)
                 throw new InvalidDataException("偏振光线不能写入不匹配的数据库协议。");
             if (segment.IncidentField is { } field) NonSequentialFieldValidation.Validate(field);
@@ -534,7 +542,7 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
         if (branches.Count != entry.BranchCount) throw new InvalidDataException("光线数据库分块数量不一致。");
         foreach (var branch in branches)
         {
-            ValidateBranch(branch, _objectIds, Header.SurfaceBsdfProtocol);
+            ValidateBranch(branch, _objectIds, Header.SurfaceBsdfProtocol, Header.HasBulkEvents);
             foreach (var segment in branch.Segments)
             {
                 var expected = Header.TraceSettings.UsePolarization || Header.TraceSettings.CoherentDetection;
@@ -554,7 +562,8 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
     {
         if (header.FormatVersion is < 1 or > NonSequentialRayDatabaseWriter.CurrentVersion
             || header.FormatVersion == 1 && (header.TraceSettings.UsePolarization || header.TraceSettings.CoherentDetection)
-            || header.HasGeometricPhase != (header.FormatVersion == 4)
+            || header.FormatVersion < 4 && header.HasGeometricPhase || header.FormatVersion == 4 && !header.HasGeometricPhase
+            || header.HasBulkEvents != (header.FormatVersion == 5)
             || header.SceneHash is not { Length: 64 } || !header.SceneHash.All(Uri.IsHexDigit)
             || header.SourceRevision < 0 || header.LengthUnit != "mm" || header.TraceSettings is null
             || header.Wavelengths is null || header.Wavelengths.Any(w => w is null)
@@ -574,7 +583,7 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
         { throw new InvalidDataException("光线数据库文件头参数无效。", error); }
     }
 
-    private static void ValidateBranch(NonSequentialRayBranch? branch, HashSet<Guid> objects, string? bsdfProtocol)
+    private static void ValidateBranch(NonSequentialRayBranch? branch, HashSet<Guid> objects, string? bsdfProtocol, bool bulkEvents)
     {
         static bool Nonnegative(double value) => double.IsFinite(value) && value >= 0;
         static bool Vector(Backend.Vector3D? value) => value is null
@@ -594,6 +603,7 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
                 || !Nonnegative(segment.CumulativePathLength) || !Nonnegative(segment.CumulativeOpticalPathLength)
                 || !double.IsFinite(segment.WavelengthNanometers) || segment.WavelengthNanometers <= 0
                 || segment.InteractionKind is { } kind && !Enum.IsDefined(kind)
+                || segment.InteractionKind == Interactions.RayInteractionKind.VolumeScattered && (!bulkEvents || segment.FaceNumber != 0)
                 || segment.InteractionKind == Interactions.RayInteractionKind.DiffuseTransmission && bsdfProtocol is not ("MeasuredBsdfGrid/1" or "MeasuredBsdfGrid/2" or "MeasuredBsdfGrid/3" or "MeasuredBsdfGrid/4" or "MeasuredBsdfGrid/5" or "MeasuredBsdfGrid/6" or "MeasuredBsdfGrid/7" or "MeasuredBsdfGrid/8" or "MeasuredBsdfGrid/9" or "MeasuredBsdfGrid/10" or "MeasuredBsdfGrid/11"))
                 throw new InvalidDataException("光线数据库分段对象或数值无效。");
     }

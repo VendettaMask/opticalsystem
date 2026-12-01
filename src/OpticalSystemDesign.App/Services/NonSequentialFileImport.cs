@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -39,14 +39,19 @@ internal static class NonSequentialFileImport
         owner.Closed += OwnerClosed;
         try
         {
-            var identity = service.GetDesignSceneIdentity();
-            var result = await service.InspectZemaxNscAsync(path, cancellation.Token);
-            if (cancellation.IsCancellationRequested) return;
-            if (result.CanApply || result.CanOpenSource)
+            var opened = false;
+            await WindowLoadingOperations.RunAsync(owner, UiLocalization.Text("正在导入文件…"), async () =>
             {
-                service.OpenZemaxNscDocument(result, identity);
-                return;
-            }
+                var identity = service.GetDesignSceneIdentity();
+                var result = await service.InspectZemaxNscAsync(path, cancellation.Token);
+                if (cancellation.IsCancellationRequested) return;
+                if (result.CanApply || result.CanOpenSource)
+                {
+                    await Task.Run(() => service.OpenZemaxNscDocument(result, identity), cancellation.Token);
+                    opened = true;
+                }
+            });
+            if (opened) return;
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { return; }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException

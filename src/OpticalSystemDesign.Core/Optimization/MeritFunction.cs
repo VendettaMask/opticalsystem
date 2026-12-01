@@ -158,6 +158,7 @@ public static partial class MeritFunctionCatalog
         new MeritOperandType("CODA", "偏振光线与镀膜数据", "指定表面的偏振电场、强度、镀膜系数和偏振椭圆"),
         new MeritOperandType("HYLD", "真实光线高良率贡献", "指定光线在折射界面的角度与折射率差惩罚；不是良率百分比"),
         new MeritOperandType("DLTN", "GRIN 轴向折射率差", "毛坯轴向两端折射率的绝对差，使用两端边界的矢高"),
+        new MeritOperandType("LPTD", "GRIN 轴向单调性", "Gradient 5 毛坯全区间的轴向斜率换号残差，目标为零"),
         new MeritOperandType("GRMN", "GRIN 六点折射率下限", "六个指定位置的最小折射率下限，不代表全体积最小值"),
         new MeritOperandType("GRMX", "GRIN 六点折射率上限", "六个指定位置的最大折射率上限，不代表全体积最大值"),
         new MeritOperandType("BFSD", "最佳拟合球面数据", "最小去除体积球面的曲率、半径、顶点偏移及加工余量统计"),
@@ -201,8 +202,12 @@ public static partial class MeritFunctionCatalog
         new MeritOperandType("POWF", "视场方向光焦度", "真实主光线处的切向、弧矢与 X/Y 方向光焦度或有效焦距"),
         new MeritOperandType("POPD", "物理光学传播数据", "保存的复场传播功率、耦合、质心及二阶矩半宽"),
         new MeritOperandType("ZPLM", "ZPL 宏评价数据", "执行工程内保存的受支持 ZPL 宏，并按 OPTRETURN 返回槽读取结果"),
+        new MeritOperandType("UDOC", "外部程序评价数据", "通过本软件原生 API 执行已绑定程序，在隔离副本上查询光学数据并读取有序返回槽"),
         new MeritOperandType("POPI", "物理光学复场像素", "保存的复场传播像素强度、复振幅及相位"),
         new MeritOperandType("FICP", "物理光学光纤耦合", "传播复场与归一化高斯接收模式的相干功率耦合"),
+        new MeritOperandType("FICL", "单模光纤耦合", "轴上标量复场与高斯接收模式的相干重叠"),
+        new MeritOperandType("CMFV", "全息构建评价函数", "从实际记录全息面的构建光路读取评价函数或指定行"),
+        new MeritOperandType("OSCD", "违正弦条件", "Welford 定义，含相对出瞳的纵向球差修正"),
         new MeritOperandType("POWP", "光瞳方向光焦度", "真实指定光瞳光线处的切向、弧矢与 X/Y 方向光焦度或有效焦距"),
         new MeritOperandType("ERFP", "边缘响应位置", "几何边缘响应的加权位置分位，mm"),
         new MeritOperandType("VOLU", "元件体积", "指定闭区间内的旋转对称元件与空气间隙体积，cm³"),
@@ -509,6 +514,7 @@ public static partial class MeritFunctionCatalog
         public Dictionary<(Optic, int, int, int, int, double, double), SkewGaussianBeamData>? SkewGaussianBeams { get; set; }
         public Dictionary<(Optic, FoucaultMeritSettings), double>? FoucaultDifferences { get; set; }
         public Dictionary<(Optic, PhysicalOpticsSettings), PhysicalOpticsResult>? PhysicalOpticsResults { get; set; }
+        public Dictionary<(Optic, SingleModeFiberCouplingSettings), SingleModeFiberCouplingResult>? FiberCouplingResults { get; set; }
         public Dictionary<(Optic, int, int), MeritToleranceResult>? ToleranceResults { get; set; }
         public Dictionary<(Optic, int, int, int, bool, double, double, double, double), GhostRayResult>? GhostRays { get; set; }
         public Dictionary<(Optic, GeometricImageMeritSettings, int, int, int, double), GeometricImageMetricsResult>? GeometricImages { get; set; }
@@ -1492,7 +1498,11 @@ public static partial class MeritFunctionCatalog
             "DISC" => EvaluateCalibratedDistortion(optic, definition),
             "POWF" or "POWP" => EvaluateRealPower(optic, definition),
             "POPD" or "POPI" or "FICP" => EvaluatePhysicalOptics(optic, definition),
+            "FICL" => EvaluateFiberCoupling(optic, definition),
+            "CMFV" => EvaluateConstructionMerit(optic, definition),
+            "OSCD" => EvaluateSineCondition(optic, definition),
             "ZPLM" => EvaluateZplMacro(optic, definition, context),
+            "UDOC" => EvaluateUserOperand(optic, definition, context),
             "BIOC" or "BIOD" => EvaluateBiocular(context?.SystemState.EffectiveConfigurations, definition),
             "VOLU" or "TMAS" => EvaluateElementVolumeOrMass(optic, definition),
             "DSAG" or "DSLP" or "DCRV" => EvaluateSurfaceProfile(optic, definition),

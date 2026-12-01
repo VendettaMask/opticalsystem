@@ -175,9 +175,12 @@ public sealed class NonSequentialIdealCoatingImportTests(Xunit.Abstractions.ITes
         var doc = new NonSequentialDocument("duplicate bands", waves, [detector], traceSettings: new(UsePolarization: true));
         Assert.Equal(24, doc.Wavelengths.Count);
         Assert.Equal(100 * 100 * 2 * 18L, NonSequentialFieldBudget.NumericSlots(doc));
-        Assert.Throws<InvalidOperationException>(() => new NonSequentialDocument("distinct bands",
+        var sparse = new NonSequentialDocument("distinct bands",
             waves.Select((w, i) => w with { Nanometers = 500 + i }).ToArray(),
             [detector with { Parameters = new DetectorRectangleParameters(10, 10, 200, 200) }],
-            traceSettings: new(UsePolarization: true)));
+            traceSettings: new(UsePolarization: true));
+        sparse.Validate(); // Sparse incoherent Stokes charges occupied cells at runtime.
+        sparse.TraceSettings = sparse.TraceSettings with { CoherentDetection = true };
+        Assert.Throws<InvalidOperationException>(sparse.Validate); // Dense coherent storage keeps its original guard.
     }
 }

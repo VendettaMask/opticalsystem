@@ -27,8 +27,8 @@ public sealed class SemanticIconTests
     {
         using var manifest = Manifest();
         var root = manifest.RootElement;
-        Assert.Equal(225, root.GetProperty("uniqueSemanticDrawings").GetInt32());
-        Assert.Equal(200, root.GetProperty("newlyAuthored").GetArrayLength());
+        Assert.Equal(236, root.GetProperty("uniqueSemanticDrawings").GetInt32());
+        Assert.Equal(211, root.GetProperty("newlyAuthored").GetArrayLength());
         Assert.Equal(25, root.GetProperty("preservedApproved").GetArrayLength());
         var names = root.GetProperty("newlyAuthored").EnumerateArray().Select(e => e.GetString()!)
             .Concat(root.GetProperty("preservedApproved").EnumerateArray().Select(e => e.GetString()!)).ToHashSet();

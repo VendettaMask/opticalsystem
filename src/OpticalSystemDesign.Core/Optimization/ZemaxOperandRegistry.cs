@@ -54,7 +54,7 @@ public static class ZemaxOperandRegistry
         {
             "RRET",
             "CODA", "CMGT", "CMLT", "CMVA", "CIGT", "CILT", "CIVA", "CEGT", "CELT", "CEVA",
-            "HYLD", "DLTN", "GRMN", "GRMX", "I1GT", "I1LT", "I1VA", "I2GT", "I2LT", "I2VA", "I3GT", "I3LT", "I3VA", "I4GT", "I4LT", "I4VA", "I5GT", "I5LT", "I5VA", "I6GT", "I6LT", "I6VA",
+            "HYLD", "DLTN", "LPTD", "GRMN", "GRMX", "I1GT", "I1LT", "I1VA", "I2GT", "I2LT", "I2VA", "I3GT", "I3LT", "I3VA", "I4GT", "I4LT", "I4VA", "I5GT", "I5LT", "I5VA", "I6GT", "I6LT", "I6VA",
             "TSAG", "BFSD", "RELI", "EFNO",
             "ABCD", "DIST", "DISA", "DISG", "DIMX", "SMIA", "FCGS", "FCGT",
             "MNRE", "MNRI", "MXRE", "MXRI", "TFNO",
@@ -63,7 +63,7 @@ public static class ZemaxOperandRegistry
             "ZERN",
             "DENC", "DENF",
             "SSAG", "SSLP", "SCRV",
-            "GENC", "GENF", "ERFP", "XENC", "XENF", "FOUC", "BIOC", "BIOD", "TOLR", "GPRT", "GPRX", "GPRY", "GAOI", "GPSX", "GPSY", "GPIM", "IMAE", "RGLA", "DISC", "POWF", "POWP", "POPD", "POPI", "FICP", "ZPLM",
+            "GENC", "GENF", "ERFP", "XENC", "XENF", "FOUC", "BIOC", "BIOD", "TOLR", "GPRT", "GPRX", "GPRY", "GAOI", "GPSX", "GPSY", "GPIM", "IMAE", "RGLA", "DISC", "POWF", "POWP", "POPD", "POPI", "FICP", "FICL", "CMFV", "OSCD", "ZPLM", "UDOC",
             "VOLU", "TMAS", "DSAG", "DSLP", "DCRV",
             "STRH", "CEHX", "CEHY",
             "MTHA", "MTHS", "MTHT", "MTHN", "MTHX",
@@ -248,7 +248,7 @@ public static class ZemaxOperandRegistry
     public static bool IsDocumentedUnused(string? code) => (code ?? string.Empty).Trim().ToUpperInvariant()
         is "BIPF" or "COSA" or "HACG" or "QOAC" or "TRAN";
 
-    public static bool IsGradientIndexControl(string code) => code is "DLTN" or "GRMN" or "GRMX"
+    public static bool IsGradientIndexControl(string code) => code is "DLTN" or "LPTD" or "GRMN" or "GRMX"
         || code.Length == 4 && code[0] == 'I' && code[1] is >= '1' and <= '6' && code[2..] is "GT" or "LT" or "VA";
 
     public static bool TryGet(string? code, out ZemaxOperandDescriptor descriptor) =>
@@ -264,6 +264,24 @@ public static class ZemaxOperandRegistry
 
     private static IReadOnlyList<ZemaxOperandParameterDescriptor> ParametersFor(string code)
     {
+        if(code=="OSCD")return
+        [
+            new("Int1","Wavelength",ZemaxOperandParameterValueKind.Wavelength),
+            new("Int2","Unused",ZemaxOperandParameterValueKind.Integer),
+            new("Data1","Zone (currently 0)",ZemaxOperandParameterValueKind.Numeric),
+            new("Data2","Unused",ZemaxOperandParameterValueKind.Numeric),
+            new("Data3","Unused",ZemaxOperandParameterValueKind.Numeric),
+            new("Data4","Unused",ZemaxOperandParameterValueKind.Numeric)
+        ];
+        if (code == "CMFV") return
+        [
+            new("Int1","Construction (1,2 per hologram)",ZemaxOperandParameterValueKind.Integer),
+            new("Int2","Operand (0=whole function)",ZemaxOperandParameterValueKind.Integer),
+            new("Data1","Unused",ZemaxOperandParameterValueKind.Numeric),
+            new("Data2","Unused",ZemaxOperandParameterValueKind.Numeric),
+            new("Data3","Unused",ZemaxOperandParameterValueKind.Numeric),
+            new("Data4","Unused",ZemaxOperandParameterValueKind.Numeric)
+        ];
         if (code is "MCOV" or "MCOG" or "MCOL")
             return
             [
@@ -310,7 +328,7 @@ public static class ZemaxOperandRegistry
             return
             [
                 new("Int1", "Surface", ZemaxOperandParameterValueKind.Surface, "surface"),
-                new("Int2", "Wavelength (>0)", ZemaxOperandParameterValueKind.Wavelength, "wave"),
+                new("Int2", code == "LPTD" ? "Unused" : "Wavelength (>0)", code == "LPTD" ? ZemaxOperandParameterValueKind.Integer : ZemaxOperandParameterValueKind.Wavelength, code == "LPTD" ? "" : "wave"),
                 new("Data1", "Unused", ZemaxOperandParameterValueKind.Numeric),
                 new("Data2", "Unused", ZemaxOperandParameterValueKind.Numeric),
                 new("Data3", "Unused", ZemaxOperandParameterValueKind.Numeric),
@@ -412,6 +430,17 @@ public static class ZemaxOperandRegistry
                 new("Data3", "Surface to waist", ZemaxOperandParameterValueKind.Numeric, "mm"),
                 new("Data4", "Waist (positive Y, negative X)", ZemaxOperandParameterValueKind.Numeric, "mm")
             ];
+        if (code == "UDOC")
+            return
+            [
+                new("Int1", "Program (0..99)", ZemaxOperandParameterValueKind.Integer),
+                new("Int2", "Data (0=execute, 1..1000=read)", ZemaxOperandParameterValueKind.Integer),
+                new("Data1", "Argument 1", ZemaxOperandParameterValueKind.Numeric),
+                new("Data2", "Argument 2", ZemaxOperandParameterValueKind.Numeric),
+                new("Data3", "Argument 3", ZemaxOperandParameterValueKind.Numeric),
+                new("Data4", "Argument 4", ZemaxOperandParameterValueKind.Numeric),
+                new("Data5", "Timeout (ms, 0=50000)", ZemaxOperandParameterValueKind.Integer, "ms")
+            ];
         if (code == "ZPLM")
             return
             [
@@ -433,6 +462,18 @@ public static class ZemaxOperandRegistry
                 new("Data2", "Data", ZemaxOperandParameterValueKind.Integer),
                 new("Data3", code == "POPI" ? "Pixel (zero based)" : code == "POPD" ? "Xtr1 (currently 0)" : "Unused", ZemaxOperandParameterValueKind.Integer),
                 new("Data4", code == "POPD" ? "Xtr2 (currently 0)" : "Unused", ZemaxOperandParameterValueKind.Integer)
+            ];
+        if (code == "FICL")
+            return
+            [
+                new("Int1", "Sampling (1..5)", ZemaxOperandParameterValueKind.Integer),
+                new("Int2", "Wavelength", ZemaxOperandParameterValueKind.Wavelength),
+                new("Data1", "Field", ZemaxOperandParameterValueKind.Field),
+                new("Data2", "Ignore source", ZemaxOperandParameterValueKind.Integer),
+                new("Data3", "Source NA", ZemaxOperandParameterValueKind.Numeric),
+                new("Data4", "Receiver NA", ZemaxOperandParameterValueKind.Numeric),
+                new("Data5", "Data (0..5)", ZemaxOperandParameterValueKind.Integer),
+                new("Data6", "Polarization (currently 0)", ZemaxOperandParameterValueKind.Integer)
             ];
         if (code is "POWF" or "POWP")
             return

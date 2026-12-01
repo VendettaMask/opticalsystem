@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="87acb827-529c-49ce-a7fc-af1a122d09a3" name="optics@LAPTOP-G4BBBCS0 2026-12-01 12:11:44" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-01T12:11:44.4436777+08:00" queuing="2026-12-01T12:11:44.4436778+08:00" start="2026-12-01T12:11:33.7842989+08:00" finish="2026-12-01T12:11:47.2362667+08:00" />
+  <TestSettings name="default" id="54882d55-4c3b-4959-a68b-386a14ca277e">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-01_12_11_44" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="57843e67-5ca4-4559-929c-88c52bfdbd0c" testId="b1dd064f-7780-1dce-344b-f9496679f5e4" testName="OpticalSystemDesign.Tests.ConstructionHologramWindowTests.RecordingBindingsFitNativeThemesLanguagesAndNarrowWidths(width: 420)" computerName="LAPTOP-G4BBBCS0" duration="00:00:07.1973147" startTime="2026-12-01T12:11:37.2292951+08:00" endTime="2026-12-01T12:11:44.4052907+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57843e67-5ca4-4559-929c-88c52bfdbd0c" />
+    <UnitTestResult executionId="95480e00-15b9-43d4-82fb-489e376ceac7" testId="29ebdc30-4318-7f1d-fc56-a539678dace8" testName="OpticalSystemDesign.Tests.ConstructionHologramWindowTests.RecordingBindingsFitNativeThemesLanguagesAndNarrowWidths(width: 820)" computerName="LAPTOP-G4BBBCS0" duration="00:00:02.7037583" startTime="2026-12-01T12:11:44.4257843+08:00" endTime="2026-12-01T12:11:47.1113558+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="95480e00-15b9-43d4-82fb-489e376ceac7" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.ConstructionHologramWindowTests.RecordingBindingsFitNativeThemesLanguagesAndNarrowWidths(width: 420)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b1dd064f-7780-1dce-344b-f9496679f5e4">
+      <Execution id="57843e67-5ca4-4559-929c-88c52bfdbd0c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ConstructionHologramWindowTests" name="RecordingBindingsFitNativeThemesLanguagesAndNarrowWidths" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ConstructionHologramWindowTests.RecordingBindingsFitNativeThemesLanguagesAndNarrowWidths(width: 820)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="29ebdc30-4318-7f1d-fc56-a539678dace8">
+      <Execution id="95480e00-15b9-43d4-82fb-489e376ceac7" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ConstructionHologramWindowTests" name="RecordingBindingsFitNativeThemesLanguagesAndNarrowWidths" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b1dd064f-7780-1dce-344b-f9496679f5e4" executionId="57843e67-5ca4-4559-929c-88c52bfdbd0c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29ebdc30-4318-7f1d-fc56-a539678dace8" executionId="95480e00-15b9-43d4-82fb-489e376ceac7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.38]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.03]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.08]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:13.03]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

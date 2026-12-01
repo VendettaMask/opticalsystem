@@ -304,13 +304,13 @@ public sealed class UiAuditRegressionTests
                     Assert.True(text.IsReadOnly);
                     if (result.View.PresentationKind == AnalysisPresentationKind.TextReport)
                     {
-                        Assert.Equal(result.View.ReportText, text.Text);
+                        Assert.Equal(UiLocalization.AnalysisReport(result.View.ReportText), text.Text);
                     }
                     else
                     {
                         Assert.Equal(AnalysisOutcome.Success, result.View.Outcome);
                         Assert.StartsWith(key + "系数数据表", text.Text);
-                        Assert.EndsWith(result.View.ReportText, text.Text);
+                        Assert.EndsWith(UiLocalization.AnalysisReport(result.View.ReportText), text.Text);
                     }
                     continue;
                 }

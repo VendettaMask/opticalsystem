@@ -275,6 +275,7 @@ public partial class WorkbenchRuntime
         var operandVariables = _multiConfiguration.OperandVariables.ToArray();
         var operandPickups = _multiConfiguration.OperandPickups.ToArray();
         var activeIndex = _activeConfigurationIndex;
+        var userOperandServices = CreateMeritEvaluationServices();
         var optics = new ThreadLocal<MultiConfiguration>(() => new MultiConfiguration(
             snapshots.Select(Optic.FromSnapshot), brokenLinks, operandRows, operandVariables, operandPickups));
         problem.SetIndependentValueEvaluator(values =>
@@ -311,7 +312,7 @@ public partial class WorkbenchRuntime
 
             SynchronizeOptimizationState(configurations, bindings, activeIndex);
             return MeritFunctionCatalog.EvaluateOptimizationValues(
-                new MeritConfigurationContext(configurations.Configurations, activeIndex, configurations.OperandRows, MeritRuntimeEvaluationServices.Instance), definitions);
+                new MeritConfigurationContext(configurations.Configurations, activeIndex, configurations.OperandRows, userOperandServices), definitions);
         });
         return optics;
     }

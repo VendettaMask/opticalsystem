@@ -67,7 +67,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
     }
 
     public IReadOnlyList<NonSequentialObjectKind> GetObjectKinds() =>
-        Enum.GetValues<NonSequentialObjectKind>().Where(item => item is not (NonSequentialObjectKind.Mesh or NonSequentialObjectKind.OpticalAssembly)).ToArray();
+        Enum.GetValues<NonSequentialObjectKind>().Where(item => item is not (NonSequentialObjectKind.Mesh or NonSequentialObjectKind.OpticalAssembly or NonSequentialObjectKind.LensArray or NonSequentialObjectKind.BooleanSolid)).ToArray();
 
     public NonSequentialObjectParameters GetDefaultParameters(NonSequentialObjectKind kind) =>
         ToDto(CoreObjectDefinition.DefaultParameters(ToCore(kind)));
@@ -330,6 +330,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
 
     private static IEnumerable<string> MaterialNames(CoreObjectDefinition item) => item.Parameters switch
     {
+        Core.NonSequential.BooleanSolidParameters boolean => new[] { boolean.Material },
         CorePlaneRectangleParameters plane => new[] { plane.MaterialBefore, plane.MaterialAfter },
         CoreSphereParameters sphere => new[] { sphere.Material },
         Core.NonSequential.TorusSurfaceParameters { Solid: true } torus => new[] { torus.Material },
@@ -358,6 +359,8 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         item.LocalCoordinateSystem.RotationZDegrees,
         item.Parameters is Core.NonSequential.OpticalAssemblyParameters group
             ? string.Join(" / ", group.Interfaces.SelectMany(f => new[] { f.MaterialBeforeName, f.MaterialAfterName }).Distinct())
+            : item.Parameters is Core.NonSequential.MemsMirrorParameters ? "MIRROR"
+            : item.Parameters is Core.NonSequential.LensArrayParameters array ? ((CoreStandardLensParameters)document.Objects.Single(o=>o.Id==array.TemplateId).Parameters).Material
             : MaterialNames(item).FirstOrDefault() ?? string.Empty,
         ToDto(item.Parameters, document),
         Summary(item.Parameters) + (item.SurfaceBsdf is { } bsdf ? bsdf.MeasuredData is { } d ? $" · BSDF {d.Name}" : $" · Lambertian ρ={bsdf.Reflectance:G5}" : ""),
@@ -381,6 +384,9 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
     private static string Summary(CoreObjectParameters parameters) => parameters switch
     {
         Core.NonSequential.NullObjectParameters => "空物体",
+        Core.NonSequential.MemsMirrorParameters m => $"{m.Columns} × {m.Rows} MEMS · {m.Width:0.###} × {m.Height:0.###} mm",
+        Core.NonSequential.LensArrayParameters a => $"{a.CountX} × {a.CountY} × {a.CountZ}",
+        Core.NonSequential.BooleanSolidParameters b => b.Expression,
         CoreSourceParameters source => $"{source.PowerWatts:0.###} W，λ{source.WavelengthNumber}，{source.AnalysisRayCount} 条",
         CorePlaneRectangleParameters plane => $"{plane.WidthMillimeters:0.###} × {plane.HeightMillimeters:0.###} mm，{plane.Behavior}",
         CoreSphereParameters sphere => $"R {sphere.RadiusMillimeters:0.###} mm",
@@ -426,7 +432,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
     {
         var mapped = MapToDto(value, document);
         mapped = mapped is SourceParameters source && value is CoreSourceParameters original ? source with { Physics = original.Physics } : mapped;
-        return mapped with { Waveplate = value.Waveplate, GaussianScattering = value.GaussianScattering };
+        return mapped with { Waveplate = value.Waveplate, GaussianScattering = value.GaussianScattering, Grating = value.Grating, IdealCoatings = value.IdealCoatings, LambertianSettings = value.LambertianSettings, BulkScatter = value.BulkScatter };
     }
 
     private static NonSequentialObjectParameters MapToDto(CoreObjectParameters value, CoreDocument? document) => value switch
@@ -484,6 +490,9 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             (NonSequentialVolumeSourceAngularDistribution)(int)source.AngularDistribution),
         Core.NonSequential.TorusSurfaceParameters torus => new TorusSurfaceParameters(torus),
         Core.NonSequential.ConeShellParameters shell => new ConeShellParameters(shell),
+        Core.NonSequential.MemsMirrorParameters mems => new MemsMirrorParameters(mems),
+        Core.NonSequential.LensArrayParameters array => new LensArrayParameters(array),
+        Core.NonSequential.BooleanSolidParameters boolean => new BooleanSolidParameters(boolean),
         Core.NonSequential.ConicSurfaceParameters sheet => new ConicSurfaceParameters(sheet),
         CorePlaneRectangleParameters plane => new PlaneRectangleParameters(
             plane.WidthMillimeters, plane.HeightMillimeters, ToDto(plane.Behavior),
@@ -503,7 +512,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         CoreDetectorRectangleParameters detector => new DetectorRectangleParameters(
             detector.WidthMillimeters, detector.HeightMillimeters, detector.PixelsX, detector.PixelsY,
             detector.FrontOnly, detector.Absorb, detector.IncidentSurface, detector.NormalizeCoherentPower)
-        { RecordColor = detector.RecordColor, PolarizationComponent = detector.PolarizationComponent, PsfWavelengthNumber = detector.PsfWavelengthNumber,
+        { RecordColor = detector.RecordColor, PolarizationComponent = detector.PolarizationComponent, PsfWavelengthNumber = detector.PsfWavelengthNumber, Mirroring = detector.Mirroring,
             AngularXMinDegrees = detector.AngularXMinDegrees, AngularXMaxDegrees = detector.AngularXMaxDegrees,
             AngularYMinDegrees = detector.AngularYMinDegrees, AngularYMaxDegrees = detector.AngularYMaxDegrees },
         _ => throw new InvalidDataException($"Unsupported non-sequential parameter type '{value.GetType().Name}'.")
@@ -513,7 +522,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
     {
         var mapped = MapToCore(value);
         mapped = mapped is CoreSourceParameters source && value is SourceParameters original ? source with { Physics = original.Physics } : mapped;
-        return mapped with { Waveplate = value.Waveplate, GaussianScattering = value.GaussianScattering };
+        return mapped with { Waveplate = value.Waveplate, GaussianScattering = value.GaussianScattering, Grating = value.Grating, IdealCoatings = value.IdealCoatings, LambertianSettings = value.LambertianSettings, BulkScatter = value.BulkScatter };
     }
 
     private static CoreObjectParameters MapToCore(NonSequentialObjectParameters value) => value switch
@@ -571,6 +580,9 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             (CoreVolumeSourceAngularDistribution)(int)source.AngularDistribution),
         TorusSurfaceParameters torus => torus.Surface,
         ConeShellParameters shell => shell.Shell,
+        MemsMirrorParameters mems => mems.Mirrors,
+        LensArrayParameters array => array.Array,
+        BooleanSolidParameters boolean => boolean.Solid,
         ConicSurfaceParameters sheet => sheet.Surface,
         PlaneRectangleParameters plane => new CorePlaneRectangleParameters(
             plane.WidthMillimeters, plane.HeightMillimeters, ToCore(plane.Behavior),
@@ -591,7 +603,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         DetectorRectangleParameters detector => new CoreDetectorRectangleParameters(
             detector.WidthMillimeters, detector.HeightMillimeters, detector.PixelsX, detector.PixelsY,
             detector.FrontOnly, detector.Absorb, detector.IncidentSurface, detector.NormalizeCoherentPower)
-        { RecordColor = detector.RecordColor, PolarizationComponent = detector.PolarizationComponent, PsfWavelengthNumber = detector.PsfWavelengthNumber,
+        { RecordColor = detector.RecordColor, PolarizationComponent = detector.PolarizationComponent, PsfWavelengthNumber = detector.PsfWavelengthNumber, Mirroring = detector.Mirroring,
             AngularXMinDegrees = detector.AngularXMinDegrees, AngularXMaxDegrees = detector.AngularXMaxDegrees,
             AngularYMinDegrees = detector.AngularYMinDegrees, AngularYMaxDegrees = detector.AngularYMaxDegrees },
         _ => throw new InvalidDataException($"Unsupported non-sequential parameter DTO '{value.GetType().Name}'.")

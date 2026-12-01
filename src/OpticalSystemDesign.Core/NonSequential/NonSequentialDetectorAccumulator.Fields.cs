@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Collections.Frozen;
 using System.Numerics;
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Rays;
@@ -8,6 +9,7 @@ namespace OpticalSystemDesign.Core.NonSequential;
 internal sealed partial class NonSequentialDetectorAccumulator
 {
     private readonly Dictionary<int, double[][]> _stokes = [];
+    private readonly Dictionary<int, Dictionary<int, NonSequentialStokesCell>> _sparseStokes = [];
     private readonly Dictionary<(int Wave, string Group), FieldBins> _fields = [];
     private sealed class FieldBins(int count)
     {
@@ -25,14 +27,24 @@ internal sealed partial class NonSequentialDetectorAccumulator
         var uy = document.ToWorldDirection(_item.Id, new(0, 1, 0));
         var uz = document.ToWorldDirection(_item.Id, new(0, 0, 1));
         a = new(a.Dot(ux), a.Dot(uy), a.Dot(uz)); b = new(b.Dot(ux), b.Dot(uy), b.Dot(uz));
-        if (!_stokes.TryGetValue(wave, out var s)) _stokes.Add(wave, s = Enumerable.Range(0, 5).Select(_ => new double[count]).ToArray());
+        var cell = new NonSequentialStokesCell();
         foreach (var mode in new[] { a, b })
         {
             var xx = mode.X.Magnitude * mode.X.Magnitude; var yy = mode.Y.Magnitude * mode.Y.Magnitude;
             var cross = mode.X * Complex.Conjugate(mode.Y);
-            s[0][index] += power * (xx + yy); s[1][index] += power * (xx - yy);
-            s[2][index] += power * 2 * cross.Real; s[3][index] += power * 2 * cross.Imaginary;
-            s[4][index] += power * mode.Z.Magnitude * mode.Z.Magnitude;
+            cell += new NonSequentialStokesCell(power * (xx + yy), power * (xx - yy),
+                power * 2 * cross.Real, power * 2 * cross.Imaginary, power * mode.Z.Magnitude * mode.Z.Magnitude);
+        }
+        if (_stokesStorage is { Sparse: true })
+        {
+            if (!_sparseStokes.TryGetValue(wave, out var cells)) _sparseStokes.Add(wave, cells = []);
+            if (!cells.TryGetValue(index, out var previous)) _stokesStorage.ReserveCell();
+            cells[index] = previous + cell;
+        }
+        else
+        {
+            if (!_stokes.TryGetValue(wave, out var s)) _stokes.Add(wave, s = Enumerable.Range(0, 5).Select(_ => new double[count]).ToArray());
+            for (var c=0;c<5;c++) s[c][index] += cell.Component(c);
         }
         if (!coherent) return;
         if (direction is not { } k || !double.IsFinite(wavelength) || wavelength <= 0) throw new InvalidDataException("Coherent hit needs direction and wavelength.");
@@ -49,8 +61,13 @@ internal sealed partial class NonSequentialDetectorAccumulator
         bins.Hits[index]++;
     }
 
-    private IReadOnlyDictionary<int, NonSequentialStokesFrame>? StokesSnapshot() => _stokes.Count == 0 ? null
-        : new ReadOnlyDictionary<int, NonSequentialStokesFrame>(_stokes.ToDictionary(p => p.Key,
+    private IReadOnlyDictionary<int, NonSequentialStokesFrame>? StokesSnapshot() => _sparseStokes.Count > 0
+        ? new ReadOnlyDictionary<int, NonSequentialStokesFrame>(_sparseStokes.ToDictionary(p => p.Key, p =>
+        {
+            var cells = p.Value.ToFrozenDictionary(); var count = _parameters.PixelsX * _parameters.PixelsY;
+            IReadOnlyList<double> Plane(int c) => new NonSequentialSparseStokesPlane(count,cells,c);
+            return new NonSequentialStokesFrame(Plane(0),Plane(1),Plane(2),Plane(3),Plane(4));
+        })) : _stokes.Count == 0 ? null : new ReadOnlyDictionary<int, NonSequentialStokesFrame>(_stokes.ToDictionary(p => p.Key,
             p => new NonSequentialStokesFrame(Snapshot(p.Value[0]), Snapshot(p.Value[1]), Snapshot(p.Value[2]),
                 Snapshot(p.Value[3]), Snapshot(p.Value[4]))));
 

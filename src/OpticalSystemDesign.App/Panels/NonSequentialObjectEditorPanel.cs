@@ -346,10 +346,11 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             _container.SelectedItem = choices.FirstOrDefault(item => item.Id == row.ContainerId) ?? choices[0];
             _kind.ItemsSource = _service.GetObjectKinds().Append(row.Kind).Distinct().ToArray();
             _kind.SelectedItem = row.Kind;
-            ControlAvailability.Set(_kind, row.Kind is not (NonSequentialObjectKind.Mesh or NonSequentialObjectKind.OpticalAssembly), "导入或转换对象保留其几何类型；可修改位置与显示设置。");
+            ControlAvailability.Set(_kind, row.Kind is not (NonSequentialObjectKind.Mesh or NonSequentialObjectKind.OpticalAssembly or NonSequentialObjectKind.LensArray or NonSequentialObjectKind.BooleanSolid), "导入或转换对象保留其几何类型；可修改位置与显示设置。");
             _visible.IsChecked = row.Visible;
             var geometryStart = _parameters.Children.Count;
             AddParameterFields(row.Parameters);
+            SharedOpticalFields(row.Parameters);
             if (row.Parameters is SourceParameters) GroupSourceFields(geometryStart);
             else GroupObjectFields(geometryStart, row.Parameters);
             if (row.Kind is NonSequentialObjectKind.PlaneRectangle or NonSequentialObjectKind.Sphere
@@ -489,6 +490,24 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Field("major", "旋转半径 (mm)", p.Surface.MajorRadius); Field("minor", "截面半径 (mm)", p.Surface.MinorRadius);
                 Field("start", "起始角 (°)", p.Surface.StartDegrees); Field("stop", "结束角 (°)", p.Surface.StopDegrees);
                 Field("behavior", "交互", p.Surface.Behavior); Field("solid", "封闭实体", p.Surface.Solid); Field("material", "材料", p.Surface.Material); break;
+            case BooleanSolidParameters p:
+                Field("booleanExpression","布尔表达式（从左到右）",p.Solid.Expression);
+                Field("booleanParents","父对象编号（A 至 J，分号分隔）",string.Join("; ",p.Solid.ParentIds.Select(id=>_service.GetDocument().Objects.ToList().FindIndex(o=>o.Id==id)+1)));
+                Field("material","材料",p.Solid.Material);Field("behavior","交互",p.Solid.Behavior);break;
+            case LensArrayParameters p:
+                Field("arrayTemplate","模板对象编号",_service.GetDocument().Objects.ToList().FindIndex(o=>o.Id==p.Array.TemplateId)+1);
+                Field("arrayCountX","X 方向个数",p.Array.CountX);Field("arrayCountY","Y 方向个数",p.Array.CountY);Field("arrayCountZ","Z 方向个数",p.Array.CountZ);
+                foreach(var (key,label,v) in new[]{("arraySpacing","阵列间距 (mm)",p.Array.Spacing),("arrayAxisX","阵列 X 轴",p.Array.AxisX),
+                    ("arrayAxisY","阵列 Y 轴",p.Array.AxisY),("arrayAxisZ","阵列 Z 轴",p.Array.AxisZ),("arrayTilt","元素倾斜 (°)",p.Array.Tilt),
+                    ("arrayQuadratic","二次间距系数 (mm)",p.Array.Quadratic),("arrayCubic","三次间距系数 (mm)",p.Array.Cubic),("arrayQuartic","四次间距系数 (mm)",p.Array.Quartic)})
+                    Vector(key,label,new(v.X,v.Y,v.Z));break;
+            case MemsMirrorParameters p:
+                Field("memsColumns","X 像素数",p.Mirrors.Columns);Field("memsRows","Y 像素数",p.Mirrors.Rows);
+                Field("width","宽度 (mm)",p.Mirrors.Width);Field("height","高度 (mm)",p.Mirrors.Height);
+                Field("memsAngle0","状态 0 倾角 (°)",p.Mirrors.Angle0);Field("memsAngle1","状态 1 倾角 (°)",p.Mirrors.Angle1);
+                Field("memsAngle2","状态 2 倾角 (°)",p.Mirrors.Angle2);Field("memsAxis","转轴方位角 (°)",p.Mirrors.AxisRotation);
+                Field("memsMode","寻址（0 行／1 列／2 像素）",p.Mirrors.AddressMode);
+                Field("memsStates","状态字（每组十五位三进制）",string.Join("; ",p.Mirrors.PackedStates));break;
             case ConeShellParameters p:
                 Field("z1", "前端 Z (mm)", p.Shell.Z1); Field("r1", "前端半径 (mm)", p.Shell.R1);
                 Field("z2", "后端 Z (mm)", p.Shell.Z2); Field("r2", "后端半径 (mm)", p.Shell.R2);
@@ -545,12 +564,36 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 ControlAvailability.Set(_fields["normalizeCoherent"], p.PsfWavelengthNumber == 0,
                     "PSF 模式始终按入射总功率归一；此选项仅作用于普通逐像素相干模式。");
                 Field("psfWave", "PSF 波长编号（0 为关闭）", p.PsfWavelengthNumber);
+                Field("mirroring", "镜像对称", p.Mirroring, "总功率不变模式分摊入射功率；复制功率模式保留每份功率。");
                 Field("angleXMin", "X 最小角度 (°)", p.AngularXMinDegrees); Field("angleXMax", "X 最大角度 (°)", p.AngularXMaxDegrees);
                 Field("angleYMin", "Y 最小角度 (°)", p.AngularYMinDegrees); Field("angleYMax", "Y 最大角度 (°)", p.AngularYMaxDegrees);
                 Field("polarizationComponent", "偏振分量 (0–9)", p.PolarizationComponent); break;
             case NullObjectParameters:
                 _parameters.Children.Add(new TextBlock { Text = "坐标参考仅定义位置与方向，不参与表面求交。", TextWrapping = TextWrapping.Wrap }); break;
         }
+    }
+
+    private void SharedOpticalFields(NonSequentialObjectParameters value)
+    {
+        if (value.Grating is { } grating)
+        {
+            Field("gratingFrequency", "光栅频率 (线/μm)", grating.LinesPerMicrometer);
+            Field("gratingPrimaryOrder", "主衍射级次", grating.PrimaryOrder);
+            Field("gratingSplit", "按级次表分裂", grating.SplitByTable);
+            foreach (var order in grating.Orders)
+            {
+                Field("gratingR" + order.Order, UiLocalization.Format("{0} 级反射份额", order.Order), order.Reflection);
+                Field("gratingT" + order.Order, UiLocalization.Format("{0} 级透射份额", order.Order), order.Transmission);
+            }
+        }
+        if (value.BulkScatter is { } bulk)
+        {
+            Field("bulkMeanPath", "平均自由程 (mm)", bulk.MeanFreePathMillimeters);
+            Field("bulkAngle", "散射锥半角 (°)", bulk.ConeHalfAngleDegrees);
+        }
+        if (value.IdealCoatings is { } coatings)
+            foreach (var coating in coatings.Faces)
+                Field("idealT" + coating.FaceNumber, UiLocalization.Format("面 {0} 理想透射率", coating.FaceNumber), coating.Transmittance);
     }
 
     private void Source(SourceParameters p)
@@ -613,6 +656,17 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         {
             var kind = _kind.SelectedItem is NonSequentialObjectKind selected ? selected : row.Kind;
             var parameters = kind == row.Kind ? ReadParameters(row.Parameters) : _service.GetDefaultParameters(kind);
+            if (kind == row.Kind)
+            {
+                if (row.Parameters.Grating is { } grating)
+                    parameters = parameters with { Grating = new(D("gratingFrequency"), I("gratingPrimaryOrder"), B("gratingSplit"),
+                        grating.Orders.Select(o => new Core.NonSequential.NonSequentialDiffractionOrder(o.Order, D("gratingR" + o.Order), D("gratingT" + o.Order))).ToArray()) };
+                if (row.Parameters.BulkScatter is not null)
+                    parameters = parameters with { BulkScatter = new(D("bulkMeanPath"), D("bulkAngle")) };
+                if (row.Parameters.IdealCoatings is { } coatings)
+                    parameters = parameters with { IdealCoatings = new(coatings.Faces.Select(c =>
+                        new Core.NonSequential.NonSequentialIdealFaceCoating(c.FaceNumber, D("idealT" + c.FaceNumber))).ToArray()) };
+            }
             if (parameters is SourceParameters source && kind == row.Kind)
             {
                 var group = S("coherenceGroup").Trim();
@@ -654,6 +708,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             exception is FormatException
             or InvalidDataException
             or ArgumentException
+            or NotSupportedException
+            or InvalidOperationException
             or KeyNotFoundException)
         {
             _summary.Text = $"对象属性无效：{exception.Message}";
@@ -680,6 +736,19 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         SourceVolumeCylinderParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), RadiusXMillimeters = D("radiusX"), RadiusYMillimeters = D("radiusY"), LengthMillimeters = D("length"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialVolumeSourceAngularDistribution>("angularDistribution") },
         TorusSurfaceParameters p => p with { Surface = p.Surface with { MajorRadius = D("major"), MinorRadius = D("minor"),
             StartDegrees = D("start"), StopDegrees = D("stop"), Behavior = (Core.NonSequential.NonSequentialSurfaceBehavior)E<NonSequentialSurfaceBehavior>("behavior"), Solid = B("solid"), Material = S("material") } },
+        BooleanSolidParameters p => p with {Solid=new Core.NonSequential.BooleanSolidParameters(S("booleanExpression"),
+            S("booleanParents").Split(';',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries).Select(s=>
+            {
+                var number=int.Parse(s,CultureInfo.InvariantCulture);var objects=_service.GetDocument().Objects;
+                if(number<1||number>objects.Count)throw new InvalidDataException("组合实体父对象编号无效。");
+                return objects[number-1].Id;
+            }).ToArray(),S("material"),E<Core.NonSequential.NonSequentialSurfaceBehavior>("behavior"))},
+        LensArrayParameters p => p with { Array=new Core.NonSequential.LensArrayParameters(ArrayTemplate(),I("arrayCountX"),I("arrayCountY"),I("arrayCountZ"),
+            CoreVector("arraySpacing"),CoreVector("arrayAxisX"),CoreVector("arrayAxisY"),CoreVector("arrayAxisZ"),CoreVector("arrayTilt"),
+            CoreVector("arrayQuadratic"),CoreVector("arrayCubic"),CoreVector("arrayQuartic")) },
+        MemsMirrorParameters p => p with { Mirrors=new Core.NonSequential.MemsMirrorParameters(I("memsColumns"),I("memsRows"),D("width"),D("height"),
+            D("memsAngle0"),D("memsAngle1"),D("memsAngle2"),D("memsAxis"),I("memsMode"),
+            S("memsStates").Split(';',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries).Select(s=>int.Parse(s,CultureInfo.InvariantCulture)).ToArray()) },
         ConeShellParameters p => p with { Shell = p.Shell with {
             Z1 = D("z1"), R1 = D("r1"), Z2 = D("z2"), R2 = D("r2"),
             Behavior = E<OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBehavior>("behavior") } },
@@ -698,7 +767,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         MeshObjectParameters p => p with { Behavior = E<NonSequentialSurfaceBehavior>("behavior"), Material = S("material"), TwoSided = B("twoSided") },
         DetectorRectangleParameters p => p with { WidthMillimeters = D("width"), HeightMillimeters = D("height"), PixelsX = I("pixelsX"), PixelsY = I("pixelsY"), FrontOnly = B("frontOnly"), Absorb = B("absorb"), NormalizeCoherentPower = B("normalizeCoherent"), PsfWavelengthNumber = I("psfWave"),
             AngularXMinDegrees = D("angleXMin"), AngularXMaxDegrees = D("angleXMax"), AngularYMinDegrees = D("angleYMin"), AngularYMaxDegrees = D("angleYMax"),
-            PolarizationComponent = I("polarizationComponent") },
+            PolarizationComponent = I("polarizationComponent"), Mirroring = E<Core.NonSequential.NonSequentialDetectorMirroring>("mirroring") },
         OpticalAssemblyParameters p => p,
         NullObjectParameters p => p,
         _ => throw new InvalidOperationException("未知非序列对象参数。")
@@ -772,6 +841,13 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         try { if (CurrentSelectionRow() is ObjectRow row) action(row); }
         catch (Exception error) { _summary.Text = error.Message; }
     }
+    private Guid ArrayTemplate()
+    {
+        var rows=_service.GetDocument().Objects;var number=I("arrayTemplate");
+        if(number<1||number>rows.Count)throw new InvalidDataException("阵列模板编号无效。");
+        return rows[number-1].Id;
+    }
+    private Core.Backend.Vector3D CoreVector(string key)=>new(D(key+"X"),D(key+"Y"),D(key+"Z"));
     private void Vector(string key, string label, NonSequentialVector3 value) { Field(key + "X", label + " X", value.X); Field(key + "Y", label + " Y", value.Y); Field(key + "Z", label + " Z", value.Z); }
 
     private OpticalSystemDesign.Core.NonSequential.DiodeAxis ReadDiodeAxis(string axis) =>

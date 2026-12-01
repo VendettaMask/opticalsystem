@@ -1,0 +1,94 @@
+using System.Text.Json.Serialization;
+using OpticalSystemDesign.Core.Backend;
+using OpticalSystemDesign.Core.Coordinates;
+
+namespace OpticalSystemDesign.Core.NonSequential;
+
+/// <summary>A live template reference and exact rigid placements of disjoint ordinary lenses.</summary>
+public sealed record LensArrayParameters : NonSequentialObjectParameters
+{
+    public Guid TemplateId { get; }
+    public int CountX { get; }
+    public int CountY { get; }
+    public int CountZ { get; }
+    public Vector3D Spacing { get; }
+    public Vector3D AxisX { get; }
+    public Vector3D AxisY { get; }
+    public Vector3D AxisZ { get; }
+    public Vector3D Tilt { get; }
+    public Vector3D Quadratic { get; }
+    public Vector3D Cubic { get; }
+    public Vector3D Quartic { get; }
+    [JsonIgnore] internal IReadOnlyList<CoordinateSystem> Placements { get; }
+
+    [JsonConstructor]
+    public LensArrayParameters(Guid templateId, int countX, int countY, int countZ, Vector3D spacing,
+        Vector3D axisX, Vector3D axisY, Vector3D axisZ, Vector3D tilt,
+        Vector3D quadratic = default, Vector3D cubic = default, Vector3D quartic = default)
+    {
+        if(templateId==Guid.Empty||countX<1||countY<1||countZ<1||(long)countX*countY*countZ>1000
+            ||new[]{spacing,axisX,axisY,axisZ,tilt,quadratic,cubic,quartic}.Any(v=>!double.IsFinite(v.Length)))
+            throw new InvalidDataException("透镜阵列需要有效模板、有限坐标和 1 到 1000 个实例。");
+        if(axisX.Length==0||axisY.Length==0||axisZ.Length==0
+            ||Math.Abs(Dot(Cross(axisX/axisX.Length,axisY/axisY.Length),axisZ/axisZ.Length))<1e-10)
+            throw new InvalidDataException("阵列三个方向必须非零且线性独立。");
+        TemplateId=templateId;CountX=countX;CountY=countY;CountZ=countZ;Spacing=spacing;
+        AxisX=axisX;AxisY=axisY;AxisZ=axisZ;Tilt=tilt;Quadratic=quadratic;Cubic=cubic;Quartic=quartic;
+        double Offset(int i,double a,double b,double c,double d)=>i*(a+i*(b+i*(c+i*d)));
+        double[] Distances(int n,double a,double b,double c,double d)
+        {
+            var values=Enumerable.Range(0,n).Select(i=>Offset(i,a,b,c,d)).ToArray();
+            if(values.Any(x=>!double.IsFinite(x)||Math.Abs(x)>1e9)||values.Zip(values.Skip(1)).Any(p=>p.Second<=p.First))
+                throw new InvalidDataException("阵列相邻间距须为正，不能折叠或超过坐标范围。");
+            return values;
+        }
+        var xs=Distances(countX,spacing.X,quadratic.X,cubic.X,quartic.X);
+        var ys=Distances(countY,spacing.Y,quadratic.Y,cubic.Y,quartic.Y);
+        var zs=Distances(countZ,spacing.Z,quadratic.Z,cubic.Z,quartic.Z);
+        Placements=Array.AsReadOnly((from z in zs from y in ys from x in xs
+            select new CoordinateSystem(x*axisX/axisX.Length+y*axisY/axisY.Length+z*axisZ/axisZ.Length,tilt.X,tilt.Y,tilt.Z)
+                {IntrinsicXyz=true}).ToArray());
+    }
+
+    internal StandardLensParameters Element(IReadOnlyDictionary<Guid,NonSequentialObjectDefinition> objects)
+    {
+        if(!objects.TryGetValue(TemplateId,out var item)||item.Parameters is not StandardLensParameters {Fresnel:null,Toroid:null} lens
+            ||lens.Waveplate is not null||lens.Grating is not null||lens.BulkScatter is not null||lens.GaussianScattering is not null
+            ||lens.IdealCoatings is not null||lens.LambertianSettings is not null||item.SurfaceBsdf is not null||item.ContainingObjectId is not null)
+            throw new NotSupportedException("透镜阵列目前需要普通均匀透镜模板；相位、散射、逐面膜和嵌套组合尚未接通。");
+        return lens;
+    }
+    internal StandardLensParameters Element(NonSequentialDocument document)
+    {
+        if(!document.TryFindObject(TemplateId,out var item)||item.Parameters is not StandardLensParameters lens)
+            throw new InvalidDataException("透镜阵列缺少实际模板。");
+        return lens;
+    }
+
+    internal (Vector3D Min,Vector3D Max)[] Bounds(StandardLensParameters lens)
+    {
+        var b=StandardLensBoundary.Bounds(lens);
+        return Placements.Select(frame=>
+        {
+            var corners=(from x in new[]{-b.X,b.X} from y in new[]{-b.Y,b.Y} from z in new[]{b.MinZ,b.MaxZ}
+                select frame.ToGlobalPoint(new(x,y,z))).ToArray();
+            return (new Vector3D(corners.Min(p=>p.X),corners.Min(p=>p.Y),corners.Min(p=>p.Z)),
+                new Vector3D(corners.Max(p=>p.X),corners.Max(p=>p.Y),corners.Max(p=>p.Z)));
+        }).ToArray();
+    }
+    internal void Validate(IReadOnlyDictionary<Guid,NonSequentialObjectDefinition> objects)
+    {
+        var boxes=Bounds(Element(objects));
+        // Conservative certificate: reject potentially overlapping instances rather than invent medium precedence.
+        for(var i=0;i<boxes.Length;i++)for(var j=0;j<i;j++)
+        {
+            Services.ComputationCancellation.ThrowIfCancellationRequested();
+            var a=boxes[i];var b=boxes[j];
+            if(a.Min.X<b.Max.X+1e-7&&b.Min.X<a.Max.X+1e-7&&a.Min.Y<b.Max.Y+1e-7&&b.Min.Y<a.Max.Y+1e-7
+                &&a.Min.Z<b.Max.Z+1e-7&&b.Min.Z<a.Max.Z+1e-7)
+                throw new NotSupportedException("透镜阵列实例的包围盒重叠；尚未认证相交实例的介质传播。");
+        }
+    }
+    private static Vector3D Cross(Vector3D a,Vector3D b)=>new(a.Y*b.Z-a.Z*b.Y,a.Z*b.X-a.X*b.Z,a.X*b.Y-a.Y*b.X);
+    private static double Dot(Vector3D a,Vector3D b)=>a.X*b.X+a.Y*b.Y+a.Z*b.Z;
+}

@@ -7,10 +7,17 @@ using OpticalSystemDesign.Core.Services;
 
 namespace OpticalSystemDesign.Application.Runtime;
 
-internal sealed class MeritRuntimeEvaluationServices : IMeritEvaluationServices
+internal sealed class MeritRuntimeEvaluationServices(IReadOnlyDictionary<int, UserOperandProgramBinding> programs) : IMeritEvaluationServices
 {
-    public static MeritRuntimeEvaluationServices Instance { get; } = new();
     private static readonly AsyncLocal<bool> EvaluatingTolerance = new();
+
+    public IReadOnlyDictionary<int, double> EvaluateUserOperand(Optic current, int program, IReadOnlyList<double> arguments, int timeoutMilliseconds)
+    {
+        if (!programs.TryGetValue(program, out var binding)) throw new InvalidOperationException($"Bind a native user operand program to UDOC{program:00} before evaluation.");
+        try { return UserOperandProcessHost.ExecuteAsync(binding, current, arguments, timeoutMilliseconds, ComputationCancellation.Current).GetAwaiter().GetResult(); }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception or JsonException)
+        { throw new InvalidOperationException($"UDOC native program failed: {exception.Message}", exception); }
+    }
 
     public MeritToleranceResult EvaluateTolerance(MeritConfigurationContext configurations, Optic current, int fileNumber, int configuration)
     {
@@ -32,6 +39,7 @@ internal sealed class MeritRuntimeEvaluationServices : IMeritEvaluationServices
         using var detached = new WorkspaceCoordinator(new OpticContext(optic.Clone()));
         new TolerancingService(detached).ValidateRequest(request);
         var worker = detached.Runtime;
+        foreach (var binding in programs.Values) worker.BindUserOperandProgram(binding);
         EvaluatingTolerance.Value = true;
         try
         {

@@ -67,7 +67,12 @@ public enum AnalysisAxisQuantity
     ThermalOpticalPower,
     Transmission,
     NormalizedField,
-    FieldNumber
+    FieldNumber,
+    SurfaceSag = 100,
+    SurfaceSlope,
+    SurfaceCurvature,
+    SurfacePhase,
+    PhaseSlope
 }
 
 public enum AnalysisAxisUnit
@@ -93,7 +98,9 @@ public enum AnalysisAxisUnit
     CyclesPerMilliradian,
     Diopter,
     WattsPerSquareMeterPerNanometer,
-    CyclesPerPixel
+    CyclesPerPixel,
+    InverseMillimeter = 100,
+    WavesPerMillimeter
 }
 
 public sealed record AnalysisPoint(
@@ -203,6 +210,8 @@ public sealed record AnalysisData(
     string? OutcomeReason = null,
     IReadOnlyList<AnalysisReportSection>? ReportSections = null)
 {
+    public SurfaceMapDisplay? SurfaceDisplay { get; init; }
+    public PolarizationInputDiagram? PolarizationInput { get; init; }
     public static AnalysisData Unavailable(string name, string reason) => new(name,
         new Dictionary<string, object> { ["Status"] = reason },
         Outcome: AnalysisOutcome.Unavailable, OutcomeReason: reason);

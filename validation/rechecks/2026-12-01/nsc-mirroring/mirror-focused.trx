@@ -1,0 +1,277 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b96ab37c-b264-466d-8780-5d377fedcef7" name="optics@LAPTOP-G4BBBCS0 2026-12-01 09:39:13" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-01T09:39:13.4000947+08:00" queuing="2026-12-01T09:39:13.4000950+08:00" start="2026-12-01T09:39:04.8734051+08:00" finish="2026-12-01T09:39:13.8784924+08:00" />
+  <TestSettings name="default" id="37ae08f3-caf0-4e13-b08c-bf039ed1b87a">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-01_09_39_13" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f7ec426b-cb20-4a8d-9fca-34cca2b089a7" testId="e48d43d9-970a-87e9-d8b6-9a20097a08d3" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 3, total: 1, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0003017" startTime="2026-12-01T09:39:13.3833846+08:00" endTime="2026-12-01T09:39:13.3834668+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f7ec426b-cb20-4a8d-9fca-34cca2b089a7">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs:line 56&#xD;
+   at InvokeStub_NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="308eb845-b9ec-4ede-87d1-da66c8f90954" testId="9f6bf3ce-ecbc-e92d-6865-3d72bb6b70ce" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 3, power: 1)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0193872" startTime="2026-12-01T09:39:13.7997008+08:00" endTime="2026-12-01T09:39:13.8005780+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="308eb845-b9ec-4ede-87d1-da66c8f90954" />
+    <UnitTestResult executionId="5669582f-d6f2-4906-9299-ec0de46f77df" testId="61c02fed-2d07-5cde-8870-2976934893ed" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: &quot;polarization&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002186" startTime="2026-12-01T09:39:13.3898370+08:00" endTime="2026-12-01T09:39:13.3898732+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5669582f-d6f2-4906-9299-ec0de46f77df" />
+    <UnitTestResult executionId="c5c7337c-c524-4292-bb86-68623cf41675" testId="599f0b73-ae82-58db-a965-f5d5b8a1207b" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: &quot;component&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004269" startTime="2026-12-01T09:39:13.3899325+08:00" endTime="2026-12-01T09:39:13.3899734+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c5c7337c-c524-4292-bb86-68623cf41675" />
+    <UnitTestResult executionId="ed011a7f-ec6b-4251-9553-a7b51a69a74c" testId="51c92acb-3910-a691-2e3a-5e9812805ba1" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 2, total: 1, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002482" startTime="2026-12-01T09:39:13.3840810+08:00" endTime="2026-12-01T09:39:13.3841199+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ed011a7f-ec6b-4251-9553-a7b51a69a74c">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs:line 56&#xD;
+   at InvokeStub_NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="64fc6a19-7d54-4f55-8252-aebd8fb039b6" testId="4f06e7f3-10c7-fe97-e8e8-b07263e35069" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.NativeEditingUndoProjectVersionAndLegacyDatabaseReplayRetainTheMode" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.3873184" startTime="2026-12-01T09:39:13.3903204+08:00" endTime="2026-12-01T09:39:13.7754279+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="64fc6a19-7d54-4f55-8252-aebd8fb039b6" />
+    <UnitTestResult executionId="852c9124-6f8b-4d23-8fe2-8af9bda6b0d7" testId="8840d5e4-d84c-00e3-891f-b10fcc69fb18" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: &quot;psf&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000774" startTime="2026-12-01T09:39:13.3900537+08:00" endTime="2026-12-01T09:39:13.3900920+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="852c9124-6f8b-4d23-8fe2-8af9bda6b0d7" />
+    <UnitTestResult executionId="3bda9b16-94f6-4e7f-8f7f-88b30f30936d" testId="3d15583f-bcf5-840d-86f8-39f4c9a85515" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: &quot;coherence&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0019327" startTime="2026-12-01T09:39:13.3897280+08:00" endTime="2026-12-01T09:39:13.3897682+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3bda9b16-94f6-4e7f-8f7f-88b30f30936d" />
+    <UnitTestResult executionId="331c2d40-8ccd-4bd1-bb2c-ab8985b9e93c" testId="972e1b2a-29ad-9ea7-1f78-41dc28850a90" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.MirroringPreservesEverySpectralBandAndTheirRelativeDisplayColors" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0044037" startTime="2026-12-01T09:39:13.7763150+08:00" endTime="2026-12-01T09:39:13.7807345+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="331c2d40-8ccd-4bd1-bb2c-ab8985b9e93c" />
+    <UnitTestResult executionId="56f326a7-ab70-4ff5-9b80-258f93358440" testId="e96926c5-73f1-85a4-a62e-45f41acca5f6" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 5, total: 2, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002856" startTime="2026-12-01T09:39:13.3837837+08:00" endTime="2026-12-01T09:39:13.3838222+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="56f326a7-ab70-4ff5-9b80-258f93358440">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs:line 56&#xD;
+   at InvokeStub_NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0742715f-4a50-4e7a-9547-73972d52eaae" testId="891c67a8-a0c2-5a5d-85ee-0807346cdaf1" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 1, total: 1, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0614680" startTime="2026-12-01T09:39:13.3420075+08:00" endTime="2026-12-01T09:39:13.3792264+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0742715f-4a50-4e7a-9547-73972d52eaae">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs:line 56&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6d29427a-6657-4f1d-98fd-71a2323f8d9d" testId="a4e44017-6476-c55e-6122-801f63bf44fa" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 1.5)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0003404" startTime="2026-12-01T09:39:13.3407736+08:00" endTime="2026-12-01T09:39:13.3408436+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6d29427a-6657-4f1d-98fd-71a2323f8d9d" />
+    <UnitTestResult executionId="f9558732-9a64-4348-8118-d96e29bb5a37" testId="a4cf05e1-c3ab-2329-c4e2-18773a438685" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 4, total: 2, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002470" startTime="2026-12-01T09:39:13.3843518+08:00" endTime="2026-12-01T09:39:13.3843896+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9558732-9a64-4348-8118-d96e29bb5a37">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs:line 56&#xD;
+   at InvokeStub_NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e6d85c3e-5b22-470a-9978-bf618ae1fe06" testId="6f3e45c5-f168-ebcb-924d-da0f205b477e" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 6, power: 4)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004939" startTime="2026-12-01T09:39:13.8007541+08:00" endTime="2026-12-01T09:39:13.8010972+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6d85c3e-5b22-470a-9978-bf618ae1fe06" />
+    <UnitTestResult executionId="5abb615a-c094-4dd0-9347-52db671b383d" testId="9c0abf8b-4174-124b-4d68-2912fc2d8d6c" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 0, total: 1, cells: [29], angles: [28], cx: 1.2, cy: 0.80000000000000004, rx: 0, ry: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002431" startTime="2026-12-01T09:39:13.3893304+08:00" endTime="2026-12-01T09:39:13.3893884+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5abb615a-c094-4dd0-9347-52db671b383d">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs:line 56&#xD;
+   at InvokeStub_NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ca61b8b4-1b54-4564-9aef-fe2f814fbc0a" testId="0b573034-621c-2841-0fd7-0a38442f6454" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: -1)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0030450" startTime="2026-12-01T09:39:13.3322480+08:00" endTime="2026-12-01T09:39:13.3338291+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ca61b8b4-1b54-4564-9aef-fe2f814fbc0a" />
+    <UnitTestResult executionId="028fcd75-8ed1-45a1-b2db-0a52ca2dc78f" testId="95a4fa5c-df9c-72cc-dd7a-3ac604a3df4f" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AngularLimitsDoNotRenormalizeTheMirroredPower" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0003247" startTime="2026-12-01T09:39:13.7808624+08:00" endTime="2026-12-01T09:39:13.7811030+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="028fcd75-8ed1-45a1-b2db-0a52ca2dc78f" />
+    <UnitTestResult executionId="50821545-d4c8-4fc6-9c17-a61031c604b0" testId="387b6ff0-b312-e302-eb6d-2f69db84ac31" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 6, total: 4, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0007956" startTime="2026-12-01T09:39:13.3829101+08:00" endTime="2026-12-01T09:39:13.3830008+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="50821545-d4c8-4fc6-9c17-a61031c604b0">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs:line 56&#xD;
+   at InvokeStub_NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9e99b1d5-b6c6-4ef5-bb1b-8485893e5075" testId="e1ea2f91-4ecc-81a3-add5-ca288ee097fa" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 7)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002233" startTime="2026-12-01T09:39:13.3413433+08:00" endTime="2026-12-01T09:39:13.3413851+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9e99b1d5-b6c6-4ef5-bb1b-8485893e5075" />
+    <UnitTestResult executionId="83f64726-2c51-47db-aad6-d76626432318" testId="2ee2b3f3-faf5-bd4a-5bbd-253b6e149724" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.CopyingANonabsorbingDetectorDoesNotMultiplyPowerPropagatedToTheNextDetector" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0021474" startTime="2026-12-01T09:39:13.3901805+08:00" endTime="2026-12-01T09:39:13.3902220+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="83f64726-2c51-47db-aad6-d76626432318" />
+    <UnitTestResult executionId="c6d2911d-6b5d-451d-aef0-a9715a8b0ab6" testId="dc645852-c085-7c81-0501-a859b1bb3d85" testName="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.ColorDetectorsIgnoreTheirUnusedEleventhSlotInsteadOfStartingPsf" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0009548" startTime="2026-12-01T09:39:13.8012214+08:00" endTime="2026-12-01T09:39:13.8020565+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c6d2911d-6b5d-451d-aef0-a9715a8b0ab6" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 5, total: 2, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e96926c5-73f1-85a4-a62e-45f41acca5f6">
+      <Execution id="56f326a7-ab70-4ff5-9b80-258f93358440" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="AllModesProduceAnalyticalSpatialAngularAndMomentResults" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 7)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e1ea2f91-4ecc-81a3-add5-ca288ee097fa">
+      <Execution id="9e99b1d5-b6c6-4ef5-bb1b-8485893e5075" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="InvalidNativeModesRemainBlocked" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.MirroringPreservesEverySpectralBandAndTheirRelativeDisplayColors" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="972e1b2a-29ad-9ea7-1f78-41dc28850a90">
+      <Execution id="331c2d40-8ccd-4bd1-bb2c-ab8985b9e93c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="MirroringPreservesEverySpectralBandAndTheirRelativeDisplayColors" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.NativeEditingUndoProjectVersionAndLegacyDatabaseReplayRetainTheMode" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4f06e7f3-10c7-fe97-e8e8-b07263e35069">
+      <Execution id="64fc6a19-7d54-4f55-8252-aebd8fb039b6" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="NativeEditingUndoProjectVersionAndLegacyDatabaseReplayRetainTheMode" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: &quot;psf&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8840d5e4-d84c-00e3-891f-b10fcc69fb18">
+      <Execution id="852c9124-6f8b-4d23-8fe2-8af9bda6b0d7" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="UnsupportedActiveFieldSymmetriesAreNotGuessed" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 2, total: 1, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="51c92acb-3910-a691-2e3a-5e9812805ba1">
+      <Execution id="ed011a7f-ec6b-4251-9553-a7b51a69a74c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="AllModesProduceAnalyticalSpatialAngularAndMomentResults" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 1, total: 1, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="891c67a8-a0c2-5a5d-85ee-0807346cdaf1">
+      <Execution id="0742715f-4a50-4e7a-9547-73972d52eaae" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="AllModesProduceAnalyticalSpatialAngularAndMomentResults" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 1.5)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a4e44017-6476-c55e-6122-801f63bf44fa">
+      <Execution id="6d29427a-6657-4f1d-98fd-71a2323f8d9d" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="InvalidNativeModesRemainBlocked" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.CopyingANonabsorbingDetectorDoesNotMultiplyPowerPropagatedToTheNextDetector" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="2ee2b3f3-faf5-bd4a-5bbd-253b6e149724">
+      <Execution id="83f64726-2c51-47db-aad6-d76626432318" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="CopyingANonabsorbingDetectorDoesNotMultiplyPowerPropagatedToTheNextDetector" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: &quot;component&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="599f0b73-ae82-58db-a965-f5d5b8a1207b">
+      <Execution id="c5c7337c-c524-4292-bb86-68623cf41675" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="UnsupportedActiveFieldSymmetriesAreNotGuessed" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 6, total: 4, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="387b6ff0-b312-e302-eb6d-2f69db84ac31">
+      <Execution id="50821545-d4c8-4fc6-9c17-a61031c604b0" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="AllModesProduceAnalyticalSpatialAngularAndMomentResults" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 4, total: 2, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a4cf05e1-c3ab-2329-c4e2-18773a438685">
+      <Execution id="f9558732-9a64-4348-8118-d96e29bb5a37" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="AllModesProduceAnalyticalSpatialAngularAndMomentResults" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 6, power: 4)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6f3e45c5-f168-ebcb-924d-da0f205b477e">
+      <Execution id="e6d85c3e-5b22-470a-9978-bf618ae1fe06" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 3, power: 1)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9f6bf3ce-ecbc-e92d-6865-3d72bb6b70ce">
+      <Execution id="308eb845-b9ec-4ede-87d1-da66c8f90954" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.ColorDetectorsIgnoreTheirUnusedEleventhSlotInsteadOfStartingPsf" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="dc645852-c085-7c81-0501-a859b1bb3d85">
+      <Execution id="c6d2911d-6b5d-451d-aef0-a9715a8b0ab6" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="ColorDetectorsIgnoreTheirUnusedEleventhSlotInsteadOfStartingPsf" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AngularLimitsDoNotRenormalizeTheMirroredPower" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="95a4fa5c-df9c-72cc-dd7a-3ac604a3df4f">
+      <Execution id="028fcd75-8ed1-45a1-b2db-0a52ca2dc78f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="AngularLimitsDoNotRenormalizeTheMirroredPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: -1)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0b573034-621c-2841-0fd7-0a38442f6454">
+      <Execution id="ca61b8b4-1b54-4564-9aef-fe2f814fbc0a" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="InvalidNativeModesRemainBlocked" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 0, total: 1, cells: [29], angles: [28], cx: 1.2, cy: 0.80000000000000004, rx: 0, ry: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9c0abf8b-4174-124b-4d68-2912fc2d8d6c">
+      <Execution id="5abb615a-c094-4dd0-9347-52db671b383d" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="AllModesProduceAnalyticalSpatialAngularAndMomentResults" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: &quot;coherence&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3d15583f-bcf5-840d-86f8-39f4c9a85515">
+      <Execution id="3bda9b16-94f6-4e7f-8f7f-88b30f30936d" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="UnsupportedActiveFieldSymmetriesAreNotGuessed" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: &quot;polarization&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="61c02fed-2d07-5cde-8870-2976934893ed">
+      <Execution id="5669582f-d6f2-4906-9299-ec0de46f77df" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="UnsupportedActiveFieldSymmetriesAreNotGuessed" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 3, total: 1, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e48d43d9-970a-87e9-d8b6-9a20097a08d3">
+      <Execution id="f7ec426b-cb20-4a8d-9fca-34cca2b089a7" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests" name="AllModesProduceAnalyticalSpatialAngularAndMomentResults" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="e48d43d9-970a-87e9-d8b6-9a20097a08d3" executionId="f7ec426b-cb20-4a8d-9fca-34cca2b089a7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f6bf3ce-ecbc-e92d-6865-3d72bb6b70ce" executionId="308eb845-b9ec-4ede-87d1-da66c8f90954" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="61c02fed-2d07-5cde-8870-2976934893ed" executionId="5669582f-d6f2-4906-9299-ec0de46f77df" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="599f0b73-ae82-58db-a965-f5d5b8a1207b" executionId="c5c7337c-c524-4292-bb86-68623cf41675" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="51c92acb-3910-a691-2e3a-5e9812805ba1" executionId="ed011a7f-ec6b-4251-9553-a7b51a69a74c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4f06e7f3-10c7-fe97-e8e8-b07263e35069" executionId="64fc6a19-7d54-4f55-8252-aebd8fb039b6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8840d5e4-d84c-00e3-891f-b10fcc69fb18" executionId="852c9124-6f8b-4d23-8fe2-8af9bda6b0d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3d15583f-bcf5-840d-86f8-39f4c9a85515" executionId="3bda9b16-94f6-4e7f-8f7f-88b30f30936d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="972e1b2a-29ad-9ea7-1f78-41dc28850a90" executionId="331c2d40-8ccd-4bd1-bb2c-ab8985b9e93c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e96926c5-73f1-85a4-a62e-45f41acca5f6" executionId="56f326a7-ab70-4ff5-9b80-258f93358440" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="891c67a8-a0c2-5a5d-85ee-0807346cdaf1" executionId="0742715f-4a50-4e7a-9547-73972d52eaae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a4e44017-6476-c55e-6122-801f63bf44fa" executionId="6d29427a-6657-4f1d-98fd-71a2323f8d9d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a4cf05e1-c3ab-2329-c4e2-18773a438685" executionId="f9558732-9a64-4348-8118-d96e29bb5a37" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6f3e45c5-f168-ebcb-924d-da0f205b477e" executionId="e6d85c3e-5b22-470a-9978-bf618ae1fe06" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9c0abf8b-4174-124b-4d68-2912fc2d8d6c" executionId="5abb615a-c094-4dd0-9347-52db671b383d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b573034-621c-2841-0fd7-0a38442f6454" executionId="ca61b8b4-1b54-4564-9aef-fe2f814fbc0a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="95a4fa5c-df9c-72cc-dd7a-3ac604a3df4f" executionId="028fcd75-8ed1-45a1-b2db-0a52ca2dc78f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="387b6ff0-b312-e302-eb6d-2f69db84ac31" executionId="50821545-d4c8-4fc6-9c17-a61031c604b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e1ea2f91-4ecc-81a3-add5-ca288ee097fa" executionId="9e99b1d5-b6c6-4ef5-bb1b-8485893e5075" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2ee2b3f3-faf5-bd4a-5bbd-253b6e149724" executionId="83f64726-2c51-47db-aad6-d76626432318" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dc645852-c085-7c81-0501-a859b1bb3d85" executionId="c6d2911d-6b5d-451d-aef0-a9715a8b0ab6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="21" executed="21" passed="14" failed="7" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.46]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:07.14]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:07.17]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:07.26]       System.NullReferenceException : Object reference not set to an instance of an object.&#xD;
+[xUnit.net 00:00:07.26]       Stack Trace:&#xD;
+[xUnit.net 00:00:07.26]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs(56,0): at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry)&#xD;
+[xUnit.net 00:00:07.26]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:07.26]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:07.26]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:07.26]       System.NullReferenceException : Object reference not set to an instance of an object.&#xD;
+[xUnit.net 00:00:07.26]       Stack Trace:&#xD;
+[xUnit.net 00:00:07.26]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs(56,0): at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry)&#xD;
+[xUnit.net 00:00:07.26]            at InvokeStub_NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Object, Span`1)&#xD;
+[xUnit.net 00:00:07.26]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:07.26]       System.NullReferenceException : Object reference not set to an instance of an object.&#xD;
+[xUnit.net 00:00:07.26]       Stack Trace:&#xD;
+[xUnit.net 00:00:07.26]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs(56,0): at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry)&#xD;
+[xUnit.net 00:00:07.26]            at InvokeStub_NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Object, Span`1)&#xD;
+[xUnit.net 00:00:07.26]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:07.26]       System.NullReferenceException : Object reference not set to an instance of an object.&#xD;
+[xUnit.net 00:00:07.26]       Stack Trace:&#xD;
+[xUnit.net 00:00:07.26]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs(56,0): at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry)&#xD;
+[xUnit.net 00:00:07.26]            at InvokeStub_NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Object, Span`1)&#xD;
+[xUnit.net 00:00:07.26]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:07.26]       System.NullReferenceException : Object reference not set to an instance of an object.&#xD;
+[xUnit.net 00:00:07.26]       Stack Trace:&#xD;
+[xUnit.net 00:00:07.26]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs(56,0): at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry)&#xD;
+[xUnit.net 00:00:07.26]            at InvokeStub_NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Object, Span`1)&#xD;
+[xUnit.net 00:00:07.26]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:07.26]       System.NullReferenceException : Object reference not set to an instance of an object.&#xD;
+[xUnit.net 00:00:07.26]       Stack Trace:&#xD;
+[xUnit.net 00:00:07.26]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs(56,0): at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry)&#xD;
+[xUnit.net 00:00:07.26]            at InvokeStub_NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Object, Span`1)&#xD;
+[xUnit.net 00:00:07.26]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:07.27]       System.NullReferenceException : Object reference not set to an instance of an object.&#xD;
+[xUnit.net 00:00:07.27]       Stack Trace:&#xD;
+[xUnit.net 00:00:07.27]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorMirroringTests.cs(56,0): at OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Int32 mode, Double total, Int32[] cells, Int32[] angles, Double cx, Double cy, Double rx, Double ry)&#xD;
+[xUnit.net 00:00:07.27]            at InvokeStub_NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(Object, Span`1)&#xD;
+[xUnit.net 00:00:07.27]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:07.68]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T09:39:13.3809658+08:00">
+        <Text>[xUnit.net 00:00:07.26]     OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 1, total: 1, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T09:39:13.3833418+08:00">
+        <Text>[xUnit.net 00:00:07.26]     OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 6, total: 4, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T09:39:13.3836051+08:00">
+        <Text>[xUnit.net 00:00:07.26]     OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 3, total: 1, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T09:39:13.3839740+08:00">
+        <Text>[xUnit.net 00:00:07.26]     OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 5, total: 2, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T09:39:13.3842705+08:00">
+        <Text>[xUnit.net 00:00:07.26]     OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 2, total: 1, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T09:39:13.3845852+08:00">
+        <Text>[xUnit.net 00:00:07.26]     OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 4, total: 2, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T09:39:13.4067837+08:00">
+        <Text>[xUnit.net 00:00:07.27]     OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 0, total: 1, cells: [29], angles: [28], cx: 1.2, cy: 0.80000000000000004, rx: 0, ry: 0) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

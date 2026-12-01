@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="bf226d09-19ef-4fec-86ce-7174ee9d5981" name="optics@LAPTOP-G4BBBCS0 2026-12-01 10:56:33" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-01T10:56:33.5864977+08:00" queuing="2026-12-01T10:56:33.5864980+08:00" start="2026-12-01T10:56:28.8154494+08:00" finish="2026-12-01T10:56:33.8516655+08:00" />
+  <TestSettings name="default" id="6431dd81-71f5-4179-b8f4-7f3518eb0e77">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-01_10_56_33" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="29a917b8-eeda-473c-9c91-d65eb2f8e03b" testId="e463ef03-9569-68b9-cdae-22b927b91019" testName="OpticalSystemDesign.Tests.ConstructionHologramTests.FrozenRecordingSystemsRoundtripAndRejectOlderOrInvalidPayloads" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.4981484" startTime="2026-12-01T10:56:33.0906183+08:00" endTime="2026-12-01T10:56:33.5581607+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="29a917b8-eeda-473c-9c91-d65eb2f8e03b" />
+    <UnitTestResult executionId="fe4f1500-3aa2-4a6c-9a94-b5fb30890cee" testId="7f6613da-c514-b9fd-99e0-769b33a8d13e" testName="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.NativeDefinitionRoundtripsWithVersionGatesAndForeignRowsStayOpaque" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.3844852" startTime="2026-12-01T10:56:33.2703874+08:00" endTime="2026-12-01T10:56:33.6438439+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe4f1500-3aa2-4a6c-9a94-b5fb30890cee" />
+    <UnitTestResult executionId="56479a1f-bcf1-4190-8b69-c6ff0bf15059" testId="8ff46bc0-e58c-f0c7-8071-370852e6ca93" testName="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.MonotoneAndFlatProfilesHaveZeroResidual(a: -0.25, b: 0.5, c: -0.33333333333333331, d: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004189" startTime="2026-12-01T10:56:33.2694558+08:00" endTime="2026-12-01T10:56:33.2695411+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="56479a1f-bcf1-4190-8b69-c6ff0bf15059" />
+    <UnitTestResult executionId="e274b25b-aa7c-4fba-9a9c-79c7a31bfd7a" testId="037dbe84-feac-624d-7b7d-0ca45cbc865f" testName="OpticalSystemDesign.Tests.ConstructionHologramTests.ConstructionEikonalsAndGradientsComeFromTheActualTwoOpticalSystems" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0080227" startTime="2026-12-01T10:56:33.7651879+08:00" endTime="2026-12-01T10:56:33.7730304+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e274b25b-aa7c-4fba-9a9c-79c7a31bfd7a" />
+    <UnitTestResult executionId="37eeb6ff-c5a6-435a-9e49-fe6dbeab255b" testId="dafe69ee-7f13-9474-40e8-765579646969" testName="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.MonotoneAndFlatProfilesHaveZeroResidual(a: 0.10000000000000001, b: 0.029999999999999999, c: 0.01, d: 0.001)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000922" startTime="2026-12-01T10:56:33.2701224+08:00" endTime="2026-12-01T10:56:33.2702010+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="37eeb6ff-c5a6-435a-9e49-fe6dbeab255b" />
+    <UnitTestResult executionId="3f29cb69-a47c-4df5-81af-2680577db1fa" testId="1fda650c-3b86-0525-3f9d-9c6ee8b5f374" testName="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.MonotoneAndFlatProfilesHaveZeroResidual(a: 0, b: 0, c: 0, d: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0008687" startTime="2026-12-01T10:56:33.2692243+08:00" endTime="2026-12-01T10:56:33.2693062+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3f29cb69-a47c-4df5-81af-2680577db1fa" />
+    <UnitTestResult executionId="1d2ccb44-4ee8-4bf7-8013-85ed4b49f371" testId="603dd5d7-6754-0fd0-920e-26c0fc4d75a0" testName="OpticalSystemDesign.Tests.ConstructionHologramTests.DesktopBindingIsAtomicUndoableAndRejectsStaleOrIneligibleChanges" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1986513" startTime="2026-12-01T10:56:33.5680420+08:00" endTime="2026-12-01T10:56:33.7649482+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1d2ccb44-4ee8-4bf7-8013-85ed4b49f371" />
+    <UnitTestResult executionId="433dfb00-78e8-4004-a072-0e4f6a8ede80" testId="45565618-aa04-1a0b-418a-7340879a6535" testName="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.FormalDlsRemovesTheActualInteriorSlopeReversal" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1961246" startTime="2026-12-01T10:56:33.0877483+08:00" endTime="2026-12-01T10:56:33.2557107+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="433dfb00-78e8-4004-a072-0e4f6a8ede80" />
+    <UnitTestResult executionId="63210772-8fc1-42c7-944e-bec67556873a" testId="53716c83-857f-b6d5-ccdd-fda30ffb7430" testName="OpticalSystemDesign.Tests.ConstructionHologramTests.CmfvSelectsTheCorrectRecordingPairRowAndFormalWeightedRms" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0045058" startTime="2026-12-01T10:56:33.5676575+08:00" endTime="2026-12-01T10:56:33.5677488+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="63210772-8fc1-42c7-944e-bec67556873a" />
+    <UnitTestResult executionId="85aeb619-61d5-49af-85c1-f42bc1f7a7ef" testId="8e164ce6-8701-874b-a350-4d78642dce21" testName="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.MonotoneAndFlatProfilesHaveZeroResidual(a: 0.25, b: -0.5, c: 0.33333333333333331, d: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000755" startTime="2026-12-01T10:56:33.2696785+08:00" endTime="2026-12-01T10:56:33.2697638+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="85aeb619-61d5-49af-85c1-f42bc1f7a7ef" />
+    <UnitTestResult executionId="0314f292-ddd8-44b4-ac25-216578b1de24" testId="33e27dfc-5f27-7341-787f-01df0a24c0ad" testName="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.PositiveEndpointSlopesCannotHideAnInteriorReversal" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0007796" startTime="2026-12-01T10:56:33.2682504+08:00" endTime="2026-12-01T10:56:33.2683687+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0314f292-ddd8-44b4-ac25-216578b1de24" />
+    <UnitTestResult executionId="e608c820-180a-4ce3-aa02-d0a5b94a058f" testId="c64f9688-2014-a509-88c6-13e925179057" testName="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.QuarticSlopeInteriorExtremaAreIncludedAndLengthUnitsDoNotChangeTheResult" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0050792" startTime="2026-12-01T10:56:33.6442738+08:00" endTime="2026-12-01T10:56:33.6495052+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e608c820-180a-4ce3-aa02-d0a5b94a058f" />
+    <UnitTestResult executionId="45d05a32-3781-460d-bc11-74d1af7ca424" testId="0fb029d6-f903-6450-1d50-b9627ddbef66" testName="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.MonotoneAndFlatProfilesHaveZeroResidual(a: -0.10000000000000001, b: -0.029999999999999999, c: -0.01, d: -0.001)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0003338" startTime="2026-12-01T10:56:33.2699037+08:00" endTime="2026-12-01T10:56:33.2699788+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="45d05a32-3781-460d-bc11-74d1af7ca424" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.PositiveEndpointSlopesCannotHideAnInteriorReversal" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="33e27dfc-5f27-7341-787f-01df0a24c0ad">
+      <Execution id="0314f292-ddd8-44b4-ac25-216578b1de24" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests" name="PositiveEndpointSlopesCannotHideAnInteriorReversal" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ConstructionHologramTests.DesktopBindingIsAtomicUndoableAndRejectsStaleOrIneligibleChanges" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="603dd5d7-6754-0fd0-920e-26c0fc4d75a0">
+      <Execution id="1d2ccb44-4ee8-4bf7-8013-85ed4b49f371" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ConstructionHologramTests" name="DesktopBindingIsAtomicUndoableAndRejectsStaleOrIneligibleChanges" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.NativeDefinitionRoundtripsWithVersionGatesAndForeignRowsStayOpaque" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7f6613da-c514-b9fd-99e0-769b33a8d13e">
+      <Execution id="fe4f1500-3aa2-4a6c-9a94-b5fb30890cee" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests" name="NativeDefinitionRoundtripsWithVersionGatesAndForeignRowsStayOpaque" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.FormalDlsRemovesTheActualInteriorSlopeReversal" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="45565618-aa04-1a0b-418a-7340879a6535">
+      <Execution id="433dfb00-78e8-4004-a072-0e4f6a8ede80" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests" name="FormalDlsRemovesTheActualInteriorSlopeReversal" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.QuarticSlopeInteriorExtremaAreIncludedAndLengthUnitsDoNotChangeTheResult" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c64f9688-2014-a509-88c6-13e925179057">
+      <Execution id="e608c820-180a-4ce3-aa02-d0a5b94a058f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests" name="QuarticSlopeInteriorExtremaAreIncludedAndLengthUnitsDoNotChangeTheResult" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.MonotoneAndFlatProfilesHaveZeroResidual(a: 0.25, b: -0.5, c: 0.33333333333333331, d: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8e164ce6-8701-874b-a350-4d78642dce21">
+      <Execution id="85aeb619-61d5-49af-85c1-f42bc1f7a7ef" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests" name="MonotoneAndFlatProfilesHaveZeroResidual" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ConstructionHologramTests.CmfvSelectsTheCorrectRecordingPairRowAndFormalWeightedRms" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="53716c83-857f-b6d5-ccdd-fda30ffb7430">
+      <Execution id="63210772-8fc1-42c7-944e-bec67556873a" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ConstructionHologramTests" name="CmfvSelectsTheCorrectRecordingPairRowAndFormalWeightedRms" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.MonotoneAndFlatProfilesHaveZeroResidual(a: -0.10000000000000001, b: -0.029999999999999999, c: -0.01, d: -0.001)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0fb029d6-f903-6450-1d50-b9627ddbef66">
+      <Execution id="45d05a32-3781-460d-bc11-74d1af7ca424" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests" name="MonotoneAndFlatProfilesHaveZeroResidual" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ConstructionHologramTests.ConstructionEikonalsAndGradientsComeFromTheActualTwoOpticalSystems" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="037dbe84-feac-624d-7b7d-0ca45cbc865f">
+      <Execution id="e274b25b-aa7c-4fba-9a9c-79c7a31bfd7a" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ConstructionHologramTests" name="ConstructionEikonalsAndGradientsComeFromTheActualTwoOpticalSystems" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.MonotoneAndFlatProfilesHaveZeroResidual(a: 0.10000000000000001, b: 0.029999999999999999, c: 0.01, d: 0.001)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="dafe69ee-7f13-9474-40e8-765579646969">
+      <Execution id="37eeb6ff-c5a6-435a-9e49-fe6dbeab255b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests" name="MonotoneAndFlatProfilesHaveZeroResidual" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ConstructionHologramTests.FrozenRecordingSystemsRoundtripAndRejectOlderOrInvalidPayloads" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e463ef03-9569-68b9-cdae-22b927b91019">
+      <Execution id="29a917b8-eeda-473c-9c91-d65eb2f8e03b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ConstructionHologramTests" name="FrozenRecordingSystemsRoundtripAndRejectOlderOrInvalidPayloads" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.MonotoneAndFlatProfilesHaveZeroResidual(a: -0.25, b: 0.5, c: -0.33333333333333331, d: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8ff46bc0-e58c-f0c7-8071-370852e6ca93">
+      <Execution id="56479a1f-bcf1-4190-8b69-c6ff0bf15059" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests" name="MonotoneAndFlatProfilesHaveZeroResidual" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests.MonotoneAndFlatProfilesHaveZeroResidual(a: 0, b: 0, c: 0, d: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1fda650c-3b86-0525-3f9d-9c6ee8b5f374">
+      <Execution id="3f29cb69-a47c-4df5-81af-2680577db1fa" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GradientIndexMonotonicityTests" name="MonotoneAndFlatProfilesHaveZeroResidual" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="e463ef03-9569-68b9-cdae-22b927b91019" executionId="29a917b8-eeda-473c-9c91-d65eb2f8e03b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7f6613da-c514-b9fd-99e0-769b33a8d13e" executionId="fe4f1500-3aa2-4a6c-9a94-b5fb30890cee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8ff46bc0-e58c-f0c7-8071-370852e6ca93" executionId="56479a1f-bcf1-4190-8b69-c6ff0bf15059" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="037dbe84-feac-624d-7b7d-0ca45cbc865f" executionId="e274b25b-aa7c-4fba-9a9c-79c7a31bfd7a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dafe69ee-7f13-9474-40e8-765579646969" executionId="37eeb6ff-c5a6-435a-9e49-fe6dbeab255b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1fda650c-3b86-0525-3f9d-9c6ee8b5f374" executionId="3f29cb69-a47c-4df5-81af-2680577db1fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="603dd5d7-6754-0fd0-920e-26c0fc4d75a0" executionId="1d2ccb44-4ee8-4bf7-8013-85ed4b49f371" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="45565618-aa04-1a0b-418a-7340879a6535" executionId="433dfb00-78e8-4004-a072-0e4f6a8ede80" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="53716c83-857f-b6d5-ccdd-fda30ffb7430" executionId="63210772-8fc1-42c7-944e-bec67556873a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8e164ce6-8701-874b-a350-4d78642dce21" executionId="85aeb619-61d5-49af-85c1-f42bc1f7a7ef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="33e27dfc-5f27-7341-787f-01df0a24c0ad" executionId="0314f292-ddd8-44b4-ac25-216578b1de24" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c64f9688-2014-a509-88c6-13e925179057" executionId="e608c820-180a-4ce3-aa02-d0a5b94a058f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0fb029d6-f903-6450-1d50-b9627ddbef66" executionId="45d05a32-3781-460d-bc11-74d1af7ca424" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="13" executed="13" passed="13" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.84]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.85]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.91]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.67]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

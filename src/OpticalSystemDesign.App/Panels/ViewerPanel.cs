@@ -35,7 +35,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
     private readonly UniformDiagramPage? _diagramPage;
     private Control? _diagramChrome;
     private WrapPanel? _threeDimensionalCommands;
-    private readonly Dictionary<OpticSceneViewPreset, ToggleButton> _viewPresetButtons = new();
+    private readonly List<(OpticSceneViewPreset Preset, MenuItem Item)> _viewPresetItems = new();
     private readonly WrapPanel _glassLegendItems = new() { Orientation = Orientation.Horizontal };
     private readonly Border _glassLegend = new() { Name = "Viewer3DGlassLegend", IsVisible = false };
     private readonly TextBlock _summary = new() { VerticalAlignment = VerticalAlignment.Center };
@@ -250,17 +250,8 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         if (_threeDimensionalCommands is not { } commands) return viewport;
 
         var details = new StackPanel { HorizontalAlignment = HorizontalAlignment.Left };
-        var views = _presentationMode == ViewerPresentationMode.SolidModel ? BuildSolidModelViewMenu() : null;
-        if (views is not null)
-        {
-            var presets = _diagramChrome!;
-            SizeChanged += (_, e) =>
-            {
-                var compact = e.NewSize.Width < 720 || e.NewSize.Height < 400;
-                views.IsVisible = compact;
-                presets.IsVisible = !compact;
-            };
-        }
+        var views = BuildViewMenu(_presentationMode == ViewerPresentationMode.SolidModel
+            ? "SolidModelViewMenu" : "Viewer3DViewMenu");
         var header = new ViewerToolbarLayout
         {
             Name = UsesLayoutCaption ? "Viewer3DHeader" : "SolidModelHeader",
@@ -406,16 +397,6 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
             };
         };
 
-        var toolbar = BuildViewPresetToolbar();
-        var items = toolbar.Child;
-        toolbar.Child = null;
-        toolbar.Child = new ScrollViewer
-        {
-            Content = items,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto
-        };
-        toolbar.ClipToBounds = true;
         var sceneContent = SceneWithOverlay(_scene, _staleLayoutBanner);
         _threeDimensionalCommands = new WrapPanel
         {
@@ -425,15 +406,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
             Children = { _prepareLayoutRays, _showStaleLayoutRays, cutaway, showRays, renderMode }
         };
         if (UsesLayoutCaption)
-        {
-            // Navigation follows the paper scale. The window commands live in a native-size header.
-            sceneContent.Children.Insert(1, toolbar);
-            sceneContent.SizeChanged += (_, _) => toolbar.MaxHeight = Math.Max(0,
-                sceneContent.Bounds.Height - toolbar.Margin.Top - toolbar.Margin.Bottom);
             return ThemeChrome.WrapWithDecoration(sceneContent, ThemeChromeRole.Viewport);
-        }
-
-        _diagramChrome = new Grid { Children = { toolbar } };
         var workspace = new Grid { RowDefinitions = new RowDefinitions("*,Auto") };
         workspace.Children.Add(sceneContent);
         _glassLegend.Padding = new Thickness(10, 4);
@@ -514,6 +487,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
             ? new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 }
             : new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 3 };
         header.Children.Add(toggle);
+        if (views is not null) header.Children.Add(views);
         header.Children.Add(synchronize);
         header.Children.Add(_exportImageButton);
         AutomationProperties.SetName(_configurationPicker, "结构");
@@ -535,7 +509,6 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         header.Children.Add(_configurationPicker);
         if (detailsHost is not null)
         {
-            if (views is not null) header.Children.Add(views);
             var form = SettingsPanelChrome.CreateCard(settingsContent, new Thickness(6), HorizontalAlignment.Left);
             form.Bind(IsVisibleProperty, settingsContent.GetObservable(IsVisibleProperty));
             detailsHost.Children.Add(form);
@@ -822,116 +795,67 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         (ViewCubeFace.Isometric, "等轴测视图", OpticSceneViewPreset.Isometric)
     ];
 
-    private DropDownButton BuildSolidModelViewMenu()
+    private DropDownButton BuildViewMenu(string name)
     {
         var menu = new MenuFlyout();
-        var fit = new MenuItem { Header = "重新取景" };
+        var fit = new MenuItem { Name = name + "FitView", Header = "重新取景",
+            Icon = new LocalIcon { IconName = "action-fit-view", Width = 20, Height = 20 } };
         fit.Click += (_, _) => _scene.FitView();
         menu.Items.Add(fit);
-        foreach (var (_, title, preset) in ViewPresets)
+        foreach (var (face, title, preset) in ViewPresets)
         {
-            var item = UiLocalization.Preserve(new MenuItem { ToggleType = MenuItemToggleType.Radio });
+            var item = UiLocalization.Preserve(new MenuItem
+            {
+                Name = name + preset, ToggleType = MenuItemToggleType.Radio,
+                Icon = new ViewCubeIcon(face) { Width = 22, Height = 22, EmphasizeFace = true }
+            });
             item.Click += (_, _) => _scene.SetViewPreset(preset);
             menu.Opening += (_, _) =>
             {
                 item.Header = UiLocalization.Text(title);
                 item.IsChecked = _scene.ActiveViewPreset == preset;
             };
+            _viewPresetItems.Add((preset, item));
             menu.Items.Add(item);
         }
-        return new DropDownButton
+        menu.Opening += (_, _) =>
         {
-            Name = "SolidModelViewMenu",
-            Content = "视图",
+            fit.Header = UiLocalization.Text("重新取景");
+            foreach (var item in menu.Items.OfType<MenuItem>())
+            {
+                DisplayTypography.Apply(item);
+                AutomationProperties.SetName(item, item.Header?.ToString());
+            }
+            UpdateViewPresetSelection();
+        };
+        UpdateViewPresetSelection();
+        var button = new DropDownButton
+        {
+            Name = name,
+            MinWidth = 0,
+            Height = UiDensity.StandardControlHeight,
+            Padding = new Thickness(8, 3),
+            Content = new StackPanel
+            {
+                Orientation = Orientation.Horizontal, Spacing = 6,
+                Children = { new ViewCubeIcon(ViewCubeFace.Isometric) { Width = 16, Height = 16,
+                    VerticalAlignment = VerticalAlignment.Center },
+                    new TextBlock { Text = "视图", VerticalAlignment = VerticalAlignment.Center } }
+            },
             Flyout = menu,
             VerticalAlignment = VerticalAlignment.Center
         };
-    }
-
-    private Border BuildViewPresetToolbar()
-    {
-        var namePrefix = _presentationMode == ViewerPresentationMode.SolidModel ? "SolidModel" : "Viewer3D";
-        var items = new WrapPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center };
-        var fitIcon = new LocalIcon { IconName = "action-fit-view", Width = 26, Height = 24 };
-        fitIcon.BindThemeResource(LocalIcon.StrokeProperty, ThemeResourceBindings.TextPrimary);
-        var fit = new Button
-        {
-            Name = $"{namePrefix}FitView",
-            MinWidth = 64,
-            MinHeight = 56,
-            Height = double.NaN,
-            Margin = new Thickness(3),
-            Padding = new Thickness(8, 4),
-            Content = CaptionedIcon(fitIcon, "重新取景")
-        };
-        AutomationProperties.SetName(fit, UiLocalization.Text("重新取景"));
-        ToolTip.SetTip(fit, UiLocalization.Text("重新取景"));
-        fit.Click += (_, _) => _scene.FitView();
-        items.Children.Add(fit);
-        foreach (var (face, title, preset) in ViewPresets)
-        {
-            var button = new ToggleButton
-            {
-                Name = $"{namePrefix}View{preset}",
-                MinWidth = 64,
-                MinHeight = 56,
-                Height = double.NaN,
-                Margin = new Thickness(3),
-                Padding = new Thickness(8, 4),
-                BorderThickness = new Thickness(2),
-                Content = CaptionedIcon(new ViewCubeIcon(face) { Width = 26, Height = 24, EmphasizeFace = true }, title)
-            };
-            button.Styles.Add(new Style(selector => selector.OfType<ToggleButton>().PropertyEquals(ToggleButton.IsCheckedProperty, true))
-            {
-                Setters =
-                {
-                    new Setter(ToggleButton.BackgroundProperty, new Avalonia.Markup.Xaml.MarkupExtensions.DynamicResourceExtension(ThemeResourceBindings.SelectionBackground)),
-                    new Setter(ToggleButton.BorderBrushProperty, new Avalonia.Markup.Xaml.MarkupExtensions.DynamicResourceExtension(ThemeResourceBindings.TextAccent)),
-                    new Setter(ToggleButton.ForegroundProperty, new Avalonia.Markup.Xaml.MarkupExtensions.DynamicResourceExtension(ThemeResourceBindings.TextPrimary))
-                }
-            });
-            AutomationProperties.SetName(button, UiLocalization.Text(title));
-            ToolTip.SetTip(button, UiLocalization.Text(title));
-            button.Click += (_, _) => _scene.SetViewPreset(preset);
-            _viewPresetButtons.Add(preset, button);
-            items.Children.Add(button);
-        }
-        UpdateViewPresetSelection();
-        var toolbar = new Border
-        {
-            Name = $"{namePrefix}ViewPresets",
-            Padding = new Thickness(7, 5),
-            Child = items,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Bottom,
-            Margin = new Thickness(72, 10, 72, 48)
-        };
-        SettingsPanelChrome.ApplySurfaceCardStyle(toolbar);
-        return toolbar;
-    }
-
-    private static Control CaptionedIcon(Control icon, string title)
-    {
-        icon.HorizontalAlignment = HorizontalAlignment.Center;
-        return new StackPanel
-        {
-            Spacing = 2,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            Children =
-            {
-                icon,
-                new TextBlock { Text = UiLocalization.Text(title), FontWeight = FontWeight.SemiBold,
-                    HorizontalAlignment = HorizontalAlignment.Center }
-            }
-        };
+        AutomationProperties.SetName(button, UiLocalization.Text("视图"));
+        ToolTip.SetTip(button, "视图");
+        return button;
     }
 
     private void OnViewOrientationChanged(object? sender, EventArgs args) => UpdateViewPresetSelection();
 
     private void UpdateViewPresetSelection()
     {
-        foreach (var (preset, button) in _viewPresetButtons)
-            button.IsChecked = _scene.ActiveViewPreset == preset;
+        foreach (var (preset, item) in _viewPresetItems)
+            item.IsChecked = _scene.ActiveViewPreset == preset;
     }
 
     private void OnWorkspaceChanged(object? sender, WorkspaceChangedEventArgs args)

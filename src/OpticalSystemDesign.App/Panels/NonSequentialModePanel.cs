@@ -29,7 +29,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
     private readonly CheckBox _coherent = new() { Name = "nsc-scene-coherent", Content = "相干探测" };
     private readonly CheckBox _split = new() { Name = "nsc-scene-split", Content = "Fresnel 分裂" };
     private readonly CheckBox _unpolarizedFresnel = new() { Name = "nsc-scene-unpolarized-fresnel", Content = "未偏振时计入 Fresnel 损耗" };
-    private readonly CheckBox _surfaceScattering = new() { Name = "nsc-scene-surface-scattering", Content = "表面散射" };
+    private readonly CheckBox _surfaceScattering = new() { Name = "nsc-scene-surface-scattering", Content = "散射（表面与体内）" };
     private readonly Dictionary<string, TextBox> _numbers = [];
     private readonly ObservableCollection<WaveRow> _waves = [];
     private readonly DataGrid _waveGrid;
@@ -274,7 +274,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
             _service.UpdateSceneSettings(new(_name.Text ?? "", _ambient.SelectedItem as string ?? "", waves, settings), _identity, _baselineRevision);
             Reload(); _status.Text = UiLocalization.Text("设置已应用，可撤销。"); return true;
         }
-        catch (Exception e) when (e is ArgumentException or InvalidDataException or InvalidOperationException or FormatException or KeyNotFoundException)
+        catch (Exception e) when (e is ArgumentException or InvalidDataException or InvalidOperationException or FormatException or KeyNotFoundException or NotSupportedException)
         { _status.Text = UiLocalization.Text(e.Message); return false; }
     }
     public void Dispose() { if (_disposed) return; _disposed = true; _events.Changed -= Changed; }

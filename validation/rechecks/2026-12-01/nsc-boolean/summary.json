@@ -1,0 +1,105 @@
+{
+  "Date": "2026-12-01",
+  "Scope": "Live analytic Boolean solids and exact linear convex-polygon extrusion",
+  "Files": 106,
+  "PureFiles": 64,
+  "PreviousExecutablePureFiles": 26,
+  "ExecutablePureFiles": 29,
+  "PendingPureFiles": 35,
+  "OriginalSourceHashesMatched": 106,
+  "NewExecutableFiles": [
+    "Geometry Creation/Boolean Example 2-  a lens with a hexagonal edge.ZMX",
+    "Geometry Creation/Boolean Example 4-  a lens mount.ZMX",
+    "Geometry Creation/Boolean Example 5-  a complex light pipe.ZMX"
+  ],
+  "GeometryOnlyControls": [
+    {
+      "File": "Boolean Example 5-  a complex light pipe.ZMX",
+      "SourceSha256": "5F2DC050166EF9C6C527092FA3311B038D586C6CEF76A98F0A4A824425B472FB",
+      "SavedSourceRays": 0,
+      "IndependentBoundaryQueries": 2942,
+      "ContributingParents": 6,
+      "RenderedTriangles": 185510,
+      "OriginalMaterial": "Air",
+      "IndependentFormalControlRays": 246
+    },
+    {
+      "File": "Boolean Example 2-  a lens with a hexagonal edge.ZMX",
+      "SourceSha256": "613B3A11918EE25F3B19929F7351E5A019D2A9129D388143EBD2FF62A679CE8B",
+      "SavedSourceRays": 0,
+      "IndependentBoundaryQueries": 404,
+      "ContributingParents": 2,
+      "RenderedTriangles": 7706,
+      "OriginalMaterial": "Air",
+      "IndependentFormalControlRays": 34
+    },
+    {
+      "File": "Boolean Example 4-  a lens mount.ZMX",
+      "SourceSha256": "EA1068FA594F96151A1D8845CB763FA3C62575B9744322EACAC67839F58E5F0A",
+      "SavedSourceRays": 0,
+      "IndependentBoundaryQueries": 468,
+      "ContributingParents": 4,
+      "RenderedTriangles": 14000,
+      "OriginalMaterial": "Air",
+      "IndependentFormalControlRays": 39
+    }
+  ],
+  "SavedOriginalSourceRaysInNewFiles": 0,
+  "IndependentBoundaryHits": 3814,
+  "IndependentFormalControlRays": 319,
+  "OriginalSourceSettingsChanged": false,
+  "Tests": {
+    "FinalScope": 298,
+    "Passed": 298,
+    "Failed": 0,
+    "Skipped": 0,
+    "NewFeatureCases": 20,
+    "NewFeaturePassed": 20,
+    "Filter": "FullyQualifiedName~NonSequentialCommonTrace|FullyQualifiedName~NonSequentialBulkScatterTests|FullyQualifiedName~NonSequentialDetectorMirroring|FullyQualifiedName~NonSequentialDetectorAnglesTests|FullyQualifiedName~NonSequentialHuygensPsf|FullyQualifiedName~NonSequentialFieldViewTests|FullyQualifiedName~NonSequentialFieldViewerWindowTests|FullyQualifiedName~NonSequentialNativeColor|FullyQualifiedName~NonSequentialImport|FullyQualifiedName~NonSequentialExampleTests|FullyQualifiedName~NonSequentialDocumentTests|FullyQualifiedName~NonSequentialIdealCoatingImportTests|FullyQualifiedName~NonSequentialPolarizationTests|FullyQualifiedName~NonSequentialGaussianScatteringTests|FullyQualifiedName~NonSequentialSceneSettings|FullyQualifiedName~NonSequentialTemporalCoherenceTests|FullyQualifiedName~NonSequentialParametricGeometry|FullyQualifiedName~StarOptProject|FullyQualifiedName~NonSequentialSourceEditing|FullyQualifiedName~NonSequentialBoolean|FullyQualifiedName~NonSequentialMesh|FullyQualifiedName~NonSequentialMixed|FullyQualifiedName~NonSequentialRayTracerTests"
+  },
+  "BinaryIdentities": {
+    "OpticalSystemDesign.Core.dll": {
+      "ProductSha256": "e38257d0e418b7830cfd07e4e7674b77134d83c5e188dcccb79d340f57272ba8",
+      "TestSha256": "e38257d0e418b7830cfd07e4e7674b77134d83c5e188dcccb79d340f57272ba8",
+      "Equal": true
+    },
+    "OpticalSystemDesign.Application.dll": {
+      "ProductSha256": "68d69373a80794e146edaefe555a2cc72896ed78dde1d53d93c30df9b889b8c9",
+      "TestSha256": "68d69373a80794e146edaefe555a2cc72896ed78dde1d53d93c30df9b889b8c9",
+      "Equal": true
+    },
+    "OpticalSystemDesign.App.dll": {
+      "ProductSha256": "c69ef43e83f5920b64bdd3d227e4b50cd5e1d3d4e994eb8233fc0d4047d78900",
+      "TestSha256": "c69ef43e83f5920b64bdd3d227e4b50cd5e1d3d4e994eb8233fc0d4047d78900",
+      "Equal": true
+    }
+  },
+  "ReleaseVerify": {
+    "Action": "ScopedVerify",
+    "Method": "Normal build lock and read-only product/test payload handles",
+    "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+    "BuiltUtc": "2026-12-01T09:11:06.8455457Z",
+    "Samples": 95,
+    "Windows": 464,
+    "InputsSha256": "7d7cbd26434a35a0e1f4021865aa4c4ec9d2d0f2833359daebe43ecbd082ebc1",
+    "AfterInputsSha256": "7d7cbd26434a35a0e1f4021865aa4c4ec9d2d0f2833359daebe43ecbd082ebc1",
+    "SourcesUnchanged": true,
+    "TestExit": 0
+  },
+  "ProjectFeatureVersion": 51,
+  "ContainerVersion": 2,
+  "DatabaseFormatChanged": false,
+  "FullPrecisionMatrixRun": false,
+  "IndependentVendorNumericalParity": "Not captured",
+  "ManagedCpu": true,
+  "UserApplicationControlled": false,
+  "AdditionalSharedFix": "Initial rays inside ordinary refractive solid tori use the actual solid material.",
+  "KnownLimits": [
+    "No nested Boolean parents or CAD/NURBS conversion.",
+    "No active inherited coating, waveplate, grating or scattering properties on Boolean parents.",
+    "Extruded outline must be a single strictly convex linear polygon with equal front/back scale.",
+    "Maximum 256 boundary queries per parent and ray; existing 1e-7 mm origin separation.",
+    "Rendering is separately faceted/clipped and capped at 200000 triangles per Boolean solid.",
+    "The three original result objects are Air and have no saved source rays; no original illumination or TIR claim."
+  ]
+}

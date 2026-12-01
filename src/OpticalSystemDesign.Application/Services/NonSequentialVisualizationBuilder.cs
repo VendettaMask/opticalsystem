@@ -137,7 +137,7 @@ internal static class NonSequentialVisualizationBuilder
             item.Name,
             false,
             false,
-            Material(item),
+            Material(document,item),
             rim,
             Array.Empty<ScenePoint3Dto>(),
             Array.Empty<ScenePoint3Dto>(),
@@ -166,8 +166,11 @@ internal static class NonSequentialVisualizationBuilder
         return double.IsFinite(wavelength) && wavelength > 0 ? wavelength : null;
     }
 
-    private static string Material(NonSequentialObjectDefinition item) => item.Parameters switch
+    private static string Material(NonSequentialDocument document,NonSequentialObjectDefinition item) => item.Parameters switch
     {
+        OpticalSystemDesign.Core.NonSequential.MemsMirrorParameters => "MIRROR",
+        OpticalSystemDesign.Core.NonSequential.BooleanSolidParameters boolean => boolean.Material,
+        OpticalSystemDesign.Core.NonSequential.LensArrayParameters array => ((StandardLensParameters)document.Objects.Single(o=>o.Id==array.TemplateId).Parameters).Material,
         OpticalSystemDesign.Core.NonSequential.TorusSurfaceParameters { Solid: true } value => value.Material,
         SphereParameters value => value.Material,
         CylinderParameters value => value.Material,

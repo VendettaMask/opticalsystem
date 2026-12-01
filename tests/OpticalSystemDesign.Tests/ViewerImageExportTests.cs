@@ -123,16 +123,12 @@ public sealed class ViewerImageExportTests
                 Assert.True(sceneBottom <= captionTop + 1, $"Scene ends at {sceneBottom}; caption starts at {captionTop}.");
                 if (dimension == SceneDimension.ThreeDimensional)
                 {
-                    var toolbar = fixture.Viewer.GetVisualDescendants().OfType<Border>().Single(item => item.Name == "Viewer3DViewPresets");
+                    var toolbar = fixture.Viewer.GetVisualDescendants().OfType<DropDownButton>().Single(item => item.Name == "Viewer3DViewMenu");
                     var toolbarBottom = toolbar.TranslatePoint(new Point(0, toolbar.Bounds.Height), fixture.Viewer)!.Value.Y;
                     Assert.True(toolbarBottom <= captionTop, "Navigation must stay above the caption.");
-                    var scroll = Assert.IsType<ScrollViewer>(toolbar.Child);
-                    if (scroll.Extent.Height > scroll.Viewport.Height)
-                    {
-                        var last = toolbar.GetVisualDescendants().OfType<ToggleButton>().Last();
-                        last.BringIntoView(); Tick(fixture.Window);
-                        Assert.True(scroll.Offset.Y > 0, "Clipped navigation buttons must remain reachable.");
-                    }
+                    Assert.Equal(1, toolbar.TransformToVisual(fixture.Viewer)!.Value.M11, 6);
+                    var sceneTop = scene.TranslatePoint(default, fixture.Viewer)!.Value.Y;
+                    Assert.True(toolbarBottom <= sceneTop, "View selection belongs to the native header above the drawing.");
                 }
                 using var preview = new RenderTargetBitmap(new PixelSize(width, height), new Vector(96, 96));
                 preview.Render(fixture.Window);

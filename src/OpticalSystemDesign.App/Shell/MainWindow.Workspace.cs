@@ -23,6 +23,7 @@ public sealed partial class MainWindow
 {
     private async void OnWindowKeyDown(object? sender, KeyEventArgs args)
     {
+        if (WindowLoadingOperations.IsRunning(this)) { args.Handled = true; return; }
         var commandModifier = args.KeyModifiers.HasFlag(KeyModifiers.Control)
             || args.KeyModifiers.HasFlag(KeyModifiers.Meta);
         if (_commandSearch.TryHandleShortcut(args)) return;

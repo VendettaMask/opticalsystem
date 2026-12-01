@@ -99,10 +99,10 @@ public sealed partial class SequentialRayTracer
     // Full geometric report only. Original apertures are checked at every
     // intercept; samples after the first clip remain marked as vignetted.
     // This observer does not publish physical trace/cache or surface data.
-    internal (ApertureRayDiagnostic Diagnostic, IReadOnlyList<RayTraceSample> History) TraceApertureDiagnosticHistory(RealRay sourceRay)
+    internal (ApertureRayDiagnostic Diagnostic, IReadOnlyList<RayTraceSample> History) TraceApertureDiagnosticHistory(RealRay sourceRay, bool ignoreScalarTransmission = false)
     {
         var history = new List<RayTraceSample>(_optic.SurfaceGroup.Items.Count);
-        var diagnostic = DiagnoseAperturesCore(sourceRay, default, false, false, false, false, history.Add,
+        var diagnostic = DiagnoseAperturesCore(sourceRay, default, false, false, false, ignoreScalarTransmission, history.Add,
             includeParaxialPhase: true);
         return (diagnostic, history);
     }

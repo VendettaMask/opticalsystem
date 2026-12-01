@@ -959,6 +959,9 @@ public sealed partial class NonSequentialObjectEditorPanel
         NonSequentialObjectKind.OpticalAssembly => "光学组件",
         NonSequentialObjectKind.TorusSurface => "圆环面",
         NonSequentialObjectKind.ConeShell => "锥形薄壳",
+        NonSequentialObjectKind.MemsMirror => "MEMS 微镜阵列",
+        NonSequentialObjectKind.LensArray => "透镜阵列",
+        NonSequentialObjectKind.BooleanSolid => "组合实体",
         NonSequentialObjectKind.ConicSurface => "圆锥曲面",
         _ => kind.ToString()
     });

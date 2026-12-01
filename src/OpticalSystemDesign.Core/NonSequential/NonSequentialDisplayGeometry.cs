@@ -9,6 +9,10 @@ public static class NonSequentialDisplayGeometry
     {
         return item.Parameters switch
         {
+            BooleanSolidParameters boolean => BooleanFaces(document,boolean),
+            MemsMirrorParameters mems => mems.Faces(),
+            LensArrayParameters array => array.Placements.SelectMany(frame=>Lens(array.Element(document))
+                .Select(face=>face.Select(frame.ToGlobalPoint).ToArray())).ToArray(),
             Core.NonSequential.TorusSurfaceParameters torus => torus.Faces(),
             Core.NonSequential.ConeShellParameters shell => ConeShell(shell),
             Core.NonSequential.ConicSurfaceParameters sheet => ConicSheet(sheet),
@@ -49,6 +53,41 @@ public static class NonSequentialDisplayGeometry
                 value.RadiusXMillimeters, value.RadiusYMillimeters, value.LengthMillimeters),
             _ => Array.Empty<Vector3D[]>()
         };
+    }
+
+    private static Vector3D[][] BooleanFaces(NonSequentialDocument document,BooleanSolidParameters solid)
+    {
+        // Rendering alone is faceted. Physical intersections always use the original parent surfaces.
+        var faces=new List<Vector3D[]>();
+        for(var parent=0;parent<solid.ParentIds.Count;parent++)
+        {
+            var item=document.FindObject(solid.ParentIds[parent]);
+            foreach(var face in LocalFaces(document,item))
+            {
+                var vertices=face.Select(p=>document.ToLocalPoint(solid.FrameId,document.ToWorldPoint(item.Id,p))).ToArray();
+                if(vertices.Length<3)continue;
+                var center=vertices.Aggregate(Vector3D.Zero,(a,b)=>a+b)*(1d/vertices.Length);
+                for(var i=0;i<vertices.Length;i++)Triangle(center,vertices[i],vertices[(i+1)%vertices.Length],0,parent);
+            }
+        }
+        return faces.ToArray();
+
+        void Triangle(Vector3D a,Vector3D b,Vector3D c,int depth,int parent)
+        {
+            OpticalSystemDesign.Core.Services.ComputationCancellation.ThrowIfCancellationRequested();
+            if(faces.Count>=200_000)throw new InvalidOperationException("组合实体显示超过面数预算。");
+            var center=(a+b+c)*(1d/3);
+            int Contribution(Vector3D p)=>NonSequentialDocumentTracer.BooleanFaceContribution(document,solid,parent,p);
+            var middle=Contribution(center);
+            // Subdivide large original faces once even when all vertices miss a small central cutout.
+            if(depth==0||depth<4&&(Contribution(a)!=middle||Contribution(b)!=middle||Contribution(c)!=middle))
+            {
+                var ab=(a+b)*.5;var bc=(b+c)*.5;var ca=(c+a)*.5;
+                Triangle(a,ab,ca,depth+1,parent);Triangle(ab,b,bc,depth+1,parent);
+                Triangle(ca,bc,c,depth+1,parent);Triangle(ab,bc,ca,depth+1,parent);return;
+            }
+            if(middle!=0)faces.Add(middle>0?[a,b,c]:[c,b,a]);
+        }
     }
 
     private static Vector3D[][] ConeShell(Core.NonSequential.ConeShellParameters shell)

@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="6db79fd4-3a92-4e5e-bda4-e12f38a9a628" name="optics@LAPTOP-G4BBBCS0 2026-12-01 14:47:03" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-01T14:47:03.6379007+08:00" queuing="2026-12-01T14:47:03.6379010+08:00" start="2026-12-01T14:46:59.0210419+08:00" finish="2026-12-01T14:47:05.6196349+08:00" />
+  <TestSettings name="default" id="a62febd6-969c-4a58-8d81-6ec86c340edc">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-01_14_47_03" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="75ab9dc2-a0ae-4bb9-a894-7d275552ea5f" testId="6d88438d-7907-2b5f-828f-782bb482c23e" testName="OpticalSystemDesign.Tests.PolarizationResponsivenessTests.SavedCrystalPupilRequestsPublishActualProgress" computerName="LAPTOP-G4BBBCS0" duration="00:00:01.1541062" startTime="2026-12-01T14:47:02.1129280+08:00" endTime="2026-12-01T14:47:03.2497539+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="75ab9dc2-a0ae-4bb9-a894-7d275552ea5f" />
+    <UnitTestResult executionId="2b91acae-6c07-4b9d-aaec-e9b1ac4ebf91" testId="a50e39fb-0c8a-2909-423c-95eab0b15dc2" testName="OpticalSystemDesign.Tests.AnalysisProgressTests.FirstRunShowsProgressBeforeAnyResultExists" computerName="LAPTOP-G4BBBCS0" duration="00:00:02.2694021" startTime="2026-12-01T14:47:03.2645539+08:00" endTime="2026-12-01T14:47:05.5297809+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2b91acae-6c07-4b9d-aaec-e9b1ac4ebf91" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.AnalysisProgressTests.FirstRunShowsProgressBeforeAnyResultExists" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a50e39fb-0c8a-2909-423c-95eab0b15dc2">
+      <Execution id="2b91acae-6c07-4b9d-aaec-e9b1ac4ebf91" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AnalysisProgressTests" name="FirstRunShowsProgressBeforeAnyResultExists" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.PolarizationResponsivenessTests.SavedCrystalPupilRequestsPublishActualProgress" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6d88438d-7907-2b5f-828f-782bb482c23e">
+      <Execution id="75ab9dc2-a0ae-4bb9-a894-7d275552ea5f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.PolarizationResponsivenessTests" name="SavedCrystalPupilRequestsPublishActualProgress" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="6d88438d-7907-2b5f-828f-782bb482c23e" executionId="75ab9dc2-a0ae-4bb9-a894-7d275552ea5f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a50e39fb-0c8a-2909-423c-95eab0b15dc2" executionId="2b91acae-6c07-4b9d-aaec-e9b1ac4ebf91" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.16]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.70]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.72]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.21]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

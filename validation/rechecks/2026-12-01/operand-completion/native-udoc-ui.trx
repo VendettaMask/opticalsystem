@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="12c94830-34a8-4015-a451-df8931eea547" name="optics@LAPTOP-G4BBBCS0 2026-12-01 10:14:38" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-01T10:14:38.3634105+08:00" queuing="2026-12-01T10:14:38.3634107+08:00" start="2026-12-01T10:14:32.5620737+08:00" finish="2026-12-01T10:14:49.6455772+08:00" />
+  <TestSettings name="default" id="9cd5dbfd-15b6-43c3-beba-d50938a762b0">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-01_10_14_38" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="2b180af8-6b64-48d2-bade-79a05e704fb8" testId="54e0b04f-79cb-87a9-7337-993436083fc9" testName="OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(width: 420)" computerName="LAPTOP-G4BBBCS0" duration="00:00:01.6263433" startTime="2026-12-01T10:14:47.9248172+08:00" endTime="2026-12-01T10:14:49.5454018+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2b180af8-6b64-48d2-bade-79a05e704fb8">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+           ↓ (pos 0)&#xD;
+Expected: "程序编号（0..99）"&#xD;
+Actual:   "Program (0..99)"&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.&lt;&gt;c__DisplayClass1_0.&lt;NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages&gt;b__0() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UserOperandProgramsWindowTests.cs:line 61&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(Int32 width) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UserOperandProgramsWindowTests.cs:line 30&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="84cf1f71-da80-4c09-8c2c-2b7f4e048296" testId="bd8ce168-fb39-07a6-fca1-c83ebdde08e6" testName="OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(width: 820)" computerName="LAPTOP-G4BBBCS0" duration="00:00:01.8050815" startTime="2026-12-01T10:14:46.0994647+08:00" endTime="2026-12-01T10:14:47.9179494+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="84cf1f71-da80-4c09-8c2c-2b7f4e048296">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+           ↓ (pos 0)&#xD;
+Expected: "程序编号（0..99）"&#xD;
+Actual:   "Program (0..99)"&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.&lt;&gt;c__DisplayClass1_0.&lt;NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages&gt;b__0() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UserOperandProgramsWindowTests.cs:line 61&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(Int32 width) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UserOperandProgramsWindowTests.cs:line 30&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="607930fa-12e4-4423-9b12-14577638cad8" testId="b0bd61bf-b957-7492-1d76-c4c9252dbaf4" testName="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads(userOperand: True)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0854840" startTime="2026-12-01T10:14:37.4859785+08:00" endTime="2026-12-01T10:14:37.5251944+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="607930fa-12e4-4423-9b12-14577638cad8" />
+    <UnitTestResult executionId="9ff7bc25-564e-472f-ae79-4017aa4168ee" testId="629aa539-36d2-fd14-341b-43df9bdcbd1c" testName="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 820)" computerName="LAPTOP-G4BBBCS0" duration="00:00:03.4608452" startTime="2026-12-01T10:14:42.6384701+08:00" endTime="2026-12-01T10:14:46.0986215+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ff7bc25-564e-472f-ae79-4017aa4168ee" />
+    <UnitTestResult executionId="ba4f02a2-f668-4ef9-a829-9c8ba400f932" testId="311ec3ec-443e-ddc1-d98b-a0348f04e120" testName="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads(userOperand: False)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0296292" startTime="2026-12-01T10:14:37.5263405+08:00" endTime="2026-12-01T10:14:37.5548741+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba4f02a2-f668-4ef9-a829-9c8ba400f932" />
+    <UnitTestResult executionId="4d36aaf5-412a-42ed-9fd4-431393f580da" testId="fa8e02b9-0f52-e814-b384-1d6d1f8a8c9f" testName="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 420)" computerName="LAPTOP-G4BBBCS0" duration="00:00:05.0778807" startTime="2026-12-01T10:14:37.5591674+08:00" endTime="2026-12-01T10:14:42.6373106+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d36aaf5-412a-42ed-9fd4-431393f580da" />
+    <UnitTestResult executionId="f16cc9bd-0f65-4241-a60a-f95d1ac3c66f" testId="aa10ffb0-9b3d-7041-b1da-7f1fa3d0a50a" testName="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ForeignUdocRowsRemainOpaqueAndNativeProgramPathsAreNotStoredInProjects" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.6117120" startTime="2026-12-01T10:14:36.8377431+08:00" endTime="2026-12-01T10:14:37.4365222+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f16cc9bd-0f65-4241-a60a-f95d1ac3c66f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads(userOperand: True)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b0bd61bf-b957-7492-1d76-c4c9252dbaf4">
+      <Execution id="607930fa-12e4-4423-9b12-14577638cad8" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests" name="ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 820)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="629aa539-36d2-fd14-341b-43df9bdcbd1c">
+      <Execution id="9ff7bc25-564e-472f-ae79-4017aa4168ee" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMacroWindowTests" name="NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ForeignUdocRowsRemainOpaqueAndNativeProgramPathsAreNotStoredInProjects" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="aa10ffb0-9b3d-7041-b1da-7f1fa3d0a50a">
+      <Execution id="f16cc9bd-0f65-4241-a60a-f95d1ac3c66f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests" name="ForeignUdocRowsRemainOpaqueAndNativeProgramPathsAreNotStoredInProjects" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads(userOperand: False)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="311ec3ec-443e-ddc1-d98b-a0348f04e120">
+      <Execution id="ba4f02a2-f668-4ef9-a829-9c8ba400f932" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests" name="ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(width: 820)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="bd8ce168-fb39-07a6-fca1-c83ebdde08e6">
+      <Execution id="84cf1f71-da80-4c09-8c2c-2b7f4e048296" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.UserOperandProgramsWindowTests" name="NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(width: 420)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="54e0b04f-79cb-87a9-7337-993436083fc9">
+      <Execution id="2b180af8-6b64-48d2-bade-79a05e704fb8" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.UserOperandProgramsWindowTests" name="NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 420)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fa8e02b9-0f52-e814-b384-1d6d1f8a8c9f">
+      <Execution id="4d36aaf5-412a-42ed-9fd4-431393f580da" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMacroWindowTests" name="NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="54e0b04f-79cb-87a9-7337-993436083fc9" executionId="2b180af8-6b64-48d2-bade-79a05e704fb8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bd8ce168-fb39-07a6-fca1-c83ebdde08e6" executionId="84cf1f71-da80-4c09-8c2c-2b7f4e048296" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b0bd61bf-b957-7492-1d76-c4c9252dbaf4" executionId="607930fa-12e4-4423-9b12-14577638cad8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="629aa539-36d2-fd14-341b-43df9bdcbd1c" executionId="9ff7bc25-564e-472f-ae79-4017aa4168ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="311ec3ec-443e-ddc1-d98b-a0348f04e120" executionId="ba4f02a2-f668-4ef9-a829-9c8ba400f932" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fa8e02b9-0f52-e814-b384-1d6d1f8a8c9f" executionId="4d36aaf5-412a-42ed-9fd4-431393f580da" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aa10ffb0-9b3d-7041-b1da-7f1fa3d0a50a" executionId="f16cc9bd-0f65-4241-a60a-f95d1ac3c66f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="7" executed="7" passed="5" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.86]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.85]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.92]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:15.06]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:15.06]                  ↓ (pos 0)&#xD;
+[xUnit.net 00:00:15.06]       Expected: "程序编号（0..99）"&#xD;
+[xUnit.net 00:00:15.06]       Actual:   "Program (0..99)"&#xD;
+[xUnit.net 00:00:15.06]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:15.06]       Stack Trace:&#xD;
+[xUnit.net 00:00:15.06]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UserOperandProgramsWindowTests.cs(61,0): at OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.&lt;&gt;c__DisplayClass1_0.&lt;NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages&gt;b__0()&#xD;
+[xUnit.net 00:00:15.06]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:15.06]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:15.06]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:15.06]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:15.06]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UserOperandProgramsWindowTests.cs(30,0): at OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(Int32 width)&#xD;
+[xUnit.net 00:00:15.06]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:16.69]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:16.69]                  ↓ (pos 0)&#xD;
+[xUnit.net 00:00:16.69]       Expected: "程序编号（0..99）"&#xD;
+[xUnit.net 00:00:16.69]       Actual:   "Program (0..99)"&#xD;
+[xUnit.net 00:00:16.69]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:16.69]       Stack Trace:&#xD;
+[xUnit.net 00:00:16.69]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UserOperandProgramsWindowTests.cs(61,0): at OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.&lt;&gt;c__DisplayClass1_0.&lt;NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages&gt;b__0()&#xD;
+[xUnit.net 00:00:16.69]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:16.69]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:16.69]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:16.69]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:16.69]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UserOperandProgramsWindowTests.cs(30,0): at OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(Int32 width)&#xD;
+[xUnit.net 00:00:16.69]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:16.69]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T10:14:47.9211505+08:00">
+        <Text>[xUnit.net 00:00:15.06]     OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(width: 820) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T10:14:49.5458518+08:00">
+        <Text>[xUnit.net 00:00:16.69]     OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(width: 420) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

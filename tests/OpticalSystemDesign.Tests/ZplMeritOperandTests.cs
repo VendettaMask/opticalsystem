@@ -86,7 +86,8 @@ public sealed class ZplMeritOperandTests
             Assert.Equal(source, Assert.Single(restored.MeritAnalysisContext!.ZplMacros!).Source);
             Assert.True(string.IsNullOrEmpty(MeritFunctionCatalog.Evaluate(restored, Row(0)).Error));
             Assert.Throws<NotSupportedException>(() => OpticalFormatCatalog.Export(restored, ".zmx"));
-            var snapshot = restored.ToSnapshot(); Assert.Equal(14, snapshot.SchemaVersion);
+            var snapshot = restored.ToSnapshot(); Assert.Equal(15, snapshot.SchemaVersion);
+            Assert.Single(Optic.FromSnapshot(snapshot with { SchemaVersion = 14 }).MeritAnalysisContext!.ZplMacros!);
             Assert.Throws<InvalidDataException>(() => Optic.FromSnapshot(snapshot with { SchemaVersion = 13 }));
             await ForgeOlderPayload(path); await Assert.ThrowsAsync<InvalidDataException>(() => StarOptProjectStore.LoadAsync(path));
         }
@@ -140,12 +141,12 @@ public sealed class ZplMeritOperandTests
             new() { Radius = -50, SemiDiameter = 5, Thickness = 50 }, new() { SemiDiameter = 100 }]);
         optic.SurfaceGroup.SynchronizeFollowingMedia(1); optic.MeritAnalysisContext = new(ZplMacros: [new(3, source)]); return optic;
     }
-    private static async Task ForgeOlderPayload(string path)
+    internal static async Task ForgeOlderPayload(string path, int expectedVersion = 46, int olderVersion = 45)
     {
         var native = await File.ReadAllBytesAsync(path);
         using var input = new MemoryStream(native, 52, BinaryPrimitives.ReadInt32LittleEndian(native.AsSpan(16,4)));
         using var inflater = new BrotliStream(input, CompressionMode.Decompress); var payload = JsonNode.Parse(inflater)!;
-        Assert.Equal(46, payload["FormatVersion"]!.GetValue<int>()); payload["FormatVersion"] = 45;
+        Assert.Equal(expectedVersion, payload["FormatVersion"]!.GetValue<int>()); payload["FormatVersion"] = olderVersion;
         var json = System.Text.Encoding.UTF8.GetBytes(payload.ToJsonString()); using var compressed = new MemoryStream();
         using (var deflater = new BrotliStream(compressed, CompressionLevel.Optimal, true)) deflater.Write(json);
         var forged = new byte[52 + compressed.Length]; native.AsSpan(0,52).CopyTo(forged);

@@ -15,6 +15,46 @@ public readonly record struct GradientIndexBlankRange(double MinimumZ, double Ma
 /// <summary>Material constraints use the same entrance-local index field as continuous ray tracing.</summary>
 public static class GradientIndexControlMetrics
 {
+    /// <summary>Native-product Gradient 5 monotonicity residual, independent of a vendor's
+    /// unpublished residual scale. Zero iff the reference-wavelength axial slope has one sign
+    /// over the entire physical blank. Includes every interior extremum of the cubic slope.</summary>
+    public static double AxialMonotonicityResidual(OpticalSurface front, OpticalSurface back)
+    {
+        if (front.MaterialAfter is not GradientIndexMaterial { Profile: Gradient5IndexProfile profile })
+            throw new NotSupportedException("LPTD requires a Gradient 5 axial profile.");
+        var wavelength = profile.Dispersion?.ReferenceWavelengthNanometers ?? 550;
+        var blank = AxialBlank(front, back, wavelength);
+        var low = blank.MinimumZ; var high = blank.MaximumZ; var length = high - low;
+        if (length == 0) return 0;
+        // Work in the dimensionless blank coordinate t=(z-low)/length so root
+        // conditioning and the residual do not depend on mm versus inch inputs.
+        var a = 4 * profile.Axial4 * length * length * length;
+        var b = (3 * profile.Axial3 + 12 * profile.Axial4 * low) * length * length;
+        var c = (2 * profile.Axial2 + low * (6 * profile.Axial3 + 12 * profile.Axial4 * low)) * length;
+        var d = profile.Axial1 + low * (2 * profile.Axial2 + low * (3 * profile.Axial3 + 4 * profile.Axial4 * low));
+        var candidates = new List<double> { 0, 1 };
+        var qa = 3 * a; var qb = 2 * b; var qc = c;
+        var scale = Math.Max(Math.Abs(qa), Math.Max(Math.Abs(qb), Math.Abs(qc)));
+        if (scale > 0)
+        {
+            qa /= scale; qb /= scale; qc /= scale;
+            if (qa == 0) { if (qb != 0) candidates.Add(-qc / qb); }
+            else
+            {
+                var discriminant = qb * qb - 4 * qa * qc;
+                if (discriminant >= 0)
+                {
+                    var (first, second) = StandardIntersectionValidation.StableQuadraticRoots(qa, qb, qc, Math.Sqrt(discriminant));
+                    candidates.Add(first); candidates.Add(second);
+                }
+            }
+        }
+        var slopes = candidates.Where(t => double.IsFinite(t) && t is >= 0 and <= 1)
+            .Select(t => ((a * t + b) * t + c) * t + d).ToArray();
+        var residual = length * Math.Min(Math.Max(0, slopes.Max()), Math.Max(0, -slopes.Min()));
+        return double.IsFinite(residual) ? residual : throw new InvalidOperationException("Nonfinite LPTD polynomial residual.");
+    }
+
     public static GradientIndexControlPoint AtPoint(OpticalSurface front, OpticalSurface back, int point, double wavelengthNanometers)
     {
         var material = Validate(front, back, wavelengthNanometers);

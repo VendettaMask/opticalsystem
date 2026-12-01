@@ -171,9 +171,12 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
 
     public Task<AnalysisResultDto> RunAsync(
         AnalysisRequestDto request,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        IProgress<AnalysisProgressDto>? progress = null)
     {
         EnsureAvailable(request.AnalysisKey);
+        cancellationToken.ThrowIfCancellationRequested();
+        progress?.Report(new(AnalysisComputationStage.Preparing));
         Optic snapshot;
         NonSequentialDocument nonSequentialSnapshot;
         LoadedOpticalDocument? configurationSnapshot;
@@ -210,7 +213,7 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
             sourceRevision,
             request,
             linked,
-            _nonSequentialAnalysisSession);
+            _nonSequentialAnalysisSession, progress);
         return LogAnalysisCompletionAsync(worker, operation, started);
     }
 
@@ -258,13 +261,16 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
         long sourceRevision,
         AnalysisRequestDto request,
         CancellationTokenSource linked,
-        NonSequentialAnalysisSession? analysisSession)
+        NonSequentialAnalysisSession? analysisSession,
+        IProgress<AnalysisProgressDto>? progress)
     {
         using (linked)
         {
             return await Task.Run(() =>
             {
                 linked.Token.ThrowIfCancellationRequested();
+                using var progressScope = ComputationProgress.Push(new AnalysisProgressObserver(progress));
+                progress?.Report(new(AnalysisComputationStage.Computing));
                 var canonicalAnalysisKey = WorkbenchAnalysisCatalog.CanonicalKey(request.AnalysisKey);
                 using var gpu = new AnalysisGpuSession(request.UseGpuAcceleration);
                 var selection = AnalysisConfigurationSelection.Read(canonicalAnalysisKey, request.Settings);
@@ -326,6 +332,7 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
                     view = DescribeConfiguration(view, new(selection, count, numbers,
                         selection == AnalysisConfigurationSelection.All
                             ? AnalysisConfigurationSelection.AllDisplay(canonicalAnalysisKey) : AnalysisConfigurationDisplay.Single));
+                ComputationProgress.Report(ComputationStage.PreparingResults);
                 var summary = SourceSummary(sourceDocument, selectedOptic);
                 var scene = view.PresentationKind == AnalysisPresentationKind.CardinalPoints
                     && view.Outcome == Contracts.AnalysisOutcome.Success

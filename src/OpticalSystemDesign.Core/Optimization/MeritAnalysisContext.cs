@@ -8,6 +8,15 @@ public sealed record MeritAnalysisContext(ExtendedSourceEnergySettings? Extended
     GeometricImageMeritSettings? GeometricImage = null, PhysicalOpticsSettings? PhysicalOptics = null,
     IReadOnlyList<SavedMeritMacro>? ZplMacros = null)
 {
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool RequiresExtendedZplLanguage => ZplMacros is { } macros && (macros.Count > 100 || macros.Any(RequiresExtendedLanguage));
+    private static bool RequiresExtendedLanguage(SavedMeritMacro? macro)
+    {
+        if (macro is null) return true;
+        try { return ZplMeritProgram.Compile(macro.Source).LanguageVersion > 1; }
+        catch (Exception exception) when (exception is ArgumentException or NotSupportedException)
+        { return true; } // Invalid old data fails the version gate; current data still receives full source validation.
+    }
     public bool Supports(string code) => (code is "XENC" or "XENF") && ExtendedSourceEnergy is not null
         || code == "FOUC" && Foucault?.Reference is not null || code == "TOLR" && TolerancePlans?.Count > 0
         || code == "IMAE" && GeometricImage is not null
@@ -71,6 +80,8 @@ public sealed record MeritToleranceResult(double RssEstimatedChange, double Nomi
 public interface IMeritEvaluationServices
 {
     MeritToleranceResult EvaluateTolerance(MeritConfigurationContext configurations, Optic current, int fileNumber, int configuration);
+    IReadOnlyDictionary<int, double> EvaluateUserOperand(Optic current, int program, IReadOnlyList<double> arguments, int timeoutMilliseconds) =>
+        throw new NotSupportedException("Native UDOC requires the application's external-program API host.");
 }
 
 public sealed record FoucaultMeritSettings(int Sampling = 32, int WavelengthNumber = 0, int FieldNumber = 1,

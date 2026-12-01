@@ -31,14 +31,18 @@ public sealed partial class NonSequentialObjectEditorPanel
         var children = TakePropertyFields(start);
         var material = new List<Control>(); var sampling = new List<Control>();
         var detection = new List<Control>(); var geometry = new List<Control>(); var info = new List<Control>();
+        var diffraction = new List<Control>(); var bulk = new List<Control>(); var coatings = new List<Control>();
         foreach (var child in children)
         {
             var group = (child.Tag as string) switch
             {
                 "material" or "before" or "after" or "behavior" or "twoSided" => material,
                 "pixelsX" or "pixelsY" => sampling,
-                "frontOnly" or "absorb" or "normalizeCoherent" or "psfWave" => detection,
+                "frontOnly" or "absorb" or "normalizeCoherent" or "psfWave" or "mirroring" => detection,
                 "mesh-info" => info,
+                string key when key.StartsWith("grating", StringComparison.Ordinal) => diffraction,
+                "bulkMeanPath" or "bulkAngle" => bulk,
+                string key when key.StartsWith("idealT", StringComparison.Ordinal) => coatings,
                 _ => geometry
             };
             group.Add(child);
@@ -46,6 +50,9 @@ public sealed partial class NonSequentialObjectEditorPanel
         AddPropertyGroup("geometry", parameters is OpticalAssemblyParameters ? "组件处方"
             : parameters is NullObjectParameters ? "坐标参考" : "几何参数", geometry);
         AddPropertyGroup("material", "材料与交互", material);
+        AddPropertyGroup("diffraction", "衍射光栅", diffraction);
+        AddPropertyGroup("bulk", "角度体散射", bulk);
+        AddPropertyGroup("ideal-coatings", "逐面理想膜", coatings);
         AddPropertyGroup("detector-sampling", "像素采样", sampling);
         AddPropertyGroup("detector-behavior", "探测设置", detection);
         AddPropertyGroup("mesh-info", "网格信息", info, expanded: false);
@@ -123,6 +130,7 @@ public sealed partial class NonSequentialObjectEditorPanel
 
     private static string InspectorChoiceLabel(object item) => item switch
     {
+        Core.NonSequential.NonSequentialDetectorMirroring mode => NonSequentialDetectorDisplay.MirroringLabel(mode),
         NonSequentialSurfaceBehavior.Refractive => "折射",
         NonSequentialSurfaceBehavior.Reflective => "反射",
         NonSequentialSurfaceBehavior.Absorbing => "吸收",

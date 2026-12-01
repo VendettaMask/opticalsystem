@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01",
+  "scope": "Upper native view dropdown and shared analysis feedback; default Release, off-screen only",
+  "runs": [
+    {
+      "file": "completed.trx",
+      "total": 97,
+      "passed": 97,
+      "failed": 0,
+      "executed": 97
+    },
+    {
+      "file": "viewer-export.trx",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "executed": 6
+    },
+    {
+      "file": "analysis-export.trx",
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "executed": 14
+    }
+  ],
+  "totalPassed": 117,
+  "knownPreexistingSourceAudit": "LongRunningPanelsUseSharedOperationStatusBar: five raw-progress declarations verified in HEAD, see existing-audit.json",
+  "fullOpticalPrecisionMatrix": false,
+  "foregroundDesktopAcceptance": false
+}

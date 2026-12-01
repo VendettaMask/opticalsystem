@@ -34,7 +34,7 @@ public sealed partial class NonSequentialDocumentTracer
                 || maximumDistanceMillimeters <= 0) throw new ArgumentException("Invalid scene query ray or distance.");
             var hit = FindNearestHit(_document, _bvh, ray.Normalize());
             return hit is null || hit.Distance > maximumDistanceMillimeters ? null
-                : new(hit.Item.Id, hit.Distance, hit.WorldPoint, hit.WorldNormal, hit.LocalPoint, hit.FaceNumber, hit.Entering, hit.IsSolid, hit.MeshInteraction, hit.UndefinedNormal);
+                : new(hit.ReportObjectId??hit.Item.Id, hit.Distance, hit.WorldPoint, hit.WorldNormal, hit.LocalPoint, hit.FaceNumber, hit.Entering, hit.IsSolid, hit.MeshInteraction, hit.UndefinedNormal);
         }
 
         // All contacting volumes must enter/leave the medium stack together. Optical
@@ -62,7 +62,7 @@ public sealed partial class NonSequentialDocumentTracer
             if (!ray.CanTrace || !double.IsFinite(ray.Direction.Length)) throw new ArgumentException("Invalid scene query ray.");
             if (!_document.TryFindObject(objectId, out var item)) throw new ArgumentException("Unknown scene object.");
             var hit = item.Enabled ? NonSequentialDocumentTracer.Intersect(_document, item, ray.Normalize()) : null;
-            return hit is null ? null : new(hit.Item.Id, hit.Distance, hit.WorldPoint, hit.WorldNormal, hit.LocalPoint, hit.FaceNumber, hit.Entering, hit.IsSolid, hit.MeshInteraction, hit.UndefinedNormal);
+            return hit is null ? null : new(hit.ReportObjectId??hit.Item.Id, hit.Distance, hit.WorldPoint, hit.WorldNormal, hit.LocalPoint, hit.FaceNumber, hit.Entering, hit.IsSolid, hit.MeshInteraction, hit.UndefinedNormal);
         }
     }
 }

@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -34,7 +34,7 @@ public sealed partial class MainWindow
         if (!await ConfirmUnsavedChangesAsync("打开示例")) return;
 
         await _panels.SaveCurrentSessionAsync();
-        await _application.Documents.OpenAsync(example.FilePath);
+        await WindowLoadingOperations.RunAsync(this, UiLocalization.Text("正在载入示例…"), () => _application.Documents.OpenAsync(example.FilePath));
     }
 
     private DropDownButton RibbonSequentialExamplesButton() => CreateSequentialExamplesButton(

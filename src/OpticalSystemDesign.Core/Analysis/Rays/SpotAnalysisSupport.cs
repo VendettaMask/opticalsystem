@@ -139,6 +139,9 @@ internal static class SpotAnalysisEngine
         var rayCount = 0;
         var vignettedRayCount = 0;
 
+        var completedBatches = 0;
+        var totalBatches = (long)fieldArray.Length * wavelengthArray.Length;
+        ComputationProgress.Report(ComputationStage.RayTracing, 0, totalBatches);
         foreach (var field in fieldArray)
         {
             var waveData = new List<SpotWavelengthData>(wavelengthArray.Length);
@@ -194,6 +197,7 @@ internal static class SpotAnalysisEngine
                 rayCount += bundle.Rays.Count;
                 vignettedRayCount += bundle.Rays.Count - valid.Length;
                 waveData.Add(new SpotWavelengthData(wavelength, valid));
+                ComputationProgress.Report(ComputationStage.RayTracing, ++completedBatches, totalBatches);
             }
 
             rawFields.Add(new SpotFieldData(field.Hx, field.Hy, waveData));

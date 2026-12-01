@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
@@ -60,7 +60,7 @@ public sealed partial class MainWindow
         }
     }
 
-    private async Task OpenWorkbenchFileAsync(string path)
+    private Task OpenWorkbenchFileAsync(string path) => WindowLoadingOperations.RunAsync(this, UiLocalization.Text("正在打开文件…"), async () =>
     {
         await _application.Documents.OpenAsync(path);
         var scene = _application.NonSequential.GetDocument();
@@ -71,7 +71,7 @@ public sealed partial class MainWindow
             await _panels.RestoreCurrentSessionAsync();
             RefreshModeChrome();
         }
-    }
+    });
 
     private async Task<bool> TrySaveAsAsync(Window? owner = null)
     {
@@ -110,7 +110,7 @@ public sealed partial class MainWindow
     internal async Task<bool> TrySaveProjectToPathAsync(string path)
     {
         var revision = _application.Documents.GetSnapshot().Revision;
-        await _application.Documents.SaveAsync(path);
+        await WindowLoadingOperations.RunAsync(this, UiLocalization.Text("正在保存工程…"), () => _application.Documents.SaveAsync(path));
         var current = _application.Documents.GetSnapshot();
         return current.Revision == revision && !current.IsDirty;
     }
@@ -150,7 +150,7 @@ public sealed partial class MainWindow
         }
 
         await _panels.SaveCurrentSessionAsync();
-        await open();
+        await WindowLoadingOperations.RunAsync(this, UiLocalization.Text("正在载入镜头…"), open);
 
         return true;
     }

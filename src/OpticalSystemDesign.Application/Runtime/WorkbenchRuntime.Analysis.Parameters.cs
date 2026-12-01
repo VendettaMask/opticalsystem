@@ -1447,11 +1447,37 @@ public partial class WorkbenchRuntime
             },
             "Polarization Ray Trace" or "Polarization Pupil Map" or "Polarization Transmission"
                 or "Polarization Phase Aberration" or "Transmission Fan" => PolarizationParameters(descriptor.CanonicalKey),
+            _ when Enum.GetValues<SurfaceAnalysisKind>().Any(k => SurfaceAnalysis.Key(k) == descriptor.CanonicalKey)
+                => SurfaceParameters(Enum.GetValues<SurfaceAnalysisKind>().Single(k => SurfaceAnalysis.Key(k) == descriptor.CanonicalKey)),
             "Jones Pupil" => new[] { IntParameter("GridSize", "网格尺寸", "65", 3, 257) },
             SurfaceCoatingAnalysis.Spectrum or SurfaceCoatingAnalysis.Transmission or SurfaceCoatingAnalysis.Reflection
                 or SurfaceCoatingAnalysis.Phase => SurfaceCoatingParameters(descriptor.CanonicalKey),
             _ => Array.Empty<AnalysisParameterDescriptor>()
         };
+    }
+
+    private IReadOnlyList<AnalysisParameterDescriptor> SurfaceParameters(SurfaceAnalysisKind kind)
+    {
+        var phase = SurfaceAnalysis.IsPhase(kind);
+        var section = SurfaceAnalysis.IsSection(kind);
+        var result = new List<AnalysisParameterDescriptor>
+        {
+            ChoiceParameter("SurfaceIndex", "表面", "1", Enumerable.Range(1, Math.Max(1, CurrentOptic.SurfaceGroup.Items.Count - 1))
+                .Select(n => n.ToString(CultureInfo.InvariantCulture)).ToArray()),
+            ChoiceParameter("Sampling", section || kind == SurfaceAnalysisKind.SagTable ? "截面采样点数" : "网格尺寸",
+                "33", new[] { "33", "65", "129", "257" }),
+            BoolParameter("OffAxisCoordinates", "离轴坐标", "false"),
+            ChoiceParameter("Remove", "移除", "无", phase ? new[] { "无", "顶点相位" } : new[] { "无", "基准球面" })
+        };
+        if (SurfaceAnalysis.IsSlope(kind) || kind is SurfaceAnalysisKind.Curvature or SurfaceAnalysisKind.CurvatureCrossSection)
+            result.Add(ChoiceParameter("Orientation", "方向", "子午", SurfaceAnalysis.IsSlope(kind)
+                ? new[] { "子午", "弧矢", "X", "Y", "模值" } : new[] { "子午", "弧矢", "X", "Y" }));
+        if (phase) result.Add(ChoiceParameter("WavelengthNumber", "波长", "1", Enumerable.Range(1, CurrentOptic.Wavelengths.Count)
+            .Select(n => n.ToString(CultureInfo.InvariantCulture)).ToArray()));
+        if (section) result.Add(DoubleParameter("Angle", "截面角度 (°)", "0", -360, 360, 1));
+        else if (kind != SurfaceAnalysisKind.SagTable)
+            result.Add(ChoiceParameter("DisplayAs", "显示为", "伪彩色", new[] { "伪彩色", "灰度", "等高线", "表面" }));
+        return result;
     }
 
     private IReadOnlyList<AnalysisParameterDescriptor> SurfaceCoatingParameters(string key)
@@ -1506,6 +1532,8 @@ public partial class WorkbenchRuntime
         else if (key is "Transmission Fan" or "Polarization Phase Aberration")
             result.Add(IntParameter("FanPoints", "光瞳截面采样点数", "65", 3, 513));
         else result.Add(IntParameter("GridSize", "网格尺寸", "17", 3, 129));
+        if (key == "Polarization Pupil Map")
+            result.Add(ChoiceParameter("DisplayAs", "显示为", "偏振椭圆", new[] { "偏振椭圆", "透过率", "椭圆方位" }));
         return result;
     }
 }

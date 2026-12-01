@@ -1,0 +1,59 @@
+using System.Numerics;
+using OpticalSystemDesign.Core.Backend;
+
+namespace OpticalSystemDesign.Core.NonSequential;
+
+public sealed partial class NonSequentialDocumentTracer
+{
+    private sealed record DiffractedRay(Vector3D Direction, double Fraction, bool Reflected, double Path, NonSequentialFieldState? Field);
+    private sealed record DiffractionPaths(IReadOnlyList<DiffractedRay> Rays, double AbsorbedFraction, double OmittedFraction);
+
+    private static DiffractionPaths DiffractedPaths(NonSequentialDocument document, SceneHit hit, BranchState state,
+        NonSequentialRuledGrating grating, Vector3D normal, double n1, double n2, Vector3D reflected, Vector3D transmitted,
+        double reflection, double transmission, NonSequentialFieldState? reflectedField, NonSequentialFieldState? transmittedField,
+        NonSequentialSplittingMode splitting, Random random)
+    {
+        var rays = new List<DiffractedRay>();
+        var reflectedShare = reflection; var transmittedShare = transmission; var omitted = 0d;
+        if (splitting == NonSequentialSplittingMode.None && transmission > 0)
+        { omitted = reflection; reflectedShare = 0; }
+        else if (splitting == NonSequentialSplittingMode.SimpleStochastic && reflection > 0 && transmission > 0)
+        {
+            var total = reflection + transmission;
+            if (random.NextDouble() < reflection / total) { reflectedShare = total; transmittedShare = 0; }
+            else { transmittedShare = total; reflectedShare = 0; }
+        }
+        var table = splitting != NonSequentialSplittingMode.None && grating.SplitByTable;
+        if (table)
+        {
+            foreach (var order in grating.Orders)
+            { Add(order.Order, reflectedShare * order.Reflection, true); Add(order.Order, transmittedShare * order.Transmission, false); }
+        }
+        else { Add(grating.PrimaryOrder, reflectedShare, true); Add(grating.PrimaryOrder, transmittedShare, false); }
+        return new(rays, Math.Max(0, reflectedShare + transmittedShare - rays.Sum(r => r.Fraction)), omitted);
+
+        void Add(int order, double fraction, bool reflectionPath)
+        {
+            if (fraction <= 0) return;
+            var (localDirection, path) = grating.Diffract(hit.LocalDirection, document.ToLocalDirection(hit.Item.Id, normal),
+                hit.LocalPoint.Y, state.Ray.WavelengthNanometers, n1, n2, order, reflectionPath);
+            // Evanescent transmission at total internal reflection has no outgoing channel.
+            if (!double.IsFinite(localDirection.Z)) return;
+            var direction = Normalize(document.ToWorldDirection(hit.Item.Id, localDirection));
+            var field = reflectionPath ? reflectedField : transmittedField;
+            if (field is not null)
+            {
+                var previous = reflectionPath ? reflected : transmitted;
+                var rotationNormal = previous + direction;
+                if (rotationNormal.Length < 1e-12) rotationNormal = normal;
+                field = field.Apply(previous, direction, Normalize(rotationNormal), Complex.One, Complex.One).State;
+                // Groove phase is 2π m N(y), independent of the phase-only
+                // wavelength used for finite temporal coherence.
+                var phase = Complex.FromPolarCoordinates(1, 2 * Math.PI * Math.IEEERemainder(path / (state.Ray.WavelengthNanometers * 1e-6), 1));
+                field = field with { First = NonSequentialComplexVector.From(field.First.Field * phase),
+                    Second = NonSequentialComplexVector.From(field.Second.Field * phase) };
+            }
+            rays.Add(new(direction, fraction, reflectionPath, path, field));
+        }
+    }
+}

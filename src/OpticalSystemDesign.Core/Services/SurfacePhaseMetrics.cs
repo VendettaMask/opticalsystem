@@ -22,6 +22,26 @@ public readonly record struct SurfacePhaseStatistics(SurfaceProfileStatistics Sa
 /// <summary>Local phase in waves and its analytic gradient in waves/mm, evaluated at the supplied wavelength.</summary>
 public static class SurfacePhaseMetrics
 {
+    /// <summary>Batch evaluation with the same analytic phase, removal convention and aggregate work budget.</summary>
+    public static IReadOnlyList<double> AtPoints(OpticalSurface surface, SurfacePhaseQuantity quantity,
+        double wavelengthNanometers, IReadOnlyList<(double X, double Y)> points, int remove = 0, int orientation = 0)
+    {
+        var profile = Validate(surface, quantity, wavelengthNanometers, remove, orientation);
+        EnsureWork(profile, quantity, points.Count);
+        var constant = remove == 1 ? Finite(profile.Phase(0, 0, wavelengthNanometers)) : 0;
+        var values = new double[points.Count];
+        for (var i = 0; i < points.Count; i++)
+        {
+            ComputationCancellation.ThrowIfCancellationRequested();
+            var (x, y) = points[i];
+            if (!double.IsFinite(x) || !double.IsFinite(y)) throw new ArgumentOutOfRangeException(nameof(points));
+            values[i] = At(profile, quantity, wavelengthNanometers, x, y, constant, orientation);
+            if ((i + 1) % 32 == 0 || i == points.Count - 1)
+                ComputationProgress.Report(ComputationStage.Computing, i + 1, points.Count);
+        }
+        return values;
+    }
+
     public static double AtPoint(OpticalSurface surface, SurfacePhaseQuantity quantity, double wavelengthNanometers,
         double x, double y, int mode = 1, int remove = 0, int orientation = 0)
     {

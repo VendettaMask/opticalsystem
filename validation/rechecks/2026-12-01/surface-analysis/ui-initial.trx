@@ -1,0 +1,517 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="e81904bd-e527-4b47-9c03-58b3bf1a7ea9" name="optics@LAPTOP-G4BBBCS0 2026-12-01 16:42:42" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-01T16:42:42.4168671+08:00" queuing="2026-12-01T16:42:42.4168675+08:00" start="2026-12-01T16:42:37.6800253+08:00" finish="2026-12-01T16:42:45.9957830+08:00" />
+  <TestSettings name="default" id="0582ed08-81c9-427a-8c4a-8b55b11e52fb">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-01_16_42_42" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="41d01e44-7447-46d0-9bb8-5e29f703285d" testId="5b9e4b27-50bf-4580-e9b3-80cbd3c97643" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.OrdinarySurfacesHaveZeroAdditionalPhaseAndInvalidRequestsDoNotInventValues" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0020864" startTime="2026-12-01T16:42:42.4874532+08:00" endTime="2026-12-01T16:42:42.4894245+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="41d01e44-7447-46d0-9bb8-5e29f703285d" />
+    <UnitTestResult executionId="fb966604-39c2-4a0f-bea2-daebf8e107f3" testId="804d8c89-ce6c-ad98-de27-3d467b20f1c2" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: PhaseSlope)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0018483" startTime="2026-12-01T16:42:42.3983117+08:00" endTime="2026-12-01T16:42:42.3984032+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb966604-39c2-4a0f-bea2-daebf8e107f3" />
+    <UnitTestResult executionId="d784e7c8-44be-4042-b508-f12a851428ad" testId="69163d1e-ea71-2d82-3662-eb73fd04c90d" testName="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002132" startTime="2026-12-01T16:42:42.5423972+08:00" endTime="2026-12-01T16:42:42.5424905+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d784e7c8-44be-4042-b508-f12a851428ad">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.</Message>
+          <StackTrace>   at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 37&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType) in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 63&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType) in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 67&#xD;
+   at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(String theme, String language) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs:line 32&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="54b075c2-f85e-4b5c-998b-c44ee8f700d0" testId="8e01a1c5-5fc4-c8a2-654f-2bb403916df7" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.InputGlyphUsesTheActualJonesOverrideAndScalarModesKeepTheSameTracedTable" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0941560" startTime="2026-12-01T16:42:42.3986371+08:00" endTime="2026-12-01T16:42:42.4871844+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="54b075c2-f85e-4b5c-998b-c44ee8f700d0" />
+    <UnitTestResult executionId="9dad939b-b18b-420d-93f0-90df3e4554ab" testId="9736724e-f844-8090-dcd9-71fcff4af534" testName="OpticalSystemDesign.Tests.IconThemeIdentityTests.ThemeSwitchUsesDistinctGeometryAndKeepsMtfDrawingsReadable(themeName: &quot;Lumen&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0378973" startTime="2026-12-01T16:42:45.0530223+08:00" endTime="2026-12-01T16:42:45.0911544+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9dad939b-b18b-420d-93f0-90df3e4554ab" />
+    <UnitTestResult executionId="e3c1b76e-81c0-4a0c-82c4-f704beb23581" testId="49a317bb-69e1-3004-58e0-0275be4e6164" testName="OpticalSystemDesign.Tests.SemanticIconTests.EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes(themeName: &quot;Lumen&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.3968772" startTime="2026-12-01T16:42:44.0287636+08:00" endTime="2026-12-01T16:42:44.4261506+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e3c1b76e-81c0-4a0c-82c4-f704beb23581" />
+    <UnitTestResult executionId="7360df35-409c-4be4-8b57-9cc373a0319b" testId="84b70cf5-1350-1a1b-c247-56038ef0c2bb" testName="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(display: &quot;椭圆方位&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0009478" startTime="2026-12-01T16:42:42.5435223+08:00" endTime="2026-12-01T16:42:42.5435970+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7360df35-409c-4be4-8b57-9cc373a0319b">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.</Message>
+          <StackTrace>   at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 37&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType) in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 63&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType) in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 67&#xD;
+   at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(String display) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs:line 96&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a5c3616b-693a-49fd-acdd-d2f828456b57" testId="a041c502-4301-5cbc-2a91-919b2e8fa85c" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: PhaseSlopeCrossSection)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0008931" startTime="2026-12-01T16:42:42.3980832+08:00" endTime="2026-12-01T16:42:42.3981652+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a5c3616b-693a-49fd-acdd-d2f828456b57" />
+    <UnitTestResult executionId="668b250d-4a73-4e2b-ba3b-1e8f0a8a84dd" testId="fede04e6-e473-425a-ed14-27074d4c66e9" testName="OpticalSystemDesign.Tests.IconThemeIdentityTests.BothProfilesCoverEveryActualIconAndParseNativeGeometry" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0639127" startTime="2026-12-01T16:42:45.0915051+08:00" endTime="2026-12-01T16:42:45.1559777+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="668b250d-4a73-4e2b-ba3b-1e8f0a8a84dd" />
+    <UnitTestResult executionId="f202d368-ae56-406a-898f-95b43c2bf76b" testId="e875ea7a-d04c-922a-ab31-6f6cd3466813" testName="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: &quot;Pixel&quot;, language: &quot;en-US&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002522" startTime="2026-12-01T16:42:42.5369520+08:00" endTime="2026-12-01T16:42:42.5370260+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f202d368-ae56-406a-898f-95b43c2bf76b">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.</Message>
+          <StackTrace>   at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 37&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType) in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 67&#xD;
+   at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(String theme, String language) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs:line 32&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6037981d-101b-43fa-8ad4-32f8ced6355f" testId="c8119f38-8a0d-b892-6605-bcd4b7cdd413" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Sag)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0019616" startTime="2026-12-01T16:42:42.3820691+08:00" endTime="2026-12-01T16:42:42.3838749+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6037981d-101b-43fa-8ad4-32f8ced6355f" />
+    <UnitTestResult executionId="8402e71f-e5cc-47a0-953b-a90b6922f8f4" testId="80f266e3-2278-d9ec-be6c-4156f426580e" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Slope)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0026283" startTime="2026-12-01T16:42:42.3868436+08:00" endTime="2026-12-01T16:42:42.3894314+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8402e71f-e5cc-47a0-953b-a90b6922f8f4" />
+    <UnitTestResult executionId="de7032a4-b472-4db2-8892-6f6469d434fe" testId="59256dd6-92e6-c959-ba50-3cfbda97a648" testName="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: &quot;Isekai&quot;, language: &quot;en-US&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0006096" startTime="2026-12-01T16:42:42.5358737+08:00" endTime="2026-12-01T16:42:42.5360051+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="de7032a4-b472-4db2-8892-6f6469d434fe">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.</Message>
+          <StackTrace>   at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 37&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType) in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 67&#xD;
+   at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(String theme, String language) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs:line 32&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="22874f51-e909-42c1-83f8-a6fd6850cf84" testId="792fa07a-27b1-4fa1-cede-7793acdd472b" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Curvature)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0033940" startTime="2026-12-01T16:42:42.3789268+08:00" endTime="2026-12-01T16:42:42.3813128+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="22874f51-e909-42c1-83f8-a6fd6850cf84" />
+    <UnitTestResult executionId="c579819b-7289-4fb9-9981-c47aee33ed4c" testId="ccd20639-f212-20ec-9381-45c689e2c19d" testName="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: &quot;Dark&quot;, language: &quot;ja-JP&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002175" startTime="2026-12-01T16:42:42.5382678+08:00" endTime="2026-12-01T16:42:42.5383400+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c579819b-7289-4fb9-9981-c47aee33ed4c">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.</Message>
+          <StackTrace>   at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 37&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType) in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 67&#xD;
+   at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(String theme, String language) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs:line 32&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="cdb700db-9f7b-4ae2-84d8-cb46903b413e" testId="e39c14f5-670b-b1b8-d090-ceedb125ae33" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Phase)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0018604" startTime="2026-12-01T16:42:42.3844909+08:00" endTime="2026-12-01T16:42:42.3862663+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cdb700db-9f7b-4ae2-84d8-cb46903b413e" />
+    <UnitTestResult executionId="5f4419d2-6923-4d94-bc8b-3dbd05b9b62a" testId="6c91d784-0513-fec5-0c5c-ae1b25457942" testName="OpticalSystemDesign.Tests.SemanticIconTests.MtfMethodAndIndependentVariableAreBothEncodedInDedicatedNames" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0012871" startTime="2026-12-01T16:42:45.0085801+08:00" endTime="2026-12-01T16:42:45.0100090+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5f4419d2-6923-4d94-bc8b-3dbd05b9b62a" />
+    <UnitTestResult executionId="811f82e2-240b-402e-bc16-28811d706fb2" testId="a0febe2b-2769-59c0-4355-09fcdd232586" testName="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: &quot;Lumen&quot;, language: &quot;zh-CN&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0052650" startTime="2026-12-01T16:42:42.4933569+08:00" endTime="2026-12-01T16:42:42.5074122+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="811f82e2-240b-402e-bc16-28811d706fb2">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.</Message>
+          <StackTrace>   at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 37&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType) in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 63&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType) in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 67&#xD;
+   at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(String theme, String language) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs:line 32&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="63dda7f2-a2f7-4289-89a8-388f4d6ba45e" testId="c5978061-4201-b462-274c-685e503107e1" testName="OpticalSystemDesign.Tests.IconThemeIdentityTests.ThemeSwitchUsesDistinctGeometryAndKeepsMtfDrawingsReadable(themeName: &quot;Isekai&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0404182" startTime="2026-12-01T16:42:45.0119420+08:00" endTime="2026-12-01T16:42:45.0528141+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="63dda7f2-a2f7-4289-89a8-388f4d6ba45e" />
+    <UnitTestResult executionId="7aee7dd1-6bcd-46e6-af92-6533f5bf52ad" testId="eb08a3a3-0beb-4f51-7dde-3ca854c721f1" testName="OpticalSystemDesign.Tests.SemanticIconTests.EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes(themeName: &quot;Dark&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:01.1460060" startTime="2026-12-01T16:42:42.5470893+08:00" endTime="2026-12-01T16:42:43.6831446+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7aee7dd1-6bcd-46e6-af92-6533f5bf52ad" />
+    <UnitTestResult executionId="bf3c6d5f-d3ee-4b40-ad6a-41fd95ea6809" testId="23807ec2-a77a-bbec-5faf-1dd56b0b4632" testName="OpticalSystemDesign.Tests.IconThemeIdentityTests.LightDarkAndPixelKeepEveryUsedIconPixelIdentical" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.7145286" startTime="2026-12-01T16:42:45.1563604+08:00" endTime="2026-12-01T16:42:45.8731642+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf3c6d5f-d3ee-4b40-ad6a-41fd95ea6809">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.IconThemeIdentityTests.&lt;&gt;c.&lt;LightDarkAndPixelKeepEveryUsedIconPixelIdentical&gt;b__1_0() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\IconThemeIdentityTests.cs:line 34&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.IconThemeIdentityTests.LightDarkAndPixelKeepEveryUsedIconPixelIdentical() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\IconThemeIdentityTests.cs:line 25&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="33a030d7-b0ac-4f56-a7d0-e0bd84c8eb3a" testId="f1eedbd4-238b-b2ce-f52e-08044969eeb2" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: PhaseCrossSection)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004403" startTime="2026-12-01T16:42:42.3840462+08:00" endTime="2026-12-01T16:42:42.3843422+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="33a030d7-b0ac-4f56-a7d0-e0bd84c8eb3a" />
+    <UnitTestResult executionId="614169bb-470d-4303-88ca-21e247255b04" testId="c260ec48-8e04-78db-40f6-e6e806ecdf14" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: SagCrossSection)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004133" startTime="2026-12-01T16:42:42.3864289+08:00" endTime="2026-12-01T16:42:42.3866939+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="614169bb-470d-4303-88ca-21e247255b04" />
+    <UnitTestResult executionId="df7d0b51-e0cb-4bc5-8701-445b9ff7678d" testId="02428633-5e7b-2bc4-79d7-50165b168460" testName="OpticalSystemDesign.Tests.SemanticIconTests.EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes(themeName: &quot;Isekai&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.3441046" startTime="2026-12-01T16:42:43.6838709+08:00" endTime="2026-12-01T16:42:44.0284025+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="df7d0b51-e0cb-4bc5-8701-445b9ff7678d" />
+    <UnitTestResult executionId="06b951b5-4e8b-4a9d-9056-77149aea4277" testId="8d180683-7052-0fce-b94a-d18d5930105d" testName="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(display: &quot;透过率&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004217" startTime="2026-12-01T16:42:42.5456147+08:00" endTime="2026-12-01T16:42:42.5456877+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="06b951b5-4e8b-4a9d-9056-77149aea4277">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.</Message>
+          <StackTrace>   at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 37&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType) in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 67&#xD;
+   at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(String display) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs:line 96&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7c97b36c-b254-41d7-9d73-75cc2d76a77b" testId="29f13a23-1dd9-244e-b21d-7bac0e39e3a3" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: CurvatureCrossSection)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0946109" startTime="2026-12-01T16:42:42.2968641+08:00" endTime="2026-12-01T16:42:42.3779106+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c97b36c-b254-41d7-9d73-75cc2d76a77b" />
+    <UnitTestResult executionId="a66948e1-4689-42b1-bb3b-db9e412ff903" testId="739b7392-5b55-9725-a9cf-88836c828233" testName="OpticalSystemDesign.Tests.SemanticIconTests.EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes(themeName: &quot;Light&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.2547745" startTime="2026-12-01T16:42:44.4263786+08:00" endTime="2026-12-01T16:42:44.6813269+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a66948e1-4689-42b1-bb3b-db9e412ff903" />
+    <UnitTestResult executionId="adbfc35b-368d-4348-a937-04a16245aaad" testId="d0499a1a-0fa5-8443-430e-2cbfc92d4f2c" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: SlopeCrossSection)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004928" startTime="2026-12-01T16:42:42.3815001+08:00" endTime="2026-12-01T16:42:42.3818889+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="adbfc35b-368d-4348-a937-04a16245aaad" />
+    <UnitTestResult executionId="9511a415-b3a7-4359-9d1b-fc5fc4551b6c" testId="b0049b51-1d3a-f383-e6dc-f4043d31abc1" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.ApertureMasksOffsetsSectionsAndRemovalKeepPhysicalCoordinates" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0468821" startTime="2026-12-01T16:42:42.2588641+08:00" endTime="2026-12-01T16:42:42.2827756+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9511a415-b3a7-4359-9d1b-fc5fc4551b6c" />
+    <UnitTestResult executionId="feff0095-20a3-485f-a5cf-ffae835b3d71" testId="7f952812-ab03-5577-4329-0b05af14b15a" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: SagTable)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0006856" startTime="2026-12-01T16:42:42.3978286+08:00" endTime="2026-12-01T16:42:42.3979213+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="feff0095-20a3-485f-a5cf-ffae835b3d71" />
+    <UnitTestResult executionId="2f2829b0-ec81-42b4-8fb8-bbf3b67dc4d9" testId="f2fbc624-d2e0-d163-e9ab-3c311055e404" testName="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(display: &quot;偏振椭圆&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0003727" startTime="2026-12-01T16:42:42.5446184+08:00" endTime="2026-12-01T16:42:42.5446918+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f2829b0-ec81-42b4-8fb8-bbf3b67dc4d9">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.</Message>
+          <StackTrace>   at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 37&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType) in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 67&#xD;
+   at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(String display) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs:line 96&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4b99dd93-1c02-43d8-9161-eb6767e46891" testId="aeba1ec4-da9c-70c5-0a14-1fc3bc62126f" testName="OpticalSystemDesign.Tests.SemanticIconTests.ActualFunctionsUseAuthoredArtworkAndEveryActiveAnalysisNameHasAValidDrawing" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0055223" startTime="2026-12-01T16:42:45.0025313+08:00" endTime="2026-12-01T16:42:45.0082190+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4b99dd93-1c02-43d8-9161-eb6767e46891" />
+    <UnitTestResult executionId="0f96845c-7cdc-41f4-bf05-4047aaabd08a" testId="14622db2-99cf-b7a1-3d52-a09de6693374" testName="OpticalSystemDesign.Tests.SemanticIconTests.EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes(themeName: &quot;Pixel&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.3195779" startTime="2026-12-01T16:42:44.6816060+08:00" endTime="2026-12-01T16:42:45.0013766+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0f96845c-7cdc-41f4-bf05-4047aaabd08a" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="69163d1e-ea71-2d82-3662-eb73fd04c90d">
+      <Execution id="d784e7c8-44be-4042-b508-f12a851428ad" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests" name="RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(display: &quot;透过率&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8d180683-7052-0fce-b94a-d18d5930105d">
+      <Execution id="06b951b5-4e8b-4a9d-9056-77149aea4277" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests" name="PolarizationInputIsInsideTheDrawingAndExport" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SemanticIconTests.EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes(themeName: &quot;Light&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="739b7392-5b55-9725-a9cf-88836c828233">
+      <Execution id="a66948e1-4689-42b1-bb3b-db9e412ff903" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SemanticIconTests" name="EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SemanticIconTests.EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes(themeName: &quot;Dark&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="eb08a3a3-0beb-4f51-7dde-3ca854c721f1">
+      <Execution id="7aee7dd1-6bcd-46e6-af92-6533f5bf52ad" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SemanticIconTests" name="EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Phase)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e39c14f5-670b-b1b8-d090-ceedb125ae33">
+      <Execution id="cdb700db-9f7b-4ae2-84d8-cb46903b413e" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: PhaseCrossSection)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f1eedbd4-238b-b2ce-f52e-08044969eeb2">
+      <Execution id="33a030d7-b0ac-4f56-a7d0-e0bd84c8eb3a" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: SagCrossSection)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c260ec48-8e04-78db-40f6-e6e806ecdf14">
+      <Execution id="614169bb-470d-4303-88ca-21e247255b04" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Slope)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="80f266e3-2278-d9ec-be6c-4156f426580e">
+      <Execution id="8402e71f-e5cc-47a0-953b-a90b6922f8f4" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: &quot;Pixel&quot;, language: &quot;en-US&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e875ea7a-d04c-922a-ab31-6f6cd3466813">
+      <Execution id="f202d368-ae56-406a-898f-95b43c2bf76b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests" name="RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: &quot;Isekai&quot;, language: &quot;en-US&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="59256dd6-92e6-c959-ba50-3cfbda97a648">
+      <Execution id="de7032a4-b472-4db2-8892-6f6469d434fe" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests" name="RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: SagTable)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7f952812-ab03-5577-4329-0b05af14b15a">
+      <Execution id="feff0095-20a3-485f-a5cf-ffae835b3d71" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SemanticIconTests.MtfMethodAndIndependentVariableAreBothEncodedInDedicatedNames" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6c91d784-0513-fec5-0c5c-ae1b25457942">
+      <Execution id="5f4419d2-6923-4d94-bc8b-3dbd05b9b62a" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SemanticIconTests" name="MtfMethodAndIndependentVariableAreBothEncodedInDedicatedNames" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.IconThemeIdentityTests.ThemeSwitchUsesDistinctGeometryAndKeepsMtfDrawingsReadable(themeName: &quot;Isekai&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c5978061-4201-b462-274c-685e503107e1">
+      <Execution id="63dda7f2-a2f7-4289-89a8-388f4d6ba45e" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.IconThemeIdentityTests" name="ThemeSwitchUsesDistinctGeometryAndKeepsMtfDrawingsReadable" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SemanticIconTests.EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes(themeName: &quot;Pixel&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="14622db2-99cf-b7a1-3d52-a09de6693374">
+      <Execution id="0f96845c-7cdc-41f4-bf05-4047aaabd08a" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SemanticIconTests" name="EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Curvature)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="792fa07a-27b1-4fa1-cede-7793acdd472b">
+      <Execution id="22874f51-e909-42c1-83f8-a6fd6850cf84" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: &quot;Lumen&quot;, language: &quot;zh-CN&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a0febe2b-2769-59c0-4355-09fcdd232586">
+      <Execution id="811f82e2-240b-402e-bc16-28811d706fb2" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests" name="RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.IconThemeIdentityTests.BothProfilesCoverEveryActualIconAndParseNativeGeometry" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fede04e6-e473-425a-ed14-27074d4c66e9">
+      <Execution id="668b250d-4a73-4e2b-ba3b-1e8f0a8a84dd" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.IconThemeIdentityTests" name="BothProfilesCoverEveryActualIconAndParseNativeGeometry" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: PhaseSlopeCrossSection)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a041c502-4301-5cbc-2a91-919b2e8fa85c">
+      <Execution id="a5c3616b-693a-49fd-acdd-d2f828456b57" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.ApertureMasksOffsetsSectionsAndRemovalKeepPhysicalCoordinates" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b0049b51-1d3a-f383-e6dc-f4043d31abc1">
+      <Execution id="9511a415-b3a7-4359-9d1b-fc5fc4551b6c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="ApertureMasksOffsetsSectionsAndRemovalKeepPhysicalCoordinates" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: CurvatureCrossSection)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="29f13a23-1dd9-244e-b21d-7bac0e39e3a3">
+      <Execution id="7c97b36c-b254-41d7-9d73-75cc2d76a77b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SemanticIconTests.EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes(themeName: &quot;Lumen&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="49a317bb-69e1-3004-58e0-0275be4e6164">
+      <Execution id="e3c1b76e-81c0-4a0c-82c4-f704beb23581" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SemanticIconTests" name="EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.IconThemeIdentityTests.LightDarkAndPixelKeepEveryUsedIconPixelIdentical" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="23807ec2-a77a-bbec-5faf-1dd56b0b4632">
+      <Execution id="bf3c6d5f-d3ee-4b40-ad6a-41fd95ea6809" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.IconThemeIdentityTests" name="LightDarkAndPixelKeepEveryUsedIconPixelIdentical" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.IconThemeIdentityTests.ThemeSwitchUsesDistinctGeometryAndKeepsMtfDrawingsReadable(themeName: &quot;Lumen&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9736724e-f844-8090-dcd9-71fcff4af534">
+      <Execution id="9dad939b-b18b-420d-93f0-90df3e4554ab" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.IconThemeIdentityTests" name="ThemeSwitchUsesDistinctGeometryAndKeepsMtfDrawingsReadable" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(display: &quot;椭圆方位&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="84b70cf5-1350-1a1b-c247-56038ef0c2bb">
+      <Execution id="7360df35-409c-4be4-8b57-9cc373a0319b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests" name="PolarizationInputIsInsideTheDrawingAndExport" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(display: &quot;偏振椭圆&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f2fbc624-d2e0-d163-e9ab-3c311055e404">
+      <Execution id="2f2829b0-ec81-42b4-8fb8-bbf3b67dc4d9" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests" name="PolarizationInputIsInsideTheDrawingAndExport" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.InputGlyphUsesTheActualJonesOverrideAndScalarModesKeepTheSameTracedTable" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8e01a1c5-5fc4-c8a2-654f-2bb403916df7">
+      <Execution id="54b075c2-f85e-4b5c-998b-c44ee8f700d0" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="InputGlyphUsesTheActualJonesOverrideAndScalarModesKeepTheSameTracedTable" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: PhaseSlope)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="804d8c89-ce6c-ad98-de27-3d467b20f1c2">
+      <Execution id="fb966604-39c2-4a0f-bea2-daebf8e107f3" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SemanticIconTests.ActualFunctionsUseAuthoredArtworkAndEveryActiveAnalysisNameHasAValidDrawing" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="aeba1ec4-da9c-70c5-0a14-1fc3bc62126f">
+      <Execution id="4b99dd93-1c02-43d8-9161-eb6767e46891" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SemanticIconTests" name="ActualFunctionsUseAuthoredArtworkAndEveryActiveAnalysisNameHasAValidDrawing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: SlopeCrossSection)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d0499a1a-0fa5-8443-430e-2cbfc92d4f2c">
+      <Execution id="adbfc35b-368d-4348-a937-04a16245aaad" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SemanticIconTests.EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes(themeName: &quot;Isekai&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="02428633-5e7b-2bc4-79d7-50165b168460">
+      <Execution id="df7d0b51-e0cb-4bc5-8701-445b9ff7678d" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SemanticIconTests" name="EveryAuthoredIconRendersAndMtfDrawingsStayDistinctAtRealUiSizes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Sag)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c8119f38-8a0d-b892-6605-bcd4b7cdd413">
+      <Execution id="6037981d-101b-43fa-8ad4-32f8ced6355f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: &quot;Dark&quot;, language: &quot;ja-JP&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="ccd20639-f212-20ec-9381-45c689e2c19d">
+      <Execution id="c579819b-7289-4fb9-9981-c47aee33ed4c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests" name="RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.OrdinarySurfacesHaveZeroAdditionalPhaseAndInvalidRequestsDoNotInventValues" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5b9e4b27-50bf-4580-e9b3-80cbd3c97643">
+      <Execution id="41d01e44-7447-46d0-9bb8-5e29f703285d" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="OrdinarySurfacesHaveZeroAdditionalPhaseAndInvalidRequestsDoNotInventValues" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="5b9e4b27-50bf-4580-e9b3-80cbd3c97643" executionId="41d01e44-7447-46d0-9bb8-5e29f703285d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="804d8c89-ce6c-ad98-de27-3d467b20f1c2" executionId="fb966604-39c2-4a0f-bea2-daebf8e107f3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="69163d1e-ea71-2d82-3662-eb73fd04c90d" executionId="d784e7c8-44be-4042-b508-f12a851428ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8e01a1c5-5fc4-c8a2-654f-2bb403916df7" executionId="54b075c2-f85e-4b5c-998b-c44ee8f700d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9736724e-f844-8090-dcd9-71fcff4af534" executionId="9dad939b-b18b-420d-93f0-90df3e4554ab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="49a317bb-69e1-3004-58e0-0275be4e6164" executionId="e3c1b76e-81c0-4a0c-82c4-f704beb23581" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="84b70cf5-1350-1a1b-c247-56038ef0c2bb" executionId="7360df35-409c-4be4-8b57-9cc373a0319b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a041c502-4301-5cbc-2a91-919b2e8fa85c" executionId="a5c3616b-693a-49fd-acdd-d2f828456b57" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fede04e6-e473-425a-ed14-27074d4c66e9" executionId="668b250d-4a73-4e2b-ba3b-1e8f0a8a84dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e875ea7a-d04c-922a-ab31-6f6cd3466813" executionId="f202d368-ae56-406a-898f-95b43c2bf76b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c8119f38-8a0d-b892-6605-bcd4b7cdd413" executionId="6037981d-101b-43fa-8ad4-32f8ced6355f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="80f266e3-2278-d9ec-be6c-4156f426580e" executionId="8402e71f-e5cc-47a0-953b-a90b6922f8f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="59256dd6-92e6-c959-ba50-3cfbda97a648" executionId="de7032a4-b472-4db2-8892-6f6469d434fe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="792fa07a-27b1-4fa1-cede-7793acdd472b" executionId="22874f51-e909-42c1-83f8-a6fd6850cf84" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ccd20639-f212-20ec-9381-45c689e2c19d" executionId="c579819b-7289-4fb9-9981-c47aee33ed4c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e39c14f5-670b-b1b8-d090-ceedb125ae33" executionId="cdb700db-9f7b-4ae2-84d8-cb46903b413e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c91d784-0513-fec5-0c5c-ae1b25457942" executionId="5f4419d2-6923-4d94-bc8b-3dbd05b9b62a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a0febe2b-2769-59c0-4355-09fcdd232586" executionId="811f82e2-240b-402e-bc16-28811d706fb2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c5978061-4201-b462-274c-685e503107e1" executionId="63dda7f2-a2f7-4289-89a8-388f4d6ba45e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eb08a3a3-0beb-4f51-7dde-3ca854c721f1" executionId="7aee7dd1-6bcd-46e6-af92-6533f5bf52ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="23807ec2-a77a-bbec-5faf-1dd56b0b4632" executionId="bf3c6d5f-d3ee-4b40-ad6a-41fd95ea6809" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1eedbd4-238b-b2ce-f52e-08044969eeb2" executionId="33a030d7-b0ac-4f56-a7d0-e0bd84c8eb3a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c260ec48-8e04-78db-40f6-e6e806ecdf14" executionId="614169bb-470d-4303-88ca-21e247255b04" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="02428633-5e7b-2bc4-79d7-50165b168460" executionId="df7d0b51-e0cb-4bc5-8701-445b9ff7678d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8d180683-7052-0fce-b94a-d18d5930105d" executionId="06b951b5-4e8b-4a9d-9056-77149aea4277" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29f13a23-1dd9-244e-b21d-7bac0e39e3a3" executionId="7c97b36c-b254-41d7-9d73-75cc2d76a77b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="739b7392-5b55-9725-a9cf-88836c828233" executionId="a66948e1-4689-42b1-bb3b-db9e412ff903" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0499a1a-0fa5-8443-430e-2cbfc92d4f2c" executionId="adbfc35b-368d-4348-a937-04a16245aaad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b0049b51-1d3a-f383-e6dc-f4043d31abc1" executionId="9511a415-b3a7-4359-9d1b-fc5fc4551b6c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7f952812-ab03-5577-4329-0b05af14b15a" executionId="feff0095-20a3-485f-a5cf-ffae835b3d71" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f2fbc624-d2e0-d163-e9ab-3c311055e404" executionId="2f2829b0-ec81-42b4-8fb8-bbf3b67dc4d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aeba1ec4-da9c-70c5-0a14-1fc3bc62126f" executionId="4b99dd93-1c02-43d8-9161-eb6767e46891" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14622db2-99cf-b7a1-3d52-a09de6693374" executionId="0f96845c-7cdc-41f4-bf05-4047aaabd08a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="33" executed="33" passed="24" failed="9" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.79]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.10]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.20]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.54]       System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.&#xD;
+[xUnit.net 00:00:04.54]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.54]            at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+[xUnit.net 00:00:04.54]            at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+[xUnit.net 00:00:04.54]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(37,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0()&#xD;
+[xUnit.net 00:00:04.54]            at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:04.54]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.54]            at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:04.54]            at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+[xUnit.net 00:00:04.54]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(63,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType)&#xD;
+[xUnit.net 00:00:04.54]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.54]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(67,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType)&#xD;
+[xUnit.net 00:00:04.54]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs(32,0): at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(String theme, String language)&#xD;
+[xUnit.net 00:00:04.54]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.54]       System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.&#xD;
+[xUnit.net 00:00:04.54]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.54]            at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+[xUnit.net 00:00:04.54]            at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+[xUnit.net 00:00:04.54]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(37,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0()&#xD;
+[xUnit.net 00:00:04.54]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(67,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType)&#xD;
+[xUnit.net 00:00:04.54]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs(32,0): at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(String theme, String language)&#xD;
+[xUnit.net 00:00:04.54]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.54]       System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.&#xD;
+[xUnit.net 00:00:04.54]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.54]            at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+[xUnit.net 00:00:04.54]            at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+[xUnit.net 00:00:04.54]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(37,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0()&#xD;
+[xUnit.net 00:00:04.54]            at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:04.54]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.54]            at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:04.54]            at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+[xUnit.net 00:00:04.54]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.54]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(67,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType)&#xD;
+[xUnit.net 00:00:04.54]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs(32,0): at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(String theme, String language)&#xD;
+[xUnit.net 00:00:04.54]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.54]       System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.&#xD;
+[xUnit.net 00:00:04.54]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.54]            at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+[xUnit.net 00:00:04.54]            at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+[xUnit.net 00:00:04.54]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(37,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0()&#xD;
+[xUnit.net 00:00:04.54]            at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:04.54]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.54]            at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:04.54]            at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+[xUnit.net 00:00:04.54]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.54]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(67,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType)&#xD;
+[xUnit.net 00:00:04.54]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs(32,0): at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(String theme, String language)&#xD;
+[xUnit.net 00:00:04.54]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.55]       System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.&#xD;
+[xUnit.net 00:00:04.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.55]            at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+[xUnit.net 00:00:04.55]            at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(37,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0()&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(63,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType)&#xD;
+[xUnit.net 00:00:04.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.55]            at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:04.55]            at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+[xUnit.net 00:00:04.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(67,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType)&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs(32,0): at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(String theme, String language)&#xD;
+[xUnit.net 00:00:04.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.55]       System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.&#xD;
+[xUnit.net 00:00:04.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.55]            at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+[xUnit.net 00:00:04.55]            at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(37,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0()&#xD;
+[xUnit.net 00:00:04.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.55]            at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(63,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType)&#xD;
+[xUnit.net 00:00:04.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.55]            at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:04.55]            at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+[xUnit.net 00:00:04.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(67,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType)&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs(96,0): at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(String display)&#xD;
+[xUnit.net 00:00:04.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.55]       System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.&#xD;
+[xUnit.net 00:00:04.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.55]            at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+[xUnit.net 00:00:04.55]            at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(37,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0()&#xD;
+[xUnit.net 00:00:04.55]            at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:04.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.55]            at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:04.55]            at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+[xUnit.net 00:00:04.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(67,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType)&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs(96,0): at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(String display)&#xD;
+[xUnit.net 00:00:04.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.55]       System.InvalidOperationException : Unable to create AppBuilder from type "OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests". Input type either needs to have BuildAvaloniaApp -&gt; AppBuilder method or inherit Application type.&#xD;
+[xUnit.net 00:00:04.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.55]            at Avalonia.AppBuilder.Configure(Type entryPointType)&#xD;
+[xUnit.net 00:00:04.55]            at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.ConfigureApplication(AppBuilder _, Type applicationType)&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(37,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass5_0.&lt;StartNew&gt;b__0()&#xD;
+[xUnit.net 00:00:04.55]            at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:04.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.55]            at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:04.55]            at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+[xUnit.net 00:00:04.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(67,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.StartNew(Type applicationType)&#xD;
+[xUnit.net 00:00:04.55]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceAnalysisWindowTests.cs(96,0): at OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(String display)&#xD;
+[xUnit.net 00:00:04.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:07.88]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:07.88]       Expected: False&#xD;
+[xUnit.net 00:00:07.88]       Actual:   True&#xD;
+[xUnit.net 00:00:07.88]       Stack Trace:&#xD;
+[xUnit.net 00:00:07.88]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\IconThemeIdentityTests.cs(34,0): at OpticalSystemDesign.Tests.IconThemeIdentityTests.&lt;&gt;c.&lt;LightDarkAndPixelKeepEveryUsedIconPixelIdentical&gt;b__1_0()&#xD;
+[xUnit.net 00:00:07.88]         D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(84,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass8_0.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:07.88]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass10_0`1.&lt;Dispatch&gt;b__0()&#xD;
+[xUnit.net 00:00:07.88]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:07.88]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:07.88]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\IconThemeIdentityTests.cs(25,0): at OpticalSystemDesign.Tests.IconThemeIdentityTests.LightDarkAndPixelKeepEveryUsedIconPixelIdentical()&#xD;
+[xUnit.net 00:00:07.88]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:07.88]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T16:42:42.5105609+08:00">
+        <Text>[xUnit.net 00:00:04.51]     OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: "Lumen", language: "zh-CN") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T16:42:42.5362704+08:00">
+        <Text>[xUnit.net 00:00:04.54]     OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: "Isekai", language: "en-US") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T16:42:42.5372788+08:00">
+        <Text>[xUnit.net 00:00:04.54]     OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: "Pixel", language: "en-US") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T16:42:42.5385209+08:00">
+        <Text>[xUnit.net 00:00:04.54]     OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: "Dark", language: "ja-JP") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T16:42:42.5479188+08:00">
+        <Text>[xUnit.net 00:00:04.55]     OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.RealSurfaceMenuRunsAllElevenAndExportsEachDisplayMode(theme: "Light", language: "zh-CN") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T16:42:42.5481256+08:00">
+        <Text>[xUnit.net 00:00:04.55]     OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(display: "椭圆方位") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T16:42:42.5482602+08:00">
+        <Text>[xUnit.net 00:00:04.55]     OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(display: "偏振椭圆") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T16:42:42.5483765+08:00">
+        <Text>[xUnit.net 00:00:04.55]     OpticalSystemDesign.Tests.SurfaceAnalysisWindowTests.PolarizationInputIsInsideTheDrawingAndExport(display: "透过率") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-01T16:42:45.8735087+08:00">
+        <Text>[xUnit.net 00:00:07.88]     OpticalSystemDesign.Tests.IconThemeIdentityTests.LightDarkAndPixelKeepEveryUsedIconPixelIdentical [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

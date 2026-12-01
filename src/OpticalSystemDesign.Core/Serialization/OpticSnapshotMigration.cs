@@ -6,6 +6,10 @@ internal static class OpticSnapshotMigration
 {
     public static OpticSnapshot Upgrade(OpticSnapshot snapshot)
     {
+        if (snapshot.SchemaVersion < 15 && ExtendedMeritFeatures.RequiresSchema15(snapshot))
+            throw new InvalidDataException("Extended native merit features require snapshot schema 15.");
+        if (snapshot.SchemaVersion < 15 && snapshot.MeritAnalysisContext?.RequiresExtendedZplLanguage == true)
+            throw new InvalidDataException("Extended ZPL language requires snapshot schema 15.");
         if (snapshot.SchemaVersion < 14 && snapshot.MeritAnalysisContext?.ZplMacros is not null)
             throw new InvalidDataException("Saved ZPL macros require snapshot schema 14.");
         if (snapshot.SchemaVersion < 13 && snapshot.MeritAnalysisContext?.PhysicalOptics is not null)

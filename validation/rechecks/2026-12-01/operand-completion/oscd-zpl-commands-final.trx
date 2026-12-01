@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="7438673d-3eaa-42ec-975e-2806a0d8d919" name="optics@LAPTOP-G4BBBCS0 2026-12-01 11:20:56" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-01T11:20:56.4976645+08:00" queuing="2026-12-01T11:20:56.4976647+08:00" start="2026-12-01T11:20:52.3719390+08:00" finish="2026-12-01T11:20:56.5074203+08:00" />
+  <TestSettings name="default" id="a5eaba6d-da9c-4dc4-9078-cccbe64e6172">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-01_11_20_56" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="a648313a-a571-4e9a-98cd-0278ba80d391" testId="947ba393-0be3-a120-f82a-12cd9f76905f" testName="OpticalSystemDesign.Tests.SineConditionOffenseTests.WelfordMarginalOffenseMatchesThePublishedDoubletSignAndScale(c1: 0.25819999999999999, c2: -0.14499999999999999, c3: -0.22220000000000001, c4: -0.048899999999999999, gap: 0.73640000000000005, n2: 1.7509999999999999, expected: -0.0016999999999999999)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0042871" startTime="2026-12-01T11:20:56.3207849+08:00" endTime="2026-12-01T11:20:56.3209050+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a648313a-a571-4e9a-98cd-0278ba80d391" />
+    <UnitTestResult executionId="b64e1def-0411-4ea0-b607-0fc4a2c24f24" testId="e5e6ade9-4e0e-df3d-bd41-0d2b5b36fed7" testName="OpticalSystemDesign.Tests.ZplOpticalCommandTests.RayFunctionsReadActualSharedCoreCoordinatesAndInvalidateAfterMutation" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0038842" startTime="2026-12-01T11:20:56.3644392+08:00" endTime="2026-12-01T11:20:56.3685471+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b64e1def-0411-4ea0-b607-0fc4a2c24f24" />
+    <UnitTestResult executionId="69d12996-84ed-4527-9d36-fae9a3a79842" testId="e4c42c2e-a16b-db01-a3c2-a7d0055f1ae6" testName="OpticalSystemDesign.Tests.ZplOpticalCommandTests.SurfaceCommandsUpdateRealQueriesOnAnIsolatedLensAndRespectLensUnits" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0046255" startTime="2026-12-01T11:20:56.3743807+08:00" endTime="2026-12-01T11:20:56.3787521+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="69d12996-84ed-4527-9d36-fae9a3a79842" />
+    <UnitTestResult executionId="e7f872b9-5d6e-470c-8137-5c4de09ecd86" testId="5d45fd1a-ba1a-714f-ac52-cc662bc032cb" testName="OpticalSystemDesign.Tests.ZplOpticalCommandTests.VignettingAndUnsupportedCommandsRemainExplicitAndOutputCannotGrowWithoutBound" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1339810" startTime="2026-12-01T11:20:56.2562414+08:00" endTime="2026-12-01T11:20:56.3639413+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e7f872b9-5d6e-470c-8137-5c4de09ecd86" />
+    <UnitTestResult executionId="6a8afc7d-d94c-4990-bd3e-6398d82e09be" testId="64c8931d-1449-c40d-7781-3ea8a4f304b4" testName="OpticalSystemDesign.Tests.ZplOpticalCommandTests.PrintFormatAndStrUseTheSameBoundedActualOutput" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0055088" startTime="2026-12-01T11:20:56.3687766+08:00" endTime="2026-12-01T11:20:56.3741482+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6a8afc7d-d94c-4990-bd3e-6398d82e09be" />
+    <UnitTestResult executionId="9a83b08a-0467-4b44-9bac-dcba6a77e186" testId="bd59fb85-d9d3-5d41-badd-9dc3388a3d04" testName="OpticalSystemDesign.Tests.SineConditionOffenseTests.SymmetryAndSingularDefinitionGuardsDoNotReportSuccessfulZeros" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0731879" startTime="2026-12-01T11:20:56.2580501+08:00" endTime="2026-12-01T11:20:56.3064942+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9a83b08a-0467-4b44-9bac-dcba6a77e186" />
+    <UnitTestResult executionId="2dd484c3-3d0c-476f-ab40-7799045eb7db" testId="133f8c52-8010-02cf-8d7a-a203205c39b9" testName="OpticalSystemDesign.Tests.SineConditionOffenseTests.WelfordMarginalOffenseMatchesThePublishedDoubletSignAndScale(c1: 0.16339999999999999, c2: -0.27160000000000001, c3: -0.2671, c4: -0.078299999999999995, gap: 0.0022000000000000001, n2: 1.657, expected: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0011019" startTime="2026-12-01T11:20:56.3215986+08:00" endTime="2026-12-01T11:20:56.3216831+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2dd484c3-3d0c-476f-ab40-7799045eb7db" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplOpticalCommandTests.RayFunctionsReadActualSharedCoreCoordinatesAndInvalidateAfterMutation" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e5e6ade9-4e0e-df3d-bd41-0d2b5b36fed7">
+      <Execution id="b64e1def-0411-4ea0-b607-0fc4a2c24f24" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplOpticalCommandTests" name="RayFunctionsReadActualSharedCoreCoordinatesAndInvalidateAfterMutation" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SineConditionOffenseTests.WelfordMarginalOffenseMatchesThePublishedDoubletSignAndScale(c1: 0.16339999999999999, c2: -0.27160000000000001, c3: -0.2671, c4: -0.078299999999999995, gap: 0.0022000000000000001, n2: 1.657, expected: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="133f8c52-8010-02cf-8d7a-a203205c39b9">
+      <Execution id="2dd484c3-3d0c-476f-ab40-7799045eb7db" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SineConditionOffenseTests" name="WelfordMarginalOffenseMatchesThePublishedDoubletSignAndScale" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplOpticalCommandTests.SurfaceCommandsUpdateRealQueriesOnAnIsolatedLensAndRespectLensUnits" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e4c42c2e-a16b-db01-a3c2-a7d0055f1ae6">
+      <Execution id="69d12996-84ed-4527-9d36-fae9a3a79842" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplOpticalCommandTests" name="SurfaceCommandsUpdateRealQueriesOnAnIsolatedLensAndRespectLensUnits" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SineConditionOffenseTests.SymmetryAndSingularDefinitionGuardsDoNotReportSuccessfulZeros" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="bd59fb85-d9d3-5d41-badd-9dc3388a3d04">
+      <Execution id="9a83b08a-0467-4b44-9bac-dcba6a77e186" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SineConditionOffenseTests" name="SymmetryAndSingularDefinitionGuardsDoNotReportSuccessfulZeros" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplOpticalCommandTests.VignettingAndUnsupportedCommandsRemainExplicitAndOutputCannotGrowWithoutBound" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5d45fd1a-ba1a-714f-ac52-cc662bc032cb">
+      <Execution id="e7f872b9-5d6e-470c-8137-5c4de09ecd86" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplOpticalCommandTests" name="VignettingAndUnsupportedCommandsRemainExplicitAndOutputCannotGrowWithoutBound" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplOpticalCommandTests.PrintFormatAndStrUseTheSameBoundedActualOutput" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="64c8931d-1449-c40d-7781-3ea8a4f304b4">
+      <Execution id="6a8afc7d-d94c-4990-bd3e-6398d82e09be" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplOpticalCommandTests" name="PrintFormatAndStrUseTheSameBoundedActualOutput" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SineConditionOffenseTests.WelfordMarginalOffenseMatchesThePublishedDoubletSignAndScale(c1: 0.25819999999999999, c2: -0.14499999999999999, c3: -0.22220000000000001, c4: -0.048899999999999999, gap: 0.73640000000000005, n2: 1.7509999999999999, expected: -0.0016999999999999999)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="947ba393-0be3-a120-f82a-12cd9f76905f">
+      <Execution id="a648313a-a571-4e9a-98cd-0278ba80d391" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SineConditionOffenseTests" name="WelfordMarginalOffenseMatchesThePublishedDoubletSignAndScale" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="947ba393-0be3-a120-f82a-12cd9f76905f" executionId="a648313a-a571-4e9a-98cd-0278ba80d391" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e5e6ade9-4e0e-df3d-bd41-0d2b5b36fed7" executionId="b64e1def-0411-4ea0-b607-0fc4a2c24f24" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e4c42c2e-a16b-db01-a3c2-a7d0055f1ae6" executionId="69d12996-84ed-4527-9d36-fae9a3a79842" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5d45fd1a-ba1a-714f-ac52-cc662bc032cb" executionId="e7f872b9-5d6e-470c-8137-5c4de09ecd86" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="64c8931d-1449-c40d-7781-3ea8a4f304b4" executionId="6a8afc7d-d94c-4990-bd3e-6398d82e09be" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bd59fb85-d9d3-5d41-badd-9dc3388a3d04" executionId="9a83b08a-0467-4b44-9bac-dcba6a77e186" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="133f8c52-8010-02cf-8d7a-a203205c39b9" executionId="2dd484c3-3d0c-476f-ab40-7799045eb7db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="7" executed="7" passed="7" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.56]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.48]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.53]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.71]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

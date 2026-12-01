@@ -17,7 +17,7 @@ internal sealed class LocalUiCatalog
     private readonly IReadOnlyDictionary<string, LocalUiTranslation> _entries;
     private readonly IReadOnlyDictionary<string, LocalUiTranslation[]> _aliases;
     private readonly HashSet<string> _invariants;
-    private readonly (LocalUiTranslation Entry, Regex Pattern, string Prefix, int[] Indices)[] _templates;
+    private readonly (LocalUiTranslation Entry, Lazy<Regex> Pattern, string Prefix, string RequiredLiteral, int[] Indices)[] _templates;
     private readonly Dictionary<string, (string Literal, int? Index)[]> _replacements = new(StringComparer.Ordinal);
     private static readonly Regex Slots = new(@"(?<!\{)\{(\d+)(?:,[^{}:]+)?(?::[^{}]+)?\}(?!\})", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(50));
     private static readonly Regex ConfigurationNumberCaption = new(
@@ -40,7 +40,7 @@ internal sealed class LocalUiCatalog
         _aliases = entries.SelectMany(entry => new[] { entry.Chinese, entry.English, entry.Japanese }.Distinct()
             .Select(value => (Value: value, Entry: entry))).GroupBy(x => x.Value, StringComparer.Ordinal)
             .ToDictionary(group => group.Key, group => group.Select(x => x.Entry).ToArray(), StringComparer.Ordinal);
-        var templates = new List<(LocalUiTranslation, Regex, string, int[])>();
+        var templates = new List<(LocalUiTranslation, Lazy<Regex>, string, string, int[])>();
         foreach (var entry in entries)
             foreach (var sourceTemplate in new[] { entry.Source, entry.Chinese, entry.English, entry.Japanese }.Distinct())
             {
@@ -70,8 +70,14 @@ internal sealed class LocalUiCatalog
                     offset = match.Index + match.Length;
                 }
                 pattern += EscapeLiteral(sourceTemplate[offset..]) + "\\z";
-                templates.Add((entry, new Regex(pattern, RegexOptions.CultureInvariant | (sourceTemplate.Contains('\n') ? RegexOptions.Singleline : RegexOptions.None), TimeSpan.FromMilliseconds(20)),
-                    sourceTemplate[..matches[0].Index].Split('\n')[0].TrimEnd('\r'), indices.ToArray()));
+                // Templates contain only escaped literals and distinct lazy captures.
+                // Numeric report rows must not trigger combinatorial wildcard backtracking.
+                var requiredLiteral = _replacements[sourceTemplate].Select(part => part.Literal)
+                    .Where(literal => !literal.Contains('\r') && !literal.Contains('\n'))
+                    .OrderByDescending(literal => literal.Length).FirstOrDefault() ?? string.Empty;
+                templates.Add((entry, new Lazy<Regex>(() => new Regex(pattern, RegexOptions.CultureInvariant | RegexOptions.NonBacktracking
+                    | (sourceTemplate.Contains('\n') ? RegexOptions.Singleline : RegexOptions.None), TimeSpan.FromMilliseconds(20))),
+                    sourceTemplate[..matches[0].Index].Split('\n')[0].TrimEnd('\r'), requiredLiteral, indices.ToArray()));
             }
         _templates = templates.OrderByDescending(x => x.Item3.Length)
             .ThenByDescending(x => Slots.Replace(x.Item1.Source, string.Empty).Length).ToArray();
@@ -112,15 +118,16 @@ internal sealed class LocalUiCatalog
     {
         result = source;
         if (source.Length > 32768) return false;
-        foreach (var (entry, pattern, prefix, indices) in _templates)
+        foreach (var (entry, pattern, prefix, requiredLiteral, indices) in _templates)
         {
             if (!source.StartsWith(prefix, StringComparison.Ordinal)) continue;
+            if (!source.Contains(requiredLiteral, StringComparison.Ordinal)) continue;
             // These short system captions overlap arbitrary user-entered names.
             // Only their numeric forms are UI; keep the original name opaque.
             if (entry.Source is "结构 {0}" or "结构 {0}{1}" or "结构 {0}/{1}" or "配置 {0}"
                 && !ConfigurationNumberCaption.IsMatch(source)) continue;
             Match match;
-            try { match = pattern.Match(source); } catch (RegexMatchTimeoutException) { continue; }
+            try { match = pattern.Value.Match(source); } catch (RegexMatchTimeoutException) { continue; }
             if (!match.Success) continue;
             var values = new Dictionary<int, string>();
             var valid = true;

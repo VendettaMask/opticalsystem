@@ -5,6 +5,18 @@ namespace OpticalSystemDesign.Application.Services;
 
 internal sealed partial class OptimizationService
 {
+    public async Task<MeritMacroPreviewDto> PreviewMeritMacroAsync(string source,IReadOnlyList<double> arguments,CancellationToken cancellationToken=default)
+    {
+        var program=ZplMeritProgram.Compile(source);var frozen=arguments.ToArray();
+        Core.Optic optic;lock(Gate)optic=Runtime.CurrentOptic.Clone();
+        return await Task.Run(()=>
+        {
+            using var scope=Core.Services.ComputationCancellation.Push(cancellationToken);
+            var result=program.ExecuteDetailed(optic,frozen);
+            if(!result.Results.ContainsKey(0))throw new InvalidOperationException("This macro did not write OPTRETURN 0.");
+            return new MeritMacroPreviewDto(result.Results,result.Output);
+        },cancellationToken).ConfigureAwait(false);
+    }
     public IReadOnlyList<MeritMacroDto> GetMeritMacros()
     {
         lock (Gate) return Runtime.CurrentOptic.MeritAnalysisContext?.ZplMacros?.OrderBy(macro => macro.Number)

@@ -34,6 +34,10 @@ public sealed partial class UserGuidePanel
         "Jones Pupil" or "Polarization Ray Trace" or "Polarization Pupil Map" or "Polarization Transmission"
             or "Polarization Phase Aberration" or "Transmission Fan" or "Transmission vs. Wavelength"
             or "Transmission vs. Angle" or "Reflection vs. Angle" or "Phase vs. Angle" => "polarization-coatings",
+        "Surface Sag Table" or "Surface Sag" or "Surface Curvature" or "Surface Slope"
+            or "Surface Sag Cross Section" or "Surface Curvature Cross Section" or "Surface Slope Cross Section"
+            or "Surface Phase" or "Surface Phase Slope" or "Surface Phase Cross Section" or "Surface Phase Slope Cross Section"
+            => "polarization-coatings",
         "Prescription Report" or "Classified Data Report" => "pipeline",
         _ => null
     }) is { } topic ? "calculation-" + topic : null;

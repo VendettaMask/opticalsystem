@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c108ae42-e8d8-4755-a67d-5703b958e14b" name="optics@LAPTOP-G4BBBCS0 2026-12-01 10:17:28" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-01T10:17:29.0068550+08:00" queuing="2026-12-01T10:17:29.0068551+08:00" start="2026-12-01T10:17:23.1800980+08:00" finish="2026-12-01T10:17:40.5572441+08:00" />
+  <TestSettings name="default" id="b61381ec-82cc-49ce-8b36-c96500a14e0d">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-01_10_17_28" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5f521ee7-a970-41c5-9337-3424340ff7e9" testId="fa8e02b9-0f52-e814-b384-1d6d1f8a8c9f" testName="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 420)" computerName="LAPTOP-G4BBBCS0" duration="00:00:05.2409990" startTime="2026-12-01T10:17:28.1817117+08:00" endTime="2026-12-01T10:17:33.4230972+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5f521ee7-a970-41c5-9337-3424340ff7e9" />
+    <UnitTestResult executionId="c24a39fe-47a7-4520-913f-8adab5803092" testId="aa10ffb0-9b3d-7041-b1da-7f1fa3d0a50a" testName="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ForeignUdocRowsRemainOpaqueAndNativeProgramPathsAreNotStoredInProjects" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.6336036" startTime="2026-12-01T10:17:27.4783562+08:00" endTime="2026-12-01T10:17:28.1006543+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c24a39fe-47a7-4520-913f-8adab5803092" />
+    <UnitTestResult executionId="caadecc5-a29c-45ec-8206-3c98559fae21" testId="311ec3ec-443e-ddc1-d98b-a0348f04e120" testName="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads(userOperand: False)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0240065" startTime="2026-12-01T10:17:28.1547273+08:00" endTime="2026-12-01T10:17:28.1788685+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="caadecc5-a29c-45ec-8206-3c98559fae21" />
+    <UnitTestResult executionId="bbb5224a-3d58-499f-84c5-a0d12f22101c" testId="bd8ce168-fb39-07a6-fca1-c83ebdde08e6" testName="OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(width: 820)" computerName="LAPTOP-G4BBBCS0" duration="00:00:01.9347038" startTime="2026-12-01T10:17:36.8860411+08:00" endTime="2026-12-01T10:17:38.8210796+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bbb5224a-3d58-499f-84c5-a0d12f22101c" />
+    <UnitTestResult executionId="59f1fbe8-ae57-4654-b31b-12f6e94cf5c2" testId="54e0b04f-79cb-87a9-7337-993436083fc9" testName="OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(width: 420)" computerName="LAPTOP-G4BBBCS0" duration="00:00:01.6311633" startTime="2026-12-01T10:17:38.8217335+08:00" endTime="2026-12-01T10:17:40.4527558+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="59f1fbe8-ae57-4654-b31b-12f6e94cf5c2" />
+    <UnitTestResult executionId="47660865-7020-445f-8982-44b9ed16a178" testId="b0bd61bf-b957-7492-1d76-c4c9252dbaf4" testName="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads(userOperand: True)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0474134" startTime="2026-12-01T10:17:28.1128240+08:00" endTime="2026-12-01T10:17:28.1537639+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="47660865-7020-445f-8982-44b9ed16a178" />
+    <UnitTestResult executionId="d4220bba-bad0-45f8-9513-f537c6b7f637" testId="629aa539-36d2-fd14-341b-43df9bdcbd1c" testName="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 820)" computerName="LAPTOP-G4BBBCS0" duration="00:00:03.4613699" startTime="2026-12-01T10:17:33.4242488+08:00" endTime="2026-12-01T10:17:36.8848335+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d4220bba-bad0-45f8-9513-f537c6b7f637" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads(userOperand: True)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b0bd61bf-b957-7492-1d76-c4c9252dbaf4">
+      <Execution id="47660865-7020-445f-8982-44b9ed16a178" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests" name="ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 820)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="629aa539-36d2-fd14-341b-43df9bdcbd1c">
+      <Execution id="d4220bba-bad0-45f8-9513-f537c6b7f637" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMacroWindowTests" name="NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ForeignUdocRowsRemainOpaqueAndNativeProgramPathsAreNotStoredInProjects" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="aa10ffb0-9b3d-7041-b1da-7f1fa3d0a50a">
+      <Execution id="c24a39fe-47a7-4520-913f-8adab5803092" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests" name="ForeignUdocRowsRemainOpaqueAndNativeProgramPathsAreNotStoredInProjects" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads(userOperand: False)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="311ec3ec-443e-ddc1-d98b-a0348f04e120">
+      <Execution id="caadecc5-a29c-45ec-8206-3c98559fae21" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests" name="ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(width: 820)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="bd8ce168-fb39-07a6-fca1-c83ebdde08e6">
+      <Execution id="bbb5224a-3d58-499f-84c5-a0d12f22101c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.UserOperandProgramsWindowTests" name="NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.UserOperandProgramsWindowTests.NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages(width: 420)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="54e0b04f-79cb-87a9-7337-993436083fc9">
+      <Execution id="59f1fbe8-ae57-4654-b31b-12f6e94cf5c2" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.UserOperandProgramsWindowTests" name="NativeProgramBindingPersistsAsLocalPreferenceAndFitsThemesAndLanguages" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZplMacroWindowTests.NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages(width: 420)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fa8e02b9-0f52-e814-b384-1d6d1f8a8c9f">
+      <Execution id="5f521ee7-a970-41c5-9337-3424340ff7e9" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZplMacroWindowTests" name="NativeEditorAppliesRealSourcePreservesDraftsAndFitsThemesAndLanguages" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="fa8e02b9-0f52-e814-b384-1d6d1f8a8c9f" executionId="5f521ee7-a970-41c5-9337-3424340ff7e9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aa10ffb0-9b3d-7041-b1da-7f1fa3d0a50a" executionId="c24a39fe-47a7-4520-913f-8adab5803092" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="311ec3ec-443e-ddc1-d98b-a0348f04e120" executionId="caadecc5-a29c-45ec-8206-3c98559fae21" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bd8ce168-fb39-07a6-fca1-c83ebdde08e6" executionId="bbb5224a-3d58-499f-84c5-a0d12f22101c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="54e0b04f-79cb-87a9-7337-993436083fc9" executionId="59f1fbe8-ae57-4654-b31b-12f6e94cf5c2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b0bd61bf-b957-7492-1d76-c4c9252dbaf4" executionId="47660865-7020-445f-8982-44b9ed16a178" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="629aa539-36d2-fd14-341b-43df9bdcbd1c" executionId="d4220bba-bad0-45f8-9513-f537c6b7f637" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="7" executed="7" passed="7" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.91]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.87]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.94]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:16.98]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

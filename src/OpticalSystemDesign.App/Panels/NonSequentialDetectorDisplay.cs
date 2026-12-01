@@ -183,6 +183,8 @@ internal static class NonSequentialDetectorDisplay
     public static string ExportCsv(NonSequentialDetectorViewDto view)
     {
         var text = new System.Text.StringBuilder();
+        if (view.Mirroring != Core.NonSequential.NonSequentialDetectorMirroring.None)
+            text.AppendLine("#DetectorMirroring," + view.Mirroring);
         var field = view.FieldSelection;
         if (field is not null)
         {
@@ -213,6 +215,18 @@ internal static class NonSequentialDetectorDisplay
             }
         return text.ToString();
     }
+
+    public static string MirroringLabel(Core.NonSequential.NonSequentialDetectorMirroring mode) => mode switch
+    {
+        Core.NonSequential.NonSequentialDetectorMirroring.None => "不使用镜像",
+        Core.NonSequential.NonSequentialDetectorMirroring.XConservePower => "左右对称（总功率不变）",
+        Core.NonSequential.NonSequentialDetectorMirroring.YConservePower => "上下对称（总功率不变）",
+        Core.NonSequential.NonSequentialDetectorMirroring.XYConservePower => "双向对称（总功率不变）",
+        Core.NonSequential.NonSequentialDetectorMirroring.XCopyPower => "左右对称（复制功率）",
+        Core.NonSequential.NonSequentialDetectorMirroring.YCopyPower => "上下对称（复制功率）",
+        Core.NonSequential.NonSequentialDetectorMirroring.XYCopyPower => "双向对称（复制功率）",
+        _ => throw new ArgumentOutOfRangeException(nameof(mode))
+    };
 
     private static double[] BoxSmooth(
         IReadOnlyList<double> source,

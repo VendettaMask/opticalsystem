@@ -6,6 +6,7 @@ using System.Text.Json.Serialization;
 using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.Multiconfig;
 using OpticalSystemDesign.Core.NonSequential;
+using OpticalSystemDesign.Core.Optimization;
 
 namespace OpticalSystemDesign.Core.Serialization;
 
@@ -22,7 +23,7 @@ public static class StarOptProjectStore
 {
     public const string Extension = ".staropt";
     public const ushort ContainerVersion = 2;
-    public const int ProjectFormatVersion = 46;
+    public const int ProjectFormatVersion = 51;
     public const int MaximumConfigurationCount = 4096;
     public const int MaximumPayloadLength = 256 * 1024 * 1024;
 
@@ -54,7 +55,13 @@ public static class StarOptProjectStore
         }
 
         var project = new StarOptProjectSnapshot(
-            document.Configurations.Any(optic => optic.MeritAnalysisContext?.ZplMacros is not null) ? 46
+            document.NonSequentialDocument?.Objects.Any(o => o.Parameters is BooleanSolidParameters) == true ? 51
+                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is MemsMirrorParameters or LensArrayParameters) == true ? 50
+                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters.Grating is not null
+                || o.Parameters.BulkScatter is not null || o.Parameters.LambertianSettings is not null || o.Parameters is not MeshObjectParameters && o.Parameters.IdealCoatings is not null) == true ? 49
+                : document.Configurations.Any(RequiresMeritApi48) ? 48
+                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { Mirroring: not NonSequentialDetectorMirroring.None }) == true ? 47
+                : document.Configurations.Any(optic => optic.MeritAnalysisContext?.ZplMacros is not null) ? 46
                 : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { PsfWavelengthNumber: > 0 }) == true ? 45
                 : document.Configurations.Any(optic => optic.MeritAnalysisContext?.PhysicalOptics is not null) ? 44
                 : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is StandardLensParameters { BackMechanicalRadius: not null }) == true ? 43
@@ -279,6 +286,17 @@ public static class StarOptProjectStore
         var configurations = project.Configurations
             .Select(Optic.FromSnapshot)
             .ToArray();
+        if (project.FormatVersion < 48 && configurations.Any(RequiresMeritApi48))
+            throw new InvalidDataException("Extended native merit features require STAROPT project version 48.");
+        if (project.FormatVersion < 47 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { Mirroring: not NonSequentialDetectorMirroring.None }) == true)
+            throw new InvalidDataException("Detector mirroring requires STAROPT project version 47.");
+        if (project.FormatVersion < 51 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is BooleanSolidParameters) == true)
+            throw new InvalidDataException("Boolean solids require STAROPT project version 51.");
+        if (project.FormatVersion < 50 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is MemsMirrorParameters or LensArrayParameters) == true)
+            throw new InvalidDataException("MEMS and lens arrays require STAROPT project version 50.");
+        if (project.FormatVersion < 49 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters.Grating is not null
+            || o.Parameters.BulkScatter is not null || o.Parameters.LambertianSettings is not null || o.Parameters is not MeshObjectParameters && o.Parameters.IdealCoatings is not null) == true)
+            throw new InvalidDataException("NSC diffraction, bulk scattering and lens coatings require STAROPT project version 49.");
         if (project.FormatVersion < 46 && configurations.Any(optic => optic.MeritAnalysisContext?.ZplMacros is not null))
             throw new InvalidDataException("Saved ZPL macros require STAROPT project version 46.");
         if (project.FormatVersion < 45 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { PsfWavelengthNumber: > 0 }) == true)
@@ -408,6 +426,8 @@ public static class StarOptProjectStore
         document.Configurations.Any(optic => optic.ImportVariableWarnings.Count > 0 || optic.SurfaceGroup.Items.Any(surface => surface.BlockedVariableProperties.Count > 0))
         || document.OperandRows?.Any(row => row.Kind is MultiConfigurationOperandKind.ShapeCoefficient or MultiConfigurationOperandKind.GradientIndexCoefficient) == true
         || document.BrokenLinks?.Any(link => Services.GradientIndexParameters.IsGradientProperty(link.Property)) == true;
+
+    private static bool RequiresMeritApi48(Optic optic) => ExtendedMeritFeatures.RequiresFormat48(optic);
 
     private static bool RequiresNscEmissionFormat(IReadOnlyList<Optic> optics, NonSequentialDocument? document) =>
         document?.TraceSettings.UseUnpolarizedFresnel == false ||

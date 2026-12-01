@@ -1,0 +1,116 @@
+  OpticalSystemDesign.Core -> D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\bin\Release\net10.0\OpticalSystemDesign.Core.dll
+  OpticalSystemDesign.UserOperandSample -> D:\optical system design\opticalsystem\tools\OpticalSystemDesign.UserOperandSample\bin\Release\net10.0\OpticalSystemDesign.UserOperandSample.dll
+  OpticalSystemDesign.CoatingDesign.Engine -> D:\optical system design\opticalsystem\labs\CoatingDesign\src\OpticalSystemDesign.CoatingDesign.Engine\bin\Release\net10.0\OpticalSystemDesign.CoatingDesign.Engine.dll
+  OpticalSystemDesign.CameraImaging.Engine -> D:\optical system design\opticalsystem\labs\CameraImaging\src\OpticalSystemDesign.CameraImaging.Engine\bin\Release\net10.0\OpticalSystemDesign.CameraImaging.Engine.dll
+  OpticalSystemDesign.OpticalAssembly.Engine -> D:\optical system design\opticalsystem\labs\OpticalAssembly\src\OpticalSystemDesign.OpticalAssembly.Engine\bin\Release\net10.0\OpticalSystemDesign.OpticalAssembly.Engine.dll
+  OpticalSystemDesign.Application -> D:\optical system design\opticalsystem\src\OpticalSystemDesign.Application\bin\Release\net10.0\OpticalSystemDesign.Application.dll
+  OpticalSystemDesign.InitialStructure.Contracts -> D:\optical system design\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Contracts\bin\Release\net10.0\OpticalSystemDesign.InitialStructure.Contracts.dll
+  OpticalSystemDesign.InitialStructure.Engine -> D:\optical system design\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Engine\bin\Release\net10.0\OpticalSystemDesign.InitialStructure.Engine.dll
+  OpticalSystemDesign.Modules -> D:\optical system design\opticalsystem\src\OpticalSystemDesign.Modules\bin\Release\net10.0\OpticalSystemDesign.Modules.dll
+  OpticalSystemDesign.InitialStructure.Persistence -> D:\optical system design\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Persistence\bin\Release\net10.0\OpticalSystemDesign.InitialStructure.Persistence.dll
+  OpticalSystemDesign.App -> D:\optical system design\opticalsystem\src\OpticalSystemDesign.App\bin\Release\net10.0\OpticalSystemDesign.App.dll
+  OpticalSystemDesign.LensLibraryBuilder -> D:\optical system design\opticalsystem\tools\OpticalSystemDesign.LensLibraryBuilder\bin\Release\net10.0\OpticalSystemDesign.LensLibraryBuilder.dll
+  OpticalSystemDesign.ZemaxLibraryImporter -> D:\optical system design\opticalsystem\tools\OpticalSystemDesign.ZemaxLibraryImporter\bin\Release\net10.0\ZemaxLibraryImporter.dll
+  OpticalSystemDesign.Tests -> D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll
+  {
+    "materializedFiles": 524,
+    "fixtureLayout": true,
+    "destination": "D:\\optical system design\\opticalsystem\\tests\\OpticalSystemDesign.Tests\\bin\\Release\\net10.0",
+    "manifestSha256": "cc8037926f5ebde42ce2e1aaf17a5ccbe7cd7bde21caf70bafaf738ccffac8c1",
+    "valid": true
+  }
+D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:29.67]     OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(theme: "Light", language: "zh-CN", width: 420, scale: 1, font: 13) [FAIL]
+  失败 OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(theme: "Light", language: "zh-CN", width: 420, scale: 1, font: 13) [1 s]
+  错误消息:
+   System.InvalidOperationException : Sequence contains more than one element
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowMoreThanOneElementException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at OpticalSystemDesign.Tests.LoadingFeedbackTests.<>c__DisplayClass1_0.<<SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LoadingFeedbackTests.cs:line 59
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(String theme, String language, Int32 width, Double scale, Double font) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LoadingFeedbackTests.cs:line 35
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:31.18]     OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(theme: "Lumen", language: "ja-JP", width: 900, scale: 1, font: 13) [FAIL]
+  失败 OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(theme: "Lumen", language: "ja-JP", width: 900, scale: 1, font: 13) [1 s]
+  错误消息:
+   System.InvalidOperationException : Sequence contains more than one element
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowMoreThanOneElementException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at OpticalSystemDesign.Tests.LoadingFeedbackTests.<>c__DisplayClass1_0.<<SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LoadingFeedbackTests.cs:line 59
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(String theme, String language, Int32 width, Double scale, Double font) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LoadingFeedbackTests.cs:line 35
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:32.71]     OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(theme: "Pixel", language: "zh-CN", width: 420, scale: 2, font: 13) [FAIL]
+  失败 OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(theme: "Pixel", language: "zh-CN", width: 420, scale: 2, font: 13) [1 s]
+  错误消息:
+   System.InvalidOperationException : Sequence contains more than one element
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowMoreThanOneElementException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at OpticalSystemDesign.Tests.LoadingFeedbackTests.<>c__DisplayClass1_0.<<SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LoadingFeedbackTests.cs:line 59
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(String theme, String language, Int32 width, Double scale, Double font) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LoadingFeedbackTests.cs:line 35
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:34.29]     OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(theme: "Isekai", language: "en-US", width: 420, scale: 1.5, font: 13) [FAIL]
+  失败 OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(theme: "Isekai", language: "en-US", width: 420, scale: 1.5, font: 13) [1 s]
+  错误消息:
+   System.InvalidOperationException : Sequence contains more than one element
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowMoreThanOneElementException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at OpticalSystemDesign.Tests.LoadingFeedbackTests.<>c__DisplayClass1_0.<<SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LoadingFeedbackTests.cs:line 59
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(String theme, String language, Int32 width, Double scale, Double font) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LoadingFeedbackTests.cs:line 35
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:35.80]     OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(theme: "Dark", language: "en-US", width: 900, scale: 1.5, font: 18) [FAIL]
+  失败 OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(theme: "Dark", language: "en-US", width: 900, scale: 1.5, font: 18) [1 s]
+  错误消息:
+   System.InvalidOperationException : Sequence contains more than one element
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowMoreThanOneElementException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at OpticalSystemDesign.Tests.LoadingFeedbackTests.<>c__DisplayClass1_0.<<SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LoadingFeedbackTests.cs:line 59
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.LoadingFeedbackTests.SlowLoadShowsNativeFeedbackAndFastLoadNeverFlashes(String theme, String language, Int32 width, Double scale, Double font) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LoadingFeedbackTests.cs:line 35
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:36.85]     OpticalSystemDesign.Tests.LoadingFeedbackTests.OverlapFailureAndCloseNeverLeaveStaleOrPrematurelyHiddenFeedback [FAIL]
+  失败 OpticalSystemDesign.Tests.LoadingFeedbackTests.OverlapFailureAndCloseNeverLeaveStaleOrPrematurelyHiddenFeedback [897 ms]
+  错误消息:
+   System.InvalidOperationException : Sequence contains more than one element
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowMoreThanOneElementException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at OpticalSystemDesign.Tests.LoadingFeedbackTests.<>c.<<OverlapFailureAndCloseNeverLeaveStaleOrPrematurelyHiddenFeedback>b__2_0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LoadingFeedbackTests.cs:line 103
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.LoadingFeedbackTests.OverlapFailureAndCloseNeverLeaveStaleOrPrematurelyHiddenFeedback() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LoadingFeedbackTests.cs:line 88
+--- End of stack trace from previous location ---
+结果文件: D:\optical system design\opticalsystem\validation\rechecks\2026-12-01\loading-feedback\targeted.trx
+
+失败!  - 失败:     6，通过:    56，已跳过:     0，总计:    62，持续时间: 48 s - OpticalSystemDesign.Tests.dll (net10.0)

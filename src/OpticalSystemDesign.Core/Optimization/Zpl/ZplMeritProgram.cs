@@ -5,15 +5,18 @@ using OpticalSystemDesign.Core.Services;
 
 namespace OpticalSystemDesign.Core.Optimization;
 
-/// <summary>A bounded, read-only subset of the documented ZPL merit-macro language.
+/// <summary>A bounded subset of the documented ZPL merit-macro language, with isolated optical writes.
 /// Parses the entire source before execution. Unknown statements/functions never become no-ops.</summary>
 public sealed partial class ZplMeritProgram
 {
     public const int MaximumSourceLength = 256_000;
     public const int MaximumOperations = 100_000;
     public const int MaximumOpticalQueries = 128;
-    private readonly IReadOnlyList<Statement> _statements;
-    private ZplMeritProgram(IReadOnlyList<Statement> statements) => _statements = statements;
+    private readonly CompiledCode _code;
+    private readonly bool _mutatesOptic;
+    private ZplMeritProgram(IReadOnlyList<Statement> statements, IReadOnlyDictionary<string, IReadOnlyList<Statement>> subroutines, int languageVersion, bool mutatesOptic)
+    { _code = CompiledCode.Create(statements, subroutines); LanguageVersion = languageVersion; _mutatesOptic = mutatesOptic; }
+    public int LanguageVersion { get; }
 
     public static ZplMeritProgram Compile(string source)
     {
@@ -21,22 +24,26 @@ public sealed partial class ZplMeritProgram
         var lines = source.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n');
         if (lines.Length > 4096) throw new ArgumentException("ZPL source exceeds the 4096-line limit.");
         var parser = new ProgramParser(lines);
-        return new(parser.Parse());
+        var statements = parser.Parse();
+        return new(statements, parser.Subroutines, parser.Advanced ? 2 : 1, parser.MutatesOptic);
     }
 
-    /// <summary>Only explicitly written OPTRETURN slots are returned. No file/process/UI access.</summary>
-    public IReadOnlyDictionary<int, double> Execute(Optic optic, IReadOnlyList<double> arguments)
+    /// <summary>Only explicitly written OPTRETURN slots are returned. Optical writes use a detached copy; no file/process/UI access.</summary>
+    public IReadOnlyDictionary<int, double> Execute(Optic optic, IReadOnlyList<double> arguments) => ExecuteDetailed(optic, arguments).Results;
+
+    public ZplMeritExecutionResult ExecuteDetailed(Optic optic, IReadOnlyList<double> arguments)
     {
         if (arguments.Count != 6 || arguments.Any(value => !double.IsFinite(value)))
             throw new ArgumentException("ZPL merit macros require six finite pass values.");
-        var state = new Execution(optic, arguments);
-        try { state.Run(_statements); } catch (EndProgram) { }
-        return new System.Collections.ObjectModel.ReadOnlyDictionary<int, double>(state.Results);
+        var state = new Execution(_mutatesOptic ? optic.Clone() : optic, arguments);
+        new Machine(_code, state).Run();
+        return new(new System.Collections.ObjectModel.ReadOnlyDictionary<int, double>(state.Results), state.Output.ToString());
     }
 
-    private readonly record struct Value(double Numeric = 0, string? Operand = null)
+    private readonly record struct Value(double Numeric = 0, string? Operand = null, string? Text = null)
     {
-        public double Number => Operand is null ? Numeric : throw new NotSupportedException("OCOD values are opaque and may only be assigned or passed to OPEV/OPEW.");
+        public double Number => Operand is null && Text is null ? Numeric : throw new NotSupportedException("This ZPL value is not numeric.");
+        public string String => Text ?? throw new ArgumentException("This ZPL value is not a string.");
     }
     private abstract record Expression { public abstract Value Read(Execution state); }
     private sealed record Constant(double Number) : Expression
@@ -49,16 +56,27 @@ public sealed partial class ZplMeritProgram
     private sealed record OperandCode(string Code) : Expression
     { public override Value Read(Execution state) { state.Tick(); return new(Operand: Code); } }
     private sealed record Unary(string Operator, Expression Child) : Expression
-    { public override Value Read(Execution state) { state.Tick(); var value = Child.Read(state).Number; return new(Finite(Operator == "-" ? -value : value)); } }
+    { public override Value Read(Execution state) { state.Tick(); var value = Child.Read(state).Number; return new(Finite(Operator == "!" ? value == 0 ? 1 : 0 : Operator == "-" ? -value : value)); } }
     private sealed record Binary(string Operator, Expression Left, Expression Right) : Expression
     {
         public override Value Read(Execution state)
         {
-            state.Tick(); var a = Left.Read(state).Number; var b = Right.Read(state).Number;
+            state.Tick(); var left = Left.Read(state); var right = Right.Read(state);
+            if (Operator == "+" && (left.Text is not null || right.Text is not null))
+                return new(Text: BoundedString(left.String + right.String));
+            if (Operator.StartsWith('$'))
+            {
+                var comparison = string.CompareOrdinal(left.String, right.String);
+                return new(Operator switch { "$==" => comparison == 0 ? 1 : 0, "$!=" => comparison != 0 ? 1 : 0,
+                    "$<" => comparison < 0 ? 1 : 0, "$>" => comparison > 0 ? 1 : 0,
+                    "$<=" => comparison <= 0 ? 1 : 0, "$>=" => comparison >= 0 ? 1 : 0, _ => throw new NotSupportedException(Operator) });
+            }
+            var a = left.Number; var b = right.Number;
             return new(Finite(Operator switch
             {
                 "+" => a + b, "-" => a - b, "*" => a * b, "/" => a / b,
-                "=" => a == b ? 1 : 0, "<>" => a != b ? 1 : 0, "<" => a < b ? 1 : 0, ">" => a > b ? 1 : 0,
+                "=" or "==" => a == b ? 1 : 0, "<>" or "!=" => a != b ? 1 : 0, "<" => a < b ? 1 : 0, ">" => a > b ? 1 : 0,
+                "&" => a != 0 && b != 0 ? 1 : 0, "|" => a != 0 || b != 0 ? 1 : 0, "^" => (a != 0) != (b != 0) ? 1 : 0,
                 "<=" => a <= b ? 1 : 0, ">=" => a >= b ? 1 : 0, _ => throw new NotSupportedException(Operator)
             }));
         }
@@ -79,6 +97,10 @@ public sealed partial class ZplMeritProgram
                 if (!string.IsNullOrEmpty(result.Error)) throw new InvalidOperationException($"ZPL {Name}({code}): {result.Error}");
                 return new(Finite(result.Value));
             }
+            if (Name == "SLEN") return new(values[0].String.Length);
+            if (Name == "SVAL") return new(double.TryParse(values[0].String, NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed)
+                ? Finite(parsed) : throw new ArgumentException("SVAL requires a finite invariant numeric string."));
+            if (RayFunctionNames.Contains(Name)) return new(state.ReadRay(Name, values.Select(value => value.Number).ToArray()));
             var numbers = values.Select(value => value.Number).ToArray();
             var optic = state.Optic; var unit = optic.LensLengthUnit.Millimeters();
             Domain.OpticalSurface Surface() => optic.SurfaceGroup.Items.FirstOrDefault(surface => surface.Number == Integer(numbers[0]))
@@ -106,7 +128,7 @@ public sealed partial class ZplMeritProgram
 
     private abstract record Statement(int Line) { public abstract void Run(Execution state); }
     private sealed record Assignment(int Line, string Name, Expression Value) : Statement(Line)
-    { public override void Run(Execution state) => state.Variables[Name] = Value.Read(state); }
+    { public override void Run(Execution state) => state.Assign(Name, Value.Read(state)); }
     private sealed record ReturnValue(int Line, Expression Slot, Expression Value) : Statement(Line)
     {
         public override void Run(Execution state)
@@ -137,7 +159,7 @@ public sealed partial class ZplMeritProgram
     private sealed record Terminate(int Line) : Statement(Line)
     { public override void Run(Execution state) => throw new EndProgram(); }
     private sealed class EndProgram : Exception;
-    private sealed class Execution(Optic optic, IReadOnlyList<double> arguments)
+    private sealed partial class Execution(Optic optic, IReadOnlyList<double> arguments)
     {
         private int _operations, _queries;
         public Optic Optic { get; } = optic;
@@ -173,7 +195,10 @@ public sealed partial class ZplMeritProgram
         ["NSUR"] = 0, ["NWAV"] = 0, ["PWAV"] = 0, ["THIC"] = 1, ["RADI"] = 1, ["CONI"] = 1, ["SDIA"] = 1,
         ["GLCX"] = 1, ["GLCY"] = 1, ["GLCZ"] = 1,
         ["PVHX"] = 0, ["PVHY"] = 0, ["PVPX"] = 0, ["PVPY"] = 0, ["PVEX"] = 0, ["PVEY"] = 0,
-        ["OPEV"] = 7, ["OPEW"] = 9
+        ["OPEV"] = 7, ["OPEW"] = 9, ["SLEN"] = 1, ["SVAL"] = 1
+        , ["RAYX"] = 1, ["RAYY"] = 1, ["RAYZ"] = 1, ["RAYL"] = 1, ["RAYM"] = 1, ["RAYN"] = 1,
+        ["RAGX"] = 1, ["RAGY"] = 1, ["RAGZ"] = 1, ["RAGL"] = 1, ["RAGM"] = 1, ["RAGN"] = 1,
+        ["RANX"] = 1, ["RANY"] = 1, ["RANZ"] = 1, ["RAYE"] = 0, ["RAYV"] = 0
     };
     private static string ValidateOperand(string code)
     {
@@ -184,6 +209,6 @@ public sealed partial class ZplMeritProgram
         return code;
     }
 
-    [GeneratedRegex("^[A-Za-z][A-Za-z0-9_]*$")]
+    [GeneratedRegex("^[A-Za-z][A-Za-z0-9_]*\\$?$")]
     private static partial Regex Identifier();
 }

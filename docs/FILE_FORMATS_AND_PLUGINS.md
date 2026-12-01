@@ -1,5 +1,13 @@
 # 文件格式与插件
 
+2026-12-01 MEMS 微镜及三维透镜阵列接入原生参数、编辑、几何和追迹，按需使用 STAROPT v50，早期文件门槛保留。原始 NSC 文件和资源字节不变，参数化实例不通过改变文件采样来放行。[支持范围](NONSEQUENTIAL_IMPORT.md) · [验证](../validation/rechecks/2026-12-01/nsc-geometry/README.md)
+
+2026-12-01 本地五项评价路径、扩展 ZPL 及真实构建全息光路按需使用 STAROPT v48／快照 schema 15，低版本夹带新数据拒绝，外部原行继续只读。UDOC 按用户选择使用本软件 API 重新编译程序；本机绑定不随工程传递，原厂 API EXE 二进制互换不在本实现范围。[实际范围](MERIT_EXTENSIONS_2026-12-01.md) · [API 与示例](USER_OPERAND_API.md)
+
+2026-12-01 纯非序列光栅、透镜逐面理想膜、角度体散射及停用朗伯参数接入原生工程，按需使用 STAROPT v49。体散射数据库采用带明确事件声明的 STARRDB v5；原始 ZMX 与引用资源字节不改写。[导入范围](NONSEQUENTIAL_IMPORT.md) · [格式契约](STAROPT_FILE_FORMAT.md)
+
+2026-12-01 非序列矩形／彩色探测器参数 17 映射为原生镜像模式，非零值按需使用 STAROPT v47；不改变源文件字节或光线数据库格式。彩色探测器未使用的第 11 参数不再误用为矩形探测器的 PSF 开关。[导入范围](NONSEQUENTIAL_IMPORT.md) · [格式契约](STAROPT_FILE_FORMAT.md)
+
 2026-11-30 纯非序列单色标量 PSF 导入保留原波长号，按实际光程及逐像素中心累加整面波元；相位通道独立于 Jones，原文件关闭偏振时不自动加入偏振 Fresnel 损耗。PSF 参数使用 STAROPT v45，含几何相位的光线数据库使用 STARRDB v4，旧协议仍按需读取和写出。[导入范围](NONSEQUENTIAL_IMPORT.md) · [格式契约](STAROPT_FILE_FORMAT.md)
 
 2026-11-30 纯非序列导入补齐色温的 CIE 颜色积分／发射谱拟合，以及折射标准透镜的独立净半径、机械半径、平面环带与锥形边缘。独立后机械半径按需保存 STAROPT v43，旧值省略时保持原有共同机械半径。仍有未映射设置的原始示例保留实际限制。[功能范围](NONSEQUENTIAL_IMPORT.md) · [格式契约](STAROPT_FILE_FORMAT.md)

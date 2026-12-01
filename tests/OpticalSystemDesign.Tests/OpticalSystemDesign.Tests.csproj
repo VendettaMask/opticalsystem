@@ -104,6 +104,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="../../tools/OpticalSystemDesign.UserOperandSample/OpticalSystemDesign.UserOperandSample.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\..\src\OpticalSystemDesign.App\OpticalSystemDesign.App.csproj" />
     <ProjectReference Include="..\..\src\OpticalSystemDesign.Application\OpticalSystemDesign.Application.csproj" />
     <ProjectReference Include="..\..\src\OpticalSystemDesign.Core\OpticalSystemDesign.Core.csproj" />

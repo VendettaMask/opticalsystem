@@ -93,6 +93,9 @@ public sealed class AnalysisCatalog
         "Partially Coherent Image Analysis",
         "Extended Diffraction Image Analysis",
         "Jones Pupil",
+        "Surface Sag Table", "Surface Sag", "Surface Curvature", "Surface Slope",
+        "Surface Sag Cross Section", "Surface Curvature Cross Section", "Surface Slope Cross Section",
+        "Surface Phase", "Surface Phase Slope", "Surface Phase Cross Section", "Surface Phase Slope Cross Section",
         "Polarization Ray Trace", "Polarization Pupil Map", "Polarization Transmission",
         "Polarization Phase Aberration", "Transmission Fan",
         SurfaceCoatingAnalysis.Spectrum, SurfaceCoatingAnalysis.Transmission, SurfaceCoatingAnalysis.Reflection, SurfaceCoatingAnalysis.Phase,
@@ -196,6 +199,8 @@ public sealed class AnalysisCatalog
             "Partially Coherent Image Analysis" => new PartiallyCoherentImageAnalysis(_optic),
             "Extended Diffraction Image Analysis" => new ExtendedDiffractionImageAnalysis(_optic),
             "Jones Pupil" => new JonesPupilAnalysis(_optic),
+            _ when Enum.GetValues<SurfaceAnalysisKind>().Any(k => SurfaceAnalysis.Key(k) == name)
+                => new SurfaceAnalysis(_optic, Enum.GetValues<SurfaceAnalysisKind>().Single(k => SurfaceAnalysis.Key(k) == name)),
             "Polarization Ray Trace" => new PolarizationAnalysis(_optic, PolarizationAnalysisKind.RayTrace),
             "Polarization Pupil Map" => new PolarizationAnalysis(_optic, PolarizationAnalysisKind.PupilMap),
             "Polarization Transmission" => new PolarizationAnalysis(_optic, PolarizationAnalysisKind.Transmission),

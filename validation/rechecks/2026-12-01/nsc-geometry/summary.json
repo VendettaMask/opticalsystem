@@ -1,0 +1,180 @@
+﻿{
+    "Date":  "2026-12-01",
+    "Scope":  "Exact finite MEMS mirrors and disjoint live-template ordinary-lens arrays",
+    "Files":  106,
+    "PureFiles":  64,
+    "PreviousExecutablePureFiles":  24,
+    "ExecutablePureFiles":  26,
+    "PendingPureFiles":  38,
+    "OriginalSourceHashesMatched":  106,
+    "NewExecutableFiles":  [
+                               "Geometry Creation/Array Example 1-  a three-dimensional array of lenses.ZMX",
+                               "Miscellaneous/MEMS device.zmx"
+                           ],
+    "OriginalSavedCountTraces":  [
+                                     {
+                                         "File":  "Miscellaneous/MEMS device.zmx",
+                                         "SourceRays":  100000,
+                                         "TotalBranchCount":  100000,
+                                         "TotalSegmentCount":  197338,
+                                         "EnergyBalance":  {
+                                                               "SourcePowerWatts":  0.9999999999980838,
+                                                               "DetectorPowerWatts":  0.974889999998198,
+                                                               "AbsorbedPowerWatts":  0,
+                                                               "EscapedPowerWatts":  0.025109999999999147,
+                                                               "TruncatedPowerWatts":  0,
+                                                               "AccountedPowerWatts":  0.9999999999981972
+                                                           },
+                                         "DetectorFrames":  [
+                                                                {
+                                                                    "DetectorName":  "6 NSC_DETE",
+                                                                    "TotalPowerWatts":  0.2973300000000005
+                                                                },
+                                                                {
+                                                                    "DetectorName":  "7 NSC_DETE",
+                                                                    "TotalPowerWatts":  0.07997000000000014
+                                                                },
+                                                                {
+                                                                    "DetectorName":  "8 NSC_DETE",
+                                                                    "TotalPowerWatts":  0.5975900000000005
+                                                                }
+                                                            ]
+                                     },
+                                     {
+                                         "File":  "Geometry Creation/Array Example 1-  a three-dimensional array of lenses.ZMX",
+                                         "SourceRays":  0,
+                                         "TotalBranchCount":  0,
+                                         "TotalSegmentCount":  0,
+                                         "EnergyBalance":  {
+                                                               "SourcePowerWatts":  0,
+                                                               "DetectorPowerWatts":  0,
+                                                               "AbsorbedPowerWatts":  0,
+                                                               "EscapedPowerWatts":  0,
+                                                               "TruncatedPowerWatts":  0,
+                                                               "AccountedPowerWatts":  0
+                                                           },
+                                         "DetectorFrames":  [
+
+                                                            ]
+                                     }
+                                 ],
+    "GeometryOnlyControl":  {
+                                "File":  "Geometry Creation/Array Example 1-  a three-dimensional array of lenses.ZMX",
+                                "SavedSourceRays":  0,
+                                "IndependentlyProbedInstances":  30,
+                                "OriginalSourcesAdded":  false
+                            },
+    "Tests":  {
+                  "BroadScope":  254,
+                  "Passed":  254,
+                  "Failed":  0,
+                  "Skipped":  0,
+                  "NewFeatureCases":  16,
+                  "CurrentBuildUi":  27,
+                  "CurrentBuildUiPassed":  27,
+                  "Runs":  [
+                               {
+                                   "Run":  "geometry-focused.trx",
+                                   "Total":  12,
+                                   "Passed":  11,
+                                   "Failed":  1
+                               },
+                               {
+                                   "Run":  "geometry-integration.trx",
+                                   "Total":  15,
+                                   "Passed":  15,
+                                   "Failed":  0
+                               },
+                               {
+                                   "Run":  "geometry-current-build.trx",
+                                   "Total":  254,
+                                   "Passed":  254,
+                                   "Failed":  0
+                               },
+                               {
+                                   "Run":  "geometry-final.trx",
+                                   "Total":  254,
+                                   "Passed":  254,
+                                   "Failed":  0
+                               },
+                               {
+                                   "Run":  "geometry-final-ui.trx",
+                                   "Total":  27,
+                                   "Passed":  27,
+                                   "Failed":  0
+                               }
+                           ]
+              },
+    "BinaryIdentities":  {
+                             "OpticalSystemDesign.Core.dll":  {
+                                                                  "ProductSha256":  "c155c9917d5d92889925c1cd037de18c3edc0c7fcf7b10d52095cb17222710eb",
+                                                                  "TestSha256":  "c155c9917d5d92889925c1cd037de18c3edc0c7fcf7b10d52095cb17222710eb",
+                                                                  "Equal":  true
+                                                              },
+                             "OpticalSystemDesign.Application.dll":  {
+                                                                         "ProductSha256":  "91d65e48b7f3bcca8e119c01343b2c513ca52ecc33ba16d85ac5e72661e1c920",
+                                                                         "TestSha256":  "91d65e48b7f3bcca8e119c01343b2c513ca52ecc33ba16d85ac5e72661e1c920",
+                                                                         "Equal":  true
+                                                                     },
+                             "OpticalSystemDesign.App.dll":  {
+                                                                 "ProductSha256":  "14ec2f6929d2d7864fc3541c1f747e0cd4b0c952def98ecccec94ba5684f49e2",
+                                                                 "TestSha256":  "14ec2f6929d2d7864fc3541c1f747e0cd4b0c952def98ecccec94ba5684f49e2",
+                                                                 "Equal":  true
+                                                             }
+                         },
+    "BroadBinaryIdentities":  {
+                                  "OpticalSystemDesign.Core.dll":  {
+                                                                       "ProductSha256":  "c155c9917d5d92889925c1cd037de18c3edc0c7fcf7b10d52095cb17222710eb",
+                                                                       "TestSha256":  "c155c9917d5d92889925c1cd037de18c3edc0c7fcf7b10d52095cb17222710eb",
+                                                                       "Equal":  true
+                                                                   },
+                                  "OpticalSystemDesign.Application.dll":  {
+                                                                              "ProductSha256":  "91d65e48b7f3bcca8e119c01343b2c513ca52ecc33ba16d85ac5e72661e1c920",
+                                                                              "TestSha256":  "91d65e48b7f3bcca8e119c01343b2c513ca52ecc33ba16d85ac5e72661e1c920",
+                                                                              "Equal":  true
+                                                                          },
+                                  "OpticalSystemDesign.App.dll":  {
+                                                                      "ProductSha256":  "f8c556d6355350b1d4c3d4f42f8193aa47904e80742d5ebde35c00066cfa994d",
+                                                                      "TestSha256":  "f8c556d6355350b1d4c3d4f42f8193aa47904e80742d5ebde35c00066cfa994d",
+                                                                      "Equal":  true
+                                                                  }
+                              },
+    "BroadComputationBinariesUnchanged":  true,
+    "Prepare":  {
+                    "Action":  "Prepare",
+                    "RepositoryRoot":  "D:\\optical system design\\opticalsystem",
+                    "Executable":  "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+                    "ProductVersion":  "1.0.4+e134d429a915e04027b56e4974e106e6be99825c",
+                    "BuiltUtc":  "2026-12-01T05:40:26.9488586Z",
+                    "Samples":  95,
+                    "Windows":  464,
+                    "AlreadyRunning":  false,
+                    "Rebuilt":  true
+                },
+    "Verify":  {
+                   "Action":  "ScopedVerify",
+                   "Method":  "Assert-LocalDesktopReceipt and exact source fingerprint, with build lock and read-only payload handles",
+                   "RepositoryRoot":  "D:\\optical system design\\opticalsystem",
+                   "BuiltUtc":  "2026-12-01T05:40:26.9488586Z",
+                   "Samples":  95,
+                   "Windows":  464,
+                   "InputsSha256":  "a089def5ce2fe63d69a3a738c9606e27d0955335bb0b056d4e3082b88b827aab"
+               },
+    "ProjectFeatureVersion":  50,
+    "DatabaseFormatUnchanged":  true,
+    "FullPrecisionMatrixRun":  false,
+    "IndependentVendorNumericalParity":  "Not captured",
+    "ManagedCpu":  true,
+    "Notes":  [
+                  "MEMS original completed all 100000 saved rays; all three original detectors received power.",
+                  "The second original contains geometry only. Its 30 real instances were independently probed; zero saved sources were not converted into a nonzero original ray-count claim.",
+                  "Array axes, polynomial spacing, tilt, exact lens boundaries, material and parent hit identities use the live template.",
+                  "Whole-scene parametric instances retain the 100000 object budget; one lens array is capped at 1000. Potentially overlapping instances and unsupported template physics remain rejected.",
+                  "A tilted instance is compared to the identical individual refracting lens under rigid coordinate transforms. Template mutation invalidates cached bounds.",
+                  "Initial test fixture incorrectly assumed absorbing BK7 had unit throughput. An Air control isolates geometry; production absorption and tolerances were unchanged.",
+                  "Early compilation found a local variable name collision, subsequently fixed. One build encountered the user-running application; it was not closed by the agent. The user then closed it.",
+                  "An intermediate build collided with another compiler holding a shared laboratory DLL. Final checks use the local build lock and BuildProjectReferences=false.",
+                  "The 254-pass frozen run is geometry-final.trx. A concurrent unrelated App update after it required the current UI follow-up; Core and Application remain byte-identical to the broad run. Current product/test identities match, and repeated UI cases are not added to the distinct count.",
+                  "106 original hashes are preserved. No commit, push, packaging, vendor runtime or complete precision matrix was performed."
+              ]
+}

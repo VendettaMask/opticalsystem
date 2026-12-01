@@ -1,0 +1,1976 @@
+﻿[
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 3, total: 1, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004)",
+        "Outcome":  "Failed",
+        "Duration":  "00:00:00.0003017",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 3, power: 1)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0193872",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"polarization\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002186",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"component\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0004269",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 2, total: 1, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004)",
+        "Outcome":  "Failed",
+        "Duration":  "00:00:00.0002482",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.NativeEditingUndoProjectVersionAndLegacyDatabaseReplayRetainTheMode",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.3873184",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"psf\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0000774",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"coherence\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0019327",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.MirroringPreservesEverySpectralBandAndTheirRelativeDisplayColors",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0044037",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 5, total: 2, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004)",
+        "Outcome":  "Failed",
+        "Duration":  "00:00:00.0002856",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 1, total: 1, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0)",
+        "Outcome":  "Failed",
+        "Duration":  "00:00:00.0614680",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 1.5)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003404",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 4, total: 2, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0)",
+        "Outcome":  "Failed",
+        "Duration":  "00:00:00.0002470",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 6, power: 4)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0004939",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 0, total: 1, cells: [29], angles: [28], cx: 1.2, cy: 0.80000000000000004, rx: 0, ry: 0)",
+        "Outcome":  "Failed",
+        "Duration":  "00:00:00.0002431",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: -1)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0030450",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AngularLimitsDoNotRenormalizeTheMirroredPower",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003247",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 6, total: 4, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004)",
+        "Outcome":  "Failed",
+        "Duration":  "00:00:00.0007956",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 7)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002233",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.CopyingANonabsorbingDetectorDoesNotMultiplyPowerPropagatedToTheNextDetector",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0021474",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.ColorDetectorsIgnoreTheirUnusedEleventhSlotInsteadOfStartingPsf",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0009548",
+        "Run":  "mirror-focused.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"coherence\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0016736",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"component\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002342",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"psf\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0000735",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 6, total: 4, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0007128",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.ColorDetectorsIgnoreTheirUnusedEleventhSlotInsteadOfStartingPsf",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0008768",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 3, total: 1, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003347",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.MirroringPreservesEverySpectralBandAndTheirRelativeDisplayColors",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0041408",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 2, total: 1, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003165",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Light\", language: \"zh-CN\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:03.0380186",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 0, total: 1, cells: [29], angles: [28], cx: 1.2, cy: 0.80000000000000004, rx: 0, ry: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003093",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 5, total: 2, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003778",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 7)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002236",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 4, total: 2, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002963",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AngularLimitsDoNotRenormalizeTheMirroredPower",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002821",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.CopyingANonabsorbingDetectorDoesNotMultiplyPowerPropagatedToTheNextDetector",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0019924",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 3, power: 1)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0015483",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 1, total: 1, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0420441",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.NativeEditingUndoProjectVersionAndLegacyDatabaseReplayRetainTheMode",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.3771407",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 6, power: 4)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003286",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Dark\", language: \"en-US\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.5934337",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"polarization\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0001845",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Light\", language: \"ja-JP\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:05.7374614",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: -1)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0022179",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 1.5)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002876",
+        "Run":  "mirror-integration.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonAbsorbingDetectorRecordsPowerAndAllowsRayToReachFollowingDetector",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0017947",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(theme: \"Dark\", language: \"ja-JP\", scaling: 1.5, sourceView: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:04.3293763",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorViewerTests.NativeAndBeforeAfterComputedPixelsUseIdenticalScientificPlotGeometry",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.8113493",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0016054",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SequentialConversionPreservesCementedGlassGroupAsSharedInterfaces",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0311221",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateAcceptsLongReferenceChainThroughIndexedGraphPass",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0059737",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.VariableCellsImportCurrentValuesAndKeepTheOriginalFlags",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0024993",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Dark\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.5051490",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 5, total: 2, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003583",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 23)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0021737",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ParameterPickupColumnZeroUsesTheSameParameterInsteadOfItsStaleCache",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0004863",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.FresnelChildrenInheritOneScalarCarrierAndUseThePhysicalIndexForOpticalPath",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0017170",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnknownScatteringPhaseIsBlockedAndDisabledScatteringDataIsRetained",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0007838",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CircularAngularPupilProducesTheAnalyticalAiryProfile",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.2266797",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(theme: \"Light\", language: \"zh-CN\", scaling: 1, sourceView: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:02.7948730",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SourceSpectrumSamplingAndCrystalBranchSelectionMatchTheNativePrescription",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0141324",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RepairedBundledScenesTraceWithFunctionalSamplingAndReopenTheirNativeSnapshots",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.2627409",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 4, total: 2, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003662",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase(kind: \"phase\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0118120",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(theme: \"Isekai\", language: \"en-US\", scaling: 2, sourceView: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:02.9680634",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"wavelength\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003601",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorAndSurfaceSourceBudgetsRejectUnsafeDocuments",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005345",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.MalformedOrMissingFileOnlyShowsTheShortFailureMessageAndPreservesTheScene(missing: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.1714829",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: \"ABSORB\", expected: Absorbing)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0023543",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 3, power: 1)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0015155",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(theme: \"Dark\", language: \"ja-JP\", scaling: 1.5, sourceView: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:04.7892440",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_CBLK\", parameters: \"NSOD 1 2\\nNSOD 2 3\\nNSOD 3 2\\n\", firstZ: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0006966",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.InvalidPolygonResourcesDoNotPublishPartialScenes(fault: \"missing-vertex\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0062358",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"ImportZemaxAsync\", cancel: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.6671857",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 3, total: 1, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003878",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere(nx: 7, ny: 9)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0076006",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionHonorsCancellation",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005890",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"OpenAsync\", cancel: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.0913887",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.AnalysisAndLayoutSessionsRemainIndependent",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.1612578",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.TaperedVolumesUseExactCapsAndRuledSides(type: \"NSC_CBLK\", parameters: \"NSOD 1 2\\nNSOD 2 4\\nNSOD 3 3\\n\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0037666",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(theme: \"Isekai\", language: \"en-US\", scaling: 2, sourceView: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:03.2573756",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SeededRectangleSourceIsDeterministic",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0036217",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.MalformedOrMissingFileOnlyShowsTheShortFailureMessageAndPreservesTheScene(missing: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.1723219",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.InvalidPolygonResourcesDoNotPublishPartialScenes(fault: \"open-volume\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0278326",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 6, power: 4)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003199",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SobolDirectionsHaveKnownPointsAndDyadicStratification",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0022376",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere(nx: 64, ny: 64)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0631999",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StarOptVersionOneMigratesToEmptyIndependentScene",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0156341",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(theme: \"Light\", language: \"zh-CN\", scaling: 1, sourceView: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:02.4748294",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.ExactCancellationAndInvalidSelectionsHaveNoFabricatedPhase",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0013993",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"editor\", cancel: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.5405073",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PixelCentreScalarPhaseUsesOpticalPathAndDoesNotPretendToBeAJonesComponent",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0011067",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Light\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.5132255",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 30)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0794130",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SwitchingModesDoesNotDirtyOrConvertScene",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0009310",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.EveryBundledFileUsesLosslessNscInspectionAndReportsItsActualImportBoundary",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.3919315",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"editor\", cancel: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.0122260",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.ChromaticityAndD65ModelsRetainTheirRequestedColor",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0024586",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfSwitchDoesNotEnableJonesFresnelLossesOrAlterGeometry",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0795023",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.ExplicitSourceSpectrumOverridesTheSystemWavelengthAndDrivesActualDetectorBands(mode: 4)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0016200",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Light\", language: \"ja-JP\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:02.8826855",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OrdinaryPolarizationStillAllowsStochasticPowerTracingWhenPsfIsOff",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0407229",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: -1)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0055283",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceTransformUsesStableIdsAndZyxRotationChain",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002242",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: \"MIRROR\", expected: Reflective)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0007222",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Box)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005622",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.BlackbodyDiscreteWeightsStayFiniteAndUseWavelengthRadiance(temperature: 1000000000)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003978",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: -179)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0006259",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.BlackbodyDiscreteWeightsStayFiniteAndUseWavelengthRadiance(temperature: 5000)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0001583",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.ExplicitSourceSpectrumOverridesTheSystemWavelengthAndDrivesActualDetectorBands(mode: 7)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0080439",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase(kind: \"carrier\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0013078",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.FrontOnlyDetectorIgnoresBacksideRay",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003990",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase(kind: \"group\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0014817",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.CommentsRelativeReferencesAndPointSourcesPreserveWorldCoordinatesAndPower",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0312878",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"autoOpen\", cancel: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:03.0406016",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitLayoutSessionIsCreatedOnceAndReusedUntilSceneChanges",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0218843",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 2, total: 1, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003647",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.SupportedSceneImportsAllObjectsWithoutAnInspectionWindowAndCanBeUndone",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0792642",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseDisplayKeepsWrappedAnglesHolesAndRawCsvMetadata",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0119808",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.InvalidPolygonResourcesDoNotPublishPartialScenes(fault: \"invalid-flag\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0054500",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.NativeTrueColorRgbIsRecoveredFromItsActualTristimulusData",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0563135",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.ScalarPhaseSamplingSurvivesDatabaseReplayWithoutEnablingJonesTransport",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0059794",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.EveryCategoryEntrySelectsItsOwnOriginalFile",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.3055520",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CancelledFieldsAreNotAmplifiedFromRoundoffToFullPower",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0049316",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase(kind: \"medium\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0017088",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Dark\", language: \"en-US\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.9519169",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"polarization\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005297",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceCyclesAndReferencedDeletesAreRejectedWithoutMutation",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0038597",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: -3)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0043687",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Light\", language: \"zh-CN\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:02.9352288",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.InvalidMaterialEditRollsBackAndSingleUndoRestoresAdd",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0039154",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Sphere)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002394",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.CompoundTiltUsesPolarProjection",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0017412",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.NativeEditingUndoProjectVersionAndLegacyDatabaseReplayRetainTheMode",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.1994433",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.CroppedAngularRangeAndCornerPixelsRetainTheirPhysicalArea",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0001441",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 1, total: 1, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0503371",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.OrdinaryRectangularDetectorsRetainSupportedPolarizationComponents",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005826",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.1368805",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.DuplicateEditorWavelengthNumbersSelectTheSamePhysicalPsfBin",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.2331052",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.VisualizationDrawsEscapedSourceOnlyLayoutRays",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0153064",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: 3)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0531060",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NewTracerTerminatesMirrorCavityAtMaximumSegments",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0008932",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AngularLimitsDoNotRenormalizeTheMirroredPower",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003515",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfWorkAndCancellationUseBoundedSceneWideControls",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005160",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"coherence\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0006786",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateDetectsReferenceAndContainmentCyclesWithIndexedGraphPass",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003740",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorPixelWavelengthBudgetRejectsUnsafeDocuments",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003808",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 1.5)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003122",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.PolygonResourcesResolveFromDataFoldersEmbedExactFacesAndSurviveSourceRemoval",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.1462024",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.ClosingTheOwnerDuringReadingCancelsWithoutApplyingOrOpeningADialog",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0754652",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 7)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002103",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StandardLensProducesTwoSolidBoundaryHitsAndReachesDetector",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0007901",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.ColorDetectorsIgnoreTheirUnusedEleventhSlotInsteadOfStartingPsf",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005901",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_SPHE\", parameters: \"NSOD 1 2\\nNSOD 2 1\\n\", firstZ: -2)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005126",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DocumentCollectionsDoNotExposeMutableBackingLists",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003134",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.TaperedVolumesUseExactCapsAndRuledSides(type: \"NSC_SLEN\", parameters: \"NSOD 1 0\\nNSOD 2 0\\nNSOD 3 2\\nNSOD 4 2\\nNSOD 5 4\\n\"···)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0015345",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"zh-CN\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:03.0726836",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_SLEN\", parameters: \"NSOD 1 0\\nNSOD 2 0\\nNSOD 3 2\\nNSOD 4 2\\nNSOD 5 3\\n\"···, firstZ: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0009456",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.RefreshLayoutSessionRetracesEvenWhenCurrentSessionIsValid",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0205073",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"ja-JP\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:04.0685874",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StaleLayoutRaysAreHiddenUntilExplicitlyRequested",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.3090997",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"component\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003489",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Cylinder)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0013426",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.PackagedCatalogIncludesAllSourceCategoriesWithOriginalBytesAndUniqueActions",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0122636",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionDoesNotAllocateEmptyWavelengthPlanes",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0011102",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 0, total: 1, cells: [29], angles: [28], cx: 1.2, cy: 0.80000000000000004, rx: 0, ry: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003956",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 179)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002542",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitSequentialConversionCreatesIndependentLensAndDetectorWithoutSource",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0087790",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"psf\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0000735",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"polarization\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002068",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Dark\", language: \"en-US\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.1941792",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0047358",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.LumenSourcesConvertThroughTheSelectedSpectrumAndRejectInvisiblePower",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0258169",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.MirroringPreservesEverySpectralBandAndTheirRelativeDisplayColors",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0045305",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere(nx: 1, ny: 1)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0001760",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"OpenAsync\", cancel: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.9636341",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"ImportZemaxAsync\", cancel: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.3647115",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.IndependentSourcesDoNotInterfereAndPsfNormalizationDoesNotDependOnTheOrdinaryPixelCheckbox",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0014080",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SourceRadialSamplesAreDefensivelyCopied",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0007983",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonSequentialVisualizationReadsIndependentObjectsAndTraceTree",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0339730",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.CopyingANonabsorbingDetectorDoesNotMultiplyPowerPropagatedToTheNextDetector",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005289",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.BlackbodyDiscreteWeightsStayFiniteAndUseWavelengthRadiance(temperature: 10)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0000198",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"index\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0001347",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.ReferencedSourceAssetsAreLocatedInTheObjectsDataTreeWithoutEnablingIncompleteSources",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0137235",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 6, total: 4, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0007265",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.5007190",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ObjectHeaderAssetsAndInvalidReferencesAreDiagnosedWithoutPartialScenePublication",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0079726",
+        "Run":  "mirror-regression.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorViewerTests.NativeAndBeforeAfterComputedPixelsUseIdenticalScientificPlotGeometry",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.8040233",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.BlackbodyDiscreteWeightsStayFiniteAndUseWavelengthRadiance(temperature: 1000000000)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0004051",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfWorkAndCancellationUseBoundedSceneWideControls",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005981",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceTransformUsesStableIdsAndZyxRotationChain",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002322",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"polarization\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002246",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.ExactCancellationAndInvalidSelectionsHaveNoFabricatedPhase",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0014446",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitLayoutSessionIsCreatedOnceAndReusedUntilSceneChanges",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0252104",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SourceRadialSamplesAreDefensivelyCopied",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0008412",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere(nx: 7, ny: 9)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0075991",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SwitchingModesDoesNotDirtyOrConvertScene",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0010064",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ParameterPickupColumnZeroUsesTheSameParameterInsteadOfItsStaleCache",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0004843",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 3, total: 1, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003839",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: \"ABSORB\", expected: Absorbing)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0020540",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.CommentsRelativeReferencesAndPointSourcesPreserveWorldCoordinatesAndPower",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0310736",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Light\", language: \"zh-CN\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:02.9970942",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"OpenAsync\", cancel: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.2503581",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorAndSurfaceSourceBudgetsRejectUnsafeDocuments",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0004982",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.TaperedVolumesUseExactCapsAndRuledSides(type: \"NSC_SLEN\", parameters: \"NSOD 1 0\\nNSOD 2 0\\nNSOD 3 2\\nNSOD 4 2\\nNSOD 5 4\\n\"···)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0015154",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.CopyingANonabsorbingDetectorDoesNotMultiplyPowerPropagatedToTheNextDetector",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005374",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Dark\", language: \"en-US\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.9231756",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.IndependentSourcesDoNotInterfereAndPsfNormalizationDoesNotDependOnTheOrdinaryPixelCheckbox",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0014495",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(theme: \"Isekai\", language: \"en-US\", scaling: 2, sourceView: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:02.9537030",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 4, total: 2, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0006840",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"editor\", cancel: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.0449575",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 3, power: 1)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0017410",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OrdinaryPolarizationStillAllowsStochasticPowerTracingWhenPsfIsOff",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0392742",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(theme: \"Light\", language: \"zh-CN\", scaling: 1, sourceView: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:02.7564139",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.ScalarPhaseSamplingSurvivesDatabaseReplayWithoutEnablingJonesTransport",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0058533",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnknownScatteringPhaseIsBlockedAndDisabledScatteringDataIsRetained",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0008703",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Dark\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.5011169",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionDoesNotAllocateEmptyWavelengthPlanes",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0011775",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateAcceptsLongReferenceChainThroughIndexedGraphPass",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0062095",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 0, total: 1, cells: [29], angles: [28], cx: 1.2, cy: 0.80000000000000004, rx: 0, ry: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0006822",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 30)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0802603",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere(nx: 1, ny: 1)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0001783",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SequentialConversionPreservesCementedGlassGroupAsSharedInterfaces",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0325304",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.ExplicitSourceSpectrumOverridesTheSystemWavelengthAndDrivesActualDetectorBands(mode: 7)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0077626",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.ReferencedSourceAssetsAreLocatedInTheObjectsDataTreeWithoutEnablingIncompleteSources",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0079143",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.InvalidPolygonResourcesDoNotPublishPartialScenes(fault: \"invalid-flag\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0027716",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.NativeTrueColorRgbIsRecoveredFromItsActualTristimulusData",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0357314",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"ImportZemaxAsync\", cancel: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.3232797",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.PolygonResourcesResolveFromDataFoldersEmbedExactFacesAndSurviveSourceRemoval",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.1697890",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PixelCentreScalarPhaseUsesOpticalPathAndDoesNotPretendToBeAJonesComponent",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0012154",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Sphere)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002884",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionHonorsCancellation",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0006656",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CircularAngularPupilProducesTheAnalyticalAiryProfile",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0523554",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.PackagedCatalogIncludesAllSourceCategoriesWithOriginalBytesAndUniqueActions",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0116476",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.VisualizationDrawsEscapedSourceOnlyLayoutRays",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0165433",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.ColorDetectorsIgnoreTheirUnusedEleventhSlotInsteadOfStartingPsf",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0006041",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StaleLayoutRaysAreHiddenUntilExplicitlyRequested",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.3136738",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"ja-JP\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:04.5776317",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 23)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0022084",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"index\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0001308",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere(nx: 64, ny: 64)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0656743",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 2, total: 1, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003377",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SobolDirectionsHaveKnownPointsAndDyadicStratification",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0023834",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_CBLK\", parameters: \"NSOD 1 2\\nNSOD 2 3\\nNSOD 3 2\\n\", firstZ: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0006642",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: 3)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0529172",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.TaperedVolumesUseExactCapsAndRuledSides(type: \"NSC_CBLK\", parameters: \"NSOD 1 2\\nNSOD 2 4\\nNSOD 3 3\\n\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0043937",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 1, total: 1, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0508355",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NewTracerTerminatesMirrorCavityAtMaximumSegments",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0008160",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.InvalidMaterialEditRollsBackAndSingleUndoRestoresAdd",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0041944",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Light\", language: \"ja-JP\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:02.8553164",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.MirroringPreservesEverySpectralBandAndTheirRelativeDisplayColors",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0054382",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(theme: \"Dark\", language: \"ja-JP\", scaling: 1.5, sourceView: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:04.8540145",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 6, power: 4)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003475",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"OpenAsync\", cancel: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.9842139",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceCyclesAndReferencedDeletesAreRejectedWithoutMutation",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0038831",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 6, total: 4, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0007955",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"component\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002472",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.SupportedSceneImportsAllObjectsWithoutAnInspectionWindowAndCanBeUndone",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0812937",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.CroppedAngularRangeAndCornerPixelsRetainTheirPhysicalArea",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0001347",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"autoOpen\", cancel: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:03.2238802",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase(kind: \"group\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0013921",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase(kind: \"medium\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0018711",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 1.5)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003375",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.EveryCategoryEntrySelectsItsOwnOriginalFile",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.2990305",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"psf\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0001066",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Dark\", language: \"en-US\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:02.0151826",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.MalformedOrMissingFileOnlyShowsTheShortFailureMessageAndPreservesTheScene(missing: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.1798935",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.ClosingTheOwnerDuringReadingCancelsWithoutApplyingOrOpeningADialog",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0802558",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AngularLimitsDoNotRenormalizeTheMirroredPower",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003902",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_SPHE\", parameters: \"NSOD 1 2\\nNSOD 2 1\\n\", firstZ: -2)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0004878",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(theme: \"Dark\", language: \"ja-JP\", scaling: 1.5, sourceView: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:04.2327721",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Cylinder)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0014959",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: \"coherence\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0007775",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StandardLensProducesTwoSolidBoundaryHitsAndReachesDetector",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0008646",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorPixelWavelengthBudgetRejectsUnsafeDocuments",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0004112",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonAbsorbingDetectorRecordsPowerAndAllowsRayToReachFollowingDetector",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0019159",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.DuplicateEditorWavelengthNumbersSelectTheSamePhysicalPsfBin",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.2391256",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: -1)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0032165",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.ChromaticityAndD65ModelsRetainTheirRequestedColor",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0031785",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: -3)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0068291",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"ImportZemaxAsync\", cancel: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.5050957",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CancelledFieldsAreNotAmplifiedFromRoundoffToFullPower",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0052746",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.EveryBundledFileUsesLosslessNscInspectionAndReportsItsActualImportBoundary",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.3963712",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.RefreshLayoutSessionRetracesEvenWhenCurrentSessionIsValid",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0225460",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.InvalidPolygonResourcesDoNotPublishPartialScenes(fault: \"open-volume\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0183765",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.NativeEditingUndoProjectVersionAndLegacyDatabaseReplayRetainTheMode",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.2078876",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase(kind: \"phase\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0124261",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"editor\", cancel: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.5657219",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RepairedBundledScenesTraceWithFunctionalSamplingAndReopenTheirNativeSnapshots",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.2772626",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"zh-CN\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:04.3299724",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SourceSpectrumSamplingAndCrystalBranchSelectionMatchTheNativePrescription",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0068647",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfSwitchDoesNotEnableJonesFresnelLossesOrAlterGeometry",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0826519",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.FresnelChildrenInheritOneScalarCarrierAndUseThePhysicalIndexForOpticalPath",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0016644",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitSequentialConversionCreatesIndependentLensAndDetectorWithoutSource",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0086279",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"polarization\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005552",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonSequentialVisualizationReadsIndependentObjectsAndTraceTree",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0297826",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: \"MIRROR\", expected: Reflective)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0006877",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(theme: \"Light\", language: \"zh-CN\", scaling: 1, sourceView: False)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:02.5909531",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateDetectsReferenceAndContainmentCyclesWithIndexedGraphPass",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003852",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseDisplayKeepsWrappedAnglesHolesAndRawCsvMetadata",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0120978",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 179)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002949",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase(kind: \"carrier\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0013287",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StarOptVersionOneMigratesToEmptyIndependentScene",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0109070",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.BlackbodyDiscreteWeightsStayFiniteAndUseWavelengthRadiance(temperature: 5000)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0002291",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.MalformedOrMissingFileOnlyShowsTheShortFailureMessageAndPreservesTheScene(missing: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.1783631",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.BlackbodyDiscreteWeightsStayFiniteAndUseWavelengthRadiance(temperature: 10)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0000154",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.CompoundTiltUsesPolarProjection",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0021372",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: -179)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005661",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.5522971",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder(kind: Box)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005990",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.OrdinaryRectangularDetectorsRetainSupportedPolarizationComponents",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0005419",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_SLEN\", parameters: \"NSOD 1 0\\nNSOD 2 0\\nNSOD 3 2\\nNSOD 4 2\\nNSOD 5 3\\n\"···, firstZ: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0009132",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(theme: \"Isekai\", language: \"en-US\", scaling: 2, sourceView: True)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:03.3773045",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DocumentCollectionsDoNotExposeMutableBackingLists",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003264",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame(tilt: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0015852",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SeededRectangleSourceIsDeterministic",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0037719",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:01.1355523",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 5, total: 2, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003506",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.ExplicitSourceSpectrumOverridesTheSystemWavelengthAndDrivesActualDetectorBands(mode: 4)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0017432",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.InvalidPolygonResourcesDoNotPublishPartialScenes(fault: \"missing-vertex\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0021705",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly(kind: \"wavelength\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0003870",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.FrontOnlyDetectorIgnoresBacksideRay",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0004259",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ObjectHeaderAssetsAndInvalidReferencesAreDiagnosedWithoutPartialScenePublication",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0058340",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls(position: 0)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0041104",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Light\")",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.5172131",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.VariableCellsImportCurrentValuesAndKeepTheOriginalFlags",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0027363",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.LumenSourcesConvertThroughTheSelectedSpectrumAndRejectInvisiblePower",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0303633",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 7)",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.0001984",
+        "Run":  "mirror-current-build.trx"
+    },
+    {
+        "Name":  "OpticalSystemDesign.Tests.NonSequentialDocumentTests.AnalysisAndLayoutSessionsRemainIndependent",
+        "Outcome":  "Passed",
+        "Duration":  "00:00:00.1635108",
+        "Run":  "mirror-current-build.trx"
+    }
+]

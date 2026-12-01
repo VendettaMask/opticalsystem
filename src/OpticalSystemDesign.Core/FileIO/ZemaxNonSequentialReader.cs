@@ -247,7 +247,7 @@ public static partial class ZemaxNonSequentialReader
                     settings = settings with { MaximumTotalSourceRays = checked((int)analysisRays) };
                 document = new(name, table, mapped, traceSettings: settings, meshAssets: meshAssets);
             }
-            catch (Exception e) when (e is ArgumentException or InvalidDataException or InvalidOperationException or KeyNotFoundException or OverflowException)
+            catch (Exception e) when (e is ArgumentException or InvalidDataException or InvalidOperationException or KeyNotFoundException or OverflowException or NotSupportedException)
             { issues.Add(new(0, null, "SceneValidation", e.Message)); }
         }
         return new(fileName, Convert.ToHexString(SHA256.HashData(originalBytes)), Convert.ToBase64String(originalBytes), mode,
@@ -361,11 +361,11 @@ public static partial class ZemaxNonSequentialReader
             case "NSC_DETE":
                 max = 17; kind = NonSequentialObjectKind.DetectorRectangle;
                 if (material is not ("" or "ABSORB")) throw new InvalidDataException("反射式探测器材料尚未映射。");
+                if (P(17, 0) != Math.Truncate(P(17, 0))) throw new InvalidDataException("探测器镜像模式须为整数。");
                 parameters = new DetectorRectangleParameters(2 * P(1), 2 * P(2), I(3), I(4), P(10, 0) != 0, material == "ABSORB")
-                { PolarizationComponent = I(16, 0), PsfWavelengthNumber = I(11, 0), AngularXMinDegrees = P(12, -90), AngularXMaxDegrees = P(13, 90),
+                { PolarizationComponent = I(16, 0), PsfWavelengthNumber = I(11, 0), Mirroring = (NonSequentialDetectorMirroring)I(17, 0),
+                    AngularXMinDegrees = P(12, -90), AngularXMaxDegrees = P(13, 90),
                     AngularYMinDegrees = P(14, -90), AngularYMaxDegrees = P(15, 90) };
-                if (P(17, 0) != 0)
-                    issues.Add(new(pose.Line, number, "DetectorModes", "探测器镜像设置需要额外映射。"));
                 break;
             default:
                 issues.Add(new(rows[0].Line, number, "ObjectType", $"尚未支持对象类型 {type}；保留全部记录，禁止替代几何。")); return null;

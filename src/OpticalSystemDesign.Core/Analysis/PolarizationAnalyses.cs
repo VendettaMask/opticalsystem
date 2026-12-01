@@ -7,10 +7,14 @@ using OpticalSystemDesign.Core.Services;
 namespace OpticalSystemDesign.Core.Analysis;
 
 public enum PolarizationAnalysisKind { RayTrace, PupilMap, Transmission, PhaseAberration, TransmissionFan }
+public enum PolarizationPupilDisplay { Ellipses, Transmission, Orientation }
+public sealed record PolarizationInputDiagram(double Jx, double Jy, double XPhaseDegrees, double YPhaseDegrees,
+    string ReferenceAxis, IReadOnlyList<AnalysisPoint> Points);
 
 public sealed record PolarizationAnalysisSettings(int FieldNumber = 1, int WavelengthNumber = 1,
     int SurfaceIndex = -1, int GridSize = 17, int FanPoints = 65, double Px = 0, double Py = 0,
-    bool UseRayAiming = true, SystemPolarization? Input = null);
+    bool UseRayAiming = true, SystemPolarization? Input = null,
+    PolarizationPupilDisplay PupilDisplay = PolarizationPupilDisplay.Ellipses);
 
 /// <summary>Sequential polarization analyses using the formal flux-normalized complex-field tracer.</summary>
 public sealed class PolarizationAnalysis(Optic optic, PolarizationAnalysisKind kind,
@@ -87,12 +91,16 @@ public sealed class PolarizationAnalysis(Optic optic, PolarizationAnalysisKind k
     private List<PupilSample> Grid((double Hx, double Hy) field, Wavelength wavelength)
     {
         var result = new List<PupilSample>();
+        ComputationProgress.Report(ComputationStage.Polarization, 0, _settings.GridSize);
         for (var y = 0; y < _settings.GridSize; y++)
+        {
             for (var x = 0; x < _settings.GridSize; x++)
             {
                 var px = -1 + 2.0 * x / (_settings.GridSize - 1); var py = -1 + 2.0 * y / (_settings.GridSize - 1);
                 if (px * px + py * py <= 1 + 1e-12) result.Add(Trace(field, wavelength, px, py, Target));
             }
+            ComputationProgress.Report(ComputationStage.Polarization, y + 1, _settings.GridSize);
+        }
         return result;
     }
     private double PupilAreaFactor((double Hx, double Hy) field)
@@ -185,8 +193,46 @@ public sealed class PolarizationAnalysis(Optic optic, PolarizationAnalysisKind k
         var values = Metadata(f, w); values["ValidRayCount"] = grid.Count(s => s.Valid);
         values["PupilTransmission"] = grid.Sum(s => s.LaunchPower) > 0 ? PupilAreaFactor(field) * grid.Sum(s => s.Power) / grid.Sum(s => s.LaunchPower) : 0;
         values["EllipseProjection"] = "Local Ex/Ey; power includes Ex/Ey/Ez";
+        if (_settings.PupilDisplay != PolarizationPupilDisplay.Ellipses)
+        {
+            var transmission = _settings.PupilDisplay == PolarizationPupilDisplay.Transmission;
+            series = [new("Px", "Py", grid.Select(s => new AnalysisPoint(s.Px, s.Py, Value:
+                transmission ? 100 * s.Transmission : DefinedOrientation(s))).ToArray(), AnalysisSeriesKind.Heatmap,
+                ValueLabel: transmission ? "透过率" : "椭圆方位", ValueMinimum: transmission ? 0 : -90,
+                ValueMaximum: transmission ? null : 90,
+                XQuantity: AnalysisAxisQuantity.PupilCoordinate, XUnit: AnalysisAxisUnit.Dimensionless,
+                YQuantity: AnalysisAxisQuantity.PupilCoordinate, YUnit: AnalysisAxisUnit.Dimensionless,
+                ValueQuantity: transmission ? AnalysisAxisQuantity.Transmission : AnalysisAxisQuantity.Angle,
+                ValueUnit: transmission ? AnalysisAxisUnit.Percent : AnalysisAxisUnit.Degree)];
+        }
+        var input = Input;
+        var norm = double.Hypot(input.Jx, input.Jy);
+        var ex = Complex.FromPolarCoordinates(input.Jx / norm, input.XPhaseDegrees * Math.PI / 180);
+        var ey = Complex.FromPolarCoordinates(input.Jy / norm, input.YPhaseDegrees * Math.PI / 180);
+        var inputPoints = Enumerable.Range(0, 129).Select(i =>
+        {
+            var t = Complex.FromPolarCoordinates(1, 2 * Math.PI * i / 128);
+            return new AnalysisPoint((ex * t).Real, (ey * t).Real);
+        }).ToArray();
+        var extent = _settings.PupilDisplay == PolarizationPupilDisplay.Ellipses
+            ? Math.Max(1.1, series.SelectMany(s => s.Points).Max(p => Math.Max(Math.Abs(p.X), Math.Abs(p.Y))) + .02) : 1.1;
         return Data(values, new(["Px", "Py", "|Ex|", "|Ey|", "|Ez|", "透过率", "Δφ (°)", "椭圆方位 (°)"], rows)) with
-        { SeriesList = series, PlotOptions = new(EqualAspect: true, XMinimum: -1.1, XMaximum: 1.1, YMinimum: -1.1, YMaximum: 1.1, GridOpacity: 0) };
+        {
+            SeriesList = series,
+            PolarizationInput = new(input.Jx, input.Jy, input.XPhaseDegrees, input.YPhaseDegrees, input.ReferenceAxis.ToString(), inputPoints),
+            SurfaceDisplay = _settings.PupilDisplay == PolarizationPupilDisplay.Ellipses ? null : SurfaceMapDisplay.FalseColor,
+            PlotOptions = new(EqualAspect: true, XMinimum: -extent, XMaximum: extent, YMinimum: -extent, YMaximum: extent, GridOpacity: 0)
+        };
+    }
+    private static double DefinedOrientation(PupilSample sample)
+    {
+        var x = sample.Field.X; var y = sample.Field.Y;
+        var total = x.Magnitude * x.Magnitude + y.Magnitude * y.Magnitude;
+        var difference = x.Magnitude * x.Magnitude - y.Magnitude * y.Magnitude;
+        var cross = 2 * (x * Complex.Conjugate(y)).Real;
+        // A zero field or circular projection has no ellipse major-axis direction.
+        return sample.Valid && total > 0 && double.Hypot(difference, cross) > 1e-10 * total
+            ? Orientation(sample.Field) : double.NaN;
     }
     private AnalysisData Fans(int f, int w, (double Hx, double Hy) field)
     {

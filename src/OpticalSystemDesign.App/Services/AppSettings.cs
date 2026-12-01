@@ -84,6 +84,8 @@ public sealed class AppSettings
 
     public Dictionary<string, Dictionary<string, string>> AnalysisSettings { get; set; } = new();
 
+    public List<UserOperandProgramDto> UserOperandPrograms { get; set; } = new();
+
     public MarkdownReportSettings ReportExport { get; set; } = new();
 
     [JsonIgnore]
@@ -95,6 +97,7 @@ public sealed class AppSettings
     {
         LayoutSlots ??= new();
         AnalysisSettings ??= new();
+        UserOperandPrograms ??= new();
         foreach (var key in AnalysisSettings.Keys.ToArray()) AnalysisSettings[key] ??= new();
         ReportExport ??= new();
         LeftPaneWidth = Math.Clamp(double.IsFinite(LeftPaneWidth) ? LeftPaneWidth : UiDensity.SystemOptionsPreferredWidth,

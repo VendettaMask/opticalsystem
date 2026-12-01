@@ -39,7 +39,8 @@ public sealed class NonSequentialFieldViewerWindowTests
             try
             {
                 window.Show(); window.UpdateLayout();
-                T Find<T>(string name) where T : Control => panel.GetLogicalDescendants().OfType<T>().Single(c => AutomationProperties.GetName(c) == name);
+                T Find<T>(string name) where T : Control => panel.GetLogicalDescendants().OfType<T>().Single(c =>
+                    AutomationProperties.GetName(c) == name || AutomationProperties.GetName(c) == UiLocalization.Text(name));
                 var data = Find<ComboBox>("探测器数据类型"); var plot = Find<AnalysisPlotControl>("非序列探测器热图");
                 foreach (var type in new[] { NonSequentialDetectorDataType.StokesQ, NonSequentialDetectorDataType.CoherentPower,
                     NonSequentialDetectorDataType.FieldReal, NonSequentialDetectorDataType.FieldImaginary, NonSequentialDetectorDataType.FieldPhase })
@@ -47,7 +48,7 @@ public sealed class NonSequentialFieldViewerWindowTests
                     data.SelectedItem = type; await panel.RefreshViewAsync(); window.UpdateLayout();
                     var series = Assert.Single(plot.Series); var expected = NonSequentialDetectorDisplay.ValueAxis(type, false);
                     Assert.Equal(expected.Quantity, series.ValueQuantity); Assert.Equal(expected.Unit, series.ValueUnit);
-                    Assert.Contains(NonSequentialDetectorDisplay.DataLabel(type), plot.PlotOptions!.Title);
+                    Assert.Contains(UiLocalization.Text(NonSequentialDetectorDisplay.DataLabel(type)), plot.PlotOptions!.Title);
                     if (type == NonSequentialDetectorDataType.FieldPhase)
                     {
                         Assert.Equal(-180, series.ValueMinimum); Assert.Equal(180, series.ValueMaximum);

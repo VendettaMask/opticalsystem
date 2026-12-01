@@ -1,0 +1,36 @@
+{
+  "head": "e134d429a915e04027b56e4974e106e6be99825c",
+  "scope": "Pre-existing raw-progress declarations reported by LongRunningPanelsUseSharedOperationStatusBar; no source-audit weakening or unrelated product migration.",
+  "files": [
+    {
+      "file": "Laboratories/CameraImagingWindow.Presentation.cs",
+      "headProgressDeclarations": [
+        "private readonly ProgressBar _activity = new() { Width = 70, Height = 3, IsIndeterminate = true };"
+      ]
+    },
+    {
+      "file": "Laboratories/OpticalAssemblyWindow.Presentation.cs",
+      "headProgressDeclarations": [
+        "private readonly ProgressBar _activity = new() { IsIndeterminate = true, Width = 70, Height = 3, IsVisible = false };"
+      ]
+    },
+    {
+      "file": "Panels/MacSoftwareUpdatePanel.cs",
+      "headProgressDeclarations": [
+        "private readonly ProgressBar _progress = new() { Name = \"UpdateDownloadProgress\", Minimum = 0, Maximum = 100, Height = 6, IsVisible = false };"
+      ]
+    },
+    {
+      "file": "Panels/NonSequentialStrayLightWindows.cs",
+      "headProgressDeclarations": [
+        "private readonly ProgressBar _progress = new() { Minimum = 0, Maximum = 100, IsVisible = false, Name = \"nsc-trace-progress\" };"
+      ]
+    },
+    {
+      "file": "Panels/ProjectArchiveWindow.cs",
+      "headProgressDeclarations": [
+        "private readonly ProgressBar _progress = new() { Minimum = 0, Maximum = 100, IsVisible = false };"
+      ]
+    }
+  ]
+}

@@ -844,7 +844,7 @@ public sealed class AnalysisGuiContractTests
         Assert.NotNull(method);
         var layout = Assert.IsAssignableFrom<Avalonia.Controls.Grid>(method.Invoke(
             null,
-            new object[] { viewDto.PlotPanes, viewDto.PlotPaneColumns, false, false }));
+            new object[] { viewDto.PlotPanes, viewDto.PlotPaneColumns, false, false, false }));
         var paneGrid = Assert.IsAssignableFrom<Avalonia.Controls.Grid>(layout.Children[0]);
         var hosts = paneGrid.Children.OfType<OptionalSquarePlotHost>().ToArray();
         Assert.Equal(viewDto.PlotPanes.Count, hosts.Length);
@@ -974,7 +974,7 @@ public sealed class AnalysisGuiContractTests
         Assert.NotNull(method);
 
         var content = new Avalonia.Controls.Border();
-        var tab = Assert.IsType<Avalonia.Controls.TabItem>(
+        var tab = Assert.IsType<AnalysisResultTab>(
             method.Invoke(null, new object[] { "绘图", content }));
 
         Assert.Equal("绘图", tab.Header);
@@ -1461,7 +1461,7 @@ public sealed class AnalysisGuiContractTests
             "circle-question-mark"
         };
 
-        Assert.Equal(1_973, LocalIconLibrary.Names.Count);
+        Assert.Equal(1_984, LocalIconLibrary.Names.Count);
         Assert.All(requiredIcons, iconName => Assert.True(
             LocalIconLibrary.Contains(iconName),
             $"Local Lucide catalog is missing '{iconName}'."));
@@ -1631,11 +1631,12 @@ public sealed class AnalysisGuiContractTests
                 "RMS",
                 "圈入能量",
                 "偏振",
+                "表面",
                 "表面镀膜",
                 "扩展图像分析"
             },
             MainWindow.AnalysisRibbonCategories);
-        Assert.Equal(84, MainWindow.AnalysisRibbonCommandsByCategory.Sum(group => group.Value.Count));
+        Assert.Equal(96, MainWindow.AnalysisRibbonCommandsByCategory.Sum(group => group.Value.Count));
         Assert.All(MainWindow.AnalysisRibbonCategories, category =>
         {
             Assert.NotEmpty(MainWindow.AnalysisRibbonCommandsByCategory[category]);
@@ -1644,7 +1645,7 @@ public sealed class AnalysisGuiContractTests
                 MainWindow.AnalysisRibbonMenusByCategory[category]);
         });
         Assert.Equal(new[] { "透射光谱", "透射率随入射角", "反射率随入射角", "相位随入射角" }, MainWindow.AnalysisRibbonCommandsByMenu["表面镀膜"]);
-        Assert.Equal(80, MainWindow.AnalysisRibbonCommandsByMenu.Sum(menu => menu.Value.Count));
+        Assert.Equal(91, MainWindow.AnalysisRibbonCommandsByMenu.Sum(menu => menu.Value.Count));
         var commandIds = MainWindow.AnalysisRibbonCommandIdsByMenu
             .SelectMany(menu => menu.Value)
             .ToArray();
@@ -1839,6 +1840,7 @@ public sealed class AnalysisGuiContractTests
                 "Type",
                 "DisplayAs",
                 "KnifeEdge",
+                "ReferenceFile",
                 "DataSource",
                 "WavelengthNumber",
                 "FieldNumber",
@@ -2769,11 +2771,11 @@ public sealed class AnalysisGuiContractTests
     }
 
     [Fact]
-    public void SystemApertureOptionsExposeFourNativeModes()
+    public void SystemApertureOptionsExposeFiveNativeModes()
     {
         var connector = new WorkbenchRuntime(Optic.CreateCookeTriplet());
         Assert.Equal(
-            new[] { "入瞳直径", "像方 F 数", "物方数值孔径", "按光阑面尺寸浮动" },
+            new[] { "入瞳直径", "像方 F 数", "物方数值孔径", "物方锥半角 (°)", "按光阑面尺寸浮动" },
             connector.ApertureKindNames);
 
         var stop = connector.CurrentOptic.SurfaceGroup.Items.Single(surface => surface.IsStop);

@@ -21,7 +21,8 @@ public enum RayInteractionKind
     Reflected,
     TotalInternalReflection,
     DiffuseReflection,
-    DiffuseTransmission
+    DiffuseTransmission,
+    VolumeScattered
 }
 
 public sealed record RealRayInteractionResult(

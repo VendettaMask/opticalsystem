@@ -1,0 +1,102 @@
+﻿{
+    "Date":  "2026-12-01",
+    "Scope":  "Incoherent nonpolarized detector mirroring and unused color-detector slot 11",
+    "Files":  106,
+    "PureFiles":  64,
+    "ExecutablePureFiles":  20,
+    "PendingPureFiles":  44,
+    "OriginalSourceHashesMatched":  106,
+    "NewExecutableFiles":  [
+
+                           ],
+    "ClearedRestrictions":  [
+                                {
+                                    "File":  "Miscellaneous/Digital_projector_flys_eye_homogenizer.zmx",
+                                    "Code":  "DetectorModes",
+                                    "Count":  2,
+                                    "StillBlocked":  true
+                                }
+                            ],
+    "Tests":  {
+                  "CurrentBuild":  142,
+                  "Passed":  142,
+                  "Failed":  0,
+                  "Runs":  [
+                               {
+                                   "Run":  "mirror-focused.trx",
+                                   "Total":  21,
+                                   "Passed":  14,
+                                   "Failed":  7
+                               },
+                               {
+                                   "Run":  "mirror-integration.trx",
+                                   "Total":  24,
+                                   "Passed":  24,
+                                   "Failed":  0
+                               },
+                               {
+                                   "Run":  "mirror-regression.trx",
+                                   "Total":  142,
+                                   "Passed":  142,
+                                   "Failed":  0
+                               },
+                               {
+                                   "Run":  "mirror-current-build.trx",
+                                   "Total":  142,
+                                   "Passed":  142,
+                                   "Failed":  0
+                               }
+                           ]
+              },
+    "BinaryIdentities":  {
+                             "OpticalSystemDesign.Core.dll":  {
+                                                                  "ProductSha256":  "947355c1f9bfc232f2d3253ef0dbe46f66a0ed7e1fc0eebfd5f4556222553151",
+                                                                  "TestSha256":  "947355c1f9bfc232f2d3253ef0dbe46f66a0ed7e1fc0eebfd5f4556222553151",
+                                                                  "Equal":  true
+                                                              },
+                             "OpticalSystemDesign.Application.dll":  {
+                                                                         "ProductSha256":  "0f49c598819b28dfc066f29a1ddbec186e6b0e37c33776286d47a478c415bff9",
+                                                                         "TestSha256":  "0f49c598819b28dfc066f29a1ddbec186e6b0e37c33776286d47a478c415bff9",
+                                                                         "Equal":  true
+                                                                     },
+                             "OpticalSystemDesign.App.dll":  {
+                                                                 "ProductSha256":  "d339ced7fca07168a56e89144c21fec2df1f1149fb7ea45cb334c424de506c5b",
+                                                                 "TestSha256":  "d339ced7fca07168a56e89144c21fec2df1f1149fb7ea45cb334c424de506c5b",
+                                                                 "Equal":  true
+                                                             }
+                         },
+    "Prepare":  {
+                    "Action":  "Prepare",
+                    "RepositoryRoot":  "D:\\optical system design\\opticalsystem",
+                    "Executable":  "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+                    "ProductVersion":  "1.0.4+e134d429a915e04027b56e4974e106e6be99825c",
+                    "BuiltUtc":  "2026-12-01T01:52:20.2183434Z",
+                    "Samples":  95,
+                    "Windows":  464,
+                    "AlreadyRunning":  false,
+                    "Rebuilt":  true
+                },
+    "Verify":  {
+                   "Action":  "Verify",
+                   "RepositoryRoot":  "D:\\optical system design\\opticalsystem",
+                   "Executable":  "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+                   "ProductVersion":  "1.0.4+e134d429a915e04027b56e4974e106e6be99825c",
+                   "BuiltUtc":  "2026-12-01T01:52:20.2183434Z",
+                   "Samples":  95,
+                   "Windows":  464,
+                   "AlreadyRunning":  false,
+                   "Rebuilt":  false
+               },
+    "ProjectFeatureVersion":  47,
+    "DatabaseFormatUnchanged":  true,
+    "IndependentVendorPixelNumericalParity":  "Pending",
+    "ManagedCpu":  true,
+    "Notes":  [
+                  "Seven mirroring modes preserve or copy detector sample power; physical rays and ledger remain unchanged.",
+                  "Active polarization, coherent, PSF and polarization-component combinations remain explicitly blocked.",
+                  "Color detector parameter 11 is unused; original source bytes remain unchanged.",
+                  "Initial seven failures requested optional moments incorrectly; collectMoments:true fixes the fixture.",
+                  "One intermediate compile attempt encountered a concurrent nonexistent SurfaceGroup method; the call now uses Renumber.",
+                  "Repeated runs are not added; current-build count is authoritative. No GUI process was controlled."
+              ]
+}

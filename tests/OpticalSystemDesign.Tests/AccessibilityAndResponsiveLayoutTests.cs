@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
@@ -483,7 +483,7 @@ public sealed class AccessibilityAndResponsiveLayoutTests
 
         public GlassConstantsDto? CalculateGlassConstants(string materialName, bool useCatalogDefinition = false) => null;
 
-        public AnalysisViewDto Analyze(MaterialAnalysisRequestDto request) =>
+        public AnalysisViewDto Analyze(MaterialAnalysisRequestDto request, CancellationToken cancellationToken = default) =>
             throw new NotSupportedException();
 
         public Task<MaterialCatalogImportResultDto> ImportZemaxCatalogAsync(

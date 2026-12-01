@@ -36,6 +36,9 @@ public sealed record AnalysisView(
     string? OutcomeReason = null,
     IReadOnlyList<AnalysisReportSection>? ReportSections = null)
 {
+    public ScalarMapDisplay? SurfaceDisplay { get; init; }
+    public SurfaceAnalysisSummaryDto? SurfaceSummary { get; init; }
+    public PolarizationInputDiagramDto? PolarizationInput { get; init; }
     public FullFieldSpotSummaryDto? FullFieldSpotSummary { get; init; }
     public ColorFocusShiftSummaryDto? ColorFocusShiftSummary { get; init; }
     public FoucaultSummaryDto? FoucaultSummary { get; init; }

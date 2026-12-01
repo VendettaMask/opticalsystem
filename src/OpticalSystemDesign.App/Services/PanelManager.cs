@@ -28,6 +28,7 @@ public sealed partial class PanelManager : IDisposable
     private readonly IWorkbenchApplication _application;
     private readonly AppSettings _settings;
     private readonly WorkspaceSessionStore _sessionStore;
+    private readonly Func<Func<Task>, Task> _runWorkspaceLoad;
     private readonly WorkspaceDockLayoutSerializer _layoutSerializer = new();
     private readonly DispatcherTimer _saveTimer;
     private readonly SemaphoreSlim _sessionSaveGate = new(1, 1);
@@ -42,11 +43,13 @@ public sealed partial class PanelManager : IDisposable
         WorkspaceSessionStore? sessionStore = null,
         Func<string, Task<bool>>? openProjectAsync = null,
         Func<IReadOnlyList<AppAction>>? userGuideActions = null,
-        Func<string, Task<bool>>? openStockLensAsync = null)
+        Func<string, Task<bool>>? openStockLensAsync = null,
+        Func<Func<Task>, Task>? runWorkspaceLoad = null)
     {
         _application = application;
         _settings = settings;
         _sessionStore = sessionStore ?? new WorkspaceSessionStore();
+        _runWorkspaceLoad = runWorkspaceLoad ?? (operation => operation());
         Factory = new WorkspaceDockFactory(application, settings, openProjectAsync, userGuideActions, openStockLensAsync);
         Layout = Factory.CreateLayout();
         Factory.InitLayout(Layout);
@@ -485,7 +488,10 @@ public sealed partial class PanelManager : IDisposable
         return SaveSessionAsync(_application.Documents.CurrentPath, cancellationToken);
     }
 
-    public async Task RestoreCurrentSessionAsync(CancellationToken cancellationToken = default)
+    public Task RestoreCurrentSessionAsync(CancellationToken cancellationToken = default) =>
+        _runWorkspaceLoad(() => RestoreCurrentSessionCoreAsync(cancellationToken));
+
+    private async Task RestoreCurrentSessionCoreAsync(CancellationToken cancellationToken)
     {
         var generation = Interlocked.Increment(ref _restoreGeneration);
         _restoring = true;

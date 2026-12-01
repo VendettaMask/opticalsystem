@@ -1,0 +1,2555 @@
+{
+  "Scope": "Existing xUnit methods/assertions invoked directly without testhost IPC",
+  "Passed": 231,
+  "Failed": 3,
+  "Skipped": 0,
+  "Results": [
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.FreeFlightsFollowTheExponentialLawAndSolidAngleCone[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0309264,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.InvalidPhysicalSettingsRemainRejected[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0",
+        "30"
+      ],
+      "Seconds": 0.0168937,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.InvalidPhysicalSettingsRemainRejected[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "1",
+        "-1"
+      ],
+      "Seconds": 0.0003212,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.InvalidPhysicalSettingsRemainRejected[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "1",
+        "181"
+      ],
+      "Seconds": 7.76E-05,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.ScalarTracingStillAttenuatesAbsorbingMediaWithoutEnablingPolarization[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.4095671,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.VolumeEventsRetainTheMediumPowerPhaseSeedAndDatabaseReplay[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "False",
+        "False"
+      ],
+      "Seconds": 0.4299578,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.VolumeEventsRetainTheMediumPowerPhaseSeedAndDatabaseReplay[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "True",
+        "False"
+      ],
+      "Seconds": 0.7829585,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.VolumeEventsRetainTheMediumPowerPhaseSeedAndDatabaseReplay[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "True",
+        "True"
+      ],
+      "Seconds": 0.8036626,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Light",
+        "zh-CN"
+      ],
+      "Seconds": 13.3578179,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Dark",
+        "en-US"
+      ],
+      "Seconds": 5.1712259,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Light",
+        "ja-JP"
+      ],
+      "Seconds": 7.4234557,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "-1",
+        "0.2",
+        "550",
+        "-0.11"
+      ],
+      "Seconds": 0.0172179,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0",
+        "0.2",
+        "550",
+        "0"
+      ],
+      "Seconds": 0.000697,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "1",
+        "0.2",
+        "550",
+        "0.11"
+      ],
+      "Seconds": 4.42E-05,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback[3]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "1",
+        "0.2",
+        "650",
+        "0.13"
+      ],
+      "Seconds": 3.41E-05,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback[4]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "2",
+        "0.2",
+        "550",
+        "0.22"
+      ],
+      "Seconds": 3.45E-05,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback[5]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "1",
+        "5",
+        "550",
+        "0"
+      ],
+      "Seconds": 5.54E-05,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GratingClockingCannotCreateArtificialJonesLossAtNormalIncidence[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0"
+      ],
+      "Seconds": 0.0031948,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GratingClockingCannotCreateArtificialJonesLossAtNormalIncidence[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "37"
+      ],
+      "Seconds": 0.0012445,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GratingClockingCannotCreateArtificialJonesLossAtNormalIncidence[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "90"
+      ],
+      "Seconds": 0.0016468,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GroovePhaseIsIndependentOfTemporalPhaseWavelengthAndDoesNotChangeGeometricOpl[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "False"
+      ],
+      "Seconds": 0.0019952,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GroovePhaseIsIndependentOfTemporalPhaseWavelengthAndDoesNotChangeGeometricOpl[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "True"
+      ],
+      "Seconds": 0.0079927,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.IdealFilmsApplyToOrdinaryLensFacesAndTablesRemainRelativeToEachOpticalChannel[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0010627,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.MultipleOrdersPreservePowerAndScalarPhaseAndReplayEveryChildOnce[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.002349,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.OriginalFilesCompleteTheirSavedRayCountsWithClosedPowerLedgers[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Colorimetry/Example 3 Grating Splits up Color.ZMX"
+      ],
+      "Seconds": 52.7436884,
+      "Error": null,
+      "Stack": null,
+      "Output": [
+        "{\u0022File\u0022:\u0022Colorimetry/Example 3 Grating Splits up Color.ZMX\u0022,\u0022SourceRays\u0022:1000000,\u0022TotalBranchCount\u0022:5000000,\u0022TotalSegmentCount\u0022:11000000,\u0022EnergyBalance\u0022:{\u0022SourcePowerWatts\u0022:1.000000000007918,\u0022DetectorPowerWatts\u0022:0.9899999999824545,\u0022AbsorbedPowerWatts\u0022:0.009999999999948588,\u0022EscapedPowerWatts\u0022:0,\u0022TruncatedPowerWatts\u0022:0,\u0022AccountedPowerWatts\u0022:0.9999999999824031}}"
+      ]
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.OriginalFilesCompleteTheirSavedRayCountsWithClosedPowerLedgers[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Diffractives/Diffraction grating fringes.zmx"
+      ],
+      "Seconds": 11.6947583,
+      "Error": null,
+      "Stack": null,
+      "Output": [
+        "{\u0022File\u0022:\u0022Diffractives/Diffraction grating fringes.zmx\u0022,\u0022SourceRays\u0022:50000,\u0022TotalBranchCount\u0022:2000000,\u0022TotalSegmentCount\u0022:7700000,\u0022EnergyBalance\u0022:{\u0022SourcePowerWatts\u0022:1.0000000000007185,\u0022DetectorPowerWatts\u0022:0.9184883119751586,\u0022AbsorbedPowerWatts\u0022:0.00031390093140299514,\u0022EscapedPowerWatts\u0022:0.08119471580289055,\u0022TruncatedPowerWatts\u0022:3.071290430777408E-06,\u0022AccountedPowerWatts\u0022:0.9999999999998829}}"
+      ]
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.OriginalFilesCompleteTheirSavedRayCountsWithClosedPowerLedgers[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Ray splitting/Ronchi test.zmx"
+      ],
+      "Seconds": 53.9627968,
+      "Error": null,
+      "Stack": null,
+      "Output": [
+        "{\u0022File\u0022:\u0022Ray splitting/Ronchi test.zmx\u0022,\u0022SourceRays\u0022:300000,\u0022TotalBranchCount\u0022:3900000,\u0022TotalSegmentCount\u0022:18900000,\u0022EnergyBalance\u0022:{\u0022SourcePowerWatts\u0022:1.0000000000045934,\u0022DetectorPowerWatts\u0022:0,\u0022AbsorbedPowerWatts\u0022:0.014553626671943478,\u0022EscapedPowerWatts\u0022:0.9854463335913288,\u0022TruncatedPowerWatts\u0022:3.97367429886347E-08,\u0022AccountedPowerWatts\u0022:1.0000000000000153}}"
+      ]
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.OriginalFilesCompleteTheirSavedRayCountsWithClosedPowerLedgers[3]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Scattering/Bulk scatter.ZMX"
+      ],
+      "Seconds": 120.204566,
+      "Error": null,
+      "Stack": null,
+      "Output": [
+        "{\u0022File\u0022:\u0022Scattering/Bulk scatter.ZMX\u0022,\u0022SourceRays\u0022:1000000,\u0022TotalBranchCount\u0022:1000000,\u0022TotalSegmentCount\u0022:13638541,\u0022EnergyBalance\u0022:{\u0022SourcePowerWatts\u0022:1.000000000007918,\u0022DetectorPowerWatts\u0022:0.395678379960548,\u0022AbsorbedPowerWatts\u0022:0.008072064673904974,\u0022EscapedPowerWatts\u0022:0.5962495553655609,\u0022TruncatedPowerWatts\u0022:0,\u0022AccountedPowerWatts\u0022:1.0000000000000138}}"
+      ]
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.SparseStokesMatchDenseCoherentStokesAndSnapshotsAreIndependent[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0028683,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.SparseStorageRetainsTheExistingCapAndCoherentDenseGuards[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.021206,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.CompoundTiltUsesPolarProjection[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0028012,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.CroppedAngularRangeAndCornerPixelsRetainTheirPhysicalArea[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0052397,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "1",
+        "1"
+      ],
+      "Seconds": 0.0002446,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "7",
+        "9"
+      ],
+      "Seconds": 0.003119,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "64",
+        "64"
+      ],
+      "Seconds": 0.1211765,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Light",
+        "zh-CN"
+      ],
+      "Seconds": 3.7352882,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Dark",
+        "en-US"
+      ],
+      "Seconds": 1.9439773,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Light",
+        "ja-JP"
+      ],
+      "Seconds": 4.6390812,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0",
+        "1",
+        "System.Int32[]",
+        "System.Int32[]",
+        "1.2",
+        "0.8",
+        "0",
+        "0"
+      ],
+      "Seconds": 0.0084862,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "1",
+        "1",
+        "System.Int32[]",
+        "System.Int32[]",
+        "0",
+        "0.8",
+        "1.2",
+        "0"
+      ],
+      "Seconds": 0.0008531,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "2",
+        "1",
+        "System.Int32[]",
+        "System.Int32[]",
+        "1.2",
+        "0",
+        "0",
+        "0.8"
+      ],
+      "Seconds": 0.0003966,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults[3]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "3",
+        "1",
+        "System.Int32[]",
+        "System.Int32[]",
+        "0",
+        "0",
+        "1.2",
+        "0.8"
+      ],
+      "Seconds": 0.0003408,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults[4]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "4",
+        "2",
+        "System.Int32[]",
+        "System.Int32[]",
+        "0",
+        "0.8",
+        "1.2",
+        "0"
+      ],
+      "Seconds": 0.0003577,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults[5]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "5",
+        "2",
+        "System.Int32[]",
+        "System.Int32[]",
+        "1.2",
+        "0",
+        "0",
+        "0.8"
+      ],
+      "Seconds": 0.036485,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults[6]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "6",
+        "4",
+        "System.Int32[]",
+        "System.Int32[]",
+        "0",
+        "0",
+        "1.2",
+        "0.8"
+      ],
+      "Seconds": 0.0003768,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AngularLimitsDoNotRenormalizeTheMirroredPower[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0004934,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "3",
+        "1"
+      ],
+      "Seconds": 0.0034611,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "6",
+        "4"
+      ],
+      "Seconds": 0.0007918,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.ColorDetectorsIgnoreTheirUnusedEleventhSlotInsteadOfStartingPsf[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.001888,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.CopyingANonabsorbingDetectorDoesNotMultiplyPowerPropagatedToTheNextDetector[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0009747,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "-1"
+      ],
+      "Seconds": 0.000952,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "7"
+      ],
+      "Seconds": 0.0007322,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "1.5"
+      ],
+      "Seconds": 0.0006268,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.MirroringPreservesEverySpectralBandAndTheirRelativeDisplayColors[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.007585,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.NativeEditingUndoProjectVersionAndLegacyDatabaseReplayRetainTheMode[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0323638,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "polarization"
+      ],
+      "Seconds": 0.000623,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "coherence"
+      ],
+      "Seconds": 0.0003183,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "psf"
+      ],
+      "Seconds": 0.0003889,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed[3]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "component"
+      ],
+      "Seconds": 0.0001199,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.AnalysisAndLayoutSessionsRemainIndependent[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.1373447,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorAndSurfaceSourceBudgetsRejectUnsafeDocuments[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0012312,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorPixelWavelengthBudgetRejectsUnsafeDocuments[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0007958,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionDoesNotAllocateEmptyWavelengthPlanes[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.002477,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DetectorReconstructionHonorsCancellation[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0012583,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.DocumentCollectionsDoNotExposeMutableBackingLists[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0013423,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitLayoutSessionIsCreatedOnceAndReusedUntilSceneChanges[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0467142,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ExplicitSequentialConversionCreatesIndependentLensAndDetectorWithoutSource[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0400321,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.FrontOnlyDetectorIgnoresBacksideRay[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0004693,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.InvalidMaterialEditRollsBackAndSingleUndoRestoresAdd[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0062838,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NewTracerTerminatesMirrorCavityAtMaximumSegments[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.004245,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonAbsorbingDetectorRecordsPowerAndAllowsRayToReachFollowingDetector[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0010981,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.NonSequentialVisualizationReadsIndependentObjectsAndTraceTree[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0284865,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceCyclesAndReferencedDeletesAreRejectedWithoutMutation[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0056003,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ReferenceTransformUsesStableIdsAndZyxRotationChain[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0006912,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.RefreshLayoutSessionRetracesEvenWhenCurrentSessionIsValid[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0230508,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SeededRectangleSourceIsDeterministic[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0070485,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SequentialConversionPreservesCementedGlassGroupAsSharedInterfaces[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0365026,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Sphere"
+      ],
+      "Seconds": 0.0033806,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Cylinder"
+      ],
+      "Seconds": 0.0018335,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SolidPrimitiveIntersectionsAreIndependentOfObjectOrder[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Box"
+      ],
+      "Seconds": 0.0001616,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SourceRadialSamplesAreDefensivelyCopied[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0036153,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StaleLayoutRaysAreHiddenUntilExplicitlyRequested[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0652998,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StandardLensProducesTwoSolidBoundaryHitsAndReachesDetector[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0009185,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.StarOptVersionOneMigratesToEmptyIndependentScene[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0305792,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.SwitchingModesDoesNotDirtyOrConvertScene[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0013124,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateAcceptsLongReferenceChainThroughIndexedGraphPass[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0046846,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.ValidateDetectsReferenceAndContainmentCyclesWithIndexedGraphPass[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0007244,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialDocumentTests.VisualizationDrawsEscapedSourceOnlyLayoutRays[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0141689,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialExampleTests.EveryBundledFileUsesLosslessNscInspectionAndReportsItsActualImportBoundary[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 1.0377787,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialExampleTests.EveryCategoryEntrySelectsItsOwnOriginalFile[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.4358576,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Light",
+        "zh-CN",
+        "1",
+        "False"
+      ],
+      "Seconds": 4.7218908,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Dark",
+        "ja-JP",
+        "1.5",
+        "False"
+      ],
+      "Seconds": 7.4999487,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Isekai",
+        "en-US",
+        "2",
+        "False"
+      ],
+      "Seconds": 5.3435269,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables[3]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Light",
+        "zh-CN",
+        "1",
+        "True"
+      ],
+      "Seconds": 5.2214638,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables[4]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Dark",
+        "ja-JP",
+        "1.5",
+        "True"
+      ],
+      "Seconds": 7.0672378,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialExampleTests.NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables[5]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Isekai",
+        "en-US",
+        "2",
+        "True"
+      ],
+      "Seconds": 3.6383229,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialExampleTests.PackagedCatalogIncludesAllSourceCategoriesWithOriginalBytesAndUniqueActions[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0165195,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges[0]",
+      "Outcome": "Failed",
+      "Arguments": [
+        "Light"
+      ],
+      "Seconds": 0.0470047,
+      "Error": "System.InvalidOperationException: Sequence contains no matching element",
+      "Stack": "   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable\u00601 source, Func\u00602 predicate)\r\n   at OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.\u003C\u003Ec__DisplayClass0_1.\u003CActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges\u003Eg__Find|3[T](String name) in D:\\optical system design\\opticalsystem\\tests\\OpticalSystemDesign.Tests\\NonSequentialFieldViewerWindowTests.cs:line 42\r\n   at OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.\u003C\u003Ec__DisplayClass0_0.\u003C\u003CActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges\u003Eb__0\u003Ed.MoveNext() in D:\\optical system design\\opticalsystem\\tests\\OpticalSystemDesign.Tests\\NonSequentialFieldViewerWindowTests.cs:line 43\r\n--- End of stack trace from previous location ---\r\n   at Avalonia.Headless.HeadlessUnitTestSession.\u003C\u003Ec__DisplayClass12_0\u00601.\u003CDispatchCore\u003Eb__0()\r\n--- End of stack trace from previous location ---\r\n   at OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(String theme) in D:\\optical system design\\opticalsystem\\tests\\OpticalSystemDesign.Tests\\NonSequentialFieldViewerWindowTests.cs:line 25\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\optical system design\\opticalsystem\\tmp\\nsc-common-20261201\\DirectChecks\\Program.cs:line 58",
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges[1]",
+      "Outcome": "Failed",
+      "Arguments": [
+        "Dark"
+      ],
+      "Seconds": 0.0106135,
+      "Error": "System.InvalidOperationException: Sequence contains no matching element",
+      "Stack": "   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable\u00601 source, Func\u00602 predicate)\r\n   at OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.\u003C\u003Ec__DisplayClass0_1.\u003CActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges\u003Eg__Find|3[T](String name) in D:\\optical system design\\opticalsystem\\tests\\OpticalSystemDesign.Tests\\NonSequentialFieldViewerWindowTests.cs:line 42\r\n   at OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.\u003C\u003Ec__DisplayClass0_0.\u003C\u003CActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges\u003Eb__0\u003Ed.MoveNext() in D:\\optical system design\\opticalsystem\\tests\\OpticalSystemDesign.Tests\\NonSequentialFieldViewerWindowTests.cs:line 43\r\n--- End of stack trace from previous location ---\r\n   at Avalonia.Headless.HeadlessUnitTestSession.\u003C\u003Ec__DisplayClass12_0\u00601.\u003CDispatchCore\u003Eb__0()\r\n--- End of stack trace from previous location ---\r\n   at OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(String theme) in D:\\optical system design\\opticalsystem\\tests\\OpticalSystemDesign.Tests\\NonSequentialFieldViewerWindowTests.cs:line 25\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\optical system design\\opticalsystem\\tmp\\nsc-common-20261201\\DirectChecks\\Program.cs:line 58",
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.ExactCancellationAndInvalidSelectionsHaveNoFabricatedPhase[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0041332,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "179"
+      ],
+      "Seconds": 0.0099686,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "-179"
+      ],
+      "Seconds": 0.0003687,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "30"
+      ],
+      "Seconds": 0.0002982,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseDisplayKeepsWrappedAnglesHolesAndRawCsvMetadata[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0028099,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.AnisotropicSamplingUsesThePlaneOfIncidenceAndUnchangedDirectionCosineWidths[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0087155,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.InvalidAndUnimplementedScatteringCannotBecomeAnExecutableScene[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0054811,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0.1"
+      ],
+      "Seconds": 0.0140167,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0.5"
+      ],
+      "Seconds": 0.0022087,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "5"
+      ],
+      "Seconds": 0.0255995,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.KnownGaussianDirectionModelImportsItsActualParametersAndRetainsUnusedSavedSlots[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0350309,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterCompletesTheSavedRayBudgetAndConservesPower[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0060296,
+      "Error": null,
+      "Stack": null,
+      "Output": [
+        "{\u0022SourceRays\u0022:1,\u0022EnergyBalance\u0022:{\u0022SourcePowerWatts\u0022:1,\u0022DetectorPowerWatts\u0022:0.9967936904487057,\u0022AbsorbedPowerWatts\u0022:0.0032060174056028124,\u0022EscapedPowerWatts\u0022:0,\u0022TruncatedPowerWatts\u0022:2.9214569033737885E-07,\u0022AccountedPowerWatts\u0022:0.9999999999999988},\u0022TotalBranchCount\u0022:157,\u0022TotalSegmentCount\u0022:1479,\u0022Detectors\u0022:[{\u0022DetectorName\u0022:\u00224 NSC_DETE\u0022,\u0022TotalPowerWatts\u0022:0.4509231229893881},{\u0022DetectorName\u0022:\u00225 NSC_DETE\u0022,\u0022TotalPowerWatts\u0022:0.4509231229893884},{\u0022DetectorName\u0022:\u00226 NSC_DETE\u0022,\u0022TotalPowerWatts\u0022:0.022473722234965316},{\u0022DetectorName\u0022:\u00227 NSC_DETE\u0022,\u0022TotalPowerWatts\u0022:0.07247372223496536}]}"
+      ]
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterRetainsEveryInactiveGaussianFaceThroughEditingAndNativeReopen[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 1.267265,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0"
+      ],
+      "Seconds": 0.0483925,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0.25"
+      ],
+      "Seconds": 0.0308305,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "1"
+      ],
+      "Seconds": 0.0578599,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.ZeroWidthsAreSpecularAndGrazingScatteringStaysInTheOutgoingHemisphere[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0009929,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Light",
+        "zh-CN"
+      ],
+      "Seconds": 4.9194353,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Dark",
+        "en-US"
+      ],
+      "Seconds": 3.3652519,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Light",
+        "ja-JP"
+      ],
+      "Seconds": 7.6131854,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0"
+      ],
+      "Seconds": 0.0023366,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.AllPixelWaveletsReproduceAnalyticalFringesInTheDetectorLocalFrame[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "23"
+      ],
+      "Seconds": 0.0011649,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CancelledFieldsAreNotAmplifiedFromRoundoffToFullPower[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0023303,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CircularAngularPupilProducesTheAnalyticalAiryProfile[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0500558,
+      "Error": null,
+      "Stack": null,
+      "Output": [
+        "{\u0022AirySources\u0022:2821,\u0022Pixels\u0022:129,\u0022MaximumProfileError\u0022:0.0011148093456635755}"
+      ]
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "phase"
+      ],
+      "Seconds": 0.0016436,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "carrier"
+      ],
+      "Seconds": 0.0011718,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "medium"
+      ],
+      "Seconds": 0.0007004,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.CorruptScalarMetadataCannotEnterAVersionFourDatabase[3]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "group"
+      ],
+      "Seconds": 0.0008105,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.DuplicateEditorWavelengthNumbersSelectTheSamePhysicalPsfBin[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.036578,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.FresnelChildrenInheritOneScalarCarrierAndUseThePhysicalIndexForOpticalPath[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0025417,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.IndependentSourcesDoNotInterfereAndPsfNormalizationDoesNotDependOnTheOrdinaryPixelCheckbox[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0019569,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.95339,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OrdinaryPolarizationStillAllowsStochasticPowerTracingWhenPsfIsOff[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0094546,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.4152637,
+      "Error": null,
+      "Stack": null,
+      "Output": [
+        "{\u0022Rays\u0022:1000,\u0022TotalBranchCount\u0022:1000,\u0022TotalSegmentCount\u0022:8000,\u0022EnergyBalance\u0022:{\u0022SourcePowerWatts\u0022:1.0000000000000007,\u0022DetectorPowerWatts\u0022:0.9965687773772698,\u0022AbsorbedPowerWatts\u0022:0.0034312226227310675,\u0022EscapedPowerWatts\u0022:0,\u0022TruncatedPowerWatts\u0022:0,\u0022AccountedPowerWatts\u0022:1.0000000000000009},\u0022Detectors\u0022:[{\u0022DetectorName\u0022:\u0022INCOHERENT INTENSITY\u0022,\u0022TotalPowerWatts\u0022:0.9965687773772698},{\u0022DetectorName\u0022:\u0022COHERENT PSF\u0022,\u0022TotalPowerWatts\u0022:0.9965687773772698}],\u0022PsfTotal\u0022:0.9965687773772569,\u0022PsfPeak\u0022:0.0034795796359437937}"
+      ]
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PixelCentreScalarPhaseUsesOpticalPathAndDoesNotPretendToBeAJonesComponent[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0016048,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfSwitchDoesNotEnableJonesFresnelLossesOrAlterGeometry[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0349666,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfWorkAndCancellationUseBoundedSceneWideControls[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0009985,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.ScalarPhaseSamplingSurvivesDatabaseReplayWithoutEnablingJonesTransport[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0034407,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "wavelength"
+      ],
+      "Seconds": 0.0004044,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "polarization"
+      ],
+      "Seconds": 0.0002962,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnimplementedPsfCombinationsAreRejectedExplicitly[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "index"
+      ],
+      "Seconds": 0.0001738,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.UnknownScatteringPhaseIsBlockedAndDisabledScatteringDataIsRetained[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0005264,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.DisablingSurfaceScatteringPreservesTheModelAndUsesSpecularReflection[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0043397,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.DuplicateWavelengthBudgetPreservesRowsAndUsesTheDetectorsPhysicalBins[0]",
+      "Outcome": "Failed",
+      "Arguments": [],
+      "Seconds": 0.002253,
+      "Error": "Xunit.Sdk.ThrowsException: Assert.Throws() Failure: No exception was thrown\r\nExpected: typeof(System.InvalidOperationException)",
+      "Stack": "   at Xunit.Assert.Throws(Type exceptionType, Exception exception) in /_/src/xunit.assert/Asserts/ExceptionAsserts.cs:line 42\r\n   at Xunit.Assert.Throws[T](Func\u00601 testCode) in /_/src/xunit.assert/Asserts/ExceptionAsserts.cs:line 113\r\n   at OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.DuplicateWavelengthBudgetPreservesRowsAndUsesTheDetectorsPhysicalBins() in D:\\optical system design\\opticalsystem\\tests\\OpticalSystemDesign.Tests\\NonSequentialIdealCoatingImportTests.cs:line 178\r\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\r\n   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)\r\n   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)",
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0.2",
+        "False"
+      ],
+      "Seconds": 0.0233697,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0.5",
+        "False"
+      ],
+      "Seconds": 0.020184,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0.8",
+        "True"
+      ],
+      "Seconds": 0.0204665,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.OriginalInterferometersOpenTraceEditAndReopenThroughTheWorkspace[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Ray splitting/Twyman-Green.ZMX"
+      ],
+      "Seconds": 0.2769877,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.OriginalInterferometersOpenTraceEditAndReopenThroughTheWorkspace[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Coherence Interference and Diffraction/Interference Example 1- A Simple Interferometer.ZMX"
+      ],
+      "Seconds": 0.2566356,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.SavedSourceRayCountsCompleteInSharedCore[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Ray splitting/Twyman-Green.ZMX"
+      ],
+      "Seconds": 199.0140946,
+      "Error": null,
+      "Stack": null,
+      "Output": [
+        "{\u0022File\u0022:\u0022Ray splitting/Twyman-Green.ZMX\u0022,\u0022Rays\u0022:1000000,\u0022EnergyBalance\u0022:{\u0022SourcePowerWatts\u0022:1.000000000007918,\u0022DetectorPowerWatts\u0022:0.49754208983059867,\u0022AbsorbedPowerWatts\u0022:0.0031781575996441026,\u0022EscapedPowerWatts\u0022:0.499279712627475,\u0022TruncatedPowerWatts\u0022:3.9934332778600095E-08,\u0022AccountedPowerWatts\u0022:0.9999999999920506},\u0022TotalBranchCount\u0022:15984521,\u0022TotalSegmentCount\u0022:88900647}"
+      ]
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.SavedSourceRayCountsCompleteInSharedCore[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Coherence Interference and Diffraction/Interference Example 1- A Simple Interferometer.ZMX"
+      ],
+      "Seconds": 34.142354,
+      "Error": null,
+      "Stack": null,
+      "Output": [
+        "{\u0022File\u0022:\u0022Coherence Interference and Diffraction/Interference Example 1- A Simple Interferometer.ZMX\u0022,\u0022Rays\u0022:300000,\u0022EnergyBalance\u0022:{\u0022SourcePowerWatts\u0022:1.0000000000045934,\u0022DetectorPowerWatts\u0022:0.9995684273720042,\u0022AbsorbedPowerWatts\u0022:0.0004315576314750948,\u0022EscapedPowerWatts\u0022:0,\u0022TruncatedPowerWatts\u0022:1.4995684414372868E-08,\u0022AccountedPowerWatts\u0022:0.9999999999991637},\u0022TotalBranchCount\u0022:3300000,\u0022TotalSegmentCount\u0022:13800000}"
+      ]
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.BlackbodyDiscreteWeightsStayFiniteAndUseWavelengthRadiance[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "5000"
+      ],
+      "Seconds": 0.0008359,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.BlackbodyDiscreteWeightsStayFiniteAndUseWavelengthRadiance[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "10"
+      ],
+      "Seconds": 0.0004816,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.BlackbodyDiscreteWeightsStayFiniteAndUseWavelengthRadiance[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "1000000000"
+      ],
+      "Seconds": 6.58E-05,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.ChromaticityAndD65ModelsRetainTheirRequestedColor[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0028086,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.ExplicitSourceSpectrumOverridesTheSystemWavelengthAndDrivesActualDetectorBands[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "4"
+      ],
+      "Seconds": 0.0013163,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.ExplicitSourceSpectrumOverridesTheSystemWavelengthAndDrivesActualDetectorBands[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "7"
+      ],
+      "Seconds": 0.0013913,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.InvalidPolygonResourcesDoNotPublishPartialScenes[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "invalid-flag"
+      ],
+      "Seconds": 0.0073332,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.InvalidPolygonResourcesDoNotPublishPartialScenes[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "missing-vertex"
+      ],
+      "Seconds": 0.0066017,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.InvalidPolygonResourcesDoNotPublishPartialScenes[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "open-volume"
+      ],
+      "Seconds": 0.0074928,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.LumenSourcesConvertThroughTheSelectedSpectrumAndRejectInvisiblePower[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0011111,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.PolygonResourcesResolveFromDataFoldersEmbedExactFacesAndSurviveSourceRemoval[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0597441,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.ReferencedSourceAssetsAreLocatedInTheObjectsDataTreeWithoutEnablingIncompleteSources[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0205465,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.TaperedVolumesUseExactCapsAndRuledSides[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "NSC_CBLK",
+        "NSOD 1 2\nNSOD 2 4\nNSOD 3 3\n"
+      ],
+      "Seconds": 0.0035765,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportAssetSpectrumTests.TaperedVolumesUseExactCapsAndRuledSides[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "NSC_SLEN",
+        "NSOD 1 0\nNSOD 2 0\nNSOD 3 2\nNSOD 4 2\nNSOD 5 4\nNSOD 6 0\nNSOD 7 0\nNSOD 8 3\nNSOD 9 3\n"
+      ],
+      "Seconds": 0.0015634,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.ClosingTheOwnerDuringReadingCancelsWithoutApplyingOrOpeningADialog[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.1147849,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "autoOpen",
+        "False"
+      ],
+      "Seconds": 4.656697,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "editor",
+        "False"
+      ],
+      "Seconds": 3.3577917,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "editor",
+        "True"
+      ],
+      "Seconds": 1.8816895,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged[3]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "ImportZemaxAsync",
+        "False"
+      ],
+      "Seconds": 1.8835815,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged[4]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "ImportZemaxAsync",
+        "True"
+      ],
+      "Seconds": 1.614425,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged[5]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "OpenAsync",
+        "False"
+      ],
+      "Seconds": 1.7069035,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged[6]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "OpenAsync",
+        "True"
+      ],
+      "Seconds": 1.5997531,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.MalformedOrMissingFileOnlyShowsTheShortFailureMessageAndPreservesTheScene[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "False"
+      ],
+      "Seconds": 0.2836834,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.MalformedOrMissingFileOnlyShowsTheShortFailureMessageAndPreservesTheScene[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "True"
+      ],
+      "Seconds": 0.259345,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.SupportedSceneImportsAllObjectsWithoutAnInspectionWindowAndCanBeUndone[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.1467336,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.CommentsRelativeReferencesAndPointSourcesPreserveWorldCoordinatesAndPower[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0027728,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "NSC_SPHE",
+        "NSOD 1 2\nNSOD 2 1\n",
+        "-2"
+      ],
+      "Seconds": 0.0020725,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "NSC_CBLK",
+        "NSOD 1 2\nNSOD 2 3\nNSOD 3 2\n",
+        "0"
+      ],
+      "Seconds": 0.0014312,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "NSC_SLEN",
+        "NSOD 1 0\nNSOD 2 0\nNSOD 3 2\nNSOD 4 2\nNSOD 5 3\nNSOD 6 0\nNSOD 7 0\nNSOD 8 2\nNSOD 9 2\n",
+        "0"
+      ],
+      "Seconds": 0.0007998,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ObjectHeaderAssetsAndInvalidReferencesAreDiagnosedWithoutPartialScenePublication[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0011164,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.OrdinaryRectangularDetectorsRetainSupportedPolarizationComponents[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0006861,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ParameterPickupColumnZeroUsesTheSameParameterInsteadOfItsStaleCache[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0007971,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "ABSORB",
+        "Absorbing"
+      ],
+      "Seconds": 0.0035037,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "MIRROR",
+        "Reflective"
+      ],
+      "Seconds": 0.0011396,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RepairedBundledScenesTraceWithFunctionalSamplingAndReopenTheirNativeSnapshots[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0858702,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.VariableCellsImportCurrentValuesAndKeepTheOriginalFlags[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0009173,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.NativeTrueColorRgbIsRecoveredFromItsActualTristimulusData[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0547897,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "-3"
+      ],
+      "Seconds": 0.0086346,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0"
+      ],
+      "Seconds": 0.0034618,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SharedPlaneJonesPhaseAndSelectedPowerMatchNativeSingleRayControls[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "3"
+      ],
+      "Seconds": 0.0033167,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SobolDirectionsHaveKnownPointsAndDyadicStratification[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.001918,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorParityTests.SourceSpectrumSamplingAndCrystalBranchSelectionMatchTheNativePrescription[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0040273,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialNativeColorViewerTests.NativeAndBeforeAfterComputedPixelsUseIdenticalScientificPlotGeometry[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.3318059,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "True"
+      ],
+      "Seconds": 0.0009981,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "False"
+      ],
+      "Seconds": 0.0006737,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BulkAbsorptionIsBeerLambertAndUnpolarizedTransverseBasisIsNonsingular[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0008787,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0",
+        "2"
+      ],
+      "Seconds": 0.0020656,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "180",
+        "0"
+      ],
+      "Seconds": 0.0004472,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "90",
+        "1"
+      ],
+      "Seconds": 0.000141,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DatabaseV2ReconstructsJonesAndCoherentPixelsWhileLegacyV1RemainsReadable[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0015707,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DifferentSourcesAndDifferentWavelengthsDoNotInterfereWithoutAnExplicitSharedGroup[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0010649,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PhysicsBudgetAndUnsupportedRandomAmplitudePolicyFailExplicitly[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0008967,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PixelCentrePhaseCancelsDifferentIntersectionsOnOnePlaneWave[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0005355,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "False"
+      ],
+      "Seconds": 0.0326028,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "True"
+      ],
+      "Seconds": 0.0045286,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolychromaticSourceSamplesDeclaredWeightsWithoutCrossWavelengthInterference[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0586306,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.StokesRotationCircularStateAndUnpolarizedModesArePhysical[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0007909,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.TotalInternalReflectionRetainsDifferentialJonesPhaseAndUnitPower[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.000818,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsServiceTests.GlobalSettingsApplyInOneUndoAndRoundTripWithOrganizationAndSequentialPrescriptionIntact[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0282169,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsServiceTests.InvalidOrStaleDraftCannotPartiallyChangeTheScene[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0044116,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.EditingIsAtomicKeepsInvalidInputsAndReloadsOnFileSwitch[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.6700076,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Light",
+        "zh-CN",
+        "360",
+        "1080",
+        "1"
+      ],
+      "Seconds": 2.171042,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Light",
+        "zh-CN",
+        "256",
+        "1080",
+        "1"
+      ],
+      "Seconds": 2.1481316,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Dark",
+        "ja-JP",
+        "360",
+        "950",
+        "1.5"
+      ],
+      "Seconds": 3.747039,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths[3]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Isekai",
+        "en-US",
+        "340",
+        "1080",
+        "2"
+      ],
+      "Seconds": 1.5268633,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths[4]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Lumen",
+        "en-US",
+        "360",
+        "950",
+        "1"
+      ],
+      "Seconds": 1.3010162,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths[5]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "Pixel",
+        "zh-CN",
+        "360",
+        "950",
+        "1"
+      ],
+      "Seconds": 1.2291567,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.WorkspaceCommandOpensTheSameEditablePanelWithoutAnExtraPermanentSidebar[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.5856638,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ActivePhaseBandwidthIgnoresZeroWeightAndUnusedSpectralBands[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.1321594,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.DatabaseV3PreservesPhaseWavelengthsAndReconstructsExactlyTheSameDetector[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.1671231,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.FiniteCoherenceDoesNotConsumeGeometricSpectralOrSobolEmissionSamples[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0379992,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.ImportedSourcesInterfereThroughTheirExplicitCommonGroup[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0012196,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.InvalidBandwidthIsRejectedAndZeroCoherenceKeepsTheLegacyDatabaseVersion[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0297547,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "MM",
+        "1"
+      ],
+      "Seconds": 0.0008389,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.NativeCoherenceLengthsRespectUnitsAndImportedSourcesShareOneExplicitGroup[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "CM",
+        "10"
+      ],
+      "Seconds": 0.0005104,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0588174,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalSavedRayCountCompletesWithEveryDetectorAndConservedPower[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 2.5191501,
+      "Error": null,
+      "Stack": null,
+      "Output": [
+        "{\u0022Mode\u0022:\u0022original settings\u0022,\u0022TotalBranchCount\u0022:100000,\u0022TotalSegmentCount\u0022:300000,\u0022EnergyBalance\u0022:{\u0022SourcePowerWatts\u0022:1.9999999999961675,\u0022DetectorPowerWatts\u0022:1.9999999999961675,\u0022AbsorbedPowerWatts\u0022:0,\u0022EscapedPowerWatts\u0022:0,\u0022TruncatedPowerWatts\u0022:0,\u0022AccountedPowerWatts\u0022:1.9999999999961675},\u0022Detectors\u0022:[{\u0022DetectorName\u0022:\u0022zero distance\u0022,\u0022TotalPowerWatts\u0022:2.000000000000014},{\u0022DetectorName\u0022:\u00223/4 coherence length\u0022,\u0022TotalPowerWatts\u0022:2.000000000000014},{\u0022DetectorName\u0022:\u0022coherence length\u0022,\u0022TotalPowerWatts\u0022:2.0000000000000036}]}",
+        "{\u0022Mode\u0022:\u0022coherent detection enabled\u0022,\u0022TotalBranchCount\u0022:100000,\u0022TotalSegmentCount\u0022:300000,\u0022EnergyBalance\u0022:{\u0022SourcePowerWatts\u0022:1.9999999999961675,\u0022DetectorPowerWatts\u0022:1.9999999999961675,\u0022AbsorbedPowerWatts\u0022:0,\u0022EscapedPowerWatts\u0022:0,\u0022TruncatedPowerWatts\u0022:0,\u0022AccountedPowerWatts\u0022:1.9999999999961675},\u0022Detectors\u0022:[{\u0022DetectorName\u0022:\u0022zero distance\u0022,\u0022TotalPowerWatts\u0022:2.000000000000014,\u0022CoherentPower\u0022:1.0726026701443951},{\u0022DetectorName\u0022:\u00223/4 coherence length\u0022,\u0022TotalPowerWatts\u0022:2.000000000000014,\u0022CoherentPower\u0022:0.5860890611878835},{\u0022DetectorName\u0022:\u0022coherence length\u0022,\u0022TotalPowerWatts\u0022:2.0000000000000036,\u0022CoherentPower\u0022:0.5197264654483343}]}"
+      ]
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhaseRealizationsAreUniformAndSurviveInterfacesWithoutChangingNominalGeometry[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.2511329,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PhysicalWavelengthGroupBudgetDoesNotCountRepeatedRowsOrUnusedSpectralMetadata[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0004822,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.PixelCentreCorrectionUsesTheStoredPhaseWavelength[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0010633,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.SelectingOneSourceRetainsItsPhaseRealizationFromTheWholeSceneTrace[0]",
+      "Outcome": "Passed",
+      "Arguments": [],
+      "Seconds": 0.0734225,
+      "Error": null,
+      "Stack": null,
+      "Output": []
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope[0]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "0.01"
+      ],
+      "Seconds": 0.2605015,
+      "Error": null,
+      "Stack": null,
+      "Output": [
+        "{\u0022distance\u0022:0.01,\u0022length\u0022:160,\u0022count\u0022:32768,\u0022mean\u0022:0.9999999935168926,\u0022envelope\u0022:0.9999999935744762}"
+      ]
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope[1]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "120"
+      ],
+      "Seconds": 0.1593845,
+      "Error": null,
+      "Stack": null,
+      "Output": [
+        "{\u0022distance\u0022:120,\u0022length\u0022:160,\u0022count\u0022:32768,\u0022mean\u0022:0.29494013305372,\u0022envelope\u0022:0.3001054387190354}"
+      ]
+    },
+    {
+      "Name": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.UniformPhaseBandwidthFollowsTheAnalyticalNarrowBandCoherenceEnvelope[2]",
+      "Outcome": "Passed",
+      "Arguments": [
+        "160"
+      ],
+      "Seconds": 0.1579537,
+      "Error": null,
+      "Stack": null,
+      "Output": [
+        "{\u0022distance\u0022:160,\u0022length\u0022:160,\u0022count\u0022:32768,\u0022mean\u0022:0.005965051033947711,\u0022envelope\u0022:3.8981718325193755E-17}"
+      ]
+    }
+  ]
+}

@@ -50,6 +50,7 @@ public partial class WorkbenchRuntime
         CancellationToken cancellationToken)
     {
         var data = BuildAnalysisData(analysisName, settings, cancellationToken);
+        ComputationProgress.Report(ComputationStage.PreparingResults);
         var canonicalName = WorkbenchAnalysisCatalog.CanonicalKey(analysisName);
         var rows = DisplayAnalysisValues(canonicalName, data)
             .Where(item => item.Value is not IReadOnlyList<AnalysisSeries>)
@@ -72,6 +73,15 @@ public partial class WorkbenchRuntime
             OutcomeReason: data.OutcomeReason,
             ReportSections: data.ReportSections)
         {
+            SurfaceDisplay = data.SurfaceDisplay is {} display ? (Contracts.ScalarMapDisplay)(int)display : null,
+            SurfaceSummary = data.Outcome == AnalysisOutcome.Success && Enum.GetValues<SurfaceAnalysisKind>().Any(k => SurfaceAnalysis.Key(k) == canonicalName)
+                ? new Contracts.SurfaceAnalysisSummaryDto((int)data.Values["SurfaceIndex"], (int)data.Values["Sampling"],
+                    (int)data.Values["ValidSampleCount"], (double)data.Values["Minimum"], (double)data.Values["Maximum"],
+                    (Contracts.AnalysisAxisUnit)(int)(data.PlotSeries[0].Kind == AnalysisSeriesKind.Line
+                        ? data.PlotSeries[0].YUnit : data.PlotSeries[0].ValueUnit)) : null,
+            PolarizationInput = data.PolarizationInput is {} input ? new Contracts.PolarizationInputDiagramDto(
+                input.Jx, input.Jy, input.XPhaseDegrees, input.YPhaseDegrees, input.ReferenceAxis,
+                input.Points.Select(p => new Contracts.AnalysisPointDto(p.X, p.Y)).ToArray()) : null,
             TelecentricitySummary = canonicalName == "Telecentricity" && data.Outcome == AnalysisOutcome.Success
                 ? new Contracts.TelecentricitySummaryDto((double)data.Values["MaximumObjectTelecentricityDegrees"],
                     (double)data.Values["MaximumImageTelecentricityDegrees"]) : null,
@@ -1307,7 +1317,18 @@ public partial class WorkbenchRuntime
                             : new OpticalSystemDesign.Core.Rays.SystemPolarization(Bool("Unpolarized", CurrentOptic.Polarization.Unpolarized),
                                 Double("Jx", CurrentOptic.Polarization.Jx), Double("Jy", CurrentOptic.Polarization.Jy),
                                 Double("XPhase", CurrentOptic.Polarization.XPhaseDegrees), Double("YPhase", CurrentOptic.Polarization.YPhaseDegrees),
-                                CurrentOptic.Polarization.ReferenceAxis))),
+                                CurrentOptic.Polarization.ReferenceAxis),
+                        PupilDisplay: Text("DisplayAs", "偏振椭圆") switch { "透过率" => PolarizationPupilDisplay.Transmission,
+                            "椭圆方位" => PolarizationPupilDisplay.Orientation, _ => PolarizationPupilDisplay.Ellipses })),
+            _ when Enum.GetValues<SurfaceAnalysisKind>().Any(k => SurfaceAnalysis.Key(k) == name) => new SurfaceAnalysis(CurrentOptic,
+                Enum.GetValues<SurfaceAnalysisKind>().Single(k => SurfaceAnalysis.Key(k) == name),
+                new(SurfaceIndex: Int("SurfaceIndex", 1), Sampling: Int("Sampling", 33),
+                    Orientation: Text("Orientation", "子午") switch { "弧矢" => 1, "X" => 2, "Y" => 3, "模值" => 4, _ => 0 },
+                    AngleDegrees: Double("Angle", 0), Remove: Text("Remove", "无") == "无" ? 0 : 1,
+                    WavelengthNumber: Int("WavelengthNumber", 1),
+                    Display: Text("DisplayAs", "伪彩色") switch { "灰度" => SurfaceMapDisplay.Gray, "等高线" => SurfaceMapDisplay.Contour,
+                        "表面" => SurfaceMapDisplay.Surface, _ => SurfaceMapDisplay.FalseColor },
+                    OffAxisCoordinates: Bool("OffAxisCoordinates", false))),
             "Jones Pupil" => new JonesPupilAnalysis(CurrentOptic, Int("GridSize", 65)),
             SurfaceCoatingAnalysis.Spectrum or SurfaceCoatingAnalysis.Transmission or SurfaceCoatingAnalysis.Reflection
                 or SurfaceCoatingAnalysis.Phase => new SurfaceCoatingAnalysis(CurrentOptic, name, new(

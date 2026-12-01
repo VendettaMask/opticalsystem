@@ -268,7 +268,8 @@ public interface IAnalysisService
 
     Dictionary<string, string> MergeSettings(string analysisName, IReadOnlyDictionary<string, string>? saved);
 
-    Task<AnalysisResultDto> RunAsync(AnalysisRequestDto request, CancellationToken cancellationToken = default);
+    Task<AnalysisResultDto> RunAsync(AnalysisRequestDto request, CancellationToken cancellationToken = default,
+        IProgress<AnalysisProgressDto>? progress = null);
 }
 
 public interface IVisualizationService
@@ -292,11 +293,20 @@ public interface ICadExportService
 
 public interface IOptimizationService
 {
+    IReadOnlyList<ConstructionHologramDto> GetConstructionHolograms() => [];
+    Task BindConstructionHologramAsync(int surfaceNumber, string firstPath, string secondPath, int order, long expectedRevision,
+        CancellationToken cancellationToken = default) => throw new NotSupportedException();
+    IReadOnlyList<UserOperandProgramDto> GetUserOperandPrograms() => [];
+    UserOperandProgramDto BindUserOperandProgram(int number, string path) => throw new NotSupportedException();
+    void RestoreUserOperandProgram(UserOperandProgramDto binding) => throw new NotSupportedException();
+    void RemoveUserOperandProgram(int number) => throw new NotSupportedException();
     IReadOnlyList<MeritMacroDto> GetMeritMacros();
 
     void SaveMeritMacro(int number, string source);
 
     void RemoveMeritMacro(int number);
+    Task<MeritMacroPreviewDto> PreviewMeritMacroAsync(string source,IReadOnlyList<double> arguments,CancellationToken cancellationToken=default)
+        => throw new NotSupportedException();
 
     IReadOnlyList<OptimizationVariableResultDto> GetMarkedVariables();
     IReadOnlyList<string> OptimizerNames { get; }
@@ -380,7 +390,7 @@ public interface IMaterialCatalogService
     /// <param name="useCatalogDefinition">Use the complete external catalog shown by GetGlasses; false preserves project material resolution and saved definitions.</param>
     GlassConstantsDto? CalculateGlassConstants(string materialName, bool useCatalogDefinition = false);
 
-    AnalysisViewDto Analyze(MaterialAnalysisRequestDto request);
+    AnalysisViewDto Analyze(MaterialAnalysisRequestDto request, CancellationToken cancellationToken = default);
 
     Task<MaterialCatalogImportResultDto> ImportZemaxCatalogAsync(
         string path,

@@ -606,6 +606,11 @@ internal static partial class ZemaxZmxReader
                 case "POPI":
                 case "FICP":
                 case "ZPLM":
+                case "UDOC":
+                case "FICL":
+                case "LPTD":
+                case "CMFV":
+                case "OSCD":
                 case "POWP":
                 case "BIOC":
                 case "BIOD":

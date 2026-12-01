@@ -12,6 +12,7 @@ public static partial class MeritFunctionCatalog
         if (index <= 0 || index >= optic.SurfaceGroup.Items.Count - 1)
             throw new ArgumentOutOfRangeException(nameof(definition), "GRIN 控制面必须为具有下一边界的实际材料入口面。");
         var back = optic.SurfaceGroup.Items[index + 1];
+        if (type == "LPTD") return GradientIndexControlMetrics.AxialMonotonicityResidual(front, back);
         var number = ZemaxIntegerParameter(definition, 1, definition.Wavelength);
         if (number <= 0 || number > optic.Wavelengths.Count)
             throw new ArgumentOutOfRangeException(nameof(definition), "GRIN 控制需要有效的正波长编号。");

@@ -1,0 +1,193 @@
+﻿{
+    "Date":  "2026-12-01",
+    "Scope":  "Shared ruled-grating transport, angle bulk scattering, ideal lens coatings and exact bounded Stokes storage",
+    "Files":  106,
+    "PureFiles":  64,
+    "PreviousExecutablePureFiles":  20,
+    "ExecutablePureFiles":  24,
+    "PendingPureFiles":  40,
+    "OriginalSourceHashesMatched":  106,
+    "NewExecutableFiles":  [
+                               "Colorimetry/Example 3 Grating Splits up Color.ZMX",
+                               "Diffractives/Diffraction grating fringes.zmx",
+                               "Ray splitting/Ronchi test.zmx",
+                               "Scattering/Bulk scatter.ZMX"
+                           ],
+    "SavedCountTraces":  [
+                             {
+                                 "File":  "Ray splitting/Ronchi test.zmx",
+                                 "SourceRays":  300000,
+                                 "TotalBranchCount":  3900000,
+                                 "TotalSegmentCount":  18900000,
+                                 "EnergyBalance":  {
+                                                       "SourcePowerWatts":  1.0000000000045934,
+                                                       "DetectorPowerWatts":  0,
+                                                       "AbsorbedPowerWatts":  0.014553626671943478,
+                                                       "EscapedPowerWatts":  0.9854463335913288,
+                                                       "TruncatedPowerWatts":  3.97367429886347E-08,
+                                                       "AccountedPowerWatts":  1.0000000000000153
+                                                   },
+                                 "DetectorFrames":  [
+                                                        {
+                                                            "DetectorName":  "5 NSC_DETE",
+                                                            "TotalPowerWatts":  0.9854463335913151
+                                                        }
+                                                    ]
+                             },
+                             {
+                                 "File":  "Scattering/Bulk scatter.ZMX",
+                                 "SourceRays":  1000000,
+                                 "TotalBranchCount":  1000000,
+                                 "TotalSegmentCount":  13638541,
+                                 "EnergyBalance":  {
+                                                       "SourcePowerWatts":  1.000000000007918,
+                                                       "DetectorPowerWatts":  0.395678379960548,
+                                                       "AbsorbedPowerWatts":  0.008072064673904974,
+                                                       "EscapedPowerWatts":  0.5962495553655609,
+                                                       "TruncatedPowerWatts":  0,
+                                                       "AccountedPowerWatts":  1.0000000000000138
+                                                   },
+                                 "DetectorFrames":  [
+                                                        {
+                                                            "DetectorName":  "3 NSC_DETE",
+                                                            "TotalPowerWatts":  0.39567837996055133
+                                                        }
+                                                    ]
+                             },
+                             {
+                                 "File":  "Diffractives/Diffraction grating fringes.zmx",
+                                 "SourceRays":  50000,
+                                 "TotalBranchCount":  2000000,
+                                 "TotalSegmentCount":  7700000,
+                                 "EnergyBalance":  {
+                                                       "SourcePowerWatts":  1.0000000000007185,
+                                                       "DetectorPowerWatts":  0.9184883119751586,
+                                                       "AbsorbedPowerWatts":  0.00031390093140299514,
+                                                       "EscapedPowerWatts":  0.08119471580289055,
+                                                       "TruncatedPowerWatts":  3.071290430777408E-06,
+                                                       "AccountedPowerWatts":  0.9999999999998829
+                                                   },
+                                 "DetectorFrames":  [
+                                                        {
+                                                            "DetectorName":  "3 NSC_DETE",
+                                                            "TotalPowerWatts":  0.9184883119756538
+                                                        }
+                                                    ]
+                             },
+                             {
+                                 "File":  "Colorimetry/Example 3 Grating Splits up Color.ZMX",
+                                 "SourceRays":  1000000,
+                                 "TotalBranchCount":  5000000,
+                                 "TotalSegmentCount":  11000000,
+                                 "EnergyBalance":  {
+                                                       "SourcePowerWatts":  1.000000000007918,
+                                                       "DetectorPowerWatts":  0.9899999999824545,
+                                                       "AbsorbedPowerWatts":  0.009999999999948588,
+                                                       "EscapedPowerWatts":  0,
+                                                       "TruncatedPowerWatts":  0,
+                                                       "AccountedPowerWatts":  0.9999999999824031
+                                                   },
+                                 "DetectorFrames":  [
+                                                        {
+                                                            "DetectorName":  "3 NSC_DETC",
+                                                            "TotalPowerWatts":  0.9899999999999894
+                                                        }
+                                                    ]
+                             }
+                         ],
+    "Tests":  {
+                  "CurrentBuild":  234,
+                  "Passed":  234,
+                  "Failed":  0,
+                  "Skipped":  0,
+                  "NewFeatureCases":  30,
+                  "Runs":  [
+                               {
+                                   "Run":  "common-focused.trx",
+                                   "Total":  13,
+                                   "Passed":  10,
+                                   "Failed":  3
+                               },
+                               {
+                                   "Run":  "common-controls.trx",
+                                   "Total":  10,
+                                   "Passed":  10,
+                                   "Failed":  0
+                               },
+                               {
+                                   "Run":  "common-integration.trx",
+                                   "Total":  21,
+                                   "Passed":  18,
+                                   "Failed":  3
+                               },
+                               {
+                                   "Run":  "common-final.trx",
+                                   "Total":  234,
+                                   "Passed":  234,
+                                   "Failed":  0
+                               },
+                               {
+                                   "Run":  "common-current-build.trx",
+                                   "Total":  234,
+                                   "Passed":  234,
+                                   "Failed":  0
+                               }
+                           ]
+              },
+    "BinaryIdentities":  {
+                             "OpticalSystemDesign.Core.dll":  {
+                                                                  "ProductSha256":  "ce09fb7c94764c603f9bf3cd6b965e57b3b2ad5f258024b1e618e0af324a4d0c",
+                                                                  "TestSha256":  "ce09fb7c94764c603f9bf3cd6b965e57b3b2ad5f258024b1e618e0af324a4d0c",
+                                                                  "Equal":  true
+                                                              },
+                             "OpticalSystemDesign.Application.dll":  {
+                                                                         "ProductSha256":  "ee98a1b11c1eae1310c0325949cc516168d665b45a4c1a89525bdd6128f0f7a5",
+                                                                         "TestSha256":  "ee98a1b11c1eae1310c0325949cc516168d665b45a4c1a89525bdd6128f0f7a5",
+                                                                         "Equal":  true
+                                                                     },
+                             "OpticalSystemDesign.App.dll":  {
+                                                                 "ProductSha256":  "17e6f89b1122fefceb827b22580635e657958aa70de913ce1cca572753129600",
+                                                                 "TestSha256":  "17e6f89b1122fefceb827b22580635e657958aa70de913ce1cca572753129600",
+                                                                 "Equal":  true
+                                                             }
+                         },
+    "Prepare":  {
+                    "Action":  "Prepare",
+                    "RepositoryRoot":  "D:\\optical system design\\opticalsystem",
+                    "Executable":  "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+                    "ProductVersion":  "1.0.4+e134d429a915e04027b56e4974e106e6be99825c",
+                    "BuiltUtc":  "2026-12-01T03:41:08.3421551Z",
+                    "Samples":  95,
+                    "Windows":  464,
+                    "AlreadyRunning":  false,
+                    "Rebuilt":  false
+                },
+    "Verify":  {
+                   "Action":  "Verify",
+                   "RepositoryRoot":  "D:\\optical system design\\opticalsystem",
+                   "Executable":  "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+                   "ProductVersion":  "1.0.4+e134d429a915e04027b56e4974e106e6be99825c",
+                   "BuiltUtc":  "2026-12-01T03:41:08.3421551Z",
+                   "Samples":  95,
+                   "Windows":  464,
+                   "AlreadyRunning":  false,
+                   "Rebuilt":  false
+               },
+    "ProjectFeatureVersion":  49,
+    "BulkDatabaseFormatVersion":  5,
+    "IndependentVendorPixelNumericalParity":  "Pending",
+    "ManagedCpu":  true,
+    "FullPrecisionMatrixRun":  false,
+    "Notes":  [
+                  "All four newly applicable original files completed their saved source-ray counts, totaling 2350000; debug overrides are not acceptance evidence.",
+                  "Detector frames on nonabsorbing detectors are separate from terminal detector absorption in the ledger.",
+                  "Segment totals include inherited branch-prefix copies and are not counts of unique physical events.",
+                  "Numerical storage cap and coherent/PSF guards remain; sparse noncoherent polarization charges actual occupied cells.",
+                  "Normal-incidence clocked Jones transport, scalar homogeneous absorption and groove phase independent of geometric OPL are checked.",
+                  "Early fixture errors and a real volume-event database gap are retained in raw runs; v5 fixes volume event identity.",
+                  "Earlier testhost IPC failure used a temporary direct xUnit-method runner; its records are diagnostic, not TRX. Final authority is official VSTest 234/234.",
+                  "The first official 234/234 run preceded a concurrent product rebuild; common-current-build.trx verifies identical final product/test binaries.",
+                  "Forty pure files retain actual unsupported models or unverified attributes; no unknown active setting was discarded.",
+                  "No installed commercial engine, fresh vendor capture, full precision matrix, GUI control, commit, push or packaging was performed."
+              ]
+}

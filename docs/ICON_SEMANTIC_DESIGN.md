@@ -1,6 +1,6 @@
 # 功能图标语义设计规范 1.3
 
-当前 225 款图形覆盖主程序、顺序/非序列分析及内置模块的 336 处入口和状态。200 款依据实际名称绘制，25 款沿用用户已确认的专用原稿。[可搜索图库](assets/icons/index.html) · [逐项设计说明](assets/icons/设计说明.html) · [五主题 SVG 包](assets/icons/scientific-outline-1.3.zip)
+基础 225 款图形另增 11 款表面分析图标，共 236 款，覆盖原 336 处入口和新增 12 处绑定。新增图形用曲面、切线、曲率弧、等相位环及截面虚线表达实际分析，遵循同一 32-DIP 网格和主题调色规则。基础 1.3 图包保留原范围；新增源图与 Lumen／Isekai 变体见[表面分析图库](assets/icons/surface-analysis.html)和[增补 SVG 包](assets/icons/surface-analysis-extension.zip)。[基础可搜索图库](assets/icons/index.html) · [逐项设计说明](assets/icons/设计说明.html) · [基础五主题 SVG 包](assets/icons/scientific-outline-1.3.zip)
 
 ## 从名称到图形
 

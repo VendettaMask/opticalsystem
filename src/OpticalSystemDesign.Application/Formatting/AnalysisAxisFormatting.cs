@@ -29,6 +29,8 @@ public static class AnalysisAxisFormatting
         AnalysisAxisUnit.CyclesPerMillimeter => "cycles/mm",
         AnalysisAxisUnit.CyclesPerPixel => "cycles/pixel",
         AnalysisAxisUnit.InverseMicrometer => "µm⁻¹",
+        AnalysisAxisUnit.InverseMillimeter => "mm⁻¹",
+        AnalysisAxisUnit.WavesPerMillimeter => "waves/mm",
         AnalysisAxisUnit.Pixel => "px",
         AnalysisAxisUnit.Radian => "rad",
         AnalysisAxisUnit.Milliradian => "mrad",
@@ -176,6 +178,11 @@ public static class AnalysisAxisFormatting
         AnalysisAxisQuantity.ChromaticPower => "色光焦",
         AnalysisAxisQuantity.ThermalOpticalPower => "热光焦",
         AnalysisAxisQuantity.Transmission => "透过率",
+        AnalysisAxisQuantity.SurfaceSag => "矢高",
+        AnalysisAxisQuantity.SurfaceSlope => "表面斜率",
+        AnalysisAxisQuantity.SurfaceCurvature => "曲率",
+        AnalysisAxisQuantity.SurfacePhase => "相位",
+        AnalysisAxisQuantity.PhaseSlope => "相位斜率",
         _ => string.Empty
     };
 }

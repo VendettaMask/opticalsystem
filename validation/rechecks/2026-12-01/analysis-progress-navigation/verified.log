@@ -1,0 +1,65 @@
+  OpticalSystemDesign.Core -> D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\bin\Release\net10.0\OpticalSystemDesign.Core.dll
+  OpticalSystemDesign.UserOperandSample -> D:\optical system design\opticalsystem\tools\OpticalSystemDesign.UserOperandSample\bin\Release\net10.0\OpticalSystemDesign.UserOperandSample.dll
+  OpticalSystemDesign.CoatingDesign.Engine -> D:\optical system design\opticalsystem\labs\CoatingDesign\src\OpticalSystemDesign.CoatingDesign.Engine\bin\Release\net10.0\OpticalSystemDesign.CoatingDesign.Engine.dll
+  OpticalSystemDesign.CameraImaging.Engine -> D:\optical system design\opticalsystem\labs\CameraImaging\src\OpticalSystemDesign.CameraImaging.Engine\bin\Release\net10.0\OpticalSystemDesign.CameraImaging.Engine.dll
+  OpticalSystemDesign.OpticalAssembly.Engine -> D:\optical system design\opticalsystem\labs\OpticalAssembly\src\OpticalSystemDesign.OpticalAssembly.Engine\bin\Release\net10.0\OpticalSystemDesign.OpticalAssembly.Engine.dll
+  OpticalSystemDesign.Application -> D:\optical system design\opticalsystem\src\OpticalSystemDesign.Application\bin\Release\net10.0\OpticalSystemDesign.Application.dll
+  OpticalSystemDesign.InitialStructure.Contracts -> D:\optical system design\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Contracts\bin\Release\net10.0\OpticalSystemDesign.InitialStructure.Contracts.dll
+  OpticalSystemDesign.InitialStructure.Engine -> D:\optical system design\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Engine\bin\Release\net10.0\OpticalSystemDesign.InitialStructure.Engine.dll
+  OpticalSystemDesign.Modules -> D:\optical system design\opticalsystem\src\OpticalSystemDesign.Modules\bin\Release\net10.0\OpticalSystemDesign.Modules.dll
+  OpticalSystemDesign.InitialStructure.Persistence -> D:\optical system design\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Persistence\bin\Release\net10.0\OpticalSystemDesign.InitialStructure.Persistence.dll
+  OpticalSystemDesign.App -> D:\optical system design\opticalsystem\src\OpticalSystemDesign.App\bin\Release\net10.0\OpticalSystemDesign.App.dll
+  OpticalSystemDesign.LensLibraryBuilder -> D:\optical system design\opticalsystem\tools\OpticalSystemDesign.LensLibraryBuilder\bin\Release\net10.0\OpticalSystemDesign.LensLibraryBuilder.dll
+  OpticalSystemDesign.ZemaxLibraryImporter -> D:\optical system design\opticalsystem\tools\OpticalSystemDesign.ZemaxLibraryImporter\bin\Release\net10.0\ZemaxLibraryImporter.dll
+  OpticalSystemDesign.Tests -> D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll
+  {
+    "materializedFiles": 524,
+    "fixtureLayout": true,
+    "destination": "D:\\optical system design\\opticalsystem\\tests\\OpticalSystemDesign.Tests\\bin\\Release\\net10.0",
+    "manifestSha256": "cc8037926f5ebde42ce2e1aaf17a5ccbe7cd7bde21caf70bafaf738ccffac8c1",
+    "valid": true
+  }
+D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:40.50]     OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Zernike Annular", expectedIndex: null) [FAIL]
+  失败 OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Zernike Annular", expectedIndex: null) [148 ms]
+  错误消息:
+   Assert.EndsWith() Failure: String end does not match
+String:       ···"36     -0.00000000\r\nZ  37     -0.00005173"
+Expected end: "注意：RMS（对主光线）是 OPD 的 RMS 在减去 piston 后。\r\n此 "···
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.UiAuditRegressionTests.<>c__DisplayClass7_0.<<DefaultResultPageShowsActualContentRegardlessOfTitle>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 313
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(String key, Nullable`1 expectedIndex) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 293
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:41.56]     OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Zernike Fringe", expectedIndex: null) [FAIL]
+[xUnit.net 00:00:42.81]     OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Zernike Standard", expectedIndex: null) [FAIL]
+  失败 OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Zernike Fringe", expectedIndex: null) [888 ms]
+  错误消息:
+   Assert.EndsWith() Failure: String end does not match
+String:       ···"+ 3150p^8 - 1680p^6 + 420p^4 - 42p^2 + 1)"
+Expected end: "注意：RMS（对主光线）是 OPD 的 RMS 在减去 piston 后。\r\n此 "···
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.UiAuditRegressionTests.<>c__DisplayClass7_0.<<DefaultResultPageShowsActualContentRegardlessOfTitle>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 313
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(String key, Nullable`1 expectedIndex) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 293
+--- End of stack trace from previous location ---
+  失败 OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Zernike Standard", expectedIndex: null) [1 s]
+  错误消息:
+   Assert.EndsWith() Failure: String end does not match
+String:       ···"1/2) (70p^8 - 140p^6 + 90p^4 - 20p^2 + 1)"
+Expected end: "注意：RMS（对主光线）是 OPD 的 RMS 在减去 piston 后。\r\n此 "···
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.UiAuditRegressionTests.<>c__DisplayClass7_0.<<DefaultResultPageShowsActualContentRegardlessOfTitle>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 313
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(String key, Nullable`1 expectedIndex) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 293
+--- End of stack trace from previous location ---
+结果文件: D:\optical system design\opticalsystem\validation\rechecks\2026-12-01\analysis-progress-navigation\verified.trx
+
+失败!  - 失败:     3，通过:    94，已跳过:     0，总计:    97，持续时间: 1 m 42 s - OpticalSystemDesign.Tests.dll (net10.0)

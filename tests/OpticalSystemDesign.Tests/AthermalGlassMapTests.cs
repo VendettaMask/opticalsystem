@@ -119,7 +119,7 @@ public sealed class AthermalGlassMapTests
     public async Task NativePanelKeepsFiniteOutliersAndAllowsDefaultAllRangeRoundTrip(string theme, int width, double scale)
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(AthermalGlassMapTests));
-        await session.Dispatch(() =>
+        await session.Dispatch(async () =>
         {
             DisplayTypography.Configure(new AppSettings());
             ThemeApplicationService.Apply(Avalonia.Application.Current!, theme);
@@ -128,6 +128,7 @@ public sealed class AthermalGlassMapTests
             var window = new Window { Width = width, Height = 900, Content = panel };
             try
             {
+                await panel.WaitForAnalysisAsync();
                 window.Show(); window.SetRenderScaling(scale); Tick(window);
                 var plot = panel.GetVisualDescendants().OfType<AnalysisPlotControl>().Single();
                 var toggle = panel.GetVisualDescendants().OfType<CheckBox>().Single(c => c.Name == "AthermalShowAllRange");

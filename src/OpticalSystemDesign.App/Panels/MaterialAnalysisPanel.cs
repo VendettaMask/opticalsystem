@@ -9,12 +9,18 @@ using OpticalSystemDesign.Application.Contracts;
 
 namespace OpticalSystemDesign.App.Panels;
 
-public sealed class MaterialAnalysisPanel : UserControl
+public sealed class MaterialAnalysisPanel : UserControl, IDisposable
 {
     private const string AllCatalogs = "所有材料库";
 
     private readonly IMaterialCatalogService _materials;
     private readonly MaterialAnalysisKind _kind;
+    private readonly OperationStatusBar _operationStatus = new();
+    private CancellationTokenSource? _cancellation;
+    private Task _refreshTask = Task.CompletedTask;
+    private AnalysisViewDto? _lastResult;
+    private int _generation;
+    private bool _disposed;
     private readonly IReadOnlyList<GlassMaterialDto> _glasses;
     private readonly ComboBox _manufacturer = new() { MinWidth = 180, MinHeight = 34 };
     private readonly ComboBox _glass = new() { MinWidth = 230, MinHeight = 34 };
@@ -101,7 +107,7 @@ public sealed class MaterialAnalysisPanel : UserControl
         {
             ToolTip.SetTip(_showAllAthermal, "默认显示色光焦 0–60 ×10⁻³、热光焦 −30–30 ×10⁻⁶/K；勾选后自动缩放到全部有效点，保留范围外数据。");
             Avalonia.Automation.AutomationProperties.SetName(_showAllAthermal, "显示全部范围");
-            _showAllAthermal.IsCheckedChanged += (_, _) => RefreshAnalysis();
+            _showAllAthermal.IsCheckedChanged += (_, _) => UpdatePlotOptions();
             toolbar.Children.Add(new Border { Margin = new Thickness(8, 18, 8, 0), Child = _showAllAthermal });
         }
         if (_kind == MaterialAnalysisKind.InternalTransmission)
@@ -120,6 +126,7 @@ public sealed class MaterialAnalysisPanel : UserControl
             MinWidth = 220,
             Child = _status
         });
+        toolbar.Children.Add(_operationStatus);
 
         var detailsFrame = new Border
         {
@@ -147,9 +154,9 @@ public sealed class MaterialAnalysisPanel : UserControl
         toolbarFrame.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
         toolbarFrame.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
         Grid.SetRow(toolbarFrame, 0);
-        Grid.SetRow(body, 1);
         content.Children.Add(toolbarFrame);
-        content.Children.Add(body);
+        content.Children.Add(new Grid { Children = { body, _operationStatus.CreateProgressOverlay(Title(kind)) } });
+        Grid.SetRow(content.Children[^1], 1);
 
         Content = MaterialLibraryPanel.DatabasePage(
             Title(kind),
@@ -184,10 +191,36 @@ public sealed class MaterialAnalysisPanel : UserControl
             ?? candidates.FirstOrDefault();
     }
 
-    private void RefreshAnalysis()
+    private void RefreshAnalysis() => _refreshTask = RefreshAnalysisAsync();
+
+    internal Task WaitForAnalysisAsync() => _refreshTask;
+
+    public void Dispose()
     {
+        if (_disposed) return;
+        _disposed = true; _generation++;
+        _cancellation?.Cancel(); _cancellation?.Dispose(); _operationStatus.Dispose();
+    }
+
+    private void UpdatePlotOptions()
+    {
+        if (_lastResult is not { } result) return;
+        _plot.PlotOptions = _kind == MaterialAnalysisKind.AthermalGlassMap && _showAllAthermal.IsChecked == true
+            ? result.PlotOptions with { XMinimum = null, XMaximum = null, YMinimum = null, YMaximum = null }
+            : result.PlotOptions;
+    }
+
+    private async Task RefreshAnalysisAsync()
+    {
+        if (_disposed) return;
+        _cancellation?.Cancel(); _cancellation?.Dispose();
+        var cancellation = _cancellation = new CancellationTokenSource();
+        var token = cancellation.Token;
+        var generation = ++_generation;
         if (_glass.SelectedItem is not GlassOption selected)
         {
+            _lastResult = null;
+            _operationStatus.MarkIdle("尚未运行");
             _plot.Series = Array.Empty<AnalysisSeriesDto>();
             _details.Children.Clear();
             _status.Text = "当前范围没有适用的玻璃数据。";
@@ -196,26 +229,38 @@ public sealed class MaterialAnalysisPanel : UserControl
 
         try
         {
-            var result = _materials.Analyze(new MaterialAnalysisRequestDto(
+            var request = new MaterialAnalysisRequestDto(
                 _kind,
                 SelectedManufacturer(),
                 selected.QualifiedName,
-                (double)(_thickness.Value ?? 10m)));
-            _plot.PlotOptions = result.PlotOptions;
-            if (_kind == MaterialAnalysisKind.AthermalGlassMap && _showAllAthermal.IsChecked == true)
-                _plot.PlotOptions = result.PlotOptions with
-                { XMinimum = null, XMaximum = null, YMinimum = null, YMaximum = null };
+                (double)(_thickness.Value ?? 10m));
+            _operationStatus.Start("正在计算…", cancellation.Cancel);
+            var result = await Task.Run(() => _materials.Analyze(request, token), token);
+            if (_disposed || generation != _generation) return;
+            token.ThrowIfCancellationRequested();
+            _lastResult = result;
+            UpdatePlotOptions();
             _plot.Series = result.Series;
             UpdateDetails(result);
             _status.Text = result.Series.SelectMany(series => series.Points).Any()
                 ? "分析已更新"
                 : "所选玻璃缺少此分析所需的数据";
+            if (result.Outcome == AnalysisOutcome.Unavailable) _operationStatus.MarkFailed("结果不可用");
+            else if (result.Outcome == AnalysisOutcome.NotApplicable) _operationStatus.MarkIdle("不适用");
+            else _operationStatus.MarkSynced("已同步");
+        }
+        catch (OperationCanceledException)
+        {
+            if (!_disposed && generation == _generation) _operationStatus.MarkStale("已取消，请同步");
         }
         catch (Exception exception)
         {
+            if (_disposed || generation != _generation) return;
+            _lastResult = null;
             _plot.Series = Array.Empty<AnalysisSeriesDto>();
             _details.Children.Clear();
             _status.Text = $"分析失败：{exception.Message}";
+            _operationStatus.MarkFailed(_status.Text);
         }
     }
 

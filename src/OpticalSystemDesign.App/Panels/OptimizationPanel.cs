@@ -58,11 +58,18 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
     public OptimizationPanel(
         IPrescriptionService prescription,
         IOptimizationService optimization,
-        IWorkspaceEventStream events)
+        IWorkspaceEventStream events,
+        AppSettings? settings = null)
     {
         _prescription = prescription;
         _optimization = optimization;
         _events = events;
+        foreach (var binding in settings?.UserOperandPrograms ?? [])
+        {
+            if (binding is null) continue;
+            try { _optimization.RestoreUserOperandProgram(binding); }
+            catch (Exception exception) when (exception is ArgumentException or NotSupportedException) { }
+        }
         var operandTypes = optimization.GetMeritOperandTypes();
         _operandCodes = operandTypes.Select(type => type.Code).ToArray();
         _operandTypes = operandTypes.ToDictionary(type => type.Code, StringComparer.OrdinalIgnoreCase);
@@ -89,6 +96,18 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
                 await new MeritMacroWindow(_optimization, _events).ShowDialog(owner);
         };
         var runButton = CommandButton("action-run", "执行优化");
+        var constructionButton = CommandButton("merit-function-editor", "全息构建光路");
+        constructionButton.Click += async (_, _) =>
+        {
+            if (TopLevel.GetTopLevel(this) is Window owner)
+                await new ConstructionHologramWindow(_optimization, _events).ShowDialog(owner);
+        };
+        var userProgramsButton = CommandButton("merit-function-editor", "UDOC 程序");
+        userProgramsButton.Click += async (_, _) =>
+        {
+            if (TopLevel.GetTopLevel(this) is Window owner)
+                await new UserOperandProgramsWindow(_optimization, settings).ShowDialog(owner);
+        };
         runButton.Classes.Add("accent");
         runButton.Click += async (_, _) => await RunAsync();
 
@@ -104,6 +123,8 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
                 Separator(),
                 wizardButton,
                 macrosButton,
+                userProgramsButton,
+                constructionButton,
                 refreshButton
             }
         };

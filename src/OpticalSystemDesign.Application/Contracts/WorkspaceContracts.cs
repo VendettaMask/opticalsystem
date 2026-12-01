@@ -32,7 +32,10 @@ public enum NonSequentialObjectKind
     ConeShell,
     TorusSurface,
     SourceDiode,
-    SourceFilament
+    SourceFilament,
+    MemsMirror,
+    LensArray,
+    BooleanSolid
 }
 
 public enum NonSequentialSourceApertureShape
@@ -87,6 +90,10 @@ public abstract record NonSequentialObjectParameters
     public Core.NonSequential.NonSequentialWaveplate? Waveplate { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Core.NonSequential.NonSequentialGaussianScattering? GaussianScattering { get; init; }
+    public Core.NonSequential.NonSequentialRuledGrating? Grating { get; init; }
+    public Core.NonSequential.NonSequentialMeshCoatings? IdealCoatings { get; init; }
+    public Core.NonSequential.NonSequentialLambertianSettings? LambertianSettings { get; init; }
+    public Core.NonSequential.NonSequentialBulkScatter? BulkScatter { get; init; }
 }
 public sealed record NullObjectParameters : NonSequentialObjectParameters;
 
@@ -234,6 +241,9 @@ public sealed record SourceVolumeCylinderParameters(
 
 public sealed record TorusSurfaceParameters(Core.NonSequential.TorusSurfaceParameters Surface) : NonSequentialObjectParameters;
 public sealed record ConeShellParameters(Core.NonSequential.ConeShellParameters Shell) : NonSequentialObjectParameters;
+public sealed record MemsMirrorParameters(Core.NonSequential.MemsMirrorParameters Mirrors) : NonSequentialObjectParameters;
+public sealed record LensArrayParameters(Core.NonSequential.LensArrayParameters Array) : NonSequentialObjectParameters;
+public sealed record BooleanSolidParameters(Core.NonSequential.BooleanSolidParameters Solid) : NonSequentialObjectParameters;
 public sealed record ConicSurfaceParameters(Core.NonSequential.ConicSurfaceParameters Surface) : NonSequentialObjectParameters;
 
 public sealed record PlaneRectangleParameters(
@@ -292,7 +302,6 @@ public sealed record MeshObjectParameters(
     bool IsClosed,
     IReadOnlyList<string> Warnings) : NonSequentialObjectParameters
 {
-    public Core.NonSequential.NonSequentialMeshCoatings? IdealCoatings { get; init; }
 }
 
 public sealed record DetectorRectangleParameters(
@@ -307,6 +316,7 @@ public sealed record DetectorRectangleParameters(
     bool NormalizeCoherentPower = false) : NonSequentialObjectParameters
 {
     public int PsfWavelengthNumber { get; init; }
+    public Core.NonSequential.NonSequentialDetectorMirroring Mirroring { get; init; }
     public bool RecordColor { get; init; }
     public int PolarizationComponent { get; init; }
     public double AngularXMinDegrees { get; init; } = -90;
@@ -629,6 +639,7 @@ public sealed record NonSequentialDetectorViewDto(
 {
     public NonSequentialDetectorDataType DataType { get; init; }
     public NonSequentialDetectorSpace Space { get; init; }
+    public Core.NonSequential.NonSequentialDetectorMirroring Mirroring { get; init; }
     public Core.NonSequential.NonSequentialFieldSelection? FieldSelection { get; init; }
     public IReadOnlyList<bool>? ValidPixels { get; init; }
     public IReadOnlyList<double>? Rgb { get; init; }
@@ -1176,7 +1187,12 @@ public enum AnalysisAxisQuantity
     IrradianceGradient,
     FieldAmplitude,
     MeritValue,
-    FieldNumber
+    FieldNumber,
+    SurfaceSag = 100,
+    SurfaceSlope,
+    SurfaceCurvature,
+    SurfacePhase,
+    PhaseSlope
 }
 
 public enum AnalysisAxisUnit
@@ -1206,7 +1222,9 @@ public enum AnalysisAxisUnit
     WattsPerSquareMeter,
     WattsPerSquareMeterPerPixel,
     SquareRootWatt,
-    PartsPerThousand
+    PartsPerThousand,
+    InverseMillimeter = 100,
+    WavesPerMillimeter
 }
 
 public sealed record AnalysisPointDto(
@@ -1343,7 +1361,10 @@ public enum AnalysisPresentationKind
     ContrastLossMap,
     HuygensPsfCrossSection,
     MtfGrid,
-    RmsFieldMap
+    RmsFieldMap,
+    SurfaceMap,
+    SurfaceSagTable,
+    PolarizationPupil
 }
 
 public sealed record InterferogramSummaryDto(
@@ -1423,6 +1444,9 @@ public sealed record AnalysisViewDto(
     AnalysisConfigurationScopeDto? ConfigurationScope = null,
     IReadOnlyList<AnalysisReportSectionDto>? ReportSections = null)
 {
+    public ScalarMapDisplay? SurfaceDisplay { get; init; }
+    public SurfaceAnalysisSummaryDto? SurfaceSummary { get; init; }
+    public PolarizationInputDiagramDto? PolarizationInput { get; init; }
     public FullFieldSpotSummaryDto? FullFieldSpotSummary { get; init; }
     public ColorFocusShiftSummaryDto? ColorFocusShiftSummary { get; init; }
     public FoucaultSummaryDto? FoucaultSummary { get; init; }
@@ -1430,6 +1454,12 @@ public sealed record AnalysisViewDto(
     public DiffractionEnergySummaryDto? DiffractionEnergySummary { get; init; }
     public TelecentricitySummaryDto? TelecentricitySummary { get; init; }
 }
+
+public enum ScalarMapDisplay { FalseColor, Gray, Contour, Surface }
+public sealed record SurfaceAnalysisSummaryDto(int SurfaceIndex, int Sampling, int ValidSamples,
+    double Minimum, double Maximum, AnalysisAxisUnit Unit);
+public sealed record PolarizationInputDiagramDto(double Jx, double Jy, double XPhaseDegrees, double YPhaseDegrees,
+    string ReferenceAxis, IReadOnlyList<AnalysisPointDto> Points);
 
 public enum AnalysisConfigurationDisplay
 {
@@ -1452,6 +1482,10 @@ public sealed record AnalysisRequestDto(
 {
     public bool UseGpuAcceleration { get; init; }
 }
+
+public enum AnalysisComputationStage { Preparing, Computing, RayTracing, Diffraction, Polarization, PreparingResults }
+
+public sealed record AnalysisProgressDto(AnalysisComputationStage Stage, long Completed = 0, long Total = 0);
 
 public sealed record AnalysisResultDto(
     Guid InstanceId,

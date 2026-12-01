@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="72edd19f-9641-497d-804e-74d3d97e850d" name="optics@LAPTOP-G4BBBCS0 2026-12-01 16:38:13" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-01T16:38:13.5179930+08:00" queuing="2026-12-01T16:38:13.5179932+08:00" start="2026-12-01T16:38:09.9928929+08:00" finish="2026-12-01T16:38:13.7105835+08:00" />
+  <TestSettings name="default" id="db612373-84ca-446d-b2f6-6000c75ddbf0">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-01_16_38_13" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="c35bfbf5-b8dc-463b-a25f-204012c993c6" testId="e39c14f5-670b-b1b8-d090-ceedb125ae33" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Phase)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0018912" startTime="2026-12-01T16:38:13.4844003+08:00" endTime="2026-12-01T16:38:13.4861787+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c35bfbf5-b8dc-463b-a25f-204012c993c6" />
+    <UnitTestResult executionId="a7c74bd7-622d-467b-8683-522f0e2b6868" testId="7f952812-ab03-5577-4329-0b05af14b15a" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: SagTable)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0006975" startTime="2026-12-01T16:38:13.4984104+08:00" endTime="2026-12-01T16:38:13.4985331+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a7c74bd7-622d-467b-8683-522f0e2b6868" />
+    <UnitTestResult executionId="f60681bd-8bc0-4dda-abab-2086ff933381" testId="804d8c89-ce6c-ad98-de27-3d467b20f1c2" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: PhaseSlope)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0018626" startTime="2026-12-01T16:38:13.4989752+08:00" endTime="2026-12-01T16:38:13.4990595+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f60681bd-8bc0-4dda-abab-2086ff933381" />
+    <UnitTestResult executionId="c243479e-b312-4675-b23b-6468a5493389" testId="80f266e3-2278-d9ec-be6c-4156f426580e" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Slope)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0027887" startTime="2026-12-01T16:38:13.4867908+08:00" endTime="2026-12-01T16:38:13.4894979+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c243479e-b312-4675-b23b-6468a5493389" />
+    <UnitTestResult executionId="5c185b7a-7d35-4d3e-81df-495f409e9bef" testId="a041c502-4301-5cbc-2a91-919b2e8fa85c" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: PhaseSlopeCrossSection)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0008132" startTime="2026-12-01T16:38:13.4987226+08:00" endTime="2026-12-01T16:38:13.4988173+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c185b7a-7d35-4d3e-81df-495f409e9bef" />
+    <UnitTestResult executionId="646220b9-43cd-4a06-915d-a92414b8b7d9" testId="c260ec48-8e04-78db-40f6-e6e806ecdf14" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: SagCrossSection)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004142" startTime="2026-12-01T16:38:13.4863497+08:00" endTime="2026-12-01T16:38:13.4866177+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="646220b9-43cd-4a06-915d-a92414b8b7d9" />
+    <UnitTestResult executionId="44c01f46-c4f7-4cf7-b158-b344b26077ea" testId="29f13a23-1dd9-244e-b21d-7bac0e39e3a3" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: CurvatureCrossSection)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1105419" startTime="2026-12-01T16:38:13.3799723+08:00" endTime="2026-12-01T16:38:13.4777121+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="44c01f46-c4f7-4cf7-b158-b344b26077ea" />
+    <UnitTestResult executionId="20f34fc0-efde-43c5-bf7b-dafe7814cd39" testId="8e01a1c5-5fc4-c8a2-654f-2bb403916df7" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.InputGlyphUsesTheActualJonesOverrideAndScalarModesKeepTheSameTracedTable" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1030229" startTime="2026-12-01T16:38:13.4994570+08:00" endTime="2026-12-01T16:38:13.5960965+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="20f34fc0-efde-43c5-bf7b-dafe7814cd39" />
+    <UnitTestResult executionId="c4593545-e95b-4995-8024-67a524b4d1f2" testId="5b9e4b27-50bf-4580-e9b3-80cbd3c97643" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.OrdinarySurfacesHaveZeroAdditionalPhaseAndInvalidRequestsDoNotInventValues" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0021687" startTime="2026-12-01T16:38:13.5963768+08:00" endTime="2026-12-01T16:38:13.5983162+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c4593545-e95b-4995-8024-67a524b4d1f2" />
+    <UnitTestResult executionId="a596ebf1-4175-4313-a777-aa4de75529a5" testId="b0049b51-1d3a-f383-e6dc-f4043d31abc1" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.ApertureMasksOffsetsSectionsAndRemovalKeepPhysicalCoordinates" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0535767" startTime="2026-12-01T16:38:13.3400323+08:00" endTime="2026-12-01T16:38:13.3666762+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a596ebf1-4175-4313-a777-aa4de75529a5" />
+    <UnitTestResult executionId="e1548a4b-c53b-4f48-976f-982e2732e8c5" testId="792fa07a-27b1-4fa1-cede-7793acdd472b" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Curvature)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0034026" startTime="2026-12-01T16:38:13.4787405+08:00" endTime="2026-12-01T16:38:13.4811277+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e1548a4b-c53b-4f48-976f-982e2732e8c5" />
+    <UnitTestResult executionId="34fc8b55-5a0b-4b65-bbdb-c7fe7d87d24e" testId="f1eedbd4-238b-b2ce-f52e-08044969eeb2" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: PhaseCrossSection)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004461" startTime="2026-12-01T16:38:13.4839296+08:00" endTime="2026-12-01T16:38:13.4842402+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="34fc8b55-5a0b-4b65-bbdb-c7fe7d87d24e" />
+    <UnitTestResult executionId="13e484b5-41bf-4676-a4d0-3ef2e17582e3" testId="c8119f38-8a0d-b892-6605-bcd4b7cdd413" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Sag)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0019920" startTime="2026-12-01T16:38:13.4818843+08:00" endTime="2026-12-01T16:38:13.4837571+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="13e484b5-41bf-4676-a4d0-3ef2e17582e3" />
+    <UnitTestResult executionId="da75b7b1-352c-4536-a6f8-c8e8f823c3ee" testId="d0499a1a-0fa5-8443-430e-2cbfc92d4f2c" testName="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: SlopeCrossSection)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0005437" startTime="2026-12-01T16:38:13.4813115+08:00" endTime="2026-12-01T16:38:13.4817153+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="da75b7b1-352c-4536-a6f8-c8e8f823c3ee" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Phase)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e39c14f5-670b-b1b8-d090-ceedb125ae33">
+      <Execution id="c35bfbf5-b8dc-463b-a25f-204012c993c6" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: PhaseCrossSection)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f1eedbd4-238b-b2ce-f52e-08044969eeb2">
+      <Execution id="34fc8b55-5a0b-4b65-bbdb-c7fe7d87d24e" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: SagCrossSection)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c260ec48-8e04-78db-40f6-e6e806ecdf14">
+      <Execution id="646220b9-43cd-4a06-915d-a92414b8b7d9" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Slope)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="80f266e3-2278-d9ec-be6c-4156f426580e">
+      <Execution id="c243479e-b312-4675-b23b-6468a5493389" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: SagTable)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7f952812-ab03-5577-4329-0b05af14b15a">
+      <Execution id="a7c74bd7-622d-467b-8683-522f0e2b6868" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Curvature)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="792fa07a-27b1-4fa1-cede-7793acdd472b">
+      <Execution id="e1548a4b-c53b-4f48-976f-982e2732e8c5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: PhaseSlopeCrossSection)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a041c502-4301-5cbc-2a91-919b2e8fa85c">
+      <Execution id="5c185b7a-7d35-4d3e-81df-495f409e9bef" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.ApertureMasksOffsetsSectionsAndRemovalKeepPhysicalCoordinates" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b0049b51-1d3a-f383-e6dc-f4043d31abc1">
+      <Execution id="a596ebf1-4175-4313-a777-aa4de75529a5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="ApertureMasksOffsetsSectionsAndRemovalKeepPhysicalCoordinates" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: CurvatureCrossSection)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="29f13a23-1dd9-244e-b21d-7bac0e39e3a3">
+      <Execution id="44c01f46-c4f7-4cf7-b158-b344b26077ea" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.InputGlyphUsesTheActualJonesOverrideAndScalarModesKeepTheSameTracedTable" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8e01a1c5-5fc4-c8a2-654f-2bb403916df7">
+      <Execution id="20f34fc0-efde-43c5-bf7b-dafe7814cd39" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="InputGlyphUsesTheActualJonesOverrideAndScalarModesKeepTheSameTracedTable" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: PhaseSlope)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="804d8c89-ce6c-ad98-de27-3d467b20f1c2">
+      <Execution id="f60681bd-8bc0-4dda-abab-2086ff933381" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: SlopeCrossSection)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d0499a1a-0fa5-8443-430e-2cbfc92d4f2c">
+      <Execution id="da75b7b1-352c-4536-a6f8-c8e8f823c3ee" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.AllElevenCatalogCommandsComputeRealLocalData(kind: Sag)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c8119f38-8a0d-b892-6605-bcd4b7cdd413">
+      <Execution id="13e484b5-41bf-4676-a4d0-3ef2e17582e3" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="AllElevenCatalogCommandsComputeRealLocalData" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceAnalysisTests.OrdinarySurfacesHaveZeroAdditionalPhaseAndInvalidRequestsDoNotInventValues" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5b9e4b27-50bf-4580-e9b3-80cbd3c97643">
+      <Execution id="c4593545-e95b-4995-8024-67a524b4d1f2" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceAnalysisTests" name="OrdinarySurfacesHaveZeroAdditionalPhaseAndInvalidRequestsDoNotInventValues" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="e39c14f5-670b-b1b8-d090-ceedb125ae33" executionId="c35bfbf5-b8dc-463b-a25f-204012c993c6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7f952812-ab03-5577-4329-0b05af14b15a" executionId="a7c74bd7-622d-467b-8683-522f0e2b6868" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="804d8c89-ce6c-ad98-de27-3d467b20f1c2" executionId="f60681bd-8bc0-4dda-abab-2086ff933381" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="80f266e3-2278-d9ec-be6c-4156f426580e" executionId="c243479e-b312-4675-b23b-6468a5493389" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a041c502-4301-5cbc-2a91-919b2e8fa85c" executionId="5c185b7a-7d35-4d3e-81df-495f409e9bef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c260ec48-8e04-78db-40f6-e6e806ecdf14" executionId="646220b9-43cd-4a06-915d-a92414b8b7d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29f13a23-1dd9-244e-b21d-7bac0e39e3a3" executionId="44c01f46-c4f7-4cf7-b158-b344b26077ea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8e01a1c5-5fc4-c8a2-654f-2bb403916df7" executionId="20f34fc0-efde-43c5-bf7b-dafe7814cd39" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b9e4b27-50bf-4580-e9b3-80cbd3c97643" executionId="c4593545-e95b-4995-8024-67a524b4d1f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b0049b51-1d3a-f383-e6dc-f4043d31abc1" executionId="a596ebf1-4175-4313-a777-aa4de75529a5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="792fa07a-27b1-4fa1-cede-7793acdd472b" executionId="e1548a4b-c53b-4f48-976f-982e2732e8c5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1eedbd4-238b-b2ce-f52e-08044969eeb2" executionId="34fc8b55-5a0b-4b65-bbdb-c7fe7d87d24e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c8119f38-8a0d-b892-6605-bcd4b7cdd413" executionId="13e484b5-41bf-4676-a4d0-3ef2e17582e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0499a1a-0fa5-8443-430e-2cbfc92d4f2c" executionId="da75b7b1-352c-4536-a6f8-c8e8f823c3ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="14" executed="14" passed="14" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.16]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.89]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.96]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:03.29]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

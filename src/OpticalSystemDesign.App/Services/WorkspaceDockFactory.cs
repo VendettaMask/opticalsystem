@@ -795,7 +795,7 @@ public sealed partial class WorkspaceDockFactory : Factory
                 _application.Visualization,
                 OpticalDrawingStandardFrom(descriptor.Settings),
                 int.TryParse(descriptor.Settings?.GetValueOrDefault("FrontSurface"), out var frontSurface) ? frontSurface : null),
-            WorkspaceDocumentTypes.Optimization => new OptimizationPanel(_application.Prescription, _application.Optimization, _application.Events),
+            WorkspaceDocumentTypes.Optimization => new OptimizationPanel(_application.Prescription, _application.Optimization, _application.Events, _settings),
             WorkspaceDocumentTypes.Tolerancing => new TolerancingPanel(
                 _application.Documents,
                 _application.Prescription,

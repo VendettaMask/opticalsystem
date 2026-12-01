@@ -26,6 +26,8 @@ public sealed class MeritMacroWindow : Window
     private bool _saving;
     private bool _closed;
     private string _loadedSource = "";
+    private readonly CancellationTokenSource _previewCancellation = new();
+    private bool _previewing;
 
     public MeritMacroWindow(IOptimizationService optimization, IWorkspaceEventStream events, int initialNumber = 0)
     {
@@ -43,17 +45,18 @@ public sealed class MeritMacroWindow : Window
         var remove = new Button { Content = "移除已存宏" }; remove.Click += (_, _) => RemoveSaved();
         var reload = new Button { Name = "MeritMacroReload", Content = "还原" }; reload.Click += (_, _) => { _drafts.Remove(_selectedNumber); LoadSelected(); };
         var close = new Button { Content = "关闭", MinWidth = 80 }; close.Click += (_, _) => Close();
+        var preview = new Button { Name="MeritMacroPreview",Content="检查运行（传入值为 0）" };preview.Click+=async(_,_)=>await PreviewAsync();
         var header = new StackPanel
         {
             Spacing = 8, Margin = new Thickness(12, 12, 12, 8), Children =
             {
                 new WrapPanel { Orientation = Orientation.Horizontal, Children = { new TextBlock { Text = "宏编号", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0,0,8,0) }, _number, import } },
                 new TextBlock { Text = "Data=0 执行宏；Data=1..50 读取本轮已写入的返回槽。源码随工程保存。", TextWrapping = TextWrapping.Wrap },
-                new TextBlock { Text = "支持赋值、IF、FOR/NEXT、OPTRETURN、数学函数及共享光学查询；其他语句明确报错。", TextWrapping = TextWrapping.Wrap }
+                new TextBlock { Text = "支持数组、字符串、分支、循环、子程序、OPTRETURN 及共享光学查询。", TextWrapping = TextWrapping.Wrap }
             }
         };
         var footer = new StackPanel { Spacing = 8, Margin = new Thickness(12, 8, 12, 12), Children =
-        { _status, new WrapPanel { Orientation = Orientation.Horizontal, Children = { apply, reload, remove, close } } } };
+        { _status, new WrapPanel { Orientation = Orientation.Horizontal, Children = { apply, reload, remove, preview, close } } } };
         var root = new DockPanel(); DockPanel.SetDock(header, Avalonia.Controls.Dock.Top); DockPanel.SetDock(footer, Avalonia.Controls.Dock.Bottom);
         root.Children.Add(header); root.Children.Add(footer);
         root.Children.Add(new Border { Margin = new Thickness(12,0), Child = _source }); Content = root;
@@ -63,7 +66,7 @@ public sealed class MeritMacroWindow : Window
             _selectedNumber = _number.SelectedIndex; LoadSelected();
         };
         _number.SelectedIndex = Math.Clamp(initialNumber, 0, 99);
-        _events.Changed += OnWorkspaceChanged; Closed += (_, _) => { _closed = true; _events.Changed -= OnWorkspaceChanged; };
+        _events.Changed += OnWorkspaceChanged; Closed += (_, _) => { _closed = true; _previewCancellation.Cancel(); _events.Changed -= OnWorkspaceChanged; };
         ThemeChrome.ApplyDialogDecoration(this); DisplayTypography.Apply(this); UiLocalization.Attach(this);
     }
 
@@ -72,6 +75,29 @@ public sealed class MeritMacroWindow : Window
         _loadedSource = _optimization.GetMeritMacros().FirstOrDefault(macro => macro.Number == _selectedNumber)?.Source ?? "";
         _source.Text = _drafts.GetValueOrDefault(_selectedNumber) ?? _loadedSource;
         _status.Text = "";
+    }
+    private async Task PreviewAsync()
+    {
+        if(_previewing)return;
+        try
+        {
+            _previewing=true;var revision=_events.Revision;
+            var result=await _optimization.PreviewMeritMacroAsync(_source.Text??"",new double[6],_previewCancellation.Token);
+            if(_closed)return;
+            if(_events.Revision!=revision){_status.Text=UiLocalization.Text("工程已变化，请重新检查运行。");return;}
+            var text=string.Join("\n",result.Results.OrderBy(p=>p.Key).Select(p=>$"OPTRETURN {p.Key} = {p.Value.ToString("G17",CultureInfo.InvariantCulture)}"))+"\n\n"+result.Output;
+            var output=new TextBox(){Text=text,IsReadOnly=true,AcceptsReturn=true,TextWrapping=TextWrapping.NoWrap,Margin=new(12)};
+            output.Classes.Add(ProductFonts.NumericClass);UiLocalization.Preserve(output);
+            ScrollViewer.SetHorizontalScrollBarVisibility(output,Avalonia.Controls.Primitives.ScrollBarVisibility.Auto);
+            ScrollViewer.SetVerticalScrollBarVisibility(output,Avalonia.Controls.Primitives.ScrollBarVisibility.Auto);
+            var window=new Window(){Title="ZPL 检查输出",Width=720,Height=480,MinWidth=400,MinHeight=240,Content=output,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+            window.BindThemeResource(BackgroundProperty,ThemeResourceBindings.Workspace);ThemeChrome.ApplyDialogDecoration(window);DisplayTypography.Apply(window);UiLocalization.Attach(window);
+            await window.ShowDialog(this);
+        }
+        catch(OperationCanceledException) when(_closed){}
+        catch(Exception exception) when(exception is ArgumentException or InvalidOperationException or NotSupportedException)
+        {_status.Text=exception.Message;}
+        finally{_previewing=false;}
     }
     private void OnWorkspaceChanged(object? sender, WorkspaceChangedEventArgs change)
     {

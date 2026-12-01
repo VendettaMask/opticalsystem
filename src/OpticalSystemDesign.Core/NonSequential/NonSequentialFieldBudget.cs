@@ -4,6 +4,10 @@ internal static class NonSequentialFieldBudget
 {
     internal static void Validate(NonSequentialDocument document)
     {
+        if (document.Objects.Any(o => o.Enabled && o.Parameters is DetectorRectangleParameters d
+            && d.Mirroring != NonSequentialDetectorMirroring.None
+            && (document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection || d.PsfWavelengthNumber > 0 || d.PolarizationComponent != 0)))
+            throw new NotSupportedException("探测器镜像目前支持非偏振、非相干数据；偏振、复场或 PSF 镜像尚未实现。");
         foreach (var source in document.Objects.Select(o => o.Parameters).OfType<SourceParameters>())
         {
             if (source.Physics is not { } p) continue;
@@ -22,7 +26,9 @@ internal static class NonSequentialFieldBudget
         }
         if (!document.TraceSettings.UsePolarization && !document.TraceSettings.CoherentDetection && !HasPsf(document)) return;
         var values = NumericSlots(document);
-        if (values > NonSequentialDocument.MaximumDetectorPixelWavelengths)
+        if (values > NonSequentialDocument.MaximumDetectorPixelWavelengths
+            && !(document.TraceSettings.UsePolarization && !document.TraceSettings.CoherentDetection && !HasPsf(document)
+                && ScalarSlots(document) <= NonSequentialDocument.MaximumDetectorPixelWavelengths))
             throw new InvalidOperationException($"偏振/相干探测器状态需要 {values:N0} 个数值槽，超过既有 {NonSequentialDocument.MaximumDetectorPixelWavelengths:N0} 限额。");
     }
     internal static long NumericSlots(NonSequentialDocument document, Guid? detector = null)
@@ -43,6 +49,14 @@ internal static class NonSequentialFieldBudget
         // Include mode sums, Stokes planes and immutable output copies in the established numerical-value cap.
         return checked(pixels * (18L * wavelengths + (document.TraceSettings.CoherentDetection ? 40L * Math.Max(1, groups) : 0)
             + (HasPsf(document) ? 12L * Math.Max(1, groups) : 0)));
+    }
+
+    internal static long ScalarSlots(NonSequentialDocument document, Guid? detector = null)
+    {
+        var waves = document.Wavelengths.Select(w => w.Nanometers).Distinct().Count();
+        var pixels = document.Objects.Where(o => o.Enabled && (detector is null || detector == o.Id))
+            .Select(o => o.Parameters).OfType<DetectorRectangleParameters>().Sum(d => (long)d.PixelsX * d.PixelsY);
+        return checked(pixels * waves * 8L);
     }
 
     internal static bool HasPsf(NonSequentialDocument document) => document.Objects.Any(o => o.Enabled

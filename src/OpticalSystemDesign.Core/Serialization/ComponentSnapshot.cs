@@ -705,6 +705,8 @@ public static partial class ComponentSnapshotFactory
                 ["constructionWavelength"] = hologram.ConstructionWavelengthNanometers,
                 ["order"] = hologram.Order
             }, new()),
+            ConstructedHologramPhaseProfile hologram => new ComponentSnapshot(hologram.Kind, new() { ["order"] = hologram.Order },
+                new() { ["first"] = hologram.FirstConstructionJson, ["second"] = hologram.SecondConstructionJson }),
             GridPhaseProfile grid => new ComponentSnapshot(
                 "grid",
                 GridPhaseNumbers(grid),
@@ -735,6 +737,7 @@ public static partial class ComponentSnapshotFactory
                 new(Get(snapshot.Numbers, "x1", 0), Get(snapshot.Numbers, "y1", 0), Get(snapshot.Numbers, "z1", 0)),
                 new(Get(snapshot.Numbers, "x2", 0), Get(snapshot.Numbers, "y2", 0), Get(snapshot.Numbers, "z2", 0)),
                 Get(snapshot.Numbers, "constructionWavelength", 0), (int)Get(snapshot.Numbers, "order", 1)),
+            "constructed_hologram" => new ConstructedHologramPhaseProfile(snapshot.Text["first"], snapshot.Text["second"], (int)snapshot.Numbers["order"]),
             "grid" => ReadGridPhaseProfile(snapshot.Numbers),
             "polynomial_phase" => new PolynomialPhaseProfile(ReadPairCoefficients(snapshot.Numbers)),
             _ => new ConstantPhaseProfile()

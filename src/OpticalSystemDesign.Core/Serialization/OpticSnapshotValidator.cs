@@ -10,7 +10,7 @@ namespace OpticalSystemDesign.Core.Serialization;
 public static class OpticSnapshotValidator
 {
     public const int MinimumSupportedSchemaVersion = 1;
-    public const int CurrentSchemaVersion = 14;
+    public const int CurrentSchemaVersion = 15;
 
     internal static bool HasDynamicVariables(OpticSnapshot snapshot)
     {
@@ -123,6 +123,7 @@ public static class OpticSnapshotValidator
         "normalized_radial",
         "dual_zone_radial",
         "two_point_hologram",
+        "constructed_hologram",
         "grid",
         "polynomial_phase");
 
@@ -135,6 +136,7 @@ public static class OpticSnapshotValidator
     {
         // Native column mappings of these newly connected families are not verified.
         // Preserve imported compatibility rows; locally authored executable rows remain executable.
+        if (ExtendedMeritFeatures.IsNativeOperand(operand.Type)) return false;
         if (ZemaxOperandRegistry.IsCoatingLayerConstraint(operand.Type.ToUpperInvariant())) return false;
         if (ZemaxOperandRegistry.IsGradientIndexControl(operand.Type.ToUpperInvariant())) return false;
         if (operand.Type.ToUpperInvariant() is "GBSD" or "GBSP" or "GBSR" or "GBSS" or "GBSW") return false;
@@ -174,6 +176,10 @@ public static class OpticSnapshotValidator
         }
 
         RequireText(snapshot.Name, "$.name");
+        if (snapshot.SchemaVersion < 15 && ExtendedMeritFeatures.RequiresSchema15(snapshot))
+            Invalid("$.schemaVersion", "extended native merit features require schema 15");
+        if (snapshot.SchemaVersion < 15 && snapshot.MeritAnalysisContext?.RequiresExtendedZplLanguage == true)
+            Invalid("$.schemaVersion", "extended ZPL language requires schema 15");
         if (snapshot.SchemaVersion < 14 && snapshot.MeritAnalysisContext?.ZplMacros is not null)
             Invalid("$.schemaVersion", "saved ZPL macros require schema 14");
         if (snapshot.SchemaVersion < 13 && snapshot.MeritAnalysisContext?.PhysicalOptics is not null)
@@ -497,6 +503,9 @@ public static class OpticSnapshotValidator
         {
             ValidateSurfaceComponents(components, $"{path}.components");
             ValidateSurfaceComponentConsistency(surface, path);
+            if (ExtendedMeritFeatures.HasConstruction(surface) && (components.InteractionKind != "diffractive_phase"
+                || components.GeometryKind != "plane" && !(components.GeometryKind == "standard" && (surface.Radius == 0 || double.IsInfinity(surface.Radius)))))
+                Invalid(path,"construction holograms currently require a planar diffractive surface");
         }
     }
 
@@ -1431,6 +1440,16 @@ public static class OpticSnapshotValidator
             RequireOptionalInteger(component, "order", path);
             if (component.Numbers["constructionWavelength"] <= 0 || Math.Abs(component.Numbers["order"]) > 1_000_000)
                 Invalid(path, "invalid hologram construction wavelength or order");
+        }
+        if (role == ComponentRole.PhaseProfile && component.Kind == "constructed_hologram")
+        {
+            if (component.Numbers.Count != 1 || !component.Numbers.ContainsKey("order")
+                || component.Text.Count != 2 || !component.Text.ContainsKey("first") || !component.Text.ContainsKey("second")
+                || component.Children is { Count: > 0 }) Invalid(path, "construction hologram payload must contain exactly two systems and one order");
+            RequireOptionalInteger(component, "order", path);
+            try { _ = new ConstructedHologramPhaseProfile(component.Text["first"], component.Text["second"], (int)component.Numbers["order"]); }
+            catch (Exception exception) when (exception is ArgumentException or InvalidDataException or InvalidOperationException or System.Text.Json.JsonException)
+            { Invalid(path, exception.Message); }
         }
 
         if (role == ComponentRole.PhaseProfile && component.Kind == "linear_grating")

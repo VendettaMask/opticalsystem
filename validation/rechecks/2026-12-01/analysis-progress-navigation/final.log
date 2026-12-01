@@ -1,0 +1,155 @@
+  OpticalSystemDesign.Core -> D:\optical system design\opticalsystem\src\OpticalSystemDesign.Core\bin\Release\net10.0\OpticalSystemDesign.Core.dll
+  OpticalSystemDesign.UserOperandSample -> D:\optical system design\opticalsystem\tools\OpticalSystemDesign.UserOperandSample\bin\Release\net10.0\OpticalSystemDesign.UserOperandSample.dll
+  OpticalSystemDesign.CoatingDesign.Engine -> D:\optical system design\opticalsystem\labs\CoatingDesign\src\OpticalSystemDesign.CoatingDesign.Engine\bin\Release\net10.0\OpticalSystemDesign.CoatingDesign.Engine.dll
+  OpticalSystemDesign.CameraImaging.Engine -> D:\optical system design\opticalsystem\labs\CameraImaging\src\OpticalSystemDesign.CameraImaging.Engine\bin\Release\net10.0\OpticalSystemDesign.CameraImaging.Engine.dll
+  OpticalSystemDesign.OpticalAssembly.Engine -> D:\optical system design\opticalsystem\labs\OpticalAssembly\src\OpticalSystemDesign.OpticalAssembly.Engine\bin\Release\net10.0\OpticalSystemDesign.OpticalAssembly.Engine.dll
+  OpticalSystemDesign.Application -> D:\optical system design\opticalsystem\src\OpticalSystemDesign.Application\bin\Release\net10.0\OpticalSystemDesign.Application.dll
+  OpticalSystemDesign.InitialStructure.Contracts -> D:\optical system design\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Contracts\bin\Release\net10.0\OpticalSystemDesign.InitialStructure.Contracts.dll
+  OpticalSystemDesign.InitialStructure.Engine -> D:\optical system design\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Engine\bin\Release\net10.0\OpticalSystemDesign.InitialStructure.Engine.dll
+  OpticalSystemDesign.Modules -> D:\optical system design\opticalsystem\src\OpticalSystemDesign.Modules\bin\Release\net10.0\OpticalSystemDesign.Modules.dll
+  OpticalSystemDesign.InitialStructure.Persistence -> D:\optical system design\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Persistence\bin\Release\net10.0\OpticalSystemDesign.InitialStructure.Persistence.dll
+  OpticalSystemDesign.App -> D:\optical system design\opticalsystem\src\OpticalSystemDesign.App\bin\Release\net10.0\OpticalSystemDesign.App.dll
+  OpticalSystemDesign.LensLibraryBuilder -> D:\optical system design\opticalsystem\tools\OpticalSystemDesign.LensLibraryBuilder\bin\Release\net10.0\OpticalSystemDesign.LensLibraryBuilder.dll
+  OpticalSystemDesign.ZemaxLibraryImporter -> D:\optical system design\opticalsystem\tools\OpticalSystemDesign.ZemaxLibraryImporter\bin\Release\net10.0\ZemaxLibraryImporter.dll
+  OpticalSystemDesign.Tests -> D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll
+  {
+    "materializedFiles": 524,
+    "fixtureLayout": true,
+    "destination": "D:\\optical system design\\opticalsystem\\tests\\OpticalSystemDesign.Tests\\bin\\Release\\net10.0",
+    "manifestSha256": "cc8037926f5ebde42ce2e1aaf17a5ccbe7cd7bde21caf70bafaf738ccffac8c1",
+    "valid": true
+  }
+D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:09.50]     OpticalSystemDesign.Tests.LayeringArchitectureTests.LongRunningPanelsUseSharedOperationStatusBar [FAIL]
+  失败 OpticalSystemDesign.Tests.LayeringArchitectureTests.LongRunningPanelsUseSharedOperationStatusBar [3 s]
+  错误消息:
+   Use OperationStatusBar for long-running App UI progress instead of local ProgressBar instances:
+Laboratories/CameraImagingWindow.Presentation.cs:20: private readonly ProgressBar _activity = new() { Width = 70, Height = 3, IsIndeterminate = true };
+Laboratories/OpticalAssemblyWindow.Presentation.cs:16: private readonly ProgressBar _activity = new() { IsIndeterminate = true, Width = 70, Height = 3, IsVisible = false };
+Panels/MacSoftwareUpdatePanel.cs:23: private readonly ProgressBar _progress = new() { Name = "UpdateDownloadProgress", Minimum = 0, Maximum = 100, Height = 6, IsVisible = false };
+Panels/NonSequentialStrayLightWindows.cs:78: private readonly ProgressBar _progress = new() { Minimum = 0, Maximum = 100, IsVisible = false, Name = "nsc-trace-progress" };
+Panels/ProjectArchiveWindow.cs:24: private readonly ProgressBar _progress = new() { Minimum = 0, Maximum = 100, IsVisible = false };
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.LayeringArchitectureTests.LongRunningPanelsUseSharedOperationStatusBar() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LayeringArchitectureTests.cs:line 453
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:46.31]     OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "System Data Report", expectedIndex: null) [FAIL]
+[xUnit.net 00:00:46.68]     OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Zernike Annular", expectedIndex: null) [FAIL]
+  失败 OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "System Data Report", expectedIndex: null) [166 ms]
+  错误消息:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "系统数据报告\r\n\r\nName: OpticalSystemDesign Tessa"···
+Actual:   "System Data Report\r\n\r\nName: OpticalSystem"···
+           ↑ (pos 0)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.UiAuditRegressionTests.<>c__DisplayClass7_0.<<DefaultResultPageShowsActualContentRegardlessOfTitle>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 307
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(String key, Nullable`1 expectedIndex) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 293
+--- End of stack trace from previous location ---
+  失败 OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Zernike Annular", expectedIndex: null) [157 ms]
+  错误消息:
+   Assert.EndsWith() Failure: String end does not match
+String:       ···"36     -0.00000000\r\nZ  37     -0.00005173"
+Expected end: "注意：RMS（对主光线）是 OPD 的 RMS 在减去 piston 后。\r\n此 "···
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.UiAuditRegressionTests.<>c__DisplayClass7_0.<<DefaultResultPageShowsActualContentRegardlessOfTitle>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 313
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(String key, Nullable`1 expectedIndex) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 293
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:47.75]     OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Zernike Fringe", expectedIndex: null) [FAIL]
+[xUnit.net 00:00:49.00]     OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Zernike Standard", expectedIndex: null) [FAIL]
+  失败 OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Zernike Fringe", expectedIndex: null) [904 ms]
+  错误消息:
+   Assert.EndsWith() Failure: String end does not match
+String:       ···"+ 3150p^8 - 1680p^6 + 420p^4 - 42p^2 + 1)"
+Expected end: "注意：RMS（对主光线）是 OPD 的 RMS 在减去 piston 后。\r\n此 "···
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.UiAuditRegressionTests.<>c__DisplayClass7_0.<<DefaultResultPageShowsActualContentRegardlessOfTitle>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 313
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(String key, Nullable`1 expectedIndex) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 293
+--- End of stack trace from previous location ---
+  失败 OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Zernike Standard", expectedIndex: null) [1 s]
+  错误消息:
+   Assert.EndsWith() Failure: String end does not match
+String:       ···"1/2) (70p^8 - 140p^6 + 90p^4 - 20p^2 + 1)"
+Expected end: "注意：RMS（对主光线）是 OPD 的 RMS 在减去 piston 后。\r\n此 "···
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.UiAuditRegressionTests.<>c__DisplayClass7_0.<<DefaultResultPageShowsActualContentRegardlessOfTitle>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 313
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(String key, Nullable`1 expectedIndex) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 293
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:49.26]     OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Prescription Report", expectedIndex: null) [FAIL]
+  失败 OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(key: "Prescription Report", expectedIndex: null) [86 ms]
+  错误消息:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "表面数据报告\r\n长度单位：mm    波长单位：µm    —：不适用或无法计算\r"···
+Actual:   "Prescription Report\r\n长度单位: mm    波长单位：µm "···
+           ↑ (pos 0)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.UiAuditRegressionTests.<>c__DisplayClass7_0.<<DefaultResultPageShowsActualContentRegardlessOfTitle>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 307
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.UiAuditRegressionTests.DefaultResultPageShowsActualContentRegardlessOfTitle(String key, Nullable`1 expectedIndex) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\UiAuditRegressionTests.cs:line 293
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:44.04]     OpticalSystemDesign.Tests.AnalysisImageExportTests.OversizedContentIsRejectedBeforeAllocatingTheExportBitmap [SKIP]
+[xUnit.net 00:01:44.04]     OpticalSystemDesign.Tests.AnalysisImageExportTests.SinglePixelCanvasGutterKeepsTheActualFrameFullyOpaque [SKIP]
+[xUnit.net 00:01:44.04]     OpticalSystemDesign.Tests.AnalysisImageExportTests.AllHiddenWavelengthsExportAxesAndCanBeRestored [SKIP]
+[xUnit.net 00:01:44.04]     OpticalSystemDesign.Tests.AnalysisImageExportTests.CardinalSceneExportsItsGraphicAndDataTableWithoutSeries [SKIP]
+[xUnit.net 00:01:44.04]     OpticalSystemDesign.Tests.AnalysisImageExportTests.BorderStaysOutsideOriginalContentAcrossThemesAndPixelScales [SKIP]
+[xUnit.net 00:01:44.04]     OpticalSystemDesign.Tests.AnalysisImageExportTests.ClickingTheImageIconSavesPngAndCancelPreservesTheFile [SKIP]
+[xUnit.net 00:01:44.04]     OpticalSystemDesign.Tests.AnalysisImageExportTests.ExportSavesTheCompleteVisiblePlotPageWithoutToolbarOrSettings [SKIP]
+  已跳过 OpticalSystemDesign.Tests.AnalysisImageExportTests.OversizedContentIsRejectedBeforeAllocatingTheExportBitmap [1 ms]
+  已跳过 OpticalSystemDesign.Tests.AnalysisImageExportTests.SinglePixelCanvasGutterKeepsTheActualFrameFullyOpaque [1 ms]
+  已跳过 OpticalSystemDesign.Tests.AnalysisImageExportTests.AllHiddenWavelengthsExportAxesAndCanBeRestored [1 ms]
+  已跳过 OpticalSystemDesign.Tests.AnalysisImageExportTests.CardinalSceneExportsItsGraphicAndDataTableWithoutSeries [1 ms]
+  已跳过 OpticalSystemDesign.Tests.AnalysisImageExportTests.BorderStaysOutsideOriginalContentAcrossThemesAndPixelScales [1 ms]
+  已跳过 OpticalSystemDesign.Tests.AnalysisImageExportTests.ClickingTheImageIconSavesPngAndCancelPreservesTheFile [1 ms]
+  已跳过 OpticalSystemDesign.Tests.AnalysisImageExportTests.ExportSavesTheCompleteVisiblePlotPageWithoutToolbarOrSettings [1 ms]
+[xUnit.net 00:01:45.47]     OpticalSystemDesign.Tests.AnalysisCurveWidthTests.MenuChangesAllPanesWithoutResettingFilteringZoomOrSource(multiplePanes: True) [FAIL]
+  失败 OpticalSystemDesign.Tests.AnalysisCurveWidthTests.MenuChangesAllPanesWithoutResettingFilteringZoomOrSource(multiplePanes: True) [265 ms]
+  错误消息:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "线宽"
+Actual:   "Line width"
+           ↑ (pos 0)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.AnalysisCurveWidthTests.<>c__DisplayClass1_0.<MenuChangesAllPanesWithoutResettingFilteringZoomOrSource>b__0() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\AnalysisCurveWidthTests.cs:line 49
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass8_0.<Dispatch>b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass10_0`1.<Dispatch>b__0()
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.AnalysisCurveWidthTests.MenuChangesAllPanesWithoutResettingFilteringZoomOrSource(Boolean multiplePanes) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\AnalysisCurveWidthTests.cs:line 31
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:45.75]     OpticalSystemDesign.Tests.AnalysisCurveWidthTests.MenuChangesAllPanesWithoutResettingFilteringZoomOrSource(multiplePanes: False) [FAIL]
+  失败 OpticalSystemDesign.Tests.AnalysisCurveWidthTests.MenuChangesAllPanesWithoutResettingFilteringZoomOrSource(multiplePanes: False) [273 ms]
+  错误消息:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "线宽"
+Actual:   "Line width"
+           ↑ (pos 0)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.AnalysisCurveWidthTests.<>c__DisplayClass1_0.<MenuChangesAllPanesWithoutResettingFilteringZoomOrSource>b__0() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\AnalysisCurveWidthTests.cs:line 49
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass8_0.<Dispatch>b__0() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 84
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass10_0`1.<Dispatch>b__0()
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.AnalysisCurveWidthTests.MenuChangesAllPanesWithoutResettingFilteringZoomOrSource(Boolean multiplePanes) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\AnalysisCurveWidthTests.cs:line 31
+--- End of stack trace from previous location ---
+结果文件: D:\optical system design\opticalsystem\validation\rechecks\2026-12-01\analysis-progress-navigation\final.trx
+
+失败!  - 失败:     8，通过:    94，已跳过:     7，总计:   109，持续时间: 1 m 40 s - OpticalSystemDesign.Tests.dll (net10.0)

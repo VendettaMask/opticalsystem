@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
@@ -163,7 +163,8 @@ public sealed partial class MainWindow : Window
             sessionStore,
             openProjectAsync: OpenLensLibraryProjectAsync,
             userGuideActions: () => _actions.Actions,
-            openStockLensAsync: OpenStockLensAsync);
+            openStockLensAsync: OpenStockLensAsync,
+            runWorkspaceLoad: operation => WindowLoadingOperations.RunAsync(this, UiLocalization.Text("正在恢复工作区…"), operation));
         RegisterActions();
         _commandSearch = new CommandSearchControl(_actions);
         _actions.ExecutionFailed += OnActionExecutionFailed;

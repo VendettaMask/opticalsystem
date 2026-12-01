@@ -96,6 +96,7 @@ internal static partial class WorkbenchMapper
         (EvenAsphereGeometry, DiffractivePhaseInteractionModel { Profile: NormalizedRadialPhaseProfile }) => "二元面 2",
         (ConcentricZoneGeometry, DiffractivePhaseInteractionModel { Profile: DualZoneRadialPhaseProfile }) => "二元面 3",
         (PlaneGeometry, DiffractivePhaseInteractionModel { Profile: TwoPointHologramPhaseProfile }) => "全息面 2",
+        (PlaneGeometry or StandardGeometry, DiffractivePhaseInteractionModel { Profile: ConstructedHologramPhaseProfile }) => "光学构建全息面",
         (PlaneGeometry or StandardGeometry, RuledGratingInteractionModel) => "衍射光栅",
         _ => null
     };
@@ -250,6 +251,9 @@ internal static partial class WorkbenchMapper
             ReportSections: view.ReportSections?.Select(section => new AnalysisReportSectionDto(section.Title, section.Label, section.Unit,
                 new AnalysisTableDto(section.Table.Columns, section.Table.Rows, section.Table.RowGroups))).ToArray())
         {
+            SurfaceDisplay = view.SurfaceDisplay,
+            SurfaceSummary = view.SurfaceSummary,
+            PolarizationInput = view.PolarizationInput,
             FullFieldSpotSummary = view.FullFieldSpotSummary,
             ColorFocusShiftSummary = view.ColorFocusShiftSummary,
             FoucaultSummary = view.FoucaultSummary,

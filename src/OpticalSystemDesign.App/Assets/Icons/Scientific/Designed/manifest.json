@@ -6,8 +6,8 @@
     32
   ],
   "strokeWidth": 1.65,
-  "sourceUiReferences": 336,
-  "uniqueSemanticDrawings": 225,
+  "sourceUiReferences": 348,
+  "uniqueSemanticDrawings": 236,
   "preservedApproved": [
     "about",
     "analysis-aberration",
@@ -235,7 +235,18 @@
     "zernike-annular",
     "zernike-fringe",
     "zernike-standard",
-    "zernike-vs-field"
+    "zernike-vs-field",
+    "surface-sag-table",
+    "surface-sag",
+    "surface-curvature",
+    "surface-slope",
+    "surface-phase",
+    "surface-phase-slope",
+    "surface-sag-section",
+    "surface-curvature-section",
+    "surface-slope-section",
+    "surface-phase-section",
+    "surface-phase-slope-section"
   ],
   "usedDrawings": [
     {
@@ -1587,6 +1598,72 @@
       "label": "Zernike 系数 vs. 视场",
       "meaning": "不同模态系数随场点变化的有符号曲线表示视场系数扫描。",
       "category": "分析与科学"
+    },
+    {
+      "id": "surface-sag-table",
+      "label": "矢高表",
+      "meaning": "实际表面量的几何特征；虚线区分截面。",
+      "category": "表面分析"
+    },
+    {
+      "id": "surface-sag",
+      "label": "矢高图",
+      "meaning": "实际表面量的几何特征；虚线区分截面。",
+      "category": "表面分析"
+    },
+    {
+      "id": "surface-curvature",
+      "label": "曲率图",
+      "meaning": "实际表面量的几何特征；虚线区分截面。",
+      "category": "表面分析"
+    },
+    {
+      "id": "surface-slope",
+      "label": "表面斜率",
+      "meaning": "实际表面量的几何特征；虚线区分截面。",
+      "category": "表面分析"
+    },
+    {
+      "id": "surface-phase",
+      "label": "相位",
+      "meaning": "实际表面量的几何特征；虚线区分截面。",
+      "category": "表面分析"
+    },
+    {
+      "id": "surface-phase-slope",
+      "label": "相位斜率",
+      "meaning": "实际表面量的几何特征；虚线区分截面。",
+      "category": "表面分析"
+    },
+    {
+      "id": "surface-sag-section",
+      "label": "矢高截面图",
+      "meaning": "实际表面量的几何特征；虚线区分截面。",
+      "category": "表面分析"
+    },
+    {
+      "id": "surface-curvature-section",
+      "label": "曲率截面图",
+      "meaning": "实际表面量的几何特征；虚线区分截面。",
+      "category": "表面分析"
+    },
+    {
+      "id": "surface-slope-section",
+      "label": "斜率截面",
+      "meaning": "实际表面量的几何特征；虚线区分截面。",
+      "category": "表面分析"
+    },
+    {
+      "id": "surface-phase-section",
+      "label": "相位截面图",
+      "meaning": "实际表面量的几何特征；虚线区分截面。",
+      "category": "表面分析"
+    },
+    {
+      "id": "surface-phase-slope-section",
+      "label": "相位斜率截面图",
+      "meaning": "实际表面量的几何特征；虚线区分截面。",
+      "category": "表面分析"
     }
   ],
   "commandIcons": {
@@ -1665,6 +1742,18 @@
     "analysis-fft-mtf-map": "mtf-fourier-map",
     "analysis-fft-surface-mtf": "mtf-fourier-surface",
     "analysis-geometric-mtf-map": "mtf-geometric-map",
-    "analysis-huygens-surface-mtf": "mtf-huygens-surface"
-  }
+    "analysis-huygens-surface-mtf": "mtf-huygens-surface",
+    "analysis-surface-sag-table": "surface-sag-table",
+    "analysis-surface-sag": "surface-sag",
+    "analysis-surface-curvature": "surface-curvature",
+    "analysis-surface-slope": "surface-slope",
+    "analysis-surface-phase": "surface-phase",
+    "analysis-surface-phase-slope": "surface-phase-slope",
+    "analysis-surface-sag-section": "surface-sag-section",
+    "analysis-surface-curvature-section": "surface-curvature-section",
+    "analysis-surface-slope-section": "surface-slope-section",
+    "analysis-surface-phase-section": "surface-phase-section",
+    "analysis-surface-phase-slope-section": "surface-phase-slope-section"
+  },
+  "surfaceExtension": "2026-12-01: 11 native surface analysis commands; original 1.3 base retained."
 }

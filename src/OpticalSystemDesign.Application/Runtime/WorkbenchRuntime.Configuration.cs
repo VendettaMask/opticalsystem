@@ -27,7 +27,7 @@ public partial class WorkbenchRuntime
     public MeritConfigurationContext CreateMeritConfigurationContext() => new(
         _multiConfiguration.Configurations.Select((optic, index) =>
             index == _activeConfigurationIndex ? CurrentOptic : optic), _activeConfigurationIndex, _multiConfiguration.OperandRows,
-        MeritRuntimeEvaluationServices.Instance);
+        CreateMeritEvaluationServices());
 
     public IReadOnlyList<MultiConfigurationOperand> GetMultiConfigurationOperands() => _multiConfiguration.OperandRows.ToArray();
 

@@ -749,6 +749,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         {
             DataType = request.DataType,
             Space = request.Space,
+            Mirroring = detector.Mirroring,
             FieldSelection = fieldView?.Selection,
             ValidPixels = fieldView?.Valid,
             Rgb = detector.RecordColor && request.Space == NonSequentialDetectorSpace.Position

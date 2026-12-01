@@ -31,7 +31,9 @@ public sealed partial class MainWindow
     private Control BuildShell()
     {
         _ribbonHost.Content = BuildRibbon();
-        return BuildShellLayout(_ribbonHost, _panels.WorkspaceGrid, BuildStatusBar());
+        var host = WindowLoadingOperations.Wrap(this, BuildShellLayout(_ribbonHost, _panels.WorkspaceGrid, BuildStatusBar()));
+        host.RunningChanged += (_, _) => _commandSearch.IsEnabled = !host.IsRunning;
+        return host;
     }
 
     internal static DockPanel BuildShellLayout(Control ribbon, Control workspace, Control status)

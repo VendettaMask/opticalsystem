@@ -1829,6 +1829,9 @@ public static partial class DiffractionEngine
         // Each image pixel owns its complete emitter sum. Parallel rows leave
         // the summation order, scalar/vector phase and normalization unchanged.
         var workers = Math.Min(4, Environment.ProcessorCount);
+        var progressGate = new object();
+        var completedRows = 0;
+        ComputationProgress.Report(ComputationStage.Diffraction, 0, imageSize);
         if (accelerated is null && workers > 1 && (long)imageSize * imageSize * emitters.Length >= 1_000_000)
             Parallel.For(0, imageSize, new ParallelOptions
             {
@@ -1875,6 +1878,8 @@ public static partial class DiffractionEngine
                 values[row, column] = (vectorFields is null ? sum.Magnitude * sum.Magnitude : vectorSum.SquaredNorm) * footprint * footprint
                     / (idealAmplitude * idealAmplitude) * 100;
             }
+            lock (progressGate)
+                ComputationProgress.Report(ComputationStage.Diffraction, ++completedRows, imageSize);
         }
         return new(values, pupilSampling, imageSize, WorkingFNumber(optic, field, wavelength, aimAtStop), pitch * 1000)
         {

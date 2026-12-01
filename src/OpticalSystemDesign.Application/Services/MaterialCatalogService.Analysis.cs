@@ -111,6 +111,7 @@ internal sealed partial class MaterialCatalogService
         AnalysisPointDto? selectedPoint = null;
         foreach (var glass in glasses)
         {
+            ComputationCancellation.ThrowIfCancellationRequested();
             var dto = ToGlassMaterialDto(glass);
             if (!double.IsFinite(dto.AbbeNumber) || !double.IsFinite(dto.RefractiveIndexD))
             {
@@ -218,6 +219,7 @@ internal sealed partial class MaterialCatalogService
         AnalysisPointDto? selectedPoint = null;
         foreach (var glass in glasses)
         {
+            ComputationCancellation.ThrowIfCancellationRequested();
             if (!TryIndex(glass, wavelengthF, out var nf)
                 || !TryIndex(glass, wavelengthD, out var nd)
                 || !TryIndex(glass, wavelengthC, out var nc)

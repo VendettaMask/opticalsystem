@@ -1,4 +1,26 @@
 # Generated presentation labels, controls, drawings and report templates. Arguments remain opaque data.
+散射（表面与体内）	Scattering (surface and volume)	散乱（表面・体積）
+光栅频率 (线/μm)	Grating frequency (lines/μm)	格子周波数（本/μm）
+主衍射级次	Primary diffraction order	主回折次数
+按级次表分裂	Split by order table	次数表で分割
+{0} 级反射份额	Order {0} reflection fraction	{0} 次反射比率
+{0} 级透射份额	Order {0} transmission fraction	{0} 次透過比率
+平均自由程 (mm)	Mean free path (mm)	平均自由行程 (mm)
+散射锥半角 (°)	Scatter cone half-angle (°)	散乱円錐半角 (°)
+面 {0} 理想透射率	Face {0} ideal transmittance	面 {0} の理想透過率
+角度体散射	Angular bulk scattering	角度体積散乱
+逐面理想膜	Ideal coatings by face	面別理想コーティング
+全部波长	All wavelengths	全波長
+镜像探测器统计（{0}）：	Mirrored detector statistics ({0}): 	鏡像検出器の統計（{0}）：
+镜像对称	Mirror symmetry	鏡像対称
+不使用镜像	No mirroring	鏡像なし
+左右对称（总功率不变）	Left/right (conserve total power)	左右対称（総パワー維持）
+上下对称（总功率不变）	Top/bottom (conserve total power)	上下対称（総パワー維持）
+双向对称（总功率不变）	Both axes (conserve total power)	両軸対称（総パワー維持）
+左右对称（复制功率）	Left/right (copy power)	左右対称（パワー複製）
+上下对称（复制功率）	Top/bottom (copy power)	上下対称（パワー複製）
+双向对称（复制功率）	Both axes (copy power)	両軸対称（パワー複製）
+总功率不变模式分摊入射功率；复制功率模式保留每份功率。	Conserve-total-power modes divide the incident power; copy-power modes retain the power of every copy.	総パワー維持では入射パワーを分配し、パワー複製では各コピーのパワーを維持します。
 PSF 模式始终按入射总功率归一；此选项仅作用于普通逐像素相干模式。	PSF mode always normalizes to total incident power; this option applies only to ordinary per-pixel coherence.	PSF モードは常に入射総パワーで正規化します。この設定は通常の画素別コヒーレンスにのみ適用されます。
 剖面	Cross section	断面
 Macro (0..99)	Macro (0..99)	マクロ（0..99）	宏编号（0..99）
@@ -1380,3 +1402,163 @@ TRAR 的有符号 Y 分量，采用主波长主光线参考	Signed Y component o
 介质与基板设置	Media and substrate settings	媒質と基板の設定
 平均	Average	平均
 线宽	Line width	線幅
+UDOC 程序	UDOC programs	UDOC プログラム
+程序编号	Program number	プログラム番号
+外部程序	External program	外部プログラム
+选择程序	Select program	プログラムを選択
+移除绑定	Remove binding	関連付けを解除
+选择使用本软件 API 编译的本地程序。	Select a local program compiled with this application's API.	本ソフトウェアの API でコンパイルしたローカルプログラムを選択してください。
+Data=0 执行程序；Data=1..1000 读取本轮已写入的结果。	Data=0 runs the program; Data=1..1000 reads results written in this evaluation.	Data=0 で実行し、Data=1..1000 で今回の評価に書き込まれた結果を取得します。
+请选择本地可执行文件。	Select a local executable file.	ローカル実行ファイルを選択してください。
+程序绑定已移除。	Program binding removed.	プログラムの関連付けを解除しました。
+程序已绑定。	Program bound.	プログラムを関連付けました。
+支持数组、字符串、分支、循环、子程序、OPTRETURN 及共享光学查询。	Supports arrays, strings, branches, loops, subroutines, OPTRETURN and shared optical queries.	配列、文字列、分岐、ループ、サブルーチン、OPTRETURN、共有光学クエリに対応しています。
+Program (0..99)	Program (0..99)	プログラム（0..99）	程序编号（0..99）
+Data (0=execute, 1..1000=read)	Data (0=execute, 1..1000=read)	Data（0=実行、1..1000=読出）	Data（0=执行，1..1000=读取）
+Argument 1	Argument 1	引数 1	传入值 1
+Argument 2	Argument 2	引数 2	传入值 2
+Argument 3	Argument 3	引数 3	传入值 3
+Argument 4	Argument 4	引数 4	传入值 4
+Timeout (ms, 0=50000)	Timeout (ms, 0=50000)	タイムアウト（ms、0=50000）	超时（ms，0=50000）
+外部程序评价数据	External program merit data	外部プログラム評価データ
+通过本软件原生 API 执行已绑定程序，在隔离副本上查询光学数据并读取有序返回槽	Run a bound program through the native API, query an isolated optical copy and read ordered result slots	ネイティブ API で関連付けたプログラムを実行し、分離した光学系へのクエリと順序付き戻り値を取得
+Prog# 为本机绑定的程序编号 0..99。Data=0 通过本软件 API 在独立副本上执行；Data=1..1000 读取同一镜头本轮返回槽。传入四个数值；超时单位为 ms，0=50000，最大 600000。正常退出且返回槽 0 有效才发布结果，失败或取消不发布部分数据。绑定随本机设置保存，工程导入不注册程序。原文件行仍只读。	Prog# selects a locally bound program 0..99. Data=0 uses this application's API on an isolated copy; Data=1..1000 reads slots for the same lens in this evaluation. Four numeric arguments are passed. Timeout is in ms: 0=50000, maximum 600000. Results publish only after successful exit and a valid result 0; failure or cancellation publishes no partial data. Bindings are local settings; importing a project never registers a program. Imported rows remain read-only.	Prog# はローカルに関連付けたプログラム 0..99 を選択します。Data=0 は本ソフトウェアの API で分離コピー上で実行し、Data=1..1000 は今回の評価で同じレンズの戻り値を取得します。4 個の数値引数を渡します。タイムアウトは ms で 0=50000、最大 600000。正常終了と有効な結果 0 が必要で、失敗や中止では部分結果を公開しません。関連付けは本機設定で、プロジェクトのインポートではプログラムを登録しません。元ファイルの行は読み取り専用です。
+全息构建光路	Hologram construction systems	ホログラム構成光学系
+光学构建全息面	Optically constructed hologram	光学構成ホログラム
+全息面	Hologram surface	ホログラム面
+衍射级次	Diffraction order	回折次数
+两个单配置顺序镜头用于实际记录全息面，完整数据随工程保存。	Two single-configuration sequential lenses record the hologram; their complete data is saved in the project.	2 つの単一構成の順次光学系でホログラムを記録し、完全なデータをプロジェクトに保存します。
+构建镜头需使用同一波长、单视场、浮动光阑口径和平面记录光阑。	Recording lenses require the same wavelength, one field, an aperture floating by stop size and a planar recording stop.	記録光学系は同じ波長、単一視野、絞りによる口径設定、平面の記録絞りを必要とします。
+选择构建光路 1	Select recording system 1	記録光学系 1 を選択
+选择构建光路 2	Select recording system 2	記録光学系 2 を選択
+尚未绑定构建光路。	No recording systems bound.	記録光学系は未設定です。
+选择构建镜头	Select a recording lens	記録光学系を選択
+请选择两套构建光路。	Select both recording systems.	2 つの記録光学系を選択してください。
+衍射级次必须为整数。	Diffraction order must be an integer.	回折次数は整数で指定してください。
+构建光路已应用，可撤销。	Recording systems applied; undo is available.	記録光学系を適用しました。元に戻せます。
+Construction (1,2 per hologram)	Construction (1,2 per hologram)	構成番号（各面 1、2）	构建编号（每面 1、2）
+Operand (0=whole function)	Operand (0=whole function)	オペランド（0=評価関数）	操作数（0=整个评价函数）
+Sampling (1..5)	Sampling (1..5)	サンプリング（1..5）	采样（1..5）
+Ignore source	Ignore source	光源を無視	忽略光源
+Source NA	Source NA	光源 NA	光源 NA
+Receiver NA	Receiver NA	受光 NA	接收 NA
+Data (0..5)	Data (0..5)	データ（0..5）	数据（0..5）
+Polarization (currently 0)	Polarization (currently 0)	偏光（現在は 0）	偏振（当前为 0）
+Zone (currently 0)	Zone (currently 0)	ゾーン（現在は 0）	光瞳带（当前为 0）
+单模光纤耦合	Single-mode fiber coupling	単一モード光ファイバー結合
+轴上标量复场与高斯接收模式的相干重叠	Coherent overlap of the axial scalar complex field and a Gaussian receiver mode	軸上のスカラー複素場とガウシアン受光モードのコヒーレント重なり
+GRIN 轴向单调性	GRIN axial monotonicity	GRIN 軸方向の単調性
+Gradient 5 毛坯全区间的轴向斜率换号残差，目标为零	Axial slope-reversal residual over the entire Gradient 5 blank; target zero	Gradient 5 素材全体の軸方向勾配反転残差。目標値はゼロ
+全息构建评价函数	Recording-system merit	記録光学系の評価関数
+从实际记录全息面的构建光路读取评价函数或指定行	Read the merit function or a row from the actual hologram recording system	実際のホログラム記録光学系から評価関数または指定行を取得
+违正弦条件	Offense against the sine condition	正弦条件違反
+正弦条件	Sine condition	正弦条件
+Welford 定义，含相对出瞳的纵向球差修正	Welford definition, including longitudinal spherical-aberration correction relative to the exit pupil	射出瞳を基準とした縦球面収差補正を含む Welford の定義
+光学设计文件	Optical design files	光学設計ファイル
+检查运行（传入值为 0）	Test run (arguments = 0)	テスト実行（引数は 0）
+工程已变化，请重新检查运行。	The project changed; run the check again.	プロジェクトが変更されました。再度テスト実行してください。
+ZPL 检查输出	ZPL test output	ZPL テスト出力
+Samp=1..5 对应 32²..512² 光瞳求积预算。Wave/Field 为正编号，IgSrc 非零时按入瞳功率归一化；为零时使用 Sna 定义的完整高斯源功率并忽略系统切趾。Rna 为接收数值孔径。Data=0/1 为快速/Huygens 功率，2/3 为实部，4/5 为虚部；同一复振幅的模平方等于功率。Huygens 对像面复场和接收高斯模式做收敛求积，不使用光斑大小或圈入能量。当前支持轴上场、平面像面、均匀端点介质、单值非奇异光瞳映射及 NA/n≤0.25；Pol=0 忽略镀膜/体吸收。Data=6..11、偏振和离轴光纤定位未接通，明确报错。相位以主光线为参考；尚无原生数值认证，原文件行继续只读。	Samp=1..5 uses a 32²..512² pupil quadrature budget. Wave/Field are one-based. IgSrc!=0 normalizes to power entering the pupil; IgSrc=0 uses the full Gaussian source power with Sna and replaces system apodization. Rna is receiver NA. Data=0/1 returns fast/Huygens power, 2/3 the real amplitude and 4/5 the imaginary amplitude; power is the squared amplitude modulus. Huygens projects the coherent image field onto the Gaussian mode with converged quadrature. Current scope: axial field, planar image, homogeneous endpoint media, nonsingular single-branch pupil mapping, NA/n<=0.25 and Pol=0 (coating/bulk attenuation ignored). Data=6..11, polarization and off-axis fiber alignment fail explicitly. Phase is chief referenced; imported rows remain read-only and no native numerical certification is claimed.	Samp=1..5 は 32²..512² の瞳求積予算です。Wave/Field は 1 始まり。IgSrc!=0 は入瞳電力で正規化し、IgSrc=0 は Sna のガウシアン光源全電力を用いてシステムのアポダイゼーションを置換します。Rna は受光 NA。Data=0/1 は高速/Huygens 電力、2/3 は実部、4/5 は虚部で、電力は振幅の絶対値の二乗です。Huygens は複素像面場とガウシアンモードを収束求積します。軸上視野、平面像面、均質な端点媒質、非特異な単一分岐瞳写像、NA/n<=0.25、Pol=0 が対象です。Data=6..11、偏光、軸外配置は明示的に拒否します。位相は主光線基準。元の行は読み取り専用で、ネイティブ数値認証は未取得です。
+Surf 为 Gradient 5 入口面，其他列未用，目标为零。使用参考波长的四次轴向分布，在实际毛坯 Z 范围比较端点及三次斜率的全部内部极值。令 L 为毛坯轴向长度、smin/smax 为最小/最大斜率，本软件残差为 L×min(max(0,smax),max(0,-smin))；恰在斜率不换号时为零，允许平坦点，不能用端点折射率差或只比较端点斜率替代。支持共轴标准面/平面边界；相对倾斜/偏心明确报错。原文件残差标度未核实，导入行继续只读。	Surf selects the Gradient 5 entrance surface; other columns are unused; target zero. The reference-wavelength quartic axial profile is checked over the physical blank at both ends and every interior extremum of its cubic slope. With blank length L and slope extrema smin/smax, this product defines residual L*min(max(0,smax),max(0,-smin)). It is zero exactly when the slope has one sign, allowing stationary points. Neither endpoint index difference nor endpoint slopes alone can replace this check. Coaxial standard/planar boundaries are supported; relative tilt/decenter fails explicitly. The original file's residual scale is unverified, so imported rows remain read-only.	Surf は Gradient 5 入射面、他の列は未使用、目標値はゼロです。基準波長の四次軸方向分布を、実際の素材両端と三次勾配の全内部極値で調べます。素材長 L、勾配極値 smin/smax に対し、本製品の残差は L*min(max(0,smax),max(0,-smin))。勾配が符号を変えない場合に限りゼロとなり、平坦点を許容します。端点屈折率差や端点勾配だけでは代用できません。同軸の標準面/平面境界に対応し、相対傾斜/偏心は拒否します。元ファイルの残差尺度は未検証のため、インポート行は読み取り専用です。
+Cons# 按实际光学构建全息面的顺序编号：1/2 为第一个面的两套构建镜头，3/4 为第二个面。Op# 为正数时读取该镜头评价函数指定行的实际值；为零时返回同一正式共享 Core 残差的加权 RMS。使用“全息构建光路”载入两个单配置顺序镜头，镜头必须单波长、单视场、浮动光阑口径，并在平面光阑上记录。两套构建镜头的真实追迹同时决定全息相位和出射方向；更换构建光路支持撤销并随工程保存，不依赖原文件路径。当前不支持曲面/体全息、嵌套构建全息和 HLGV 变量联动。原文件行继续只读。	Cons# follows the actual optically constructed hologram surfaces: 1/2 selects the first surface's two recording lenses, 3/4 the second pair. Op#>0 reads that recording lens's actual merit row; Op#=0 returns the weighted RMS from the shared formal Core residuals. Use Hologram construction systems to load two single-configuration sequential lenses with one common wavelength, one field, floating stop aperture and a planar recording stop. Their real traced eikonals determine both hologram phase and output direction. Rebinding is undoable and complete recording data is stored in the project without source-file dependencies. Curved/volume holograms, nested recording holograms and HLGV variable links are not connected. Imported rows remain read-only.	Cons# は実際の光学構成ホログラム面順で、1/2 は最初の面の記録レンズ、3/4 は次の面です。Op#>0 は記録レンズの評価関数行の実際の値、Op#=0 は共有 Core の正式残差による重み付き RMS を返します。「ホログラム構成光学系」で、共通波長、単一視野、絞りによる口径設定、平面記録絞りを持つ 2 つの単一構成順次光学系を読み込みます。実追跡の光程関数から位相と出射方向を計算します。変更は元に戻せ、完全データをプロジェクトに保存するため元ファイルに依存しません。曲面/体ホログラム、入れ子構成、HLGV 変数連携は未接続。インポート行は読み取り専用です。
+Wave 为波长编号。当前 Zone=0 使用 Welford 的 OSC′，包含近轴出瞳与纵向球差距离修正：物方正弦/近轴斜率比×像方近轴斜率/实际正弦×近轴焦点至出瞳距离/实际焦点至出瞳距离−1；无穷远物方以实际/近轴光线高度比替代。出瞳无穷远时距离比取解析极限 1。支持共轴旋转对称、均匀介质的透射有限像系统；失败边缘光线、奇异归一化、偏心、非对称和反射明确拒绝。Zone 非零的 Shack 全实光线定义尚未接通，不用 Welford 数值替代。原文件行继续只读，未新增原生认证。	Wave selects wavelength. Zone=0 implements Welford OSC', including the longitudinal spherical-aberration/exit-pupil correction: (object sine/paraxial slope)*(image paraxial slope/real sine)*(paraxial-focus-to-pupil distance/real-focus-to-pupil distance)-1. At infinite object distance the object factor is the real/paraxial ray-height ratio; an infinite exit pupil has distance-ratio limit 1. Current scope is centered rotationally symmetric homogeneous transmissive focal systems. Failed marginal rays, singular normalization, decenter, asymmetry and reflection fail explicitly. Nonzero Zone requires the unconnected all-real-ray Shack definition and is not replaced with Welford values. Imported rows remain read-only; no new native certification.	Wave は波長番号。Zone=0 は縦球面収差と射出瞳補正を含む Welford OSC' を計算します：(物体側正弦/近軸勾配)*(像側近軸勾配/実正弦)*(近軸焦点から瞳までの距離/実焦点から瞳までの距離)-1。無限遠物体では実/近軸光線高さ比を使い、無限遠射出瞳の距離比は極限 1 です。同軸回転対称・均質媒質・透過型の有限像系に対応。失敗した周辺光線、特異正規化、偏心、非対称、反射は拒否します。Zone 非ゼロの Shack 全実光線定義は未接続で、Welford 値に置換しません。元の行は読み取り専用、追加のネイティブ認証はありません。
+Mac# 为工程内保存的宏编号。Data=0 执行，Data=1..50 读取同镜头本轮已成功 OPTRETURN 写入的槽；六个传入值通过 PV 函数获取。支持数组、字符串、逻辑运算、IF、FOR、LABEL/GOTO、GOSUB/SUB/RETURN、PRINT/FORMAT/$STR、RAYTRACE 及坐标/方向/法线读取。SURP 支持注释、曲率、厚度、玻璃、圆锥、固定半口径和热膨胀；STOPSURF/UPDATE 作用于独立副本，不修改当前工程。OPEV/OPEW 使用 OCOD 名称调用共享 Core。检查运行使用六个零传入值显示实际输出。文件、CALLMACRO、GUI 命令、完整属性/求解器及失败光线的原始错误码尚未接通，未知命令与预算超限明确报错。源码随工程保存并可撤销，原始导入行只读；不能视为完整语言认证。	Mac# selects saved macro source. Data=0 executes; Data=1..50 reads successful OPTRETURN slots for the same lens and evaluation. Six pass values use PV functions. Supports arrays, strings, logic, IF, FOR, LABEL/GOTO, GOSUB/SUB/RETURN, PRINT/FORMAT/$STR and RAYTRACE coordinate/direction/normal queries. SURP supports comment, curvature, thickness, glass, conic, fixed semi-diameter and thermal expansion; STOPSURF/UPDATE operate on an isolated copy. OPEV/OPEW query shared Core using OCOD names. Test run uses six zero arguments and displays actual output. Files, CALLMACRO, GUI commands, the full property/solver catalog and original failed-ray codes are not connected. Unknown commands and budget overflow fail explicitly. Source is portable and undoable; imported rows remain read-only. This is not full language certification.	Mac# は保存マクロ番号。Data=0 で実行し、Data=1..50 は同じレンズの今回評価で成功した OPTRETURN スロットを読みます。6 引数は PV 関数で取得。配列、文字列、論理、IF、FOR、LABEL/GOTO、GOSUB/SUB/RETURN、PRINT/FORMAT/$STR、RAYTRACE 座標/方向/法線に対応します。SURP はコメント、曲率、厚さ、ガラス、円錐、固定半口径、熱膨張を扱い、STOPSURF/UPDATE は分離コピーで実行します。OPEV/OPEW は OCOD 名で共有 Core に問い合わせます。テスト実行は 6 引数をゼロにして実出力を表示。ファイル、CALLMACRO、GUI、全属性/ソルバー、失敗光線の元のエラーコードは未接続です。不明コマンドと予算超過は拒否。ソース保存と取消に対応し、インポート行は読み取り専用。完全な言語認証ではありません。
+当前没有可用平面，请先在镜头数据中添加平面。	No eligible plane. Add a planar surface in Lens Data first.	対象となる平面がありません。レンズデータに平面を追加してください。
+MEMS 微镜阵列	MEMS mirror array	MEMS ミラーアレイ
+X 像素数	X pixels	X 画素数
+Y 像素数	Y pixels	Y 画素数
+状态 0 倾角 (°)	State 0 tilt (°)	状態 0 の傾き (°)
+状态 1 倾角 (°)	State 1 tilt (°)	状態 1 の傾き (°)
+状态 2 倾角 (°)	State 2 tilt (°)	状態 2 の傾き (°)
+转轴方位角 (°)	Hinge azimuth (°)	回転軸の方位角 (°)
+寻址（0 行／1 列／2 像素）	Addressing (0 rows / 1 columns / 2 pixels)	アドレス方式 (0 行 / 1 列 / 2 画素)
+状态字（每组十五位三进制）	Packed states (15 ternary digits per word)	状態ワード (1 ワードに 15 桁の三進数)
+透镜阵列	Lens array	レンズアレイ
+模板对象编号	Template object number	テンプレート物体番号
+Z 方向个数	Z count	Z 方向の個数
+阵列间距 (mm) X	Array spacing (mm) X	アレイ間隔 (mm) X
+阵列间距 (mm) Y	Array spacing (mm) Y	アレイ間隔 (mm) Y
+阵列间距 (mm) Z	Array spacing (mm) Z	アレイ間隔 (mm) Z
+阵列 X 轴 X	Array X axis X	アレイ X 軸 X
+阵列 X 轴 Y	Array X axis Y	アレイ X 軸 Y
+阵列 X 轴 Z	Array X axis Z	アレイ X 軸 Z
+阵列 Y 轴 X	Array Y axis X	アレイ Y 軸 X
+阵列 Y 轴 Y	Array Y axis Y	アレイ Y 軸 Y
+阵列 Y 轴 Z	Array Y axis Z	アレイ Y 軸 Z
+阵列 Z 轴 X	Array Z axis X	アレイ Z 軸 X
+阵列 Z 轴 Y	Array Z axis Y	アレイ Z 軸 Y
+阵列 Z 轴 Z	Array Z axis Z	アレイ Z 軸 Z
+元素倾斜 (°) X	Element tilt (°) X	要素の傾き (°) X
+元素倾斜 (°) Y	Element tilt (°) Y	要素の傾き (°) Y
+元素倾斜 (°) Z	Element tilt (°) Z	要素の傾き (°) Z
+二次间距系数 (mm) X	Quadratic spacing coefficient (mm) X	二次間隔係数 (mm) X
+二次间距系数 (mm) Y	Quadratic spacing coefficient (mm) Y	二次間隔係数 (mm) Y
+二次间距系数 (mm) Z	Quadratic spacing coefficient (mm) Z	二次間隔係数 (mm) Z
+三次间距系数 (mm) X	Cubic spacing coefficient (mm) X	三次間隔係数 (mm) X
+三次间距系数 (mm) Y	Cubic spacing coefficient (mm) Y	三次間隔係数 (mm) Y
+三次间距系数 (mm) Z	Cubic spacing coefficient (mm) Z	三次間隔係数 (mm) Z
+四次间距系数 (mm) X	Quartic spacing coefficient (mm) X	四次間隔係数 (mm) X
+四次间距系数 (mm) Y	Quartic spacing coefficient (mm) Y	四次間隔係数 (mm) Y
+四次间距系数 (mm) Z	Quartic spacing coefficient (mm) Z	四次間隔係数 (mm) Z
+已用时 {0} 秒	Elapsed: {0} s	経過時間 {0} 秒
+正在准备分析…	Preparing analysis…	解析を準備中…
+正在追迹光线…	Tracing rays…	光線を追跡中…
+正在计算衍射…	Computing diffraction…	回折を計算中…
+正在计算偏振…	Computing polarization…	偏光を計算中…
+正在整理结果…	Preparing results…	結果を整理中…
+{0} 当前步骤 {1}%（{2}/{3}）	{0} Current step {1}% ({2}/{3})	{0} 現在の工程 {1}%（{2}/{3}）
+中止	Stop	中止
+X 方向个数	Count in X	X 方向の個数
+Y 方向个数	Count in Y	Y 方向の個数
+正在打开文件…	Opening file…	ファイルを開いています…
+正在保存工程…	Saving project…	プロジェクトを保存しています…
+正在载入镜头…	Loading lens…	レンズを読み込んでいます…
+正在载入示例…	Loading example…	サンプルを読み込んでいます…
+正在导入文件…	Importing file…	ファイルをインポートしています…
+正在恢复工作区…	Restoring workspace…	ワークスペースを復元しています…
+组合实体	Boolean solid	ブール立体
+布尔表达式（从左到右）	Boolean expression (left to right)	ブール式（左から右）
+父对象编号（A 至 J，分号分隔）	Parent object numbers (A–J, semicolon separated)	親オブジェクト番号（A～J、セミコロン区切り）
+组合实体父对象编号无效。	Invalid Boolean parent object number.	ブール立体の親オブジェクト番号が無効です。
+组合实体需要有效的父对象和从左到右的布尔表达式。	A Boolean solid requires valid parents and a left-to-right expression.	ブール立体には有効な親と左から右に評価する式が必要です。
+组合实体的父对象必须位于该对象之前。	Boolean parents must precede the result object.	親オブジェクトはブール立体より前に配置してください。
+该父对象尚不能用于组合实体的精确体求交。	This parent geometry does not support exact Boolean solid intersections yet.	この親形状はブール立体の厳密な交差計算に未対応です。
+组合实体的父对象散射、膜层和相位属性尚未接通。	Boolean parent scattering, coatings and phase properties are not supported yet.	親オブジェクトの散乱、コーティング、位相属性は未対応です。
+组合实体的散射、膜层和相位属性尚未接通。	Boolean solid scattering, coatings and phase properties are not supported yet.	ブール立体の散乱、コーティング、位相属性は未対応です。
+组合实体显示超过面数预算。	Boolean solid display exceeded the face budget.	ブール立体の表示面数が上限を超えました。
+组合实体单条光线超过 256 个父对象边界。	A Boolean ray exceeded 256 boundaries per parent.	ブール光線が親あたり256境界の上限を超えました。
+组合实体边界未向前推进。	Boolean boundary traversal made no forward progress.	ブール境界の探索が前進しませんでした。
+输入偏振态	Input polarization	入力偏光状態
+圆偏振、零电场和无效光线的方位未定义，图中留空。	Orientation is undefined for circular polarization, zero fields and invalid rays; these points are left blank.	円偏光、ゼロ電場、無効光線の方位は未定義のため空白です。
+矢高表	Sag table	サグ表
+矢高图	Surface sag	サグマップ
+曲率图	Surface curvature	曲率マップ
+表面斜率	Surface slope	面の傾斜
+矢高截面图	Sag cross section	サグ断面
+曲率截面图	Curvature cross section	曲率断面
+斜率截面	Slope cross section	傾斜断面
+相位斜率	Phase slope	位相傾斜
+相位截面图	Phase cross section	位相断面
+相位斜率截面图	Phase slope cross section	位相傾斜断面
+离轴坐标	Off-axis coordinates	軸外座標
+截面采样点数	Cross-section samples	断面サンプル数
+截面角度 (°)	Section angle (°)	断面角度 (°)
+顶点相位	Vertex phase	頂点位相
+基准球面	Base sphere	基準球面
+模值	Magnitude	大きさ
+偏振椭圆	Polarization ellipses	偏光楕円
+椭圆方位	Ellipse orientation	楕円方位
+截面位置	Section position	断面位置
+表面分析	Surface analyses	面解析
+矢高	Sag	サグ
+请检查表面采样、方向、截面角度和移除设置。	Check the surface sampling, direction, section angle and removal settings.	面のサンプリング、方向、断面角度、除去設定を確認してください。
+请选择有效的光学表面。	Select a valid optical surface.	有効な光学面を選択してください。
+坐标参考面没有可分析的光学表面。	A coordinate reference has no optical surface to analyze.	座標参照面には解析する光学面がありません。
+表面孔径没有有限非零范围。	The surface aperture has no finite nonzero extent.	面開口に有限の非ゼロ範囲がありません。
+所选截面没有穿过表面孔径，请调整角度或启用离轴坐标。	The section misses the surface aperture. Adjust the angle or enable off-axis coordinates.	断面が面開口を通りません。角度を変更するか軸外座標を有効にしてください。
+表面孔径内没有可用采样点。	No samples lie inside the surface aperture.	面開口内にサンプルがありません。
+请选择有效的相位分析波长。	Select a valid phase-analysis wavelength.	有効な位相解析波長を選択してください。
+该表面的附加相位模型尚未接入表面分析。	This surface's added phase model is not connected to surface analysis.	この面の追加位相モデルは面解析に未対応です。
+
+表面 {0}；采样 {1}；有效点 {2}	Surface {0}; sampling {1}; valid points {2}	面 {0}；サンプリング {1}；有効点 {2}
+范围：{0} 至 {1}	Range: {0} to {1}	範囲：{0} ～ {1}

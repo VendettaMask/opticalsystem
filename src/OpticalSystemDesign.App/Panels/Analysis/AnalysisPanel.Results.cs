@@ -143,6 +143,10 @@ public sealed partial class AnalysisPanel
                     ? BuildFoucaultPlot(view)
                 : IsFullFieldAberrationView(view)
                     ? BuildFullFieldAberrationPlot(view)
+                : view.PresentationKind == AnalysisPresentationKind.PolarizationPupil
+                    ? BuildPolarizationPupilPlot(view)
+                : view.PresentationKind == AnalysisPresentationKind.SurfaceMap
+                    ? BuildSurfaceDataPlot(view)
                 : BuildSinglePlot(view);
         var titleBlock = BuildAnalysisTitleBlock(view, document, generatedAt);
         var plotPage = new UniformDiagramPage(plotRoot, titleBlock,
@@ -183,6 +187,7 @@ public sealed partial class AnalysisPanel
 
     private static int DefaultResultTab(AnalysisViewDto view)
     {
+        if (view.PresentationKind == AnalysisPresentationKind.SurfaceSagTable) return 1;
         // Select actual result content without using localized analysis names.
         var series = view.PlotPanes.Count > 0
             ? view.PlotPanes.SelectMany(pane => pane.Series)
@@ -1224,6 +1229,10 @@ public sealed partial class AnalysisPanel
 
     private static CompactAnalysisSummary? BuildCompactAnalysisSummary(AnalysisViewDto view)
     {
+        if (view.SurfaceSummary is {} surfaceSummary)
+            return new(view.Name, UiLocalization.Format("表面 {0}；采样 {1}；有效点 {2}", surfaceSummary.SurfaceIndex, surfaceSummary.Sampling, surfaceSummary.ValidSamples)
+                + Environment.NewLine + UiLocalization.Format("范围：{0} 至 {1}",
+                    AnalysisAxisFormatting.FormatValue(surfaceSummary.Minimum, surfaceSummary.Unit), AnalysisAxisFormatting.FormatValue(surfaceSummary.Maximum, surfaceSummary.Unit)));
         if (view.TelecentricitySummary is { } telecentricity)
             return new CompactAnalysisSummary(view.Name,
                 $"{UiLocalization.Text("物方最大远心角 (°)")}: {NumericDisplayFormatter.Format(telecentricity.MaximumObjectAngleDegrees)}"

@@ -29,7 +29,7 @@ public sealed class IconThemeIdentityTests
                 foreach (var name in UsedNames())
                     foreach (var size in new[] { 18, 24, 32 })
                         actual[$"{themeName}/{name}/{size}"] = RenderHash(name, themeName, size);
-            Assert.Equal(2025, actual.Count);
+            Assert.Equal(2124, actual.Count); // 236 semantic drawings at three sizes in three existing themes.
             var location = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_ICON_IDENTITY_EVIDENCE_DIR");
             Assert.False(string.IsNullOrEmpty(location));
             Directory.CreateDirectory(location!);
@@ -38,10 +38,14 @@ public sealed class IconThemeIdentityTests
                 File.WriteAllText(path, JsonSerializer.Serialize(actual, new JsonSerializerOptions { WriteIndented = true }));
             else
             {
-                var expected = JsonSerializer.Deserialize<SortedDictionary<string, string>>(File.ReadAllText(path))!;
+                var baselinePath = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_ICON_BASELINE_FILE") ?? path;
+                var expected = JsonSerializer.Deserialize<SortedDictionary<string, string>>(File.ReadAllText(baselinePath))!;
                 var added = new[] { "mtf-fourier-map", "mtf-fourier-surface", "mtf-geometric-map", "mtf-huygens-surface" };
                 Assert.Equal(expected, actual.Where(sample => expected.ContainsKey(sample.Key)));
-                Assert.All(actual.Keys.Except(expected.Keys), key => Assert.Contains(key.Split('/')[1], added));
+                var surfaceAdded = new[] { "surface-sag-table", "surface-sag", "surface-curvature", "surface-slope",
+                    "surface-sag-section", "surface-curvature-section", "surface-slope-section", "surface-phase",
+                    "surface-phase-slope", "surface-phase-section", "surface-phase-slope-section" };
+                Assert.All(actual.Keys.Except(expected.Keys), key => Assert.Contains(key.Split('/')[1], added.Concat(surfaceAdded)));
                 File.WriteAllText(Path.Combine(location!, "unchanged-theme-final.json"), JsonSerializer.Serialize(actual));
             }
         }, CancellationToken.None);
@@ -72,7 +76,7 @@ public sealed class IconThemeIdentityTests
             var names = UsedNames();
             foreach (var theme in new[] { "Lumen", "Isekai" })
             {
-                Assert.Equal(225, ScientificIconLibrary.ThemeNames(theme).Count);
+                Assert.Equal(236, ScientificIconLibrary.ThemeNames(theme).Count);
                 foreach (var name in names)
                 {
                     Assert.True(ScientificIconLibrary.HasThemeDrawing(theme, name), $"{theme}/{name}");

@@ -134,7 +134,9 @@ internal sealed class OpticalDocumentService : WorkbenchServiceBase, IOpticalDoc
         using var lifetime = linked;
         try
         {
-            var (document, source) = await read(linked.Token).ConfigureAwait(false);
+            // File-cache hits can complete async reads synchronously. Keep parsing
+            // off the caller's UI thread in that case as well.
+            var (document, source) = await Task.Run(() => read(linked.Token), linked.Token).ConfigureAwait(false);
             linked.Token.ThrowIfCancellationRequested();
             Workspace.ReplaceDocument(
                 WorkspaceChangeCategory.Document,
