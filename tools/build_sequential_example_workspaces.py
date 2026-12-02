@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import re
 import shutil
 import struct
@@ -99,7 +100,7 @@ def spot_settings(blob):
     return result
 
 
-def layout_3d_settings(blob):
+def layout_3d_settings(blob, configuration_count=1):
     params = struct.unpack_from("<27i", blob)
     if params[:2] != (2000, 303):
         raise ValueError("Unrecognized 3D layout settings")
@@ -110,6 +111,18 @@ def layout_3d_settings(blob):
                   DeleteVignetted=str(bool(params[26])).lower())
     if struct.unpack_from("<3d", blob, 72) == (0, 0, 0):
         result["ViewPreset"] = "Front"
+    # Version 2000 stores display offsets in lens units, followed later by
+    # ushort selection flags: All, Current, then one flag per configuration.
+    selected = struct.unpack_from(f"<{configuration_count + 2}H", blob, 1356)
+    if any(value not in (0, 1) for value in selected) or sum(selected) != 1:
+        raise ValueError("Unsupported 3D configuration selection; do not substitute All or Current")
+    choice = selected.index(1)
+    result["Configuration"] = "All" if choice == 0 else "Current" if choice == 1 else str(choice - 1)
+    result["ConfigurationArrangement"] = "Overlay"
+    for axis, value in zip("XYZ", struct.unpack_from("<3d", blob, 112)):
+        if not math.isfinite(value):
+            raise ValueError("Non-finite 3D configuration display offset")
+        result["ConfigurationOffset" + axis] = format(value, ".17g")
     return result
 
 
@@ -129,7 +142,8 @@ def read_workspace(path, images, used_images, lens, coatings):
             elif kind == 330:
                 window["settings"] = spot_settings(f[22])
             elif kind == 303:
-                window["settings"] = layout_3d_settings(f[22])
+                match = re.search(r"^MNUM\s+(\d+)", read_lens(lens), re.MULTILINE)
+                window["settings"] = layout_3d_settings(f[22], int(match[1]) if match else 1)
             elif kind == 481:
                 window["settings"] = polarization_pupil_settings(f[22], int.from_bytes(f[23], "little"))
             elif kind in (500, 501, 504, 507):

@@ -29,13 +29,13 @@ internal static class StandardLensBoundary
         if (!double.IsFinite(z1) || !double.IsFinite(z2) || z2 - z1 <= 1e-9)
             throw new InvalidDataException("透镜机械边缘的曲面定义域或厚度无效。");
         var limit = Math.Min(frontEdge, backEdge);
-        var samples = new List<double> { 0, limit, Math.Min(limit, frontClear), Math.Min(limit, backClear) };
+        var samples = new List<double> { lens.InnerRadiusMillimeters, limit, Math.Min(limit, frontClear), Math.Min(limit, backClear) };
         // The only interior stationary point of the difference of two conic sags.
         if (lens.FrontRadiusMillimeters * lens.BackRadiusMillimeters > 0 && lens.FrontConic != lens.BackConic)
         {
             var r2 = (lens.FrontRadiusMillimeters * lens.FrontRadiusMillimeters - lens.BackRadiusMillimeters * lens.BackRadiusMillimeters)
                 / (lens.FrontConic - lens.BackConic);
-            if (r2 > 0 && r2 < Math.Pow(Math.Min(limit, Math.Min(frontClear, backClear)), 2)) samples.Add(Math.Sqrt(r2));
+            if (r2 > lens.InnerRadiusMillimeters*lens.InnerRadiusMillimeters && r2 < Math.Pow(Math.Min(limit, Math.Min(frontClear, backClear)), 2)) samples.Add(Math.Sqrt(r2));
         }
         if (samples.Any(r => !double.IsFinite(B(r) - F(r)) || B(r) - F(r) <= 1e-9))
             throw new InvalidDataException("透镜的前后曲面或平面环带相交。");

@@ -132,14 +132,22 @@ public static partial class ZemaxNonSequentialReader
                     Number(poseValues[3]), Number(poseValues[4]), Number(poseValues[5])) { IntrinsicXyz = true };
                 var parent = source.ReferenceObject == 0 ? Coordinates.CoordinateSystem.Global : objects[source.ReferenceObject - 1].GroupPose;
                 source = objects[i] = source with { GroupPose = parent is null ? null : local.MoveWithFrame(Coordinates.CoordinateSystem.Global, parent) };
-                if (scale != 1 && source.Type is not ("NSC_SSUR" or "NSC_ANNU" or "NSC_ELLI" or "NSC_CONE" or "NSC_CPIP" or "NSC_NULL" or "NSC_SHLX" or "NSC_SRAY" or "NSC_DMDT"))
+                if (scale != 1 && source.Type is not ("NSC_SSUR" or "NSC_ANNU" or "NSC_ELLI" or "NSC_CONE" or "NSC_CPIP" or "NSC_NULL" or "NSC_SHLX" or "NSC_SRAY" or "NSC_DMDT" or "NSC_STUB" or "NSC_TSUR"))
                 {
                     issues.Add(new(header.Line, source.Number, "Units", $"该对象类型尚未支持 {unit} 到 mm 的单位换算。"));
                     continue;
                 }
                 var materialSolve = rows.FirstOrDefault(r => r.Keyword == "NSOV");
+                Guid? materialSourceId=null;var materialName=poseValues.ElementAtOrDefault(6)??"";
                 if (materialSolve?.Values.Count > 6 && Integer(materialSolve.Values[6]) != 0)
-                    throw new InvalidDataException("材料求解需要单独映射。");
+                {
+                    if(!pureNonSequential||Integer(materialSolve.Values[6])!=2||source.Type is not ("NSC_AASL" or "NSC_SLEN"))
+                        throw new InvalidDataException("材料求解需要单独映射。");
+                    var sourceRow=rows.Single(r=>r.Keyword=="NSOU");var number=PickupObject(source.Number,sourceRow.Values[6]);
+                    if(number>=source.Number||objects[number-1].MappedObject is not {Parameters:StandardLensParameters {Behavior:NonSequentialSurfaceBehavior.Refractive} master} materialObject)
+                        throw new InvalidDataException("材料拾取需要此前已映射的折射透镜。");
+                    materialSourceId=materialObject.Id;materialName=master.Material;
+                }
                 if (rows.Any(r => r.Keyword == "NSOD" && r.Values.Count > 2 && r.Values[2] == "1")
                     || rows.Any(r => r.Keyword == "NSOV" && r.Values.Take(6).Contains("1")))
                     issues.Add(new(header.Line, source.Number, "VariableSnapshot", "优化变量按文件当前值导入；原变量标记保存在导入记录中。", false));
@@ -148,12 +156,28 @@ public static partial class ZemaxNonSequentialReader
                 if (source.Type is not ("NSC_SSUR" or "NSC_ANNU" or "NSC_ELLI")
                     && rows.Any(r => r.Keyword == "NSOA" && r.Values.FirstOrDefault() != "0"))
                     issues.Add(new(header.Line, source.Number, "ObjectAperture", "该对象的自定义口径尚未映射。"));
-                var materialName = poseValues.ElementAtOrDefault(6) ?? "";
                 var behavior = materialName switch { "ABSORB" => NonSequentialSurfaceBehavior.Absorbing, "MIRROR" => NonSequentialSurfaceBehavior.Reflective, _ => NonSequentialSurfaceBehavior.Refractive };
                 string Medium() => behavior == NonSequentialSurfaceBehavior.Refractive ? Material(materialName) : "Air";
                 Interactions.IInteractionModel? frontDiffraction = null;
                 NonSequentialObjectDefinition? mapped;
-                if (source.Type == "NSC_NATB")
+                if (source.Type == "NSC_STUB")
+                {
+                    if (!pureNonSequential || parameters.Count != 7 || P(5) != 0 || materialName.Length != 0
+                        || new[]{1,2,4}.Any(n=>P(n)!=Math.Truncate(P(n))))
+                        throw new InvalidDataException("管状光源参数或材料尚未映射。");
+                    mapped = NativeObject(new SourceVolumeCylinderParameters(P(7)*scale,P(7)*scale,P(6)*scale,
+                        PowerWatts:P(3),WavelengthNumber:checked((int)P(4)),LayoutRayCount:checked((int)P(1)),AnalysisRayCount:checked((int)P(2)),
+                        AngularDistribution:NonSequentialVolumeSourceAngularDistribution.UniformSphere,SurfaceOnly:true,FrontOrigin:true),NonSequentialObjectKind.SourceVolumeCylinder);
+                }
+                else if (source.Type == "NSC_TSUR")
+                {
+                    // The documented third/fourth parameters are unused; retain them in provenance.
+                    if (!pureNonSequential || !parameters.Keys.Order().SequenceEqual(Enumerable.Range(1,14)) || P(5) != 0 || Enumerable.Range(8,7).Any(n=>P(n)!=0)
+                        || behavior == NonSequentialSurfaceBehavior.Refractive)
+                        throw new NotSupportedException("环面薄壳当前支持零旋转半径、无多项式项的反射或吸收柱面。");
+                    mapped=NativeObject(new CylindricalSurfaceParameters(P(6)*scale,P(7),P(1)*scale,P(2)*scale,behavior),NonSequentialObjectKind.CylindricalSurface);
+                }
+                else if (source.Type == "NSC_NATB")
                 {
                     if(!pureNonSequential||!parameters.Keys.Order().SequenceEqual(new[]{1}.Concat(Enumerable.Range(5,10)))
                         ||P(1)!=Math.Truncate(P(1))||P(1) is <0 or >6)throw new NotSupportedException("该组合实体定义尚未支持。");
@@ -318,10 +342,12 @@ public static partial class ZemaxNonSequentialReader
                 else if (source.Type == "NSC_NULL") mapped = NativeObject(new NullObjectParameters());
                 else if (source.Type == "NSC_CBLK")
                 {
-                    if (parameters.Count != 3 || behavior != NonSequentialSurfaceBehavior.Refractive)
+                    if (parameters.Count != 3 || behavior != NonSequentialSurfaceBehavior.Refractive&&P(1)!=P(3))
                         throw new InvalidDataException("圆柱体的反射/吸收材料尚未映射。");
                     // A plane/plane native lens has the exact cylinder geometry and its origin at the front vertex.
-                    mapped = P(1) == P(3) ? NativeObject(new StandardLensParameters(0, 0,
+                    mapped = behavior!=NonSequentialSurfaceBehavior.Refractive
+                        ?NativeObject(new CylinderParameters(P(1),P(2),Medium(),behavior){EndPlanes=new()},NonSequentialObjectKind.Cylinder)
+                        :P(1) == P(3) ? NativeObject(new StandardLensParameters(0, 0,
                         0, 0, P(2), P(1), Medium()), NonSequentialObjectKind.StandardLens)
                         : NativeObject(RotationalLens(0, 0, 0, 0, P(2), P(1), P(3)), NonSequentialObjectKind.OpticalAssembly);
                 }
@@ -330,6 +356,16 @@ public static partial class ZemaxNonSequentialReader
                     if (parameters.Count != 2 || P(2) == 0 && behavior == NonSequentialSurfaceBehavior.Refractive)
                         throw new InvalidDataException("空心球面不支持折射材料。");
                     mapped = NativeObject(new SphereParameters(P(1), Medium(), behavior), NonSequentialObjectKind.Sphere);
+                }
+                else if(source.Type=="NSC_AASL")
+                {
+                    if(!pureNonSequential||parameters.Count!=26||P(1)!=P(3)||P(2)!=P(4)
+                        ||Enumerable.Range(9,8).Concat(Enumerable.Range(19,8)).Any(n=>P(n)!=0))
+                        throw new NotSupportedException("环形透镜当前支持相同前后内外径的圆锥曲面；高阶非球面项仍受限。");
+                    var front=new Geometries.StandardGeometry(P(17),P(18));var back=new Geometries.StandardGeometry(P(6),P(7));
+                    var thickness=P(8)+front.Sag(P(5),0)-back.Sag(P(5),0);
+                    mapped=NativeObject(new StandardLensParameters(P(17),P(6),P(18),P(7),thickness,P(2),Medium())
+                        {InnerRadiusMillimeters=P(1),Behavior=behavior},NonSequentialObjectKind.StandardLens);
                 }
                 else if (source.Type is "NSC_SLEN" or "NSC_DGRL" || (source.Type is "NSC_BIN2"
                     && records.Any(r => r.Keyword == "MODE" && r.Values[0] == "SEQ")))
@@ -349,12 +385,12 @@ public static partial class ZemaxNonSequentialReader
                             new Phase.NormalizedRadialPhaseProfile(P(11), Enumerable.Range(13, (int)count).Select(P).ToArray(), checked((int)P(10))));
                     }
                     if (source.Type == "NSC_SLEN" && parameters.Count != 9 || P(3) <= 0 || P(8) <= 0 || P(4) < P(3) || P(9) < P(8)
-                        || behavior != NonSequentialSurfaceBehavior.Refractive)
+                        || behavior != NonSequentialSurfaceBehavior.Refractive&&(!pureNonSequential||source.Type!="NSC_SLEN"))
                         throw new InvalidDataException("标准透镜的口径无效、超半球或反射/吸收材料尚未映射。");
-                    mapped = P(4) == P(9) || P(3) != P(4) || P(8) != P(9)
+                    mapped = behavior!=NonSequentialSurfaceBehavior.Refractive||P(4) == P(9) || P(3) != P(4) || P(8) != P(9)
                         ? NativeObject(new StandardLensParameters(P(1), P(6), P(2), P(7), P(5), P(4), Medium(),
                             P(3) == P(4) ? null : P(3), P(8) == P(9) ? null : P(8))
-                            { BackMechanicalRadius = P(4) == P(9) ? null : P(9) }, NonSequentialObjectKind.StandardLens)
+                            { BackMechanicalRadius = P(4) == P(9) ? null : P(9),Behavior=behavior }, NonSequentialObjectKind.StandardLens)
                         : NativeObject(RotationalLens(P(1), P(6), P(2), P(7), P(5), P(3), P(8)), NonSequentialObjectKind.OpticalAssembly);
                 }
                 else if (source.Type == "NSC_TLEN")
@@ -483,6 +519,11 @@ public static partial class ZemaxNonSequentialReader
                 if (pureNonSequential && mapped is not null && frontDiffraction is Interactions.RuledGratingInteractionModel grating)
                     mapped = mapped with { Parameters = mapped.Parameters with
                         { Grating = new(grating.LinesPerMicrometer, grating.Order, diffraction.Enabled, diffraction.Orders) } };
+                if(materialSourceId is not null)
+                {
+                    if(mapped?.Parameters is not StandardLensParameters lens)throw new InvalidDataException("该几何类型尚不能保留材料拾取。");
+                    mapped=mapped with{Parameters=lens with{MaterialSourceId=materialSourceId}};
+                }
                 objects[i] = source with { MappedObject = mapped, FrontDiffraction = frontDiffraction };
 
                 NonSequentialObjectDefinition NativeObject(NonSequentialObjectParameters p, NonSequentialObjectKind? kind = null) => new(Guid.NewGuid(), $"{source.Number} {source.Type}",

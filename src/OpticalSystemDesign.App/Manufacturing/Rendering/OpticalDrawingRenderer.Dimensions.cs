@@ -326,19 +326,21 @@ internal static partial class OpticalDrawingRendererCore
         SKRect area,
         SKPaint paint,
         bool upperSurface,
+        bool leftSide,
+        float leftLabelRight,
         string? indication = null)
     {
         var surfacePoint = surfacePoints[upperSurface ? 8 : 56];
         var isPlane = Math.Abs(radius) < 1e-12 || !double.IsFinite(radius);
-        var directionX = 1f;
-        var directionY = upperSurface ? 0.28f : 0.18f;
+        var directionX = leftSide ? -1f : 1f;
+        var directionY = (upperSurface ? 0.28f : 0.18f) * directionX;
         var center = new SKPoint(float.NaN, float.NaN);
         if (!isPlane)
         {
             center = new SKPoint(vertexX + ((float)radius * xScale), axisY);
             directionX = center.X - surfacePoint.X;
             directionY = center.Y - surfacePoint.Y;
-            if (directionX < 0)
+            if (leftSide ? directionX > 0 : directionX < 0)
             {
                 directionX = -directionX;
                 directionY = -directionY;
@@ -349,7 +351,7 @@ internal static partial class OpticalDrawingRendererCore
             (directionX * directionX) + (directionY * directionY));
         if (directionLength < 1e-3f)
         {
-            directionX = 1;
+            directionX = leftSide ? -1 : 1;
             directionY = 0;
             directionLength = 1;
         }
@@ -365,21 +367,34 @@ internal static partial class OpticalDrawingRendererCore
             AvailableLength(surfacePoint.Y, directionY, area.Top + 12, area.Bottom - 12));
         lineLength = Math.Max(42, lineLength);
 
+        var text = indication ?? RadiusDimensionText(radius, tolerance);
+        var textWidth = MeasureText(text, 7.2f, false);
+        var labelDistance = lineLength * 0.62f;
+        if (leftSide && directionX < -1e-4f)
+        {
+            // The diameter dimension is 30 pt left of the profile. Keep the whole
+            // rotated radius label outside it, including its ascenders and offset.
+            var halfTextWidthX = textWidth * Math.Abs(directionX) / 2 + 14;
+            labelDistance = Math.Max(labelDistance,
+                (surfacePoint.X - leftLabelRight + halfTextWidthX) / -directionX);
+            lineLength = Math.Max(lineLength, labelDistance + textWidth / 2 + 6);
+        }
+
         var centerDistance = isPlane
             ? float.PositiveInfinity
             : Distance(surfacePoint, center);
         var reachesCenter = !isPlane
+            && ((center.X - surfacePoint.X) * directionX + (center.Y - surfacePoint.Y) * directionY) > 0
             && centerDistance >= 42
             && centerDistance <= lineLength
             && area.Contains(center.X, center.Y);
-        if (reachesCenter)
+        if (reachesCenter && !leftSide)
         {
             lineLength = centerDistance;
+            labelDistance = lineLength * 0.62f;
         }
 
-        var lineEnd = reachesCenter
-            ? center
-            : new SKPoint(
+        var lineEnd = reachesCenter && !leftSide ? center : new SKPoint(
                 surfacePoint.X + (directionX * lineLength),
                 surfacePoint.Y + (directionY * lineLength));
         canvas.DrawLine(surfacePoint, lineEnd, paint);
@@ -389,14 +404,17 @@ internal static partial class OpticalDrawingRendererCore
             DrawCenterMark(canvas, center, paint);
         }
 
-        var labelX = surfacePoint.X + (directionX * lineLength * 0.62f);
-        var labelY = surfacePoint.Y + (directionY * lineLength * 0.62f);
+        var labelX = surfacePoint.X + (directionX * labelDistance);
+        var labelY = surfacePoint.Y + (directionY * labelDistance);
         var angle = MathF.Atan2(directionY, directionX) * 180f / MathF.PI;
+        // Read radius text left-to-right even when its leader runs towards the left.
+        if (angle > 90) angle -= 180;
+        if (angle < -90) angle += 180;
         canvas.Save();
         canvas.RotateDegrees(angle, labelX, labelY);
         DrawText(
             canvas,
-            indication ?? RadiusDimensionText(radius, tolerance),
+            text,
             labelX,
             labelY - 4.5f,
             7.2f,

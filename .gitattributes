@@ -178,3 +178,4 @@ tests/OpticalSystemDesign.Tests/Fixtures/field-curvature-coupled-native-v1.json 
 tests/OpticalSystemDesign.Tests/Fixtures/toroidal-native-v1.json -text whitespace=cr-at-eol
 # Raw verification logs retain captured terminal whitespace and exact bytes.
 validation/rechecks/2026-12-01/**/*.log -whitespace
+validation/rechecks/2026-12-02/**/*.log -whitespace

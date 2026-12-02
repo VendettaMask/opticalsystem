@@ -4,6 +4,14 @@ using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.NonSequential;
 using OpticalSystemDesign.Core;
 
+if(args is ["--mesh-report",var meshInput,var meshOutput])
+{
+    var import=ZemaxNonSequentialReader.Read(meshInput);var doc=import.OpenDocument();
+    await File.WriteAllTextAsync(meshOutput,JsonSerializer.Serialize(new{import.CanApply,Meshes=doc.MeshAssets.Select(m=>new
+        {m.OriginalFileName,m.VertexCount,m.TriangleCount,m.IsClosed,m.IsManifold,m.IsConnected,m.IsOrientable,m.HasSelfIntersections,m.SignedVolumeCubicMillimeters,m.Warnings})},new JsonSerializerOptions{WriteIndented=true}));
+    return;
+}
+
 if (args is ["--trace-sample", var sampleInput, var sampleOutput])
 {
     var import = ZemaxNonSequentialReader.Read(sampleInput);

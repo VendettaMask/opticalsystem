@@ -38,6 +38,8 @@ public sealed partial class WorkspaceDockFactory : Factory
     private readonly Func<IReadOnlyList<AppAction>> _userGuideActions;
     private readonly SurfaceSelectionService _surfaceSelection = new();
     private readonly Dictionary<string, WorkspaceDocumentDescriptor> _descriptors = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, Dictionary<string, string>> _savedViewerSettings = new(StringComparer.Ordinal);
+    internal event EventHandler? ViewerParametersChanged;
     private string? _restoredActiveDocumentId;
     private readonly Dictionary<string, Control> _content = new(StringComparer.Ordinal);
 
@@ -325,6 +327,7 @@ public sealed partial class WorkspaceDockFactory : Factory
 
     public void RegisterDescriptors(IEnumerable<WorkspaceDocumentDescriptor> descriptors, string? activeDocumentId = null)
     {
+        _savedViewerSettings.Clear();
         _descriptors.Clear();
         _restoredActiveDocumentId = activeDocumentId;
         foreach (var descriptor in descriptors)
@@ -553,6 +556,13 @@ public sealed partial class WorkspaceDockFactory : Factory
                     Settings = analysis.CaptureParameterSettings(),
                     IsLocked = analysis.IsLocked
                 },
+                ViewerPanel viewer when descriptor.TypeId == WorkspaceDocumentTypes.Viewer3D => descriptor with
+                {
+                    IsLocked = viewer.IsLocked,
+                    Settings = new Dictionary<string, string>(descriptor.Settings ?? [])
+                        .Concat(viewer.CaptureParameterSettings()).GroupBy(p => p.Key, StringComparer.Ordinal)
+                        .ToDictionary(g => g.Key, g => g.Last().Value, StringComparer.Ordinal)
+                },
                 ViewerPanel viewer => descriptor with { IsLocked = viewer.IsLocked },
                 OpticalDrawingPanel drawing => descriptor with
                 {
@@ -759,7 +769,7 @@ public sealed partial class WorkspaceDockFactory : Factory
                 SceneDimension.ThreeDimensional,
                 modes: _application.Modes,
                 nonSequentialAnalysis: _application.NonSequentialAnalysis,
-                layoutSettings: descriptor.Settings),
+                layoutSettings: ViewerSettings(descriptor)),
             WorkspaceDocumentTypes.NonSequentialDetectorViewer => new NonSequentialDetectorViewerPanel(
                 _application.NonSequential,
                 _application.NonSequentialAnalysis),
@@ -843,6 +853,12 @@ public sealed partial class WorkspaceDockFactory : Factory
             DisplayTypography.Apply(templated);
         }
         _content[id] = control;
+        if (control is ViewerPanel viewer && descriptor.TypeId == WorkspaceDocumentTypes.Viewer3D)
+            viewer.ParameterSettingsChanged += (_, _) =>
+            {
+                ViewerParametersChanged?.Invoke(this, EventArgs.Empty);
+                RaiseLayoutChanged();
+            };
         if (control is TolerancingPanel tolerancing)
         {
             tolerancing.ResultPresentationChanged += (_, _) =>

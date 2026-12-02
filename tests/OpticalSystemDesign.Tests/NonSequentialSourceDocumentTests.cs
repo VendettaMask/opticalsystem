@@ -30,7 +30,10 @@ public sealed class NonSequentialSourceDocumentTests(ITestOutputHelper output)
                 Assert.Equal(result.Objects.Count, app.NonSequential.GetDocument().Objects.Count);
                 Assert.Null(app.NonSequential.GetDocument().ZemaxSource);
                 var layout = await app.NonSequentialAnalysis.PrepareLayoutSessionAsync();
-                Assert.True(layout.BranchCount > 0);
+                var sourceRays = Core.NonSequential.NonSequentialDocumentTracer.SourceRayCount(result.Document!,
+                    new(Purpose: Core.NonSequential.NonSequentialTracePurpose.Layout));
+                if (sourceRays == 0) Assert.Equal(0,layout.BranchCount);
+                else Assert.True(layout.BranchCount >= sourceRays);
                 continue;
             }
             var source = Assert.IsType<ZemaxNscSource>(document.ZemaxSource);

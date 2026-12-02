@@ -416,7 +416,7 @@ public static class NonSequentialMeshCodec
         double.IsFinite(value.X) && double.IsFinite(value.Y) && double.IsFinite(value.Z);
 }
 
-public static class NonSequentialStlImporter
+public static partial class NonSequentialStlImporter
 {
     public const int MaximumTriangleCount = 2_000_000;
     public const int MaximumVertexCount = MaximumTriangleCount * 3;
@@ -492,13 +492,13 @@ public static class NonSequentialStlImporter
     }
 
     public static NonSequentialMeshAsset FromGeometry(IReadOnlyList<Vector3D> vertices,
-        IReadOnlyList<NonSequentialMeshTriangle> triangles, string name, string sourceFormat)
+        IReadOnlyList<NonSequentialMeshTriangle> triangles, string name, string sourceFormat, bool conformBoundaryEdges = false)
     {
         ArgumentNullException.ThrowIfNull(vertices); ArgumentNullException.ThrowIfNull(triangles);
         if (triangles.Any(t => t.A < 0 || t.B < 0 || t.C < 0 || t.A >= vertices.Count || t.B >= vertices.Count || t.C >= vertices.Count))
             throw new InvalidDataException("Invalid native mesh vertex index.");
         return BuildAsset(triangles.Select(t => new RawTriangle(vertices[t.A], vertices[t.B], vertices[t.C], t.FaceNumber, t.Interaction)).ToArray(),
-            name, sourceFormat, 1, CancellationToken.None);
+            name, sourceFormat, 1, CancellationToken.None, conformBoundaryEdges);
     }
 
     private static NonSequentialMeshAsset BuildAsset(
@@ -506,7 +506,7 @@ public static class NonSequentialStlImporter
         string originalFileName,
         string sourceFormat,
         double scale,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, bool conformBoundaryEdges = false)
     {
         if (raw.Count == 0)
         {
@@ -514,7 +514,7 @@ public static class NonSequentialStlImporter
         }
         ValidateTriangleBudget(raw.Count);
 
-        var normalized = Normalize(raw, cancellationToken);
+        var normalized = Normalize(raw, cancellationToken, conformBoundaryEdges);
         cancellationToken.ThrowIfCancellationRequested();
         var data = NonSequentialMeshCodec.Encode(normalized.Vertices, normalized.Triangles);
         var hash = Convert.ToHexString(SHA256.HashData(data));
@@ -789,7 +789,7 @@ public static class NonSequentialStlImporter
 
     private static NormalizedMesh Normalize(
         IReadOnlyList<RawTriangle> raw,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, bool conformBoundaryEdges)
     {
         cancellationToken.ThrowIfCancellationRequested();
         var minimum = new Vector3D(
@@ -855,6 +855,7 @@ public static class NonSequentialStlImporter
         if (degenerate > 0) warnings.Add($"已移除 {degenerate} 个退化三角形。");
         if (duplicate > 0) warnings.Add($"已移除 {duplicate} 个重复三角形。");
 
+        if (conformBoundaryEdges) ConformBoundaryEdges(vertices, triangles, cancellationToken);
         var edgeMap = BuildEdges(triangles, cancellationToken);
         var manifold = edgeMap.Values.All(items => items.Count <= 2);
         var closed = manifold && edgeMap.Values.All(items => items.Count == 2);

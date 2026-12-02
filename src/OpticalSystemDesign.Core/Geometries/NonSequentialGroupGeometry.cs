@@ -45,7 +45,8 @@ public sealed class NonSequentialGroupGeometry : MixedGroupGeometry
     public NonSequentialGroupGeometry(NonSequentialDocument document, CoordinateSystem exit, IReadOnlyList<IMaterial> materials,
         IGeometry? entrance = null, double backPropagation = 0, double glue = 1e-6, IReadOnlyDictionary<Guid, IInteractionModel>? frontDiffractions = null, bool reverseRays = false)
     {
-        if (document.Objects.Any(o => o.Parameters.IdealCoatings is not null || o.Parameters.Grating is not null || o.Parameters is MemsMirrorParameters or LensArrayParameters or BooleanSolidParameters))
+        if (document.Objects.Any(o => o.Parameters.IdealCoatings is not null || o.Parameters.Grating is not null || o.Parameters is MemsMirrorParameters or LensArrayParameters or BooleanSolidParameters
+            ||o.Parameters is StandardLensParameters l&&(l.InnerRadiusMillimeters>0||l.Behavior!=NonSequentialSurfaceBehavior.Refractive||l.MaterialSourceId.HasValue)))
             throw new NotSupportedException("逐面理想膜目前通过纯非序列追迹执行；混合端口传播尚未支持该交互。");
         FrontDiffractions = frontDiffractions?.ToDictionary(p => p.Key, p => p.Value.Clone()) ?? [];
         Entrance = entrance?.Clone() ?? new PlaneGeometry();

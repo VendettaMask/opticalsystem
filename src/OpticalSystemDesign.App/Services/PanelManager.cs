@@ -36,6 +36,7 @@ public sealed partial class PanelManager : IDisposable
     private bool _restoring;
     private bool _initialized;
     private bool _disposed;
+    private (string? Path, WorkspaceSession Session)? _pendingViewerSession;
 
     public PanelManager(
         IWorkbenchApplication application,
@@ -65,6 +66,7 @@ public sealed partial class PanelManager : IDisposable
         _saveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
         _saveTimer.Tick += OnSaveTimerTick;
         Factory.LayoutChanged += OnLayoutChanged;
+        Factory.ViewerParametersChanged += OnViewerParametersChanged;
         _application.Events.Changed += OnWorkspaceChanged;
     }
 
@@ -483,9 +485,10 @@ public sealed partial class PanelManager : IDisposable
         }
     }
 
-    public Task SaveCurrentSessionAsync(CancellationToken cancellationToken = default)
+    public async Task SaveCurrentSessionAsync(CancellationToken cancellationToken = default)
     {
-        return SaveSessionAsync(_application.Documents.CurrentPath, cancellationToken);
+        await FlushViewerSessionAsync(cancellationToken);
+        await SaveSessionAsync(_application.Documents.CurrentPath, cancellationToken);
     }
 
     public Task RestoreCurrentSessionAsync(CancellationToken cancellationToken = default) =>
@@ -502,6 +505,13 @@ public sealed partial class PanelManager : IDisposable
             if (_application.Modes.CurrentMode == OpticalWorkbenchMode.Sequential)
             {
                 var sample = SequentialExampleWorkspace.ForDocument(_application.Documents.CurrentPath);
+                await FlushViewerSessionAsync(cancellationToken);
+                var saved = _application.Documents.CurrentPath is { } currentPath
+                    ? await _sessionStore.LoadAsync(currentPath, cancellationToken) : null;
+                if (_disposed || generation != Interlocked.Read(ref _restoreGeneration)) return;
+                // Keep each prescription's independent window set and dock tree.
+                // Restore only explicit, versioned per-viewer parameters from its own session.
+                Factory.RestoreViewerSettings(saved?.Documents ?? []);
                 ReplaceLayout(Factory.CreateLayout(sample), disposePrevious: false);
                 return;
             }
@@ -560,6 +570,7 @@ public sealed partial class PanelManager : IDisposable
         _saveTimer.Stop();
         _saveTimer.Tick -= OnSaveTimerTick;
         Factory.LayoutChanged -= OnLayoutChanged;
+        Factory.ViewerParametersChanged -= OnViewerParametersChanged;
         _application.Events.Changed -= OnWorkspaceChanged;
         Factory.DisposeContent();
     }
@@ -691,6 +702,7 @@ public sealed partial class PanelManager : IDisposable
             }
 
             completeContent(true);
+            _pendingViewerSession = (_application.Documents.CurrentPath, CaptureSession());
             return true;
         }
         catch
@@ -905,6 +917,32 @@ public sealed partial class PanelManager : IDisposable
         double Scaling);
 
     private void OnLayoutChanged(object? sender, EventArgs args) => ScheduleSave();
+
+    private void OnViewerParametersChanged(object? sender, EventArgs args)
+    {
+        if (_restoring || _disposed) return;
+        // Capture the owning path now: a rapid file switch must not write the
+        // previous window's parameters to the newly opened prescription.
+        _pendingViewerSession = (_application.Documents.CurrentPath, CaptureSession());
+    }
+
+    private async Task FlushViewerSessionAsync(CancellationToken token)
+    {
+        var pending = _pendingViewerSession;
+        if (pending is null) return;
+        _pendingViewerSession = null;
+        try
+        {
+            await _sessionSaveGate.WaitAsync(token);
+            try { await _sessionStore.SaveAsync(pending.Value.Path, pending.Value.Session, token); }
+            finally { _sessionSaveGate.Release(); }
+        }
+        catch
+        {
+            _pendingViewerSession ??= pending;
+            throw;
+        }
+    }
 
     private void OnWorkspaceChanged(object? sender, WorkspaceChangedEventArgs args)
     {

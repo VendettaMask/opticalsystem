@@ -1,0 +1,93 @@
+  OpticalSystemDesign.Tests -> D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll
+  {
+    "materializedFiles": 524,
+    "fixtureLayout": true,
+    "destination": "D:\\optical system design\\opticalsystem\\tests\\OpticalSystemDesign.Tests\\bin\\Release\\net10.0",
+    "manifestSha256": "cc8037926f5ebde42ce2e1aaf17a5ccbe7cd7bde21caf70bafaf738ccffac8c1",
+    "valid": true
+  }
+D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:01:16.67]     OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(theme: "Isekai", language: "en-US") [FAIL]
+  失败 OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(theme: "Isekai", language: "en-US") [1 s]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: 255
+Actual:   0
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ExportImageAssertions.HasCompleteBorder(Bitmap image) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\Shared\ExportImageAssertions.cs:line 19
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.<>c__DisplayClass1_0.<<NativeWindowSettingsControlOverlayOffsetsUnitsAndExports>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 60
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(String theme, String language) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 32
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:18.95]     OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(theme: "Dark", language: "ja-JP") [FAIL]
+  失败 OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(theme: "Dark", language: "ja-JP") [2 s]
+  错误消息:
+   System.InvalidOperationException : Sequence contains no elements
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.Model(ViewerPanel viewer) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 165
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.<>c__DisplayClass1_0.<<NativeWindowSettingsControlOverlayOffsetsUnitsAndExports>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 79
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(String theme, String language) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 32
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:20.05]     OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(theme: "Lumen", language: "en-US") [FAIL]
+  失败 OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(theme: "Lumen", language: "en-US") [1 s]
+  错误消息:
+   System.InvalidOperationException : Sequence contains no elements
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.Model(ViewerPanel viewer) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 165
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.<>c__DisplayClass1_0.<<NativeWindowSettingsControlOverlayOffsetsUnitsAndExports>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 79
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(String theme, String language) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 32
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:21.86]     OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(theme: "Light", language: "zh-CN") [FAIL]
+  失败 OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(theme: "Light", language: "zh-CN") [1 s]
+  错误消息:
+   System.InvalidOperationException : Sequence contains no elements
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.Model(ViewerPanel viewer) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 165
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.<>c__DisplayClass1_0.<<NativeWindowSettingsControlOverlayOffsetsUnitsAndExports>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 79
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(String theme, String language) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 32
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:22.62]     OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(theme: "Pixel", language: "en-US") [FAIL]
+  失败 OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(theme: "Pixel", language: "en-US") [764 ms]
+  错误消息:
+   System.InvalidOperationException : Sequence contains no elements
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.Model(ViewerPanel viewer) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 165
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.<>c__DisplayClass1_0.<<NativeWindowSettingsControlOverlayOffsetsUnitsAndExports>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 79
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\optical system design\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.ViewerConfigurationOffsetTests.NativeWindowSettingsControlOverlayOffsetsUnitsAndExports(String theme, String language) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\ViewerConfigurationOffsetTests.cs:line 32
+--- End of stack trace from previous location ---
+结果文件: D:\optical system design\opticalsystem\validation\rechecks\2026-12-02\configuration-offsets\offsets-initial.trx
+
+失败!  - 失败:     5，通过:    50，已跳过:     0，总计:    55，持续时间: 3 m 27 s - OpticalSystemDesign.Tests.dll (net10.0)

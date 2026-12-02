@@ -38,6 +38,7 @@ public sealed record NonSequentialSurfaceBsdf(NonSequentialBsdfKind Kind, double
             TorusSurfaceParameters torus => torus.Behavior,
         ConeShellParameters shell => shell.Behavior,
             ConicSurfaceParameters sheet => sheet.Behavior,
+            CylindricalSurfaceParameters sheet => sheet.Behavior,
             PlaneRectangleParameters p => p.Behavior,
             SphereParameters p => p.Behavior,
             CylinderParameters p => p.Behavior,

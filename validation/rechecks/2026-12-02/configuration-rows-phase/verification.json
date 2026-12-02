@@ -1,0 +1,81 @@
+{
+  "VerifiedUtc": "2026-12-02T02:50:39.1511865Z",
+  "Scope": "3D all-configuration left-aligned rows; surface-coating phase",
+  "Results": {
+    "Passed": 125,
+    "Failed": 0,
+    "Skipped": 0,
+    "Total": 125
+  },
+  "Release": {
+    "Action": "Verify",
+    "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+    "Executable": "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+    "ProductVersion": "1.0.4+5f36c5ad63a72ceef51ef4daecf09fe8548c8022",
+    "BuiltUtc": "2026-12-02T02:41:13.1733386Z",
+    "Samples": 95,
+    "Windows": 464,
+    "AlreadyRunning": false,
+    "Rebuilt": false
+  },
+  "Binaries": [
+    {
+      "ProductSha256": "bf8d9d74257080283503d8323db6e65230427802ad2f3c5cddf1c6e92da75591",
+      "Equal": true,
+      "File": "OpticalSystemDesign.Core.dll",
+      "TestSha256": "bf8d9d74257080283503d8323db6e65230427802ad2f3c5cddf1c6e92da75591"
+    },
+    {
+      "ProductSha256": "fd46b6e85d96dc6113e1059f6455779ebca884b59af07fb1646215835bc49f23",
+      "Equal": true,
+      "File": "OpticalSystemDesign.Application.dll",
+      "TestSha256": "fd46b6e85d96dc6113e1059f6455779ebca884b59af07fb1646215835bc49f23"
+    },
+    {
+      "ProductSha256": "988fb6428f2f100eba541adb24b8938ceb43873d0df4a59ee6452349a37ceb05",
+      "Equal": true,
+      "File": "OpticalSystemDesign.App.dll",
+      "TestSha256": "988fb6428f2f100eba541adb24b8938ceb43873d0df4a59ee6452349a37ceb05"
+    }
+  ],
+  "Sources": [
+    {
+      "Path": "src/OpticalSystemDesign.App/Controls/OpticSceneControl.cs",
+      "Sha256": "2c152ece82ec98d3d7356679c61120eab9c6d105e3f7b5edc0fe184f1f73ad23"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.App/Controls/OpticSceneControl.Configurations.cs",
+      "Sha256": "db9ad9db761d0090caae1c402fde6b70f49b0a44bc74a15040e3d77a198fca20"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.App/Panels/ViewerPanel.cs",
+      "Sha256": "103ac1dd3be8dccc17ef56c309565dc7de184a72df67bb7647ade0469261dcbd"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.Core/Analysis/SurfaceCoatingAnalysis.cs",
+      "Sha256": "9e53e70dbf0da222b5e65dbc9d6988a5f452fb3967389cfd8d2a383f9417e58e"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.App/Assets/Localization/ui.catalog.json",
+      "Sha256": "69613b33a2734b667153703d306382c9574a010eda0dd1914163266f4141c757"
+    },
+    {
+      "Path": "tests/OpticalSystemDesign.Tests/SeparatedConfigurationLayoutTests.cs",
+      "Sha256": "77188d2ba9e874fb3df8f1a94ef7b86dae3a02a24d7fed922658283cac85e716"
+    },
+    {
+      "Path": "tests/OpticalSystemDesign.Tests/ViewerConfigurationTests.cs",
+      "Sha256": "e5089af7cfee6b470dfe7a1c22fc22206dc5435dc795eb9f44b7125ad794c1b1"
+    },
+    {
+      "Path": "tests/OpticalSystemDesign.Tests/SurfaceCoatingPhaseTests.cs",
+      "Sha256": "fc9db3a6c089ec3b3560c471104e74991e10dfcb74dee3358b80b4901252661a"
+    },
+    {
+      "Path": "tests/OpticalSystemDesign.Tests/SurfaceCoatingPhaseWindowTests.cs",
+      "Sha256": "18a8701495162108fb7ede2fcf824fde8c9e4dba04fa1ace3396a736be51e4f0"
+    }
+  ],
+  "NativeNumericalCapture": false,
+  "FullPrecisionMatrix": false
+}

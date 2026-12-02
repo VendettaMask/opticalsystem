@@ -15,7 +15,8 @@ public sealed partial class OpticSceneControl
 
     // Fit the displayed geometry and complete ray paths once, then keep that
     // camera pivot and scale while orbiting. Presets and explicit fit invalidate it.
-    internal SequentialProjectionFit? SequentialFit(Layout3DScene scene, double width, double height)
+    internal SequentialProjectionFit? SequentialFit(Layout3DScene scene, double width, double height,
+        IEnumerable<Layout3DPoint>? displayPoints = null)
     {
         var size = new Size(width, height);
         if (_sequentialFitSize == size && _sequentialFitStretch == VerticalStretch
@@ -24,7 +25,7 @@ public sealed partial class OpticSceneControl
             _sequentialFitScene = scene;
             return _sequentialFit;
         }
-        var points = scene.FitBounds is { } bounds ? Enumerable.Range(0, 8).Select(i => new Layout3DPoint(
+        var points = displayPoints?.ToArray() ?? (scene.FitBounds is { } bounds ? Enumerable.Range(0, 8).Select(i => new Layout3DPoint(
             (i & 1) == 0 ? bounds.Minimum.X : bounds.Maximum.X,
             (i & 2) == 0 ? bounds.Minimum.Y : bounds.Maximum.Y,
             (i & 4) == 0 ? bounds.Minimum.Z : bounds.Maximum.Z)).ToArray() : scene.Surfaces
@@ -35,7 +36,7 @@ public sealed partial class OpticSceneControl
             .Concat(scene.LensElements.SelectMany(e =>
                 e.FrontRim.Concat(e.BackRim).Concat(e.FrontFaces.Concat(e.BackFaces).SelectMany(f => f.Points))))
             .Concat(scene.Rays.SelectMany(r => r.Segments.SelectMany(s => new[] { s.Start, s.End })))
-            .Where(p => double.IsFinite(p.X) && double.IsFinite(p.Y) && double.IsFinite(p.Z)).ToArray();
+            .Where(p => double.IsFinite(p.X) && double.IsFinite(p.Y) && double.IsFinite(p.Z)).ToArray());
         if (points.Length == 0) return null;
         var anchor = new Layout3DPoint((points.Min(p => p.X) + points.Max(p => p.X)) / 2,
             (points.Min(p => p.Y) + points.Max(p => p.Y)) / 2,

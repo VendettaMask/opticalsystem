@@ -1,0 +1,136 @@
+{
+  "Date": "2026-12-02",
+  "Scope": "Exact POB edge conformance, tube emission, cylindrical conic sheets and dependency-aware source preview",
+  "PureNscBefore": 30,
+  "PureNscApplicable": 31,
+  "PureNscTotal": 64,
+  "RemainingBlocked": 33,
+  "Audit": {
+    "Files": 106,
+    "PureNSC": 64,
+    "PureNSCApplicable": 31,
+    "Added": [
+      "Ray splitting/A simple brightness enhancement filter.ZMX"
+    ],
+    "NoRegression": true,
+    "SourceHashesUnchanged": true
+  },
+  "FinalFrozenRun": {
+    "Passed": 157,
+    "Failed": 0,
+    "Skipped": 0,
+    "Release": {
+      "Action": "ScopedVerify",
+      "Method": "Normal build lock and read-only product/test payload handles",
+      "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+      "BuiltUtc": "2026-12-02T05:13:45.6769495Z",
+      "Samples": 95,
+      "Windows": 464,
+      "InputsSha256": "d77c65db9ce32b7b99e9a4048c21ac31817c4aa282e98fcf059e109bc87974b4",
+      "AfterInputsSha256": "d77c65db9ce32b7b99e9a4048c21ac31817c4aa282e98fcf059e109bc87974b4",
+      "SourcesUnchanged": true,
+      "TestExit": 0
+    }
+  },
+  "DistinctTestsPassedAcrossBatches": 390,
+  "NewCasesPassed": 20,
+  "Batches": [
+    {
+      "Name": "broad-before-preview-fix",
+      "Counters": {
+        "total": "388",
+        "executed": "388",
+        "passed": "387",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    },
+    {
+      "Name": "preview-fast",
+      "Counters": {
+        "total": "4",
+        "executed": "4",
+        "passed": "4",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    },
+    {
+      "Name": "final",
+      "Counters": {
+        "total": "157",
+        "executed": "157",
+        "passed": "157",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    }
+  ],
+  "OriginalSavedRayRun": {
+    "FileName": "A simple brightness enhancement filter.ZMX",
+    "SourceSha256": "850C84A2FBEB601D13527CCB8F28F906192EF6F1C46DBB45D3EDB2755C3E1C6B",
+    "SavedSourceRays": 1000000,
+    "LaunchedRays": 1000000,
+    "TotalBranchCount": 1000000,
+    "TotalSegmentCount": 5505564,
+    "EnergyBalance": {
+      "SourcePowerWatts": 1.000000000007918,
+      "DetectorPowerWatts": 0.20124100000018058,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0.7987540000021313,
+      "TruncatedPowerWatts": 4.9999999999999996e-06,
+      "AccountedPowerWatts": 1.000000000002312
+    },
+    "VertexCount": 4008,
+    "TriangleCount": 8012,
+    "Detector": [
+      {
+        "DetectorName": "4 NSC_DETE",
+        "TotalPowerWatts": 0.201241
+      }
+    ],
+    "AbsoluteEnergyClosureError": 5.6061821851471905e-12
+  },
+  "All106WorkspaceOpenLayoutAndNativeReopen": "Passed in final run; unsupported propagation remains blocked",
+  "Limits": [
+    "No supplier numerical parity certification",
+    "No full precision matrix",
+    "Nonzero toroidal rotation, high-order sheets and new mixed ports remain blocked"
+  ],
+  "Publication": "Local normal Release prepared and verified; no remote packaging or push in this task",
+  "NormalVerify": "Passed without rebuild",
+  "LocalizationCheck": "5114 terms; 0 missing; 0 errors"
+}

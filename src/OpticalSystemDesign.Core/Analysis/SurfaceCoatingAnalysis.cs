@@ -118,8 +118,16 @@ public sealed class SurfaceCoatingAnalysis(Optic optic, string key, SurfaceCoati
                 if (phase)
                 {
                     var a = response.Amplitude!(nm, angle, pol);
-                    if (mirror) return a.Reflection.Magnitude > 1e-14 ? a.Reflection.Phase * 180 / Math.PI : null;
-                    return a.Power.Transmittance > 0 ? a.TransmissionPhaseRadians * 180 / Math.PI : null;
+                    if (mirror)
+                    {
+                        if (a.Reflection.Magnitude <= 1e-14) return null;
+                        // The solver returns exp(-iωt) amplitudes in the ray basis
+                        // p = s × direction. Coating charts use exp(+iωt) and
+                        // tangential E: undo the reflected p reversal, then conjugate.
+                        var field = pol == ThinFilmPolarization.P ? -a.Reflection : a.Reflection;
+                        return CoatingPhaseDegrees(-field.Phase);
+                    }
+                    return a.Power.Transmittance > 0 ? CoatingPhaseDegrees(-a.TransmissionPhaseRadians) : null;
                 }
                 var power = response.Power(nm, angle, pol);
                 return key == Reflection ? power.Reflectance : response.OpaqueMirror ? 0 : power.Transmittance;
@@ -147,14 +155,23 @@ public sealed class SurfaceCoatingAnalysis(Optic optic, string key, SurfaceCoati
         }
         for (var j = 0; j < labels.Length; j++) Finish(j);
         if (curves.Count == 0) return AnalysisData.Unavailable(Name, "扫描范围内没有可定义的相位或功率数据。");
-        return new(Name, new Dictionary<string, object>
+        var metadata = new Dictionary<string, object>
         {
             ["Surface"] = config.SurfaceIndex,
             ["Coating"] = response.Name,
             [spectral ? "Incidence angle (°)" : "Wavelength (nm)"] = spectral ? config.IncidenceAngle : wavelength
-        },
+        };
+        if (phase) metadata["Phase convention"] = "Tangential E, exp(+iωt)";
+        return new(Name, metadata,
             SeriesList: curves, PlotOptions: new(ShowLegend: true, XMinimum: minimum, XMaximum: maximum,
                 YMinimum: phase ? -180 : 0, YMaximum: phase ? 180 : 1),
             Table: new(new[] { xLabel }.Concat(labels).ToArray(), rows));
+    }
+
+    private static double CoatingPhaseDegrees(double radians)
+    {
+        var degrees = Math.IEEERemainder(radians * 180 / Math.PI, 360);
+        // One representative for the negative-real axis, independent of signed zero.
+        return degrees <= -180 ? 180 : degrees;
     }
 }

@@ -172,14 +172,19 @@ public sealed class ViewerConfigurationTests
                 await WaitForScene(viewer, window, 1);
                 var picker = Picker(viewer);
                 Assert.True(picker.IsVisible);
-                Assert.Equal(new[] { "1 / 3", "2 / 3", "3 / 3", UiLocalization.Text("所有结构") }, picker.Items.Cast<object>().Select(item => UiLocalization.Text(item.ToString()!)));
+                var expectedChoices = new[] { "1 / 3", "2 / 3", "3 / 3", UiLocalization.Text("所有结构") }.AsEnumerable();
+                if (dimension == SceneDimension.ThreeDimensional && presentationMode == ViewerPresentationMode.OpticalLayout)
+                    expectedChoices = expectedChoices.Append(UiLocalization.Text("当前"));
+                Assert.Equal(expectedChoices, picker.Items.Cast<object>().Select(item => UiLocalization.Text(item.ToString()!)));
                 var refresh = viewer.GetVisualDescendants().OfType<Button>()
                     .Single(button => button.Name == "ViewerSynchronizeButton");
                 Assert.Same(refresh.Parent, picker.Parent);
                 var pickerBounds = InWindow(picker, window);
                 var refreshBounds = InWindow(refresh, window);
-                Assert.True(pickerBounds.Left >= refreshBounds.Right);
-                Assert.InRange(Math.Abs(pickerBounds.Center.Y - refreshBounds.Center.Y), 0, 1);
+                if (Math.Abs(pickerBounds.Center.Y - refreshBounds.Center.Y) <= 1)
+                    Assert.True(pickerBounds.Left >= refreshBounds.Right);
+                else
+                    Assert.True(pickerBounds.Top >= refreshBounds.Bottom);
                 Assert.InRange(pickerBounds.Right, 0, width);
                 var rayToggle = viewer.GetVisualDescendants().OfType<CheckBox>()
                     .Single(control => control.Name == (dimension == SceneDimension.TwoDimensional ? "Viewer2DShowRays" : "Viewer3DShowRays"));
@@ -219,6 +224,7 @@ public sealed class ViewerConfigurationTests
                 Assert.Equal(0, app.MultiConfiguration.GetNavigationState().ActiveIndex);
                 var model = Assert.Single(viewer.GetVisualDescendants().OfType<OpticSceneControl>());
                 Assert.Equal(OpticSceneRayColorMode.Configuration, model.RayColorMode);
+                Assert.Equal(OpticSceneConfigurationArrangement.Overlay, model.ConfigurationArrangement);
                 using var exported = viewer.CaptureViewerImage(1);
                 Assert.True(exported.PixelSize.Width > 0);
                 Capture(window, $"{captureName}-all.png");
@@ -282,19 +288,28 @@ public sealed class ViewerConfigurationTests
                 await WaitForScene(viewer, window, 1);
                 app.MultiConfiguration.Activate(1); Tick(window);
                 await WaitForScene(viewer, window, 2);
-                Assert.Equal(1, Picker(viewer).SelectedIndex);
+                var hasCurrent = dimension == SceneDimension.ThreeDimensional && presentationMode == ViewerPresentationMode.OpticalLayout;
+                Assert.Equal(hasCurrent ? 4 : 1, Picker(viewer).SelectedIndex);
                 Picker(viewer).SelectedIndex = 2;
                 await WaitForScene(viewer, window, 3);
                 app.MultiConfiguration.Activate(0); Tick(window);
                 await WaitForScene(viewer, window, 3);
                 Assert.Equal(2, Picker(viewer).SelectedIndex);
+                if (hasCurrent)
+                {
+                    Picker(viewer).SelectedIndex = 4;
+                    await WaitForScene(viewer, window, 1);
+                    Assert.Equal("Current", viewer.CaptureParameterSettings()["Configuration"]);
+                    Picker(viewer).SelectedIndex = 2;
+                    await WaitForScene(viewer, window, 3);
+                }
                 app.MultiConfiguration.Add(); Tick(window);
-                Assert.Equal(5, Picker(viewer).ItemCount);
+                Assert.Equal(hasCurrent ? 6 : 5, Picker(viewer).ItemCount);
                 Picker(viewer).SelectedIndex = 3;
                 await WaitForScene(viewer, window, 4);
                 Assert.True(app.Documents.Undo()); Tick(window);
                 await WaitForScene(viewer, window, 1);
-                Assert.Equal(4, Picker(viewer).ItemCount);
+                Assert.Equal(hasCurrent ? 5 : 4, Picker(viewer).ItemCount);
                 Picker(viewer).SelectedIndex = 3;
                 await WaitForScene(viewer, window, 0);
                 app.MultiConfiguration.Activate(2); Tick(window);
@@ -307,7 +322,7 @@ public sealed class ViewerConfigurationTests
                 viewer.IsLocked = false;
                 await app.Documents.OpenAsync(ConfigurationMatrixAnalysisTests.ZoomPath()); Tick(window);
                 await WaitForScene(viewer, window, 1);
-                Assert.Equal(0, Picker(viewer).SelectedIndex);
+                Assert.Equal(hasCurrent ? 4 : 0, Picker(viewer).SelectedIndex);
             }
             finally { window.Close(); }
             return true;

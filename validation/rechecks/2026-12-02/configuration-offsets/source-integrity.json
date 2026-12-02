@@ -1,0 +1,576 @@
+{
+  "files": 95,
+  "matched": 95,
+  "checks": [
+    {
+      "file": "Afocal/Afocal Riflescope.ZMX",
+      "expectedSha256": "b9cc58616e5c2c04ae501de2a5a262a76149614f7945afbc6aa1cce91fab3394",
+      "actualSha256": "b9cc58616e5c2c04ae501de2a5a262a76149614f7945afbc6aa1cce91fab3394",
+      "equal": true
+    },
+    {
+      "file": "Afocal/Beam Expander.ZMX",
+      "expectedSha256": "6ed820e0230886efd2b9ec7f56f7e4e2eceeff237eb3d797fa479077b34b0b77",
+      "actualSha256": "6ed820e0230886efd2b9ec7f56f7e4e2eceeff237eb3d797fa479077b34b0b77",
+      "equal": true
+    },
+    {
+      "file": "Afocal/Binocular_System.ZMX",
+      "expectedSha256": "f1db0b2a526bd36c739be7c110e03d5fcb57363c1a4efb6f1dd2a49edfd3f159",
+      "actualSha256": "f1db0b2a526bd36c739be7c110e03d5fcb57363c1a4efb6f1dd2a49edfd3f159",
+      "equal": true
+    },
+    {
+      "file": "Birefringent prisms/Birefringent cube.zmx",
+      "expectedSha256": "45fa83ff705de41d74b0d8791c3240c4a5bc339aa777bc0b1d4363a0f0b4fd97",
+      "actualSha256": "45fa83ff705de41d74b0d8791c3240c4a5bc339aa777bc0b1d4363a0f0b4fd97",
+      "equal": true
+    },
+    {
+      "file": "Birefringent prisms/Rochon prism.zmx",
+      "expectedSha256": "cc075928e83a01853ef4a9d3b6bf82db00b925b59418220fdd2c693fec2e6f42",
+      "actualSha256": "cc075928e83a01853ef4a9d3b6bf82db00b925b59418220fdd2c693fec2e6f42",
+      "equal": true
+    },
+    {
+      "file": "Birefringent prisms/Senarmont prism.zmx",
+      "expectedSha256": "bc7921d7557e1abe5994737f0361278ba35bcdcdaa530a7250b5eeb98c9f8e75",
+      "actualSha256": "bc7921d7557e1abe5994737f0361278ba35bcdcdaa530a7250b5eeb98c9f8e75",
+      "equal": true
+    },
+    {
+      "file": "Birefringent prisms/Wollaston prism.zmx",
+      "expectedSha256": "707d5aa373f3eefd570abca00f2620b0ff8d78e8e9a9d0af7971253ce30fcc1d",
+      "actualSha256": "707d5aa373f3eefd570abca00f2620b0ff8d78e8e9a9d0af7971253ce30fcc1d",
+      "equal": true
+    },
+    {
+      "file": "Diffractive components/Achromatic singlet.zmx",
+      "expectedSha256": "3ba6509a799963666a9c64c9f51317896bb033494118fa1b2d8c7fce285f7e2f",
+      "actualSha256": "3ba6509a799963666a9c64c9f51317896bb033494118fa1b2d8c7fce285f7e2f",
+      "equal": true
+    },
+    {
+      "file": "Diffractive components/Dual Zone CD-DVD lens.ZMX",
+      "expectedSha256": "04a72c8d40841d72ab499ab3a30ee0074257b44f7e9add939e9b5a700d4d6c98",
+      "actualSha256": "04a72c8d40841d72ab499ab3a30ee0074257b44f7e9add939e9b5a700d4d6c98",
+      "equal": true
+    },
+    {
+      "file": "Diffractive components/Grating.zmx",
+      "expectedSha256": "abe1230efe1ea00a1696a65cd8851ce50e9676847566c5a67f57b268af35a69f",
+      "actualSha256": "abe1230efe1ea00a1696a65cd8851ce50e9676847566c5a67f57b268af35a69f",
+      "equal": true
+    },
+    {
+      "file": "Diffractive components/Reflection hologram.zmx",
+      "expectedSha256": "2365bfee969c3c71fc10eb86665d7ddf9f9e166c6f3a758c3d8807c36d5eaa17",
+      "actualSha256": "2365bfee969c3c71fc10eb86665d7ddf9f9e166c6f3a758c3d8807c36d5eaa17",
+      "equal": true
+    },
+    {
+      "file": "Diffractive components/Sample Spectrometer.ZMX",
+      "expectedSha256": "f2c0b61e58d5b011d4fb6d9cb9bd7e3a1c1effdf0401d5cc9105c8b34d275730",
+      "actualSha256": "f2c0b61e58d5b011d4fb6d9cb9bd7e3a1c1effdf0401d5cc9105c8b34d275730",
+      "equal": true
+    },
+    {
+      "file": "Diffractive components/Transmission hologram.zmx",
+      "expectedSha256": "167bf50dee20cad11cf31df2bc2a4a0e572d147a0df798681d531e55b9b6d163",
+      "actualSha256": "167bf50dee20cad11cf31df2bc2a4a0e572d147a0df798681d531e55b9b6d163",
+      "equal": true
+    },
+    {
+      "file": "GRINs/Grid GRIN.ZMX",
+      "expectedSha256": "b7e418e8073fc6a74644a03e179c9a0966b8f2b99b37f8e67db01de1b68fbe8b",
+      "actualSha256": "b7e418e8073fc6a74644a03e179c9a0966b8f2b99b37f8e67db01de1b68fbe8b",
+      "equal": true
+    },
+    {
+      "file": "GRINs/Selfoc lens.zmx",
+      "expectedSha256": "a0246589daa9b4ea6267e19cfa2d5f7c3a07ab039c7644768aced9342bdab6c5",
+      "actualSha256": "a0246589daa9b4ea6267e19cfa2d5f7c3a07ab039c7644768aced9342bdab6c5",
+      "equal": true
+    },
+    {
+      "file": "Image Simulation/Example 1, A singlet eyepiece.ZMX",
+      "expectedSha256": "984100e6829b2928f62d87f7605f20f9dab40d0db066772bbd629ab5cfea5db3",
+      "actualSha256": "984100e6829b2928f62d87f7605f20f9dab40d0db066772bbd629ab5cfea5db3",
+      "equal": true
+    },
+    {
+      "file": "Image Simulation/Example 2, Double Gauss Experimental Arrangement.ZMX",
+      "expectedSha256": "d32fec4bfeae821bd8c73986e6fe3b5093653a088a7dd893b25f47e426888047",
+      "actualSha256": "d32fec4bfeae821bd8c73986e6fe3b5093653a088a7dd893b25f47e426888047",
+      "equal": true
+    },
+    {
+      "file": "Image Simulation/Example 3, A blue notch filter.ZMX",
+      "expectedSha256": "2e9bb89cb66642195a64e0976d42ef1c36b9b02c70bd439e42b63e637f5f6811",
+      "actualSha256": "2e9bb89cb66642195a64e0976d42ef1c36b9b02c70bd439e42b63e637f5f6811",
+      "equal": true
+    },
+    {
+      "file": "Image Simulation/Example 4, a diffraction limited system.ZMX",
+      "expectedSha256": "88e57673b84dffea5e269305d6756ab48d3b3bbdb9328228756ed5785b7f9c57",
+      "actualSha256": "88e57673b84dffea5e269305d6756ab48d3b3bbdb9328228756ed5785b7f9c57",
+      "equal": true
+    },
+    {
+      "file": "Image Simulation/Example 5, spatially varying resolution.ZMX",
+      "expectedSha256": "43bed3e8917d00f64e78de585fc473f59d6e3fd9f69ca26c2fa300ad3334804c",
+      "actualSha256": "43bed3e8917d00f64e78de585fc473f59d6e3fd9f69ca26c2fa300ad3334804c",
+      "equal": true
+    },
+    {
+      "file": "Image Simulation/Example 6, tilted image plane.ZMX",
+      "expectedSha256": "6d112b7bd5582e34c6c72ebfc646efa3ab6b0f05a4a45de4fe45506e3f3fcb61",
+      "actualSha256": "6d112b7bd5582e34c6c72ebfc646efa3ab6b0f05a4a45de4fe45506e3f3fcb61",
+      "equal": true
+    },
+    {
+      "file": "Interconnects/2 Ball lens interconnect.ZMX",
+      "expectedSha256": "9eedda9d9116ebafb69135e49f79a812e878dcec1f3177edf538d70ba5f4242c",
+      "actualSha256": "9eedda9d9116ebafb69135e49f79a812e878dcec1f3177edf538d70ba5f4242c",
+      "equal": true
+    },
+    {
+      "file": "Interconnects/Ball coupling.ZMX",
+      "expectedSha256": "0a8285f7bb3a9a54b47d4bf022046aff0c366c7d3ba21b431995a57a38d73501",
+      "actualSha256": "0a8285f7bb3a9a54b47d4bf022046aff0c366c7d3ba21b431995a57a38d73501",
+      "equal": true
+    },
+    {
+      "file": "Interconnects/Conic interconnect.ZMX",
+      "expectedSha256": "905bd61c119d227c95504d1844eddfd512076ed03e846e5e4e4a233907e06b51",
+      "actualSha256": "905bd61c119d227c95504d1844eddfd512076ed03e846e5e4e4a233907e06b51",
+      "equal": true
+    },
+    {
+      "file": "Interconnects/GRIN interconnect.ZMX",
+      "expectedSha256": "a72b36dcec4f80c67b0980e58eb6b84b4d60ca7add705cbf6fec7099af29b943",
+      "actualSha256": "a72b36dcec4f80c67b0980e58eb6b84b4d60ca7add705cbf6fec7099af29b943",
+      "equal": true
+    },
+    {
+      "file": "Interconnects/Optical interconnect.ZMX",
+      "expectedSha256": "3ad0683f6f54db1590d7d41bcdcf7851cee27e35ea35224a57326f343be2c43d",
+      "actualSha256": "3ad0683f6f54db1590d7d41bcdcf7851cee27e35ea35224a57326f343be2c43d",
+      "equal": true
+    },
+    {
+      "file": "Manufacturing/Apochromatic_for_Cost_3_TDE_defaults.zmx",
+      "expectedSha256": "31d3c9a36c1fe849ea8f3626778a694e16ced02b025d2bb43ed908b362e75d45",
+      "actualSha256": "31d3c9a36c1fe849ea8f3626778a694e16ced02b025d2bb43ed908b362e75d45",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Apochromat_prism.zmx",
+      "expectedSha256": "7108b9901d500edaed70745d0b4bbb20eec1bc66947efcf11f4cb33161dfa42b",
+      "actualSha256": "7108b9901d500edaed70745d0b4bbb20eec1bc66947efcf11f4cb33161dfa42b",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Axicon model.zmx",
+      "expectedSha256": "70ea5531507f15e2c01a96e037d4d29ba5f1e88dab87a3200636827517a420f8",
+      "actualSha256": "70ea5531507f15e2c01a96e037d4d29ba5f1e88dab87a3200636827517a420f8",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Beam splitter.zmx",
+      "expectedSha256": "eebfa84cdee99036a5195c4838f7e066d1f4a799469c84e25d1f196f1ce820ba",
+      "actualSha256": "eebfa84cdee99036a5195c4838f7e066d1f4a799469c84e25d1f196f1ce820ba",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Bi-ocular lens.ZMX",
+      "expectedSha256": "da1bd904125ec560f109a5b896cf8355832cfb18f61fb2c9b55cf905e00c500c",
+      "actualSha256": "da1bd904125ec560f109a5b896cf8355832cfb18f61fb2c9b55cf905e00c500c",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Cylinder.zmx",
+      "expectedSha256": "1e3a20551625000c049ebf99d25765903597dae2fbd6c8fbfcda103fa92d1a18",
+      "actualSha256": "1e3a20551625000c049ebf99d25765903597dae2fbd6c8fbfcda103fa92d1a18",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Diode source simulation.zmx",
+      "expectedSha256": "fa9ba3a0bac3d6eb569430e32756b555a761662fba8e1dc89a044aaa60b3d30d",
+      "actualSha256": "fa9ba3a0bac3d6eb569430e32756b555a761662fba8e1dc89a044aaa60b3d30d",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Doubly telecentric system.zmx",
+      "expectedSha256": "3961697da4fb00d4551a16fc88f80f689c6e1700e80284a6f4f4afd2fbd8be95",
+      "actualSha256": "3961697da4fb00d4551a16fc88f80f689c6e1700e80284a6f4f4afd2fbd8be95",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Elliptical reflector 320 degree light cone .zmx",
+      "expectedSha256": "5b7cba650d70a9d692aacc5a969c95cd4c2dc5d601c0dabf5ac4b0f5c9b86c98",
+      "actualSha256": "5b7cba650d70a9d692aacc5a969c95cd4c2dc5d601c0dabf5ac4b0f5c9b86c98",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Grid Sag Example.zmx",
+      "expectedSha256": "6251a942eabf4be330c86eae6625e10d600215a0ff3724d775f4adb27f2d0f93",
+      "actualSha256": "6251a942eabf4be330c86eae6625e10d600215a0ff3724d775f4adb27f2d0f93",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Grid sag surface.zmx",
+      "expectedSha256": "249de5dcc57ab27077f380d26f0ad1a581b8d33c99971bb0f151d9938a5e7003",
+      "actualSha256": "249de5dcc57ab27077f380d26f0ad1a581b8d33c99971bb0f151d9938a5e7003",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Irregular surface.ZMX",
+      "expectedSha256": "33f2e92a64dc8875d377281f89d5d72a77d967e97bab1f37bdd518dde96aa97e",
+      "actualSha256": "33f2e92a64dc8875d377281f89d5d72a77d967e97bab1f37bdd518dde96aa97e",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Mangin mirror.zmx",
+      "expectedSha256": "5480ab7e7c0413496862264d1cc9ccde217ec1675ad61e8113649c48d7811a43",
+      "actualSha256": "5480ab7e7c0413496862264d1cc9ccde217ec1675ad61e8113649c48d7811a43",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/MEMS DLL Sample.ZMX",
+      "expectedSha256": "bd9f5002c5c93363adb6196356fb863e6bc46831fbae375b4bf4cf775c10a666",
+      "actualSha256": "bd9f5002c5c93363adb6196356fb863e6bc46831fbae375b4bf4cf775c10a666",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Optimization demo 1.zmx",
+      "expectedSha256": "05e0689d5ef1dd3fe63b702603c99ebc5fb9b0333cbfa5f67cf2dffbd4dddea5",
+      "actualSha256": "05e0689d5ef1dd3fe63b702603c99ebc5fb9b0333cbfa5f67cf2dffbd4dddea5",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Optimization demo 2.zmx",
+      "expectedSha256": "59307f8e640ce5eda3a05320db8ad4ef550a47c296d7a903f268842ca64576fd",
+      "actualSha256": "59307f8e640ce5eda3a05320db8ad4ef550a47c296d7a903f268842ca64576fd",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Parabolas at 90 degrees.zmx",
+      "expectedSha256": "be51340c21a4e2070d9bb9955b86160c2790e310845ff28e18620947a1916bba",
+      "actualSha256": "be51340c21a4e2070d9bb9955b86160c2790e310845ff28e18620947a1916bba",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Telecentric system.zmx",
+      "expectedSha256": "dc3f77a4a9d2e6e92aaf6e85a49480541b5a382fed9238f793771f764c958228",
+      "actualSha256": "dc3f77a4a9d2e6e92aaf6e85a49480541b5a382fed9238f793771f764c958228",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/Toroid.zmx",
+      "expectedSha256": "f427dd9cf7d3ef7ce5a70bac89a4b6dd00421aad35da3623c63a881ab9f1653e",
+      "actualSha256": "f427dd9cf7d3ef7ce5a70bac89a4b6dd00421aad35da3623c63a881ab9f1653e",
+      "equal": true
+    },
+    {
+      "file": "Miscellaneous/vacuum cell.zmx",
+      "expectedSha256": "91528d03c6ed76d6b645c7f0d284ab65553b10025db224c91b9a38778daca02b",
+      "actualSha256": "91528d03c6ed76d6b645c7f0d284ab65553b10025db224c91b9a38778daca02b",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Apochromat.zmx",
+      "expectedSha256": "0e70b16c02603f69950d3a73ef786929b770d11d523cebec2b24a027ee190ff7",
+      "actualSha256": "0e70b16c02603f69950d3a73ef786929b770d11d523cebec2b24a027ee190ff7",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Apochromat2.zmx",
+      "expectedSha256": "b40837fcaa09a1eebd87569d5b479b490d9181952e76ef8d7774f35db6ab2388",
+      "actualSha256": "b40837fcaa09a1eebd87569d5b479b490d9181952e76ef8d7774f35db6ab2388",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Apochromat3.zmx",
+      "expectedSha256": "f033b331691656113cd1343e7d7c960ff0335fbdd5780f32d4c0c645add4f948",
+      "actualSha256": "f033b331691656113cd1343e7d7c960ff0335fbdd5780f32d4c0c645add4f948",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Apochromat4.zmx",
+      "expectedSha256": "259ec2bb659df99569eb64f38c188c52367a6be3c2280e3d81c59f6dc8d1fe82",
+      "actualSha256": "259ec2bb659df99569eb64f38c188c52367a6be3c2280e3d81c59f6dc8d1fe82",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Cooke 40 degree field.zmx",
+      "expectedSha256": "7577367ead48d4530f93470ee4cae35bc42526b5300a5618475c704d2f7f6656",
+      "actualSha256": "7577367ead48d4530f93470ee4cae35bc42526b5300a5618475c704d2f7f6656",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Double Gauss 28 degree field.zmx",
+      "expectedSha256": "af24523cff94a5eb349d9e46d2e0325c04318db45773425e1dc7b6dfc61d107f",
+      "actualSha256": "af24523cff94a5eb349d9e46d2e0325c04318db45773425e1dc7b6dfc61d107f",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Double Gauss 5 degree field.zmx",
+      "expectedSha256": "85847b16d7144889010f6c61a9651853ccb4bbeff81fd9856d853e23119e68d1",
+      "actualSha256": "85847b16d7144889010f6c61a9651853ccb4bbeff81fd9856d853e23119e68d1",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Doublet using MIL number glasses.zmx",
+      "expectedSha256": "437e4437b5b547372ec4201700211ce40cc4d7c20123ddfb09d1b0f0163e44fd",
+      "actualSha256": "437e4437b5b547372ec4201700211ce40cc4d7c20123ddfb09d1b0f0163e44fd",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Doublet.zmx",
+      "expectedSha256": "020396996422bc99de5d00348bb8d91b4a5435bfc214180632acd4c0b1f54dc6",
+      "actualSha256": "020396996422bc99de5d00348bb8d91b4a5435bfc214180632acd4c0b1f54dc6",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Even Asphere.zmx",
+      "expectedSha256": "cecf8d541ffc9cad7004feb7f246aaf3fef7f6c44d6f46de2198e2f4173b4573",
+      "actualSha256": "cecf8d541ffc9cad7004feb7f246aaf3fef7f6c44d6f46de2198e2f4173b4573",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Gaussian Quadrature over Annular Pupils.zmx",
+      "expectedSha256": "77aaa8087e1b6c9220fba91158405539e03ef9749323c1cb7ec8e7d57e6eb2d2",
+      "actualSha256": "77aaa8087e1b6c9220fba91158405539e03ef9749323c1cb7ec8e7d57e6eb2d2",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Gaussian Quadrature Over Wavelength.ZMX",
+      "expectedSha256": "41783928f4e84cc41ec033438cd8d51a419e8232704d82e6df745eef1bd86f8d",
+      "actualSha256": "41783928f4e84cc41ec033438cd8d51a419e8232704d82e6df745eef1bd86f8d",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Inverse telephoto lens.zmx",
+      "expectedSha256": "5d5bafd692edd8534428057dbc0cea7f84c7593dfcb02b691100fad2b6bcd247",
+      "actualSha256": "5d5bafd692edd8534428057dbc0cea7f84c7593dfcb02b691100fad2b6bcd247",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Petzval.zmx",
+      "expectedSha256": "5e871731a0c9f60f38bfe575a76efd989d898d2e8de97bec9d2f2cc60169a082",
+      "actualSha256": "5e871731a0c9f60f38bfe575a76efd989d898d2e8de97bec9d2f2cc60169a082",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Relay lens.zmx",
+      "expectedSha256": "5adc7b01c455be3e812dc2c4045a9321543676495ff8ecdddec5490c3bf66589",
+      "actualSha256": "5adc7b01c455be3e812dc2c4045a9321543676495ff8ecdddec5490c3bf66589",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Tessar lens using vignetting factors.zmx",
+      "expectedSha256": "f678366fa02b029cd411922e08ad37a349e52a6621e1d84663b79a188d38da4b",
+      "actualSha256": "f678366fa02b029cd411922e08ad37a349e52a6621e1d84663b79a188d38da4b",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Wide angle lens 100 degree field.zmx",
+      "expectedSha256": "c7022e371b41c7956fb02cdb194e5519cb95331ef8b88f6cd043722301298839",
+      "actualSha256": "c7022e371b41c7956fb02cdb194e5519cb95331ef8b88f6cd043722301298839",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Wide angle lens 200 degree field.zmx",
+      "expectedSha256": "55deb65059eba00415658b6ccf5b07468f925b831504c4c326b5fba25e735259",
+      "actualSha256": "55deb65059eba00415658b6ccf5b07468f925b831504c4c326b5fba25e735259",
+      "equal": true
+    },
+    {
+      "file": "Objectives/Wide angle lens 210 degree field.zmx",
+      "expectedSha256": "f5344c50cf7fe9e82d62b946c44734b1e943624f1fb377ecce2ba0ef2d9cc7e5",
+      "actualSha256": "f5344c50cf7fe9e82d62b946c44734b1e943624f1fb377ecce2ba0ef2d9cc7e5",
+      "equal": true
+    },
+    {
+      "file": "Optical testing/Double-pass null test.zmx",
+      "expectedSha256": "2184e3ad024b4ebb7cca5726048766059da14a04db0b9aed62be6d516bed43a4",
+      "actualSha256": "2184e3ad024b4ebb7cca5726048766059da14a04db0b9aed62be6d516bed43a4",
+      "equal": true
+    },
+    {
+      "file": "Optical testing/Mach Zender Interferometer.zmx",
+      "expectedSha256": "6cbac112dd3eb4aa0c85b344e6fa1defbca1613616f9d11fd2a72a22f729b347",
+      "actualSha256": "6cbac112dd3eb4aa0c85b344e6fa1defbca1613616f9d11fd2a72a22f729b347",
+      "equal": true
+    },
+    {
+      "file": "Optical testing/Offner reflecting compensator.zmx",
+      "expectedSha256": "af21370379dfb5feece3aeb41839227cea0200af5a6d2aead27772a1fc3572e8",
+      "actualSha256": "af21370379dfb5feece3aeb41839227cea0200af5a6d2aead27772a1fc3572e8",
+      "equal": true
+    },
+    {
+      "file": "Optical testing/Offner refracting compensator.zmx",
+      "expectedSha256": "b2e4d8f0fd528f7ba4f69ea21ad60a86c6f8927f35527296185cf4b9e216032e",
+      "actualSha256": "b2e4d8f0fd528f7ba4f69ea21ad60a86c6f8927f35527296185cf4b9e216032e",
+      "equal": true
+    },
+    {
+      "file": "Optical testing/Twyman Green Interferometer.zmx",
+      "expectedSha256": "62ec8e2fd8d3d6a157ff024df423a084b05b1844c88c9376bb6b02c8bbb9b970",
+      "actualSha256": "62ec8e2fd8d3d6a157ff024df423a084b05b1844c88c9376bb6b02c8bbb9b970",
+      "equal": true
+    },
+    {
+      "file": "Polarization/Etalon.ZMX",
+      "expectedSha256": "cb1d86787f4b46dbb92d23ea322d8e197a8c052830e03e1bf61686b35cb61a85",
+      "actualSha256": "cb1d86787f4b46dbb92d23ea322d8e197a8c052830e03e1bf61686b35cb61a85",
+      "equal": true
+    },
+    {
+      "file": "Polarization/Fabry-Perot.ZMX",
+      "expectedSha256": "dbc54c4950e6994043457ff7ab6ef5f7e8a8ad3254ce9c35031afe01a90e05b5",
+      "actualSha256": "dbc54c4950e6994043457ff7ab6ef5f7e8a8ad3254ce9c35031afe01a90e05b5",
+      "equal": true
+    },
+    {
+      "file": "Telescopes/Cassegrain-type Ritchey Chretien.zmx",
+      "expectedSha256": "a71e2f62ea3befbbe14ca7716c179cc582b61755647e979eba2293669cdf9e2f",
+      "actualSha256": "a71e2f62ea3befbbe14ca7716c179cc582b61755647e979eba2293669cdf9e2f",
+      "equal": true
+    },
+    {
+      "file": "Telescopes/Flat-field Schmidt.zmx",
+      "expectedSha256": "7e1ca25e2620f1d043481e2bb5f85c01f753f10416e9dc107c72bcaa06b02980",
+      "actualSha256": "7e1ca25e2620f1d043481e2bb5f85c01f753f10416e9dc107c72bcaa06b02980",
+      "equal": true
+    },
+    {
+      "file": "Telescopes/Houghton.zmx",
+      "expectedSha256": "c6902d46e77f53f39ba91de05f3061ed57956440bc9eb969bf8df9016e45426d",
+      "actualSha256": "c6902d46e77f53f39ba91de05f3061ed57956440bc9eb969bf8df9016e45426d",
+      "equal": true
+    },
+    {
+      "file": "Telescopes/Hubble.zmx",
+      "expectedSha256": "c2d105955535e49507082eae0ee26acdc8e8eb9b7e24425e886474e995ac0901",
+      "actualSha256": "c2d105955535e49507082eae0ee26acdc8e8eb9b7e24425e886474e995ac0901",
+      "equal": true
+    },
+    {
+      "file": "Telescopes/Maksutov offset secondary.zmx",
+      "expectedSha256": "2b3b045df7f558fbe398c1c50191f7e0cff79742515cc52b2ed6685bf5fc6ea7",
+      "actualSha256": "2b3b045df7f558fbe398c1c50191f7e0cff79742515cc52b2ed6685bf5fc6ea7",
+      "equal": true
+    },
+    {
+      "file": "Telescopes/Maksutov.zmx",
+      "expectedSha256": "8fad0b44a82d332744eddfa3b2cd91b99689b7d1857836604209113ae8f2967a",
+      "actualSha256": "8fad0b44a82d332744eddfa3b2cd91b99689b7d1857836604209113ae8f2967a",
+      "equal": true
+    },
+    {
+      "file": "Telescopes/Schalcktelescope 10.ZMX",
+      "expectedSha256": "dce61234f0e6f5b4decee8f78773b88666a3226e555c50fc797746fdd1075f96",
+      "actualSha256": "dce61234f0e6f5b4decee8f78773b88666a3226e555c50fc797746fdd1075f96",
+      "equal": true
+    },
+    {
+      "file": "Telescopes/Schmidt-Cassegrain spider obscuration.zmx",
+      "expectedSha256": "a0f56f4927f796239d48e845eeacb6e5a8a65bdb20fb765f1105918b58813d84",
+      "actualSha256": "a0f56f4927f796239d48e845eeacb6e5a8a65bdb20fb765f1105918b58813d84",
+      "equal": true
+    },
+    {
+      "file": "Telescopes/Schmidt-Cassegrain.zmx",
+      "expectedSha256": "6a7c1a607adf91dfa7b82938d94662c540af2a7bf0496b6936d840fa9e036027",
+      "actualSha256": "6a7c1a607adf91dfa7b82938d94662c540af2a7bf0496b6936d840fa9e036027",
+      "equal": true
+    },
+    {
+      "file": "Telescopes/Unobscured Gregorian.zmx",
+      "expectedSha256": "a89debd2782cd2d9a9a38eb0dc136646b9e10ece8f86f12a3c139dd1afeeefc4",
+      "actualSha256": "a89debd2782cd2d9a9a38eb0dc136646b9e10ece8f86f12a3c139dd1afeeefc4",
+      "equal": true
+    },
+    {
+      "file": "Telescopes/Yolo.zmx",
+      "expectedSha256": "e0a7cc6f5469c3744a42d24739fefcbe8d8d9d96fdcdf9d04b3175df54e4f346",
+      "actualSha256": "e0a7cc6f5469c3744a42d24739fefcbe8d8d9d96fdcdf9d04b3175df54e4f346",
+      "equal": true
+    },
+    {
+      "file": "Tilted systems & prisms/Beamsplitter cube.zmx",
+      "expectedSha256": "770734e250f7f89580eda7f6cd4729747f402709de6e55a9fee8a80331b1ca41",
+      "actualSha256": "770734e250f7f89580eda7f6cd4729747f402709de6e55a9fee8a80331b1ca41",
+      "equal": true
+    },
+    {
+      "file": "Tilted systems & prisms/Lens pivoted about a point.zmx",
+      "expectedSha256": "eb3bb7e01a44d39d389db2b55c0ebc28bf4647f95978d7f067cb2de146e1a011",
+      "actualSha256": "eb3bb7e01a44d39d389db2b55c0ebc28bf4647f95978d7f067cb2de146e1a011",
+      "equal": true
+    },
+    {
+      "file": "Tilted systems & prisms/OAP using Chebyshev Polynomial surface.zmx",
+      "expectedSha256": "bdceeb03626a75397239623923d7a46a819602b43aa68cd6e01e545d41f189a5",
+      "actualSha256": "bdceeb03626a75397239623923d7a46a819602b43aa68cd6e01e545d41f189a5",
+      "equal": true
+    },
+    {
+      "file": "Tilted systems & prisms/Offner relay.zmx",
+      "expectedSha256": "a21a86463671f5268183039a6ebaa2b698e9fa3b30ae5174749871fa606abf63",
+      "actualSha256": "a21a86463671f5268183039a6ebaa2b698e9fa3b30ae5174749871fa606abf63",
+      "equal": true
+    },
+    {
+      "file": "Tilted systems & prisms/Prism using tilted surface.zmx",
+      "expectedSha256": "56318e0b7d020dbc975f7846d692032f12eee6174214af8da763b100a843b5ef",
+      "actualSha256": "56318e0b7d020dbc975f7846d692032f12eee6174214af8da763b100a843b5ef",
+      "equal": true
+    },
+    {
+      "file": "Tilted systems & prisms/Prism using total internal reflection.zmx",
+      "expectedSha256": "944f86f3e6f901a5cc11aa197419d7e2c9493f94097f79131d526a9f96c34551",
+      "actualSha256": "944f86f3e6f901a5cc11aa197419d7e2c9493f94097f79131d526a9f96c34551",
+      "equal": true
+    },
+    {
+      "file": "Tilted systems & prisms/Prisms using coordinate breaks.ZMX",
+      "expectedSha256": "735c2b68a13f3984e4593dd4e146f5d2247821078ea4cf95738dc234613a2f69",
+      "actualSha256": "735c2b68a13f3984e4593dd4e146f5d2247821078ea4cf95738dc234613a2f69",
+      "equal": true
+    },
+    {
+      "file": "Tilted systems & prisms/Tilted mirror.zmx",
+      "expectedSha256": "2ea4aa666a595cfa5a59b80920b10c69bc0a2b71240fdb61e29a407b5364aed8",
+      "actualSha256": "2ea4aa666a595cfa5a59b80920b10c69bc0a2b71240fdb61e29a407b5364aed8",
+      "equal": true
+    },
+    {
+      "file": "Tilted systems & prisms/Tilted object.zmx",
+      "expectedSha256": "c2f07f0653abe8241ea4190b3cf22fe34c430e8dd38e7095366adda6b20b1f3b",
+      "actualSha256": "c2f07f0653abe8241ea4190b3cf22fe34c430e8dd38e7095366adda6b20b1f3b",
+      "equal": true
+    },
+    {
+      "file": "Zoom systems/Mirror zoom.zmx",
+      "expectedSha256": "72460e4ebbc22433f3f31eb4da80bda6ad6cbb3748212d81fab7de7eefa31fe9",
+      "actualSha256": "72460e4ebbc22433f3f31eb4da80bda6ad6cbb3748212d81fab7de7eefa31fe9",
+      "equal": true
+    },
+    {
+      "file": "Zoom systems/Scanning mirror.zmx",
+      "expectedSha256": "1e228d25f28042fe7c76643a14155f773507cc881f7cfddc17ed046944e68465",
+      "actualSha256": "1e228d25f28042fe7c76643a14155f773507cc881f7cfddc17ed046944e68465",
+      "equal": true
+    },
+    {
+      "file": "Zoom systems/Zoom lens.zmx",
+      "expectedSha256": "303297a814e50af65598d34b35ddbb413479ef8058ac38bee0c53d33c614dc5f",
+      "actualSha256": "303297a814e50af65598d34b35ddbb413479ef8058ac38bee0c53d33c614dc5f",
+      "equal": true
+    }
+  ]
+}

@@ -1,0 +1,459 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="5a4a8cdf-046d-4ed5-9655-44c58bf4373c" name="optics@LAPTOP-G4BBBCS0 2026-12-02 10:26:48" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-02T10:26:48.6764995+08:00" queuing="2026-12-02T10:26:48.6764997+08:00" start="2026-12-02T10:26:45.7961275+08:00" finish="2026-12-02T10:26:49.2060212+08:00" />
+  <TestSettings name="default" id="5035326c-ec9c-4ce0-b265-0cd55669085e">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-02_10_26_48" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="26fcc4a9-d129-426a-b673-7438b087b896" testId="37e9f884-27aa-0ff6-817e-de605077a30b" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.LegacyElectricFieldPupilDoesNotSilentlyReplacePhysicalStackWithBareFresnel" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0089078" startTime="2026-12-02T10:26:48.6284406+08:00" endTime="2026-12-02T10:26:48.6291160+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="26fcc4a9-d129-426a-b673-7438b087b896" />
+    <UnitTestResult executionId="13229074-9c01-44c0-b1df-ef3f15608158" testId="338cb1bd-e1f6-2355-1e4d-79575bd07e7e" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSingleFilmMatchesIndependentAiryAmplitudes(polarization: P, angle: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000122" startTime="2026-12-02T10:26:48.6836657+08:00" endTime="2026-12-02T10:26:48.6836841+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="13229074-9c01-44c0-b1df-ef3f15608158" />
+    <UnitTestResult executionId="0bd9c95d-b7f6-4f85-b148-1fb3abaab3c5" testId="93a79871-582b-6e4d-6a4d-85cab3d2912c" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSubstrateKeepsReflectionButDoesNotInventTransverseTransmission" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0053486" startTime="2026-12-02T10:26:48.6361135+08:00" endTime="2026-12-02T10:26:48.6361592+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0bd9c95d-b7f6-4f85-b148-1fb3abaab3c5" />
+    <UnitTestResult executionId="ed839441-cf8b-4f42-bf35-fd8ac506f4cd" testId="2920a6b3-81d0-2111-5038-860f8c8828ea" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingFilmTransportsItsComplexJonesResponseThroughTheNextInterface" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0003113" startTime="2026-12-02T10:26:48.7032958+08:00" endTime="2026-12-02T10:26:48.7033744+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ed839441-cf8b-4f42-bf35-fd8ac506f4cd" />
+    <UnitTestResult executionId="bb4f34f0-040d-4146-9c94-b6d3153a6546" testId="1d794bc1-3c82-18ac-b4cd-d8fc4474511a" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1, n2: 1.5, degrees: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0005084" startTime="2026-12-02T10:26:48.7037901+08:00" endTime="2026-12-02T10:26:48.7044481+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb4f34f0-040d-4146-9c94-b6d3153a6546" />
+    <UnitTestResult executionId="ac196b22-befc-401a-aa88-f86ce0647437" testId="f51d59a3-f177-0f30-d4db-a642576d0fef" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.SavedMirrorDesignUsesBothPhysicalPolarizationsAcrossTheFullAngleSweep" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1663244" startTime="2026-12-02T10:26:48.6668017+08:00" endTime="2026-12-02T10:26:48.8326706+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac196b22-befc-401a-aa88-f86ce0647437">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 7 decimal places&#xD;
+Expected: 163.8956968 (rounded from 163.89569678056174)&#xD;
+Actual:   163.89539579999999 (rounded from 163.895395753)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.SavedMirrorDesignUsesBothPhysicalPolarizationsAcrossTheFullAngleSweep() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs:line 115&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3105469b-19da-45ec-9dc7-e0f6644590b2" testId="5f1f1596-aa42-563c-039d-505c8ee35e30" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.AbsorbingFilmMatchesIndependentAiryFieldAndDoesNotChangeTransportOrPower(pol: P)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0190862" startTime="2026-12-02T10:26:48.6660545+08:00" endTime="2026-12-02T10:26:48.6660846+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3105469b-19da-45ec-9dc7-e0f6644590b2" />
+    <UnitTestResult executionId="b9cee3bc-19df-4e5d-a77c-6797a980fd58" testId="6c8ea286-bece-2691-575d-f2f7043bcdd7" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: &quot;count&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000761" startTime="2026-12-02T10:26:48.7031288+08:00" endTime="2026-12-02T10:26:48.7031498+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b9cee3bc-19df-4e5d-a77c-6797a980fd58" />
+    <UnitTestResult executionId="45a426da-262e-4fd2-9a67-60279008fb75" testId="a652336b-2320-4487-916a-4ed11bfb135d" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.MatchedFilmRetainsItsPropagationPhase(polarization: P)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0001752" startTime="2026-12-02T10:26:49.1341276+08:00" endTime="2026-12-02T10:26:49.1342294+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="45a426da-262e-4fd2-9a67-60279008fb75" />
+    <UnitTestResult executionId="b4e472a9-7272-4581-a467-a68f7eca516c" testId="4062d928-85c0-6294-9c19-8015405eb8d0" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: &quot;material&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002453" startTime="2026-12-02T10:26:48.7022876+08:00" endTime="2026-12-02T10:26:48.7023289+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4e472a9-7272-4581-a467-a68f7eca516c" />
+    <UnitTestResult executionId="d88246dd-d38c-4a15-811a-3f1171197a33" testId="1f1be483-a2b1-2a62-e160-c27f73ac3f9f" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1, n2: 1.5, degrees: 56.309932474020215)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000086" startTime="2026-12-02T10:26:48.7046117+08:00" endTime="2026-12-02T10:26:48.7046310+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d88246dd-d38c-4a15-811a-3f1171197a33" />
+    <UnitTestResult executionId="be48a19f-3390-47d4-a444-15fe50cc3576" testId="35a172c2-e94e-3234-3117-50414f251e87" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1.5, n2: 1, degrees: 60)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000185" startTime="2026-12-02T10:26:48.7045608+08:00" endTime="2026-12-02T10:26:48.7045797+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be48a19f-3390-47d4-a444-15fe50cc3576" />
+    <UnitTestResult executionId="4f104a0d-f7e3-4032-b3f8-3ba5d341029f" testId="f4d8c7a8-6683-5e51-4946-87c188ebd38e" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 75)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0003895" startTime="2026-12-02T10:26:48.6429868+08:00" endTime="2026-12-02T10:26:48.6430449+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f104a0d-f7e3-4032-b3f8-3ba5d341029f">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 10 decimal places&#xD;
+Expected: 175.7690743675 (rounded from 175.76907436745773)&#xD;
+Actual:   122.13631032959999 (rounded from 122.13631032957872)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Double index, Double extinction, Double angle) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs:line 29&#xD;
+   at InvokeStub_SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d04b1f9b-eee5-4aed-ab12-980386c3f4d0" testId="40b90d52-6ced-6ce9-8b23-883832c6c47e" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.NativeDocumentRoundTripPreservesLayerPhysicsAndPower(project: False)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0176136" startTime="2026-12-02T10:26:49.1165305+08:00" endTime="2026-12-02T10:26:49.1337695+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d04b1f9b-eee5-4aed-ab12-980386c3f4d0" />
+    <UnitTestResult executionId="29d6139e-d29d-459e-8caf-533ef73b3766" testId="9e774aa7-5853-7364-5813-d26d01e1474b" testName="OpticalSystemDesign.Tests.SurfaceCoatingAnalysisTests.UnresolvedCoatingSurvivesNativeRoundTripUntilReplaced" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1343946" startTime="2026-12-02T10:26:48.6275029+08:00" endTime="2026-12-02T10:26:48.7499560+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="29d6139e-d29d-459e-8caf-533ef73b3766" />
+    <UnitTestResult executionId="7b9cd12a-2b95-4a28-b361-9387b5245b99" testId="f9079476-28ea-fd35-a555-6dd361e721d0" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1.5, n2: 1, degrees: 30)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002007" startTime="2026-12-02T10:26:48.7045048+08:00" endTime="2026-12-02T10:26:48.7045263+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7b9cd12a-2b95-4a28-b361-9387b5245b99" />
+    <UnitTestResult executionId="854a02e2-09fc-40fe-aff4-610821cf2902" testId="8af34960-530e-92d8-7b88-4f8bd0d0c20a" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.QuarterWaveAntireflectionRetainsQuarterCycleTransmissionPhase" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002009" startTime="2026-12-02T10:26:48.9502596+08:00" endTime="2026-12-02T10:26:48.9503505+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="854a02e2-09fc-40fe-aff4-610821cf2902" />
+    <UnitTestResult executionId="7042138d-5c98-468b-825e-2915c02d29e8" testId="03822018-ff2a-05b6-421a-dc560a803e72" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1, n2: 1.5, degrees: 40)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000083" startTime="2026-12-02T10:26:48.7051210+08:00" endTime="2026-12-02T10:26:48.7051519+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7042138d-5c98-468b-825e-2915c02d29e8" />
+    <UnitTestResult executionId="9e467a29-03c7-4e5b-b76c-0fb56d590d58" testId="66480c1f-d3bc-4343-5ee9-44a160eb52b2" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.NativeDocumentRoundTripPreservesLayerPhysicsAndPower(project: True)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1652117" startTime="2026-12-02T10:26:48.9504095+08:00" endTime="2026-12-02T10:26:49.1158919+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9e467a29-03c7-4e5b-b76c-0fb56d590d58" />
+    <UnitTestResult executionId="f3f1b4b0-3a80-4e3a-9018-3e19a4a79cb3" testId="bdb6926e-2f8e-eda9-755f-ab16fbd016c0" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0001298" startTime="2026-12-02T10:26:48.6657483+08:00" endTime="2026-12-02T10:26:48.6657977+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f3f1b4b0-3a80-4e3a-9018-3e19a4a79cb3" />
+    <UnitTestResult executionId="26ba9c22-1a8e-4087-af18-140d94f45aa5" testId="148f590a-65f0-1473-8ab0-3d14f23dec54" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 1.5, extinction: 0, angle: 75)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0173836" startTime="2026-12-02T10:26:48.6284817+08:00" endTime="2026-12-02T10:26:48.6392011+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="26ba9c22-1a8e-4087-af18-140d94f45aa5">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 10 decimal places&#xD;
+Expected: 180 (rounded from 180)&#xD;
+Actual:   -0 (rounded from -0)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Double index, Double extinction, Double angle) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs:line 29&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="341e5f75-e993-43b9-90c8-0468da8822ce" testId="80e854c1-7201-26b5-1388-e69e516f174e" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.TransmissionUsesTheActualFilmThicknessAngleAndWavelength(angle: 0, wavelength: 450)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004069" startTime="2026-12-02T10:26:48.6662334+08:00" endTime="2026-12-02T10:26:48.6662599+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="341e5f75-e993-43b9-90c8-0468da8822ce" />
+    <UnitTestResult executionId="1a9cdd00-96fd-4246-afe5-d333d73565df" testId="c9ee2d88-b291-4070-03e6-0d53ad0a9a15" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.20000000000000001, extinction: 4, angle: 40)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0001080" startTime="2026-12-02T10:26:48.6434906+08:00" endTime="2026-12-02T10:26:48.6435320+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1a9cdd00-96fd-4246-afe5-d333d73565df">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 10 decimal places&#xD;
+Expected: 158.1002499338 (rounded from 158.10024993377692)&#xD;
+Actual:   143.500265337 (rounded from 143.50026533704028)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Double index, Double extinction, Double angle) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs:line 29&#xD;
+   at InvokeStub_SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3ce284dc-467a-4f42-82f8-ea2b62f353ae" testId="b4471b5b-09b3-07f7-949a-0a0098c4150d" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 1.5, extinction: 0, angle: 20)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0023203" startTime="2026-12-02T10:26:48.6602459+08:00" endTime="2026-12-02T10:26:48.6602795+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3ce284dc-467a-4f42-82f8-ea2b62f353ae" />
+    <UnitTestResult executionId="feff95ff-514a-4dd2-ac0b-3aa4b6c5f7d3" testId="f0e415b5-ef4e-1d1c-b025-12241eb4db94" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.CoatedPlateUsesIncidentAngleAndDoesNotMultiplyScalarLossTwice(degrees: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0001318" startTime="2026-12-02T10:26:48.6834609+08:00" endTime="2026-12-02T10:26:48.6834823+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="feff95ff-514a-4dd2-ac0b-3aa4b6c5f7d3" />
+    <UnitTestResult executionId="116b58e7-be7d-4900-862b-ac6d21368e15" testId="c5386cab-c817-6cbb-2e49-4da8639ac328" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.WrappedTransmissionHasGapsInsteadOfVerticalLinesAndZeroReflectionHasNoPhase" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0034371" startTime="2026-12-02T10:26:48.6664196+08:00" endTime="2026-12-02T10:26:48.6664403+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="116b58e7-be7d-4900-862b-ac6d21368e15">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: 4&#xD;
+Actual:   2</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.WrappedTransmissionHasGapsInsteadOfVerticalLinesAndZeroReflectionHasNoPhase() in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs:line 89&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="249e1071-789d-4636-984c-9a560162fae6" testId="5faca7ce-b065-a5a4-14e0-48a86751e346" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.MatchedFilmRetainsItsPropagationPhase(polarization: S)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002004" startTime="2026-12-02T10:26:49.1338917+08:00" endTime="2026-12-02T10:26:49.1340429+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="249e1071-789d-4636-984c-9a560162fae6" />
+    <UnitTestResult executionId="f45b5317-06f2-4ab2-b2fa-5cc0b351644b" testId="e3794645-f604-84bd-b799-5ac0e1440810" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSingleFilmMatchesIndependentAiryAmplitudes(polarization: P, angle: 45)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0005609" startTime="2026-12-02T10:26:48.6835331+08:00" endTime="2026-12-02T10:26:48.6835574+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f45b5317-06f2-4ab2-b2fa-5cc0b351644b" />
+    <UnitTestResult executionId="c98c0e7d-3170-4cd1-b9c1-6cfd3967ea70" testId="710c9779-f62d-1f77-2688-42ff8ec93d2a" testName="OpticalSystemDesign.Tests.SurfaceCoatingAnalysisTests.ChangingTheDesignFileUsesItsSavedMaterialsAndPolarizedLabResponse" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0921930" startTime="2026-12-02T10:26:48.7500809+08:00" endTime="2026-12-02T10:26:48.8439560+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c98c0e7d-3170-4cd1-b9c1-6cfd3967ea70" />
+    <UnitTestResult executionId="7ab3bebb-c225-4d59-820f-683b03ea672e" testId="45bd0792-a1a3-b253-ea29-eda3738dd642" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.TransmissionUsesTheActualFilmThicknessAngleAndWavelength(angle: 60, wavelength: 700)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002198" startTime="2026-12-02T10:26:48.6663019+08:00" endTime="2026-12-02T10:26:48.6663210+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7ab3bebb-c225-4d59-820f-683b03ea672e" />
+    <UnitTestResult executionId="3bf75bb6-1251-442e-acaa-f7a0f05a5a3b" testId="3a6746aa-0428-f98b-1b20-edb4b28616f0" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.ImagePlaneCoatingIsExcludedFromIncidentIrradiance" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0010423" startTime="2026-12-02T10:26:49.1342909+08:00" endTime="2026-12-02T10:26:49.1353178+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3bf75bb6-1251-442e-acaa-f7a0f05a5a3b" />
+    <UnitTestResult executionId="9333e548-8bf1-4cd6-b782-882886754acb" testId="94867f1e-8fff-c59e-9cf3-325acb021e58" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.TransmissionUsesTheActualFilmThicknessAngleAndWavelength(angle: 32, wavelength: 550)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000362" startTime="2026-12-02T10:26:48.6663575+08:00" endTime="2026-12-02T10:26:48.6663755+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9333e548-8bf1-4cd6-b782-882886754acb" />
+    <UnitTestResult executionId="739acd70-cdcb-42e3-87ea-f5da661431e5" testId="c6246919-3497-9b55-fc42-b05a153ce7ad" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: &quot;negative&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0004182" startTime="2026-12-02T10:26:48.7032015+08:00" endTime="2026-12-02T10:26:48.7032281+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="739acd70-cdcb-42e3-87ea-f5da661431e5" />
+    <UnitTestResult executionId="a4ae5437-d538-4207-b737-d1b6b71618ac" testId="fdc6c8af-fb6d-3c26-1366-f72128e4bf72" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSingleFilmMatchesIndependentAiryAmplitudes(polarization: S, angle: 45)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000062" startTime="2026-12-02T10:26:48.6837157+08:00" endTime="2026-12-02T10:26:48.6837335+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a4ae5437-d538-4207-b737-d1b6b71618ac" />
+    <UnitTestResult executionId="84655f8b-4add-4570-84ea-1f95dd790ed5" testId="7b222039-d203-f5c6-59ea-d164ca934cb4" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.CoatedPlateUsesIncidentAngleAndDoesNotMultiplyScalarLossTwice(degrees: 40)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0500468" startTime="2026-12-02T10:26:48.6365590+08:00" endTime="2026-12-02T10:26:48.6823792+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="84655f8b-4add-4570-84ea-1f95dd790ed5" />
+    <UnitTestResult executionId="8e923742-2061-41df-afb2-35f9067432cd" testId="aabddcf5-d09f-3459-a492-43af21173754" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 35)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0001558" startTime="2026-12-02T10:26:48.6442660+08:00" endTime="2026-12-02T10:26:48.6443042+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8e923742-2061-41df-afb2-35f9067432cd">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 10 decimal places&#xD;
+Expected: 166.73847438070001 (rounded from 166.73847438067136)&#xD;
+Actual:   160.3397879611 (rounded from 160.33978796105137)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Double index, Double extinction, Double angle) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs:line 29&#xD;
+   at InvokeStub_SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="08627b84-2a2d-41b2-b24d-7922ec1af955" testId="d152d73c-5a90-39cd-9013-6ce423aaedc5" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.CoatedPlateUsesIncidentAngleAndDoesNotMultiplyScalarLossTwice(degrees: 60)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0003882" startTime="2026-12-02T10:26:48.6833519+08:00" endTime="2026-12-02T10:26:48.6833981+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="08627b84-2a2d-41b2-b24d-7922ec1af955" />
+    <UnitTestResult executionId="540107d2-eb83-46eb-aeaa-c67720289a9c" testId="5c81aa7f-39e8-a71f-c755-c19f64436a68" testName="OpticalSystemDesign.Tests.SurfaceCoatingAnalysisTests.FresnelPowerAndBrewsterAngleUseTheSelectedInterface" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0016409" startTime="2026-12-02T10:26:48.8448021+08:00" endTime="2026-12-02T10:26:48.8464741+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="540107d2-eb83-46eb-aeaa-c67720289a9c" />
+    <UnitTestResult executionId="2e8c64b7-ac80-4501-a515-f2679cd54e84" testId="e186b645-e4e8-4add-6847-aec11100357b" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.ThickAbsorberKeepsFiniteLogTransmissionAndPhaseAfterAmplitudeUnderflow" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0015344" startTime="2026-12-02T10:26:48.6837780+08:00" endTime="2026-12-02T10:26:48.6853442+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2e8c64b7-ac80-4501-a515-f2679cd54e84" />
+    <UnitTestResult executionId="d664bb85-857c-4ace-acc2-c6a586033d81" testId="4866c3c6-2e08-5e64-ca9a-b7a29ecd8a95" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: &quot;thickness&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0001016" startTime="2026-12-02T10:26:48.7030160+08:00" endTime="2026-12-02T10:26:48.7030617+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d664bb85-857c-4ace-acc2-c6a586033d81" />
+    <UnitTestResult executionId="4e77703a-0c2d-4c83-9932-9b716e96bc2c" testId="39b4d48f-5f95-8404-5202-94257819073a" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.ReflectionFromAbsorbingSubstrateUsesPhysicalCoatingInsteadOfIdealMirrorPower" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002550" startTime="2026-12-02T10:26:48.7034578+08:00" endTime="2026-12-02T10:26:48.7037102+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4e77703a-0c2d-4c83-9932-9b716e96bc2c" />
+    <UnitTestResult executionId="8896b14f-e580-42c9-aed1-3844d3410d01" testId="a8178bfb-beb9-2754-10e1-068b95743016" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSingleFilmMatchesIndependentAiryAmplitudes(polarization: S, angle: 0)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0001703" startTime="2026-12-02T10:26:48.6836096+08:00" endTime="2026-12-02T10:26:48.6836298+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8896b14f-e580-42c9-aed1-3844d3410d01" />
+    <UnitTestResult executionId="f89b4be9-24dd-40e2-8c3a-d22d94717788" testId="0e102935-b598-af06-b82b-7cc44e06ac46" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.AbsorbingFilmMatchesIndependentAiryFieldAndDoesNotChangeTransportOrPower(pol: S)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002862" startTime="2026-12-02T10:26:48.6661433+08:00" endTime="2026-12-02T10:26:48.6661651+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f89b4be9-24dd-40e2-8c3a-d22d94717788" />
+    <UnitTestResult executionId="5f80d26d-6ca5-46c3-931c-54c55feab1a0" testId="2b9dd32d-057b-0cb8-0c55-b875f8c916f6" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.SharedIlluminationUsesThePersistedPhysicalCoatingModel" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.2455570" startTime="2026-12-02T10:26:48.7052384+08:00" endTime="2026-12-02T10:26:48.9501427+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5f80d26d-6ca5-46c3-931c-54c55feab1a0" />
+    <UnitTestResult executionId="963b53e6-a354-47a3-8361-ff54ea43fc1f" testId="aab52707-e5c2-3cb2-57c8-5be9fbb36563" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 89)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0001022" startTime="2026-12-02T10:26:48.6438703+08:00" endTime="2026-12-02T10:26:48.6439248+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="963b53e6-a354-47a3-8361-ff54ea43fc1f">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 10 decimal places&#xD;
+Expected: 179.71439828609999 (rounded from 179.71439828611071)&#xD;
+Actual:   13.7949725601 (rounded from 13.794972560146329)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Double index, Double extinction, Double angle) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs:line 29&#xD;
+   at InvokeStub_SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2abe1497-56ce-4ce2-b51b-55d50de28f3a" testId="bfe9574a-b814-32f5-6577-4683501ad890" testName="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: &quot;index&quot;)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0167731" startTime="2026-12-02T10:26:48.6854302+08:00" endTime="2026-12-02T10:26:48.7021801+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2abe1497-56ce-4ce2-b51b-55d50de28f3a" />
+    <UnitTestResult executionId="dc228969-c257-41c2-b5cf-9211481f912a" testId="7732759a-dcf6-3c46-73d6-a4c5505180cd" testName="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.BrewsterZeroIsUndefinedAndDoesNotConnectAcrossTheGap" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0025225" startTime="2026-12-02T10:26:48.8335552+08:00" endTime="2026-12-02T10:26:48.8352247+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dc228969-c257-41c2-b5cf-9211481f912a" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingAnalysisTests.FresnelPowerAndBrewsterAngleUseTheSelectedInterface" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5c81aa7f-39e8-a71f-c755-c19f64436a68">
+      <Execution id="540107d2-eb83-46eb-aeaa-c67720289a9c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingAnalysisTests" name="FresnelPowerAndBrewsterAngleUseTheSelectedInterface" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingFilmTransportsItsComplexJonesResponseThroughTheNextInterface" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="2920a6b3-81d0-2111-5038-860f8c8828ea">
+      <Execution id="ed839441-cf8b-4f42-bf35-fd8ac506f4cd" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="AbsorbingFilmTransportsItsComplexJonesResponseThroughTheNextInterface" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 89)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="aab52707-e5c2-3cb2-57c8-5be9fbb36563">
+      <Execution id="963b53e6-a354-47a3-8361-ff54ea43fc1f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.ThickAbsorberKeepsFiniteLogTransmissionAndPhaseAfterAmplitudeUnderflow" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e186b645-e4e8-4add-6847-aec11100357b">
+      <Execution id="2e8c64b7-ac80-4501-a515-f2679cd54e84" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="ThickAbsorberKeepsFiniteLogTransmissionAndPhaseAfterAmplitudeUnderflow" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: &quot;negative&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c6246919-3497-9b55-fc42-b05a153ce7ad">
+      <Execution id="739acd70-cdcb-42e3-87ea-f5da661431e5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1, n2: 1.5, degrees: 56.309932474020215)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1f1be483-a2b1-2a62-e160-c27f73ac3f9f">
+      <Execution id="d88246dd-d38c-4a15-811a-3f1171197a33" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.ReflectionFromAbsorbingSubstrateUsesPhysicalCoatingInsteadOfIdealMirrorPower" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="39b4d48f-5f95-8404-5202-94257819073a">
+      <Execution id="4e77703a-0c2d-4c83-9932-9b716e96bc2c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="ReflectionFromAbsorbingSubstrateUsesPhysicalCoatingInsteadOfIdealMirrorPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.NativeDocumentRoundTripPreservesLayerPhysicsAndPower(project: True)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="66480c1f-d3bc-4343-5ee9-44a160eb52b2">
+      <Execution id="9e467a29-03c7-4e5b-b76c-0fb56d590d58" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="NativeDocumentRoundTripPreservesLayerPhysicsAndPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingAnalysisTests.ChangingTheDesignFileUsesItsSavedMaterialsAndPolarizedLabResponse" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="710c9779-f62d-1f77-2688-42ff8ec93d2a">
+      <Execution id="c98c0e7d-3170-4cd1-b9c1-6cfd3967ea70" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingAnalysisTests" name="ChangingTheDesignFileUsesItsSavedMaterialsAndPolarizedLabResponse" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1, n2: 1.5, degrees: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1d794bc1-3c82-18ac-b4cd-d8fc4474511a">
+      <Execution id="bb4f34f0-040d-4146-9c94-b6d3153a6546" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.AbsorbingFilmMatchesIndependentAiryFieldAndDoesNotChangeTransportOrPower(pol: P)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5f1f1596-aa42-563c-039d-505c8ee35e30">
+      <Execution id="3105469b-19da-45ec-9dc7-e0f6644590b2" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="AbsorbingFilmMatchesIndependentAiryFieldAndDoesNotChangeTransportOrPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.SavedMirrorDesignUsesBothPhysicalPolarizationsAcrossTheFullAngleSweep" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f51d59a3-f177-0f30-d4db-a642576d0fef">
+      <Execution id="ac196b22-befc-401a-aa88-f86ce0647437" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="SavedMirrorDesignUsesBothPhysicalPolarizationsAcrossTheFullAngleSweep" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: &quot;thickness&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4866c3c6-2e08-5e64-ca9a-b7a29ecd8a95">
+      <Execution id="d664bb85-857c-4ace-acc2-c6a586033d81" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.LegacyElectricFieldPupilDoesNotSilentlyReplacePhysicalStackWithBareFresnel" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="37e9f884-27aa-0ff6-817e-de605077a30b">
+      <Execution id="26fcc4a9-d129-426a-b673-7438b087b896" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="LegacyElectricFieldPupilDoesNotSilentlyReplacePhysicalStackWithBareFresnel" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.TransmissionUsesTheActualFilmThicknessAngleAndWavelength(angle: 32, wavelength: 550)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="94867f1e-8fff-c59e-9cf3-325acb021e58">
+      <Execution id="9333e548-8bf1-4cd6-b782-882886754acb" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="TransmissionUsesTheActualFilmThicknessAngleAndWavelength" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.MatchedFilmRetainsItsPropagationPhase(polarization: P)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a652336b-2320-4487-916a-4ed11bfb135d">
+      <Execution id="45a426da-262e-4fd2-9a67-60279008fb75" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="MatchedFilmRetainsItsPropagationPhase" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.WrappedTransmissionHasGapsInsteadOfVerticalLinesAndZeroReflectionHasNoPhase" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c5386cab-c817-6cbb-2e49-4da8639ac328">
+      <Execution id="116b58e7-be7d-4900-862b-ac6d21368e15" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="WrappedTransmissionHasGapsInsteadOfVerticalLinesAndZeroReflectionHasNoPhase" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 1.5, extinction: 0, angle: 20)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b4471b5b-09b3-07f7-949a-0a0098c4150d">
+      <Execution id="3ce284dc-467a-4f42-82f8-ea2b62f353ae" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1.5, n2: 1, degrees: 60)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="35a172c2-e94e-3234-3117-50414f251e87">
+      <Execution id="be48a19f-3390-47d4-a444-15fe50cc3576" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.BrewsterZeroIsUndefinedAndDoesNotConnectAcrossTheGap" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7732759a-dcf6-3c46-73d6-a4c5505180cd">
+      <Execution id="dc228969-c257-41c2-b5cf-9211481f912a" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="BrewsterZeroIsUndefinedAndDoesNotConnectAcrossTheGap" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: &quot;material&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4062d928-85c0-6294-9c19-8015405eb8d0">
+      <Execution id="b4e472a9-7272-4581-a467-a68f7eca516c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="bdb6926e-2f8e-eda9-755f-ab16fbd016c0">
+      <Execution id="f3f1b4b0-3a80-4e3a-9018-3e19a4a79cb3" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.SharedIlluminationUsesThePersistedPhysicalCoatingModel" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="2b9dd32d-057b-0cb8-0c55-b875f8c916f6">
+      <Execution id="5f80d26d-6ca5-46c3-931c-54c55feab1a0" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="SharedIlluminationUsesThePersistedPhysicalCoatingModel" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.QuarterWaveAntireflectionRetainsQuarterCycleTransmissionPhase" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8af34960-530e-92d8-7b88-4f8bd0d0c20a">
+      <Execution id="854a02e2-09fc-40fe-aff4-610821cf2902" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="QuarterWaveAntireflectionRetainsQuarterCycleTransmissionPhase" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 35)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="aabddcf5-d09f-3459-a492-43af21173754">
+      <Execution id="8e923742-2061-41df-afb2-35f9067432cd" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSingleFilmMatchesIndependentAiryAmplitudes(polarization: P, angle: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="338cb1bd-e1f6-2355-1e4d-79575bd07e7e">
+      <Execution id="13229074-9c01-44c0-b1df-ef3f15608158" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="AbsorbingSingleFilmMatchesIndependentAiryAmplitudes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.TransmissionUsesTheActualFilmThicknessAngleAndWavelength(angle: 0, wavelength: 450)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="80e854c1-7201-26b5-1388-e69e516f174e">
+      <Execution id="341e5f75-e993-43b9-90c8-0468da8822ce" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="TransmissionUsesTheActualFilmThicknessAngleAndWavelength" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: &quot;count&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6c8ea286-bece-2691-575d-f2f7043bcdd7">
+      <Execution id="b9cee3bc-19df-4e5d-a77c-6797a980fd58" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSingleFilmMatchesIndependentAiryAmplitudes(polarization: S, angle: 45)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fdc6c8af-fb6d-3c26-1366-f72128e4bf72">
+      <Execution id="a4ae5437-d538-4207-b737-d1b6b71618ac" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="AbsorbingSingleFilmMatchesIndependentAiryAmplitudes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.CoatedPlateUsesIncidentAngleAndDoesNotMultiplyScalarLossTwice(degrees: 40)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7b222039-d203-f5c6-59ea-d164ca934cb4">
+      <Execution id="84655f8b-4add-4570-84ea-1f95dd790ed5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="CoatedPlateUsesIncidentAngleAndDoesNotMultiplyScalarLossTwice" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.MatchedFilmRetainsItsPropagationPhase(polarization: S)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5faca7ce-b065-a5a4-14e0-48a86751e346">
+      <Execution id="249e1071-789d-4636-984c-9a560162fae6" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="MatchedFilmRetainsItsPropagationPhase" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSubstrateKeepsReflectionButDoesNotInventTransverseTransmission" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="93a79871-582b-6e4d-6a4d-85cab3d2912c">
+      <Execution id="0bd9c95d-b7f6-4f85-b148-1fb3abaab3c5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="AbsorbingSubstrateKeepsReflectionButDoesNotInventTransverseTransmission" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.20000000000000001, extinction: 4, angle: 40)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c9ee2d88-b291-4070-03e6-0d53ad0a9a15">
+      <Execution id="1a9cdd00-96fd-4246-afe5-d333d73565df" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1, n2: 1.5, degrees: 40)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="03822018-ff2a-05b6-421a-dc560a803e72">
+      <Execution id="7042138d-5c98-468b-825e-2915c02d29e8" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1.5, n2: 1, degrees: 30)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f9079476-28ea-fd35-a555-6dd361e721d0">
+      <Execution id="7b9cd12a-2b95-4a28-b361-9387b5245b99" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: &quot;index&quot;)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="bfe9574a-b814-32f5-6577-4683501ad890">
+      <Execution id="2abe1497-56ce-4ce2-b51b-55d50de28f3a" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.AbsorbingFilmMatchesIndependentAiryFieldAndDoesNotChangeTransportOrPower(pol: S)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0e102935-b598-af06-b82b-7cc44e06ac46">
+      <Execution id="f89b4be9-24dd-40e2-8c3a-d22d94717788" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="AbsorbingFilmMatchesIndependentAiryFieldAndDoesNotChangeTransportOrPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSingleFilmMatchesIndependentAiryAmplitudes(polarization: P, angle: 45)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e3794645-f604-84bd-b799-5ac0e1440810">
+      <Execution id="f45b5317-06f2-4ab2-b2fa-5cc0b351644b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="AbsorbingSingleFilmMatchesIndependentAiryAmplitudes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.NativeDocumentRoundTripPreservesLayerPhysicsAndPower(project: False)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="40b90d52-6ced-6ce9-8b23-883832c6c47e">
+      <Execution id="d04b1f9b-eee5-4aed-ab12-980386c3f4d0" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="NativeDocumentRoundTripPreservesLayerPhysicsAndPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.ImagePlaneCoatingIsExcludedFromIncidentIrradiance" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3a6746aa-0428-f98b-1b20-edb4b28616f0">
+      <Execution id="3bf75bb6-1251-442e-acaa-f7a0f05a5a3b" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="ImagePlaneCoatingIsExcludedFromIncidentIrradiance" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.CoatedPlateUsesIncidentAngleAndDoesNotMultiplyScalarLossTwice(degrees: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f0e415b5-ef4e-1d1c-b025-12241eb4db94">
+      <Execution id="feff95ff-514a-4dd2-ac0b-3aa4b6c5f7d3" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="CoatedPlateUsesIncidentAngleAndDoesNotMultiplyScalarLossTwice" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.TransmissionUsesTheActualFilmThicknessAngleAndWavelength(angle: 60, wavelength: 700)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="45bd0792-a1a3-b253-ea29-eda3738dd642">
+      <Execution id="7ab3bebb-c225-4d59-820f-683b03ea672e" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="TransmissionUsesTheActualFilmThicknessAngleAndWavelength" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 75)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f4d8c7a8-6683-5e51-4946-87c188ebd38e">
+      <Execution id="4f104a0d-f7e3-4032-b3f8-3ba5d341029f" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSingleFilmMatchesIndependentAiryAmplitudes(polarization: S, angle: 0)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a8178bfb-beb9-2754-10e1-068b95743016">
+      <Execution id="8896b14f-e580-42c9-aed1-3844d3410d01" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="AbsorbingSingleFilmMatchesIndependentAiryAmplitudes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 1.5, extinction: 0, angle: 75)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="148f590a-65f0-1473-8ab0-3d14f23dec54">
+      <Execution id="26ba9c22-1a8e-4087-af18-140d94f45aa5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests" name="ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SurfaceCoatingAnalysisTests.UnresolvedCoatingSurvivesNativeRoundTripUntilReplaced" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9e774aa7-5853-7364-5813-d26d01e1474b">
+      <Execution id="29d6139e-d29d-459e-8caf-533ef73b3766" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SurfaceCoatingAnalysisTests" name="UnresolvedCoatingSurvivesNativeRoundTripUntilReplaced" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CoherentCoatingTransportTests.CoatedPlateUsesIncidentAngleAndDoesNotMultiplyScalarLossTwice(degrees: 60)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d152d73c-5a90-39cd-9013-6ce423aaedc5">
+      <Execution id="08627b84-2a2d-41b2-b24d-7922ec1af955" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CoherentCoatingTransportTests" name="CoatedPlateUsesIncidentAngleAndDoesNotMultiplyScalarLossTwice" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="37e9f884-27aa-0ff6-817e-de605077a30b" executionId="26fcc4a9-d129-426a-b673-7438b087b896" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="338cb1bd-e1f6-2355-1e4d-79575bd07e7e" executionId="13229074-9c01-44c0-b1df-ef3f15608158" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="93a79871-582b-6e4d-6a4d-85cab3d2912c" executionId="0bd9c95d-b7f6-4f85-b148-1fb3abaab3c5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2920a6b3-81d0-2111-5038-860f8c8828ea" executionId="ed839441-cf8b-4f42-bf35-fd8ac506f4cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d794bc1-3c82-18ac-b4cd-d8fc4474511a" executionId="bb4f34f0-040d-4146-9c94-b6d3153a6546" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f51d59a3-f177-0f30-d4db-a642576d0fef" executionId="ac196b22-befc-401a-aa88-f86ce0647437" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5f1f1596-aa42-563c-039d-505c8ee35e30" executionId="3105469b-19da-45ec-9dc7-e0f6644590b2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c8ea286-bece-2691-575d-f2f7043bcdd7" executionId="b9cee3bc-19df-4e5d-a77c-6797a980fd58" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a652336b-2320-4487-916a-4ed11bfb135d" executionId="45a426da-262e-4fd2-9a67-60279008fb75" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4062d928-85c0-6294-9c19-8015405eb8d0" executionId="b4e472a9-7272-4581-a467-a68f7eca516c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f1be483-a2b1-2a62-e160-c27f73ac3f9f" executionId="d88246dd-d38c-4a15-811a-3f1171197a33" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="35a172c2-e94e-3234-3117-50414f251e87" executionId="be48a19f-3390-47d4-a444-15fe50cc3576" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f4d8c7a8-6683-5e51-4946-87c188ebd38e" executionId="4f104a0d-f7e3-4032-b3f8-3ba5d341029f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="40b90d52-6ced-6ce9-8b23-883832c6c47e" executionId="d04b1f9b-eee5-4aed-ab12-980386c3f4d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9e774aa7-5853-7364-5813-d26d01e1474b" executionId="29d6139e-d29d-459e-8caf-533ef73b3766" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f9079476-28ea-fd35-a555-6dd361e721d0" executionId="7b9cd12a-2b95-4a28-b361-9387b5245b99" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8af34960-530e-92d8-7b88-4f8bd0d0c20a" executionId="854a02e2-09fc-40fe-aff4-610821cf2902" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03822018-ff2a-05b6-421a-dc560a803e72" executionId="7042138d-5c98-468b-825e-2915c02d29e8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="66480c1f-d3bc-4343-5ee9-44a160eb52b2" executionId="9e467a29-03c7-4e5b-b76c-0fb56d590d58" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bdb6926e-2f8e-eda9-755f-ab16fbd016c0" executionId="f3f1b4b0-3a80-4e3a-9018-3e19a4a79cb3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="148f590a-65f0-1473-8ab0-3d14f23dec54" executionId="26ba9c22-1a8e-4087-af18-140d94f45aa5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="80e854c1-7201-26b5-1388-e69e516f174e" executionId="341e5f75-e993-43b9-90c8-0468da8822ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c9ee2d88-b291-4070-03e6-0d53ad0a9a15" executionId="1a9cdd00-96fd-4246-afe5-d333d73565df" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b4471b5b-09b3-07f7-949a-0a0098c4150d" executionId="3ce284dc-467a-4f42-82f8-ea2b62f353ae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f0e415b5-ef4e-1d1c-b025-12241eb4db94" executionId="feff95ff-514a-4dd2-ac0b-3aa4b6c5f7d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c5386cab-c817-6cbb-2e49-4da8639ac328" executionId="116b58e7-be7d-4900-862b-ac6d21368e15" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5faca7ce-b065-a5a4-14e0-48a86751e346" executionId="249e1071-789d-4636-984c-9a560162fae6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e3794645-f604-84bd-b799-5ac0e1440810" executionId="f45b5317-06f2-4ab2-b2fa-5cc0b351644b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="710c9779-f62d-1f77-2688-42ff8ec93d2a" executionId="c98c0e7d-3170-4cd1-b9c1-6cfd3967ea70" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="45bd0792-a1a3-b253-ea29-eda3738dd642" executionId="7ab3bebb-c225-4d59-820f-683b03ea672e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a6746aa-0428-f98b-1b20-edb4b28616f0" executionId="3bf75bb6-1251-442e-acaa-f7a0f05a5a3b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="94867f1e-8fff-c59e-9cf3-325acb021e58" executionId="9333e548-8bf1-4cd6-b782-882886754acb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c6246919-3497-9b55-fc42-b05a153ce7ad" executionId="739acd70-cdcb-42e3-87ea-f5da661431e5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fdc6c8af-fb6d-3c26-1366-f72128e4bf72" executionId="a4ae5437-d538-4207-b737-d1b6b71618ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b222039-d203-f5c6-59ea-d164ca934cb4" executionId="84655f8b-4add-4570-84ea-1f95dd790ed5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aabddcf5-d09f-3459-a492-43af21173754" executionId="8e923742-2061-41df-afb2-35f9067432cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d152d73c-5a90-39cd-9013-6ce423aaedc5" executionId="08627b84-2a2d-41b2-b24d-7922ec1af955" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5c81aa7f-39e8-a71f-c755-c19f64436a68" executionId="540107d2-eb83-46eb-aeaa-c67720289a9c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e186b645-e4e8-4add-6847-aec11100357b" executionId="2e8c64b7-ac80-4501-a515-f2679cd54e84" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4866c3c6-2e08-5e64-ca9a-b7a29ecd8a95" executionId="d664bb85-857c-4ace-acc2-c6a586033d81" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="39b4d48f-5f95-8404-5202-94257819073a" executionId="4e77703a-0c2d-4c83-9932-9b716e96bc2c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a8178bfb-beb9-2754-10e1-068b95743016" executionId="8896b14f-e580-42c9-aed1-3844d3410d01" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0e102935-b598-af06-b82b-7cc44e06ac46" executionId="f89b4be9-24dd-40e2-8c3a-d22d94717788" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2b9dd32d-057b-0cb8-0c55-b875f8c916f6" executionId="5f80d26d-6ca5-46c3-931c-54c55feab1a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aab52707-e5c2-3cb2-57c8-5be9fbb36563" executionId="963b53e6-a354-47a3-8361-ff54ea43fc1f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bfe9574a-b814-32f5-6577-4683501ad890" executionId="2abe1497-56ce-4ce2-b51b-55d50de28f3a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7732759a-dcf6-3c46-73d6-a4c5505180cd" executionId="dc228969-c257-41c2-b5cf-9211481f912a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="47" executed="47" passed="40" failed="7" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.24]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.47]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.50]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.55]       Assert.Equal() Failure: Values are not within 10 decimal places&#xD;
+[xUnit.net 00:00:02.55]       Expected: 180 (rounded from 180)&#xD;
+[xUnit.net 00:00:02.55]       Actual:   -0 (rounded from -0)&#xD;
+[xUnit.net 00:00:02.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.55]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs(29,0): at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Double index, Double extinction, Double angle)&#xD;
+[xUnit.net 00:00:02.55]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:02.55]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:02.55]       Assert.Equal() Failure: Values are not within 10 decimal places&#xD;
+[xUnit.net 00:00:02.55]       Expected: 175.7690743675 (rounded from 175.76907436745773)&#xD;
+[xUnit.net 00:00:02.55]       Actual:   122.13631032959999 (rounded from 122.13631032957872)&#xD;
+[xUnit.net 00:00:02.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.55]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs(29,0): at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Double index, Double extinction, Double angle)&#xD;
+[xUnit.net 00:00:02.55]            at InvokeStub_SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Object, Span`1)&#xD;
+[xUnit.net 00:00:02.55]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:02.55]       Assert.Equal() Failure: Values are not within 10 decimal places&#xD;
+[xUnit.net 00:00:02.55]       Expected: 158.1002499338 (rounded from 158.10024993377692)&#xD;
+[xUnit.net 00:00:02.55]       Actual:   143.500265337 (rounded from 143.50026533704028)&#xD;
+[xUnit.net 00:00:02.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.55]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs(29,0): at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Double index, Double extinction, Double angle)&#xD;
+[xUnit.net 00:00:02.55]            at InvokeStub_SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Object, Span`1)&#xD;
+[xUnit.net 00:00:02.55]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:02.55]       Assert.Equal() Failure: Values are not within 10 decimal places&#xD;
+[xUnit.net 00:00:02.55]       Expected: 179.71439828609999 (rounded from 179.71439828611071)&#xD;
+[xUnit.net 00:00:02.55]       Actual:   13.7949725601 (rounded from 13.794972560146329)&#xD;
+[xUnit.net 00:00:02.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.55]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs(29,0): at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Double index, Double extinction, Double angle)&#xD;
+[xUnit.net 00:00:02.55]            at InvokeStub_SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Object, Span`1)&#xD;
+[xUnit.net 00:00:02.55]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:02.55]       Assert.Equal() Failure: Values are not within 10 decimal places&#xD;
+[xUnit.net 00:00:02.55]       Expected: 166.73847438070001 (rounded from 166.73847438067136)&#xD;
+[xUnit.net 00:00:02.55]       Actual:   160.3397879611 (rounded from 160.33978796105137)&#xD;
+[xUnit.net 00:00:02.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.55]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs(29,0): at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Double index, Double extinction, Double angle)&#xD;
+[xUnit.net 00:00:02.55]            at InvokeStub_SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(Object, Span`1)&#xD;
+[xUnit.net 00:00:02.55]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:02.58]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:02.58]       Expected: 4&#xD;
+[xUnit.net 00:00:02.58]       Actual:   2&#xD;
+[xUnit.net 00:00:02.58]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.58]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs(89,0): at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.WrappedTransmissionHasGapsInsteadOfVerticalLinesAndZeroReflectionHasNoPhase()&#xD;
+[xUnit.net 00:00:02.58]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:02.58]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:02.74]       Assert.Equal() Failure: Values are not within 7 decimal places&#xD;
+[xUnit.net 00:00:02.74]       Expected: 163.8956968 (rounded from 163.89569678056174)&#xD;
+[xUnit.net 00:00:02.74]       Actual:   163.89539579999999 (rounded from 163.895395753)&#xD;
+[xUnit.net 00:00:02.74]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.74]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\SurfaceCoatingPhaseTests.cs(115,0): at OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.SavedMirrorDesignUsesBothPhysicalPolarizationsAcrossTheFullAngleSweep()&#xD;
+[xUnit.net 00:00:02.74]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:02.74]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:03.05]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-02T10:26:48.6410547+08:00">
+        <Text>[xUnit.net 00:00:02.55]     OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 1.5, extinction: 0, angle: 75) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-02T10:26:48.6435028+08:00">
+        <Text>[xUnit.net 00:00:02.55]     OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 75) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-02T10:26:48.6436600+08:00">
+        <Text>[xUnit.net 00:00:02.55]     OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.20000000000000001, extinction: 4, angle: 40) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-02T10:26:48.6444878+08:00">
+        <Text>[xUnit.net 00:00:02.55]     OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 89) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-02T10:26:48.6445332+08:00">
+        <Text>[xUnit.net 00:00:02.55]     OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 35) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-02T10:26:48.6814232+08:00">
+        <Text>[xUnit.net 00:00:02.58]     OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.WrappedTransmissionHasGapsInsteadOfVerticalLinesAndZeroReflectionHasNoPhase [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-02T10:26:48.8330454+08:00">
+        <Text>[xUnit.net 00:00:02.74]     OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.SavedMirrorDesignUsesBothPhysicalPolarizationsAcrossTheFullAngleSweep [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

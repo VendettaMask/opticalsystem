@@ -485,7 +485,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             case SourceVolumeCylinderParameters p:
                 Source(p); Field("radiusX", "X 半径 (mm)", p.RadiusXMillimeters); Field("radiusY", "Y 半径 (mm)", p.RadiusYMillimeters);
                 Field("length", "轴向长度 (mm)", p.LengthMillimeters); Field("cone", "兼容圆锥半角 (°)", p.AngularHalfAngleDegrees);
-                VolumeSourceDistribution(p.AngularDistribution); break;
+                VolumeSourceDistribution(p.AngularDistribution);
+                Field("surfaceOnly", "仅柱侧面发射", p.SurfaceOnly); Field("frontOrigin", "前端为参考点", p.FrontOrigin); break;
             case TorusSurfaceParameters p:
                 Field("major", "旋转半径 (mm)", p.Surface.MajorRadius); Field("minor", "截面半径 (mm)", p.Surface.MinorRadius);
                 Field("start", "起始角 (°)", p.Surface.StartDegrees); Field("stop", "结束角 (°)", p.Surface.StopDegrees);
@@ -512,6 +513,10 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Field("z1", "前端 Z (mm)", p.Shell.Z1); Field("r1", "前端半径 (mm)", p.Shell.R1);
                 Field("z2", "后端 Z (mm)", p.Shell.Z2); Field("r2", "后端半径 (mm)", p.Shell.R2);
                 Field("behavior", "交互", p.Shell.Behavior); break;
+            case CylindricalSurfaceParameters p:
+                Field("radius", "曲率半径 (mm)", p.Surface.Radius); Field("conic", "圆锥系数", p.Surface.Conic);
+                Field("ax", "X 外半宽 (mm)", p.Surface.HalfWidthX); Field("ay", "Y 外半宽 (mm)", p.Surface.HalfWidthY);
+                Field("behavior", "交互", p.Surface.Behavior); break;
             case ConicSurfaceParameters p:
                 Field("radius", "曲率半径 (mm)", p.Surface.Radius); Field("conic", "圆锥系数", p.Surface.Conic);
                 Field("ax", "X 外半宽 (mm)", p.Surface.OuterX); Field("ay", "Y 外半宽 (mm)", p.Surface.OuterY);
@@ -536,6 +541,9 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 AddAssemblyProperties(p);
                 break;
             case StandardLensParameters p:
+                Field("materialSource","材料引用对象（0 为独立）",p.MaterialSourceId is {} materialId?_service.GetDocument().Objects.ToList().FindIndex(o=>o.Id==materialId)+1:0);
+                if(p.Toroid is null&&p.Fresnel is null)Field("innerRadius","内半径 (mm)",p.InnerRadiusMillimeters);
+                Field("behavior","交互",p.Behavior);
                 Field("frontRadius", "前半径 (mm)", p.FrontRadiusMillimeters); Field("backRadius", "后半径 (mm)", p.BackRadiusMillimeters);
                 Field("frontConic", "前圆锥系数", p.FrontConic); Field("backConic", "后圆锥系数", p.BackConic);
                 Field("thickness", "中心厚度 (mm)", p.CenterThicknessMillimeters);
@@ -546,7 +554,9 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                     Field("frontClear", "前净半径 (mm)", p.FrontClearRadius ?? p.SemiDiameterMillimeters);
                     Field("backClear", "后净半径 (mm)", p.BackClearRadius ?? p.BackMechanicalRadius ?? p.SemiDiameterMillimeters);
                 }
-                Field("material", "材料", p.Material); break;
+                Field("material", "材料", p.Material);
+                ControlAvailability.Set(_fields["material"],p.MaterialSourceId is null,"材料由引用对象驱动；设为 0 后可独立编辑。");
+                ControlAvailability.Set(_fields["behavior"],p.MaterialSourceId is null,"材料引用的透镜保持折射交互。");break;
             case MeshObjectParameters p:
                 Field("behavior", "交互", p.Behavior); Field("material", "材料", p.Material); Field("twoSided", "双面相交", p.TwoSided);
                 _parameters.Children.Add(new TextBlock
@@ -733,7 +743,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         SourceRadialParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), Samples = RadialSamples("samples"), XHalfWidth = D("rx"), YHalfWidth = D("ry") },
         SourceVolumeRectangleParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WidthMillimeters = D("width"), HeightMillimeters = D("height"), DepthMillimeters = D("depth"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialVolumeSourceAngularDistribution>("angularDistribution") },
         SourceVolumeEllipseParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), SemiAxisXMillimeters = D("semiX"), SemiAxisYMillimeters = D("semiY"), SemiAxisZMillimeters = D("semiZ"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialVolumeSourceAngularDistribution>("angularDistribution") },
-        SourceVolumeCylinderParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), RadiusXMillimeters = D("radiusX"), RadiusYMillimeters = D("radiusY"), LengthMillimeters = D("length"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialVolumeSourceAngularDistribution>("angularDistribution") },
+        SourceVolumeCylinderParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), RadiusXMillimeters = D("radiusX"), RadiusYMillimeters = D("radiusY"), LengthMillimeters = D("length"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialVolumeSourceAngularDistribution>("angularDistribution"), SurfaceOnly = B("surfaceOnly"), FrontOrigin = B("frontOrigin") },
         TorusSurfaceParameters p => p with { Surface = p.Surface with { MajorRadius = D("major"), MinorRadius = D("minor"),
             StartDegrees = D("start"), StopDegrees = D("stop"), Behavior = (Core.NonSequential.NonSequentialSurfaceBehavior)E<NonSequentialSurfaceBehavior>("behavior"), Solid = B("solid"), Material = S("material") } },
         BooleanSolidParameters p => p with {Solid=new Core.NonSequential.BooleanSolidParameters(S("booleanExpression"),
@@ -752,6 +762,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         ConeShellParameters p => p with { Shell = p.Shell with {
             Z1 = D("z1"), R1 = D("r1"), Z2 = D("z2"), R2 = D("r2"),
             Behavior = E<OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBehavior>("behavior") } },
+        CylindricalSurfaceParameters p => p with { Surface = p.Surface with { Radius = D("radius"), Conic = D("conic"),
+            HalfWidthX = D("ax"), HalfWidthY = D("ay"), Behavior = (Core.NonSequential.NonSequentialSurfaceBehavior)E<NonSequentialSurfaceBehavior>("behavior") } },
         ConicSurfaceParameters p => p with { Surface = p.Surface with { Radius = D("radius"), Conic = D("conic"),
             OuterX = D("ax"), OuterY = D("ay"), InnerX = D("ix"), InnerY = D("iy"),
             Behavior = E<OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBehavior>("behavior") } },
@@ -763,7 +775,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         StandardLensParameters p => p with { FrontRadiusMillimeters = D("frontRadius"), BackRadiusMillimeters = D("backRadius"), FrontConic = D("frontConic"), BackConic = D("backConic"), CenterThicknessMillimeters = D("thickness"), SemiDiameterMillimeters = D("semiDiameter"), Material = S("material"),
             FrontClearRadius = p.Toroid is not null || p.Fresnel is not null ? p.FrontClearRadius : D("frontClear") == D("semiDiameter") ? null : D("frontClear"),
             BackClearRadius = p.Toroid is not null || p.Fresnel is not null ? p.BackClearRadius : D("backClear") == D("backMechanical") ? null : D("backClear"),
-            BackMechanicalRadius = p.Toroid is not null || p.Fresnel is not null ? p.BackMechanicalRadius : D("backMechanical") == D("semiDiameter") ? null : D("backMechanical") },
+            BackMechanicalRadius = p.Toroid is not null || p.Fresnel is not null ? p.BackMechanicalRadius : D("backMechanical") == D("semiDiameter") ? null : D("backMechanical"),
+            InnerRadiusMillimeters=p.Toroid is not null||p.Fresnel is not null?p.InnerRadiusMillimeters:D("innerRadius"),Behavior=E<NonSequentialSurfaceBehavior>("behavior"),MaterialSourceId=LensMaterialSource() },
         MeshObjectParameters p => p with { Behavior = E<NonSequentialSurfaceBehavior>("behavior"), Material = S("material"), TwoSided = B("twoSided") },
         DetectorRectangleParameters p => p with { WidthMillimeters = D("width"), HeightMillimeters = D("height"), PixelsX = I("pixelsX"), PixelsY = I("pixelsY"), FrontOnly = B("frontOnly"), Absorb = B("absorb"), NormalizeCoherentPower = B("normalizeCoherent"), PsfWavelengthNumber = I("psfWave"),
             AngularXMinDegrees = D("angleXMin"), AngularXMaxDegrees = D("angleXMax"), AngularYMinDegrees = D("angleYMin"), AngularYMaxDegrees = D("angleYMax"),
@@ -841,6 +854,13 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         try { if (CurrentSelectionRow() is ObjectRow row) action(row); }
         catch (Exception error) { _summary.Text = error.Message; }
     }
+    private Guid? LensMaterialSource()
+    {
+        var number=I("materialSource");if(number==0)return null;var objects=_service.GetDocument().Objects;
+        if(number<1||number>objects.Count)throw new InvalidDataException("透镜材料引用无效。");
+        return objects[number-1].Id;
+    }
+
     private Guid ArrayTemplate()
     {
         var rows=_service.GetDocument().Objects;var number=I("arrayTemplate");

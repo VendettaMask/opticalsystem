@@ -243,6 +243,8 @@ internal static partial class OpticalDrawingRendererCore
                 area,
                 dimension,
                 upperSurface: index % 2 == 0,
+                leftSide: index == 0,
+                leftLabelRight: leftEdge - 44,
                 indication: IsLegacyGb1991(sheet.Standard) ? Gb1991RadiusIndication(geometry.Surface) : null);
             DrawText(canvas, $"S{index + 1}", geometry.Vertex, centerY - 7, 7.2f, SKTextAlign.Center, true);
         }

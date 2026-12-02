@@ -1446,6 +1446,12 @@
     "Japanese": "PV 光路差"
   },
   {
+    "Source": "Phase convention",
+    "Chinese": "相位约定",
+    "English": "Phase convention",
+    "Japanese": "位相規約"
+  },
+  {
     "Source": "Physical Optics Propagation",
     "Chinese": "物理光学传播",
     "English": "Physical Optics Propagation",
@@ -2022,6 +2028,12 @@
     "Japanese": "TRAR（主光線基準の動径収差）"
   },
   {
+    "Source": "Tangential E, exp(+iωt)",
+    "Chinese": "切向电场，exp(+iωt)",
+    "English": "Tangential E, exp(+iωt)",
+    "Japanese": "接線電場、exp(+iωt)"
+  },
+  {
     "Source": "Timeout (ms, 0=50000)",
     "Chinese": "超时（ms，0=50000）",
     "English": "Timeout (ms, 0=50000)",
@@ -2164,6 +2176,12 @@
     "Chinese": "X 偏心 ({0})",
     "English": "X Decenter ({0})",
     "Japanese": "X 偏心 ({0})"
+  },
+  {
+    "Source": "X 偏移 ({0})",
+    "Chinese": "X 偏移 ({0})",
+    "English": "X offset ({0})",
+    "Japanese": "X オフセット ({0})"
   },
   {
     "Source": "X 像素",
@@ -2448,6 +2466,12 @@
     "Japanese": "Y 偏心 ({0})"
   },
   {
+    "Source": "Y 偏移 ({0})",
+    "Chinese": "Y 偏移 ({0})",
+    "English": "Y offset ({0})",
+    "Japanese": "Y オフセット ({0})"
+  },
+  {
     "Source": "Y 像素",
     "Chinese": "Y 像素",
     "English": "Y Pixels",
@@ -2662,6 +2686,12 @@
     "Chinese": "Z 倾斜 (°)",
     "English": "Z Tilt (°)",
     "Japanese": "Z 傾斜 (°)"
+  },
+  {
+    "Source": "Z 偏移 ({0})",
+    "Chinese": "Z 偏移 ({0})",
+    "English": "Z offset ({0})",
+    "Japanese": "Z オフセット ({0})"
   },
   {
     "Source": "Z 半轴 (mm)",
@@ -4498,6 +4528,12 @@
     "Chinese": "仅显示最严重的 N 项（0=全部）",
     "English": "Show Worst N Only (0=all)",
     "Japanese": "最悪のN項目のみ表示（0=すべて）"
+  },
+  {
+    "Source": "仅柱侧面发射",
+    "Chinese": "仅柱侧面发射",
+    "English": "Emit from lateral surface only",
+    "Japanese": "円柱側面からのみ放射"
   },
   {
     "Source": "仅正面",
@@ -7884,6 +7920,12 @@
     "Japanese": "従来の均一円錐"
   },
   {
+    "Source": "内半径 (mm)",
+    "Chinese": "内半径 (mm)",
+    "English": "Inner radius (mm)",
+    "Japanese": "内半径 (mm)"
+  },
+  {
     "Source": "内容",
     "Chinese": "包含内容",
     "English": "Contents",
@@ -8478,6 +8520,18 @@
     "Japanese": "カテゴリ："
   },
   {
+    "Source": "分行对照",
+    "Chinese": "分行对照",
+    "English": "Separate rows",
+    "Japanese": "行別比較"
+  },
+  {
+    "Source": "分行左对齐",
+    "Chinese": "分行左对齐",
+    "English": "Rows aligned left",
+    "Japanese": "行ごとに左揃え"
+  },
+  {
     "Source": "分裂模式",
     "Chinese": "分裂模式",
     "English": "Splitting Mode",
@@ -8734,6 +8788,12 @@
     "Chinese": "前端 Z (mm)",
     "English": "Front Z (mm)",
     "Japanese": "前端 Z (mm)"
+  },
+  {
+    "Source": "前端为参考点",
+    "Chinese": "前端为参考点",
+    "English": "Front end as reference",
+    "Japanese": "前端を基準点にする"
   },
   {
     "Source": "前端半径 (mm)",
@@ -10108,6 +10168,12 @@
     "Chinese": "变量类型",
     "English": "Variable Type",
     "Japanese": "変数タイプ"
+  },
+  {
+    "Source": "叠加显示",
+    "Chinese": "叠加显示",
+    "English": "Overlay",
+    "Japanese": "重ね合わせ"
   },
   {
     "Source": "口径/厚度比",
@@ -15354,6 +15420,12 @@
     "Japanese": "すべての構成"
   },
   {
+    "Source": "所有结构共用观察方向与比例，分行显示仅改变绘图位置。",
+    "Chinese": "所有结构共用观察方向与比例，分行显示仅改变绘图位置。",
+    "English": "All configurations share the view direction and scale; separate rows change display positions only.",
+    "Japanese": "全構成で視点と倍率を共有し、行別表示では描画位置のみを変更します。"
+  },
+  {
     "Source": "所有面（当前系统）",
     "Chinese": "所有面（当前系统）",
     "English": "All Surfaces (Current System)",
@@ -16168,6 +16240,12 @@
     "Chinese": "按级次表分裂",
     "English": "Split by order table",
     "Japanese": "次数表で分割"
+  },
+  {
+    "Source": "按结构偏移",
+    "Chinese": "按结构偏移",
+    "English": "Offset by configuration",
+    "Japanese": "構成ごとにオフセット"
   },
   {
     "Source": "按结构描述生成新处方",
@@ -19158,6 +19236,24 @@
     "Japanese": "材料ライブラリ"
   },
   {
+    "Source": "材料引用对象（0 为独立）",
+    "Chinese": "材料引用对象（0 为独立）",
+    "English": "Material source object (0 = independent)",
+    "Japanese": "材質参照オブジェクト（0＝独立）"
+  },
+  {
+    "Source": "材料引用的透镜保持折射交互。",
+    "Chinese": "材料引用的透镜保持折射交互。",
+    "English": "Lenses with a material reference retain refractive interaction.",
+    "Japanese": "材質を参照するレンズは屈折相互作用を維持します。"
+  },
+  {
+    "Source": "材料引用需要此前定义的折射透镜，引用对象与目标均须保留折射交互。",
+    "Chinese": "材料引用需要此前定义的折射透镜，引用对象与目标均须保留折射交互。",
+    "English": "A material reference requires an earlier lens; both source and target must remain refractive.",
+    "Japanese": "材質参照は前方のレンズを指定し、参照元と対象の両方を屈折に保つ必要があります。"
+  },
+  {
     "Source": "材料快照已更新，仅影响此实验；请选择用途或替换所选膜层，然后重新计算。",
     "Chinese": "材料快照已更新，仅影响此实验；请选择用途或替换所选膜层，然后重新计算。",
     "English": "Material snapshot updated for this experiment only; choose a role or replace selected layers, then recalculate.",
@@ -19168,6 +19264,12 @@
     "Chinese": "材料来源与计算边界",
     "English": "Material Provenance and Calculation Limits",
     "Japanese": "材料の出典と計算範囲"
+  },
+  {
+    "Source": "材料由引用对象驱动；设为 0 后可独立编辑。",
+    "Chinese": "材料由引用对象驱动；设为 0 后可独立编辑。",
+    "English": "Material follows the source object; set its number to 0 to edit independently.",
+    "Japanese": "材質は参照元に従います。番号を0にすると独立して編集できます。"
   },
   {
     "Source": "材料符号已修改，请重新预览。",
@@ -19432,6 +19534,12 @@
     "Chinese": "查看镀膜结果",
     "English": "View Coating Results",
     "Japanese": "コーティング結果を表示"
+  },
+  {
+    "Source": "柱面薄壳",
+    "Chinese": "柱面薄壳",
+    "English": "Cylindrical sheet",
+    "Japanese": "シリンドリカル面"
   },
   {
     "Source": "标准",
@@ -22182,6 +22290,12 @@
     "Japanese": "輪帯"
   },
   {
+    "Source": "环形或非折射透镜的复合剖面、相位与逐面膜尚未接通。",
+    "Chinese": "环形或非折射透镜的复合剖面、相位与逐面膜尚未接通。",
+    "English": "Compound profiles, phase and face coatings are not supported for annular or non-refractive lenses yet.",
+    "Japanese": "環状または非屈折レンズの複合形状、位相、面別コーティングは未対応です。"
+  },
+  {
     "Source": "玻璃",
     "Chinese": "玻璃",
     "English": "Glass",
@@ -23980,6 +24094,12 @@
     "Chinese": "结构尝试已到上限",
     "English": "Structure Trial Limit Reached",
     "Japanese": "構成試行上限に到達"
+  },
+  {
+    "Source": "结构排列",
+    "Chinese": "结构排列",
+    "English": "Configuration arrangement",
+    "Japanese": "構成の配置"
   },
   {
     "Source": "结构搜索",
@@ -28434,6 +28554,18 @@
     "Japanese": "透過率計算"
   },
   {
+    "Source": "透镜材料引用无效。",
+    "Chinese": "透镜材料引用无效。",
+    "English": "Invalid lens material reference.",
+    "Japanese": "レンズ材質の参照が無効です。"
+  },
+  {
+    "Source": "透镜的内半径或交互类型无效。",
+    "Chinese": "透镜的内半径或交互类型无效。",
+    "English": "Invalid lens inner radius or interaction type.",
+    "Japanese": "レンズの内半径または相互作用タイプが無効です。"
+  },
+  {
     "Source": "透镜阵列",
     "Chinese": "透镜阵列",
     "English": "Lens array",
@@ -29662,6 +29794,12 @@
     "Chinese": "零件名称",
     "English": "Part Name",
     "Japanese": "部品名"
+  },
+  {
+    "Source": "零偏移按共同坐标叠加；偏移和分行只改变显示，不修改模型。",
+    "Chinese": "零偏移按共同坐标叠加；偏移和分行只改变显示，不修改模型。",
+    "English": "Zero offset overlays the common coordinates; offsets and rows affect display only, without changing the model.",
+    "Japanese": "オフセットがゼロの場合は共通座標で重ねます。オフセットと行分けは表示のみを変更し、モデルは変更しません。"
   },
   {
     "Source": "需要 1–256 个实体表面（不含物面和像面）。",

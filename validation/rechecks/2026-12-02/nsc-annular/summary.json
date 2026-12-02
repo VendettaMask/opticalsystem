@@ -1,0 +1,75 @@
+{
+  "Date": "2026-12-02",
+  "Scope": "Annular conic lens boundaries, live lens material references and reflective/absorbing native solids",
+  "Files": 106,
+  "PureFiles": 64,
+  "PreviousExecutablePureFiles": 29,
+  "ExecutablePureFiles": 30,
+  "PendingPureFiles": 34,
+  "OriginalSourceHashesMatched": 106,
+  "PreviousExecutableImportsPreserved": true,
+  "NewExecutableFiles": [
+    "Fresnel Lenses/A complex Fresnel lens with individually controllable rings.zmx"
+  ],
+  "OriginalGeometryOnlyControl": {
+    "File": "A complex Fresnel lens with individually controllable rings.zmx",
+    "SourceSha256": "268ED9C81F239492724FF222B3D89CF3A0EC2B7F263210666AD5F86FD7DC82E4",
+    "SavedSourceRays": 0,
+    "Rings": 5,
+    "IndependentFormalRays": 80,
+    "PhysicalBoundaryHits": 160,
+    "MaterialLinks": 4
+  },
+  "Tests": {
+    "FinalScope": 317,
+    "Passed": 317,
+    "Failed": 0,
+    "Skipped": 0,
+    "NewFeatureCases": 19,
+    "Filter": "FullyQualifiedName~NonSequentialCommonTrace|FullyQualifiedName~NonSequentialBulkScatterTests|FullyQualifiedName~NonSequentialDetectorMirroring|FullyQualifiedName~NonSequentialDetectorAnglesTests|FullyQualifiedName~NonSequentialHuygensPsf|FullyQualifiedName~NonSequentialFieldViewTests|FullyQualifiedName~NonSequentialFieldViewerWindowTests|FullyQualifiedName~NonSequentialNativeColor|FullyQualifiedName~NonSequentialImport|FullyQualifiedName~NonSequentialExampleTests|FullyQualifiedName~NonSequentialDocumentTests|FullyQualifiedName~NonSequentialIdealCoatingImportTests|FullyQualifiedName~NonSequentialPolarizationTests|FullyQualifiedName~NonSequentialGaussianScatteringTests|FullyQualifiedName~NonSequentialSceneSettings|FullyQualifiedName~NonSequentialTemporalCoherenceTests|FullyQualifiedName~NonSequentialParametricGeometry|FullyQualifiedName~StarOptProject|FullyQualifiedName~NonSequentialSourceEditing|FullyQualifiedName~NonSequentialBoolean|FullyQualifiedName~NonSequentialMesh|FullyQualifiedName~NonSequentialMixed|FullyQualifiedName~NonSequentialRayTracerTests|FullyQualifiedName~NonSequentialAnnularLens"
+  },
+  "BinaryIdentities": {
+    "OpticalSystemDesign.Core.dll": {
+      "ProductSha256": "bf8d9d74257080283503d8323db6e65230427802ad2f3c5cddf1c6e92da75591",
+      "TestSha256": "bf8d9d74257080283503d8323db6e65230427802ad2f3c5cddf1c6e92da75591",
+      "Equal": true
+    },
+    "OpticalSystemDesign.Application.dll": {
+      "ProductSha256": "fd46b6e85d96dc6113e1059f6455779ebca884b59af07fb1646215835bc49f23",
+      "TestSha256": "fd46b6e85d96dc6113e1059f6455779ebca884b59af07fb1646215835bc49f23",
+      "Equal": true
+    },
+    "OpticalSystemDesign.App.dll": {
+      "ProductSha256": "bc7ca8b029988ead15c0702126c2c4d19ae19b8de570f5a9a0266155a29681e0",
+      "TestSha256": "bc7ca8b029988ead15c0702126c2c4d19ae19b8de570f5a9a0266155a29681e0",
+      "Equal": true
+    }
+  },
+  "ReleaseVerify": {
+    "Action": "ScopedVerify",
+    "Method": "Normal build lock and read-only product/test payload handles",
+    "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+    "BuiltUtc": "2026-12-02T02:28:48.7683731Z",
+    "Samples": 95,
+    "Windows": 464,
+    "InputsSha256": "4ea6f9403471086a66b90e9059fa038e259af54d8071b46881ec2fc8e327b414",
+    "AfterInputsSha256": "4ea6f9403471086a66b90e9059fa038e259af54d8071b46881ec2fc8e327b414",
+    "SourcesUnchanged": true,
+    "TestExit": 0
+  },
+  "ProjectFeatureVersion": 52,
+  "ContainerVersion": 2,
+  "DatabaseFormatChanged": false,
+  "FullPrecisionMatrixRun": false,
+  "IndependentVendorNumericalParity": "Not captured",
+  "ManagedCpu": true,
+  "UserApplicationControlled": false,
+  "KnownLimits": [
+    "Original new file has zero saved sources; 80 independent control rays are separate from its original trace.",
+    "Annular native import supports 26 parameters, conic terms and identical front/back inner and outer radii with positive vertex thickness.",
+    "Nonzero high-order coefficients and extra mechanical-edge definitions remain blocked.",
+    "Live material references require preceding refractive StandardLens objects; model/offset solves and other donor types remain blocked.",
+    "Reflective/absorbing cylinder import currently requires equal front/back radii.",
+    "Unconnected compound-profile/phase/coating combinations and mixed sequential ports reject the new fields."
+  ]
+}

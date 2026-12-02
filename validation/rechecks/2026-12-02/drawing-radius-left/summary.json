@@ -1,0 +1,31 @@
+{
+  "passed": 39,
+  "failed": 0,
+  "skipped": 0,
+  "actualElements": 7,
+  "standards": 2,
+  "nativePreviews": 14,
+  "pdfExports": 14,
+  "unchangedPrescriptionSummarySha256": "c3468a72fef146fa888bc60b80c5477114eedd5d122e1d46f90874ee291d13a9",
+  "binaryIdentity": {
+    "OpticalSystemDesign.Core": {
+      "product": "551bc056616fb96e2fbe5c08b3c4fd4b66ba76b92050090afba8e648d36259c4",
+      "tested": "551bc056616fb96e2fbe5c08b3c4fd4b66ba76b92050090afba8e648d36259c4"
+    },
+    "OpticalSystemDesign.Application": {
+      "product": "8d3c7a68663dd897ad36ce02f12e662a56852f544d9857ee385143fa94f480e1",
+      "tested": "8d3c7a68663dd897ad36ce02f12e662a56852f544d9857ee385143fa94f480e1"
+    },
+    "OpticalSystemDesign.App": {
+      "product": "909b1cbffca815452a60b5773c0b3482a152e65365a86fdfe916ced423de11bd",
+      "tested": "909b1cbffca815452a60b5773c0b3482a152e65365a86fdfe916ced423de11bd"
+    }
+  },
+  "release": {
+    "ProductVersion": "1.0.4+5f36c5ad63a72ceef51ef4daecf09fe8548c8022",
+    "BuiltUtc": "2026-12-02T01:31:41.7000022Z",
+    "Samples": 95,
+    "Windows": 464
+  },
+  "scope": "Front-surface radius labels on the left outside the diameter dimension. Physical geometry, radius/tolerance, typography and scale preserved. No full optical precision matrix."
+}

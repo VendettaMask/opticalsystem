@@ -1,5 +1,9 @@
 # 计算公式附录
 
+## 非序列圆锥柱面与管状发射（2026-12-02）
+
+矩形柱面沿 X 不变，在局部 YZ 平面满足 `c y² + (1+k)c z² - 2z = 0`（c=1/R；R=0 为平面）。物理解取顶点分支，法线正比于 `(0,-cy,1-(1+k)cz)`，以真实 X／Y 半宽裁切；反射继续使用向量反射公式。二次式 `At²+Bt+C=0` 通过 `q/A`、`C/q` 两根保留近平面精度，远端圆锥分支不作为有效面。椭圆管侧面 `(a cosθ,b sinθ,z)` 的面积元正比于 `sqrt(a²sin²θ+b²cos²θ) dθ dz`；圆管退化为均匀角度和轴向采样。发射方向的均匀立体角独立于表面法线，前端原点仅平移轴向坐标。见[控制及来源](../validation/rechecks/2026-12-02/nsc-surface/README.md)。
+
 本文件由指南公式定义生成，适用条件、变量与单位见[计算指南](COMPUTATION_GUIDE.md)及软件内对应章节。公式为数学排版；软件使用预先生成的矢量轮廓，PDF 复用同一资源。
 
 ## 材料色散与单位换算
@@ -197,6 +201,8 @@ $$
 $$
 
 ## 薄膜相位与稳定反射递推
+
+共享薄膜求解器使用 `n+ik`、`exp(-iωt)` 及正交光线基底 `p=s×direction`。表面镀膜“相位随入射角”图表和数据表使用切向电场、`exp(+iωt)`：反射 S 为 `arg(conj(r_s))`，反射 P 为 `arg(conj(-r_p))`；透射为 `-TransmissionPhaseRadians`。显示主值区间为 `(-180°,180°]`，零反射幅度不定义相位，跨越 180° 分支跳变时断线。此转换不改变正式追迹、Jones 传输、功率或递推公式；图表提供薄膜场相位，不新增膜厚到 ray-equivalent 的相位换算。定义与独立解析控制见[本次专项记录](../validation/rechecks/2026-12-02/configuration-rows-phase/README.md)。
 
 $$
 \begin{aligned}\delta_j&=\frac{2\pi}{\lambda}\widetilde n_jd_j\cos\theta_j\\r_j&=\frac{r_{j,j+1}+r_{j+1}e^{2i\delta_j}}{1+r_{j,j+1}r_{j+1}e^{2i\delta_j}}\end{aligned}

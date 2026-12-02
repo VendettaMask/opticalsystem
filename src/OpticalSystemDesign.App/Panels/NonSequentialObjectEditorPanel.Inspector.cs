@@ -36,7 +36,7 @@ public sealed partial class NonSequentialObjectEditorPanel
         {
             var group = (child.Tag as string) switch
             {
-                "material" or "before" or "after" or "behavior" or "twoSided" => material,
+                "material" or "materialSource" or "before" or "after" or "behavior" or "twoSided" => material,
                 "pixelsX" or "pixelsY" => sampling,
                 "frontOnly" or "absorb" or "normalizeCoherent" or "psfWave" or "mirroring" => detection,
                 "mesh-info" => info,

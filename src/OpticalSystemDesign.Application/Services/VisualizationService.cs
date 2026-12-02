@@ -80,7 +80,7 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
                     new VisualizationSelectorOptionDto(
                         index,
                         $"{wavelength.Label}  {wavelength.Nanometers:0.####} nm")).ToArray(),
-                navigation.Count, navigation.ActiveIndex);
+                navigation.Count, navigation.ActiveIndex, optic.LensLengthUnit);
         }
     }
 

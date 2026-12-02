@@ -35,7 +35,8 @@ public enum NonSequentialObjectKind
     SourceFilament,
     MemsMirror,
     LensArray,
-    BooleanSolid
+    BooleanSolid,
+    CylindricalSurface
 }
 
 public enum NonSequentialSourceApertureShape
@@ -236,7 +237,8 @@ public sealed record SourceVolumeCylinderParameters(
     int WavelengthNumber,
     int LayoutRayCount,
     int AnalysisRayCount,
-    NonSequentialVolumeSourceAngularDistribution AngularDistribution = NonSequentialVolumeSourceAngularDistribution.LegacyForwardCone)
+    NonSequentialVolumeSourceAngularDistribution AngularDistribution = NonSequentialVolumeSourceAngularDistribution.LegacyForwardCone,
+    bool SurfaceOnly = false, bool FrontOrigin = false)
     : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
 
 public sealed record TorusSurfaceParameters(Core.NonSequential.TorusSurfaceParameters Surface) : NonSequentialObjectParameters;
@@ -244,6 +246,7 @@ public sealed record ConeShellParameters(Core.NonSequential.ConeShellParameters 
 public sealed record MemsMirrorParameters(Core.NonSequential.MemsMirrorParameters Mirrors) : NonSequentialObjectParameters;
 public sealed record LensArrayParameters(Core.NonSequential.LensArrayParameters Array) : NonSequentialObjectParameters;
 public sealed record BooleanSolidParameters(Core.NonSequential.BooleanSolidParameters Solid) : NonSequentialObjectParameters;
+public sealed record CylindricalSurfaceParameters(Core.NonSequential.CylindricalSurfaceParameters Surface) : NonSequentialObjectParameters;
 public sealed record ConicSurfaceParameters(Core.NonSequential.ConicSurfaceParameters Surface) : NonSequentialObjectParameters;
 
 public sealed record PlaneRectangleParameters(
@@ -288,6 +291,9 @@ public sealed record StandardLensParameters(
     Core.NonSequential.FresnelLensProfile? Fresnel=null) : NonSequentialObjectParameters
 {
     public double? BackMechanicalRadius { get; init; }
+    public double InnerRadiusMillimeters { get; init; }
+    public Guid? MaterialSourceId { get; init; }
+    public NonSequentialSurfaceBehavior Behavior { get; init; }
 }
 
 public sealed record MeshObjectParameters(
@@ -1524,7 +1530,8 @@ public sealed record VisualizationOptionsDto(
     IReadOnlyList<VisualizationSelectorOptionDto> Fields,
     IReadOnlyList<VisualizationSelectorOptionDto> Wavelengths,
     int ConfigurationCount = 1,
-    int ActiveConfigurationIndex = 0);
+    int ActiveConfigurationIndex = 0,
+    LensLengthUnit LensLengthUnit = LensLengthUnit.Millimeter);
 
 public sealed record VisualizationRequestDto(
     SceneDimension Dimension,

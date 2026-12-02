@@ -16,6 +16,7 @@ public static class NonSequentialDisplayGeometry
             Core.NonSequential.TorusSurfaceParameters torus => torus.Faces(),
             Core.NonSequential.ConeShellParameters shell => ConeShell(shell),
             Core.NonSequential.ConicSurfaceParameters sheet => ConicSheet(sheet),
+            CylindricalSurfaceParameters sheet => sheet.Faces(),
             PlaneRectangleParameters value => Plane(value.WidthMillimeters, value.HeightMillimeters),
             DetectorRectangleParameters value => Plane(value.WidthMillimeters, value.HeightMillimeters),
             SphereParameters value => Sphere(value.RadiusMillimeters),
@@ -50,7 +51,9 @@ public static class NonSequentialDisplayGeometry
             SourceVolumeEllipseParameters value => Ellipsoid(
                 value.SemiAxisXMillimeters, value.SemiAxisYMillimeters, value.SemiAxisZMillimeters),
             SourceVolumeCylinderParameters value => Cylinder(
-                value.RadiusXMillimeters, value.RadiusYMillimeters, value.LengthMillimeters),
+                value.RadiusXMillimeters, value.RadiusYMillimeters, value.LengthMillimeters)
+                .Where((_,i)=>!value.SurfaceOnly || i >= 2)
+                .Select(face=>face.Select(p=>p + new Vector3D(0,0,value.FrontOrigin ? value.LengthMillimeters/2 : 0)).ToArray()).ToArray(),
             _ => Array.Empty<Vector3D[]>()
         };
     }
@@ -268,6 +271,9 @@ public static class NonSequentialDisplayGeometry
             var next = (index + 1) % angular;
             faces.Add(new[] { frontRim[index], frontRim[next], backRim[next], backRim[index] });
         }
+        if(lens.InnerRadiusMillimeters>0)
+            for(var i=0;i<angular;i++)
+            {var next=(i+1)%angular;faces.Add([frontRings[0][next],frontRings[0][i],backRings[0][i],backRings[0][next]]);}
         return faces.ToArray();
 
         Vector3D[][] Rings(StandardGeometry geometry, double offset, double clear, double edge)
@@ -275,7 +281,7 @@ public static class NonSequentialDisplayGeometry
             var values = new Vector3D[radial + (clear < edge ? 2 : 1)][];
             for (var r = 0; r < values.Length; r++)
             {
-                var radius = r > radial ? edge : clear * r / radial;
+                var radius = r > radial ? edge : lens.InnerRadiusMillimeters+(clear-lens.InnerRadiusMillimeters)*r/radial;
                 values[r] = Enumerable.Range(0, angular).Select(index =>
                 {
                     var angle = 2 * Math.PI * index / angular;

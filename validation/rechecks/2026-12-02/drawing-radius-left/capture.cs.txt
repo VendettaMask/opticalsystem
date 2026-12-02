@@ -1,0 +1,31 @@
+using OpticalSystemDesign.App.Manufacturing;
+using OpticalSystemDesign.Application.Services;
+using System.Text.Json;
+
+var root = Path.GetFullPath(args[0]); var output = Path.GetFullPath(args[1]); Directory.CreateDirectory(output);
+var identities = new List<object>();
+foreach (var (name, relative) in new[] { ("double-gauss", "Objectives/Double Gauss 28 degree field.zmx"),
+    ("cooke", "Objectives/Cooke 40 degree field.zmx"), ("tessar", "Objectives/Tessar lens using vignetting factors.zmx") })
+{
+    using var app = WorkbenchApplication.Create("cooke");
+    await app.Documents.OpenAsync(Path.Combine(root, "src/OpticalSystemDesign.App/Assets/SequentialExamples", relative));
+    var elements = OpticalManufacturingModel.BuildDrawingElements(app.Prescription.GetSurfaces());
+    for (var i = 0; i < elements.Count; i++)
+    {
+        var element = elements[i];
+        if (i != 0 && !element.IsCemented && Math.Abs(element.FrontSurface.Radius - 35.951) > .001) continue;
+        var sheet = new OpticalDrawingSheet(element, OpticalDrawingPageSize.A4, "POSITION-CHECK", element.DisplayName,
+            "", "", "A", .02, -.02, .03, -.03, 100, 100, 1, 1, "2 x 0.16", "AR", "0.2 x 45°", "10 nm/cm", "2 x 0.1", "2;2");
+        foreach (var standard in Enum.GetValues<OpticalDrawingStandard>())
+        {
+            var selected = sheet with { Standard = standard };
+            var prefix = name + "-" + i + "-" + standard;
+            File.WriteAllBytes(Path.Combine(output, prefix + ".png"), OpticalDrawingRenderer.RenderPreview(selected, 1800));
+            OpticalDrawingRenderer.ExportPdf(Path.Combine(output, prefix + ".pdf"), selected);
+        }
+        identities.Add(new { name, index = i, frontRadius = element.FrontSurface.Radius, backRadius = element.BackSurface.Radius,
+            element.Diameter, element.CenterThickness, element.IsCemented });
+    }
+}
+File.WriteAllText(Path.Combine(output, "cases.json"), JsonSerializer.Serialize(identities, new JsonSerializerOptions { WriteIndented = true }));
+Console.WriteLine($"Rendered {identities.Count} actual elements in both drawing standards.");

@@ -52,7 +52,7 @@ public sealed record LensArrayParameters : NonSequentialObjectParameters
 
     internal StandardLensParameters Element(IReadOnlyDictionary<Guid,NonSequentialObjectDefinition> objects)
     {
-        if(!objects.TryGetValue(TemplateId,out var item)||item.Parameters is not StandardLensParameters {Fresnel:null,Toroid:null} lens
+        if(!objects.TryGetValue(TemplateId,out var item)||item.Parameters is not StandardLensParameters {Fresnel:null,Toroid:null,Behavior:NonSequentialSurfaceBehavior.Refractive} lens
             ||lens.Waveplate is not null||lens.Grating is not null||lens.BulkScatter is not null||lens.GaussianScattering is not null
             ||lens.IdealCoatings is not null||lens.LambertianSettings is not null||item.SurfaceBsdf is not null||item.ContainingObjectId is not null)
             throw new NotSupportedException("透镜阵列目前需要普通均匀透镜模板；相位、散射、逐面膜和嵌套组合尚未接通。");

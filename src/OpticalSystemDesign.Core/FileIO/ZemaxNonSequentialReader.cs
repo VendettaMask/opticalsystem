@@ -72,11 +72,12 @@ public sealed record ZemaxNscImportResult(string FileName, string SourceSha256, 
                 return new NonSequentialDocument(name, ZemaxNonSequentialReader.WithSourceSpectra(waves, preview.Values), preview.Values.ToArray(),
                     meshAssets: MappedMeshes.Where(m => meshes.Contains(m.Id)).ToArray(), zemaxSource: source);
             }
-            catch (InvalidDataException)
+            catch (Exception previewError) when (previewError is InvalidDataException or NotSupportedException)
             {
                 // One invalid emitter or detector must not suppress valid surfaces elsewhere in the group.
                 // Retain the absolute group pose when a reference object has to be omitted.
-                var retained = new HashSet<Guid>();
+                var retained = new Dictionary<Guid,NonSequentialObjectDefinition>();
+                var order = new Dictionary<Guid,int>();
                 var valid = new List<NonSequentialObjectDefinition>();
                 var meshById = MappedMeshes.ToDictionary(m => m.Id);
                 foreach (var obj in Objects)
@@ -85,18 +86,30 @@ public sealed record ZemaxNscImportResult(string FileName, string SourceSha256, 
                     var standalone = item with { LocalCoordinateSystem = obj.GroupPose!, ReferenceObjectId = null, ContainingObjectId = null };
                     try
                     {
-                        _ = new NonSequentialDocument(name, ZemaxNonSequentialReader.WithSourceSpectra(waves, [standalone]),
-                            [standalone], meshAssets: item.Parameters is MeshObjectParameters m ? [meshById[m.MeshAssetId]] : [], zemaxSource: source);
+                        // Dependent geometry cannot be certified in isolation. Keep its actual,
+                        // already validated template/parent closure, in original object order.
+                        var required=new HashSet<Guid>();var pending=new Stack<Guid>(Dependencies(standalone));
+                        while(pending.TryPop(out var id))
+                        {
+                            ComputationCancellation.ThrowIfCancellationRequested();
+                            if(!required.Add(id))continue;
+                            if(!retained.TryGetValue(id,out var dependency))throw new InvalidDataException("预览几何缺少已验证的依赖对象。");
+                            foreach(var dependencyId in Dependencies(dependency))pending.Push(dependencyId);
+                        }
+                        var inputs=required.OrderBy(id=>order[id]).Select(id=>retained[id]).Append(standalone).ToArray();
+                        var assets=inputs.Select(o=>o.Parameters).OfType<MeshObjectParameters>().Select(m=>m.MeshAssetId).Distinct().Select(id=>meshById[id]).ToArray();
+                        _ = new NonSequentialDocument(name, ZemaxNonSequentialReader.WithSourceSpectra(waves, inputs),
+                            inputs, meshAssets: assets, zemaxSource: source);
                     }
-                    catch (InvalidDataException) { continue; }
-                    if (item.ReferenceObjectId is Guid parentId && !retained.Contains(parentId))
+                    catch (Exception candidateError) when (candidateError is InvalidDataException or NotSupportedException) { continue; }
+                    if (item.ReferenceObjectId is Guid parentId && !retained.ContainsKey(parentId))
                         item = item with { ReferenceObjectId = null, LocalCoordinateSystem = obj.GroupPose! };
-                    if (item.ContainingObjectId is Guid medium && !retained.Contains(medium))
+                    if (item.ContainingObjectId is Guid medium && !retained.ContainsKey(medium))
                         item = item with { ContainingObjectId = null };
                     valid.Add(item);
-                    retained.Add(item.Id);
+                    order.Add(item.Id,valid.Count-1);retained.Add(item.Id,item);
                 }
-                if (valid.Count > 0 && valid.Count < preview.Count)
+                if (valid.Count > 0)
                 {
                     var used = valid.Select(o => o.Parameters).OfType<MeshObjectParameters>().Select(o => o.MeshAssetId).ToHashSet();
                     try
@@ -104,7 +117,16 @@ public sealed record ZemaxNscImportResult(string FileName, string SourceSha256, 
                         return new NonSequentialDocument(name, ZemaxNonSequentialReader.WithSourceSpectra(waves, valid), valid,
                             meshAssets: MappedMeshes.Where(m => used.Contains(m.Id)).ToArray(), zemaxSource: source);
                     }
-                    catch (InvalidDataException) { /* Combined geometry still exceeds the scene limits. */ }
+                    catch (Exception combinedError) when (combinedError is InvalidDataException or NotSupportedException) { /* Combined geometry still exceeds the scene limits. */ }
+                }
+
+                static IEnumerable<Guid> Dependencies(NonSequentialObjectDefinition item)
+                {
+                    if(item.ReferenceObjectId is {} reference)yield return reference;
+                    if(item.ContainingObjectId is {} containing)yield return containing;
+                    if(item.Parameters is LensArrayParameters array)yield return array.TemplateId;
+                    if(item.Parameters is BooleanSolidParameters boolean)foreach(var id in boolean.ParentIds)yield return id;
+                    if(item.Parameters is StandardLensParameters {MaterialSourceId:{} material})yield return material;
                 }
             }
         }

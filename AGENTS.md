@@ -1,4 +1,4 @@
-﻿# Project collaboration instructions
+# Project collaboration instructions
 
 - User extension decision (2026-12-01): UDOC may use this product's own documented external-program API and recompiled client executables; direct binary compatibility with existing proprietary ZOS-API EXEs is not required. Preserve actual bidirectional optical queries, isolated candidate state, ordered 1001-slot returns, cancellation/timeouts and explicit local program binding. Do not describe a native product API as the original vendor server. Extended ZPL language is assigned STAROPT 48 / snapshot schema 15; preserve the concurrent NSC detector-mirroring STAROPT 47 gate.
 
@@ -37,6 +37,10 @@
 - Lumen direction clarified by the user (2026-11-04): pure projected, Iron-Man-like HUD with meaningful optical illustrations, digital transparency/depth and varied light hierarchy; no metal, tangible cockpit panels or realistic environments. The recent dark/bridge/metal and two generated HUD candidates were rejected, so none is an approved production master. Existing 1.3 assets remain identified as delivered resources until an authorized, reviewed redraw; changing the written direction is not evidence that native visuals were updated.
 
 ## Persistent UI preferences
+
+- User configuration-display correction (2026-12-02, supersedes uniform default rows): each 3D Layout window retains its own Current/All/individual selection and X/Y/Z display offsets in lens units. Zero offsets overlay original global coordinates; nonzero offsets displace each configuration before the common camera projection, without changing source scenes or traces. Restore saved example settings from the actual ZDA records, never infer behavior from lens names or geometry. Retain left-aligned rows only as an explicit manual choice. Persist viewer parameters by stable window and owning file, preserving each sample's independent window set; rapid file switches must not write old parameters to the new file. Keep 2D/Solid Model arrangement and unrelated analysis issues outside this change. The earlier positive-time tangential-field coating phase correction remains in force.
+
+- User drawing annotation correction (2026-12-02): place the front-surface radius annotation on the left, outside the glass profile, with upright readable text. Preserve actual radius, tolerance, leader attachment and drawing scale; previews and PDF share the same geometry. Do not force all radius leaders to the right or close the user's running program to update it.
 
 - User surface-analysis and polarization-key request (2026-12-01): sequential Analyze includes a dedicated Surface menu with sag table, sag/curvature/slope maps and cross sections, plus phase/phase-slope maps and cross sections. Use actual local geometry, analytic derivatives, physical apertures and shared phase profiles; keep unimplemented removal/models explicit. Polarization pupil pages include the actual per-window/system Jones input key in the drawing/export, with ellipse, transmission and orientation views. Circular/zero-field orientation is undefined, never a fabricated direction.
 

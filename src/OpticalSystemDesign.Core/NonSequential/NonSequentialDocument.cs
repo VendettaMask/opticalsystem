@@ -33,7 +33,8 @@ public enum NonSequentialObjectKind
     SourceFilament,
     MemsMirror,
     LensArray,
-    BooleanSolid
+    BooleanSolid,
+    CylindricalSurface
 }
 
 public enum NonSequentialSourceApertureShape
@@ -100,6 +101,7 @@ public sealed record NonSequentialTraceSettings(
 [JsonDerivedType(typeof(MemsMirrorParameters), "mems-mirror")]
 [JsonDerivedType(typeof(LensArrayParameters), "lens-array")]
 [JsonDerivedType(typeof(BooleanSolidParameters), "boolean-solid")]
+[JsonDerivedType(typeof(CylindricalSurfaceParameters), "cylindrical-sheet")]
 [JsonDerivedType(typeof(ConicSurfaceParameters), "conic-sheet")]
 [JsonDerivedType(typeof(PlaneRectangleParameters), "plane-rectangle")]
 [JsonDerivedType(typeof(SphereParameters), "sphere")]
@@ -287,7 +289,9 @@ public sealed record SourceVolumeCylinderParameters(
     int WavelengthNumber = 1,
     int LayoutRayCount = 20,
     int AnalysisRayCount = 10_000,
-    NonSequentialVolumeSourceAngularDistribution AngularDistribution = NonSequentialVolumeSourceAngularDistribution.LegacyForwardCone)
+    NonSequentialVolumeSourceAngularDistribution AngularDistribution = NonSequentialVolumeSourceAngularDistribution.LegacyForwardCone,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool SurfaceOnly = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool FrontOrigin = false)
     : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
 
 public sealed record PlaneRectangleParameters(
@@ -333,6 +337,12 @@ public sealed record StandardLensParameters(
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? BackMechanicalRadius { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public double InnerRadiusMillimeters { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Guid? MaterialSourceId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public NonSequentialSurfaceBehavior Behavior { get; init; }
 }
 
 public sealed record ToroidalLensFootprint(double XHalfWidth, double FrontRotationRadius, double BackRotationRadius);
@@ -419,6 +429,7 @@ public sealed record NonSequentialObjectDefinition(
         NonSequentialObjectKind.ConeShell => new ConeShellParameters(),
         NonSequentialObjectKind.MemsMirror => new MemsMirrorParameters(),
         NonSequentialObjectKind.ConicSurface => new ConicSurfaceParameters(),
+        NonSequentialObjectKind.CylindricalSurface => new CylindricalSurfaceParameters(),
         NonSequentialObjectKind.PlaneRectangle => new PlaneRectangleParameters(),
         NonSequentialObjectKind.Sphere => new SphereParameters(),
         NonSequentialObjectKind.Cylinder => new CylinderParameters(),
@@ -447,6 +458,7 @@ public sealed record NonSequentialObjectDefinition(
         NonSequentialObjectKind.TorusSurface => "圆环面",
         NonSequentialObjectKind.ConeShell => "锥形薄壳",
         NonSequentialObjectKind.ConicSurface => "圆锥曲面",
+        NonSequentialObjectKind.CylindricalSurface => "柱面薄壳",
         NonSequentialObjectKind.PlaneRectangle => "矩形平面",
         NonSequentialObjectKind.Sphere => "球体",
         NonSequentialObjectKind.Cylinder => "圆柱体",
@@ -535,6 +547,19 @@ public sealed class NonSequentialDocument
         TraceSettings,
         _meshAssets.ToArray(),
         Organization, ZemaxSource);
+
+    public string ResolveLensMaterial(StandardLensParameters lens)
+    {
+        var steps=0;
+        while(lens.MaterialSourceId is {} id)
+        {
+            if((steps&31)==0)Services.ComputationCancellation.ThrowIfCancellationRequested();
+            if(++steps>MaximumObjectCount||FindObject(id).Parameters is not StandardLensParameters next)
+                throw new InvalidDataException("透镜材料引用无效。");
+            lens=next;
+        }
+        return lens.Material;
+    }
 
     public NonSequentialMeshAsset FindMeshAsset(Guid id) =>
         MeshAssetLookup.TryGetValue(id, out var asset)
@@ -655,7 +680,8 @@ public sealed class NonSequentialDocument
     {
         var dependent = _objects.FirstOrDefault(item => item.ReferenceObjectId == id || item.ContainingObjectId == id
             || item.Parameters is LensArrayParameters a && a.TemplateId == id
-            || item.Parameters is BooleanSolidParameters b && b.ParentIds.Contains(id));
+            || item.Parameters is BooleanSolidParameters b && b.ParentIds.Contains(id)
+            || item.Parameters is StandardLensParameters l&&l.MaterialSourceId==id);
         if (dependent is not null)
         {
             throw new InvalidOperationException($"对象“{dependent.Name}”仍引用或包含于待删除对象，不能删除。");
@@ -692,7 +718,8 @@ public sealed class NonSequentialDocument
             && (o.ReferenceObjectId is { } reference && ids.Contains(reference)
                 || o.ContainingObjectId is { } container && ids.Contains(container)
                 || o.Parameters is LensArrayParameters array && ids.Contains(array.TemplateId)
-                || o.Parameters is BooleanSolidParameters solid && solid.ParentIds.Any(ids.Contains)));
+                || o.Parameters is BooleanSolidParameters solid && solid.ParentIds.Any(ids.Contains)
+                ||o.Parameters is StandardLensParameters l&&l.MaterialSourceId is {} materialId&&ids.Contains(materialId)));
         if (dependent is not null) throw new InvalidOperationException($"对象“{dependent.Name}”仍引用所选对象。");
         _objects.RemoveAll(o => ids.Contains(o.Id));
         Organization = new NonSequentialOrganization(
@@ -792,12 +819,19 @@ public sealed class NonSequentialDocument
 
         ValidateMeshAssets(requireGeometry: false);
         var meshAssetsById = _meshAssets.ToDictionary(item => item.Id);
-        var positions=_objects.Any(o=>o.Parameters is BooleanSolidParameters)
+        var positions=_objects.Any(o=>o.Parameters is BooleanSolidParameters or StandardLensParameters {MaterialSourceId:not null})
             ?_objects.Select((o,i)=>(o.Id,i)).ToDictionary(o=>o.Id,o=>o.i):null;
         foreach (var item in _objects)
         {
             ValidateObject(item, byId, meshAssetsById);
             if(item.Parameters is BooleanSolidParameters boolean)boolean.Validate(item,byId,positions!,meshAssetsById);
+            if(item.Parameters is StandardLensParameters {MaterialSourceId:{} materialId} linked)
+            {
+                if(!positions!.TryGetValue(materialId,out var sourceIndex)||sourceIndex>=positions[item.Id]
+                    ||byId[materialId].Parameters is not StandardLensParameters {Behavior:NonSequentialSurfaceBehavior.Refractive}
+                    ||linked.Behavior!=NonSequentialSurfaceBehavior.Refractive)
+                    throw new InvalidDataException("材料引用需要此前定义的折射透镜，引用对象与目标均须保留折射交互。");
+            }
         }
         var assemblies = _objects.Select(o => o.Parameters).OfType<OpticalAssemblyParameters>().ToArray();
         if (assemblies.Any(g => !g.Ambient.Name.Equals(AmbientMaterial, StringComparison.OrdinalIgnoreCase))
@@ -944,6 +978,7 @@ public sealed class NonSequentialDocument
             (NonSequentialObjectKind.LensArray, LensArrayParameters) => true,
             (NonSequentialObjectKind.BooleanSolid, BooleanSolidParameters) => true,
             (NonSequentialObjectKind.ConicSurface, ConicSurfaceParameters) => true,
+            (NonSequentialObjectKind.CylindricalSurface, CylindricalSurfaceParameters) => true,
             (NonSequentialObjectKind.PlaneRectangle, PlaneRectangleParameters) => true,
             (NonSequentialObjectKind.Sphere, SphereParameters) => true,
             (NonSequentialObjectKind.Cylinder, CylinderParameters) => true,
@@ -1076,6 +1111,7 @@ public sealed class NonSequentialDocument
                     shell.Z1 == shell.Z2 && shell.R1 == shell.R2 || !Enum.IsDefined(shell.Behavior))
                     throw new InvalidDataException("锥形薄壳的两端坐标或交互无效。");
                 break;
+            case CylindricalSurfaceParameters cylinderSheet: cylinderSheet.Validate(); break;
             case ConicSurfaceParameters sheet:
                 sheet.Validate();
                 break;
@@ -1097,6 +1133,13 @@ public sealed class NonSequentialDocument
                 RequireMaterials(name, box.Material);
                 break;
             case StandardLensParameters lens:
+                if(!Enum.IsDefined(lens.Behavior)||!double.IsFinite(lens.InnerRadiusMillimeters)||lens.InnerRadiusMillimeters<0
+                    ||lens.InnerRadiusMillimeters>=Math.Min(lens.FrontClearRadius??lens.SemiDiameterMillimeters,
+                        lens.BackClearRadius??lens.BackMechanicalRadius??lens.SemiDiameterMillimeters))
+                    throw new InvalidDataException("透镜的内半径或交互类型无效。");
+                if((lens.InnerRadiusMillimeters>0||lens.Behavior!=NonSequentialSurfaceBehavior.Refractive)
+                    &&(lens.Fresnel is not null||lens.Toroid is not null||lens.Grating is not null||lens.Waveplate is not null||lens.IdealCoatings is not null))
+                    throw new NotSupportedException("环形或非折射透镜的复合剖面、相位与逐面膜尚未接通。");
                 RequireFinite(lens.FrontRadiusMillimeters, lens.BackRadiusMillimeters, lens.FrontConic, lens.BackConic);
                 RequirePositive(lens.CenterThicknessMillimeters, lens.SemiDiameterMillimeters);
                 lens.Fresnel?.Validate(lens);
@@ -1107,6 +1150,7 @@ public sealed class NonSequentialDocument
                         throw new InvalidDataException("环面透镜的净口径由其外轮廓定义。");
                     _ = ToroidalLensBoundary.Bounds(lens);
                 }
+                if(lens.InnerRadiusMillimeters>0)StandardLensBoundary.Validate(lens);
                 if (lens.BackMechanicalRadius is { } rearEdge)
                 {
                     RequirePositive(rearEdge);

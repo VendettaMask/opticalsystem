@@ -658,7 +658,9 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         {
             if (Scene.ThreeDimensional is not null)
             {
-                Draw3D(context, Scene.ThreeDimensional);
+                if (!DrawConfigurationRows(context, Scene.ThreeDimensional)
+                    && !DrawConfigurationOffsets(context, Scene.ThreeDimensional))
+                    Draw3D(context, Scene.ThreeDimensional);
             }
 
             if (includeFocus) InteractiveCanvasFocus.Draw(context, this);
@@ -899,12 +901,17 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
     }
 
     private void Draw3D(DrawingContext context, Layout3DScene scene)
+        => Draw3DConfiguration(context, scene, null, 0, 0, true);
+
+    private void Draw3DConfiguration(DrawingContext context, Layout3DScene scene,
+        SequentialProjectionFit? sharedFit, double rowOffsetX, double rowOffsetY, bool drawDecorations,
+        Layout3DPoint? configurationOffset = null)
     {
         var padding = 34.0;
         var width = Math.Max(1, Bounds.Width - (padding * 2));
         var height = Math.Max(1, Bounds.Height - (padding * 2));
-        var centerX = padding + (width / 2.0);
-        var centerY = padding + (height / 2.0);
+        var centerX = padding + (width / 2.0) + rowOffsetX;
+        var centerY = padding + (height / 2.0) + rowOffsetY;
         var boundsPoints = FitObjectBounds ? scene.Surfaces.SelectMany(s => s.Faces.SelectMany(f => f.Points)).ToArray() : [];
         var xCenter = boundsPoints.Length == 0 ? 0 : (boundsPoints.Min(p => p.X) + boundsPoints.Max(p => p.X)) / 2;
         var yCenter = boundsPoints.Length == 0 ? 0 : (boundsPoints.Min(p => p.Y) + boundsPoints.Max(p => p.Y)) / 2;
@@ -918,7 +925,14 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         var scale = 0.88 * Math.Min(width / Math.Max(1, projectedWidth), height / Math.Max(1, projectedHeight));
         var zCenter = zMin + (zSpan / 2.0);
 
-        if (FitObjectBounds && boundsPoints.Length > 0)
+        if (sharedFit is not null)
+        {
+            xCenter = sharedFit.Center.X;
+            yCenter = sharedFit.Center.Y;
+            zCenter = sharedFit.Center.Z;
+            scale = sharedFit.Scale;
+        }
+        else if (FitObjectBounds && boundsPoints.Length > 0)
         {
             if (!ReferenceEquals(_objectFitScene, scene) || _objectFitSize != Bounds.Size || _objectFitStretch != VerticalStretch)
             {
@@ -943,6 +957,8 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
 
         Point Project(Layout3DPoint point)
         {
+            if (configurationOffset is not null) point = new(point.X + configurationOffset.X,
+                point.Y + configurationOffset.Y, point.Z + configurationOffset.Z);
             var projected = ProjectDirectionToView(new Layout3DPoint(point.X - xCenter, (point.Y - yCenter) * VerticalStretch, point.Z - zCenter));
             return _viewport.Apply(
                 new Point(centerX + (projected.X * scale), centerY + (projected.Y * scale)),
@@ -951,6 +967,8 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
 
         double Depth(Layout3DPoint point)
         {
+            if (configurationOffset is not null) point = new(point.X + configurationOffset.X,
+                point.Y + configurationOffset.Y, point.Z + configurationOffset.Z);
             var z = point.Z - zCenter;
             var depth = (-z * Math.Sin(_yaw)) + (point.X * Math.Cos(_yaw));
             return (point.Y * Math.Sin(_pitch)) + (depth * Math.Cos(_pitch));
@@ -1065,8 +1083,8 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
             DrawObjectTarget(context, Project(new Layout3DPoint(0, 0, scene.ZMin)));
         }
         DrawLocalFrames3D(context, scene.Surfaces, Project);
-        DrawOrientationGizmo(context);
-        if (ShowScaleBar)
+        if (drawDecorations) DrawOrientationGizmo(context);
+        if (ShowScaleBar && drawDecorations)
         {
             DrawScaleBar(context, scale * _viewport.Zoom, solidModelStyle);
         }

@@ -142,7 +142,7 @@ public static partial class ZemaxNonSequentialReader
             selected = NonSequentialSurfaceBehavior.Absorbing;
         }
         if (!volume && selected == NonSequentialSurfaceBehavior.Refractive) throw new InvalidDataException("开放多边形不能作为体折射介质。");
-        var mesh = NonSequentialStlImporter.FromGeometry(vertices, triangles, reference, uniform ? "POB/triangles/1" : "POB/triangles/2");
+        var mesh = NonSequentialStlImporter.FromGeometry(vertices, triangles, reference, uniform ? "POB/triangles/1" : "POB/triangles/2", conformBoundaryEdges: true);
         return (mesh, selected);
     }
 }

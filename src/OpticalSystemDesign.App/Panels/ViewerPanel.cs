@@ -45,6 +45,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
     private readonly ComboBox _wavelengthPicker = SettingPicker();
     private readonly ComboBox _fieldPicker = SettingPicker();
     private readonly ComboBox _colorModePicker = SettingPicker();
+    private readonly ComboBox _configurationArrangementPicker = SettingPicker();
     private readonly ComboBox _rayPatternPicker = SettingPicker();
     private readonly ComboBox _scalePicker = SettingPicker();
     private readonly ComboBox _lineWidthPicker = SettingPicker();
@@ -93,6 +94,8 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
     private int DefaultRayCount => _presentationMode == ViewerPresentationMode.SolidModel ? 21 : 7;
     private int DefaultLineWidthIndex => _presentationMode == ViewerPresentationMode.SolidModel ? 0 : 1;
     private bool UsesLayoutCaption => _presentationMode == ViewerPresentationMode.OpticalLayout;
+    private bool SupportsConfigurationRows => _dimension == SceneDimension.ThreeDimensional
+        && _presentationMode == ViewerPresentationMode.OpticalLayout;
 
     public ViewerPanel(
         IVisualizationService visualization,
@@ -133,6 +136,11 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         RefreshSelectorOptions(preserveSelection: false);
         _colorModePicker.ItemsSource = new[] { "视场 #", "波长", "结构 #", "波长 #" };
         _colorModePicker.SelectedIndex = 0;
+        _configurationArrangementPicker.Name = "ViewerConfigurationArrangement";
+        _configurationArrangementPicker.ItemsSource = new[] { "按结构偏移", "分行左对齐" };
+        _configurationArrangementPicker.SelectedIndex = 0;
+        ToolTip.SetTip(_configurationArrangementPicker, "零偏移按共同坐标叠加；偏移和分行只改变显示，不修改模型。");
+        _configurationArrangementPicker.SelectionChanged += (_, _) => ConfigurationDisplayChanged();
         _scalePicker.ItemsSource = new[] { "启用", "关闭" };
         _scalePicker.SelectedIndex = 0;
         _lineWidthPicker.ItemsSource = new[] { "细", "标准", "粗" };
@@ -215,6 +223,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         _updatingSettings = true;
         try
         {
+            RestoreConfigurationDisplaySettings(settings);
             void RestoreSelector(ComboBox picker, string key, bool oneBased = false)
             {
                 if (!int.TryParse(settings.GetValueOrDefault(key), out var index)) return;
@@ -234,6 +243,17 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
             };
             if (Enum.TryParse<OpticSceneViewPreset>(settings.GetValueOrDefault("ViewPreset"), out var view))
                 _scene.SetViewPreset(view);
+            void RestoreNumber(NumericUpDown input, string key)
+            {
+                if (decimal.TryParse(settings.GetValueOrDefault(key), System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out var value)) input.Value = value;
+            }
+            RestoreNumber(_yStretch, "YStretch"); RestoreNumber(_upperPupil, "UpperPupil"); RestoreNumber(_lowerPupil, "LowerPupil");
+            if (int.TryParse(settings.GetValueOrDefault("LineWidth"), out var width) && width is >= 0 and <= 2) _lineWidthPicker.SelectedIndex = width;
+            if (bool.TryParse(settings.GetValueOrDefault("ScaleBar"), out var scale)) _scalePicker.SelectedIndex = scale ? 0 : 1;
+            if (bool.TryParse(settings.GetValueOrDefault("SuppressFrame"), out var frame)) _suppressFrame.IsChecked = frame;
+            if (bool.TryParse(settings.GetValueOrDefault("RayArrows"), out var arrows)) _rayArrows.IsChecked = arrows;
+            if (bool.TryParse(settings.GetValueOrDefault("MarginalAndChiefOnly"), out var marginal)) _marginalAndChiefOnly.IsChecked = marginal;
         }
         finally { _updatingSettings = false; }
     }
@@ -472,6 +492,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         settingsContent.IsVisible = false;
 
         var toggle = SettingsPanelChrome.CreateToggleButton();
+        toggle.Name = "ViewerSettingsToggle";
         toggle.Click += (_, _) => settingsContent.IsVisible = !settingsContent.IsVisible;
 
         var synchronize = CompactButton("action-recalculate", "同步并重新生成视图");
@@ -500,11 +521,13 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         {
             if (_updatingSettings || _disposed) return;
             _configurationIndex = SelectedValue(_configurationPicker);
-            if (_configurationIndex == -1) _colorModePicker.SelectedIndex = 2;
+            if (_configurationIndex == -1 && (!SupportsConfigurationRows || _configurationArrangementPicker.SelectedIndex == 0))
+                _colorModePicker.SelectedIndex = 2;
             ApplyDisplaySettings();
             RefreshSelectorOptions(preserveSelection: true);
             ClearScene();
             QueueRefresh(TimeSpan.Zero);
+            ParameterSettingsChanged?.Invoke(this, EventArgs.Empty);
         };
         header.Children.Add(_configurationPicker);
         if (detailsHost is not null)
@@ -535,6 +558,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
             Setting("视场", _fieldPicker),
             Setting("光线数", _rayCount),
             Setting("颜色显示", _colorModePicker),
+            .. ConfigurationSettingsFields(),
             Setting("比例尺", _scalePicker),
             Setting("上光瞳", _upperPupil),
             Setting("Y 拉伸", _yStretch),
@@ -640,6 +664,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         }
 
         ApplyDisplaySettings();
+        ParameterSettingsChanged?.Invoke(this, EventArgs.Empty);
         if (_autoApply.IsChecked == true)
         {
             QueueRefresh(TimeSpan.FromMilliseconds(120));
@@ -648,6 +673,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
 
     private void ApplyDisplaySettings()
     {
+        ApplyConfigurationDisplaySettings();
         _scene.RayColorMode = _colorModePicker.SelectedIndex switch
         {
             1 => OpticSceneRayColorMode.Wavelength,
@@ -720,10 +746,13 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         _updatingSettings = true;
         try
         {
-            _configurationPicker.ItemsSource = Enumerable.Range(0, options.ConfigurationCount)
+            UpdateConfigurationOffsetUnit(options.LensLengthUnit);
+            var configurations = Enumerable.Range(0, options.ConfigurationCount)
                 .Select(index => new SelectorItem(index, $"{index + 1} / {options.ConfigurationCount}"))
-                .Append(new SelectorItem(-1, "所有结构")).ToArray();
-            SelectValue(_configurationPicker, _configurationIndex ?? options.ActiveConfigurationIndex);
+                .Append(new SelectorItem(-1, "所有结构"));
+            if (SupportsConfigurationRows) configurations = configurations.Append(new SelectorItem(null, "当前"));
+            _configurationPicker.ItemsSource = configurations.ToArray();
+            SelectValue(_configurationPicker, SupportsConfigurationRows ? _configurationIndex : _configurationIndex ?? options.ActiveConfigurationIndex);
             _configurationPicker.IsVisible = _modes?.CurrentMode != OpticalWorkbenchMode.NonSequential
                 && options.ConfigurationCount > 1;
             var surfaces = options.SurfaceNumbers
@@ -768,6 +797,8 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
             _upperPupil.Value = 1;
             _lowerPupil.Value = -1;
             _colorModePicker.SelectedIndex = 0;
+            _configurationArrangementPicker.SelectedIndex = 0;
+            _configurationOffsetX.Value = _configurationOffsetY.Value = _configurationOffsetZ.Value = 0;
             _scalePicker.SelectedIndex = 0;
             _lineWidthPicker.SelectedIndex = DefaultLineWidthIndex;
             _suppressFrame.IsChecked = false;
@@ -781,6 +812,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         }
 
         ApplyDisplaySettings();
+        ParameterSettingsChanged?.Invoke(this, EventArgs.Empty);
         QueueRefresh(TimeSpan.Zero);
     }
 
@@ -850,7 +882,11 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
         return button;
     }
 
-    private void OnViewOrientationChanged(object? sender, EventArgs args) => UpdateViewPresetSelection();
+    private void OnViewOrientationChanged(object? sender, EventArgs args)
+    {
+        UpdateViewPresetSelection();
+        if (!_updatingSettings && !_disposed) ParameterSettingsChanged?.Invoke(this, EventArgs.Empty);
+    }
 
     private void UpdateViewPresetSelection()
     {
@@ -866,14 +902,20 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
             if (args.FileSwitched)
             {
                 _configurationIndex = null;
+                var wasUpdating = _updatingSettings;
+                _updatingSettings = true;
+                _configurationArrangementPicker.SelectedIndex = 0;
+                _configurationOffsetX.Value = _configurationOffsetY.Value = _configurationOffsetZ.Value = 0;
                 _refreshCancellation?.Cancel();
                 _refreshGeneration++;
                 _scene.ResetView();
+                _updatingSettings = wasUpdating;
                 ClearScene();
             }
             if (args.Category == WorkspaceChangeCategory.NonSequential)
                 _showStaleLayoutRays.IsChecked = false;
             RefreshSelectorOptions(preserveSelection: !args.FileSwitched);
+            ApplyConfigurationDisplaySettings();
             UpdateImageExportButton();
             if (_locked) return;
             ClearScene();

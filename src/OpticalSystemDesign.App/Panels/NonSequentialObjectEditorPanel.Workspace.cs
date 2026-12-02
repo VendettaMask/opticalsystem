@@ -963,6 +963,7 @@ public sealed partial class NonSequentialObjectEditorPanel
         NonSequentialObjectKind.LensArray => "透镜阵列",
         NonSequentialObjectKind.BooleanSolid => "组合实体",
         NonSequentialObjectKind.ConicSurface => "圆锥曲面",
+        NonSequentialObjectKind.CylindricalSurface => "柱面薄壳",
         _ => kind.ToString()
     });
 }

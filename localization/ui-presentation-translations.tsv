@@ -1562,3 +1562,30 @@ Y 方向个数	Count in Y	Y 方向の個数
 
 表面 {0}；采样 {1}；有效点 {2}	Surface {0}; sampling {1}; valid points {2}	面 {0}；サンプリング {1}；有効点 {2}
 范围：{0} 至 {1}	Range: {0} to {1}	範囲：{0} ～ {1}
+结构排列	Configuration arrangement	構成の配置
+内半径 (mm)	Inner radius (mm)	内半径 (mm)
+分行对照	Separate rows	行別比較
+按结构偏移	Configuration offsets	構成オフセット
+分行左对齐	Left-aligned rows	左揃えの行
+零偏移按共同坐标叠加；偏移和分行只改变显示，不修改模型。	Zero offsets overlay configurations in common coordinates; offsets and rows affect the display only.	オフセット0では共通座標に重ねます。オフセットと行別表示は表示のみを変更します。
+X 偏移 ({0})	X offset ({0})	X オフセット ({0})
+Y 偏移 ({0})	Y offset ({0})	Y オフセット ({0})
+Z 偏移 ({0})	Z offset ({0})	Z オフセット ({0})
+叠加显示	Overlay	重ね合わせ
+Phase convention	Phase convention	位相規約	相位约定
+Tangential E, exp(+iωt)	Tangential E, exp(+iωt)	接線電場、exp(+iωt)	切向电场，exp(+iωt)
+所有结构共用观察方向与比例，分行显示仅改变绘图位置。	All configurations share the view direction and scale; separate rows change display positions only.	全構成で視点と倍率を共有し、行別表示では描画位置のみを変更します。
+材料引用对象（0 为独立）	Material source object (0 = independent)	材質参照オブジェクト（0＝独立）
+材料由引用对象驱动；设为 0 后可独立编辑。	Material follows the source object; set its number to 0 to edit independently.	材質は参照元に従います。番号を0にすると独立して編集できます。
+材料引用的透镜保持折射交互。	Lenses with a material reference retain refractive interaction.	材質を参照するレンズは屈折相互作用を維持します。
+透镜材料引用无效。	Invalid lens material reference.	レンズ材質の参照が無効です。
+材料引用需要此前定义的折射透镜，引用对象与目标均须保留折射交互。	A material reference requires an earlier lens; both source and target must remain refractive.	材質参照は前方のレンズを指定し、参照元と対象の両方を屈折に保つ必要があります。
+透镜的内半径或交互类型无效。	Invalid lens inner radius or interaction type.	レンズの内半径または相互作用タイプが無効です。
+环形或非折射透镜的复合剖面、相位与逐面膜尚未接通。	Compound profiles, phase and face coatings are not supported for annular or non-refractive lenses yet.	環状または非屈折レンズの複合形状、位相、面別コーティングは未対応です。
+
+柱面薄壳	Cylindrical sheet	シリンドリカル面
+仅柱侧面发射	Emit from lateral surface only	円柱側面からのみ放射
+前端为参考点	Front end as reference	前端を基準点にする
+分行左对齐	Rows aligned left	行ごとに左揃え
+按结构偏移	Offset by configuration	構成ごとにオフセット
+零偏移按共同坐标叠加；偏移和分行只改变显示，不修改模型。	Zero offset overlays the common coordinates; offsets and rows affect display only, without changing the model.	オフセットがゼロの場合は共通座標で重ねます。オフセットと行分けは表示のみを変更し、モデルは変更しません。

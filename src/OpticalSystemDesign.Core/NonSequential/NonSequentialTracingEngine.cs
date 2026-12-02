@@ -1100,11 +1100,7 @@ public sealed partial class NonSequentialDocumentTracer
                             volumeEllipse.AngularDistribution,
                             volumeEllipse.AngularHalfAngleDegrees)),
                     SourceVolumeCylinderParameters volumeCylinder => (
-                        CylinderPoint(
-                            emissionRandom,
-                            volumeCylinder.RadiusXMillimeters,
-                            volumeCylinder.RadiusYMillimeters,
-                            volumeCylinder.LengthMillimeters),
+                        CylinderSourcePoint(emissionRandom, volumeCylinder),
                         VolumeDirection(
                             emissionRandom,
                             volumeCylinder.AngularDistribution,
@@ -1163,6 +1159,7 @@ public sealed partial class NonSequentialDocumentTracer
             TorusSurfaceParameters torus => IntersectTorus(origin,direction,torus),
             ConeShellParameters shell => IntersectConeShell(origin, direction, shell),
             ConicSurfaceParameters sheet => IntersectSheet(origin, direction, sheet),
+            CylindricalSurfaceParameters sheet => IntersectCylindricalSurface(origin, direction, sheet),
             PlaneRectangleParameters plane => IntersectPlane(origin, direction, plane.WidthMillimeters, plane.HeightMillimeters),
             DetectorRectangleParameters detector when !detector.FrontOnly || direction.Z > 0 =>
                 IntersectPlane(origin, direction, detector.WidthMillimeters, detector.HeightMillimeters),
@@ -1371,6 +1368,20 @@ public sealed partial class NonSequentialDocumentTracer
             + new StandardGeometry(lens.BackRadiusMillimeters, lens.BackConic).Sag(backClear, 0);
         AddAnnulus(frontEdge, frontClear, lens.SemiDiameterMillimeters, -1, 4);
         AddAnnulus(backEdge, backClear, backRadius, 1, 5);
+        var inner=lens.InnerRadiusMillimeters;
+        if(inner>0)
+        {
+            var z0=new StandardGeometry(lens.FrontRadiusMillimeters,lens.FrontConic).Sag(inner,0);
+            var z1=lens.CenterThicknessMillimeters+new StandardGeometry(lens.BackRadiusMillimeters,lens.BackConic).Sag(inner,0);
+            foreach(var t in Quadratic(direction.X*direction.X+direction.Y*direction.Y,
+                2*(origin.X*direction.X+origin.Y*direction.Y),origin.X*origin.X+origin.Y*origin.Y-inner*inner))
+            {
+                var p=origin+t*direction;
+                // A tangential contact does not cross the cylindrical hole boundary.
+                if(t>OriginOffset&&p.Z>=z0&&p.Z<=z1&&p.X*direction.X+p.Y*direction.Y!=0)
+                    hits.Add((t,Normalize(new(-p.X,-p.Y,0)),6));
+            }
+        }
         var slope = backRadius == lens.SemiDiameterMillimeters ? 0 : (backRadius - lens.SemiDiameterMillimeters) / (backEdge - frontEdge);
         var rim = lens.SemiDiameterMillimeters + slope * (origin.Z - frontEdge);
         var dr = slope * direction.Z;
@@ -1413,7 +1424,8 @@ public sealed partial class NonSequentialDocumentTracer
             var point = origin + direction * intersection.Distance;
             var clear = front ? lens.FrontClearRadius ?? lens.SemiDiameterMillimeters
                 : lens.BackClearRadius ?? lens.BackMechanicalRadius ?? lens.SemiDiameterMillimeters;
-            if (point.X * point.X + point.Y * point.Y > clear * clear) return;
+            var radiusSquared=point.X*point.X+point.Y*point.Y;
+            if (radiusSquared > clear * clear || radiusSquared<lens.InnerRadiusMillimeters*lens.InnerRadiusMillimeters) return;
             var localOnGeometry = point - new Vector3D(0, 0, vertexZ);
             var sag = geometry.Sag(localOnGeometry.X, localOnGeometry.Y);
             if (!double.IsFinite(sag) || Math.Abs(localOnGeometry.Z - sag) > 1e-7) return;
@@ -1450,11 +1462,12 @@ public sealed partial class NonSequentialDocumentTracer
         TorusSurfaceParameters torus => torus.Behavior,
         ConeShellParameters shell => shell.Behavior,
         ConicSurfaceParameters sheet => sheet.Behavior,
+        CylindricalSurfaceParameters sheet => sheet.Behavior,
         PlaneRectangleParameters value => value.Behavior,
         SphereParameters value => value.Behavior,
         CylinderParameters value => value.Behavior,
         BoxParameters value => value.Behavior,
-        StandardLensParameters => NonSequentialSurfaceBehavior.Refractive,
+        StandardLensParameters value => value.Behavior,
         MeshObjectParameters value => value.Behavior,
         DetectorRectangleParameters => NonSequentialSurfaceBehavior.Absorbing,
         _ => NonSequentialSurfaceBehavior.Absorbing
@@ -1463,12 +1476,12 @@ public sealed partial class NonSequentialDocumentTracer
     internal static string SolidMaterial(NonSequentialObjectDefinition item,NonSequentialDocument? document=null) => item.Parameters switch
     {
         BooleanSolidParameters boolean => boolean.Material,
-        LensArrayParameters array => document is null ? throw new InvalidOperationException("Array material requires its template document.") : array.Element(document).Material,
+        LensArrayParameters array => document is null ? throw new InvalidOperationException("Array material requires its template document.") : document.ResolveLensMaterial(array.Element(document)),
         TorusSurfaceParameters { Solid: true } value => value.Material,
         SphereParameters value => value.Material,
         CylinderParameters value => value.Material,
         BoxParameters value => value.Material,
-        StandardLensParameters value => value.Material,
+        StandardLensParameters value => document is null ? value.MaterialSourceId is null?value.Material:throw new InvalidOperationException("Linked lens material requires its document.") : document.ResolveLensMaterial(value),
         MeshObjectParameters value => value.Material,
         _ => "Air"
     };
@@ -1879,6 +1892,27 @@ public sealed partial class NonSequentialDocumentTracer
         (random.NextDouble() - 0.5) * height,
         (random.NextDouble() - 0.5) * depth);
 
+    private static Vector3D CylinderSourcePoint(Random random, SourceVolumeCylinderParameters source)
+    {
+        Vector3D point;
+        if (!source.SurfaceOnly) point = CylinderPoint(random,source.RadiusXMillimeters,source.RadiusYMillimeters,source.LengthMillimeters);
+        else
+        {
+            // Uniform lateral area: an elliptical cross-section needs arc-length weighting.
+            var a = source.RadiusXMillimeters; var b = source.RadiusYMillimeters;
+            var maximum = Math.Max(a,b); var u = a / maximum; var v = b / maximum;
+            double angle; var attempts = 0;
+            do
+            {
+                if (++attempts > 1024) throw new InvalidOperationException("管状光源采样未收敛。");
+                angle = random.NextDouble() * 2 * Math.PI;
+            } while (a != b && random.NextDouble() >
+                Math.Sqrt(u*u*Math.Sin(angle)*Math.Sin(angle)+v*v*Math.Cos(angle)*Math.Cos(angle)));
+            point = new(a*Math.Cos(angle),b*Math.Sin(angle),(random.NextDouble()-.5)*source.LengthMillimeters);
+        }
+        return point with { Z = point.Z + (source.FrontOrigin ? source.LengthMillimeters / 2 : 0) };
+    }
+
     private static Vector3D CylinderPoint(Random random, double radiusX, double radiusY, double length)
     {
         var point = EllipsePoint(random, radiusX, radiusY);
@@ -1999,6 +2033,7 @@ public sealed partial class NonSequentialDocumentTracer
                 TorusSurfaceParameters torus => (torus.MajorRadius+torus.MinorRadius,torus.MinorRadius,-torus.MajorRadius-torus.MinorRadius,torus.MajorRadius+torus.MinorRadius),
                 ConeShellParameters shell => (Math.Max(shell.R1,shell.R2), Math.Max(shell.R1,shell.R2),
                     Math.Min(shell.Z1,shell.Z2) - OriginOffset, Math.Max(shell.Z1,shell.Z2) + OriginOffset),
+                CylindricalSurfaceParameters sheet => (sheet.HalfWidthX, sheet.HalfWidthY, Math.Min(0,sheet.EdgeSag)-OriginOffset, Math.Max(0,sheet.EdgeSag)+OriginOffset),
                 ConicSurfaceParameters sheet => (sheet.FarRim ? sheet.Equator : sheet.OuterX, sheet.FarRim ? sheet.Equator : sheet.OuterY, Math.Min(0, sheet.EdgeSag) - OriginOffset, Math.Max(0, sheet.EdgeSag) + OriginOffset),
                 PlaneRectangleParameters value => (value.WidthMillimeters / 2, value.HeightMillimeters / 2, -OriginOffset, OriginOffset),
                 DetectorRectangleParameters value => (value.WidthMillimeters / 2, value.HeightMillimeters / 2, -OriginOffset, OriginOffset),

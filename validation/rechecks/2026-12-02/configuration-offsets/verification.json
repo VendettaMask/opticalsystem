@@ -1,0 +1,116 @@
+{
+  "VerifiedUtc": "2026-12-02T05:15:18.6014031Z",
+  "Scope": "Per-window 3D configuration choice and display offsets",
+  "Results": {
+    "Passed": 98,
+    "Failed": 0,
+    "Total": 98,
+    "Skipped": 0
+  },
+  "ReaderTestsPassed": 4,
+  "NativeWindows": 41,
+  "OriginalZdaMatched": 95,
+  "Release": {
+    "Action": "Verify",
+    "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+    "Executable": "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+    "ProductVersion": "1.0.4+5f36c5ad63a72ceef51ef4daecf09fe8548c8022",
+    "BuiltUtc": "2026-12-02T05:07:28.9571865Z",
+    "Samples": 95,
+    "Windows": 464,
+    "AlreadyRunning": false,
+    "Rebuilt": false
+  },
+  "Binaries": [
+    {
+      "ProductSha256": "7a03632a7af1562bcee8d613a5252f0660a37b354b861d3d35abc729da0d36d3",
+      "File": "OpticalSystemDesign.Core.dll",
+      "TestSha256": "7a03632a7af1562bcee8d613a5252f0660a37b354b861d3d35abc729da0d36d3",
+      "Equal": true
+    },
+    {
+      "ProductSha256": "07999ca1331ce0410973709df0342b354640bfa2cbe8ba5cbdf7022207e4539c",
+      "File": "OpticalSystemDesign.Application.dll",
+      "TestSha256": "07999ca1331ce0410973709df0342b354640bfa2cbe8ba5cbdf7022207e4539c",
+      "Equal": true
+    },
+    {
+      "ProductSha256": "63625f1e8c913740ae5274c20343a7e1e0f23d68bdc13074000e95a4ddbafb19",
+      "File": "OpticalSystemDesign.App.dll",
+      "TestSha256": "63625f1e8c913740ae5274c20343a7e1e0f23d68bdc13074000e95a4ddbafb19",
+      "Equal": true
+    }
+  ],
+  "Sources": [
+    {
+      "Sha256": "13e9abf843940948a005e8b4c1a15503d23edd60c675a5fedbaea811165ce108",
+      "Path": "src/OpticalSystemDesign.App/Controls/OpticSceneControl.cs"
+    },
+    {
+      "Sha256": "a841c24e7f06599bf29880c7230bbda95e241124da4ed7321f4362d895596d16",
+      "Path": "src/OpticalSystemDesign.App/Controls/OpticSceneControl.Configurations.cs"
+    },
+    {
+      "Sha256": "8491510ed03a4a3e38369fdd6d6c32f11d4d5da4ae5c73a8a9e43df3affb0a64",
+      "Path": "src/OpticalSystemDesign.App/Controls/OpticSceneControl.SequentialFit.cs"
+    },
+    {
+      "Sha256": "82f9d782978c474b7bccc629d70147a001cbf7b4fcffa7001034f7fb791547bc",
+      "Path": "src/OpticalSystemDesign.App/Panels/ViewerPanel.cs"
+    },
+    {
+      "Sha256": "4b570873649eb15f4f38e45d13d8512a2c47a4ec9e5e01af750acfc152d3094b",
+      "Path": "src/OpticalSystemDesign.App/Panels/ViewerPanel.ConfigurationSettings.cs"
+    },
+    {
+      "Sha256": "dd548f00b3c0a8865cce6d9d6edfc16258a6c1e1aa9e1176307776942e235419",
+      "Path": "src/OpticalSystemDesign.App/Services/WorkspaceDockFactory.cs"
+    },
+    {
+      "Sha256": "c060de252d609bd9fb14df871152f8f12c0e1b731e1dea7508c049ec105fbbb3",
+      "Path": "src/OpticalSystemDesign.App/Services/WorkspaceDockFactory.ViewerSettings.cs"
+    },
+    {
+      "Sha256": "227b2c3d49266351fb65df2ea164bbaa476536378352a90832a8f6d1baf8ef3b",
+      "Path": "src/OpticalSystemDesign.App/Services/PanelManager.cs"
+    },
+    {
+      "Sha256": "e8f960136e851daf388f7763b3c797d555d4bb040346118306abcc576457fbba",
+      "Path": "src/OpticalSystemDesign.Application/Contracts/WorkspaceContracts.cs"
+    },
+    {
+      "Sha256": "89b08579f75d9e57f31d87a41808f21f1086992ad989ab1ad6f3edd903c39e8d",
+      "Path": "src/OpticalSystemDesign.Application/Services/VisualizationService.cs"
+    },
+    {
+      "Sha256": "5912b85e974fd3c816c2fa385466347f14733f356340602f26fe3c18129a8603",
+      "Path": "src/OpticalSystemDesign.App/Assets/SequentialExamples/workspaces.json"
+    },
+    {
+      "Sha256": "311eb0cbe1a41726a7ac689f7ff7ee4bb306e9e969797bd1b86cad591a07bfbe",
+      "Path": "src/OpticalSystemDesign.App/Assets/Localization/ui.catalog.json"
+    },
+    {
+      "Sha256": "134257d39a410d5ac4764fcc3248aaf43ee48da10c73f099fe03e3bd5e97ab32",
+      "Path": "tools/build_sequential_example_workspaces.py"
+    },
+    {
+      "Sha256": "b660964914f4eb1e93af709416cd7a1b3259a36ebfc6bae78f752727e07a05fd",
+      "Path": "tools/test_sequential_workspace_layout.py"
+    },
+    {
+      "Sha256": "449f4e191d34095b674014da1e8cedb3fffec66bdaa95ddd3c62b7b6209f1b08",
+      "Path": "tests/OpticalSystemDesign.Tests/ViewerConfigurationOffsetTests.cs"
+    },
+    {
+      "Sha256": "225f7cb66018e35c67d10c8629af26bb75acdc2a89f1dd67a826b60bf20ba202",
+      "Path": "tests/OpticalSystemDesign.Tests/ViewerConfigurationTests.cs"
+    },
+    {
+      "Sha256": "51ed8bd03ad79147c9e1c9eb2d9e07c657a91d7fe3086ac473a113bdc87104f4",
+      "Path": "tests/OpticalSystemDesign.Tests/SeparatedConfigurationLayoutTests.cs"
+    }
+  ],
+  "FreshNativeNumericalCapture": false,
+  "FullPrecisionMatrix": false
+}
