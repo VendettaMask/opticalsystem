@@ -1,7 +1,7 @@
 """Independent controls for the saved version-2000 3D layout window fields."""
 import struct
 import unittest
-from build_sequential_example_workspaces import layout_3d_settings
+from build_sequential_example_workspaces import layout_3d_settings, geometric_image_settings
 
 
 class LayoutSettingsTests(unittest.TestCase):
@@ -36,6 +36,40 @@ class LayoutSettingsTests(unittest.TestCase):
         struct.pack_into('<H', blob, 1356, 2)
         with self.assertRaises(ValueError): layout_3d_settings(blob, 5)
         with self.assertRaises(ValueError): layout_3d_settings(self.blob(offsets=(0, float('inf'), 0)), 5)
+
+
+class GeometricImageSettingsTests(unittest.TestCase):
+    def blob(self, display=4, field=1e-6, width=45):
+        blob = bytearray(9224)
+        struct.pack_into('<20i', blob, 0, 2000, 420, 0, 2, 0, -1, 0, 100, display, 20, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0)
+        struct.pack_into('<4d', blob, 80, field, width, 0, 1)
+        source = 'LETTERF.IMA\0'.encode('utf-16le')
+        blob[112:112+len(source)] = source
+        return blob
+
+    def test_modes_units_and_independent_selectors(self):
+        for mode, expected in ((3, 'GrayScale'), (4, 'FalseColor'), (6, 'SpotDiagram')):
+            blob = self.blob(mode, field=2, width=5)
+            struct.pack_into('<i', blob, 20, 3)
+            struct.pack_into('<i', blob, 24, 2)
+            struct.pack_into('<i', blob, 40, 4)
+            settings = geometric_image_settings(blob, 10, False)
+            self.assertEqual(expected, settings['DisplayAs'])
+            self.assertEqual(['20.0', '50.0', '3', '2', '4'], [settings[k] for k in ('FieldHeight', 'DetectorWidthMm', 'SurfaceNumber', 'WavelengthNumber', 'FieldNumber')])
+            self.assertEqual('2.0', geometric_image_settings(blob, 10, True)['FieldHeight'])
+
+    def test_point_source_remains_zero(self):
+        self.assertEqual('0.0', geometric_image_settings(self.blob(field=0), 1, True)['FieldHeight'])
+
+    def test_unsupported_native_options_do_not_gain_direct_trace_defaults(self):
+        blob = self.blob()
+        struct.pack_into('<i', blob, 56, 1)  # Polarized native calculation is outside this reader subset.
+        self.assertEqual('0', geometric_image_settings(blob, 1, True)['DetectorPixels'])
+        self.assertEqual('true', geometric_image_settings(blob, 1, True)['_ImportedGeometricImageSettingsUnsupported'])
+
+    def test_bad_schema_or_nonfinite_dimensions_fail(self):
+        for blob in (b'', self.blob(field=float('nan')), self.blob(width=-1)):
+            with self.assertRaises(ValueError): geometric_image_settings(blob, 1, True)
 
 
 if __name__ == '__main__':

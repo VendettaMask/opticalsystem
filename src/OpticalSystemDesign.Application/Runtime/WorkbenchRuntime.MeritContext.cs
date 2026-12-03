@@ -7,6 +7,17 @@ namespace OpticalSystemDesign.Application.Runtime;
 
 public partial class WorkbenchRuntime
 {
+    internal static GeometricImageTraceSettings CaptureGeometricTraceSettings(IReadOnlyDictionary<string, string> settings)
+    {
+        string Text(string key, string fallback) => settings.GetValueOrDefault(key, fallback);
+        double Number(string key, double fallback) => double.Parse(Text(key, fallback.ToString(CultureInfo.InvariantCulture)), CultureInfo.InvariantCulture);
+        bool Flag(string key, bool fallback = false) => bool.Parse(Text(key, fallback.ToString(CultureInfo.InvariantCulture)));
+        var result = new GeometricImageTraceSettings(Enum.Parse<GeometricImageSource>(Text("SourceDistribution", "Uniform")),
+            Number("RotationDegrees", 0), Flag("OddParity"), Flag("UsePolarization"), Number("NA", 0), Number("TotalWatts", 1),
+            Enum.Parse<GeometricImageReference>(Text("Reference", "ChiefRay")), Flag("PixelInterpolation"),
+            Flag("RemoveVignettingFactors"), Flag("DeleteVignetted", true), Flag("ScatterRays"));
+        result.Validate(); return result;
+    }
     internal void NotifyMeritContextChanged() => OpticChanged?.Invoke(this, EventArgs.Empty);
 
     internal GeometricImageMeritSettings CaptureGeometricImageSettings(IReadOnlyDictionary<string, string> settings)
@@ -24,7 +35,12 @@ public partial class WorkbenchRuntime
         for (var y = 0; y < image.Height; y++) for (var x = 0; x < image.Width; x++)
             pixels[y * image.Width + x] = Enumerable.Range(0, image.Channels).Average(channel => image[channel, y, x]);
         var result = new GeometricImageMeritSettings(new ExtendedSourceImage(image.Width, image.Height, pixels),
-            Double("FieldHeight", 0), Int("RaysX1000", 50), Int("FieldNumber", 1), Int("WavelengthNumber", 0), Int("SurfaceNumber", 0));
+            Double("FieldHeight", 0), Int("RaysX1000", 50), Int("FieldNumber", 1), Int("WavelengthNumber", 0), Int("SurfaceNumber", 0),
+            Int("DetectorPixels", 0) > 0 ? CaptureGeometricTraceSettings(settings) : null);
+        if (result.TraceSettings?.UsePolarization == true && CurrentOptic.SurfaceGroup.Items.Any(surface =>
+            !string.IsNullOrWhiteSpace(surface.ReferencedCoating) && !surface.ReferencedCoating.Equals("NONE", StringComparison.OrdinalIgnoreCase)
+            && surface.CoatingModel is OpticalSystemDesign.Core.Coatings.NoneCoatingModel))
+            throw new NotSupportedException("Portable IMAE polarization requires an embedded coating model; an external coating reference cannot be silently omitted.");
         result.Validate(); return result;
     }
 

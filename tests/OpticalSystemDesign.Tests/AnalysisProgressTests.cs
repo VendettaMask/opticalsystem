@@ -27,6 +27,7 @@ public sealed class AnalysisProgressTests
     [InlineData("Spot Diagram")]
     [InlineData("Polarization Pupil Map")]
     [InlineData("Huygens PSF")]
+    [InlineData("Geometric Image Analysis")]
     public async Task RealComputationReportsCountedWorkWithoutChangingTheResult(string key)
     {
         using var app = WorkbenchApplication.Create("cooke");

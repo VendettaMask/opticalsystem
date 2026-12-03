@@ -128,6 +128,7 @@ public sealed class AnalysisResponsivePlotTests
             var originalSeries = view.Series;
             var originalReport = view.ReportText;
             var tabs = Build(view, application);
+            tabs.SelectedIndex = 0; // The sag table intentionally opens on Data; this test exercises Plot.
             var window = new Window { Width = 600, Height = 290, Content = tabs };
             try
             {
@@ -212,6 +213,7 @@ public sealed class AnalysisResponsivePlotTests
                     var tabs = Assert.IsAssignableFrom<TabControl>(typeof(AnalysisPanel)
                         .GetMethod("BuildResultContent", BindingFlags.Static | BindingFlags.NonPublic)!
                         .Invoke(null, [view, document, DateTimeOffset.Now, null]));
+                    tabs.SelectedIndex = 0; // Exercise each drawing, including data-first analyses.
                     window.Content = tabs; window.Show();
                     foreach (var (width, height) in new[] { (420, 280), (1400, 360), (900, 900), (420, 280) })
                     {
@@ -355,7 +357,7 @@ public sealed class AnalysisResponsivePlotTests
             using var application = WorkbenchApplication.Create();
             var tabs = Build(View(AnalysisPresentationKind.ColorFocusShift), application);
             var host = Assert.IsType<ResponsiveAnalysisPlotHost>(Assert.IsAssignableFrom<TabItem>(tabs.Items[0]).Content);
-            host.FitToViewport = false;
+            DiagramSheetLayout.SetViewportScale(false); // Actual size is a global preference, including on attachment.
             var window = new Window { Width = 360, Height = 240, Content = tabs };
             try
             {
@@ -369,7 +371,7 @@ public sealed class AnalysisResponsivePlotTests
                 Assert.InRange(bounds.Bottom, host.Viewport.Height - 1, host.Viewport.Height + 1);
                 Assert.True(host.Offset.Y > 0);
             }
-            finally { window.Close(); }
+            finally { window.Close(); DiagramSheetLayout.SetViewportScale(true); }
         }, CancellationToken.None);
     }
 

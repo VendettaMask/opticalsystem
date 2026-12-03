@@ -1,0 +1,96 @@
+{
+  "Files": 106,
+  "PureNscFiles": 64,
+  "FullyApplicablePureFiles": 31,
+  "PreviousApplicableRetained": 31,
+  "OriginalSourceIdentitiesPreserved": 106,
+  "PreviousMappedObjects": 490,
+  "CurrentMappedObjects": 497,
+  "NewFullyApplicableOriginalFiles": 0,
+  "TargetedTests": {
+    "total": "134",
+    "executed": "134",
+    "passed": "134",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "CoreIdentitySha256": "c6cfdc1b4909951c321ee8a036e47d2f0cac392932fbce3f9d8771167cff10c1",
+  "AuditToolCoreMatchesProduct": true,
+  "Changes": [
+    {
+      "File": "Miscellaneous/Digital_projector_flys_eye_homogenizer.zmx",
+      "PreviousMapped": 4,
+      "CurrentMapped": 8,
+      "TotalObjects": 8,
+      "RemainingBlockers": [
+        {
+          "Code": "UnmappedObjectRecord",
+          "Blocking": true,
+          "Count": 1,
+          "Details": [
+            {
+              "Line": 517,
+              "ObjectNumber": 4,
+              "Message": "对象属性 NSCS 4 0 0 的有效设置尚未映射。"
+            }
+          ]
+        },
+        {
+          "Code": "SceneValidation",
+          "Blocking": true,
+          "Count": 1,
+          "Details": [
+            {
+              "Line": 0,
+              "ObjectNumber": null,
+              "Message": "探测器镜像目前支持非偏振、非相干数据；偏振、复场或 PSF 镜像尚未实现。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "File": "Sources/led_model.ZMX",
+      "PreviousMapped": 7,
+      "CurrentMapped": 10,
+      "TotalObjects": 11,
+      "RemainingBlockers": [
+        {
+          "Code": "UnmappedObjectRecord",
+          "Blocking": true,
+          "Count": 1,
+          "Details": [
+            {
+              "Line": 226,
+              "ObjectNumber": 2,
+              "Message": "对象属性 NSCS 2 0 1 的有效设置尚未映射。"
+            }
+          ]
+        },
+        {
+          "Code": "ObjectType",
+          "Blocking": true,
+          "Count": 1,
+          "Details": [
+            {
+              "Line": 493,
+              "ObjectNumber": 4,
+              "Message": "尚未支持对象类型 NSC_DETP；保留全部记录，禁止替代几何。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

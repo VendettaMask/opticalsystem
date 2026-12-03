@@ -211,15 +211,24 @@ internal static partial class WorkbenchMapper
 
     internal static AnalysisViewDto ToAnalysisViewDto(AnalysisView view)
     {
+        // A result commonly exposes the same series both directly and through
+        // its pane. Preserve that sharing instead of duplicating million-pixel
+        // point collections. This map lives only for this immutable result.
+        var mapped = new Dictionary<AnalysisSeries, AnalysisSeriesDto>(ReferenceEqualityComparer.Instance);
+        AnalysisSeriesDto MapSeries(AnalysisSeries series)
+        {
+            if (!mapped.TryGetValue(series, out var dto)) mapped[series] = dto = ToSeriesDto(series);
+            return dto;
+        }
         return new AnalysisViewDto(
             view.Name,
             view.Rows.Select(row => new AnalysisRowDto(row.Metric, row.Value)).ToArray(),
             view.ReportText,
-            view.SeriesList.Select(ToSeriesDto).ToArray(),
+            view.SeriesList.Select(MapSeries).ToArray(),
             ToPlotOptionsDto(view.PlotOptions),
             view.PlotPanes.Select(pane => new AnalysisPlotPaneDto(
                 pane.Title,
-                pane.Series.Select(ToSeriesDto).ToArray(),
+                pane.Series.Select(MapSeries).ToArray(),
                 ToPlotOptionsDto(pane.PlotOptions),
                 pane.Metrics?.Select(metric => new AnalysisPlotMetricDto(
                     metric.Label,

@@ -5,11 +5,13 @@ namespace OpticalSystemDesign.Tests;
 public sealed class DesktopLauncherTests
 {
     [Theory]
-    [InlineData("workspace")]
-    [InlineData("local")]
-    [InlineData("workspace-failure")]
-    [InlineData("missing")]
-    public async Task WindowsLauncherVerifiesTheSelectedEntryWithoutBuildingOrFallingBack(string scenario)
+    [InlineData("workspace", true)]
+    [InlineData("local", true)]
+    [InlineData("workspace-failure", true)]
+    [InlineData("missing", true)]
+    [InlineData("workspace", false)]
+    [InlineData("local", false)]
+    public async Task WindowsLauncherRoutesStartAndVerifyWithoutFallingBack(string scenario, bool verifyOnly)
     {
         if (!OperatingSystem.IsWindows()) return;
 
@@ -21,18 +23,18 @@ public sealed class DesktopLauncherTests
         File.Copy(Path.Combine(repository, "Run-OpticalSystemDesign.cmd"), launcher);
         if (scenario is "workspace" or "workspace-failure")
             File.WriteAllText(Path.Combine(Path.GetDirectoryName(workingDirectory)!, "Start-OpticalSystemDesign.ps1"),
-                "param([switch]$VerifyOnly)\nif (-not $VerifyOnly) { throw 'Unexpected GUI launch' }\n" +
+                "param([switch]$VerifyOnly)\nif ($VerifyOnly -ne " + (verifyOnly ? "$true" : "$false") + ") { throw 'Unexpected action' }\n" +
                 (scenario == "workspace" ? "'SELECTED_WORKSPACE'" : "[Console]::Error.WriteLine('SELECTED_WORKSPACE_FAILED'); exit 23"));
         if (scenario != "missing")
         {
             Directory.CreateDirectory(Path.Combine(workingDirectory, "scripts"));
             File.WriteAllText(Path.Combine(workingDirectory, "scripts", "local-desktop.ps1"),
-                "param([string]$Action)\nif ($Action -ne 'Verify') { throw 'Unexpected GUI launch' }\n'SELECTED_LOCAL'");
+                "param([string]$Action, [switch]$ShowErrors)\nif ($Action -ne '" + (verifyOnly ? "Verify" : "Start") + "') { throw 'Unexpected action' }\n'SELECTED_LOCAL'");
         }
         var systemDirectory = Environment.GetFolderPath(Environment.SpecialFolder.System);
         var start = new ProcessStartInfo(Path.Combine(systemDirectory, "cmd.exe"))
         {
-            Arguments = "/d /s /c \"\"" + launcher + "\" --check\"",
+            Arguments = "/d /s /c \"\"" + launcher + "\"" + (verifyOnly ? " --check" : "") + "\"",
             WorkingDirectory = workingDirectory,
             UseShellExecute = false,
             CreateNoWindow = true,
@@ -70,6 +72,6 @@ public sealed class DesktopLauncherTests
             Assert.Contains(scenario == "workspace" ? "SELECTED_WORKSPACE" : "SELECTED_LOCAL", output);
             if (scenario == "workspace") Assert.DoesNotContain("SELECTED_LOCAL", output);
         }
-        Assert.DoesNotContain("Unexpected GUI launch", output);
+        Assert.DoesNotContain("Unexpected action", output);
     }
 }

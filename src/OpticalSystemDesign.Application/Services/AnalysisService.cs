@@ -79,9 +79,30 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
                 parameter.Maximum,
                 parameter.Increment,
                 parameter.Choices)).ToList();
+            if (CanonicalKey(analysisName) == "Geometric Image Analysis")
+            {
+                var legacy = settings?.GetValueOrDefault("DetectorPixels") == "0";
+                var kernel = new HashSet<string> { "NumRays", "Oversampling", "GuardBand", "RelativeIllumination", "AberrationMode" };
+                var physical = new HashSet<string> { "DisplayAs", "SourceDistribution", "RotationDegrees", "OddParity", "UsePolarization", "NA", "TotalWatts", "Reference", "PixelInterpolation", "RemoveVignettingFactors", "DeleteVignetted", "ScatterRays" };
+                parameters.RemoveAll(parameter => legacy ? physical.Contains(parameter.Key) : kernel.Contains(parameter.Key));
+            }
             if (CanonicalKey(analysisName) == "MTF")
                 for (var index = 0; index < parameters.Count; index++)
                     parameters[index] = FftMtfSelector(parameters[index], worker.CurrentOptic);
+            if (CanonicalKey(analysisName) == "Geometric Image Analysis")
+                for (var index = 0; index < parameters.Count; index++)
+                    if (parameters[index].Key == "DisplayAs")
+                        parameters[index] = parameters[index] with
+                        {
+                            ChoiceLabels = new Dictionary<string, string>
+                            { ["GrayScale"] = "灰度", ["FalseColor"] = "伪彩色", ["SpotDiagram"] = "点列图" }
+                        };
+                    else if (parameters[index].Key == "SourceDistribution")
+                        parameters[index] = parameters[index] with { ChoiceLabels = new Dictionary<string, string>
+                        { ["Uniform"] = "均匀", ["Lambertian"] = "朗伯光源" } };
+                    else if (parameters[index].Key == "Reference")
+                        parameters[index] = parameters[index] with { ChoiceLabels = new Dictionary<string, string>
+                        { ["ChiefRay"] = "主光线", ["SurfaceVertex"] = "表面顶点", ["PrimaryChiefRay"] = "主波长主光线", ["Centroid"] = "质心" } };
             if (navigation.Count == 1 && CanonicalKey(analysisName) == "Interferogram" && settings is not null)
             {
                 // An older saved selection of configuration 1 remains fixed to 1.
@@ -148,6 +169,7 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
         IReadOnlyDictionary<string, string>? saved)
     {
         EnsureAvailable(analysisName);
+        GeometricImageImportPolicy.Validate(analysisName, saved);
         var available = GetParameters(analysisName).FirstOrDefault(parameter => parameter.Key == AnalysisConfigurationSelection.Key);
         var applicable = WorkbenchRuntime.MigrateAnalysisSettings(analysisName, saved)
             ?.ToDictionary(item => item.Key, item => item.Value);
@@ -362,6 +384,7 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
         string canonicalAnalysisKey,
         IReadOnlyDictionary<string, string> settings)
     {
+        GeometricImageImportPolicy.Validate(canonicalAnalysisKey, settings);
         var descriptors = worker.GetAnalysisParameters(canonicalAnalysisKey)
             .ToDictionary(parameter => parameter.Key, StringComparer.Ordinal);
         var merged = worker.MergeAnalysisSettings(canonicalAnalysisKey, settings);

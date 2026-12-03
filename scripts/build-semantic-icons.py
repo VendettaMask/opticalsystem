@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from semantic_icon_designs import ART, reg, p, r, c, PAGE, TABLE, AX
 
 REPO=Path(__file__).resolve().parents[1]
-WORK=REPO.parent
+WORK=REPO.parent/'归档'/'图标素材'
 EVIDENCE=REPO/'validation/rechecks/2026-11-03/semantic-icon-redraw'
 EVIDENCE.mkdir(parents=True,exist_ok=True)
 OUT=WORK/'redesigned-icons-20261103'

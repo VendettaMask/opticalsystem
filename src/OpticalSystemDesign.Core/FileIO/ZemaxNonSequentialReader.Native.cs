@@ -123,7 +123,7 @@ public static partial class ZemaxNonSequentialReader
                     if (!(diffuse && scatterRows.Contains(row)) && !gaussian.Rows.Contains(row) && !diffraction.Rows.Contains(row)
                         && !emptyDiffraction.Contains(row) && !bulk.Rows.Contains(row) && !savedLambertian.Contains(row)
                         && !(source.Type == "NSC_NATB" && IsNativeBooleanCadRow(row))
-                        && !(pureNonSequential && source.Type is "NSC_POBJ" or "NSC_SLEN" or "NSC_DGRL" && IsIdealCoatingRow(row)))
+                        && !(pureNonSequential && source.Type is "NSC_POBJ" or "NSC_SLEN" or "NSC_DGRL" or "NSC_LET2" && IsIdealCoatingRow(row)))
                         CheckNativeProperty(row, source.Number, issues);
                 var pose = rows.Single(r => r.Keyword == "NSOP");
                 double scale = ZemaxZmxReader.MillimetersPerUnit(unit);
@@ -132,7 +132,7 @@ public static partial class ZemaxNonSequentialReader
                     Number(poseValues[3]), Number(poseValues[4]), Number(poseValues[5])) { IntrinsicXyz = true };
                 var parent = source.ReferenceObject == 0 ? Coordinates.CoordinateSystem.Global : objects[source.ReferenceObject - 1].GroupPose;
                 source = objects[i] = source with { GroupPose = parent is null ? null : local.MoveWithFrame(Coordinates.CoordinateSystem.Global, parent) };
-                if (scale != 1 && source.Type is not ("NSC_SSUR" or "NSC_ANNU" or "NSC_ELLI" or "NSC_CONE" or "NSC_CPIP" or "NSC_NULL" or "NSC_SHLX" or "NSC_SRAY" or "NSC_DMDT" or "NSC_STUB" or "NSC_TSUR"))
+                if (scale != 1 && source.Type is not ("NSC_SSUR" or "NSC_ANNU" or "NSC_ELLI" or "NSC_CONE" or "NSC_CPIP" or "NSC_NULL" or "NSC_SHLX" or "NSC_SRAY" or "NSC_DMDT" or "NSC_STUB" or "NSC_TSUR" or "NSC_VSRR" or "NSC_VSRE" or "NSC_VSRC" or "NSC_ASUR" or "NSC_LET2"))
                 {
                     issues.Add(new(header.Line, source.Number, "Units", $"该对象类型尚未支持 {unit} 到 mm 的单位换算。"));
                     continue;
@@ -160,7 +160,35 @@ public static partial class ZemaxNonSequentialReader
                 string Medium() => behavior == NonSequentialSurfaceBehavior.Refractive ? Material(materialName) : "Air";
                 Interactions.IInteractionModel? frontDiffraction = null;
                 NonSequentialObjectDefinition? mapped;
-                if (source.Type == "NSC_STUB")
+                if (source.Type is "NSC_VSRR" or "NSC_VSRE" or "NSC_VSRC")
+                {
+                    if(!pureNonSequential||!parameters.Keys.Order().SequenceEqual(Enumerable.Range(1,8))||P(5)!=0||materialName.Length!=0
+                        ||new[]{1,2,4}.Any(n=>P(n)!=Math.Truncate(P(n))))
+                        throw new InvalidDataException("体光源需要完整的八个参数、整数射线/波长编号和空材料。");
+                    var x=P(6)*scale;var y=P(7)*scale;var z=P(8)*scale;
+                    var layout=checked((int)P(1));var analysis=checked((int)P(2));var wave=checked((int)P(4));
+                    mapped=source.Type switch
+                    {
+                        "NSC_VSRR"=>NativeObject(new SourceVolumeRectangleParameters(2*x,2*y,2*z,PowerWatts:P(3),WavelengthNumber:wave,LayoutRayCount:layout,AnalysisRayCount:analysis,AngularDistribution:NonSequentialVolumeSourceAngularDistribution.UniformSphere),NonSequentialObjectKind.SourceVolumeRectangle),
+                        "NSC_VSRE"=>NativeObject(new SourceVolumeEllipseParameters(x,y,z,PowerWatts:P(3),WavelengthNumber:wave,LayoutRayCount:layout,AnalysisRayCount:analysis,AngularDistribution:NonSequentialVolumeSourceAngularDistribution.UniformSphere),NonSequentialObjectKind.SourceVolumeEllipse),
+                        _=>NativeObject(new SourceVolumeCylinderParameters(x,y,2*z,PowerWatts:P(3),WavelengthNumber:wave,LayoutRayCount:layout,AnalysisRayCount:analysis,AngularDistribution:NonSequentialVolumeSourceAngularDistribution.UniformSphere),NonSequentialObjectKind.SourceVolumeCylinder)
+                    };
+                }
+                else if(source.Type=="NSC_ASUR")
+                {
+                    if(!pureNonSequential||!parameters.Keys.Order().SequenceEqual(Enumerable.Range(1,7))||P(7)!=0
+                        ||behavior==NonSequentialSurfaceBehavior.Refractive)
+                        throw new NotSupportedException("非球面薄壳当前支持零多项式项的反射或吸收圆锥曲面。");
+                    mapped=NativeObject(new ConicSurfaceParameters(P(1)*scale,P(2),P(3)*scale,P(3)*scale,P(4)*scale,P(4)*scale,behavior),NonSequentialObjectKind.ConicSurface);
+                }
+                else if(source.Type=="NSC_LET2")
+                {
+                    if(!pureNonSequential||!parameters.Keys.Order().SequenceEqual(Enumerable.Range(1,11))||behavior!=NonSequentialSurfaceBehavior.Refractive
+                        ||P(10)!=Math.Truncate(P(10))||P(11)!=Math.Truncate(P(11)))
+                        throw new NotSupportedException("矩形微透镜阵列需要完整的十一参数、整数单元数和均匀折射材料。");
+                    mapped=NativeObject(new RectangularLensletArrayParameters(P(1)*scale,P(2)*scale,P(3)*scale,P(6)*scale,P(7),P(8)*scale,P(9),checked((int)P(10)),checked((int)P(11)),Medium()),NonSequentialObjectKind.RectangularLensletArray);
+                }
+                else if (source.Type == "NSC_STUB")
                 {
                     if (!pureNonSequential || parameters.Count != 7 || P(5) != 0 || materialName.Length != 0
                         || new[]{1,2,4}.Any(n=>P(n)!=Math.Truncate(P(n))))
@@ -342,11 +370,12 @@ public static partial class ZemaxNonSequentialReader
                 else if (source.Type == "NSC_NULL") mapped = NativeObject(new NullObjectParameters());
                 else if (source.Type == "NSC_CBLK")
                 {
-                    if (parameters.Count != 3 || behavior != NonSequentialSurfaceBehavior.Refractive&&P(1)!=P(3))
-                        throw new InvalidDataException("圆柱体的反射/吸收材料尚未映射。");
+                    if (parameters.Count != 3)
+                        throw new InvalidDataException("圆柱体需要前端半径、长度和后端半径三个参数。");
                     // A plane/plane native lens has the exact cylinder geometry and its origin at the front vertex.
                     mapped = behavior!=NonSequentialSurfaceBehavior.Refractive
-                        ?NativeObject(new CylinderParameters(P(1),P(2),Medium(),behavior){EndPlanes=new()},NonSequentialObjectKind.Cylinder)
+                        ?P(1)==P(3)?NativeObject(new CylinderParameters(P(1),P(2),Medium(),behavior){EndPlanes=new()},NonSequentialObjectKind.Cylinder)
+                            :NativeObject(new StandardLensParameters(0,0,0,0,P(2),P(1),Medium()){BackMechanicalRadius=P(3),Behavior=behavior},NonSequentialObjectKind.StandardLens)
                         :P(1) == P(3) ? NativeObject(new StandardLensParameters(0, 0,
                         0, 0, P(2), P(1), Medium()), NonSequentialObjectKind.StandardLens)
                         : NativeObject(RotationalLens(0, 0, 0, 0, P(2), P(1), P(3)), NonSequentialObjectKind.OpticalAssembly);
@@ -467,13 +496,13 @@ public static partial class ZemaxNonSequentialReader
                 }
                 if (mapped is not null)
                 {
-                    if (pureNonSequential && mapped.Parameters is MeshObjectParameters or StandardLensParameters)
+                    if (pureNonSequential && mapped.Parameters is MeshObjectParameters or StandardLensParameters or RectangularLensletArrayParameters)
                     {
                         var coatings = rows.Where(IsIdealCoatingRow).SelectMany(row =>
                         {
                             var face = Integer(row.Values[1]);
                             var faces = source.Type == "NSC_POBJ" ? new[] { checked(face + 1) }
-                                : face == 0 ? new[] { 3, 4, 5 } : new[] { face };
+                                : face == 0 ? mapped.Parameters is RectangularLensletArrayParameters ? new[]{3} : new[] { 3, 4, 5 } : new[] { face };
                             return faces.Select(id => new NonSequentialIdealFaceCoating(id, Number(row.Values[2][1..])));
                         }).ToArray();
                         if (coatings.Length > 0)

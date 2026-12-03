@@ -201,7 +201,7 @@ public sealed partial class NonSequentialDocumentTracer
         var hasRefractiveSolids = objects.Any(item => Behavior(item) == NonSequentialSurfaceBehavior.Refractive
             && item.Kind is NonSequentialObjectKind.Sphere or NonSequentialObjectKind.Cylinder or NonSequentialObjectKind.Box
                 or NonSequentialObjectKind.StandardLens or NonSequentialObjectKind.Mesh or NonSequentialObjectKind.LensArray
-                or NonSequentialObjectKind.BooleanSolid or NonSequentialObjectKind.TorusSurface);
+                or NonSequentialObjectKind.BooleanSolid or NonSequentialObjectKind.TorusSurface or NonSequentialObjectKind.RectangularLensletArray);
         var bvh = BvhNode.Build(objects.Select(item => BoundedObject.Create(document, item)).ToArray());
         var psfWork = new NonSequentialPsfWork();
         var stokesStorage = new NonSequentialStokesStorage(document);
@@ -229,6 +229,8 @@ public sealed partial class NonSequentialDocumentTracer
         }
 
         var branches = new List<NonSequentialRayBranch>();
+        var displaySample=request.OutputMode==NonSequentialTraceOutputMode.LayoutSample
+            ?new NonSequentialBranchDisplaySample(request.MaximumRetainedBranches,document.Objects.Select(o=>o.Id)):null;
         var totalBranchCount = 0;
         var matchedBranchCount = 0;
         long totalSegmentCount = 0;
@@ -932,7 +934,7 @@ public sealed partial class NonSequentialDocumentTracer
         var frames = detectors.Values.Select(item => item.ToFrame()).ToArray();
         ReportProgress(completed: true);
         return new NonSequentialDocumentTraceResult(
-            branches,
+            displaySample?.Branches()??branches,
             frames,
             new NonSequentialEnergyBalance(sourcePower, detectorPower, absorbedPower, escapedPower, truncatedPower),
             totalBranchCount,
@@ -969,10 +971,10 @@ public sealed partial class NonSequentialDocumentTracer
             if (!matchesPath(branch)) return;
             matchedBranchCount++;
             sink?.OnBranch(branch);
+            displaySample?.Add(branch);
             var retain = request.OutputMode switch
             {
                 NonSequentialTraceOutputMode.InMemory => branches.Count < request.MaximumRetainedBranches,
-                NonSequentialTraceOutputMode.LayoutSample => branches.Count < request.MaximumRetainedBranches,
                 _ => false
             };
             if (retain) branches.Add(branch);
@@ -1160,6 +1162,7 @@ public sealed partial class NonSequentialDocumentTracer
             ConeShellParameters shell => IntersectConeShell(origin, direction, shell),
             ConicSurfaceParameters sheet => IntersectSheet(origin, direction, sheet),
             CylindricalSurfaceParameters sheet => IntersectCylindricalSurface(origin, direction, sheet),
+            RectangularLensletArrayParameters lenslets => IntersectRectangularLenslets(origin,direction,lenslets),
             PlaneRectangleParameters plane => IntersectPlane(origin, direction, plane.WidthMillimeters, plane.HeightMillimeters),
             DetectorRectangleParameters detector when !detector.FrontOnly || direction.Z > 0 =>
                 IntersectPlane(origin, direction, detector.WidthMillimeters, detector.HeightMillimeters),
@@ -1458,6 +1461,7 @@ public sealed partial class NonSequentialDocumentTracer
     {
         MemsMirrorParameters => NonSequentialSurfaceBehavior.Reflective,
         LensArrayParameters => NonSequentialSurfaceBehavior.Refractive,
+        RectangularLensletArrayParameters => NonSequentialSurfaceBehavior.Refractive,
         BooleanSolidParameters boolean => boolean.Behavior,
         TorusSurfaceParameters torus => torus.Behavior,
         ConeShellParameters shell => shell.Behavior,
@@ -1476,6 +1480,7 @@ public sealed partial class NonSequentialDocumentTracer
     internal static string SolidMaterial(NonSequentialObjectDefinition item,NonSequentialDocument? document=null) => item.Parameters switch
     {
         BooleanSolidParameters boolean => boolean.Material,
+        RectangularLensletArrayParameters lenslets => lenslets.Material,
         LensArrayParameters array => document is null ? throw new InvalidOperationException("Array material requires its template document.") : document.ResolveLensMaterial(array.Element(document)),
         TorusSurfaceParameters { Solid: true } value => value.Material,
         SphereParameters value => value.Material,
@@ -2034,6 +2039,7 @@ public sealed partial class NonSequentialDocumentTracer
                 ConeShellParameters shell => (Math.Max(shell.R1,shell.R2), Math.Max(shell.R1,shell.R2),
                     Math.Min(shell.Z1,shell.Z2) - OriginOffset, Math.Max(shell.Z1,shell.Z2) + OriginOffset),
                 CylindricalSurfaceParameters sheet => (sheet.HalfWidthX, sheet.HalfWidthY, Math.Min(0,sheet.EdgeSag)-OriginOffset, Math.Max(0,sheet.EdgeSag)+OriginOffset),
+                RectangularLensletArrayParameters lenslets => lenslets.Bounds(),
                 ConicSurfaceParameters sheet => (sheet.FarRim ? sheet.Equator : sheet.OuterX, sheet.FarRim ? sheet.Equator : sheet.OuterY, Math.Min(0, sheet.EdgeSag) - OriginOffset, Math.Max(0, sheet.EdgeSag) + OriginOffset),
                 PlaneRectangleParameters value => (value.WidthMillimeters / 2, value.HeightMillimeters / 2, -OriginOffset, OriginOffset),
                 DetectorRectangleParameters value => (value.WidthMillimeters / 2, value.HeightMillimeters / 2, -OriginOffset, OriginOffset),

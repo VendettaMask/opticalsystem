@@ -96,6 +96,13 @@ public sealed partial class SequentialRayTracer
             allowHomogeneousAbsorbingPower, ignoreScalarTransmission, null, includeParaxialPhase: false,
             capabilityPreflightCompleted);
 
+    // Incident power on any selected surface, using the same intersections,
+    // aperture mask and Jones chain as the ordinary diagnostic transport.
+    internal ApertureRayDiagnostic DiagnoseGeometricImageRay(RealRay sourceRay, int surfaceIndex, bool usePolarization)
+        => DiagnoseAperturesCore(sourceRay, default, true, usePolarization, false, !usePolarization,
+            null, includeParaxialPhase: false, capabilityPreflightCompleted: true,
+            stopAtSurfaceIndex: surfaceIndex);
+
     // Full geometric report only. Original apertures are checked at every
     // intercept; samples after the first clip remain marked as vignetted.
     // This observer does not publish physical trace/cache or surface data.
@@ -110,7 +117,7 @@ public sealed partial class SequentialRayTracer
     private ApertureRayDiagnostic DiagnoseAperturesCore(RealRay sourceRay, CancellationToken cancellationToken,
         bool stopAtIncidentImage, bool usePolarization, bool allowHomogeneousAbsorbingPower,
         bool ignoreScalarTransmission, Action<RayTraceSample>? observe, bool includeParaxialPhase,
-        bool capabilityPreflightCompleted = false)
+        bool capabilityPreflightCompleted = false, int? stopAtSurfaceIndex = null)
     {
         ArgumentNullException.ThrowIfNull(sourceRay);
         if (ignoreScalarTransmission && usePolarization)
@@ -141,7 +148,8 @@ public sealed partial class SequentialRayTracer
             cancellationToken.ThrowIfCancellationRequested();
             ComputationCancellation.ThrowIfCancellationRequested();
             var surface = surfaces[index];
-            var incidentImage = stopAtIncidentImage && index == surfaces.Count - 1;
+            var lastIndex = stopAtSurfaceIndex ?? surfaces.Count - 1;
+            var incidentImage = stopAtIncidentImage && index == lastIndex;
             if (polarization is not null && (material.PropagationModel is not HomogeneousPropagationModel
                 || (index == 0 && ObjectConjugate.IsInfinite(surface)
                     && surface.MaterialAfter.PropagationModel is not HomogeneousPropagationModel)))
@@ -162,7 +170,7 @@ public sealed partial class SequentialRayTracer
             if (polarization is not null && !incidentImage && result.Sample.InteractionKind is { } kind)
                 ApplyPolarization(polarization, surface, result.Sample, material, sourceRay.WavelengthNanometers, kind,
                     positiveTime: coherentInput is not null, allowHomogeneousAbsorbingPower: allowHomogeneousAbsorbingPower);
-            if (index == surfaces.Count - 1) image = result.Sample.ToRayTraceSample();
+            if (index == lastIndex) { image = result.Sample.ToRayTraceSample(); break; }
             ray = result.Ray;
             material = result.OutgoingMaterial;
             path = result.CumulativePathLength;

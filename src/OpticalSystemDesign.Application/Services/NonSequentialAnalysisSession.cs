@@ -176,7 +176,7 @@ internal abstract class NonSequentialResultSession : IDisposable
     public NonSequentialLayoutBranchSet? LoadLayoutBranches(
         NonSequentialDocument document,
         bool includeStale = false,
-        int maximumCount = 2_000,
+        int maximumCount = 800,
         OpticalSystemDesign.Core.Materials.MaterialRegistry? materials = null)
     {
         var selection = SelectionSnapshot();
@@ -199,13 +199,17 @@ internal abstract class NonSequentialResultSession : IDisposable
         }
 
         var filter = NonSequentialPathFilter.Parse(selection.FilterExpression);
+        var sample=new NonSequentialBranchDisplaySample(maximumCount,reader.Header.Objects.OrderBy(o=>o.ObjectNumber).Select(o=>o.Id));
+        foreach(var branch in reader.ReadBranches(filter))sample.Add(branch);
+        var branches=sample.Branches();
         return new NonSequentialLayoutBranchSet(
             reader.Header.SceneHash,
             currentSceneHash,
             reader.Header.SourceRevision,
             stale,
             selection.Path,
-            reader.ReadBranches(filter, maximumCount).ToArray());
+            branches){MatchedBranchCount=sample.MatchedBranchCount,SourceCount=sample.SourceCount,
+                DisplayedSourceCount=branches.Select(b=>b.SourceObjectId).Distinct().Count()};
     }
 
     public IReadOnlyList<NonSequentialDetectorFrame>? ReconstructDetectors(
@@ -299,4 +303,9 @@ internal sealed record NonSequentialLayoutBranchSet(
     long SourceRevision,
     bool IsStale,
     string DatabasePath,
-    IReadOnlyList<NonSequentialRayBranch> Branches);
+    IReadOnlyList<NonSequentialRayBranch> Branches)
+{
+    public long MatchedBranchCount{get;init;}
+    public int SourceCount{get;init;}
+    public int DisplayedSourceCount{get;init;}
+}

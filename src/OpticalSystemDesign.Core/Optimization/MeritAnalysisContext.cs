@@ -49,10 +49,12 @@ public sealed record MeritAnalysisContext(ExtendedSourceEnergySettings? Extended
 }
 
 public sealed record GeometricImageMeritSettings(ExtendedSourceImage SourceImage, double FieldSize = 0,
-    int RaysInThousands = 50, int FieldNumber = 1, int WavelengthNumber = 0, int SurfaceNumber = 0)
+    int RaysInThousands = 50, int FieldNumber = 1, int WavelengthNumber = 0, int SurfaceNumber = 0,
+    GeometricImageTraceSettings? TraceSettings = null)
 {
     public void Validate()
     {
+        TraceSettings?.Validate();
         if (SourceImage is null || !SourceImage.Values.Any(value => value > 0) || !double.IsFinite(FieldSize) || FieldSize < 0
             || RaysInThousands is < 1 or > 5000 || FieldNumber < 1 || WavelengthNumber < 0 || SurfaceNumber < 0)
             throw new ArgumentException("Invalid saved geometric-image settings.");
@@ -60,6 +62,7 @@ public sealed record GeometricImageMeritSettings(ExtendedSourceImage SourceImage
     public bool EquivalentTo(GeometricImageMeritSettings? other) => other is not null
         && FieldSize == other.FieldSize && RaysInThousands == other.RaysInThousands && FieldNumber == other.FieldNumber
         && WavelengthNumber == other.WavelengthNumber && SurfaceNumber == other.SurfaceNumber
+        && TraceSettings == other.TraceSettings
         && SourceImage.Width == other.SourceImage.Width && SourceImage.Height == other.SourceImage.Height
         && SourceImage.Values.SequenceEqual(other.SourceImage.Values);
 }

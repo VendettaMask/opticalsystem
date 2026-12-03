@@ -10,7 +10,8 @@ namespace OpticalSystemDesign.Core.Serialization;
 public static class OpticSnapshotValidator
 {
     public const int MinimumSupportedSchemaVersion = 1;
-    public const int CurrentSchemaVersion = 15;
+    public const int CurrentSchemaVersion = 16;
+    public const int DefaultSchemaVersion = 15;
 
     internal static bool HasDynamicVariables(OpticSnapshot snapshot)
     {
@@ -176,6 +177,8 @@ public static class OpticSnapshotValidator
         }
 
         RequireText(snapshot.Name, "$.name");
+        if (snapshot.SchemaVersion < 16 && snapshot.MeritAnalysisContext?.GeometricImage?.TraceSettings is not null)
+            Invalid("$.schemaVersion", "geometric-image physical settings require schema 16");
         if (snapshot.SchemaVersion < 15 && ExtendedMeritFeatures.RequiresSchema15(snapshot))
             Invalid("$.schemaVersion", "extended native merit features require schema 15");
         if (snapshot.SchemaVersion < 15 && snapshot.MeritAnalysisContext?.RequiresExtendedZplLanguage == true)

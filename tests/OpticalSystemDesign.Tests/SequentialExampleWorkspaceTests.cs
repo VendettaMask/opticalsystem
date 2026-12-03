@@ -15,6 +15,42 @@ namespace OpticalSystemDesign.Tests;
 public sealed class SequentialExampleWorkspaceTests
 {
     [Fact]
+    public async Task UnreadNativeGeometricImageOptionsRemainExplicitlyUnavailable()
+    {
+        var example = SequentialExampleCatalog.Examples.Single(x => Path.GetFileNameWithoutExtension(x.FilePath).Equals("Fabry-Perot", StringComparison.OrdinalIgnoreCase));
+        var window = Assert.Single(Windows(SequentialExampleWorkspace.ForDocument(example.FilePath)!.Layout), w => w.Kind == "Geometric Image Analysis");
+        var descriptor = window.Descriptor([]);
+        Assert.Equal(WorkspaceDocumentTypes.UnavailableSampleWindow, descriptor.TypeId);
+        Assert.Equal("true", descriptor.Settings![GeometricImageImportPolicy.UnsupportedSettingsKey]);
+        using var app = WorkbenchApplication.Create(); await app.Documents.OpenAsync(example.FilePath);
+        Assert.Throws<NotSupportedException>(() => app.Analyses.MergeSettings(window.Kind, descriptor.Settings));
+        await Assert.ThrowsAsync<NotSupportedException>(() => app.Analyses.RunAsync(new(Guid.NewGuid(), 1, window.Kind, descriptor.Settings)));
+    }
+
+    [Theory]
+    [InlineData("MEMS DLL Sample", "FalseColor", "20")]
+    [InlineData("Scanning mirror", "SpotDiagram", "10")]
+    [InlineData("Grating", "SpotDiagram", "5")]
+    public async Task SavedGeometricImageWindowsRestoreAndTraceTheirActualSource(string name, string display, string rays)
+    {
+        var example = SequentialExampleCatalog.Examples.Single(x => Path.GetFileNameWithoutExtension(x.FilePath).Equals(name, StringComparison.OrdinalIgnoreCase));
+        using var app = WorkbenchApplication.Create();
+        await app.Documents.OpenAsync(example.FilePath);
+        var window = Assert.Single(Windows(SequentialExampleWorkspace.ForDocument(example.FilePath)!.Layout), w => w.Kind == "Geometric Image Analysis");
+        var settings = app.Analyses.MergeSettings(window.Kind, window.Descriptor([]).Settings);
+        Assert.Equal(display, settings["DisplayAs"]);
+        Assert.Equal(rays, settings["RaysX1000"]);
+        Assert.Equal("100", settings["DetectorPixels"]);
+        Assert.True(File.Exists(settings["SourceFile"]));
+        var result = await app.Analyses.RunAsync(new(window.Id!.Value, 1, window.Kind, settings));
+        Assert.True(result.View.Outcome == Application.Contracts.AnalysisOutcome.Success, result.View.OutcomeReason);
+        Assert.Contains(result.View.Rows, row => row.Value == "Direct geometric ray tracing");
+        var series = Assert.Single(result.View.PlotPanes).Series;
+        Assert.All(series, s => Assert.Equal(display == "SpotDiagram" ? Application.Contracts.AnalysisSeriesKind.Scatter : Application.Contracts.AnalysisSeriesKind.Heatmap, s.Kind));
+        Assert.Contains(series.SelectMany(s => s.Points), p => p.Value > 0);
+    }
+
+    [Fact]
     public async Task AllPackagedPrescriptionsOpenTheirOwnSavedWindows()
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(OpticalSystemDesign.App.App));

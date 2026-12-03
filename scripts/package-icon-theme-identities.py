@@ -1,7 +1,7 @@
 """Verify and package the two approved icon profiles without replacing the frozen 1.2 ZIP."""
 from pathlib import Path
 import hashlib,json,xml.etree.ElementTree as ET,zipfile
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT.parent/'redesigned-icons-20261103'
+ROOT=Path(__file__).resolve().parents[1];WORK=ROOT.parent/'归档'/'图标素材';OUT=WORK/'redesigned-icons-20261103'
 E=ROOT/'validation/rechecks/2026-11-03/icon-theme-identity';N='{http://www.w3.org/2000/svg}'
 def readj(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -27,7 +27,7 @@ for item in catalog['icons']:
         if theme=='Lumen':
             gradient=svg.find(N+'defs/'+N+'linearGradient');effect=svg.find(N+'defs/'+N+'filter')
             assert gradient.attrib['gradientUnits']=='userSpaceOnUse' and effect.attrib['filterUnits']=='userSpaceOnUse'
-old=ROOT.parent/'按功能重绘图标_五主题SVG_20261103.zip'
+old=WORK/'按功能重绘图标_五主题SVG_20261103.zip'
 if not old.exists():old=ROOT/'docs/assets/icons/scientific-outline-1.2.zip'
 with zipfile.ZipFile(old) as frozen:
     for theme in ('Light','Dark','Pixel'):
@@ -44,7 +44,7 @@ receipt=dict(date='2026-11-03',version='1.3',actualSemanticIcons=221,uiReference
     scope='Icon artwork/materials only. Theme settings, layout, commands, text, brand marks and physical data colours retained. Background/off-screen checks; no user app restart.')
 dump(E/'verification.json',receipt);dump(OUT/'verification.json',receipt)
 files=sorted(p for p in OUT.rglob('*') if p.is_file() and '_build' not in p.relative_to(OUT).parts)
-archive=ROOT.parent/'按主题重绘图标_HUD与魔法_20261103.zip'
+archive=WORK/'按主题重绘图标_HUD与魔法_20261103.zip'
 with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as bundle:
     for file in files:bundle.write(file,OUT.name+'/'+file.relative_to(OUT).as_posix())
 with zipfile.ZipFile(archive) as bundle:

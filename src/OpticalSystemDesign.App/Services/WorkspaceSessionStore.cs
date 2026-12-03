@@ -15,6 +15,7 @@ public static class WorkspaceDocumentTypes
 {
     public const string LensEditor = "lens-editor";
     public const string NonSequentialObjectEditor = "non-sequential-object-editor";
+    public const string NonSequentialSceneSettings = "non-sequential-scene-settings";
     public const string Viewer2D = "viewer-2d";
     public const string Viewer3D = "viewer-3d";
     public const string NonSequentialDetectorViewer = "non-sequential-detector-viewer";
@@ -44,6 +45,7 @@ public static class WorkspaceDocumentTypes
     {
         LensEditor,
         NonSequentialObjectEditor,
+        NonSequentialSceneSettings,
         Viewer2D,
         Viewer3D,
         NonSequentialDetectorViewer,

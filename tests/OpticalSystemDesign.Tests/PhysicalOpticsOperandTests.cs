@@ -121,7 +121,7 @@ public sealed class PhysicalOpticsOperandTests
     public void SnapshotVersionAndExternalColumnGuardsPreserveTheLocalDefinition()
     {
         var optic = Ready(); var snapshot = optic.ToSnapshot();
-        Assert.Equal(OpticSnapshotValidator.CurrentSchemaVersion, snapshot.SchemaVersion);
+        Assert.Equal(OpticSnapshotValidator.DefaultSchemaVersion, snapshot.SchemaVersion);
         Assert.Throws<InvalidDataException>(() => Optic.FromSnapshot(snapshot with { SchemaVersion = 12 }));
         Assert.Throws<NotSupportedException>(() => OpticalFormatCatalog.Export(optic, ".zmx"));
         foreach (var code in new[] { "POPD", "POPI", "FICP" })

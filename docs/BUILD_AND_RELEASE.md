@@ -40,7 +40,7 @@ dotnet build OpticalSystemDesign.slnx -c Release --no-restore /m:1 /nr:false
 
 最后一条是本机入口设置，会先校验构建，生成工作区目录下的 `Build-OpticalSystemDesign.ps1`、`Start-OpticalSystemDesign.ps1` 及 `.opticalsystem-local/active.json`，备份并更新桌面／开始菜单快捷方式和 `.staropt` 文件关联。文件关联使用产品现有的无界面维护命令，不创建桌面窗口。源目录可不同，脚本始终选择自身所在的源码树；切换源码必须显式重新设置入口。
 
-日常双击仓库根目录 `Run-OpticalSystemDesign.cmd`，或使用桌面／开始菜单快捷方式及 `D:/Projects/Start-OpticalSystemDesign.ps1`。这些入口共用自动准备流程；显式构建仍可使用 `D:/Projects/Build-OpticalSystemDesign.ps1`。本机两个源码目录已合并为 `D:/Projects/opticalsystem`，旧工作区完整保存在恢复归档，最终选择由 `.opticalsystem-local/active.json` 记录。95个菜单示例仍加载各自窗口和布局。
+日常只需双击仓库根目录原有的 `Run-OpticalSystemDesign.cmd`。当前本机源码位于 `D:/optical system design/opticalsystem`；不另外创建启动脚本或桌面／开始菜单快捷方式。无参数运行会自动检查源码、按需编译并启动默认 Release，成功后关闭控制台，失败时保留错误等待查看，不回退旧程序。支持 `--check` 只校验、不编译也不打开界面，因此上次构建中断时该检查会报告失败；正常双击仍会自动尝试重新编译。已有显式配置的工作区入口仍受 `.opticalsystem-local/active.json` 控制；切换源码必须重新配置。95个菜单示例继续加载各自窗口和布局。
 
 构建成功后才写入 `artifacts/local-desktop/build.json`，记录源码位置、提交、产品版本、源码指纹及运行文件哈希。启动递归检查主程序及项目引用的源码、资源、外部资源通配项和构建元数据；新增、删除、改名或内容变化都会触发构建，不依赖文件时间。依赖配置变化时先执行锁定还原。未变化时跳过编译；`bin/obj`和无关验证资料不参与源码指纹。原回执缺少源码记录、产物缺失／混用或上轮构建中断时，会尝试重新构建当前源码；失败则停止，不搜索其他目录的旧程序。
 

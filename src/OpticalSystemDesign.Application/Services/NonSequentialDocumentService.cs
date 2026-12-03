@@ -337,6 +337,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         CoreCylinderParameters cylinder => new[] { cylinder.Material },
         CoreBoxParameters box => new[] { box.Material },
         CoreStandardLensParameters lens => new[] { lens.Material },
+        Core.NonSequential.RectangularLensletArrayParameters lenslets => new[]{lenslets.Material},
         CoreMeshObjectParameters mesh => new[] { mesh.Material },
         _ => Array.Empty<string>()
     };
@@ -361,6 +362,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             ? string.Join(" / ", group.Interfaces.SelectMany(f => new[] { f.MaterialBeforeName, f.MaterialAfterName }).Distinct())
             : item.Parameters is Core.NonSequential.MemsMirrorParameters ? "MIRROR"
             : item.Parameters is Core.NonSequential.LensArrayParameters array ? document.ResolveLensMaterial((CoreStandardLensParameters)document.Objects.Single(o=>o.Id==array.TemplateId).Parameters)
+            : item.Parameters is Core.NonSequential.RectangularLensletArrayParameters lenslets ? lenslets.Material
             : item.Parameters is CoreStandardLensParameters lens ? document.ResolveLensMaterial(lens)
             : MaterialNames(item).FirstOrDefault() ?? string.Empty,
         ToDto(item.Parameters, document),
@@ -387,6 +389,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         Core.NonSequential.NullObjectParameters => "空物体",
         Core.NonSequential.MemsMirrorParameters m => $"{m.Columns} × {m.Rows} MEMS · {m.Width:0.###} × {m.Height:0.###} mm",
         Core.NonSequential.LensArrayParameters a => $"{a.CountX} × {a.CountY} × {a.CountZ}",
+        Core.NonSequential.RectangularLensletArrayParameters a => $"{a.CountX} × {a.CountY}，CT {a.Thickness:0.###} mm",
         Core.NonSequential.BooleanSolidParameters b => b.Expression,
         CoreSourceParameters source => $"{source.PowerWatts:0.###} W，λ{source.WavelengthNumber}，{source.AnalysisRayCount} 条",
         CorePlaneRectangleParameters plane => $"{plane.WidthMillimeters:0.###} × {plane.HeightMillimeters:0.###} mm，{plane.Behavior}",
@@ -496,6 +499,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         Core.NonSequential.BooleanSolidParameters boolean => new BooleanSolidParameters(boolean),
         Core.NonSequential.ConicSurfaceParameters sheet => new ConicSurfaceParameters(sheet),
         Core.NonSequential.CylindricalSurfaceParameters sheet => new CylindricalSurfaceParameters(sheet),
+        Core.NonSequential.RectangularLensletArrayParameters lenslets => new RectangularLensletArrayParameters(lenslets),
         CorePlaneRectangleParameters plane => new PlaneRectangleParameters(
             plane.WidthMillimeters, plane.HeightMillimeters, ToDto(plane.Behavior),
             plane.MaterialBefore, plane.MaterialAfter),
@@ -587,6 +591,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         BooleanSolidParameters boolean => boolean.Solid,
         ConicSurfaceParameters sheet => sheet.Surface,
         CylindricalSurfaceParameters sheet => sheet.Surface,
+        RectangularLensletArrayParameters lenslets => lenslets.Array,
         PlaneRectangleParameters plane => new CorePlaneRectangleParameters(
             plane.WidthMillimeters, plane.HeightMillimeters, ToCore(plane.Behavior),
             plane.MaterialBefore, plane.MaterialAfter),

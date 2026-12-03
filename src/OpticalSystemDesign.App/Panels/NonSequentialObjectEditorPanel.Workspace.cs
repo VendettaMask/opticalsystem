@@ -31,7 +31,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     private readonly TreeView _tree = new() { Name = "nsc-tree", SelectionMode = SelectionMode.Multiple, AutoScrollToSelectedItem = true };
     private readonly TextBox _search = new() { Name = "nsc-search", PlaceholderText = "搜索名称、材料或编号…" };
     private readonly TextBlock _treeStatus = new() { TextWrapping = TextWrapping.Wrap };
-    private readonly TextBlock _scope = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _scope = new() { Name="nsc-display-scope",TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _taskStatus = new() { Name = "nsc-task-status", TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _propertyTitle = new() { Text = "对象属性", FontSize = DisplayTypography.CardTitle, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap };
     private readonly OpticSceneControl _model = new()
@@ -40,6 +40,8 @@ public sealed partial class NonSequentialObjectEditorPanel
         ViewMode = OpticSceneViewMode.ThreeDimensional,
         RenderMode = OpticSceneRenderMode.Transparent,
         FitObjectBounds = true,
+        IncludeRayPathsInObjectFit=true,
+        RayColorMode=OpticSceneRayColorMode.Wavelength,
         ShowRays = true
     };
     private readonly HashSet<Guid> _selectedIds = [];
@@ -59,6 +61,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     private HashSet<Guid>? _isolatedIds;
     private CancellationTokenSource? _sceneCancellation;
     private int _preparingLayoutSessions;
+    private int _displayBranchLimit=800;
     private string _navigation = "structure";
     private bool _synchronizingSelection;
     private bool? _narrowWorkspace;
@@ -181,6 +184,18 @@ public sealed partial class NonSequentialObjectEditorPanel
         var view = new ComboBox { ItemsSource = presets, SelectedItem = presets[0], MinWidth = 100 };
         view.SelectionChanged += (_, _) => { if (view.SelectedItem is WorkspaceChoice<OpticSceneViewPreset> selected) _model.SetViewPreset(selected.Value); };
         var settings = WorkspaceCommand("system-settings", "视图设置", () => { }); settings.Name = "nsc-view-settings";
+        var displayLimit=new ComboBox{Name="nsc-display-branches",ItemsSource=new[]{200,800,2000,10000},SelectedItem=_displayBranchLimit,MinWidth=100};
+        UiLocalization.BindLanguage(displayLimit,()=>
+        {
+            AutomationProperties.SetName(displayLimit,UiLocalization.Text("光路显示上限"));
+            ToolTip.SetTip(displayLimit,UiLocalization.Text("只调整画面中的代表光路数量，完整追迹与探测器结果保持不变。"));
+        });
+        displayLimit.SelectionChanged+=(_,_)=>
+        {
+            if(displayLimit.SelectedItem is not int count||count==_displayBranchLimit)return;
+            _displayBranchLimit=count;
+            if(!_disposed&&_model.IsVisible)SceneRefresh=RefreshModelAsync(prepareLayout:false);
+        };
         QuietCommand(settings);
         settings.Flyout = new Flyout
         {
@@ -188,7 +203,7 @@ public sealed partial class NonSequentialObjectEditorPanel
             {
                 Spacing = 10,
                 Children =
-        { PropertyLine("显示方式", mode), PropertyLine("视角", view), rays,
+        { PropertyLine("显示方式", mode), PropertyLine("视角", view), rays,PropertyLine("光路显示上限",displayLimit),
             WorkspaceCommand("layout-3d", "准备布局光线", async () => await PrepareLayoutAsync()) }
             }
         };
@@ -723,7 +738,8 @@ public sealed partial class NonSequentialObjectEditorPanel
                 finally { Interlocked.Decrement(ref _preparingLayoutSessions); }
             }
             cancel.Token.ThrowIfCancellationRequested();
-            var scene = await _visualization.BuildSceneAsync(new VisualizationRequestDto(SceneDimension.ThreeDimensional), cancel.Token);
+            var scene = await _visualization.BuildSceneAsync(new VisualizationRequestDto(SceneDimension.ThreeDimensional,
+                NonSequentialDisplayBranchLimit:_displayBranchLimit), cancel.Token);
             if (_disposed || cancel.IsCancellationRequested || scene.SourceRevision != _events.Revision) return;
             _fullScene = scene; ApplyViewFilter();
             UpdateTaskState();
@@ -748,11 +764,18 @@ public sealed partial class NonSequentialObjectEditorPanel
         if (_fullScene?.ThreeDimensional is not { } scene || _document is null) return;
         var numbers = _isolatedIds is null ? null : _document.Objects.Where(o => _isolatedIds.Contains(o.Id)).Select(o => o.ObjectNumber).ToHashSet();
         var surfaces = numbers is null ? scene.Surfaces : scene.Surfaces.Where(s => numbers.Contains(s.SurfaceNumber)).ToArray();
-        var rays = scene.Rays.Where(r => numbers is null || r.Segments.Any(s => s.TargetSurfaceNumber is int n && numbers.Contains(n))).Take(800).ToArray();
+        var rays = scene.Rays.Where(r => numbers is null || r.Segments.Any(s => s.TargetSurfaceNumber is int n && numbers.Contains(n))).ToArray();
         _model.Scene = _fullScene with { ThreeDimensional = scene with { Surfaces = surfaces, Rays = rays } };
         _model.ClearObjectPicking(); _model.InvalidateVisual();
-        _scope.Text = numbers is null ? UiLocalization.Format("整机 · {0} 个对象", _document.Objects.Count)
-            : UiLocalization.Format("已隔离 {0} 个对象", numbers.Count);
+        UpdateScopeText();
+    }
+    private void UpdateScopeText()
+    {
+        if(_document is null)return;
+        _scope.Text=_isolatedIds is null?UiLocalization.Format("整机 · {0} 个对象",_document.Objects.Count)
+            :UiLocalization.Format("已隔离 {0} 个对象",_isolatedIds.Count);
+        if(_isolatedIds is null&&_fullScene?.NonSequentialLayoutResult is {HasResult:true} layout)
+            _scope.Text+=" · "+UiLocalization.Format("显示 {0}/{1} 条光路",layout.DisplayedBranchCount,layout.MatchedBranchCount);
     }
     private void SetFlags(IEnumerable<Guid> ids, bool? visible = null, bool? enabled = null)
     {
@@ -811,20 +834,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     { if (_analysis is not null && TopLevel.GetTopLevel(this) is Window owner) _ = new NonSequentialTraceControlWindow(_service, _analysis).ShowDialog(owner); }
     private void OpenSceneSettings()
     {
-        if (TopLevel.GetTopLevel(this) is not Window owner) return;
-        var panel = new NonSequentialModePanel(_service, _events, _appSettings);
-        var window = new Window
-        {
-            Title = "场景设置",
-            Width = 390,
-            Height = 900,
-            MinWidth = 320,
-            MinHeight = 500,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Content = panel
-        };
-        window.Closed += (_, _) => panel.Dispose(); ThemeChrome.ApplyDialogDecoration(window);
-        _ = window.ShowDialog(owner);
+        _openSceneSettings?.Invoke();
     }
     private async Task PrepareLayoutAsync()
     {
@@ -964,6 +974,7 @@ public sealed partial class NonSequentialObjectEditorPanel
         NonSequentialObjectKind.BooleanSolid => "组合实体",
         NonSequentialObjectKind.ConicSurface => "圆锥曲面",
         NonSequentialObjectKind.CylindricalSurface => "柱面薄壳",
+        NonSequentialObjectKind.RectangularLensletArray => "矩形微透镜阵列",
         _ => kind.ToString()
     });
 }

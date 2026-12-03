@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
@@ -76,6 +77,18 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
             _numbers[key] = input; input.TextChanged += (_, _) => MarkDirty(); limits.Children.Add(Field(title, input));
         }
         var physics = new StackPanel { Spacing = 6, Children = { _polarized, _coherent, _unpolarizedFresnel, _surfaceScattering } };
+        foreach (var check in new[] { _polarized, _coherent, _split, _unpolarizedFresnel, _surfaceScattering })
+        {
+            var label = (string)check.Content!;
+            var caption = new TextBlock { TextWrapping = TextWrapping.Wrap };
+            check.Content = caption;
+            check.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+            UiLocalization.BindLanguage(check, () =>
+            {
+                caption.Text = UiLocalization.Text(label);
+                AutomationProperties.SetName(check, caption.Text);
+            });
+        }
         var body = new StackPanel
         {
             Margin = new Thickness(10),
@@ -93,13 +106,13 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
             body.Children.Add(SystemPropertiesPanel.Section("高级", "settings-general", SystemPropertiesPanel.BuildAdvancedSection(settings)));
         foreach (var text in new[] { _counts, _waveSummary })
         { text.FontSize = DisplayTypography.BodySmall; text.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary); }
-        var footer = new StackPanel { Margin = new Thickness(10, 5), Spacing = 5, Children = { _status } };
+        var footer = new StackPanel { Name = "nsc-scene-footer", Margin = new Thickness(10, 5), Spacing = 5, Children = { _status } };
         var buttons = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 6, Children = { _apply, _reload } };
         Grid.SetColumn(_reload, 1); footer.Children.Add(buttons);
         _apply.Click += (_, _) => ApplySettings(); _reload.Click += (_, _) => Reload();
         var root = new DockPanel(); root.BindThemeResource(Panel.BackgroundProperty, ThemeResourceBindings.SidebarSectionContent);
         DockPanel.SetDock(footer, Avalonia.Controls.Dock.Bottom); root.Children.Add(footer);
-        root.Children.Add(new ScrollViewer { Content = body, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        root.Children.Add(new ScrollViewer { Name = "nsc-scene-scroll", Content = body, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
         Content = root;
         _name.TextChanged += (_, _) => MarkDirty(); _ambient.SelectionChanged += (_, _) => MarkDirty();
         foreach (var check in new[] { _polarized, _coherent, _split, _unpolarizedFresnel, _surfaceScattering }) check.IsCheckedChanged += (_, _) => MarkDirty();

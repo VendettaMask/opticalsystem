@@ -29,6 +29,7 @@ public sealed partial class WorkspaceDockFactory : Factory
     public const string LensDocumentId = "document:lens-editor";
     public const string Viewer2DDocumentId = "document:viewer-2d";
     public const string NonSequentialObjectDocumentId = "document:non-sequential-object-editor";
+    public const string NonSequentialSceneSettingsDocumentId = "document:non-sequential-scene-settings";
     public const string NonSequentialDetectorViewerDocumentId = "document:non-sequential-detector-viewer";
 
     private readonly IWorkbenchApplication _application;
@@ -363,7 +364,7 @@ public sealed partial class WorkspaceDockFactory : Factory
                         && Descriptor(document.Id)?.TypeId == descriptor.TypeId));
         if (existing is not null)
         {
-            if (descriptor.TypeId == WorkspaceDocumentTypes.OpticalDrawing
+            if (descriptor.TypeId is WorkspaceDocumentTypes.OpticalDrawing or WorkspaceDocumentTypes.NonSequentialSceneSettings
                 && existing.Owner is IRootDock hiddenRoot && hiddenRoot.HiddenDockables?.Contains(existing) == true)
             {
                 var restoredDock = ActiveDocumentDock() ?? PrimaryDocumentDock
@@ -591,7 +592,7 @@ public sealed partial class WorkspaceDockFactory : Factory
         if (dockable is not null)
         {
             if (_content.TryGetValue(dockable.Id, out var control)
-                && control is not TolerancingPanel)
+                && control is not TolerancingPanel && dockable.Id != NonSequentialSceneSettingsDocumentId)
             {
                 _content.Remove(dockable.Id);
                 if (control is IDisposable disposable)
@@ -754,7 +755,9 @@ public sealed partial class WorkspaceDockFactory : Factory
                 _application.MultiConfiguration),
             WorkspaceDocumentTypes.NonSequentialObjectEditor => new NonSequentialObjectEditorPanel(
                 _application.NonSequential,
-                _application.Events, _application.Visualization, _application.NonSequentialAnalysis, _application.Documents, _settings),
+                _application.Events, _application.Visualization, _application.NonSequentialAnalysis, _application.Documents, _settings,
+                OpenNonSequentialSceneSettings),
+            WorkspaceDocumentTypes.NonSequentialSceneSettings => new NonSequentialModePanel(_application.NonSequential, _application.Events, _settings),
             WorkspaceDocumentTypes.Viewer2D => new ViewerPanel(
                 _application.Visualization,
                 _application.Events,
@@ -830,7 +833,8 @@ public sealed partial class WorkspaceDockFactory : Factory
             WorkspaceDocumentTypes.MultiConfiguration => new MultiConfigurationPanel(_application.MultiConfiguration, _application.Events),
             WorkspaceDocumentTypes.UnavailableSampleWindow => new TextBlock
             {
-                Text = UiLocalization.Text("当前版本尚不支持此示例窗口。"),
+                Text = UiLocalization.Text(descriptor.Settings?.GetValueOrDefault(GeometricImageImportPolicy.UnsupportedSettingsKey) == "true"
+                    ? GeometricImageImportPolicy.Message : "当前版本尚不支持此示例窗口。"),
                 Margin = new Thickness(16),
                 TextWrapping = TextWrapping.Wrap
             },

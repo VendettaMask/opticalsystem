@@ -1,0 +1,69 @@
+{
+  "Date": "2026-12-03",
+  "Scope": "Non-modal dockable scene settings; fixed-height dialog removed",
+  "Passed": 100,
+  "Failed": 0,
+  "Skipped": 0,
+  "NewDockCases": 8,
+  "FirstOpening": "Right document split, 70/30 starting proportions; native resize/drag/float/close thereafter",
+  "StableIdentity": "document:non-sequential-scene-settings",
+  "WorkspaceType": "non-sequential-scene-settings",
+  "WorkspaceSessionVersion": 3,
+  "Behavior": [
+    "Both workspace button and settings menu focus one pane",
+    "Draft survives activation, floating and close/reopen during the workspace lifetime",
+    "File switch reloads the owning scene",
+    "Footer actions remain outside the parameter scroll",
+    "Checkbox captions wrap with localized accessibility names",
+    "Apply/undo/redo and actual configuration values preserved"
+  ],
+  "Checks": {
+    "Themes": [
+      "Light",
+      "Dark",
+      "Lumen",
+      "Isekai",
+      "Pixel"
+    ],
+    "Languages": [
+      "zh-CN",
+      "en-US",
+      "ja-JP"
+    ],
+    "WindowSizes": [
+      "1500x760",
+      "1100x560",
+      "1200x620",
+      "1100x620",
+      "1000x540"
+    ],
+    "Scales": [
+      1,
+      1.5,
+      1.75,
+      2
+    ],
+    "FontSizes": [
+      13,
+      18
+    ]
+  },
+  "FormalRelease": {
+    "Action": "ScopedVerify",
+    "Method": "Normal build lock and read-only product/test payload handles",
+    "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+    "BuiltUtc": "2026-12-03T05:59:18.9659308Z",
+    "Samples": 95,
+    "Windows": 464,
+    "InputsSha256": "6ef6cb44e304446b196c39601c65eba8b4153ba2a71896deaac7be8ab8eb86a9",
+    "AfterInputsSha256": "6ef6cb44e304446b196c39601c65eba8b4153ba2a71896deaac7be8ab8eb86a9",
+    "SourcesUnchanged": true,
+    "TestExit": 0
+  },
+  "Localization": "5137 entries; 0 missing; 0 errors",
+  "Limits": [
+    "Off-screen functional/layout coverage; no new native-monitor DPI certification",
+    "No full optical precision matrix",
+    "No running user window controlled or restarted; no remote package requested"
+  ]
+}

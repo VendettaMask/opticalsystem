@@ -1824,7 +1824,7 @@ public sealed class OpticalSystemDesignParityTests
         var optic = Optic.CreateDemo();
         var snapshot = optic.ToSnapshot();
 
-        Assert.Equal(OpticSnapshotValidator.CurrentSchemaVersion, snapshot.SchemaVersion);
+        Assert.Equal(OpticSnapshotValidator.DefaultSchemaVersion, snapshot.SchemaVersion);
         Assert.NotNull(snapshot.Aperture);
         Assert.NotNull(snapshot.BackendName);
         Assert.All(snapshot.Surfaces, surface => Assert.NotNull(surface.Components));

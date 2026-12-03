@@ -912,7 +912,15 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         var height = Math.Max(1, Bounds.Height - (padding * 2));
         var centerX = padding + (width / 2.0) + rowOffsetX;
         var centerY = padding + (height / 2.0) + rowOffsetY;
-        var boundsPoints = FitObjectBounds ? scene.Surfaces.SelectMany(s => s.Faces.SelectMany(f => f.Points)).ToArray() : [];
+        var includeRayFit=IncludeRayPathsInObjectFit&&ShowRays;
+        var hasObjectGeometry=scene.Surfaces.Any(s=>s.RenderRole!=SceneSurfaceRenderRole.Source&&s.Faces.Any(f=>f.Points.Count>0));
+        // Escape tails indicate an unbounded direction, not a physical trace endpoint.
+        // Fit the complete finite path with the objects; source-only views also need a visible direction span.
+        var rayFitPoints=includeRayFit?scene.Rays.SelectMany(r=>hasObjectGeometry
+            ?r.Segments.Where(s=>s.SegmentType!=SceneRaySegmentType.Unspecified).SelectMany(s=>new[]{s.Start,s.End})
+            :r.Points):[];
+        var boundsPoints = FitObjectBounds ? scene.Surfaces.SelectMany(s => s.Faces.SelectMany(f => f.Points))
+            .Concat(rayFitPoints).ToArray() : [];
         var xCenter = boundsPoints.Length == 0 ? 0 : (boundsPoints.Min(p => p.X) + boundsPoints.Max(p => p.X)) / 2;
         var yCenter = boundsPoints.Length == 0 ? 0 : (boundsPoints.Min(p => p.Y) + boundsPoints.Max(p => p.Y)) / 2;
         var zMin = boundsPoints.Length == 0 ? scene.ZMin : boundsPoints.Min(p => p.Z);
@@ -934,7 +942,8 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         }
         else if (FitObjectBounds && boundsPoints.Length > 0)
         {
-            if (!ReferenceEquals(_objectFitScene, scene) || _objectFitSize != Bounds.Size || _objectFitStretch != VerticalStretch)
+            if (!ReferenceEquals(_objectFitScene, scene) || _objectFitSize != Bounds.Size || _objectFitStretch != VerticalStretch
+                ||_objectFitIncludesRays!=includeRayFit)
             {
                 var projected = boundsPoints.Select(p => ProjectDirectionToView(new Layout3DPoint(p.X - xCenter,
                     (p.Y - yCenter) * VerticalStretch, p.Z - zCenter))).ToArray();
@@ -942,6 +951,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
                 var fitHeight = Math.Max(1, projected.Max(p => Math.Abs(p.Y)) * 2);
                 _objectFitScale = 0.9 * Math.Min(width / fitWidth, height / fitHeight);
                 _objectFitScene = scene; _objectFitSize = Bounds.Size; _objectFitStretch = VerticalStretch;
+                _objectFitIncludesRays=includeRayFit;
             }
             // Keep the fitted camera scale stable while orbiting; refit is explicit.
             scale = _objectFitScale;

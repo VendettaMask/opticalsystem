@@ -36,7 +36,8 @@ public enum NonSequentialObjectKind
     MemsMirror,
     LensArray,
     BooleanSolid,
-    CylindricalSurface
+    CylindricalSurface,
+    RectangularLensletArray
 }
 
 public enum NonSequentialSourceApertureShape
@@ -247,6 +248,7 @@ public sealed record MemsMirrorParameters(Core.NonSequential.MemsMirrorParameter
 public sealed record LensArrayParameters(Core.NonSequential.LensArrayParameters Array) : NonSequentialObjectParameters;
 public sealed record BooleanSolidParameters(Core.NonSequential.BooleanSolidParameters Solid) : NonSequentialObjectParameters;
 public sealed record CylindricalSurfaceParameters(Core.NonSequential.CylindricalSurfaceParameters Surface) : NonSequentialObjectParameters;
+public sealed record RectangularLensletArrayParameters(Core.NonSequential.RectangularLensletArrayParameters Array) : NonSequentialObjectParameters;
 public sealed record ConicSurfaceParameters(Core.NonSequential.ConicSurfaceParameters Surface) : NonSequentialObjectParameters;
 
 public sealed record PlaneRectangleParameters(
@@ -1549,7 +1551,8 @@ public sealed record VisualizationRequestDto(
     int? ConfigurationIndex = null,
     bool IncludeAllConfigurations = false,
     Core.Visualization.LayoutRayPattern RayPattern = Core.Visualization.LayoutRayPattern.PupilRing,
-    bool TraceMixedSystem = false);
+    bool TraceMixedSystem = false,
+    int NonSequentialDisplayBranchLimit = 800);
 
 public sealed record ScenePoint2Dto(double Z, double Y);
 
@@ -1703,7 +1706,13 @@ public sealed record SceneRay3Dto(
     double FinalIntensity,
     IReadOnlyList<ScenePoint3Dto> Points,
     IReadOnlyList<SceneRaySegment3Dto> Segments,
-    int ConfigurationNumber = 1);
+    int ConfigurationNumber = 1)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Guid? NonSequentialSourceObjectId{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public long? NonSequentialBranchId{get;init;}
+}
 
 public sealed record SceneBounds3Dto(ScenePoint3Dto Minimum, ScenePoint3Dto Maximum);
 
@@ -1726,7 +1735,13 @@ public sealed record NonSequentialLayoutResultDto(
     long? ResultRevision,
     bool IsStale,
     bool RaysLoaded,
-    string? DatabasePath);
+    string? DatabasePath)
+{
+    public long MatchedBranchCount{get;init;}
+    public int DisplayedBranchCount{get;init;}
+    public int SourceCount{get;init;}
+    public int DisplayedSourceCount{get;init;}
+}
 
 public sealed record SceneConfigurationDto(int Number, int Count, bool IncludesAll = false);
 

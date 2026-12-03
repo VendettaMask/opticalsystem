@@ -18,8 +18,11 @@ public sealed partial class OpticSceneControl
     private Size _objectFitSize;
     private double _objectFitStretch;
     private double _objectFitScale;
+    private bool _objectFitIncludesRays;
     /// <summary>Object-workspace fitting; ordinary optical drawing geometry is unchanged.</summary>
     public bool FitObjectBounds { get; set; }
+    /// <summary>Include visible traced paths in an object-workspace fit; ordinary optical drawings retain their policy.</summary>
+    public bool IncludeRayPathsInObjectFit { get; set; }
     public IReadOnlySet<int> HighlightedObjectNumbers { get; set; } = new HashSet<int>();
     public event EventHandler<OpticSceneObjectPickedEventArgs>? ObjectPicked;
     public void ClearObjectPicking() => _objectPickFaces.Clear();

@@ -1387,6 +1387,29 @@ TRAR 的有符号 Y 分量，采用主波长主光线参考	Signed Y component o
 差异	Difference	差分
 探测器像素数（0 为模拟图）	Detector pixels (0 simulated image)	検出器画素数（0 は模擬画像）
 探测器宽度 (mm)	Detector width (mm)	検出器幅 (mm)
+探测器宽度 (mm，0 自动)	Detector width (mm, 0 automatic)	検出器幅 (mm、0 自動)
+光源全宽（角度视场为 °，高度视场为 mm）	Full source width (° for angular fields, mm for height fields)	光源の全幅（角度視野は °、高さ視野は mm）
+光源分布	Source distribution	光源分布
+探测器像素数（0 旧模式）	Detector pixels (0 legacy)	検出器画素数（0 は旧方式）
+光源全宽 (°)	Full source width (°)	光源の全幅 (°)
+光源全宽 (mm)	Full source width (mm)	光源の全幅 (mm)
+光源旋转 (°)	Source rotation (°)	光源回転 (°)
+上下翻转光源	Flip source vertically	光源を上下反転
+数值孔径截止（0 关闭）	NA cutoff (0 off)	NA 制限（0 は無効）
+光源总功率 (W)	Total source power (W)	光源の総パワー (W)
+像素间能量插值	Interpolate energy between pixels	画素間のエネルギー補間
+统计散射光线	Statistical ray scattering	光線の統計的散乱
+朗伯光源	Lambertian source	ランバート光源
+主波长主光线	Primary-wavelength chief ray	主波長の主光線
+表面顶点	Surface vertex	面頂点
+此示例的几何图像分析参数尚未完整读取，请新建该分析并重新设置参数。	The saved geometric image settings for this example have not been fully read. Create a new analysis and set its inputs.	この例の幾何画像解析の保存設定を完全には読み取れていません。解析を新規作成して設定してください。
+当前顺序追迹尚不支持统计散射方向；散射损耗近似不能代替散射光线。	Sequential tracing does not yet support statistical scattering directions; a scatter-loss approximation cannot substitute for scattered rays.	現在の順次追跡は統計的散乱方向に対応していません。散乱損失の近似を散乱光線の代わりにはできません。
+EfficiencyPercent	Efficiency (%)	効率 (%)	效率 (%)
+Efficiency	Efficiency	効率	效率
+CollectedPowerWatts	Detected power (W)	検出パワー (W)	探测功率 (W)
+LaunchedRays	Launched rays	発射光線数	发射光线数
+DetectorWidthMm	Detector width (mm)	検出器幅 (mm)	探测器宽度 (mm)
+DetectorPixels	Detector pixels	検出器の画素数	探测器像素数
 探测光线数（千条）	Detector rays (thousands)	検出光線数（千本）
 起始波长 (nm)	Start wavelength (nm)	開始波長 (nm)
 终止波长 (nm)	End wavelength (nm)	終了波長 (nm)
@@ -1589,3 +1612,11 @@ Tangential E, exp(+iωt)	Tangential E, exp(+iωt)	接線電場、exp(+iωt)	切�
 分行左对齐	Rows aligned left	行ごとに左揃え
 按结构偏移	Offset by configuration	構成ごとにオフセット
 零偏移按共同坐标叠加；偏移和分行只改变显示，不修改模型。	Zero offset overlays the common coordinates; offsets and rows affect display only, without changing the model.	オフセットがゼロの場合は共通座標で重ねます。オフセットと行分けは表示のみを変更し、モデルは変更しません。
+
+矩形微透镜阵列	Rectangular lenslet array	矩形マイクロレンズアレイ
+
+光路显示上限	Displayed path limit	光路表示上限
+
+只调整画面中的代表光路数量，完整追迹与探测器结果保持不变。	Changes only the representative paths shown; complete tracing and detector results remain unchanged.	表示する代表光路の数のみを変更します。全追跡と検出器結果は変わりません。
+
+显示 {0}/{1} 条光路	Showing {0}/{1} paths	{0}/{1} 本の光路を表示

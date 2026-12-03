@@ -287,7 +287,7 @@ public sealed class OpticSnapshotValidationTests
         var restored = Optic.FromSnapshot(snapshot);
         var operand = Assert.Single(restored.MeritFunctionOperands);
 
-        Assert.Equal(OpticSnapshotValidator.CurrentSchemaVersion, snapshot.SchemaVersion);
+        Assert.Equal(OpticSnapshotValidator.DefaultSchemaVersion, snapshot.SchemaVersion);
         Assert.Equal(-0.032320912073968894, operand.Weight, precision: 15);
         Assert.Equal(185, operand.SpatialFrequency, precision: 12);
         Assert.True(operand.IgnoreLateralColor);
@@ -671,7 +671,7 @@ public sealed class OpticSnapshotValidationTests
         var restored = Optic.FromSnapshot(legacy);
         var upgraded = restored.ToSnapshot();
 
-        Assert.Equal(OpticSnapshotValidator.CurrentSchemaVersion, upgraded.SchemaVersion);
+        Assert.Equal(OpticSnapshotValidator.DefaultSchemaVersion, upgraded.SchemaVersion);
         Assert.Equal(0, upgraded.Surfaces[0].CoordinateSystem!.OriginZ);
         Assert.Equal(10, upgraded.Surfaces[0].SemiDiameter);
         Assert.Empty(upgraded.MeritOperands!);

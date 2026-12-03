@@ -77,12 +77,12 @@ internal static class NonSequentialVisualizationBuilder
                 index + 1,
                 0,
                 0,
-                WavelengthIndex(wavelengths, branch),
-                branch.Segments.FirstOrDefault()?.WavelengthNanometers ?? document.Wavelengths[0].Nanometers,
+                Math.Max(0,wavelengths.FindIndex(BranchWavelength(document,branch),includeToleranceBoundary:false)),
+                BranchWavelength(document,branch),
                 false,
                 branch.FinalIntensity,
                 points,
-                segments.ToArray());
+                segments.ToArray()){NonSequentialSourceObjectId=branch.SourceObjectId,NonSequentialBranchId=branch.Id};
         }).ToArray();
         var allPoints = surfaces.SelectMany(surface => surface.Faces.SelectMany(face => face.Points))
             .Concat(rays.SelectMany(ray => ray.Points)).ToArray();
@@ -176,6 +176,7 @@ internal static class NonSequentialVisualizationBuilder
         CylinderParameters value => value.Material,
         BoxParameters value => value.Material,
         StandardLensParameters value => value.Behavior==Core.NonSequential.NonSequentialSurfaceBehavior.Reflective?"MIRROR":document.ResolveLensMaterial(value),
+        Core.NonSequential.RectangularLensletArrayParameters value => value.Material,
         OpticalSystemDesign.Core.NonSequential.OpticalAssemblyParameters => "OPTICAL ASSEMBLY",
         MeshObjectParameters value => value.Material,
         DetectorRectangleParameters => "DETECTOR",
@@ -188,12 +189,14 @@ internal static class NonSequentialVisualizationBuilder
         _ => string.Empty
     };
 
-    private static int WavelengthIndex(NonSequentialWavelengthIndex wavelengths, NonSequentialRayBranch branch)
+    private static double BranchWavelength(NonSequentialDocument document,NonSequentialRayBranch branch)
     {
-        var wavelength = branch.Segments.FirstOrDefault()?.WavelengthNanometers;
-        if (wavelength is null) return 0;
-        var index = wavelengths.FindIndex(wavelength.Value, includeToleranceBoundary: false);
-        return Math.Max(0, index);
+        if(branch.WavelengthNanometers>0)return branch.WavelengthNanometers;
+        if(branch.Segments.FirstOrDefault() is {} segment)return segment.WavelengthNanometers;
+        if(branch.SourceObjectId is {} id&&document.TryFindObject(id,out var item)
+            &&item.Parameters is Core.NonSequential.SourceParameters source&&source.WavelengthNumber>0&&source.WavelengthNumber<=document.Wavelengths.Count)
+            return document.Wavelengths[source.WavelengthNumber-1].Nanometers;
+        return document.Wavelengths.FirstOrDefault(w=>w.IsPrimary)?.Nanometers??document.Wavelengths[0].Nanometers;
     }
 
     private static SceneRaySegmentType SegmentType(RayInteractionKind? kind) => kind switch

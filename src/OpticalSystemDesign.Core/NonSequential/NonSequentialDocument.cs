@@ -34,7 +34,8 @@ public enum NonSequentialObjectKind
     MemsMirror,
     LensArray,
     BooleanSolid,
-    CylindricalSurface
+    CylindricalSurface,
+    RectangularLensletArray
 }
 
 public enum NonSequentialSourceApertureShape
@@ -102,6 +103,7 @@ public sealed record NonSequentialTraceSettings(
 [JsonDerivedType(typeof(LensArrayParameters), "lens-array")]
 [JsonDerivedType(typeof(BooleanSolidParameters), "boolean-solid")]
 [JsonDerivedType(typeof(CylindricalSurfaceParameters), "cylindrical-sheet")]
+[JsonDerivedType(typeof(RectangularLensletArrayParameters), "rectangular-lenslet-array")]
 [JsonDerivedType(typeof(ConicSurfaceParameters), "conic-sheet")]
 [JsonDerivedType(typeof(PlaneRectangleParameters), "plane-rectangle")]
 [JsonDerivedType(typeof(SphereParameters), "sphere")]
@@ -430,6 +432,7 @@ public sealed record NonSequentialObjectDefinition(
         NonSequentialObjectKind.MemsMirror => new MemsMirrorParameters(),
         NonSequentialObjectKind.ConicSurface => new ConicSurfaceParameters(),
         NonSequentialObjectKind.CylindricalSurface => new CylindricalSurfaceParameters(),
+        NonSequentialObjectKind.RectangularLensletArray => new RectangularLensletArrayParameters(),
         NonSequentialObjectKind.PlaneRectangle => new PlaneRectangleParameters(),
         NonSequentialObjectKind.Sphere => new SphereParameters(),
         NonSequentialObjectKind.Cylinder => new CylinderParameters(),
@@ -458,6 +461,7 @@ public sealed record NonSequentialObjectDefinition(
         NonSequentialObjectKind.TorusSurface => "圆环面",
         NonSequentialObjectKind.ConeShell => "锥形薄壳",
         NonSequentialObjectKind.ConicSurface => "圆锥曲面",
+        NonSequentialObjectKind.RectangularLensletArray => "矩形微透镜阵列",
         NonSequentialObjectKind.CylindricalSurface => "柱面薄壳",
         NonSequentialObjectKind.PlaneRectangle => "矩形平面",
         NonSequentialObjectKind.Sphere => "球体",
@@ -910,7 +914,7 @@ public sealed class NonSequentialDocument
         item.Parameters.LambertianSettings?.Validate(TraceSettings);
         item.Parameters.BulkScatter?.Validate(item);
         if (item.Parameters is StandardLensParameters lens) item.Parameters.IdealCoatings?.ValidateLens(lens);
-        else if (item.Parameters.IdealCoatings is not null && item.Parameters is not MeshObjectParameters)
+        else if (item.Parameters.IdealCoatings is not null && item.Parameters is not (MeshObjectParameters or RectangularLensletArrayParameters))
             throw new NotSupportedException("逐面理想膜目前支持透镜与显式网格。");
     }
 
@@ -979,6 +983,7 @@ public sealed class NonSequentialDocument
             (NonSequentialObjectKind.BooleanSolid, BooleanSolidParameters) => true,
             (NonSequentialObjectKind.ConicSurface, ConicSurfaceParameters) => true,
             (NonSequentialObjectKind.CylindricalSurface, CylindricalSurfaceParameters) => true,
+            (NonSequentialObjectKind.RectangularLensletArray, RectangularLensletArrayParameters) => true,
             (NonSequentialObjectKind.PlaneRectangle, PlaneRectangleParameters) => true,
             (NonSequentialObjectKind.Sphere, SphereParameters) => true,
             (NonSequentialObjectKind.Cylinder, CylinderParameters) => true,
@@ -1002,6 +1007,9 @@ public sealed class NonSequentialDocument
             throw new InvalidDataException("波片必须定义闭合折射实体、非寻常材料与有效晶轴。");
         switch (parameters)
         {
+            case RectangularLensletArrayParameters lenslets:
+                lenslets.Validate();
+                break;
             case NullObjectParameters:
                 break;
             case SourceRayParameters ray:

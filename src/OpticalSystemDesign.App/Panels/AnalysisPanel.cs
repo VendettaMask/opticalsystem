@@ -101,7 +101,7 @@ public sealed partial class AnalysisPanel : UserControl, IDisposable, IDisplaySe
         _settingsHost = new Border
         {
             IsVisible = false,
-            HorizontalAlignment = AnalysisKey == "Physical Optics Propagation" ? HorizontalAlignment.Stretch : HorizontalAlignment.Left,
+            HorizontalAlignment = AnalysisKey is "Physical Optics Propagation" or "Geometric Image Analysis" ? HorizontalAlignment.Stretch : HorizontalAlignment.Left,
             VerticalAlignment = VerticalAlignment.Top,
             Margin = new Thickness(12, 0, 12, 0),
             Padding = new Thickness(12, 10),

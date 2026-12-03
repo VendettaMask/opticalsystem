@@ -30,10 +30,11 @@ public sealed class GeometricImageOperandTests
         var pixels = new double[1, 2, 2]; for (var row = 0; row < 2; row++) for (var col = 0; col < 2; col++) pixels[0, row, col] = 1;
         var analysis = new GeometricImageAnalysis(optic, fieldHeight: 2, source: new RgbImage(pixels),
             raysInThousands: 12, detectorPixels: 16, detectorWidth: .1).GenerateData();
-        var metrics = (GeometricImageMetricsResult)analysis.Values["Metrics"];
-        Assert.Equal(metrics.Efficiency, values[0].Value);
-        Assert.Equal(metrics.RmsRadius, values[5].Value);
+        var metrics = (GeometricImageMetricsResult)analysis.Values["SurfaceMetrics"];
+        Assert.Equal(metrics.Efficiency, values[0].Value, 12);
+        Assert.Equal(metrics.RmsRadius, values[5].Value, 12);
         Assert.True((double)analysis.Values["CollectedPowerWatts"] < metrics.Efficiency);
+        Assert.Equal((double)analysis.Values["CollectedPowerWatts"], ((GeometricImageMetricsResult)analysis.Values["Metrics"]).Efficiency, 12);
     }
 
     [Fact]

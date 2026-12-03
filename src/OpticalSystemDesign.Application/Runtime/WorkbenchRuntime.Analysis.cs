@@ -321,6 +321,7 @@ public partial class WorkbenchRuntime
         string analysisName,
         IReadOnlyDictionary<string, string>? saved)
     {
+        GeometricImageImportPolicy.Validate(analysisName, saved);
         var merged = GetAnalysisParameters(analysisName)
             .ToDictionary(parameter => parameter.Key, parameter => parameter.DefaultValue);
         saved = MigrateAnalysisSettings(analysisName, saved);
@@ -344,6 +345,15 @@ public partial class WorkbenchRuntime
     internal static IReadOnlyDictionary<string, string>? MigrateAnalysisSettings(
         string analysisName, IReadOnlyDictionary<string, string>? saved)
     {
+        if (WorkbenchAnalysisCatalog.CanonicalKey(analysisName) == "Geometric Image Analysis"
+            && saved is { Count: > 0 } && !saved.ContainsKey("Reference"))
+        {
+            var legacy = new Dictionary<string, string>(saved);
+            // Missing historical settings must not acquire the newer direct-trace defaults.
+            legacy.TryAdd("DetectorPixels", "0");
+            legacy.TryAdd("FieldHeight", "0");
+            return legacy;
+        }
         if (WorkbenchAnalysisCatalog.CanonicalKey(analysisName) != "Fourier MTF vs Field"
             || saved is null || !saved.TryGetValue("SpatialFrequency", out var frequency)
             || FourierFieldFrequencyKeys.Any(saved.ContainsKey))
@@ -1186,13 +1196,15 @@ public partial class WorkbenchRuntime
                 ParseImageSourcePattern(Text("SourceImage", "分辨率靶标")),
                 Int("ImageSize", 64),
                 Int("NumRays", 8),
-                Double("FieldHeight", 0),
+                Double("FieldHeight", 1),
                 Int("Oversampling", 1),
                 Int("GuardBand", 4),
                 Bool("RelativeIllumination", true),
-                Text("AberrationMode", "Geometric"), OptionalImageSource(), Int("DetectorPixels", 0),
+                Text("AberrationMode", "Geometric"), OptionalImageSource(), Int("DetectorPixels", 100),
                 Double("DetectorWidthMm", 0), Int("RaysX1000", 50),
-                LeadingInt("FieldNumber", 1), LeadingInt("WavelengthNumber", 0), LeadingInt("SurfaceNumber", 0)),
+                LeadingInt("FieldNumber", 1), LeadingInt("WavelengthNumber", 0), LeadingInt("SurfaceNumber", 0),
+                Enum.Parse<GeometricImageDisplay>(Text("DisplayAs", "GrayScale")),
+                CaptureGeometricTraceSettings(settings), ReadImageCoating),
             "Geometric Bitmap Image Analysis" => new GeometricBitmapImageAnalysis(
                 CurrentOptic,
                 Int("ImageSize", 64),

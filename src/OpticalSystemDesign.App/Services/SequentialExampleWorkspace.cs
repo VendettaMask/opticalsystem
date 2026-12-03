@@ -49,6 +49,8 @@ internal sealed record ExampleWorkspaceWindow(string Kind, Guid? Id = null, stri
             "unavailable" => (WorkspaceDocumentTypes.UnavailableSampleWindow, $"sample-window:{Id:N}", Title!),
             _ => (WorkspaceDocumentTypes.Analysis, $"analysis:{Kind}", WorkbenchAnalysisCatalog.DisplayName(Kind))
         };
+        if (Kind == "Geometric Image Analysis" && Settings?.GetValueOrDefault(GeometricImageImportPolicy.UnsupportedSettingsKey) == "true")
+            type = WorkspaceDocumentTypes.UnavailableSampleWindow;
         if (!used.Add(key)) key += $":{Id:N}";
         var settings = new Dictionary<string, string>(Settings ?? []);
         if (Kind == "material-internal-transmission") settings["MaterialAnalysisKind"] = "InternalTransmission";

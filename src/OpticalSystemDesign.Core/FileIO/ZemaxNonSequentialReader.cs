@@ -248,7 +248,10 @@ public static partial class ZemaxNonSequentialReader
         MapNativeObjects(objects, records, issues, meshAssets, assetDirectory, contents);
         foreach (var asset in refs.Where(a => !a.Exists)) issues.Add(new(0, null, "MissingAsset", $"缺少外部资产：{asset.Reference}"));
         NonSequentialDocument? document = null;
-        if (!issues.Any(d => d.Blocking))
+        // Validate the complete mapped definition even when another record is unsupported.
+        // Otherwise each repaired import hides the next independent scene error.
+        // A validation candidate is never exposed as an applicable document while blockers remain.
+        if (objects.All(o => o.MappedObject is not null))
         {
             try
             {
@@ -267,7 +270,8 @@ public static partial class ZemaxNonSequentialReader
                     .Sum(s => (long)s.AnalysisRayCount);
                 if (analysisRays > settings.MaximumTotalSourceRays)
                     settings = settings with { MaximumTotalSourceRays = checked((int)analysisRays) };
-                document = new(name, table, mapped, traceSettings: settings, meshAssets: meshAssets);
+                var candidate = new NonSequentialDocument(name, table, mapped, traceSettings: settings, meshAssets: meshAssets);
+                if (!issues.Any(d => d.Blocking)) document = candidate;
             }
             catch (Exception e) when (e is ArgumentException or InvalidDataException or InvalidOperationException or KeyNotFoundException or OverflowException or NotSupportedException)
             { issues.Add(new(0, null, "SceneValidation", e.Message)); }

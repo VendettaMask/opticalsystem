@@ -4,7 +4,7 @@ from copy import deepcopy
 from collections import defaultdict
 import csv,hashlib,html,json,re,shutil,textwrap,xml.etree.ElementTree as ET
 
-REPO=Path(__file__).resolve().parents[1];WORK=REPO.parent
+REPO=Path(__file__).resolve().parents[1];WORK=REPO.parent/'归档'/'图标素材'
 EVIDENCE=REPO/'validation/rechecks/2026-11-03/semantic-icon-redraw'
 OUT=WORK/'redesigned-icons-20261103';OUT.mkdir(exist_ok=True)
 ASSETS=REPO/'src/OpticalSystemDesign.App/Assets/Icons/Scientific'

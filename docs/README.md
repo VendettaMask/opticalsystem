@@ -19,6 +19,7 @@
 
 | 内容 | 当前说明与证据 |
 | --- | --- |
+| 几何图像分析 | [直接追迹、显示及兼容边界](GEOMETRIC_IMAGE_ANALYSIS.md)、[专项验证](../validation/rechecks/2026-12-03/geometric-image/README.md) |
 | 物方与像方远心度 | [操作、定义与范围](TELECENTRICITY_ANALYSIS.md)、[实际页面和验证](../validation/rechecks/2026-11-26/telecentricity/README.md) |
 | 镜头倍率与单位 | [镜头缩放](USER_GUIDE.md#镜头缩放与长度单位)、[实现与专项验证](../validation/rechecks/2026-11-21/lens-scaling/README.md) |
 | 表面外观、隐藏与行色 | [表面属性](SURFACE_PROPERTIES_EDITOR.md)、[操作说明](USER_GUIDE.md#表面绘图属性) |

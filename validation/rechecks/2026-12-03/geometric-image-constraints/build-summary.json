@@ -1,0 +1,43 @@
+{
+  "BuiltUtc": "2026-12-03T03:48:55.5495327Z",
+  "SourceCommit": "aa4f11a31b3a436947d57b31d6aeda6a51ef9063",
+  "UncommittedChangesIncluded": true,
+  "InputsSha256": "6d1f9c954483e8d5f1534f6f6c2c60ba17c8ecca6773b6fba4e5d2c2e4a91324",
+  "ProductVersion": "1.0.4+aa4f11a31b3a436947d57b31d6aeda6a51ef9063",
+  "Prepare": "Passed",
+  "Verify": "Passed",
+  "Samples": 95,
+  "Windows": 464,
+  "Tests": {
+    "CSharpPassed": 140,
+    "Failed": 0,
+    "Skipped": 0,
+    "OfflineReaderPassed": 8
+  },
+  "Localization": {
+    "Translations": 5137,
+    "Occurrences": 4388,
+    "Missing": 0,
+    "Errors": 0
+  },
+  "Products": [
+    {
+      "Name": "OpticalSystemDesign.Core.dll",
+      "ProductSha256": "9a653ca8ff4f5f52c6475411e03ea936eeed6dcc7acdb9f3f11944e9e589af7b",
+      "TestedSha256": "9a653ca8ff4f5f52c6475411e03ea936eeed6dcc7acdb9f3f11944e9e589af7b",
+      "SameBytes": true
+    },
+    {
+      "Name": "OpticalSystemDesign.Application.dll",
+      "ProductSha256": "2b1436052af0eea2f19cd074439f3ad5039775b02c64816ff3fba5e6581605bb",
+      "TestedSha256": "2b1436052af0eea2f19cd074439f3ad5039775b02c64816ff3fba5e6581605bb",
+      "SameBytes": true
+    },
+    {
+      "Name": "OpticalSystemDesign.App.dll",
+      "ProductSha256": "2f188829a62e92b16ce11b170f1366bd915b74dc6cc122c2aa44cc043f136d7a",
+      "TestedSha256": "2f188829a62e92b16ce11b170f1366bd915b74dc6cc122c2aa44cc043f136d7a",
+      "SameBytes": true
+    }
+  ]
+}

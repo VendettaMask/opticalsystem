@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,re,xml.etree.ElementTree as ET,zipfile
 
-REPO=Path(__file__).resolve().parents[1];OUT=REPO.parent/'redesigned-icons-20261103'
+REPO=Path(__file__).resolve().parents[1];WORK=REPO.parent/'归档'/'图标素材';OUT=WORK/'redesigned-icons-20261103'
 EVIDENCE=REPO/'validation/rechecks/2026-11-03/semantic-icon-redraw'
 N='{http://www.w3.org/2000/svg}';T={'t':'http://microsoft.com/schemas/VisualStudio/TeamTest/2010'}
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -71,7 +71,7 @@ receipt=dict(date='2026-11-03',style='Optical Scientific Outline 1.2',usedSemant
     scope='Functional SVG/source/menu/pointer/export checks, all off-screen. No numerical engine changes, no foreground app restart, no precision-matrix certification claim.')
 dump(EVIDENCE/'verification.json',receipt);dump(OUT/'verification.json',receipt)
 files=sorted(p for p in OUT.rglob('*') if p.is_file() and '_build' not in p.relative_to(OUT).parts)
-archive=REPO.parent/'按功能重绘图标_五主题SVG_20261103.zip'
+archive=WORK/'按功能重绘图标_五主题SVG_20261103.zip'
 with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as output:
     for p in files:output.write(p,OUT.name+'/'+p.relative_to(OUT).as_posix())
 with zipfile.ZipFile(archive) as output:

@@ -577,7 +577,8 @@ public sealed class Optic
     public OpticSnapshot ToSnapshot()
     {
         return new OpticSnapshot(
-            SchemaVersion: OpticSnapshotValidator.CurrentSchemaVersion,
+            SchemaVersion: MeritAnalysisContext?.GeometricImage?.TraceSettings is not null
+                ? OpticSnapshotValidator.CurrentSchemaVersion : OpticSnapshotValidator.DefaultSchemaVersion,
             Name,
             new ApertureSnapshot(
                 Aperture.Kind.ToString(),

@@ -53,6 +53,33 @@ def fields(data):
         pos += size
 
 
+def geometric_image_settings(blob, lens_unit_mm, angular_fields):
+    """Read the known uniform-source, nonpolarized version-2000 GIA fields.
+
+    Display IDs 3/4/6 are gray, false color and ray spots respectively. Unsupported
+    options remain explicitly unavailable rather than acquiring new defaults.
+    """
+    if len(blob) < 368 or struct.unpack_from('<2i', blob) != (2000, 420):
+        raise ValueError('Unrecognized geometric image settings')
+    p = struct.unpack_from('<20i', blob)
+    field, detector, na, power = struct.unpack_from('<4d', blob, 80)
+    source = blob[112:368].decode('utf-16le').split('\0')[0]
+    settings = {'SourceFile': source, 'DetectorPixels': '0'}
+    displays = {3: 'GrayScale', 4: 'FalseColor', 6: 'SpotDiagram'}
+    if (p[8] not in displays or any(p[11:15]) or na != 0 or power != 1):
+        settings['_ImportedGeometricImageSettingsUnsupported'] = 'true'
+        return settings
+    if (not all(math.isfinite(v) for v in (field, detector, lens_unit_mm))
+            or field < 0 or detector <= 0 or lens_unit_mm <= 0 or p[5] < -1
+            or p[6] < 0 or p[10] < 1 or not 1 <= p[7] <= 1024 or not 1 <= p[9] <= 5000):
+        raise ValueError('Invalid geometric image settings')
+    settings.update(FieldHeight=str(field if angular_fields else field * lens_unit_mm),
+                    DetectorPixels=str(p[7]), DetectorWidthMm=str(detector * lens_unit_mm),
+                    RaysX1000=str(p[9]), FieldNumber=str(p[10]), WavelengthNumber=str(p[6]),
+                    SurfaceNumber=str(0 if p[5] == -1 else p[5]), DisplayAs=displays[p[8]])
+    return settings
+
+
 def image_settings(blob):
     version, kind = struct.unpack_from("<ii", blob)
     if (version, kind) != (2001, 425):
@@ -169,24 +196,16 @@ def read_workspace(path, images, used_images, lens, coatings):
                 if source:
                     window["settings"] = {"SourceFile": source}
                     if kind == 420:
-                        params = struct.unpack_from("<20i", f[22])
-                        field, detector, na, power = struct.unpack_from("<4d", f[22], 80)
-                        # Uniform, image-plane irradiance detector centered on field 1.
-                        if (params[5] == -1 and params[6] == 0 and params[8] == 3
-                                and not any(params[11:15]) and field > 0 and detector > 0 and na == 0 and power == 1):
-                            lines = read_lens(lens).splitlines()
-                            units = next(line.split()[1].upper() for line in lines if line.startswith("UNIT "))
-                            mm = next(scale for scale, names in (
-                                (1, ("MM", "MILLIMETER", "MILLIMETERS")),
-                                (10, ("CM", "CENTIMETER", "CENTIMETERS")), (1000, ("M", "METER", "METERS")),
-                                (25.4, ("IN", "INCH", "INCHES")),
-                                (.001, ("UM", "MICRON", "MICRONS", "MICROMETER", "MICROMETERS")),
-                                (.000001, ("NM", "NANOMETER", "NANOMETERS"))) if units in names)
-                            # FTYP 0 uses degrees; object/image heights use lens units.
-                            field_type = next(int(line.split()[1]) for line in lines if line.startswith("FTYP "))
-                            window["settings"].update(FieldHeight=str(field if field_type == 0 else field * mm),
-                                                      DetectorPixels=str(params[7]), DetectorWidthMm=str(detector * mm),
-                                                      RaysX1000=str(params[9]))
+                        lines = read_lens(lens).splitlines()
+                        units = next(line.split()[1].upper() for line in lines if line.startswith("UNIT "))
+                        mm = next(scale for scale, names in (
+                            (1, ("MM", "MILLIMETER", "MILLIMETERS")),
+                            (10, ("CM", "CENTIMETER", "CENTIMETERS")), (1000, ("M", "METER", "METERS")),
+                            (25.4, ("IN", "INCH", "INCHES")),
+                            (.001, ("UM", "MICRON", "MICRONS", "MICROMETER", "MICROMETERS")),
+                            (.000001, ("NM", "NANOMETER", "NANOMETERS"))) if units in names)
+                        field_type = next(int(line.split()[1]) for line in lines if line.startswith("FTYP "))
+                        window["settings"] = geometric_image_settings(f[22], mm, field_type == 0)
             settings = window.get("settings", {})
             if name := settings.get("SourceFile"):
                 image = images[name.casefold()]

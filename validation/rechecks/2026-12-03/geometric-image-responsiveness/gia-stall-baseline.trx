@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="0ec67120-84ba-4fee-b50b-4dd796a6d8cc" name="optics@LAPTOP-G4BBBCS0 2026-12-03 16:35:31" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-03T16:35:31.7849676+08:00" queuing="2026-12-03T16:35:31.7849679+08:00" start="2026-12-03T16:34:09.7909815+08:00" finish="2026-12-03T16:35:31.8007583+08:00" />
+  <TestSettings name="default" id="d2ccd5b5-9b1e-4fdf-9d6c-26ef833ff99d">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-03_16_35_31" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="be480071-92b6-4816-85a1-c50fa7947338" testId="2f923657-aae4-b1f5-d84d-419401aacfcc" testName="OpticalSystemDesign.Tests.GeometricImageResponsivenessTests.AllSavedMillionRayDiodeImagesCompleteAndRenderTogether" computerName="LAPTOP-G4BBBCS0" duration="00:01:03.4913778" startTime="2026-12-03T16:34:28.1000422+08:00" endTime="2026-12-03T16:35:31.5729251+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be480071-92b6-4816-85a1-c50fa7947338">
+      <Output>
+        <StdOut>Three full saved traces and result setup: 36.953 s; UI heartbeats: 167&#xD;
+Pane 1, 500² pixels, original drawing export: 4.658 s&#xD;
+Pane 2, 1000² pixels, original drawing export: 10.887 s&#xD;
+Pane 3, 1000² pixels, original drawing export: 8.150 s&#xD;
+Complete: 60.661 s</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.GeometricImageResponsivenessTests.AllSavedMillionRayDiodeImagesCompleteAndRenderTogether" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="2f923657-aae4-b1f5-d84d-419401aacfcc">
+      <Execution id="be480071-92b6-4816-85a1-c50fa7947338" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GeometricImageResponsivenessTests" name="AllSavedMillionRayDiodeImagesCompleteAndRenderTogether" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="2f923657-aae4-b1f5-d84d-419401aacfcc" executionId="be480071-92b6-4816-85a1-c50fa7947338" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:02.19]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:17.86]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:17.91]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:01:21.47]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

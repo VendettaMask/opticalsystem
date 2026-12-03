@@ -16,7 +16,7 @@ using AnalysisSeries = OpticalSystemDesign.Application.Contracts.AnalysisSeriesD
 
 namespace OpticalSystemDesign.App.Controls;
 
-public sealed class AnalysisPlotControl : Control, IInteractiveCanvasAutomationSource
+public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAutomationSource
 {
     public static readonly AttachedProperty<AnalysisCurveWidth> CurveWidthProperty =
         AvaloniaProperty.RegisterAttached<AnalysisPlotControl, Control, AnalysisCurveWidth>(
@@ -223,6 +223,7 @@ public sealed class AnalysisPlotControl : Control, IInteractiveCanvasAutomationS
         {
             _series = value ?? Array.Empty<AnalysisSeries>();
             _sourceSeries = _series;
+            ClearPixelImages();
             ResetView();
             InvalidateVisual();
         }
@@ -938,7 +939,7 @@ public sealed class AnalysisPlotControl : Control, IInteractiveCanvasAutomationS
 
         if (series.Kind == AnalysisSeriesKind.Raster)
         {
-            DrawRaster(context, points, mapX, mapY);
+            DrawRaster(context, series, points, mapX, mapY);
             return;
         }
 
@@ -997,6 +998,7 @@ public sealed class AnalysisPlotControl : Control, IInteractiveCanvasAutomationS
         Func<double, double> mapX,
         Func<double, double> mapY)
     {
+        if (!UseHeatmapIntervals && TryDrawPixelImage(context, series, mapX, mapY)) return;
         var valued = points.Where(point => IsFinite(point) && point.Value.HasValue && double.IsFinite(point.Value.Value)).ToArray();
         if (valued.Length == 0)
         {
@@ -1055,12 +1057,14 @@ public sealed class AnalysisPlotControl : Control, IInteractiveCanvasAutomationS
         }
     }
 
-    private static void DrawRaster(
+    private void DrawRaster(
         DrawingContext context,
+        AnalysisSeries series,
         IReadOnlyList<AnalysisPoint> points,
         Func<double, double> mapX,
         Func<double, double> mapY)
     {
+        if (TryDrawPixelImage(context, series, mapX, mapY)) return;
         var pixels = points.Where(point =>
             IsFinite(point)
             && point.Red.HasValue
@@ -1469,9 +1473,9 @@ public sealed class AnalysisPlotControl : Control, IInteractiveCanvasAutomationS
         AnalysisSeries series,
         AnalysisSeries primary)
     {
-        var convertX = series.XQuantity == primary.XQuantity
+        var convertX = series.XUnit != primary.XUnit && series.XQuantity == primary.XQuantity
             && AnalysisAxisFormatting.CanConvert(series.XUnit, primary.XUnit);
-        var convertY = series.YQuantity == primary.YQuantity
+        var convertY = series.YUnit != primary.YUnit && series.YQuantity == primary.YQuantity
             && AnalysisAxisFormatting.CanConvert(series.YUnit, primary.YUnit);
         if (!convertX && !convertY)
         {

@@ -169,7 +169,7 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
                 var currentSceneHash = NonSequentialSceneHasher.Compute(document, optic.Materials);
                 var layout = document.ZemaxSource is null ? layoutSession?.LoadLayoutBranches(
                     document,
-                    request.IncludeStaleNonSequentialRays, materials: optic.Materials) : null;
+                    request.IncludeStaleNonSequentialRays,maximumCount:request.NonSequentialDisplayBranchLimit, materials: optic.Materials) : null;
                 var scene = NonSequentialVisualizationBuilder.Build(
                     optic,
                     document,
@@ -191,7 +191,8 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
                         layout.SourceRevision,
                         layout.IsStale,
                         layout.Branches.Count > 0,
-                        layout.DatabasePath);
+                        layout.DatabasePath){MatchedBranchCount=layout.MatchedBranchCount,DisplayedBranchCount=layout.Branches.Count,
+                            SourceCount=layout.SourceCount,DisplayedSourceCount=layout.DisplayedSourceCount};
                 return new SceneDto(
                     sourceRevision,
                     SceneDimension.ThreeDimensional,

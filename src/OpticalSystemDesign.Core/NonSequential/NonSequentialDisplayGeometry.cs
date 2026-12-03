@@ -17,6 +17,7 @@ public static class NonSequentialDisplayGeometry
             Core.NonSequential.ConeShellParameters shell => ConeShell(shell),
             Core.NonSequential.ConicSurfaceParameters sheet => ConicSheet(sheet),
             CylindricalSurfaceParameters sheet => sheet.Faces(),
+            RectangularLensletArrayParameters lenslets => lenslets.Faces(),
             PlaneRectangleParameters value => Plane(value.WidthMillimeters, value.HeightMillimeters),
             DetectorRectangleParameters value => Plane(value.WidthMillimeters, value.HeightMillimeters),
             SphereParameters value => Sphere(value.RadiusMillimeters),

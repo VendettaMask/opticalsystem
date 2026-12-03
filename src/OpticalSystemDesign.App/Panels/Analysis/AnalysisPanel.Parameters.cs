@@ -29,7 +29,7 @@ public sealed partial class AnalysisPanel
 
     private void RebuildParameterPanel()
     {
-        if (AnalysisKey == "Physical Optics Propagation") _parameterPanel.HorizontalAlignment = HorizontalAlignment.Stretch;
+        if (AnalysisKey is "Physical Optics Propagation" or "Geometric Image Analysis") _parameterPanel.HorizontalAlignment = HorizontalAlignment.Stretch;
         if (_parameterAutoApply.Parent is Panel previousFooter)
             previousFooter.Children.Remove(_parameterAutoApply);
         _parameterPanel.Children.Clear();
@@ -244,6 +244,12 @@ public sealed partial class AnalysisPanel
         _parameterPanel.Children.Add(BuildAutomaticTwoColumnSettings(descriptors));
         ConfigureRmsSamplingControls();
         ConfigurePolarizationControls();
+        if (AnalysisKey == "Geometric Image Analysis" && _parameterControls.GetValueOrDefault("ScatterRays") is Control scatter)
+        {
+            const string help = "当前顺序追迹尚不支持统计散射方向；散射损耗近似不能代替散射光线。";
+            scatter.IsEnabled = false;
+            ToolTip.SetTip(scatter, help); AutomationProperties.SetHelpText(scatter, help);
+        }
     }
 
     private void ConfigurePolarizationControls()
@@ -310,7 +316,7 @@ public sealed partial class AnalysisPanel
             descriptors,
             keys.Take(split).ToArray(),
             keys.Skip(split).ToArray(),
-            stackColumnsWhenNarrow: AnalysisKey is "Fourier MTF vs Field" or "Physical Optics Propagation"
+            stackColumnsWhenNarrow: AnalysisKey is "Fourier MTF vs Field" or "Physical Optics Propagation" or "Geometric Image Analysis"
                 || _parameterControls.ContainsKey("UseSystemPolarization") || keys.Contains("UseSystemPolarization")
                 || WorkbenchAnalysisCatalog.PresentationKind(AnalysisKey) == AnalysisPresentationKind.MtfGrid);
     }
@@ -656,9 +662,10 @@ public sealed partial class AnalysisPanel
             var columns = new[] { new Grid(), new Grid() };
             foreach (var column in columns)
             {
-                column.ColumnDefinitions = new ColumnDefinitions("*,Auto");
+                column.ColumnDefinitions = new ColumnDefinitions(AnalysisKey == "Geometric Image Analysis" ? "150,*" : "*,Auto");
                 for (var row = 0; row < settingRowCount; row++)
-                    column.RowDefinitions.Add(new RowDefinition(34, GridUnitType.Pixel));
+                    column.RowDefinitions.Add(AnalysisKey == "Geometric Image Analysis"
+                        ? new RowDefinition(GridLength.Auto) { MinHeight = 34 } : new RowDefinition(34, GridUnitType.Pixel));
             }
             foreach (var child in grid.Children.ToArray())
             {
@@ -732,7 +739,7 @@ public sealed partial class AnalysisPanel
         _parameterAutoApply.Margin = new Thickness(3, 8, 8, 4);
         return new StackPanel
         {
-            HorizontalAlignment = AnalysisKey == "Physical Optics Propagation" ? HorizontalAlignment.Stretch : HorizontalAlignment.Left,
+            HorizontalAlignment = AnalysisKey is "Physical Optics Propagation" or "Geometric Image Analysis" ? HorizontalAlignment.Stretch : HorizontalAlignment.Left,
             Children = { fields, separator, footer }
         };
     }
@@ -751,6 +758,7 @@ public sealed partial class AnalysisPanel
             _ => descriptor.DisplayName
         };
         var label = Label(title + "：");
+        if (AnalysisKey == "Geometric Image Analysis") label.TextWrapping = TextWrapping.Wrap;
         label.Margin = new Thickness(8, 0, 8, 0);
         var value = _settings.TryGetValue(descriptor.Key, out var saved)
             ? saved

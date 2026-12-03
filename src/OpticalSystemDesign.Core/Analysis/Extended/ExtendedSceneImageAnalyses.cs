@@ -1,5 +1,7 @@
 namespace OpticalSystemDesign.Core.Analysis;
 
+public enum GeometricImageDisplay { GrayScale, FalseColor, SpotDiagram }
+
 public sealed partial class GeometricImageAnalysis : BaseAnalysis
 {
     private readonly RgbImage? _source;
@@ -16,6 +18,9 @@ public sealed partial class GeometricImageAnalysis : BaseAnalysis
     private readonly double _detectorWidth;
     private readonly int _raysInThousands;
     private readonly int _fieldNumber, _wavelengthNumber, _surfaceNumber;
+    private readonly GeometricImageDisplay _display;
+    private readonly GeometricImageTraceSettings? _traceSettings;
+    private readonly Func<string, IReadOnlyList<double>, SurfaceCoatingResponse>? _coatingResolver;
 
     public GeometricImageAnalysis(
         Optic optic,
@@ -28,17 +33,25 @@ public sealed partial class GeometricImageAnalysis : BaseAnalysis
         bool relativeIllumination = true,
         string aberrationMode = "Geometric", RgbImage? source = null, int detectorPixels = 0,
         double detectorWidth = 0, int raysInThousands = 50,
-        int fieldNumber = 1, int wavelengthNumber = 0, int surfaceNumber = 0) : base(optic)
+        int fieldNumber = 1, int wavelengthNumber = 0, int surfaceNumber = 0,
+        GeometricImageDisplay display = GeometricImageDisplay.GrayScale,
+        GeometricImageTraceSettings? traceSettings = null,
+        Func<string, IReadOnlyList<double>, SurfaceCoatingResponse>? coatingResolver = null) : base(optic)
     {
         _detectorPixels = detectorPixels;
         _detectorWidth = detectorWidth;
         _raysInThousands = raysInThousands;
         _fieldNumber = fieldNumber; _wavelengthNumber = wavelengthNumber; _surfaceNumber = surfaceNumber;
+        if (!Enum.IsDefined(display)) throw new ArgumentOutOfRangeException(nameof(display));
+        _display = display;
+        traceSettings?.Validate();
+        _traceSettings = traceSettings;
+        _coatingResolver = coatingResolver;
         _source = source;
         _sourcePattern = sourcePattern;
         _imageSize = Math.Clamp(imageSize, 16, 256);
         _numRays = Math.Clamp(numRays, 2, 128);
-        _fieldHeight = Math.Max(0, fieldHeight);
+        _fieldHeight = fieldHeight;
         _oversampling = Math.Clamp(oversampling, 1, 16);
         _guardBand = Math.Clamp(guardBand, 0, 512);
         _relativeIllumination = relativeIllumination;
@@ -49,7 +62,11 @@ public sealed partial class GeometricImageAnalysis : BaseAnalysis
 
     public override AnalysisData GenerateData()
     {
-        if (_detectorPixels > 0) return TraceDetector(fieldNumber: _fieldNumber, wavelengthNumber: _wavelengthNumber, surfaceNumber: _surfaceNumber);
+        if (_detectorPixels > 0) return TraceConfiguredImage(false, _fieldNumber, _wavelengthNumber, _surfaceNumber);
+        if (_traceSettings is not null && _traceSettings != new GeometricImageTraceSettings())
+            throw new AnalysisDataUnavailableException(Name, "Advanced geometric-image settings require direct tracing with a positive pixel count.");
+        if (_display != GeometricImageDisplay.GrayScale)
+            throw new AnalysisDataUnavailableException(Name, "Spot and false-color displays require direct tracing with a positive detector pixel count.");
         if (_fieldNumber != 1 || _wavelengthNumber != 0 || _surfaceNumber != 0)
             throw new AnalysisDataUnavailableException(Name, "Explicit field, wavelength and surface selections require detector mode.");
         return ExtendedSceneImageSupport.Simulate(

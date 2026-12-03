@@ -23,7 +23,7 @@ public static class StarOptProjectStore
 {
     public const string Extension = ".staropt";
     public const ushort ContainerVersion = 2;
-    public const int ProjectFormatVersion = 53;
+    public const int ProjectFormatVersion = 55;
     public const int MaximumConfigurationCount = 4096;
     public const int MaximumPayloadLength = 256 * 1024 * 1024;
 
@@ -55,7 +55,9 @@ public static class StarOptProjectStore
         }
 
         var project = new StarOptProjectSnapshot(
-            RequiresNscSurface53(document.NonSequentialDocument) ? 53
+            document.NonSequentialDocument?.Objects.Any(o=>o.Parameters is RectangularLensletArrayParameters)==true ? 55
+                : document.Configurations.Any(optic => optic.MeritAnalysisContext?.GeometricImage?.TraceSettings is not null) ? 54
+                : RequiresNscSurface53(document.NonSequentialDocument) ? 53
                 : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is StandardLensParameters l&&(l.InnerRadiusMillimeters>0||l.Behavior!=NonSequentialSurfaceBehavior.Refractive||l.MaterialSourceId.HasValue)) == true ? 52
                 : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is BooleanSolidParameters) == true ? 51
                 : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is MemsMirrorParameters or LensArrayParameters) == true ? 50
@@ -288,6 +290,10 @@ public static class StarOptProjectStore
         var configurations = project.Configurations
             .Select(Optic.FromSnapshot)
             .ToArray();
+        if(project.FormatVersion<55&&project.NonSequentialDocument?.Objects.Any(o=>o.Parameters is RectangularLensletArrayParameters)==true)
+            throw new InvalidDataException("Rectangular conic lenslet arrays require STAROPT project version 55.");
+        if (project.FormatVersion < 54 && configurations.Any(optic => optic.MeritAnalysisContext?.GeometricImage?.TraceSettings is not null))
+            throw new InvalidDataException("Saved geometric-image physical settings require STAROPT project version 54.");
         if (project.FormatVersion < 48 && configurations.Any(RequiresMeritApi48))
             throw new InvalidDataException("Extended native merit features require STAROPT project version 48.");
         if (project.FormatVersion < 47 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { Mirroring: not NonSequentialDetectorMirroring.None }) == true)

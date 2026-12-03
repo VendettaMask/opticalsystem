@@ -16,6 +16,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
     private readonly INonSequentialDocumentService _service;
     private readonly IWorkspaceEventStream _events;
     private readonly AppSettings? _appSettings;
+    private readonly Action? _openSceneSettings;
     private readonly DataGrid _grid;
     private readonly TextBlock _summary = new() { TextWrapping = TextWrapping.Wrap, MaxWidth = 520 };
     private readonly ComboBox _addKind = new() { MinWidth = 145 };
@@ -51,11 +52,13 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         IVisualizationService? visualization = null,
         INonSequentialAnalysisService? analysis = null,
         IOpticalDocumentService? documents = null,
-        AppSettings? appSettings = null)
+        AppSettings? appSettings = null,
+        Action? openSceneSettings = null)
     {
         _service = service;
         _events = events;
         _appSettings = appSettings;
+        _openSceneSettings = openSceneSettings;
         _visualization = visualization;
         _analysis = analysis;
         _documents = documents;
@@ -93,7 +96,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             _analysis.LayoutSessionChanged += AnalysisChanged;
         }
         Refresh(false);
-        UiLocalization.BindLanguage(this, () => { if (!_disposed) { RefreshSelectionSummary(); UpdateTaskState(); } });
+        UiLocalization.BindLanguage(this, () => { if (!_disposed) { RefreshSelectionSummary(); UpdateTaskState(); UpdateScopeText(); } });
         foreach (var picker in new[] { _reference, _container })
             picker.ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<ObjectChoice>((item, _) =>
             {
@@ -192,6 +195,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         };
         var sceneSettings = WorkspaceCommand("settings-general", "场景设置", OpenSceneSettings);
         sceneSettings.Name = "nsc-open-scene-settings"; QuietCommand(sceneSettings);
+        sceneSettings.IsEnabled = _openSceneSettings is not null;
         var editCommands = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
@@ -517,6 +521,12 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Field("radius", "曲率半径 (mm)", p.Surface.Radius); Field("conic", "圆锥系数", p.Surface.Conic);
                 Field("ax", "X 外半宽 (mm)", p.Surface.HalfWidthX); Field("ay", "Y 外半宽 (mm)", p.Surface.HalfWidthY);
                 Field("behavior", "交互", p.Surface.Behavior); break;
+            case RectangularLensletArrayParameters p:
+                Field("ax","X 半宽 (mm)",p.Array.HalfWidthX);Field("ay","Y 半宽 (mm)",p.Array.HalfWidthY);
+                Field("thickness","中心厚度 (mm)",p.Array.Thickness);Field("material","材料",p.Array.Material);
+                Field("frontRadius","前半径 (mm)",p.Array.FrontRadius);Field("frontConic","前圆锥系数",p.Array.FrontConic);
+                Field("backRadius","后半径 (mm)",p.Array.BackRadius);Field("backConic","后圆锥系数",p.Array.BackConic);
+                Field("countX","X 方向个数",p.Array.CountX);Field("countY","Y 方向个数",p.Array.CountY);break;
             case ConicSurfaceParameters p:
                 Field("radius", "曲率半径 (mm)", p.Surface.Radius); Field("conic", "圆锥系数", p.Surface.Conic);
                 Field("ax", "X 外半宽 (mm)", p.Surface.OuterX); Field("ay", "Y 外半宽 (mm)", p.Surface.OuterY);
@@ -764,6 +774,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             Behavior = E<OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBehavior>("behavior") } },
         CylindricalSurfaceParameters p => p with { Surface = p.Surface with { Radius = D("radius"), Conic = D("conic"),
             HalfWidthX = D("ax"), HalfWidthY = D("ay"), Behavior = (Core.NonSequential.NonSequentialSurfaceBehavior)E<NonSequentialSurfaceBehavior>("behavior") } },
+        RectangularLensletArrayParameters p => p with { Array=p.Array with { HalfWidthX=D("ax"),HalfWidthY=D("ay"),Thickness=D("thickness"),Material=S("material"),
+            FrontRadius=D("frontRadius"),FrontConic=D("frontConic"),BackRadius=D("backRadius"),BackConic=D("backConic"),CountX=I("countX"),CountY=I("countY") } },
         ConicSurfaceParameters p => p with { Surface = p.Surface with { Radius = D("radius"), Conic = D("conic"),
             OuterX = D("ax"), OuterY = D("ay"), InnerX = D("ix"), InnerY = D("iy"),
             Behavior = E<OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBehavior>("behavior") } },

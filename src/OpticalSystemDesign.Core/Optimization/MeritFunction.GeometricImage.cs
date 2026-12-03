@@ -16,7 +16,7 @@ public static partial class MeritFunctionCatalog
         var data = IntegerDataParameter(definition, 1, 0);
         var size = FiniteParameter(definition, 2, 0);
         if (size == 0) size = settings.FieldSize;
-        else if (optic.FieldDefinition == FieldDefinitionKind.ObjectHeight) size *= optic.LensLengthUnit.Millimeters();
+        else if (optic.FieldDefinition != FieldDefinitionKind.Angle) size *= optic.LensLengthUnit.Millimeters();
         if (data is < 0 or > 5 || surface < 0 || wave < 0 || field < 1 || size <= 0)
             throw new ArgumentOutOfRangeException(nameof(definition), "Invalid IMAE data, reference or source size.");
         var key = (optic, settings, surface, wave, field, size);
@@ -27,7 +27,7 @@ public static partial class MeritFunctionCatalog
             var source = settings.SourceImage; var values = new double[1, source.Height, source.Width];
             for (var y = 0; y < source.Height; y++) for (var x = 0; x < source.Width; x++) values[0, y, x] = source.Value(y, x);
             metrics = new GeometricImageAnalysis(optic, fieldHeight: size, source: new RgbImage(values),
-                raysInThousands: settings.RaysInThousands).GenerateMetrics(field, wave, surface);
+                raysInThousands: settings.RaysInThousands, traceSettings: settings.TraceSettings).GenerateMetrics(field, wave, surface);
             cache?.Add(key, metrics);
         }
         var value = data switch

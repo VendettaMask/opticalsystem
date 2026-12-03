@@ -100,7 +100,7 @@ public sealed class ExtendedSourceOperandTests
             var value = Assert.Single(MeritFunctionCatalog.EvaluateAll(optic, [Row("XENF", 1, 10)]));
             Assert.True(string.IsNullOrEmpty(value.Error), value.Error);
             var snapshot = optic.ToSnapshot();
-            Assert.Equal(OpticSnapshotValidator.CurrentSchemaVersion, snapshot.SchemaVersion);
+            Assert.Equal(OpticSnapshotValidator.DefaultSchemaVersion, snapshot.SchemaVersion);
             Assert.Throws<InvalidDataException>(() => Optic.FromSnapshot(snapshot with { SchemaVersion = 11 }));
             await ForgeOlderPayload(project);
             await Assert.ThrowsAsync<InvalidDataException>(() => StarOptProjectStore.LoadAsync(project));

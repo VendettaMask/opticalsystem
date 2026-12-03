@@ -588,6 +588,12 @@
     "Japanese": "主光線基準・位相主値 (-0.5, 0.5] 波・ゼロ成分は未定義"
   },
   {
+    "Source": "CollectedPowerWatts",
+    "Chinese": "探测功率 (W)",
+    "English": "Detected power (W)",
+    "Japanese": "検出パワー (W)"
+  },
+  {
     "Source": "Cons# 按实际光学构建全息面的顺序编号：1/2 为第一个面的两套构建镜头，3/4 为第二个面。Op# 为正数时读取该镜头评价函数指定行的实际值；为零时返回同一正式共享 Core 残差的加权 RMS。使用“全息构建光路”载入两个单配置顺序镜头，镜头必须单波长、单视场、浮动光阑口径，并在平面光阑上记录。两套构建镜头的真实追迹同时决定全息相位和出射方向；更换构建光路支持撤销并随工程保存，不依赖原文件路径。当前不支持曲面/体全息、嵌套构建全息和 HLGV 变量联动。原文件行继续只读。",
     "Chinese": "Cons# 按实际光学构建全息面的顺序编号：1/2 为第一个面的两套构建镜头，3/4 为第二个面。Op# 为正数时读取该镜头评价函数指定行的实际值；为零时返回同一正式共享 Core 残差的加权 RMS。使用“全息构建光路”载入两个单配置顺序镜头，镜头必须单波长、单视场、浮动光阑口径，并在平面光阑上记录。两套构建镜头的真实追迹同时决定全息相位和出射方向；更换构建光路支持撤销并随工程保存，不依赖原文件路径。当前不支持曲面/体全息、嵌套构建全息和 HLGV 变量联动。原文件行继续只读。",
     "English": "Cons# follows the actual optically constructed hologram surfaces: 1/2 selects the first surface's two recording lenses, 3/4 the second pair. Op#>0 reads that recording lens's actual merit row; Op#=0 returns the weighted RMS from the shared formal Core residuals. Use Hologram construction systems to load two single-configuration sequential lenses with one common wavelength, one field, floating stop aperture and a planar recording stop. Their real traced eikonals determine both hologram phase and output direction. Rebinding is undoable and complete recording data is stored in the project without source-file dependencies. Curved/volume holograms, nested recording holograms and HLGV variable links are not connected. Imported rows remain read-only.",
@@ -678,6 +684,18 @@
     "Japanese": "Delano 焼きなまし提案上限"
   },
   {
+    "Source": "DetectorPixels",
+    "Chinese": "探测器像素数",
+    "English": "Detector pixels",
+    "Japanese": "検出器の画素数"
+  },
+  {
+    "Source": "DetectorWidthMm",
+    "Chinese": "探测器宽度 (mm)",
+    "English": "Detector width (mm)",
+    "Japanese": "検出器幅 (mm)"
+  },
+  {
     "Source": "E · 等曲率",
     "Chinese": "E · 等曲率",
     "English": "E · Equal Curvatures",
@@ -706,6 +724,18 @@
     "Chinese": "ESF 半窗 (像元)",
     "English": "ESF half-window (pixels)",
     "Japanese": "ESF 半幅（画素）"
+  },
+  {
+    "Source": "Efficiency",
+    "Chinese": "效率",
+    "English": "Efficiency",
+    "Japanese": "効率"
+  },
+  {
+    "Source": "EfficiencyPercent",
+    "Chinese": "效率 (%)",
+    "English": "Efficiency (%)",
+    "Japanese": "効率 (%)"
   },
   {
     "Source": "EigenPSF 分量数",
@@ -1096,6 +1126,12 @@
     "Chinese": "Lambertian 方向散射",
     "English": "Lambertian directional scattering",
     "Japanese": "Lambertian方向散乱"
+  },
+  {
+    "Source": "LaunchedRays",
+    "Chinese": "发射光线数",
+    "English": "Launched rays",
+    "Japanese": "発射光線数"
   },
   {
     "Source": "Lf 要求 (mm)",
@@ -3870,6 +3906,12 @@
     "Japanese": "上下に配置"
   },
   {
+    "Source": "上下翻转光源",
+    "Chinese": "上下翻转光源",
+    "English": "Flip source vertically",
+    "Japanese": "光源を上下反転"
+  },
+  {
     "Source": "上光瞳",
     "Chinese": "上光瞳",
     "English": "Upper Pupil",
@@ -4306,6 +4348,12 @@
     "Chinese": "主波长 · 全部已定义视场 · 每视场 7 个瞳采样 · A 共 {0} 条轨迹 · mm",
     "English": "Primary wavelength · all defined fields · 7 pupil samples per field · A has {0} paths · mm",
     "Japanese": "主波長 · 全定義視野 · 視野ごとに7瞳サンプル · Aは{0}経路 · mm"
+  },
+  {
+    "Source": "主波长主光线",
+    "Chinese": "主波长主光线",
+    "English": "Primary-wavelength chief ray",
+    "Japanese": "主波長の主光線"
   },
   {
     "Source": "主波长近轴屈光度（D）",
@@ -6270,6 +6318,12 @@
     "Japanese": "ピクセルサンプリング"
   },
   {
+    "Source": "像素间能量插值",
+    "Chinese": "像素间能量插值",
+    "English": "Interpolate energy between pixels",
+    "Japanese": "画素間のエネルギー補間"
+  },
+  {
     "Source": "像素间距 mm（0 自动）",
     "Chinese": "像素间距 mm（0 自动）",
     "English": "Pixel Pitch mm (0 = auto)",
@@ -6840,10 +6894,34 @@
     "Japanese": "光源とシーンのスペクトル"
   },
   {
+    "Source": "光源全宽 (mm)",
+    "Chinese": "光源全宽 (mm)",
+    "English": "Full source width (mm)",
+    "Japanese": "光源の全幅 (mm)"
+  },
+  {
+    "Source": "光源全宽 (°)",
+    "Chinese": "光源全宽 (°)",
+    "English": "Full source width (°)",
+    "Japanese": "光源の全幅 (°)"
+  },
+  {
+    "Source": "光源全宽（角度视场为 °，高度视场为 mm）",
+    "Chinese": "光源全宽（角度视场为 °，高度视场为 mm）",
+    "English": "Full source width (° for angular fields, mm for height fields)",
+    "Japanese": "光源の全幅（角度視野は °、高さ視野は mm）"
+  },
+  {
     "Source": "光源几何",
     "Chinese": "光源几何",
     "English": "Source geometry",
     "Japanese": "光源の形状"
+  },
+  {
+    "Source": "光源分布",
+    "Chinese": "光源分布",
+    "English": "Source distribution",
+    "Japanese": "光源分布"
   },
   {
     "Source": "光源分析",
@@ -6858,6 +6936,12 @@
     "Japanese": "光源パラメーター"
   },
   {
+    "Source": "光源总功率 (W)",
+    "Chinese": "光源总功率 (W)",
+    "English": "Total source power (W)",
+    "Japanese": "光源の総パワー (W)"
+  },
+  {
     "Source": "光源或界面设置已改变。",
     "Chinese": "光源或界面设置已改变。",
     "English": "Light source or interface settings changed.",
@@ -6868,6 +6952,12 @@
     "Chinese": "光源方向分布",
     "English": "Source angular distribution",
     "Japanese": "光源の角度分布"
+  },
+  {
+    "Source": "光源旋转 (°)",
+    "Chinese": "光源旋转 (°)",
+    "English": "Source rotation (°)",
+    "Japanese": "光源回転 (°)"
   },
   {
     "Source": "光源筛选",
@@ -7144,6 +7234,12 @@
     "Chinese": "光谱网格",
     "English": "Spectral Grid",
     "Japanese": "スペクトルグリッド"
+  },
+  {
+    "Source": "光路显示上限",
+    "Chinese": "光路显示上限",
+    "English": "Displayed path limit",
+    "Japanese": "光路表示上限"
   },
   {
     "Source": "光轴",
@@ -10240,6 +10336,12 @@
     "Chinese": "只读记录已载入，当前搜索任务保持不变",
     "English": "Read-only record loaded; current search is unchanged",
     "Japanese": "読み取り専用の記録を読み込みました。現在の探索は変更していません"
+  },
+  {
+    "Source": "只调整画面中的代表光路数量，完整追迹与探测器结果保持不变。",
+    "Chinese": "只调整画面中的代表光路数量，完整追迹与探测器结果保持不变。",
+    "English": "Changes only the representative paths shown; complete tracing and detector results remain unchanged.",
+    "Japanese": "表示する代表光路の数のみを変更します。全追跡と検出器結果は変わりません。"
   },
   {
     "Source": "可加工性评估",
@@ -14934,6 +15036,12 @@
     "Japanese": "プロジェクトまたは公差に未保存の変更"
   },
   {
+    "Source": "当前顺序追迹尚不支持统计散射方向；散射损耗近似不能代替散射光线。",
+    "Chinese": "当前顺序追迹尚不支持统计散射方向；散射损耗近似不能代替散射光线。",
+    "English": "Sequential tracing does not yet support statistical scattering directions; a scatter-loss approximation cannot substitute for scattered rays.",
+    "Japanese": "現在の順次追跡は統計的散乱方向に対応していません。散乱損失の近似を散乱光線の代わりにはできません。"
+  },
+  {
     "Source": "当前：三波段模型（以下曲线暂不参与计算）",
     "Chinese": "当前：三波段模型（以下曲线暂不参与计算）",
     "English": "Current: three-band model (curves below are not used)",
@@ -16320,6 +16428,12 @@
     "Japanese": "検出器画素数（0 は模擬画像）"
   },
   {
+    "Source": "探测器像素数（0 旧模式）",
+    "Chinese": "探测器像素数（0 旧模式）",
+    "English": "Detector pixels (0 legacy)",
+    "Japanese": "検出器画素数（0 は旧方式）"
+  },
+  {
     "Source": "探测器光谱波段",
     "Chinese": "探测器光谱波段",
     "English": "Detector spectral bands",
@@ -16366,6 +16480,12 @@
     "Chinese": "探测器宽度 (mm)",
     "English": "Detector width (mm)",
     "Japanese": "検出器幅 (mm)"
+  },
+  {
+    "Source": "探测器宽度 (mm，0 自动)",
+    "Chinese": "探测器宽度 (mm，0 自动)",
+    "English": "Detector width (mm, 0 automatic)",
+    "Japanese": "検出器幅 (mm、0 自動)"
   },
   {
     "Source": "探测器数据类型",
@@ -16828,6 +16948,12 @@
     "Chinese": "数值",
     "English": "Value",
     "Japanese": "数値"
+  },
+  {
+    "Source": "数值孔径截止（0 关闭）",
+    "Chinese": "数值孔径截止（0 关闭）",
+    "English": "NA cutoff (0 off)",
+    "Japanese": "NA 制限（0 は無効）"
   },
   {
     "Source": "数值孔径：",
@@ -17698,6 +17824,12 @@
     "Chinese": "显示 {0} / {1} 章",
     "English": "Showing {0} / {1} chapters",
     "Japanese": "{0} / {1}章を表示"
+  },
+  {
+    "Source": "显示 {0}/{1} 条光路",
+    "Chinese": "显示 {0}/{1} 条光路",
+    "English": "Showing {0}/{1} paths",
+    "Japanese": "{0}/{1} 本の光路を表示"
   },
   {
     "Source": "显示三维布局",
@@ -18904,6 +19036,12 @@
     "Chinese": "有未应用的更改",
     "English": "Unapplied changes",
     "Japanese": "未適用の変更あり"
+  },
+  {
+    "Source": "朗伯光源",
+    "Chinese": "朗伯光源",
+    "English": "Lambertian source",
+    "Japanese": "ランバート光源"
   },
   {
     "Source": "望远镜",
@@ -20614,6 +20752,12 @@
     "Chinese": "此版本没有随附可用镜头，请重新构建并打包镜头库。",
     "English": "This version includes no usable lenses; rebuild and package the lens library.",
     "Japanese": "このバージョンには利用可能なレンズがありません。レンズライブラリを再ビルドして梱包してください。"
+  },
+  {
+    "Source": "此示例的几何图像分析参数尚未完整读取，请新建该分析并重新设置参数。",
+    "Chinese": "此示例的几何图像分析参数尚未完整读取，请新建该分析并重新设置参数。",
+    "English": "The saved geometric image settings for this example have not been fully read. Create a new analysis and set its inputs.",
+    "Japanese": "この例の幾何画像解析の保存設定を完全には読み取れていません。解析を新規作成して設定してください。"
   },
   {
     "Source": "此结构未定义该视场",
@@ -23064,6 +23208,12 @@
     "Japanese": "矩形平面"
   },
   {
+    "Source": "矩形微透镜阵列",
+    "Chinese": "矩形微透镜阵列",
+    "English": "Rectangular lenslet array",
+    "Japanese": "矩形マイクロレンズアレイ"
+  },
+  {
     "Source": "矩形探测器",
     "Chinese": "矩形探测器",
     "English": "Rectangular detector",
@@ -24304,6 +24454,12 @@
     "Chinese": "统计分布",
     "English": "Statistical Distribution",
     "Japanese": "統計分布"
+  },
+  {
+    "Source": "统计散射光线",
+    "Chinese": "统计散射光线",
+    "English": "Statistical ray scattering",
+    "Japanese": "光線の統計的散乱"
   },
   {
     "Source": "统计模型",
@@ -25720,6 +25876,12 @@
     "Chinese": "表面镀膜",
     "English": "Surface Coatings",
     "Japanese": "面コーティング"
+  },
+  {
+    "Source": "表面顶点",
+    "Chinese": "表面顶点",
+    "English": "Surface vertex",
+    "Japanese": "面頂点"
   },
   {
     "Source": "表面颜色",

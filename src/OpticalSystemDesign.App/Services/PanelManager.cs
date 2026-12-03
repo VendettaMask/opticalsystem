@@ -115,7 +115,9 @@ public sealed partial class PanelManager : IDisposable
                     "非序列对象数据");
                 break;
             case WorkspacePanelId.SystemProperties:
-                FocusSystemTool();
+                if (_application.Modes.CurrentMode == OpticalWorkbenchMode.NonSequential)
+                    Factory.OpenNonSequentialSceneSettings();
+                else FocusSystemTool();
                 break;
             case WorkspacePanelId.Viewer:
                 ShowViewer(OpticSceneViewMode.ThreeDimensional);
