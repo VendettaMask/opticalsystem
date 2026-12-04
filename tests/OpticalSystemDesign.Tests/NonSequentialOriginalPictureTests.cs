@@ -23,7 +23,7 @@ public sealed class NonSequentialOriginalPictureTests
         var root=Path.Combine(AppContext.BaseDirectory,"Examples","NonSequential");
         var applicable=Directory.EnumerateFiles(root,"*",SearchOption.AllDirectories).Where(p=>Path.GetExtension(p).Equals(".zmx",StringComparison.OrdinalIgnoreCase))
             .Order(StringComparer.Ordinal).Select(p=>(Path:p,Import:ZemaxNonSequentialReader.Read(p))).Where(p=>p.Import.Mode=="NSC"&&p.Import.CanApply).ToArray();
-        Assert.Equal(31,applicable.Length);
+        Assert.Equal(32,applicable.Length);
         using var ui=SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
         await ui.Dispatch(async()=>
         {

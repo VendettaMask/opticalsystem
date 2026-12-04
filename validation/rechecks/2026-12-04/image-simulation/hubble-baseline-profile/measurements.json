@@ -1,0 +1,937 @@
+{
+  "scope": "CPU, actual saved inputs; timings and full binary outputs; stack sampling is qualitative, not an exact phase-time attribution.",
+  "coreSha256": "F1FAEF80B6E25AEA7C28A8CFC0480B1C12DE72B59940B3B6A8D1B2662DB2B0BD",
+  "applicationSha256": "B2B9BE9C21CA0343409E7395B6055610DADE2377055A9775AA08355038EE5BF6",
+  "profile": true,
+  "full": false,
+  "records": [
+    {
+      "file": "Image Simulation/Example 4, a diffraction limited system.ZMX",
+      "id": "64e8022b-7f02-43b2-9ecb-d924ef80540f",
+      "settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+        "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\LETTERF.IMA",
+        "PreviewReduction": "1",
+        "ImageWidth": "7",
+        "ImageHeight": "7",
+        "FieldHeight": "0.0001",
+        "Oversampling": "16 x",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "\u65E0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "1",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "3",
+        "PsfGridRows": "3",
+        "UsePolarization": "false",
+        "AberrationMode": "\u884D\u5C04",
+        "ApplyFixedApertures": "true",
+        "RelativeIllumination": "true",
+        "DisplayAs": "\u4EFF\u771F\u56FE",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0.0",
+        "DetectorXPixels": "0",
+        "DetectorYPixels": "0",
+        "CompressFrame": "false",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "config": {
+        "NumRays": 32,
+        "PsfSize": 32,
+        "PsfGridRows": 3,
+        "PsfGridColumns": 3,
+        "AberrationMode": "Diffraction",
+        "PreviewReduction": 1,
+        "OutputWidth": 0,
+        "OutputHeight": 0,
+        "PixelSizeMillimeters": 0,
+        "WavelengthsMicrometers": [
+          0.606,
+          0.535,
+          0.465
+        ]
+      },
+      "sourceStats": {
+        "Width": 7,
+        "Height": 7,
+        "Channels": 1,
+        "min": 0,
+        "max": 1,
+        "distinct": 2
+      },
+      "seconds": 28.041006,
+      "cpuSeconds": 96.96875,
+      "allocatedBytes": 14000973456,
+      "raySubmissions": 52060151,
+      "progress": [
+        {
+          "seconds": 9.398839,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 9.4502206,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 9.5026603,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 9.5293671,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 9.5676671,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 9.5780552,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 9.6157299,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 9.6251585,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 9.6620837,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 9.6687058,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 9.7077157,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 9.7158566,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 9.7529277,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 9.7606611,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 9.798112,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 9.8054902,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 9.8420655,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 9.8490364,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 18.3775837,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 18.3872785,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 18.4394753,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 18.4638029,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 18.4907271,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 18.5009453,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 18.5260336,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 18.5332021,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 18.557866,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 18.5630455,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 18.5897606,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 18.5966113,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 18.6211094,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 18.6268865,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 18.6507555,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 18.6562023,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 18.6823485,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 18.6868564,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 27.8912109,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 27.8951204,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 27.9044341,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 27.9079878,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 27.9178523,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 27.9213804,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 27.9313049,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 27.9343324,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 27.9444926,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 27.9465391,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 27.9557607,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 27.9595823,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 27.9692628,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 27.9726764,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 27.9825337,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 27.9856575,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 27.9961357,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 27.9991116,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        }
+      ],
+      "samples": [
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimInfiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate",
+          "Value": 225
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimInfiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate",
+          "Value": 96
+        },
+        {
+          "Key": "SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Evaluate",
+          "Value": 59
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimInfiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 38
+        },
+        {
+          "Key": "SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 29
+        },
+        {
+          "Key": "SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate",
+          "Value": 28
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimInfiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Evaluate",
+          "Value": 21
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimInfiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Evaluate",
+          "Value": 21
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimInfiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 18
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- SurfaceProbe.Trace \u003C- \u003C\u003Ec__DisplayClass77_0.\u003CTryAimStopTarget\u003Eg__Sample|1 \u003C- DelegateStopMap.Sample \u003C- StopAimingSolver.Solve \u003C- RayGenerator.TryAimStopTarget \u003C- RayGenerator.AimInfiniteRayAtStop \u003C- RayGenerator.CreateFieldRay \u003C- RayGenerator.CreateRay",
+          "Value": 17
+        },
+        {
+          "Key": "SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 15
+        },
+        {
+          "Key": "\u003C\u003Ec__DisplayClass77_0.\u003CTryAimStopTarget\u003Eg__Sample|1 \u003C- DelegateStopMap.Sample \u003C- StopAimingSolver.Solve \u003C- RayGenerator.TryAimStopTarget \u003C- RayGenerator.AimInfiniteRayAtStop \u003C- RayGenerator.CreateFieldRay \u003C- RayGenerator.CreateRay \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample",
+          "Value": 13
+        },
+        {
+          "Key": "\u003C\u003Ec__DisplayClass53_0.\u003CComputeFocusedHuygensPsf\u003Eg__EvaluateRow|9 \u003C- DiffractionEngine.ComputeFocusedHuygensPsf \u003C- DiffractionEngine.ComputeHuygensPsf \u003C- DiffractionEngine.ComputeHuygensPsf \u003C- ImageSimulationEngine.SamplePsfGrid \u003C- ImageSimulationEngine.GenerateBasis \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData",
+          "Value": 13
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimInfiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ImageIlluminationGrid",
+          "Value": 13
+        },
+        {
+          "Key": "Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 12
+        }
+      ],
+      "result": {
+        "Outcome": 0,
+        "OutcomeReason": null,
+        "values": {
+          "Pipeline": "EigenPSF spatially variable convolution (Diffraction) \u002B geometric distortion \u002B lateral color",
+          "ZemaxImageSimulationSettings": "Source bitmap, orientation, field, wavelength, grid convolution, detector, display, and output settings",
+          "SourceMode": "External bitmap",
+          "PreviewReduction": 1,
+          "SourcePattern": "ColorChart",
+          "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\LETTERF.IMA",
+          "FieldHeight": 0.0001,
+          "Oversampling": 16,
+          "GuardBand": 0,
+          "SourceFlip": "\u65E0",
+          "SourceRotationDegrees": 0,
+          "ImageFlip": "\u65E0",
+          "RelativeIllumination": true,
+          "AberrationMode": "Diffraction",
+          "RequestedAberrationMode": "Diffraction",
+          "Reference": "chief",
+          "DisplayAs": "\u4EFF\u771F\u56FE",
+          "FieldCenter": "(0, 0)",
+          "PixelSizeMillimeters": 0,
+          "DetectorXPixels": 0,
+          "DetectorYPixels": 0,
+          "UsePolarization": false,
+          "ApplyFixedApertures": true,
+          "CompressFrame": false,
+          "OutputFile": "",
+          "OutputShape": "(1, 3, 112, 112)",
+          "EffectiveAberrationMode": "Diffraction",
+          "GeometricFallbackCount": 0,
+          "PsfIntensityCorrectionCount": 0,
+          "MaximumPsfNegativeMass": 0,
+          "WavelengthsMicrometers": "0.606, 0.535, 0.465",
+          "PsfGridShape": "(3, 3)",
+          "PsfSize": 32,
+          "NumRays": 32,
+          "EigenPsfComponents": 3,
+          "DistortionGridSize": 9,
+          "DistortionPolynomialDegree": 5,
+          "MeanAbsoluteChange": 0.1410434461210261,
+          "MaximumOutputValue": 1
+        },
+        "points": 12544,
+        "min": 0,
+        "max": 0.9586620668467715
+      },
+      "error": null,
+      "timedOut": false
+    },
+    {
+      "file": "Image Simulation/Example 4, a diffraction limited system.ZMX",
+      "id": "92508178-3c06-4c7a-8543-4aca2c682f65",
+      "settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+        "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\LETTERF.IMA",
+        "PreviewReduction": "1",
+        "ImageWidth": "7",
+        "ImageHeight": "7",
+        "FieldHeight": "0.0001",
+        "Oversampling": "16 x",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "\u65E0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "1",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "3",
+        "PsfGridRows": "3",
+        "UsePolarization": "false",
+        "AberrationMode": "\u884D\u5C04",
+        "ApplyFixedApertures": "true",
+        "RelativeIllumination": "true",
+        "DisplayAs": "PSF \u7F51\u683C",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0.0",
+        "DetectorXPixels": "0",
+        "DetectorYPixels": "0",
+        "CompressFrame": "false",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "config": {
+        "NumRays": 32,
+        "PsfSize": 32,
+        "PsfGridRows": 3,
+        "PsfGridColumns": 3,
+        "AberrationMode": "Diffraction",
+        "PreviewReduction": 1,
+        "OutputWidth": 0,
+        "OutputHeight": 0,
+        "PixelSizeMillimeters": 0,
+        "WavelengthsMicrometers": [
+          0.606,
+          0.535,
+          0.465
+        ]
+      },
+      "sourceStats": null,
+      "seconds": 0.4228373,
+      "cpuSeconds": 0.5625,
+      "allocatedBytes": 56406984,
+      "raySubmissions": 54485,
+      "progress": [
+        {
+          "seconds": 0.0025359,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.0103757,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.0218063,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.0249621,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.0398767,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.0428506,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.0511418,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.054339,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.0640217,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.0660419,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.0751368,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.0777752,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.0868955,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.0899092,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.1134031,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.1251489,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.1354516,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.1423087,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.1626807,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.1665127,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.1766807,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.1802478,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.1902946,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.1933871,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.2031562,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.206411,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.215685,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.2186986,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.2286931,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.2320686,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.2456812,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.2484709,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.2576979,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.2616772,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.2708327,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.2741999,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.2838858,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.2872481,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.2975548,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.3005459,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.3114106,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.3145631,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.3255993,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.3292123,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.3394061,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.3416918,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.3511608,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.3551695,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.3669562,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.3714777,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.3830873,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.3867738,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        },
+        {
+          "seconds": 0.3983076,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 0.4021944,
+          "Stage": 2,
+          "Completed": 0,
+          "Total": 33
+        }
+      ],
+      "samples": [
+        {
+          "Key": "\u003C\u003Ec__DisplayClass53_0.\u003CComputeFocusedHuygensPsf\u003Eg__EvaluateRow|9 \u003C- DiffractionEngine.ComputeFocusedHuygensPsf \u003C- DiffractionEngine.ComputeHuygensPsf \u003C- ImageSimulationEngine.SamplePsfGrid \u003C- ImageSimulationEngine.RenderPsfGrid \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData \u003C- \u003CImportFileAsync\u003Ed__8.MoveNext \u003C- \u003CReadAllBytesAsync\u003Ed__8.MoveNext",
+          "Value": 8
+        },
+        {
+          "Key": "\u003C\u003Ec__DisplayClass9_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1",
+          "Value": 2
+        },
+        {
+          "Key": "\u003C\u003Ec__DisplayClass9_1.\u003CTraceSurfaceMajor\u003Eg__TraceAtSurface|1 \u003C- SequentialRayTracer.TraceSurfaceMajor \u003C- SequentialRayTracer.Trace \u003C- SpotAnalysisEngine.SelectSamples \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.SamplePsfGrid \u003C- ImageSimulationEngine.RenderPsfGrid",
+          "Value": 1
+        },
+        {
+          "Key": "DiffractionEngine.CreateHuygensImageFrame \u003C- DiffractionEngine.ComputeFocusedHuygensPsf \u003C- DiffractionEngine.ComputeHuygensPsf \u003C- ImageSimulationEngine.SamplePsfGrid \u003C- ImageSimulationEngine.RenderPsfGrid \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData \u003C- \u003CImportFileAsync\u003Ed__8.MoveNext \u003C- \u003CReadAllBytesAsync\u003Ed__8.MoveNext",
+          "Value": 1
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceMajor \u003C- SequentialRayTracer.Trace \u003C- ImageSimulationEngine.TraceGeometricImageSample \u003C- ImageSimulationEngine.\u003CEstimateDetectorPixelPitch\u003Eg__LocalHit|25_0 \u003C- ImageSimulationEngine.EstimateDetectorPixelPitch \u003C- ImageSimulationEngine.RenderPsfGrid \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData \u003C- \u003CImportFileAsync\u003Ed__8.MoveNext",
+          "Value": 1
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- SequentialRayTracer.TraceToSurface \u003C- DiffractionEngine.TryWorkingPupilDirections \u003C- DiffractionEngine.TryWorkingFNumbersAtPupilZone \u003C- DiffractionEngine.TryWorkingFNumbers \u003C- DiffractionEngine.WorkingFNumbers \u003C- DiffractionEngine.WorkingFNumbers \u003C- DiffractionEngine.WorkingFNumber \u003C- DiffractionEngine.ComputeFocusedHuygensPsf",
+          "Value": 1
+        }
+      ],
+      "result": {
+        "Outcome": 0,
+        "OutcomeReason": null,
+        "values": {
+          "PsfGridShape": "(3, 3)",
+          "PsfSize": 32
+        },
+        "points": 12544,
+        "min": 0,
+        "max": 0.9999999999999999
+      },
+      "error": null,
+      "timedOut": false
+    }
+  ]
+}

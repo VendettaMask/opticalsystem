@@ -19,6 +19,9 @@ public sealed class AnalysisCatalog
     public IReadOnlyList<string> Names { get; } = new[]
     {
         "Single Ray Trace",
+        GrinProfileAnalysis.Key,
+        ParaxialGaussianBeamAnalysis.Key,
+        FiberCouplingAnalysis.Key,
         "Non-Sequential Ray Trace",
         "Non-Sequential Detector Viewer",
         "First Order",
@@ -199,6 +202,9 @@ public sealed class AnalysisCatalog
             "Partially Coherent Image Analysis" => new PartiallyCoherentImageAnalysis(_optic),
             "Extended Diffraction Image Analysis" => new ExtendedDiffractionImageAnalysis(_optic),
             "Jones Pupil" => new JonesPupilAnalysis(_optic),
+            GrinProfileAnalysis.Key => new GrinProfileAnalysis(_optic),
+            ParaxialGaussianBeamAnalysis.Key => new ParaxialGaussianBeamAnalysis(_optic),
+            FiberCouplingAnalysis.Key => new FiberCouplingAnalysis(_optic),
             _ when Enum.GetValues<SurfaceAnalysisKind>().Any(k => SurfaceAnalysis.Key(k) == name)
                 => new SurfaceAnalysis(_optic, Enum.GetValues<SurfaceAnalysisKind>().Single(k => SurfaceAnalysis.Key(k) == name)),
             "Polarization Ray Trace" => new PolarizationAnalysis(_optic, PolarizationAnalysisKind.RayTrace),

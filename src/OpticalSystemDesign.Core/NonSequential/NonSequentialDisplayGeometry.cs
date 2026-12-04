@@ -11,8 +11,7 @@ public static class NonSequentialDisplayGeometry
         {
             BooleanSolidParameters boolean => BooleanFaces(document,boolean),
             MemsMirrorParameters mems => mems.Faces(),
-            LensArrayParameters array => array.Placements.SelectMany(frame=>Lens(array.Element(document))
-                .Select(face=>face.Select(frame.ToGlobalPoint).ToArray())).ToArray(),
+            LensArrayParameters array => ArrayFaces(document,array),
             Core.NonSequential.TorusSurfaceParameters torus => torus.Faces(),
             Core.NonSequential.ConeShellParameters shell => ConeShell(shell),
             Core.NonSequential.ConicSurfaceParameters sheet => ConicSheet(sheet),
@@ -59,14 +58,29 @@ public static class NonSequentialDisplayGeometry
         };
     }
 
-    private static Vector3D[][] BooleanFaces(NonSequentialDocument document,BooleanSolidParameters solid)
+    private static Vector3D[][] ArrayFaces(NonSequentialDocument document,LensArrayParameters array)
+    {
+        // Build the template once; rendering an array must not repeat CSG clipping
+        // for every instance or substitute its complete parent outlines.
+        var source=array.Template(document);
+        var template=source.Parameters is BooleanSolidParameters solid && array.Placements.Count>64
+            ? BooleanFaces(document,solid,1,2,16) : LocalFaces(document,source);
+        if((long)template.Length*array.Placements.Count>1_000_000)
+            throw new InvalidOperationException("阵列显示超过一百万个面的预算。");
+        return array.Placements.SelectMany(frame=>template.Select(face=>face.Select(frame.ToGlobalPoint).ToArray())).ToArray();
+    }
+
+    private static Vector3D[][] BooleanFaces(NonSequentialDocument document,BooleanSolidParameters solid,int maximumDepth=4,
+        int radial=5,int angular=32)
     {
         // Rendering alone is faceted. Physical intersections always use the original parent surfaces.
         var faces=new List<Vector3D[]>();
         for(var parent=0;parent<solid.ParentIds.Count;parent++)
         {
             var item=document.FindObject(solid.ParentIds[parent]);
-            foreach(var face in LocalFaces(document,item))
+            var surfaceFaces=item.Parameters is StandardLensParameters { Fresnel:null,Toroid:null } lens
+                ? Lens(lens,radial,angular) : LocalFaces(document,item);
+            foreach(var face in surfaceFaces)
             {
                 var vertices=face.Select(p=>document.ToLocalPoint(solid.FrameId,document.ToWorldPoint(item.Id,p))).ToArray();
                 if(vertices.Length<3)continue;
@@ -84,7 +98,7 @@ public static class NonSequentialDisplayGeometry
             int Contribution(Vector3D p)=>NonSequentialDocumentTracer.BooleanFaceContribution(document,solid,parent,p);
             var middle=Contribution(center);
             // Subdivide large original faces once even when all vertices miss a small central cutout.
-            if(depth==0||depth<4&&(Contribution(a)!=middle||Contribution(b)!=middle||Contribution(c)!=middle))
+            if(depth==0||depth<maximumDepth&&(Contribution(a)!=middle||Contribution(b)!=middle||Contribution(c)!=middle))
             {
                 var ab=(a+b)*.5;var bc=(b+c)*.5;var ca=(c+a)*.5;
                 Triangle(a,ab,ca,depth+1,parent);Triangle(ab,b,bc,depth+1,parent);
@@ -253,10 +267,8 @@ public static class NonSequentialDisplayGeometry
             radiusZ * Math.Sin(latitudeAngle));
     }
 
-    private static Vector3D[][] Lens(StandardLensParameters lens)
+    private static Vector3D[][] Lens(StandardLensParameters lens,int radial=5,int angular=32)
     {
-        const int radial = 5;
-        const int angular = 32;
         var front = new StandardGeometry(lens.FrontRadiusMillimeters, lens.FrontConic);
         var back = new StandardGeometry(lens.BackRadiusMillimeters, lens.BackConic);
         var backRadius = lens.BackMechanicalRadius ?? lens.SemiDiameterMillimeters;

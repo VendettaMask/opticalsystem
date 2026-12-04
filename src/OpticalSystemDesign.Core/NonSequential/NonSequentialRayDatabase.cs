@@ -572,7 +572,7 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
             || header.Objects.Select(o => o.Id).Distinct().Count() != header.Objects.Count
             || !header.Objects.Select(o => o.ObjectNumber).SequenceEqual(Enumerable.Range(1, header.Objects.Count))
             || header.SplittingMode is { } mode && !Enum.IsDefined(mode)
-            || header.SurfaceBsdfProtocol is not (null or "LambertianReflection/1" or "MeasuredBsdfGrid/1" or "MeasuredBsdfGrid/2" or "MeasuredBsdfGrid/3" or "MeasuredBsdfGrid/4" or "MeasuredBsdfGrid/5" or "MeasuredBsdfGrid/6" or "MeasuredBsdfGrid/7" or "MeasuredBsdfGrid/8" or "MeasuredBsdfGrid/9" or "MeasuredBsdfGrid/10" or "MeasuredBsdfGrid/11"))
+            || !NonSequentialSurfaceBsdf.IsSupportedProtocol(header.SurfaceBsdfProtocol))
             throw new InvalidDataException("光线数据库文件头的结构或场景标识无效。");
         try
         {
@@ -604,7 +604,7 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
                 || !double.IsFinite(segment.WavelengthNanometers) || segment.WavelengthNanometers <= 0
                 || segment.InteractionKind is { } kind && !Enum.IsDefined(kind)
                 || segment.InteractionKind == Interactions.RayInteractionKind.VolumeScattered && (!bulkEvents || segment.FaceNumber != 0)
-                || segment.InteractionKind == Interactions.RayInteractionKind.DiffuseTransmission && bsdfProtocol is not ("MeasuredBsdfGrid/1" or "MeasuredBsdfGrid/2" or "MeasuredBsdfGrid/3" or "MeasuredBsdfGrid/4" or "MeasuredBsdfGrid/5" or "MeasuredBsdfGrid/6" or "MeasuredBsdfGrid/7" or "MeasuredBsdfGrid/8" or "MeasuredBsdfGrid/9" or "MeasuredBsdfGrid/10" or "MeasuredBsdfGrid/11"))
+                || segment.InteractionKind == Interactions.RayInteractionKind.DiffuseTransmission && !NonSequentialSurfaceBsdf.AllowsDiffuseTransmission(bsdfProtocol))
                 throw new InvalidDataException("光线数据库分段对象或数值无效。");
     }
 
@@ -704,6 +704,9 @@ public static class NonSequentialSceneHasher
             hash.AppendData(bytes);
         }
         Add("non-sequential-scene/v3");
+        if (BooleanSolidParameters.RequiresSurfaceTransport56(document)) Add("inherited-boolean-and-reflective-grating-optics/1");
+        if (NonSequentialLambertianSettings.RequiresSurfaceTransport57(document)) Add("face-lambertian-splitting/1");
+        if (BooleanSolidParameters.RequiresAnalyticArray58(document)) Add("analytic-boolean-array/1");
         Add(document.Name);
         if (document.ZemaxSource is { } source) { Add("zemax-nsc-source"); Add(source.Sha256); }
         Add(document.AmbientMaterial);

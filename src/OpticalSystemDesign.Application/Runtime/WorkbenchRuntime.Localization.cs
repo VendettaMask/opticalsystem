@@ -176,6 +176,10 @@ public partial class WorkbenchRuntime
     private static readonly IReadOnlyDictionary<string, string> AnalysisKeyDisplayNames = new Dictionary<string, string>
     {
         ["RayCount"] = "光线数",
+        ["WavelengthNanometers"] = "波长 (nm)",
+        ["Material"] = "材料",
+        ["Minimum"] = "最小值",
+        ["Maximum"] = "最大值",
         ["VignettedRayCount"] = "渐晕光线数",
         ["Centroid"] = "质心",
         ["CentroidX"] = "质心 X",

@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f017d252-f384-4250-b80b-844b3fa640f7" name="optics@LAPTOP-G4BBBCS0 2026-12-04 11:19:55" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-04T11:19:55.3078593+08:00" queuing="2026-12-04T11:19:55.3078594+08:00" start="2026-12-04T11:19:50.0117757+08:00" finish="2026-12-04T11:19:55.3123543+08:00" />
+  <TestSettings name="default" id="83d12250-8077-411d-8393-c694856818aa">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-04_11_19_55" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="885a1b62-bc73-487d-8b43-1b70c293e5f9" testId="50bc10ce-71ec-b5e0-ad3a-2e8fbefec982" testName="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.WavelengthDispersionAndLocalMillimetersArePreserved" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0028535" startTime="2026-12-04T11:19:55.2257685+08:00" endTime="2026-12-04T11:19:55.2285586+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="885a1b62-bc73-487d-8b43-1b70c293e5f9" />
+    <UnitTestResult executionId="24a2b01f-bdd4-41ba-8208-8fd4105daa56" testId="11710b21-73b5-865a-9653-01e2b14b0b31" testName="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.ProgressCountsSamplesAndCancellationStopsWithoutPartialSuccess" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0154967" startTime="2026-12-04T11:19:55.0830029+08:00" endTime="2026-12-04T11:19:55.0919695+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="24a2b01f-bdd4-41ba-8208-8fd4105daa56" />
+    <UnitTestResult executionId="9185ca25-3fc9-4fb1-b928-d53f545c1c40" testId="eaef61fa-bb78-bc16-952b-557794c154d8" testName="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.CatalogRuntimeAndRibbonUseOneCanonicalAnalysisIdentity" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0637737" startTime="2026-12-04T11:19:55.0236738+08:00" endTime="2026-12-04T11:19:55.0763179+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9185ca25-3fc9-4fb1-b928-d53f545c1c40" />
+    <UnitTestResult executionId="f17b2eed-0473-460d-bf4e-b5d5cf869edb" testId="adf55d22-d363-ab5d-7b19-03c7155565a5" testName="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.GridCurvesUseTheFrozenPositionQueryReferencesRatherThanTheVolumeGradientInterpolant" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.1208268" startTime="2026-12-04T11:19:55.1025569+08:00" endTime="2026-12-04T11:19:55.2234104+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f17b2eed-0473-460d-bf4e-b5d5cf869edb" />
+    <UnitTestResult executionId="80e6a92c-c52b-4502-96b5-e99a99ffdad5" testId="bc3eeec4-7506-ef20-4dc9-467a47a9fa6f" testName="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.AxesFixedCoordinatesAndTableFollowTheActualPolynomial(axis: X)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0002270" startTime="2026-12-04T11:19:55.1022498+08:00" endTime="2026-12-04T11:19:55.1023579+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="80e6a92c-c52b-4502-96b5-e99a99ffdad5" />
+    <UnitTestResult executionId="cc75139c-40b5-41b6-944e-680b92b3ff47" testId="25e3b0b6-8454-1a6f-ee27-4b4eb1310219" testName="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.InvalidSettingsHomogeneousMaterialsAndUndefinedDomainsNeverBecomeFakeCurves" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0022411" startTime="2026-12-04T11:19:55.2235373+08:00" endTime="2026-12-04T11:19:55.2256854+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cc75139c-40b5-41b6-944e-680b92b3ff47" />
+    <UnitTestResult executionId="300e2853-226a-475a-a7be-b71e1024242e" testId="0f6ba9d0-73dd-04c6-4a51-559b57ab44f5" testName="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.AxesFixedCoordinatesAndTableFollowTheActualPolynomial(axis: Y)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0000721" startTime="2026-12-04T11:19:55.1024332+08:00" endTime="2026-12-04T11:19:55.1024698+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="300e2853-226a-475a-a7be-b71e1024242e" />
+    <UnitTestResult executionId="d0739746-8053-4ae7-8a25-9f9cfb7a73fd" testId="0e804f22-c8ee-6e68-4baf-5e99c04eab46" testName="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.AxesFixedCoordinatesAndTableFollowTheActualPolynomial(axis: Z)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0101096" startTime="2026-12-04T11:19:55.0924605+08:00" endTime="2026-12-04T11:19:55.1021510+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d0739746-8053-4ae7-8a25-9f9cfb7a73fd" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.WavelengthDispersionAndLocalMillimetersArePreserved" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="50bc10ce-71ec-b5e0-ad3a-2e8fbefec982">
+      <Execution id="885a1b62-bc73-487d-8b43-1b70c293e5f9" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GrinProfileAnalysisTests" name="WavelengthDispersionAndLocalMillimetersArePreserved" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.CatalogRuntimeAndRibbonUseOneCanonicalAnalysisIdentity" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="eaef61fa-bb78-bc16-952b-557794c154d8">
+      <Execution id="9185ca25-3fc9-4fb1-b928-d53f545c1c40" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GrinProfileAnalysisTests" name="CatalogRuntimeAndRibbonUseOneCanonicalAnalysisIdentity" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.AxesFixedCoordinatesAndTableFollowTheActualPolynomial(axis: Z)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0e804f22-c8ee-6e68-4baf-5e99c04eab46">
+      <Execution id="d0739746-8053-4ae7-8a25-9f9cfb7a73fd" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GrinProfileAnalysisTests" name="AxesFixedCoordinatesAndTableFollowTheActualPolynomial" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.InvalidSettingsHomogeneousMaterialsAndUndefinedDomainsNeverBecomeFakeCurves" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="25e3b0b6-8454-1a6f-ee27-4b4eb1310219">
+      <Execution id="cc75139c-40b5-41b6-944e-680b92b3ff47" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GrinProfileAnalysisTests" name="InvalidSettingsHomogeneousMaterialsAndUndefinedDomainsNeverBecomeFakeCurves" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.AxesFixedCoordinatesAndTableFollowTheActualPolynomial(axis: X)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="bc3eeec4-7506-ef20-4dc9-467a47a9fa6f">
+      <Execution id="80e6a92c-c52b-4502-96b5-e99a99ffdad5" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GrinProfileAnalysisTests" name="AxesFixedCoordinatesAndTableFollowTheActualPolynomial" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.ProgressCountsSamplesAndCancellationStopsWithoutPartialSuccess" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="11710b21-73b5-865a-9653-01e2b14b0b31">
+      <Execution id="24a2b01f-bdd4-41ba-8208-8fd4105daa56" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GrinProfileAnalysisTests" name="ProgressCountsSamplesAndCancellationStopsWithoutPartialSuccess" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.GridCurvesUseTheFrozenPositionQueryReferencesRatherThanTheVolumeGradientInterpolant" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="adf55d22-d363-ab5d-7b19-03c7155565a5">
+      <Execution id="f17b2eed-0473-460d-bf4e-b5d5cf869edb" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GrinProfileAnalysisTests" name="GridCurvesUseTheFrozenPositionQueryReferencesRatherThanTheVolumeGradientInterpolant" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GrinProfileAnalysisTests.AxesFixedCoordinatesAndTableFollowTheActualPolynomial(axis: Y)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0f6ba9d0-73dd-04c6-4a51-559b57ab44f5">
+      <Execution id="300e2853-226a-475a-a7be-b71e1024242e" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GrinProfileAnalysisTests" name="AxesFixedCoordinatesAndTableFollowTheActualPolynomial" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="50bc10ce-71ec-b5e0-ad3a-2e8fbefec982" executionId="885a1b62-bc73-487d-8b43-1b70c293e5f9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11710b21-73b5-865a-9653-01e2b14b0b31" executionId="24a2b01f-bdd4-41ba-8208-8fd4105daa56" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eaef61fa-bb78-bc16-952b-557794c154d8" executionId="9185ca25-3fc9-4fb1-b928-d53f545c1c40" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="adf55d22-d363-ab5d-7b19-03c7155565a5" executionId="f17b2eed-0473-460d-bf4e-b5d5cf869edb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bc3eeec4-7506-ef20-4dc9-467a47a9fa6f" executionId="80e6a92c-c52b-4502-96b5-e99a99ffdad5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="25e3b0b6-8454-1a6f-ee27-4b4eb1310219" executionId="cc75139c-40b5-41b6-944e-680b92b3ff47" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0f6ba9d0-73dd-04c6-4a51-559b57ab44f5" executionId="300e2853-226a-475a-a7be-b71e1024242e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0e804f22-c8ee-6e68-4baf-5e99c04eab46" executionId="d0739746-8053-4ae7-8a25-9f9cfb7a73fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="8" executed="8" passed="8" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.23]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.65]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.67]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.91]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

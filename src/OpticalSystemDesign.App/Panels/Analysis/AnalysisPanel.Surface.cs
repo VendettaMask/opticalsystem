@@ -18,7 +18,7 @@ public sealed partial class AnalysisPanel
         var plot = new WavefrontSurfaceControl
         {
             Series = series,
-            DisplayAs = view.SurfaceDisplay switch { ScalarMapDisplay.Gray => "灰度", ScalarMapDisplay.Contour => "等高线",
+            DisplayAs = view.SurfaceDisplay switch { ScalarMapDisplay.Gray or ScalarMapDisplay.InverseGray => "灰度", ScalarMapDisplay.Contour => "等高线",
                 ScalarMapDisplay.Surface => "表面", _ => "伪彩色" },
             ColorBarTitle = series?.ValueLabel ?? "",
             ColorBarUnit = AnalysisAxisFormatting.UnitSymbol(series?.ValueUnit ?? AnalysisAxisUnit.Unspecified),

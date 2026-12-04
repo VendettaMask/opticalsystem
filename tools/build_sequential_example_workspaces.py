@@ -24,13 +24,15 @@ WINDOWS = {
     340: "MTF", 342: "FFT Surface MTF", 345: "Huygens MTF", 347: "Huygens Surface MTF",
     360: "PSF", 361: "FFT PSF Cross Section", 362: "FFT Line Edge Spread", 363: "Huygens PSF",
     370: "Wavefront Map", 371: "Interferogram", 372: "Foucault Analysis", 390: "RMS vs Field",
+    380: "Surface Sag", 381: "Surface Phase", 384: "Surface Curvature",
     392: "RMS vs Wavelength", 400: "Diffraction Encircled Energy", 401: "Encircled Energy",
     402: "Geometric Line Edge Spread", 410: "Relative Illumination", 411: "Vignetting Diagram",
     420: "Geometric Image Analysis", 421: "Geometric Bitmap Image Analysis", 425: "Image Simulation",
     440: "Field Curvature and Distortion", 441: "Grid Distortion", 442: "Footprint Diagram",
     443: "Axial Aberration", 444: "Lateral Color", 446: "Color Focus Shift",
     450: "Seidel Coefficients", 452: "Zernike Standard", 464: "Cardinal Points Data",
-    472: "material-internal-transmission", 481: "Polarization Pupil Map",
+    472: "material-internal-transmission", 473: "GRIN Profile", 481: "Polarization Pupil Map",
+    520: "Paraxial Gaussian Beam Data", 461: "Fiber Coupling",
     500: "Reflection vs. Angle", 501: "Transmission vs. Angle",
     504: "Phase vs. Angle", 507: "Transmission vs. Wavelength",
     482: "Polarization Transmission", 483: "Polarization Phase Aberration", 1122: "Prescription Report",
@@ -101,6 +103,108 @@ def image_settings(blob):
     return settings
 
 
+def surface_phase_settings(blob):
+    """Read version-2000 local surface phase, preserving the saved grid and display.
+
+    The nine-int header stores wavelength, surface, Pow2Plus1 sampling and ShowAs.
+    Nonzero remaining options (including Zernike removals/modulo/contour format)
+    are deliberately rejected rather than acquiring the product's defaults.
+    """
+    if len(blob) < 80 or struct.unpack_from('<2i', blob) != (2000, 381):
+        raise ValueError('Unrecognized surface phase settings')
+    p = struct.unpack_from('<9i', blob)
+    displays = {0: '表面', 1: '等高线', 2: '灰度', 3: '反相灰度', 4: '伪彩色'}
+    if p[4] != 0 or p[8] not in displays or any(blob[36:]):
+        raise ValueError('Unsupported surface phase display, removal or contour options')
+    if p[5] < 1 or p[6] < 1 or not 1 <= p[7] <= 5:
+        raise ValueError('Invalid or unsupported surface phase selection or sampling')
+    return dict(SurfaceIndex=str(p[6]), WavelengthNumber=str(p[5]),
+                Sampling=str((1 << (p[7] + 4)) + 1), DisplayAs=displays[p[8]],
+                Remove='无', OffAxisCoordinates='false')
+
+
+def surface_shape_settings(blob, configuration=0):
+    """Version-2000 local sag/curvature settings, without inferred defaults."""
+    if len(blob) < 80 or struct.unpack_from('<2i', blob) not in ((2000, 380), (2000, 384)):
+        raise ValueError('Unrecognized surface shape settings')
+    p = struct.unpack_from('<9i', blob)
+    displays = {0: '表面', 1: '等高线', 2: '灰度', 3: '反相灰度', 4: '伪彩色'}
+    orientations = {0: '子午', 1: '弧矢', 2: 'X', 3: 'Y'}
+    if p[4] != 0 or p[8] not in displays or any(blob[36:]):
+        raise ValueError('Unsupported surface shape display, removal or contour options')
+    if configuration < 0 or p[6] < 1 or not 1 <= p[7] <= 4 or (p[1] == 380 and p[5] != 0) or (p[1] == 384 and p[5] not in orientations):
+        raise ValueError('Invalid or unsupported surface shape data, selection or sampling')
+    settings = dict(SurfaceIndex=str(p[6]), Sampling=str((1 << (p[7] + 4)) + 1),
+                    DisplayAs=displays[p[8]], Remove='无', OffAxisCoordinates='false',
+                    Configuration=str(configuration) if configuration else 'Current')
+    if p[1] == 384:
+        settings['Orientation'] = orientations[p[5]]
+    return settings
+
+
+def paraxial_gaussian_settings(blob, lens_unit_mm=1, configuration=0):
+    """Version-2000 embedded Gaussian inputs; the remaining payload is saved dialog state."""
+    if len(blob) < 56 or struct.unpack_from('<2i', blob) != (2000, 520):
+        raise ValueError('Unrecognized paraxial Gaussian settings')
+    p = struct.unpack_from('<8i', blob)
+    m2, waist, distance = struct.unpack_from('<3d', blob, 32)
+    if (p[4] != 0 or p[5] < 1 or p[6] < 1 or p[7] not in (0, 1) or configuration < 0
+            or not all(math.isfinite(v) for v in (m2, waist, distance, lens_unit_mm))
+            or m2 < 1 or waist <= 0 or lens_unit_mm <= 0
+            or not all(math.isfinite(v * lens_unit_mm) for v in (waist, distance))):
+        raise ValueError('Invalid paraxial Gaussian selectors or beam parameters')
+    return dict(WavelengthNumber=str(p[5]), SurfaceIndex=str(p[6]), Axis='XY'[1 - p[7]], MSquared=str(m2),
+                EmbeddedWaist=str(waist * lens_unit_mm), SurfaceOneToWaist=str(distance * lens_unit_mm),
+                Configuration=str(configuration) if configuration else 'Current')
+
+
+def fiber_coupling_settings(blob, configuration=0):
+    """Known circular scalar, aligned, source-included version-2000 fiber settings."""
+    if len(blob) < 72 or struct.unpack_from('<2i', blob) != (2000, 461):
+        raise ValueError('Unrecognized fiber coupling settings')
+    p = struct.unpack_from('<10i', blob)
+    sx, sy, rx, ry = struct.unpack_from('<4d', blob, 40)
+    extra_option = struct.unpack_from('<i', blob, 132)[0] if len(blob) >= 136 else 0
+    if (p[4] != 0 or p[5] not in range(1, 6) or p[6] < 1 or p[7] < 1 or p[8] != 0 or p[9] != 0
+            or any(blob[72:132]) or any(blob[136:]) or extra_option not in (0, 1)
+            or configuration < 0 or not all(math.isfinite(v) and v > 0 for v in (sx, sy, rx, ry))
+            or sx != sy or rx != ry):
+        raise ValueError('Unsupported fiber alignment, elliptical mode, polarization or integration options')
+    result = dict(Sampling=str(1 << (p[5] + 4)), WavelengthNumber=str(p[6]), FieldNumber=str(p[7]),
+                SourceNA=str(sx), ReceiverNA=str(rx), IgnoreSource='false', Huygens='false',
+                Configuration=str(configuration) if configuration else 'Current')
+    if extra_option:
+        # Preserve this observed option, whose exact alignment semantics are not
+        # independently established. The formal analysis must refuse the request.
+        result['_ImportedFiberOption132'] = str(extra_option)
+    return result
+
+
+def grin_profile_settings(blob, lens_unit_mm=1, configuration=0):
+    """Version-2000 local n(X/Y/Z), including both fixed coordinates and axis limits."""
+    if len(blob) < 80 or struct.unpack_from('<2i', blob) != (2000, 473):
+        raise ValueError('Unrecognized GRIN profile settings')
+    p = struct.unpack_from('<8i', blob)
+    low_index, high_index, fixed1, fixed2, low, high = struct.unpack_from('<6d', blob, 32)
+    if (p[4] != 0 or p[5] < 1 or p[6] < 1 or p[7] not in (0, 1, 2) or any(blob[80:])
+            or configuration < 0 or not math.isfinite(lens_unit_mm) or lens_unit_mm <= 0
+            or not all(math.isfinite(v) for v in (low_index, high_index, fixed1, fixed2, low, high))
+            or low >= high or low_index < 0 or high_index < 0
+            or (low_index > 0 and high_index > 0 and low_index >= high_index)):
+        raise ValueError('Invalid or unsupported GRIN profile settings')
+    if not all(math.isfinite(v * lens_unit_mm) for v in (fixed1, fixed2, low, high)):
+        raise ValueError('Non-finite converted GRIN profile coordinates')
+    result = dict(SurfaceIndex=str(p[5]), WavelengthNumber=str(p[6]), Axis='XYZ'[p[7]],
+                  MinimumIndex=str(low_index), MaximumIndex=str(high_index),
+                  MinimumCoordinate=str(low * lens_unit_mm), MaximumCoordinate=str(high * lens_unit_mm),
+                  Configuration=str(configuration) if configuration else 'Current')
+    # Native fields follow cyclic order: X -> (Y,Z), Y -> (Z,X), Z -> (X,Y).
+    # The cached report's named coordinates confirm this; Y is not (X,Z).
+    fixed_axes = ('YZ', 'ZX', 'XY')[p[7]]
+    result.update({'Fixed' + a: str(v * lens_unit_mm) for a, v in zip(fixed_axes, (fixed1, fixed2))})
+    return result
+
+
 def polarization_pupil_settings(blob, configuration):
     version, kind, _, _, _, wave, field, _ = struct.unpack_from("<8i", blob)
     if (version, kind) != (2000, 481):
@@ -168,6 +272,20 @@ def read_workspace(path, images, used_images, lens, coatings):
                 window["settings"] = image_settings(f[22])
             elif kind == 330:
                 window["settings"] = spot_settings(f[22])
+            elif kind == 381:
+                window["settings"] = surface_phase_settings(f[22])
+            elif kind in (380, 384):
+                window["settings"] = surface_shape_settings(f[22], int.from_bytes(f[23], "little"))
+            elif kind == 461:
+                window["settings"] = fiber_coupling_settings(f[22], int.from_bytes(f[23], "little"))
+            elif kind == 520:
+                unit = re.search(r'^UNIT\s+(\S+)', read_lens(lens), re.MULTILINE)[1].upper()
+                scale = {'MM': 1, 'CM': 10, 'M': 1000, 'IN': 25.4}[unit]
+                window["settings"] = paraxial_gaussian_settings(f[22], scale, int.from_bytes(f[23], "little"))
+            elif kind == 473:
+                unit = re.search(r'^UNIT\s+(\S+)', read_lens(lens), re.MULTILINE)[1].upper()
+                scale = {'MM': 1, 'CM': 10, 'M': 1000, 'IN': 25.4}[unit]
+                window["settings"] = grin_profile_settings(f[22], scale, int.from_bytes(f[23], "little"))
             elif kind == 303:
                 match = re.search(r"^MNUM\s+(\d+)", read_lens(lens), re.MULTILINE)
                 window["settings"] = layout_3d_settings(f[22], int(match[1]) if match else 1)
@@ -217,17 +335,9 @@ def read_workspace(path, images, used_images, lens, coatings):
                     else:
                         width = height = int(image.read_bytes().splitlines()[0])
                     settings.update(ImageWidth=str(width), ImageHeight=str(height))
-                    if settings["DisplayAs"] != "PSF 网格":
-                        # Interactive convolution and detector raster limits, at native field extent.
-                        dx, dy = int(settings["DetectorXPixels"]), int(settings["DetectorYPixels"])
-                        # Default RGB image simulation uses three basis terms, a mean
-                        # and scatter pass per 32x32 kernel. Source-only display skips convolution.
-                        pixel_limit = 1_048_576 if settings["DisplayAs"] == "源位图" else 6_000_000_000 // (3 * 32**2 * 5)
-                        factor = next(n for n in (1, 2, 4, 8)
-                                      if ((width+n-1)//n) * ((height+n-1)//n) <= pixel_limit
-                                      and ((dx+n-1)//n) * ((dy+n-1)//n) <= pixel_limit)
-                        if factor > 1:
-                            settings["PreviewReduction"] = str(factor)
+                    # Convolution runs on the modified source bitmap, not the
+                    # detector raster. Never average native source detail away
+                    # to satisfy an estimated detector-convolution workload.
                 used_images.add(image)
             records[guid] = window
     if layout is None:

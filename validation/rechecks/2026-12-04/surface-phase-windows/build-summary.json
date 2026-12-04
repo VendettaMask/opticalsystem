@@ -1,0 +1,40 @@
+{
+  "Verify": {
+    "Action": "Verify",
+    "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+    "Executable": "D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+    "ProductVersion": "1.0.4+564ca17eceb7377953a709928d02eb76fe1e77a5",
+    "BuiltUtc": "2026-12-04T01:45:19.6352446Z",
+    "Samples": 95,
+    "Windows": 464,
+    "AlreadyRunning": false,
+    "Rebuilt": false
+  },
+  "Assemblies": [
+    {
+      "File": "OpticalSystemDesign.Core.dll",
+      "Product": "0944325FC26B3BC3A7695466A471C84B4ED9C7DE6BDC4DCE6B1DA1A050F28E5D",
+      "Tested": "0944325FC26B3BC3A7695466A471C84B4ED9C7DE6BDC4DCE6B1DA1A050F28E5D",
+      "Match": true
+    },
+    {
+      "File": "OpticalSystemDesign.Application.dll",
+      "Product": "5AC22AF37E9E23CBC47B9107293F44474401A392A3E24F1A01AB0BCD0F284434",
+      "Tested": "5AC22AF37E9E23CBC47B9107293F44474401A392A3E24F1A01AB0BCD0F284434",
+      "Match": true
+    },
+    {
+      "File": "OpticalSystemDesign.App.dll",
+      "Product": "AA6FA28099ABD18826EF6B6DB14E83801FE5395CB04A2D57595FE5D16CEA2D9C",
+      "Tested": "AA6FA28099ABD18826EF6B6DB14E83801FE5395CB04A2D57595FE5D16CEA2D9C",
+      "Match": true
+    }
+  ],
+  "Passed": 105,
+  "Failed": 0,
+  "Skipped": 0,
+  "ReaderTests": 11,
+  "NativePhaseWindows": 3,
+  "SourceSidecarsVerified": 95,
+  "WindowCount": 464
+}

@@ -823,6 +823,10 @@ public sealed class NonSequentialDocument
 
         ValidateMeshAssets(requireGeometry: false);
         var meshAssetsById = _meshAssets.ToDictionary(item => item.Id);
+        // Validation may resolve live template geometry. Never read the lookup from
+        // before an Insert/Replace while checking the candidate object graph.
+        _objectLookup = byId;
+        _meshAssetLookup = meshAssetsById;
         var positions=_objects.Any(o=>o.Parameters is BooleanSolidParameters or StandardLensParameters {MaterialSourceId:not null})
             ?_objects.Select((o,i)=>(o.Id,i)).ToDictionary(o=>o.Id,o=>o.i):null;
         foreach (var item in _objects)
@@ -903,7 +907,10 @@ public sealed class NonSequentialDocument
             throw new NotSupportedException("MEMS 微镜的相位、波片和散射组合尚未接通。");
         if (item.Parameters is LensArrayParameters array)
         {
-            array.Validate(objectsById);
+            if(objectsById.TryGetValue(array.TemplateId,out var candidate) && candidate.Parameters is BooleanSolidParameters
+                && IndexOf(candidate.Id)>=IndexOf(item.Id))
+                throw new InvalidDataException("布尔阵列模板必须位于阵列之前。");
+            array.Validate(this, objectsById);
             if(item.Id==array.TemplateId||item.ContainingObjectId is not null||item.SurfaceBsdf is not null
                 ||item.Parameters.Waveplate is not null||item.Parameters.Grating is not null||item.Parameters.BulkScatter is not null
                 ||item.Parameters.GaussianScattering is not null||item.Parameters.LambertianSettings is not null)
@@ -911,7 +918,12 @@ public sealed class NonSequentialDocument
         }
         item.Parameters.GaussianScattering?.Validate(item, TraceSettings, meshAssetsById);
         item.Parameters.Grating?.Validate(item);
-        item.Parameters.LambertianSettings?.Validate(TraceSettings);
+        item.Parameters.LambertianSettings?.Validate(item, TraceSettings, meshAssetsById, NonSequentialFieldBudget.HasPsf(this));
+        if (item.Parameters is BooleanSolidParameters boolean)
+            foreach (var id in boolean.ParentIds)
+                if (objectsById.TryGetValue(id, out var parent))
+                    parent.Parameters.LambertianSettings?.ValidateTransport(TraceSettings,
+                        NonSequentialFieldBudget.HasPsf(this), item.Enabled);
         item.Parameters.BulkScatter?.Validate(item);
         if (item.Parameters is StandardLensParameters lens) item.Parameters.IdealCoatings?.ValidateLens(lens);
         else if (item.Parameters.IdealCoatings is not null && item.Parameters is not (MeshObjectParameters or RectangularLensletArrayParameters))
@@ -1146,7 +1158,8 @@ public sealed class NonSequentialDocument
                         lens.BackClearRadius??lens.BackMechanicalRadius??lens.SemiDiameterMillimeters))
                     throw new InvalidDataException("透镜的内半径或交互类型无效。");
                 if((lens.InnerRadiusMillimeters>0||lens.Behavior!=NonSequentialSurfaceBehavior.Refractive)
-                    &&(lens.Fresnel is not null||lens.Toroid is not null||lens.Grating is not null||lens.Waveplate is not null||lens.IdealCoatings is not null))
+                    &&(lens.Fresnel is not null||lens.Toroid is not null||lens.Waveplate is not null||lens.IdealCoatings is not null
+                        ||lens.Grating is not null&&(lens.InnerRadiusMillimeters>0||lens.Behavior!=NonSequentialSurfaceBehavior.Reflective)))
                     throw new NotSupportedException("环形或非折射透镜的复合剖面、相位与逐面膜尚未接通。");
                 RequireFinite(lens.FrontRadiusMillimeters, lens.BackRadiusMillimeters, lens.FrontConic, lens.BackConic);
                 RequirePositive(lens.CenterThicknessMillimeters, lens.SemiDiameterMillimeters);
@@ -1408,6 +1421,8 @@ public sealed class NonSequentialDocument
 
     private Dictionary<Guid, NonSequentialObjectDefinition> ObjectLookup =>
         _objectLookup ??= _objects.ToDictionary(item => item.Id);
+
+    internal object GeometryLookupIdentity => ObjectLookup;
 
     private Dictionary<Guid, NonSequentialMeshAsset> MeshAssetLookup =>
         _meshAssetLookup ??= _meshAssets.ToDictionary(item => item.Id);

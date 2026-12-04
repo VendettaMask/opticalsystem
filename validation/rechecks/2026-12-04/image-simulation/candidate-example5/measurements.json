@@ -1,0 +1,1074 @@
+{
+  "scope": "CPU, actual saved inputs; timings and full binary outputs; stack sampling is qualitative, not an exact phase-time attribution.",
+  "coreSha256": "2C8DA2873BAFA02EF7B529843D57D09F09B3D1611945E152C7B6D9CCDFDB81F5",
+  "applicationSha256": "1785F219D2BF02EBD930789C8991771942C4373BB8C20F3ECAB0657C2E8EC326",
+  "profile": false,
+  "full": false,
+  "records": [
+    {
+      "file": "Image Simulation/Example 5, spatially varying resolution.ZMX",
+      "id": "97dcfab8-cd2e-4bb6-a590-11425f6a8cf8",
+      "settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+        "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\GRID_OF_BARS.BMP",
+        "PreviewReduction": "1",
+        "ImageWidth": "201",
+        "ImageHeight": "201",
+        "FieldHeight": "5.0",
+        "Oversampling": "\u65E0",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "180\u00B0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "1",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "7",
+        "PsfGridRows": "7",
+        "UsePolarization": "false",
+        "AberrationMode": "\u51E0\u4F55\u7684",
+        "ApplyFixedApertures": "true",
+        "RelativeIllumination": "true",
+        "DisplayAs": "\u4EFF\u771F\u56FE",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0.005",
+        "DetectorXPixels": "1000",
+        "DetectorYPixels": "1000",
+        "CompressFrame": "false",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "config": {
+        "NumRays": 32,
+        "PsfSize": 32,
+        "PsfGridRows": 7,
+        "PsfGridColumns": 7,
+        "AberrationMode": "Geometric",
+        "PreviewReduction": 1,
+        "OutputWidth": 1000,
+        "OutputHeight": 1000,
+        "PixelSizeMillimeters": 0.005,
+        "WavelengthsMicrometers": [
+          0.606,
+          0.535,
+          0.465
+        ]
+      },
+      "sourceStats": {
+        "Width": 201,
+        "Height": 201,
+        "Channels": 3,
+        "min": 0,
+        "max": 1,
+        "distinct": 2
+      },
+      "seconds": 20.4203047,
+      "cpuSeconds": 70.46875,
+      "allocatedBytes": 2640729704,
+      "raySubmissions": 13221035,
+      "progress": [
+        {
+          "seconds": 0.0851753,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 36
+        },
+        {
+          "seconds": 1.4117517,
+          "Stage": 5,
+          "Completed": 1,
+          "Total": 36
+        },
+        {
+          "seconds": 2.7475971,
+          "Stage": 5,
+          "Completed": 9,
+          "Total": 36
+        },
+        {
+          "seconds": 3.8077287,
+          "Stage": 5,
+          "Completed": 17,
+          "Total": 36
+        },
+        {
+          "seconds": 4.9265189,
+          "Stage": 5,
+          "Completed": 25,
+          "Total": 36
+        },
+        {
+          "seconds": 6.2989984,
+          "Stage": 5,
+          "Completed": 33,
+          "Total": 36
+        },
+        {
+          "seconds": 6.4175705,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 6.4196955,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 49
+        },
+        {
+          "seconds": 7.1559847,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 201
+        },
+        {
+          "seconds": 7.1690168,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 1000
+        },
+        {
+          "seconds": 7.7111568,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 36
+        },
+        {
+          "seconds": 8.8665515,
+          "Stage": 5,
+          "Completed": 5,
+          "Total": 36
+        },
+        {
+          "seconds": 9.9685437,
+          "Stage": 5,
+          "Completed": 13,
+          "Total": 36
+        },
+        {
+          "seconds": 11.0833342,
+          "Stage": 5,
+          "Completed": 21,
+          "Total": 36
+        },
+        {
+          "seconds": 12.3830864,
+          "Stage": 5,
+          "Completed": 29,
+          "Total": 36
+        },
+        {
+          "seconds": 13.1729473,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 13.1729502,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 49
+        },
+        {
+          "seconds": 13.7136547,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 201
+        },
+        {
+          "seconds": 13.7145844,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 1000
+        },
+        {
+          "seconds": 14.1112165,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 36
+        },
+        {
+          "seconds": 15.2579695,
+          "Stage": 5,
+          "Completed": 5,
+          "Total": 36
+        },
+        {
+          "seconds": 16.3905819,
+          "Stage": 5,
+          "Completed": 13,
+          "Total": 36
+        },
+        {
+          "seconds": 17.509203,
+          "Stage": 5,
+          "Completed": 21,
+          "Total": 36
+        },
+        {
+          "seconds": 18.6328633,
+          "Stage": 5,
+          "Completed": 29,
+          "Total": 36
+        },
+        {
+          "seconds": 19.3145922,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 19.3145963,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 49
+        },
+        {
+          "seconds": 19.8175228,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 201
+        },
+        {
+          "seconds": 19.8184055,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 1000
+        }
+      ],
+      "samples": [],
+      "result": {
+        "Outcome": 0,
+        "OutcomeReason": null,
+        "values": {
+          "Pipeline": "EigenPSF spatially variable convolution (Geometric) \u002B geometric distortion \u002B lateral color",
+          "ZemaxImageSimulationSettings": "Source bitmap, orientation, field, wavelength, grid convolution, detector, display, and output settings",
+          "SourceMode": "External bitmap",
+          "PreviewReduction": 1,
+          "SourcePattern": "ColorChart",
+          "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\GRID_OF_BARS.BMP",
+          "FieldHeight": 5,
+          "Oversampling": 1,
+          "GuardBand": 0,
+          "SourceFlip": "\u65E0",
+          "SourceRotationDegrees": 180,
+          "ImageFlip": "\u65E0",
+          "RelativeIllumination": true,
+          "AberrationMode": "Geometric",
+          "RequestedAberrationMode": "Geometric",
+          "Reference": "chief",
+          "DisplayAs": "\u4EFF\u771F\u56FE",
+          "FieldCenter": "(0, 0)",
+          "PixelSizeMillimeters": 0.005,
+          "DetectorXPixels": 1000,
+          "DetectorYPixels": 1000,
+          "UsePolarization": false,
+          "ApplyFixedApertures": true,
+          "CompressFrame": false,
+          "OutputFile": "",
+          "OutputShape": "(1, 3, 1000, 1000)",
+          "EffectiveAberrationMode": "Geometric",
+          "GeometricFallbackCount": 0,
+          "PsfIntensityCorrectionCount": 2596,
+          "MaximumPsfNegativeMass": 0.0003346003029545266,
+          "WavelengthsMicrometers": "0.606, 0.535, 0.465",
+          "PsfGridShape": "(7, 7)",
+          "PsfSize": 32,
+          "NumRays": 32,
+          "EigenPsfComponents": 3,
+          "DistortionGridSize": 9,
+          "DistortionPolynomialDegree": 5,
+          "MeanAbsoluteChange": 0.35317778067253935,
+          "MaximumOutputValue": 1
+        },
+        "points": 1000000,
+        "min": 0.003951295080695112,
+        "max": 1
+      },
+      "error": null,
+      "timedOut": false
+    },
+    {
+      "file": "Image Simulation/Example 5, spatially varying resolution.ZMX",
+      "id": "fe336538-1c89-4813-990f-8952d1931965",
+      "settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+        "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\GRID_OF_BARS.BMP",
+        "PreviewReduction": "1",
+        "ImageWidth": "201",
+        "ImageHeight": "201",
+        "FieldHeight": "5.0",
+        "Oversampling": "\u65E0",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "180\u00B0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "2",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "7",
+        "PsfGridRows": "7",
+        "UsePolarization": "false",
+        "AberrationMode": "\u51E0\u4F55\u7684",
+        "ApplyFixedApertures": "true",
+        "RelativeIllumination": "true",
+        "DisplayAs": "\u4EFF\u771F\u56FE",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0.005",
+        "DetectorXPixels": "1000",
+        "DetectorYPixels": "1000",
+        "CompressFrame": "false",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "config": {
+        "NumRays": 32,
+        "PsfSize": 32,
+        "PsfGridRows": 7,
+        "PsfGridColumns": 7,
+        "AberrationMode": "Geometric",
+        "PreviewReduction": 1,
+        "OutputWidth": 1000,
+        "OutputHeight": 1000,
+        "PixelSizeMillimeters": 0.005,
+        "WavelengthsMicrometers": [
+          0.606,
+          0.535,
+          0.465
+        ]
+      },
+      "sourceStats": {
+        "Width": 201,
+        "Height": 201,
+        "Channels": 3,
+        "min": 0,
+        "max": 1,
+        "distinct": 2
+      },
+      "seconds": 67.2192428,
+      "cpuSeconds": 121.265625,
+      "allocatedBytes": 3676403680,
+      "raySubmissions": 23621546,
+      "progress": [
+        {
+          "seconds": 0.0200769,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 54
+        },
+        {
+          "seconds": 1.4011455,
+          "Stage": 5,
+          "Completed": 5,
+          "Total": 54
+        },
+        {
+          "seconds": 2.7694007,
+          "Stage": 5,
+          "Completed": 13,
+          "Total": 54
+        },
+        {
+          "seconds": 4.0637623,
+          "Stage": 5,
+          "Completed": 21,
+          "Total": 54
+        },
+        {
+          "seconds": 5.369212,
+          "Stage": 5,
+          "Completed": 29,
+          "Total": 54
+        },
+        {
+          "seconds": 6.4294869,
+          "Stage": 5,
+          "Completed": 35,
+          "Total": 54
+        },
+        {
+          "seconds": 7.4380885,
+          "Stage": 5,
+          "Completed": 39,
+          "Total": 54
+        },
+        {
+          "seconds": 9.2840164,
+          "Stage": 5,
+          "Completed": 43,
+          "Total": 54
+        },
+        {
+          "seconds": 10.5313055,
+          "Stage": 5,
+          "Completed": 45,
+          "Total": 54
+        },
+        {
+          "seconds": 16.7310223,
+          "Stage": 5,
+          "Completed": 47,
+          "Total": 54
+        },
+        {
+          "seconds": 20.7437367,
+          "Stage": 5,
+          "Completed": 49,
+          "Total": 54
+        },
+        {
+          "seconds": 26.9252726,
+          "Stage": 5,
+          "Completed": 54,
+          "Total": 54
+        },
+        {
+          "seconds": 26.9259121,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 26.9259172,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 49
+        },
+        {
+          "seconds": 27.9332233,
+          "Stage": 6,
+          "Completed": 45,
+          "Total": 49
+        },
+        {
+          "seconds": 28.0596197,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 201
+        },
+        {
+          "seconds": 28.0604784,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 1000
+        },
+        {
+          "seconds": 28.494624,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 54
+        },
+        {
+          "seconds": 30.2522535,
+          "Stage": 5,
+          "Completed": 5,
+          "Total": 54
+        },
+        {
+          "seconds": 32.4174373,
+          "Stage": 5,
+          "Completed": 13,
+          "Total": 54
+        },
+        {
+          "seconds": 33.9559697,
+          "Stage": 5,
+          "Completed": 21,
+          "Total": 54
+        },
+        {
+          "seconds": 35.2001573,
+          "Stage": 5,
+          "Completed": 27,
+          "Total": 54
+        },
+        {
+          "seconds": 36.402724,
+          "Stage": 5,
+          "Completed": 30,
+          "Total": 54
+        },
+        {
+          "seconds": 38.1329931,
+          "Stage": 5,
+          "Completed": 33,
+          "Total": 54
+        },
+        {
+          "seconds": 40.0507863,
+          "Stage": 5,
+          "Completed": 37,
+          "Total": 54
+        },
+        {
+          "seconds": 41.0549779,
+          "Stage": 5,
+          "Completed": 38,
+          "Total": 54
+        },
+        {
+          "seconds": 42.6826365,
+          "Stage": 5,
+          "Completed": 42,
+          "Total": 54
+        },
+        {
+          "seconds": 43.7100781,
+          "Stage": 5,
+          "Completed": 46,
+          "Total": 54
+        },
+        {
+          "seconds": 45.3853998,
+          "Stage": 5,
+          "Completed": 50,
+          "Total": 54
+        },
+        {
+          "seconds": 46.1937468,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 46.1937514,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 49
+        },
+        {
+          "seconds": 47.2141307,
+          "Stage": 6,
+          "Completed": 43,
+          "Total": 49
+        },
+        {
+          "seconds": 47.3696622,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 201
+        },
+        {
+          "seconds": 47.3705501,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 1000
+        },
+        {
+          "seconds": 47.8470056,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 54
+        },
+        {
+          "seconds": 49.2025252,
+          "Stage": 5,
+          "Completed": 1,
+          "Total": 54
+        },
+        {
+          "seconds": 50.6700987,
+          "Stage": 5,
+          "Completed": 5,
+          "Total": 54
+        },
+        {
+          "seconds": 52.6742007,
+          "Stage": 5,
+          "Completed": 9,
+          "Total": 54
+        },
+        {
+          "seconds": 55.1512535,
+          "Stage": 5,
+          "Completed": 13,
+          "Total": 54
+        },
+        {
+          "seconds": 56.9248904,
+          "Stage": 5,
+          "Completed": 21,
+          "Total": 54
+        },
+        {
+          "seconds": 58.356575,
+          "Stage": 5,
+          "Completed": 25,
+          "Total": 54
+        },
+        {
+          "seconds": 59.6379859,
+          "Stage": 5,
+          "Completed": 29,
+          "Total": 54
+        },
+        {
+          "seconds": 60.7209309,
+          "Stage": 5,
+          "Completed": 36,
+          "Total": 54
+        },
+        {
+          "seconds": 61.7358235,
+          "Stage": 5,
+          "Completed": 41,
+          "Total": 54
+        },
+        {
+          "seconds": 63.1373714,
+          "Stage": 5,
+          "Completed": 45,
+          "Total": 54
+        },
+        {
+          "seconds": 64.1371007,
+          "Stage": 5,
+          "Completed": 51,
+          "Total": 54
+        },
+        {
+          "seconds": 65.0243161,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 65.0243206,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 49
+        },
+        {
+          "seconds": 66.0346779,
+          "Stage": 6,
+          "Completed": 42,
+          "Total": 49
+        },
+        {
+          "seconds": 66.1255334,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 201
+        },
+        {
+          "seconds": 66.1274282,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 1000
+        }
+      ],
+      "samples": [],
+      "result": {
+        "Outcome": 0,
+        "OutcomeReason": null,
+        "values": {
+          "Pipeline": "EigenPSF spatially variable convolution (Geometric) \u002B geometric distortion \u002B lateral color",
+          "ZemaxImageSimulationSettings": "Source bitmap, orientation, field, wavelength, grid convolution, detector, display, and output settings",
+          "SourceMode": "External bitmap",
+          "PreviewReduction": 1,
+          "SourcePattern": "ColorChart",
+          "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\GRID_OF_BARS.BMP",
+          "FieldHeight": 5,
+          "Oversampling": 1,
+          "GuardBand": 0,
+          "SourceFlip": "\u65E0",
+          "SourceRotationDegrees": 180,
+          "ImageFlip": "\u65E0",
+          "RelativeIllumination": true,
+          "AberrationMode": "Geometric",
+          "RequestedAberrationMode": "Geometric",
+          "Reference": "chief",
+          "DisplayAs": "\u4EFF\u771F\u56FE",
+          "FieldCenter": "(0, 0.7037)",
+          "PixelSizeMillimeters": 0.005,
+          "DetectorXPixels": 1000,
+          "DetectorYPixels": 1000,
+          "UsePolarization": false,
+          "ApplyFixedApertures": true,
+          "CompressFrame": false,
+          "OutputFile": "",
+          "OutputShape": "(1, 3, 1000, 1000)",
+          "EffectiveAberrationMode": "Geometric",
+          "GeometricFallbackCount": 0,
+          "PsfIntensityCorrectionCount": 23151,
+          "MaximumPsfNegativeMass": 0.0017746488288420666,
+          "WavelengthsMicrometers": "0.606, 0.535, 0.465",
+          "PsfGridShape": "(7, 7)",
+          "PsfSize": 32,
+          "NumRays": 32,
+          "EigenPsfComponents": 3,
+          "DistortionGridSize": 9,
+          "DistortionPolynomialDegree": 5,
+          "MeanAbsoluteChange": 0.4886636466042729,
+          "MaximumOutputValue": 1
+        },
+        "points": 1000000,
+        "min": 0,
+        "max": 0.9992714770945501
+      },
+      "error": null,
+      "timedOut": false
+    },
+    {
+      "file": "Image Simulation/Example 5, spatially varying resolution.ZMX",
+      "id": "cf11fa7f-6e71-47c3-845b-43577e974beb",
+      "settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+        "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\GRID_OF_BARS.BMP",
+        "PreviewReduction": "1",
+        "ImageWidth": "201",
+        "ImageHeight": "201",
+        "FieldHeight": "5.0",
+        "Oversampling": "\u65E0",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "180\u00B0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "3",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "7",
+        "PsfGridRows": "7",
+        "UsePolarization": "false",
+        "AberrationMode": "\u51E0\u4F55\u7684",
+        "ApplyFixedApertures": "true",
+        "RelativeIllumination": "true",
+        "DisplayAs": "\u4EFF\u771F\u56FE",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0.005",
+        "DetectorXPixels": "1000",
+        "DetectorYPixels": "1000",
+        "CompressFrame": "false",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "config": {
+        "NumRays": 32,
+        "PsfSize": 32,
+        "PsfGridRows": 7,
+        "PsfGridColumns": 7,
+        "AberrationMode": "Geometric",
+        "PreviewReduction": 1,
+        "OutputWidth": 1000,
+        "OutputHeight": 1000,
+        "PixelSizeMillimeters": 0.005,
+        "WavelengthsMicrometers": [
+          0.606,
+          0.535,
+          0.465
+        ]
+      },
+      "sourceStats": {
+        "Width": 201,
+        "Height": 201,
+        "Channels": 3,
+        "min": 0,
+        "max": 1,
+        "distinct": 2
+      },
+      "seconds": 36.1153961,
+      "cpuSeconds": 122.40625,
+      "allocatedBytes": 3676029112,
+      "raySubmissions": 26138564,
+      "progress": [
+        {
+          "seconds": 0.0197524,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 54
+        },
+        {
+          "seconds": 1.4931954,
+          "Stage": 5,
+          "Completed": 5,
+          "Total": 54
+        },
+        {
+          "seconds": 2.9275595,
+          "Stage": 5,
+          "Completed": 13,
+          "Total": 54
+        },
+        {
+          "seconds": 4.363566,
+          "Stage": 5,
+          "Completed": 21,
+          "Total": 54
+        },
+        {
+          "seconds": 5.8203399,
+          "Stage": 5,
+          "Completed": 29,
+          "Total": 54
+        },
+        {
+          "seconds": 6.8204173,
+          "Stage": 5,
+          "Completed": 36,
+          "Total": 54
+        },
+        {
+          "seconds": 7.9568674,
+          "Stage": 5,
+          "Completed": 41,
+          "Total": 54
+        },
+        {
+          "seconds": 9.0113667,
+          "Stage": 5,
+          "Completed": 47,
+          "Total": 54
+        },
+        {
+          "seconds": 10.033062,
+          "Stage": 5,
+          "Completed": 53,
+          "Total": 54
+        },
+        {
+          "seconds": 10.6858268,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 10.6858306,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 49
+        },
+        {
+          "seconds": 11.4044339,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 201
+        },
+        {
+          "seconds": 11.4059854,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 1000
+        },
+        {
+          "seconds": 11.8201957,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 54
+        },
+        {
+          "seconds": 13.2341473,
+          "Stage": 5,
+          "Completed": 5,
+          "Total": 54
+        },
+        {
+          "seconds": 14.8316153,
+          "Stage": 5,
+          "Completed": 13,
+          "Total": 54
+        },
+        {
+          "seconds": 16.29483,
+          "Stage": 5,
+          "Completed": 21,
+          "Total": 54
+        },
+        {
+          "seconds": 17.7401264,
+          "Stage": 5,
+          "Completed": 29,
+          "Total": 54
+        },
+        {
+          "seconds": 18.7563365,
+          "Stage": 5,
+          "Completed": 36,
+          "Total": 54
+        },
+        {
+          "seconds": 19.889219,
+          "Stage": 5,
+          "Completed": 41,
+          "Total": 54
+        },
+        {
+          "seconds": 20.898275,
+          "Stage": 5,
+          "Completed": 47,
+          "Total": 54
+        },
+        {
+          "seconds": 22.0040141,
+          "Stage": 5,
+          "Completed": 53,
+          "Total": 54
+        },
+        {
+          "seconds": 22.6633764,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 22.6633801,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 49
+        },
+        {
+          "seconds": 23.3422336,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 201
+        },
+        {
+          "seconds": 23.3437452,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 1000
+        },
+        {
+          "seconds": 23.7446523,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 54
+        },
+        {
+          "seconds": 25.2129483,
+          "Stage": 5,
+          "Completed": 5,
+          "Total": 54
+        },
+        {
+          "seconds": 26.6743092,
+          "Stage": 5,
+          "Completed": 13,
+          "Total": 54
+        },
+        {
+          "seconds": 27.7543126,
+          "Stage": 5,
+          "Completed": 20,
+          "Total": 54
+        },
+        {
+          "seconds": 29.1899873,
+          "Stage": 5,
+          "Completed": 25,
+          "Total": 54
+        },
+        {
+          "seconds": 30.6346726,
+          "Stage": 5,
+          "Completed": 33,
+          "Total": 54
+        },
+        {
+          "seconds": 32.0672508,
+          "Stage": 5,
+          "Completed": 41,
+          "Total": 54
+        },
+        {
+          "seconds": 33.0973077,
+          "Stage": 5,
+          "Completed": 48,
+          "Total": 54
+        },
+        {
+          "seconds": 34.1232555,
+          "Stage": 5,
+          "Completed": 53,
+          "Total": 54
+        },
+        {
+          "seconds": 34.7625949,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 34.7625976,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 49
+        },
+        {
+          "seconds": 35.5225519,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 201
+        },
+        {
+          "seconds": 35.5255216,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 1000
+        }
+      ],
+      "samples": [],
+      "result": {
+        "Outcome": 0,
+        "OutcomeReason": null,
+        "values": {
+          "Pipeline": "EigenPSF spatially variable convolution (Geometric) \u002B geometric distortion \u002B lateral color",
+          "ZemaxImageSimulationSettings": "Source bitmap, orientation, field, wavelength, grid convolution, detector, display, and output settings",
+          "SourceMode": "External bitmap",
+          "PreviewReduction": 1,
+          "SourcePattern": "ColorChart",
+          "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\GRID_OF_BARS.BMP",
+          "FieldHeight": 5,
+          "Oversampling": 1,
+          "GuardBand": 0,
+          "SourceFlip": "\u65E0",
+          "SourceRotationDegrees": 180,
+          "ImageFlip": "\u65E0",
+          "RelativeIllumination": true,
+          "AberrationMode": "Geometric",
+          "RequestedAberrationMode": "Geometric",
+          "Reference": "chief",
+          "DisplayAs": "\u4EFF\u771F\u56FE",
+          "FieldCenter": "(0, 1)",
+          "PixelSizeMillimeters": 0.005,
+          "DetectorXPixels": 1000,
+          "DetectorYPixels": 1000,
+          "UsePolarization": false,
+          "ApplyFixedApertures": true,
+          "CompressFrame": false,
+          "OutputFile": "",
+          "OutputShape": "(1, 3, 1000, 1000)",
+          "EffectiveAberrationMode": "Geometric",
+          "GeometricFallbackCount": 0,
+          "PsfIntensityCorrectionCount": 38955,
+          "MaximumPsfNegativeMass": 0.004990977320193729,
+          "WavelengthsMicrometers": "0.606, 0.535, 0.465",
+          "PsfGridShape": "(7, 7)",
+          "PsfSize": 32,
+          "NumRays": 32,
+          "EigenPsfComponents": 3,
+          "DistortionGridSize": 9,
+          "DistortionPolynomialDegree": 5,
+          "MeanAbsoluteChange": 0.50274142229427,
+          "MaximumOutputValue": 1
+        },
+        "points": 1000000,
+        "min": 0,
+        "max": 1
+      },
+      "error": null,
+      "timedOut": false
+    }
+  ]
+}

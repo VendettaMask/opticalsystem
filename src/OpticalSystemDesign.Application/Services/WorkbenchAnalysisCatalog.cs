@@ -92,6 +92,9 @@ public static partial class WorkbenchAnalysisCatalog
         ["Partially Coherent Image Analysis"] = "部分相干图像分析",
         ["Extended Diffraction Image Analysis"] = "扩展图像分析",
         ["Surface Sag Table"] = "矢高表",
+        ["GRIN Profile"] = "梯度折射率分布",
+        ["Paraxial Gaussian Beam Data"] = "近轴高斯光束数据",
+        ["Fiber Coupling"] = "单模光纤耦合",
         ["Surface Sag"] = "矢高图",
         ["Surface Curvature"] = "曲率图",
         ["Surface Slope"] = "表面斜率",
@@ -121,6 +124,9 @@ public static partial class WorkbenchAnalysisCatalog
         new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["Through Focus MTF"] = "Fourier Through Focus MTF",
+            ["Grin Profile"] = "GRIN Profile",
+            ["Paraxial Gaussian Beam"] = "Paraxial Gaussian Beam Data",
+            ["Single Mode Coupling"] = "Fiber Coupling",
             ["离焦 MTF"] = "Fourier Through Focus MTF",
             ["一级像差/一阶量"] = "First Order",
             ["一阶量"] = "First Order",
@@ -198,6 +204,8 @@ public static partial class WorkbenchAnalysisCatalog
             ["Y-Ybar"] = AnalysisPresentationKind.YYbar,
             ["Vignetting Diagram"] = AnalysisPresentationKind.VignettingDiagram,
             ["Prescription Report"] = AnalysisPresentationKind.TextReport,
+            ["Paraxial Gaussian Beam Data"] = AnalysisPresentationKind.TextReport,
+            ["Fiber Coupling"] = AnalysisPresentationKind.TextReport,
             ["Polarization Ray Trace"] = AnalysisPresentationKind.TextReport,
             ["Polarization Transmission"] = AnalysisPresentationKind.TextReport,
             ["System Data Report"] = AnalysisPresentationKind.TextReport,

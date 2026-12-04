@@ -361,7 +361,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         item.Parameters is Core.NonSequential.OpticalAssemblyParameters group
             ? string.Join(" / ", group.Interfaces.SelectMany(f => new[] { f.MaterialBeforeName, f.MaterialAfterName }).Distinct())
             : item.Parameters is Core.NonSequential.MemsMirrorParameters ? "MIRROR"
-            : item.Parameters is Core.NonSequential.LensArrayParameters array ? document.ResolveLensMaterial((CoreStandardLensParameters)document.Objects.Single(o=>o.Id==array.TemplateId).Parameters)
+            : item.Parameters is Core.NonSequential.LensArrayParameters array ? array.Material(document)
             : item.Parameters is Core.NonSequential.RectangularLensletArrayParameters lenslets ? lenslets.Material
             : item.Parameters is CoreStandardLensParameters lens ? document.ResolveLensMaterial(lens)
             : MaterialNames(item).FirstOrDefault() ?? string.Empty,

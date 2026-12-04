@@ -154,7 +154,7 @@ public sealed class ImageSamplingStatisticsRepairTests
     }
 
     [Fact]
-    public void DownsamplingDoesNotReportADiscardedPeak()
+    public void SingleDetectorPixelSamplesItsPhysicalCenterAndReportsTheActualPeak()
     {
         var result = ImageSimulationEngine.Simulate(Lens(), Source(16, 16, impulse: true), new ImageSimulationConfig
         {
@@ -172,9 +172,11 @@ public sealed class ImageSamplingStatisticsRepairTests
             DistortionGridSize = 5,
             DistortionPolynomialDegree = 1
         });
-        Assert.Equal(0, result.Simulated[0, 0, 0]);
-        Assert.Equal(0, result.MaximumValue);
-        Assert.Equal(0, result.MeanAbsoluteChange);
+        // The 1x1 detector samples the center of the even 16x16 source, between
+        // four source pixels. The old final resize incorrectly chose its corner.
+        Assert.Equal(.25, result.Simulated[0, 0, 0], 12);
+        Assert.Equal(.25, result.MaximumValue, 12);
+        Assert.Equal(.25, result.MeanAbsoluteChange, 12);
     }
 
     [Theory]

@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "purpose": "Lossless full image-simulation outputs; decompress storage to recover each original byte stream. Identical SHA-256 payloads have one authority.",
+  "originalBytes": 296583160,
+  "storedBytes": 105920196,
+  "entries": [
+    {
+      "original": "baseline-profile/97dcfab8-cd2e-4bb6-a590-11425f6a8cf8.bin",
+      "rawBytes": 10000008,
+      "rawSha256": "380c8fc14f22535d1e4f3aa74ac8e66c82dff227ec4069afa4dc0b917e4a075a",
+      "storage": "baseline-profile/97dcfab8-cd2e-4bb6-a590-11425f6a8cf8.bin.gz",
+      "storageSha256": "b83985f80285bd60617894aecf57bde71620ce31356cc8f329c013769ebbbeb5",
+      "compression": "gzip",
+      "deduplicated": false
+    },
+    {
+      "original": "baseline-profile/cf11fa7f-6e71-47c3-845b-43577e974beb.bin",
+      "rawBytes": 10000008,
+      "rawSha256": "8cf0782e1913564204abc5a40d5187d7ab54b4a746f5d3f9f3eebf0fb8f4a2e1",
+      "storage": "baseline-profile/cf11fa7f-6e71-47c3-845b-43577e974beb.bin.gz",
+      "storageSha256": "bea83dd084aa372738b66f3edb1c08d84da8cc28d8da37b1c888c82579e9aae2",
+      "compression": "gzip",
+      "deduplicated": false
+    },
+    {
+      "original": "baseline-profile/fe336538-1c89-4813-990f-8952d1931965.bin",
+      "rawBytes": 10000008,
+      "rawSha256": "64b54a1e9413150adda19a35b2fb8ada6c08f9154de62294952b75c4ad7acafe",
+      "storage": "baseline-profile/fe336538-1c89-4813-990f-8952d1931965.bin.gz",
+      "storageSha256": "caf52257f82fcfee1083ab7bb412c048bf648b7f34e53f6d4e6c88fb349280a8",
+      "compression": "gzip",
+      "deduplicated": false
+    },
+    {
+      "original": "candidate-example5/97dcfab8-cd2e-4bb6-a590-11425f6a8cf8.bin",
+      "rawBytes": 40000008,
+      "rawSha256": "08da105b9e8b56dd3b98e7cf5681ffe18895797b241b1cfe1a8d458902cc2bfe",
+      "storage": "final-example5/97dcfab8-cd2e-4bb6-a590-11425f6a8cf8.bin.gz",
+      "storageSha256": "5e0738a6a9a92f54630f0315eb777bc252f5a778e876e4173fdc61f0d74bd7ea",
+      "compression": "gzip",
+      "deduplicated": true
+    },
+    {
+      "original": "final-example5/97dcfab8-cd2e-4bb6-a590-11425f6a8cf8.bin",
+      "rawBytes": 40000008,
+      "rawSha256": "08da105b9e8b56dd3b98e7cf5681ffe18895797b241b1cfe1a8d458902cc2bfe",
+      "storage": "final-example5/97dcfab8-cd2e-4bb6-a590-11425f6a8cf8.bin.gz",
+      "storageSha256": "5e0738a6a9a92f54630f0315eb777bc252f5a778e876e4173fdc61f0d74bd7ea",
+      "compression": "gzip",
+      "deduplicated": false
+    },
+    {
+      "original": "candidate-example5/cf11fa7f-6e71-47c3-845b-43577e974beb.bin",
+      "rawBytes": 40000008,
+      "rawSha256": "82da21ef60b915ad14674978822bae133106f0ebe3f7d2879bd983b1cc6c63e3",
+      "storage": "candidate-example5/cf11fa7f-6e71-47c3-845b-43577e974beb.bin.gz",
+      "storageSha256": "57ea059ed0cfe375e3adef5fdab499b3d2d9b03c1be0a7d4901563aa3d32aefc",
+      "compression": "gzip",
+      "deduplicated": false
+    },
+    {
+      "original": "candidate-example5/fe336538-1c89-4813-990f-8952d1931965.bin",
+      "rawBytes": 40000008,
+      "rawSha256": "5da48b58243ba063fba7f7b03fb5d88453748d0d69fa31e2e80626abee0064b8",
+      "storage": "final-example5/fe336538-1c89-4813-990f-8952d1931965.bin.gz",
+      "storageSha256": "6b53ef77d599579a95dd45c72425636cc9e5e4fe74654fdfe26f5ab28178e5a0",
+      "compression": "gzip",
+      "deduplicated": true
+    },
+    {
+      "original": "final-example5/fe336538-1c89-4813-990f-8952d1931965.bin",
+      "rawBytes": 40000008,
+      "rawSha256": "5da48b58243ba063fba7f7b03fb5d88453748d0d69fa31e2e80626abee0064b8",
+      "storage": "final-example5/fe336538-1c89-4813-990f-8952d1931965.bin.gz",
+      "storageSha256": "6b53ef77d599579a95dd45c72425636cc9e5e4fe74654fdfe26f5ab28178e5a0",
+      "compression": "gzip",
+      "deduplicated": false
+    },
+    {
+      "original": "candidate-hubble/64e8022b-7f02-43b2-9ecb-d924ef80540f.bin",
+      "rawBytes": 501768,
+      "rawSha256": "fabc00ca281f3be94ffe8a7d5636077e1a061e49ada2f713e51201f389083c05",
+      "storage": "candidate-hubble/64e8022b-7f02-43b2-9ecb-d924ef80540f.bin.gz",
+      "storageSha256": "c80bca2036a1c255988f11d90c5e2008f1bde7e2a01d16e670064c4d3a209667",
+      "compression": "gzip",
+      "deduplicated": false
+    },
+    {
+      "original": "candidate-hubble/92508178-3c06-4c7a-8543-4aca2c682f65.bin",
+      "rawBytes": 501768,
+      "rawSha256": "7dba3096e0927706e6dabf92b059c7a2a1a998ee8562e5a88ccd0f2db0383a90",
+      "storage": "candidate-hubble/92508178-3c06-4c7a-8543-4aca2c682f65.bin.gz",
+      "storageSha256": "eadd40a675fc2811c7b368c4e5daacc7ebfc0cecf14caea02c04e033e1ee6532",
+      "compression": "gzip",
+      "deduplicated": false
+    },
+    {
+      "original": "hubble-baseline-profile/92508178-3c06-4c7a-8543-4aca2c682f65.bin",
+      "rawBytes": 501768,
+      "rawSha256": "7dba3096e0927706e6dabf92b059c7a2a1a998ee8562e5a88ccd0f2db0383a90",
+      "storage": "candidate-hubble/92508178-3c06-4c7a-8543-4aca2c682f65.bin.gz",
+      "storageSha256": "eadd40a675fc2811c7b368c4e5daacc7ebfc0cecf14caea02c04e033e1ee6532",
+      "compression": "gzip",
+      "deduplicated": true
+    },
+    {
+      "original": "final-example2-automatic/38141da5-5e07-4a93-be5f-253cc267a201.bin",
+      "rawBytes": 12288008,
+      "rawSha256": "cba56c5044fa0101aafe0ac870e92f7588553662cc0d60ebe4501bc66a19375c",
+      "storage": "final-example2-automatic/38141da5-5e07-4a93-be5f-253cc267a201.bin.gz",
+      "storageSha256": "bc09839b365ec00a31b0b0cb6b42e473ad8a77c6e99e92c88851443b6acf42e8",
+      "compression": "gzip",
+      "deduplicated": false
+    },
+    {
+      "original": "final-example2-fallback/38141da5-5e07-4a93-be5f-253cc267a201.bin",
+      "rawBytes": 12288008,
+      "rawSha256": "7f897a402ce2f83d6f2ef79be86bc8a8256d86c233c71353fd445671e4a0bb2f",
+      "storage": "final-example2-fallback/38141da5-5e07-4a93-be5f-253cc267a201.bin.gz",
+      "storageSha256": "96438732a245296812efbca9dc134e8e75c7022149d4caf5a74bff878bc0d1c5",
+      "compression": "gzip",
+      "deduplicated": false
+    },
+    {
+      "original": "final-example5/cf11fa7f-6e71-47c3-845b-43577e974beb.bin",
+      "rawBytes": 40000008,
+      "rawSha256": "c56017196aa9865b12509fbb522bb092de18d1b5228c34bfba1b4edc4a66ce03",
+      "storage": "final-example5/cf11fa7f-6e71-47c3-845b-43577e974beb.bin.gz",
+      "storageSha256": "1e4c846c8a37125eafb9563105574ed51a546796f140618fa0aa3ea99d11c18d",
+      "compression": "gzip",
+      "deduplicated": false
+    },
+    {
+      "original": "hubble-baseline-profile/64e8022b-7f02-43b2-9ecb-d924ef80540f.bin",
+      "rawBytes": 501768,
+      "rawSha256": "74c7523cbefb305f2dac7568db8c3540281ead4e1db35f057f1f5a66b208c910",
+      "storage": "hubble-baseline-profile/64e8022b-7f02-43b2-9ecb-d924ef80540f.bin.gz",
+      "storageSha256": "ef677581233f0caac04e5e6be5a0f902c965de3fa514f69e00580b9b4467399e",
+      "compression": "gzip",
+      "deduplicated": false
+    }
+  ]
+}

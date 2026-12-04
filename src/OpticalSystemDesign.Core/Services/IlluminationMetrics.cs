@@ -125,6 +125,7 @@ public static partial class IlluminationMetrics
             representatives[index] = index;
             work.Add(index);
         }
+        using var progress = ComputationProgress.BeginPhase(ComputationStage.Illumination, work.Count);
         Parallel.For(0, work.Count, new ParallelOptions
         {
             CancellationToken = cancellation,
@@ -132,7 +133,11 @@ public static partial class IlluminationMetrics
         }, (workIndex, state) =>
         {
             var index = work[workIndex];
-            try { results[index] = Evaluate(optic, fields[index], wavelengthMicrometers, rayDensity, cancellation, usePolarization, sampling, includeScalarTransmission); }
+            try
+            {
+                results[index] = Evaluate(optic, fields[index], wavelengthMicrometers, rayDensity, cancellation, usePolarization, sampling, includeScalarTransmission);
+                progress.CompleteOne();
+            }
             catch (AnalysisDataUnavailableException exception)
             {
                 var wrapped = new AnalysisDataUnavailableException(exception.AnalysisName,

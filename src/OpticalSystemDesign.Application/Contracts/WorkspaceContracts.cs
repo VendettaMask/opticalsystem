@@ -1463,7 +1463,7 @@ public sealed record AnalysisViewDto(
     public TelecentricitySummaryDto? TelecentricitySummary { get; init; }
 }
 
-public enum ScalarMapDisplay { FalseColor, Gray, Contour, Surface }
+public enum ScalarMapDisplay { FalseColor, Gray, Contour, Surface, InverseGray }
 public sealed record SurfaceAnalysisSummaryDto(int SurfaceIndex, int Sampling, int ValidSamples,
     double Minimum, double Maximum, AnalysisAxisUnit Unit);
 public sealed record PolarizationInputDiagramDto(double Jx, double Jy, double XPhaseDegrees, double YPhaseDegrees,
@@ -1491,7 +1491,7 @@ public sealed record AnalysisRequestDto(
     public bool UseGpuAcceleration { get; init; }
 }
 
-public enum AnalysisComputationStage { Preparing, Computing, RayTracing, Diffraction, Polarization, PreparingResults }
+public enum AnalysisComputationStage { Preparing, Computing, RayTracing, Diffraction, Polarization, PreparingResults, Illumination, PointSpreadFunctions, Convolution, Distortion }
 
 public sealed record AnalysisProgressDto(AnalysisComputationStage Stage, long Completed = 0, long Total = 0);
 

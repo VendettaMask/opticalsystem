@@ -20,7 +20,9 @@ public static partial class ImageSimulationEngine
         var working = PrepareOptic(optic, config, sourceWidth, sourceHeight);
         var fieldCenter = SamplingFieldCenter(working, config);
         var (halfX, halfY) = ResolveNormalizedFieldExtent(working, config.FieldHeight, activeWidth, activeHeight);
-        var pitch = configuredPitch > 0 ? configuredPitch :
+        // PSFs live on the modified source lattice; detector pitch belongs to
+        // the subsequent resampling, not this convolution diagnostic.
+        var pitch = optic.ImageSpaceAfocal && configuredPitch > 0 ? configuredPitch :
             EstimateDetectorPixelPitch(working, ResolveReferenceWavelength(working, config), halfX, halfY,
                 activeWidth, activeHeight, fieldCenter.X, fieldCenter.Y);
         var rows = config.PsfGridRows;

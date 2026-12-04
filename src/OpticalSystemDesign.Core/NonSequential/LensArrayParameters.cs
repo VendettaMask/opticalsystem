@@ -4,7 +4,7 @@ using OpticalSystemDesign.Core.Coordinates;
 
 namespace OpticalSystemDesign.Core.NonSequential;
 
-/// <summary>A live template reference and exact rigid placements of disjoint ordinary lenses.</summary>
+/// <summary>A live template reference and exact rigid placements of disjoint uniform lenses or Boolean solids.</summary>
 public sealed record LensArrayParameters : NonSequentialObjectParameters
 {
     public Guid TemplateId { get; }
@@ -65,30 +65,62 @@ public sealed record LensArrayParameters : NonSequentialObjectParameters
         return lens;
     }
 
+    internal NonSequentialObjectDefinition Template(NonSequentialDocument document) => document.FindObject(TemplateId);
+    public string Material(NonSequentialDocument document) => Template(document).Parameters switch
+    {
+        StandardLensParameters lens => document.ResolveLensMaterial(lens),
+        BooleanSolidParameters solid => solid.Material,
+        _ => throw new NotSupportedException("阵列模板不是受支持的均匀实体。")
+    };
+
     internal (Vector3D Min,Vector3D Max)[] Bounds(StandardLensParameters lens)
     {
         var b=StandardLensBoundary.Bounds(lens);
+        return Bounds(new(-b.X,-b.Y,b.MinZ),new(b.X,b.Y,b.MaxZ));
+    }
+    internal (Vector3D Min,Vector3D Max)[] Bounds(Vector3D minimum,Vector3D maximum)
+    {
         return Placements.Select(frame=>
         {
-            var corners=(from x in new[]{-b.X,b.X} from y in new[]{-b.Y,b.Y} from z in new[]{b.MinZ,b.MaxZ}
+            var corners=(from x in new[]{minimum.X,maximum.X} from y in new[]{minimum.Y,maximum.Y} from z in new[]{minimum.Z,maximum.Z}
                 select frame.ToGlobalPoint(new(x,y,z))).ToArray();
             return (new Vector3D(corners.Min(p=>p.X),corners.Min(p=>p.Y),corners.Min(p=>p.Z)),
                 new Vector3D(corners.Max(p=>p.X),corners.Max(p=>p.Y),corners.Max(p=>p.Z)));
         }).ToArray();
     }
-    internal void Validate(IReadOnlyDictionary<Guid,NonSequentialObjectDefinition> objects)
+    internal void Validate(NonSequentialDocument document,IReadOnlyDictionary<Guid,NonSequentialObjectDefinition> objects)
     {
-        var boxes=Bounds(Element(objects));
+        var boolean = objects.TryGetValue(TemplateId,out var template) && template.Parameters is BooleanSolidParameters;
+        (Vector3D Min,Vector3D Max)[] boxes;
+        NonSequentialArrayEnvelope? envelope=null;
+        if(boolean)
+        {
+            var solid=(BooleanSolidParameters)template!.Parameters;
+            if (solid.Behavior!=NonSequentialSurfaceBehavior.Refractive || template.ContainingObjectId is not null
+                || HasOptics(template) || solid.ParentIds.Any(id=>!objects.TryGetValue(id,out var p)||HasOptics(p)))
+                throw new NotSupportedException("布尔阵列模板目前需要均匀折射实体，不承接模板及父面的膜层、光栅、散射或波片。");
+            boxes=NonSequentialDocumentTracer.BooleanArrayInstanceBounds(document,this,solid);
+            envelope=NonSequentialArrayEnvelope.Create(document,solid);
+            // STAROPT validates metadata, attaches checked geometry bytes, then
+            // validates again before exposing a scene. Projection needs those bytes.
+            if(solid.ParentIds.Any(id=>objects[id].Parameters is MeshObjectParameters mesh
+                && !document.FindMeshAsset(mesh.MeshAssetId).HasGeometry))return;
+        }
+        else boxes=Bounds(Element(objects));
         // Conservative certificate: reject potentially overlapping instances rather than invent medium precedence.
         for(var i=0;i<boxes.Length;i++)for(var j=0;j<i;j++)
         {
             Services.ComputationCancellation.ThrowIfCancellationRequested();
             var a=boxes[i];var b=boxes[j];
             if(a.Min.X<b.Max.X+1e-7&&b.Min.X<a.Max.X+1e-7&&a.Min.Y<b.Max.Y+1e-7&&b.Min.Y<a.Max.Y+1e-7
-                &&a.Min.Z<b.Max.Z+1e-7&&b.Min.Z<a.Max.Z+1e-7)
+                &&a.Min.Z<b.Max.Z+1e-7&&b.Min.Z<a.Max.Z+1e-7
+                && (envelope is null || !envelope.Separates(Placements[i],Placements[j])))
                 throw new NotSupportedException("透镜阵列实例的包围盒重叠；尚未认证相交实例的介质传播。");
         }
     }
+    private static bool HasOptics(NonSequentialObjectDefinition item) => item.SurfaceBsdf is not null
+        || item.Parameters.Waveplate is not null || item.Parameters.Grating is not null || item.Parameters.IdealCoatings is not null
+        || item.Parameters.BulkScatter is not null || item.Parameters.LambertianSettings is not null || item.Parameters.GaussianScattering is not null;
     private static Vector3D Cross(Vector3D a,Vector3D b)=>new(a.Y*b.Z-a.Z*b.Y,a.Z*b.X-a.X*b.Z,a.X*b.Y-a.Y*b.X);
     private static double Dot(Vector3D a,Vector3D b)=>a.X*b.X+a.Y*b.Y+a.Z*b.Z;
 }

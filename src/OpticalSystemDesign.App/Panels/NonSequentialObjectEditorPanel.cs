@@ -762,7 +762,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 var number=int.Parse(s,CultureInfo.InvariantCulture);var objects=_service.GetDocument().Objects;
                 if(number<1||number>objects.Count)throw new InvalidDataException("组合实体父对象编号无效。");
                 return objects[number-1].Id;
-            }).ToArray(),S("material"),E<Core.NonSequential.NonSequentialSurfaceBehavior>("behavior"))},
+            }).ToArray(),S("material"),E<Core.NonSequential.NonSequentialSurfaceBehavior>("behavior"),p.Solid.AnalyticCadReconstruction)},
         LensArrayParameters p => p with { Array=new Core.NonSequential.LensArrayParameters(ArrayTemplate(),I("arrayCountX"),I("arrayCountY"),I("arrayCountZ"),
             CoreVector("arraySpacing"),CoreVector("arrayAxisX"),CoreVector("arrayAxisY"),CoreVector("arrayAxisZ"),CoreVector("arrayTilt"),
             CoreVector("arrayQuadratic"),CoreVector("arrayCubic"),CoreVector("arrayQuartic")) },

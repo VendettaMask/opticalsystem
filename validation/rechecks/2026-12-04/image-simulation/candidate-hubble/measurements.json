@@ -1,0 +1,323 @@
+{
+  "scope": "CPU, actual saved inputs; timings and full binary outputs; stack sampling is qualitative, not an exact phase-time attribution.",
+  "coreSha256": "6549C352AAC6744D370813CDFADD8D4370A1D702B5D0059C3F6ACD190F4E5360",
+  "applicationSha256": "0A030A9A9F9C962C4925571FD4B88ECCCCEF70F87214B0A0D468422A330B71A8",
+  "profile": false,
+  "full": false,
+  "records": [
+    {
+      "file": "Image Simulation/Example 4, a diffraction limited system.ZMX",
+      "id": "64e8022b-7f02-43b2-9ecb-d924ef80540f",
+      "settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+        "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\LETTERF.IMA",
+        "PreviewReduction": "1",
+        "ImageWidth": "7",
+        "ImageHeight": "7",
+        "FieldHeight": "0.0001",
+        "Oversampling": "16 x",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "\u65E0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "1",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "3",
+        "PsfGridRows": "3",
+        "UsePolarization": "false",
+        "AberrationMode": "\u884D\u5C04",
+        "ApplyFixedApertures": "true",
+        "RelativeIllumination": "true",
+        "DisplayAs": "\u4EFF\u771F\u56FE",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0.0",
+        "DetectorXPixels": "0",
+        "DetectorYPixels": "0",
+        "CompressFrame": "false",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "config": {
+        "NumRays": 32,
+        "PsfSize": 32,
+        "PsfGridRows": 3,
+        "PsfGridColumns": 3,
+        "AberrationMode": "Diffraction",
+        "PreviewReduction": 1,
+        "OutputWidth": 0,
+        "OutputHeight": 0,
+        "PixelSizeMillimeters": 0,
+        "WavelengthsMicrometers": [
+          0.606,
+          0.535,
+          0.465
+        ]
+      },
+      "sourceStats": {
+        "Width": 7,
+        "Height": 7,
+        "Channels": 1,
+        "min": 0,
+        "max": 1,
+        "distinct": 2
+      },
+      "seconds": 9.6375492,
+      "cpuSeconds": 32.515625,
+      "allocatedBytes": 4708345512,
+      "raySubmissions": 17390361,
+      "progress": [
+        {
+          "seconds": 0.0649089,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 49
+        },
+        {
+          "seconds": 1.2720901,
+          "Stage": 5,
+          "Completed": 1,
+          "Total": 49
+        },
+        {
+          "seconds": 2.469391,
+          "Stage": 5,
+          "Completed": 9,
+          "Total": 49
+        },
+        {
+          "seconds": 3.6535782,
+          "Stage": 5,
+          "Completed": 17,
+          "Total": 49
+        },
+        {
+          "seconds": 4.8651548,
+          "Stage": 5,
+          "Completed": 25,
+          "Total": 49
+        },
+        {
+          "seconds": 6.1060272,
+          "Stage": 5,
+          "Completed": 34,
+          "Total": 49
+        },
+        {
+          "seconds": 7.3126206,
+          "Stage": 5,
+          "Completed": 42,
+          "Total": 49
+        },
+        {
+          "seconds": 8.2444994,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 8.2462692,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 9
+        },
+        {
+          "seconds": 8.7757419,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 112
+        },
+        {
+          "seconds": 8.8041697,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 112
+        },
+        {
+          "seconds": 8.8440823,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 8.8440886,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 9
+        },
+        {
+          "seconds": 9.2420069,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 112
+        },
+        {
+          "seconds": 9.2583935,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 112
+        },
+        {
+          "seconds": 9.2731619,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 9.2731659,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 9
+        },
+        {
+          "seconds": 9.590391,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 112
+        },
+        {
+          "seconds": 9.6096231,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 112
+        }
+      ],
+      "samples": [],
+      "result": {
+        "Outcome": 0,
+        "OutcomeReason": null,
+        "values": {
+          "Pipeline": "EigenPSF spatially variable convolution (Diffraction) \u002B geometric distortion \u002B lateral color",
+          "ZemaxImageSimulationSettings": "Source bitmap, orientation, field, wavelength, grid convolution, detector, display, and output settings",
+          "SourceMode": "External bitmap",
+          "PreviewReduction": 1,
+          "SourcePattern": "ColorChart",
+          "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\LETTERF.IMA",
+          "FieldHeight": 0.0001,
+          "Oversampling": 16,
+          "GuardBand": 0,
+          "SourceFlip": "\u65E0",
+          "SourceRotationDegrees": 0,
+          "ImageFlip": "\u65E0",
+          "RelativeIllumination": true,
+          "AberrationMode": "Diffraction",
+          "RequestedAberrationMode": "Diffraction",
+          "Reference": "chief",
+          "DisplayAs": "\u4EFF\u771F\u56FE",
+          "FieldCenter": "(0, 0)",
+          "PixelSizeMillimeters": 0,
+          "DetectorXPixels": 0,
+          "DetectorYPixels": 0,
+          "UsePolarization": false,
+          "ApplyFixedApertures": true,
+          "CompressFrame": false,
+          "OutputFile": "",
+          "OutputShape": "(1, 3, 112, 112)",
+          "EffectiveAberrationMode": "Diffraction",
+          "GeometricFallbackCount": 0,
+          "PsfIntensityCorrectionCount": 0,
+          "MaximumPsfNegativeMass": 0,
+          "WavelengthsMicrometers": "0.606, 0.535, 0.465",
+          "PsfGridShape": "(3, 3)",
+          "PsfSize": 32,
+          "NumRays": 32,
+          "EigenPsfComponents": 3,
+          "DistortionGridSize": 9,
+          "DistortionPolynomialDegree": 5,
+          "MeanAbsoluteChange": 0.14104344612102604,
+          "MaximumOutputValue": 1
+        },
+        "points": 12544,
+        "min": 0,
+        "max": 0.9586620668467715
+      },
+      "error": null,
+      "timedOut": false
+    },
+    {
+      "file": "Image Simulation/Example 4, a diffraction limited system.ZMX",
+      "id": "92508178-3c06-4c7a-8543-4aca2c682f65",
+      "settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+        "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\LETTERF.IMA",
+        "PreviewReduction": "1",
+        "ImageWidth": "7",
+        "ImageHeight": "7",
+        "FieldHeight": "0.0001",
+        "Oversampling": "16 x",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "\u65E0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "1",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "3",
+        "PsfGridRows": "3",
+        "UsePolarization": "false",
+        "AberrationMode": "\u884D\u5C04",
+        "ApplyFixedApertures": "true",
+        "RelativeIllumination": "true",
+        "DisplayAs": "PSF \u7F51\u683C",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0.0",
+        "DetectorXPixels": "0",
+        "DetectorYPixels": "0",
+        "CompressFrame": "false",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "config": {
+        "NumRays": 32,
+        "PsfSize": 32,
+        "PsfGridRows": 3,
+        "PsfGridColumns": 3,
+        "AberrationMode": "Diffraction",
+        "PreviewReduction": 1,
+        "OutputWidth": 0,
+        "OutputHeight": 0,
+        "PixelSizeMillimeters": 0,
+        "WavelengthsMicrometers": [
+          0.606,
+          0.535,
+          0.465
+        ]
+      },
+      "sourceStats": null,
+      "seconds": 0.803687,
+      "cpuSeconds": 1.03125,
+      "allocatedBytes": 56496160,
+      "raySubmissions": 54485,
+      "progress": [
+        {
+          "seconds": 0.001785,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 9
+        }
+      ],
+      "samples": [],
+      "result": {
+        "Outcome": 0,
+        "OutcomeReason": null,
+        "values": {
+          "PsfGridShape": "(3, 3)",
+          "PsfSize": 32
+        },
+        "points": 12544,
+        "min": 0,
+        "max": 0.9999999999999999
+      },
+      "error": null,
+      "timedOut": false
+    }
+  ]
+}

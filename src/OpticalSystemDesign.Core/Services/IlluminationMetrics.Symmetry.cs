@@ -45,4 +45,24 @@ public static partial class IlluminationMetrics
         material.PropagationModel is HomogeneousPropagationModel
         && material is AirMaterial or ConstantIndexMaterial or CauchyMaterial or SellmeierMaterial
             or PolynomialDispersionMaterial or AbbeMaterial or CatalogGlassMaterial or ModelGlassMaterial or TabulatedMaterial;
+
+    // Scalar geometric power is wavelength-independent only when every value
+    // consumed by transport is identical. Phase/PSF propagation is never reused.
+    // No cross-request cache: callers re-check the current immutable snapshot.
+    internal static bool HasIdenticalScalarTransport(Optic optic, double firstWave, double secondWave)
+    {
+        if (optic.Apodization is not (null or UniformApodization or GaussianApodization or ZemaxApodization)) return false;
+        foreach (var surface in optic.SurfaceGroup.Items)
+        {
+            if (surface.InteractionModel is not (RefractiveReflectiveInteractionModel or CoordinateReferenceInteractionModel or ParaxialLensInteractionModel or ThinLensInteractionModel)
+                || surface.CoatingModel is not NoneCoatingModel || surface.ScatteringModel is not null) return false;
+            foreach (var material in new[] { surface.MaterialBefore, surface.MaterialAfter })
+            {
+                if (!IsScalarMedium(material)
+                    || material.ExtinctionCoefficient(firstWave * 1000) != 0 || material.ExtinctionCoefficient(secondWave * 1000) != 0
+                    || material.RefractiveIndex(firstWave * 1000) != material.RefractiveIndex(secondWave * 1000)) return false;
+            }
+        }
+        return true;
+    }
 }

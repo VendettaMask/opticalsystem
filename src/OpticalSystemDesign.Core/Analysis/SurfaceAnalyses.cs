@@ -2,6 +2,7 @@ using System.Globalization;
 using OpticalSystemDesign.Core.Apertures;
 using OpticalSystemDesign.Core.Capabilities;
 using OpticalSystemDesign.Core.Domain;
+using OpticalSystemDesign.Core.Geometries;
 using OpticalSystemDesign.Core.Interactions;
 using OpticalSystemDesign.Core.Services;
 
@@ -13,7 +14,7 @@ public enum SurfaceAnalysisKind
     Phase, PhaseSlope, PhaseCrossSection, PhaseSlopeCrossSection
 }
 
-public enum SurfaceMapDisplay { FalseColor, Gray, Contour, Surface }
+public enum SurfaceMapDisplay { FalseColor, Gray, Contour, Surface, InverseGray }
 
 public sealed record SurfaceAnalysisSettings(int SurfaceIndex = 1, int Sampling = 33,
     int Orientation = 0, double AngleDegrees = 0, int Remove = 0, int WavelengthNumber = 1,
@@ -53,7 +54,7 @@ public sealed class SurfaceAnalysis(Optic optic, SurfaceAnalysisKind kind, Surfa
         var s = _settings;
         if (!Enum.IsDefined(kind) || !Enum.IsDefined(s.Display) || s.SurfaceIndex < 1 || s.SurfaceIndex >= Optic.SurfaceGroup.Items.Count)
             return AnalysisData.Unavailable(Name, "请选择有效的光学表面。");
-        if (s.Sampling is < 3 or > 257 || !double.IsFinite(s.AngleDegrees) || s.Remove is < 0 or > 1
+        if (s.Sampling < 3 || s.Sampling > (IsPhase(kind) ? 513 : 257) || !double.IsFinite(s.AngleDegrees) || s.Remove is < 0 or > 1
             || s.Orientation < 0 || s.Orientation > (IsSlope(kind) ? 4 : 3))
             return AnalysisData.Unavailable(Name, "请检查表面采样、方向、截面角度和移除设置。");
         var surface = Optic.SurfaceGroup.Items[s.SurfaceIndex];
@@ -68,7 +69,21 @@ public sealed class SurfaceAnalysis(Optic optic, SurfaceAnalysisKind kind, Surfa
     {
         OpticCapabilityPreflight.EnsureSurfaceSupported(surface, OpticCapabilityOperation.Analysis);
         var s = _settings;
-        var aperture = surface.PhysicalAperture ?? new CircularAperture(surface.SemiDiameter);
+        IPhysicalAperture aperture;
+        if (surface.PhysicalAperture is { } physical) aperture = physical;
+        else if (surface.SemiDiameter > 0)
+            aperture = new CircularAperture(surface.SemiDiameter) { Radius = surface.SemiDiameter };
+        else if (surface.Geometry is GridSagGeometry dataGrid)
+        {
+            // An inactive configuration may not yet have a ray-derived clear
+            // radius. The grid still has an exact, finite data domain. Never
+            // turn zero into the aperture constructor's 0.001 mm default.
+            var halfWidth = (dataGrid.Columns - 1) * dataGrid.SpacingX / 2;
+            var halfHeight = (dataGrid.Rows - 1) * dataGrid.SpacingY / 2;
+            aperture = new RectangularAperture(halfWidth, halfHeight, dataGrid.DecenterX, dataGrid.DecenterY)
+                { HalfWidth = halfWidth, HalfHeight = halfHeight };
+        }
+        else throw new InvalidOperationException("表面孔径没有有限非零范围。");
         var (cx, cy, rx, ry) = SurfaceMetricSampling.Bounds(aperture);
         if (new[] { cx, cy, rx, ry, cx - rx, cx + rx, cy - ry, cy + ry }.Any(v => !double.IsFinite(v)) || Math.Min(rx, ry) <= 0)
             throw new InvalidOperationException("表面孔径没有有限非零范围。");
@@ -105,7 +120,12 @@ public sealed class SurfaceAnalysis(Optic optic, SurfaceAnalysisKind kind, Surfa
                 var t = low + (high - low) * ix / (s.Sampling - 1);
                 var x = section ? ox + t * dx : cx + rx * (2.0 * ix / (s.Sampling - 1) - 1);
                 var y = section ? oy + t * dy : cy + ry * (2.0 * iy / (s.Sampling - 1) - 1);
-                var valid = aperture.Contains(new(x, y, 0));
+                var position = new OpticalSystemDesign.Core.Backend.Vector3D(x, y, 0);
+                // A grid sag only defines data within its actual rectangular
+                // support. Keep missing samples blank; do not evaluate a NaN
+                // sag, invent a continuation or invalidate the complete map.
+                var valid = aperture.Contains(position)
+                    && (surface.Geometry is not GridSagGeometry grid || grid.ContainsGridPoint(position));
                 positions.Add((x, y, valid));
                 if (valid) coordinates.Add((x, y));
             }
@@ -155,7 +175,8 @@ public sealed class SurfaceAnalysis(Optic optic, SurfaceAnalysisKind kind, Surfa
         if (phase) metadata["WavelengthNanometers"] = wavelength;
         var series = new AnalysisSeries(section ? "截面位置" : "X", section ? label : "Y", points,
             section ? AnalysisSeriesKind.Line : AnalysisSeriesKind.Heatmap,
-            ValueLabel: label, ColorMap: s.Display == SurfaceMapDisplay.Gray ? AnalysisColorMap.Gray : AnalysisColorMap.Viridis,
+            ValueLabel: label, ColorMap: s.Display switch { SurfaceMapDisplay.Gray => AnalysisColorMap.Gray,
+                SurfaceMapDisplay.InverseGray => AnalysisColorMap.InverseGray, _ => AnalysisColorMap.Viridis },
             XQuantity: AnalysisAxisQuantity.Coordinate, XUnit: AnalysisAxisUnit.Millimeter,
             YQuantity: section ? quantity : AnalysisAxisQuantity.Coordinate, YUnit: section ? unit : AnalysisAxisUnit.Millimeter,
             ValueQuantity: section ? AnalysisAxisQuantity.Unspecified : quantity, ValueUnit: section ? AnalysisAxisUnit.Unspecified : unit);

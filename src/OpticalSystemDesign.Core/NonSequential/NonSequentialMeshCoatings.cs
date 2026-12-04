@@ -24,7 +24,7 @@ public sealed class NonSequentialMeshCoatings
 
     internal void ValidateLens(StandardLensParameters lens)
     {
-        if (lens.Fresnel is not null || lens.Toroid is not null)
+        if (lens.Fresnel is not null || lens.Toroid is not null || lens.Behavior != NonSequentialSurfaceBehavior.Refractive)
             throw new NotSupportedException("该逐面理想膜映射目前要求普通旋转透镜基底。");
         if (Faces.Any(f => f.FaceNumber is < 1 or > 5))
             throw new InvalidDataException("透镜理想膜需要前面、后面或实际边缘面号。");

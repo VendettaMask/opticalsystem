@@ -1338,10 +1338,25 @@ public partial class WorkbenchRuntime
                     Orientation: Text("Orientation", "子午") switch { "弧矢" => 1, "X" => 2, "Y" => 3, "模值" => 4, _ => 0 },
                     AngleDegrees: Double("Angle", 0), Remove: Text("Remove", "无") == "无" ? 0 : 1,
                     WavelengthNumber: Int("WavelengthNumber", 1),
-                    Display: Text("DisplayAs", "伪彩色") switch { "灰度" => SurfaceMapDisplay.Gray, "等高线" => SurfaceMapDisplay.Contour,
+                    Display: Text("DisplayAs", "伪彩色") switch { "灰度" => SurfaceMapDisplay.Gray, "反相灰度" => SurfaceMapDisplay.InverseGray, "等高线" => SurfaceMapDisplay.Contour,
                         "表面" => SurfaceMapDisplay.Surface, _ => SurfaceMapDisplay.FalseColor },
                     OffAxisCoordinates: Bool("OffAxisCoordinates", false))),
             "Jones Pupil" => new JonesPupilAnalysis(CurrentOptic, Int("GridSize", 65)),
+            ParaxialGaussianBeamAnalysis.Key => new ParaxialGaussianBeamAnalysis(CurrentOptic, new(
+                WavelengthNumber: Int("WavelengthNumber", 1), EmbeddedWaist: Double("EmbeddedWaist", .05),
+                SurfaceOneToWaist: Double("SurfaceOneToWaist", 0), MSquared: Double("MSquared", 1),
+                UseX: Text("Axis", "Y") == "X", SelectedSurface: Int("SurfaceIndex", 1))),
+            FiberCouplingAnalysis.Key => new FiberCouplingAnalysis(CurrentOptic, new(
+                Sampling: Int("Sampling", 32), WavelengthNumber: Int("WavelengthNumber", 1), FieldNumber: Int("FieldNumber", 1),
+                IgnoreSource: Bool("IgnoreSource", true), SourceNumericalAperture: Double("SourceNA", .1),
+                ReceiverNumericalAperture: Double("ReceiverNA", .1), Huygens: Bool("Huygens", false)),
+                importedOptionsUnresolved: FiberCouplingImportPolicy.HasUnresolvedOptions(settings)),
+            GrinProfileAnalysis.Key => new GrinProfileAnalysis(CurrentOptic, new(
+                SurfaceIndex: Int("SurfaceIndex", 1), WavelengthNumber: Int("WavelengthNumber", 1),
+                Axis: Enum.TryParse<GrinProfileAxis>(Text("Axis", "Y"), out var grinAxis) ? grinAxis : (GrinProfileAxis)(-1),
+                MinimumCoordinate: Double("MinimumCoordinate", 0), MaximumCoordinate: Double("MaximumCoordinate", 1),
+                FixedX: Double("FixedX", 0), FixedY: Double("FixedY", 0), FixedZ: Double("FixedZ", 0),
+                MinimumIndex: Double("MinimumIndex", 0), MaximumIndex: Double("MaximumIndex", 0), Samples: Int("Samples", 201))),
             SurfaceCoatingAnalysis.Spectrum or SurfaceCoatingAnalysis.Transmission or SurfaceCoatingAnalysis.Reflection
                 or SurfaceCoatingAnalysis.Phase => new SurfaceCoatingAnalysis(CurrentOptic, name, new(
                     Int("SurfaceIndex", 1), Int("WavelengthNumber", 0), Double("MinimumAngle", 0), Double("MaximumAngle", 90),

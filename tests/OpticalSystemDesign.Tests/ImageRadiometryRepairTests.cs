@@ -59,7 +59,11 @@ public sealed class ImageRadiometryRepairTests
     [Fact]
     public void EmptyPsfAnalysisReturnsUnavailableWithoutPublishingARaster()
     {
-        var result = new ImageSimulationAnalysis(Cone(), new ImageSimulationConfig
+        var optic = Cone();
+        // A genuinely blocked pupil remains unavailable at any source-lattice
+        // PSF pitch; the detector pitch no longer defines the PSF window.
+        optic.SurfaceGroup.Items[2].PhysicalAperture = new OffsetRadialAperture(.01, offsetX: 100);
+        var result = new ImageSimulationAnalysis(optic, new ImageSimulationConfig
         {
             SourceImage = Source(),
             PsfGridRows = 1,

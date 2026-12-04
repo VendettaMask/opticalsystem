@@ -1,0 +1,604 @@
+{
+  "scope": "Actual saved inputs; timings and full binary outputs; stack sampling is qualitative, not an exact phase-time attribution. Automatic GPU evidence is per completed request.",
+  "coreSha256": "16C56CA8722EEDCA94EA860F8A83BAB1E06754D21F4761B260783B58CD44530B",
+  "applicationSha256": "3394A4DA482ADE1D065FE54D2273F153591B5218F71766D4C067E2133AB202F5",
+  "profile": false,
+  "full": false,
+  "automaticGpu": true,
+  "records": [
+    {
+      "file": "Image Simulation/Example 2, Double Gauss Experimental Arrangement.ZMX",
+      "id": "38141da5-5e07-4a93-be5f-253cc267a201",
+      "settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+        "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\Demo picture -  640 x 480.bmp",
+        "PreviewReduction": "1",
+        "ImageWidth": "640",
+        "ImageHeight": "480",
+        "FieldHeight": "54.0",
+        "Oversampling": "\u65E0",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "180\u00B0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "1",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "7",
+        "PsfGridRows": "7",
+        "UsePolarization": "false",
+        "AberrationMode": "\u884D\u5C04",
+        "ApplyFixedApertures": "true",
+        "RelativeIllumination": "true",
+        "DisplayAs": "\u4EFF\u771F\u56FE",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0.0",
+        "DetectorXPixels": "0",
+        "DetectorYPixels": "0",
+        "CompressFrame": "false",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "config": {
+        "NumRays": 32,
+        "PsfSize": 32,
+        "PsfGridRows": 7,
+        "PsfGridColumns": 7,
+        "AberrationMode": "Diffraction",
+        "PreviewReduction": 1,
+        "OutputWidth": 0,
+        "OutputHeight": 0,
+        "PixelSizeMillimeters": 0,
+        "WavelengthsMicrometers": [
+          0.606,
+          0.535,
+          0.465
+        ]
+      },
+      "sourceStats": {
+        "Width": 640,
+        "Height": 480,
+        "Channels": 3,
+        "min": 0,
+        "max": 1,
+        "distinct": 256
+      },
+      "seconds": 114.8330969,
+      "cpuSeconds": 278.375,
+      "allocatedBytes": 40846577064,
+      "raySubmissions": 126884488,
+      "gpuDeviceUsed": "NVIDIA GeForce RTX 5060 Laptop GPU (CUDA)",
+      "progress": [
+        {
+          "seconds": 0.1578228,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 25
+        },
+        {
+          "seconds": 1.6610267,
+          "Stage": 5,
+          "Completed": 1,
+          "Total": 25
+        },
+        {
+          "seconds": 2.8250658,
+          "Stage": 5,
+          "Completed": 6,
+          "Total": 25
+        },
+        {
+          "seconds": 3.9314684,
+          "Stage": 5,
+          "Completed": 9,
+          "Total": 25
+        },
+        {
+          "seconds": 5.2154892,
+          "Stage": 5,
+          "Completed": 13,
+          "Total": 25
+        },
+        {
+          "seconds": 6.3023543,
+          "Stage": 5,
+          "Completed": 17,
+          "Total": 25
+        },
+        {
+          "seconds": 7.5723033,
+          "Stage": 5,
+          "Completed": 18,
+          "Total": 25
+        },
+        {
+          "seconds": 8.9460437,
+          "Stage": 5,
+          "Completed": 20,
+          "Total": 25
+        },
+        {
+          "seconds": 11.6983097,
+          "Stage": 5,
+          "Completed": 22,
+          "Total": 25
+        },
+        {
+          "seconds": 16.9339395,
+          "Stage": 5,
+          "Completed": 24,
+          "Total": 25
+        },
+        {
+          "seconds": 22.6154466,
+          "Stage": 5,
+          "Completed": 25,
+          "Total": 25
+        },
+        {
+          "seconds": 22.6238863,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 22.6265843,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 49
+        },
+        {
+          "seconds": 23.8166975,
+          "Stage": 6,
+          "Completed": 4,
+          "Total": 49
+        },
+        {
+          "seconds": 24.822428,
+          "Stage": 6,
+          "Completed": 9,
+          "Total": 49
+        },
+        {
+          "seconds": 26.1119675,
+          "Stage": 6,
+          "Completed": 12,
+          "Total": 49
+        },
+        {
+          "seconds": 27.2173744,
+          "Stage": 6,
+          "Completed": 17,
+          "Total": 49
+        },
+        {
+          "seconds": 28.3633069,
+          "Stage": 6,
+          "Completed": 20,
+          "Total": 49
+        },
+        {
+          "seconds": 29.3812637,
+          "Stage": 6,
+          "Completed": 25,
+          "Total": 49
+        },
+        {
+          "seconds": 30.4270604,
+          "Stage": 6,
+          "Completed": 30,
+          "Total": 49
+        },
+        {
+          "seconds": 31.5009671,
+          "Stage": 6,
+          "Completed": 33,
+          "Total": 49
+        },
+        {
+          "seconds": 32.7062016,
+          "Stage": 6,
+          "Completed": 38,
+          "Total": 49
+        },
+        {
+          "seconds": 33.8040842,
+          "Stage": 6,
+          "Completed": 41,
+          "Total": 49
+        },
+        {
+          "seconds": 34.9442754,
+          "Stage": 6,
+          "Completed": 47,
+          "Total": 49
+        },
+        {
+          "seconds": 34.9696809,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 34.9963661,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 480
+        },
+        {
+          "seconds": 36.837566,
+          "Stage": 7,
+          "Completed": 480,
+          "Total": 480
+        },
+        {
+          "seconds": 36.8389007,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 480
+        },
+        {
+          "seconds": 37.0296785,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 25
+        },
+        {
+          "seconds": 38.0484801,
+          "Stage": 5,
+          "Completed": 3,
+          "Total": 25
+        },
+        {
+          "seconds": 39.190614,
+          "Stage": 5,
+          "Completed": 7,
+          "Total": 25
+        },
+        {
+          "seconds": 40.282472,
+          "Stage": 5,
+          "Completed": 11,
+          "Total": 25
+        },
+        {
+          "seconds": 41.483411,
+          "Stage": 5,
+          "Completed": 16,
+          "Total": 25
+        },
+        {
+          "seconds": 46.0521772,
+          "Stage": 5,
+          "Completed": 18,
+          "Total": 25
+        },
+        {
+          "seconds": 47.4917049,
+          "Stage": 5,
+          "Completed": 20,
+          "Total": 25
+        },
+        {
+          "seconds": 49.2139095,
+          "Stage": 5,
+          "Completed": 22,
+          "Total": 25
+        },
+        {
+          "seconds": 54.6312069,
+          "Stage": 5,
+          "Completed": 24,
+          "Total": 25
+        },
+        {
+          "seconds": 61.1619769,
+          "Stage": 5,
+          "Completed": 25,
+          "Total": 25
+        },
+        {
+          "seconds": 61.1649407,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 61.1649458,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 49
+        },
+        {
+          "seconds": 62.2695414,
+          "Stage": 6,
+          "Completed": 5,
+          "Total": 49
+        },
+        {
+          "seconds": 63.5369895,
+          "Stage": 6,
+          "Completed": 11,
+          "Total": 49
+        },
+        {
+          "seconds": 64.70563,
+          "Stage": 6,
+          "Completed": 16,
+          "Total": 49
+        },
+        {
+          "seconds": 65.8621097,
+          "Stage": 6,
+          "Completed": 19,
+          "Total": 49
+        },
+        {
+          "seconds": 67.0114805,
+          "Stage": 6,
+          "Completed": 24,
+          "Total": 49
+        },
+        {
+          "seconds": 68.2838628,
+          "Stage": 6,
+          "Completed": 30,
+          "Total": 49
+        },
+        {
+          "seconds": 69.3668936,
+          "Stage": 6,
+          "Completed": 33,
+          "Total": 49
+        },
+        {
+          "seconds": 70.5929871,
+          "Stage": 6,
+          "Completed": 38,
+          "Total": 49
+        },
+        {
+          "seconds": 71.6396643,
+          "Stage": 6,
+          "Completed": 41,
+          "Total": 49
+        },
+        {
+          "seconds": 72.8508402,
+          "Stage": 6,
+          "Completed": 47,
+          "Total": 49
+        },
+        {
+          "seconds": 72.8788891,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 72.8966671,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 480
+        },
+        {
+          "seconds": 74.2943467,
+          "Stage": 7,
+          "Completed": 480,
+          "Total": 480
+        },
+        {
+          "seconds": 74.2943581,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 480
+        },
+        {
+          "seconds": 74.3419599,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 25
+        },
+        {
+          "seconds": 75.6423176,
+          "Stage": 5,
+          "Completed": 3,
+          "Total": 25
+        },
+        {
+          "seconds": 76.6448866,
+          "Stage": 5,
+          "Completed": 7,
+          "Total": 25
+        },
+        {
+          "seconds": 77.7526487,
+          "Stage": 5,
+          "Completed": 10,
+          "Total": 25
+        },
+        {
+          "seconds": 78.7890248,
+          "Stage": 5,
+          "Completed": 15,
+          "Total": 25
+        },
+        {
+          "seconds": 85.922689,
+          "Stage": 5,
+          "Completed": 18,
+          "Total": 25
+        },
+        {
+          "seconds": 87.2553191,
+          "Stage": 5,
+          "Completed": 20,
+          "Total": 25
+        },
+        {
+          "seconds": 91.5003622,
+          "Stage": 5,
+          "Completed": 24,
+          "Total": 25
+        },
+        {
+          "seconds": 100.6254683,
+          "Stage": 5,
+          "Completed": 25,
+          "Total": 25
+        },
+        {
+          "seconds": 100.6287585,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 100.6287641,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 49
+        },
+        {
+          "seconds": 101.9006736,
+          "Stage": 6,
+          "Completed": 5,
+          "Total": 49
+        },
+        {
+          "seconds": 103.4455915,
+          "Stage": 6,
+          "Completed": 11,
+          "Total": 49
+        },
+        {
+          "seconds": 104.6093169,
+          "Stage": 6,
+          "Completed": 13,
+          "Total": 49
+        },
+        {
+          "seconds": 105.8537067,
+          "Stage": 6,
+          "Completed": 18,
+          "Total": 49
+        },
+        {
+          "seconds": 107.0771425,
+          "Stage": 6,
+          "Completed": 23,
+          "Total": 49
+        },
+        {
+          "seconds": 108.3396508,
+          "Stage": 6,
+          "Completed": 27,
+          "Total": 49
+        },
+        {
+          "seconds": 109.5139748,
+          "Stage": 6,
+          "Completed": 32,
+          "Total": 49
+        },
+        {
+          "seconds": 110.6727045,
+          "Stage": 6,
+          "Completed": 37,
+          "Total": 49
+        },
+        {
+          "seconds": 111.7504286,
+          "Stage": 6,
+          "Completed": 40,
+          "Total": 49
+        },
+        {
+          "seconds": 112.9595434,
+          "Stage": 6,
+          "Completed": 46,
+          "Total": 49
+        },
+        {
+          "seconds": 113.3143334,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 113.3276518,
+          "Stage": 7,
+          "Completed": 0,
+          "Total": 480
+        },
+        {
+          "seconds": 114.7232209,
+          "Stage": 7,
+          "Completed": 480,
+          "Total": 480
+        },
+        {
+          "seconds": 114.7232389,
+          "Stage": 8,
+          "Completed": 0,
+          "Total": 480
+        }
+      ],
+      "samples": [],
+      "result": {
+        "Outcome": 0,
+        "OutcomeReason": null,
+        "values": {
+          "Pipeline": "EigenPSF spatially variable convolution (Diffraction \u002B Geometric) \u002B geometric distortion \u002B lateral color",
+          "ZemaxImageSimulationSettings": "Source bitmap, orientation, field, wavelength, grid convolution, detector, display, and output settings",
+          "SourceMode": "External bitmap",
+          "PreviewReduction": 1,
+          "SourcePattern": "ColorChart",
+          "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\Demo picture -  640 x 480.bmp",
+          "FieldHeight": 54,
+          "Oversampling": 1,
+          "GuardBand": 0,
+          "SourceFlip": "\u65E0",
+          "SourceRotationDegrees": 180,
+          "ImageFlip": "\u65E0",
+          "RelativeIllumination": true,
+          "AberrationMode": "Diffraction \u002B Geometric",
+          "RequestedAberrationMode": "Diffraction",
+          "Reference": "chief",
+          "DisplayAs": "\u4EFF\u771F\u56FE",
+          "FieldCenter": "(0, 0)",
+          "PixelSizeMillimeters": 0,
+          "DetectorXPixels": 0,
+          "DetectorYPixels": 0,
+          "UsePolarization": false,
+          "ApplyFixedApertures": true,
+          "CompressFrame": false,
+          "OutputFile": "",
+          "OutputShape": "(1, 3, 480, 640)",
+          "EffectiveAberrationMode": "Diffraction \u002B Geometric",
+          "GeometricFallbackCount": 54,
+          "PsfIntensityCorrectionCount": 844280,
+          "MaximumPsfNegativeMass": 0.024662976672357,
+          "WavelengthsMicrometers": "0.606, 0.535, 0.465",
+          "PsfGridShape": "(7, 7)",
+          "PsfSize": 32,
+          "NumRays": 32,
+          "EigenPsfComponents": 3,
+          "DistortionGridSize": 9,
+          "DistortionPolynomialDegree": 5,
+          "MeanAbsoluteChange": 0.26565002620454886,
+          "MaximumOutputValue": 1
+        },
+        "points": 307200,
+        "min": 0,
+        "max": 1
+      },
+      "error": null,
+      "timedOut": false
+    }
+  ]
+}

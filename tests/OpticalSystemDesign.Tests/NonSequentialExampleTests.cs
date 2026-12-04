@@ -55,8 +55,11 @@ public sealed class NonSequentialExampleTests
             return new
             {
                 example.RelativePath,
+                result.Mode,
+                result.SourceSha256,
                 result.CanApply,
                 ObjectCount = result.Objects.Count,
+                MappedObjects = result.Objects.Count(o => o.MappedObject is not null),
                 Blocking = result.Diagnostics.Where(d => d.Blocking).GroupBy(d => d.Code)
                     .ToDictionary(g => g.Key, g => g.Count()),
                 MissingAssets = result.Assets.Where(a => !a.Exists).Select(a => a.Reference).ToArray()

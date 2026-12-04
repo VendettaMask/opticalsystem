@@ -1,0 +1,603 @@
+{
+  "scope": "CPU, actual saved inputs; timings and full binary outputs; stack sampling is qualitative, not an exact phase-time attribution.",
+  "coreSha256": "F1FAEF80B6E25AEA7C28A8CFC0480B1C12DE72B59940B3B6A8D1B2662DB2B0BD",
+  "applicationSha256": "B2B9BE9C21CA0343409E7395B6055610DADE2377055A9775AA08355038EE5BF6",
+  "profile": true,
+  "full": false,
+  "records": [
+    {
+      "file": "Image Simulation/Example 5, spatially varying resolution.ZMX",
+      "id": "97dcfab8-cd2e-4bb6-a590-11425f6a8cf8",
+      "settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+        "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\GRID_OF_BARS.BMP",
+        "PreviewReduction": "2",
+        "ImageWidth": "201",
+        "ImageHeight": "201",
+        "FieldHeight": "5.0",
+        "Oversampling": "\u65E0",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "180\u00B0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "1",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "7",
+        "PsfGridRows": "7",
+        "UsePolarization": "false",
+        "AberrationMode": "\u51E0\u4F55\u7684",
+        "ApplyFixedApertures": "true",
+        "RelativeIllumination": "true",
+        "DisplayAs": "\u4EFF\u771F\u56FE",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0.005",
+        "DetectorXPixels": "1000",
+        "DetectorYPixels": "1000",
+        "CompressFrame": "false",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "config": {
+        "NumRays": 32,
+        "PsfSize": 32,
+        "PsfGridRows": 7,
+        "PsfGridColumns": 7,
+        "AberrationMode": "Geometric",
+        "PreviewReduction": 2,
+        "OutputWidth": 500,
+        "OutputHeight": 500,
+        "PixelSizeMillimeters": 0.01,
+        "WavelengthsMicrometers": [
+          0.606,
+          0.535,
+          0.465
+        ]
+      },
+      "sourceStats": {
+        "Width": 101,
+        "Height": 101,
+        "Channels": 3,
+        "min": 0.5,
+        "max": 1,
+        "distinct": 2
+      },
+      "seconds": 13.5005859,
+      "cpuSeconds": 52.71875,
+      "allocatedBytes": 2370438824,
+      "raySubmissions": 13220997,
+      "progress": [
+        {
+          "seconds": 4.5563004,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 8.9166531,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 13.2539815,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        }
+      ],
+      "samples": [
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 83
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 64
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 60
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ImageIlluminationGrid",
+          "Value": 27
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- SurfaceProbe.Trace \u003C- \u003C\u003Ec__DisplayClass77_0.\u003CTryAimStopTarget\u003Eg__Sample|1 \u003C- DelegateStopMap.Sample \u003C- StopAimingSolver.Solve \u003C- RayGenerator.TryAimStopTarget \u003C- RayGenerator.TryAimFiniteTarget \u003C- RayGenerator.AimFiniteRayAtStop \u003C- RayGenerator.CreateFieldRay",
+          "Value": 24
+        },
+        {
+          "Key": "SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 24
+        },
+        {
+          "Key": "SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 22
+        },
+        {
+          "Key": "SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 14
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields",
+          "Value": 13
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceMajor \u003C- SequentialRayTracer.Trace \u003C- SpotAnalysisEngine.SelectSamples \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.SamplePsfGrid \u003C- ImageSimulationEngine.GenerateBasis \u003C- ImageSimulationEngine.Simulate",
+          "Value": 13
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 10
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Integrate \u003C- Integrator.Evaluate \u003C- IlluminationMetrics.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 7
+        },
+        {
+          "Key": "\u003C\u003Ec__DisplayClass77_0.\u003CTryAimStopTarget\u003Eg__Sample|1 \u003C- DelegateStopMap.Sample \u003C- StopAimingSolver.Solve \u003C- RayGenerator.TryAimStopTarget \u003C- RayGenerator.TryAimFiniteTarget \u003C- RayGenerator.AimFiniteRayAtStop \u003C- RayGenerator.CreateFieldRay \u003C- RayGenerator.CreateRay \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0",
+          "Value": 5
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ImageIlluminationGrid \u003C- ImageSimulationEngine.ApplyRelativeIllumination",
+          "Value": 5
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass23_0.\u003CGenerateNormalizedPupilSamples\u003Eg__GenerateRay|1",
+          "Value": 5
+        }
+      ],
+      "result": {
+        "Outcome": 0,
+        "OutcomeReason": null,
+        "values": {
+          "Pipeline": "EigenPSF spatially variable convolution (Geometric) \u002B geometric distortion \u002B lateral color",
+          "ZemaxImageSimulationSettings": "Source bitmap, orientation, field, wavelength, grid convolution, detector, display, and output settings",
+          "SourceMode": "External bitmap",
+          "PreviewReduction": 2,
+          "SourcePattern": "ColorChart",
+          "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\GRID_OF_BARS.BMP",
+          "FieldHeight": 5,
+          "Oversampling": 1,
+          "GuardBand": 0,
+          "SourceFlip": "\u65E0",
+          "SourceRotationDegrees": 180,
+          "ImageFlip": "\u65E0",
+          "RelativeIllumination": true,
+          "AberrationMode": "Geometric",
+          "RequestedAberrationMode": "Geometric",
+          "Reference": "chief",
+          "DisplayAs": "\u4EFF\u771F\u56FE",
+          "FieldCenter": "(0, 0)",
+          "PixelSizeMillimeters": 0.01,
+          "DetectorXPixels": 500,
+          "DetectorYPixels": 500,
+          "UsePolarization": false,
+          "ApplyFixedApertures": true,
+          "CompressFrame": false,
+          "OutputFile": "",
+          "OutputShape": "(1, 3, 500, 500)",
+          "EffectiveAberrationMode": "Geometric",
+          "GeometricFallbackCount": 0,
+          "PsfIntensityCorrectionCount": 488,
+          "MaximumPsfNegativeMass": 0.00042906366622717855,
+          "WavelengthsMicrometers": "0.606, 0.535, 0.465",
+          "PsfGridShape": "(7, 7)",
+          "PsfSize": 32,
+          "NumRays": 32,
+          "EigenPsfComponents": 3,
+          "DistortionGridSize": 9,
+          "DistortionPolynomialDegree": 5,
+          "MeanAbsoluteChange": 0.206321208403701,
+          "MaximumOutputValue": 1
+        },
+        "points": 250000,
+        "min": 0.41808851046926554,
+        "max": 0.9746914632105086
+      },
+      "error": null,
+      "timedOut": false
+    },
+    {
+      "file": "Image Simulation/Example 5, spatially varying resolution.ZMX",
+      "id": "fe336538-1c89-4813-990f-8952d1931965",
+      "settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+        "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\GRID_OF_BARS.BMP",
+        "PreviewReduction": "2",
+        "ImageWidth": "201",
+        "ImageHeight": "201",
+        "FieldHeight": "5.0",
+        "Oversampling": "\u65E0",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "180\u00B0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "2",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "7",
+        "PsfGridRows": "7",
+        "UsePolarization": "false",
+        "AberrationMode": "\u51E0\u4F55\u7684",
+        "ApplyFixedApertures": "true",
+        "RelativeIllumination": "true",
+        "DisplayAs": "\u4EFF\u771F\u56FE",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0.005",
+        "DetectorXPixels": "1000",
+        "DetectorYPixels": "1000",
+        "CompressFrame": "false",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "config": {
+        "NumRays": 32,
+        "PsfSize": 32,
+        "PsfGridRows": 7,
+        "PsfGridColumns": 7,
+        "AberrationMode": "Geometric",
+        "PreviewReduction": 2,
+        "OutputWidth": 500,
+        "OutputHeight": 500,
+        "PixelSizeMillimeters": 0.01,
+        "WavelengthsMicrometers": [
+          0.606,
+          0.535,
+          0.465
+        ]
+      },
+      "sourceStats": {
+        "Width": 101,
+        "Height": 101,
+        "Channels": 3,
+        "min": 0.5,
+        "max": 1,
+        "distinct": 2
+      },
+      "seconds": 22.7340752,
+      "cpuSeconds": 87.9375,
+      "allocatedBytes": 3407999608,
+      "raySubmissions": 23621469,
+      "progress": [
+        {
+          "seconds": 7.2733593,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 14.7928596,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 22.4612606,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        }
+      ],
+      "samples": [
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 358
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ImageIlluminationGrid",
+          "Value": 147
+        },
+        {
+          "Key": "SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 101
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 46
+        },
+        {
+          "Key": "SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ImageIlluminationGrid \u003C- ImageSimulationEngine.ApplyRelativeIllumination \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData",
+          "Value": 27
+        },
+        {
+          "Key": "Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 9
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ImageIlluminationGrid \u003C- ImageSimulationEngine.ApplyRelativeIllumination",
+          "Value": 9
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass23_0.\u003CGenerateNormalizedPupilSamples\u003Eg__GenerateRay|1",
+          "Value": 8
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceMajor \u003C- SequentialRayTracer.Trace \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.SamplePsfGrid \u003C- ImageSimulationEngine.GenerateBasis \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData",
+          "Value": 4
+        },
+        {
+          "Key": "\u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 3
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass23_0.\u003CGenerateNormalizedPupilSamples\u003Eg__GenerateRay|1 \u003C- RayGenerator.GenerateNormalizedPupilSamples \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.SamplePsfGrid",
+          "Value": 2
+        },
+        {
+          "Key": "ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData \u003C- \u003CImportFileAsync\u003Ed__8.MoveNext",
+          "Value": 2
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass23_0.\u003CGenerateNormalizedPupilSamples\u003Eg__GenerateRay|1",
+          "Value": 2
+        },
+        {
+          "Key": "Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ImageIlluminationGrid \u003C- ImageSimulationEngine.ApplyRelativeIllumination \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData",
+          "Value": 2
+        },
+        {
+          "Key": "\u003C\u003Ec__DisplayClass11_0.\u003CTryTraceSurfaceBatched\u003Eg__TraceRange|0 \u003C- SequentialRayTracer.TraceSurfaceMajor \u003C- SequentialRayTracer.Trace \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.SamplePsfGrid \u003C- ImageSimulationEngine.GenerateBasis \u003C- ImageSimulationEngine.Simulate",
+          "Value": 2
+        }
+      ],
+      "result": {
+        "Outcome": 0,
+        "OutcomeReason": null,
+        "values": {
+          "Pipeline": "EigenPSF spatially variable convolution (Geometric) \u002B geometric distortion \u002B lateral color",
+          "ZemaxImageSimulationSettings": "Source bitmap, orientation, field, wavelength, grid convolution, detector, display, and output settings",
+          "SourceMode": "External bitmap",
+          "PreviewReduction": 2,
+          "SourcePattern": "ColorChart",
+          "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\GRID_OF_BARS.BMP",
+          "FieldHeight": 5,
+          "Oversampling": 1,
+          "GuardBand": 0,
+          "SourceFlip": "\u65E0",
+          "SourceRotationDegrees": 180,
+          "ImageFlip": "\u65E0",
+          "RelativeIllumination": true,
+          "AberrationMode": "Geometric",
+          "RequestedAberrationMode": "Geometric",
+          "Reference": "chief",
+          "DisplayAs": "\u4EFF\u771F\u56FE",
+          "FieldCenter": "(0, 0.7037)",
+          "PixelSizeMillimeters": 0.01,
+          "DetectorXPixels": 500,
+          "DetectorYPixels": 500,
+          "UsePolarization": false,
+          "ApplyFixedApertures": true,
+          "CompressFrame": false,
+          "OutputFile": "",
+          "OutputShape": "(1, 3, 500, 500)",
+          "EffectiveAberrationMode": "Geometric",
+          "GeometricFallbackCount": 0,
+          "PsfIntensityCorrectionCount": 15892,
+          "MaximumPsfNegativeMass": 0.015017447127716936,
+          "WavelengthsMicrometers": "0.606, 0.535, 0.465",
+          "PsfGridShape": "(7, 7)",
+          "PsfSize": 32,
+          "NumRays": 32,
+          "EigenPsfComponents": 3,
+          "DistortionGridSize": 9,
+          "DistortionPolynomialDegree": 5,
+          "MeanAbsoluteChange": 0.12435105041883375,
+          "MaximumOutputValue": 1
+        },
+        "points": 250000,
+        "min": 0.3939563635254831,
+        "max": 0.9617176775852541
+      },
+      "error": null,
+      "timedOut": false
+    },
+    {
+      "file": "Image Simulation/Example 5, spatially varying resolution.ZMX",
+      "id": "cf11fa7f-6e71-47c3-845b-43577e974beb",
+      "settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+        "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\GRID_OF_BARS.BMP",
+        "PreviewReduction": "2",
+        "ImageWidth": "201",
+        "ImageHeight": "201",
+        "FieldHeight": "5.0",
+        "Oversampling": "\u65E0",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "180\u00B0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "3",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "7",
+        "PsfGridRows": "7",
+        "UsePolarization": "false",
+        "AberrationMode": "\u51E0\u4F55\u7684",
+        "ApplyFixedApertures": "true",
+        "RelativeIllumination": "true",
+        "DisplayAs": "\u4EFF\u771F\u56FE",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0.005",
+        "DetectorXPixels": "1000",
+        "DetectorYPixels": "1000",
+        "CompressFrame": "false",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "config": {
+        "NumRays": 32,
+        "PsfSize": 32,
+        "PsfGridRows": 7,
+        "PsfGridColumns": 7,
+        "AberrationMode": "Geometric",
+        "PreviewReduction": 2,
+        "OutputWidth": 500,
+        "OutputHeight": 500,
+        "PixelSizeMillimeters": 0.01,
+        "WavelengthsMicrometers": [
+          0.606,
+          0.535,
+          0.465
+        ]
+      },
+      "sourceStats": {
+        "Width": 101,
+        "Height": 101,
+        "Channels": 3,
+        "min": 0.5,
+        "max": 1,
+        "distinct": 2
+      },
+      "seconds": 27.6303413,
+      "cpuSeconds": 105.609375,
+      "allocatedBytes": 3409726904,
+      "raySubmissions": 26138487,
+      "progress": [
+        {
+          "seconds": 9.015107,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 18.1948477,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        },
+        {
+          "seconds": 27.3481521,
+          "Stage": 1,
+          "Completed": 0,
+          "Total": 1
+        }
+      ],
+      "samples": [
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 449
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ImageIlluminationGrid",
+          "Value": 202
+        },
+        {
+          "Key": "SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 79
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 55
+        },
+        {
+          "Key": "SequentialRayTracer.DiagnoseAperturesCore \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ImageIlluminationGrid \u003C- ImageSimulationEngine.ApplyRelativeIllumination \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData",
+          "Value": 33
+        },
+        {
+          "Key": "StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ImageIlluminationGrid \u003C- ImageSimulationEngine.ApplyRelativeIllumination",
+          "Value": 23
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceProbe \u003C- StopAimingSolver.Solve \u003C- RayGenerator.AimFiniteRayAtStop \u003C- \u003C\u003Ec__DisplayClass23_0.\u003CGenerateNormalizedPupilSamples\u003Eg__GenerateRay|1",
+          "Value": 13
+        },
+        {
+          "Key": "SequentialRayTracer.TraceSurfaceMajor \u003C- SequentialRayTracer.Trace \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.SamplePsfGrid \u003C- ImageSimulationEngine.GenerateBasis \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData",
+          "Value": 5
+        },
+        {
+          "Key": "Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 4
+        },
+        {
+          "Key": "\u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0",
+          "Value": 4
+        },
+        {
+          "Key": "Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ImageIlluminationGrid \u003C- ImageSimulationEngine.ApplyRelativeIllumination \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData",
+          "Value": 4
+        },
+        {
+          "Key": "\u003C\u003Ec__DisplayClass22_0.\u003CCreatePupilRaySampler\u003Eb__0 \u003C- Integrator.Sample \u003C- Integrator.Evaluate \u003C- \u003C\u003Ec__DisplayClass5_0.\u003CEvaluateFields\u003Eb__0 \u003C- IlluminationMetrics.EvaluateFields \u003C- ImageSimulationEngine.ImageIlluminationGrid \u003C- ImageSimulationEngine.ApplyRelativeIllumination \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData",
+          "Value": 3
+        },
+        {
+          "Key": "ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData \u003C- \u003CImportFileAsync\u003Ed__8.MoveNext",
+          "Value": 2
+        },
+        {
+          "Key": "\u003C\u003Ec__DisplayClass11_0.\u003CTryTraceSurfaceBatched\u003Eg__TraceRange|0 \u003C- SequentialRayTracer.TraceSurfaceMajor \u003C- SequentialRayTracer.Trace \u003C- SpotAnalysisEngine.Generate \u003C- SpotAnalysisEngine.Generate \u003C- ImageSimulationEngine.GeometricPsfRays \u003C- ImageSimulationEngine.SamplePsfGrid \u003C- ImageSimulationEngine.GenerateBasis \u003C- ImageSimulationEngine.Simulate",
+          "Value": 2
+        },
+        {
+          "Key": "ImageSimulationEngine.SymmetricEigen \u003C- ImageSimulationEngine.GenerateBasis \u003C- ImageSimulationEngine.Simulate \u003C- ImageSimulationAnalysis.GenerateData \u003C- BaseAnalysis.GenerateData \u003C- \u003CImportFileAsync\u003Ed__8.MoveNext",
+          "Value": 1
+        }
+      ],
+      "result": {
+        "Outcome": 0,
+        "OutcomeReason": null,
+        "values": {
+          "Pipeline": "EigenPSF spatially variable convolution (Geometric) \u002B geometric distortion \u002B lateral color",
+          "ZemaxImageSimulationSettings": "Source bitmap, orientation, field, wavelength, grid convolution, detector, display, and output settings",
+          "SourceMode": "External bitmap",
+          "PreviewReduction": 2,
+          "SourcePattern": "ColorChart",
+          "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\GRID_OF_BARS.BMP",
+          "FieldHeight": 5,
+          "Oversampling": 1,
+          "GuardBand": 0,
+          "SourceFlip": "\u65E0",
+          "SourceRotationDegrees": 180,
+          "ImageFlip": "\u65E0",
+          "RelativeIllumination": true,
+          "AberrationMode": "Geometric",
+          "RequestedAberrationMode": "Geometric",
+          "Reference": "chief",
+          "DisplayAs": "\u4EFF\u771F\u56FE",
+          "FieldCenter": "(0, 1)",
+          "PixelSizeMillimeters": 0.01,
+          "DetectorXPixels": 500,
+          "DetectorYPixels": 500,
+          "UsePolarization": false,
+          "ApplyFixedApertures": true,
+          "CompressFrame": false,
+          "OutputFile": "",
+          "OutputShape": "(1, 3, 500, 500)",
+          "EffectiveAberrationMode": "Geometric",
+          "GeometricFallbackCount": 0,
+          "PsfIntensityCorrectionCount": 24140,
+          "MaximumPsfNegativeMass": 0.007597693771030572,
+          "WavelengthsMicrometers": "0.606, 0.535, 0.465",
+          "PsfGridShape": "(7, 7)",
+          "PsfSize": 32,
+          "NumRays": 32,
+          "EigenPsfComponents": 3,
+          "DistortionGridSize": 9,
+          "DistortionPolynomialDegree": 5,
+          "MeanAbsoluteChange": 0.2013424646026719,
+          "MaximumOutputValue": 0.9999999999999999
+        },
+        "points": 250000,
+        "min": 0.3398070992911098,
+        "max": 0.9447271169963349
+      },
+      "error": null,
+      "timedOut": false
+    }
+  ]
+}

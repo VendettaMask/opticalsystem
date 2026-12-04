@@ -206,6 +206,24 @@ public partial class WorkbenchRuntime
         if (data.Table is not null)
         {
             lines.Add(string.Empty);
+            if (canonicalName is ParaxialGaussianBeamAnalysis.Key or FiberCouplingAnalysis.Key)
+            {
+                // Keep the complete typed table for data/report export. In the
+                // narrow native text view, generated key/value lines localize
+                // through the existing report binding without translating data.
+                lines.Add("数据");
+                foreach (var row in data.Table.Rows)
+                {
+                    if (canonicalName == FiberCouplingAnalysis.Key) lines.Add($"{row[0]}：{row[1]}");
+                    else
+                    {
+                        for (var column = 0; column < data.Table.Columns.Count; column++)
+                            lines.Add($"{data.Table.Columns[column]}：{row[column]}");
+                        lines.Add(string.Empty);
+                    }
+                }
+                return string.Join(Environment.NewLine, lines);
+            }
             lines.Add(string.Join('\t', data.Table.Columns));
             lines.AddRange(data.Table.Rows.Select(row => string.Join('\t', row)));
         }

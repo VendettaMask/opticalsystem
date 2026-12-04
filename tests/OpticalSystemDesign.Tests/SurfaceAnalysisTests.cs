@@ -13,6 +13,42 @@ namespace OpticalSystemDesign.Tests;
 
 public sealed class SurfaceAnalysisTests
 {
+    [Fact]
+    public void GridDataDomainIsPreservedWithoutARayDerivedRadiusAndTinyAperturesAreNotEnlarged()
+    {
+        var optic = Lens(); var surface = optic.SurfaceGroup.Items[1];
+        surface.SemiDiameterDefinesPhysicalAperture = false; surface.PhysicalAperture = null;
+        surface.SemiDiameter = 0;
+        surface.Geometry = new GridSagGeometry(double.PositiveInfinity, 0, [], 5, 5, .4, .4, .3, -.2,
+            false, Enumerable.Repeat(new GridSagPoint(1, 0, 0, 0), 25).ToArray());
+        var data = new SurfaceAnalysis(optic, SurfaceAnalysisKind.Sag, new(Sampling: 9)).GenerateData();
+        Assert.Equal(AnalysisOutcome.Success, data.Outcome);
+        Assert.Equal(-.5, data.PlotSeries[0].Points.Min(p => p.X), 12);
+        Assert.Equal(1.1, data.PlotSeries[0].Points.Max(p => p.X), 12);
+        surface.Geometry = new PlaneGeometry(); surface.SemiDiameter = 1e-6;
+        data = new SurfaceAnalysis(optic, SurfaceAnalysisKind.Sag).GenerateData();
+        Assert.Equal(AnalysisOutcome.Success, data.Outcome);
+        Assert.Equal(1e-6, data.PlotSeries[0].Points.Max(p => p.X), 15);
+        surface.SemiDiameter = 0;
+        Assert.Equal(AnalysisOutcome.Unavailable, new SurfaceAnalysis(optic, SurfaceAnalysisKind.Sag).GenerateData().Outcome);
+    }
+
+    [Fact]
+    public void PhaseSupportsTheSaved513GridAndInverseGrayWithoutChangingItsValues()
+    {
+        var optic = Lens();
+        var inverse = new SurfaceAnalysis(optic, SurfaceAnalysisKind.Phase,
+            new(Sampling: 513, Display: SurfaceMapDisplay.InverseGray)).GenerateData();
+        Assert.Equal(AnalysisOutcome.Success, inverse.Outcome);
+        var series = Assert.Single(inverse.PlotSeries);
+        Assert.Equal(513 * 513, series.Points.Count);
+        Assert.Equal(AnalysisColorMap.InverseGray, series.ColorMap);
+        foreach (var p in series.Points.Where(p => double.IsFinite(p.Value!.Value)))
+            Assert.InRange(p.Value!.Value - (5 + p.X * p.X + 2 * p.Y), -1e-12, 1e-12);
+        Assert.Equal(AnalysisOutcome.Unavailable, new SurfaceAnalysis(optic, SurfaceAnalysisKind.Phase, new(Sampling: 514)).GenerateData().Outcome);
+        Assert.Equal(AnalysisOutcome.Unavailable, new SurfaceAnalysis(optic, SurfaceAnalysisKind.Sag, new(Sampling: 513)).GenerateData().Outcome);
+    }
+
     public static TheoryData<SurfaceAnalysisKind> Kinds => new(Enum.GetValues<SurfaceAnalysisKind>());
     internal static Optic Lens()
     {

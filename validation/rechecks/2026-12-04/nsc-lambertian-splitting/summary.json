@@ -1,0 +1,218 @@
+{
+  "NormalReleaseTests": {
+    "total": 66,
+    "executed": 66,
+    "passed": 66,
+    "failed": 0,
+    "error": 0,
+    "timeout": 0,
+    "aborted": 0,
+    "inconclusive": 0,
+    "passedButRunAborted": 0,
+    "notRunnable": 0,
+    "notExecuted": 0,
+    "disconnected": 0,
+    "warning": 0,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 0
+  },
+  "NormalReleaseVerify": {
+    "Action": "ScopedVerify",
+    "Method": "Normal build lock and read-only product/test payload handles",
+    "RepositoryRoot": "D:\\optical system design\\opticalsystem",
+    "BuiltUtc": "2026-12-04T04:19:52.2767895Z",
+    "Samples": 95,
+    "Windows": 464,
+    "InputsSha256": "f3b20045ea1ea9bf8d538e92e447307d49ac0472639951a88848d38902dce14f",
+    "AfterInputsSha256": "f3b20045ea1ea9bf8d538e92e447307d49ac0472639951a88848d38902dce14f",
+    "SourcesUnchanged": true,
+    "TestExit": 0
+  },
+  "EarlierIsolatedScopeTests": {
+    "total": 257,
+    "executed": 257,
+    "passed": 257,
+    "failed": 0,
+    "error": 0,
+    "timeout": 0,
+    "aborted": 0,
+    "inconclusive": 0,
+    "passedButRunAborted": 0,
+    "notRunnable": 0,
+    "notExecuted": 0,
+    "disconnected": 0,
+    "warning": 0,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 0
+  },
+  "EarlierIsolatedScopeSourceGate": {
+    "Action": "ScopedIsolatedVerify",
+    "Method": "Independent Release output with read-only product/test DLL handles",
+    "InputsSha256": "de5eeb02090ccbdda5c5c151a6d834303e864db9a79a32f6b6b63a9c953fd25d",
+    "AfterInputsSha256": "2a6898c9a1344106f49ef572530639a4f82454b816bfcbdd3c5b390ff7cc067e",
+    "SourcesUnchanged": false,
+    "TestExit": 0,
+    "NormalDelivery": "Pending: user application was running; no window was stopped or controlled"
+  },
+  "Catalog": {
+    "Files": 106,
+    "PureNsc": 64,
+    "CanApply": 31,
+    "MappedObjects": 499,
+    "OriginalSourceHashesUnchanged": 106
+  },
+  "ChangedBlockers": [
+    {
+      "File": "Diffractives/Diffraction grating multiple orders.zmx",
+      "Before": {
+        "UnmappedObjectRecord": 4
+      },
+      "After": {
+        "UnmappedObjectRecord": 1
+      }
+    },
+    {
+      "File": "Geometry Creation/Boolean Example 3-  a diffractive scattering Boolean object.ZMX",
+      "Before": {
+        "UnmappedObjectRecord": 5
+      },
+      "After": {
+        "UnmappedObjectRecord": 4
+      }
+    },
+    {
+      "File": "Geometry Creation/Ring Array Example 2- Spiral of Archimedes.ZMX",
+      "Before": {
+        "UnmappedObjectRecord": 5,
+        "ObjectType": 1
+      },
+      "After": {
+        "UnmappedObjectRecord": 4,
+        "ObjectType": 1
+      }
+    },
+    {
+      "File": "Scattering/Importance Sampling Demonstration.ZMX",
+      "Before": {
+        "UnmappedObjectRecord": 19
+      },
+      "After": {
+        "UnmappedObjectRecord": 17,
+        "SceneValidation": 1
+      }
+    },
+    {
+      "File": "Sources/led_model.ZMX",
+      "Before": {
+        "UnmappedObjectRecord": 1,
+        "ObjectType": 1
+      },
+      "After": {
+        "ObjectType": 1
+      }
+    }
+  ],
+  "SavedCountControls": [
+    {
+      "File": "Scattering/Bulk scatter.ZMX",
+      "SourceRays": 1000000,
+      "TotalBranchCount": 1000000,
+      "TotalSegmentCount": 13638541,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.000000000007918,
+        "DetectorPowerWatts": 0.395678379960548,
+        "AbsorbedPowerWatts": 0.008072064673904974,
+        "EscapedPowerWatts": 0.5962495553655609,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 1.0000000000000138
+      },
+      "DetectorFrames": [
+        {
+          "DetectorName": "3 NSC_DETE",
+          "TotalPowerWatts": 0.39567837996055133
+        }
+      ]
+    },
+    {
+      "File": "Diffractives/Diffraction grating fringes.zmx",
+      "SourceRays": 50000,
+      "TotalBranchCount": 2000000,
+      "TotalSegmentCount": 7700000,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.0000000000007185,
+        "DetectorPowerWatts": 0.9184883119751586,
+        "AbsorbedPowerWatts": 0.00031390093140299514,
+        "EscapedPowerWatts": 0.08119471580289055,
+        "TruncatedPowerWatts": 3.071290430777408e-06,
+        "AccountedPowerWatts": 0.9999999999998829
+      },
+      "DetectorFrames": [
+        {
+          "DetectorName": "3 NSC_DETE",
+          "TotalPowerWatts": 0.9184883119756538
+        }
+      ]
+    },
+    {
+      "File": "Ray splitting/Ronchi test.zmx",
+      "SourceRays": 300000,
+      "TotalBranchCount": 3900000,
+      "TotalSegmentCount": 18900000,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.0000000000045934,
+        "DetectorPowerWatts": 0,
+        "AbsorbedPowerWatts": 0.014553626671943478,
+        "EscapedPowerWatts": 0.9854463335913288,
+        "TruncatedPowerWatts": 3.97367429886347e-08,
+        "AccountedPowerWatts": 1.0000000000000153
+      },
+      "DetectorFrames": [
+        {
+          "DetectorName": "5 NSC_DETE",
+          "TotalPowerWatts": 0.9854463335913151
+        }
+      ]
+    },
+    {
+      "File": "Colorimetry/Example 3 Grating Splits up Color.ZMX",
+      "SourceRays": 1000000,
+      "TotalBranchCount": 5000000,
+      "TotalSegmentCount": 11000000,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.000000000007918,
+        "DetectorPowerWatts": 0.9899999999824545,
+        "AbsorbedPowerWatts": 0.009999999999948588,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 0.9999999999824031
+      },
+      "DetectorFrames": [
+        {
+          "DetectorName": "3 NSC_DETC",
+          "TotalPowerWatts": 0.9899999999999894
+        }
+      ]
+    }
+  ],
+  "SavedSourceRays": 2350000,
+  "SavedSegments": 51238541,
+  "MaximumPowerClosureWatts": 2.5515034529632885e-11,
+  "SourceSha256": {
+    "src/OpticalSystemDesign.Core/NonSequential/NonSequentialLambertianSettings.cs": "45eb965fc7b6b2dfabcb1b9cf2e75c60537daed4bd51429530117e8162ad2186",
+    "src/OpticalSystemDesign.Core/NonSequential/NonSequentialTracingEngine.SurfaceScattering.cs": "36ef2586d021c0e9d1370ef7fedd9deec0bef6709d804549535d18b22ffa5d16",
+    "src/OpticalSystemDesign.Core/NonSequential/NonSequentialTracingEngine.cs": "6145146fb05eea0d84b0b0bb70e80d0efc1a1c2e893b2f84d2b2eb1dd75a4cc6",
+    "src/OpticalSystemDesign.Core/NonSequential/NonSequentialTracingEngine.Boolean.cs": "c3cf614e734e60d7471d18d387a544e5b0fb6cd51224c86c4dd2b23cae73a04a",
+    "src/OpticalSystemDesign.Core/NonSequential/NonSequentialBoolean.cs": "b2d148489d7b8c7a36b7c34326359372e54011582bf7e6d2777fe02b62fdb8f4",
+    "src/OpticalSystemDesign.Core/NonSequential/NonSequentialDocument.cs": "bb68999f317304651caf4e60172083228a65ad90999fe5b575cfc843fa476ddf",
+    "src/OpticalSystemDesign.Core/NonSequential/NonSequentialSurfaceBsdf.cs": "a89afb2a22145c8d97d08b2a81951483ba44ca66196da8282769dd4b2f97d50e",
+    "src/OpticalSystemDesign.Core/NonSequential/NonSequentialRayDatabase.cs": "5f7f93ab699e2dabac58d2923a5ccb1d31307464ef773134098d7797bb311b0e",
+    "src/OpticalSystemDesign.Core/FileIO/ZemaxNonSequentialReader.Native.cs": "597171686b36882a165ec26c473712a807240224a8f1cf496f4173fee397441d",
+    "src/OpticalSystemDesign.Core/FileIO/ZemaxNonSequentialReader.Lambertian.cs": "90dd31d122f81f2b84c3e238d580f1944793e2653d8f6f119b8dc36616ca9d9c",
+    "src/OpticalSystemDesign.Core/Serialization/StarOptProjectStore.cs": "fb048189dc8303992f8fd44215a262dedf500a695f2262ef620b5bec5169a24a",
+    "labs/CameraImaging/src/OpticalSystemDesign.CameraImaging.Engine/DirectCameraScene.cs": "c734e416d59442d9e62164172330026cb65db7a525646e186f3d8ef375c31aeb",
+    "tests/OpticalSystemDesign.Tests/NonSequentialLambertianSplitTests.cs": "b8dbd67bb57a89f7c32d2cec8400437cf8fc84f2ce445978ac39fcbf32ed7257",
+    "tests/OpticalSystemDesign.Tests/NonSequentialLambertianPictureTests.cs": "e88270675725775b4d8460896e289bd80e6641b265514e1becb8dccc72e3c7ff"
+  }
+}

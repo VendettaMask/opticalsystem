@@ -170,7 +170,7 @@ internal static class NonSequentialVisualizationBuilder
     {
         OpticalSystemDesign.Core.NonSequential.MemsMirrorParameters => "MIRROR",
         OpticalSystemDesign.Core.NonSequential.BooleanSolidParameters boolean => boolean.Material,
-        OpticalSystemDesign.Core.NonSequential.LensArrayParameters array => document.ResolveLensMaterial((StandardLensParameters)document.Objects.Single(o=>o.Id==array.TemplateId).Parameters),
+        OpticalSystemDesign.Core.NonSequential.LensArrayParameters array => array.Material(document),
         OpticalSystemDesign.Core.NonSequential.TorusSurfaceParameters { Solid: true } value => value.Material,
         SphereParameters value => value.Material,
         CylinderParameters value => value.Material,

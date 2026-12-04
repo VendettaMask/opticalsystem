@@ -1,4 +1,6 @@
 # Generated presentation labels, controls, drawings and report templates. Arguments remain opaque data.
+反相灰度	Inverse grayscale	反転グレースケール
+面形导数目前支持标准面、Even/Odd Asphere、XY 多项式和不规则面。	Surface derivatives currently support standard, even/odd aspheric, XY polynomial and irregular surfaces.	面形状の微分は、現在、標準面、偶数・奇数非球面、XY多項式面および不規則面に対応しています。
 散射（表面与体内）	Scattering (surface and volume)	散乱（表面・体積）
 光栅频率 (线/μm)	Grating frequency (lines/μm)	格子周波数（本/μm）
 主衍射级次	Primary diffraction order	主回折次数
@@ -1529,6 +1531,10 @@ Z 方向个数	Z count	Z 方向の個数
 正在计算衍射…	Computing diffraction…	回折を計算中…
 正在计算偏振…	Computing polarization…	偏光を計算中…
 正在整理结果…	Preparing results…	結果を整理中…
+正在积分照度…	Integrating illumination…	照度を積分中…
+正在计算点扩散函数…	Computing point spread functions…	点像分布関数を計算中…
+正在合成图像…	Convolving image…	画像を畳み込み中…
+正在映射探测器…	Mapping detector…	検出器へマッピング中…
 {0} 当前步骤 {1}%（{2}/{3}）	{0} Current step {1}% ({2}/{3})	{0} 現在の工程 {1}%（{2}/{3}）
 中止	Stop	中止
 X 方向个数	Count in X	X 方向の個数
@@ -1620,3 +1626,41 @@ Tangential E, exp(+iωt)	Tangential E, exp(+iωt)	接線電場、exp(+iωt)	切�
 只调整画面中的代表光路数量，完整追迹与探测器结果保持不变。	Changes only the representative paths shown; complete tracing and detector results remain unchanged.	表示する代表光路の数のみを変更します。全追跡と検出器結果は変わりません。
 
 显示 {0}/{1} 条光路	Showing {0}/{1} paths	{0}/{1} 本の光路を表示
+梯度折射率分布	GRIN Profile	屈折率分布
+请选择梯度折射率材料的入口表面。	Select the entrance surface of a gradient-index material.	屈折率分布材料の入射面を選択してください。
+请选择有效的波长编号。	Select a valid wavelength number.	有効な波長番号を選択してください。
+请检查扫描范围、固定坐标、折射率范围和采样点数。	Check the scan range, fixed coordinates, index limits and sample count.	走査範囲、固定座標、屈折率範囲とサンプル数を確認してください。
+材料在所选截面没有有限正折射率。	The material has no finite positive index at the selected section.	選択した断面の材料に有限の正の屈折率がありません。
+扫描起点 (mm)	Scan start (mm)	走査始点 (mm)
+扫描终点 (mm)	Scan end (mm)	走査終点 (mm)
+非扫描轴 X 固定值 (mm)	Fixed X when not scanning X (mm)	X 以外の走査時の固定 X (mm)
+非扫描轴 Y 固定值 (mm)	Fixed Y when not scanning Y (mm)	Y 以外の走査時の固定 Y (mm)
+非扫描轴 Z 固定值 (mm)	Fixed Z when not scanning Z (mm)	Z 以外の走査時の固定 Z (mm)
+最小折射率（0 为自动）	Minimum index (0 = auto)	最小屈折率（0 = 自動）
+最大折射率（0 为自动）	Maximum index (0 = auto)	最大屈折率（0 = 自動）
+固定坐标	Fixed coordinates	固定座標
+近轴高斯光束数据	Paraxial Gaussian Beam Data	近軸ガウシアンビームデータ
+激光与光纤	Lasers and Fibers	レーザーとファイバー
+请选择有效的表面和波长编号。	Select valid surface and wavelength numbers.	有効な面と波長の番号を選択してください。
+光束半径 (mm)	Beam radius (mm)	ビーム半径 (mm)
+束腰半径 (mm)	Waist radius (mm)	ウエスト半径 (mm)
+束腰到表面 (mm)	Waist to surface (mm)	ウエストから面まで (mm)
+相位曲率半径 (mm)	Phase radius (mm)	位相曲率半径 (mm)
+半发散角 (rad)	Semi-divergence (rad)	半発散角 (rad)
+瑞利长度 (mm)	Rayleigh range (mm)	レイリー長 (mm)
+输入嵌入模束腰半径 (mm)	Input embedded waist radius (mm)	入力埋め込みモードのウエスト半径 (mm)
+面 1 到束腰 (mm)	Surface 1 to waist (mm)	面 1 からウエストまで (mm)
+M² 因子	M² factor	M² 係数
+嵌入基模	Embedded fundamental mode	埋め込み基本モード
+M² 缩放光束	M² scaled beam	M² スケーリングビーム
+光束	Beam	ビーム
+忽略源光纤	Ignore source fiber	光源ファイバーを無視
+源光纤数值孔径	Source fiber NA	光源ファイバー NA
+接收光纤数值孔径	Receiver fiber NA	受光ファイバー NA
+使用惠更斯积分	Use Huygens integral	ホイヘンス積分を使用
+理论最大耦合效率	Theoretical maximum coupling	理論最大結合効率
+重叠振幅实部	Overlap amplitude real part	重なり振幅の実部
+重叠振幅虚部	Overlap amplitude imaginary part	重なり振幅の虚部
+无透射功率，接收效率未定义。	Receiver efficiency is undefined without transmitted power.	透過パワーがないため受光効率は未定義です。
+原保存的光纤选项尚未完成核对，未计算耦合结果。	The original fiber options are unresolved; no coupling result was computed.	元のファイバー設定が未確認のため、結合結果は計算されません。
+近轴高斯束当前支持共轴透射系统；折叠反射系统尚未验证。	Paraxial Gaussian beams currently support coaxial transmission; folded reflective systems are unverified.	近軸ガウシアンビームは現在同軸透過系に対応し、折り返し反射系は未検証です。

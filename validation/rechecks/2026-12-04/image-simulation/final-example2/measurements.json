@@ -1,0 +1,159 @@
+{
+  "scope": "CPU, actual saved inputs; timings and full binary outputs; stack sampling is qualitative, not an exact phase-time attribution.",
+  "coreSha256": "955BCA5BF49E673B2FD480BD84F2505D30E8C542501A1EE798683D68BD024767",
+  "applicationSha256": "0A030A9A9F9C962C4925571FD4B88ECCCCEF70F87214B0A0D468422A330B71A8",
+  "profile": false,
+  "full": false,
+  "records": [
+    {
+      "file": "Image Simulation/Example 2, Double Gauss Experimental Arrangement.ZMX",
+      "id": "38141da5-5e07-4a93-be5f-253cc267a201",
+      "settings": {
+        "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+        "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+        "SourceFile": "D:\\optical system design\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images\\Demo picture -  640 x 480.bmp",
+        "PreviewReduction": "1",
+        "ImageWidth": "640",
+        "ImageHeight": "480",
+        "FieldHeight": "54.0",
+        "Oversampling": "\u65E0",
+        "SourceFlip": "\u65E0",
+        "GuardBand": "\u65E0",
+        "SourceRotation": "180\u00B0",
+        "WavelengthNumber": "RGB",
+        "FieldNumber": "1",
+        "NumRays": "32 x 32",
+        "PsfSize": "32 x 32",
+        "PsfGridColumns": "7",
+        "PsfGridRows": "7",
+        "UsePolarization": "false",
+        "AberrationMode": "\u884D\u5C04",
+        "ApplyFixedApertures": "true",
+        "RelativeIllumination": "true",
+        "DisplayAs": "\u4EFF\u771F\u56FE",
+        "Reference": "\u4E3B\u5149\u7EBF",
+        "ImageFlip": "\u65E0",
+        "PixelSize": "0.0",
+        "DetectorXPixels": "0",
+        "DetectorYPixels": "0",
+        "CompressFrame": "false",
+        "OutputFile": "",
+        "EigenPsfComponents": "3",
+        "DistortionGridSize": "9",
+        "DistortionPolynomialDegree": "5"
+      },
+      "config": {
+        "NumRays": 32,
+        "PsfSize": 32,
+        "PsfGridRows": 7,
+        "PsfGridColumns": 7,
+        "AberrationMode": "Diffraction",
+        "PreviewReduction": 1,
+        "OutputWidth": 0,
+        "OutputHeight": 0,
+        "PixelSizeMillimeters": 0,
+        "WavelengthsMicrometers": [
+          0.606,
+          0.535,
+          0.465
+        ]
+      },
+      "sourceStats": {
+        "Width": 640,
+        "Height": 480,
+        "Channels": 3,
+        "min": 0,
+        "max": 1,
+        "distinct": 256
+      },
+      "seconds": 22.5132041,
+      "cpuSeconds": 53.140625,
+      "allocatedBytes": 851786800,
+      "raySubmissions": 13758965,
+      "progress": [
+        {
+          "seconds": 0.1562456,
+          "Stage": 5,
+          "Completed": 0,
+          "Total": 25
+        },
+        {
+          "seconds": 1.606484,
+          "Stage": 5,
+          "Completed": 1,
+          "Total": 25
+        },
+        {
+          "seconds": 2.8194005,
+          "Stage": 5,
+          "Completed": 5,
+          "Total": 25
+        },
+        {
+          "seconds": 4.2002736,
+          "Stage": 5,
+          "Completed": 8,
+          "Total": 25
+        },
+        {
+          "seconds": 5.4626226,
+          "Stage": 5,
+          "Completed": 13,
+          "Total": 25
+        },
+        {
+          "seconds": 6.5488532,
+          "Stage": 5,
+          "Completed": 17,
+          "Total": 25
+        },
+        {
+          "seconds": 7.881308,
+          "Stage": 5,
+          "Completed": 18,
+          "Total": 25
+        },
+        {
+          "seconds": 9.1476793,
+          "Stage": 5,
+          "Completed": 20,
+          "Total": 25
+        },
+        {
+          "seconds": 11.6776927,
+          "Stage": 5,
+          "Completed": 22,
+          "Total": 25
+        },
+        {
+          "seconds": 16.6118902,
+          "Stage": 5,
+          "Completed": 24,
+          "Total": 25
+        },
+        {
+          "seconds": 22.405984,
+          "Stage": 5,
+          "Completed": 25,
+          "Total": 25
+        },
+        {
+          "seconds": 22.4136563,
+          "Stage": 0,
+          "Completed": 0,
+          "Total": 0
+        },
+        {
+          "seconds": 22.4154223,
+          "Stage": 6,
+          "Completed": 0,
+          "Total": 49
+        }
+      ],
+      "samples": [],
+      "result": null,
+      "error": "OpticalSystemDesign.Core.Raytrace.RayAimingException: Ray aiming did not converge at stop surface 7 after 16 iterations; residual=0.27158 mm.\r\n   at OpticalSystemDesign.Core.Raytrace.RayGenerator.AimFiniteRayAtStop(Vector3D origin, Vector3D direction, Double normalizedPupilX, Double normalizedPupilY, Double wavelengthNanometers, Nullable\u00601 paraxialStopTarget, FieldRayContext fieldRayContext) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Raytrace\\RayGenerator.cs:line 818\r\n   at OpticalSystemDesign.Core.Raytrace.RayGenerator.CreateRay(Double fieldX, Double fieldY, Double normalizedPupilX, Double normalizedPupilY, Double apertureRadius, Double wavelengthNanometers, Double intensity, Nullable\u00601 realImageLaunch, Boolean aimAtStop, Nullable\u00601 paraxialStopTarget, FieldRayContext fieldRayContext) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Raytrace\\RayGenerator.cs:line 442\r\n   at OpticalSystemDesign.Core.Raytrace.RayGenerator.GenerateAtPhysicalFieldCore(Double fieldX, Double fieldY, Double normalizedPupilX, Double normalizedPupilY, Double wavelengthMicrometers, Boolean aimAtStop, Nullable\u00601 resolvedRealImageLaunch, Boolean allowOutsideUnitPupil) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Raytrace\\RayGenerator.cs:line 203\r\n   at OpticalSystemDesign.Core.Raytrace.RayGenerator.GenerateGeneric(Double normalizedFieldX, Double normalizedFieldY, Double normalizedPupilX, Double normalizedPupilY, Double wavelengthMicrometers, Boolean aimAtStop, Nullable\u00601 resolvedRealImageLaunch, Boolean allowOutsideUnitPupil) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Raytrace\\RayGenerator.cs:line 158\r\n   at OpticalSystemDesign.Core.Analysis.DiffractionEngine.TryWorkingPupilDirections(Optic optic, ValueTuple\u00602 field, Wavelength wavelength, Boolean aimAtStop, Double pupilZone, Vector3D[]\u0026 directions) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\DiffractionEngine.cs:line 2202\r\n   at OpticalSystemDesign.Core.Analysis.DiffractionEngine.TryWorkingFNumbersAtPupilZone(Optic optic, ValueTuple\u00602 field, Wavelength wavelength, Boolean aimAtStop, WorkingApertureReduction reduction, Double pupilZone, ValueTuple\u00602\u0026 axes, Boolean strict) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\DiffractionEngine.cs:line 2140\r\n   at OpticalSystemDesign.Core.Analysis.DiffractionEngine.TryWorkingFNumbers(Optic optic, ValueTuple\u00602 field, Wavelength wavelength, Boolean aimAtStop, WorkingApertureReduction reduction, ValueTuple\u00602\u0026 axes) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\DiffractionEngine.cs:line 2106\r\n   at OpticalSystemDesign.Core.Analysis.DiffractionEngine.WorkingFNumbers(Optic optic, ValueTuple\u00602 field, Wavelength wavelength, Boolean aimAtStop, WorkingApertureReduction reduction, Boolean strictFullPupil) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\DiffractionEngine.cs:line 2087\r\n   at OpticalSystemDesign.Core.Analysis.DiffractionEngine.WorkingFNumbers(Optic optic, ValueTuple\u00602 field, Wavelength wavelength, Boolean aimAtStop, Boolean zemaxDirectionalAverage, Boolean strictFullPupil) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\DiffractionEngine.cs:line 2072\r\n   at OpticalSystemDesign.Core.Analysis.DiffractionEngine.WorkingFNumber(Optic optic, ValueTuple\u00602 field, Wavelength wavelength, Boolean aimAtStop) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\DiffractionEngine.cs:line 2052\r\n   at OpticalSystemDesign.Core.Analysis.ImageSimulationEngine.SamplePsfGrid(Optic optic, Wavelength wavelength, ImageSimulationConfig config, Double halfFieldX, Double halfFieldY, Double pixelPitch, Double[,] fieldWeights) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\ImageSimulationEngine.cs:line 731\r\n   at OpticalSystemDesign.Core.Analysis.ImageSimulationEngine.GenerateBasis(Optic optic, Wavelength wavelength, ImageSimulationConfig config, Double halfFieldX, Double halfFieldY, Double pixelPitch, Double[,] fieldWeights) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\ImageSimulationEngine.cs:line 809\r\n   at OpticalSystemDesign.Core.Analysis.ImageSimulationEngine.Simulate(Optic optic, RgbImage source, ImageSimulationConfig config) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\ImageSimulationEngine.cs:line 329\r\n   at OpticalSystemDesign.Core.Analysis.ImageSimulationAnalysis.GenerateData() in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\Extended\\ImageAndPolarizationAnalyses.cs:line 62\r\n   at OpticalSystemDesign.Core.Analysis.BaseAnalysis.GenerateData(CancellationToken cancellationToken) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Core\\Analysis\\BaseAnalysis.cs:line 24\r\n   at OpticalSystemDesign.Application.Runtime.WorkbenchRuntime.BuildAnalysisData(String analysisName, IReadOnlyDictionary\u00602 settings, CancellationToken cancellationToken) in D:\\optical system design\\opticalsystem\\src\\OpticalSystemDesign.Application\\Runtime\\WorkbenchRuntime.Analysis.cs:line 165\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\optical system design\\opticalsystem\\tools\\diagnostics\\ImageSimulationRecheck20261204\\Program.cs:line 73",
+      "timedOut": false
+    }
+  ]
+}

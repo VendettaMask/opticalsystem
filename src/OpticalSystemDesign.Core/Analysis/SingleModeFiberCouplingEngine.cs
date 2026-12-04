@@ -15,6 +15,7 @@ public sealed record SingleModeFiberCouplingSettings(int Sampling = 32, int Wave
 
 public sealed record SingleModeFiberCouplingResult(Complex Amplitude, double SystemEfficiency)
 {
+    public double TheoreticalMaximumCoupling { get; init; }
     public double TotalCoupling => Amplitude.Magnitude * Amplitude.Magnitude;
     public double ReceiverEfficiency => SystemEfficiency > 0 ? TotalCoupling / SystemEfficiency
         : throw new InvalidOperationException("Receiver efficiency is undefined without transmitted power.");
@@ -109,11 +110,14 @@ public static class SingleModeFiberCouplingEngine
             }
             return Math.Abs(fine);
         }
-        double input = 0, transmittedPower = 0; var amplitude = Complex.Zero;
+        double input = 0, transmittedPower = 0, unaberratedAmplitude = 0; var amplitude = Complex.Zero;
         var receiverNa = settings.ReceiverNumericalAperture;
         var receiverConstant = Math.Sqrt(2 / Math.PI) / receiverNa;
-        foreach (var pupil in ApertureSampler.GenerateHuygensGaussianQuadrature(settings.Sampling))
+        var pupils = ApertureSampler.GenerateHuygensGaussianQuadrature(settings.Sampling);
+        ComputationProgress.Report(ComputationStage.RayTracing, 0, pupils.Count);
+        for (var pupilIndex = 0; pupilIndex < pupils.Count; pupilIndex++)
         {
+            var pupil = pupils[pupilIndex];
             ComputationCancellation.ThrowIfCancellationRequested();
             var x = pupil.X; var y = pupil.Y; var area = Math.PI * pupil.Weight;
             var launch = Launch(x, y);
@@ -126,7 +130,8 @@ public static class SingleModeFiberCouplingEngine
             if (!double.IsFinite(density) || density < 0) throw new InvalidOperationException("Invalid fiber source power.");
             input += density * area;
             var ray = Image(launch, out var inside);
-            if (!inside || density == 0) continue;
+            if (!inside || density == 0)
+            { ComputationProgress.Report(ComputationStage.RayTracing, pupilIndex + 1, pupils.Count); continue; }
             transmittedPower += density * area;
             var (ru, rv) = ImageAngles(ray);
             var projection = settings.Huygens ? GaussianProjection(ru / receiverNa) * GaussianProjection(rv / receiverNa)
@@ -136,15 +141,21 @@ public static class SingleModeFiberCouplingEngine
             var delta = chief.Position - ray.Position;
             var phasePath = (Path(ray) - chiefPath) + imageIndex * Dot(delta, ray.Direction);
             var (sin, cos) = Math.SinCos(k * phasePath);
-            amplitude += new Complex(cos, sin) * (Math.Sqrt(density * Jacobian(x, y, false)) * area * receiverConstant * projection);
+            var overlap = Math.Sqrt(density * Jacobian(x, y, false)) * area * receiverConstant * projection;
+            amplitude += new Complex(cos, sin) * overlap;
+            unaberratedAmplitude += overlap;
+            ComputationProgress.Report(ComputationStage.RayTracing, pupilIndex + 1, pupils.Count);
         }
         var normalization = settings.IgnoreSource ? input : 1;
         if (!double.IsFinite(input) || input <= 0 || !double.IsFinite(normalization) || normalization <= 0)
             throw new InvalidOperationException("No resolved positive fiber input power; increase sampling if the source mode is narrower than the pupil nodes.");
         amplitude /= Math.Sqrt(normalization);
-        var result = new SingleModeFiberCouplingResult(amplitude, transmittedPower / normalization);
+        var result = new SingleModeFiberCouplingResult(amplitude, transmittedPower / normalization)
+        { TheoreticalMaximumCoupling = unaberratedAmplitude * unaberratedAmplitude / normalization };
         if (!double.IsFinite(result.TotalCoupling) || result.TotalCoupling > result.SystemEfficiency * 1.01 + 1e-12)
             throw new InvalidOperationException("Fiber overlap exceeds transmitted power; increase pupil sampling or check pupil-map eligibility.");
+        if (!double.IsFinite(result.TheoreticalMaximumCoupling) || result.TheoreticalMaximumCoupling > result.SystemEfficiency * 1.01 + 1e-12)
+            throw new InvalidOperationException("Theoretical fiber overlap exceeds transmitted power; increase pupil sampling or check pupil-map eligibility.");
         return result;
     }
 

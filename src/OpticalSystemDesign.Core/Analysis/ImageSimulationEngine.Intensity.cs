@@ -44,13 +44,17 @@ public static partial class ImageSimulationEngine
         // Component reconstruction plus the mean and normalized scatter passes.
         AnalysisResourceLimits.ValidateIntensityWork(width, height, kernelWidth, kernelHeight, eigenPsfs.Count);
         var anchorX = PsfCenterColumn(kernelWidth, angularRaster);
+        using var progress = ComputationProgress.BeginPhase(ComputationStage.Convolution, height);
         if (AnalysisGpuSession.Current is { } gpu && meanPsf.Length <= 4096
             && HasDenseConvolutionWork(source, meanPsf.Length * (1 + eigenPsfs.Count)))
         {
             var bytes = sizeof(double) * (4L * source.Length + coefficientMaps.LongLength + (1L + eigenPsfs.Count) * meanPsf.Length);
             PsfIntensityConvolutionResult? accelerated = null;
             if (gpu.TryExecute(bytes, device => accelerated = device.Convolve(source, eigenPsfs, coefficientMaps, meanPsf, anchorX)))
+            {
+                progress.Complete();
                 return accelerated!;
+            }
         }
         var output = new double[height, width];
         // Kernels are reconstructed in row-major order. Only identically zero taps in the
@@ -105,6 +109,7 @@ public static partial class ImageSimulationEngine
                         output[targetY, targetX] += sourcePower * (kernel[tap] / positiveMass);
                 }
             }
+            progress.CompleteOne();
         }
         return new PsfIntensityConvolutionResult(output, corrected, maximumNegativeMass);
     }

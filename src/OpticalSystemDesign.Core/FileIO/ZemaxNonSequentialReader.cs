@@ -223,8 +223,8 @@ public static partial class ZemaxNonSequentialReader
         if (waves.Count == 0 || waves.Keys.Where((n, i) => n != i + 1).Any() || primary < 1 || primary > waves.Count)
             issues.Add(new(0, null, "Wavelengths", "波长表缺失、编号不连续或主波长无效。"));
         var references = objects.SelectMany(o => o.Records).Where(r => r.Keyword == "NSOA"
-            || r.Keyword == "NSOH" && r.Values[0] is "NSC_POBJ" or "NSC_SIES" or "NSC_SLID" or "NSC_SFIL" or "NSC_CAD" or "NSC_STL" or "NSC_TFRA" or "NSC_TFTO" or "NSC_TFRR")
-            .SelectMany(r => r.Keyword == "NSOH" ? r.Values.Skip(3) : r.Values).Where(IsAsset).Distinct(StringComparer.OrdinalIgnoreCase)
+            || r.Keyword == "NSOH" && r.Values[0] is "NSC_POBJ" or "NSC_SIES" or "NSC_SLID" or "NSC_SFIL" or "NSC_CAD" or "NSC_STL" or "NSC_TFRA" or "NSC_TFTO" or "NSC_TFRR" or "NSC_EXTR")
+            .SelectMany(r => r.Keyword == "NSOH" ? new[] { string.Join(" ", r.Values.Skip(3)) } : r.Values).Where(IsAsset).Distinct(StringComparer.OrdinalIgnoreCase)
             .ToArray();
         var contents = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         var refs = new List<ZemaxNscAsset>();

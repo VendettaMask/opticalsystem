@@ -61,7 +61,28 @@ public sealed record NonSequentialSurfaceBsdf(NonSequentialBsdfKind Kind, double
         var y = BsdfContext.Unit(BsdfContext.Cross(Math.Abs(x.Z) < .9 ? new(0, 0, 1) : new Vector3D(0, 1, 0), x));
         return (BsdfContext.Unit(document.ToWorldDirection(objectId, x)), BsdfContext.Unit(document.ToWorldDirection(objectId, y)));
     }
-    public static string? Protocol(NonSequentialDocument document) => document.Objects.Any(o => o.Enabled && o.SurfaceBsdf?.MeasuredData?.ComputationProtocol == MeasuredBsdfData.AbsoluteRbfXyzProtocol)
+    public static string? Protocol(NonSequentialDocument document)
+    {
+        var basis = BaseProtocol(document);
+        return NonSequentialLambertianSettings.RequiresSurfaceTransport57(document)
+            ? basis is null ? "FaceLambertian/1" : basis + "+FaceLambertian/1" : basis;
+    }
+    internal static bool IsSupportedProtocol(string? protocol)
+    {
+        if (protocol == "FaceLambertian/1") return true;
+        if (protocol?.EndsWith("+FaceLambertian/1", StringComparison.Ordinal) == true)
+        {
+            protocol = protocol[..^"+FaceLambertian/1".Length];
+            if (protocol.Length == 0) return false;
+        }
+        return protocol is null or "LambertianReflection/1" or "MeasuredBsdfGrid/1" or "MeasuredBsdfGrid/2"
+            or "MeasuredBsdfGrid/3" or "MeasuredBsdfGrid/4" or "MeasuredBsdfGrid/5" or "MeasuredBsdfGrid/6"
+            or "MeasuredBsdfGrid/7" or "MeasuredBsdfGrid/8" or "MeasuredBsdfGrid/9" or "MeasuredBsdfGrid/10" or "MeasuredBsdfGrid/11";
+    }
+    internal static bool AllowsDiffuseTransmission(string? protocol) => IsSupportedProtocol(protocol)
+        && protocol is not null && protocol != "LambertianReflection/1";
+
+    private static string? BaseProtocol(NonSequentialDocument document) => document.Objects.Any(o => o.Enabled && o.SurfaceBsdf?.MeasuredData?.ComputationProtocol == MeasuredBsdfData.AbsoluteRbfXyzProtocol)
         ? MeasuredBsdfData.AbsoluteRbfXyzProtocol : document.Objects.Any(o => o.Enabled && o.SurfaceBsdf?.MeasuredData?.ComputationProtocol == MeasuredBsdfData.LogInterpolationProtocol)
         ? MeasuredBsdfData.LogInterpolationProtocol : document.Objects.Any(o => o.Enabled && o.SurfaceBsdf?.MeasuredData?.ComputationProtocol == MeasuredBsdfData.PolarSupportProtocol)
         ? MeasuredBsdfData.PolarSupportProtocol : document.Objects.Any(o => o.Enabled && o.SurfaceBsdf?.MeasuredData?.ComputationProtocol == MeasuredBsdfData.PositiveXyzProtocol)

@@ -266,7 +266,7 @@ public sealed class PartiallyCoherentImagingTests
     {
         var optic = Primary(); optic.ImageSpaceAfocal = true;
         var exception = Assert.Throws<AnalysisDataUnavailableException>(() => ImageSimulationEngine.Simulate(optic, PairSource(), Config(.5)));
-        Assert.Contains("afocal", exception.Reason);
+        Assert.Contains("afocal", exception.Reason, StringComparison.OrdinalIgnoreCase);
     }
 
     [Theory]

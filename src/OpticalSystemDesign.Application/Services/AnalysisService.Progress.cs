@@ -31,6 +31,10 @@ internal sealed partial class AnalysisService
                     ComputationStage.Diffraction => AnalysisComputationStage.Diffraction,
                     ComputationStage.Polarization => AnalysisComputationStage.Polarization,
                     ComputationStage.PreparingResults => AnalysisComputationStage.PreparingResults,
+                    ComputationStage.Illumination => AnalysisComputationStage.Illumination,
+                    ComputationStage.PointSpreadFunctions => AnalysisComputationStage.PointSpreadFunctions,
+                    ComputationStage.Convolution => AnalysisComputationStage.Convolution,
+                    ComputationStage.Distortion => AnalysisComputationStage.Distortion,
                     _ => AnalysisComputationStage.Computing
                 };
                 target.Report(new(stage, value.Completed, value.Total));

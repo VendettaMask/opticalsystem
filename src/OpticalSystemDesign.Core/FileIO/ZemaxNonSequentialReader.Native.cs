@@ -107,9 +107,13 @@ public static partial class ZemaxNonSequentialReader
                 var bulk = ReadBulkScatter(rows, ZemaxZmxReader.MillimetersPerUnit(unit));
                 var scatterRows = rows.Where(r => r.Keyword == "NSCS" && r.Values.Count >= 3 && r.Values[0] == "2" && r.Values[2] != "0").ToArray();
                 var execution = records.FirstOrDefault(r => r.Keyword == "NSCD");
+                var physicalLambertian = pureNonSequential ? scatterRows.Where(r => r.Values is { Count: 10 } v
+                    && v[2] == "1" && Number(v[4]) == 0 && v.Skip(6).All(s => Number(s) == 0)
+                    && LambertianPhysicalFaces(source.Type, Integer(v[1])) is not null).ToHashSet() : [];
                 var savedLambertian = pureNonSequential && execution?.Values[8] == "0"
                     ? scatterRows.Where(r => r.Values is { Count: 10 } v && v[2] == "1" && Number(v[4]) == 0
                         && v.Skip(6).All(s => Number(s) == 0)).ToHashSet() : [];
+                if (savedLambertian.Except(physicalLambertian).Any()) physicalLambertian.Clear();
                 var diffuse = scatterRows.Length > 0 && source.Type is "NSC_SPHE" or "NSC_SSUR" or "NSC_ANNU" or "NSC_RECT" or "NSC_ELLI"
                     && rows.Single(r => r.Keyword == "NSOP").Values.ElementAtOrDefault(6) == "MIRROR"
                     && scatterRows[0].Values is { Count: 10 } v && v[1] == "0" && v[2] == "1" && Number(v[3]) == 1
@@ -121,8 +125,8 @@ public static partial class ZemaxNonSequentialReader
                     && execution is not null && (execution.Values[7] == "0" || execution.Values[8] == "0");
                 foreach (var row in rows.Where(r => r.Keyword is not ("NSOH" or "NSOP" or "NSOD")))
                     if (!(diffuse && scatterRows.Contains(row)) && !gaussian.Rows.Contains(row) && !diffraction.Rows.Contains(row)
-                        && !emptyDiffraction.Contains(row) && !bulk.Rows.Contains(row) && !savedLambertian.Contains(row)
-                        && !(source.Type == "NSC_NATB" && IsNativeBooleanCadRow(row))
+                        && !emptyDiffraction.Contains(row) && !bulk.Rows.Contains(row) && !savedLambertian.Contains(row) && !physicalLambertian.Contains(row)
+                        && !(source.Type is "NSC_NATB" or "NSC_COMB" && IsNativeBooleanCadRow(row))
                         && !(pureNonSequential && source.Type is "NSC_POBJ" or "NSC_SLEN" or "NSC_DGRL" or "NSC_LET2" && IsIdealCoatingRow(row)))
                         CheckNativeProperty(row, source.Number, issues);
                 var pose = rows.Single(r => r.Keyword == "NSOP");
@@ -132,7 +136,7 @@ public static partial class ZemaxNonSequentialReader
                     Number(poseValues[3]), Number(poseValues[4]), Number(poseValues[5])) { IntrinsicXyz = true };
                 var parent = source.ReferenceObject == 0 ? Coordinates.CoordinateSystem.Global : objects[source.ReferenceObject - 1].GroupPose;
                 source = objects[i] = source with { GroupPose = parent is null ? null : local.MoveWithFrame(Coordinates.CoordinateSystem.Global, parent) };
-                if (scale != 1 && source.Type is not ("NSC_SSUR" or "NSC_ANNU" or "NSC_ELLI" or "NSC_CONE" or "NSC_CPIP" or "NSC_NULL" or "NSC_SHLX" or "NSC_SRAY" or "NSC_DMDT" or "NSC_STUB" or "NSC_TSUR" or "NSC_VSRR" or "NSC_VSRE" or "NSC_VSRC" or "NSC_ASUR" or "NSC_LET2"))
+                if (scale != 1 && source.Type is not ("NSC_SSUR" or "NSC_ANNU" or "NSC_ELLI" or "NSC_CONE" or "NSC_CPIP" or "NSC_NULL" or "NSC_SHLX" or "NSC_SRAY" or "NSC_DMDT" or "NSC_STUB" or "NSC_TSUR" or "NSC_VSRR" or "NSC_VSRE" or "NSC_VSRC" or "NSC_ASUR" or "NSC_LET2" or "NSC_EXTR"))
                 {
                     issues.Add(new(header.Line, source.Number, "Units", $"该对象类型尚未支持 {unit} 到 mm 的单位换算。"));
                     continue;
@@ -205,12 +209,23 @@ public static partial class ZemaxNonSequentialReader
                         throw new NotSupportedException("环面薄壳当前支持零旋转半径、无多项式项的反射或吸收柱面。");
                     mapped=NativeObject(new CylindricalSurfaceParameters(P(6)*scale,P(7),P(1)*scale,P(2)*scale,behavior),NonSequentialObjectKind.CylindricalSurface);
                 }
-                else if (source.Type == "NSC_NATB")
+                else if (source.Type is "NSC_NATB" or "NSC_COMB")
                 {
-                    if(!pureNonSequential||!parameters.Keys.Order().SequenceEqual(new[]{1}.Concat(Enumerable.Range(5,10)))
-                        ||P(1)!=Math.Truncate(P(1))||P(1) is <0 or >6)throw new NotSupportedException("该组合实体定义尚未支持。");
+                    var cad=source.Type=="NSC_COMB";
+                    if(!pureNonSequential||P(1)!=Math.Truncate(P(1))||P(1) is <0 or >6)
+                        throw new NotSupportedException("该组合实体定义尚未支持。");
+                    if(cad)
+                    {
+                        if(parameters.Keys.Any(n=>n<1||n>22)||P(3)!=Math.Truncate(P(3))||P(3) is <1 or >3
+                            ||new[]{4,5,6}.Any(n=>P(n)<1||P(n)>1_000_000||P(n)!=Math.Truncate(P(n)))
+                            ||new[]{2,7,8,9,10,11,12}.Any(n=>parameters.GetValueOrDefault(n)!=0))
+                            throw new NotSupportedException("该 CAD 布尔设置不能由精确原生父几何重建。");
+                    }
+                    else if(!parameters.Keys.Order().SequenceEqual(new[]{1}.Concat(Enumerable.Range(5,10))))
+                        throw new NotSupportedException("该组合实体定义尚未支持。");
                     var parents=new List<Guid>();var ended=false;
-                    for(var n=5;n<=14;n++)
+                    var firstParent=cad?13:5;
+                    for(var n=firstParent;n<firstParent+10;n++)
                     {
                         if(P(n)==0){ended=true;continue;}
                         if(ended||P(n)!=Math.Truncate(P(n)))throw new InvalidDataException("组合实体父对象编号无效。");
@@ -219,7 +234,9 @@ public static partial class ZemaxNonSequentialReader
                             throw new InvalidDataException("组合实体需要前面的已映射父对象。");
                         parents.Add(template.Id);
                     }
-                    mapped=NativeObject(new BooleanSolidParameters(string.Join(" ",header.Values.Skip(3)),parents,Medium(),behavior),NonSequentialObjectKind.BooleanSolid);
+                    mapped=NativeObject(new BooleanSolidParameters(string.Join(" ",header.Values.Skip(3)),parents,Medium(),behavior,cad),NonSequentialObjectKind.BooleanSolid);
+                    if(cad)issues.Add(new(header.Line,source.Number,"AnalyticBooleanReconstruction",
+                        "使用精确的平面／球面原生父几何重建布尔实体；保留 CAD 拟合与加速参数，不调用 NURBS 内核。",false));
                 }
                 else if(source.Type == "NSC_EXTR")
                 {
@@ -228,7 +245,7 @@ public static partial class ZemaxNonSequentialReader
                     var reference=rows.FirstOrDefault(r=>r.Keyword=="NSOA")?.Values.ElementAtOrDefault(1)
                         ??string.Join(" ",header.Values.Skip(3));
                     if(!contents.TryGetValue(reference,out var data))throw new InvalidDataException("拉伸体缺少轮廓文件。");
-                    var mesh=ExtrudedPolygonMesh(ReadPolygonAperture(data,retainOrigin:true),P(1),P(2),P(3),P(6),P(7));
+                    var mesh=ExtrudedPolygonMesh(ReadPolygonAperture(data),P(1)*scale,P(2)*scale,P(3)*scale,P(6)*scale,P(7)*scale);
                     mapped=NativeObject(new MeshObjectParameters(RegisterMesh(mesh),behavior,Medium()));
                 }
                 else if (source.Type == "NSC_ARRA")
@@ -414,7 +431,8 @@ public static partial class ZemaxNonSequentialReader
                             new Phase.NormalizedRadialPhaseProfile(P(11), Enumerable.Range(13, (int)count).Select(P).ToArray(), checked((int)P(10))));
                     }
                     if (source.Type == "NSC_SLEN" && parameters.Count != 9 || P(3) <= 0 || P(8) <= 0 || P(4) < P(3) || P(9) < P(8)
-                        || behavior != NonSequentialSurfaceBehavior.Refractive&&(!pureNonSequential||source.Type!="NSC_SLEN"))
+                        || behavior != NonSequentialSurfaceBehavior.Refractive&&(!pureNonSequential
+                            ||source.Type!="NSC_SLEN"&&!(source.Type=="NSC_DGRL"&&behavior==NonSequentialSurfaceBehavior.Reflective)))
                         throw new InvalidDataException("标准透镜的口径无效、超半球或反射/吸收材料尚未映射。");
                     mapped = behavior!=NonSequentialSurfaceBehavior.Refractive||P(4) == P(9) || P(3) != P(4) || P(8) != P(9)
                         ? NativeObject(new StandardLensParameters(P(1), P(6), P(2), P(7), P(5), P(4), Medium(),
@@ -540,7 +558,11 @@ public static partial class ZemaxNonSequentialReader
                     mapped = mapped with { SurfaceBsdf = new NonSequentialSurfaceBsdf(NonSequentialBsdfKind.LambertianReflection, 1) };
                 if (gaussian.Model is not null && mapped is not null)
                     mapped = mapped with { Parameters = mapped.Parameters with { GaussianScattering = gaussian.Model } };
-                if (!diffuse && savedLambertian.Count > 0 && mapped is not null)
+                if (!diffuse && physicalLambertian.Count > 0 && mapped is not null)
+                    mapped = mapped with { Parameters = mapped.Parameters with { LambertianSettings = new(physicalLambertian.SelectMany(r =>
+                        LambertianPhysicalFaces(source.Type, Integer(r.Values[1]))!.Select(face =>
+                            new NonSequentialLambertianFace(face, Number(r.Values[3]), Integer(r.Values[5])))).ToArray(), true) } };
+                else if (!diffuse && savedLambertian.Count > 0 && mapped is not null)
                     mapped = mapped with { Parameters = mapped.Parameters with { LambertianSettings = new(savedLambertian.Select(r =>
                         new NonSequentialLambertianFace(Integer(r.Values[1]), Number(r.Values[3]), Integer(r.Values[5]))).ToArray()) } };
                 if (mapped is not null && bulk.Model is not null)
@@ -587,25 +609,7 @@ public static partial class ZemaxNonSequentialReader
     // Retain the complete record in provenance; accept only this verified inactive optical-property form.
     private static bool IsNativeBooleanCadRow(ZemaxNscRecord row)=>row.Keyword=="NSCS"
         &&row.Values is ["37",var chord,"2",var angle,"0","1",var unity,var zero,"0"]
-        &&Number(chord)>0&&Number(angle)==10&&Number(unity)==1&&Number(zero)==0;
-
-    private static NonSequentialMeshAsset ExtrudedPolygonMesh(IReadOnlyList<NscApertureVertex> polygon,double length,double sx,double sy,double dx,double dy)
-    {
-        if(polygon.Count is <3 or >256||new[]{length,sx,sy}.Any(v=>!double.IsFinite(v)||v<=0)
-            ||!double.IsFinite(dx)||!double.IsFinite(dy))throw new InvalidDataException("拉伸轮廓或尺寸无效。");
-        var p=polygon.ToArray();
-        double Cross(NscApertureVertex a,NscApertureVertex b,NscApertureVertex c)=>(b.X-a.X)*(c.Y-b.Y)-(b.Y-a.Y)*(c.X-b.X);
-        var area=p.Select((a,i)=>a.X*p[(i+1)%p.Length].Y-a.Y*p[(i+1)%p.Length].X).Sum();
-        if(area<0)Array.Reverse(p);
-        if(Enumerable.Range(0,p.Length).Any(i=>Cross(p[i],p[(i+1)%p.Length],p[(i+2)%p.Length])<=0))
-            throw new NotSupportedException("拉伸体当前需要单一严格凸的直线多边形轮廓。");
-        var vertices=p.Select(v=>new Vector3D(v.X*sx,v.Y*sy,0))
-            .Concat(p.Select(v=>new Vector3D(v.X*sx+dx,v.Y*sy+dy,length))).ToArray();
-        var count=p.Length;var triangles=new List<NonSequentialMeshTriangle>();
-        for(var i=1;i<count-1;i++){triangles.Add(new(0,i+1,i,1));triangles.Add(new(count,count+i,count+i+1,2));}
-        for(var i=0;i<count;i++){var next=(i+1)%count;triangles.Add(new(i,next,count+next,3));triangles.Add(new(i,count+next,count+i,3));}
-        return NonSequentialStlImporter.FromGeometry(vertices,triangles,"Extruded polygon","UDA/linear-prism/1");
-    }
+        &&Number(chord)>=0&&Number(angle)==10&&Number(unity)==1&&Number(zero)==0;
 
     private static void CheckNativeProperty(ZemaxNscRecord row, int number, List<ZemaxNscDiagnostic> issues)
     {
@@ -619,8 +623,8 @@ public static partial class ZemaxNonSequentialReader
             var known = v[0] switch
             {
                 "1" => v.Count == 3 && v[2] is "_NONE_" or "",
-                "2" => v.Count >= 6 && v[2] == "0" && Number(v[3]) == 0 && Number(v[4]) == 0
-                    && Integer(v[5]) is >= 1 and <= 1_000_000 && v.Skip(6).All(s => Number(s) == 0),
+                "2" => v.Count >= 6 && v[2] == "0" && Number(v[3]) is >= 0 and <= 1 && Number(v[4]) == 0
+                    && Integer(v[5]) is >= 0 and <= 1_000_000 && v.Skip(6).All(s => Number(s) == 0),
                 "4" => v.Count == 11 && v[2] == "0" && v[3] == "0" && v[4] is "0" or "2" && v[5] == "0" && v[6] == "0" && v[7] == "0" && v[8] == "1" && v[9] == "0" && v[10] == "0",
                 "6" => v.Count == 12 && Number(v[7]) >= 0 && v.Skip(8).Take(2).All(s => Number(s) == 0)
                     && v[10] is "0" or "1" && v[11] == "0",

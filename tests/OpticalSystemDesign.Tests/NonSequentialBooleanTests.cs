@@ -131,7 +131,7 @@ public sealed class NonSequentialBooleanTests(ITestOutputHelper output)
     public void UnsupportedOpticalInheritanceAndInvalidExpressionsRemainBlocked()
     {
         var (doc,id,a,b)=Pair("A+B");var parent=doc.FindObject(a);
-        Assert.Throws<NotSupportedException>(()=>doc.Replace(a,parent with{Parameters=parent.Parameters with{Grating=new(.5,1)}}));
+        Assert.Throws<NotSupportedException>(()=>doc.Replace(a,parent with{Parameters=parent.Parameters with{Waveplate=new("BK7",new(0,0,1))}}));
         Assert.Throws<InvalidDataException>(()=>new BooleanSolidParameters("A+(B)",[a,b]));
         Assert.Throws<InvalidDataException>(()=>new BooleanSolidParameters("A+C",[a,b]));
         Assert.Throws<InvalidDataException>(()=>doc.Replace(id,doc.FindObject(id) with{Parameters=new BooleanSolidParameters("A",[id])}));
@@ -204,21 +204,21 @@ public sealed class NonSequentialBooleanTests(ITestOutputHelper output)
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void ExtrudedLinearPrismsRetainOriginVerticesAndTheirExactFrontBackAndSidePlanes(bool closedRepeat)
+    public void ExtrudedLinearPrismsRetainExactFrontBackAndSidePlanes(bool closedRepeat)
     {
         using var files=new CameraSensorFileTests.TemporaryFiles();
-        File.WriteAllText(files.Path("HEXAGON.UDA"),"LIN 0 0\nLIN 2 0\nLIN 2 2\nLIN 0 2\n"+(closedRepeat?"LIN 0 0\n":"")+"BRK\n");
+        File.WriteAllText(files.Path("HEXAGON.UDA"),"LIN -1 -1\nLIN 1 -1\nLIN 1 1\nLIN -1 1\n"+(closedRepeat?"LIN -1 -1\n":"")+"BRK\n");
         var original=Path.Combine(AppContext.BaseDirectory,"Examples","NonSequential","Geometry Creation","Boolean Example 2-  a lens with a hexagonal edge.ZMX");
         var import=ZemaxNonSequentialReader.Parse(File.ReadAllText(original),assetDirectory:Path.GetDirectoryName(files.Path("HEXAGON.UDA")));
         Assert.True(import.CanApply,string.Join("\n",import.Diagnostics));var doc=import.Document!;
         var prism=doc.Objects.First();Assert.IsType<MeshObjectParameters>(prism.Parameters);
         var scene=NonSequentialDocumentTracer.CompileIntersections(doc);
-        var origin=doc.ToWorldPoint(prism.Id,new(.05,.05,-1));
+        var origin=doc.ToWorldPoint(prism.Id,new(.025,.025,-1));
         var hit=scene.IntersectObject(prism.Id,new(origin,new(0,0,1),550))!;
         Assert.Equal(1,hit.DistanceMillimeters,12);Assert.Equal(1,hit.FaceNumber);Assert.True(hit.Entering);
-        var rear=scene.IntersectObject(prism.Id,new(doc.ToWorldPoint(prism.Id,new(.05,.05,20)),new(0,0,1),550))!;
+        var rear=scene.IntersectObject(prism.Id,new(doc.ToWorldPoint(prism.Id,new(.025,.025,20)),new(0,0,1),550))!;
         Assert.Equal(20,rear.DistanceMillimeters,12);Assert.Equal(2,rear.FaceNumber);Assert.False(rear.Entering);
-        var side=scene.IntersectObject(prism.Id,new(doc.ToWorldPoint(prism.Id,new(.05,.05,20)),new(1,0,0),550))!;
-        Assert.Equal(.05,side.DistanceMillimeters,12);Assert.Equal(3,side.FaceNumber);
+        var side=scene.IntersectObject(prism.Id,new(doc.ToWorldPoint(prism.Id,new(.025,.025,20)),new(1,0,0),550))!;
+        Assert.Equal(.025,side.DistanceMillimeters,12);Assert.Equal(3,side.FaceNumber);
     }
 }

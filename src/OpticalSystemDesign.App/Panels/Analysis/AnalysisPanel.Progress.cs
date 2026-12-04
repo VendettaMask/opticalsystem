@@ -33,6 +33,10 @@ public sealed partial class AnalysisPanel
                     AnalysisComputationStage.Diffraction => "正在计算衍射…",
                     AnalysisComputationStage.Polarization => "正在计算偏振…",
                     AnalysisComputationStage.PreparingResults => "正在整理结果…",
+                    AnalysisComputationStage.Illumination => "正在积分照度…",
+                    AnalysisComputationStage.PointSpreadFunctions => "正在计算点扩散函数…",
+                    AnalysisComputationStage.Convolution => "正在合成图像…",
+                    AnalysisComputationStage.Distortion => "正在映射探测器…",
                     _ => "正在计算…"
                 };
                 var message = UiLocalization.Text(phase);

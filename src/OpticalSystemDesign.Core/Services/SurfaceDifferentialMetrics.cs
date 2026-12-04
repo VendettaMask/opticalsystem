@@ -1,3 +1,4 @@
+using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Capabilities;
 using OpticalSystemDesign.Core.Domain;
 using OpticalSystemDesign.Core.Geometries;
@@ -21,7 +22,8 @@ public static class SurfaceDifferentialMetrics
         OpticCapabilityPreflight.EnsureSurfaceSupported(surface, OpticCapabilityOperation.Optimization);
         if (!double.IsFinite(x) || !double.IsFinite(y) || !double.IsFinite(x * x + y * y))
             throw new ArgumentOutOfRangeException(nameof(x), "面形坐标必须为有限数值。");
-        if (!double.IsFinite(surface.Geometry.Sag(x, y)))
+        var sag = surface.Geometry.Sag(x, y);
+        if (!double.IsFinite(sag))
             throw new InvalidOperationException("指定点超出面形有限定义域。");
         var result = surface.Geometry switch
         {
@@ -33,11 +35,40 @@ public static class SurfaceDifferentialMetrics
                 : Radial(zones.Outer.Base, zones.Outer.Coefficients, false, x, y),
             OddAsphereGeometry odd => Radial(odd.Base, odd.Coefficients, true, x, y),
             PolynomialGeometry polynomial => Polynomial(polynomial, x, y),
-            _ => throw new NotSupportedException("面形导数目前支持标准面、Even/Odd Asphere 和 XY 多项式面。")
+            IrregularGeometry irregular => Irregular(irregular, x, y, sag),
+            _ => throw new NotSupportedException("面形导数目前支持标准面、Even/Odd Asphere、XY 多项式和不规则面。")
         };
         if (new[] { result.Dx, result.Dy, result.Dxx, result.Dxy, result.Dyy }.Any(v => !double.IsFinite(v)))
             throw new InvalidOperationException("该点没有有限的一阶和二阶面形导数。");
         return result;
+    }
+
+    private static SurfaceSagDifferential Irregular(IrregularGeometry geometry, double x, double y, double sag)
+    {
+        var p = geometry.Coordinates.ToLocalPoint(new(x, y, sag));
+        var basis = Radial(geometry.Base, [], false, p.X, p.Y);
+        var radius = geometry.NormalizationRadius;
+        var u = p.X / radius; var v = p.Y / radius; var r2 = u * u + v * v;
+        var a = -Math.Sin(geometry.AngleDegrees * Math.PI / 180);
+        var b = Math.Cos(geometry.AngleDegrees * Math.PI / 180);
+        var w = a * u + b * v;
+        var spherical = geometry.Spherical; var astigmatism = geometry.Astigmatism; var coma = geometry.Coma;
+        var fx = basis.Dx + (4 * spherical * r2 * u + 2 * astigmatism * w * a + coma * (2 * u * w + r2 * a)) / radius;
+        var fy = basis.Dy + (4 * spherical * r2 * v + 2 * astigmatism * w * b + coma * (2 * v * w + r2 * b)) / radius;
+        var fxx = basis.Dxx + (4 * spherical * (r2 + 2 * u * u) + 2 * astigmatism * a * a + coma * (2 * w + 4 * u * a)) / (radius * radius);
+        var fxy = basis.Dxy + (8 * spherical * u * v + 2 * astigmatism * a * b + coma * (2 * u * b + 2 * v * a)) / (radius * radius);
+        var fyy = basis.Dyy + (4 * spherical * (r2 + 2 * v * v) + 2 * astigmatism * b * b + coma * (2 * w + 4 * v * b)) / (radius * radius);
+        // F = localZ - f(localX,localY). Transform its unnormalized gradient
+        // and apply the implicit graph Hessian to the two global tangents.
+        // This preserves decenter/tilt without numerical sag differencing.
+        var normal = geometry.Coordinates.ToGlobalDirection(new(-fx, -fy, 1));
+        if (Math.Abs(normal.Z) < 1e-14) throw new InvalidOperationException("该点没有有限的一阶和二阶面形导数。");
+        var dx = -normal.X / normal.Z; var dy = -normal.Y / normal.Z;
+        var tx = geometry.Coordinates.ToLocalDirection(new(1, 0, dx));
+        var ty = geometry.Coordinates.ToLocalDirection(new(0, 1, dy));
+        double Second(Vector3D first, Vector3D second) => (fxx * first.X * second.X
+            + fxy * (first.X * second.Y + first.Y * second.X) + fyy * first.Y * second.Y) / normal.Z;
+        return new(dx, dy, Second(tx, tx), Second(tx, ty), Second(ty, ty));
     }
 
     public static double Derivative(OpticalSurface surface, double x, double y, int data)

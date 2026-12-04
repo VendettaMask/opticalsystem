@@ -1462,6 +1462,41 @@ public partial class WorkbenchRuntime
             _ when Enum.GetValues<SurfaceAnalysisKind>().Any(k => SurfaceAnalysis.Key(k) == descriptor.CanonicalKey)
                 => SurfaceParameters(Enum.GetValues<SurfaceAnalysisKind>().Single(k => SurfaceAnalysis.Key(k) == descriptor.CanonicalKey)),
             "Jones Pupil" => new[] { IntParameter("GridSize", "网格尺寸", "65", 3, 257) },
+            ParaxialGaussianBeamAnalysis.Key => new[]
+            {
+                ChoiceParameter("WavelengthNumber", "波长", "1", Enumerable.Range(1, Math.Max(1, CurrentOptic.Wavelengths.Count)).Select(n => n.ToString()).ToArray()),
+                ChoiceParameter("SurfaceIndex", "表面", "1", Enumerable.Range(1, Math.Max(1, CurrentOptic.SurfaceGroup.Items.Count - 1)).Select(n => n.ToString()).ToArray()),
+                ChoiceParameter("Axis", "方向", "Y", new[] { "Y", "X" }),
+                DoubleParameter("EmbeddedWaist", "输入嵌入模束腰半径 (mm)", ".05", 1e-12, 1e9, .001),
+                DoubleParameter("SurfaceOneToWaist", "面 1 到束腰 (mm)", "0", -1e9, 1e9, .01),
+                DoubleParameter("MSquared", "M² 因子", "1", 1, 1e9, .1)
+            },
+            FiberCouplingAnalysis.Key => new[]
+            {
+                ChoiceParameter("WavelengthNumber", "波长", "1", Enumerable.Range(1, Math.Max(1, CurrentOptic.Wavelengths.Count)).Select(n => n.ToString()).ToArray()),
+                ChoiceParameter("FieldNumber", "视场", "1", Enumerable.Range(1, Math.Max(1, CurrentOptic.Fields.Count)).Select(n => n.ToString()).ToArray()),
+                ChoiceParameter("Sampling", "瞳孔采样", "32", new[] { "32", "64", "128", "256", "512" }),
+                BoolParameter("IgnoreSource", "忽略源光纤", "true"),
+                DoubleParameter("SourceNA", "源光纤数值孔径", ".1", 1e-9, 1, .01),
+                DoubleParameter("ReceiverNA", "接收光纤数值孔径", ".1", 1e-9, 1, .01),
+                BoolParameter("Huygens", "使用惠更斯积分", "false")
+            },
+            GrinProfileAnalysis.Key => new[]
+            {
+                ChoiceParameter("SurfaceIndex", "表面", "1", Enumerable.Range(1, Math.Max(1, CurrentOptic.SurfaceGroup.Items.Count - 2))
+                    .Select(n => n.ToString(CultureInfo.InvariantCulture)).ToArray()),
+                ChoiceParameter("WavelengthNumber", "波长", "1", Enumerable.Range(1, Math.Max(1, CurrentOptic.Wavelengths.Count))
+                    .Select(n => n.ToString(CultureInfo.InvariantCulture)).ToArray()),
+                ChoiceParameter("Axis", "扫描方向", "Y", new[] { "X", "Y", "Z" }),
+                DoubleParameter("MinimumCoordinate", "扫描起点 (mm)", "0", -1e9, 1e9, .01),
+                DoubleParameter("MaximumCoordinate", "扫描终点 (mm)", "1", -1e9, 1e9, .01),
+                DoubleParameter("FixedX", "非扫描轴 X 固定值 (mm)", "0", -1e9, 1e9, .01),
+                DoubleParameter("FixedY", "非扫描轴 Y 固定值 (mm)", "0", -1e9, 1e9, .01),
+                DoubleParameter("FixedZ", "非扫描轴 Z 固定值 (mm)", "0", -1e9, 1e9, .01),
+                DoubleParameter("MinimumIndex", "最小折射率（0 为自动）", "0", 0, 1e6, .001),
+                DoubleParameter("MaximumIndex", "最大折射率（0 为自动）", "0", 0, 1e6, .001),
+                IntParameter("Samples", "截面采样点数", "201", 2, 10001)
+            },
             SurfaceCoatingAnalysis.Spectrum or SurfaceCoatingAnalysis.Transmission or SurfaceCoatingAnalysis.Reflection
                 or SurfaceCoatingAnalysis.Phase => SurfaceCoatingParameters(descriptor.CanonicalKey),
             _ => Array.Empty<AnalysisParameterDescriptor>()
@@ -1477,7 +1512,7 @@ public partial class WorkbenchRuntime
             ChoiceParameter("SurfaceIndex", "表面", "1", Enumerable.Range(1, Math.Max(1, CurrentOptic.SurfaceGroup.Items.Count - 1))
                 .Select(n => n.ToString(CultureInfo.InvariantCulture)).ToArray()),
             ChoiceParameter("Sampling", section || kind == SurfaceAnalysisKind.SagTable ? "截面采样点数" : "网格尺寸",
-                "33", new[] { "33", "65", "129", "257" }),
+                "33", phase ? new[] { "33", "65", "129", "257", "513" } : new[] { "33", "65", "129", "257" }),
             BoolParameter("OffAxisCoordinates", "离轴坐标", "false"),
             ChoiceParameter("Remove", "移除", "无", phase ? new[] { "无", "顶点相位" } : new[] { "无", "基准球面" })
         };
@@ -1488,7 +1523,7 @@ public partial class WorkbenchRuntime
             .Select(n => n.ToString(CultureInfo.InvariantCulture)).ToArray()));
         if (section) result.Add(DoubleParameter("Angle", "截面角度 (°)", "0", -360, 360, 1));
         else if (kind != SurfaceAnalysisKind.SagTable)
-            result.Add(ChoiceParameter("DisplayAs", "显示为", "伪彩色", new[] { "伪彩色", "灰度", "等高线", "表面" }));
+            result.Add(ChoiceParameter("DisplayAs", "显示为", "伪彩色", new[] { "伪彩色", "灰度", "反相灰度", "等高线", "表面" }));
         return result;
     }
 

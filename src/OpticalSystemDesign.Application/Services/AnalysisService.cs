@@ -188,6 +188,8 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
         if (applicable is not null)
             foreach (var item in applicable)
                 if (merged.ContainsKey(item.Key)) merged[item.Key] = item.Value;
+        if (applicable is not null)
+            FiberCouplingImportPolicy.Preserve(CanonicalKey(analysisName), applicable, merged);
         return merged;
     }
 
@@ -423,6 +425,9 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
             merged[key] = normalized;
         }
 
+        // An unresolved native option is part of request/cache identity even
+        // though it has no editable parameter control. Do not normalize it away.
+        FiberCouplingImportPolicy.Preserve(canonicalAnalysisKey, settings, merged);
         return merged;
 
         static string NormalizeChoice(

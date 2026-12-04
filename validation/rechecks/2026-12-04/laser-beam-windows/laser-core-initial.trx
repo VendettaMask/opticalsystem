@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a2fb742e-4198-4dae-80c1-1fccb062ce87" name="optics@LAPTOP-G4BBBCS0 2026-12-04 12:06:23" runUser="LAPTOP-G4BBBCS0\optics" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-04T12:06:23.7660882+08:00" queuing="2026-12-04T12:06:23.7660884+08:00" start="2026-12-04T12:06:14.6986812+08:00" finish="2026-12-04T12:06:48.5293075+08:00" />
+  <TestSettings name="default" id="7d8f21ab-d9b3-47bd-93e1-790e61902b48">
+    <Deployment runDeploymentRoot="optics_LAPTOP-G4BBBCS0_2026-12-04_12_06_23" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d4f2a9c7-ba83-4383-bbc1-6d9f98d00849" testId="5d9b7d46-22ad-6103-d6e7-210516fccdd1" testName="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(name: &quot;Selfoc lens&quot;, wave: 2)" computerName="LAPTOP-G4BBBCS0" duration="00:00:11.9688090" startTime="2026-12-04T12:06:22.2765055+08:00" endTime="2026-12-04T12:06:34.2323304+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d4f2a9c7-ba83-4383-bbc1-6d9f98d00849" />
+    <UnitTestResult executionId="2ce4730c-43fa-4c1c-b7b1-46fbcfd1fb54" testId="78ad7d32-1700-7431-2a67-926f7f384757" testName="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.FiberReportPreservesCoherentPowerNormalizationAndActualMaximum(huygens: True)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.5044134" startTime="2026-12-04T12:06:47.9157950+08:00" endTime="2026-12-04T12:06:48.4201505+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2ce4730c-43fa-4c1c-b7b1-46fbcfd1fb54" />
+    <UnitTestResult executionId="b019ddbb-e20a-42ed-86c5-bdf8d3cc2aa2" testId="d074f048-2048-743c-0487-2a0f3c7329b2" testName="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.FiberReportPreservesCoherentPowerNormalizationAndActualMaximum(huygens: False)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.4899323" startTime="2026-12-04T12:06:47.4269498+08:00" endTime="2026-12-04T12:06:47.9156381+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b019ddbb-e20a-42ed-86c5-bdf8d3cc2aa2" />
+    <UnitTestResult executionId="a2a2556c-561e-4251-a615-569e667f5aea" testId="be018ecc-a50d-72ad-9d0e-2649bd43f77d" testName="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(name: &quot;GRIN interconnect&quot;, wave: 1)" computerName="LAPTOP-G4BBBCS0" duration="00:00:05.4041388" startTime="2026-12-04T12:06:39.5591685+08:00" endTime="2026-12-04T12:06:44.9635615+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a2a2556c-561e-4251-a615-569e667f5aea" />
+    <UnitTestResult executionId="c9c732c3-e084-464c-bf82-3cacfa7f2a89" testId="d1aa1afd-d2ee-423b-0fd1-357616bf9add" testName="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(name: &quot;Optical interconnect&quot;, wave: 1)" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0052103" startTime="2026-12-04T12:06:37.4939116+08:00" endTime="2026-12-04T12:06:37.5085373+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c9c732c3-e084-464c-bf82-3cacfa7f2a89">
+      <Output>
+        <ErrorInfo>
+          <Message>Optical interconnect: Fiber coupling currently supports the axial field; off-axis fiber alignment must be specified explicitly.</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(String name, Int32 wave) in D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LaserBeamAnalysisTests.cs:line 86&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f9c38e59-d2bd-49a3-acdb-131dae875602" testId="010f5e07-5685-75e3-cb7e-281ad00c3c99" testName="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(name: &quot;Ball coupling&quot;, wave: 1)" computerName="LAPTOP-G4BBBCS0" duration="00:00:02.4603417" startTime="2026-12-04T12:06:44.9644502+08:00" endTime="2026-12-04T12:06:47.4243800+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9c38e59-d2bd-49a3-acdb-131dae875602" />
+    <UnitTestResult executionId="6237f198-6a87-4068-819b-19392956db31" testId="f3a40a37-183a-e7ee-633e-7329980208d8" testName="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(name: &quot;Conic interconnect&quot;, wave: 1)" computerName="LAPTOP-G4BBBCS0" duration="00:00:02.0510546" startTime="2026-12-04T12:06:37.5146634+08:00" endTime="2026-12-04T12:06:39.5589812+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6237f198-6a87-4068-819b-19392956db31" />
+    <UnitTestResult executionId="bd9eede0-1c03-4269-96f1-8b48b2e98f19" testId="14f8dd36-d0d3-ef90-ad65-3047566c9d4f" testName="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.AxialGrinUsesItsActualEntranceFrameAndBothLocalIndices" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0007620" startTime="2026-12-04T12:06:48.4213466+08:00" endTime="2026-12-04T12:06:48.4220403+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bd9eede0-1c03-4269-96f1-8b48b2e98f19" />
+    <UnitTestResult executionId="a548b0ef-8cec-43d1-bb71-dc9930bb3c8c" testId="caf3fb6e-438f-27a7-f8de-582bf27f69c4" testName="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.QuadraticGrinGaussianMatchesAnIndependentHarmonicTransfer" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0009842" startTime="2026-12-04T12:06:48.4207622+08:00" endTime="2026-12-04T12:06:48.4211958+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a548b0ef-8cec-43d1-bb71-dc9930bb3c8c" />
+    <UnitTestResult executionId="ccbbcc36-2734-44fc-b964-52e5c3f3d3ea" testId="11ab487e-fda5-68d9-f1ec-80c11a802d25" testName="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(name: &quot;2 Ball lens interconnect&quot;, wave: 1)" computerName="LAPTOP-G4BBBCS0" duration="00:00:03.2571250" startTime="2026-12-04T12:06:34.2343587+08:00" endTime="2026-12-04T12:06:37.4926561+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ccbbcc36-2734-44fc-b964-52e5c3f3d3ea" />
+    <UnitTestResult executionId="d9f37017-888d-420e-a8c7-44fee255fc0d" testId="36af1ac2-f502-8deb-0d72-a31f74918afe" testName="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.GaussianAnalysisContainsEverySurfaceAndBothModesWithoutClippingTheBeam" computerName="LAPTOP-G4BBBCS0" duration="00:00:00.0452197" startTime="2026-12-04T12:06:22.2397666+08:00" endTime="2026-12-04T12:06:22.2630572+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d9f37017-888d-420e-a8c7-44fee255fc0d" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(name: &quot;GRIN interconnect&quot;, wave: 1)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="be018ecc-a50d-72ad-9d0e-2649bd43f77d">
+      <Execution id="a2a2556c-561e-4251-a615-569e667f5aea" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LaserBeamAnalysisTests" name="ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.FiberReportPreservesCoherentPowerNormalizationAndActualMaximum(huygens: True)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="78ad7d32-1700-7431-2a67-926f7f384757">
+      <Execution id="2ce4730c-43fa-4c1c-b7b1-46fbcfd1fb54" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LaserBeamAnalysisTests" name="FiberReportPreservesCoherentPowerNormalizationAndActualMaximum" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(name: &quot;Selfoc lens&quot;, wave: 2)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5d9b7d46-22ad-6103-d6e7-210516fccdd1">
+      <Execution id="d4f2a9c7-ba83-4383-bbc1-6d9f98d00849" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LaserBeamAnalysisTests" name="ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.FiberReportPreservesCoherentPowerNormalizationAndActualMaximum(huygens: False)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d074f048-2048-743c-0487-2a0f3c7329b2">
+      <Execution id="b019ddbb-e20a-42ed-86c5-bdf8d3cc2aa2" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LaserBeamAnalysisTests" name="FiberReportPreservesCoherentPowerNormalizationAndActualMaximum" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(name: &quot;Optical interconnect&quot;, wave: 1)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d1aa1afd-d2ee-423b-0fd1-357616bf9add">
+      <Execution id="c9c732c3-e084-464c-bf82-3cacfa7f2a89" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LaserBeamAnalysisTests" name="ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.AxialGrinUsesItsActualEntranceFrameAndBothLocalIndices" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="14f8dd36-d0d3-ef90-ad65-3047566c9d4f">
+      <Execution id="bd9eede0-1c03-4269-96f1-8b48b2e98f19" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LaserBeamAnalysisTests" name="AxialGrinUsesItsActualEntranceFrameAndBothLocalIndices" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.GaussianAnalysisContainsEverySurfaceAndBothModesWithoutClippingTheBeam" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="36af1ac2-f502-8deb-0d72-a31f74918afe">
+      <Execution id="d9f37017-888d-420e-a8c7-44fee255fc0d" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LaserBeamAnalysisTests" name="GaussianAnalysisContainsEverySurfaceAndBothModesWithoutClippingTheBeam" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(name: &quot;Ball coupling&quot;, wave: 1)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="010f5e07-5685-75e3-cb7e-281ad00c3c99">
+      <Execution id="f9c38e59-d2bd-49a3-acdb-131dae875602" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LaserBeamAnalysisTests" name="ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.QuadraticGrinGaussianMatchesAnIndependentHarmonicTransfer" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="caf3fb6e-438f-27a7-f8de-582bf27f69c4">
+      <Execution id="a548b0ef-8cec-43d1-bb71-dc9930bb3c8c" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LaserBeamAnalysisTests" name="QuadraticGrinGaussianMatchesAnIndependentHarmonicTransfer" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(name: &quot;2 Ball lens interconnect&quot;, wave: 1)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="11ab487e-fda5-68d9-f1ec-80c11a802d25">
+      <Execution id="ccbbcc36-2734-44fc-b964-52e5c3f3d3ea" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LaserBeamAnalysisTests" name="ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(name: &quot;Conic interconnect&quot;, wave: 1)" storage="d:\optical system design\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f3a40a37-183a-e7ee-633e-7329980208d8">
+      <Execution id="6237f198-6a87-4068-819b-19392956db31" />
+      <TestMethod codeBase="D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.LaserBeamAnalysisTests" name="ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="5d9b7d46-22ad-6103-d6e7-210516fccdd1" executionId="d4f2a9c7-ba83-4383-bbc1-6d9f98d00849" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="78ad7d32-1700-7431-2a67-926f7f384757" executionId="2ce4730c-43fa-4c1c-b7b1-46fbcfd1fb54" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d074f048-2048-743c-0487-2a0f3c7329b2" executionId="b019ddbb-e20a-42ed-86c5-bdf8d3cc2aa2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="be018ecc-a50d-72ad-9d0e-2649bd43f77d" executionId="a2a2556c-561e-4251-a615-569e667f5aea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d1aa1afd-d2ee-423b-0fd1-357616bf9add" executionId="c9c732c3-e084-464c-bf82-3cacfa7f2a89" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="010f5e07-5685-75e3-cb7e-281ad00c3c99" executionId="f9c38e59-d2bd-49a3-acdb-131dae875602" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f3a40a37-183a-e7ee-633e-7329980208d8" executionId="6237f198-6a87-4068-819b-19392956db31" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14f8dd36-d0d3-ef90-ad65-3047566c9d4f" executionId="bd9eede0-1c03-4269-96f1-8b48b2e98f19" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="caf3fb6e-438f-27a7-f8de-582bf27f69c4" executionId="a548b0ef-8cec-43d1-bb71-dc9930bb3c8c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11ab487e-fda5-68d9-f1ec-80c11a802d25" executionId="ccbbcc36-2734-44fc-b964-52e5c3f3d3ea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="36af1ac2-f502-8deb-0d72-a31f74918afe" executionId="d9f37017-888d-420e-a8c7-44fee255fc0d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="11" executed="11" passed="10" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.85]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:07.13]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:07.18]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:22.51]       Optical interconnect: Fiber coupling currently supports the axial field; off-axis fiber alignment must be specified explicitly.&#xD;
+[xUnit.net 00:00:22.51]       Stack Trace:&#xD;
+[xUnit.net 00:00:22.51]         D:\optical system design\opticalsystem\tests\OpticalSystemDesign.Tests\LaserBeamAnalysisTests.cs(86,0): at OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(String name, Int32 wave)&#xD;
+[xUnit.net 00:00:22.51]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:33.43]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-G4BBBCS0" outcome="Error" timestamp="2026-12-04T12:06:37.5112798+08:00">
+        <Text>[xUnit.net 00:00:22.51]     OpticalSystemDesign.Tests.LaserBeamAnalysisTests.ActualSavedFiberInputsComputeWithoutAConstantOrSpotSurrogate(name: "Optical interconnect", wave: 1) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

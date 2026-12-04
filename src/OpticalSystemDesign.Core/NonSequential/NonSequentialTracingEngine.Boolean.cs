@@ -8,6 +8,33 @@ public sealed partial class NonSequentialDocumentTracer
 {
     private sealed record BooleanBoundary(double Distance, int Parent, SceneHit Hit);
 
+    // A Boolean face keeps its physical object/face identity in ray records, while its
+    // optical properties and groove coordinates come from the contributing template.
+    private readonly record struct OpticalSurfaceHit(SceneHit Hit, NonSequentialObjectDefinition Owner,
+        int FaceNumber, BooleanSolidParameters? Boolean)
+    {
+        internal Vector3D Point(NonSequentialDocument document) => Boolean is null ? Hit.LocalPoint
+            : document.ToLocalPoint(Owner.Id, document.ToWorldPoint(Boolean.FrameId, Hit.LocalPoint));
+        internal Vector3D IncidentDirection(NonSequentialDocument document) => Boolean is null ? Hit.LocalDirection
+            : Normalize(document.ToLocalDirection(Owner.Id, document.ToWorldDirection(Boolean.FrameId, Hit.LocalDirection)));
+        internal Vector3D LocalDirection(NonSequentialDocument document, Vector3D world) => Boolean is null
+            ? document.ToLocalDirection(Owner.Id, world)
+            : document.ToLocalDirection(Owner.Id, document.ToWorldDirection(Boolean.FrameId,
+                document.ToLocalDirection(Hit.Item.Id, world)));
+        internal Vector3D WorldDirection(NonSequentialDocument document, Vector3D local) => Boolean is null
+            ? document.ToWorldDirection(Owner.Id, local)
+            : document.ToWorldDirection(Hit.Item.Id, document.ToLocalDirection(Boolean.FrameId,
+                document.ToWorldDirection(Owner.Id, local)));
+    }
+
+    private static OpticalSurfaceHit ResolveOpticalSurface(NonSequentialDocument document, SceneHit hit)
+    {
+        if (hit.Item.Parameters is not BooleanSolidParameters solid) return new(hit, hit.Item, hit.FaceNumber, null);
+        var parent = hit.FaceNumber / 1_000_000;
+        if ((uint)parent >= solid.ParentIds.Count) throw new InvalidDataException("组合实体面号没有对应的父对象。");
+        return new(hit, document.FindObject(solid.ParentIds[parent]), hit.FaceNumber % 1_000_000, solid);
+    }
+
     private static LocalHit? IntersectBoolean(NonSequentialDocument document, Vector3D origin, Vector3D direction, BooleanSolidParameters solid)
     {
         // The result's local frame is the frame of the first expression letter. Parent poses remain live.
@@ -36,6 +63,7 @@ public sealed partial class NonSequentialDocumentTracer
             }
         }
         events.Sort((a,b)=>a.Distance.CompareTo(b.Distance));
+        Span<bool> preceding=stackalloc bool[10];
         for(var i=0;i<events.Count;)
         {
             var before=solid.Evaluate(inside);var start=i;var distance=events[i].Distance;
@@ -44,6 +72,34 @@ public sealed partial class NonSequentialDocumentTracer
             var after=solid.Evaluate(inside);
             if(before==after)continue;
             var boundary=events[start];var hit=boundary.Hit;
+            if (i-start>1)
+            {
+                // A coincident result boundary can be attributed to several templates.
+                // Geometry alone cannot choose between their distinct optical responses.
+                inside.CopyTo(preceding);
+                for (var j=start;j<i;j++) preceding[events[j].Parent]=!events[j].Hit.Entering;
+                var contributors=0;var optical=false;
+                for (var j=start;j<i;j++)
+                {
+                    var candidate=events[j];var previous=preceding[candidate.Parent];
+                    preceding[candidate.Parent]=inside[candidate.Parent];
+                    var alone=solid.Evaluate(preceding)!=before;
+                    preceding[candidate.Parent]=previous;
+                    var current=inside[candidate.Parent];inside[candidate.Parent]=previous;
+                    var necessary=solid.Evaluate(inside)!=after;inside[candidate.Parent]=current;
+                    if (!alone&&!necessary) continue;
+                    contributors++;boundary=candidate;
+                    var properties=candidate.Hit.Item.Parameters;
+                    optical|=properties.IdealCoatings?.Transmission(candidate.Hit.FaceNumber) is not null
+                        || candidate.Hit.FaceNumber==1&&properties.Grating is not null
+                        || document.TraceSettings.TraceSurfaceScattering && properties.LambertianSettings?.Face(candidate.Hit.FaceNumber) is not null;
+                }
+                if (contributors>1&&optical)
+                    throw new NotSupportedException("重合的组合边界对应多个父面，不能唯一确定其膜层、光栅或散射属性。");
+                // Preserve the established geometry choice when there is no inherited optical response.
+                if (contributors==1&&optical) hit=boundary.Hit;
+                else boundary=events[start];
+            }
             var normal=Normalize(document.ToLocalDirection(solid.FrameId,hit.WorldNormal));
             if((Dot(direction,normal)<0)!=after)normal=-1*normal;
             return new(origin+direction*distance,normal,checked(boundary.Parent*1_000_000+hit.FaceNumber),after,true);

@@ -8,7 +8,7 @@ public sealed partial class NonSequentialDocumentTracer
     private sealed record DiffractedRay(Vector3D Direction, double Fraction, bool Reflected, double Path, NonSequentialFieldState? Field);
     private sealed record DiffractionPaths(IReadOnlyList<DiffractedRay> Rays, double AbsorbedFraction, double OmittedFraction);
 
-    private static DiffractionPaths DiffractedPaths(NonSequentialDocument document, SceneHit hit, BranchState state,
+    private static DiffractionPaths DiffractedPaths(NonSequentialDocument document, OpticalSurfaceHit surface, BranchState state,
         NonSequentialRuledGrating grating, Vector3D normal, double n1, double n2, Vector3D reflected, Vector3D transmitted,
         double reflection, double transmission, NonSequentialFieldState? reflectedField, NonSequentialFieldState? transmittedField,
         NonSequentialSplittingMode splitting, Random random)
@@ -35,11 +35,11 @@ public sealed partial class NonSequentialDocumentTracer
         void Add(int order, double fraction, bool reflectionPath)
         {
             if (fraction <= 0) return;
-            var (localDirection, path) = grating.Diffract(hit.LocalDirection, document.ToLocalDirection(hit.Item.Id, normal),
-                hit.LocalPoint.Y, state.Ray.WavelengthNanometers, n1, n2, order, reflectionPath);
+            var (localDirection, path) = grating.Diffract(surface.IncidentDirection(document), surface.LocalDirection(document, normal),
+                surface.Point(document).Y, state.Ray.WavelengthNanometers, n1, n2, order, reflectionPath);
             // Evanescent transmission at total internal reflection has no outgoing channel.
             if (!double.IsFinite(localDirection.Z)) return;
-            var direction = Normalize(document.ToWorldDirection(hit.Item.Id, localDirection));
+            var direction = Normalize(surface.WorldDirection(document, localDirection));
             var field = reflectionPath ? reflectedField : transmittedField;
             if (field is not null)
             {

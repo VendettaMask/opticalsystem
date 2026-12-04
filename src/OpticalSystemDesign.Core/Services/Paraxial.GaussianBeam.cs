@@ -13,7 +13,18 @@ public sealed partial class Paraxial
     public ParaxialGaussianBeamData GaussianBeam(int surfaceNumber, double wavelengthMicrometers,
         double embeddedWaist, double surfaceOneToWaist, double mSquared = 1, bool useX = false)
     {
-        EnsureTransmissiveOperandSystem(wavelengthMicrometers);
+        if (HasGradientIndex)
+        {
+            ComputationCancellation.ThrowIfCancellationRequested();
+            if (!double.IsFinite(wavelengthMicrometers) || wavelengthMicrometers <= 0)
+                throw new ArgumentOutOfRangeException(nameof(wavelengthMicrometers));
+            // Reuse the validated coaxial GRIN transfer, with its actual axial
+            // material frame. Other scalar operand eligibility stays unchanged.
+            EnsureComputable();
+            if (_optic.SurfaceGroup.Items.Any(IsGradientPathReflective))
+                throw new NotSupportedException("近轴高斯束当前支持共轴透射系统；折叠反射系统尚未验证。");
+        }
+        else EnsureTransmissiveOperandSystem(wavelengthMicrometers);
         if (!double.IsFinite(embeddedWaist) || embeddedWaist <= 0)
             throw new ArgumentOutOfRangeException(nameof(embeddedWaist), "输入嵌入模束腰半径必须为有限正数。");
         if (!double.IsFinite(surfaceOneToWaist))
@@ -23,6 +34,9 @@ public sealed partial class Paraxial
         var last = OperandSurfaceIndex(surfaceNumber);
         if (last == 0) throw new ArgumentOutOfRangeException(nameof(surfaceNumber), "高斯束数据需要面 1 或后续表面。");
         var surfaces = _optic.SurfaceGroup.Items;
+        var media = GradientMediumStates();
+        double IndexAfter(int index) => RequireGaussianIndex(AxialIndex(media.After[index].Material,
+            media.After[index].Entrance, surfaces[index].CoordinateSystem.Origin.Z, wavelengthMicrometers * 1000));
         // This scalar shared matrix has identical X/Y power only for the supported
         // centered rotationally symmetric geometries. Never ignore an aspheric r² term.
         for (var i = 1; i <= last; i++)
@@ -35,10 +49,11 @@ public sealed partial class Paraxial
             if (i < last && Math.Abs(surfaces[i + 1].CoordinateSystem.Origin.Z
                     - surface.CoordinateSystem.Origin.Z - surface.Thickness) > 1e-9 * Math.Max(1, surface.Thickness))
                 throw new InvalidOperationException("表面坐标未与中心厚度同步，不能计算高斯光束。");
-            RequireGaussianIndex(surface.MaterialAfter.RefractiveIndex(wavelengthMicrometers * 1000));
+            _ = IndexAfter(i);
         }
-        var inputIndex = RequireGaussianIndex(surfaces[0].MaterialAfter.RefractiveIndex(wavelengthMicrometers * 1000));
-        var outputIndex = RequireGaussianIndex(surfaces[last].MaterialAfter.RefractiveIndex(wavelengthMicrometers * 1000));
+        var inputIndex = RequireGaussianIndex(AxialIndex(media.Before[1].Material, media.Before[1].Entrance,
+            surfaces[1].CoordinateSystem.Origin.Z, wavelengthMicrometers * 1000));
+        var outputIndex = IndexAfter(last);
         var lambda = wavelengthMicrometers / 1000;
         // W0 is the embedded TEM00 waist, not the already M²-scaled physical radius.
         var rayleighIn = Math.PI * inputIndex * embeddedWaist * embeddedWaist / lambda;

@@ -1,0 +1,83 @@
+{
+  "Date": "2026-12-04",
+  "FinalVerification": {
+    "Build": "Isolated Release; normal app reopened",
+    "Total": 140,
+    "Passed": 140,
+    "Failed": 0,
+    "Skipped": 0,
+    "Counters": {
+      "total": "140",
+      "executed": "140",
+      "passed": "140",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "FinalTrxSha256": "cd1291a9ab0234e82276752f1cd4ac70b03de0ae813ea9ba9e55a7c885190906"
+  },
+  "NormalRelease": {
+    "PreviouslyPassed": 139,
+    "LatestFilenameFixPendingNormalRebuild": true,
+    "AppRestartedLocal": "2026-12-04 09:49:49 Asia/Shanghai",
+    "NextLaunch": "Run-OpticalSystemDesign.cmd fingerprints and rebuilds changed sources"
+  },
+  "OriginalCatalog": {
+    "Files": 106,
+    "PureNsc": 64,
+    "Applicable": 31,
+    "PreviouslyApplicable": 31,
+    "MappedBefore": 497,
+    "MappedAfter": 499,
+    "AllOriginalSourceHashesEqual": true,
+    "OriginalApplicabilityUnchanged": true,
+    "Changes": [
+      {
+        "File": "Geometry Creation/Boolean Example 3-  a diffractive scattering Boolean object.ZMX",
+        "BeforeMapped": 5,
+        "AfterMapped": 7,
+        "CanApply": false,
+        "RemainingBlockers": {
+          "UnmappedObjectRecord": 5,
+          "SceneValidation": 1
+        }
+      }
+    ]
+  },
+  "SourcesSha256": {
+    "src/OpticalSystemDesign.Core/FileIO/ZemaxNonSequentialReader.cs": "279790733f6d9f9156e48cd1b2719b99cdfcc3019ce18b708fbfecb3ce6d8e4a",
+    "src/OpticalSystemDesign.Core/FileIO/ZemaxNonSequentialReader.Native.cs": "f8eaad34f383ccd7542cb99b7e4d95b7e10e3e720ad6fe2b2be2a98987e76383",
+    "src/OpticalSystemDesign.Core/FileIO/ZemaxNonSequentialReader.Assets.cs": "3bcc7459f6158edd65dbcf740e041f7807795088f9f54e23febf62a7fb07cfcb",
+    "src/OpticalSystemDesign.Core/FileIO/ZemaxNonSequentialReader.Extrusion.cs": "667eedf557e3d2c5447eb536f5335a5d6e3f9bcf79f45622467eda9b47bb109c",
+    "tests/OpticalSystemDesign.Tests/NonSequentialConcaveExtrusionTests.cs": "2a29acf4c4e635a37828eaac96dd6da7b4ef784b3f2281d092ec1a7f102e11a5",
+    "tests/OpticalSystemDesign.Tests/NonSequentialConcaveExtrusionPictureTests.cs": "38fd0e4c47e38b91d4b4d2903ed6d815d126cd9f298971c9ae61b7b51a3a699a",
+    "tests/OpticalSystemDesign.Tests/NonSequentialBooleanTests.cs": "9944fe20645ac19f6af0751b4f9d0e8dfffdea24c81c4b6b6bec74c9733c8b64",
+    "tests/OpticalSystemDesign.Tests/NonSequentialExampleTests.cs": "a9c4dae32892596039ef288d1aaeaad6a1ee32e0a8d227812c4a63c550460d14"
+  },
+  "FinalAssembliesSha256": {
+    "Core": "ac09be329b073c13f13712eb4d5119837127be26861851fb113728fbf3174dc6",
+    "Application": "0dd1ccbb854bf8ab08e92f353277d4ef949077a0e36157a638918ec4bddaac84",
+    "App": "c0531ecc9eb6e99a8047bf87e85b7ebe9e2aa4525e89290cbba0a074c5afac3b"
+  },
+  "Evidence": {
+    "ActualRendererImage": "concave-native-layout.png",
+    "ImageSha256": "a7ebea18de32aed05f4bac442ee44ec40144802f8b2b537c3df6ac397193d33f",
+    "Pixels": [
+      900,
+      650
+    ],
+    "LiveBranches": 2,
+    "LiveSegments": 4
+  },
+  "ExternalVendorNumericalCertification": false
+}

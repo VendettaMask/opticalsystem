@@ -34,7 +34,8 @@ public sealed class NonSequentialRuledGrating
 
     internal void Validate(NonSequentialObjectDefinition item)
     {
-        if (item.Parameters is not StandardLensParameters { Fresnel: null, Toroid: null }
+        if (item.Parameters is not StandardLensParameters { Fresnel: null, Toroid: null } lens
+            || lens.Behavior == NonSequentialSurfaceBehavior.Absorbing
             || item.Parameters.Waveplate is not null || item.Parameters.GaussianScattering is not null || item.SurfaceBsdf is not null)
             throw new NotSupportedException("直线光栅需要普通圆锥透镜基底，尚不支持同面的波片或散射组合。");
     }

@@ -32,6 +32,9 @@ public static partial class WorkbenchAnalysisCatalog
     public static IReadOnlyList<AnalysisRibbonCommand> RibbonCommands = new AnalysisRibbonCommand[]
     {
         new("analysis-single-ray-trace", "单光线追迹", "单光线追迹", "ray-single-trace", "光线迹点"),
+        new("analysis-grin-profile", "GRIN Profile", "梯度折射率分布", "rms-field", "表面"),
+        new("analysis-gaussian-beam", "Paraxial Gaussian Beam Data", "近轴高斯光束数据", "ray-single-trace", "激光与光纤"),
+        new("analysis-fiber-coupling", "Fiber Coupling", "单模光纤耦合", "encircled-energy-geometric", "激光与光纤"),
         new("analysis-surface-data-report", "Prescription Report", "表面数据报告", "report-surface-data", "报告"),
         new("analysis-system-data-report", "System Data Report", "系统数据报告", "report-system-data", "报告"),
         new("analysis-classified-data-report", "Classified Data Report", "分类数据报告", "report-classified-data", "报告"),
@@ -195,6 +198,7 @@ public static partial class WorkbenchAnalysisCatalog
         "RMS",
         "圈入能量",
         "偏振",
+        "激光与光纤",
         "表面",
         "表面镀膜",
         "扩展图像分析"
@@ -210,6 +214,7 @@ public static partial class WorkbenchAnalysisCatalog
 
     public static IReadOnlyList<AnalysisRibbonMenu> RibbonMenus = new AnalysisRibbonMenu[]
     {
+        new("激光与光纤", "激光与光纤", "ray-single-trace", new[] { "analysis-gaussian-beam", "analysis-fiber-coupling" }),
         new("光线迹点", "光线迹点", "chart-scatter", new[]
         {
             "analysis-single-ray-trace",
@@ -327,6 +332,8 @@ public static partial class WorkbenchAnalysisCatalog
             "-",
             "analysis-surface-phase-section",
             "analysis-surface-phase-slope-section",
+            "-",
+            "analysis-grin-profile",
         }),
         new("表面镀膜", "表面镀膜", "coating-stack", new[]
         {
