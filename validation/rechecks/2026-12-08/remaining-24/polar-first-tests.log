@@ -1,0 +1,23 @@
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:05.87]     OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(name: "native-polar-controls-corrected") [FAIL]
+[xUnit.net 00:00:06.21]     OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.OriginalLedRunsItsCompleteSourceBudgetAndKeepsAllEditedPixelsOnReopen [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(name: "native-polar-controls-corrected") [259 ms]
+  错误消息:
+   Assert.InRange() Failure: Value not in range
+Range:  (0 - 9.9999999999999998E-13)
+Actual: 1
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs:line 47
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  失败 OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.OriginalLedRunsItsCompleteSourceBudgetAndKeepsAllEditedPixelsOnReopen [3 ms]
+  错误消息:
+   ZemaxNscDiagnostic { Line = 0, ObjectNumber = , Code = SceneValidation, Message = 逐面朗伯散射需要已转换的物理面号；当前不支持偏振、相干或 PSF 散射相位。, Blocking = True }
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.OriginalLedRunsItsCompleteSourceBudgetAndKeepsAllEditedPixelsOnReopen() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs:line 58
+--- End of stack trace from previous location ---
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-08\remaining-24\polar-first.trx
+
+失败!  - 失败:     2，通过:     3，已跳过:     0，总计:     5，持续时间: 596 ms - OpticalSystemDesign.Tests.dll (net10.0)

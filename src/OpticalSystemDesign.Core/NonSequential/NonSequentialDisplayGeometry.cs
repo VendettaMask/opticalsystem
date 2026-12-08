@@ -18,6 +18,7 @@ public static class NonSequentialDisplayGeometry
             CylindricalSurfaceParameters sheet => sheet.Faces(),
             RectangularLensletArrayParameters lenslets => lenslets.Faces(),
             PlaneRectangleParameters value => Plane(value.WidthMillimeters, value.HeightMillimeters),
+            DetectorRectangleParameters { Polar: { } polar } => polar.Faces(),
             DetectorRectangleParameters value => Plane(value.WidthMillimeters, value.HeightMillimeters),
             SphereParameters value => Sphere(value.RadiusMillimeters),
             CylinderParameters { EndPlanes: { } caps } value => Cylinder(value.RadiusMillimeters, value.LengthMillimeters)

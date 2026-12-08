@@ -1,0 +1,67 @@
+[
+  {
+    "file": "Binocular_System",
+    "rows": [
+      {
+        "sourceOversampling": 1,
+        "psf": 32,
+        "maximum": 183,
+        "mae": 2.3244661458333336,
+        "nativeAtOriginalPeak": [
+          90,
+          140,
+          0
+        ]
+      },
+      {
+        "sourceOversampling": 2,
+        "psf": 64,
+        "maximum": 146,
+        "mae": 1.8435145399305555,
+        "nativeAtOriginalPeak": [
+          97,
+          150,
+          167
+        ]
+      },
+      {
+        "sourceOversampling": 4,
+        "psf": 128,
+        "maximum": 126,
+        "mae": 1.529396701388889,
+        "nativeAtOriginalPeak": [
+          94,
+          146,
+          185
+        ]
+      }
+    ]
+  },
+  {
+    "file": "Beam Expander",
+    "rows": [
+      {
+        "sourceOversampling": 1,
+        "psf": 32,
+        "maximum": 92,
+        "mae": 0.6190212673611111,
+        "nativeAtOriginalPeak": [
+          44,
+          0,
+          0
+        ]
+      },
+      {
+        "sourceOversampling": 2,
+        "psf": 64,
+        "maximum": 92,
+        "mae": 1.2265353732638888,
+        "nativeAtOriginalPeak": [
+          44,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+]

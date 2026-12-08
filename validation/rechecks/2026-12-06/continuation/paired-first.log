@@ -1,0 +1,45 @@
+VSTest 版本 18.6.0 (x64)
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:07.75]     OpticalSystemDesign.Tests.NonSequentialProjectorNativeTests.CompleteProjectorMatchesNativeForEachPairedLaunchAndKeepsAllResultsOnReopen [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialProjectorNativeTests.CompleteProjectorMatchesNativeForEachPairedLaunchAndKeepsAllResultsOnReopen [957 ms]
+  错误消息:
+   Assert.Single() Failure: The collection contained 7 items
+Collection: [NonSequentialRayBranch { Id = 1, ParentId = , Level = 0, SourceObjectId = , Segments = OpticalSystemDesign.Core.NonSequential.NonSequentialRaySegment[], TerminationReason = Split, FinalIntensity = 1, WavelengthNanometers = 550, FinalOrigin = Vector3D { X = 0, Y = 0, Z = 39.0000001, Length = 39.0000001 }, FinalDirection = Vector3D { X = 0, Y = 0, Z = 1, Length = 1 } }, NonSequentialRayBranch { Id = 2, ParentId = 1, Level = 1, SourceObjectId = , Segments = OpticalSystemDesign.Core.NonSequential.NonSequentialRaySegment[], TerminationReason = Split, FinalIntensity = 0.99999999, WavelengthNanometers = 550, FinalOrigin = Vector3D { X = 0, Y = 0, Z = 40.0000001, Length = 40.0000001 }, FinalDirection = Vector3D { X = 0, Y = 0, Z = 1, Length = 1 } }, NonSequentialRayBranch { Id = 3, ParentId = 2, Level = 2, SourceObjectId = , Segments = OpticalSystemDesign.Core.NonSequential.NonSequentialRaySegment[], TerminationReason = Split, FinalIntensity = 0.99999998, WavelengthNanometers = 550, FinalOrigin = Vector3D { X = 0, Y = 0, Z = 44.0000001, Length = 44.0000001 }, FinalDirection = Vector3D { X = 0, Y = 0, Z = 1, Length = 1 } }, NonSequentialRayBranch { Id = 4, ParentId = 3, Level = 3, SourceObjectId = , Segments = OpticalSystemDesign.Core.NonSequential.NonSequentialRaySegment[], TerminationReason = Split, FinalIntensity = 0.9999999700000002, WavelengthNanometers = 550, FinalOrigin = Vector3D { X = 0, Y = 0, Z = 80.0000001, Length = 80.0000001 }, FinalDirection = Vector3D { X = 0, Y = 0, Z = 1, Length = 1 } }, NonSequentialRayBranch { Id = 5, ParentId = 4, Level = 4, SourceObjectId = , Segments = OpticalSystemDesign.Core.NonSequential.NonSequentialRaySegment[], TerminationReason = Split, FinalIntensity = 0.9999999600000005, WavelengthNanometers = 550, FinalOrigin = Vector3D { X = 0, Y = 0, Z = 84.0000001, Length = 84.0000001 }, FinalDirection = Vector3D { X = 0, Y = 0, Z = 1, Length = 1 } }, ···]
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialProjectorNativeTests.CompleteProjectorMatchesNativeForEachPairedLaunchAndKeepsAllResultsOnReopen() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialProjectorNativeTests.cs:line 34
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:21.72]     OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: "en-US") [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: "en-US") [1 s]
+  错误消息:
+   System.InvalidOperationException : Sequence contains no matching element
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowNoMatchException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   at OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.<>c__DisplayClass0_0.<<ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialProjectorEditorTests.cs:line 42
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialProjectorEditorTests.cs:line 22
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:25.00]     OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: "zh-CN") [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: "zh-CN") [3 s]
+  错误消息:
+   System.InvalidOperationException : Sequence contains no matching element
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowNoMatchException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   at OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.<>c__DisplayClass0_0.<<ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialProjectorEditorTests.cs:line 42
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialProjectorEditorTests.cs:line 22
+--- End of stack trace from previous location ---
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-06\continuation\paired-first.trx
+
+失败!  - 失败:     3，通过:    14，已跳过:     0，总计:    17，持续时间: 18 s - OpticalSystemDesign.Tests.dll (net10.0)

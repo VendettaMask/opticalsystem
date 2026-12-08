@@ -82,14 +82,14 @@ internal static class ImageFileLoader
             .FirstOrDefault(item => item.Kind == AnalysisSeriesKind.Raster)
             ?? data.PlotSeries.FirstOrDefault(item => item.Kind == AnalysisSeriesKind.Raster)
             ?? throw new InvalidOperationException("Image simulation did not produce a raster result.");
-        if (series.Points.Count > AnalysisResourceLimits.MaximumSimulationPixels
+        if (series.Points.Count > AnalysisResourceLimits.MaximumSimulationOutputPixels
             || series.Points.Any(point => !double.IsFinite(point.X) || !double.IsFinite(point.Y)))
         {
             throw new InvalidDataException("Image simulation raster coordinates exceed the supported range.");
         }
         var width = Math.Max(1, (int)Math.Round(series.Points.Select(point => point.X).DefaultIfEmpty(0).Max()) + 1);
         var height = Math.Max(1, (int)Math.Round(series.Points.Select(point => point.Y).DefaultIfEmpty(0).Max()) + 1);
-        AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Analysis raster");
+        AnalysisResourceLimits.ValidateSimulationOutputDimensions(width, height, "Analysis raster");
         using var bitmap = new SKBitmap(width, height, SKColorType.Rgba8888, SKAlphaType.Opaque);
         foreach (var point in series.Points)
         {

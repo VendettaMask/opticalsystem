@@ -54,7 +54,7 @@ public sealed class NonSequentialParametricGeometryEditorTests
                     Assert.Equal(array?4:0,Value());Assert.True(app.Documents.Undo());Assert.Equal(array?3:13245761,Value());
                     Assert.True(app.Documents.Redo());Assert.Equal(array?4:0,Value());
                     var project=files.Path(array?"array.staropt":"mems.staropt");await app.Documents.SaveAsync(project);
-                    NonSequentialGaussianScatteringTests.RejectDowngrade(project,50);await app.Documents.OpenAsync(project);Tick(window);
+                    NonSequentialGaussianScatteringTests.RejectDowngrade(project,62);await app.Documents.OpenAsync(project);Tick(window);
                     Assert.Equal(array?4:0,Value());
                     var scene=await app.Visualization.BuildSceneAsync(Dto.SceneDimension.ThreeDimensional);
                     var surface=scene.ThreeDimensional!.Surfaces.Single(s=>s.SurfaceNumber==item.ObjectNumber);

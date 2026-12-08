@@ -39,7 +39,7 @@ internal sealed partial class NonSequentialDetectorAccumulator
             AddSingle(point, normalizedDirection, wavelength, power, field, document, worldDirection, wavelengthNanometers, coherent, geometricPhase);
             return;
         }
-        if (field is not null || coherent || _parameters.PsfWavelengthNumber > 0 || _parameters.PolarizationComponent != 0)
+        if (field is not null || coherent || _parameters.PsfWavelengthNumber > 0)
             throw new NotSupportedException("Detector mirroring cannot infer Jones or coherent phase symmetry.");
         var mode = (int)_parameters.Mirroring;
         if (mode is < 1 or > 6) throw new InvalidDataException("Invalid detector mirroring mode.");
@@ -60,7 +60,10 @@ internal sealed partial class NonSequentialDetectorAccumulator
         NonSequentialIncidentField? field = null, NonSequentialDocument? document = null, Vector3D? worldDirection = null,
         double wavelengthNanometers = 0, bool coherent = false, NonSequentialScalarPhase? geometricPhase = null)
     {
-        if (_parameters.PolarizationComponent != 0)
+        // A saved component flag selects the transported electric field only
+        // while polarized tracing is active. Keep the input flag when inactive;
+        // geometric tracing records every incident ray at its full intensity.
+        if (_parameters.PolarizationComponent != 0 && document?.TraceSettings.UsePolarization != false)
         {
             if (coherent && _parameters.PolarizationComponent >= 4)
                 throw new NotSupportedException("忽略相位的探测器分量筛选尚不支持相干复场累积。");
@@ -87,14 +90,32 @@ internal sealed partial class NonSequentialDetectorAccumulator
             }
             else field = null;
         }
-        if (!NonSequentialDetectorPixels.TryIndex(point.X, _parameters.WidthMillimeters, _parameters.PixelsX, out var x)
-            || !NonSequentialDetectorPixels.TryIndex(point.Y, _parameters.HeightMillimeters, _parameters.PixelsY, out var y)) return;
+        if (_parameters.Polar is not null)
+        {
+            if (normalizedDirection is { } k) AddPolar(k, wavelength, power);
+            return;
+        }
+        if (!NonSequentialDetectorPixels.TrySpatialIndex(point.X, _parameters.WidthMillimeters, _parameters.PixelsX, out var x)
+            || !NonSequentialDetectorPixels.TrySpatialIndex(point.Y, _parameters.HeightMillimeters, _parameters.PixelsY, out var y)) return;
         if (!_pixels.TryGetValue(wavelength, out var values))
         {
             values = new double[_parameters.PixelsX * _parameters.PixelsY];
             _pixels[wavelength] = values;
         }
-        values[y * _parameters.PixelsX + x] += power;
+        Span<NonSequentialPixelContribution> contributions = stackalloc NonSequentialPixelContribution[4];
+        var contributionCount = _parameters.UsePixelInterpolation && _parameters.PsfWavelengthNumber == 0
+            ? NonSequentialDetectorPixels.Interpolate(point.X, point.Y, _parameters, contributions) : 1;
+        if (!_parameters.UsePixelInterpolation || _parameters.PsfWavelengthNumber > 0)
+            contributions[0] = new(x, y, 1);
+        for (var i = 0; i < contributionCount; i++)
+        {
+            var contribution = contributions[i];
+            var share = power * contribution.Weight;
+            values[contribution.Y * _parameters.PixelsX + contribution.X] += share;
+            if (field is not null)
+                AddField(contribution.X, contribution.Y, point, normalizedDirection, wavelength, share, field,
+                    document ?? throw new ArgumentNullException(nameof(document)), wavelengthNanometers, coherent && _parameters.PsfWavelengthNumber == 0);
+        }
         if (_collectMoments)
         {
             if (!_moments.TryGetValue(wavelength, out var moments)) _moments.Add(wavelength, moments = new());
@@ -102,14 +123,13 @@ internal sealed partial class NonSequentialDetectorAccumulator
         }
         if (_parameters.PsfWavelengthNumber > 0)
             AddPsf(point, normalizedDirection, wavelength, power, geometricPhase, document, wavelengthNanometers);
-        if (field is not null)
-            AddField(x, y, point, normalizedDirection, wavelength, power, field,
-                document ?? throw new ArgumentNullException(nameof(document)), wavelengthNanometers, coherent && _parameters.PsfWavelengthNumber == 0);
         if (!_hits.TryGetValue(wavelength, out var hitValues))
         {
             hitValues = new long[_parameters.PixelsX * _parameters.PixelsY];
             _hits[wavelength] = hitValues;
         }
+        // Count the physical intersection once. Interpolated contributions are
+        // power samples, not additional rays or additional angular hits.
         hitValues[y * _parameters.PixelsX + x]++;
 
         if (normalizedDirection is not Vector3D normalized) return;
@@ -130,6 +150,33 @@ internal sealed partial class NonSequentialDetectorAccumulator
             _angularHits[wavelength] = angularHitValues;
         }
         angularHitValues[angularY * _parameters.PixelsX + angularX]++;
+    }
+
+    private void AddPolar(Vector3D direction, int wavelength, double power)
+    {
+        var polar = _parameters.Polar!;
+        if (polar.Index(direction, _parameters.PixelsX, _parameters.PixelsY) is not { } at) return;
+        if (!_pixels.TryGetValue(wavelength, out var values))
+        {
+            _pixels.Add(wavelength, values = new double[_parameters.PixelsX * _parameters.PixelsY]);
+            _angularPixels.Add(wavelength, values);
+            _hits.Add(wavelength, new long[values.Length]);
+            _angularHits.Add(wavelength, _hits[wavelength]);
+        }
+        var radial = at.Radial;
+        var azimuth = Math.Clamp((int)Math.Ceiling(at.Azimuth - .5), 0, _parameters.PixelsY) % _parameters.PixelsY;
+        _hits[wavelength][azimuth * _parameters.PixelsX + radial]++;
+        if (radial == 0 || radial == _parameters.PixelsX - 1 && polar.MaximumAngleDegrees == 180)
+        {
+            for (var y = 0; y < _parameters.PixelsY; y++) values[y * _parameters.PixelsX + radial] += power / _parameters.PixelsY;
+        }
+        else if (_parameters.UsePixelInterpolation)
+        {
+            var left = (int)Math.Floor(at.Azimuth); var f = at.Azimuth - left;
+            values[(left % _parameters.PixelsY) * _parameters.PixelsX + radial] += power * (1 - f);
+            values[((left + 1) % _parameters.PixelsY) * _parameters.PixelsX + radial] += power * f;
+        }
+        else values[azimuth * _parameters.PixelsX + radial] += power;
     }
 
     public NonSequentialDetectorFrame ToFrame()

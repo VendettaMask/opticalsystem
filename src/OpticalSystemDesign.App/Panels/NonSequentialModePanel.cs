@@ -31,6 +31,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
     private readonly CheckBox _split = new() { Name = "nsc-scene-split", Content = "Fresnel 分裂" };
     private readonly CheckBox _unpolarizedFresnel = new() { Name = "nsc-scene-unpolarized-fresnel", Content = "未偏振时计入 Fresnel 损耗" };
     private readonly CheckBox _surfaceScattering = new() { Name = "nsc-scene-surface-scattering", Content = "散射（表面与体内）" };
+    private readonly CheckBox _bulkAbsorption = new() { Name = "nsc-scene-bulk-absorption", Content = "材料体吸收" };
     private readonly Dictionary<string, TextBox> _numbers = [];
     private readonly ObservableCollection<WaveRow> _waves = [];
     private readonly DataGrid _waveGrid;
@@ -76,8 +77,8 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
             var input = new TextBox { Name = "nsc-scene-" + key, MinWidth = 0, Classes = { "numeric-text" } };
             _numbers[key] = input; input.TextChanged += (_, _) => MarkDirty(); limits.Children.Add(Field(title, input));
         }
-        var physics = new StackPanel { Spacing = 6, Children = { _polarized, _coherent, _unpolarizedFresnel, _surfaceScattering } };
-        foreach (var check in new[] { _polarized, _coherent, _split, _unpolarizedFresnel, _surfaceScattering })
+        var physics = new StackPanel { Spacing = 6, Children = { _polarized, _coherent, _unpolarizedFresnel, _bulkAbsorption, _surfaceScattering } };
+        foreach (var check in new[] { _polarized, _coherent, _split, _unpolarizedFresnel, _bulkAbsorption, _surfaceScattering })
         {
             var label = (string)check.Content!;
             var caption = new TextBlock { TextWrapping = TextWrapping.Wrap };
@@ -115,7 +116,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
         root.Children.Add(new ScrollViewer { Name = "nsc-scene-scroll", Content = body, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
         Content = root;
         _name.TextChanged += (_, _) => MarkDirty(); _ambient.SelectionChanged += (_, _) => MarkDirty();
-        foreach (var check in new[] { _polarized, _coherent, _split, _unpolarizedFresnel, _surfaceScattering }) check.IsCheckedChanged += (_, _) => MarkDirty();
+        foreach (var check in new[] { _polarized, _coherent, _split, _unpolarizedFresnel, _bulkAbsorption, _surfaceScattering }) check.IsCheckedChanged += (_, _) => MarkDirty();
         _events.Changed += Changed;
         UiLocalization.BindLanguage(this, UpdateWaveSummary);
         Reload();
@@ -224,6 +225,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
         Split = _split.IsChecked,
         UnpolarizedFresnel = _unpolarizedFresnel.IsChecked,
         SurfaceScattering = _surfaceScattering.IsChecked,
+        BulkAbsorption = _bulkAbsorption.IsChecked,
         Waves = _waves.Select(w => new { w.Label, w.Nanometers, w.Weight, w.Primary }).ToArray()
     });
     private void Changed(object? sender, WorkspaceChangedEventArgs args) => Dispatcher.UIThread.Post(() =>
@@ -256,6 +258,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
             _numbers["seed"].Text = t.RandomSeed.ToString(CultureInfo.InvariantCulture);
             _polarized.IsChecked = t.UsePolarization; _coherent.IsChecked = t.CoherentDetection; _split.IsChecked = t.SplitFresnelRays; _unpolarizedFresnel.IsChecked = t.UseUnpolarizedFresnel;
             _surfaceScattering.IsChecked = t.TraceSurfaceScattering;
+            _bulkAbsorption.IsChecked = t.ApplyBulkAbsorption;
             _counts.Text = UiLocalization.Format("{0} 个对象 · {1} 个光源 · {2} 个探测器", _document.Objects.Count,
                 _document.Objects.Count(o => o.Parameters is SourceParameters), _document.Objects.Count(o => o.Kind == NonSequentialObjectKind.DetectorRectangle));
             UpdateWaveSummary(); _baselineDraft = CaptureDraft(); _dirty = false; _apply.IsEnabled = false; _status.Text = "";
@@ -280,6 +283,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
                 SplitFresnelRays = _split.IsChecked == true,
                 UseUnpolarizedFresnel = _unpolarizedFresnel.IsChecked == true,
                 TraceSurfaceScattering = _surfaceScattering.IsChecked == true,
+                ApplyBulkAbsorption = _bulkAbsorption.IsChecked == true,
                 UsePolarization = _polarized.IsChecked == true,
                 CoherentDetection = _coherent.IsChecked == true
             };

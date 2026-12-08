@@ -1,5 +1,23 @@
 # STAROPT 工程格式
 
+2026-12-08 按需载荷 **v65** 保存 `DetectorRectangleParameters.Polar`（真实球冠、半径、最大极角、反射标志）与原径向／方位格点，及导入源的 `Physics.ZeroJonesDefaultsToY`。后者保留 Jx/Jy 的原始零值，仅在显式格式语义下按 Y 偏振生成光线，不更改通用 `SystemPolarization` 或 CODA 的校验。极坐标探测器、该源标志即使停用也要求 v65；活动偏振朗伯运输同样要求 v65。低版本夹带拒绝，无新语义的旧工程保持原门槛。容器 v2、顺序快照及 STARRDB 容器不变；结果身份分别增加 `faceted-polar-detector/1`、`native-zero-jones-y/1`、`polarized-lambertian-projection/1`。朗伯事件仍使用原 `FaceLambertian/1` 校验，未绕过数据库验证。[独立控制、重开及未通过项](../validation/rechecks/2026-12-08/remaining-24/README.md)。
+
+2026-12-08 按需载荷 **v64** 保存 `NonSequentialObjectParameters.Slide` 的原 BMP 字节及文件身份，读取时验证头、编码、像素和预算；工程重开不依赖外部图像路径。原实际物理宽／高和高斯设置继续由共享参数保存。即使停用，只要携带透明片语义就要求 v64，低版本夹带拒绝；无透明片保持原最低版本。容器 v2、顺序快照及 STARRDB 容器不变。位图、场景身份和透射散射数据库运输分别标记 `embedded-slide-transmission/1`、`SlideGaussian/1`，不绕过已支持事件校验。[本批往返、相位与原生控制](../validation/rechecks/2026-12-08/remaining-25-edge/README.md)。
+
+2026-12-06 按需载荷 **v63** 保存 `IdealCoatings.RequiresPolarizedTracing=true`：原生导入的理想膜仅在偏振追迹开启时执行。字段缺省 false 且不写入旧负载，自建理想膜保留原先在标量追迹中执行的定义；不能用全局开关改变旧工程。存在该标志即使对象停用仍要求 v63，读取低版本夹带会拒绝。实际编辑器重建逐面膜表时保留该标志，撤销和保存重开一致。容器 v2、顺序快照及 STARRDB 协议不变。
+
+冻结材料的收集统一覆盖矩形微透镜、布尔实体、阵列实际模板和普通透镜的驱动材料；使用已有 `MaterialSnapshots` 载荷，不增加一套同名覆盖规则。结果身份在非偏振且存在非零探测器分量时增加 `inactive-detector-polarization/1`，保留已保存分量而按实际执行模式积累标量功率。[本批实现、原始失败及验证限制](../validation/rechecks/2026-12-06/continuation/README.md)
+
+2026-12-05 续修：按需载荷 **v60** 保存对象 `DrawLocalAxes`；**v61** 保存 `LensArrayParameters.Ring` 的平面／球面环、螺旋、弧及每周阶跃参数；**v62** 保存显式复折射率 `MirrorSubstrate`、源 `PositiveTimePhaseConvention`，或独立 `ApplyBulkAbsorption=false`。即使对象停用也检查新语义。体吸收缺省 true，false 必须显式写入 JSON，不能用忽略默认 false 的策略丢失关闭状态。老自建理想镜面与旧源时间约定保持缺省定义；低版本夹带新字段明确拒绝。
+
+源相位原数值及编辑、撤销行为保持，在计算时将正时间约定转换为共享 n+ik / 负时间约定；界面层与几何相位采用同一约定。结果身份包含全部参数与执行开关，`complete-offset-path/1` 使少计避让距离的旧光程结果失效。容器版本及独立 BSDF 协议不变。[控制与逐件记录](../validation/rechecks/2026-12-05/nsc-completion/README.md)
+
+2026-12-05 按需载荷 **v59** 保存探测器 `UsePixelInterpolation=true`、光栅 `EfficienciesIncludeInterfaceLoss=true` 以及非序列场景的冻结 `MaterialSnapshots`；停用对象也不能绕过版本门槛，低版本夹带拒绝。两个布尔值缺省 false，保持旧模型的通道相对效率定义。相干归一仍是独立字段。导入的级次表使用入射功率效率，包含衍射面的界面损耗；不得再乘一次菲涅耳系数。材料绑定冻结实际 AGF 数据，编辑、撤销及重开不能按同名材料回落到辅助库。
+
+位置像素内部边界归前一格，插值按中心双线性分配功率；物理命中及角域命中不重复，PSF 保留原积分。受影响数据库通过 `spatial-pixels/2`、`incident-power-grating/1`、`agf-per-mm-transmission/1` 场景身份使旧结果失效；不改动 BSDF 协议，不把像素分箱标记传入相机的表面物理协议。容器及顺序快照版本不变。详见[本批记录](../validation/rechecks/2026-12-05/software-repair/README.md)。
+
+入射效率合计超过一的原始模型仍完整保留；追迹结果和会话单列 `DeclaredPowerGainWatts`，不更改原来的去向总功率 `AccountedPowerWatts` 定义。源功率加明示增益与去向总功率按原门槛核对，额外增益产生实际 Warning；不能把它当作被动传输认证。
+
 2026-12-04 按需载荷 **v58** 保存 `BooleanSolidParameters.AnalyticCadReconstruction=true`，并允许三维阵列引用符合支持边界的布尔实体模板。即使停用，只要存在任一新语义即要求 v58，低版本夹带明确拒绝；缺省 false 不写入旧 JSON，普通布尔体／透镜阵列保持原版本。工程冻结实际父几何、关系及重建来源标志；不把 CAD 拟合／加速参数当作 NURBS 计算模型。容器 v2、顺序快照和 STARRDB 容器规则不变。新场景身份增加 `analytic-boolean-array/1`，父几何变动使旧结果失效。[本批范围与证据](../validation/rechecks/2026-12-04/nsc-boolean-array/README.md)
 
 2026-12-04 按需载荷 **v57** 保存可执行逐面朗伯散射的 `LambertianSettings.PhysicalFaceNumbers=true`；面号已转换为几何引擎的正物理面号，N=0 明确停用散射。新字段即使对象停用仍要求 v57，低版本夹带会拒绝。旧负载缺省为 false，保留仅保存原面号、不能激活的语义；false 不额外写入旧 JSON。布尔体可继承父面的该模型，自身材质和组合面身份不变。容器 v2、顺序快照及 STARRDB 容器选择不变；数据库新增严格的 `FaceLambertian/1` 协议，可接在原 BSDF 协议之后形成 `原协议+FaceLambertian/1`，旧读取器拒绝未知协议。只有新物理面模型的场景身份增加 `face-lambertian-splitting/1`。[运输边界与验证](../validation/rechecks/2026-12-04/nsc-lambertian-splitting/README.md)
@@ -24,7 +42,7 @@
 
 STARRDB v5 以 `HasBulkEvents` 明确允许 `VolumeScattered` 体内事件、面号 0；无事件元数据的旧协议不能夹带该类型。几何相位仍独立由 `HasGeometricPhase` 声明，v5 可同时保存 Jones 或标量相位。没有活动体散射的场景继续按需写 v1～v4，光栅刻槽相位进入相位载波，不制造负几何光程。稀疏 Stokes 是内存表示，不改变数据库像素或物理数据。[本批协议与检查](../validation/rechecks/2026-12-01/nsc-common/README.md)
 
-2026-12-01 按需载荷 v47 保存矩形／彩色探测器 `Mirroring`：0 无镜像，1／2／3 为 X／Y／XY 镜像且保持总功率，4／5／6 为对应轴的每份完整功率副本。默认零省略，禁用对象的非零值也要求 v47，低版本夹带该值或非法枚举拒绝。活动的偏振、复场、PSF 和非零偏振分量组合另由物理验证阻断。此字段只影响探测器重建，不改变真实光线或 STARRDB 协议；无复场的场景仍使用 v1。更高版本的并发功能仍按原门槛选择。[本批验证](../validation/rechecks/2026-12-01/nsc-mirroring/README.md)
+2026-12-01 按需载荷 v47 保存矩形／彩色探测器 `Mirroring`：0 无镜像，1／2／3 为 X／Y／XY 镜像且保持总功率，4／5／6 为对应轴的每份完整功率副本。默认零省略，禁用对象的非零值也要求 v47，低版本夹带该值或非法枚举拒绝。活动的偏振、复场和 PSF 组合另由物理验证阻断；非偏振标量模式中停用的分量选择不构成阻断。此字段只影响探测器重建，不改变真实光线或 STARRDB 协议；无复场的场景仍使用 v1。更高版本的并发功能仍按原门槛选择。[本批验证](../validation/rechecks/2026-12-01/nsc-mirroring/README.md)
 
 2026-11-30 按需载荷 v45 保存矩形探测器 `PsfWavelengthNumber`，0 省略并保持原逐像素模式，正数为一基波长编号。禁用对象的数据也保留并要求该版本；低版本夹带 PSF 参数会拒绝。当前传播限定活动光源具有相同选定中心波长、探测器偏振分量为 0，镜像及未知散射相位仍阻断。STARRDB v4 以 `HasGeometricPhase` 明确保存逐段 `GeometricPhase`（初相位与光程合成的相位、相位波长、相干组和入射折射率）；该通道独立于 Jones 模态，不能伪装成较早协议。无 PSF 场景继续按原条件写 v1／v2／v3。标量模式、功率、相位及波元回放见[PSF 验证](../validation/rechecks/2026-11-30/nsc-psf/README.md)。
 

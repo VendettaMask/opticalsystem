@@ -146,7 +146,7 @@ public sealed class NonSequentialCommonTraceTests(ITestOutputHelper output)
         output.WriteLine(JsonSerializer.Serialize(new {File=relative,SourceRays=expected,trace.TotalBranchCount,trace.TotalSegmentCount,trace.EnergyBalance,
             DetectorFrames=trace.Detectors.Select(d=>new {d.DetectorName,d.TotalPowerWatts})}));
         Assert.Equal(expected,progress.Last!.LaunchedRays);Assert.True(trace.Detectors.Sum(d=>d.TotalPowerWatts)>0);
-        Assert.InRange(Math.Abs(trace.EnergyBalance.SourcePowerWatts-trace.EnergyBalance.AccountedPowerWatts),0,1e-8);
+        Assert.InRange(Math.Abs(trace.EnergyBalance.SourcePowerWatts+trace.EnergyBalance.DeclaredPowerGainWatts-trace.EnergyBalance.AccountedPowerWatts),0,1e-8);
     }
 
     private sealed class SavedCountProgress : IProgress<NonSequentialTraceProgress>

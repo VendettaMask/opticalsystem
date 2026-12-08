@@ -50,9 +50,10 @@ internal sealed class NonSequentialArrayEnvelope(Vector3D[] vertices,Vector3D[] 
 
     internal bool Separates(CoordinateSystem a,CoordinateSystem b)
     {
-        // All instances use the same fixed element tilt, so relative placements
-        // are translations. Project the common envelope once per tested normal.
+        // Cartesian arrays share a fixed orientation; ring arrays do not. The
+        // translation-only certificate is valid only for identical rotations.
         var shift=b.Origin-a.Origin;
+        if(a.RotationMatrix()!=b.RotationMatrix())return RotatedSeparates(a,b,shift);
         foreach(var normal in normals)
         {
             var low=double.PositiveInfinity;var high=double.NegativeInfinity;
@@ -60,6 +61,31 @@ internal sealed class NonSequentialArrayEnvelope(Vector3D[] vertices,Vector3D[] 
             var separation=Math.Abs(BsdfContext.Dot(shift,a.ToGlobalDirection(normal)));
             var margin=1e-7+1e-12*(Math.Abs(low)+Math.Abs(high)+separation);
             if(separation>high-low+margin)return true;
+        }
+        return false;
+    }
+
+    private bool RotatedSeparates(CoordinateSystem a,CoordinateSystem b,Vector3D shift)
+    {
+        // Work relative to A's origin to avoid losing a small physical gap in
+        // large global coordinates. Each interval encloses the actual rotated
+        // parent mesh, including for a non-convex Boolean envelope.
+        var av=vertices.Select(a.ToGlobalDirection).ToArray();
+        var bv=vertices.Select(p=>b.ToGlobalDirection(p)+shift).ToArray();
+        foreach(var owner in new[]{a,b})foreach(var normal in normals)
+        {
+            Services.ComputationCancellation.ThrowIfCancellationRequested();
+            var axis=owner.ToGlobalDirection(normal);
+            var alo=double.PositiveInfinity;var ahi=double.NegativeInfinity;
+            var blo=double.PositiveInfinity;var bhi=double.NegativeInfinity;
+            for(var i=0;i<av.Length;i++)
+            {
+                if((i&255)==0)Services.ComputationCancellation.ThrowIfCancellationRequested();
+                var x=BsdfContext.Dot(av[i],axis);var y=BsdfContext.Dot(bv[i],axis);
+                alo=Math.Min(alo,x);ahi=Math.Max(ahi,x);blo=Math.Min(blo,y);bhi=Math.Max(bhi,y);
+            }
+            var margin=1e-7+1e-12*(Math.Abs(alo)+Math.Abs(ahi)+Math.Abs(blo)+Math.Abs(bhi));
+            if(blo-ahi>margin||alo-bhi>margin)return true;
         }
         return false;
     }

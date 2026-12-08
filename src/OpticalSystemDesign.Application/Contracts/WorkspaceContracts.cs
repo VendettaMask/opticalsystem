@@ -83,11 +83,13 @@ public sealed record NonSequentialTraceSettings(
     int? MaximumIntersectionsPerRay = null)
 {
     public bool UseUnpolarizedFresnel { get; init; } = true;
+    public bool ApplyBulkAbsorption { get; init; } = true;
     public bool TraceSurfaceScattering { get; init; } = true;
 }
 
 public abstract record NonSequentialObjectParameters
 {
+    public Core.NonSequential.NonSequentialMirrorSubstrate? MirrorSubstrate { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Core.NonSequential.NonSequentialWaveplate? Waveplate { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -96,6 +98,8 @@ public abstract record NonSequentialObjectParameters
     public Core.NonSequential.NonSequentialMeshCoatings? IdealCoatings { get; init; }
     public Core.NonSequential.NonSequentialLambertianSettings? LambertianSettings { get; init; }
     public Core.NonSequential.NonSequentialBulkScatter? BulkScatter { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Core.NonSequential.NonSequentialSlideTransmission? Slide { get; init; }
 }
 public sealed record NullObjectParameters : NonSequentialObjectParameters;
 
@@ -323,6 +327,8 @@ public sealed record DetectorRectangleParameters(
     Core.NonSequential.NonSequentialOpticalInterface? IncidentSurface = null,
     bool NormalizeCoherentPower = false) : NonSequentialObjectParameters
 {
+    public Core.NonSequential.NonSequentialPolarDetector? Polar { get; init; }
+    public bool UsePixelInterpolation { get; init; }
     public int PsfWavelengthNumber { get; init; }
     public Core.NonSequential.NonSequentialDetectorMirroring Mirroring { get; init; }
     public bool RecordColor { get; init; }
@@ -390,7 +396,7 @@ public sealed record NonSequentialObjectRowDto(
     string Material,
     NonSequentialObjectParameters Parameters,
     string ParameterSummary,
-    NonSequentialSurfaceBsdf? SurfaceBsdf = null, double? DisplayOpacity = null, bool IntrinsicXyz = false);
+    NonSequentialSurfaceBsdf? SurfaceBsdf = null, double? DisplayOpacity = null, bool IntrinsicXyz = false, bool DrawLocalAxes = false);
 
 public sealed record NonSequentialWavelengthDto(
     int Index,
@@ -427,7 +433,7 @@ public sealed record NonSequentialObjectUpdateDto(
     double TiltYDegrees,
     double TiltZDegrees,
     NonSequentialObjectParameters Parameters,
-    NonSequentialSurfaceBsdf? SurfaceBsdf = null, double? DisplayOpacity = null, bool IntrinsicXyz = false);
+    NonSequentialSurfaceBsdf? SurfaceBsdf = null, double? DisplayOpacity = null, bool IntrinsicXyz = false, bool DrawLocalAxes = false);
 
 public sealed record NonSequentialConversionResultDto(
     int ObjectCount,
@@ -549,7 +555,10 @@ public sealed record NonSequentialTraceRunResultDto(
     int TracePassCount = 1,
     bool IsStale = false,
     IReadOnlyList<string>? Warnings = null,
-    NonSequentialBsdfStatistics? BsdfStatistics = null);
+    NonSequentialBsdfStatistics? BsdfStatistics = null)
+{
+    public double DeclaredPowerGainWatts { get; init; }
+}
 
 public sealed record NonSequentialTraceSessionDto(
     Guid Id,
@@ -578,7 +587,10 @@ public sealed record NonSequentialTraceSessionDto(
     string? FilterExpression,
     IReadOnlyList<string> Warnings,
     string? TraceConfigurationFingerprint = null,
-    NonSequentialBsdfStatistics? BsdfStatistics = null);
+    NonSequentialBsdfStatistics? BsdfStatistics = null)
+{
+    public double DeclaredPowerGainWatts { get; init; }
+}
 
 public enum NonSequentialDetectorSpace
 {
@@ -645,6 +657,11 @@ public sealed record NonSequentialDetectorViewDto(
     bool IsStale,
     string ResultSource)
 {
+    public bool PolarGrid { get; init; }
+    public double XCoordinate(int x) => PolarGrid ? XMinimum + x * (XMaximum - XMinimum) / (PixelsX - 1)
+        : XMinimum + (x + .5) * (XMaximum - XMinimum) / PixelsX;
+    public double YCoordinate(int y) => PolarGrid ? YMinimum + y * (YMaximum - YMinimum) / PixelsY
+        : YMinimum + (y + .5) * (YMaximum - YMinimum) / PixelsY;
     public NonSequentialDetectorDataType DataType { get; init; }
     public NonSequentialDetectorSpace Space { get; init; }
     public Core.NonSequential.NonSequentialDetectorMirroring Mirroring { get; init; }

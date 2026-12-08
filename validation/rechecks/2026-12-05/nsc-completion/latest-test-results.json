@@ -1,0 +1,634 @@
+{
+  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ObjectHeaderAssetsAndInvalidReferencesAreDiagnosedWithoutPartialScenePublication": {
+    "outcome": "Passed",
+    "run": "contracts-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 0, y: 0, z: -1, power: 0)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: \"Dark\", language: \"en-US\")": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 1.5, y: 0, a: 0, b: 0.5, c: 0, d: 0.5)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.ExplicitAlwaysIgnoreIsAnOpticalSwitchAndCannotBeDropped(ignored: 0, enabled: True)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: \"ABSORB\", expected: Absorbing)": {
+    "outcome": "Passed",
+    "run": "contracts-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 0, y: 0, z: 1, power: 1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.VariableCellsImportCurrentValuesAndKeepTheOriginalFlags": {
+    "outcome": "Passed",
+    "run": "contracts-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 0, y: 0, a: 0.25, b: 0.25, c: 0.25, d: 0.25)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: -1, y: -1, a: 1, b: 0, c: 0, d: 0)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_SLEN\", parameters: \"NSOD 1 0\\nNSOD 2 0\\nNSOD 3 2\\nNSOD 4 2\\nNSOD 5 3\\n\"\u00b7\u00b7\u00b7, firstZ: 0)": {
+    "outcome": "Passed",
+    "run": "contracts-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RepairedBundledScenesTraceWithFunctionalSamplingAndReopenTheirNativeSnapshots": {
+    "outcome": "Passed",
+    "run": "contracts-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 2, y: 1, z: 0, power: 0)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.OrdinaryRectangularDetectorsRetainSupportedPolarizationComponents": {
+    "outcome": "Passed",
+    "run": "contracts-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 0, y: 0, z: 0, power: 1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: True, normalize: True)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: False, normalize: True)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: \"Light\", language: \"ja-JP\")": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: \"Light\", language: \"zh-CN\")": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.StokesAndComplexFieldsUseTheSamePowerShares(coherent: True)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.ExplicitAlwaysIgnoreIsAnOpticalSwitchAndCannotBeDropped(ignored: 1, enabled: False)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_SPHE\", parameters: \"NSOD 1 2\\nNSOD 2 1\\n\", firstZ: -2)": {
+    "outcome": "Passed",
+    "run": "contracts-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: False, normalize: False)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeDrawingIsPersistedAndRenderedWithoutChangingTraceOrRayIdentity": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: True, normalize: False)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: \"MIRROR\", expected: Reflective)": {
+    "outcome": "Passed",
+    "run": "contracts-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: \"NSC_CBLK\", parameters: \"NSOD 1 2\\nNSOD 2 3\\nNSOD 3 2\\n\", firstZ: 0)": {
+    "outcome": "Passed",
+    "run": "contracts-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.StokesAndComplexFieldsUseTheSamePowerShares(coherent: False)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.InteriorPixelsMatchIndependentNativeSingleRayControls": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ParameterPickupColumnZeroUsesTheSameParameterInsteadOfItsStaleCache": {
+    "outcome": "Passed",
+    "run": "contracts-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialImportRepairTests.CommentsRelativeReferencesAndPointSourcesPreserveWorldCoordinatesAndPower": {
+    "outcome": "Passed",
+    "run": "contracts-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 1.9990000000000001, y: 0, a: 0, b: 0.5, c: 0, d: 0.5)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: -1.9990000000000001, y: 0, a: 0.5, b: 0, c: 0.5, d: 0)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: \"Scattering/Mixed Lambertian Gaussian Specular Scat\"\u00b7\u00b7\u00b7)": {
+    "outcome": "Passed",
+    "run": "originals-final.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: \"Coherence Interference and Diffraction/Interferenc\"\u00b7\u00b7\u00b7)": {
+    "outcome": "Passed",
+    "run": "originals-final.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.LensInstancesUseTheLiveTemplateExactFacesAndParentRayIdentity": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.OriginalDenseArrayRetainsEveryInstanceAndExactFrontBackAndTemplateIdentity(index: 30)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.UnsupportedTemplateOpticsAndForwardOrRecursiveReferencesRemainRejected": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.UndefinedMemsStateDigitsAreRejected(state: 14348907)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.ArrayNonorthogonalAxesAndNonlinearSpacingRemainActualRigidPlacements": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.OriginalParametricFilesOpenAndCompleteAllSavedSourceRays(relative: \"Geometry Creation/Array Example 1-  a three-dimens\"\u00b7\u00b7\u00b7)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.TiltedArrayInstancesMatchTheSameLensInItsOwnFrame": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.TiltedInstancesMatchAnIndependentSolidIncludingPolarizationAndPhysicalOpticalPath(polarized: True, index: 0)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.UndefinedMemsStateDigitsAreRejected(state: 3)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.DenseDisplayUsesAClippedSharedTemplateAndKeepsAllNineHundredPlacementsWithinBudget": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.OverlappingArraysAndUnsupportedTemplatePhysicsRemainRejected": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.ClockedMemsMirrorsHaveRealGapsAndFinitePixelEdges": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.MemsPackedTernaryStatesAddressRowsColumnsAndPixelsWithExactReflections(mode: 0)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.DenseArrayGeometryRoundTripsWithEmbeddedAssetsAndVersion58AndLiveDependencies": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.TiltedInstancesMatchAnIndependentSolidIncludingPolarizationAndPhysicalOpticalPath(polarized: False, index: 0)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.OriginalDenseArrayRetainsEveryInstanceAndExactFrontBackAndTemplateIdentity(index: 0)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialRingArrayTests.SphericalRingPointsTowardPositiveRadiusCenterAndAwayFromNegativeRadiusCenter(radius: -10, xSign: 1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.MemsPackedTernaryStatesAddressRowsColumnsAndPixelsWithExactReflections(mode: 1)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.TiltedInstancesMatchAnIndependentSolidIncludingPolarizationAndPhysicalOpticalPath(polarized: True, index: 1)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.OriginalParametricFilesOpenAndCompleteAllSavedSourceRays(relative: \"Miscellaneous/MEMS device.zmx\")": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialRingArrayTests.RingStepsAtCompleteTurnsAndKeepsTheOriginalOverlapRejection": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.MemsPackedTernaryStatesAddressRowsColumnsAndPixelsWithExactReflections(mode: 2)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialRingArrayTests.SphericalRingPointsTowardPositiveRadiusCenterAndAwayFromNegativeRadiusCenter(radius: 10, xSign: -1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.TemplatePoseChangesInvalidateTheArrayBoundsAndTheRayDatabaseAndFailedEditsAreAtomic": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.OriginalDenseArrayRetainsEveryInstanceAndExactFrontBackAndTemplateIdentity(index: 1)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialRingArrayTests.ImportedSpiralHasCompleteLiveGeometryAndRetainsEditedRadiusAndAllInstancesOnReopen": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.OriginalDenseArrayRetainsEveryInstanceAndExactFrontBackAndTemplateIdentity(index: 450)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryTests.UndefinedMemsStateDigitsAreRejected(state: -1)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.OriginalDenseArrayRetainsEveryInstanceAndExactFrontBackAndTemplateIdentity(index: 29)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.TiltedInstancesMatchAnIndependentSolidIncludingPolarizationAndPhysicalOpticalPath(polarized: False, index: 1)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayTests.OriginalDenseArrayRetainsEveryInstanceAndExactFrontBackAndTemplateIdentity(index: 899)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: \"Geometry Creation/Ring Array Example 2- Spiral of \"\u00b7\u00b7\u00b7)": {
+    "outcome": "Passed",
+    "run": "originals-final.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialRingArrayTests.RingTransportMatchesIndependentUncompressedNativeDirectionsAndOpticalPaths": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.ZeroWidthsAreSpecularAndGrazingScatteringStaysInTheOutgoingHemisphere": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.InvalidAndUnimplementedScatteringCannotBecomeAnExecutableScene": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback(order: 2, density: 0.20000000000000001, wave: 550, y: 0.22)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: \"en-US\")": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GroovePhaseIsIndependentOfTemporalPhaseWavelengthAndDoesNotChangeGeometricOpl(scalar: True)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterCompletesTheSavedRayBudgetAndConservesPower": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: \"Dark\", language: \"en-US\")": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBooleanArrayPictureTests.OriginalNineHundredElementArrayOpensDrawsEditsUndoesAndReopensItsActualNativeWorkspace": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 0, expected: 2)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: \"Light\", language: \"zh-CN\")": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: \"ja-JP\")": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 0.25)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: False)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 90, expected: 1)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PhysicsBudgetAndUnsupportedRandomAmplitudePolicyFailExplicitly": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PixelCentrePhaseCancelsDifferentIntersectionsOnOnePlaneWave": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 0)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.SparseStorageRetainsTheExistingCapAndCoherentDenseGuards": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback(order: 1, density: 5, wave: 550, y: 0)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.StokesRotationCircularStateAndUnpolarizedModesArePhysical": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DifferentSourcesAndDifferentWavelengthsDoNotInterfereWithoutAnExplicitSharedGroup": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: \"Light\", language: \"zh-CN\")": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.IdealFilmsApplyToOrdinaryLensFacesAndTablesRemainRelativeToEachOpticalChannel": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: \"Dark\", language: \"en-US\")": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: \"Light\", language: \"ja-JP\")": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.TotalInternalReflectionRetainsDifferentialJonesPhaseAndUnitPower": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DatabaseV2ReconstructsJonesAndCoherentPixelsWhileLegacyV1RemainsReadable": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.AnisotropicSamplingUsesThePlaneOfIncidenceAndUnchangedDirectionCosineWidths": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.OriginalFilesCompleteTheirSavedRayCountsWithClosedPowerLedgers(relative: \"Ray splitting/Ronchi test.zmx\")": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback(order: -1, density: 0.20000000000000001, wave: 550, y: -0.11)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.MultipleOrdersPreservePowerAndScalarPhaseAndReplayEveryChildOnce": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: True)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 180, expected: 0)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GratingClockingCannotCreateArtificialJonesLossAtNormalIncidence(clock: 0)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.OriginalFilesCompleteTheirSavedRayCountsWithClosedPowerLedgers(relative: \"Scattering/Bulk scatter.ZMX\")": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback(order: 1, density: 0.20000000000000001, wave: 550, y: 0.11)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GroovePhaseIsIndependentOfTemporalPhaseWavelengthAndDoesNotChangeGeometricOpl(scalar: False)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.OriginalFilesCompleteTheirSavedRayCountsWithClosedPowerLedgers(relative: \"Diffractives/Diffraction grating fringes.zmx\")": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BulkAbsorptionIsBeerLambertAndUnpolarizedTransverseBasisIsNonsingular": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback(order: 0, density: 0.20000000000000001, wave: 550, y: 0)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GratingClockingCannotCreateArtificialJonesLossAtNormalIncidence(clock: 90)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: False)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: \"Light\", language: \"ja-JP\")": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: \"zh-CN\")": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.OriginalFilesCompleteTheirSavedRayCountsWithClosedPowerLedgers(relative: \"Colorimetry/Example 3 Grating Splits up Color.ZMX\")": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 0.5)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.KnownGaussianDirectionModelImportsItsActualParametersAndRetainsUnusedSavedSlots": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 5)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GratingClockingCannotCreateArtificialJonesLossAtNormalIncidence(clock: 37)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 0.10000000000000001)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterRetainsEveryInactiveGaussianFaceThroughEditingAndNativeReopen": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: True)": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.SparseStokesMatchDenseCoherentStokesAndSnapshotsAreIndependent": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolychromaticSourceSamplesDeclaredWeightsWithoutCrossWavelengthInterference": {
+    "outcome": "Passed",
+    "run": "final-scope-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback(order: 1, density: 0.20000000000000001, wave: 650, y: 0.13)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeGlobalRotationFlagMatchesTheCapturedMatrixAndPersists(global: 0)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeGlobalRotationFlagMatchesTheCapturedMatrixAndPersists(global: 1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests.ImportedMirrorPowerDirectionAndPolarizationMatchIndependentNativeControlsAndReopen": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests.InvalidSubstratesAndNonReflectiveAttachmentsCannotBecomeExecutable": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: 0, clear: 2, expected: 2)": {
+    "outcome": "Passed",
+    "run": "originals-final.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing": {
+    "outcome": "Passed",
+    "run": "originals-final.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: 0, clear: 1, expected: 1)": {
+    "outcome": "Passed",
+    "run": "originals-final.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: \"Colorimetry/Example 2 Black Body and Grating.ZMX\")": {
+    "outcome": "Passed",
+    "run": "originals-final.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen": {
+    "outcome": "Passed",
+    "run": "originals-final.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: 2, clear: 1, expected: 1)": {
+    "outcome": "Passed",
+    "run": "originals-final.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: -2, clear: 1, expected: 2)": {
+    "outcome": "Passed",
+    "run": "originals-final.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: \"LightningTrace/Lightning Trace Demonstration 1.ZMX\")": {
+    "outcome": "Passed",
+    "run": "originals-final.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: \"Diffractives/Diffraction grating multiple orders.z\"\u00b7\u00b7\u00b7)": {
+    "outcome": "Passed",
+    "run": "originals-final.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerGainIsPreservedExplicitlyAndLegacyChannelTablesKeepTheirMeaning": {
+    "outcome": "Passed",
+    "run": "originals-final.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Light\", language: \"ja-JP\", width: 1000, height: 540, font: 18, scale: 2)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Pixel\", language: \"zh-CN\", width: 360, height: 950, scale: 1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Dark\", language: \"ja-JP\", width: 360, height: 950, scale: 1.5)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBulkAbsorptionSwitchTests.BulkPowerIsIndependentOfInterfacePowerAndKeepsTheExactPhysicalPathOnReopen(absorb: True, expected: 0.5)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.EditingIsAtomicKeepsInvalidInputsAndReloadsOnFileSwitch": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Light\", language: \"zh-CN\", width: 1500, height: 760, font: 13, scale: 1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.SettingsSplitSurvivesNativeLayoutSerializationAndFloatingIsNonModal": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.WorkspaceCommandOpensEditableDockedSettingsWithoutAModalWindow": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsServiceTests.GlobalSettingsApplyInOneUndoAndRoundTripWithOrganizationAndSequentialPrescriptionIntact": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Isekai\", language: \"en-US\", width: 1200, height: 620, font: 13, scale: 2)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Light\", language: \"zh-CN\", width: 1100, height: 560, font: 13, scale: 1.75)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialBulkAbsorptionSwitchTests.BulkPowerIsIndependentOfInterfacePowerAndKeepsTheExactPhysicalPathOnReopen(absorb: False, expected: 1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Pixel\", language: \"ja-JP\", width: 1100, height: 620, font: 13, scale: 1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Lumen\", language: \"en-US\", width: 360, height: 950, scale: 1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Light\", language: \"zh-CN\", width: 360, height: 1080, scale: 1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsServiceTests.InvalidOrStaleDraftCannotPartiallyChangeTheScene": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Isekai\", language: \"en-US\", width: 340, height: 1080, scale: 2)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Light\", language: \"zh-CN\", width: 256, height: 1080, scale: 1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Lumen\", language: \"zh-CN\", width: 1100, height: 620, font: 13, scale: 1)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  },
+  "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Dark\", language: \"en-US\", width: 1200, height: 620, font: 13, scale: 1.5)": {
+    "outcome": "Passed",
+    "run": "bulk-first.trx"
+  }
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-08\remaining-25-edge\native-slide-paired.py", line 40, in <module>
+    valid,ray=read('ReadNextResult')
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-08\remaining-25-edge\native-slide-paired.py", line 34, in read
+    method=next(m for m in data.GetType().GetMethods() if m.Name==name);parameters=method.GetParameters()
+AttributeError: 'NoneType' object has no attribute 'GetType'
+*** FRU__delta_init(): Attempt to start when running!

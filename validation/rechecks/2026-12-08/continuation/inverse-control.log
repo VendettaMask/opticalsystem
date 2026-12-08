@@ -1,0 +1,16 @@
+Unhandled exception. System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation.
+ ---> System.ArgumentOutOfRangeException: Normalized coordinates must be finite values in [-1, 1]. (Parameter 'normalizedFieldX')
+   at OpticalSystemDesign.Core.Raytrace.RayGenerator.ValidateNormalized(Double value, String parameterName) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\Raytrace\RayGenerator.cs:line 1523
+   at OpticalSystemDesign.Core.Raytrace.RayGenerator.GenerateGeneric(Double normalizedFieldX, Double normalizedFieldY, Double normalizedPupilX, Double normalizedPupilY, Double wavelengthMicrometers, Boolean aimAtStop, Nullable`1 resolvedRealImageLaunch, Boolean allowOutsideUnitPupil) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\Raytrace\RayGenerator.cs:line 155
+   at OpticalSystemDesign.Core.Analysis.ImageSimulationEngine.TraceGeometricImageSample(Optic optic, Double hx, Double hy, Double wavelength) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\Analysis\ImageSimulationEngine.cs:line 1080
+   at InvokeStub_ImageSimulationEngine.TraceGeometricImageSample(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   --- End of inner exception stack trace ---
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at System.Reflection.MethodBase.Invoke(Object obj, Object[] parameters)
+   at Probe.<InverseControl>g__Call|1_0(String name, Object[] values, <>c__DisplayClass1_0&) in D:\Projects\opticalsystem\validation\rechecks\2026-12-08\continuation\Capture.cs:line 49
+   at Probe.<>c__DisplayClass1_1.<InverseControl>g__Forward|2(Double hx, Double hy, <>c__DisplayClass1_0&, <>c__DisplayClass1_2&) in D:\Projects\opticalsystem\validation\rechecks\2026-12-08\continuation\Capture.cs:line 71
+   at Probe.InverseControl(String repo, String output) in D:\Projects\opticalsystem\validation\rechecks\2026-12-08\continuation\Capture.cs:line 78
+   at Program.<Main>$(String[] args) in D:\Projects\opticalsystem\validation\rechecks\2026-12-08\continuation\Capture.cs:line 38
+   at Program.<Main>(String[] args)

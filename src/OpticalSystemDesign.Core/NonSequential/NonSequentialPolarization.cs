@@ -8,6 +8,8 @@ namespace OpticalSystemDesign.Core.NonSequential;
 public sealed record NonSequentialSourcePhysics(SystemPolarization? Polarization = null,
     string? CoherenceGroup = null, double PhaseDegrees = 0)
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool PositiveTimePhaseConvention { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<NonSequentialSpectralSample>? Spectrum { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -16,6 +18,11 @@ public sealed record NonSequentialSourcePhysics(SystemPolarization? Polarization
     public bool UseSobolSampling { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public double CoherenceLengthMillimeters { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool ZeroJonesDefaultsToY { get; init; }
+    [JsonIgnore]
+    internal SystemPolarization? EffectivePolarization => ZeroJonesDefaultsToY && Polarization is { Unpolarized: false, Jx: 0, Jy: 0 } p
+        ? p with { Jy = 1 } : Polarization;
 }
 public sealed record NonSequentialSpectralSample(double Nanometers, double RelativePower);
 
@@ -37,7 +44,9 @@ public sealed record NonSequentialFieldState(NonSequentialComplexVector First, N
     internal static NonSequentialFieldState Create(Vector3D direction, NonSequentialSourcePhysics? source, string defaultGroup,
         Func<Vector3D, Vector3D>? toLocal = null, Func<Vector3D, Vector3D>? toWorld = null)
     {
-        var polarization = source?.Polarization ?? new SystemPolarization(); polarization.Validate();
+        var polarization = source?.EffectivePolarization ?? new SystemPolarization(); polarization.Validate();
+        var sign = source?.PositiveTimePhaseConvention == true ? -1 : 1;
+        polarization = polarization with { XPhaseDegrees = sign * polarization.XPhaseDegrees, YPhaseDegrees = sign * polarization.YPhaseDegrees };
         if (source is not null && (!double.IsFinite(source.PhaseDegrees) || source.CoherenceGroup is { Length: > 128 }
             || source.CoherenceGroup?.Any(char.IsControl) == true)) throw new ArgumentException("Invalid source phase/coherence identity.");
         var localDirection = toLocal?.Invoke(direction) ?? direction;
@@ -54,7 +63,7 @@ public sealed record NonSequentialFieldState(NonSequentialComplexVector First, N
             basis = input.Resolve(localDirection);
         }
         var x = toWorld?.Invoke(basis.X) ?? basis.X; var y = toWorld?.Invoke(basis.Y) ?? basis.Y;
-        var phase = Complex.FromPolarCoordinates(1, Math.IEEERemainder(source?.PhaseDegrees ?? 0, 360) * Math.PI / 180);
+        var phase = Complex.FromPolarCoordinates(1, sign * Math.IEEERemainder(source?.PhaseDegrees ?? 0, 360) * Math.PI / 180);
         var first = polarization.Unpolarized ? ComplexElectricField.FromReal(x) * (1 / Math.Sqrt(2))
             : ComplexElectricField.FromReal(x) * basis.Jx + ComplexElectricField.FromReal(y) * basis.Jy;
         var second = polarization.Unpolarized ? ComplexElectricField.FromReal(y) * (1 / Math.Sqrt(2)) : default;
@@ -67,6 +76,21 @@ public sealed record NonSequentialFieldState(NonSequentialComplexVector First, N
         // Same negative-time convention as the shared n+ik coating solver: exp(+i k.OPL).
         var phase = Complex.FromPolarCoordinates(1, 2 * Math.PI * Math.IEEERemainder(opticalDistanceMillimeters, wavelength) / wavelength);
         return this with { First = NonSequentialComplexVector.From(First.Field * phase), Second = NonSequentialComplexVector.From(Second.Field * phase) };
+    }
+
+    internal NonSequentialFieldState ProjectTransverse(Vector3D direction)
+    {
+        direction /= direction.Length;
+        ComplexElectricField Project(ComplexElectricField e) => e + ComplexElectricField.FromReal(direction)
+            * -(e.X * direction.X + e.Y * direction.Y + e.Z * direction.Z);
+        var a = Project(First.Field); var b = Project(Second.Field);
+        var power = a.SquaredNorm + b.SquaredNorm;
+        if (!double.IsFinite(power) || power <= 0)
+            throw new InvalidOperationException("散射方向上的横向电场退化，无法定义偏振态。");
+        // Scattering partitions scalar ray flux first. The direction projection
+        // changes its polarization, not that already resolved channel power.
+        var norm = 1 / Math.Sqrt(power);
+        return this with { First = NonSequentialComplexVector.From(a * norm), Second = NonSequentialComplexVector.From(b * norm) };
     }
 
     internal NonSequentialFieldState Retard(Vector3D direction, Vector3D axis, double differentialOpticalPath, double wavelengthNanometers)

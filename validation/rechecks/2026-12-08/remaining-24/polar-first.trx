@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="8e8e295b-3e27-4375-a4ed-c40f01acf77a" name="allen@DESKTOP-SET3SNR 2026-12-08 21:28:21" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-08T21:28:21.7417405+08:00" queuing="2026-12-08T21:28:21.7417408+08:00" start="2026-12-08T21:28:15.1283906+08:00" finish="2026-12-08T21:28:21.7469443+08:00" />
+  <TestSettings name="default" id="156dd539-a603-4463-87f3-1ee8bef8eac1">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-08_21_28_21" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="482476dc-5751-4edd-aee9-25d4936a1dbf" testId="dc245fba-e265-88d6-18dc-f53ddfadefc6" testName="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(name: &quot;native-polar-controls-corrected&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.2593925" startTime="2026-12-08T21:28:21.0903025+08:00" endTime="2026-12-08T21:28:21.3252244+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="482476dc-5751-4edd-aee9-25d4936a1dbf">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.InRange() Failure: Value not in range&#xD;
+Range:  (0 - 9.9999999999999998E-13)&#xD;
+Actual: 1</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(String name) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs:line 47&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e02ecc2d-8653-4666-835b-8fc1bea44381" testId="cedee23b-0877-dda4-67dc-4e235b723d0d" testName="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteSolidAngleIncludesHalfWidthEndBins(angle: 180)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0002207" startTime="2026-12-08T21:28:21.0892619+08:00" endTime="2026-12-08T21:28:21.0893240+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e02ecc2d-8653-4666-835b-8fc1bea44381" />
+    <UnitTestResult executionId="eda15c86-0b49-4a2c-b907-527c9fccde50" testId="a84d0604-d634-dd7e-b300-4bfe19088008" testName="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteSolidAngleIncludesHalfWidthEndBins(angle: 90)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0026681" startTime="2026-12-08T21:28:21.0685140+08:00" endTime="2026-12-08T21:28:21.0701091+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eda15c86-0b49-4a2c-b907-527c9fccde50" />
+    <UnitTestResult executionId="87ea13fe-5994-4394-89d9-7c69bdfee436" testId="b1912c93-e65e-d2b7-2f73-0a0e4b18a2ec" testName="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.OriginalLedRunsItsCompleteSourceBudgetAndKeepsAllEditedPixelsOnReopen" computerName="DESKTOP-SET3SNR" duration="00:00:00.0038628" startTime="2026-12-08T21:28:21.6578751+08:00" endTime="2026-12-08T21:28:21.6621016+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="87ea13fe-5994-4394-89d9-7c69bdfee436">
+      <Output>
+        <ErrorInfo>
+          <Message>ZemaxNscDiagnostic { Line = 0, ObjectNumber = , Code = SceneValidation, Message = 逐面朗伯散射需要已转换的物理面号；当前不支持偏振、相干或 PSF 散射相位。, Blocking = True }</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.OriginalLedRunsItsCompleteSourceBudgetAndKeepsAllEditedPixelsOnReopen() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs:line 58&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="292a6f61-5caa-4938-9f09-acaf17141507" testId="b2ab53c9-cf74-5b46-9191-ad98e27ae33e" testName="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(name: &quot;native-polar-cap90&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.3325150" startTime="2026-12-08T21:28:21.3291425+08:00" endTime="2026-12-08T21:28:21.6574311+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="292a6f61-5caa-4938-9f09-acaf17141507">
+      <Output>
+        <StdOut>[{"name":"native-polar-cap90","theta":0,"phi":0,"interpolation":false,"position":0,"path":0,"outgoing":0,"pixel":0},{"name":"native-polar-cap90","theta":12,"phi":17,"interpolation":false,"position":2.4973849386715747E-15,"path":8.881784197001252E-16,"outgoing":0,"pixel":0},{"name":"native-polar-cap90","theta":40,"phi":62,"interpolation":false,"position":1.8444410139024814E-15,"path":1.7763568394002505E-15,"outgoing":1.6653345369377348E-16,"pixel":0},{"name":"native-polar-cap90","theta":47.7,"phi":358,"interpolation":false,"position":1.9929972195927004E-15,"path":2.6645352591003757E-15,"outgoing":0,"pixel":0},{"name":"native-polar-cap90","theta":85,"phi":5,"interpolation":false,"position":1.8192080739802764E-15,"path":2.6645352591003757E-15,"outgoing":0,"pixel":0},{"name":"native-polar-cap90","theta":0,"phi":0,"interpolation":true,"position":0,"path":0,"outgoing":0,"pixel":0},{"name":"native-polar-cap90","theta":12,"phi":17,"interpolation":true,"position":2.4973849386715747E-15,"path":8.881784197001252E-16,"outgoing":0,"pixel":1.3322676295501878E-15},{"name":"native-polar-cap90","theta":40,"phi":62,"interpolation":true,"position":1.8444410139024814E-15,"path":1.7763568394002505E-15,"outgoing":1.6653345369377348E-16,"pixel":1.7763568394002505E-15},{"name":"native-polar-cap90","theta":47.7,"phi":358,"interpolation":true,"position":1.9929972195927004E-15,"path":2.6645352591003757E-15,"outgoing":0,"pixel":0},{"name":"native-polar-cap90","theta":85,"phi":5,"interpolation":true,"position":1.8192080739802764E-15,"path":2.6645352591003757E-15,"outgoing":0,"pixel":2.7755575615628914E-17}]</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteSolidAngleIncludesHalfWidthEndBins(angle: 180)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="cedee23b-0877-dda4-67dc-4e235b723d0d">
+      <Execution id="e02ecc2d-8653-4666-835b-8fc1bea44381" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests" name="CompleteSolidAngleIncludesHalfWidthEndBins" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteSolidAngleIncludesHalfWidthEndBins(angle: 90)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a84d0604-d634-dd7e-b300-4bfe19088008">
+      <Execution id="eda15c86-0b49-4a2c-b907-527c9fccde50" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests" name="CompleteSolidAngleIncludesHalfWidthEndBins" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(name: &quot;native-polar-controls-corrected&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="dc245fba-e265-88d6-18dc-f53ddfadefc6">
+      <Execution id="482476dc-5751-4edd-aee9-25d4936a1dbf" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests" name="PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.OriginalLedRunsItsCompleteSourceBudgetAndKeepsAllEditedPixelsOnReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b1912c93-e65e-d2b7-2f73-0a0e4b18a2ec">
+      <Execution id="87ea13fe-5994-4394-89d9-7c69bdfee436" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests" name="OriginalLedRunsItsCompleteSourceBudgetAndKeepsAllEditedPixelsOnReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(name: &quot;native-polar-cap90&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b2ab53c9-cf74-5b46-9191-ad98e27ae33e">
+      <Execution id="292a6f61-5caa-4938-9f09-acaf17141507" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests" name="PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="dc245fba-e265-88d6-18dc-f53ddfadefc6" executionId="482476dc-5751-4edd-aee9-25d4936a1dbf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cedee23b-0877-dda4-67dc-4e235b723d0d" executionId="e02ecc2d-8653-4666-835b-8fc1bea44381" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a84d0604-d634-dd7e-b300-4bfe19088008" executionId="eda15c86-0b49-4a2c-b907-527c9fccde50" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b1912c93-e65e-d2b7-2f73-0a0e4b18a2ec" executionId="87ea13fe-5994-4394-89d9-7c69bdfee436" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b2ab53c9-cf74-5b46-9191-ad98e27ae33e" executionId="292a6f61-5caa-4938-9f09-acaf17141507" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="5" executed="5" passed="3" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.02]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.56]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.58]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.87]       Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:05.87]       Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:05.87]       Actual: 1&#xD;
+[xUnit.net 00:00:05.87]       Stack Trace:&#xD;
+[xUnit.net 00:00:05.87]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs(47,0): at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(String name)&#xD;
+[xUnit.net 00:00:05.87]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:05.87]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:05.87]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:06.21]       ZemaxNscDiagnostic { Line = 0, ObjectNumber = , Code = SceneValidation, Message = 逐面朗伯散射需要已转换的物理面号；当前不支持偏振、相干或 PSF 散射相位。, Blocking = True }&#xD;
+[xUnit.net 00:00:06.21]       Stack Trace:&#xD;
+[xUnit.net 00:00:06.21]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs(58,0): at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.OriginalLedRunsItsCompleteSourceBudgetAndKeepsAllEditedPixelsOnReopen()&#xD;
+[xUnit.net 00:00:06.21]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:06.21]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T21:28:21.3271123+08:00">
+        <Text>[xUnit.net 00:00:05.87]     OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(name: "native-polar-controls-corrected") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T21:28:21.6625974+08:00">
+        <Text>[xUnit.net 00:00:06.21]     OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.OriginalLedRunsItsCompleteSourceBudgetAndKeepsAllEditedPixelsOnReopen [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

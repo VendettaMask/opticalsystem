@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4aa6fe61-712a-45f1-a801-9e4be7c708b7" name="allen@DESKTOP-SET3SNR 2026-12-05 14:18:45" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-05T14:18:45.2170615+08:00" queuing="2026-12-05T14:18:45.2170620+08:00" start="2026-12-05T14:18:38.4098854+08:00" finish="2026-12-05T14:19:04.5878645+08:00" />
+  <TestSettings name="default" id="afa09f3d-77f1-4e5c-8471-8e90e43461f0">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-05_14_18_45" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d383f179-0762-4ba7-bcc2-a8530ad70bea" testId="843e87d0-e8aa-1acb-757a-6e3e14d1f29c" testName="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:04.3759265" startTime="2026-12-05T14:19:00.1023509+08:00" endTime="2026-12-05T14:19:04.4782385+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d383f179-0762-4ba7-bcc2-a8530ad70bea" />
+    <UnitTestResult executionId="376fe9cf-c7a4-4f63-b281-2cacf7e4e0b8" testId="fb62d2a5-3016-4f1c-4686-f08b40474017" testName="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:04.1807298" startTime="2026-12-05T14:18:53.1045681+08:00" endTime="2026-12-05T14:18:57.2851591+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="376fe9cf-c7a4-4f63-b281-2cacf7e4e0b8" />
+    <UnitTestResult executionId="4d4f1f14-0f38-4a32-a8cd-e7a6e2b31f07" testId="c4b6497d-2563-0b3c-04ea-178fbcb7154b" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:03.9445738" startTime="2026-12-05T14:18:44.2169543+08:00" endTime="2026-12-05T14:18:48.1590025+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d4f1f14-0f38-4a32-a8cd-e7a6e2b31f07" />
+    <UnitTestResult executionId="b3f78eef-e7a0-49c5-b44a-a0a9f475d174" testId="1d739ef8-4f3d-dfda-f6bb-986cb739aa1f" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing" computerName="DESKTOP-SET3SNR" duration="00:00:00.5205615" startTime="2026-12-05T14:18:43.6976467+08:00" endTime="2026-12-05T14:18:44.2081973+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b3f78eef-e7a0-49c5-b44a-a0a9f475d174">
+      <Output>
+        <StdOut>{"SourcePowerWatts":1,"DetectorPowerWatts":2.0425189557603507,"AbsorbedPowerWatts":0.00017382381852896675,"EscapedPowerWatts":0,"TruncatedPowerWatts":2.8124575546655237E-06,"DeclaredPowerGainWatts":1.042695592036436,"AccountedPowerWatts":2.0426955920364347}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="44d9087f-9d26-44e7-a28e-1764d0b796aa" testId="84882c57-17a1-fb66-11d4-cf79772b7615" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:03.2147581" startTime="2026-12-05T14:18:49.8894682+08:00" endTime="2026-12-05T14:18:53.1040173+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="44d9087f-9d26-44e7-a28e-1764d0b796aa" />
+    <UnitTestResult executionId="e633f609-b5cf-49fe-a493-b71b9dbaa1f6" testId="00aaa583-5f63-2c30-61ef-4d75dcc919e4" testName="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:02.8163852" startTime="2026-12-05T14:18:57.2855665+08:00" endTime="2026-12-05T14:19:00.1018917+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e633f609-b5cf-49fe-a493-b71b9dbaa1f6" />
+    <UnitTestResult executionId="33869c14-aeaa-4f06-88bc-f9d2208e9440" testId="3dec115b-76f7-f676-543f-1016de1c4588" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:01.7294757" startTime="2026-12-05T14:18:48.1604683+08:00" endTime="2026-12-05T14:18:49.8889097+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="33869c14-aeaa-4f06-88bc-f9d2208e9440" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="84882c57-17a1-fb66-11d4-cf79772b7615">
+      <Execution id="44d9087f-9d26-44e7-a28e-1764d0b796aa" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests" name="EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1d739ef8-4f3d-dfda-f6bb-986cb739aa1f">
+      <Execution id="b3f78eef-e7a0-49c5-b44a-a0a9f475d174" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c4b6497d-2563-0b3c-04ea-178fbcb7154b">
+      <Execution id="4d4f1f14-0f38-4a32-a8cd-e7a6e2b31f07" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests" name="EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="843e87d0-e8aa-1acb-757a-6e3e14d1f29c">
+      <Execution id="d383f179-0762-4ba7-bcc2-a8530ad70bea" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests" name="NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3dec115b-76f7-f676-543f-1016de1c4588">
+      <Execution id="33869c14-aeaa-4f06-88bc-f9d2208e9440" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests" name="EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="00aaa583-5f63-2c30-61ef-4d75dcc919e4">
+      <Execution id="e633f609-b5cf-49fe-a493-b71b9dbaa1f6" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests" name="NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fb62d2a5-3016-4f1c-4686-f08b40474017">
+      <Execution id="376fe9cf-c7a4-4f63-b281-2cacf7e4e0b8" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests" name="NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="843e87d0-e8aa-1acb-757a-6e3e14d1f29c" executionId="d383f179-0762-4ba7-bcc2-a8530ad70bea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fb62d2a5-3016-4f1c-4686-f08b40474017" executionId="376fe9cf-c7a4-4f63-b281-2cacf7e4e0b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c4b6497d-2563-0b3c-04ea-178fbcb7154b" executionId="4d4f1f14-0f38-4a32-a8cd-e7a6e2b31f07" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d739ef8-4f3d-dfda-f6bb-986cb739aa1f" executionId="b3f78eef-e7a0-49c5-b44a-a0a9f475d174" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="84882c57-17a1-fb66-11d4-cf79772b7615" executionId="44d9087f-9d26-44e7-a28e-1764d0b796aa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="00aaa583-5f63-2c30-61ef-4d75dcc919e4" executionId="e633f609-b5cf-49fe-a493-b71b9dbaa1f6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3dec115b-76f7-f676-543f-1016de1c4588" executionId="33869c14-aeaa-4f06-88bc-f9d2208e9440" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="7" executed="7" passed="7" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.17]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.88]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.92]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:25.74]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

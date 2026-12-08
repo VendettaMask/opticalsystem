@@ -56,7 +56,12 @@ public sealed class NonSequentialCommonTraceEditorTests
                     Assert.Equal(bulk?6:.275,Value(),12);Assert.True(app.Documents.Undo());Assert.Equal(bulk?5:.27,Value(),12);
                     Assert.True(app.Documents.Redo());Assert.Equal(bulk?6:.275,Value(),12);
                     var project=files.Path(bulk?"bulk.staropt":"grating.staropt");await app.Documents.SaveAsync(project);
-                    NonSequentialGaussianScatteringTests.RejectDowngrade(project,49);await app.Documents.OpenAsync(project);Tick(window);
+                    // The imported AGF bindings and incident-power efficiency
+                    // convention are now frozen by the v59 payload contract.
+                    var saved=(await OpticalSystemDesign.Core.Serialization.StarOptProjectStore.LoadAsync(project)).NonSequentialDocument!;
+                    Assert.NotEmpty(saved.MaterialSnapshots);
+                    if(!bulk)Assert.True(saved.Objects.Single(o=>o.Parameters.Grating is not null).Parameters.Grating!.EfficienciesIncludeInterfaceLoss);
+                    NonSequentialGaussianScatteringTests.RejectDowngrade(project,62);await app.Documents.OpenAsync(project);Tick(window);
                     Assert.Equal(bulk?6:.275,Value(),12);
                     await app.NonSequentialAnalysis.TraceAsync(new(Dto.NonSequentialTraceOutputMode.RayDatabase,
                         RayDatabasePath:files.Path(bulk?"bulk.starrdb":"grating.starrdb"),RayCountOverride:64));

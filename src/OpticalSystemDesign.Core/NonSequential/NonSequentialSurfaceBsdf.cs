@@ -64,6 +64,8 @@ public sealed record NonSequentialSurfaceBsdf(NonSequentialBsdfKind Kind, double
     public static string? Protocol(NonSequentialDocument document)
     {
         var basis = BaseProtocol(document);
+        if (document.Objects.Any(o => o.Parameters is { Slide: not null, GaussianScattering: not null }))
+            basis = basis is null ? "SlideGaussian/1" : basis + "+SlideGaussian/1";
         return NonSequentialLambertianSettings.RequiresSurfaceTransport57(document)
             ? basis is null ? "FaceLambertian/1" : basis + "+FaceLambertian/1" : basis;
     }
@@ -73,6 +75,12 @@ public sealed record NonSequentialSurfaceBsdf(NonSequentialBsdfKind Kind, double
         if (protocol?.EndsWith("+FaceLambertian/1", StringComparison.Ordinal) == true)
         {
             protocol = protocol[..^"+FaceLambertian/1".Length];
+            if (protocol.Length == 0) return false;
+        }
+        if (protocol == "SlideGaussian/1") return true;
+        if (protocol?.EndsWith("+SlideGaussian/1", StringComparison.Ordinal) == true)
+        {
+            protocol = protocol[..^"+SlideGaussian/1".Length];
             if (protocol.Length == 0) return false;
         }
         return protocol is null or "LambertianReflection/1" or "MeasuredBsdfGrid/1" or "MeasuredBsdfGrid/2"

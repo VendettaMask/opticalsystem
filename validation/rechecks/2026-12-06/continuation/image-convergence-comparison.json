@@ -1,0 +1,38 @@
+[
+  {
+    "file": "Binocular_System",
+    "native32to64": {
+      "maximum": 1,
+      "mae": 0.021859809027777777,
+      "right16Mae": 0.020182291666666668
+    },
+    "native64to128": {
+      "maximum": 1,
+      "mae": 0.005685763888888889,
+      "right16Mae": 0.0069010416666666664
+    },
+    "core64toNative64": {
+      "maximum": 184,
+      "mae": 2.4240831163194443,
+      "right16Mae": 2.3483072916666665
+    }
+  },
+  {
+    "file": "Beam Expander",
+    "native32to64": {
+      "maximum": 34,
+      "mae": 1.2261404079861111,
+      "right16Mae": 1.544748263888889
+    },
+    "native64to128": {
+      "maximum": 12,
+      "mae": 0.6584776475694445,
+      "right16Mae": 0.8456597222222222
+    },
+    "core64toNative64": {
+      "maximum": 92,
+      "mae": 0.5837239583333333,
+      "right16Mae": 2.814800347222222
+    }
+  }
+]

@@ -1,0 +1,18 @@
+{"succeeded": true, "errors": 0.0, "message": "None", "savedFile": "mode0-radius3.zrd"}
+Traceback (most recent call last):
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-05\nsc-completion\native-ring-ray-control.py", line 55, in <module>
+    valid,ray=read(data,'ReadNextResult')
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-05\nsc-completion\native-ring-ray-control.py", line 18, in read
+    ok=method.Invoke(data,args)
+System.ArgumentException: ���͡�Python.Runtime.PyInt���Ķ����޷�ת��Ϊ���͡�System.Int32&����
+
+   �� System.RuntimeType.TryChangeType(Object value, Binder binder, CultureInfo culture, Boolean needsSpecialCast)
+
+   �� System.Reflection.MethodBase.CheckArguments(Object[] parameters, Binder binder, BindingFlags invokeAttr, CultureInfo culture, Signature sig)
+
+   �� System.Reflection.RuntimeMethodInfo.InvokeArgumentsCheck(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+
+   �� System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+
+   �� System.Reflection.MethodBase.Invoke(Object obj, Object[] parameters)
+*** FRU__delta_init(): Attempt to start when running!

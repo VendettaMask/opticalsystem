@@ -1453,7 +1453,6 @@ public partial class WorkbenchRuntime
                 IntParameter("DetectorYPixels", "Y 像素", "0", 0, AnalysisResourceLimits.MaximumImageDimension),
                 BoolParameter("CompressFrame", "压缩框架", "false"),
                 FileParameter("OutputFile", "输出文件"),
-                IntParameter("EigenPsfComponents", "EigenPSF 分量数", "3", 1, 12),
                 IntParameter("DistortionGridSize", "畸变采样网格", "9", 3, 33),
                 IntParameter("DistortionPolynomialDegree", "畸变拟合阶数", "5", 1, 9)
             },

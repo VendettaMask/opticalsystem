@@ -1452,6 +1452,12 @@
     "Japanese": "PSF 半径（画素）"
   },
   {
+    "Source": "PSF 模式不使用位置像素插值。",
+    "Chinese": "PSF 模式不使用位置像素插值。",
+    "English": "PSF mode does not use spatial pixel interpolation.",
+    "Japanese": "PSF モードでは位置ピクセル補間を使用しません。"
+  },
+  {
     "Source": "PSF 模式始终按入射总功率归一；此选项仅作用于普通逐像素相干模式。",
     "Chinese": "PSF 模式始终按入射总功率归一；此选项仅作用于普通逐像素相干模式。",
     "English": "PSF mode always normalizes to total incident power; this option applies only to ordinary per-pixel coherence.",
@@ -3588,6 +3594,12 @@
     "Japanese": "Δν[d] 等級"
   },
   {
+    "Source": "β（平面 mm/°，球面 °）",
+    "Chinese": "β（平面 mm/°，球面 °）",
+    "English": "β (planar mm/°, spherical °)",
+    "Japanese": "β（平面 mm/°、球面 °）"
+  },
+  {
     "Source": "ε = {0}；u = (2ρ² − 1 − ε²) / (1 − ε²)，ε ≤ ρ ≤ 1。公式采用本次环形瞳孔的实际归一化。",
     "Chinese": "ε = {0}；u = (2ρ² − 1 − ε²) / (1 − ε²)，ε ≤ ρ ≤ 1。公式采用本次环形瞳孔的实际归一化。",
     "English": "ε = {0}; u = (2ρ² − 1 − ε²) / (1 − ε²), ε ≤ ρ ≤ 1. Formulas use the actual annular pupil normalization.",
@@ -4968,6 +4980,12 @@
     "Japanese": "擬似カラー"
   },
   {
+    "Source": "位图文件",
+    "Chinese": "位图文件",
+    "English": "Bitmap file",
+    "Japanese": "ビットマップファイル"
+  },
+  {
     "Source": "位图文件查看器",
     "Chinese": "位图文件查看器",
     "English": "Bitmap File Viewer",
@@ -5074,6 +5092,12 @@
     "Chinese": "使用偏振（按系统输入，受限）",
     "English": "Use Polarization (system input, limited)",
     "Japanese": "偏光を使用（システム入力、制限あり）"
+  },
+  {
+    "Source": "使用像素插值",
+    "Chinese": "使用像素插值",
+    "English": "Use pixel interpolation",
+    "Japanese": "ピクセル補間を使用"
   },
   {
     "Source": "使用光线瞄准",
@@ -5278,6 +5302,12 @@
     "Chinese": "使用镜头主波长",
     "English": "Use Lens Primary Wavelength",
     "Japanese": "レンズの主波長を使用"
+  },
+  {
+    "Source": "使用镜面基底",
+    "Chinese": "使用镜面基底",
+    "English": "Use mirror substrate",
+    "Japanese": "ミラー基板を使用"
   },
   {
     "Source": "使用默认目录",
@@ -6556,6 +6586,12 @@
     "Chinese": "元素倾斜 (°) Z",
     "English": "Element tilt (°) Z",
     "Japanese": "要素の傾き (°) Z"
+  },
+  {
+    "Source": "元素初始转角 α (°)",
+    "Chinese": "元素初始转角 α (°)",
+    "English": "Initial element rotation α (°)",
+    "Japanese": "要素の初期回転角 α (°)"
   },
   {
     "Source": "先倾斜，后偏心",
@@ -15102,6 +15138,12 @@
     "Japanese": "現在の順次追跡は統計的散乱方向に対応していません。散乱損失の近似を散乱光線の代わりにはできません。"
   },
   {
+    "Source": "当前高斯散射追迹支持非偏振、非相干矩形反射面或位图透射面，散射比例为 1、散射射线数为 1，两个宽度均为正或均为零；其他设置可在表面散射关闭时保留。",
+    "Chinese": "当前高斯散射追迹支持非偏振、非相干矩形反射面或位图透射面，散射比例为 1、散射射线数为 1，两个宽度均为正或均为零；其他设置可在表面散射关闭时保留。",
+    "English": "Gaussian tracing currently supports unpolarized, incoherent rectangular reflectors or bitmap transparencies, with scatter fraction 1 and 1 scattered ray, and both widths positive or both zero; other settings can be retained while surface scattering is off.",
+    "Japanese": "現在のガウス散乱追跡は、非偏光・非コヒーレントの矩形反射面またはビットマップ透過面で、散乱比率 1、散乱光線数 1、両幅が正または両方ゼロの場合に対応します。他の設定は表面散乱を無効にした状態で保持できます。"
+  },
+  {
     "Source": "当前：三波段模型（以下曲线暂不参与计算）",
     "Chinese": "当前：三波段模型（以下曲线暂不参与计算）",
     "English": "Current: three-band model (curves below are not used)",
@@ -15148,6 +15190,12 @@
     "Chinese": "彩色色卡",
     "English": "Color chart",
     "Japanese": "カラーチャート"
+  },
+  {
+    "Source": "径向像素",
+    "Chinese": "径向像素",
+    "English": "Radial pixels",
+    "Japanese": "半径方向ピクセル"
   },
   {
     "Source": "径向光源",
@@ -15274,6 +15322,12 @@
     "Chinese": "总功率不变模式分摊入射功率；复制功率模式保留每份功率。",
     "English": "Conserve-total-power modes divide the incident power; copy-power modes retain the power of every copy.",
     "Japanese": "総パワー維持では入射パワーを分配し、パワー複製では各コピーのパワーを維持します。"
+  },
+  {
+    "Source": "总扫角 δ (°)",
+    "Chinese": "总扫角 δ (°)",
+    "English": "Total sweep δ (°)",
+    "Japanese": "全掃引角 δ (°)"
   },
   {
     "Source": "总权重",
@@ -16470,6 +16524,12 @@
     "Japanese": "必要に応じてサンプリングを細分化"
   },
   {
+    "Source": "排列模式（0 平面，1 球面）",
+    "Chinese": "排列模式（0 平面，1 球面）",
+    "English": "Layout mode (0 planar, 1 spherical)",
+    "Japanese": "配置モード（0 平面、1 球面）"
+  },
+  {
     "Source": "排名",
     "Chinese": "排名",
     "English": "Rank",
@@ -17004,6 +17064,12 @@
     "Japanese": "散乱光線"
   },
   {
+    "Source": "散射方向上的横向电场退化，无法定义偏振态。",
+    "Chinese": "散射方向上的横向电场退化，无法定义偏振态。",
+    "English": "The transverse field in the scattered direction is degenerate; the polarization state is undefined.",
+    "Japanese": "散乱方向の横電場が退化しているため、偏光状態は未定義です。"
+  },
+  {
     "Source": "散射材料轴",
     "Chinese": "散射材料轴",
     "English": "Scattering material axis",
@@ -17458,6 +17524,18 @@
     "Chinese": "新计划尚未运行",
     "English": "New Plan Has Not Run",
     "Japanese": "新しい計画は未実行です"
+  },
+  {
+    "Source": "方位像素",
+    "Chinese": "方位像素",
+    "English": "Azimuth pixels",
+    "Japanese": "方位ピクセル"
+  },
+  {
+    "Source": "方位角 (°)",
+    "Chinese": "方位角 (°)",
+    "English": "Azimuth angle (°)",
+    "Japanese": "方位角 (°)"
   },
   {
     "Source": "方向",
@@ -18660,6 +18738,12 @@
     "Japanese": "最大屈折率（0 = 自動）"
   },
   {
+    "Source": "最大极角 (°)",
+    "Chinese": "最大极角 (°)",
+    "English": "Maximum polar angle (°)",
+    "Japanese": "最大極角 (°)"
+  },
+  {
     "Source": "最大波长",
     "Chinese": "最大波长",
     "English": "Maximum wavelength",
@@ -19440,6 +19524,12 @@
     "Japanese": "材料と相互作用"
   },
   {
+    "Source": "材料体吸收",
+    "Chinese": "材料体吸收",
+    "English": "Bulk material absorption",
+    "Japanese": "材料の内部吸収"
+  },
+  {
     "Source": "材料公差",
     "Chinese": "材料公差",
     "English": "Material Tolerances",
@@ -19714,6 +19804,36 @@
     "Chinese": "来源：",
     "English": "Source:",
     "Japanese": "出典："
+  },
+  {
+    "Source": "极坐标探测器像素数和镜像模式必须为整数。",
+    "Chinese": "极坐标探测器像素数和镜像模式必须为整数。",
+    "English": "Polar detector pixel counts and mirroring mode must be integers.",
+    "Japanese": "極座標検出器のピクセル数とミラーモードは整数で指定してください。"
+  },
+  {
+    "Source": "极坐标探测器或偏振朗伯散射需要 STAROPT 65 或更新版本。",
+    "Chinese": "极坐标探测器或偏振朗伯散射需要 STAROPT 65 或更新版本。",
+    "English": "Polar detectors or polarized Lambertian scattering require STAROPT 65 or later.",
+    "Japanese": "極座標検出器または偏光ランバート散乱には STAROPT 65 以降が必要です。"
+  },
+  {
+    "Source": "极坐标探测器需要完整五项参数和吸收、透过或反射交互。",
+    "Chinese": "极坐标探测器需要完整五项参数和吸收、透过或反射交互。",
+    "English": "A polar detector requires all defining parameters and absorption, transmission or reflection.",
+    "Japanese": "極座標検出器にはすべての定義パラメーターと吸収、透過または反射の設定が必要です。"
+  },
+  {
+    "Source": "极坐标探测器需要有效球冠、径向与方位像素；不能使用平面端口、PSF 或偏振分量筛选。",
+    "Chinese": "极坐标探测器需要有效球冠、径向与方位像素；不能使用平面端口、PSF 或偏振分量筛选。",
+    "English": "A polar detector requires a valid spherical cap and polar grid; plane ports, PSF and polarization-component filtering are unavailable.",
+    "Japanese": "極座標検出器には有効な球冠と極座標グリッドが必要です。平面ポート、PSF、偏光成分の選択は使用できません。"
+  },
+  {
+    "Source": "极角 (°)",
+    "Chinese": "极角 (°)",
+    "English": "Polar angle (°)",
+    "Japanese": "極角 (°)"
   },
   {
     "Source": "构建光路已应用，可撤销。",
@@ -20992,6 +21112,12 @@
     "Chinese": "每分支实光线补偿更新上限",
     "English": "Real-ray compensation updates per branch",
     "Japanese": "分岐ごとの実光線補正更新上限"
+  },
+  {
+    "Source": "每周半径阶跃 ε (mm)",
+    "Chinese": "每周半径阶跃 ε (mm)",
+    "English": "Radius step per turn ε (mm)",
+    "Japanese": "一周ごとの半径ステップ ε (mm)"
   },
   {
     "Source": "每块完整行数",
@@ -22602,6 +22728,18 @@
     "Japanese": "環状または非屈折レンズの複合形状、位相、面別コーティングは未対応です。"
   },
   {
+    "Source": "环形阵列元素数",
+    "Chinese": "环形阵列元素数",
+    "English": "Ring element count",
+    "Japanese": "リング要素数"
+  },
+  {
+    "Source": "环／参考球半径 (mm)",
+    "Chinese": "环／参考球半径 (mm)",
+    "English": "Ring/reference sphere radius (mm)",
+    "Japanese": "リング／基準球半径 (mm)"
+  },
+  {
     "Source": "玻璃",
     "Chinese": "玻璃",
     "English": "Glass",
@@ -24186,6 +24324,12 @@
     "Japanese": "赤青（青・白・赤）"
   },
   {
+    "Source": "级次效率包含界面损耗",
+    "Chinese": "级次效率包含界面损耗",
+    "English": "Order efficiencies include interface loss",
+    "Japanese": "次数効率に界面損失を含む"
+  },
+  {
     "Source": "纵轴上限",
     "Chinese": "纵轴上限",
     "English": "Y Maximum",
@@ -25510,6 +25654,12 @@
     "Chinese": "衍射光栅和薄透镜参数在“类型”页按面型显示。逐表面物理光学传播设置尚未实现；系统级 PSF / 波前分析不是逐面 POP 传播。",
     "English": "Grating and thin-lens parameters appear by surface type on the Type tab. Per-surface physical optics propagation is not implemented; system PSF / wavefront analysis is not surface-by-surface POP.",
     "Japanese": "回折格子と薄レンズのパラメータは「タイプ」ページに面タイプ別で表示します。面別物理光学伝播は未実装で、光学系PSF / 波面解析は面ごとのPOP伝播ではありません。"
+  },
+  {
+    "Source": "衍射效率表额外指定 {0:G6} W 功率；这不是被动系统。",
+    "Chinese": "衍射效率表额外指定 {0:G6} W 功率；这不是被动系统。",
+    "English": "The diffraction efficiency table specifies {0:G6} W of additional power; this is not a passive system.",
+    "Japanese": "回折効率表で {0:G6} W の追加パワーが指定されています。受動系ではありません。"
   },
   {
     "Source": "衍射极限变化",
@@ -27750,6 +27900,12 @@
     "Japanese": "初期形態と絞り位置"
   },
   {
+    "Source": "起始方位角 γ (°)",
+    "Chinese": "起始方位角 γ (°)",
+    "English": "Starting azimuth γ (°)",
+    "Japanese": "開始方位角 γ (°)"
+  },
+  {
     "Source": "起始波长 (nm)",
     "Chinese": "起始波长 (nm)",
     "English": "Start wavelength (nm)",
@@ -29016,6 +29172,12 @@
     "Japanese": "視野ごとの合否判定（すべての視野が合格）"
   },
   {
+    "Source": "逐面朗伯散射需要已转换的物理面号；当前不支持相干或 PSF 散射相位。",
+    "Chinese": "逐面朗伯散射需要已转换的物理面号；当前不支持相干或 PSF 散射相位。",
+    "English": "Per-face Lambertian scattering requires mapped physical faces; coherent or PSF scattering phase is unavailable.",
+    "Japanese": "面ごとのランバート散乱には対応付けた物理面番号が必要です。コヒーレントまたは PSF の散乱位相には対応していません。"
+  },
+  {
     "Source": "逐面理想膜",
     "Chinese": "逐面理想膜",
     "English": "Ideal coatings by face",
@@ -29814,6 +29976,18 @@
     "Japanese": "群の終端面は開始面より後に指定してください。"
   },
   {
+    "Source": "镜面基底 k",
+    "Chinese": "镜面基底 k",
+    "English": "Mirror substrate k",
+    "Japanese": "ミラー基板 k"
+  },
+  {
+    "Source": "镜面基底 n",
+    "Chinese": "镜面基底 n",
+    "English": "Mirror substrate n",
+    "Japanese": "ミラー基板 n"
+  },
+  {
     "Source": "镜面锥半角 (°)",
     "Chinese": "镜面锥半角 (°)",
     "English": "Peak cone half-angle (°)",
@@ -30450,10 +30624,34 @@
     "Japanese": "面 1 からウエストまで (mm)"
   },
   {
+    "Source": "面 {0} 散射射线数",
+    "Chinese": "面 {0} 散射射线数",
+    "English": "Face {0} scatter rays",
+    "Japanese": "面 {0} の散乱光線数"
+  },
+  {
+    "Source": "面 {0} 散射比例",
+    "Chinese": "面 {0} 散射比例",
+    "English": "Face {0} scatter fraction",
+    "Japanese": "面 {0} の散乱比率"
+  },
+  {
     "Source": "面 {0} 理想透射率",
     "Chinese": "面 {0} 理想透射率",
     "English": "Face {0} ideal transmittance",
     "Japanese": "面 {0} の理想透過率"
+  },
+  {
+    "Source": "面 {0} 高斯宽度 P",
+    "Chinese": "面 {0} 高斯宽度 P",
+    "English": "Face {0} Gaussian width P",
+    "Japanese": "面 {0} のガウス幅 P"
+  },
+  {
+    "Source": "面 {0} 高斯宽度 Q",
+    "Chinese": "面 {0} 高斯宽度 Q",
+    "English": "Face {0} Gaussian width Q",
+    "Japanese": "面 {0} のガウス幅 Q"
   },
   {
     "Source": "面向光学系统设计、光线追迹与像质分析的桌面软件。",

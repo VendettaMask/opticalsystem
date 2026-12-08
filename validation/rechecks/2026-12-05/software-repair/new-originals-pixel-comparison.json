@@ -1,0 +1,154 @@
+[
+  {
+    "file": "Diffractives/Diffraction grating multiple orders.zmx",
+    "originalSha256": "FBADED9A4EB4FB11D98FB0AEE31E503006BCC9D1E54AD53387A655EDB65C7EC0",
+    "rays": 1,
+    "nativeFlagsMatch": true,
+    "nativeTrace": {
+      "succeeded": true,
+      "sourceEnergy": 1.0,
+      "deadRayErrors": 0.0,
+      "deadRayThreshold": 9.4975791290263e-09,
+      "progress": 100,
+      "error": "None",
+      "split": true,
+      "polarized": true,
+      "scatter": false,
+      "ignoreErrors": false,
+      "referenceEligible": true
+    },
+    "nativeReferenceEligible": true,
+    "verdict": "Measured only; no acceptance threshold or Monte Carlo equivalence is inferred",
+    "currentSourcePowerWatts": 1,
+    "detectors": [
+      {
+        "number": 3,
+        "units": "watts",
+        "shape": [
+          25,
+          25
+        ],
+        "currentHits": 5,
+        "nativeHits": 5,
+        "currentTotal": 0.9496860384053756,
+        "nativeTotal": 0.9497578986327462,
+        "maximumAbsolutePixelError": 0.1899517942254616,
+        "rmsPixelError": 0.024026276532552047,
+        "maximumPixel": {
+          "x": 10,
+          "y": 12,
+          "current": 0,
+          "native": 0.1899517942254616
+        }
+      },
+      {
+        "number": 4,
+        "units": "watts",
+        "shape": [
+          25,
+          25
+        ],
+        "currentHits": 5,
+        "nativeHits": 5,
+        "currentTotal": 0.05,
+        "nativeTotal": 0.05000000000000004,
+        "maximumAbsolutePixelError": 0.010000000000000007,
+        "rmsPixelError": 0.0012649110640673522,
+        "maximumPixel": {
+          "x": 10,
+          "y": 1,
+          "current": 0,
+          "native": 0.010000000000000007
+        }
+      }
+    ]
+  },
+  {
+    "file": "Colorimetry/Example 2 Black Body and Grating.ZMX",
+    "originalSha256": "405799DF4D61D4290396F07C2984DF79333843E8C8ACC50E4A0AF9D9251A92B0",
+    "rays": 10000000,
+    "nativeFlagsMatch": false,
+    "nativeTrace": {
+      "succeeded": true,
+      "sourceEnergy": 1.0,
+      "deadRayErrors": 1e-07,
+      "deadRayThreshold": 0.0,
+      "progress": 100,
+      "error": "None",
+      "split": false,
+      "polarized": false,
+      "scatter": false,
+      "ignoreErrors": false,
+      "referenceEligible": false
+    },
+    "nativeReferenceEligible": false,
+    "verdict": "Not eligible: native trace stopped on geometry errors or changed the requested flags",
+    "currentSourcePowerWatts": 0.99999999975017,
+    "detectors": [
+      {
+        "number": 4,
+        "units": "watts",
+        "shape": [
+          50,
+          1
+        ],
+        "currentHits": 9554094,
+        "nativeHits": 743976,
+        "currentTotal": 0.9554094000001082,
+        "nativeTotal": 0.07439759999999998,
+        "maximumAbsolutePixelError": 0.024917331002840368,
+        "rmsPixelError": 0.0184524111706129,
+        "maximumPixel": {
+          "x": 0,
+          "y": 31,
+          "current": 0.02700684699992212,
+          "native": 0.0020895159970817506
+        }
+      }
+    ]
+  },
+  {
+    "file": "LightningTrace/Lightning Trace Demonstration 1.ZMX",
+    "originalSha256": "DF9CFA2FC61656FEFC1D870C935E98CC7B2BAF6F0D126BB26C33C90C7FDDD074",
+    "rays": 10000000,
+    "nativeFlagsMatch": true,
+    "nativeTrace": {
+      "succeeded": true,
+      "sourceEnergy": 2000.0,
+      "deadRayErrors": 0.0,
+      "deadRayThreshold": 0.0,
+      "progress": 100,
+      "error": "None",
+      "split": false,
+      "polarized": false,
+      "scatter": false,
+      "ignoreErrors": false,
+      "referenceEligible": true
+    },
+    "nativeReferenceEligible": true,
+    "verdict": "Measured only; no acceptance threshold or Monte Carlo equivalence is inferred",
+    "currentSourcePowerWatts": 6.0547355048045075,
+    "detectors": [
+      {
+        "number": 3,
+        "units": "watts",
+        "shape": [
+          100,
+          100
+        ],
+        "currentHits": 9998081,
+        "nativeHits": 9998085,
+        "currentTotal": 6.053573602417279,
+        "nativeTotal": 6.051956012362987,
+        "maximumAbsolutePixelError": 1.8236158440825597e-05,
+        "rmsPixelError": 1.4621630386207514e-06,
+        "maximumPixel": {
+          "x": 49,
+          "y": 49,
+          "current": 0.0032596038309462894,
+          "native": 0.003277839989387115
+        }
+      }
+    ]
+  }
+]

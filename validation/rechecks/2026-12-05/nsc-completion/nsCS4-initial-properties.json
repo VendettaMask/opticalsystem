@@ -1,0 +1,485 @@
+{
+  "originalSha256": "e5bf738ce5c176fe3c5f965aa937f0270288fac8d599690e0cba710a37de3a20",
+  "variants": [
+    {
+      "flag": 0,
+      "properties": {
+        "CurrentTypeSettings": {
+          "Type": "StandardLens",
+          "IsValid": "True",
+          "RequiresFile1": "False",
+          "FileName1": "None",
+          "RequiresFile2": "False",
+          "FileName2": "None"
+        },
+        "ObjectData": {
+          "Type": "StandardLens",
+          "IsValid": "True",
+          "Id": "6"
+        },
+        "TypeData": {
+          "AreUDASettingsAvailable": "False",
+          "UserDefinedAperture": "False",
+          "UDAScale": "1.0",
+          "UDAFile": "",
+          "RowColor": "Default",
+          "UseGlobalXYZRotationOrder": "False",
+          "ConvertImportedFilesToZOF": "True",
+          "ConsiderObjects": "",
+          "IgnoreObjects": "",
+          "RaysIgnoreObject": "Never",
+          "UseConsiderIgnoreWhenSplitting": "False",
+          "FastRayTrace": "True",
+          "UseFastApproximateRayTrace": "False",
+          "ObjectIsADetector": "False",
+          "DetectorShowAs": "FalseColorFlux",
+          "UsePixelInterpolation": "False",
+          "NormalizeCoherentPower": "True",
+          "RecordSpectralData": "False",
+          "NumberOfSpectralData": "3",
+          "SpectralDataMinWave": "0.45",
+          "SpectralDataMaxWave": "0.65",
+          "RecordPixelSpectralData": "False"
+        },
+        "DrawData": {
+          "DoNotDrawObject": "False",
+          "DrawLocalAxis": "False",
+          "SupportsDrawingResolution": "True",
+          "DrawingResolution": "High",
+          "NumSegments1": "64",
+          "Segments1Type": "\u89d2\u5411",
+          "NumSegments2": "32",
+          "Segments2Type": "\u5f84\u5411",
+          "ExportAsTriangles": "False",
+          "IncreaseResolutionOnShadedModelLayouts": "False",
+          "Opacity": "P100",
+          "ObjectColor": "Default"
+        },
+        "SourcesData": {
+          "IsSourcesAvailable": "False",
+          "RandomPolarization": "False",
+          "InitialPhaseDeg": "0.0",
+          "CoherenceLength": "0.0",
+          "Jx": "0.0",
+          "Jy": "0.0",
+          "XPhase": "0.0",
+          "YPhase": "0.0",
+          "ReverseRays": "False",
+          "PrePropagation": "0.0",
+          "BulkScatter": "Many",
+          "SamplingMethod": "Random",
+          "ArrayType": "None",
+          "ArrayNumberX": "0",
+          "ArrayNumberY": "0",
+          "ArraySpacingX": "0.0",
+          "ArraySpacingY": "0.0",
+          "ArrayNumber": "0",
+          "ArrayRadius": "0.0",
+          "ArrayRings": "0",
+          "ArraySpacing": "0.0",
+          "SourceColor": "SystemWavelengths"
+        },
+        "CoatScatterData": {
+          "IsCoatScatterAvailable": "True",
+          "NumberOfFaces": "3"
+        },
+        "ScatterToData": {
+          "IsScatterToAvailable": "True",
+          "ScatterToMethod": "ScatterToList",
+          "ScatterToList": "",
+          "NumberOfRayData": "0"
+        },
+        "VolumePhysicsData": {
+          "IsVolumePhysicsAvailable": "True",
+          "Model": "None",
+          "WavelengthShift": ""
+        },
+        "IndexData": {
+          "IsIndexAvailable": "True",
+          "IndexType": "Isotropic"
+        },
+        "DiffractionData": {
+          "IsDiffractionAvailable": "False",
+          "Split": "DontSplitByOrder",
+          "DLL": "Diff2DSample.dll",
+          "IsDLLRequired": "False",
+          "StartOrder": "0",
+          "StopOrder": "0",
+          "NumberOfParameters": "0"
+        },
+        "CADData": {
+          "IsCADAvailable": "False",
+          "HasChordTolerance": "False",
+          "ChordTolerance": "0.0",
+          "HasSurfaceTolerance": "False",
+          "SurfaceTolerance": "0",
+          "HasFaceParameters": "False",
+          "FaceAngle": "0.0",
+          "FaceMode": "0",
+          "HasMergeSurfaces": "False",
+          "MergeSurfaces": "False",
+          "HasFaceData": "False",
+          "NumberOfSurfaces": "0",
+          "HasPartData": "False",
+          "NumberOfConfigurations": "0",
+          "CurrentConfiguration": "0",
+          "NumberOfParts": "0",
+          "HasEdgeLength": "False",
+          "MaxEdgeLength": "0.0",
+          "HasTraceMode": "False",
+          "TraceMode": "Standard"
+        },
+        "CommentCell": {
+          "Col": "1",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u6807\u6ce8",
+          "DataType": "String",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'String'",
+          "DoubleValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'String'",
+          "Value": "recombiner",
+          "Solve": "None"
+        },
+        "RefObjectCell": {
+          "Col": "2",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u53c2\u8003\u7269\u4f53",
+          "DataType": "Integer",
+          "IntegerValue": "0",
+          "DoubleValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'Integer'",
+          "Value": "0",
+          "Solve": "None"
+        },
+        "InsideOfCell": {
+          "Col": "3",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u5728\u2026\u5185\u90e8",
+          "DataType": "Integer",
+          "IntegerValue": "0",
+          "DoubleValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'Integer'",
+          "Value": "0",
+          "Solve": "None"
+        },
+        "XPositionCell": {
+          "Col": "4",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "X\u4f4d\u7f6e",
+          "DataType": "Double",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'",
+          "DoubleValue": "0.0",
+          "Value": "0",
+          "Solve": "Fixed"
+        },
+        "YPositionCell": {
+          "Col": "5",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "Y\u4f4d\u7f6e",
+          "DataType": "Double",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'",
+          "DoubleValue": "25.0",
+          "Value": "25",
+          "Solve": "Fixed"
+        },
+        "ZPositionCell": {
+          "Col": "6",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "Z\u4f4d\u7f6e",
+          "DataType": "Double",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'",
+          "DoubleValue": "72.0",
+          "Value": "72",
+          "Solve": "Fixed"
+        },
+        "TiltAboutXCell": {
+          "Col": "7",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u503e\u659cX",
+          "DataType": "Double",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'",
+          "DoubleValue": "45.0",
+          "Value": "45",
+          "Solve": "Fixed"
+        },
+        "TiltAboutYCell": {
+          "Col": "8",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u503e\u659cY",
+          "DataType": "Double",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'",
+          "DoubleValue": "0.0",
+          "Value": "0",
+          "Solve": "Fixed"
+        },
+        "TiltAboutZCell": {
+          "Col": "9",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u503e\u659cZ",
+          "DataType": "Double",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'",
+          "DoubleValue": "0.0",
+          "Value": "0",
+          "Solve": "Fixed"
+        },
+        "MaterialCell": {
+          "Col": "10",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u6750\u6599",
+          "DataType": "String",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'String'",
+          "DoubleValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'String'",
+          "Value": "N-BK7",
+          "Solve": "Fixed"
+        }
+      }
+    },
+    {
+      "flag": 1,
+      "properties": {
+        "CurrentTypeSettings": {
+          "Type": "StandardLens",
+          "IsValid": "True",
+          "RequiresFile1": "False",
+          "FileName1": "None",
+          "RequiresFile2": "False",
+          "FileName2": "None"
+        },
+        "ObjectData": {
+          "Type": "StandardLens",
+          "IsValid": "True",
+          "Id": "6"
+        },
+        "TypeData": {
+          "AreUDASettingsAvailable": "False",
+          "UserDefinedAperture": "False",
+          "UDAScale": "1.0",
+          "UDAFile": "",
+          "RowColor": "Default",
+          "UseGlobalXYZRotationOrder": "False",
+          "ConvertImportedFilesToZOF": "True",
+          "ConsiderObjects": "",
+          "IgnoreObjects": "",
+          "RaysIgnoreObject": "Never",
+          "UseConsiderIgnoreWhenSplitting": "False",
+          "FastRayTrace": "True",
+          "UseFastApproximateRayTrace": "False",
+          "ObjectIsADetector": "False",
+          "DetectorShowAs": "FalseColorFlux",
+          "UsePixelInterpolation": "False",
+          "NormalizeCoherentPower": "True",
+          "RecordSpectralData": "False",
+          "NumberOfSpectralData": "3",
+          "SpectralDataMinWave": "0.45",
+          "SpectralDataMaxWave": "0.65",
+          "RecordPixelSpectralData": "False"
+        },
+        "DrawData": {
+          "DoNotDrawObject": "False",
+          "DrawLocalAxis": "True",
+          "SupportsDrawingResolution": "True",
+          "DrawingResolution": "High",
+          "NumSegments1": "64",
+          "Segments1Type": "\u89d2\u5411",
+          "NumSegments2": "32",
+          "Segments2Type": "\u5f84\u5411",
+          "ExportAsTriangles": "False",
+          "IncreaseResolutionOnShadedModelLayouts": "False",
+          "Opacity": "P100",
+          "ObjectColor": "Default"
+        },
+        "SourcesData": {
+          "IsSourcesAvailable": "False",
+          "RandomPolarization": "False",
+          "InitialPhaseDeg": "0.0",
+          "CoherenceLength": "0.0",
+          "Jx": "0.0",
+          "Jy": "0.0",
+          "XPhase": "0.0",
+          "YPhase": "0.0",
+          "ReverseRays": "False",
+          "PrePropagation": "0.0",
+          "BulkScatter": "Many",
+          "SamplingMethod": "Random",
+          "ArrayType": "None",
+          "ArrayNumberX": "0",
+          "ArrayNumberY": "0",
+          "ArraySpacingX": "0.0",
+          "ArraySpacingY": "0.0",
+          "ArrayNumber": "0",
+          "ArrayRadius": "0.0",
+          "ArrayRings": "0",
+          "ArraySpacing": "0.0",
+          "SourceColor": "SystemWavelengths"
+        },
+        "CoatScatterData": {
+          "IsCoatScatterAvailable": "True",
+          "NumberOfFaces": "3"
+        },
+        "ScatterToData": {
+          "IsScatterToAvailable": "True",
+          "ScatterToMethod": "ScatterToList",
+          "ScatterToList": "",
+          "NumberOfRayData": "0"
+        },
+        "VolumePhysicsData": {
+          "IsVolumePhysicsAvailable": "True",
+          "Model": "None",
+          "WavelengthShift": ""
+        },
+        "IndexData": {
+          "IsIndexAvailable": "True",
+          "IndexType": "Isotropic"
+        },
+        "DiffractionData": {
+          "IsDiffractionAvailable": "False",
+          "Split": "DontSplitByOrder",
+          "DLL": "Diff2DSample.dll",
+          "IsDLLRequired": "False",
+          "StartOrder": "0",
+          "StopOrder": "0",
+          "NumberOfParameters": "0"
+        },
+        "CADData": {
+          "IsCADAvailable": "False",
+          "HasChordTolerance": "False",
+          "ChordTolerance": "0.0",
+          "HasSurfaceTolerance": "False",
+          "SurfaceTolerance": "0",
+          "HasFaceParameters": "False",
+          "FaceAngle": "0.0",
+          "FaceMode": "0",
+          "HasMergeSurfaces": "False",
+          "MergeSurfaces": "False",
+          "HasFaceData": "False",
+          "NumberOfSurfaces": "0",
+          "HasPartData": "False",
+          "NumberOfConfigurations": "0",
+          "CurrentConfiguration": "0",
+          "NumberOfParts": "0",
+          "HasEdgeLength": "False",
+          "MaxEdgeLength": "0.0",
+          "HasTraceMode": "False",
+          "TraceMode": "Standard"
+        },
+        "CommentCell": {
+          "Col": "1",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u6807\u6ce8",
+          "DataType": "String",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'String'",
+          "DoubleValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'String'",
+          "Value": "recombiner",
+          "Solve": "None"
+        },
+        "RefObjectCell": {
+          "Col": "2",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u53c2\u8003\u7269\u4f53",
+          "DataType": "Integer",
+          "IntegerValue": "0",
+          "DoubleValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'Integer'",
+          "Value": "0",
+          "Solve": "None"
+        },
+        "InsideOfCell": {
+          "Col": "3",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u5728\u2026\u5185\u90e8",
+          "DataType": "Integer",
+          "IntegerValue": "0",
+          "DoubleValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'Integer'",
+          "Value": "0",
+          "Solve": "None"
+        },
+        "XPositionCell": {
+          "Col": "4",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "X\u4f4d\u7f6e",
+          "DataType": "Double",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'",
+          "DoubleValue": "0.0",
+          "Value": "0",
+          "Solve": "Fixed"
+        },
+        "YPositionCell": {
+          "Col": "5",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "Y\u4f4d\u7f6e",
+          "DataType": "Double",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'",
+          "DoubleValue": "25.0",
+          "Value": "25",
+          "Solve": "Fixed"
+        },
+        "ZPositionCell": {
+          "Col": "6",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "Z\u4f4d\u7f6e",
+          "DataType": "Double",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'",
+          "DoubleValue": "72.0",
+          "Value": "72",
+          "Solve": "Fixed"
+        },
+        "TiltAboutXCell": {
+          "Col": "7",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u503e\u659cX",
+          "DataType": "Double",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'",
+          "DoubleValue": "45.0",
+          "Value": "45",
+          "Solve": "Fixed"
+        },
+        "TiltAboutYCell": {
+          "Col": "8",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u503e\u659cY",
+          "DataType": "Double",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'",
+          "DoubleValue": "0.0",
+          "Value": "0",
+          "Solve": "Fixed"
+        },
+        "TiltAboutZCell": {
+          "Col": "9",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u503e\u659cZ",
+          "DataType": "Double",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'",
+          "DoubleValue": "0.0",
+          "Value": "0",
+          "Solve": "Fixed"
+        },
+        "MaterialCell": {
+          "Col": "10",
+          "IsActive": "True",
+          "IsReadOnly": "False",
+          "Header": "\u6750\u6599",
+          "DataType": "String",
+          "IntegerValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'String'",
+          "DoubleValue": "ERROR \u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'String'",
+          "Value": "N-BK7",
+          "Solve": "Fixed"
+        }
+      }
+    }
+  ]
+}

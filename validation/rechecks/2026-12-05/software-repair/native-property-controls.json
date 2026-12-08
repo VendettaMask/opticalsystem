@@ -1,0 +1,72 @@
+[
+  {
+    "property": "UseGlobalXYZRotationOrder",
+    "before": "False",
+    "removed": [
+      "NSCS 4 0 0 0 2 0 0 1 1 0 0"
+    ],
+    "added": [
+      "NSCS 4 0 0 0 2 0 1 1 1 0 0"
+    ]
+  },
+  {
+    "property": "ConvertImportedFilesToZOF",
+    "before": "True",
+    "removed": [],
+    "added": []
+  },
+  {
+    "property": "UseConsiderIgnoreWhenSplitting",
+    "before": "False",
+    "removed": [
+      "NSCS 22 0 1 0 0 1"
+    ],
+    "added": [
+      "NSCS 22 1 1 0 0 1"
+    ]
+  },
+  {
+    "property": "FastRayTrace",
+    "before": "True",
+    "removed": [
+      "NSCS 4 0 0 0 2 0 0 1 1 0 0"
+    ],
+    "added": [
+      "NSCS 4 0 0 0 2 0 0 1 0 0 0"
+    ]
+  },
+  {
+    "property": "UseFastApproximateRayTrace",
+    "before": "False",
+    "removed": [],
+    "added": []
+  },
+  {
+    "property": "ObjectIsADetector",
+    "before": "False",
+    "removed": [
+      "NSCS 4 0 0 0 2 0 0 1 1 0 0"
+    ],
+    "added": [
+      "NSCS 4 0 0 1 2 0 0 1 1 0 0"
+    ]
+  },
+  {
+    "property": "UsePixelInterpolation",
+    "before": "False",
+    "removed": [],
+    "added": []
+  },
+  {
+    "property": "NormalizeCoherentPower",
+    "before": "True",
+    "removed": [],
+    "added": []
+  },
+  {
+    "property": "RecordSpectralData",
+    "before": "False",
+    "removed": [],
+    "added": []
+  }
+]

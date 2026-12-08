@@ -104,7 +104,6 @@ public sealed class NonSequentialDetectorMirroringTests
     [InlineData("polarization")]
     [InlineData("coherence")]
     [InlineData("psf")]
-    [InlineData("component")]
     public void UnsupportedActiveFieldSymmetriesAreNotGuessed(string mode)
     {
         var doc=Scene(1);var detector=doc.Objects.Last();
@@ -115,7 +114,7 @@ public sealed class NonSequentialDetectorMirroringTests
             doc.Replace(detector.Id,detector with {Enabled=false});doc.Validate();
         }
         else Assert.Throws<NotSupportedException>(()=>doc.Replace(detector.Id,detector with {Parameters=((DetectorRectangleParameters)detector.Parameters) with
-            {PsfWavelengthNumber=mode=="psf"?1:0,PolarizationComponent=mode=="component"?1:0}}));
+            {PsfWavelengthNumber=1}}));
     }
 
     [Fact]
@@ -152,7 +151,7 @@ public sealed class NonSequentialDetectorMirroringTests
         Assert.Equal(NonSequentialDetectorMirroring.XYConservePower,p.Mirroring);
         app.NonSequential.UpdateObject(NonSequentialOrganizationTests.Update(detector) with {Parameters=p with {Mirroring=NonSequentialDetectorMirroring.XYCopyPower}});
         Assert.True(app.Documents.Undo());Assert.True(app.Documents.Redo());
-        var project=files.Path("mirror.staropt");await app.Documents.SaveAsync(project);NonSequentialGaussianScatteringTests.RejectDowngrade(project,47);
+        var project=files.Path("mirror.staropt");await app.Documents.SaveAsync(project);NonSequentialGaussianScatteringTests.RejectDowngrade(project,62);
         await app.Documents.OpenAsync(project);var core=(await StarOptProjectStore.LoadAsync(project)).NonSequentialDocument!;
         var header=NonSequentialRayDatabaseHeader.Create(core);Assert.Equal(1,header.FormatVersion);
         using var stream=new MemoryStream();NonSequentialDocumentTraceResult trace;

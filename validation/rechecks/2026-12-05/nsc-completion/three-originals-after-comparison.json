@@ -1,0 +1,107 @@
+[
+  {
+    "file": "Coherence Interference and Diffraction/Interference Example 2- A Mach-Zehnder Interferometer.ZMX",
+    "rays": 150000,
+    "nativeStatus": {
+      "succeeded": true,
+      "sourceEnergy": 1.0,
+      "deadRayErrors": 0.0,
+      "deadRayThreshold": 0.13484404815033607,
+      "progress": 100,
+      "error": "None",
+      "split": true,
+      "polarized": true,
+      "scatter": false,
+      "ignoreErrors": false,
+      "referenceEligible": true
+    },
+    "detectors": [
+      {
+        "number": 9,
+        "maxWatts": 4.744355889455537e-06,
+        "coordinate": [
+          225,
+          103
+        ],
+        "actualPower": 0.40687451174105915,
+        "nativePower": 0.4068745159539494,
+        "actualHits": 300000,
+        "nativeHits": 300000,
+        "shape": [
+          500,
+          500
+        ]
+      }
+    ]
+  },
+  {
+    "file": "Scattering/Mixed Lambertian Gaussian Specular Scattering.ZMX",
+    "rays": 1000000,
+    "nativeStatus": {
+      "succeeded": true,
+      "sourceEnergy": 1.0,
+      "deadRayErrors": 0.0,
+      "deadRayThreshold": 0.0,
+      "progress": 100,
+      "error": "None",
+      "split": false,
+      "polarized": false,
+      "scatter": true,
+      "ignoreErrors": false,
+      "referenceEligible": true
+    },
+    "detectors": [
+      {
+        "number": 4,
+        "maxWatts": 5.775000000006708e-05,
+        "coordinate": [
+          52,
+          51
+        ],
+        "actualPower": 0.24097325000000772,
+        "nativePower": 0.24105675000000015,
+        "actualHits": 963893,
+        "nativeHits": 964227,
+        "shape": [
+          101,
+          101
+        ]
+      }
+    ]
+  },
+  {
+    "file": "Geometry Creation/Ring Array Example 2- Spiral of Archimedes.ZMX",
+    "rays": 1000000,
+    "nativeStatus": {
+      "succeeded": true,
+      "sourceEnergy": 1.0,
+      "deadRayErrors": 0.0,
+      "deadRayThreshold": 0.0,
+      "progress": 100,
+      "error": "None",
+      "split": false,
+      "polarized": false,
+      "scatter": false,
+      "ignoreErrors": false,
+      "referenceEligible": true
+    },
+    "detectors": [
+      {
+        "number": 4,
+        "maxWatts": 5.396778001182643e-05,
+        "coordinate": [
+          123,
+          75
+        ],
+        "actualPower": 0.9999932455820377,
+        "nativePower": 1.000000000000004,
+        "actualHits": 1000000,
+        "nativeHits": 1000000,
+        "shape": [
+          151,
+          151
+        ]
+      }
+    ]
+  }
+]

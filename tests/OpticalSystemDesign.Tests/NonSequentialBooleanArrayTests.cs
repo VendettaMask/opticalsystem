@@ -65,11 +65,12 @@ public sealed class NonSequentialBooleanArrayTests
     }
 
     [Fact]
-    public async Task DenseArrayGeometryRoundTripsWithEmbeddedAssetsAndVersion58AndLiveDependencies()
+    public async Task DenseArrayGeometryRoundTripsWithEmbeddedAssetsAndSourcePhaseVersion62AndLiveDependencies()
     {
         var doc=OriginalScene();using var files=new CameraSensorFileTests.TemporaryFiles();var path=files.Path("boolean-array.staropt");
         await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()],0,NonSequentialDocument:doc),path);
-        NonSequentialGaussianScatteringTests.RejectDowngrade(path,58);
+        // The imported source phase requires version 62; array geometry itself starts at version 58.
+        NonSequentialGaussianScatteringTests.RejectDowngrade(path,62);
         var restored=(await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;
         Assert.All(restored.MeshAssets,a=>Assert.True(a.HasGeometry));
         Assert.Equal(JsonSerializer.Serialize(TraceInstance(doc,899)),JsonSerializer.Serialize(TraceInstance(restored,899)));

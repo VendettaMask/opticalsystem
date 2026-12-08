@@ -131,7 +131,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
                 template.ReferenceObjectId,
                 template.ContainingObjectId,
                 ToCore(template.Parameters),
-                ToCore(template.SurfaceBsdf)) { DisplayOpacity = template.DisplayOpacity };
+                ToCore(template.SurfaceBsdf)) { DisplayOpacity = template.DisplayOpacity, DrawLocalAxes = template.DrawLocalAxes };
             document.Insert(insertionIndex, pasted);
             ValidateMaterials(document);
             Runtime.ReplaceNonSequentialDocument(document, $"已粘贴非序列对象“{pasted.Name}”。");
@@ -204,7 +204,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
                     update.ReferenceObjectId,
                     update.ContainingObjectId,
                     parameters,
-                    ToCore(update.SurfaceBsdf)) { DisplayOpacity = existing.DisplayOpacity };
+                    ToCore(update.SurfaceBsdf)) { DisplayOpacity = existing.DisplayOpacity, DrawLocalAxes = update.DrawLocalAxes };
             }).ToArray();
             document.ReplaceObjects(replacements);
             ValidateMaterials(document);
@@ -367,7 +367,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             : MaterialNames(item).FirstOrDefault() ?? string.Empty,
         ToDto(item.Parameters, document),
         Summary(item.Parameters) + (item.SurfaceBsdf is { } bsdf ? bsdf.MeasuredData is { } d ? $" · BSDF {d.Name}" : $" · Lambertian ρ={bsdf.Reflectance:G5}" : ""),
-        NonSequentialBsdfMapper.ToDto(item.SurfaceBsdf), item.DisplayOpacity, item.LocalCoordinateSystem.IntrinsicXyz);
+        NonSequentialBsdfMapper.ToDto(item.SurfaceBsdf), item.DisplayOpacity, item.LocalCoordinateSystem.IntrinsicXyz, item.DrawLocalAxes);
 
     private static OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBsdf? ToCore(NonSequentialSurfaceBsdf? bsdf) =>
         NonSequentialBsdfMapper.ToCore(bsdf);
@@ -399,6 +399,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         Core.NonSequential.OpticalAssemblyParameters group => $"{group.Interfaces.Count} 个原始界面 · 独立口径/介质/镀膜" + (group.HasExtendedSurfaces ? " · 非球面/独立坐标" : ""),
         CoreStandardLensParameters lens => $"CT {lens.CenterThicknessMillimeters:0.###}，SD {lens.SemiDiameterMillimeters:0.###} mm",
         CoreMeshObjectParameters mesh => $"STL 资产 {mesh.MeshAssetId:N}，{mesh.Behavior}",
+        CoreDetectorRectangleParameters { Polar: { } polar } detector => $"R {polar.RadiusMillimeters:0.###} mm，0–{polar.MaximumAngleDegrees:0.###}°，{detector.PixelsX} × {detector.PixelsY}",
         CoreDetectorRectangleParameters detector => $"{detector.WidthMillimeters:0.###} × {detector.HeightMillimeters:0.###} mm，{detector.PixelsX} × {detector.PixelsY}",
         _ => parameters.GetType().Name
     };
@@ -412,7 +413,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         value.MinimumRelativeIntensity,
         value.RandomSeed,
         value.SplitFresnelRays, value.UsePolarization, value.CoherentDetection, value.MaximumIntersectionsPerRay)
-        { UseUnpolarizedFresnel = value.UseUnpolarizedFresnel, TraceSurfaceScattering = value.TraceSurfaceScattering };
+        { ApplyBulkAbsorption = value.ApplyBulkAbsorption, UseUnpolarizedFresnel = value.UseUnpolarizedFresnel, TraceSurfaceScattering = value.TraceSurfaceScattering };
 
     private static NonSequentialObjectKind ToDto(CoreObjectKind value) =>
         (NonSequentialObjectKind)(int)value;
@@ -436,7 +437,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
     {
         var mapped = MapToDto(value, document);
         mapped = mapped is SourceParameters source && value is CoreSourceParameters original ? source with { Physics = original.Physics } : mapped;
-        return mapped with { Waveplate = value.Waveplate, GaussianScattering = value.GaussianScattering, Grating = value.Grating, IdealCoatings = value.IdealCoatings, LambertianSettings = value.LambertianSettings, BulkScatter = value.BulkScatter };
+        return mapped with { Slide = value.Slide, MirrorSubstrate = value.MirrorSubstrate, Waveplate = value.Waveplate, GaussianScattering = value.GaussianScattering, Grating = value.Grating, IdealCoatings = value.IdealCoatings, LambertianSettings = value.LambertianSettings, BulkScatter = value.BulkScatter };
     }
 
     private static NonSequentialObjectParameters MapToDto(CoreObjectParameters value, CoreDocument? document) => value switch
@@ -518,7 +519,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         CoreDetectorRectangleParameters detector => new DetectorRectangleParameters(
             detector.WidthMillimeters, detector.HeightMillimeters, detector.PixelsX, detector.PixelsY,
             detector.FrontOnly, detector.Absorb, detector.IncidentSurface, detector.NormalizeCoherentPower)
-        { RecordColor = detector.RecordColor, PolarizationComponent = detector.PolarizationComponent, PsfWavelengthNumber = detector.PsfWavelengthNumber, Mirroring = detector.Mirroring,
+        { Polar = detector.Polar, UsePixelInterpolation = detector.UsePixelInterpolation, RecordColor = detector.RecordColor, PolarizationComponent = detector.PolarizationComponent, PsfWavelengthNumber = detector.PsfWavelengthNumber, Mirroring = detector.Mirroring,
             AngularXMinDegrees = detector.AngularXMinDegrees, AngularXMaxDegrees = detector.AngularXMaxDegrees,
             AngularYMinDegrees = detector.AngularYMinDegrees, AngularYMaxDegrees = detector.AngularYMaxDegrees },
         _ => throw new InvalidDataException($"Unsupported non-sequential parameter type '{value.GetType().Name}'.")
@@ -528,7 +529,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
     {
         var mapped = MapToCore(value);
         mapped = mapped is CoreSourceParameters source && value is SourceParameters original ? source with { Physics = original.Physics } : mapped;
-        return mapped with { Waveplate = value.Waveplate, GaussianScattering = value.GaussianScattering, Grating = value.Grating, IdealCoatings = value.IdealCoatings, LambertianSettings = value.LambertianSettings, BulkScatter = value.BulkScatter };
+        return mapped with { Slide = value.Slide, MirrorSubstrate = value.MirrorSubstrate, Waveplate = value.Waveplate, GaussianScattering = value.GaussianScattering, Grating = value.Grating, IdealCoatings = value.IdealCoatings, LambertianSettings = value.LambertianSettings, BulkScatter = value.BulkScatter };
     }
 
     private static CoreObjectParameters MapToCore(NonSequentialObjectParameters value) => value switch
@@ -611,7 +612,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         DetectorRectangleParameters detector => new CoreDetectorRectangleParameters(
             detector.WidthMillimeters, detector.HeightMillimeters, detector.PixelsX, detector.PixelsY,
             detector.FrontOnly, detector.Absorb, detector.IncidentSurface, detector.NormalizeCoherentPower)
-        { RecordColor = detector.RecordColor, PolarizationComponent = detector.PolarizationComponent, PsfWavelengthNumber = detector.PsfWavelengthNumber, Mirroring = detector.Mirroring,
+        { Polar = detector.Polar, UsePixelInterpolation = detector.UsePixelInterpolation, RecordColor = detector.RecordColor, PolarizationComponent = detector.PolarizationComponent, PsfWavelengthNumber = detector.PsfWavelengthNumber, Mirroring = detector.Mirroring,
             AngularXMinDegrees = detector.AngularXMinDegrees, AngularXMaxDegrees = detector.AngularXMaxDegrees,
             AngularYMinDegrees = detector.AngularYMinDegrees, AngularYMaxDegrees = detector.AngularYMaxDegrees },
         _ => throw new InvalidDataException($"Unsupported non-sequential parameter DTO '{value.GetType().Name}'.")

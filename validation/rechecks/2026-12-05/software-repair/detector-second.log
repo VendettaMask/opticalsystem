@@ -1,0 +1,72 @@
+VSTest 版本 18.6.0 (x64)
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)
+[xUnit.net 00:00:01.24]   Discovering: OpticalSystemDesign.Tests
+[xUnit.net 00:00:07.13]   Discovered:  OpticalSystemDesign.Tests
+[xUnit.net 00:00:07.23]   Starting:    OpticalSystemDesign.Tests
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: -1) [3 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 1.5) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.InvalidNativeModesRemainBlocked(mode: 7) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere(nx: 7, ny: 9) [10 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere(nx: 1, ny: 1) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationSamplingTests.DetectorOutputHasItsOwnBudgetWithoutChangingSourceOrConvolutionLimits [10 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 0, y: 0, a: 0.25, b: 0.25, c: 0.25, d: 0.25) [77 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 90, expected: 1) [77 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 1.9990000000000001, y: 0, a: 0, b: 0.5, c: 0, d: 0.5) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 180, expected: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: -1, y: -1, a: 1, b: 0, c: 0, d: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 1.5, y: 0, a: 0, b: 0.5, c: 0, d: 0.5) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 0, expected: 2) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: -1.9990000000000001, y: 0, a: 0.5, b: 0, c: 0.5, d: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere(nx: 64, ny: 64) [81 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 1, total: 1, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0) [86 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.CompoundTiltUsesPolarProjection [3 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 6, total: 4, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004) [3 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 3, total: 1, cells: [18, 21, 26, 29], angles: [19, 20, 27, 28], cx: 0, cy: 0, rx: 1.2, ry: 0.80000000000000004) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 5, total: 2, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.CroppedAngularRangeAndCornerPixelsRetainTheirPhysicalArea [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 2, total: 1, cells: [21, 29], angles: [20, 28], cx: 1.2, cy: 0, rx: 0, ry: 0.80000000000000004) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 4, total: 2, cells: [26, 29], angles: [27, 28], cx: 0, cy: 0.80000000000000004, rx: 1.2, ry: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AllModesProduceAnalyticalSpatialAngularAndMomentResults(mode: 0, total: 1, cells: [29], angles: [28], cx: 1.2, cy: 0.80000000000000004, rx: 0, ry: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: "coherence") [2 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: "polarization") [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: "component") [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.UnsupportedActiveFieldSymmetriesAreNotGuessed(mode: "psf") [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.CopyingANonabsorbingDetectorDoesNotMultiplyPowerPropagatedToTheNextDetector [4 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PhysicsBudgetAndUnsupportedRandomAmplitudePolicyFailExplicitly [81 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: True) [199 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: False) [12 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DifferentSourcesAndDifferentWavelengthsDoNotInterfereWithoutAnExplicitSharedGroup [3 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BulkAbsorptionIsBeerLambertAndUnpolarizedTransverseBasisIsNonsingular [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.TotalInternalReflectionRetainsDifferentialJonesPhaseAndUnitPower [2 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DatabaseV2ReconstructsJonesAndCoherentPixelsWhileLegacyV1RemainsReadable [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: True) [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: False) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: True, normalize: False) [404 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: False, normalize: False) [19 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.NativeEditingUndoProjectVersionAndLegacyDatabaseReplayRetainTheMode [410 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: False, normalize: True) [14 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.MirroringPreservesEverySpectralBandAndTheirRelativeDisplayColors [7 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AngularLimitsDoNotRenormalizeTheMirroredPower [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 3, power: 1) [2 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.AxisAndSinglePixelCopiesRemainSeparateSamplesWithoutLosingPower(mode: 6, power: 4) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorMirroringTests.ColorDetectorsIgnoreTheirUnusedEleventhSlotInsteadOfStartingPsf [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: True, normalize: True) [18 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.InteriorPixelsMatchIndependentNativeSingleRayControls [38 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.StokesAndComplexFieldsUseTheSamePowerShares(coherent: True) [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.StokesAndComplexFieldsUseTheSamePowerShares(coherent: False) [11 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolychromaticSourceSamplesDeclaredWeightsWithoutCrossWavelengthInterference [279 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PixelCentrePhaseCancelsDifferentIntersectionsOnOnePlaneWave [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.StokesRotationCircularStateAndUnpolarizedModesArePhysical [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: "Light", language: "zh-CN") [5 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: "Dark", language: "en-US") [2 s]
+[xUnit.net 00:00:20.39]   Finished:    OpticalSystemDesign.Tests
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: "Light", language: "ja-JP") [4 s]
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-05\software-repair\detector-second.trx
+
+测试运行成功。
+测试总数: 57
+     通过数: 57
+总时间: 20.9174 秒

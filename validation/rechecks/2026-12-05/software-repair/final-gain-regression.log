@@ -1,0 +1,121 @@
+VSTest 版本 18.6.0 (x64)
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)
+[xUnit.net 00:00:01.05]   Discovering: OpticalSystemDesign.Tests
+[xUnit.net 00:00:05.84]   Discovered:  OpticalSystemDesign.Tests
+[xUnit.net 00:00:05.95]   Starting:    OpticalSystemDesign.Tests
+  已通过 OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesBeerCoefficientPerMillimeterAndRetainsItInSnapshots(wavelength: 800, transmission: 0.80000000000000004) [4 ms]
+  已通过 OpticalSystemDesign.Tests.SpectralValueCacheTests.CacheIsBoundedAndKeepsExactAdjacentWavelengthAndSignedZeroKeys [7 ms]
+  已通过 OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesBeerCoefficientPerMillimeterAndRetainsItInSnapshots(wavelength: 400, transmission: 0.90000000000000002) [3 ms]
+  已通过 OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesBeerCoefficientPerMillimeterAndRetainsItInSnapshots(wavelength: 1000, transmission: 0.80000000000000004) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesBeerCoefficientPerMillimeterAndRetainsItInSnapshots(wavelength: 300, transmission: 0.90000000000000002) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.IntermediateWavelengthInterpolatesBeerCoefficientsBeforeConversionToExtinction [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere(nx: 7, ny: 9) [13 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere(nx: 1, ny: 1) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.SpectralValueCacheTests.CatalogResultsMatchFreshImmutableModelsAcrossEvictionAndConcurrentWavelengths [8 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialIntegrationTests.TextNscIntakeRetainsAllBytesAndMapsExplicitNativeSubsetWithoutPartialScenePublication [63 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 0, y: 0, a: 0.25, b: 0.25, c: 0.25, d: 0.25) [64 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 1.9990000000000001, y: 0, a: 0, b: 0.5, c: 0, d: 0.5) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 90, expected: 1) [65 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: -1, y: -1, a: 1, b: 0, c: 0, d: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 1.5, y: 0, a: 0, b: 0.5, c: 0, d: 0.5) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: -1.9990000000000001, y: 0, a: 0.5, b: 0, c: 0.5, d: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 180, expected: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.CoherentRaysRetainPhaseAndDeclaredPixelNormalization(phase: 0, expected: 2) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.FullAngularGridCoversExactlyOneHemisphere(nx: 64, ny: 64) [65 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.CompoundTiltUsesPolarProjection [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorAnglesTests.CroppedAngularRangeAndCornerPixelsRetainTheirPhysicalArea [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.ImportedZemaxGlassUsesAgfFormulaAndResolvesDuringZmxImport [86 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxGcatDisambiguatesSameNamedManufacturerGlass [2 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.MaterialRegistrySnapshotKeepsIndependentCatalogResolutionCache [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxGcatRoundTripPreservesTheConfiguredCatalogOrder [33 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PhysicsBudgetAndUnsupportedRandomAmplitudePolicyFailExplicitly [59 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxExportPreservesCatalogIdentityForRoundTrip [3 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.BundledZemaxDatabaseResolvesHzlaf96WithoutImport [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxAgfRoundTripsAllSupportedRecordsIntoOpticalSystemDesignCatalog [21 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.UnqualifiedLegacyGlassUsesCatalogPriorityAndUnknownNamesDoNotFallback [4 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.CatalogIndicesAndExtinctionMatchFrozenReference [32 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.MaterialRegistryAllowsConcurrentLazyCatalogResolution [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.SystemGlassCatalogPriorityControlsResolutionAndSurvivesSnapshot [1 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.EmbeddedCatalogExposesManufacturerGlassLibrary [33 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxAgfPreservesLegacyMissingValuesAndUsesLastDuplicate [8 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: True) [123 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolarizedMultilayerAssemblyPreservesReciprocalTransmissionWhenReversingTheFilm(unpolarized: False) [6 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DifferentSourcesAndDifferentWavelengthsDoNotInterfereWithoutAnExplicitSharedGroup [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BulkAbsorptionIsBeerLambertAndUnpolarizedTransverseBasisIsNonsingular [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.TotalInternalReflectionRetainsDifferentialJonesPhaseAndUnitPower [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.DatabaseV2ReconstructsJonesAndCoherentPixelsWhileLegacyV1RemainsReadable [4 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: True) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.BareDielectricAtBrewsterAngleUsesPolarizedFluxAndConservesEnergy(pPolarized: False) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: True, normalize: False) [218 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen [302 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: 0, clear: 1, expected: 1) [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: 2, clear: 1, expected: 1) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: 0, clear: 2, expected: 2) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: -2, clear: 1, expected: 2) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: False, normalize: False) [13 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: False, normalize: True) [12 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialIntegrationTests.ApplicationPhysicsDtoProjectRoundTripAndUndoPreserveSourceJonesAndDetectorNormalization [257 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: True, normalize: True) [14 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.InteriorPixelsMatchIndependentNativeSingleRayControls [5 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.StokesAndComplexFieldsUseTheSamePowerShares(coherent: True) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.StokesAndComplexFieldsUseTheSamePowerShares(coherent: False) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialIntegrationTests.ApplicationDesignIsFrozenStaleApplyIsRejectedAndValidApplyCanBeUndone [102 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialIntegrationTests.UnknownParametersMissingAssetsAndInvalidUnitsRemainExplicitBlockingDiagnostics [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PolychromaticSourceSamplesDeclaredWeightsWithoutCrossWavelengthInterference [214 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.PixelCentrePhaseCancelsDifferentIntersectionsOnOnePlaneWave [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialPolarizationTests.StokesRotationCircularStateAndUnpolarizedModesArePhysical [2 ms]
+  已通过 OpticalSystemDesign.Tests.CameraBsdfChainTests.TraceOnlyAccumulatesWholeTraceSamplingStatisticsWithoutChangingFrozenInputs [1 s]
+  已通过 OpticalSystemDesign.Tests.CameraBsdfChainTests.ScatteredWattsFeedOnePhotonConversionRawIspAndIndependentFrozenRecompute [653 ms]
+  已通过 OpticalSystemDesign.Tests.CameraBsdfChainTests.PreBsdfV9ExperimentRetainsFingerprintAndExactRawIspRecompute [3 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.OriginalFilesCompleteTheirSavedRayCountsWithClosedPowerLedgers(relative: "Ray splitting/Ronchi test.zmx") [27 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.OriginalFilesCompleteTheirSavedRayCountsWithClosedPowerLedgers(relative: "Diffractives/Diffraction grating fringes.zmx") [13 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.OriginalFilesCompleteTheirSavedRayCountsWithClosedPowerLedgers(relative: "Colorimetry/Example 3 Grating Splits up Color.ZMX") [25 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.OriginalFilesCompleteTheirSavedRayCountsWithClosedPowerLedgers(relative: "Scattering/Bulk scatter.ZMX") [23 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback(order: -1, density: 0.20000000000000001, wave: 550, y: -0.11) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback(order: 1, density: 0.20000000000000001, wave: 650, y: 0.13) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback(order: 1, density: 5, wave: 550, y: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback(order: 0, density: 0.20000000000000001, wave: 550, y: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback(order: 2, density: 0.20000000000000001, wave: 550, y: 0.22) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.ConstantGroovesFollowTheVectorGratingEquationAndNonpropagatingOrderFallback(order: 1, density: 0.20000000000000001, wave: 550, y: 0.11) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.SparseStorageRetainsTheExistingCapAndCoherentDenseGuards [10 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GratingClockingCannotCreateArtificialJonesLossAtNormalIncidence(clock: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GratingClockingCannotCreateArtificialJonesLossAtNormalIncidence(clock: 90) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GratingClockingCannotCreateArtificialJonesLossAtNormalIncidence(clock: 37) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.SparseStokesMatchDenseCoherentStokesAndSnapshotsAreIndependent [2 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.MultipleOrdersPreservePowerAndScalarPhaseAndReplayEveryChildOnce [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GroovePhaseIsIndependentOfTemporalPhaseWavelengthAndDoesNotChangeGeometricOpl(scalar: False) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.GroovePhaseIsIndependentOfTemporalPhaseWavelengthAndDoesNotChangeGeometricOpl(scalar: True) [4 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceTests.IdealFilmsApplyToOrdinaryLensFacesAndTablesRemainRelativeToEachOpticalChannel [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: "Colorimetry/Example 2 Black Body and Grating.ZMX") [2 m 33 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: "Diffractives/Diffraction grating multiple orders.z"···) [15 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: "LightningTrace/Lightning Trace Demonstration 1.ZMX") [1 m 43 s]
+[xUnit.net 00:04:23.22]     OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing [FAIL]
+[xUnit.net 00:04:23.22]       Assert.True() Failure
+[xUnit.net 00:04:23.22]       Expected: True
+[xUnit.net 00:04:23.22]       Actual:   False
+[xUnit.net 00:04:23.22]       Stack Trace:
+[xUnit.net 00:04:23.22]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialOriginalRepair20261205Tests.cs(112,0): at OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing()
+[xUnit.net 00:04:23.22]         --- End of stack trace from previous location ---
+  失败 OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing [2 ms]
+  错误消息:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialOriginalRepair20261205Tests.cs:line 112
+--- End of stack trace from previous location ---
+  已通过 OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerGainIsPreservedExplicitlyAndLegacyChannelTablesKeepTheirMeaning [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: "Light", language: "zh-CN") [3 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: "Dark", language: "en-US") [1 s]
+[xUnit.net 00:04:31.74]   Finished:    OpticalSystemDesign.Tests
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: "Light", language: "ja-JP") [2 s]
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-05\software-repair\final-gain-regression.trx
+
+测试运行失败。
+测试总数: 91
+     通过数: 90
+     失败数: 1
+总时间: 4.5359 分钟

@@ -1,0 +1,5 @@
+[
+  "Boolean GetPolarDetectorData(Int32, Int32, ZOSAPI.Editors.NCE.PolarDetectorDataType, Double ByRef)",
+  "Boolean GetAllPolarDetectorData(Int32, ZOSAPI.Editors.NCE.PolarDetectorDataType, UInt32, Double[])",
+  "Double[,] GetAllPolarDetectorDataSafe(Int32, ZOSAPI.Editors.NCE.PolarDetectorDataType)"
+]

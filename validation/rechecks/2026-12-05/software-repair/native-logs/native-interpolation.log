@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-05\software-repair\native-detector-interpolation.py", line 22, in <module>
+    parameters(source,[1,1,1,1,0,0,0,1,0]);source.ZPosition=-10
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-05\software-repair\native-detector-interpolation.py", line 21, in parameters
+    for index,value in enumerate(values,1):obj.GetObjectCell(getattr(api.Editors.NCE.ObjectColumn,'Par'+str(index))).DoubleValue=value
+System.ArgumentException: Expected Double, got 'Integer'
+
+   �� ZemaxUI.ZOSAPI.Editors.ZOSAPI_EditorCellBase.set_DoubleValue(Double value)

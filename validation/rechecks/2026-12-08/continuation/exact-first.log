@@ -1,0 +1,15 @@
+VSTest 版本 18.6.0 (x64)
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:07.47]     OpticalSystemDesign.Tests.AnalysisGpuTests.WorkbenchReportsOnlyExecutedGpuWork [SKIP]
+  已跳过 OpticalSystemDesign.Tests.AnalysisGpuTests.WorkbenchReportsOnlyExecutedGpuWork [1 ms]
+[xUnit.net 00:00:08.34]     OpticalSystemDesign.Tests.AnalysisGpuTests.DenseFourierMatchesCpuAndInvertsOnHardware [SKIP]
+[xUnit.net 00:00:08.69]     OpticalSystemDesign.Tests.AnalysisGpuTests.ConvolutionPreservesEnergyCorrectionAndFiniteImageEdgesOnHardware [SKIP]
+  已跳过 OpticalSystemDesign.Tests.AnalysisGpuTests.DenseFourierMatchesCpuAndInvertsOnHardware [1 ms]
+  已跳过 OpticalSystemDesign.Tests.AnalysisGpuTests.ConvolutionPreservesEnergyCorrectionAndFiniteImageEdgesOnHardware [1 ms]
+[xUnit.net 00:00:35.40]     OpticalSystemDesign.Tests.ImageSimulationFullPsfTests.CompleteGridInterpolationKeepsTheSamePowerAndEdgesOnHardware [SKIP]
+  已跳过 OpticalSystemDesign.Tests.ImageSimulationFullPsfTests.CompleteGridInterpolationKeepsTheSamePowerAndEdgesOnHardware [1 ms]
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-08\continuation\exact-first.trx
+
+已通过! - 失败:     0，通过:    73，已跳过:     4，总计:    77，持续时间: 27 s - OpticalSystemDesign.Tests.dll (net10.0)

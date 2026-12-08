@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-05\nsc-completion\native-ring-ray-control.py", line 36, in <module>
+    lens.Material='N-BK7';pars(lens,[3,-3,1,1,1,0,0,1,1,0])
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-05\nsc-completion\native-ring-ray-control.py", line 14, in pars
+    else:c.DoubleValue=float(v)
+System.ArgumentException: Expected Double, got 'String'
+
+   �� ZemaxUI.ZOSAPI.Editors.ZOSAPI_EditorCellBase.set_DoubleValue(Double value)
+*** FRU__delta_init(): Attempt to start when running!

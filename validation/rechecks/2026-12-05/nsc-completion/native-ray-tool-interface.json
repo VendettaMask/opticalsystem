@@ -1,0 +1,99 @@
+[
+  {
+    "name": "ZOSAPI.Tools.RayTrace.INSCRayTrace",
+    "properties": [
+      {
+        "name": "AutoUpdate",
+        "type": "System.Boolean"
+      },
+      {
+        "name": "NumberOfCores",
+        "type": "System.Int32"
+      },
+      {
+        "name": "UsePolarization",
+        "type": "System.Boolean"
+      },
+      {
+        "name": "IgnoreErrors",
+        "type": "System.Boolean"
+      },
+      {
+        "name": "SplitNSCRays",
+        "type": "System.Boolean"
+      },
+      {
+        "name": "ScatterNSCRays",
+        "type": "System.Boolean"
+      },
+      {
+        "name": "SaveRays",
+        "type": "System.Boolean"
+      },
+      {
+        "name": "SaveRaysFile",
+        "type": "System.String"
+      },
+      {
+        "name": "SavePaths",
+        "type": "System.Boolean"
+      },
+      {
+        "name": "SavePathsFile",
+        "type": "System.String"
+      },
+      {
+        "name": "ZRDFormat",
+        "type": "ZOSAPI.Tools.RayTrace.ZRDFormatType"
+      },
+      {
+        "name": "Filter",
+        "type": "System.String"
+      },
+      {
+        "name": "DeadRayErrors",
+        "type": "System.Double"
+      },
+      {
+        "name": "DeadRayThreshold",
+        "type": "System.Double"
+      },
+      {
+        "name": "IsHPCEnabled",
+        "type": "System.Boolean"
+      },
+      {
+        "name": "HPCEstimatedTimeS",
+        "type": "System.Double"
+      },
+      {
+        "name": "HPCRemainingTimeS",
+        "type": "System.Double"
+      },
+      {
+        "name": "HPCTimeToStartS",
+        "type": "System.Double"
+      },
+      {
+        "name": "HPCQueuePosition",
+        "type": "System.Int32"
+      },
+      {
+        "name": "HPCState",
+        "type": "ZOSAPI.Tools.HPCRunState"
+      },
+      {
+        "name": "HPCHasTimeEstimate",
+        "type": "System.Boolean"
+      },
+      {
+        "name": "RayMultiplier",
+        "type": "System.Double"
+      },
+      {
+        "name": "HasHPCUnsupportedDetectors",
+        "type": "System.Boolean"
+      }
+    ]
+  }
+]

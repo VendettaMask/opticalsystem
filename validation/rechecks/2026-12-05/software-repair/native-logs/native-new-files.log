@@ -1,0 +1,8 @@
+START Diffractives/Diffraction grating multiple orders.zmx
+DONE Diffractives/Diffraction grating multiple orders.zmx 1.1085972000146285
+START Colorimetry/Example 2 Black Body and Grating.ZMX
+Traceback (most recent call last):
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-05\software-repair\native-new-files.py", line 34, in <module>
+    if not trace.Succeeded or trace.DeadRayErrors>0:raise RuntimeError(json.dumps(status))
+RuntimeError: {"succeeded": true, "sourceEnergy": 1.0, "deadRayErrors": 1e-07, "deadRayThreshold": 0.0, "progress": 100, "error": "None", "split": false, "polarized": false, "scatter": false}
+*** FRU__delta_init(): Attempt to start when running!

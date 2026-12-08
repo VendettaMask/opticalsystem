@@ -1,0 +1,646 @@
+[
+  {
+    "slot": 5,
+    "flag": 0,
+    "properties": {
+      "CurrentTypeSettings": {
+        "Type": "DetectorRectangle",
+        "IsValid": "True",
+        "RequiresFile1": "False",
+        "FileName1": "None",
+        "RequiresFile2": "False",
+        "FileName2": "None"
+      },
+      "ObjectData": {
+        "Type": "DetectorRectangle",
+        "IsValid": "True",
+        "Id": "6"
+      },
+      "TypeData": {
+        "AreUDASettingsAvailable": "False",
+        "UserDefinedAperture": "False",
+        "UDAScale": "1.0",
+        "UDAFile": "",
+        "RowColor": "Default",
+        "UseGlobalXYZRotationOrder": "False",
+        "ConvertImportedFilesToZOF": "True",
+        "ConsiderObjects": "",
+        "IgnoreObjects": "",
+        "RaysIgnoreObject": "Never",
+        "UseConsiderIgnoreWhenSplitting": "False",
+        "FastRayTrace": "True",
+        "UseFastApproximateRayTrace": "False",
+        "ObjectIsADetector": "False",
+        "DetectorShowAs": "FalseColorFlux",
+        "UsePixelInterpolation": "True",
+        "NormalizeCoherentPower": "True",
+        "RecordSpectralData": "False",
+        "NumberOfSpectralData": "3",
+        "SpectralDataMinWave": "0.45",
+        "SpectralDataMaxWave": "0.65",
+        "RecordPixelSpectralData": "False"
+      },
+      "DrawData": {
+        "DoNotDrawObject": "False",
+        "DrawLocalAxis": "False",
+        "SupportsDrawingResolution": "False",
+        "DrawingResolution": "Medium",
+        "NumSegments1": "0",
+        "Segments1Type": "None",
+        "NumSegments2": "0",
+        "Segments2Type": "None",
+        "ExportAsTriangles": "False",
+        "IncreaseResolutionOnShadedModelLayouts": "False",
+        "Opacity": "P100",
+        "ObjectColor": "Default"
+      },
+      "SourcesData": {
+        "IsSourcesAvailable": "False",
+        "RandomPolarization": "False",
+        "InitialPhaseDeg": "0.0",
+        "CoherenceLength": "0.0",
+        "Jx": "0.0",
+        "Jy": "0.0",
+        "XPhase": "0.0",
+        "YPhase": "0.0",
+        "ReverseRays": "False",
+        "PrePropagation": "0.0",
+        "BulkScatter": "Many",
+        "SamplingMethod": "Random",
+        "ArrayType": "None",
+        "ArrayNumberX": "0",
+        "ArrayNumberY": "0",
+        "ArraySpacingX": "0.0",
+        "ArraySpacingY": "0.0",
+        "ArrayNumber": "0",
+        "ArrayRadius": "0.0",
+        "ArrayRings": "0",
+        "ArraySpacing": "0.0",
+        "SourceColor": "SystemWavelengths"
+      },
+      "CoatScatterData": {
+        "IsCoatScatterAvailable": "True",
+        "NumberOfFaces": "1"
+      },
+      "ScatterToData": {
+        "IsScatterToAvailable": "True",
+        "ScatterToMethod": "ScatterToList",
+        "ScatterToList": "",
+        "NumberOfRayData": "0"
+      },
+      "VolumePhysicsData": {
+        "IsVolumePhysicsAvailable": "False",
+        "Model": "None",
+        "WavelengthShift": "None"
+      },
+      "IndexData": {
+        "IsIndexAvailable": "False",
+        "IndexType": "Isotropic"
+      },
+      "DiffractionData": {
+        "IsDiffractionAvailable": "False",
+        "Split": "DontSplitByOrder",
+        "DLL": "Diff2DSample.dll",
+        "IsDLLRequired": "False",
+        "StartOrder": "0",
+        "StopOrder": "0",
+        "NumberOfParameters": "0"
+      },
+      "CADData": {
+        "IsCADAvailable": "False",
+        "HasChordTolerance": "False",
+        "ChordTolerance": "0.0",
+        "HasSurfaceTolerance": "False",
+        "SurfaceTolerance": "0",
+        "HasFaceParameters": "False",
+        "FaceAngle": "0.0",
+        "FaceMode": "0",
+        "HasMergeSurfaces": "False",
+        "MergeSurfaces": "False",
+        "HasFaceData": "False",
+        "NumberOfSurfaces": "0",
+        "HasPartData": "False",
+        "NumberOfConfigurations": "0",
+        "CurrentConfiguration": "0",
+        "NumberOfParts": "0",
+        "HasEdgeLength": "False",
+        "MaxEdgeLength": "0.0",
+        "HasTraceMode": "False",
+        "TraceMode": "Standard"
+      },
+      "CommentCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'String'"
+      },
+      "RefObjectCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'Integer'"
+      },
+      "InsideOfCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'Integer'"
+      },
+      "XPositionCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "YPositionCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "ZPositionCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "TiltAboutXCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "TiltAboutYCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "TiltAboutZCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "MaterialCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'String'"
+      }
+    }
+  },
+  {
+    "slot": 5,
+    "flag": 1,
+    "properties": {
+      "CurrentTypeSettings": {
+        "Type": "DetectorRectangle",
+        "IsValid": "True",
+        "RequiresFile1": "False",
+        "FileName1": "None",
+        "RequiresFile2": "False",
+        "FileName2": "None"
+      },
+      "ObjectData": {
+        "Type": "DetectorRectangle",
+        "IsValid": "True",
+        "Id": "6"
+      },
+      "TypeData": {
+        "AreUDASettingsAvailable": "False",
+        "UserDefinedAperture": "False",
+        "UDAScale": "1.0",
+        "UDAFile": "",
+        "RowColor": "Default",
+        "UseGlobalXYZRotationOrder": "False",
+        "ConvertImportedFilesToZOF": "True",
+        "ConsiderObjects": "",
+        "IgnoreObjects": "",
+        "RaysIgnoreObject": "Never",
+        "UseConsiderIgnoreWhenSplitting": "False",
+        "FastRayTrace": "True",
+        "UseFastApproximateRayTrace": "False",
+        "ObjectIsADetector": "False",
+        "DetectorShowAs": "FalseColorFlux",
+        "UsePixelInterpolation": "True",
+        "NormalizeCoherentPower": "True",
+        "RecordSpectralData": "False",
+        "NumberOfSpectralData": "3",
+        "SpectralDataMinWave": "0.45",
+        "SpectralDataMaxWave": "0.65",
+        "RecordPixelSpectralData": "False"
+      },
+      "DrawData": {
+        "DoNotDrawObject": "True",
+        "DrawLocalAxis": "False",
+        "SupportsDrawingResolution": "False",
+        "DrawingResolution": "Medium",
+        "NumSegments1": "0",
+        "Segments1Type": "None",
+        "NumSegments2": "0",
+        "Segments2Type": "None",
+        "ExportAsTriangles": "False",
+        "IncreaseResolutionOnShadedModelLayouts": "False",
+        "Opacity": "P100",
+        "ObjectColor": "Default"
+      },
+      "SourcesData": {
+        "IsSourcesAvailable": "False",
+        "RandomPolarization": "False",
+        "InitialPhaseDeg": "0.0",
+        "CoherenceLength": "0.0",
+        "Jx": "0.0",
+        "Jy": "0.0",
+        "XPhase": "0.0",
+        "YPhase": "0.0",
+        "ReverseRays": "False",
+        "PrePropagation": "0.0",
+        "BulkScatter": "Many",
+        "SamplingMethod": "Random",
+        "ArrayType": "None",
+        "ArrayNumberX": "0",
+        "ArrayNumberY": "0",
+        "ArraySpacingX": "0.0",
+        "ArraySpacingY": "0.0",
+        "ArrayNumber": "0",
+        "ArrayRadius": "0.0",
+        "ArrayRings": "0",
+        "ArraySpacing": "0.0",
+        "SourceColor": "SystemWavelengths"
+      },
+      "CoatScatterData": {
+        "IsCoatScatterAvailable": "True",
+        "NumberOfFaces": "1"
+      },
+      "ScatterToData": {
+        "IsScatterToAvailable": "True",
+        "ScatterToMethod": "ScatterToList",
+        "ScatterToList": "",
+        "NumberOfRayData": "0"
+      },
+      "VolumePhysicsData": {
+        "IsVolumePhysicsAvailable": "False",
+        "Model": "None",
+        "WavelengthShift": "None"
+      },
+      "IndexData": {
+        "IsIndexAvailable": "False",
+        "IndexType": "Isotropic"
+      },
+      "DiffractionData": {
+        "IsDiffractionAvailable": "False",
+        "Split": "DontSplitByOrder",
+        "DLL": "Diff2DSample.dll",
+        "IsDLLRequired": "False",
+        "StartOrder": "0",
+        "StopOrder": "0",
+        "NumberOfParameters": "0"
+      },
+      "CADData": {
+        "IsCADAvailable": "False",
+        "HasChordTolerance": "False",
+        "ChordTolerance": "0.0",
+        "HasSurfaceTolerance": "False",
+        "SurfaceTolerance": "0",
+        "HasFaceParameters": "False",
+        "FaceAngle": "0.0",
+        "FaceMode": "0",
+        "HasMergeSurfaces": "False",
+        "MergeSurfaces": "False",
+        "HasFaceData": "False",
+        "NumberOfSurfaces": "0",
+        "HasPartData": "False",
+        "NumberOfConfigurations": "0",
+        "CurrentConfiguration": "0",
+        "NumberOfParts": "0",
+        "HasEdgeLength": "False",
+        "MaxEdgeLength": "0.0",
+        "HasTraceMode": "False",
+        "TraceMode": "Standard"
+      },
+      "CommentCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'String'"
+      },
+      "RefObjectCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'Integer'"
+      },
+      "InsideOfCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'Integer'"
+      },
+      "XPositionCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "YPositionCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "ZPositionCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "TiltAboutXCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "TiltAboutYCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "TiltAboutZCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "MaterialCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'String'"
+      }
+    }
+  },
+  {
+    "slot": 4,
+    "flag": 0,
+    "properties": {
+      "CurrentTypeSettings": {
+        "Type": "DetectorRectangle",
+        "IsValid": "True",
+        "RequiresFile1": "False",
+        "FileName1": "None",
+        "RequiresFile2": "False",
+        "FileName2": "None"
+      },
+      "ObjectData": {
+        "Type": "DetectorRectangle",
+        "IsValid": "True",
+        "Id": "6"
+      },
+      "TypeData": {
+        "AreUDASettingsAvailable": "False",
+        "UserDefinedAperture": "False",
+        "UDAScale": "1.0",
+        "UDAFile": "",
+        "RowColor": "Default",
+        "UseGlobalXYZRotationOrder": "False",
+        "ConvertImportedFilesToZOF": "True",
+        "ConsiderObjects": "",
+        "IgnoreObjects": "",
+        "RaysIgnoreObject": "Never",
+        "UseConsiderIgnoreWhenSplitting": "False",
+        "FastRayTrace": "True",
+        "UseFastApproximateRayTrace": "False",
+        "ObjectIsADetector": "False",
+        "DetectorShowAs": "GreyScaleFlux",
+        "UsePixelInterpolation": "True",
+        "NormalizeCoherentPower": "True",
+        "RecordSpectralData": "False",
+        "NumberOfSpectralData": "3",
+        "SpectralDataMinWave": "0.45",
+        "SpectralDataMaxWave": "0.65",
+        "RecordPixelSpectralData": "False"
+      },
+      "DrawData": {
+        "DoNotDrawObject": "True",
+        "DrawLocalAxis": "False",
+        "SupportsDrawingResolution": "False",
+        "DrawingResolution": "Medium",
+        "NumSegments1": "0",
+        "Segments1Type": "None",
+        "NumSegments2": "0",
+        "Segments2Type": "None",
+        "ExportAsTriangles": "False",
+        "IncreaseResolutionOnShadedModelLayouts": "False",
+        "Opacity": "P100",
+        "ObjectColor": "Default"
+      },
+      "SourcesData": {
+        "IsSourcesAvailable": "False",
+        "RandomPolarization": "False",
+        "InitialPhaseDeg": "0.0",
+        "CoherenceLength": "0.0",
+        "Jx": "0.0",
+        "Jy": "0.0",
+        "XPhase": "0.0",
+        "YPhase": "0.0",
+        "ReverseRays": "False",
+        "PrePropagation": "0.0",
+        "BulkScatter": "Many",
+        "SamplingMethod": "Random",
+        "ArrayType": "None",
+        "ArrayNumberX": "0",
+        "ArrayNumberY": "0",
+        "ArraySpacingX": "0.0",
+        "ArraySpacingY": "0.0",
+        "ArrayNumber": "0",
+        "ArrayRadius": "0.0",
+        "ArrayRings": "0",
+        "ArraySpacing": "0.0",
+        "SourceColor": "SystemWavelengths"
+      },
+      "CoatScatterData": {
+        "IsCoatScatterAvailable": "True",
+        "NumberOfFaces": "1"
+      },
+      "ScatterToData": {
+        "IsScatterToAvailable": "True",
+        "ScatterToMethod": "ScatterToList",
+        "ScatterToList": "",
+        "NumberOfRayData": "0"
+      },
+      "VolumePhysicsData": {
+        "IsVolumePhysicsAvailable": "False",
+        "Model": "None",
+        "WavelengthShift": "None"
+      },
+      "IndexData": {
+        "IsIndexAvailable": "False",
+        "IndexType": "Isotropic"
+      },
+      "DiffractionData": {
+        "IsDiffractionAvailable": "False",
+        "Split": "DontSplitByOrder",
+        "DLL": "Diff2DSample.dll",
+        "IsDLLRequired": "False",
+        "StartOrder": "0",
+        "StopOrder": "0",
+        "NumberOfParameters": "0"
+      },
+      "CADData": {
+        "IsCADAvailable": "False",
+        "HasChordTolerance": "False",
+        "ChordTolerance": "0.0",
+        "HasSurfaceTolerance": "False",
+        "SurfaceTolerance": "0",
+        "HasFaceParameters": "False",
+        "FaceAngle": "0.0",
+        "FaceMode": "0",
+        "HasMergeSurfaces": "False",
+        "MergeSurfaces": "False",
+        "HasFaceData": "False",
+        "NumberOfSurfaces": "0",
+        "HasPartData": "False",
+        "NumberOfConfigurations": "0",
+        "CurrentConfiguration": "0",
+        "NumberOfParts": "0",
+        "HasEdgeLength": "False",
+        "MaxEdgeLength": "0.0",
+        "HasTraceMode": "False",
+        "TraceMode": "Standard"
+      },
+      "CommentCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'String'"
+      },
+      "RefObjectCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'Integer'"
+      },
+      "InsideOfCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'Integer'"
+      },
+      "XPositionCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "YPositionCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "ZPositionCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "TiltAboutXCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "TiltAboutYCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "TiltAboutZCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "MaterialCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'String'"
+      }
+    }
+  },
+  {
+    "slot": 4,
+    "flag": 2,
+    "properties": {
+      "CurrentTypeSettings": {
+        "Type": "DetectorRectangle",
+        "IsValid": "True",
+        "RequiresFile1": "False",
+        "FileName1": "None",
+        "RequiresFile2": "False",
+        "FileName2": "None"
+      },
+      "ObjectData": {
+        "Type": "DetectorRectangle",
+        "IsValid": "True",
+        "Id": "6"
+      },
+      "TypeData": {
+        "AreUDASettingsAvailable": "False",
+        "UserDefinedAperture": "False",
+        "UDAScale": "1.0",
+        "UDAFile": "",
+        "RowColor": "Default",
+        "UseGlobalXYZRotationOrder": "False",
+        "ConvertImportedFilesToZOF": "True",
+        "ConsiderObjects": "",
+        "IgnoreObjects": "",
+        "RaysIgnoreObject": "Never",
+        "UseConsiderIgnoreWhenSplitting": "False",
+        "FastRayTrace": "True",
+        "UseFastApproximateRayTrace": "False",
+        "ObjectIsADetector": "False",
+        "DetectorShowAs": "FalseColorFlux",
+        "UsePixelInterpolation": "True",
+        "NormalizeCoherentPower": "True",
+        "RecordSpectralData": "False",
+        "NumberOfSpectralData": "3",
+        "SpectralDataMinWave": "0.45",
+        "SpectralDataMaxWave": "0.65",
+        "RecordPixelSpectralData": "False"
+      },
+      "DrawData": {
+        "DoNotDrawObject": "True",
+        "DrawLocalAxis": "False",
+        "SupportsDrawingResolution": "False",
+        "DrawingResolution": "Medium",
+        "NumSegments1": "0",
+        "Segments1Type": "None",
+        "NumSegments2": "0",
+        "Segments2Type": "None",
+        "ExportAsTriangles": "False",
+        "IncreaseResolutionOnShadedModelLayouts": "False",
+        "Opacity": "P100",
+        "ObjectColor": "Default"
+      },
+      "SourcesData": {
+        "IsSourcesAvailable": "False",
+        "RandomPolarization": "False",
+        "InitialPhaseDeg": "0.0",
+        "CoherenceLength": "0.0",
+        "Jx": "0.0",
+        "Jy": "0.0",
+        "XPhase": "0.0",
+        "YPhase": "0.0",
+        "ReverseRays": "False",
+        "PrePropagation": "0.0",
+        "BulkScatter": "Many",
+        "SamplingMethod": "Random",
+        "ArrayType": "None",
+        "ArrayNumberX": "0",
+        "ArrayNumberY": "0",
+        "ArraySpacingX": "0.0",
+        "ArraySpacingY": "0.0",
+        "ArrayNumber": "0",
+        "ArrayRadius": "0.0",
+        "ArrayRings": "0",
+        "ArraySpacing": "0.0",
+        "SourceColor": "SystemWavelengths"
+      },
+      "CoatScatterData": {
+        "IsCoatScatterAvailable": "True",
+        "NumberOfFaces": "1"
+      },
+      "ScatterToData": {
+        "IsScatterToAvailable": "True",
+        "ScatterToMethod": "ScatterToList",
+        "ScatterToList": "",
+        "NumberOfRayData": "0"
+      },
+      "VolumePhysicsData": {
+        "IsVolumePhysicsAvailable": "False",
+        "Model": "None",
+        "WavelengthShift": "None"
+      },
+      "IndexData": {
+        "IsIndexAvailable": "False",
+        "IndexType": "Isotropic"
+      },
+      "DiffractionData": {
+        "IsDiffractionAvailable": "False",
+        "Split": "DontSplitByOrder",
+        "DLL": "Diff2DSample.dll",
+        "IsDLLRequired": "False",
+        "StartOrder": "0",
+        "StopOrder": "0",
+        "NumberOfParameters": "0"
+      },
+      "CADData": {
+        "IsCADAvailable": "False",
+        "HasChordTolerance": "False",
+        "ChordTolerance": "0.0",
+        "HasSurfaceTolerance": "False",
+        "SurfaceTolerance": "0",
+        "HasFaceParameters": "False",
+        "FaceAngle": "0.0",
+        "FaceMode": "0",
+        "HasMergeSurfaces": "False",
+        "MergeSurfaces": "False",
+        "HasFaceData": "False",
+        "NumberOfSurfaces": "0",
+        "HasPartData": "False",
+        "NumberOfConfigurations": "0",
+        "CurrentConfiguration": "0",
+        "NumberOfParts": "0",
+        "HasEdgeLength": "False",
+        "MaxEdgeLength": "0.0",
+        "HasTraceMode": "False",
+        "TraceMode": "Standard"
+      },
+      "CommentCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'String'"
+      },
+      "RefObjectCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'Integer'"
+      },
+      "InsideOfCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Double, got 'Integer'"
+      },
+      "XPositionCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "YPositionCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "ZPositionCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "TiltAboutXCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "TiltAboutYCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "TiltAboutZCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'Double'"
+      },
+      "MaterialCell": {
+        "error": "\u8c03\u7528\u7684\u76ee\u6807\u53d1\u751f\u4e86\u5f02\u5e38\u3002 ---> System.ArgumentException: Expected Integer, got 'String'"
+      }
+    }
+  }
+]

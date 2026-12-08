@@ -53,7 +53,7 @@ public static partial class ImageSimulationEngine
                 var power = (weights?[field / cols, field % cols] ?? 1) / kernelPeak;
                 var startX = config.Padding + (2 * (field % cols) + 1) * cellWidth / 2
                     - PsfCenterColumn(config.PsfSize, optic.ImageSpaceAfocal);
-                var startY = height - 1 - config.Padding - (2 * (rows - 1 - field / cols) + 1) * cellHeight / 2
+                var startY = height - config.Padding - (2 * (rows - 1 - field / cols) + 1) * cellHeight / 2
                     - (config.PsfSize - 1) / 2;
                 for (var y = Math.Max(0, -startY); y < Math.Min(config.PsfSize, height - startY); y++)
                     for (var x = Math.Max(0, -startX); x < Math.Min(config.PsfSize, width - startX); x++)

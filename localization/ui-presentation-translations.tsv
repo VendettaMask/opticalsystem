@@ -1,4 +1,10 @@
 # Generated presentation labels, controls, drawings and report templates. Arguments remain opaque data.
+当前高斯散射追迹支持非偏振、非相干矩形反射面或位图透射面，散射比例为 1、散射射线数为 1，两个宽度均为正或均为零；其他设置可在表面散射关闭时保留。	Gaussian tracing currently supports unpolarized, incoherent rectangular reflectors or bitmap transparencies, with scatter fraction 1 and 1 scattered ray, and both widths positive or both zero; other settings can be retained while surface scattering is off.	現在のガウス散乱追跡は、非偏光・非コヒーレントの矩形反射面またはビットマップ透過面で、散乱比率 1、散乱光線数 1、両幅が正または両方ゼロの場合に対応します。他の設定は表面散乱を無効にした状態で保持できます。
+位图文件	Bitmap file	ビットマップファイル
+面 {0} 散射比例	Face {0} scatter fraction	面 {0} の散乱比率
+面 {0} 高斯宽度 P	Face {0} Gaussian width P	面 {0} のガウス幅 P
+面 {0} 高斯宽度 Q	Face {0} Gaussian width Q	面 {0} のガウス幅 Q
+面 {0} 散射射线数	Face {0} scatter rays	面 {0} の散乱光線数
 反相灰度	Inverse grayscale	反転グレースケール
 面形导数目前支持标准面、Even/Odd Asphere、XY 多项式和不规则面。	Surface derivatives currently support standard, even/odd aspheric, XY polynomial and irregular surfaces.	面形状の微分は、現在、標準面、偶数・奇数非球面、XY多項式面および不規則面に対応しています。
 散射（表面与体内）	Scattering (surface and volume)	散乱（表面・体積）
@@ -1500,6 +1506,18 @@ Y 像素数	Y pixels	Y 画素数
 状态字（每组十五位三进制）	Packed states (15 ternary digits per word)	状態ワード (1 ワードに 15 桁の三進数)
 透镜阵列	Lens array	レンズアレイ
 模板对象编号	Template object number	テンプレート物体番号
+使用镜面基底	Use mirror substrate	ミラー基板を使用
+材料体吸收	Bulk material absorption	材料の内部吸収
+镜面基底 n	Mirror substrate n	ミラー基板 n
+镜面基底 k	Mirror substrate k	ミラー基板 k
+排列模式（0 平面，1 球面）	Layout mode (0 planar, 1 spherical)	配置モード（0 平面、1 球面）
+环形阵列元素数	Ring element count	リング要素数
+环／参考球半径 (mm)	Ring/reference sphere radius (mm)	リング／基準球半径 (mm)
+元素初始转角 α (°)	Initial element rotation α (°)	要素の初期回転角 α (°)
+β（平面 mm/°，球面 °）	β (planar mm/°, spherical °)	β（平面 mm/°、球面 °）
+起始方位角 γ (°)	Starting azimuth γ (°)	開始方位角 γ (°)
+总扫角 δ (°)	Total sweep δ (°)	全掃引角 δ (°)
+每周半径阶跃 ε (mm)	Radius step per turn ε (mm)	一周ごとの半径ステップ ε (mm)
 Z 方向个数	Z count	Z 方向の個数
 阵列间距 (mm) X	Array spacing (mm) X	アレイ間隔 (mm) X
 阵列间距 (mm) Y	Array spacing (mm) Y	アレイ間隔 (mm) Y
@@ -1664,3 +1682,18 @@ M² 缩放光束	M² scaled beam	M² スケーリングビーム
 无透射功率，接收效率未定义。	Receiver efficiency is undefined without transmitted power.	透過パワーがないため受光効率は未定義です。
 原保存的光纤选项尚未完成核对，未计算耦合结果。	The original fiber options are unresolved; no coupling result was computed.	元のファイバー設定が未確認のため、結合結果は計算されません。
 近轴高斯束当前支持共轴透射系统；折叠反射系统尚未验证。	Paraxial Gaussian beams currently support coaxial transmission; folded reflective systems are unverified.	近軸ガウシアンビームは現在同軸透過系に対応し、折り返し反射系は未検証です。
+使用像素插值	Use pixel interpolation	ピクセル補間を使用
+径向像素	Radial pixels	半径方向ピクセル
+方位像素	Azimuth pixels	方位ピクセル
+最大极角 (°)	Maximum polar angle (°)	最大極角 (°)
+极角 (°)	Polar angle (°)	極角 (°)
+方位角 (°)	Azimuth angle (°)	方位角 (°)
+极坐标探测器需要有效球冠、径向与方位像素；不能使用平面端口、PSF 或偏振分量筛选。	A polar detector requires a valid spherical cap and polar grid; plane ports, PSF and polarization-component filtering are unavailable.	極座標検出器には有効な球冠と極座標グリッドが必要です。平面ポート、PSF、偏光成分の選択は使用できません。
+极坐标探测器需要完整五项参数和吸收、透过或反射交互。	A polar detector requires all defining parameters and absorption, transmission or reflection.	極座標検出器にはすべての定義パラメーターと吸収、透過または反射の設定が必要です。
+极坐标探测器像素数和镜像模式必须为整数。	Polar detector pixel counts and mirroring mode must be integers.	極座標検出器のピクセル数とミラーモードは整数で指定してください。
+极坐标探测器或偏振朗伯散射需要 STAROPT 65 或更新版本。	Polar detectors or polarized Lambertian scattering require STAROPT 65 or later.	極座標検出器または偏光ランバート散乱には STAROPT 65 以降が必要です。
+散射方向上的横向电场退化，无法定义偏振态。	The transverse field in the scattered direction is degenerate; the polarization state is undefined.	散乱方向の横電場が退化しているため、偏光状態は未定義です。
+逐面朗伯散射需要已转换的物理面号；当前不支持相干或 PSF 散射相位。	Per-face Lambertian scattering requires mapped physical faces; coherent or PSF scattering phase is unavailable.	面ごとのランバート散乱には対応付けた物理面番号が必要です。コヒーレントまたは PSF の散乱位相には対応していません。
+PSF 模式不使用位置像素插值。	PSF mode does not use spatial pixel interpolation.	PSF モードでは位置ピクセル補間を使用しません。
+级次效率包含界面损耗	Order efficiencies include interface loss	次数効率に界面損失を含む
+衍射效率表额外指定 {0:G6} W 功率；这不是被动系统。	The diffraction efficiency table specifies {0:G6} W of additional power; this is not a passive system.	回折効率表で {0:G6} W の追加パワーが指定されています。受動系ではありません。

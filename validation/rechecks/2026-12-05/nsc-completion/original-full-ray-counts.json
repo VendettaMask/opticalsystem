@@ -1,0 +1,136 @@
+{
+  "originals": [
+    {
+      "File": "Diffractives/Diffraction grating multiple orders.zmx",
+      "SourceRays": 1,
+      "TotalBranchCount": 17,
+      "TotalSegmentCount": 37,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1,
+        "DetectorPowerWatts": 0.9996860384053756,
+        "AbsorbedPowerWatts": 0.0003139520977649968,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 9.496860526741795e-09,
+        "AccountedPowerWatts": 1.000000000000001
+      },
+      "OriginalDetectors": [
+        {
+          "DetectorName": "Transmitted",
+          "TotalPowerWatts": 0.9496860384053756
+        },
+        {
+          "DetectorName": "Reflected",
+          "TotalPowerWatts": 0.05
+        }
+      ],
+      "SavedAndReopenedExactly": true
+    },
+    {
+      "File": "Colorimetry/Example 2 Black Body and Grating.ZMX",
+      "SourceRays": 10000000,
+      "TotalBranchCount": 30000000,
+      "TotalSegmentCount": 49554094,
+      "EnergyBalance": {
+        "SourcePowerWatts": 0.99999999975017,
+        "DetectorPowerWatts": 0.9554093997736405,
+        "AbsorbedPowerWatts": 0,
+        "EscapedPowerWatts": 0.04459060000025229,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 0.9999999997738928
+      },
+      "OriginalDetectors": [
+        {
+          "DetectorName": "4 NSC_DETC",
+          "TotalPowerWatts": 0.9554094000001081
+        }
+      ],
+      "SavedAndReopenedExactly": true
+    },
+    {
+      "File": "LightningTrace/Lightning Trace Demonstration 1.ZMX",
+      "SourceRays": 10000000,
+      "TotalBranchCount": 10000000,
+      "TotalSegmentCount": 19996162,
+      "EnergyBalance": {
+        "SourcePowerWatts": 6.0547355048045075,
+        "DetectorPowerWatts": 6.053573601061275,
+        "AbsorbedPowerWatts": 0,
+        "EscapedPowerWatts": 0.0011619037436323204,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 6.054735504804907
+      },
+      "OriginalDetectors": [
+        {
+          "DetectorName": "3 NSC_DETC",
+          "TotalPowerWatts": 6.053573602417275
+        }
+      ],
+      "SavedAndReopenedExactly": true
+    },
+    {
+      "File": "Coherence Interference and Diffraction/Interference Example 2- A Mach-Zehnder Interferometer.ZMX",
+      "SourceRays": 150000,
+      "TotalBranchCount": 2550000,
+      "TotalSegmentCount": 16350000,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.0000000000026357,
+        "DetectorPowerWatts": 0.40687451174106454,
+        "AbsorbedPowerWatts": 0.07193083489408367,
+        "EscapedPowerWatts": 0.3863506062477557,
+        "TruncatedPowerWatts": 0.13484404711706416,
+        "AccountedPowerWatts": 0.999999999999968
+      },
+      "OriginalDetectors": [
+        {
+          "DetectorName": "camera",
+          "TotalPowerWatts": 0.40687451174105915
+        }
+      ],
+      "SavedAndReopenedExactly": true
+    },
+    {
+      "File": "Geometry Creation/Ring Array Example 2- Spiral of Archimedes.ZMX",
+      "SourceRays": 1000000,
+      "TotalBranchCount": 1000000,
+      "TotalSegmentCount": 1217394,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.000000000007918,
+        "DetectorPowerWatts": 0,
+        "AbsorbedPowerWatts": 0,
+        "EscapedPowerWatts": 1.000000000007918,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 1.000000000007918
+      },
+      "OriginalDetectors": [
+        {
+          "DetectorName": "4 NSC_DETE",
+          "TotalPowerWatts": 1.0000000000000067
+        }
+      ],
+      "SavedAndReopenedExactly": true
+    },
+    {
+      "File": "Scattering/Mixed Lambertian Gaussian Specular Scattering.ZMX",
+      "SourceRays": 1000000,
+      "TotalBranchCount": 1000000,
+      "TotalSegmentCount": 1963893,
+      "EnergyBalance": {
+        "SourcePowerWatts": 1.000000000007918,
+        "DetectorPowerWatts": 0.24097325000171999,
+        "AbsorbedPowerWatts": 0.7499999999943808,
+        "EscapedPowerWatts": 0.009026750000003863,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 0.9999999999961047
+      },
+      "OriginalDetectors": [
+        {
+          "DetectorName": "4 NSC_DETE",
+          "TotalPowerWatts": 0.24097325000000772
+        }
+      ],
+      "SavedAndReopenedExactly": true
+    }
+  ],
+  "launchedPerPass": 22150001,
+  "launchedOriginalEditedReopened": 66450003
+}

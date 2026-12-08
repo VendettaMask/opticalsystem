@@ -1,0 +1,89 @@
+[
+  {
+    "file": "flags-0.zmx",
+    "requested": {
+      "polarized": false,
+      "split": false
+    },
+    "actual": {
+      "polarized": false,
+      "split": false,
+      "scatter": false
+    },
+    "NSCD": [
+      "100",
+      "500",
+      "0",
+      "0.001",
+      "10",
+      "9.9999999999999995e-07",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1000000",
+      "0",
+      "2"
+    ]
+  },
+  {
+    "file": "flags-1.zmx",
+    "requested": {
+      "polarized": true,
+      "split": false
+    },
+    "actual": {
+      "polarized": true,
+      "split": false,
+      "scatter": false
+    },
+    "NSCD": [
+      "100",
+      "500",
+      "0",
+      "0.001",
+      "10",
+      "9.9999999999999995e-07",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "1000000",
+      "0",
+      "2"
+    ]
+  },
+  {
+    "file": "flags-2.zmx",
+    "requested": {
+      "polarized": true,
+      "split": true
+    },
+    "actual": {
+      "polarized": true,
+      "split": true,
+      "scatter": false
+    },
+    "NSCD": [
+      "100",
+      "500",
+      "0",
+      "0.001",
+      "10",
+      "9.9999999999999995e-07",
+      "0",
+      "1",
+      "0",
+      "1",
+      "0",
+      "0",
+      "1000000",
+      "0",
+      "2"
+    ]
+  }
+]

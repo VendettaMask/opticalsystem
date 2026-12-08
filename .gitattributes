@@ -179,3 +179,9 @@ tests/OpticalSystemDesign.Tests/Fixtures/toroidal-native-v1.json -text whitespac
 # Raw verification logs retain captured terminal whitespace and exact bytes.
 validation/rechecks/2026-12-01/**/*.log -whitespace
 validation/rechecks/2026-12-02/**/*.log -whitespace
+# Keep captured helper script bytes, including their recorded terminal blank line.
+validation/rechecks/2026-12-0[568]/**/*.cs whitespace=cr-at-eol,-blank-at-eof
+validation/rechecks/2026-12-0[568]/**/*.csproj whitespace=cr-at-eol,-blank-at-eof
+validation/rechecks/2026-12-0[568]/**/*.py whitespace=cr-at-eol,-blank-at-eof
+validation/rechecks/2026-12-08/remaining-24/native-led-radius-saved-settings/original.PAF filter=lfs diff=lfs merge=lfs -text
+validation/rechecks/2026-12-08/remaining-24/native-led-saved-settings/original.PAF filter=lfs diff=lfs merge=lfs -text

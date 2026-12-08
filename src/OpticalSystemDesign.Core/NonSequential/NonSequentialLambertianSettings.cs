@@ -28,6 +28,10 @@ public sealed class NonSequentialLambertianSettings
     internal static bool RequiresSurfaceTransport57(NonSequentialDocument? document) =>
         document?.Objects.Any(o => o.Parameters.LambertianSettings?.PhysicalFaceNumbers == true) == true;
 
+    internal static bool RequiresPolarizedTransport65(NonSequentialDocument? document) => document?.TraceSettings.UsePolarization == true
+        && document.TraceSettings.TraceSurfaceScattering && document.Objects.Any(o => o.Parameters.LambertianSettings is { PhysicalFaceNumbers: true } scatter
+            && scatter.Faces.Any(f => f.Fraction > 0 && f.ScatterRayCount > 0));
+
     internal void Validate(NonSequentialObjectDefinition item, NonSequentialTraceSettings settings,
         IReadOnlyDictionary<Guid, NonSequentialMeshAsset> assets, bool hasPsf)
     {
@@ -63,8 +67,8 @@ public sealed class NonSequentialLambertianSettings
         NonSequentialSplittingMode? splitting = null)
     {
         if (!enabled || !settings.TraceSurfaceScattering || !Faces.Any(f => f.Fraction > 0 && f.ScatterRayCount > 0)) return;
-        if (!PhysicalFaceNumbers || settings.UsePolarization || settings.CoherentDetection || hasPsf)
-            throw new NotSupportedException("逐面朗伯散射需要已转换的物理面号；当前不支持偏振、相干或 PSF 散射相位。");
+        if (!PhysicalFaceNumbers || settings.CoherentDetection || hasPsf)
+            throw new NotSupportedException("逐面朗伯散射需要已转换的物理面号；当前不支持相干或 PSF 散射相位。");
         if ((splitting ?? (settings.SplitFresnelRays ? NonSequentialSplittingMode.FullFresnel : NonSequentialSplittingMode.None))
             == NonSequentialSplittingMode.FullFresnel && Faces.Any(f => f.Fraction > 0 && f.ScatterRayCount > 300))
             throw new NotSupportedException("分裂模式下每个面最多支持 300 条朗伯散射线。");

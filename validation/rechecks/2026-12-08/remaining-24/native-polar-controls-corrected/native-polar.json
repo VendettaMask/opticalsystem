@@ -1,0 +1,1288 @@
+[
+  {
+    "theta": 0,
+    "phi": 0,
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "direction": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "interpolation": false,
+    "status": {
+      "succeeded": true,
+      "errors": 0.0
+    },
+    "pixels": [
+      {
+        "pixel": 1,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 20,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 39,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 58,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 77,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 96,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 115,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 134,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 153,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 172,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 191,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 210,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 229,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 248,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 267,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 286,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 305,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 324,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 343,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 362,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 381,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 400,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 419,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 438,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 457,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 476,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 495,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 514,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 533,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 552,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 571,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 590,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 609,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 628,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 647,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 666,
+        "power": 0.027777777777777776
+      }
+    ],
+    "rays": [
+      {
+        "header": {
+          "rayNumber": 1,
+          "waveIndex": 1,
+          "wlUM": 0.55,
+          "numSegments": 2
+        },
+        "segments": [
+          {
+            "segmentLevel": 0,
+            "segmentParent": 0,
+            "hitObj": 1,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Parent",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "l": 0.0,
+            "m": 0.0,
+            "n": 1.0,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 0.0,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.0,
+            "yNorm": 0.0,
+            "zNorm": 0.0,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          },
+          {
+            "segmentLevel": 1,
+            "segmentParent": 0,
+            "hitObj": 2,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Terminated",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 10.0,
+            "l": 0.0,
+            "m": 0.0,
+            "n": 1.0,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 10.0,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.06206450947874631,
+            "yNorm": -0.021068062066826796,
+            "zNorm": 0.9978497549350358,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theta": 12,
+    "phi": 17,
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "direction": [
+      0.19882693874933943,
+      0.060787495476174874,
+      0.9781476007338057
+    ],
+    "interpolation": false,
+    "status": {
+      "succeeded": true,
+      "errors": 0.0
+    },
+    "pixels": [
+      {
+        "pixel": 40,
+        "power": 1.0
+      }
+    ],
+    "rays": [
+      {
+        "header": {
+          "rayNumber": 1,
+          "waveIndex": 1,
+          "wlUM": 0.55,
+          "numSegments": 2
+        },
+        "segments": [
+          {
+            "segmentLevel": 0,
+            "segmentParent": 0,
+            "hitObj": 1,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Parent",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "l": 0.19882693874933893,
+            "m": 0.06078749547617489,
+            "n": 0.9781476007338058,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 0.0,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.0,
+            "yNorm": 0.0,
+            "zNorm": 0.0,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          },
+          {
+            "segmentLevel": 1,
+            "segmentParent": 0,
+            "hitObj": 2,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Terminated",
+            "x": 1.984047268448821,
+            "y": 0.6065841234290534,
+            "z": 9.76070490036717,
+            "l": 0.19882693874933893,
+            "m": 0.06078749547617489,
+            "n": 0.9781476007338058,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 9.978764854143376,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.18511815524689662,
+            "yNorm": 0.06283914619149093,
+            "zNorm": 0.9807051087375402,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theta": 40,
+    "phi": 62,
+    "origin": [
+      1,
+      -0.7,
+      2
+    ],
+    "direction": [
+      0.3017705036589468,
+      0.5675477726922733,
+      0.766044443118978
+    ],
+    "interpolation": false,
+    "status": {
+      "succeeded": true,
+      "errors": 0.0
+    },
+    "pixels": [
+      {
+        "pixel": 119,
+        "power": 1.0
+      }
+    ],
+    "rays": [
+      {
+        "header": {
+          "rayNumber": 1,
+          "waveIndex": 1,
+          "wlUM": 0.55,
+          "numSegments": 2
+        },
+        "segments": [
+          {
+            "segmentLevel": 0,
+            "segmentParent": 0,
+            "hitObj": 1,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Parent",
+            "x": 1.0,
+            "y": -0.7,
+            "z": 2.0,
+            "l": 0.30177050365894703,
+            "m": 0.5675477726922731,
+            "n": 0.7660444431189782,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 0.0,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.0,
+            "yNorm": 0.0,
+            "zNorm": 0.0,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          },
+          {
+            "segmentLevel": 1,
+            "segmentParent": 0,
+            "hitObj": 2,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Terminated",
+            "x": 3.5241788759731807,
+            "y": 4.047290015310911,
+            "z": 8.407628240442294,
+            "l": 0.30177050365894703,
+            "m": 0.5675477726922731,
+            "n": 0.7660444431189782,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 8.364564612404731,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": -0.36685575407791565,
+            "yNorm": -0.41831881419712247,
+            "zNorm": -0.8309189042190802,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theta": 95,
+    "phi": 358,
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "direction": [
+      0.995587843197948,
+      -0.034766693581101675,
+      -0.08715574274765824
+    ],
+    "interpolation": false,
+    "status": {
+      "succeeded": true,
+      "errors": 0.0
+    },
+    "pixels": [
+      {
+        "pixel": 10,
+        "power": 1.0
+      }
+    ],
+    "rays": [
+      {
+        "header": {
+          "rayNumber": 1,
+          "waveIndex": 1,
+          "wlUM": 0.55,
+          "numSegments": 2
+        },
+        "segments": [
+          {
+            "segmentLevel": 0,
+            "segmentParent": 0,
+            "hitObj": 1,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Parent",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "l": 0.995587843197948,
+            "m": -0.0347666935811017,
+            "n": -0.0871557427476582,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 0.0,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.0,
+            "yNorm": 0.0,
+            "zNorm": 0.0,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          },
+          {
+            "segmentLevel": 1,
+            "segmentParent": 0,
+            "hitObj": 2,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Terminated",
+            "x": 9.920372803942628,
+            "y": -0.3464270519586824,
+            "z": -0.8684491940801858,
+            "l": 0.995587843197948,
+            "m": -0.0347666935811017,
+            "n": -0.0871557427476582,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 9.964337021309136,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": -0.9957315404769107,
+            "yNorm": 0.0652636931972066,
+            "zNorm": 0.06526369319720816,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theta": 175,
+    "phi": 5,
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "direction": [
+      0.0868240888334652,
+      0.007596123493895972,
+      -0.9961946980917455
+    ],
+    "interpolation": false,
+    "status": {
+      "succeeded": true,
+      "errors": 0.0
+    },
+    "pixels": [
+      {
+        "pixel": 18,
+        "power": 1.0
+      }
+    ],
+    "rays": [
+      {
+        "header": {
+          "rayNumber": 1,
+          "waveIndex": 1,
+          "wlUM": 0.55,
+          "numSegments": 2
+        },
+        "segments": [
+          {
+            "segmentLevel": 0,
+            "segmentParent": 0,
+            "hitObj": 1,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Parent",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "l": 0.08682408883346515,
+            "m": 0.007596123493895966,
+            "n": -0.9961946980917455,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 0.0,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.0,
+            "yNorm": 0.0,
+            "zNorm": 0.0,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          },
+          {
+            "segmentLevel": 1,
+            "segmentParent": 0,
+            "hitObj": 2,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Terminated",
+            "x": 0.8665787192376717,
+            "y": 0.07581581398611081,
+            "z": -9.942875729332895,
+            "l": 0.08682408883346515,
+            "m": 0.007596123493895966,
+            "n": -0.9961946980917455,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 9.980855899332639,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.06540252830777825,
+            "yNorm": 0.004286708182163511,
+            "zNorm": -0.9978497549350359,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theta": 0,
+    "phi": 0,
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "direction": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "interpolation": true,
+    "status": {
+      "succeeded": true,
+      "errors": 0.0
+    },
+    "pixels": [
+      {
+        "pixel": 1,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 20,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 39,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 58,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 77,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 96,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 115,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 134,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 153,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 172,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 191,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 210,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 229,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 248,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 267,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 286,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 305,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 324,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 343,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 362,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 381,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 400,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 419,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 438,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 457,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 476,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 495,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 514,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 533,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 552,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 571,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 590,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 609,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 628,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 647,
+        "power": 0.027777777777777776
+      },
+      {
+        "pixel": 666,
+        "power": 0.027777777777777776
+      }
+    ],
+    "rays": [
+      {
+        "header": {
+          "rayNumber": 1,
+          "waveIndex": 1,
+          "wlUM": 0.55,
+          "numSegments": 2
+        },
+        "segments": [
+          {
+            "segmentLevel": 0,
+            "segmentParent": 0,
+            "hitObj": 1,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Parent",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "l": 0.0,
+            "m": 0.0,
+            "n": 1.0,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 0.0,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.0,
+            "yNorm": 0.0,
+            "zNorm": 0.0,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          },
+          {
+            "segmentLevel": 1,
+            "segmentParent": 0,
+            "hitObj": 2,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Terminated",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 10.0,
+            "l": 0.0,
+            "m": 0.0,
+            "n": 1.0,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 10.0,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.06206450947874631,
+            "yNorm": -0.021068062066826796,
+            "zNorm": 0.9978497549350358,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theta": 12,
+    "phi": 17,
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "direction": [
+      0.19882693874933943,
+      0.060787495476174874,
+      0.9781476007338057
+    ],
+    "interpolation": true,
+    "status": {
+      "succeeded": true,
+      "errors": 0.0
+    },
+    "pixels": [
+      {
+        "pixel": 21,
+        "power": 0.29999999999999605
+      },
+      {
+        "pixel": 40,
+        "power": 0.700000000000004
+      }
+    ],
+    "rays": [
+      {
+        "header": {
+          "rayNumber": 1,
+          "waveIndex": 1,
+          "wlUM": 0.55,
+          "numSegments": 2
+        },
+        "segments": [
+          {
+            "segmentLevel": 0,
+            "segmentParent": 0,
+            "hitObj": 1,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Parent",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "l": 0.19882693874933893,
+            "m": 0.06078749547617489,
+            "n": 0.9781476007338058,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 0.0,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.0,
+            "yNorm": 0.0,
+            "zNorm": 0.0,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          },
+          {
+            "segmentLevel": 1,
+            "segmentParent": 0,
+            "hitObj": 2,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Terminated",
+            "x": 1.984047268448821,
+            "y": 0.6065841234290534,
+            "z": 9.76070490036717,
+            "l": 0.19882693874933893,
+            "m": 0.06078749547617489,
+            "n": 0.9781476007338058,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 9.978764854143376,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.18511815524689662,
+            "yNorm": 0.06283914619149093,
+            "zNorm": 0.9807051087375402,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theta": 40,
+    "phi": 62,
+    "origin": [
+      1,
+      -0.7,
+      2
+    ],
+    "direction": [
+      0.3017705036589468,
+      0.5675477726922733,
+      0.766044443118978
+    ],
+    "interpolation": true,
+    "status": {
+      "succeeded": true,
+      "errors": 0.0
+    },
+    "pixels": [
+      {
+        "pixel": 119,
+        "power": 0.8000000000000043
+      },
+      {
+        "pixel": 138,
+        "power": 0.19999999999999574
+      }
+    ],
+    "rays": [
+      {
+        "header": {
+          "rayNumber": 1,
+          "waveIndex": 1,
+          "wlUM": 0.55,
+          "numSegments": 2
+        },
+        "segments": [
+          {
+            "segmentLevel": 0,
+            "segmentParent": 0,
+            "hitObj": 1,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Parent",
+            "x": 1.0,
+            "y": -0.7,
+            "z": 2.0,
+            "l": 0.30177050365894703,
+            "m": 0.5675477726922731,
+            "n": 0.7660444431189782,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 0.0,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.0,
+            "yNorm": 0.0,
+            "zNorm": 0.0,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          },
+          {
+            "segmentLevel": 1,
+            "segmentParent": 0,
+            "hitObj": 2,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Terminated",
+            "x": 3.5241788759731807,
+            "y": 4.047290015310911,
+            "z": 8.407628240442294,
+            "l": 0.30177050365894703,
+            "m": 0.5675477726922731,
+            "n": 0.7660444431189782,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 8.364564612404731,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": -0.36685575407791565,
+            "yNorm": -0.41831881419712247,
+            "zNorm": -0.8309189042190802,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theta": 95,
+    "phi": 358,
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "direction": [
+      0.995587843197948,
+      -0.034766693581101675,
+      -0.08715574274765824
+    ],
+    "interpolation": true,
+    "status": {
+      "succeeded": true,
+      "errors": 0.0
+    },
+    "pixels": [
+      {
+        "pixel": 10,
+        "power": 0.8000000000000043
+      },
+      {
+        "pixel": 675,
+        "power": 0.19999999999999574
+      }
+    ],
+    "rays": [
+      {
+        "header": {
+          "rayNumber": 1,
+          "waveIndex": 1,
+          "wlUM": 0.55,
+          "numSegments": 2
+        },
+        "segments": [
+          {
+            "segmentLevel": 0,
+            "segmentParent": 0,
+            "hitObj": 1,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Parent",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "l": 0.995587843197948,
+            "m": -0.0347666935811017,
+            "n": -0.0871557427476582,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 0.0,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.0,
+            "yNorm": 0.0,
+            "zNorm": 0.0,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          },
+          {
+            "segmentLevel": 1,
+            "segmentParent": 0,
+            "hitObj": 2,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Terminated",
+            "x": 9.920372803942628,
+            "y": -0.3464270519586824,
+            "z": -0.8684491940801858,
+            "l": 0.995587843197948,
+            "m": -0.0347666935811017,
+            "n": -0.0871557427476582,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 9.964337021309136,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": -0.9957315404769107,
+            "yNorm": 0.0652636931972066,
+            "zNorm": 0.06526369319720816,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "theta": 175,
+    "phi": 5,
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "direction": [
+      0.0868240888334652,
+      0.007596123493895972,
+      -0.9961946980917455
+    ],
+    "interpolation": true,
+    "status": {
+      "succeeded": true,
+      "errors": 0.0
+    },
+    "pixels": [
+      {
+        "pixel": 18,
+        "power": 0.5000000000000002
+      },
+      {
+        "pixel": 37,
+        "power": 0.4999999999999998
+      }
+    ],
+    "rays": [
+      {
+        "header": {
+          "rayNumber": 1,
+          "waveIndex": 1,
+          "wlUM": 0.55,
+          "numSegments": 2
+        },
+        "segments": [
+          {
+            "segmentLevel": 0,
+            "segmentParent": 0,
+            "hitObj": 1,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Parent",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "l": 0.08682408883346515,
+            "m": 0.007596123493895966,
+            "n": -0.9961946980917455,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 0.0,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.0,
+            "yNorm": 0.0,
+            "zNorm": 0.0,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          },
+          {
+            "segmentLevel": 1,
+            "segmentParent": 0,
+            "hitObj": 2,
+            "hitFace": 0,
+            "insideOf": 0,
+            "status": "Terminated",
+            "x": 0.8665787192376717,
+            "y": 0.07581581398611081,
+            "z": -9.942875729332895,
+            "l": 0.08682408883346515,
+            "m": 0.007596123493895966,
+            "n": -0.9961946980917455,
+            "exr": 0.0,
+            "exi": 0.0,
+            "eyr": 0.0,
+            "eyi": 0.0,
+            "ezr": 0.0,
+            "ezi": 0.0,
+            "intensity": 1.0,
+            "pathLength": 9.980855899332639,
+            "xybin": 0,
+            "lmbin": 0,
+            "xNorm": 0.06540252830777825,
+            "yNorm": 0.004286708182163511,
+            "zNorm": -0.9978497549350359,
+            "index": 1.0,
+            "startingPhase": 0.0,
+            "phaseOf": 0.0,
+            "phaseAt": 0.0
+          }
+        ]
+      }
+    ]
+  }
+]

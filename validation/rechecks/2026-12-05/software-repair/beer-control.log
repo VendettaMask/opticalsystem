@@ -1,0 +1,57 @@
+VSTest 版本 18.6.0 (x64)
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)
+[xUnit.net 00:00:00.27]   Discovering: OpticalSystemDesign.Tests
+[xUnit.net 00:00:05.05]   Discovered:  OpticalSystemDesign.Tests
+[xUnit.net 00:00:05.09]   Starting:    OpticalSystemDesign.Tests
+  已通过 OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesBeerCoefficientPerMillimeterAndRetainsItInSnapshots(wavelength: 800, transmission: 0.80000000000000004) [4 ms]
+  已通过 OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesBeerCoefficientPerMillimeterAndRetainsItInSnapshots(wavelength: 400, transmission: 0.90000000000000002) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.SpectralValueCacheTests.CacheIsBoundedAndKeepsExactAdjacentWavelengthAndSignedZeroKeys [6 ms]
+  已通过 OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesBeerCoefficientPerMillimeterAndRetainsItInSnapshots(wavelength: 1000, transmission: 0.80000000000000004) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesBeerCoefficientPerMillimeterAndRetainsItInSnapshots(wavelength: 300, transmission: 0.90000000000000002) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.IntermediateWavelengthInterpolatesBeerCoefficientsBeforeConversionToExtinction [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.SpectralValueCacheTests.CatalogResultsMatchFreshImmutableModelsAcrossEvictionAndConcurrentWavelengths [21 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.ImportedZemaxGlassUsesAgfFormulaAndResolvesDuringZmxImport [104 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxGcatDisambiguatesSameNamedManufacturerGlass [1 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.MaterialRegistrySnapshotKeepsIndependentCatalogResolutionCache [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxGcatRoundTripPreservesTheConfiguredCatalogOrder [20 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxExportPreservesCatalogIdentityForRoundTrip [4 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.BundledZemaxDatabaseResolvesHzlaf96WithoutImport [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxAgfRoundTripsAllSupportedRecordsIntoOpticalSystemDesignCatalog [15 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.UnqualifiedLegacyGlassUsesCatalogPriorityAndUnknownNamesDoNotFallback [4 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.CatalogIndicesAndExtinctionMatchFrozenReference [34 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.MaterialRegistryAllowsConcurrentLazyCatalogResolution [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.SystemGlassCatalogPriorityControlsResolutionAndSurvivesSnapshot [1 ms]
+[xUnit.net 00:00:05.52]       Assert.InRange() Failure: Value not in range
+[xUnit.net 00:00:05.52]       Range:  (0 - 1E-10)
+[xUnit.net 00:00:05.52]     OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen [FAIL]
+[xUnit.net 00:00:05.52]       Actual: 7.845810667816977E-10
+[xUnit.net 00:00:05.52]       Stack Trace:
+[xUnit.net 00:00:05.53]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialOriginalRepair20261205Tests.cs(81,0): at OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen()
+[xUnit.net 00:00:05.53]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:05.53]       Output:
+[xUnit.net 00:00:05.53]         Detector 3: max pixel error 7.845810667816977E-10 W
+[xUnit.net 00:00:05.53]   Finished:    OpticalSystemDesign.Tests
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.EmbeddedCatalogExposesManufacturerGlassLibrary [27 ms]
+  已通过 OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxAgfPreservesLegacyMissingValuesAndUsesLastDuplicate [7 ms]
+  失败 OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen [399 ms]
+  错误消息:
+   Assert.InRange() Failure: Value not in range
+Range:  (0 - 1E-10)
+Actual: 7.845810667816977E-10
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialOriginalRepair20261205Tests.cs:line 81
+--- End of stack trace from previous location ---
+  标准输出消息:
+ Detector 3: max pixel error 7.845810667816977E-10 W
+
+
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-05\software-repair\beer-control.trx
+
+测试运行失败。
+测试总数: 21
+     通过数: 20
+     失败数: 1
+总时间: 5.9046 秒

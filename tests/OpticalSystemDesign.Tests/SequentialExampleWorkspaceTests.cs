@@ -296,11 +296,13 @@ public sealed class SequentialExampleWorkspaceTests
         await app.Documents.OpenAsync(example.FilePath);
         var sample = SequentialExampleWorkspace.ForDocument(example.FilePath)!;
         var ids = new HashSet<string>();
+        using var files = new ImageFileTestDirectory();
         foreach (var window in Windows(sample.Layout).Where(w => w.Kind == "Image Simulation"))
         {
             var descriptor = window.Descriptor(ids);
             var settings = app.Analyses.MergeSettings(window.Kind, descriptor.Settings);
             Assert.True(File.Exists(settings["SourceFile"]));
+            if (settings["DisplayAs"] != "PSF 网格") settings["OutputFile"] = files.PathFor("tilted-full.png");
             var run = await app.Analyses.RunAsync(new(window.Id!.Value, 1, window.Kind, settings));
             Assert.True(run.View.Outcome == OpticalSystemDesign.Application.Contracts.AnalysisOutcome.Success, run.View.OutcomeReason);
             var pane = Assert.Single(run.View.PlotPanes);
@@ -312,12 +314,16 @@ public sealed class SequentialExampleWorkspaceTests
             }
             else
             {
-                Assert.Equal("Simulated Image (1/2)", pane.Title);
-                Assert.Equal(640 * 480, points.Count);
+                Assert.Equal("Simulated Image", pane.Title);
+                Assert.Equal("1280", settings["DetectorXPixels"]);
+                Assert.Equal("960", settings["DetectorYPixels"]);
+                Assert.Equal(1280 * 960, points.Count);
+                using var exported = SkiaSharp.SKBitmap.Decode(settings["OutputFile"]);
+                Assert.Equal((1280, 960), (exported.Width, exported.Height));
                 Assert.Equal("180°", settings["SourceRotation"]);
                 // In the original building image the blue sky is above the facade.
-                var skyAtTop = points.Count(p => p.Y >= 180 && p.Blue > p.Red + .08);
-                var skyAtBottom = points.Count(p => p.Y < 60 && p.Blue > p.Red + .08);
+                var skyAtTop = points.Count(p => p.Y >= 720 && p.Blue > p.Red + .08);
+                var skyAtBottom = points.Count(p => p.Y < 240 && p.Blue > p.Red + .08);
                 Assert.True(skyAtTop > 2 * skyAtBottom);
             }
             Assert.Contains(points, p => p.Red > .01);

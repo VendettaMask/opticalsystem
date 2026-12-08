@@ -685,7 +685,10 @@ public static class NonSequentialSceneHasher
             TorusSurfaceParameters { Solid: true } p => new[] { p.Material },
             CylinderParameters p => new[] { p.Material },
             BoxParameters p => new[] { p.Material },
-            StandardLensParameters p => new[] { p.Material },
+            StandardLensParameters p => new[] { document.ResolveLensMaterial(p) },
+            RectangularLensletArrayParameters p => new[] { p.Material },
+            BooleanSolidParameters p => new[] { p.Material },
+            LensArrayParameters p => new[] { p.Material(document) },
             MeshObjectParameters p => new[] { p.Material },
             _ => Array.Empty<string>()
         }).Concat(document.Objects.Where(o => o.Parameters.Waveplate is not null).Select(o => o.Parameters.Waveplate!.ExtraordinaryMaterial))
@@ -704,19 +707,33 @@ public static class NonSequentialSceneHasher
             hash.AppendData(bytes);
         }
         Add("non-sequential-scene/v3");
+        if (document.Objects.Any(o => o.Parameters.Slide is not null)) Add("embedded-slide-transmission/1");
         if (BooleanSolidParameters.RequiresSurfaceTransport56(document)) Add("inherited-boolean-and-reflective-grating-optics/1");
         if (NonSequentialLambertianSettings.RequiresSurfaceTransport57(document)) Add("face-lambertian-splitting/1");
+        if (NonSequentialLambertianSettings.RequiresPolarizedTransport65(document)) Add("polarized-lambertian-projection/1");
+        if (document.Objects.Any(o => o.Parameters is DetectorRectangleParameters { Polar: not null })) Add("faceted-polar-detector/1");
+        if (document.Objects.Any(o => o.Parameters is SourceParameters { Physics.ZeroJonesDefaultsToY: true })) Add("native-zero-jones-y/1");
         if (BooleanSolidParameters.RequiresAnalyticArray58(document)) Add("analytic-boolean-array/1");
+        if (NonSequentialDetectorPixels.RequiresSpatialIdentity(document)) Add("spatial-pixels/2");
+        Add("complete-offset-path/1");
+        if (!document.TraceSettings.UsePolarization && document.Objects.Any(o =>
+            o.Parameters is DetectorRectangleParameters { PolarizationComponent: not 0 }))
+            Add("inactive-detector-polarization/1");
+        if (NonSequentialRuledGrating.HasIncidentEfficiencies(document)) Add("incident-power-grating/1");
+        if (document.MaterialSnapshots.Count > 0 || document.Objects.Any(o => o.Parameters is OpticalAssemblyParameters))
+            Add("agf-per-mm-transmission/1");
         Add(document.Name);
         if (document.ZemaxSource is { } source) { Add("zemax-nsc-source"); Add(source.Sha256); }
         Add(document.AmbientMaterial);
         materials ??= DefaultMaterials.Value;
+        materials = document.ResolveMaterials(materials);
         var materialNames = ReferencedMaterialNames(document);
         foreach (var name in materialNames)
         {
             Add(name);
             if (!materials.TryResolve(name, null, out var material)) { Add("unresolved"); continue; }
             var model = ComponentSnapshotFactory.FromMaterial(material);
+            if (material is CatalogGlassMaterial { ZemaxData.InternalTransmissions.Count: > 0 }) Add("agf-per-mm-transmission/1");
             if (model.Kind == "catalog")
                 throw new NotSupportedException($"Material '{name}' has no serializable optical model identity.");
             Add(JsonSerializer.Serialize(model));

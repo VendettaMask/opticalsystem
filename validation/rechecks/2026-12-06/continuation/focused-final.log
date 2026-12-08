@@ -1,0 +1,63 @@
+VSTest 版本 18.6.0 (x64)
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:11.56]     OpticalSystemDesign.Tests.NonSequentialBooleanOpticsTests.ReflectiveGratingsDiffractInBothOrdinaryAndBooleanPaths(boolean: False, polarized: True) [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialBooleanOpticsTests.ReflectiveGratingsDiffractInBothOrdinaryAndBooleanPaths(boolean: False, polarized: True) [161 ms]
+  错误消息:
+   Assert.Equal() Failure: Collections differ
+           ↓ (pos 0)
+Expected: [0.25, 0.25, 0.5]
+Actual:   [0.25000000000000006, 0.25000000000000006, 0.50000000000000011]
+           ↑ (pos 0)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialBooleanOpticsTests.ReflectiveGratingsDiffractInBothOrdinaryAndBooleanPaths(Boolean boolean, Boolean polarized) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialBooleanOpticsTests.cs:line 149
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:11.61]     OpticalSystemDesign.Tests.NonSequentialBooleanOpticsTests.ReflectiveGratingsDiffractInBothOrdinaryAndBooleanPaths(boolean: True, polarized: True) [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialBooleanOpticsTests.ReflectiveGratingsDiffractInBothOrdinaryAndBooleanPaths(boolean: True, polarized: True) [39 ms]
+  错误消息:
+   Assert.Equal() Failure: Collections differ
+           ↓ (pos 0)
+Expected: [0.25, 0.25, 0.5]
+Actual:   [0.24999999999999994, 0.24999999999999994, 0.49999999999999989]
+           ↑ (pos 0)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialBooleanOpticsTests.ReflectiveGratingsDiffractInBothOrdinaryAndBooleanPaths(Boolean boolean, Boolean polarized) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialBooleanOpticsTests.cs:line 149
+   at InvokeStub_NonSequentialBooleanOpticsTests.ReflectiveGratingsDiffractInBothOrdinaryAndBooleanPaths(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:15.07]     OpticalSystemDesign.Tests.NonSequentialLensletImportTests.TaperedCylinderImportsTheActualFrontAndBackRadiusForOpaqueMaterials(material: "MIRROR") [FAIL]
+[xUnit.net 00:00:15.11]     OpticalSystemDesign.Tests.NonSequentialLensletImportTests.OriginalProjectorKeepsEveryMappedObjectButItsUnresolvedDetectorFlagRemainsBlocking [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialLensletImportTests.TaperedCylinderImportsTheActualFrontAndBackRadiusForOpaqueMaterials(material: "MIRROR") [11 ms]
+  错误消息:
+   Assert.Equal() Failure: Values are not within 12 decimal places
+Expected: 1 (rounded from 1)
+Actual:   0.94601805214000001 (rounded from 0.94601805213953738)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialLensletImportTests.TaperedCylinderImportsTheActualFrontAndBackRadiusForOpaqueMaterials(String material) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialLensletImportTests.cs:line 222
+   at InvokeStub_NonSequentialLensletImportTests.TaperedCylinderImportsTheActualFrontAndBackRadiusForOpaqueMaterials(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  失败 OpticalSystemDesign.Tests.NonSequentialLensletImportTests.OriginalProjectorKeepsEveryMappedObjectButItsUnresolvedDetectorFlagRemainsBlocking [12 ms]
+  错误消息:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialLensletImportTests.OriginalProjectorKeepsEveryMappedObjectButItsUnresolvedDetectorFlagRemainsBlocking() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialLensletImportTests.cs:line 175
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:31.99]     OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterRetainsEveryInactiveGaussianFaceThroughEditingAndNativeReopen [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterRetainsEveryInactiveGaussianFaceThroughEditingAndNativeReopen [16 s]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: 62
+Actual:   63
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 240
+   at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterRetainsEveryInactiveGaussianFaceThroughEditingAndNativeReopen() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 191
+--- End of stack trace from previous location ---
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-06\continuation\focused-final.trx
+
+失败!  - 失败:     5，通过:   165，已跳过:     0，总计:   170，持续时间: 5 m 3 s - OpticalSystemDesign.Tests.dll (net10.0)

@@ -14,10 +14,15 @@ public sealed class NonSequentialRuledGrating
     public int PrimaryOrder { get; }
     public bool SplitByTable { get; }
     public IReadOnlyList<NonSequentialDiffractionOrder> Orders { get; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool EfficienciesIncludeInterfaceLoss { get; }
+
+    internal static bool HasIncidentEfficiencies(NonSequentialDocument? document) => document?.Objects.Any(o =>
+        o.Parameters.Grating is { EfficienciesIncludeInterfaceLoss: true }) == true;
 
     [JsonConstructor]
     public NonSequentialRuledGrating(double linesPerMicrometer, int primaryOrder, bool splitByTable = false,
-        IReadOnlyList<NonSequentialDiffractionOrder>? orders = null)
+        IReadOnlyList<NonSequentialDiffractionOrder>? orders = null, bool efficienciesIncludeInterfaceLoss = false)
     {
         if (!double.IsFinite(linesPerMicrometer) || Math.Abs(linesPerMicrometer) > 1e6 || Math.Abs((long)primaryOrder) > 1_000_000)
             throw new InvalidDataException("光栅频率或主级次无效。");
@@ -30,6 +35,7 @@ public sealed class NonSequentialRuledGrating
             throw new InvalidDataException("衍射表需要唯一整数级次和非负能量份额，每条反射／透射通道的总份额不得超过 1。");
         LinesPerMicrometer = linesPerMicrometer; PrimaryOrder = primaryOrder; SplitByTable = splitByTable;
         Orders = Array.AsReadOnly(copy.OrderBy(o => o.Order).ToArray());
+        EfficienciesIncludeInterfaceLoss = efficienciesIncludeInterfaceLoss;
     }
 
     internal void Validate(NonSequentialObjectDefinition item)

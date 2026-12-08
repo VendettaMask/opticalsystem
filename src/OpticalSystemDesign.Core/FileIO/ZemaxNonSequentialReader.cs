@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
+using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Coordinates;
 using OpticalSystemDesign.Core.NonSequential;
 using OpticalSystemDesign.Core.Services;
@@ -246,6 +247,12 @@ public static partial class ZemaxNonSequentialReader
             remaining -= bytes.Length;
         }
         MapNativeObjects(objects, records, issues, meshAssets, assetDirectory, contents);
+        // Sources with no auxiliary object records also use the file's phase
+        // convention, including phases subsequently edited in the workbench.
+        for (var i=0;i<objects.Count;i++)
+            if (objects[i].MappedObject is { Parameters:SourceParameters source } mappedSource)
+                objects[i]=objects[i] with { MappedObject=mappedSource with { Parameters=source with
+                    { Physics=(source.Physics??new()) with { PositiveTimePhaseConvention=true } } } };
         foreach (var asset in refs.Where(a => !a.Exists)) issues.Add(new(0, null, "MissingAsset", $"缺少外部资产：{asset.Reference}"));
         NonSequentialDocument? document = null;
         // Validate the complete mapped definition even when another record is unsupported.
@@ -263,14 +270,27 @@ public static partial class ZemaxNonSequentialReader
                 var execution = records.FirstOrDefault(r => r.Keyword == "NSCD");
                 var settings = execution is null ? new NonSequentialTraceSettings() : new NonSequentialTraceSettings(
                     MaximumSegmentsPerRay: Integer(execution.Values[1]), MinimumRelativeIntensity: Number(execution.Values[3]),
-                    SplitFresnelRays: execution.Values[6] == "1", UsePolarization: execution.Values[7] == "1",
+                    SplitFresnelRays: execution.Values[7] == "1", UsePolarization: execution.Values[9] == "1",
                     MaximumIntersectionsPerRay: Integer(execution.Values[0]))
-                    { UseUnpolarizedFresnel = false, TraceSurfaceScattering = execution.Values[8] == "1" };
+                    { UseUnpolarizedFresnel = false, ApplyBulkAbsorption = execution.Values[9] == "1", TraceSurfaceScattering = execution.Values[8] == "1" };
                 var analysisRays = mapped.Select(o => o.Parameters).OfType<SourceParameters>()
                     .Sum(s => (long)s.AnalysisRayCount);
                 if (analysisRays > settings.MaximumTotalSourceRays)
                     settings = settings with { MaximumTotalSourceRays = checked((int)analysisRays) };
                 var candidate = new NonSequentialDocument(name, table, mapped, traceSettings: settings, meshAssets: meshAssets);
+                // Keep the actual declared AGF models. A qualified display name
+                // alone can otherwise resolve to an older auxiliary catalog.
+                var materialRegistry = new Materials.MaterialRegistry();
+                var declaredCatalogs = records.Where(r => r.Keyword == "GCAT").SelectMany(r => r.Values).ToArray();
+                var bindings = NonSequentialSceneHasher.ReferencedMaterialNames(candidate)
+                    .Where(n => materialRegistry.TryResolveExternalGlass(n, declaredCatalogs, out _))
+                    .ToDictionary(n => n, n =>
+                    {
+                        materialRegistry.TryResolveExternalGlass(n, declaredCatalogs, out var material);
+                        return Serialization.ComponentSnapshotFactory.FromMaterial(material);
+                    }, StringComparer.OrdinalIgnoreCase);
+                if (bindings.Count > 0) candidate = new NonSequentialDocument(name, table, mapped,
+                    traceSettings: settings, meshAssets: meshAssets, materialSnapshots: bindings);
                 if (!issues.Any(d => d.Blocking)) document = candidate;
             }
             catch (Exception e) when (e is ArgumentException or InvalidDataException or InvalidOperationException or KeyNotFoundException or OverflowException or NotSupportedException)
@@ -350,7 +370,11 @@ public static partial class ZemaxNonSequentialReader
                 break;
             case "NSC_SRAY":
                 max = 9; kind = NonSequentialObjectKind.SourceRay;
-                parameters = new SourceRayParameters(P(3), I(4), LocalDirection: new(P(6), P(7), P(8)),
+                var direction = new Vector3D(P(6), P(7), P(8));
+                // Native zero means local +Z. Small nonzero vectors must not
+                // be replaced by this default through an epsilon comparison.
+                if (direction.X == 0 && direction.Y == 0 && direction.Z == 0) direction = new(0, 0, 1);
+                parameters = new SourceRayParameters(P(3), I(4), LocalDirection: direction,
                     LayoutRayCount: I(1), AnalysisRayCount: I(2));
                 if (P(9, 0) != 0) issues.Add(new(pose.Line, number, "SourceSeed", "光源的独立随机种子尚未映射。"));
                 if (material.Length != 0) issues.Add(new(pose.Line, number, "SourceMaterial", "非空光源材料尚未映射。"));

@@ -103,7 +103,7 @@ public sealed class NonSequentialLambertianSplitTests
     }
 
     [Theory]
-    [InlineData("polarization")] [InlineData("coherent")] [InlineData("psf")]
+    [InlineData("coherent")] [InlineData("psf")]
     public void UnsupportedFieldTransportIsNeverSilentlyTreatedAsScalarPower(string field)
     {
         var doc=Scene();
@@ -114,8 +114,27 @@ public sealed class NonSequentialLambertianSplitTests
                 {Parameters=new DetectorRectangleParameters(){PsfWavelengthNumber=1}});
             doc.TraceSettings=doc.TraceSettings with{TraceSurfaceScattering=true};
         }
-        else doc.TraceSettings=doc.TraceSettings with{UsePolarization=field=="polarization",CoherentDetection=field=="coherent"};
+        else doc.TraceSettings=doc.TraceSettings with{CoherentDetection=true};
         Assert.Throws<NotSupportedException>(()=>Trace(doc));
+    }
+
+    [Fact]
+    public void PolarizedScatteredBranchesReachTheNextDetectorWithRealTransverseFields()
+    {
+        var doc=Scene();doc.TraceSettings=doc.TraceSettings with{UsePolarization=true};
+        var detector=NonSequentialObjectDefinition.Create(NonSequentialObjectKind.DetectorRectangle) with
+            {LocalCoordinateSystem=new(new(0,0,-2)),Parameters=new DetectorRectangleParameters(200,200,5,5,false)};
+        doc.Insert(doc.Objects.Count,detector);
+        var result=Trace(doc);var ends=result.Branches.Where(b=>b.TerminationReason==NonSequentialTerminationReason.DetectorHit).ToArray();
+        Assert.Equal(4,ends.Length);
+        foreach(var branch in ends)
+        {
+            var segment=branch.Segments.Last();var field=Assert.IsType<NonSequentialIncidentField>(segment.IncidentField);var k=segment.OutgoingDirection;
+            Assert.InRange(Math.Abs(field.State.Power-1),0,1e-14);
+            foreach(var mode in new[]{field.State.First.Field,field.State.Second.Field})
+                Assert.InRange(System.Numerics.Complex.Abs(mode.X*k.X+mode.Y*k.Y+mode.Z*k.Z),0,1e-14);
+        }
+        Assert.Equal(1,result.EnergyBalance.AccountedPowerWatts,12);
     }
 
     [Fact]
@@ -194,7 +213,10 @@ public sealed class NonSequentialLambertianSplitTests
             Assert.True(doc.ToLocalDirection(id,p.FinalDirection!.Value).Z<0);});
         Assert.Equal(1,result.EnergyBalance.AccountedPowerWatts,12);
         doc.TraceSettings=doc.TraceSettings with{UsePolarization=true};
-        Assert.Throws<NotSupportedException>(doc.Validate);
+        doc.Validate();
+        var polarized=new NonSequentialDocumentTracer().Trace(doc,Optic.CreateBlank().Materials,new(DirectRay:ray,SplittingMode:NonSequentialSplittingMode.FullFresnel));
+        Assert.Equal(4,polarized.Branches.Count(b=>b.TerminationReason==NonSequentialTerminationReason.Escaped));
+        Assert.Equal(1,polarized.EnergyBalance.AccountedPowerWatts,12);
     }
 
     [Fact]

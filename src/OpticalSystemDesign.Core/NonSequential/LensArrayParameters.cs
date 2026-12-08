@@ -19,12 +19,14 @@ public sealed record LensArrayParameters : NonSequentialObjectParameters
     public Vector3D Quadratic { get; }
     public Vector3D Cubic { get; }
     public Vector3D Quartic { get; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public RingArrayLayout? Ring { get; }
     [JsonIgnore] internal IReadOnlyList<CoordinateSystem> Placements { get; }
 
     [JsonConstructor]
     public LensArrayParameters(Guid templateId, int countX, int countY, int countZ, Vector3D spacing,
         Vector3D axisX, Vector3D axisY, Vector3D axisZ, Vector3D tilt,
-        Vector3D quadratic = default, Vector3D cubic = default, Vector3D quartic = default)
+        Vector3D quadratic = default, Vector3D cubic = default, Vector3D quartic = default, RingArrayLayout? ring = null)
     {
         if(templateId==Guid.Empty||countX<1||countY<1||countZ<1||(long)countX*countY*countZ>1000
             ||new[]{spacing,axisX,axisY,axisZ,tilt,quadratic,cubic,quartic}.Any(v=>!double.IsFinite(v.Length)))
@@ -33,7 +35,15 @@ public sealed record LensArrayParameters : NonSequentialObjectParameters
             ||Math.Abs(Dot(Cross(axisX/axisX.Length,axisY/axisY.Length),axisZ/axisZ.Length))<1e-10)
             throw new InvalidDataException("阵列三个方向必须非零且线性独立。");
         TemplateId=templateId;CountX=countX;CountY=countY;CountZ=countZ;Spacing=spacing;
-        AxisX=axisX;AxisY=axisY;AxisZ=axisZ;Tilt=tilt;Quadratic=quadratic;Cubic=cubic;Quartic=quartic;
+        AxisX=axisX;AxisY=axisY;AxisZ=axisZ;Tilt=tilt;Quadratic=quadratic;Cubic=cubic;Quartic=quartic;Ring=ring;
+        if (ring is not null)
+        {
+            if (countY != 1 || countZ != 1 || spacing != default || tilt != default
+                || quadratic != default || cubic != default || quartic != default)
+                throw new InvalidDataException("环形阵列与笛卡尔阵列参数不能同时启用。");
+            Placements = ring.CreatePlacements(countX);
+            return;
+        }
         double Offset(int i,double a,double b,double c,double d)=>i*(a+i*(b+i*(c+i*d)));
         double[] Distances(int n,double a,double b,double c,double d)
         {
@@ -114,9 +124,26 @@ public sealed record LensArrayParameters : NonSequentialObjectParameters
             var a=boxes[i];var b=boxes[j];
             if(a.Min.X<b.Max.X+1e-7&&b.Min.X<a.Max.X+1e-7&&a.Min.Y<b.Max.Y+1e-7&&b.Min.Y<a.Max.Y+1e-7
                 &&a.Min.Z<b.Max.Z+1e-7&&b.Min.Z<a.Max.Z+1e-7
-                && (envelope is null || !envelope.Separates(Placements[i],Placements[j])))
+                && (envelope is null || !envelope.Separates(Placements[i],Placements[j]))
+                && (boolean || !CylinderSeparates(Element(objects), Placements[i], Placements[j])))
                 throw new NotSupportedException("透镜阵列实例的包围盒重叠；尚未认证相交实例的介质传播。");
         }
+    }
+    // The exact rotational lens is inside this circular cylinder. A separated
+    // projection proves disjoint solids even when rotated Cartesian boxes overlap.
+    private static bool CylinderSeparates(StandardLensParameters lens, CoordinateSystem a, CoordinateSystem b)
+    {
+        var bounds = StandardLensBoundary.Bounds(lens);
+        var center = new Vector3D(0, 0, (bounds.MinZ + bounds.MaxZ) / 2);
+        var delta = b.ToGlobalPoint(center) - a.ToGlobalPoint(center);
+        if (delta.Length == 0) return false;
+        var axis = delta / delta.Length;
+        double Extent(CoordinateSystem frame)
+        {
+            var n = frame.ToLocalDirection(axis);
+            return bounds.X * Math.Sqrt(n.X * n.X + n.Y * n.Y) + (bounds.MaxZ - bounds.MinZ) / 2 * Math.Abs(n.Z);
+        }
+        return delta.Length > Extent(a) + Extent(b) + 1e-7;
     }
     private static bool HasOptics(NonSequentialObjectDefinition item) => item.SurfaceBsdf is not null
         || item.Parameters.Waveplate is not null || item.Parameters.Grating is not null || item.Parameters.IdealCoatings is not null

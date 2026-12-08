@@ -681,10 +681,10 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         _service = service;
         SetAutomationNames();
         ReloadChoices();
-        UpdateDataTypeChoices();
+        UpdateDetectorSpace();
         _space.SelectionChanged += (_, _) => { UpdateDataTypeChoices(); InvalidateSelection(); };
         _dataType.SelectionChanged += (_, _) => InvalidateSelection();
-        _detector.SelectionChanged += (_, _) => InvalidateSelection();
+        _detector.SelectionChanged += (_, _) => { UpdateDetectorSpace(); InvalidateSelection(); };
         _wavelength.SelectionChanged += (_, _) => InvalidateSelection();
         _coherenceGroup.SelectionChanged += (_, _) => InvalidateSelection();
         _coherentMode.SelectionChanged += (_, _) => InvalidateSelection();
@@ -834,6 +834,23 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
             _coherenceGroup.SelectedItem = groups.FirstOrDefault(g => g.Id == selectedGroup) ?? groups[0];
         }
         finally { _reloadingChoices = false; }
+    }
+
+    private void UpdateDetectorSpace()
+    {
+        var polar = _detector.SelectedItem is DetectorChoice choice
+            && _documentService.GetDocument().Objects.SingleOrDefault(o => o.Id == choice.Id)?.Parameters is DetectorRectangleParameters { Polar: not null };
+        var old = _reloadingChoices; _reloadingChoices = true;
+        try
+        {
+            var previous = _space.SelectedItem;
+            var choices = polar ? new[] { NonSequentialDetectorSpace.Angle }
+                : new[] { NonSequentialDetectorSpace.Position, NonSequentialDetectorSpace.Angle };
+            _space.ItemsSource = choices;
+            _space.SelectedItem = previous is NonSequentialDetectorSpace selected && choices.Contains(selected) ? selected : choices[0];
+            UpdateDataTypeChoices();
+        }
+        finally { _reloadingChoices = old; }
     }
 
     private void InvalidateSelection()
@@ -1025,8 +1042,8 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
             {
                 var index = y * view.PixelsX + x;
                 points[index] = new AnalysisPointDto(
-                    view.XMinimum + (x + 0.5) * (view.XMaximum - view.XMinimum) / view.PixelsX,
-                    view.YMinimum + (y + 0.5) * (view.YMaximum - view.YMinimum) / view.PixelsY,
+                    view.XCoordinate(x),
+                    view.YCoordinate(y),
                     Value: display.Values[index],
                     Red: trueColor ? view.Rgb![3 * index] : null,
                     Green: trueColor ? view.Rgb![3 * index + 1] : null,
@@ -1045,8 +1062,8 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         var axisUnit = angle ? AnalysisAxisUnit.Degree : AnalysisAxisUnit.Millimeter;
         _plot.UseSeriesColorMap = _colorMap.SelectedItem is AnalysisColorMap;
         var series = new AnalysisSeriesDto(
-            $"X ({view.XUnit})",
-            $"Y ({view.YUnit})",
+            view.PolarGrid ? UiLocalization.Text("极角 (°)") : $"X ({view.XUnit})",
+            view.PolarGrid ? UiLocalization.Text("方位角 (°)") : $"Y ({view.YUnit})",
             points,
             trueColor ? AnalysisSeriesKind.Raster : AnalysisSeriesKind.Heatmap,
             view.DetectorName,
@@ -1097,7 +1114,8 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         _profilePlot.Series = new[]
         {
             new AnalysisSeriesDto(
-                profileAxis == DetectorProfileAxis.X ? $"X ({view.XUnit})" : $"Y ({view.YUnit})",
+                view.PolarGrid ? UiLocalization.Text(profileAxis == DetectorProfileAxis.X ? "极角 (°)" : "方位角 (°)")
+                    : profileAxis == DetectorProfileAxis.X ? $"X ({view.XUnit})" : $"Y ({view.YUnit})",
                 valueLabel,
                 profile,
                 AnalysisSeriesKind.Line,

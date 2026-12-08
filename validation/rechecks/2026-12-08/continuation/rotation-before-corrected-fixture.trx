@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c766fe56-4b40-485e-aff9-754ef2b6b184" name="allen@DESKTOP-SET3SNR 2026-12-08 19:16:14" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-08T19:16:14.8939480+08:00" queuing="2026-12-08T19:16:14.8939482+08:00" start="2026-12-08T19:16:09.3455078+08:00" finish="2026-12-08T19:16:14.8998158+08:00" />
+  <TestSettings name="default" id="2cfd46d0-7c60-45b8-a33f-faf3a036c66b">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-08_19_16_14" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="399bf7a9-e7dc-40ff-bbe9-943de1cb1ce8" testId="3312113c-f732-0e2c-b76b-8b55d5976257" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 5.5000001999999997, angle: 90, separated: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0003111" startTime="2026-12-08T19:16:14.8127232+08:00" endTime="2026-12-08T19:16:14.8127601+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="399bf7a9-e7dc-40ff-bbe9-943de1cb1ce8">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 50&#xD;
+   at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b6c19a20-31d7-4d8e-8204-8c28c85e0915" testId="52591dba-48c0-0e43-6c94-4e1d02cbbaee" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(shift: 3, separated: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0003647" startTime="2026-12-08T19:16:14.8135935+08:00" endTime="2026-12-08T19:16:14.8136268+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b6c19a20-31d7-4d8e-8204-8c28c85e0915">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(Double shift, Boolean separated) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 60&#xD;
+   at InvokeStub_NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="020657d0-336d-4211-98e3-d35816a269c2" testId="1706c5cc-ff0b-6735-27e8-e7636c6b7daa" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 5.5000000499999997, angle: 90, separated: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0056609" startTime="2026-12-08T19:16:14.8003514+08:00" endTime="2026-12-08T19:16:14.8020804+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="020657d0-336d-4211-98e3-d35816a269c2">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 49&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="efeb75ed-4b55-48a8-b64b-d278b8a669cf" testId="cd26ff9f-72e2-f772-f333-683dc2253ffe" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(shift: 6, separated: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0003803" startTime="2026-12-08T19:16:14.8134809+08:00" endTime="2026-12-08T19:16:14.8135251+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="efeb75ed-4b55-48a8-b64b-d278b8a669cf" />
+    <UnitTestResult executionId="f07f42ed-336b-47d9-9ed1-9fb7d1805541" testId="26a6611c-1def-4c20-20dd-f3306d264963" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 6, angle: 90, separated: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0006087" startTime="2026-12-08T19:16:14.8109615+08:00" endTime="2026-12-08T19:16:14.8110334+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f07f42ed-336b-47d9-9ed1-9fb7d1805541">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 50&#xD;
+   at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="959f424d-8b62-44d5-866b-574ff5293b31" testId="8456010e-de9c-65ac-1901-82b15d7f7e24" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 3, angle: 0, separated: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0009959" startTime="2026-12-08T19:16:14.8119665+08:00" endTime="2026-12-08T19:16:14.8121761+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="959f424d-8b62-44d5-866b-574ff5293b31" />
+    <UnitTestResult executionId="95da47df-0302-4442-a72f-204d89b2ebb8" testId="9593e186-3af0-cb17-e300-6aa7a27a5e27" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.RotatedOverlappingBoxesCannotReceiveATranslationOnlySeparationCertificate" computerName="DESKTOP-SET3SNR" duration="00:00:00.0009961" startTime="2026-12-08T19:16:14.8139268+08:00" endTime="2026-12-08T19:16:14.8139614+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="95da47df-0302-4442-a72f-204d89b2ebb8">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.RotatedOverlappingBoxesCannotReceiveATranslationOnlySeparationCertificate() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 36&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9f47f724-a8ee-419f-9fd8-57c268a4ee11" testId="58097eab-3b5f-c15b-f4dc-ca6e4d49a766" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 3, angle: 90, separated: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0002046" startTime="2026-12-08T19:16:14.8116720+08:00" endTime="2026-12-08T19:16:14.8117085+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f47f724-a8ee-419f-9fd8-57c268a4ee11">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 49&#xD;
+   at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 5.5000001999999997, angle: 90, separated: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3312113c-f732-0e2c-b76b-8b55d5976257">
+      <Execution id="399bf7a9-e7dc-40ff-bbe9-943de1cb1ce8" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="BothOrientationsAreProjectedAndTheOriginalGapIsRetained" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 6, angle: 90, separated: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="26a6611c-1def-4c20-20dd-f3306d264963">
+      <Execution id="f07f42ed-336b-47d9-9ed1-9fb7d1805541" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="BothOrientationsAreProjectedAndTheOriginalGapIsRetained" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.RotatedOverlappingBoxesCannotReceiveATranslationOnlySeparationCertificate" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9593e186-3af0-cb17-e300-6aa7a27a5e27">
+      <Execution id="95da47df-0302-4442-a72f-204d89b2ebb8" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="RotatedOverlappingBoxesCannotReceiveATranslationOnlySeparationCertificate" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(shift: 6, separated: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="cd26ff9f-72e2-f772-f333-683dc2253ffe">
+      <Execution id="efeb75ed-4b55-48a8-b64b-d278b8a669cf" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="ACommonWorldRotationAndTranslationCannotChangeTheCertificate" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 3, angle: 0, separated: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8456010e-de9c-65ac-1901-82b15d7f7e24">
+      <Execution id="959f424d-8b62-44d5-866b-574ff5293b31" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="BothOrientationsAreProjectedAndTheOriginalGapIsRetained" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 3, angle: 90, separated: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="58097eab-3b5f-c15b-f4dc-ca6e4d49a766">
+      <Execution id="9f47f724-a8ee-419f-9fd8-57c268a4ee11" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="BothOrientationsAreProjectedAndTheOriginalGapIsRetained" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 5.5000000499999997, angle: 90, separated: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1706c5cc-ff0b-6735-27e8-e7636c6b7daa">
+      <Execution id="020657d0-336d-4211-98e3-d35816a269c2" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="BothOrientationsAreProjectedAndTheOriginalGapIsRetained" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(shift: 3, separated: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="52591dba-48c0-0e43-6c94-4e1d02cbbaee">
+      <Execution id="b6c19a20-31d7-4d8e-8204-8c28c85e0915" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="ACommonWorldRotationAndTranslationCannotChangeTheCertificate" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="3312113c-f732-0e2c-b76b-8b55d5976257" executionId="399bf7a9-e7dc-40ff-bbe9-943de1cb1ce8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52591dba-48c0-0e43-6c94-4e1d02cbbaee" executionId="b6c19a20-31d7-4d8e-8204-8c28c85e0915" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1706c5cc-ff0b-6735-27e8-e7636c6b7daa" executionId="020657d0-336d-4211-98e3-d35816a269c2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cd26ff9f-72e2-f772-f333-683dc2253ffe" executionId="efeb75ed-4b55-48a8-b64b-d278b8a669cf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="26a6611c-1def-4c20-20dd-f3306d264963" executionId="f07f42ed-336b-47d9-9ed1-9fb7d1805541" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8456010e-de9c-65ac-1901-82b15d7f7e24" executionId="959f424d-8b62-44d5-866b-574ff5293b31" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9593e186-3af0-cb17-e300-6aa7a27a5e27" executionId="95da47df-0302-4442-a72f-204d89b2ebb8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="58097eab-3b5f-c15b-f4dc-ca6e4d49a766" executionId="9f47f724-a8ee-419f-9fd8-57c268a4ee11" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="8" executed="8" passed="2" failed="6" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.28]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.08]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.11]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.14]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:05.14]       Expected: False&#xD;
+[xUnit.net 00:00:05.14]       Actual:   True&#xD;
+[xUnit.net 00:00:05.14]       Stack Trace:&#xD;
+[xUnit.net 00:00:05.14]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(49,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated)&#xD;
+[xUnit.net 00:00:05.14]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:05.14]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:05.14]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:05.15]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:05.15]       Expected: True&#xD;
+[xUnit.net 00:00:05.15]       Actual:   False&#xD;
+[xUnit.net 00:00:05.15]       Stack Trace:&#xD;
+[xUnit.net 00:00:05.15]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(50,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated)&#xD;
+[xUnit.net 00:00:05.15]            at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+[xUnit.net 00:00:05.15]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:05.15]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:05.15]       Expected: False&#xD;
+[xUnit.net 00:00:05.15]       Actual:   True&#xD;
+[xUnit.net 00:00:05.15]       Stack Trace:&#xD;
+[xUnit.net 00:00:05.15]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(49,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated)&#xD;
+[xUnit.net 00:00:05.15]            at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+[xUnit.net 00:00:05.15]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:05.15]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:05.15]       Expected: True&#xD;
+[xUnit.net 00:00:05.15]       Actual:   False&#xD;
+[xUnit.net 00:00:05.15]       Stack Trace:&#xD;
+[xUnit.net 00:00:05.15]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(50,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated)&#xD;
+[xUnit.net 00:00:05.15]            at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+[xUnit.net 00:00:05.15]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:05.15]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:05.15]       Expected: False&#xD;
+[xUnit.net 00:00:05.15]       Actual:   True&#xD;
+[xUnit.net 00:00:05.15]       Stack Trace:&#xD;
+[xUnit.net 00:00:05.15]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(60,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(Double shift, Boolean separated)&#xD;
+[xUnit.net 00:00:05.15]            at InvokeStub_NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(Object, Span`1)&#xD;
+[xUnit.net 00:00:05.15]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:05.15]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:05.15]       Expected: False&#xD;
+[xUnit.net 00:00:05.15]       Actual:   True&#xD;
+[xUnit.net 00:00:05.15]       Stack Trace:&#xD;
+[xUnit.net 00:00:05.15]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(36,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.RotatedOverlappingBoxesCannotReceiveATranslationOnlySeparationCertificate()&#xD;
+[xUnit.net 00:00:05.15]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:05.15]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:05.15]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:05.16]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:16:14.8151097+08:00">
+        <Text>[xUnit.net 00:00:05.14]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 5.5000000499999997, angle: 90, separated: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:16:14.8153631+08:00">
+        <Text>[xUnit.net 00:00:05.15]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 6, angle: 90, separated: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:16:14.8154381+08:00">
+        <Text>[xUnit.net 00:00:05.15]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 3, angle: 90, separated: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:16:14.8157159+08:00">
+        <Text>[xUnit.net 00:00:05.15]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 5.5000001999999997, angle: 90, separated: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:16:14.8159247+08:00">
+        <Text>[xUnit.net 00:00:05.15]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(shift: 3, separated: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:16:14.8162362+08:00">
+        <Text>[xUnit.net 00:00:05.15]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.RotatedOverlappingBoxesCannotReceiveATranslationOnlySeparationCertificate [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

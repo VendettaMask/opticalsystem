@@ -1,0 +1,20 @@
+{
+  "ZOSAPI.SystemData.IWavelengths": [
+    "ZOSAPI.SystemData.IWavelength GetWavelength(Int32)",
+    "ZOSAPI.SystemData.IWavelength AddWavelength(Double, Double)",
+    "Boolean RemoveWavelength(Int32)",
+    "Boolean SelectWavelengthPreset(ZOSAPI.SystemData.WavelengthPreset)",
+    "Boolean GaussianQuadrature(Double, Double, ZOSAPI.SystemData.QuadratureSteps)"
+  ],
+  "ZOSAPI.SystemData.IWavelength": [
+    "Void MakePrimary()"
+  ],
+  "ZOSAPI.Editors.NCE.ISCS_SystemWavelengths": [],
+  "ZOSAPI.Analysis.Settings.IAS_Wavelength": [
+    "Int32 GetWavelengthNumber()",
+    "ZOSAPI.Analysis.IMessage SetWavelengthNumber(Int32)",
+    "ZOSAPI.Analysis.IMessage UseAllWavelengths()"
+  ],
+  "ZOSAPI.Analysis.Settings.Materials.IAS_InternalTransmissionvsWavelength": [],
+  "ZOSAPI.Analysis.Settings.Coatings.IAS_RTA_Wavelength": []
+}

@@ -1,0 +1,57 @@
+VSTest 版本 18.6.0 (x64)
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:05.86]     OpticalSystemDesign.Tests.NonSequentialSlideTests.OriginalFullMillionRaySceneEditsAndReopensWithIdenticalDetectorPixelsAndLedger [FAIL]
+[xUnit.net 00:00:05.92]     OpticalSystemDesign.Tests.NonSequentialSlideTests.EmbeddedBitmapAndFullSpectrumMatchAllIndependentNativeMonochromaticControls [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialSlideTests.OriginalFullMillionRaySceneEditsAndReopensWithIdenticalDetectorPixelsAndLedger [39 ms]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: 1000000
+Actual:   10000000
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialSlideTests.OriginalFullMillionRaySceneEditsAndReopensWithIdenticalDetectorPixelsAndLedger() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialSlideTests.cs:line 69
+--- End of stack trace from previous location ---
+  失败 OpticalSystemDesign.Tests.NonSequentialSlideTests.EmbeddedBitmapAndFullSpectrumMatchAllIndependentNativeMonochromaticControls [5 ms]
+  错误消息:
+   Assert.InRange() Failure: Value not in range
+Range:  (0 - 9.9999999999999998E-13)
+Actual: 0.60392156862745094
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialSlideTests.EmbeddedBitmapAndFullSpectrumMatchAllIndependentNativeMonochromaticControls() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialSlideTests.cs:line 34
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  标准输出消息:
+ 80 independent native monochromatic controls: maximum 0.60392156862745094 W
+
+
+[xUnit.net 00:00:10.68]     OpticalSystemDesign.Tests.NonSequentialSlideEditorTests.OriginalSlideEditorDrawsAllObjectsAndKeepsMaskAndScatterEditsOnReopen [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialSlideEditorTests.OriginalSlideEditorDrawsAllObjectsAndKeepsMaskAndScatterEditsOnReopen [4 s]
+  错误消息:
+   System.IO.InvalidDataException : 光线数据库分段对象或数值无效。
+  堆栈跟踪:
+     at OpticalSystemDesign.Core.NonSequential.NonSequentialRayDatabaseReader.ValidateBranch(NonSequentialRayBranch branch, HashSet`1 objects, String bsdfProtocol, Boolean bulkEvents) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialRayDatabase.cs:line 608
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialRayDatabaseReader.ReadChunkLocked(ChunkIndex entry) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialRayDatabase.cs:line 543
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialRayDatabaseReader.ReadChunk(ChunkIndex entry) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialRayDatabase.cs:line 518
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialRayDatabaseReader.ReadBranches(NonSequentialPathFilter filter, Int32 maximumCount)+MoveNext() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialRayDatabase.cs:line 319
+   at OpticalSystemDesign.Application.Services.NonSequentialResultSession.LoadLayoutBranches(NonSequentialDocument document, Boolean includeStale, Int32 maximumCount, MaterialRegistry materials) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialAnalysisSession.cs:line 203
+   at OpticalSystemDesign.Application.Services.VisualizationService.<>c__DisplayClass7_0.<BuildNonSequentialSceneWorkerAsync>b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\VisualizationService.cs:line 170
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Application.Services.VisualizationService.BuildNonSequentialSceneWorkerAsync(Optic optic, NonSequentialDocument document, Int64 sourceRevision, OpticalDocumentSnapshot summary, VisualizationRequestDto request, CancellationTokenSource linked, NonSequentialLayoutSession layoutSession) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\VisualizationService.cs:line 158
+   at OpticalSystemDesign.Tests.NonSequentialSlideEditorTests.<>c.<<OriginalSlideEditorDrawsAllObjectsAndKeepsMaskAndScatterEditsOnReopen>b__0_0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialSlideEditorTests.cs:line 45
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialSlideEditorTests.OriginalSlideEditorDrawsAllObjectsAndKeepsMaskAndScatterEditsOnReopen() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialSlideEditorTests.cs:line 21
+--- End of stack trace from previous location ---
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-08\remaining-25-edge\slide-first.trx
+
+失败!  - 失败:     3，通过:     4，已跳过:     0，总计:     7，持续时间: 4 s - OpticalSystemDesign.Tests.dll (net10.0)

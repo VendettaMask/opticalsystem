@@ -135,14 +135,17 @@ public sealed class NonSequentialGaussianScatteringTests(Xunit.Abstractions.ITes
         Assert.Equal(.25, face.Survival); Assert.Equal(.01, face.SigmaP); Assert.Equal(.25, face.SigmaQ);
         Assert.Equal(.05, face.UnusedParameter4); Assert.Equal(.25, face.UnusedParameter5);
         var trace = new NonSequentialDocumentTracer().Trace(imported.Document, Optic.CreateBlank().Materials);
-        Assert.Equal(.5, trace.EnergyBalance.EscapedPowerWatts, 12);
-        Assert.Equal(1.5, trace.EnergyBalance.AbsorbedPowerWatts, 12);
+        // This minimal fixture uses Core's unpolarized-power setting. Imported
+        // MIRROR now carries its documented thick aluminium substrate.
+        var reflection=(Math.Pow(1-.7,2)+49)/(Math.Pow(1+.7,2)+49);
+        Assert.Equal(.5*reflection, trace.EnergyBalance.EscapedPowerWatts, 12);
+        Assert.Equal(2-.5*reflection, trace.EnergyBalance.AbsorbedPowerWatts, 12);
         using var files = new CameraSensorFileTests.TemporaryFiles();
         var path = files.Path("gaussian-model.staropt");
         await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()], 0, NonSequentialDocument: imported.Document), path);
         var restored = (await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;
         Assert.Equal(JsonSerializer.Serialize(gaussian), JsonSerializer.Serialize(restored.Objects[1].Parameters.GaussianScattering));
-        RejectDowngrade(path);
+        RejectDowngrade(path,62);
         Assert.False(ZemaxNonSequentialReader.Parse(text.Replace("NSCS 2 0 4 1 0 1", "NSCS 2 0 4 .5 0 1")).CanApply);
         Assert.False(ZemaxNonSequentialReader.Parse(text.Replace("NSCS 2 0 4 1 0 1", "NSCS 2 0 4 1 0 2")).CanApply);
         Assert.True(ZemaxNonSequentialReader.Parse(text.Replace("NSCS 2 0 4 1 0 1", "NSCS 2 0 4 0 0 2")).CanApply);
@@ -185,7 +188,7 @@ public sealed class NonSequentialGaussianScatteringTests(Xunit.Abstractions.ITes
         var again = new NonSequentialDocumentTracer().Trace((await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!,
             Optic.CreateBlank().Materials, new(RayCountOverride: 128));
         Assert.Equal(JsonSerializer.Serialize(trace.Detectors), JsonSerializer.Serialize(again.Detectors));
-        RejectDowngrade(path);
+        RejectDowngrade(path,63);
         saved.TraceSettings = saved.TraceSettings with { TraceSurfaceScattering = true };
         Assert.Throws<InvalidDataException>(saved.Validate);
     }
@@ -219,8 +222,9 @@ public sealed class NonSequentialGaussianScatteringTests(Xunit.Abstractions.ITes
             d => d.Blocking && d.Message.Contains("网格面不存在"));
         var mixed = NonSequentialExampleCatalog.Examples.Single(e => e.RelativePath == "Scattering/Mixed Lambertian Gaussian Specular Scattering.ZMX");
         var imported = ZemaxNonSequentialReader.Read(mixed.FilePath);
-        Assert.False(imported.CanApply);
-        Assert.Contains(imported.Diagnostics, d => d.Blocking && d.Message.Contains("零向量"));
+        Assert.True(imported.CanApply, string.Join("\n", imported.Diagnostics));
+        Assert.Equal(new OpticalSystemDesign.Core.Backend.Vector3D(0,0,1),
+            Assert.IsType<SourceRayParameters>(imported.Document!.Objects.First().Parameters).Direction);
         var modified = ZemaxZmxReader.Decode(File.ReadAllBytes(mixed.FilePath)).Replace("Gaussian_XY.DLL", "Unimplemented.DLL");
         Assert.Contains(ZemaxNonSequentialReader.Parse(modified).Diagnostics,
             d => d.Blocking && d.Code == "UnmappedObjectRecord");

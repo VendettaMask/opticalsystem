@@ -15,6 +15,56 @@ namespace OpticalSystemDesign.Tests;
 public sealed class ImageSimulationSamplingTests
 {
     [Fact]
+    public async Task AfocalPsfGridUsesTheCapturedPixelOriginInEveryRgbBand()
+    {
+        var optic=await new ZemaxZmxImporter().ImportFileAsync(Path.Combine(ProductDependencyArchitectureTests.RepositoryRoot(),
+            "src/OpticalSystemDesign.App/Assets/SequentialExamples/Afocal/Binocular_System.ZMX"));
+        var raster=ImageSimulationEngine.RenderPsfGrid(optic,new()
+        {ImageWidth=640,ImageHeight=480,FieldHeight=2.1213203,Padding=0,NumRays=32,PsfSize=32,
+            PsfGridRows=3,PsfGridColumns=3,AberrationMode="Geometric",UseRelativeIllumination=true});
+        for(var c=0;c<3;c++)
+        {
+            var peak=(from y in Enumerable.Range(160,160) from x in Enumerable.Range(213,213)
+                select (X:x,Y:y,Value:raster[c,y,x])).MaxBy(v=>v.Value);
+            // Independent RGB PSF-grid capture: center field peaks at (319,240).
+            Assert.Equal((319,240),(peak.X,peak.Y));
+        }
+    }
+
+    [Fact]
+    public void GeometricBudgetCountsBinnedRaysAndStillRejectsUnexecutedOrExcessiveWork()
+    {
+        var source=new RgbImage(new double[3,480,640]);
+        ImageSimulationConfig Config(string mode,int rays=128,int rows=3,int columns=3)=>new()
+        {Padding=0,NumRays=rays,PsfSize=32,PsfGridRows=rows,PsfGridColumns=columns,Components=3,AberrationMode=mode};
+        AnalysisResourceLimits.ValidateImageSimulation(source,Config("Geometric"),angularImageSpace:true);
+        Assert.Throws<ArgumentOutOfRangeException>(()=>AnalysisResourceLimits.ValidateImageSimulation(source,Config("Diffraction"),angularImageSpace:true));
+        Assert.Throws<ArgumentOutOfRangeException>(()=>AnalysisResourceLimits.ValidatePsfConfiguration(Config("Geometric",512,15,15)));
+        Assert.Throws<ArgumentOutOfRangeException>(()=>AnalysisResourceLimits.ValidateImageSimulation(
+            new RgbImage(new double[3,1025,1025]),Config("Geometric"),angularImageSpace:true));
+    }
+
+    [Fact]
+    public void DetectorOutputHasItsOwnBudgetWithoutChangingSourceOrConvolutionLimits()
+    {
+        ImageSimulationConfig Config(int width = 1280, int height = 960, int oversampling = 1) =>
+            new() { OutputWidth = width, OutputHeight = height, Oversampling = oversampling, Padding = 0 };
+        var config = Config();
+        Assert.Equal((640, 480, 1280, 960), AnalysisResourceLimits.ResolveImageSimulationDimensions(640, 480, config));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            AnalysisResourceLimits.ResolveImageSimulationDimensions(1025, 1025, config));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            AnalysisResourceLimits.ResolveImageSimulationDimensions(640, 480,
+                Config(oversampling: 2)));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            AnalysisResourceLimits.ResolveImageSimulationDimensions(640, 480,
+                Config(2048, 1025)));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            AnalysisResourceLimits.ResolveImageSimulationDimensions(640, 480,
+                Config(4097, 1)));
+    }
+
+    [Fact]
     public async Task NativeFineBarsRemainFullResolutionWithTheOriginalDetectorAndAllThreeFields()
     {
         var root=ProductDependencyArchitectureTests.RepositoryRoot();

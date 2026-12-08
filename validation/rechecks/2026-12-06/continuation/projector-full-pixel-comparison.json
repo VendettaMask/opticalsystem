@@ -1,0 +1,82 @@
+[
+  {
+    "stage": "beforeMaterialFreeze",
+    "detector": 4,
+    "units": "lumen",
+    "sourceRays": 1000000,
+    "maximumPixelDifference": 0.22710438123948773,
+    "meanAbsolutePixelDifference": 0.028649037985757787,
+    "maximumPixel": [
+      45,
+      41
+    ],
+    "coreTotal": 7764.269999999996,
+    "nativeTotal": 7763.130000000002,
+    "totalDifference": 1.139999999993961,
+    "nativeHits": 3105252,
+    "coreHits": 3105708,
+    "equivalentLaunches": false,
+    "numericalParityCertified": false,
+    "coreAssemblySha256": "14FA65BD65FAE7FDC22A90AE3BCE4F929938CC85806740D03922862348BB1592"
+  },
+  {
+    "stage": "beforeMaterialFreeze",
+    "detector": 7,
+    "units": "lumen",
+    "sourceRays": 1000000,
+    "maximumPixelDifference": 0.22049894496860656,
+    "meanAbsolutePixelDifference": 0.01845546605920396,
+    "maximumPixel": [
+      36,
+      63
+    ],
+    "coreTotal": 7045.359999999999,
+    "nativeTotal": 7046.740000000002,
+    "totalDifference": 1.3800000000028376,
+    "nativeHits": 2818696,
+    "coreHits": 2818144,
+    "equivalentLaunches": false,
+    "numericalParityCertified": false,
+    "coreAssemblySha256": "14FA65BD65FAE7FDC22A90AE3BCE4F929938CC85806740D03922862348BB1592"
+  },
+  {
+    "stage": "afterMaterialFreeze",
+    "detector": 4,
+    "units": "lumen",
+    "sourceRays": 1000000,
+    "maximumPixelDifference": 0.22710438123948773,
+    "meanAbsolutePixelDifference": 0.028649037985757787,
+    "maximumPixel": [
+      45,
+      41
+    ],
+    "coreTotal": 7764.269999999996,
+    "nativeTotal": 7763.130000000002,
+    "totalDifference": 1.139999999993961,
+    "nativeHits": 3105252,
+    "coreHits": 3105708,
+    "equivalentLaunches": false,
+    "numericalParityCertified": false,
+    "coreAssemblySha256": "9727F74E840FFBE7C1B36A21C895A516236CB1A5DF8ED3FA15153356A055C550"
+  },
+  {
+    "stage": "afterMaterialFreeze",
+    "detector": 7,
+    "units": "lumen",
+    "sourceRays": 1000000,
+    "maximumPixelDifference": 0.22065257261529236,
+    "meanAbsolutePixelDifference": 0.01845552445956013,
+    "maximumPixel": [
+      63,
+      36
+    ],
+    "coreTotal": 7045.3499999999985,
+    "nativeTotal": 7046.740000000002,
+    "totalDifference": 1.390000000003056,
+    "nativeHits": 2818696,
+    "coreHits": 2818140,
+    "equivalentLaunches": false,
+    "numericalParityCertified": false,
+    "coreAssemblySha256": "9727F74E840FFBE7C1B36A21C895A516236CB1A5DF8ED3FA15153356A055C550"
+  }
+]

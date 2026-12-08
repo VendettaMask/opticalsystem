@@ -1,0 +1,127 @@
+VSTest 版本 18.6.0 (x64)
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)
+[xUnit.net 00:00:01.18]   Discovering: OpticalSystemDesign.Tests
+[xUnit.net 00:00:08.40]   Discovered:  OpticalSystemDesign.Tests
+[xUnit.net 00:00:08.52]   Starting:    OpticalSystemDesign.Tests
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.DirectBasisDisablesNonStopAperturesButRetainsTheStopMask [135 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.NoAberrationOrIlluminationDoesNotInventABlackBorder [14 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.SimulationRejectsUnsafeDistortionSettingsBeforeTracing(grid: 0, degree: 1) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.SimulationRejectsUnsafeDistortionSettingsBeforeTracing(grid: 3, degree: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.SimulationRejectsUnsafeDistortionSettingsBeforeTracing(grid: 3, degree: 200) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.SimulationRejectsUnsafeDistortionSettingsBeforeTracing(grid: 3, degree: -1) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.SimulationRejectsUnsafeDistortionSettingsBeforeTracing(grid: 65536, degree: 1) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.SimulationRejectsUnsafeDistortionSettingsBeforeTracing(grid: -1, degree: 1) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.SimulationRejectsUnsafeDistortionSettingsBeforeTracing(grid: 2147483647, degree: 1) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.SimulationRejectsUnsafeDistortionSettingsBeforeTracing(grid: 3, degree: 2147483647) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.WarpTreatsExtremeOutsideCoordinatesAsBlackRatherThanOverflowingInterpolation [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.DirectDistortionEntryRejectsTheOverflowingGrid [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.SingletonWarpDoesNotExtendOutsideTheFieldOrAcceptNonfiniteCoordinates [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.UnsupportedPolarizationCannotSilentlyReturnAScalarImage(mode: "Geometric", illumination: False) [17 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.UnsupportedPolarizationCannotSilentlyReturnAScalarImage(mode: "None", illumination: True) [1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.UnsupportedPolarizationCannotSilentlyReturnAScalarImage(mode: "Diffraction", illumination: False) [2 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.IdentityWarpPreservesEveryPixelIncludingEdges(height: 3, width: 4) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.IdentityWarpPreservesEveryPixelIncludingEdges(height: 1, width: 4) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.IdentityWarpPreservesEveryPixelIncludingEdges(height: 1, width: 1) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.IdentityWarpPreservesEveryPixelIncludingEdges(height: 3, width: 1) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.GeometricPsfUsesSharedPolarizedRayPower(unpolarized: False, reference: "centroid") [15 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.GeometricPsfUsesSharedPolarizedRayPower(unpolarized: True, reference: "chief") [6 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.GeometricPsfUsesSharedPolarizedRayPower(unpolarized: False, reference: "chief") [10 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.ExternalModeUsesTheSelectedFileInTheRealRuntime(extension: "jpeg") [241 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.ExternalModeUsesTheSelectedFileInTheRealRuntime(extension: "bmp") [17 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.ExternalModeUsesTheSelectedFileInTheRealRuntime(extension: "png") [16 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.ExternalModeUsesTheSelectedFileInTheRealRuntime(extension: "jpg") [5 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationSamplingTests.ImageProgressReportsCompletedPhasesAndCancellationRestoresTheObserver [340 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationSamplingTests.FixedDetectorPitchIsIndependentOfSourceAndCentersOnTheSelectedField(center: 0) [4 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationSamplingTests.FixedDetectorPitchIsIndependentOfSourceAndCentersOnTheSelectedField(center: 0.40000000000000002) [3 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.RuntimeExportsRealSupportedFormatsThatCanBeReadBack(extension: "png", magic: "89504E47") [144 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.RuntimeExportsRealSupportedFormatsThatCanBeReadBack(extension: "bmp", magic: "424D") [132 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.TransparentPngIsStillCompositedAgainstBlack [22 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.InvalidAndOverBudgetInputIsRejectedAndReleased(kind: "large-dimensions") [131 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.InvalidAndOverBudgetInputIsRejectedAndReleased(kind: "large-file") [6 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.InvalidAndOverBudgetInputIsRejectedAndReleased(kind: "tiny") [20 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.InvalidAndOverBudgetInputIsRejectedAndReleased(kind: "invalid") [24 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.LoadRgbReadsSupportedFilesAndReleasesTheirHandles(extension: "jpeg") [15 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.LoadRgbReadsSupportedFilesAndReleasesTheirHandles(extension: "png") [9 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.LoadRgbReadsSupportedFilesAndReleasesTheirHandles(extension: "bmp") [11 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.LoadRgbReadsSupportedFilesAndReleasesTheirHandles(extension: "jpg") [11 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.InvalidRasterCannotReplaceExistingOutput(extension: "png") [13 ms]
+[xUnit.net 00:00:09.67]     OpticalSystemDesign.Tests.ImageSimulationSamplingTests.DetectorOutputHasItsOwnBudgetWithoutChangingSourceOrConvolutionLimits [FAIL]
+[xUnit.net 00:00:09.67]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:09.67]       Expected: Tuple (640, 480, 1280, 960)
+[xUnit.net 00:00:09.67]       Actual:   Tuple (672, 512, 1280, 960)
+[xUnit.net 00:00:09.67]       Stack Trace:
+[xUnit.net 00:00:09.67]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ImageSimulationSamplingTests.cs(23,0): at OpticalSystemDesign.Tests.ImageSimulationSamplingTests.DetectorOutputHasItsOwnBudgetWithoutChangingSourceOrConvolutionLimits()
+[xUnit.net 00:00:09.67]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:09.67]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:09.67]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.InvalidRasterCannotReplaceExistingOutput(extension: "bmp") [8 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationSamplingTests.AchromaticScalarIlluminationMatchesIndependentBandsWithFewerRealTraces [710 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationSamplingTests.SpectralReuseRechecksMaterialsCoatingsAndAbsorptionAfterMutation [1 ms]
+  失败 OpticalSystemDesign.Tests.ImageSimulationSamplingTests.DetectorOutputHasItsOwnBudgetWithoutChangingSourceOrConvolutionLimits [13 ms]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: Tuple (640, 480, 1280, 960)
+Actual:   Tuple (672, 512, 1280, 960)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ImageSimulationSamplingTests.DetectorOutputHasItsOwnBudgetWithoutChangingSourceOrConvolutionLimits() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ImageSimulationSamplingTests.cs:line 23
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  已通过 OpticalSystemDesign.Tests.ImageSimulationSamplingTests.SourceAtTheOuterFieldRetainsBothHalvesWithoutChangingThePrescription [4 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationSamplingTests.SourceConvolutionAndDetectorSamplingHaveIndependentDimensions [1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.BuiltInModeIgnoresRetainedValidOrMissingExternalPaths(explicitMode: True, missingFile: False) [282 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.BuiltInModeIgnoresRetainedValidOrMissingExternalPaths(explicitMode: True, missingFile: True) [142 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.BuiltInModeIgnoresRetainedValidOrMissingExternalPaths(explicitMode: False, missingFile: True) [132 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.BuiltInModeIgnoresRetainedValidOrMissingExternalPaths(explicitMode: False, missingFile: False) [207 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.ExternalModeDoesNotSilentlyFallBackAndPreservesExistingOutput(input: " ") [9 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.ExternalModeDoesNotSilentlyFallBackAndPreservesExistingOutput(input: "") [8 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.ExternalModeDoesNotSilentlyFallBackAndPreservesExistingOutput(input: "missing.png") [9 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.BmpHasRealHeadersRowPaddingBgrChannelsAndBottomUpRows(width: 5, height: 2) [47 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.BmpHasRealHeadersRowPaddingBgrChannelsAndBottomUpRows(width: 4, height: 2) [8 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.BmpHasRealHeadersRowPaddingBgrChannelsAndBottomUpRows(width: 3, height: 2) [14 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.BmpHasRealHeadersRowPaddingBgrChannelsAndBottomUpRows(width: 2, height: 3) [9 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.BmpHasRealHeadersRowPaddingBgrChannelsAndBottomUpRows(width: 1, height: 1) [18 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.LossyOutputIsRejectedWithoutReplacingAnyExistingFile(extension: "jpg") [13 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.LossyOutputIsRejectedWithoutReplacingAnyExistingFile(extension: "jpeg") [10 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.LossyOutputIsRejectedWithoutReplacingAnyExistingFile(extension: "webp") [24 ms]
+  已通过 OpticalSystemDesign.Tests.ImageFileRepairTests.SwitchingModesDoesNotRequireDeletingTheRetainedPath [104 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.IlluminationGridUsesTheSharedSystemPolarizationPower(unpolarized: False) [5 s]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationSamplingTests.AnUnresolvedWorkingPupilUsesTheDisclosedRealGeometricPsfFallback [8 s]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationSamplingTests.NativeFineBarsRemainFullResolutionWithTheOriginalDetectorAndAllThreeFields [159 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.IlluminationGridUsesTheSharedSystemPolarizationPower(unpolarized: True) [4 s]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.DiffractionPsfForwardsPolarizationToSharedHuygens(unpolarized: True) [134 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.DiffractionPsfForwardsPolarizationToSharedHuygens(unpolarized: False) [108 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.SupportedDistortionBoundaryRemainsAvailable [99 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.DirectDistortionRejectsInvalidOutputDimensions(height: 16, width: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.DirectDistortionRejectsInvalidOutputDimensions(height: 4096, width: 4096) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.DirectDistortionRejectsInvalidOutputDimensions(height: 0, width: 16) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.PsfCoefficientRowsRunFromHighFieldToLowField(relative: "Image Simulation/Example 1, A singlet eyepiece.ZMX", rows: 3, center: 0.90000000000000002, pixelPitch: 1) [71 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.PsfCoefficientRowsRunFromHighFieldToLowField(relative: "Image Simulation/Example 1, A singlet eyepiece.ZMX", rows: 3, center: -0.90000000000000002, pixelPitch: 1) [72 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.PsfCoefficientRowsRunFromHighFieldToLowField(relative: "Objectives/Double Gauss 28 degree field.zmx", rows: 3, center: 0.5, pixelPitch: 0.01) [45 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.PsfCoefficientRowsRunFromHighFieldToLowField(relative: "Objectives/Double Gauss 28 degree field.zmx", rows: 3, center: -0.90000000000000002, pixelPitch: 0.01) [34 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.PsfCoefficientRowsRunFromHighFieldToLowField(relative: "Objectives/Double Gauss 28 degree field.zmx", rows: 2, center: 0.5, pixelPitch: 0.01) [24 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.PsfCoefficientRowsRunFromHighFieldToLowField(relative: "Objectives/Double Gauss 28 degree field.zmx", rows: 3, center: 0.90000000000000002, pixelPitch: 0.01) [33 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.DistortionBudgetIncludesAllWavelengths [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.DirectDistortionEntryUsesTheSameEarlyLimits(grid: 0, degree: 1) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.DirectDistortionEntryUsesTheSameEarlyLimits(grid: 3, degree: 200) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.DirectDistortionEntryUsesTheSameEarlyLimits(grid: 2147483647, degree: 2147483647) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.ProductSwitchesChangeTheComputedRasterNotJustTheMetadata(setting: "UsePolarization", masked: False) [278 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.ProductSwitchesChangeTheComputedRasterNotJustTheMetadata(setting: "ApplyFixedApertures", masked: True) [4 s]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.DistortionHonorsCancellationBeforeTracing [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.PolarizationChangesThePhysicalIlluminationImage [47 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.WarpRetainsFlipInterpolationAndRealZeroPadding [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.ImageSimulationRepairTests.DisablingFixedAperturesMatchesRemovalWithoutMutatingTheSourceOrItsCache [4 s]
+  已通过 OpticalSystemDesign.Tests.SequentialExampleWorkspaceTests.FullResolutionAngularImageMatchesReferenceAcrossTheFrame(name: "Binocular_System", height: "2.1213203", meanLimit: 2.7000000000000002, borderLimit: 3, rightEdgeLimit: 2.5) [5 s]
+  已通过 OpticalSystemDesign.Tests.SequentialExampleWorkspaceTests.FullResolutionAngularImageMatchesReferenceAcrossTheFrame(name: "Beam Expander", height: "0.1", meanLimit: 0.90000000000000002, borderLimit: 1.1000000000000001, rightEdgeLimit: 3) [5 s]
+[xUnit.net 00:01:44.23]   Finished:    OpticalSystemDesign.Tests
+  已通过 OpticalSystemDesign.Tests.SequentialExampleWorkspaceTests.TiltedImagePlaneProducesTwoIndependentRastersFromThePackagedInputs [1 m 3 s]
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-05\software-repair\image-first.trx
+
+测试运行失败。
+测试总数: 93
+     通过数: 92
+     失败数: 1
+总时间: 1.7449 分钟

@@ -1,0 +1,492 @@
+{
+  "sourceFilesAudited": 106,
+  "pureNscCount": 64,
+  "executablePureNsc": 40,
+  "remainingUnsupported": 24,
+  "allOriginalBytesPreserved": true,
+  "fullCoreSourceRays": 30000000,
+  "coreReopenMaximumPixelError": 0,
+  "pairedControls": 5,
+  "pairedMaximum": {
+    "position": 1.4210854715202004e-14,
+    "direction": 3.3306690738754696e-16,
+    "path": 2.842170943040401e-14,
+    "power": 1.3877787807814457e-17
+  },
+  "latestDistinctTests": 113,
+  "latestPassed": 113,
+  "images": [
+    {
+      "file": "Binocular_System",
+      "referenceSha256": "0e9d2ad9b51215a5588ee0f0ca85d6919108aa7425a6ec3ba8937b981092b9f8",
+      "numericalParityCertified": false,
+      "before": {
+        "maximum": 183,
+        "mae": 2.324516059027778,
+        "right16Mae": 2.116927083333333,
+        "pixelsCompared": 307200,
+        "channelsCompared": 921600,
+        "peaks": [
+          {
+            "x": 638,
+            "y": 245,
+            "channel": "B",
+            "actual": 183,
+            "reference": 0
+          },
+          {
+            "x": 638,
+            "y": 248,
+            "channel": "B",
+            "actual": 183,
+            "reference": 0
+          },
+          {
+            "x": 638,
+            "y": 249,
+            "channel": "B",
+            "actual": 183,
+            "reference": 0
+          }
+        ]
+      },
+      "current": {
+        "maximum": 183,
+        "mae": 2.324516059027778,
+        "right16Mae": 2.116927083333333,
+        "pixelsCompared": 307200,
+        "channelsCompared": 921600,
+        "peaks": [
+          {
+            "x": 638,
+            "y": 245,
+            "channel": "B",
+            "actual": 183,
+            "reference": 0
+          },
+          {
+            "x": 638,
+            "y": 248,
+            "channel": "B",
+            "actual": 183,
+            "reference": 0
+          },
+          {
+            "x": 638,
+            "y": 249,
+            "channel": "B",
+            "actual": 183,
+            "reference": 0
+          }
+        ]
+      },
+      "completePhotoUnchanged": true
+    },
+    {
+      "file": "Beam Expander",
+      "referenceSha256": "448428da137df5e0dbd4c00dacde6a0772dd8cd5a6f33390d128e0ac7b12198b",
+      "numericalParityCertified": false,
+      "before": {
+        "maximum": 92,
+        "mae": 0.6190212673611111,
+        "right16Mae": 2.6389756944444445,
+        "pixelsCompared": 307200,
+        "channelsCompared": 921600,
+        "peaks": [
+          {
+            "x": 639,
+            "y": 204,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 205,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 206,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 207,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 208,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 209,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 210,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 211,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 212,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 213,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 214,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 215,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 216,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 217,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          }
+        ]
+      },
+      "current": {
+        "maximum": 92,
+        "mae": 0.6190212673611111,
+        "right16Mae": 2.6389756944444445,
+        "pixelsCompared": 307200,
+        "channelsCompared": 921600,
+        "peaks": [
+          {
+            "x": 639,
+            "y": 204,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 205,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 206,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 207,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 208,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 209,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 210,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 211,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 212,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 213,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 214,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 215,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 216,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          },
+          {
+            "x": 639,
+            "y": 217,
+            "channel": "G",
+            "actual": 92,
+            "reference": 0
+          }
+        ]
+      },
+      "completePhotoUnchanged": true
+    }
+  ],
+  "completeUserRequest": false
+}
+[
+  {
+    "stage": "original",
+    "reference": "sameServer",
+    "units": "watts",
+    "pixelsCompared": 40000,
+    "declaredSourceRaysPerEngine": 10000000,
+    "maximumPixelError": 4.633850421072497e-06,
+    "mae": 5.070661502805284e-07,
+    "maximumPixel": [
+      122,
+      192
+    ],
+    "coreTotal": 0.32737734562091503,
+    "nativeTotal": 0.3269776301960785,
+    "totalError": 0.000399715424836522,
+    "coreHits": 6355397,
+    "nativeHits": 6351247.0,
+    "nativeStatus": {
+      "succeeded": true,
+      "sourceEnergy": 1.0,
+      "deadRayErrors": 0.0,
+      "deadRayThreshold": 0.0,
+      "message": "None",
+      "split": false,
+      "polarized": false,
+      "scatter": true,
+      "referenceEligible": true
+    },
+    "nativeCompletedLaunchCountVerified": false,
+    "equivalentLaunches": false,
+    "numericalParityCertified": false
+  },
+  {
+    "stage": "edited",
+    "reference": "sameServer",
+    "units": "watts",
+    "pixelsCompared": 40000,
+    "declaredSourceRaysPerEngine": 10000000,
+    "maximumPixelError": 1.2017829873578314e-05,
+    "mae": 3.1672336667534077e-06,
+    "maximumPixel": [
+      39,
+      5
+    ],
+    "coreTotal": 0.3266756403921568,
+    "nativeTotal": 0.19999287777777777,
+    "totalError": 0.12668276261437902,
+    "coreHits": 6355403,
+    "nativeHits": 3891579.0,
+    "nativeStatus": {
+      "succeeded": true,
+      "sourceEnergy": 1.0,
+      "deadRayErrors": 6.496732026143788e-08,
+      "deadRayThreshold": 0.0,
+      "message": "None",
+      "split": false,
+      "polarized": false,
+      "scatter": true,
+      "referenceEligible": false
+    },
+    "nativeCompletedLaunchCountVerified": false,
+    "equivalentLaunches": false,
+    "numericalParityCertified": false
+  },
+  {
+    "stage": "reopened",
+    "reference": "sameServer",
+    "units": "watts",
+    "pixelsCompared": 40000,
+    "declaredSourceRaysPerEngine": 10000000,
+    "maximumPixelError": 4.907081692439101e-06,
+    "mae": 5.091411988715729e-07,
+    "maximumPixel": [
+      90,
+      13
+    ],
+    "coreTotal": 0.3266756403921568,
+    "nativeTotal": 0.32655828679738563,
+    "totalError": 0.00011735359477116347,
+    "coreHits": 6355403,
+    "nativeHits": 6351724.0,
+    "nativeStatus": {
+      "succeeded": true,
+      "sourceEnergy": 1.0,
+      "deadRayErrors": 0.0,
+      "deadRayThreshold": 0.0,
+      "message": "None",
+      "split": false,
+      "polarized": false,
+      "scatter": true,
+      "referenceEligible": true
+    },
+    "nativeCompletedLaunchCountVerified": false,
+    "equivalentLaunches": false,
+    "numericalParityCertified": false
+  },
+  {
+    "stage": "original",
+    "reference": "freshServer",
+    "units": "watts",
+    "pixelsCompared": 40000,
+    "declaredSourceRaysPerEngine": 10000000,
+    "maximumPixelError": 1.8166631281685643e-05,
+    "mae": 6.183206750013657e-06,
+    "maximumPixel": [
+      107,
+      6
+    ],
+    "coreTotal": 0.32737734562091503,
+    "nativeTotal": 0.08005027830065359,
+    "totalError": 0.24732706732026144,
+    "coreHits": 6355397,
+    "nativeHits": 1554768.0,
+    "nativeStatus": {
+      "succeeded": true,
+      "sourceEnergy": 1.0,
+      "errors": 6.509803921568629e-08,
+      "split": false,
+      "polarized": false,
+      "scatter": true
+    },
+    "nativeCompletedLaunchCountVerified": false,
+    "equivalentLaunches": false,
+    "numericalParityCertified": false
+  },
+  {
+    "stage": "edited",
+    "reference": "freshServer",
+    "units": "watts",
+    "pixelsCompared": 40000,
+    "declaredSourceRaysPerEngine": 10000000,
+    "maximumPixelError": 2.1407647225520215e-05,
+    "mae": 7.77638211111111e-06,
+    "maximumPixel": [
+      39,
+      5
+    ],
+    "coreTotal": 0.3266756403921568,
+    "nativeTotal": 0.015620355947712418,
+    "totalError": 0.31105528444444436,
+    "coreHits": 6355403,
+    "nativeHits": 303822.0,
+    "nativeStatus": {
+      "succeeded": true,
+      "sourceEnergy": 1.0,
+      "errors": 7.163398692810457e-08,
+      "split": false,
+      "polarized": false,
+      "scatter": true
+    },
+    "nativeCompletedLaunchCountVerified": false,
+    "equivalentLaunches": false,
+    "numericalParityCertified": false
+  },
+  {
+    "stage": "reopened",
+    "reference": "freshServer",
+    "units": "watts",
+    "pixelsCompared": 40000,
+    "declaredSourceRaysPerEngine": 10000000,
+    "maximumPixelError": 1.3466588748220077e-05,
+    "mae": 3.8018150155406244e-06,
+    "maximumPixel": [
+      39,
+      5
+    ],
+    "coreTotal": 0.3266756403921568,
+    "nativeTotal": 0.1746088466666667,
+    "totalError": 0.1520667937254901,
+    "coreHits": 6355403,
+    "nativeHits": 3398473.0,
+    "nativeStatus": {
+      "succeeded": true,
+      "sourceEnergy": 1.0,
+      "errors": 7.372549019607844e-08,
+      "split": false,
+      "polarized": false,
+      "scatter": true
+    },
+    "nativeCompletedLaunchCountVerified": false,
+    "equivalentLaunches": false,
+    "numericalParityCertified": false
+  }
+]

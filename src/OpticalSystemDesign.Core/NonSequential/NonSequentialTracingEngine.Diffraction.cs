@@ -6,7 +6,7 @@ namespace OpticalSystemDesign.Core.NonSequential;
 public sealed partial class NonSequentialDocumentTracer
 {
     private sealed record DiffractedRay(Vector3D Direction, double Fraction, bool Reflected, double Path, NonSequentialFieldState? Field);
-    private sealed record DiffractionPaths(IReadOnlyList<DiffractedRay> Rays, double AbsorbedFraction, double OmittedFraction);
+    private sealed record DiffractionPaths(IReadOnlyList<DiffractedRay> Rays, double AbsorbedFraction, double OmittedFraction, double DeclaredGainFraction);
 
     private static DiffractionPaths DiffractedPaths(NonSequentialDocument document, OpticalSurfaceHit surface, BranchState state,
         NonSequentialRuledGrating grating, Vector3D normal, double n1, double n2, Vector3D reflected, Vector3D transmitted,
@@ -14,8 +14,24 @@ public sealed partial class NonSequentialDocumentTracer
         NonSequentialSplittingMode splitting, Random random)
     {
         var rays = new List<DiffractedRay>();
+        var table = splitting != NonSequentialSplittingMode.None && grating.SplitByTable;
+        var incidentEfficiencies = table && grating.EfficienciesIncludeInterfaceLoss;
         var reflectedShare = reflection; var transmittedShare = transmission; var omitted = 0d;
-        if (splitting == NonSequentialSplittingMode.None && transmission > 0)
+        if (incidentEfficiencies)
+        {
+            // Imported efficiency tables already include the diffracting face's
+            // Fresnel loss. Applying the ordinary interface coefficients here
+            // again would remove power and suppress valid reflected orders.
+            reflectedShare = 1;
+            transmittedShare = Behavior(surface.Hit.Item) == NonSequentialSurfaceBehavior.Reflective ? 0 : 1;
+            var r = grating.Orders.Sum(o => o.Reflection); var t = transmittedShare * grating.Orders.Sum(o => o.Transmission);
+            if (splitting == NonSequentialSplittingMode.SimpleStochastic && r > 0 && t > 0)
+            {
+                if (random.NextDouble() < r / (r + t)) { reflectedShare = (r + t) / r; transmittedShare = 0; }
+                else { transmittedShare = (r + t) / t; reflectedShare = 0; }
+            }
+        }
+        else if (splitting == NonSequentialSplittingMode.None && transmission > 0)
         { omitted = reflection; reflectedShare = 0; }
         else if (splitting == NonSequentialSplittingMode.SimpleStochastic && reflection > 0 && transmission > 0)
         {
@@ -23,14 +39,15 @@ public sealed partial class NonSequentialDocumentTracer
             if (random.NextDouble() < reflection / total) { reflectedShare = total; transmittedShare = 0; }
             else { transmittedShare = total; reflectedShare = 0; }
         }
-        var table = splitting != NonSequentialSplittingMode.None && grating.SplitByTable;
         if (table)
         {
             foreach (var order in grating.Orders)
             { Add(order.Order, reflectedShare * order.Reflection, true); Add(order.Order, transmittedShare * order.Transmission, false); }
         }
         else { Add(grating.PrimaryOrder, reflectedShare, true); Add(grating.PrimaryOrder, transmittedShare, false); }
-        return new(rays, Math.Max(0, reflectedShare + transmittedShare - rays.Sum(r => r.Fraction)), omitted);
+        var outgoing = rays.Sum(r => r.Fraction);
+        return new(rays, Math.Max(0, (incidentEfficiencies ? 1 : reflectedShare + transmittedShare) - outgoing), omitted,
+            incidentEfficiencies ? Math.Max(0, outgoing - 1) : 0);
 
         void Add(int order, double fraction, bool reflectionPath)
         {
@@ -40,10 +57,10 @@ public sealed partial class NonSequentialDocumentTracer
             // Evanescent transmission at total internal reflection has no outgoing channel.
             if (!double.IsFinite(localDirection.Z)) return;
             var direction = Normalize(surface.WorldDirection(document, localDirection));
-            var field = reflectionPath ? reflectedField : transmittedField;
+            var field = incidentEfficiencies ? state.Field : reflectionPath ? reflectedField : transmittedField;
             if (field is not null)
             {
-                var previous = reflectionPath ? reflected : transmitted;
+                var previous = incidentEfficiencies ? state.Ray.Direction : reflectionPath ? reflected : transmitted;
                 var rotationNormal = previous + direction;
                 if (rotationNormal.Length < 1e-12) rotationNormal = normal;
                 field = field.Apply(previous, direction, Normalize(rotationNormal), Complex.One, Complex.One).State;

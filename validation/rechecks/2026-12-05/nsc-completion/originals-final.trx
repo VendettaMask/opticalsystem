@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="13f21190-6523-4ade-8310-50cd7f22732b" name="allen@DESKTOP-SET3SNR 2026-12-05 18:05:12" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-05T18:05:12.1448552+08:00" queuing="2026-12-05T18:05:12.1448554+08:00" start="2026-12-05T18:05:03.5580400+08:00" finish="2026-12-05T18:17:22.2832001+08:00" />
+  <TestSettings name="default" id="43f4ac5e-47ef-4e6b-b915-c2908385bced">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-05_18_05_12" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="06a1d974-fcb1-4041-af93-c87bb33eb7ef" testId="a8373f49-6614-5068-d14e-ef1329fdb255" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;Diffractives/Diffraction grating multiple orders.z&quot;···)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0196891" startTime="2026-12-05T18:12:08.9328908+08:00" endTime="2026-12-05T18:12:08.9524422+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="06a1d974-fcb1-4041-af93-c87bb33eb7ef">
+      <Output>
+        <StdOut>{"File":"Diffractives/Diffraction grating multiple orders.zmx","SourceRays":1,"TotalBranchCount":17,"TotalSegmentCount":37,"EnergyBalance":{"SourcePowerWatts":1,"DetectorPowerWatts":0.9996860384053756,"AbsorbedPowerWatts":0.0003139520977649968,"EscapedPowerWatts":0,"TruncatedPowerWatts":9.496860526741795E-09,"AccountedPowerWatts":1.000000000000001},"OriginalDetectors":[{"DetectorName":"Transmitted","TotalPowerWatts":0.9496860384053756},{"DetectorName":"Reflected","TotalPowerWatts":0.05}],"SavedAndReopenedExactly":true}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a3a99bfe-78c1-4d01-bddb-7df05d615e21" testId="9054717f-0ca5-8161-5bbc-fa783886e5ed" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen" computerName="DESKTOP-SET3SNR" duration="00:00:00.6854190" startTime="2026-12-05T18:05:10.6104523+08:00" endTime="2026-12-05T18:05:11.2591754+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a3a99bfe-78c1-4d01-bddb-7df05d615e21">
+      <Output>
+        <StdOut>Detector 3: max pixel error 7.845810667816977E-10 W&#xD;
+Detector 4: max pixel error 1.734723475976807E-18 W</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3732f20e-099a-4a6e-916b-ac413a8db389" testId="eb6cc188-8396-de24-7087-1517772d1c6b" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: 0, clear: 1, expected: 1)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0076708" startTime="2026-12-05T18:17:21.9485014+08:00" endTime="2026-12-05T18:17:21.9558991+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3732f20e-099a-4a6e-916b-ac413a8db389" />
+    <UnitTestResult executionId="4f9c2c40-681f-47a4-ae64-bc498c3ce4df" testId="903fc7ff-cf97-b4a0-c738-37bed156c36c" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;Colorimetry/Example 2 Black Body and Grating.ZMX&quot;)" computerName="DESKTOP-SET3SNR" duration="00:06:37.6694630" startTime="2026-12-05T18:05:31.2643611+08:00" endTime="2026-12-05T18:12:08.9322968+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f9c2c40-681f-47a4-ae64-bc498c3ce4df">
+      <Output>
+        <StdOut>{"File":"Colorimetry/Example 2 Black Body and Grating.ZMX","SourceRays":10000000,"TotalBranchCount":30000000,"TotalSegmentCount":49554094,"EnergyBalance":{"SourcePowerWatts":0.99999999975017,"DetectorPowerWatts":0.9554093997736405,"AbsorbedPowerWatts":0,"EscapedPowerWatts":0.04459060000025229,"TruncatedPowerWatts":0,"AccountedPowerWatts":0.9999999997738928},"OriginalDetectors":[{"DetectorName":"4 NSC_DETC","TotalPowerWatts":0.9554094000001081}],"SavedAndReopenedExactly":true}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1908f57b-4ab2-4a86-9160-84357c1081f1" testId="1d739ef8-4f3d-dfda-f6bb-986cb739aa1f" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing" computerName="DESKTOP-SET3SNR" duration="00:00:00.2308946" startTime="2026-12-05T18:17:21.9581695+08:00" endTime="2026-12-05T18:17:22.1896188+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1908f57b-4ab2-4a86-9160-84357c1081f1">
+      <Output>
+        <StdOut>{"SourcePowerWatts":1,"DetectorPowerWatts":2.0425189557603507,"AbsorbedPowerWatts":0.00017382381852896675,"EscapedPowerWatts":0,"TruncatedPowerWatts":2.8124575546655237E-06,"DeclaredPowerGainWatts":1.042695592036436,"AccountedPowerWatts":2.0426955920364347}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7e7c735c-d8c8-4f37-ad5f-e3399e9e92b9" testId="b2d701c3-0723-3834-091d-c4747a5bbb62" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: -2, clear: 1, expected: 2)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0003475" startTime="2026-12-05T18:17:21.9577084+08:00" endTime="2026-12-05T18:17:21.9579668+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7e7c735c-d8c8-4f37-ad5f-e3399e9e92b9" />
+    <UnitTestResult executionId="2e79254c-8b2d-4646-a7b0-e6500f796b8c" testId="c34071cd-696f-309e-2ef8-92cd28819c0a" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: 2, clear: 1, expected: 1)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0006389" startTime="2026-12-05T18:17:21.9560734+08:00" endTime="2026-12-05T18:17:21.9568072+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2e79254c-8b2d-4646-a7b0-e6500f796b8c" />
+    <UnitTestResult executionId="30c6cf3f-f992-4dc9-86ae-55f0af91e087" testId="e4ddb9f1-b5fb-7067-313c-fb005cd0aafa" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;LightningTrace/Lightning Trace Demonstration 1.ZMX&quot;)" computerName="DESKTOP-SET3SNR" duration="00:03:37.2530438" startTime="2026-12-05T18:13:44.6949382+08:00" endTime="2026-12-05T18:17:21.9477515+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="30c6cf3f-f992-4dc9-86ae-55f0af91e087">
+      <Output>
+        <StdOut>{"File":"LightningTrace/Lightning Trace Demonstration 1.ZMX","SourceRays":10000000,"TotalBranchCount":10000000,"TotalSegmentCount":19996162,"EnergyBalance":{"SourcePowerWatts":6.0547355048045075,"DetectorPowerWatts":6.053573601061275,"AbsorbedPowerWatts":0,"EscapedPowerWatts":0.0011619037436323204,"TruncatedPowerWatts":0,"AccountedPowerWatts":6.054735504804907},"OriginalDetectors":[{"DetectorName":"3 NSC_DETC","TotalPowerWatts":6.053573602417275}],"SavedAndReopenedExactly":true}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="143ae269-ef36-407b-92b4-38ddc5098554" testId="c0780001-4bd5-96bb-2703-b81772869cd5" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;Coherence Interference and Diffraction/Interferenc&quot;···)" computerName="DESKTOP-SET3SNR" duration="00:01:16.3530561" startTime="2026-12-05T18:12:28.3411072+08:00" endTime="2026-12-05T18:13:44.6941902+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="143ae269-ef36-407b-92b4-38ddc5098554">
+      <Output>
+        <StdOut>{"File":"Coherence Interference and Diffraction/Interference Example 2- A Mach-Zehnder Interferometer.ZMX","SourceRays":150000,"TotalBranchCount":2550000,"TotalSegmentCount":16350000,"EnergyBalance":{"SourcePowerWatts":1.0000000000026357,"DetectorPowerWatts":0.40687451174106454,"AbsorbedPowerWatts":0.07193083489408367,"EscapedPowerWatts":0.3863506062477557,"TruncatedPowerWatts":0.13484404711706416,"AccountedPowerWatts":0.999999999999968},"OriginalDetectors":[{"DetectorName":"camera","TotalPowerWatts":0.40687451174105915}],"SavedAndReopenedExactly":true}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="651dad30-4419-46db-8807-95aca383906b" testId="55dafe3f-9577-b835-ca00-123000c0a222" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerGainIsPreservedExplicitlyAndLegacyChannelTablesKeepTheirMeaning" computerName="DESKTOP-SET3SNR" duration="00:00:00.0004612" startTime="2026-12-05T18:17:22.1897813+08:00" endTime="2026-12-05T18:17:22.1901727+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="651dad30-4419-46db-8807-95aca383906b" />
+    <UnitTestResult executionId="6e7063a8-8958-4f5c-bc62-14ec51505f92" testId="d0082b4f-6f8e-23d7-7edd-2e4f48d9f873" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;Geometry Creation/Ring Array Example 2- Spiral of &quot;···)" computerName="DESKTOP-SET3SNR" duration="00:00:19.3876030" startTime="2026-12-05T18:12:08.9525851+08:00" endTime="2026-12-05T18:12:28.3406249+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6e7063a8-8958-4f5c-bc62-14ec51505f92">
+      <Output>
+        <StdOut>{"File":"Geometry Creation/Ring Array Example 2- Spiral of Archimedes.ZMX","SourceRays":1000000,"TotalBranchCount":1000000,"TotalSegmentCount":1217394,"EnergyBalance":{"SourcePowerWatts":1.000000000007918,"DetectorPowerWatts":0,"AbsorbedPowerWatts":0,"EscapedPowerWatts":1.000000000007918,"TruncatedPowerWatts":0,"AccountedPowerWatts":1.000000000007918},"OriginalDetectors":[{"DetectorName":"4 NSC_DETE","TotalPowerWatts":1.0000000000000067}],"SavedAndReopenedExactly":true}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d0b26f3a-7b84-472a-9547-e32b9ba350b8" testId="b6cc172d-953a-c745-5833-77108010d87a" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;Scattering/Mixed Lambertian Gaussian Specular Scat&quot;···)" computerName="DESKTOP-SET3SNR" duration="00:00:19.9967005" startTime="2026-12-05T18:05:11.2792044+08:00" endTime="2026-12-05T18:05:31.2618673+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d0b26f3a-7b84-472a-9547-e32b9ba350b8">
+      <Output>
+        <StdOut>{"File":"Scattering/Mixed Lambertian Gaussian Specular Scattering.ZMX","SourceRays":1000000,"TotalBranchCount":1000000,"TotalSegmentCount":1963893,"EnergyBalance":{"SourcePowerWatts":1.000000000007918,"DetectorPowerWatts":0.24097325000171999,"AbsorbedPowerWatts":0.7499999999943808,"EscapedPowerWatts":0.009026750000003863,"TruncatedPowerWatts":0,"AccountedPowerWatts":0.9999999999961047},"OriginalDetectors":[{"DetectorName":"4 NSC_DETE","TotalPowerWatts":0.24097325000000772}],"SavedAndReopenedExactly":true}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8fcc4e0a-07ab-4594-a81e-8add8794e40f" testId="ac999bba-9013-db0c-6a41-df6d7a85c9ca" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: 0, clear: 2, expected: 2)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0003835" startTime="2026-12-05T18:17:21.9570828+08:00" endTime="2026-12-05T18:17:21.9575728+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8fcc4e0a-07ab-4594-a81e-8add8794e40f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;Scattering/Mixed Lambertian Gaussian Specular Scat&quot;···)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b6cc172d-953a-c745-5833-77108010d87a">
+      <Execution id="d0b26f3a-7b84-472a-9547-e32b9ba350b8" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9054717f-0ca5-8161-5bbc-fa783886e5ed">
+      <Execution id="a3a99bfe-78c1-4d01-bddb-7df05d615e21" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: 2, clear: 1, expected: 1)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c34071cd-696f-309e-2ef8-92cd28819c0a">
+      <Execution id="2e79254c-8b2d-4646-a7b0-e6500f796b8c" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="MechanicalApertureConstraintIsAppliedAfterTheActualPickup" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: 0, clear: 2, expected: 2)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="ac999bba-9013-db0c-6a41-df6d7a85c9ca">
+      <Execution id="8fcc4e0a-07ab-4594-a81e-8add8794e40f" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="MechanicalApertureConstraintIsAppliedAfterTheActualPickup" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;Diffractives/Diffraction grating multiple orders.z&quot;···)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a8373f49-6614-5068-d14e-ef1329fdb255">
+      <Execution id="06a1d974-fcb1-4041-af93-c87bb33eb7ef" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1d739ef8-4f3d-dfda-f6bb-986cb739aa1f">
+      <Execution id="1908f57b-4ab2-4a86-9160-84357c1081f1" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: 0, clear: 1, expected: 1)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="eb6cc188-8396-de24-7087-1517772d1c6b">
+      <Execution id="3732f20e-099a-4a6e-916b-ac413a8db389" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="MechanicalApertureConstraintIsAppliedAfterTheActualPickup" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;LightningTrace/Lightning Trace Demonstration 1.ZMX&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e4ddb9f1-b5fb-7067-313c-fb005cd0aafa">
+      <Execution id="30c6cf3f-f992-4dc9-86ae-55f0af91e087" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;Geometry Creation/Ring Array Example 2- Spiral of &quot;···)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d0082b4f-6f8e-23d7-7edd-2e4f48d9f873">
+      <Execution id="6e7063a8-8958-4f5c-bc62-14ec51505f92" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;Colorimetry/Example 2 Black Body and Grating.ZMX&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="903fc7ff-cf97-b4a0-c738-37bed156c36c">
+      <Execution id="4f9c2c40-681f-47a4-ae64-bc498c3ce4df" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerGainIsPreservedExplicitlyAndLegacyChannelTablesKeepTheirMeaning" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="55dafe3f-9577-b835-ca00-123000c0a222">
+      <Execution id="651dad30-4419-46db-8807-95aca383906b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="IncidentPowerGainIsPreservedExplicitlyAndLegacyChannelTablesKeepTheirMeaning" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.MechanicalApertureConstraintIsAppliedAfterTheActualPickup(conic: -2, clear: 1, expected: 2)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b2d701c3-0723-3834-091d-c4747a5bbb62">
+      <Execution id="7e7c735c-d8c8-4f37-ad5f-e3399e9e92b9" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="MechanicalApertureConstraintIsAppliedAfterTheActualPickup" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;Coherence Interference and Diffraction/Interferenc&quot;···)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c0780001-4bd5-96bb-2703-b81772869cd5">
+      <Execution id="143ae269-ef36-407b-92b4-38ddc5098554" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a8373f49-6614-5068-d14e-ef1329fdb255" executionId="06a1d974-fcb1-4041-af93-c87bb33eb7ef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9054717f-0ca5-8161-5bbc-fa783886e5ed" executionId="a3a99bfe-78c1-4d01-bddb-7df05d615e21" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eb6cc188-8396-de24-7087-1517772d1c6b" executionId="3732f20e-099a-4a6e-916b-ac413a8db389" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="903fc7ff-cf97-b4a0-c738-37bed156c36c" executionId="4f9c2c40-681f-47a4-ae64-bc498c3ce4df" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d739ef8-4f3d-dfda-f6bb-986cb739aa1f" executionId="1908f57b-4ab2-4a86-9160-84357c1081f1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b2d701c3-0723-3834-091d-c4747a5bbb62" executionId="7e7c735c-d8c8-4f37-ad5f-e3399e9e92b9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c34071cd-696f-309e-2ef8-92cd28819c0a" executionId="2e79254c-8b2d-4646-a7b0-e6500f796b8c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e4ddb9f1-b5fb-7067-313c-fb005cd0aafa" executionId="30c6cf3f-f992-4dc9-86ae-55f0af91e087" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c0780001-4bd5-96bb-2703-b81772869cd5" executionId="143ae269-ef36-407b-92b4-38ddc5098554" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="55dafe3f-9577-b835-ca00-123000c0a222" executionId="651dad30-4419-46db-8807-95aca383906b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0082b4f-6f8e-23d7-7edd-2e4f48d9f873" executionId="6e7063a8-8958-4f5c-bc62-14ec51505f92" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b6cc172d-953a-c745-5833-77108010d87a" executionId="d0b26f3a-7b84-472a-9547-e32b9ba350b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ac999bba-9013-db0c-6a41-df6d7a85c9ca" executionId="8fcc4e0a-07ab-4594-a81e-8add8794e40f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="13" executed="13" passed="13" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.17]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.62]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.67]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:12:18.34]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

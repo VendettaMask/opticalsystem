@@ -1,0 +1,545 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="2d10fadc-2716-4269-b174-748427ca41a0" name="allen@DESKTOP-SET3SNR 2026-12-05 17:44:40" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-05T17:44:40.7790690+08:00" queuing="2026-12-05T17:44:40.7790696+08:00" start="2026-12-05T17:44:35.2650164+08:00" finish="2026-12-05T17:45:15.9863853+08:00" />
+  <TestSettings name="default" id="fdd776e9-cd49-4fed-9965-34e7fa73290d">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-05_17_44_40" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="72c1561c-5e10-43d1-8ec6-9435fee94ea6" testId="d0a031c2-cffc-2515-9cba-bede2a56b11c" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.StokesAndComplexFieldsUseTheSamePowerShares(coherent: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0006876" startTime="2026-12-05T17:44:41.1682471+08:00" endTime="2026-12-05T17:44:41.1688616+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="72c1561c-5e10-43d1-8ec6-9435fee94ea6" />
+    <UnitTestResult executionId="320a7dfc-7d54-4ece-9a45-a785b9ac1393" testId="de7d6ce7-149f-9cd0-1c1c-8049602804d7" testName="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterRetainsEveryInactiveGaussianFaceThroughEditingAndNativeReopen" computerName="DESKTOP-SET3SNR" duration="00:00:02.9665415" startTime="2026-12-05T17:44:41.3931377+08:00" endTime="2026-12-05T17:44:44.3597733+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="320a7dfc-7d54-4ece-9a45-a785b9ac1393" />
+    <UnitTestResult executionId="041524c3-436d-47f2-9dfd-4d394b34e3de" testId="b5bc8c13-10a8-43f5-83d7-6ae2d6743bbd" testName="OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: &quot;ja-JP&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:05.6543617" startTime="2026-12-05T17:44:44.4104052+08:00" endTime="2026-12-05T17:44:50.0704309+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="041524c3-436d-47f2-9dfd-4d394b34e3de">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Sequence contains no matching element</Message>
+          <StackTrace>   at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialRingArrayEditorTests.cs:line 56&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialRingArrayEditorTests.cs:line 22&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6d7e67ef-679f-463d-b20a-a3de12b16f95" testId="d248032c-fd94-3a0c-ac06-2bdfaba248e3" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: True, normalize: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.3564757" startTime="2026-12-05T17:44:40.7679526+08:00" endTime="2026-12-05T17:44:41.1179810+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6d7e67ef-679f-463d-b20a-a3de12b16f95" />
+    <UnitTestResult executionId="fb5bf2fe-4201-4a77-9dbc-46f79a8bad3c" testId="851c7e39-eab3-0d8c-0b32-1acb99190572" testName="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 5)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0258806" startTime="2026-12-05T17:44:44.3758491+08:00" endTime="2026-12-05T17:44:44.4017444+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb5bf2fe-4201-4a77-9dbc-46f79a8bad3c" />
+    <UnitTestResult executionId="1592e115-a0a8-4c9d-a93a-245b4f8e698b" testId="0692ed6c-0875-bbe9-afda-1e22cd709c75" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:03.6361066" startTime="2026-12-05T17:44:54.8237367+08:00" endTime="2026-12-05T17:44:58.4598816+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1592e115-a0a8-4c9d-a93a-245b4f8e698b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: 62&#xD;
+Actual:   59</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 240&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryEditorTests.cs:line 57&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(String theme, String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryEditorTests.cs:line 26&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="505e233c-43d7-49d2-9012-fbf5ac736260" testId="7566f9a5-8ac0-8c9e-d20f-9fb112d4dbd3" testName="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 0.5)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0086858" startTime="2026-12-05T17:44:44.3653407+08:00" endTime="2026-12-05T17:44:44.3740106+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="505e233c-43d7-49d2-9012-fbf5ac736260" />
+    <UnitTestResult executionId="693646df-ebff-464b-bedb-cbbb97498f51" testId="3bad9625-6716-cfbe-8936-c753ca3c8f1e" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: False, normalize: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0150292" startTime="2026-12-05T17:44:41.1281981+08:00" endTime="2026-12-05T17:44:41.1433675+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="693646df-ebff-464b-bedb-cbbb97498f51" />
+    <UnitTestResult executionId="8af342bc-86bb-4c2d-a692-f77057ca4db2" testId="faf4e80d-7fdd-6012-af83-fa583edc4080" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.InteriorPixelsMatchIndependentNativeSingleRayControls" computerName="DESKTOP-SET3SNR" duration="00:00:00.0025308" startTime="2026-12-05T17:44:41.1561843+08:00" endTime="2026-12-05T17:44:41.1586187+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8af342bc-86bb-4c2d-a692-f77057ca4db2" />
+    <UnitTestResult executionId="045ae478-89ba-43de-b0a1-169ff20d8377" testId="7fc9e164-3514-7871-6ea3-65f1f96fb527" testName="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 0.25)" computerName="DESKTOP-SET3SNR" duration="00:00:00.1540159" startTime="2026-12-05T17:44:41.1793091+08:00" endTime="2026-12-05T17:44:41.3333071+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="045ae478-89ba-43de-b0a1-169ff20d8377" />
+    <UnitTestResult executionId="abce0c3a-9089-43f8-a4fc-4446d3941690" testId="c3b5c976-e8b9-b806-27d7-061ab626def6" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:02.2409925" startTime="2026-12-05T17:45:02.6959097+08:00" endTime="2026-12-05T17:45:04.9357702+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="abce0c3a-9089-43f8-a4fc-4446d3941690">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: 62&#xD;
+Actual:   59</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 240&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryEditorTests.cs:line 57&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(String theme, String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryEditorTests.cs:line 26&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b86e83fd-5650-4b2d-878f-5843cc27196a" testId="1d43dae4-f7f1-9eee-7d81-096d6ce274a3" testName="OpticalSystemDesign.Tests.NonSequentialRingArrayTests.SphericalRingPointsTowardPositiveRadiusCenterAndAwayFromNegativeRadiusCenter(radius: 10, xSign: -1)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0031813" startTime="2026-12-05T17:44:40.7271068+08:00" endTime="2026-12-05T17:44:40.7278426+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b86e83fd-5650-4b2d-878f-5843cc27196a" />
+    <UnitTestResult executionId="7da5d573-f826-48ff-b288-2c31a461d3ac" testId="d6faa008-8632-eb66-6fce-71aac73d0cc1" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.StokesAndComplexFieldsUseTheSamePowerShares(coherent: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0094339" startTime="2026-12-05T17:44:41.1587669+08:00" endTime="2026-12-05T17:44:41.1681236+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7da5d573-f826-48ff-b288-2c31a461d3ac" />
+    <UnitTestResult executionId="6059316a-9794-480e-8eb6-7f997e59bef2" testId="b1861940-1da3-55b2-e656-bb2938ea1690" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: False, normalize: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0096789" startTime="2026-12-05T17:44:41.1187958+08:00" endTime="2026-12-05T17:44:41.1279695+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6059316a-9794-480e-8eb6-7f997e59bef2" />
+    <UnitTestResult executionId="d9b07038-0eac-452d-bb1d-7e014ec303b8" testId="866b5ca1-23a5-49b8-078e-26e8b68a6260" testName="OpticalSystemDesign.Tests.NonSequentialRingArrayTests.ImportedSpiralHasCompleteLiveGeometryAndRetainsEditedRadiusAndAllInstancesOnReopen" computerName="DESKTOP-SET3SNR" duration="00:00:00.2986624" startTime="2026-12-05T17:44:40.8175369+08:00" endTime="2026-12-05T17:44:41.1142544+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d9b07038-0eac-452d-bb1d-7e014ec303b8" />
+    <UnitTestResult executionId="3148c552-f536-409e-b26a-c9e8c647d957" testId="bb425ae6-42ba-bebe-a9c9-61c38b4c5b5e" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 0, y: 0, a: 0.25, b: 0.25, c: 0.25, d: 0.25)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0582321" startTime="2026-12-05T17:44:40.7264478+08:00" endTime="2026-12-05T17:44:40.7672512+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3148c552-f536-409e-b26a-c9e8c647d957" />
+    <UnitTestResult executionId="e58a71b4-d65b-4420-8131-328792d85575" testId="016bbcb9-aa2e-874c-d82e-b35b12df9857" testName="OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests.InvalidSubstratesAndNonReflectiveAttachmentsCannotBecomeExecutable" computerName="DESKTOP-SET3SNR" duration="00:00:00.0006364" startTime="2026-12-05T17:44:41.2475029+08:00" endTime="2026-12-05T17:44:41.2475395+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e58a71b4-d65b-4420-8131-328792d85575" />
+    <UnitTestResult executionId="c4d42e24-a1ce-41d0-8e33-99d925435ca6" testId="9574ee9f-e4b3-28bf-9e65-af9262bac1cf" testName="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeGlobalRotationFlagMatchesTheCapturedMatrixAndPersists(global: 1)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0104583" startTime="2026-12-05T17:44:41.0830685+08:00" endTime="2026-12-05T17:44:41.0939996+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c4d42e24-a1ce-41d0-8e33-99d925435ca6" />
+    <UnitTestResult executionId="16c708b8-1204-41f5-9566-2b406b7ccabd" testId="fc3b0915-bb60-272c-e99f-c75d134da011" testName="OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: &quot;en-US&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:01.5330664" startTime="2026-12-05T17:44:53.2903222+08:00" endTime="2026-12-05T17:44:54.8227040+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="16c708b8-1204-41f5-9566-2b406b7ccabd">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Sequence contains no matching element</Message>
+          <StackTrace>   at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialRingArrayEditorTests.cs:line 56&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialRingArrayEditorTests.cs:line 22&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9eb59d51-e363-4ed8-af7b-719baec79391" testId="fd873896-1c51-dbf8-7ad3-ad7ce8c21c70" testName="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeGlobalRotationFlagMatchesTheCapturedMatrixAndPersists(global: 0)" computerName="DESKTOP-SET3SNR" duration="00:00:00.3256022" startTime="2026-12-05T17:44:40.7671978+08:00" endTime="2026-12-05T17:44:41.0826819+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9eb59d51-e363-4ed8-af7b-719baec79391" />
+    <UnitTestResult executionId="4fd84710-e22a-4294-abc6-f88faf7faf64" testId="9cef10e9-f70a-3dab-63c9-e7fd4a770d4a" testName="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 1)" computerName="DESKTOP-SET3SNR" duration="00:00:00.2964241" startTime="2026-12-05T17:44:40.7265043+08:00" endTime="2026-12-05T17:44:40.9955703+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4fd84710-e22a-4294-abc6-f88faf7faf64" />
+    <UnitTestResult executionId="d1860f11-93af-44fa-9f03-926cc930a476" testId="6cdec754-33fb-b867-0a5d-1a23d0c1cae2" testName="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.AnisotropicSamplingUsesThePlaneOfIncidenceAndUnchangedDirectionCosineWidths" computerName="DESKTOP-SET3SNR" duration="00:00:00.0081765" startTime="2026-12-05T17:44:44.4018266+08:00" endTime="2026-12-05T17:44:44.4099732+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d1860f11-93af-44fa-9f03-926cc930a476" />
+    <UnitTestResult executionId="2f3ba7c5-810c-4457-9cca-e0d6085d58b0" testId="518e8dec-c444-39d5-82e1-385352275e5d" testName="OpticalSystemDesign.Tests.NonSequentialRingArrayTests.RingTransportMatchesIndependentUncompressedNativeDirectionsAndOpticalPaths" computerName="DESKTOP-SET3SNR" duration="00:00:00.0962561" startTime="2026-12-05T17:44:40.7377020+08:00" endTime="2026-12-05T17:44:40.8152869+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f3ba7c5-810c-4457-9cca-e0d6085d58b0">
+      <Output>
+        <StdOut>{"file":"mode0-radius3-gamma31.zrd","maxPosition":2.090523717857419E-14,"maxDirection":2.642707600328537E-16,"maxPath":1.4210854715202004E-14}&#xD;
+{"file":"mode1-radius10-gamma31.zrd","maxPosition":2.811474038705415E-14,"maxDirection":7.406111315403549E-16,"maxPath":7.105427357601002E-14}&#xD;
+{"file":"mode1-radius-10-gamma31.zrd","maxPosition":5.635254100547516E-14,"maxDirection":6.578605723313389E-16,"maxPath":5.684341886080802E-14}&#xD;
+{"file":"mode0-radius3-gamma391.zrd","maxPosition":2.187336597363432E-14,"maxDirection":2.486410087150353E-16,"maxPath":0}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="259123f3-a6f5-4a4a-af30-030aa58af68f" testId="6817a909-43e5-ed64-b793-2c023070dd29" testName="OpticalSystemDesign.Tests.NonSequentialRingArrayTests.SphericalRingPointsTowardPositiveRadiusCenterAndAwayFromNegativeRadiusCenter(radius: -10, xSign: 1)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0003773" startTime="2026-12-05T17:44:40.7361980+08:00" endTime="2026-12-05T17:44:40.7362634+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="259123f3-a6f5-4a4a-af30-030aa58af68f" />
+    <UnitTestResult executionId="464ad141-6575-47ed-998c-ede96372036c" testId="406d3791-8fc7-6d1e-2fc3-e15a5b9b4df6" testName="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.ZeroWidthsAreSpecularAndGrazingScatteringStaysInTheOutgoingHemisphere" computerName="DESKTOP-SET3SNR" duration="00:00:00.0010393" startTime="2026-12-05T17:44:44.3602262+08:00" endTime="2026-12-05T17:44:44.3608769+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="464ad141-6575-47ed-998c-ede96372036c" />
+    <UnitTestResult executionId="5f8515d2-461c-4d53-ba06-89df02d5fc5e" testId="5aeaee31-e6ca-6dd4-5f29-f6f3d2be7082" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: True, normalize: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0123636" startTime="2026-12-05T17:44:41.1435019+08:00" endTime="2026-12-05T17:44:41.1560036+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5f8515d2-461c-4d53-ba06-89df02d5fc5e" />
+    <UnitTestResult executionId="6d424613-2f5b-49a8-b99e-e739cffea327" testId="7e4fc2e5-7f6b-d099-e090-bb0962c4a9b0" testName="OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: &quot;zh-CN&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:03.2185395" startTime="2026-12-05T17:44:50.0739279+08:00" endTime="2026-12-05T17:44:53.2892342+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6d424613-2f5b-49a8-b99e-e739cffea327">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Sequence contains no matching element</Message>
+          <StackTrace>   at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialRingArrayEditorTests.cs:line 56&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialRingArrayEditorTests.cs:line 22&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5502cbac-570f-4156-b55b-755a24838f1b" testId="4f3b7e12-514b-300c-8132-8ba358074df2" testName="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.ExplicitAlwaysIgnoreIsAnOpticalSwitchAndCannotBeDropped(ignored: 1, enabled: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0032890" startTime="2026-12-05T17:44:41.0951161+08:00" endTime="2026-12-05T17:44:41.0984371+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5502cbac-570f-4156-b55b-755a24838f1b" />
+    <UnitTestResult executionId="405d2fc8-b628-4ca6-be05-1fb226065564" testId="5404ec13-7a6b-3357-ddb1-fd70309d7be1" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 1.5, y: 0, a: 0, b: 0.5, c: 0, d: 0.5)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0028004" startTime="2026-12-05T17:44:40.7676222+08:00" endTime="2026-12-05T17:44:40.7676720+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="405d2fc8-b628-4ca6-be05-1fb226065564" />
+    <UnitTestResult executionId="4e30e60d-edc9-4362-ac41-1322ac7bb755" testId="8b371ca8-f4b6-3842-f430-d707445165dc" testName="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 0)" computerName="DESKTOP-SET3SNR" duration="00:00:00.1836187" startTime="2026-12-05T17:44:40.9957325+08:00" endTime="2026-12-05T17:44:41.1791850+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4e30e60d-edc9-4362-ac41-1322ac7bb755" />
+    <UnitTestResult executionId="4af0bd40-7a6b-4463-b628-c8eb26f0b87b" testId="3a9e5b69-b079-65c5-223d-e570998142c1" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: -1, y: -1, a: 1, b: 0, c: 0, d: 0)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0001363" startTime="2026-12-05T17:44:40.7674938+08:00" endTime="2026-12-05T17:44:40.7675417+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4af0bd40-7a6b-4463-b628-c8eb26f0b87b" />
+    <UnitTestResult executionId="868cd863-3001-4e7b-8d51-59aed877181b" testId="dff68360-93fb-59a3-3bcc-d4bfff8f67b8" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: -1.9990000000000001, y: 0, a: 0.5, b: 0, c: 0.5, d: 0)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0001622" startTime="2026-12-05T17:44:40.7677788+08:00" endTime="2026-12-05T17:44:40.7678296+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="868cd863-3001-4e7b-8d51-59aed877181b" />
+    <UnitTestResult executionId="71c146c3-b21e-42ca-8ea4-26dfff945ae4" testId="fb62d2a5-3016-4f1c-4686-f08b40474017" testName="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:03.9513970" startTime="2026-12-05T17:45:04.9367277+08:00" endTime="2026-12-05T17:45:08.8875484+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="71c146c3-b21e-42ca-8ea4-26dfff945ae4" />
+    <UnitTestResult executionId="12998ddc-e47b-4b28-83a0-eb9d28b80a0d" testId="f946352b-104e-d8f8-ec8c-7ff3973c25f4" testName="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterCompletesTheSavedRayBudgetAndConservesPower" computerName="DESKTOP-SET3SNR" duration="00:00:00.0192250" startTime="2026-12-05T17:44:41.3334563+08:00" endTime="2026-12-05T17:44:41.3526198+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="12998ddc-e47b-4b28-83a0-eb9d28b80a0d">
+      <Output>
+        <StdOut>{"SourceRays":1,"EnergyBalance":{"SourcePowerWatts":1,"DetectorPowerWatts":0.9967936904487057,"AbsorbedPowerWatts":0.0032060174056028124,"EscapedPowerWatts":0,"TruncatedPowerWatts":2.9214569033737885E-07,"AccountedPowerWatts":0.9999999999999988},"TotalBranchCount":157,"TotalSegmentCount":1479,"Detectors":[{"DetectorName":"4 NSC_DETE","TotalPowerWatts":0.4509231229893881},{"DetectorName":"5 NSC_DETE","TotalPowerWatts":0.4509231229893884},{"DetectorName":"6 NSC_DETE","TotalPowerWatts":0.022473722234965316},{"DetectorName":"7 NSC_DETE","TotalPowerWatts":0.07247372223496536}]}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b7030730-4d6c-4256-9c15-9e458c24f156" testId="76a7b845-f44c-7838-3940-d71759aa04c2" testName="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 0, y: 0, z: 1, power: 1)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0011324" startTime="2026-12-05T17:44:40.7535062+08:00" endTime="2026-12-05T17:44:40.7574480+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b7030730-4d6c-4256-9c15-9e458c24f156" />
+    <UnitTestResult executionId="2fc7dd66-b864-453c-af2a-abea0adb77d7" testId="3d2e4675-8112-a21a-5b5e-593bd0e21b51" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 1.9990000000000001, y: 0, a: 0, b: 0.5, c: 0, d: 0.5)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0006290" startTime="2026-12-05T17:44:40.7673594+08:00" endTime="2026-12-05T17:44:40.7674101+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2fc7dd66-b864-453c-af2a-abea0adb77d7" />
+    <UnitTestResult executionId="9603ba73-06ca-4387-98a4-3181997d5f17" testId="6d89f0ef-4542-09d5-7c57-53c21a5e66bf" testName="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 0.10000000000000001)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0017810" startTime="2026-12-05T17:44:44.3740740+08:00" endTime="2026-12-05T17:44:44.3758087+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9603ba73-06ca-4387-98a4-3181997d5f17" />
+    <UnitTestResult executionId="bb23a9ba-bc83-4531-bc58-5a9dfb9446ed" testId="6ca118fa-805d-ee7e-bb58-13da7dc03077" testName="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 0, y: 0, z: 0, power: 1)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0003020" startTime="2026-12-05T17:44:40.7667276+08:00" endTime="2026-12-05T17:44:40.7667937+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb23a9ba-bc83-4531-bc58-5a9dfb9446ed" />
+    <UnitTestResult executionId="2ac0f7cb-0ca4-448c-a8a5-40a9bf4cc27a" testId="6ab01824-e7fd-80a5-746b-e2787ab5fd12" testName="OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:04.2340231" startTime="2026-12-05T17:44:58.4607952+08:00" endTime="2026-12-05T17:45:02.6943442+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2ac0f7cb-0ca4-448c-a8a5-40a9bf4cc27a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: 62&#xD;
+Actual:   59</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 240&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryEditorTests.cs:line 57&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(String theme, String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryEditorTests.cs:line 26&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3d8f2345-c577-4de3-803e-31032eb67cc7" testId="1a36f012-67b6-0a71-ec7d-5a9f9f92fbb5" testName="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeDrawingIsPersistedAndRenderedWithoutChangingTraceOrRayIdentity" computerName="DESKTOP-SET3SNR" duration="00:00:00.1232892" startTime="2026-12-05T17:44:41.0992339+08:00" endTime="2026-12-05T17:44:41.2227102+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d8f2345-c577-4de3-803e-31032eb67cc7" />
+    <UnitTestResult executionId="9a5c61ac-407d-4417-91f6-8853521e5688" testId="2f13da6c-2afa-6e87-50c8-b2e30a27c59a" testName="OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests.ImportedMirrorPowerDirectionAndPolarizationMatchIndependentNativeControlsAndReopen" computerName="DESKTOP-SET3SNR" duration="00:00:00.5473578" startTime="2026-12-05T17:44:40.7264868+08:00" endTime="2026-12-05T17:44:41.2467325+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9a5c61ac-407d-4417-91f6-8853521e5688">
+      <Output>
+        <StdOut>{"file":"angle0-X.zmx","powerError":1.832867191353671E-12,"coherencyError":1.832645146748746E-12,"directionError":0}&#xD;
+{"file":"angle0-Y.zmx","powerError":1.832867191353671E-12,"coherencyError":1.832645146748746E-12,"directionError":0}&#xD;
+{"file":"angle0-circular.zmx","powerError":1.832867191353671E-12,"coherencyError":9.164891068280667E-13,"directionError":0}&#xD;
+{"file":"angle30-X.zmx","powerError":1.8467449791614854E-12,"coherencyError":1.8467449791614854E-12,"directionError":8.95090418262362E-16}&#xD;
+{"file":"angle30-Y.zmx","powerError":1.8173240690089187E-12,"coherencyError":1.362243651215067E-12,"directionError":8.95090418262362E-16}&#xD;
+{"file":"angle30-circular.zmx","powerError":1.8318679906315083E-12,"coherencyError":9.232614672782802E-13,"directionError":8.95090418262362E-16}&#xD;
+{"file":"angle45-X.zmx","powerError":1.8633983245308627E-12,"coherencyError":1.8633983245308627E-12,"directionError":4.965068306494546E-16}&#xD;
+{"file":"angle45-Y.zmx","powerError":1.7920109840474652E-12,"coherencyError":1.7916779171400776E-12,"directionError":4.965068306494546E-16}&#xD;
+{"file":"angle45-circular.zmx","powerError":1.8274270985330077E-12,"coherencyError":9.313660953580438E-13,"directionError":4.965068306494546E-16}&#xD;
+{"file":"angle60-X.zmx","powerError":1.8848256289061283E-12,"coherencyError":1.8847146066036657E-12,"directionError":6.280369834735101E-16}&#xD;
+{"file":"angle60-Y.zmx","powerError":1.740496635704858E-12,"coherencyError":1.3057332992616466E-12,"directionError":6.280369834735101E-16}&#xD;
+{"file":"angle60-circular.zmx","powerError":1.8123280653981055E-12,"coherencyError":9.422462809993704E-13,"directionError":6.280369834735101E-16}&#xD;
+{"file":"angle80-X.zmx","powerError":1.918798453459658E-12,"coherencyError":1.918798453459658E-12,"directionError":3.510833468576701E-16}&#xD;
+{"file":"angle80-Y.zmx","powerError":1.5870638137016613E-12,"coherencyError":1.40121247937941E-12,"directionError":3.510833468576701E-16}&#xD;
+{"file":"angle80-circular.zmx","powerError":1.7527090889757346E-12,"coherencyError":9.590106486712102E-13,"directionError":3.510833468576701E-16}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7084fb35-24d1-48a7-bc06-7ad5456711d0" testId="3b0d50f8-c1a0-efc7-9305-9d1a34891b5e" testName="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.ExplicitAlwaysIgnoreIsAnOpticalSwitchAndCannotBeDropped(ignored: 0, enabled: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0006491" startTime="2026-12-05T17:44:41.0985633+08:00" endTime="2026-12-05T17:44:41.0991068+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7084fb35-24d1-48a7-bc06-7ad5456711d0" />
+    <UnitTestResult executionId="03c9b957-c9f8-416f-bc65-69284cd43d53" testId="b2bcfb8e-7961-2023-db1c-70879312d9bc" testName="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.KnownGaussianDirectionModelImportsItsActualParametersAndRetainsUnusedSavedSlots" computerName="DESKTOP-SET3SNR" duration="00:00:00.0399751" startTime="2026-12-05T17:44:41.3527530+08:00" endTime="2026-12-05T17:44:41.3929965+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="03c9b957-c9f8-416f-bc65-69284cd43d53" />
+    <UnitTestResult executionId="d28e15fb-f283-4383-97a6-c738c7630b5f" testId="db219929-c196-659e-25eb-213cafe82169" testName="OpticalSystemDesign.Tests.NonSequentialRingArrayTests.RingStepsAtCompleteTurnsAndKeepsTheOriginalOverlapRejection" computerName="DESKTOP-SET3SNR" duration="00:00:00.0010921" startTime="2026-12-05T17:44:40.7375193+08:00" endTime="2026-12-05T17:44:40.7375633+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d28e15fb-f283-4383-97a6-c738c7630b5f" />
+    <UnitTestResult executionId="69268607-6235-4790-99a9-cc32652810e9" testId="520e6aea-a4a3-8bfe-6b81-daaa366850f0" testName="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 2, y: 1, z: 0, power: 0)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0004087" startTime="2026-12-05T17:44:40.7575963+08:00" endTime="2026-12-05T17:44:40.7576606+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="69268607-6235-4790-99a9-cc32652810e9" />
+    <UnitTestResult executionId="20fae8b2-0a77-4524-a6cc-7fe227eb5217" testId="92bad523-b654-962a-fe89-4e2018f38f1b" testName="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 0, y: 0, z: -1, power: 0)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0539557" startTime="2026-12-05T17:44:40.7254442+08:00" endTime="2026-12-05T17:44:40.7532790+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="20fae8b2-0a77-4524-a6cc-7fe227eb5217" />
+    <UnitTestResult executionId="aa605c78-2f76-43fc-812d-b334d5b54db5" testId="00aaa583-5f63-2c30-61ef-4d75dcc919e4" testName="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:02.5683634" startTime="2026-12-05T17:45:08.8878234+08:00" endTime="2026-12-05T17:45:11.4561409+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa605c78-2f76-43fc-812d-b334d5b54db5" />
+    <UnitTestResult executionId="46f77ae3-a4b6-4983-9f4c-a1440359a7db" testId="843e87d0-e8aa-1acb-757a-6e3e14d1f29c" testName="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:04.4030560" startTime="2026-12-05T17:45:11.4565037+08:00" endTime="2026-12-05T17:45:15.8595847+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="46f77ae3-a4b6-4983-9f4c-a1440359a7db" />
+    <UnitTestResult executionId="a7564fb9-d737-489a-be4a-c7abe12957ed" testId="804dac76-d827-0a1f-b50e-9310c0491ade" testName="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.InvalidAndUnimplementedScatteringCannotBecomeAnExecutableScene" computerName="DESKTOP-SET3SNR" duration="00:00:00.0043457" startTime="2026-12-05T17:44:44.3610232+08:00" endTime="2026-12-05T17:44:44.3652648+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a7564fb9-d737-489a-be4a-c7abe12957ed" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: &quot;en-US&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fc3b0915-bb60-272c-e99f-c75d134da011">
+      <Execution id="16c708b8-1204-41f5-9566-2b406b7ccabd" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests" name="LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 0.10000000000000001)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6d89f0ef-4542-09d5-7c57-53c21a5e66bf">
+      <Execution id="9603ba73-06ca-4387-98a4-3181997d5f17" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests" name="IsotropicSamplingMatchesTheUnitDiskConditionedGaussian" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.StokesAndComplexFieldsUseTheSamePowerShares(coherent: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d0a031c2-cffc-2515-9cba-bede2a56b11c">
+      <Execution id="72c1561c-5e10-43d1-8ec6-9435fee94ea6" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests" name="StokesAndComplexFieldsUseTheSamePowerShares" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.KnownGaussianDirectionModelImportsItsActualParametersAndRetainsUnusedSavedSlots" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b2bcfb8e-7961-2023-db1c-70879312d9bc">
+      <Execution id="03c9b957-c9f8-416f-bc65-69284cd43d53" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests" name="KnownGaussianDirectionModelImportsItsActualParametersAndRetainsUnusedSavedSlots" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: True, normalize: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d248032c-fd94-3a0c-ac06-2bdfaba248e3">
+      <Execution id="6d7e67ef-679f-463d-b20a-a3de12b16f95" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests" name="NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.InteriorPixelsMatchIndependentNativeSingleRayControls" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="faf4e80d-7fdd-6012-af83-fa583edc4080">
+      <Execution id="8af342bc-86bb-4c2d-a692-f77057ca4db2" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests" name="InteriorPixelsMatchIndependentNativeSingleRayControls" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeDrawingIsPersistedAndRenderedWithoutChangingTraceOrRayIdentity" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1a36f012-67b6-0a71-ec7d-5a9f9f92fbb5">
+      <Execution id="3d8f2345-c577-4de3-803e-31032eb67cc7" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests" name="NativeDrawingIsPersistedAndRenderedWithoutChangingTraceOrRayIdentity" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 0, y: 0, z: -1, power: 0)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="92bad523-b654-962a-fe89-4e2018f38f1b">
+      <Execution id="20fae8b2-0a77-4524-a6cc-7fe227eb5217" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests" name="NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialRingArrayTests.SphericalRingPointsTowardPositiveRadiusCenterAndAwayFromNegativeRadiusCenter(radius: -10, xSign: 1)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6817a909-43e5-ed64-b793-2c023070dd29">
+      <Execution id="259123f3-a6f5-4a4a-af30-030aa58af68f" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialRingArrayTests" name="SphericalRingPointsTowardPositiveRadiusCenterAndAwayFromNegativeRadiusCenter" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="00aaa583-5f63-2c30-61ef-4d75dcc919e4">
+      <Execution id="aa605c78-2f76-43fc-812d-b334d5b54db5" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests" name="NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.StokesAndComplexFieldsUseTheSamePowerShares(coherent: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d6faa008-8632-eb66-6fce-71aac73d0cc1">
+      <Execution id="7da5d573-f826-48ff-b288-2c31a461d3ac" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests" name="StokesAndComplexFieldsUseTheSamePowerShares" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="843e87d0-e8aa-1acb-757a-6e3e14d1f29c">
+      <Execution id="46f77ae3-a4b6-4983-9f4c-a1440359a7db" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests" name="NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: -1.9990000000000001, y: 0, a: 0.5, b: 0, c: 0.5, d: 0)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="dff68360-93fb-59a3-3bcc-d4bfff8f67b8">
+      <Execution id="868cd863-3001-4e7b-8d51-59aed877181b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests" name="BilinearPowerIsConservedAndCountsThePhysicalHitOnce" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: &quot;ja-JP&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b5bc8c13-10a8-43f5-83d7-6ae2d6743bbd">
+      <Execution id="041524c3-436d-47f2-9dfd-4d394b34e3de" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests" name="LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests.InvalidSubstratesAndNonReflectiveAttachmentsCannotBecomeExecutable" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="016bbcb9-aa2e-874c-d82e-b35b12df9857">
+      <Execution id="e58a71b4-d65b-4420-8131-328792d85575" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests" name="InvalidSubstratesAndNonReflectiveAttachmentsCannotBecomeExecutable" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 5)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="851c7e39-eab3-0d8c-0b32-1acb99190572">
+      <Execution id="fb5bf2fe-4201-4a77-9dbc-46f79a8bad3c" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests" name="IsotropicSamplingMatchesTheUnitDiskConditionedGaussian" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests.ImportedMirrorPowerDirectionAndPolarizationMatchIndependentNativeControlsAndReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="2f13da6c-2afa-6e87-50c8-b2e30a27c59a">
+      <Execution id="9a5c61ac-407d-4417-91f6-8853521e5688" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests" name="ImportedMirrorPowerDirectionAndPolarizationMatchIndependentNativeControlsAndReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.AnisotropicSamplingUsesThePlaneOfIncidenceAndUnchangedDirectionCosineWidths" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6cdec754-33fb-b867-0a5d-1a23d0c1cae2">
+      <Execution id="d1860f11-93af-44fa-9f03-926cc930a476" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests" name="AnisotropicSamplingUsesThePlaneOfIncidenceAndUnchangedDirectionCosineWidths" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 1.5, y: 0, a: 0, b: 0.5, c: 0, d: 0.5)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5404ec13-7a6b-3357-ddb1-fd70309d7be1">
+      <Execution id="405d2fc8-b628-4ca6-be05-1fb226065564" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests" name="BilinearPowerIsConservedAndCountsThePhysicalHitOnce" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: False, normalize: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3bad9625-6716-cfbe-8936-c753ca3c8f1e">
+      <Execution id="693646df-ebff-464b-bedb-cbbb97498f51" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests" name="NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 0, y: 0, a: 0.25, b: 0.25, c: 0.25, d: 0.25)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="bb425ae6-42ba-bebe-a9c9-61c38b4c5b5e">
+      <Execution id="3148c552-f536-409e-b26a-c9e8c647d957" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests" name="BilinearPowerIsConservedAndCountsThePhysicalHitOnce" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 2, y: 1, z: 0, power: 0)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="520e6aea-a4a3-8bfe-6b81-daaa366850f0">
+      <Execution id="69268607-6235-4790-99a9-cc32652810e9" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests" name="NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 0, y: 0, z: 0, power: 1)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6ca118fa-805d-ee7e-bb58-13da7dc03077">
+      <Execution id="bb23a9ba-bc83-4531-bc58-5a9dfb9446ed" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests" name="NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: &quot;zh-CN&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7e4fc2e5-7f6b-d099-e090-bb0962c4a9b0">
+      <Execution id="6d424613-2f5b-49a8-b99e-e739cffea327" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests" name="LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.ZeroWidthsAreSpecularAndGrazingScatteringStaysInTheOutgoingHemisphere" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="406d3791-8fc7-6d1e-2fc3-e15a5b9b4df6">
+      <Execution id="464ad141-6575-47ed-998c-ede96372036c" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests" name="ZeroWidthsAreSpecularAndGrazingScatteringStaysInTheOutgoingHemisphere" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.ExplicitAlwaysIgnoreIsAnOpticalSwitchAndCannotBeDropped(ignored: 1, enabled: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4f3b7e12-514b-300c-8132-8ba358074df2">
+      <Execution id="5502cbac-570f-4156-b55b-755a24838f1b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests" name="ExplicitAlwaysIgnoreIsAnOpticalSwitchAndCannotBeDropped" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.InvalidAndUnimplementedScatteringCannotBecomeAnExecutableScene" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="804dac76-d827-0a1f-b50e-9310c0491ade">
+      <Execution id="a7564fb9-d737-489a-be4a-c7abe12957ed" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests" name="InvalidAndUnimplementedScatteringCannotBecomeAnExecutableScene" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 0.25)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7fc9e164-3514-7871-6ea3-65f1f96fb527">
+      <Execution id="045ae478-89ba-43de-b0a1-169ff20d8377" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests" name="SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: False, normalize: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b1861940-1da3-55b2-e656-bb2938ea1690">
+      <Execution id="6059316a-9794-480e-8eb6-7f997e59bef2" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests" name="NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterRetainsEveryInactiveGaussianFaceThroughEditingAndNativeReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="de7d6ce7-149f-9cd0-1c1c-8049602804d7">
+      <Execution id="320a7dfc-7d54-4ece-9a45-a785b9ac1393" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests" name="OriginalBeamSplitterRetainsEveryInactiveGaussianFaceThroughEditingAndNativeReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: -1, y: -1, a: 1, b: 0, c: 0, d: 0)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3a9e5b69-b079-65c5-223d-e570998142c1">
+      <Execution id="4af0bd40-7a6b-4463-b628-c8eb26f0b87b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests" name="BilinearPowerIsConservedAndCountsThePhysicalHitOnce" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.ExplicitAlwaysIgnoreIsAnOpticalSwitchAndCannotBeDropped(ignored: 0, enabled: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3b0d50f8-c1a0-efc7-9305-9d1a34891b5e">
+      <Execution id="7084fb35-24d1-48a7-bc06-7ad5456711d0" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests" name="ExplicitAlwaysIgnoreIsAnOpticalSwitchAndCannotBeDropped" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialRingArrayTests.RingTransportMatchesIndependentUncompressedNativeDirectionsAndOpticalPaths" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="518e8dec-c444-39d5-82e1-385352275e5d">
+      <Execution id="2f3ba7c5-810c-4457-9cca-e0d6085d58b0" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialRingArrayTests" name="RingTransportMatchesIndependentUncompressedNativeDirectionsAndOpticalPaths" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 0)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8b371ca8-f4b6-3842-f430-d707445165dc">
+      <Execution id="4e30e60d-edc9-4362-ac41-1322ac7bb755" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests" name="SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 1.9990000000000001, y: 0, a: 0, b: 0.5, c: 0, d: 0.5)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3d2e4675-8112-a21a-5b5e-593bd0e21b51">
+      <Execution id="2fc7dd66-b864-453c-af2a-abea0adb77d7" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests" name="BilinearPowerIsConservedAndCountsThePhysicalHitOnce" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeGlobalRotationFlagMatchesTheCapturedMatrixAndPersists(global: 0)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fd873896-1c51-dbf8-7ad3-ad7ce8c21c70">
+      <Execution id="9eb59d51-e363-4ed8-af7b-719baec79391" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests" name="NativeGlobalRotationFlagMatchesTheCapturedMatrixAndPersists" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.IsotropicSamplingMatchesTheUnitDiskConditionedGaussian(sigma: 0.5)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7566f9a5-8ac0-8c9e-d20f-9fb112d4dbd3">
+      <Execution id="505e233c-43d7-49d2-9012-fbf5ac736260" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests" name="IsotropicSamplingMatchesTheUnitDiskConditionedGaussian" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fb62d2a5-3016-4f1c-4686-f08b40474017">
+      <Execution id="71c146c3-b21e-42ca-8ea4-26dfff945ae4" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests" name="NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialRingArrayTests.RingStepsAtCompleteTurnsAndKeepsTheOriginalOverlapRejection" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="db219929-c196-659e-25eb-213cafe82169">
+      <Execution id="d28e15fb-f283-4383-97a6-c738c7630b5f" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialRingArrayTests" name="RingStepsAtCompleteTurnsAndKeepsTheOriginalOverlapRejection" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialRingArrayTests.ImportedSpiralHasCompleteLiveGeometryAndRetainsEditedRadiusAndAllInstancesOnReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="866b5ca1-23a5-49b8-078e-26e8b68a6260">
+      <Execution id="d9b07038-0eac-452d-bb1d-7e014ec303b8" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialRingArrayTests" name="ImportedSpiralHasCompleteLiveGeometryAndRetainsEditedRadiusAndAllInstancesOnReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialRingArrayTests.SphericalRingPointsTowardPositiveRadiusCenterAndAwayFromNegativeRadiusCenter(radius: 10, xSign: -1)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1d43dae4-f7f1-9eee-7d81-096d6ce274a3">
+      <Execution id="b86e83fd-5650-4b2d-878f-5843cc27196a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialRingArrayTests" name="SphericalRingPointsTowardPositiveRadiusCenterAndAwayFromNegativeRadiusCenter" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeGlobalRotationFlagMatchesTheCapturedMatrixAndPersists(global: 1)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9574ee9f-e4b3-28bf-9e65-af9262bac1cf">
+      <Execution id="c4d42e24-a1ce-41d0-8e33-99d925435ca6" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests" name="NativeGlobalRotationFlagMatchesTheCapturedMatrixAndPersists" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.OriginalBeamSplitterCompletesTheSavedRayBudgetAndConservesPower" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f946352b-104e-d8f8-ec8c-7ff3973c25f4">
+      <Execution id="12998ddc-e47b-4b28-83a0-eb9d28b80a0d" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests" name="OriginalBeamSplitterCompletesTheSavedRayBudgetAndConservesPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: True, normalize: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5aeaee31-e6ca-6dd4-5f29-f6f3d2be7082">
+      <Execution id="5f8515d2-461c-4d53-ba06-89df02d5fc5e" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests" name="NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0692ed6c-0875-bbe9-afda-1e22cd709c75">
+      <Execution id="1592e115-a0a8-4c9d-a93a-245b4f8e698b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests" name="ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6ab01824-e7fd-80a5-746b-e2787ab5fd12">
+      <Execution id="2ac0f7cb-0ca4-448c-a8a5-40a9bf4cc27a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests" name="ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 0, y: 0, z: 1, power: 1)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="76a7b845-f44c-7838-3940-d71759aa04c2">
+      <Execution id="b7030730-4d6c-4256-9c15-9e458c24f156" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests" name="NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c3b5c976-e8b9-b806-27d7-061ab626def6">
+      <Execution id="abce0c3a-9089-43f8-a4fc-4446d3941690" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests" name="ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch(survival: 1)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9cef10e9-f70a-3dab-63c9-e7fd4a770d4a">
+      <Execution id="4fd84710-e22a-4294-abc6-f88faf7faf64" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests" name="SharedMirrorTransportAccountsForAbsorptionAndTheGlobalScatteringSwitch" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="d0a031c2-cffc-2515-9cba-bede2a56b11c" executionId="72c1561c-5e10-43d1-8ec6-9435fee94ea6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="de7d6ce7-149f-9cd0-1c1c-8049602804d7" executionId="320a7dfc-7d54-4ece-9a45-a785b9ac1393" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b5bc8c13-10a8-43f5-83d7-6ae2d6743bbd" executionId="041524c3-436d-47f2-9dfd-4d394b34e3de" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d248032c-fd94-3a0c-ac06-2bdfaba248e3" executionId="6d7e67ef-679f-463d-b20a-a3de12b16f95" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="851c7e39-eab3-0d8c-0b32-1acb99190572" executionId="fb5bf2fe-4201-4a77-9dbc-46f79a8bad3c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0692ed6c-0875-bbe9-afda-1e22cd709c75" executionId="1592e115-a0a8-4c9d-a93a-245b4f8e698b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7566f9a5-8ac0-8c9e-d20f-9fb112d4dbd3" executionId="505e233c-43d7-49d2-9012-fbf5ac736260" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3bad9625-6716-cfbe-8936-c753ca3c8f1e" executionId="693646df-ebff-464b-bedb-cbbb97498f51" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="faf4e80d-7fdd-6012-af83-fa583edc4080" executionId="8af342bc-86bb-4c2d-a692-f77057ca4db2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7fc9e164-3514-7871-6ea3-65f1f96fb527" executionId="045ae478-89ba-43de-b0a1-169ff20d8377" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c3b5c976-e8b9-b806-27d7-061ab626def6" executionId="abce0c3a-9089-43f8-a4fc-4446d3941690" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d43dae4-f7f1-9eee-7d81-096d6ce274a3" executionId="b86e83fd-5650-4b2d-878f-5843cc27196a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d6faa008-8632-eb66-6fce-71aac73d0cc1" executionId="7da5d573-f826-48ff-b288-2c31a461d3ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b1861940-1da3-55b2-e656-bb2938ea1690" executionId="6059316a-9794-480e-8eb6-7f997e59bef2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="866b5ca1-23a5-49b8-078e-26e8b68a6260" executionId="d9b07038-0eac-452d-bb1d-7e014ec303b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bb425ae6-42ba-bebe-a9c9-61c38b4c5b5e" executionId="3148c552-f536-409e-b26a-c9e8c647d957" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="016bbcb9-aa2e-874c-d82e-b35b12df9857" executionId="e58a71b4-d65b-4420-8131-328792d85575" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9574ee9f-e4b3-28bf-9e65-af9262bac1cf" executionId="c4d42e24-a1ce-41d0-8e33-99d925435ca6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fc3b0915-bb60-272c-e99f-c75d134da011" executionId="16c708b8-1204-41f5-9566-2b406b7ccabd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fd873896-1c51-dbf8-7ad3-ad7ce8c21c70" executionId="9eb59d51-e363-4ed8-af7b-719baec79391" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9cef10e9-f70a-3dab-63c9-e7fd4a770d4a" executionId="4fd84710-e22a-4294-abc6-f88faf7faf64" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6cdec754-33fb-b867-0a5d-1a23d0c1cae2" executionId="d1860f11-93af-44fa-9f03-926cc930a476" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="518e8dec-c444-39d5-82e1-385352275e5d" executionId="2f3ba7c5-810c-4457-9cca-e0d6085d58b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6817a909-43e5-ed64-b793-2c023070dd29" executionId="259123f3-a6f5-4a4a-af30-030aa58af68f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="406d3791-8fc7-6d1e-2fc3-e15a5b9b4df6" executionId="464ad141-6575-47ed-998c-ede96372036c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5aeaee31-e6ca-6dd4-5f29-f6f3d2be7082" executionId="5f8515d2-461c-4d53-ba06-89df02d5fc5e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7e4fc2e5-7f6b-d099-e090-bb0962c4a9b0" executionId="6d424613-2f5b-49a8-b99e-e739cffea327" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4f3b7e12-514b-300c-8132-8ba358074df2" executionId="5502cbac-570f-4156-b55b-755a24838f1b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5404ec13-7a6b-3357-ddb1-fd70309d7be1" executionId="405d2fc8-b628-4ca6-be05-1fb226065564" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8b371ca8-f4b6-3842-f430-d707445165dc" executionId="4e30e60d-edc9-4362-ac41-1322ac7bb755" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a9e5b69-b079-65c5-223d-e570998142c1" executionId="4af0bd40-7a6b-4463-b628-c8eb26f0b87b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dff68360-93fb-59a3-3bcc-d4bfff8f67b8" executionId="868cd863-3001-4e7b-8d51-59aed877181b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fb62d2a5-3016-4f1c-4686-f08b40474017" executionId="71c146c3-b21e-42ca-8ea4-26dfff945ae4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f946352b-104e-d8f8-ec8c-7ff3973c25f4" executionId="12998ddc-e47b-4b28-83a0-eb9d28b80a0d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="76a7b845-f44c-7838-3940-d71759aa04c2" executionId="b7030730-4d6c-4256-9c15-9e458c24f156" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3d2e4675-8112-a21a-5b5e-593bd0e21b51" executionId="2fc7dd66-b864-453c-af2a-abea0adb77d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6d89f0ef-4542-09d5-7c57-53c21a5e66bf" executionId="9603ba73-06ca-4387-98a4-3181997d5f17" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6ca118fa-805d-ee7e-bb58-13da7dc03077" executionId="bb23a9ba-bc83-4531-bc58-5a9dfb9446ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6ab01824-e7fd-80a5-746b-e2787ab5fd12" executionId="2ac0f7cb-0ca4-448c-a8a5-40a9bf4cc27a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1a36f012-67b6-0a71-ec7d-5a9f9f92fbb5" executionId="3d8f2345-c577-4de3-803e-31032eb67cc7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2f13da6c-2afa-6e87-50c8-b2e30a27c59a" executionId="9a5c61ac-407d-4417-91f6-8853521e5688" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3b0d50f8-c1a0-efc7-9305-9d1a34891b5e" executionId="7084fb35-24d1-48a7-bc06-7ad5456711d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b2bcfb8e-7961-2023-db1c-70879312d9bc" executionId="03c9b957-c9f8-416f-bc65-69284cd43d53" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="db219929-c196-659e-25eb-213cafe82169" executionId="d28e15fb-f283-4383-97a6-c738c7630b5f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="520e6aea-a4a3-8bfe-6b81-daaa366850f0" executionId="69268607-6235-4790-99a9-cc32652810e9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="92bad523-b654-962a-fe89-4e2018f38f1b" executionId="20fae8b2-0a77-4524-a6cc-7fe227eb5217" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="00aaa583-5f63-2c30-61ef-4d75dcc919e4" executionId="aa605c78-2f76-43fc-812d-b334d5b54db5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="843e87d0-e8aa-1acb-757a-6e3e14d1f29c" executionId="46f77ae3-a4b6-4983-9f4c-a1440359a7db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="804dac76-d827-0a1f-b50e-9310c0491ade" executionId="a7564fb9-d737-489a-be4a-c7abe12957ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="49" executed="49" passed="43" failed="6" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.30]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.04]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.09]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:14.49]       System.InvalidOperationException : Sequence contains no matching element&#xD;
+[xUnit.net 00:00:14.49]       Stack Trace:&#xD;
+[xUnit.net 00:00:14.49]            at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+[xUnit.net 00:00:14.49]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+[xUnit.net 00:00:14.49]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialRingArrayEditorTests.cs(56,0): at OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:14.49]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:14.49]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:14.49]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:14.49]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:14.49]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:14.49]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialRingArrayEditorTests.cs(22,0): at OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(String language)&#xD;
+[xUnit.net 00:00:14.49]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:17.71]       System.InvalidOperationException : Sequence contains no matching element&#xD;
+[xUnit.net 00:00:17.71]       Stack Trace:&#xD;
+[xUnit.net 00:00:17.71]            at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+[xUnit.net 00:00:17.71]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+[xUnit.net 00:00:17.71]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialRingArrayEditorTests.cs(56,0): at OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:17.71]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:17.71]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:17.71]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:17.71]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:17.71]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:17.71]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialRingArrayEditorTests.cs(22,0): at OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(String language)&#xD;
+[xUnit.net 00:00:17.71]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:19.24]       System.InvalidOperationException : Sequence contains no matching element&#xD;
+[xUnit.net 00:00:19.24]       Stack Trace:&#xD;
+[xUnit.net 00:00:19.24]            at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+[xUnit.net 00:00:19.24]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+[xUnit.net 00:00:19.24]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialRingArrayEditorTests.cs(56,0): at OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:19.24]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:19.24]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:19.24]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:19.24]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:19.24]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:19.24]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialRingArrayEditorTests.cs(22,0): at OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(String language)&#xD;
+[xUnit.net 00:00:19.24]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:22.88]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:22.88]       Expected: 62&#xD;
+[xUnit.net 00:00:22.88]       Actual:   59&#xD;
+[xUnit.net 00:00:22.88]       Stack Trace:&#xD;
+[xUnit.net 00:00:22.88]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs(240,0): at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion)&#xD;
+[xUnit.net 00:00:22.88]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryEditorTests.cs(57,0): at OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:22.88]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:22.88]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:22.88]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:22.88]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:22.88]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:22.88]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryEditorTests.cs(26,0): at OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(String theme, String language)&#xD;
+[xUnit.net 00:00:22.88]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:27.11]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:27.11]       Expected: 62&#xD;
+[xUnit.net 00:00:27.11]       Actual:   59&#xD;
+[xUnit.net 00:00:27.11]       Stack Trace:&#xD;
+[xUnit.net 00:00:27.11]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs(240,0): at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion)&#xD;
+[xUnit.net 00:00:27.11]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryEditorTests.cs(57,0): at OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:27.11]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:27.11]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:27.11]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:27.11]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:27.11]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:27.11]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryEditorTests.cs(26,0): at OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(String theme, String language)&#xD;
+[xUnit.net 00:00:27.11]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:29.35]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:29.35]       Expected: 62&#xD;
+[xUnit.net 00:00:29.35]       Actual:   59&#xD;
+[xUnit.net 00:00:29.35]       Stack Trace:&#xD;
+[xUnit.net 00:00:29.35]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs(240,0): at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion)&#xD;
+[xUnit.net 00:00:29.35]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryEditorTests.cs(57,0): at OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:29.35]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:29.35]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:29.35]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:29.35]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:29.35]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:29.35]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialParametricGeometryEditorTests.cs(26,0): at OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(String theme, String language)&#xD;
+[xUnit.net 00:00:29.35]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:40.28]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-05T17:44:50.0720601+08:00">
+        <Text>[xUnit.net 00:00:14.49]     OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: "ja-JP") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-05T17:44:53.2895675+08:00">
+        <Text>[xUnit.net 00:00:17.71]     OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: "zh-CN") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-05T17:44:54.8230182+08:00">
+        <Text>[xUnit.net 00:00:19.24]     OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: "en-US") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-05T17:44:58.4601969+08:00">
+        <Text>[xUnit.net 00:00:22.88]     OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: "Light", language: "zh-CN") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-05T17:45:02.6946502+08:00">
+        <Text>[xUnit.net 00:00:27.11]     OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: "Light", language: "ja-JP") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-05T17:45:04.9359815+08:00">
+        <Text>[xUnit.net 00:00:29.35]     OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: "Dark", language: "en-US") [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

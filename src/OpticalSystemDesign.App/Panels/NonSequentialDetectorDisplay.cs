@@ -119,7 +119,7 @@ internal static class NonSequentialDetectorDisplay
             index = Math.Clamp(index, 0, view.PixelsY - 1);
             return Enumerable.Range(0, view.PixelsX)
                 .Select(x => new AnalysisPointDto(
-                    view.XMinimum + (x + 0.5) * (view.XMaximum - view.XMinimum) / view.PixelsX,
+                    view.XCoordinate(x),
                     values[(index * view.PixelsX) + x]))
                 .ToArray();
         }
@@ -127,7 +127,7 @@ internal static class NonSequentialDetectorDisplay
         index = Math.Clamp(index, 0, view.PixelsX - 1);
         return Enumerable.Range(0, view.PixelsY)
             .Select(y => new AnalysisPointDto(
-                view.YMinimum + (y + 0.5) * (view.YMaximum - view.YMinimum) / view.PixelsY,
+                view.YCoordinate(y),
                 values[(y * view.PixelsX) + index]))
             .ToArray();
     }
@@ -197,12 +197,12 @@ internal static class NonSequentialDetectorDisplay
             text.AppendLine("#ValueUnit," + Csv(view.ValueUnit));
             text.AppendLine("#Scope,raw ray amplitude sum; wrapped phase; invalid phase cells are empty");
         }
-        text.AppendLine(field is null ? "x,y,value" : "x_mm,y_mm,value,valid");
+        text.AppendLine(view.PolarGrid ? "polar_deg,azimuth_deg,value" : field is null ? "x,y,value" : "x_mm,y_mm,value,valid");
         for (var y = 0; y < view.PixelsY; y++)
             for (var x = 0; x < view.PixelsX; x++)
             {
-                var px = view.XMinimum + (x + .5) * (view.XMaximum - view.XMinimum) / view.PixelsX;
-                var py = view.YMinimum + (y + .5) * (view.YMaximum - view.YMinimum) / view.PixelsY;
+                var px = view.XCoordinate(x);
+                var py = view.YCoordinate(y);
                 var index = y * view.PixelsX + x; var value = view.Values[index];
                 var valid = view.ValidPixels?[index] ?? double.IsFinite(value);
                 text.Append(px.ToString("G17", System.Globalization.CultureInfo.InvariantCulture)).Append(',')

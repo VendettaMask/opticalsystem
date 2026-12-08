@@ -1,0 +1,328 @@
+{
+  "ZOSAPI.SystemData.WavelengthPreset": [
+    "FdC_Visible",
+    "Photopic_Bright",
+    "Scotopic_Dark",
+    "HeNe_0p6328",
+    "HeNe_0p5438",
+    "Argon_0p4880",
+    "Argon_0p5145",
+    "NDYAG_1p0641",
+    "NDGlass_1p054",
+    "CO2_10p60",
+    "CrLiSAF_0p840",
+    "TiAl203_0p760",
+    "Ruby_0p6943",
+    "HeCadmium_0p4416",
+    "HeCadmium_0p3536",
+    "HeCadmium_0p3250",
+    "t_1p014",
+    "r_0p707",
+    "C_0p656",
+    "d_0p587",
+    "F_0p486",
+    "g_0p436",
+    "i_0p365",
+    "Fp_0p365",
+    "e_0p54607",
+    "Cp_0p6438469",
+    "FpeCp_Visible",
+    "THz_193p10"
+  ],
+  "ZOSAPI.SystemData.IWavelengths": [
+    {
+      "name": "NumberOfWavelengths",
+      "type": "System.Int32",
+      "writable": false
+    }
+  ],
+  "ZOSAPI.SystemData.IWavelength": [
+    {
+      "name": "WavelengthNumber",
+      "type": "System.Int32",
+      "writable": false
+    },
+    {
+      "name": "IsActive",
+      "type": "System.Boolean",
+      "writable": false
+    },
+    {
+      "name": "IsPrimary",
+      "type": "System.Boolean",
+      "writable": false
+    },
+    {
+      "name": "Wavelength",
+      "type": "System.Double",
+      "writable": true
+    },
+    {
+      "name": "Weight",
+      "type": "System.Double",
+      "writable": true
+    }
+  ],
+  "ZOSAPI.Editors.NCE.ISCS_SystemWavelengths": [],
+  "ZOSAPI.Analysis.SampleSizes": [
+    "S_32x32",
+    "S_64x64",
+    "S_128x128",
+    "S_256x256",
+    "S_512x512",
+    "S_1024x1024",
+    "S_2048x2048",
+    "S_4096x4096",
+    "S_8192x8192",
+    "S_16384x16384"
+  ],
+  "ZOSAPI.Analysis.Settings.IAS_Wavelength": [],
+  "ZOSAPI.Analysis.Settings.Rotations": [
+    "Rotate_0",
+    "Rotate_90",
+    "Rotate_180",
+    "Rotate_270"
+  ],
+  "ZOSAPI.Analysis.Settings.ReferenceGia": [
+    "ChiefRay",
+    "Vertex",
+    "PrimaryChief",
+    "Centroid"
+  ],
+  "ZOSAPI.Analysis.Settings.Materials.IAS_InternalTransmissionvsWavelength": [
+    {
+      "name": "Glass1",
+      "type": "System.String",
+      "writable": true
+    },
+    {
+      "name": "Glass2",
+      "type": "System.String",
+      "writable": true
+    },
+    {
+      "name": "Glass3",
+      "type": "System.String",
+      "writable": true
+    },
+    {
+      "name": "Glass4",
+      "type": "System.String",
+      "writable": true
+    },
+    {
+      "name": "MinimumWave",
+      "type": "System.Double",
+      "writable": true
+    },
+    {
+      "name": "MaximumWave",
+      "type": "System.Double",
+      "writable": true
+    },
+    {
+      "name": "MinimumTransmission",
+      "type": "System.Double",
+      "writable": true
+    },
+    {
+      "name": "MaximumTransmission",
+      "type": "System.Double",
+      "writable": true
+    },
+    {
+      "name": "Thickness",
+      "type": "System.Double",
+      "writable": true
+    }
+  ],
+  "ZOSAPI.Analysis.Settings.ExtendedScene.ISFlipTypes": [
+    "None",
+    "TopBottom",
+    "LeftRight",
+    "TopBottomLeftRight"
+  ],
+  "ZOSAPI.Analysis.Settings.ExtendedScene.ISSamplings": [
+    "None",
+    "X2",
+    "X4",
+    "X8",
+    "X16",
+    "X32",
+    "X64"
+  ],
+  "ZOSAPI.Analysis.Settings.ExtendedScene.ISAberrationTypes": [
+    "None",
+    "Geometric",
+    "Diffraction"
+  ],
+  "ZOSAPI.Analysis.Settings.ExtendedScene.ISShowAsTypes": [
+    "SimulatedImage",
+    "SourceBitmap",
+    "PSFGrid"
+  ],
+  "ZOSAPI.Analysis.Settings.ExtendedScene.IAS_ImageSimulation": [
+    {
+      "name": "InputFile",
+      "type": "System.String",
+      "writable": true
+    },
+    {
+      "name": "FieldHeight",
+      "type": "System.Double",
+      "writable": true
+    },
+    {
+      "name": "FlipSource",
+      "type": "ZOSAPI.Analysis.Settings.ExtendedScene.ISFlipTypes",
+      "writable": true
+    },
+    {
+      "name": "RotationSource",
+      "type": "ZOSAPI.Analysis.Settings.Rotations",
+      "writable": true
+    },
+    {
+      "name": "Oversampling",
+      "type": "ZOSAPI.Analysis.Settings.ExtendedScene.ISSamplings",
+      "writable": true
+    },
+    {
+      "name": "GuardBand",
+      "type": "ZOSAPI.Analysis.Settings.ExtendedScene.ISSamplings",
+      "writable": true
+    },
+    {
+      "name": "Field",
+      "type": "ZOSAPI.Analysis.Settings.IAS_Field",
+      "writable": false
+    },
+    {
+      "name": "PupilSampling",
+      "type": "ZOSAPI.Analysis.SampleSizes",
+      "writable": true
+    },
+    {
+      "name": "ImageSampling",
+      "type": "ZOSAPI.Analysis.SampleSizes",
+      "writable": true
+    },
+    {
+      "name": "Aberrations",
+      "type": "ZOSAPI.Analysis.Settings.ExtendedScene.ISAberrationTypes",
+      "writable": true
+    },
+    {
+      "name": "PSFXPoints",
+      "type": "System.Int32",
+      "writable": true
+    },
+    {
+      "name": "PSFYPoints",
+      "type": "System.Int32",
+      "writable": true
+    },
+    {
+      "name": "UsePolarization",
+      "type": "System.Boolean",
+      "writable": true
+    },
+    {
+      "name": "ApplyFixedApertures",
+      "type": "System.Boolean",
+      "writable": true
+    },
+    {
+      "name": "UseRelativeIllumination",
+      "type": "System.Boolean",
+      "writable": true
+    },
+    {
+      "name": "ShowAs",
+      "type": "ZOSAPI.Analysis.Settings.ExtendedScene.ISShowAsTypes",
+      "writable": true
+    },
+    {
+      "name": "Reference",
+      "type": "ZOSAPI.Analysis.Settings.ReferenceGia",
+      "writable": true
+    },
+    {
+      "name": "FlipImage",
+      "type": "ZOSAPI.Analysis.Settings.ExtendedScene.ISFlipTypes",
+      "writable": true
+    },
+    {
+      "name": "PixelSize",
+      "type": "System.Double",
+      "writable": true
+    },
+    {
+      "name": "XPixels",
+      "type": "System.Int32",
+      "writable": true
+    },
+    {
+      "name": "YPixels",
+      "type": "System.Int32",
+      "writable": true
+    },
+    {
+      "name": "SuppressFrame",
+      "type": "System.Boolean",
+      "writable": true
+    },
+    {
+      "name": "OutputFile",
+      "type": "System.String",
+      "writable": true
+    }
+  ],
+  "ZOSAPI.Analysis.Settings.Coatings.IAS_RTA_Wavelength": [
+    {
+      "name": "Surface",
+      "type": "ZOSAPI.Analysis.Settings.IAS_Surface",
+      "writable": false
+    },
+    {
+      "name": "Angle",
+      "type": "System.Double",
+      "writable": true
+    },
+    {
+      "name": "ObjectNumber",
+      "type": "System.Int32",
+      "writable": true
+    },
+    {
+      "name": "FaceNumber",
+      "type": "System.Int32",
+      "writable": true
+    },
+    {
+      "name": "MinWavelength",
+      "type": "System.Double",
+      "writable": true
+    },
+    {
+      "name": "MaxWavelength",
+      "type": "System.Double",
+      "writable": true
+    },
+    {
+      "name": "MinY",
+      "type": "System.Double",
+      "writable": true
+    },
+    {
+      "name": "MaxY",
+      "type": "System.Double",
+      "writable": true
+    },
+    {
+      "name": "ReverseDirection",
+      "type": "System.Boolean",
+      "writable": true
+    }
+  ]
+}

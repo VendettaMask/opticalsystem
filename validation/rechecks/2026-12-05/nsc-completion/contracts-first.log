@@ -1,0 +1,48 @@
+VSTest 版本 18.6.0 (x64)
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)
+[xUnit.net 00:00:01.17]   Discovering: OpticalSystemDesign.Tests
+[xUnit.net 00:00:08.01]   Discovered:  OpticalSystemDesign.Tests
+[xUnit.net 00:00:08.10]   Starting:    OpticalSystemDesign.Tests
+  已通过 OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ObjectHeaderAssetsAndInvalidReferencesAreDiagnosedWithoutPartialScenePublication [10 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 0, y: 0, z: -1, power: 0) [66 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 0, y: 0, z: 1, power: 1) [4 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialImportRepairTests.CommentsRelativeReferencesAndPointSourcesPreserveWorldCoordinatesAndPower [57 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 2, y: 1, z: 0, power: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeZeroVectorDefaultAndNonzeroDirectionsKeepTheirPhysicalMeaning(x: 0, y: 0, z: 0, power: 1) [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialImportRepairTests.VariableCellsImportCurrentValuesAndKeepTheOriginalFlags [4 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 0, y: 0, a: 0.25, b: 0.25, c: 0.25, d: 0.25) [76 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.ExplicitAlwaysIgnoreIsAnOpticalSwitchAndCannotBeDropped(ignored: 1, enabled: False) [3 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.ExplicitAlwaysIgnoreIsAnOpticalSwitchAndCannotBeDropped(ignored: 0, enabled: True) [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 1.9990000000000001, y: 0, a: 0, b: 0.5, c: 0, d: 0.5) [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: -1, y: -1, a: 1, b: 0, c: 0, d: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: 1.5, y: 0, a: 0, b: 0.5, c: 0, d: 0.5) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.BilinearPowerIsConservedAndCountsThePhysicalHitOnce(x: -1.9990000000000001, y: 0, a: 0.5, b: 0, c: 0.5, d: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: True, normalize: False) [510 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: False, normalize: False) [21 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: False, normalize: True) [37 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.NativePixelAndCoherentOptionsRemainIndependentThroughProjectRoundTrip(interpolate: True, normalize: True) [14 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.InteriorPixelsMatchIndependentNativeSingleRayControls [52 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RepairedBundledScenesTraceWithFunctionalSamplingAndReopenTheirNativeSnapshots [661 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.StokesAndComplexFieldsUseTheSamePowerShares(coherent: True) [18 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationTests.StokesAndComplexFieldsUseTheSamePowerShares(coherent: False) [8 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialImportRepairTests.OrdinaryRectangularDetectorsRetainSupportedPolarizationComponents [13 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: "ABSORB", expected: Absorbing) [9 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialImportRepairTests.RectangularVolumesPreserveAbsorberAndMirrorBehavior(material: "MIRROR", expected: Reflective) [3 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ParameterPickupColumnZeroUsesTheSameParameterInsteadOfItsStaleCache [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialNativeObjectContractTests.NativeDrawingIsPersistedAndRenderedWithoutChangingTraceOrRayIdentity [698 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: "NSC_SLEN", parameters: "NSOD 1 0\nNSOD 2 0\nNSOD 3 2\nNSOD 4 2\nNSOD 5 3\n"···, firstZ: 0) [14 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: "NSC_CBLK", parameters: "NSOD 1 2\nNSOD 2 3\nNSOD 3 2\n", firstZ: 0) [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialImportRepairTests.ExistingAnalyticShapesUseNativeVerticesAndCatalogMaterials(type: "NSC_SPHE", parameters: "NSOD 1 2\nNSOD 2 1\n", firstZ: -2) [1 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Light", language: "zh-CN") [11 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Dark", language: "en-US") [6 s]
+[xUnit.net 00:00:34.23]   Finished:    OpticalSystemDesign.Tests
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Light", language: "ja-JP") [6 s]
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-05\nsc-completion\contracts-first.trx
+
+测试运行成功。
+测试总数: 33
+     通过数: 33
+总时间: 34.6713 秒

@@ -11,6 +11,7 @@ public sealed class CatalogGlassMaterial : IMaterial
     // An analytic n fit keeps its declared validity range even when its k table holds endpoints.
     public bool HoldsTabulatedEndpoints => Formula == PchipTableFormula;
     private readonly PchipInterpolation? _pchipN, _pchipK;
+    private readonly double[] _transmissionWavelengths = [], _absorptionPerMillimeter = [];
     public CatalogGlassMaterial(
         string name,
         string manufacturer,
@@ -53,6 +54,15 @@ public sealed class CatalogGlassMaterial : IMaterial
             _pchipN = new PchipInterpolation(RefractiveIndexWavelengthsNanometers, RefractiveIndices);
         if (formula is PchipTableFormula or PchipSellmeierFormula && ExtinctionCoefficients.Count > 0)
             _pchipK = new PchipInterpolation(ExtinctionWavelengthsNanometers, ExtinctionCoefficients);
+        if (formula.StartsWith("zemax formula ", StringComparison.Ordinal) && zemaxData is not null)
+        {
+            var samples = zemaxData.InternalTransmissions.TakeWhile(s => s.WavelengthMicrometers != 0)
+                .Where(s => double.IsFinite(s.WavelengthMicrometers) && s.WavelengthMicrometers > 0
+                    && double.IsFinite(s.ThicknessMillimeters) && s.ThicknessMillimeters > 0)
+                .OrderBy(s => s.WavelengthMicrometers).ToArray();
+            _transmissionWavelengths = samples.Select(s => s.WavelengthMicrometers * 1000).ToArray();
+            _absorptionPerMillimeter = samples.Select(s => -Math.Log(Math.Clamp(s.Transmission, 1e-300, 1)) / s.ThicknessMillimeters).ToArray();
+        }
     }
 
     public string Name { get; }
@@ -115,7 +125,13 @@ public sealed class CatalogGlassMaterial : IMaterial
     public double ExtinctionCoefficient(double wavelengthNanometers)
     {
         if (_extinctionCache.TryGet(wavelengthNanometers, out var cached)) return cached;
-        var value = _pchipK is not null ? _pchipK.Evaluate(wavelengthNanometers) : MaterialInterpolation.Linear(
+        // AGF IT rows define intensity transmission per reference thickness.
+        // Interpolate its Beer coefficient per millimeter, then convert to k at the
+        // requested wavelength; interpolating converted k changes bulk loss.
+        var value = _transmissionWavelengths.Length > 0
+            ? MaterialInterpolation.Linear(wavelengthNanometers, _transmissionWavelengths, _absorptionPerMillimeter)
+                * (wavelengthNanometers * 1e-6) / (4 * Math.PI)
+            : _pchipK is not null ? _pchipK.Evaluate(wavelengthNanometers) : MaterialInterpolation.Linear(
             wavelengthNanometers,
             ExtinctionWavelengthsNanometers,
             ExtinctionCoefficients);

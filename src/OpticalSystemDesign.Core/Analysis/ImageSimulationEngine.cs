@@ -110,6 +110,7 @@ public sealed class ImageSimulationConfig
 
     public int NumRays { get; init; } = 16;
 
+    /// <summary>Rank of the independent EigenPSF diagnostic; formal image synthesis retains the complete PSF grid.</summary>
     public int Components { get; init; } = 3;
 
     public int Padding { get; init; } = 16;
@@ -326,7 +327,7 @@ public static partial class ImageSimulationEngine
             else
             {
                 ComputationProgress.Report(ComputationStage.Computing);
-                var basis = GenerateBasis(
+                var sampled = SamplePsfGrid(
                     workingOptic,
                     wavelength,
                     config,
@@ -334,22 +335,15 @@ public static partial class ImageSimulationEngine
                     halfFieldY,
                     pixelPitch,
                     fieldWeights);
-                foreach (var mode in basis.EffectiveModes ?? Array.Empty<string>())
+                foreach (var mode in sampled.Modes)
                 {
                     effectiveModes.Add(mode);
                 }
 
-                fallbackCount += basis.GeometricFallbackCount;
-                var coefficientMaps = ResizeCoefficientMaps(
-                    basis.CoefficientGrid,
-                    prepared.GetLength(1),
-                    prepared.GetLength(2),
-                    config.Padding);
-                var convolution = ConvolvePsfIntensity(
-                    blurred,
-                    basis.EigenPsfs,
-                    coefficientMaps,
-                    basis.MeanPsf, angularRaster: optic.ImageSpaceAfocal);
+                fallbackCount += sampled.Fallbacks;
+                var convolution = ConvolveSampledPsfGrid(blurred, sampled.Samples,
+                    config.PsfGridRows, config.PsfGridColumns, config.PsfSize, config.Padding,
+                    angularRaster: optic.ImageSpaceAfocal);
                 blurred = convolution.Values;
                 correctionCount += convolution.CorrectedKernelCount;
                 maximumNegativeMass = Math.Max(maximumNegativeMass, convolution.MaximumNegativeMass);
@@ -1523,7 +1517,7 @@ public static partial class ImageSimulationEngine
         AnalysisResourceLimits.ValidateSimulationDimensions(source.GetLength(1), source.GetLength(0), "Warp source");
         var height = grid.GetLength(0);
         var width = grid.GetLength(1);
-        AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Warp output");
+        AnalysisResourceLimits.ValidateSimulationOutputDimensions(width, height, "Warp output");
         var output = new double[height, width];
         for (var row = 0; row < height; row++)
         {

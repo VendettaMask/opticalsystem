@@ -1,0 +1,45 @@
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:06.13]     OpticalSystemDesign.Tests.NonSequentialImportRepairTests.OrdinaryRectangularDetectorsRetainSupportedPolarizationComponents [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialImportRepairTests.OrdinaryRectangularDetectorsRetainSupportedPolarizationComponents [2 ms]
+  错误消息:
+   Assert.Equal() Failure: Values are not within 11 decimal places
+Expected: 0.5 (rounded from 0.5)
+Actual:   1 (rounded from 1)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialImportRepairTests.OrdinaryRectangularDetectorsRetainSupportedPolarizationComponents() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialImportRepairTests.cs:line 106
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:06.61]     OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower [46 ms]
+  错误消息:
+   Assert.InRange() Failure: Value not in range
+Range:  (0 - 9.9999999999999998E-13)
+Actual: 0.040004635811688893
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs:line 115
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  标准输出消息:
+ {"file":"control-0.zmx","position":1.7763568394002505E-15,"direction":0,"path":0,"power":0.04000463581168889}
+
+
+[xUnit.net 00:00:15.06]     OpticalSystemDesign.Tests.NonSequentialPolarDetectorEditorTests.LedEditorKeepsTheFullCapGeometryAllObjectsAndActualEditsAfterReopen [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialPolarDetectorEditorTests.LedEditorKeepsTheFullCapGeometryAllObjectsAndActualEditsAfterReopen [6 s]
+  错误消息:
+   System.InvalidOperationException : 没有可用的非序列追迹结果。请先运行追迹控制。
+  堆栈跟踪:
+     at OpticalSystemDesign.Application.Services.NonSequentialAnalysisService.GetDetectorView(NonSequentialDetectorViewRequestDto request, CancellationToken cancellationToken) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialAnalysisService.cs:line 623
+   at OpticalSystemDesign.Tests.NonSequentialPolarDetectorEditorTests.<>c.<<LedEditorKeepsTheFullCapGeometryAllObjectsAndActualEditsAfterReopen>b__0_0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorEditorTests.cs:line 43
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialPolarDetectorEditorTests.LedEditorKeepsTheFullCapGeometryAllObjectsAndActualEditsAfterReopen() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorEditorTests.cs:line 21
+--- End of stack trace from previous location ---
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-08\remaining-24\polar-reviewed.trx
+
+失败!  - 失败:     3，通过:    44，已跳过:     0，总计:    47，持续时间: 9 s - OpticalSystemDesign.Tests.dll (net10.0)

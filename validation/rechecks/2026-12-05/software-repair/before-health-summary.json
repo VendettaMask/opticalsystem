@@ -1,0 +1,154 @@
+{
+  "Date": "2026-12-05",
+  "Repository": "D:\\Projects\\opticalsystem",
+  "Commit": "6b7203c8959bd33dda85dae29f55ec4858f61ff1",
+  "Scope": "Normal Release build, scoped functional and off-screen regressions, all NSC intake records, two full-frame images against existing native captures. Not a new 95-lens numerical acceptance run or fresh native capture.",
+  "Build": {
+    "Succeeded": true,
+    "Warnings": 0,
+    "Errors": 0,
+    "RenewedStaleOutput": true,
+    "FinalVerifyPassed": true,
+    "SequentialExamples": 95,
+    "SavedWindows": 464,
+    "ProductAndTestAssembliesMatch": true
+  },
+  "Regression": {
+    "Total": 371,
+    "Passed": 369,
+    "Failed": 2,
+    "Skipped": 0,
+    "IndependentStartupChecksPassed": 43
+  },
+  "Findings": [
+    {
+      "Id": "F1",
+      "Status": "Confirmed functional failure, independently reproduced",
+      "Title": "Tilted-image-plane saved image window exceeds the computation pixel cap",
+      "WindowId": "932d0f28-e979-4b78-98aa-1ddf19a7a471",
+      "DetectorWidth": 1280,
+      "DetectorHeight": 960,
+      "RequestedPixels": 1228800,
+      "CurrentPixelCap": 1048576,
+      "Evidence": "tilted-image-isolated.trx"
+    },
+    {
+      "Id": "F2",
+      "Status": "Confirmed incomplete original import support",
+      "Title": "32 of 64 pure non-sequential originals remain blocked",
+      "SupportedPureOriginals": 32,
+      "BlockedPureOriginals": 32,
+      "AllOriginalFilesAudited": 106,
+      "AllSourceBytesPreserved": true,
+      "MixedModeScope": "42 sequential/mixed records are not applicable to the pure-NSC document reader; they are not counted as new import regressions",
+      "Evidence": "nsc-import-audit.json"
+    },
+    {
+      "Id": "F3",
+      "Status": "Obsolete test expectation; source test left unchanged",
+      "Title": "PSF edge-field regression still expects clipping at normalized field 1",
+      "FailedAssertionDifference": 0.03353050191036111,
+      "OriginalTolerance": 1E-07,
+      "Cause": "The current full-field implementation retains the requested physical field through 1.1; the old test clamps its reference at 1.0",
+      "IndependentControls": "Double Gauss 28 degree field and singlet eyepiece; all six requested physical fields satisfy the original tolerance",
+      "IndependentMaximumDifference": 3.469446951953614E-17,
+      "Evidence": "psf-extended-field-control.json"
+    }
+  ],
+  "FullResolutionImageComparisons": [
+    {
+      "Name": "Binocular_System",
+      "Width": 640,
+      "Height": 480,
+      "outcome": "Success",
+      "maximum": 184,
+      "mae": 2.426569010416667,
+      "right16Mae": 2.354123263888889,
+      "peaks": [
+        {
+          "x": 638,
+          "y": 245,
+          "channel": "B",
+          "actual": 184,
+          "reference": 0
+        }
+      ]
+    },
+    {
+      "Name": "Beam Expander",
+      "Width": 640,
+      "Height": 480,
+      "outcome": "Success",
+      "maximum": 92,
+      "mae": 0.7713400607638888,
+      "right16Mae": 2.8270399305555554,
+      "peaks": [
+        {
+          "x": 639,
+          "y": 206,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 207,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 208,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 209,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 210,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 211,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 212,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 213,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 214,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        }
+      ]
+    }
+  ],
+  "ImageReferenceCaveat": "The 184 and 92 maxima remain in native PNG boundary positions. Prior independent native captures show detector-extent-dependent boundary export values. Keep those raw differences; do not equate them with a newly established optical-algorithm defect or complete numerical parity.",
+  "Changes": "Normal derived Release output refreshed; no tracked source edits; diagnostic files are under ignored artifacts/health-check/2026-12-05."
+}

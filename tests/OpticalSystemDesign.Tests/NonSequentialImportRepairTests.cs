@@ -98,7 +98,7 @@ public sealed class NonSequentialImportRepairTests
     [Fact]
     public void OrdinaryRectangularDetectorsRetainSupportedPolarizationComponents()
     {
-        var input = Header + "NSCD 100 500 0 0.001 10 0.000001 1 1 0 0 0 1 1000000 0 2\n" + Ray + Detector + "NSOD 16 1\n";
+        var input = Header + "NSCD 100 500 0 0.001 10 0.000001 1 1 0 1 0 1 1000000 0 2\n" + Ray + Detector + "NSOD 16 1\n";
         var result = ZemaxNonSequentialReader.Parse(input);
         Assert.True(result.CanApply, Describe(result));
         Assert.Equal(1, ((DetectorRectangleParameters)result.Document!.Objects[1].Parameters).PolarizationComponent);

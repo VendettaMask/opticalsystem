@@ -1,0 +1,175 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="e7fa8df7-5fea-4cb9-99cb-3f98d4ad74b8" name="allen@DESKTOP-SET3SNR 2026-12-05 14:16:34" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-05T14:16:34.1060985+08:00" queuing="2026-12-05T14:16:34.1060990+08:00" start="2026-12-05T14:16:27.0595770+08:00" finish="2026-12-05T14:16:48.2452497+08:00" />
+  <TestSettings name="default" id="aa59ecaa-388b-42fa-9057-0261e871180b">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-05_14_16_34" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="1692f538-2bce-4047-a678-3f07bb7f53c4" testId="84882c57-17a1-fb66-11d4-cf79772b7615" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:03.1665145" startTime="2026-12-05T14:16:38.8635092+08:00" endTime="2026-12-05T14:16:42.0298409+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1692f538-2bce-4047-a678-3f07bb7f53c4" />
+    <UnitTestResult executionId="9d3e234e-7e31-410c-8c74-aabbc36b1103" testId="843e87d0-e8aa-1acb-757a-6e3e14d1f29c" testName="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:02.6984487" startTime="2026-12-05T14:16:45.4404259+08:00" endTime="2026-12-05T14:16:48.1384263+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d3e234e-7e31-410c-8c74-aabbc36b1103">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: 49&#xD;
+Actual:   59</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 236&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs:line 59&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(String theme, String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs:line 26&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b4d70d2b-d2a6-46ca-9ee6-8680e79462ee" testId="3dec115b-76f7-f676-543f-1016de1c4588" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:01.7929965" startTime="2026-12-05T14:16:37.0708332+08:00" endTime="2026-12-05T14:16:38.8629230+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4d70d2b-d2a6-46ca-9ee6-8680e79462ee" />
+    <UnitTestResult executionId="ae38bb0d-ee24-495e-8f48-5af248987438" testId="fb62d2a5-3016-4f1c-4686-f08b40474017" testName="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:02.3650852" startTime="2026-12-05T14:16:42.0304115+08:00" endTime="2026-12-05T14:16:44.4012108+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ae38bb0d-ee24-495e-8f48-5af248987438">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: 49&#xD;
+Actual:   59</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 236&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs:line 59&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(String theme, String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs:line 26&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bb1672b1-ae0e-47fc-adcf-28f5a1d475d9" testId="1d739ef8-4f3d-dfda-f6bb-986cb739aa1f" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing" computerName="DESKTOP-SET3SNR" duration="00:00:00.5014057" startTime="2026-12-05T14:16:32.5788147+08:00" endTime="2026-12-05T14:16:33.0701004+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb1672b1-ae0e-47fc-adcf-28f5a1d475d9">
+      <Output>
+        <StdOut>{"SourcePowerWatts":1,"DetectorPowerWatts":2.0425189557603507,"AbsorbedPowerWatts":0.00017382381852896675,"EscapedPowerWatts":0,"TruncatedPowerWatts":2.8124575546655237E-06,"DeclaredPowerGainWatts":1.042695592036436,"AccountedPowerWatts":2.0426955920364347}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d3a1371c-87b7-47f7-aac0-60882d5393a5" testId="c4b6497d-2563-0b3c-04ea-178fbcb7154b" testName="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:03.9935566" startTime="2026-12-05T14:16:33.0790372+08:00" endTime="2026-12-05T14:16:37.0696665+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d3a1371c-87b7-47f7-aac0-60882d5393a5" />
+    <UnitTestResult executionId="bf0dc106-2a99-428d-ae1a-a94a15049ee5" testId="00aaa583-5f63-2c30-61ef-4d75dcc919e4" testName="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:01.0381136" startTime="2026-12-05T14:16:44.4054364+08:00" endTime="2026-12-05T14:16:45.4394601+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf0dc106-2a99-428d-ae1a-a94a15049ee5">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: 49&#xD;
+Actual:   59</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 236&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs:line 59&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(String theme, String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs:line 26&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="84882c57-17a1-fb66-11d4-cf79772b7615">
+      <Execution id="1692f538-2bce-4047-a678-3f07bb7f53c4" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests" name="EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1d739ef8-4f3d-dfda-f6bb-986cb739aa1f">
+      <Execution id="bb1672b1-ae0e-47fc-adcf-28f5a1d475d9" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c4b6497d-2563-0b3c-04ea-178fbcb7154b">
+      <Execution id="d3a1371c-87b7-47f7-aac0-60882d5393a5" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests" name="EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Light&quot;, language: &quot;ja-JP&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="843e87d0-e8aa-1acb-757a-6e3e14d1f29c">
+      <Execution id="9d3e234e-7e31-410c-8c74-aabbc36b1103" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests" name="NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3dec115b-76f7-f676-543f-1016de1c4588">
+      <Execution id="b4d70d2b-d2a6-46ca-9ee6-8680e79462ee" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests" name="EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Dark&quot;, language: &quot;en-US&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="00aaa583-5f63-2c30-61ef-4d75dcc919e4">
+      <Execution id="bf0dc106-2a99-428d-ae1a-a94a15049ee5" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests" name="NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: &quot;Light&quot;, language: &quot;zh-CN&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fb62d2a5-3016-4f1c-4686-f08b40474017">
+      <Execution id="ae38bb0d-ee24-495e-8f48-5af248987438" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests" name="NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="84882c57-17a1-fb66-11d4-cf79772b7615" executionId="1692f538-2bce-4047-a678-3f07bb7f53c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="843e87d0-e8aa-1acb-757a-6e3e14d1f29c" executionId="9d3e234e-7e31-410c-8c74-aabbc36b1103" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3dec115b-76f7-f676-543f-1016de1c4588" executionId="b4d70d2b-d2a6-46ca-9ee6-8680e79462ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fb62d2a5-3016-4f1c-4686-f08b40474017" executionId="ae38bb0d-ee24-495e-8f48-5af248987438" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d739ef8-4f3d-dfda-f6bb-986cb739aa1f" executionId="bb1672b1-ae0e-47fc-adcf-28f5a1d475d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c4b6497d-2563-0b3c-04ea-178fbcb7154b" executionId="d3a1371c-87b7-47f7-aac0-60882d5393a5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="00aaa583-5f63-2c30-61ef-4d75dcc919e4" executionId="bf0dc106-2a99-428d-ae1a-a94a15049ee5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="7" executed="7" passed="4" failed="3" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.40]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.13]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.17]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:17.03]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:17.03]       Expected: 49&#xD;
+[xUnit.net 00:00:17.03]       Actual:   59&#xD;
+[xUnit.net 00:00:17.03]       Stack Trace:&#xD;
+[xUnit.net 00:00:17.03]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs(236,0): at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion)&#xD;
+[xUnit.net 00:00:17.03]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs(59,0): at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:17.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:17.03]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:17.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:17.03]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:17.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:17.03]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs(26,0): at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(String theme, String language)&#xD;
+[xUnit.net 00:00:17.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:18.06]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:18.06]       Expected: 49&#xD;
+[xUnit.net 00:00:18.06]       Actual:   59&#xD;
+[xUnit.net 00:00:18.06]       Stack Trace:&#xD;
+[xUnit.net 00:00:18.06]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs(236,0): at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion)&#xD;
+[xUnit.net 00:00:18.06]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs(59,0): at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:18.06]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:18.06]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:18.06]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:18.06]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:18.06]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:18.06]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs(26,0): at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(String theme, String language)&#xD;
+[xUnit.net 00:00:18.06]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:20.76]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:20.76]       Expected: 49&#xD;
+[xUnit.net 00:00:20.76]       Actual:   59&#xD;
+[xUnit.net 00:00:20.76]       Stack Trace:&#xD;
+[xUnit.net 00:00:20.76]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs(236,0): at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion)&#xD;
+[xUnit.net 00:00:20.76]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs(59,0): at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.&lt;&gt;c__DisplayClass0_0.&lt;&lt;NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:20.76]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:20.76]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:20.76]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:20.76]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:20.76]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:20.76]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs(26,0): at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(String theme, String language)&#xD;
+[xUnit.net 00:00:20.76]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:20.76]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-05T14:16:44.4030791+08:00">
+        <Text>[xUnit.net 00:00:17.02]     OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Light", language: "zh-CN") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-05T14:16:45.4398155+08:00">
+        <Text>[xUnit.net 00:00:18.06]     OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Dark", language: "en-US") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-05T14:16:48.1387494+08:00">
+        <Text>[xUnit.net 00:00:20.76]     OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Light", language: "ja-JP") [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

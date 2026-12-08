@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="309b6207-4e76-472e-bff6-2bdf0eb16477" name="allen@DESKTOP-SET3SNR 2026-12-05 17:32:37" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-05T17:32:37.8057485+08:00" queuing="2026-12-05T17:32:37.8057486+08:00" start="2026-12-05T17:32:30.9439532+08:00" finish="2026-12-05T17:32:37.8099739+08:00" />
+  <TestSettings name="default" id="e77b4e2b-215e-412d-8326-ff0f30aaaef1">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-05_17_32_37" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d389a32c-fcb6-4967-8662-6dd95725282a" testId="2f13da6c-2afa-6e87-50c8-b2e30a27c59a" testName="OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests.ImportedMirrorPowerDirectionAndPolarizationMatchIndependentNativeControlsAndReopen" computerName="DESKTOP-SET3SNR" duration="00:00:00.5316509" startTime="2026-12-05T17:32:37.1869455+08:00" endTime="2026-12-05T17:32:37.7080661+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d389a32c-fcb6-4967-8662-6dd95725282a">
+      <Output>
+        <StdOut>{"file":"angle0-X.zmx","powerError":1.832867191353671E-12,"coherencyError":1.832645146748746E-12,"directionError":0}&#xD;
+{"file":"angle0-Y.zmx","powerError":1.832867191353671E-12,"coherencyError":1.832645146748746E-12,"directionError":0}&#xD;
+{"file":"angle0-circular.zmx","powerError":1.832867191353671E-12,"coherencyError":9.164891068280667E-13,"directionError":0}&#xD;
+{"file":"angle30-X.zmx","powerError":1.8467449791614854E-12,"coherencyError":1.8467449791614854E-12,"directionError":8.95090418262362E-16}&#xD;
+{"file":"angle30-Y.zmx","powerError":1.8173240690089187E-12,"coherencyError":1.362243651215067E-12,"directionError":8.95090418262362E-16}&#xD;
+{"file":"angle30-circular.zmx","powerError":1.8318679906315083E-12,"coherencyError":9.232614672782802E-13,"directionError":8.95090418262362E-16}&#xD;
+{"file":"angle45-X.zmx","powerError":1.8633983245308627E-12,"coherencyError":1.8633983245308627E-12,"directionError":4.965068306494546E-16}&#xD;
+{"file":"angle45-Y.zmx","powerError":1.7920109840474652E-12,"coherencyError":1.7916779171400776E-12,"directionError":4.965068306494546E-16}&#xD;
+{"file":"angle45-circular.zmx","powerError":1.8274270985330077E-12,"coherencyError":9.313660953580438E-13,"directionError":4.965068306494546E-16}&#xD;
+{"file":"angle60-X.zmx","powerError":1.8848256289061283E-12,"coherencyError":1.8847146066036657E-12,"directionError":6.280369834735101E-16}&#xD;
+{"file":"angle60-Y.zmx","powerError":1.740496635704858E-12,"coherencyError":1.3057332992616466E-12,"directionError":6.280369834735101E-16}&#xD;
+{"file":"angle60-circular.zmx","powerError":1.8123280653981055E-12,"coherencyError":9.422462809993704E-13,"directionError":6.280369834735101E-16}&#xD;
+{"file":"angle80-X.zmx","powerError":1.918798453459658E-12,"coherencyError":1.918798453459658E-12,"directionError":3.510833468576701E-16}&#xD;
+{"file":"angle80-Y.zmx","powerError":1.5870638137016613E-12,"coherencyError":1.40121247937941E-12,"directionError":3.510833468576701E-16}&#xD;
+{"file":"angle80-circular.zmx","powerError":1.7527090889757346E-12,"coherencyError":9.590106486712102E-13,"directionError":3.510833468576701E-16}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="93f84efe-9d0d-4c38-8fa5-bf0f65ee7ad3" testId="016bbcb9-aa2e-874c-d82e-b35b12df9857" testName="OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests.InvalidSubstratesAndNonReflectiveAttachmentsCannotBecomeExecutable" computerName="DESKTOP-SET3SNR" duration="00:00:00.0010477" startTime="2026-12-05T17:32:37.7155567+08:00" endTime="2026-12-05T17:32:37.7156211+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="93f84efe-9d0d-4c38-8fa5-bf0f65ee7ad3" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests.InvalidSubstratesAndNonReflectiveAttachmentsCannotBecomeExecutable" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="016bbcb9-aa2e-874c-d82e-b35b12df9857">
+      <Execution id="93f84efe-9d0d-4c38-8fa5-bf0f65ee7ad3" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests" name="InvalidSubstratesAndNonReflectiveAttachmentsCannotBecomeExecutable" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests.ImportedMirrorPowerDirectionAndPolarizationMatchIndependentNativeControlsAndReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="2f13da6c-2afa-6e87-50c8-b2e30a27c59a">
+      <Execution id="d389a32c-fcb6-4967-8662-6dd95725282a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialMirrorSubstrateTests" name="ImportedMirrorPowerDirectionAndPolarizationMatchIndependentNativeControlsAndReopen" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="2f13da6c-2afa-6e87-50c8-b2e30a27c59a" executionId="d389a32c-fcb6-4967-8662-6dd95725282a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="016bbcb9-aa2e-874c-d82e-b35b12df9857" executionId="93f84efe-9d0d-4c38-8fa5-bf0f65ee7ad3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.08]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.87]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.90]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.46]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

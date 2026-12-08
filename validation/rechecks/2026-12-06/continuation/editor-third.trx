@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b76112a6-0eff-4ac7-b59d-8671cad08480" name="allen@DESKTOP-SET3SNR 2026-12-06 12:23:04" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T12:23:04.5300995+08:00" queuing="2026-12-06T12:23:04.5300999+08:00" start="2026-12-06T12:22:55.7894458+08:00" finish="2026-12-06T12:23:23.4139204+08:00" />
+  <TestSettings name="default" id="3e88b32d-06e3-44c1-b7e4-a78a9bcf209c">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-06_12_23_04" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="814600aa-9a14-4539-a191-16639029b7e0" testId="5e2b31cb-0347-2d6f-5007-9209c41d2a84" testName="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly" computerName="DESKTOP-SET3SNR" duration="00:00:00.2619825" startTime="2026-12-06T12:23:03.6578619+08:00" endTime="2026-12-06T12:23:03.9179609+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="814600aa-9a14-4539-a191-16639029b7e0" />
+    <UnitTestResult executionId="341f00a0-0d9e-4aab-9a98-9232b59022e4" testId="1feb3718-46e0-9ae5-f25c-e8565b287515" testName="OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: &quot;zh-CN&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:04.2864494" startTime="2026-12-06T12:23:18.9937693+08:00" endTime="2026-12-06T12:23:23.2801498+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="341f00a0-0d9e-4aab-9a98-9232b59022e4" />
+    <UnitTestResult executionId="82db0199-5133-4215-89d8-273933ac2117" testId="4e716ec9-f48c-34b4-60aa-b39243703754" testName="OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: &quot;en-US&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:05.3876626" startTime="2026-12-06T12:23:13.6066413+08:00" endTime="2026-12-06T12:23:18.9932243+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="82db0199-5133-4215-89d8-273933ac2117" />
+    <UnitTestResult executionId="ff4bf7d0-23e4-4ee0-b3c0-605a92b29c12" testId="963a6ac6-510f-92ae-b366-80a8d325df7e" testName="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.NativeHiddenDrawingDoesNotDisableTheObjectAndIsEditableAfterReopen" computerName="DESKTOP-SET3SNR" duration="00:00:00.0164643" startTime="2026-12-06T12:23:03.6499438+08:00" endTime="2026-12-06T12:23:03.6559288+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ff4bf7d0-23e4-4ee0-b3c0-605a92b29c12" />
+    <UnitTestResult executionId="88a67e81-cb03-47c6-94ce-3a5a6b2c3da9" testId="c07dd848-c150-b5c4-5382-863b6e490a86" testName="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.ImportedCoatingsFollowPolarizedExecutionWhileOwnIdealCoatingsKeepTheirDefinition" computerName="DESKTOP-SET3SNR" duration="00:00:00.6780670" startTime="2026-12-06T12:23:02.9771786+08:00" endTime="2026-12-06T12:23:03.6341189+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="88a67e81-cb03-47c6-94ce-3a5a6b2c3da9" />
+    <UnitTestResult executionId="2d926184-e9b3-4c33-9f46-804d5b92d828" testId="2ef17a71-692a-e85b-73d7-625694c9a9ca" testName="OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: &quot;ja-JP&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:09.6803899" startTime="2026-12-06T12:23:03.9242308+08:00" endTime="2026-12-06T12:23:13.6051840+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2d926184-e9b3-4c33-9f46-804d5b92d828" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: &quot;zh-CN&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1feb3718-46e0-9ae5-f25c-e8565b287515">
+      <Execution id="341f00a0-0d9e-4aab-9a98-9232b59022e4" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests" name="ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: &quot;en-US&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4e716ec9-f48c-34b4-60aa-b39243703754">
+      <Execution id="82db0199-5133-4215-89d8-273933ac2117" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests" name="ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5e2b31cb-0347-2d6f-5007-9209c41d2a84">
+      <Execution id="814600aa-9a14-4539-a191-16639029b7e0" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests" name="EveryInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.ImportedCoatingsFollowPolarizedExecutionWhileOwnIdealCoatingsKeepTheirDefinition" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c07dd848-c150-b5c4-5382-863b6e490a86">
+      <Execution id="88a67e81-cb03-47c6-94ce-3a5a6b2c3da9" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests" name="ImportedCoatingsFollowPolarizedExecutionWhileOwnIdealCoatingsKeepTheirDefinition" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: &quot;ja-JP&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="2ef17a71-692a-e85b-73d7-625694c9a9ca">
+      <Execution id="2d926184-e9b3-4c33-9f46-804d5b92d828" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests" name="ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.NativeHiddenDrawingDoesNotDisableTheObjectAndIsEditableAfterReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="963a6ac6-510f-92ae-b366-80a8d325df7e">
+      <Execution id="ff4bf7d0-23e4-4ee0-b3c0-605a92b29c12" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests" name="NativeHiddenDrawingDoesNotDisableTheObjectAndIsEditableAfterReopen" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="5e2b31cb-0347-2d6f-5007-9209c41d2a84" executionId="814600aa-9a14-4539-a191-16639029b7e0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1feb3718-46e0-9ae5-f25c-e8565b287515" executionId="341f00a0-0d9e-4aab-9a98-9232b59022e4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4e716ec9-f48c-34b4-60aa-b39243703754" executionId="82db0199-5133-4215-89d8-273933ac2117" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="963a6ac6-510f-92ae-b366-80a8d325df7e" executionId="ff4bf7d0-23e4-4ee0-b3c0-605a92b29c12" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c07dd848-c150-b5c4-5382-863b6e490a86" executionId="88a67e81-cb03-47c6-94ce-3a5a6b2c3da9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2ef17a71-692a-e85b-73d7-625694c9a9ca" executionId="2d926184-e9b3-4c33-9f46-804d5b92d828" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.17]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.73]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.79]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:27.17]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

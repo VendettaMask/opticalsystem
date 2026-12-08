@@ -23,7 +23,7 @@ public static class StarOptProjectStore
 {
     public const string Extension = ".staropt";
     public const ushort ContainerVersion = 2;
-    public const int ProjectFormatVersion = 58;
+    public const int ProjectFormatVersion = 65;
     public const int MaximumConfigurationCount = 4096;
     public const int MaximumPayloadLength = 256 * 1024 * 1024;
 
@@ -55,7 +55,19 @@ public static class StarOptProjectStore
         }
 
         var project = new StarOptProjectSnapshot(
-            BooleanSolidParameters.RequiresAnalyticArray58(document.NonSequentialDocument) ? 58
+            (document.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { Polar: not null }
+                or SourceParameters { Physics.ZeroJonesDefaultsToY: true }) == true
+                || NonSequentialLambertianSettings.RequiresPolarizedTransport65(document.NonSequentialDocument)) ? 65
+                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters.Slide is not null) == true ? 64
+                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters.IdealCoatings?.RequiresPolarizedTracing == true) == true ? 63
+                : (document.NonSequentialDocument?.TraceSettings.ApplyBulkAbsorption == false
+                || document.NonSequentialDocument?.Objects.Any(o => o.Parameters.MirrorSubstrate is not null
+                || o.Parameters is SourceParameters { Physics.PositiveTimePhaseConvention: true }) == true) ? 62
+                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is LensArrayParameters { Ring: not null }) == true ? 61
+                : document.NonSequentialDocument?.Objects.Any(o => o.DrawLocalAxes) == true ? 60
+                : (document.NonSequentialDocument?.MaterialSnapshots.Count > 0 || NonSequentialRuledGrating.HasIncidentEfficiencies(document.NonSequentialDocument)
+                || document.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { UsePixelInterpolation: true }) == true) ? 59
+                : BooleanSolidParameters.RequiresAnalyticArray58(document.NonSequentialDocument) ? 58
                 : NonSequentialLambertianSettings.RequiresSurfaceTransport57(document.NonSequentialDocument) ? 57
                 : BooleanSolidParameters.RequiresSurfaceTransport56(document.NonSequentialDocument) ? 56
                 : document.NonSequentialDocument?.Objects.Any(o=>o.Parameters is RectangularLensletArrayParameters)==true ? 55
@@ -293,6 +305,30 @@ public static class StarOptProjectStore
         var configurations = project.Configurations
             .Select(Optic.FromSnapshot)
             .ToArray();
+        if (project.FormatVersion < 65 && (project.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { Polar: not null }
+            or SourceParameters { Physics.ZeroJonesDefaultsToY: true }) == true
+            || NonSequentialLambertianSettings.RequiresPolarizedTransport65(project.NonSequentialDocument)))
+            throw new InvalidDataException("Polar detectors, native zero Jones inputs or polarized Lambertian scattering require STAROPT project version 65.");
+        if (project.FormatVersion < 64 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters.Slide is not null) == true)
+            throw new InvalidDataException("Embedded slide transmission requires STAROPT project version 64.");
+        if (project.FormatVersion < 63 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters.IdealCoatings?.RequiresPolarizedTracing == true) == true)
+            throw new InvalidDataException("Polarization-dependent non-sequential ideal coatings require STAROPT project version 63.");
+        if (project.FormatVersion < 62 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters.MirrorSubstrate is not null) == true)
+            throw new InvalidDataException("Complex non-sequential mirror substrates require STAROPT project version 62.");
+        if (project.FormatVersion < 62 && project.NonSequentialDocument?.TraceSettings.ApplyBulkAbsorption == false)
+            throw new InvalidDataException("Independent non-sequential bulk absorption switches require STAROPT project version 62.");
+        if (project.FormatVersion < 62 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is SourceParameters { Physics.PositiveTimePhaseConvention: true }) == true)
+            throw new InvalidDataException("Positive-time source phase conventions require STAROPT project version 62.");
+        if (project.FormatVersion < 61 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is LensArrayParameters { Ring: not null }) == true)
+            throw new InvalidDataException("Ring array placements require STAROPT project version 61.");
+        if (project.FormatVersion < 60 && project.NonSequentialDocument?.Objects.Any(o => o.DrawLocalAxes) == true)
+            throw new InvalidDataException("Object local-axis display requires STAROPT project version 60.");
+        if (project.FormatVersion < 59 && project.NonSequentialDocument?.MaterialSnapshots.Count > 0)
+            throw new InvalidDataException("Frozen non-sequential material bindings require STAROPT project version 59.");
+        if (project.FormatVersion < 59 && NonSequentialRuledGrating.HasIncidentEfficiencies(project.NonSequentialDocument))
+            throw new InvalidDataException("Incident-power diffraction efficiencies require STAROPT project version 59.");
+        if (project.FormatVersion < 59 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { UsePixelInterpolation: true }) == true)
+            throw new InvalidDataException("Detector pixel interpolation requires STAROPT project version 59.");
         if (project.FormatVersion < 58 && BooleanSolidParameters.RequiresAnalyticArray58(project.NonSequentialDocument))
             throw new InvalidDataException("Analytic CAD reconstruction and Boolean array templates require STAROPT project version 58.");
         if (project.FormatVersion < 57 && NonSequentialLambertianSettings.RequiresSurfaceTransport57(project.NonSequentialDocument))

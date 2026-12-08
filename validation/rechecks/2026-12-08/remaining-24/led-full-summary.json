@@ -1,0 +1,70 @@
+{
+  "completedStages": 3,
+  "complete": true,
+  "sourceRaysPerStage": [
+    1000000,
+    1000000,
+    1000000
+  ],
+  "reopen": {
+    "maximumFluxDifferenceWatts": 0.0,
+    "allRecordedFieldsEqual": true,
+    "energyEqual": true
+  },
+  "stages": [
+    {
+      "stage": "original",
+      "energy": {
+        "SourcePowerWatts": 9.99999999979059,
+        "DetectorPowerWatts": 9.561438431542197,
+        "AbsorbedPowerWatts": 0.4383575755700501,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0.00020399288704618502,
+        "AccountedPowerWatts": 9.999999999999293
+      },
+      "detectors": [
+        {
+          "PixelsX": 181,
+          "PixelsY": 180,
+          "TotalPowerWatts": 9.561438431542928
+        }
+      ]
+    },
+    {
+      "stage": "edited",
+      "energy": {
+        "SourcePowerWatts": 9.99999999979059,
+        "DetectorPowerWatts": 9.561438431542197,
+        "AbsorbedPowerWatts": 0.4383575755700501,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0.00020399288704618502,
+        "AccountedPowerWatts": 9.999999999999293
+      },
+      "detectors": [
+        {
+          "PixelsX": 181,
+          "PixelsY": 180,
+          "TotalPowerWatts": 9.561438431542928
+        }
+      ]
+    },
+    {
+      "stage": "reopened",
+      "energy": {
+        "SourcePowerWatts": 9.99999999979059,
+        "DetectorPowerWatts": 9.561438431542197,
+        "AbsorbedPowerWatts": 0.4383575755700501,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0.00020399288704618502,
+        "AccountedPowerWatts": 9.999999999999293
+      },
+      "detectors": [
+        {
+          "PixelsX": 181,
+          "PixelsY": 180,
+          "TotalPowerWatts": 9.561438431542928
+        }
+      ]
+    }
+  ]
+}

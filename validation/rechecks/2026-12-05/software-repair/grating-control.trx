@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b0575792-9e97-4d81-9023-62f2f4c55fc2" name="allen@DESKTOP-SET3SNR 2026-12-05 13:49:23" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-05T13:49:23.5675925+08:00" queuing="2026-12-05T13:49:23.5675927+08:00" start="2026-12-05T13:49:17.8891063+08:00" finish="2026-12-05T13:49:23.5721271+08:00" />
+  <TestSettings name="default" id="e20a5eab-158c-4423-8698-53d34aeb6137">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-05_13_49_23" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="8031924f-31d0-44b1-8936-0cfb56e827d3" testId="9054717f-0ca5-8161-5bbc-fa783886e5ed" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen" computerName="DESKTOP-SET3SNR" duration="00:00:00.3769785" startTime="2026-12-05T13:49:23.0993729+08:00" endTime="2026-12-05T13:49:23.4732939+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8031924f-31d0-44b1-8936-0cfb56e827d3">
+      <Output>
+        <StdOut>Detector 3: max pixel error 7.704105917660797E-07 W</StdOut>
+        <ErrorInfo>
+          <Message>Assert.InRange() Failure: Value not in range&#xD;
+Range:  (0 - 1E-10)&#xD;
+Actual: 7.7041059176607973E-07</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialOriginalRepair20261205Tests.cs:line 81&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9054717f-0ca5-8161-5bbc-fa783886e5ed">
+      <Execution id="8031924f-31d0-44b1-8936-0cfb56e827d3" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="9054717f-0ca5-8161-5bbc-fa783886e5ed" executionId="8031924f-31d0-44b1-8936-0cfb56e827d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.19]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.83]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.86]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.26]       Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:05.26]       Range:  (0 - 1E-10)&#xD;
+[xUnit.net 00:00:05.26]       Actual: 7.7041059176607973E-07&#xD;
+[xUnit.net 00:00:05.26]       Stack Trace:&#xD;
+[xUnit.net 00:00:05.27]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialOriginalRepair20261205Tests.cs(81,0): at OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen()&#xD;
+[xUnit.net 00:00:05.27]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:05.27]       Output:&#xD;
+[xUnit.net 00:00:05.27]         Detector 3: max pixel error 7.704105917660797E-07 W&#xD;
+[xUnit.net 00:00:05.27]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-05T13:49:23.4752337+08:00">
+        <Text>[xUnit.net 00:00:05.26]     OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

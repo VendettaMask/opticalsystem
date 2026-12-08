@@ -1,0 +1,35 @@
+[
+  {
+    "stage": "beforeMaterialFreeze",
+    "reference": "projector-rays-segments32",
+    "controls": 7,
+    "position": 0.000971847191404188,
+    "direction": 1.0836643154407216e-05,
+    "pathError": 0.000731401815528443,
+    "pixel": 0.0005802642070842339,
+    "allRawWithinGates": false,
+    "referenceConvergenceCertified": false
+  },
+  {
+    "stage": "afterMaterialFreeze",
+    "reference": "projector-rays-segments32",
+    "controls": 7,
+    "position": 1.2336913754015872e-09,
+    "direction": 1.0729592762797174e-11,
+    "pathError": 6.23856521997368e-11,
+    "pixel": 8.460219469430541e-10,
+    "allRawWithinGates": false,
+    "referenceConvergenceCertified": false
+  },
+  {
+    "stage": "afterWith64SegmentReference",
+    "reference": "projector-rays-segments64",
+    "controls": 7,
+    "position": 8.112723010079829e-11,
+    "direction": 7.055861010591289e-13,
+    "pathError": 4.121147867408581e-12,
+    "pixel": 5.5635940299225695e-11,
+    "allRawWithinGates": false,
+    "referenceConvergenceCertified": false
+  }
+]

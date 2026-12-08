@@ -6,14 +6,14 @@ internal static class NonSequentialFieldBudget
     {
         if (document.Objects.Any(o => o.Enabled && o.Parameters is DetectorRectangleParameters d
             && d.Mirroring != NonSequentialDetectorMirroring.None
-            && (document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection || d.PsfWavelengthNumber > 0 || d.PolarizationComponent != 0)))
+            && (document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection || d.PsfWavelengthNumber > 0)))
             throw new NotSupportedException("探测器镜像目前支持非偏振、非相干数据；偏振、复场或 PSF 镜像尚未实现。");
         foreach (var source in document.Objects.Select(o => o.Parameters).OfType<SourceParameters>())
         {
             if (source.Physics is not { } p) continue;
             foreach (var wavelength in SourceWavelengths(document, source))
                 NonSequentialTemporalCoherence.Validate(p.CoherenceLengthMillimeters, wavelength);
-            var polarization = p.Polarization;
+            var polarization = p.EffectivePolarization;
             // Unused imported Jones amplitudes may both be zero. Preserve them,
             // and require a nonzero field as soon as polarized/coherent tracing is enabled.
             if (!document.TraceSettings.UsePolarization && !document.TraceSettings.CoherentDetection &&

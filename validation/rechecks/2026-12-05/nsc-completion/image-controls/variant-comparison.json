@@ -1,0 +1,194 @@
+[
+  {
+    "file": "Binocular_System",
+    "reference": "old-reference",
+    "max": 184,
+    "mae": 2.4277886284722223,
+    "right16": 2.355685763888889,
+    "peak": [
+      638,
+      245,
+      "B"
+    ],
+    "actual": [
+      83,
+      132,
+      184
+    ],
+    "native": [
+      90,
+      140,
+      0
+    ],
+    "nativeDeltaMax": 0,
+    "nativeDeltaMae": 0.0
+  },
+  {
+    "file": "Binocular_System",
+    "reference": "auto",
+    "max": 184,
+    "mae": 2.4277886284722223,
+    "right16": 2.355685763888889,
+    "peak": [
+      638,
+      245,
+      "B"
+    ],
+    "actual": [
+      83,
+      132,
+      184
+    ],
+    "native": [
+      90,
+      140,
+      0
+    ],
+    "nativeDeltaMax": 0,
+    "nativeDeltaMae": 0.0
+  },
+  {
+    "file": "Binocular_System",
+    "reference": "explicit-640",
+    "max": 184,
+    "mae": 2.4277387152777776,
+    "right16": 2.3553819444444444,
+    "peak": [
+      638,
+      245,
+      "B"
+    ],
+    "actual": [
+      83,
+      132,
+      184
+    ],
+    "native": [
+      90,
+      140,
+      0
+    ],
+    "nativeDeltaMax": 12,
+    "nativeDeltaMae": 7.8125e-05
+  },
+  {
+    "file": "Binocular_System",
+    "reference": "guarded-640",
+    "max": 255,
+    "mae": 103.71725368923612,
+    "right16": 82.79118923611111,
+    "peak": [
+      513,
+      428,
+      "G"
+    ],
+    "actual": [
+      250,
+      255,
+      252
+    ],
+    "native": [
+      0,
+      0,
+      0
+    ],
+    "nativeDeltaMax": 254,
+    "nativeDeltaMae": 103.37834309895834
+  },
+  {
+    "file": "Beam Expander",
+    "reference": "old-reference",
+    "max": 92,
+    "mae": 0.7707052951388889,
+    "right16": 2.8262586805555556,
+    "peak": [
+      639,
+      206,
+      "G"
+    ],
+    "actual": [
+      63,
+      92,
+      0
+    ],
+    "native": [
+      44,
+      0,
+      0
+    ],
+    "nativeDeltaMax": 0,
+    "nativeDeltaMae": 0.0
+  },
+  {
+    "file": "Beam Expander",
+    "reference": "auto",
+    "max": 92,
+    "mae": 0.7707052951388889,
+    "right16": 2.8262586805555556,
+    "peak": [
+      639,
+      206,
+      "G"
+    ],
+    "actual": [
+      63,
+      92,
+      0
+    ],
+    "native": [
+      44,
+      0,
+      0
+    ],
+    "nativeDeltaMax": 0,
+    "nativeDeltaMae": 0.0
+  },
+  {
+    "file": "Beam Expander",
+    "reference": "explicit-640",
+    "max": 92,
+    "mae": 0.7707052951388889,
+    "right16": 2.8262586805555556,
+    "peak": [
+      639,
+      206,
+      "G"
+    ],
+    "actual": [
+      63,
+      92,
+      0
+    ],
+    "native": [
+      44,
+      0,
+      0
+    ],
+    "nativeDeltaMax": 0,
+    "nativeDeltaMae": 0.0
+  },
+  {
+    "file": "Beam Expander",
+    "reference": "guarded-640",
+    "max": 255,
+    "mae": 101.45137044270834,
+    "right16": 64.15924479166667,
+    "peak": [
+      138,
+      368,
+      "R"
+    ],
+    "actual": [
+      255,
+      238,
+      209
+    ],
+    "native": [
+      0,
+      0,
+      0
+    ],
+    "nativeDeltaMax": 255,
+    "nativeDeltaMae": 101.05761176215277
+  }
+]

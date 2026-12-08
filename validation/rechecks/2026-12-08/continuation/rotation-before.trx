@@ -1,0 +1,268 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b74301e6-539b-4301-915b-b8b5be3a2c71" name="allen@DESKTOP-SET3SNR 2026-12-08 19:14:24" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-08T19:14:24.9738272+08:00" queuing="2026-12-08T19:14:24.9738274+08:00" start="2026-12-08T19:14:19.5544182+08:00" finish="2026-12-08T19:14:24.9794532+08:00" />
+  <TestSettings name="default" id="404b0cf0-62fb-4afc-84c9-c6ffc55eba0c">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-08_19_14_24" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="04e57d80-3e35-475d-ae48-2b4024293579" testId="8456010e-de9c-65ac-1901-82b15d7f7e24" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 3, angle: 0, separated: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000784" startTime="2026-12-08T19:14:24.8860012+08:00" endTime="2026-12-08T19:14:24.8860409+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="04e57d80-3e35-475d-ae48-2b4024293579">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 448&#xD;
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 404&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 17&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 48&#xD;
+   at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8ae45eae-e3fe-4e27-b9d9-a3d45e758953" testId="1706c5cc-ff0b-6735-27e8-e7636c6b7daa" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 5.5000000499999997, angle: 90, separated: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0026352" startTime="2026-12-08T19:14:24.8723095+08:00" endTime="2026-12-08T19:14:24.8742738+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8ae45eae-e3fe-4e27-b9d9-a3d45e758953">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 448&#xD;
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 404&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 17&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 48&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="96b7c84d-267b-42e1-ab3b-bb0eaf03d727" testId="3312113c-f732-0e2c-b76b-8b55d5976257" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 5.5000001999999997, angle: 90, separated: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000727" startTime="2026-12-08T19:14:24.8863425+08:00" endTime="2026-12-08T19:14:24.8863821+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="96b7c84d-267b-42e1-ab3b-bb0eaf03d727">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 448&#xD;
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 404&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 17&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 48&#xD;
+   at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d8203288-1af2-4052-9b14-f1cfe70e97a9" testId="9593e186-3af0-cb17-e300-6aa7a27a5e27" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.RotatedOverlappingBoxesCannotReceiveATranslationOnlySeparationCertificate" computerName="DESKTOP-SET3SNR" duration="00:00:00.0008650" startTime="2026-12-08T19:14:24.8880191+08:00" endTime="2026-12-08T19:14:24.8880574+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d8203288-1af2-4052-9b14-f1cfe70e97a9">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 448&#xD;
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 404&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 17&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.RotatedOverlappingBoxesCannotReceiveATranslationOnlySeparationCertificate() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 35&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="64374014-bf6a-4b9e-93aa-b7a04f7d5a25" testId="52591dba-48c0-0e43-6c94-4e1d02cbbaee" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(shift: 3, separated: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0002790" startTime="2026-12-08T19:14:24.8876525+08:00" endTime="2026-12-08T19:14:24.8876913+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="64374014-bf6a-4b9e-93aa-b7a04f7d5a25">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 448&#xD;
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 404&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 17&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(Double shift, Boolean separated) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 59&#xD;
+   at InvokeStub_NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8a4239e1-f6dc-4027-a9c9-25c5b3d4aa72" testId="cd26ff9f-72e2-f772-f333-683dc2253ffe" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(shift: 6, separated: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0002439" startTime="2026-12-08T19:14:24.8872432+08:00" endTime="2026-12-08T19:14:24.8872833+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8a4239e1-f6dc-4027-a9c9-25c5b3d4aa72">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 448&#xD;
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 404&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 17&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(Double shift, Boolean separated) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 59&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3e718487-81e3-4a62-98d1-ca4c97ff1024" testId="58097eab-3b5f-c15b-f4dc-ca6e4d49a766" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 3, angle: 90, separated: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0001064" startTime="2026-12-08T19:14:24.8855705+08:00" endTime="2026-12-08T19:14:24.8856128+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3e718487-81e3-4a62-98d1-ca4c97ff1024">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 448&#xD;
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 404&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 17&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 48&#xD;
+   at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="816e313f-a8ea-43b2-a73f-ba6f07a066e6" testId="26a6611c-1def-4c20-20dd-f3306d264963" testName="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 6, angle: 90, separated: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0003543" startTime="2026-12-08T19:14:24.8843811+08:00" endTime="2026-12-08T19:14:24.8844611+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="816e313f-a8ea-43b2-a73f-ba6f07a066e6">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 448&#xD;
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs:line 404&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 17&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs:line 48&#xD;
+   at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 5.5000001999999997, angle: 90, separated: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3312113c-f732-0e2c-b76b-8b55d5976257">
+      <Execution id="96b7c84d-267b-42e1-ab3b-bb0eaf03d727" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="BothOrientationsAreProjectedAndTheOriginalGapIsRetained" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 6, angle: 90, separated: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="26a6611c-1def-4c20-20dd-f3306d264963">
+      <Execution id="816e313f-a8ea-43b2-a73f-ba6f07a066e6" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="BothOrientationsAreProjectedAndTheOriginalGapIsRetained" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.RotatedOverlappingBoxesCannotReceiveATranslationOnlySeparationCertificate" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9593e186-3af0-cb17-e300-6aa7a27a5e27">
+      <Execution id="d8203288-1af2-4052-9b14-f1cfe70e97a9" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="RotatedOverlappingBoxesCannotReceiveATranslationOnlySeparationCertificate" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(shift: 6, separated: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="cd26ff9f-72e2-f772-f333-683dc2253ffe">
+      <Execution id="8a4239e1-f6dc-4027-a9c9-25c5b3d4aa72" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="ACommonWorldRotationAndTranslationCannotChangeTheCertificate" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 3, angle: 0, separated: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8456010e-de9c-65ac-1901-82b15d7f7e24">
+      <Execution id="04e57d80-3e35-475d-ae48-2b4024293579" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="BothOrientationsAreProjectedAndTheOriginalGapIsRetained" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 3, angle: 90, separated: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="58097eab-3b5f-c15b-f4dc-ca6e4d49a766">
+      <Execution id="3e718487-81e3-4a62-98d1-ca4c97ff1024" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="BothOrientationsAreProjectedAndTheOriginalGapIsRetained" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 5.5000000499999997, angle: 90, separated: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1706c5cc-ff0b-6735-27e8-e7636c6b7daa">
+      <Execution id="8ae45eae-e3fe-4e27-b9d9-a3d45e758953" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="BothOrientationsAreProjectedAndTheOriginalGapIsRetained" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(shift: 3, separated: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="52591dba-48c0-0e43-6c94-4e1d02cbbaee">
+      <Execution id="64374014-bf6a-4b9e-93aa-b7a04f7d5a25" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests" name="ACommonWorldRotationAndTranslationCannotChangeTheCertificate" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="8456010e-de9c-65ac-1901-82b15d7f7e24" executionId="04e57d80-3e35-475d-ae48-2b4024293579" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1706c5cc-ff0b-6735-27e8-e7636c6b7daa" executionId="8ae45eae-e3fe-4e27-b9d9-a3d45e758953" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3312113c-f732-0e2c-b76b-8b55d5976257" executionId="96b7c84d-267b-42e1-ab3b-bb0eaf03d727" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9593e186-3af0-cb17-e300-6aa7a27a5e27" executionId="d8203288-1af2-4052-9b14-f1cfe70e97a9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52591dba-48c0-0e43-6c94-4e1d02cbbaee" executionId="64374014-bf6a-4b9e-93aa-b7a04f7d5a25" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cd26ff9f-72e2-f772-f333-683dc2253ffe" executionId="8a4239e1-f6dc-4027-a9c9-25c5b3d4aa72" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="58097eab-3b5f-c15b-f4dc-ca6e4d49a766" executionId="3e718487-81e3-4a62-98d1-ca4c97ff1024" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="26a6611c-1def-4c20-20dd-f3306d264963" executionId="816e313f-a8ea-43b2-a73f-ba6f07a066e6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="8" executed="8" passed="0" failed="8" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.29]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.92]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.94]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.98]       System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。&#xD;
+[xUnit.net 00:00:04.98]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.98]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(448,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind)&#xD;
+[xUnit.net 00:00:04.98]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(404,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id)&#xD;
+[xUnit.net 00:00:04.98]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(17,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope()&#xD;
+[xUnit.net 00:00:04.98]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(48,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated)&#xD;
+[xUnit.net 00:00:04.98]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:04.98]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:04.98]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:04.99]       System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。&#xD;
+[xUnit.net 00:00:04.99]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(448,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(404,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(17,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope()&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(48,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated)&#xD;
+[xUnit.net 00:00:04.99]            at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+[xUnit.net 00:00:04.99]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:04.99]       System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。&#xD;
+[xUnit.net 00:00:04.99]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(448,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(404,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(17,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope()&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(48,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated)&#xD;
+[xUnit.net 00:00:04.99]            at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+[xUnit.net 00:00:04.99]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:04.99]       System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。&#xD;
+[xUnit.net 00:00:04.99]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(448,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(404,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(17,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope()&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(48,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated)&#xD;
+[xUnit.net 00:00:04.99]            at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+[xUnit.net 00:00:04.99]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:04.99]       System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。&#xD;
+[xUnit.net 00:00:04.99]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(448,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(404,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(17,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope()&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(48,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Double shift, Double angle, Boolean separated)&#xD;
+[xUnit.net 00:00:04.99]            at InvokeStub_NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(Object, Span`1)&#xD;
+[xUnit.net 00:00:04.99]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:04.99]       System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。&#xD;
+[xUnit.net 00:00:04.99]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(448,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(404,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(17,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope()&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(59,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(Double shift, Boolean separated)&#xD;
+[xUnit.net 00:00:04.99]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:04.99]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:04.99]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:04.99]       System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。&#xD;
+[xUnit.net 00:00:04.99]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(448,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(404,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(17,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope()&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(59,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(Double shift, Boolean separated)&#xD;
+[xUnit.net 00:00:04.99]            at InvokeStub_NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(Object, Span`1)&#xD;
+[xUnit.net 00:00:04.99]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:04.99]       System.InvalidOperationException : 网格对象必须通过 STL 导入创建，不能使用空资产。&#xD;
+[xUnit.net 00:00:04.99]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(448,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.DefaultParameters(NonSequentialObjectKind kind)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialDocument.cs(404,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition.Create(NonSequentialObjectKind kind, String name, Nullable`1 id)&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(17,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.Envelope()&#xD;
+[xUnit.net 00:00:04.99]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialArrayEnvelopeRotationTests.cs(35,0): at OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.RotatedOverlappingBoxesCannotReceiveATranslationOnlySeparationCertificate()&#xD;
+[xUnit.net 00:00:04.99]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:04.99]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:04.99]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:04.99]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:14:24.8827328+08:00">
+        <Text>[xUnit.net 00:00:04.98]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 5.5000000499999997, angle: 90, separated: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:14:24.8847181+08:00">
+        <Text>[xUnit.net 00:00:04.99]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 6, angle: 90, separated: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:14:24.8857674+08:00">
+        <Text>[xUnit.net 00:00:04.99]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 3, angle: 90, separated: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:14:24.8861310+08:00">
+        <Text>[xUnit.net 00:00:04.99]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 3, angle: 0, separated: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:14:24.8864621+08:00">
+        <Text>[xUnit.net 00:00:04.99]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.BothOrientationsAreProjectedAndTheOriginalGapIsRetained(shift: 5.5000001999999997, angle: 90, separated: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:14:24.8874007+08:00">
+        <Text>[xUnit.net 00:00:04.99]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(shift: 6, separated: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:14:24.8877730+08:00">
+        <Text>[xUnit.net 00:00:04.99]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.ACommonWorldRotationAndTranslationCannotChangeTheCertificate(shift: 3, separated: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-08T19:14:24.8881487+08:00">
+        <Text>[xUnit.net 00:00:04.99]     OpticalSystemDesign.Tests.NonSequentialArrayEnvelopeRotationTests.RotatedOverlappingBoxesCannotReceiveATranslationOnlySeparationCertificate [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

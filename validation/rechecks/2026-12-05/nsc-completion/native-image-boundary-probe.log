@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-05\nsc-completion\native-image-boundary-probe.py", line 32, in <module>
+    system.SystemData.Wavelengths.SelectWavelengthPreset(api.SystemData.WavelengthPreset.RGB)
+AttributeError: type object 'WavelengthPreset' has no attribute 'RGB'
+*** FRU__delta_init(): Attempt to start when running!

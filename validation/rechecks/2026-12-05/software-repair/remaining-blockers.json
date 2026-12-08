@@ -1,0 +1,2311 @@
+[
+  {
+    "File": "Birefringence/Extraordinary dispersion.ZMX",
+    "SourceSha256": "04C63F13C80A5929285900427F1F735FE3561087CBFAB3D838D306EA22C9DE7A",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 680,
+    "Objects": 4,
+    "MappedObjects": 4,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "BirefringentPropagation",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 367,
+            "ObjectNumber": 2,
+            "Message": "该晶体的寻常光与非寻常光传播模式尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "SceneValidation",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 0,
+            "ObjectNumber": null,
+            "Message": "偏振/相干探测器状态需要 69,165,000 个数值槽，超过既有 8,388,608 限额。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Birefringence/Imaging through Birefringent Cube.ZMX",
+    "SourceSha256": "7DDBC511DC5624A9FF8582024339FB09130F529E222C62DD89371C4F450ECFC4",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 823,
+    "Objects": 5,
+    "MappedObjects": 4,
+    "Assets": [
+      {
+        "Reference": "LETTERF.BMP",
+        "Exists": true
+      }
+    ],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 3,
+        "Details": [
+          {
+            "Line": 246,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 2 0 0 的有效设置尚未映射。"
+          },
+          {
+            "Line": 514,
+            "ObjectNumber": 4,
+            "Message": "对象属性 NSCS 1 1 I.99999999 的有效设置尚未映射。"
+          },
+          {
+            "Line": 516,
+            "ObjectNumber": 4,
+            "Message": "对象属性 NSCS 1 2 I.99999999 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "ObjectType",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 239,
+            "ObjectNumber": 2,
+            "Message": "尚未支持对象类型 NSC_SLID；保留全部记录，禁止替代几何。"
+          }
+        ]
+      },
+      {
+        "Code": "BirefringentPropagation",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 495,
+            "ObjectNumber": 3,
+            "Message": "该晶体的寻常光与非寻常光传播模式尚未映射。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Birefringence/Wollaston prism using non-sequential ray-tracing.zmx",
+    "SourceSha256": "A180B86CAE948CC95E71BA31B2484DD85C4770DFEEB64C878E31EC0065E4335F",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 668,
+    "Objects": 4,
+    "MappedObjects": 4,
+    "Assets": [
+      {
+        "Reference": "PRISM45.POB",
+        "Exists": true
+      }
+    ],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 4,
+        "Details": [
+          {
+            "Line": 251,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 2 0 0 的有效设置尚未映射。"
+          },
+          {
+            "Line": 253,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 2 1 0 的有效设置尚未映射。"
+          },
+          {
+            "Line": 382,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSCS 2 0 0 的有效设置尚未映射。"
+          },
+          {
+            "Line": 384,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSCS 2 1 0 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "BirefringentPropagation",
+        "Blocking": true,
+        "Count": 2,
+        "Details": [
+          {
+            "Line": 371,
+            "ObjectNumber": 2,
+            "Message": "该晶体的寻常光与非寻常光传播模式尚未映射。"
+          },
+          {
+            "Line": 502,
+            "ObjectNumber": 3,
+            "Message": "该晶体的寻常光与非寻常光传播模式尚未映射。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Coherence Interference and Diffraction/Interference Example 2- A Mach-Zehnder Interferometer.ZMX",
+    "SourceSha256": "E5BF738CE5C176FE3C5F965AA937F0270288FAC8D599690E0CBA710A37DE3A20",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 1364,
+    "Objects": 9,
+    "MappedObjects": 9,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 509,
+            "ObjectNumber": 4,
+            "Message": "对象属性 NSCS 4 0 0 的有效设置尚未映射。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Colorimetry/Example 4 An Array of White LEDs Illuminates a Wineglass.ZMX",
+    "SourceSha256": "158385306698E5CCEF33CECA1EC8108C18C95C42FFD1B1EA7B43DE6D9D9500D8",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 817,
+    "Objects": 5,
+    "MappedObjects": 3,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "VariableSnapshot",
+        "Blocking": false,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 230,
+            "ObjectNumber": 2,
+            "Message": "优化变量按文件当前值导入；原变量标记保存在导入记录中。"
+          }
+        ]
+      },
+      {
+        "Code": "ObjectType",
+        "Blocking": true,
+        "Count": 2,
+        "Details": [
+          {
+            "Line": 230,
+            "ObjectNumber": 2,
+            "Message": "尚未支持对象类型 NSC_SPLZ；保留全部记录，禁止替代几何。"
+          },
+          {
+            "Line": 369,
+            "ObjectNumber": 3,
+            "Message": "尚未支持对象类型 NSC_SPLZ；保留全部记录，禁止替代几何。"
+          }
+        ]
+      },
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 2,
+        "Details": [
+          {
+            "Line": 513,
+            "ObjectNumber": 4,
+            "Message": "对象属性 NSCS 7 1 4 的有效设置尚未映射。"
+          },
+          {
+            "Line": 514,
+            "ObjectNumber": 4,
+            "Message": "对象属性 NSCS 7 2 1.000000000000E+00 的有效设置尚未映射。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Fibers/grating-grin-fiber.ZMX",
+    "SourceSha256": "B82F6C39F3D3AD522E47864802F7775240C1AA7B61E8CFBE6BBDC05866AD4BD5",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 2079,
+    "Objects": 13,
+    "MappedObjects": 13,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 22,
+        "Details": [
+          {
+            "Line": 519,
+            "ObjectNumber": 4,
+            "Message": "对象属性 NSCS 1 2 HEAR2 的有效设置尚未映射。"
+          },
+          {
+            "Line": 873,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSCS 1 1 I.99 的有效设置尚未映射。"
+          },
+          {
+            "Line": 875,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSCS 1 2 I.99 的有效设置尚未映射。"
+          },
+          {
+            "Line": 992,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSOG 0 1.000000000000E+00 grin1.dll 的有效设置尚未映射。"
+          },
+          {
+            "Line": 993,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSOG 1 1.500000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 994,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSOG 2 -1.000000000000E-03 的有效设置尚未映射。"
+          },
+          {
+            "Line": 995,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSOG 3 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 996,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSOG 4 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 997,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSOG 5 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 998,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSOG 6 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 999,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSOG 7 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1000,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSOG 8 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1001,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSOG 9 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1002,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSOG 10 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1003,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSOG 11 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1004,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSOG 12 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1247,
+            "ObjectNumber": 8,
+            "Message": "对象属性 NSCS 1 1 I.99 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1249,
+            "ObjectNumber": 8,
+            "Message": "对象属性 NSCS 1 2 I.99 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1377,
+            "ObjectNumber": 9,
+            "Message": "对象属性 NSCS 1 1 I.99 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1379,
+            "ObjectNumber": 9,
+            "Message": "对象属性 NSCS 1 2 I.99 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1507,
+            "ObjectNumber": 10,
+            "Message": "对象属性 NSCS 1 1 I.99 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1509,
+            "ObjectNumber": 10,
+            "Message": "对象属性 NSCS 1 2 I.99 的有效设置尚未映射。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "GRINs/GRIN prism.ZMX",
+    "SourceSha256": "EBD44EBF46488AE793C2C85FC4A60EF31447BE345F74341E6806407898BB93F5",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 691,
+    "Objects": 4,
+    "MappedObjects": 4,
+    "Assets": [
+      {
+        "Reference": "PECHAN.POB",
+        "Exists": true
+      }
+    ],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 30,
+        "Details": [
+          {
+            "Line": 250,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 1 0 I.95 的有效设置尚未映射。"
+          },
+          {
+            "Line": 251,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 2 0 2 的有效设置尚未映射。"
+          },
+          {
+            "Line": 252,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 1 1 I.95 的有效设置尚未映射。"
+          },
+          {
+            "Line": 253,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 2 1 2 的有效设置尚未映射。"
+          },
+          {
+            "Line": 371,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 0 1.000000000000E+00 GRIN1.DLL 的有效设置尚未映射。"
+          },
+          {
+            "Line": 372,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 1 1.500000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 373,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 2 -1.000000000000E-03 的有效设置尚未映射。"
+          },
+          {
+            "Line": 374,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 3 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 375,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 4 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 376,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 5 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 377,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 6 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 378,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 7 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 379,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 8 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 380,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 9 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 381,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 10 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 382,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 11 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 383,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 12 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 514,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOG 0 1.000000000000E+00 grin1.DLL 的有效设置尚未映射。"
+          },
+          {
+            "Line": 515,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOG 1 1.600000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 516,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOG 2 -1.000000000000E-03 的有效设置尚未映射。"
+          },
+          {
+            "Line": 517,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOG 3 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 518,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOG 4 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 519,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOG 5 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 520,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOG 6 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 521,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOG 7 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 522,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOG 8 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 523,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOG 9 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 524,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOG 10 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 525,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOG 11 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 526,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOG 12 0.000000000000E+00 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "PolygonVolumeTopology",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 387,
+            "ObjectNumber": 3,
+            "Message": "多边形体的边界未通过闭合体检查；可显示原始多边形，完整体传播不可用。"
+          }
+        ]
+      },
+      {
+        "Code": "SceneValidation",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 0,
+            "ObjectNumber": null,
+            "Message": "折射网格对象“PECHAN.POB”必须引用闭合、连通、可定向、无自相交的正体积流形网格。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "GRINs/Gradium NSC.ZMX",
+    "SourceSha256": "E972F905585D2182D86BCA55F4F1F56A500164AC0C696DAA736910EB5E98D925",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 550,
+    "Objects": 3,
+    "MappedObjects": 3,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 13,
+        "Details": [
+          {
+            "Line": 366,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 0 2.500000000000E-01 GRADIUM.dll 的有效设置尚未映射。"
+          },
+          {
+            "Line": 367,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 1 9.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 368,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 2 1.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 369,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 3 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 370,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 4 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 371,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 5 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 372,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 6 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 373,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 7 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 374,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 8 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 375,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 9 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 376,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 10 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 377,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 11 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 378,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 12 0.000000000000E+00 的有效设置尚未映射。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Geometry Creation/Array Example 2-  an array of GRIN lenses.ZMX",
+    "SourceSha256": "3A3E4A52C36A07C4D78CF748682CB8D10514BB60CD6705EEF24821E08CDF734D",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 1081,
+    "Objects": 7,
+    "MappedObjects": 7,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 13,
+        "Details": [
+          {
+            "Line": 366,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 0 1.000000000000E-01 GRIN1.DLL 的有效设置尚未映射。"
+          },
+          {
+            "Line": 367,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 1 1.500000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 368,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 2 -5.000000000000E-01 的有效设置尚未映射。"
+          },
+          {
+            "Line": 369,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 3 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 370,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 4 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 371,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 5 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 372,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 6 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 373,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 7 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 374,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 8 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 375,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 9 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 376,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 10 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 377,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 11 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 378,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOG 12 0.000000000000E+00 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "SceneValidation",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 0,
+            "ObjectNumber": null,
+            "Message": "光源“1 NSC_SRAY”的方向不能为零向量。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Geometry Creation/Boolean Example 1-  basic operations.ZMX",
+    "SourceSha256": "4A734F4416B8669A43119745E9032BACB11F8DD0E582AE57A8731F7148D78791",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 650,
+    "Objects": 4,
+    "MappedObjects": 4,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "ExternalDesignDefinition",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 640,
+            "ObjectNumber": null,
+            "Message": "原文件的 MNUM 设计定义已保留，不能自动等价迁移。"
+          }
+        ]
+      },
+      {
+        "Code": "UnmappedGlobalRecord",
+        "Blocking": true,
+        "Count": 10,
+        "Details": [
+          {
+            "Line": 641,
+            "ObjectNumber": null,
+            "Message": "全局记录 NCOM 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 642,
+            "ObjectNumber": null,
+            "Message": "全局记录 NCOM 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 643,
+            "ObjectNumber": null,
+            "Message": "全局记录 NCOM 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 644,
+            "ObjectNumber": null,
+            "Message": "全局记录 NCOM 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 645,
+            "ObjectNumber": null,
+            "Message": "全局记录 NCOM 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 646,
+            "ObjectNumber": null,
+            "Message": "全局记录 NCOM 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 647,
+            "ObjectNumber": null,
+            "Message": "全局记录 NCOM 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 648,
+            "ObjectNumber": null,
+            "Message": "全局记录 NCOM 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 649,
+            "ObjectNumber": null,
+            "Message": "全局记录 NCOM 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 650,
+            "ObjectNumber": null,
+            "Message": "全局记录 NCOM 已保留，尚未核验其完整语义。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Geometry Creation/Boolean Example 3-  a diffractive scattering Boolean object.ZMX",
+    "SourceSha256": "F3AFF8CBBBBE8E404A91DA7CB20B47A943B4C7476746756494539A9D75F081A1",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 1173,
+    "Objects": 7,
+    "MappedObjects": 7,
+    "Assets": [
+      {
+        "Reference": "LETTERC.UDA",
+        "Exists": true
+      }
+    ],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 4,
+        "Details": [
+          {
+            "Line": 250,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 4 4 1 的有效设置尚未映射。"
+          },
+          {
+            "Line": 256,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 2 1 1 的有效设置尚未映射。"
+          },
+          {
+            "Line": 470,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSCS 4 0 1 的有效设置尚未映射。"
+          },
+          {
+            "Line": 609,
+            "ObjectNumber": 4,
+            "Message": "对象属性 NSCS 2 0 1 的有效设置尚未映射。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Geometry Creation/Ring Array Example 1- Fly's Eye Array.ZMX",
+    "SourceSha256": "2B053A13ECD3FFFF3B6977CFE487CC1494241FDB4E97B0583BD7912325B5E3DA",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 811,
+    "Objects": 5,
+    "MappedObjects": 3,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "ObjectType",
+        "Blocking": true,
+        "Count": 2,
+        "Details": [
+          {
+            "Line": 377,
+            "ObjectNumber": 3,
+            "Message": "尚未支持对象类型 NSC_ARRR；保留全部记录，禁止替代几何。"
+          },
+          {
+            "Line": 513,
+            "ObjectNumber": 4,
+            "Message": "尚未支持对象类型 NSC_ARRR；保留全部记录，禁止替代几何。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Geometry Creation/Ring Array Example 2- Spiral of Archimedes.ZMX",
+    "SourceSha256": "3ACEB5649DCF5388730AB7DD246ABF403E140267C8A6CF12ACD974D5994DBE62",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 672,
+    "Objects": 4,
+    "MappedObjects": 3,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 241,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 4 0 1 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "ObjectType",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 374,
+            "ObjectNumber": 3,
+            "Message": "尚未支持对象类型 NSC_ARRR；保留全部记录，禁止替代几何。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Geometry Creation/Ring Array Example 3- Hexapolar Array.ZMX",
+    "SourceSha256": "6805E30D57467807CDBABB89F4CDB946A32CB0FE4508F21C62574D786035CA72",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 810,
+    "Objects": 5,
+    "MappedObjects": 3,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "ObjectType",
+        "Blocking": true,
+        "Count": 2,
+        "Details": [
+          {
+            "Line": 376,
+            "ObjectNumber": 3,
+            "Message": "尚未支持对象类型 NSC_ARRR；保留全部记录，禁止替代几何。"
+          },
+          {
+            "Line": 512,
+            "ObjectNumber": 4,
+            "Message": "尚未支持对象类型 NSC_ARRR；保留全部记录，禁止替代几何。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Geometry Creation/Swept Object Example 1-  a ring lens.ZMX",
+    "SourceSha256": "3E7A95C993224047A823A5586C1023EF8F4DA20C9EBCEE634F0D00679F501556",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 524,
+    "Objects": 3,
+    "MappedObjects": 2,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 244,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 37 0.010000 2 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "ObjectType",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 238,
+            "ObjectNumber": 2,
+            "Message": "尚未支持对象类型 NSC_SWEE；保留全部记录，禁止替代几何。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "LightningTrace/Lightning Trace Demonstration 2.ZMX",
+    "SourceSha256": "825ACAAF7A7DBD06BA6A68BC6A53C162D5021DF2F8F8B9F17C37BD47A98571C9",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 1934,
+    "Objects": 13,
+    "MappedObjects": 12,
+    "Assets": [
+      {
+        "Reference": "BARCHART.BMP",
+        "Exists": true
+      }
+    ],
+    "Diagnostics": [
+      {
+        "Code": "Environment",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 15,
+            "ObjectNumber": null,
+            "Message": "非标准温度、气压或环境补偿尚未映射，未以默认环境替代。"
+          }
+        ]
+      },
+      {
+        "Code": "UnmappedGlobalRecord",
+        "Blocking": true,
+        "Count": 50,
+        "Details": [
+          {
+            "Line": 1874,
+            "ObjectNumber": null,
+            "Message": "全局记录 REAB 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1875,
+            "ObjectNumber": null,
+            "Message": "全局记录 REAB 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1876,
+            "ObjectNumber": null,
+            "Message": "全局记录 DIVI 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1878,
+            "ObjectNumber": null,
+            "Message": "全局记录 REAY 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1879,
+            "ObjectNumber": null,
+            "Message": "全局记录 REAY 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1880,
+            "ObjectNumber": null,
+            "Message": "全局记录 REAY 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1881,
+            "ObjectNumber": null,
+            "Message": "全局记录 REAY 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1882,
+            "ObjectNumber": null,
+            "Message": "全局记录 REAY 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1884,
+            "ObjectNumber": null,
+            "Message": "全局记录 DMFS 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1887,
+            "ObjectNumber": null,
+            "Message": "全局记录 MNCA 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1888,
+            "ObjectNumber": null,
+            "Message": "全局记录 MXCA 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1889,
+            "ObjectNumber": null,
+            "Message": "全局记录 MNEA 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1891,
+            "ObjectNumber": null,
+            "Message": "全局记录 MNCG 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1892,
+            "ObjectNumber": null,
+            "Message": "全局记录 MXCG 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1893,
+            "ObjectNumber": null,
+            "Message": "全局记录 MNEG 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1895,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1896,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1897,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1898,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1899,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1901,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1902,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1903,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1904,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1905,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1906,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1907,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1908,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1909,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1910,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1911,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1912,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1913,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1914,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1915,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1917,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1918,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1919,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1920,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1921,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1922,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1923,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1924,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1925,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1926,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1927,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1928,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1929,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1930,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 1931,
+            "ObjectNumber": null,
+            "Message": "全局记录 TRAC 已保留，尚未核验其完整语义。"
+          }
+        ]
+      },
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 9,
+        "Details": [
+          {
+            "Line": 646,
+            "ObjectNumber": 5,
+            "Message": "对象属性 NSCS 1 1 AR 的有效设置尚未映射。"
+          },
+          {
+            "Line": 648,
+            "ObjectNumber": 5,
+            "Message": "对象属性 NSCS 1 2 AR 的有效设置尚未映射。"
+          },
+          {
+            "Line": 782,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSCS 1 1 AR 的有效设置尚未映射。"
+          },
+          {
+            "Line": 920,
+            "ObjectNumber": 7,
+            "Message": "对象属性 NSCS 1 2 AR 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1185,
+            "ObjectNumber": 9,
+            "Message": "对象属性 NSCS 1 1 AR 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1323,
+            "ObjectNumber": 10,
+            "Message": "对象属性 NSCS 1 2 AR 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1457,
+            "ObjectNumber": 11,
+            "Message": "对象属性 NSCS 1 1 AR 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1459,
+            "ObjectNumber": 11,
+            "Message": "对象属性 NSCS 1 2 AR 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1592,
+            "ObjectNumber": 12,
+            "Message": "对象属性 NSCS 2 0 2 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "VariableSnapshot",
+        "Blocking": false,
+        "Count": 2,
+        "Details": [
+          {
+            "Line": 1585,
+            "ObjectNumber": 12,
+            "Message": "优化变量按文件当前值导入；原变量标记保存在导入记录中。"
+          },
+          {
+            "Line": 1714,
+            "ObjectNumber": 13,
+            "Message": "优化变量按文件当前值导入；原变量标记保存在导入记录中。"
+          }
+        ]
+      },
+      {
+        "Code": "ObjectType",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 1585,
+            "ObjectNumber": 12,
+            "Message": "尚未支持对象类型 NSC_SLID；保留全部记录，禁止替代几何。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "LightningTrace/Lightning Trace Optimization Demonstration.ZMX",
+    "SourceSha256": "A6E1E21C226625C859F11F5C34C4E3934C55799F6981E675D87926035AAF8839",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 535,
+    "Objects": 3,
+    "MappedObjects": 3,
+    "Assets": [
+      {
+        "Reference": "OSRA_GW_02.IES",
+        "Exists": true
+      }
+    ],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedGlobalRecord",
+        "Blocking": true,
+        "Count": 6,
+        "Details": [
+          {
+            "Line": 526,
+            "ObjectNumber": null,
+            "Message": "全局记录 DMFS 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 528,
+            "ObjectNumber": null,
+            "Message": "全局记录 NSDD 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 529,
+            "ObjectNumber": null,
+            "Message": "全局记录 NSLT 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 530,
+            "ObjectNumber": null,
+            "Message": "全局记录 NSDD 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 531,
+            "ObjectNumber": null,
+            "Message": "全局记录 OPGT 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 532,
+            "ObjectNumber": null,
+            "Message": "全局记录 NSDD 已保留，尚未核验其完整语义。"
+          }
+        ]
+      },
+      {
+        "Code": "TristimulusSpectrumFit",
+        "Blocking": false,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 106,
+            "ObjectNumber": 1,
+            "Message": "XYZ 颜色已按非负光谱拟合导入，光谱权重随工程保存。"
+          }
+        ]
+      },
+      {
+        "Code": "VariableSnapshot",
+        "Blocking": false,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 367,
+            "ObjectNumber": 3,
+            "Message": "优化变量按文件当前值导入；原变量标记保存在导入记录中。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Miscellaneous/Digital_projector_flys_eye_homogenizer.zmx",
+    "SourceSha256": "709EF069A8A05ACE44904C780D3FCD6A275306367C4723152E72CE5934EE0C64",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 1221,
+    "Objects": 8,
+    "MappedObjects": 8,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 517,
+            "ObjectNumber": 4,
+            "Message": "对象属性 NSCS 4 0 0 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "SceneValidation",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 0,
+            "ObjectNumber": null,
+            "Message": "探测器镜像目前支持非偏振、非相干数据；偏振、复场或 PSF 镜像尚未实现。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Miscellaneous/Freeform optimization.zmx",
+    "SourceSha256": "145650FFA8C0178892F8E7097E3C74C9656150B7387FD4EFBAB7F05829025ACF",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 816,
+    "Objects": 5,
+    "MappedObjects": 2,
+    "Assets": [
+      {
+        "Reference": "RAYFILE_LB_T67C_100K_190608_ZEMAX.DAT",
+        "Exists": true
+      }
+    ],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedGlobalRecord",
+        "Blocking": true,
+        "Count": 8,
+        "Details": [
+          {
+            "Line": 798,
+            "ObjectNumber": null,
+            "Message": "全局记录 NSDD 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 800,
+            "ObjectNumber": null,
+            "Message": "全局记录 NSTR 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 803,
+            "ObjectNumber": null,
+            "Message": "全局记录 NSDD 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 805,
+            "ObjectNumber": null,
+            "Message": "全局记录 NSDD 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 806,
+            "ObjectNumber": null,
+            "Message": "全局记录 RECI 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 809,
+            "ObjectNumber": null,
+            "Message": "全局记录 FREZ 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 811,
+            "ObjectNumber": null,
+            "Message": "全局记录 FREZ 已保留，尚未核验其完整语义。"
+          },
+          {
+            "Line": 813,
+            "ObjectNumber": null,
+            "Message": "全局记录 FREZ 已保留，尚未核验其完整语义。"
+          }
+        ]
+      },
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 2,
+        "Details": [
+          {
+            "Line": 101,
+            "ObjectNumber": 1,
+            "Message": "对象属性 NSCS 4 0 1 的有效设置尚未映射。"
+          },
+          {
+            "Line": 104,
+            "ObjectNumber": 1,
+            "Message": "对象属性 NSCS 37 0.000000 2 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "ObjectType",
+        "Blocking": true,
+        "Count": 3,
+        "Details": [
+          {
+            "Line": 98,
+            "ObjectNumber": 1,
+            "Message": "尚未支持对象类型 NSC_IMPT；保留全部记录，禁止替代几何。"
+          },
+          {
+            "Line": 232,
+            "ObjectNumber": 2,
+            "Message": "尚未支持对象类型 NSC_SFIL；保留全部记录，禁止替代几何。"
+          },
+          {
+            "Line": 372,
+            "ObjectNumber": 3,
+            "Message": "尚未支持对象类型 NSC_SPLZ；保留全部记录，禁止替代几何。"
+          }
+        ]
+      },
+      {
+        "Code": "VariableSnapshot",
+        "Blocking": false,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 372,
+            "ObjectNumber": 3,
+            "Message": "优化变量按文件当前值导入；原变量标记保存在导入记录中。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Miscellaneous/Voxel detector for flash lamp pumping.ZMX",
+    "SourceSha256": "A0811D51070E60E03EFC6801E2802DC20ACCAA62A806795E6B2A6A186143D01E",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 937,
+    "Objects": 6,
+    "MappedObjects": 3,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "ObjectDefinition",
+        "Blocking": true,
+        "Count": 2,
+        "Details": [
+          {
+            "Line": 374,
+            "ObjectNumber": 3,
+            "Message": "环面薄壳当前支持零旋转半径、无多项式项的反射或吸收柱面。"
+          },
+          {
+            "Line": 515,
+            "ObjectNumber": 4,
+            "Message": "环面薄壳当前支持零旋转半径、无多项式项的反射或吸收柱面。"
+          }
+        ]
+      },
+      {
+        "Code": "ObjectType",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 656,
+            "ObjectNumber": 5,
+            "Message": "尚未支持对象类型 NSC_DETV；保留全部记录，禁止替代几何。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Phosphors and Fluorescence/Fluorescence Example using Waveshift.ZMX",
+    "SourceSha256": "E299731DD2247D9F260F8266F7F5F0A9F129CB008170E85E9BC7BC2A674D6E1D",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 1008,
+    "Objects": 5,
+    "MappedObjects": 5,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 20,
+        "Details": [
+          {
+            "Line": 106,
+            "ObjectNumber": 1,
+            "Message": "对象属性 NSCS 6 1 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 375,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 0 1 0 的有效设置尚未映射。"
+          },
+          {
+            "Line": 376,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 1 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 377,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 2 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 378,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 3 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 379,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 4 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 380,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 5 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 381,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 6 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 382,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 7 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 383,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 8 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 384,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 9 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 385,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 10 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 386,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 11 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 387,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 12 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 388,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 13 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 389,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 14 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 390,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 15 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 391,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 16 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 392,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSOB 201 2 1.00000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 491,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSCS 1 1 BEAMSPLIT 的有效设置尚未映射。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Phosphors and Fluorescence/White LED Phosphor.zmx",
+    "SourceSha256": "43C4E2E95DA8BB950BF6E701CAD61AC7AE143D1EE7F04B508D87754939DCE9D0",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 818,
+    "Objects": 5,
+    "MappedObjects": 3,
+    "Assets": [
+      {
+        "Reference": "RAYFILE_LB_T67C_100K_190608_ZEMAX.DAT",
+        "Exists": true
+      }
+    ],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 27,
+        "Details": [
+          {
+            "Line": 98,
+            "ObjectNumber": 1,
+            "Message": "对象属性 NSCS 6 1 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 99,
+            "ObjectNumber": 1,
+            "Message": "对象属性 NSCS 7 1 1 的有效设置尚未映射。"
+          },
+          {
+            "Line": 237,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 4 24 1 的有效设置尚未映射。"
+          },
+          {
+            "Line": 240,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 37 0.000000 2 的有效设置尚未映射。"
+          },
+          {
+            "Line": 377,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSCS 2 1 1 的有效设置尚未映射。"
+          },
+          {
+            "Line": 495,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 0 3 0 的有效设置尚未映射。"
+          },
+          {
+            "Line": 496,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 1 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 497,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 2 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 498,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 3 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 499,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 4 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 500,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 5 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 501,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 6 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 502,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 7 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 503,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 8 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 504,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 9 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 505,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 10 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 506,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 11 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 507,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 12 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 508,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 13 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 509,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 14 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 510,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 15 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 511,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 16 0.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 512,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 225 _sample_3.ZAS 的有效设置尚未映射。"
+          },
+          {
+            "Line": 513,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 226 _sample_3.ZES 的有效设置尚未映射。"
+          },
+          {
+            "Line": 514,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 228 _sample_3.zqe 的有效设置尚未映射。"
+          },
+          {
+            "Line": 515,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSOB 229 1.500000000000E+00 8.000000000000E+00 的有效设置尚未映射。"
+          },
+          {
+            "Line": 661,
+            "ObjectNumber": 5,
+            "Message": "对象属性 NSCS 40 1 10 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "ObjectType",
+        "Blocking": true,
+        "Count": 2,
+        "Details": [
+          {
+            "Line": 94,
+            "ObjectNumber": 1,
+            "Message": "尚未支持对象类型 NSC_SFIL；保留全部记录，禁止替代几何。"
+          },
+          {
+            "Line": 234,
+            "ObjectNumber": 2,
+            "Message": "尚未支持对象类型 NSC_IMPT；保留全部记录，禁止替代几何。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Scattering/ABg scattering surface.ZMX",
+    "SourceSha256": "080E62169310B46927D7BD66B3186E4D979647D5546AD764823783B338460BC3",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 671,
+    "Objects": 4,
+    "MappedObjects": 4,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 2,
+        "Details": [
+          {
+            "Line": 242,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 2 0 3 的有效设置尚未映射。"
+          },
+          {
+            "Line": 243,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 5 0 _NONE_ 的有效设置尚未映射。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Scattering/Importance Sampling Demonstration.ZMX",
+    "SourceSha256": "B6AB0C4A7EA13E9F9B5836228423895C706B309B7A70FB2FB2D45D529E87DC10",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 1210,
+    "Objects": 8,
+    "MappedObjects": 8,
+    "Assets": [
+      {
+        "Reference": "PROJECTOR.IES",
+        "Exists": true
+      }
+    ],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 17,
+        "Details": [
+          {
+            "Line": 95,
+            "ObjectNumber": 1,
+            "Message": "对象属性 NSCS 4 0 0 的有效设置尚未映射。"
+          },
+          {
+            "Line": 231,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 4 0 0 的有效设置尚未映射。"
+          },
+          {
+            "Line": 341,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 24 0 1 的有效设置尚未映射。"
+          },
+          {
+            "Line": 342,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 24 1 3 的有效设置尚未映射。"
+          },
+          {
+            "Line": 343,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 24 2 3 的有效设置尚未映射。"
+          },
+          {
+            "Line": 344,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 24 3 3 的有效设置尚未映射。"
+          },
+          {
+            "Line": 345,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 24 4 3 的有效设置尚未映射。"
+          },
+          {
+            "Line": 359,
+            "ObjectNumber": 3,
+            "Message": "对象属性 NSCS 4 0 0 的有效设置尚未映射。"
+          },
+          {
+            "Line": 502,
+            "ObjectNumber": 4,
+            "Message": "对象属性 NSCS 4 0 0 的有效设置尚未映射。"
+          },
+          {
+            "Line": 662,
+            "ObjectNumber": 5,
+            "Message": "对象属性 NSCS 4 0 0 的有效设置尚未映射。"
+          },
+          {
+            "Line": 798,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSCS 4 0 0 的有效设置尚未映射。"
+          },
+          {
+            "Line": 909,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSCS 24 1 3 的有效设置尚未映射。"
+          },
+          {
+            "Line": 910,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSCS 24 2 3 的有效设置尚未映射。"
+          },
+          {
+            "Line": 911,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSCS 24 3 3 的有效设置尚未映射。"
+          },
+          {
+            "Line": 912,
+            "ObjectNumber": 6,
+            "Message": "对象属性 NSCS 24 4 3 的有效设置尚未映射。"
+          },
+          {
+            "Line": 926,
+            "ObjectNumber": 7,
+            "Message": "对象属性 NSCS 4 0 0 的有效设置尚未映射。"
+          },
+          {
+            "Line": 1069,
+            "ObjectNumber": 8,
+            "Message": "对象属性 NSCS 4 0 0 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "SceneValidation",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 0,
+            "ObjectNumber": null,
+            "Message": "逐面朗伯散射需要已转换的物理面号；当前不支持偏振、相干或 PSF 散射相位。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Scattering/Mixed Lambertian Gaussian Specular Scattering.ZMX",
+    "SourceSha256": "16C42A0384827370322385357124432D788D9F392D447C03ED19FF5CBCF33154",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 648,
+    "Objects": 4,
+    "MappedObjects": 4,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "SceneValidation",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 0,
+            "ObjectNumber": null,
+            "Message": "光源“1 NSC_SRAY”的方向不能为零向量。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Scattering/Tabular BSDF scattering surface with Importance Sampling.ZMX",
+    "SourceSha256": "AEACD7F1C80FF53C4A97119ED0B5AA6FF1E2DC5B72A9D8667C96A9FB0382BD15",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 932,
+    "Objects": 6,
+    "MappedObjects": 6,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 9,
+        "Details": [
+          {
+            "Line": 237,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 2 0 5 的有效设置尚未映射。"
+          },
+          {
+            "Line": 238,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 55 0 BrownVinyl.bsdf 的有效设置尚未映射。"
+          },
+          {
+            "Line": 344,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 24 0 1 的有效设置尚未映射。"
+          },
+          {
+            "Line": 345,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 24 1 3 的有效设置尚未映射。"
+          },
+          {
+            "Line": 346,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 24 2 3 的有效设置尚未映射。"
+          },
+          {
+            "Line": 347,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 24 3 4 的有效设置尚未映射。"
+          },
+          {
+            "Line": 348,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 24 4 4 的有效设置尚未映射。"
+          },
+          {
+            "Line": 349,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 24 5 5 的有效设置尚未映射。"
+          },
+          {
+            "Line": 350,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 24 6 5 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "SceneValidation",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 0,
+            "ObjectNumber": null,
+            "Message": "光源“1 NSC_SRAY”的方向不能为零向量。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Scattering/Tabular BSDF scattering surface.ZMX",
+    "SourceSha256": "08FC5715314804A042D86304807C2A9F19C012E1A9FC7E1BEF0EF50D3DAF8866",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 518,
+    "Objects": 3,
+    "MappedObjects": 3,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 2,
+        "Details": [
+          {
+            "Line": 235,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 2 0 5 的有效设置尚未映射。"
+          },
+          {
+            "Line": 236,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 55 0 BrownVinyl.bsdf 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "SceneValidation",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 0,
+            "ObjectNumber": null,
+            "Message": "光源“1 NSC_SRAY”的方向不能为零向量。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Sources/Slide sample.ZMX",
+    "SourceSha256": "402D2E567BDC6F4BD5BDFFDB248434A618A018EB13C97E0E97E63AD35AC912A3",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 656,
+    "Objects": 4,
+    "MappedObjects": 3,
+    "Assets": [
+      {
+        "Reference": "ALEX200.BMP",
+        "Exists": true
+      }
+    ],
+    "Diagnostics": [
+      {
+        "Code": "TristimulusSpectrumFit",
+        "Blocking": false,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 94,
+            "ObjectNumber": 1,
+            "Message": "XYZ 颜色已按非负光谱拟合导入，光谱权重随工程保存。"
+          }
+        ]
+      },
+      {
+        "Code": "UnmappedObjectRecord",
+        "Blocking": true,
+        "Count": 2,
+        "Details": [
+          {
+            "Line": 237,
+            "ObjectNumber": 2,
+            "Message": "对象属性 NSCS 2 0 2 的有效设置尚未映射。"
+          },
+          {
+            "Line": 499,
+            "ObjectNumber": 4,
+            "Message": "对象属性 NSCS 40 0 0 的有效设置尚未映射。"
+          }
+        ]
+      },
+      {
+        "Code": "ObjectType",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 231,
+            "ObjectNumber": 2,
+            "Message": "尚未支持对象类型 NSC_SLID；保留全部记录，禁止替代几何。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "File": "Sources/led_model.ZMX",
+    "SourceSha256": "4BD31577EC3FFD4DEF9FD8F1F87158CEE3B1D930ECB8DECBDAD8DED55EF3ACE1",
+    "Mode": "NSC",
+    "CanApply": false,
+    "Records": 1547,
+    "Objects": 11,
+    "MappedObjects": 10,
+    "Assets": [],
+    "Diagnostics": [
+      {
+        "Code": "ObjectType",
+        "Blocking": true,
+        "Count": 1,
+        "Details": [
+          {
+            "Line": 493,
+            "ObjectNumber": 4,
+            "Message": "尚未支持对象类型 NSC_DETP；保留全部记录，禁止替代几何。"
+          }
+        ]
+      }
+    ]
+  }
+]

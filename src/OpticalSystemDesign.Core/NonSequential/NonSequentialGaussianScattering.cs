@@ -57,8 +57,9 @@ public sealed class NonSequentialGaussianScattering
         if (!item.Enabled || !settings.TraceSurfaceScattering || active.Length == 0) return;
         if (settings.UsePolarization || settings.CoherentDetection
             || item.Parameters is not PlaneRectangleParameters { Behavior: NonSequentialSurfaceBehavior.Reflective }
+                && item.Parameters is not PlaneRectangleParameters { Behavior: NonSequentialSurfaceBehavior.Refractive, Slide: not null }
             || active.Any(f => f.Fraction != 1 || f.ScatterRayCount != 1 || (f.SigmaP == 0) != (f.SigmaQ == 0)))
-            throw new InvalidDataException("当前高斯散射追迹支持非偏振、非相干矩形反射面，散射比例为 1、散射射线数为 1，两个宽度均为正或均为零；其他设置可在表面散射关闭时保留。");
+            throw new InvalidDataException("当前高斯散射追迹支持非偏振、非相干矩形反射面或位图透射面，散射比例为 1、散射射线数为 1，两个宽度均为正或均为零；其他设置可在表面散射关闭时保留。");
     }
 
     // Draw a Gaussian in the tangent projection and condition on the outgoing unit disk.

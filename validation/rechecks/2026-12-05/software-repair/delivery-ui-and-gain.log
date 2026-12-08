@@ -1,0 +1,107 @@
+VSTest 版本 18.6.0 (x64)
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)
+[xUnit.net 00:00:00.40]   Discovering: OpticalSystemDesign.Tests
+[xUnit.net 00:00:05.13]   Discovered:  OpticalSystemDesign.Tests
+[xUnit.net 00:00:05.17]   Starting:    OpticalSystemDesign.Tests
+  已通过 OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing [501 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: "Light", language: "zh-CN") [3 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: "Dark", language: "en-US") [1 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: "Light", language: "ja-JP") [3 s]
+[xUnit.net 00:00:17.02]     OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Light", language: "zh-CN") [FAIL]
+[xUnit.net 00:00:17.03]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:17.03]       Expected: 49
+[xUnit.net 00:00:17.03]       Actual:   59
+[xUnit.net 00:00:17.03]       Stack Trace:
+[xUnit.net 00:00:17.03]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs(236,0): at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion)
+[xUnit.net 00:00:17.03]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs(59,0): at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.<>c__DisplayClass0_0.<<NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings>b__0>d.MoveNext()
+[xUnit.net 00:00:17.03]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:17.03]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext()
+[xUnit.net 00:00:17.03]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:17.03]            at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+[xUnit.net 00:00:17.03]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:17.03]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs(26,0): at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(String theme, String language)
+[xUnit.net 00:00:17.03]         --- End of stack trace from previous location ---
+  失败 OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Light", language: "zh-CN") [2 s]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: 49
+Actual:   59
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 236
+   at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.<>c__DisplayClass0_0.<<NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs:line 59
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(String theme, String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs:line 26
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:18.06]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:18.06]       Expected: 49
+[xUnit.net 00:00:18.06]     OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Dark", language: "en-US") [FAIL]
+[xUnit.net 00:00:18.06]       Actual:   59
+[xUnit.net 00:00:18.06]       Stack Trace:
+[xUnit.net 00:00:18.06]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs(236,0): at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion)
+[xUnit.net 00:00:18.06]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs(59,0): at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.<>c__DisplayClass0_0.<<NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings>b__0>d.MoveNext()
+[xUnit.net 00:00:18.06]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:18.06]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext()
+[xUnit.net 00:00:18.06]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:18.06]            at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+[xUnit.net 00:00:18.06]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:18.06]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs(26,0): at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(String theme, String language)
+[xUnit.net 00:00:18.06]         --- End of stack trace from previous location ---
+  失败 OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Dark", language: "en-US") [1 s]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: 49
+Actual:   59
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 236
+   at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.<>c__DisplayClass0_0.<<NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs:line 59
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(String theme, String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs:line 26
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:20.76]     OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Light", language: "ja-JP") [FAIL]
+[xUnit.net 00:00:20.76]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:20.76]       Expected: 49
+[xUnit.net 00:00:20.76]       Actual:   59
+[xUnit.net 00:00:20.76]       Stack Trace:
+[xUnit.net 00:00:20.76]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs(236,0): at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion)
+[xUnit.net 00:00:20.76]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs(59,0): at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.<>c__DisplayClass0_0.<<NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings>b__0>d.MoveNext()
+[xUnit.net 00:00:20.76]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:20.76]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext()
+[xUnit.net 00:00:20.76]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:20.76]            at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+[xUnit.net 00:00:20.76]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:20.76]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs(26,0): at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(String theme, String language)
+[xUnit.net 00:00:20.76]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:20.76]   Finished:    OpticalSystemDesign.Tests
+  失败 OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Light", language: "ja-JP") [2 s]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: 49
+Actual:   59
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 236
+   at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.<>c__DisplayClass0_0.<<NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs:line 59
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(String theme, String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialCommonTraceEditorTests.cs:line 26
+--- End of stack trace from previous location ---
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-05\software-repair\delivery-ui-and-gain.trx
+
+测试运行失败。
+测试总数: 7
+     通过数: 4
+     失败数: 3
+总时间: 21.1757 秒

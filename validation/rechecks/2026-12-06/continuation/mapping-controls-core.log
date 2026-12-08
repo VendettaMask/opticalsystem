@@ -1,0 +1,15 @@
+Unhandled exception. System.ArgumentException: Analysis parameter 'AberrationMode' has invalid value 'None'. (Parameter 'AberrationMode')
+   at OpticalSystemDesign.Application.Services.AnalysisService.<NormalizeAnalysisSettings>g__NormalizeChoice|21_1(AnalysisParameterDescriptor descriptor, String value, Boolean allowFixedSingleBeam) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\AnalysisService.cs:line 441
+   at OpticalSystemDesign.Application.Services.AnalysisService.NormalizeAnalysisSettings(WorkbenchRuntime worker, String canonicalAnalysisKey, IReadOnlyDictionary`2 settings) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\AnalysisService.cs:line 418
+   at OpticalSystemDesign.Application.Services.AnalysisService.<>c__DisplayClass20_0.<RunAnalysisWorkerAsync>b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\AnalysisService.cs:line 313
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Application.Services.AnalysisService.RunAnalysisWorkerAsync(Optic snapshot, NonSequentialDocument nonSequentialSnapshot, LoadedOpticalDocument configurationSnapshot, OpticalDocumentSnapshot sourceDocument, Int64 sourceRevision, AnalysisRequestDto request, CancellationTokenSource linked, NonSequentialAnalysisSession analysisSession, IProgress`1 progress) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\AnalysisService.cs:line 293
+   at OpticalSystemDesign.Application.Services.AnalysisService.LogAnalysisCompletionAsync(Task`1 worker, String operation, Int64 started) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\AnalysisService.cs:line 248
+   at Probe.MappingControls(String repo, String output) in D:\Projects\opticalsystem\validation\rechecks\2026-12-06\continuation\Capture.cs:line 62
+   at Program.<Main>$(String[] args) in D:\Projects\opticalsystem\validation\rechecks\2026-12-06\continuation\Capture.cs:line 35
+   at Program.<Main>(String[] args)

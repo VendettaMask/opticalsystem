@@ -1,0 +1,34 @@
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:05.38]     OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower [322 ms]
+  错误消息:
+   Assert.All() Failure: 3 out of 5 items in the collection did not pass.
+[2]: Item:  2.1388446569403641E-12
+     Error: Assert.InRange() Failure: Value not in range
+            Range:  (0 - 9.9999999999999998E-13)
+            Actual: 2.1388446569403641E-12
+[3]: Item:  2.1727064591914313E-12
+     Error: Assert.InRange() Failure: Value not in range
+            Range:  (0 - 9.9999999999999998E-13)
+            Actual: 2.1727064591914313E-12
+[4]: Item:  1.9966250874858815E-12
+     Error: Assert.InRange() Failure: Value not in range
+            Range:  (0 - 9.9999999999999998E-13)
+            Actual: 1.9966250874858815E-12
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs:line 122
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  标准输出消息:
+ {"file":"control-0.zmx","position":1.7763568394002505E-15,"direction":0,"path":0,"power":7.832623438730479E-13}
+ {"file":"control-1.zmx","position":2.275280134513746E-15,"direction":6.004449063730082E-16,"path":1.7763568394002505E-15,"power":6.580291866953303E-13}
+ {"file":"control-2.zmx","position":5.043883840194739E-15,"direction":4.577566798522237E-16,"path":1.7763568394002505E-15,"power":2.138844656940364E-12}
+ {"file":"control-3.zmx","position":2.1413206232596582E-15,"direction":1.1102230246251565E-16,"path":1.7763568394002505E-15,"power":2.1727064591914313E-12}
+ {"file":"control-4.zmx","position":1.4043333874306805E-15,"direction":2.0206364052201326E-16,"path":8.881784197001252E-16,"power":1.9966250874858815E-12}
+
+
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-08\remaining-24\final-led-power.trx
+
+失败!  - 失败:     1，通过:     0，已跳过:     0，总计:     1，持续时间: 322 ms - OpticalSystemDesign.Tests.dll (net10.0)

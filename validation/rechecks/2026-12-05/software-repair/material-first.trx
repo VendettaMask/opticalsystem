@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a1ce0248-688b-4af7-937b-138807210be5" name="allen@DESKTOP-SET3SNR 2026-12-05 13:53:08" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-05T13:53:08.7477689+08:00" queuing="2026-12-05T13:53:08.7477691+08:00" start="2026-12-05T13:53:02.4044619+08:00" finish="2026-12-05T13:53:09.1224846+08:00" />
+  <TestSettings name="default" id="8c9ec892-51e5-4c1b-b383-75978d33cadf">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-05_13_53_08" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="dc42f380-8622-4c80-98f5-729623c5451c" testId="a19ce8f8-ae17-9522-8257-2601ff9db045" testName="OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxAgfRoundTripsAllSupportedRecordsIntoOpticalSystemDesignCatalog" computerName="DESKTOP-SET3SNR" duration="00:00:00.0212345" startTime="2026-12-05T13:53:08.7589921+08:00" endTime="2026-12-05T13:53:08.7820209+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dc42f380-8622-4c80-98f5-729623c5451c" />
+    <UnitTestResult executionId="d5f48052-fcbf-47d6-94a5-c25fbf08c304" testId="43194b6e-8f5a-52dc-7dea-a07eac09daaf" testName="OpticalSystemDesign.Tests.SpectralValueCacheTests.CatalogResultsMatchFreshImmutableModelsAcrossEvictionAndConcurrentWavelengths" computerName="DESKTOP-SET3SNR" duration="00:00:00.0074576" startTime="2026-12-05T13:53:08.6601602+08:00" endTime="2026-12-05T13:53:08.6618961+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d5f48052-fcbf-47d6-94a5-c25fbf08c304" />
+    <UnitTestResult executionId="cac706d3-52ab-4b07-904f-d03c4214d78b" testId="f16e18ae-ccb9-1d18-3cf0-02c7584b4d8e" testName="OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxGcatRoundTripPreservesTheConfiguredCatalogOrder" computerName="DESKTOP-SET3SNR" duration="00:00:00.0194079" startTime="2026-12-05T13:53:08.7373190+08:00" endTime="2026-12-05T13:53:08.7517337+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cac706d3-52ab-4b07-904f-d03c4214d78b" />
+    <UnitTestResult executionId="4bcbe733-b800-4758-9689-ad67dc8bf3fb" testId="044424e4-798c-d09e-bbe1-9e082109fa6e" testName="OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxExportPreservesCatalogIdentityForRoundTrip" computerName="DESKTOP-SET3SNR" duration="00:00:00.0066957" startTime="2026-12-05T13:53:08.7518975+08:00" endTime="2026-12-05T13:53:08.7585606+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4bcbe733-b800-4758-9689-ad67dc8bf3fb" />
+    <UnitTestResult executionId="afbef065-7139-4003-a195-458009870ac9" testId="4f184aac-8c01-b4ca-8ff0-87be5f3d4c1d" testName="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots(wavelength: 1000, transmission: 0.80000000000000004)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0003990" startTime="2026-12-05T13:53:08.6594914+08:00" endTime="2026-12-05T13:53:08.6601995+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="afbef065-7139-4003-a195-458009870ac9" />
+    <UnitTestResult executionId="979f86bf-994a-4c3f-b8f4-3f1e59198f58" testId="5643e302-69f4-785b-7bc3-6eb6a17b314c" testName="OpticalSystemDesign.Tests.GlassCatalogTests.CatalogIndicesAndExtinctionMatchFrozenReference" computerName="DESKTOP-SET3SNR" duration="00:00:00.0317756" startTime="2026-12-05T13:53:08.7875703+08:00" endTime="2026-12-05T13:53:08.8193002+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="979f86bf-994a-4c3f-b8f4-3f1e59198f58" />
+    <UnitTestResult executionId="c1bd94ff-6f70-483e-b120-b9c6925bdd39" testId="816abe9c-07a0-cdbb-a29c-798e6bdacb82" testName="OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxGcatDisambiguatesSameNamedManufacturerGlass" computerName="DESKTOP-SET3SNR" duration="00:00:00.0023432" startTime="2026-12-05T13:53:08.7299032+08:00" endTime="2026-12-05T13:53:08.7320647+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c1bd94ff-6f70-483e-b120-b9c6925bdd39" />
+    <UnitTestResult executionId="9cc3929c-25a7-44c5-9b33-ee1dafcf11eb" testId="362ed748-f2ea-bd0f-54fa-f48b61392a7c" testName="OpticalSystemDesign.Tests.GlassCatalogTests.EmbeddedCatalogExposesManufacturerGlassLibrary" computerName="DESKTOP-SET3SNR" duration="00:00:00.0495285" startTime="2026-12-05T13:53:08.8223025+08:00" endTime="2026-12-05T13:53:08.8705536+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9cc3929c-25a7-44c5-9b33-ee1dafcf11eb" />
+    <UnitTestResult executionId="4e983b4f-3f28-4c29-b6cf-28cd959a93d5" testId="12ae23d3-ae3b-1a47-a9c1-19931fdcab10" testName="OpticalSystemDesign.Tests.GlassCatalogTests.ImportedZemaxGlassUsesAgfFormulaAndResolvesDuringZmxImport" computerName="DESKTOP-SET3SNR" duration="00:00:00.0954036" startTime="2026-12-05T13:53:08.6515664+08:00" endTime="2026-12-05T13:53:08.7296490+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4e983b4f-3f28-4c29-b6cf-28cd959a93d5" />
+    <UnitTestResult executionId="75528a11-1196-4db9-86a8-de7b842032b1" testId="fe600ff7-9d1d-9bee-a538-fd893658ae95" testName="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots(wavelength: 300, transmission: 0.90000000000000002)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000727" startTime="2026-12-05T13:53:08.6605775+08:00" endTime="2026-12-05T13:53:08.6606288+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="75528a11-1196-4db9-86a8-de7b842032b1" />
+    <UnitTestResult executionId="62971cf8-bb6f-4bbb-8801-7517ef912ee2" testId="9054717f-0ca5-8161-5bbc-fa783886e5ed" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen" computerName="DESKTOP-SET3SNR" duration="00:00:00.4019947" startTime="2026-12-05T13:53:08.6502782+08:00" endTime="2026-12-05T13:53:09.0421742+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62971cf8-bb6f-4bbb-8801-7517ef912ee2">
+      <Output>
+        <StdOut>Detector 3: max pixel error 7.704105917660797E-07 W</StdOut>
+        <ErrorInfo>
+          <Message>Assert.InRange() Failure: Value not in range&#xD;
+Range:  (0 - 1E-10)&#xD;
+Actual: 7.7041059176607973E-07</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialOriginalRepair20261205Tests.cs:line 81&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6e72e4fe-c4bc-4377-89ec-4baa18bbca52" testId="1d04b09f-6d0a-568d-4683-7d997996e067" testName="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots(wavelength: 800, transmission: 0.80000000000000004)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000871" startTime="2026-12-05T13:53:08.6604362+08:00" endTime="2026-12-05T13:53:08.6604847+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6e72e4fe-c4bc-4377-89ec-4baa18bbca52" />
+    <UnitTestResult executionId="0c8bfea2-23d3-4ff6-a32a-6628781c7ab5" testId="f5ae4cf6-c154-5b5e-e7bd-69a0e7058b7e" testName="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots(wavelength: 400, transmission: 0.90000000000000002)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0049060" startTime="2026-12-05T13:53:08.6516286+08:00" endTime="2026-12-05T13:53:08.6549728+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0c8bfea2-23d3-4ff6-a32a-6628781c7ab5" />
+    <UnitTestResult executionId="78eb7fc3-e888-4659-b816-bfb5ee0a1e52" testId="403beabb-6163-41de-5466-c804fd74826a" testName="OpticalSystemDesign.Tests.GlassCatalogTests.MaterialRegistryAllowsConcurrentLazyCatalogResolution" computerName="DESKTOP-SET3SNR" duration="00:00:00.0004312" startTime="2026-12-05T13:53:08.8194531+08:00" endTime="2026-12-05T13:53:08.8197795+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="78eb7fc3-e888-4659-b816-bfb5ee0a1e52" />
+    <UnitTestResult executionId="4e2cd407-71cb-494a-933b-7782b5815556" testId="8aaaa40f-0286-52ba-7b61-3705c6feb971" testName="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots(wavelength: 600, transmission: 0.84999999999999998)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000902" startTime="2026-12-05T13:53:08.6602984+08:00" endTime="2026-12-05T13:53:08.6603510+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4e2cd407-71cb-494a-933b-7782b5815556" />
+    <UnitTestResult executionId="d65b5d0f-99fe-4098-84c4-eea9831e47d1" testId="e08886fd-de1f-4e74-9e21-f6c7b7ca47ee" testName="OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxAgfPreservesLegacyMissingValuesAndUsesLastDuplicate" computerName="DESKTOP-SET3SNR" duration="00:00:00.0130848" startTime="2026-12-05T13:53:08.8707293+08:00" endTime="2026-12-05T13:53:08.8839383+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d65b5d0f-99fe-4098-84c4-eea9831e47d1" />
+    <UnitTestResult executionId="ef6bb9e5-1430-480b-a0c8-41894ff007db" testId="ba6a8925-277e-f84a-c4e5-6051582a26d6" testName="OpticalSystemDesign.Tests.GlassCatalogTests.SystemGlassCatalogPriorityControlsResolutionAndSurvivesSnapshot" computerName="DESKTOP-SET3SNR" duration="00:00:00.0010996" startTime="2026-12-05T13:53:08.8198929+08:00" endTime="2026-12-05T13:53:08.8209113+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef6bb9e5-1430-480b-a0c8-41894ff007db" />
+    <UnitTestResult executionId="8ffe4b64-368b-45f8-bda2-d9b4e330e842" testId="355f40cb-83aa-4c7a-afce-89e57ab29357" testName="OpticalSystemDesign.Tests.GlassCatalogTests.BundledZemaxDatabaseResolvesHzlaf96WithoutImport" computerName="DESKTOP-SET3SNR" duration="00:00:00.0002469" startTime="2026-12-05T13:53:08.7586984+08:00" endTime="2026-12-05T13:53:08.7588679+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8ffe4b64-368b-45f8-bda2-d9b4e330e842" />
+    <UnitTestResult executionId="55f5af15-a73c-44f5-bb01-57d40c1a7357" testId="05cb870e-1505-1291-4c6b-c2bf3d53094c" testName="OpticalSystemDesign.Tests.GlassCatalogTests.MaterialRegistrySnapshotKeepsIndependentCatalogResolutionCache" computerName="DESKTOP-SET3SNR" duration="00:00:00.0001892" startTime="2026-12-05T13:53:08.7370243+08:00" endTime="2026-12-05T13:53:08.7370727+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="55f5af15-a73c-44f5-bb01-57d40c1a7357" />
+    <UnitTestResult executionId="3b6787fc-bcd4-4d22-8d8d-4b7c80a77375" testId="d69e7c50-ab41-059a-648e-bd9ad093a70f" testName="OpticalSystemDesign.Tests.SpectralValueCacheTests.CacheIsBoundedAndKeepsExactAdjacentWavelengthAndSignedZeroKeys" computerName="DESKTOP-SET3SNR" duration="00:00:00.0068242" startTime="2026-12-05T13:53:08.6516061+08:00" endTime="2026-12-05T13:53:08.6525085+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b6787fc-bcd4-4d22-8d8d-4b7c80a77375" />
+    <UnitTestResult executionId="8ef90d1a-4788-4412-a562-682e87dc8cb0" testId="7b55517a-39eb-b05e-e35c-980e76295fcc" testName="OpticalSystemDesign.Tests.GlassCatalogTests.UnqualifiedLegacyGlassUsesCatalogPriorityAndUnknownNamesDoNotFallback" computerName="DESKTOP-SET3SNR" duration="00:00:00.0044149" startTime="2026-12-05T13:53:08.7830345+08:00" endTime="2026-12-05T13:53:08.7874520+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8ef90d1a-4788-4412-a562-682e87dc8cb0" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.SpectralValueCacheTests.CatalogResultsMatchFreshImmutableModelsAcrossEvictionAndConcurrentWavelengths" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="43194b6e-8f5a-52dc-7dea-a07eac09daaf">
+      <Execution id="d5f48052-fcbf-47d6-94a5-c25fbf08c304" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SpectralValueCacheTests" name="CatalogResultsMatchFreshImmutableModelsAcrossEvictionAndConcurrentWavelengths" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots(wavelength: 600, transmission: 0.84999999999999998)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8aaaa40f-0286-52ba-7b61-3705c6feb971">
+      <Execution id="4e2cd407-71cb-494a-933b-7782b5815556" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests" name="AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GlassCatalogTests.BundledZemaxDatabaseResolvesHzlaf96WithoutImport" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="355f40cb-83aa-4c7a-afce-89e57ab29357">
+      <Execution id="8ffe4b64-368b-45f8-bda2-d9b4e330e842" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GlassCatalogTests" name="BundledZemaxDatabaseResolvesHzlaf96WithoutImport" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GlassCatalogTests.UnqualifiedLegacyGlassUsesCatalogPriorityAndUnknownNamesDoNotFallback" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7b55517a-39eb-b05e-e35c-980e76295fcc">
+      <Execution id="8ef90d1a-4788-4412-a562-682e87dc8cb0" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GlassCatalogTests" name="UnqualifiedLegacyGlassUsesCatalogPriorityAndUnknownNamesDoNotFallback" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GlassCatalogTests.ImportedZemaxGlassUsesAgfFormulaAndResolvesDuringZmxImport" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="12ae23d3-ae3b-1a47-a9c1-19931fdcab10">
+      <Execution id="4e983b4f-3f28-4c29-b6cf-28cd959a93d5" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GlassCatalogTests" name="ImportedZemaxGlassUsesAgfFormulaAndResolvesDuringZmxImport" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GlassCatalogTests.MaterialRegistryAllowsConcurrentLazyCatalogResolution" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="403beabb-6163-41de-5466-c804fd74826a">
+      <Execution id="78eb7fc3-e888-4659-b816-bfb5ee0a1e52" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GlassCatalogTests" name="MaterialRegistryAllowsConcurrentLazyCatalogResolution" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9054717f-0ca5-8161-5bbc-fa783886e5ed">
+      <Execution id="62971cf8-bb6f-4bbb-8801-7517ef912ee2" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots(wavelength: 300, transmission: 0.90000000000000002)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="fe600ff7-9d1d-9bee-a538-fd893658ae95">
+      <Execution id="75528a11-1196-4db9-86a8-de7b842032b1" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests" name="AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GlassCatalogTests.CatalogIndicesAndExtinctionMatchFrozenReference" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5643e302-69f4-785b-7bc3-6eb6a17b314c">
+      <Execution id="979f86bf-994a-4c3f-b8f4-3f1e59198f58" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GlassCatalogTests" name="CatalogIndicesAndExtinctionMatchFrozenReference" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxGcatRoundTripPreservesTheConfiguredCatalogOrder" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f16e18ae-ccb9-1d18-3cf0-02c7584b4d8e">
+      <Execution id="cac706d3-52ab-4b07-904f-d03c4214d78b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GlassCatalogTests" name="ZemaxGcatRoundTripPreservesTheConfiguredCatalogOrder" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots(wavelength: 800, transmission: 0.80000000000000004)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1d04b09f-6d0a-568d-4683-7d997996e067">
+      <Execution id="6e72e4fe-c4bc-4377-89ec-4baa18bbca52" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests" name="AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GlassCatalogTests.EmbeddedCatalogExposesManufacturerGlassLibrary" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="362ed748-f2ea-bd0f-54fa-f48b61392a7c">
+      <Execution id="9cc3929c-25a7-44c5-9b33-ee1dafcf11eb" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GlassCatalogTests" name="EmbeddedCatalogExposesManufacturerGlassLibrary" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxExportPreservesCatalogIdentityForRoundTrip" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="044424e4-798c-d09e-bbe1-9e082109fa6e">
+      <Execution id="4bcbe733-b800-4758-9689-ad67dc8bf3fb" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GlassCatalogTests" name="ZemaxExportPreservesCatalogIdentityForRoundTrip" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxGcatDisambiguatesSameNamedManufacturerGlass" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="816abe9c-07a0-cdbb-a29c-798e6bdacb82">
+      <Execution id="c1bd94ff-6f70-483e-b120-b9c6925bdd39" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GlassCatalogTests" name="ZemaxGcatDisambiguatesSameNamedManufacturerGlass" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GlassCatalogTests.MaterialRegistrySnapshotKeepsIndependentCatalogResolutionCache" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="05cb870e-1505-1291-4c6b-c2bf3d53094c">
+      <Execution id="55f5af15-a73c-44f5-bb01-57d40c1a7357" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GlassCatalogTests" name="MaterialRegistrySnapshotKeepsIndependentCatalogResolutionCache" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxAgfRoundTripsAllSupportedRecordsIntoOpticalSystemDesignCatalog" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a19ce8f8-ae17-9522-8257-2601ff9db045">
+      <Execution id="dc42f380-8622-4c80-98f5-729623c5451c" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GlassCatalogTests" name="ZemaxAgfRoundTripsAllSupportedRecordsIntoOpticalSystemDesignCatalog" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GlassCatalogTests.SystemGlassCatalogPriorityControlsResolutionAndSurvivesSnapshot" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="ba6a8925-277e-f84a-c4e5-6051582a26d6">
+      <Execution id="ef6bb9e5-1430-480b-a0c8-41894ff007db" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GlassCatalogTests" name="SystemGlassCatalogPriorityControlsResolutionAndSurvivesSnapshot" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots(wavelength: 400, transmission: 0.90000000000000002)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f5ae4cf6-c154-5b5e-e7bd-69a0e7058b7e">
+      <Execution id="0c8bfea2-23d3-4ff6-a32a-6628781c7ab5" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests" name="AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SpectralValueCacheTests.CacheIsBoundedAndKeepsExactAdjacentWavelengthAndSignedZeroKeys" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d69e7c50-ab41-059a-648e-bd9ad093a70f">
+      <Execution id="3b6787fc-bcd4-4d22-8d8d-4b7c80a77375" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SpectralValueCacheTests" name="CacheIsBoundedAndKeepsExactAdjacentWavelengthAndSignedZeroKeys" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GlassCatalogTests.ZemaxAgfPreservesLegacyMissingValuesAndUsesLastDuplicate" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e08886fd-de1f-4e74-9e21-f6c7b7ca47ee">
+      <Execution id="d65b5d0f-99fe-4098-84c4-eea9831e47d1" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GlassCatalogTests" name="ZemaxAgfPreservesLegacyMissingValuesAndUsesLastDuplicate" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests.AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots(wavelength: 1000, transmission: 0.80000000000000004)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4f184aac-8c01-b4ca-8ff0-87be5f3d4c1d">
+      <Execution id="afbef065-7139-4003-a195-458009870ac9" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.CatalogTransmissionInterpolationTests" name="AgfInterpolatesTransmissionPerMillimeterAndRetainsItInSnapshots" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a19ce8f8-ae17-9522-8257-2601ff9db045" executionId="dc42f380-8622-4c80-98f5-729623c5451c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="43194b6e-8f5a-52dc-7dea-a07eac09daaf" executionId="d5f48052-fcbf-47d6-94a5-c25fbf08c304" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f16e18ae-ccb9-1d18-3cf0-02c7584b4d8e" executionId="cac706d3-52ab-4b07-904f-d03c4214d78b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="044424e4-798c-d09e-bbe1-9e082109fa6e" executionId="4bcbe733-b800-4758-9689-ad67dc8bf3fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4f184aac-8c01-b4ca-8ff0-87be5f3d4c1d" executionId="afbef065-7139-4003-a195-458009870ac9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5643e302-69f4-785b-7bc3-6eb6a17b314c" executionId="979f86bf-994a-4c3f-b8f4-3f1e59198f58" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="816abe9c-07a0-cdbb-a29c-798e6bdacb82" executionId="c1bd94ff-6f70-483e-b120-b9c6925bdd39" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="362ed748-f2ea-bd0f-54fa-f48b61392a7c" executionId="9cc3929c-25a7-44c5-9b33-ee1dafcf11eb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12ae23d3-ae3b-1a47-a9c1-19931fdcab10" executionId="4e983b4f-3f28-4c29-b6cf-28cd959a93d5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fe600ff7-9d1d-9bee-a538-fd893658ae95" executionId="75528a11-1196-4db9-86a8-de7b842032b1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9054717f-0ca5-8161-5bbc-fa783886e5ed" executionId="62971cf8-bb6f-4bbb-8801-7517ef912ee2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d04b09f-6d0a-568d-4683-7d997996e067" executionId="6e72e4fe-c4bc-4377-89ec-4baa18bbca52" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f5ae4cf6-c154-5b5e-e7bd-69a0e7058b7e" executionId="0c8bfea2-23d3-4ff6-a32a-6628781c7ab5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="403beabb-6163-41de-5466-c804fd74826a" executionId="78eb7fc3-e888-4659-b816-bfb5ee0a1e52" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8aaaa40f-0286-52ba-7b61-3705c6feb971" executionId="4e2cd407-71cb-494a-933b-7782b5815556" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e08886fd-de1f-4e74-9e21-f6c7b7ca47ee" executionId="d65b5d0f-99fe-4098-84c4-eea9831e47d1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba6a8925-277e-f84a-c4e5-6051582a26d6" executionId="ef6bb9e5-1430-480b-a0c8-41894ff007db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="355f40cb-83aa-4c7a-afce-89e57ab29357" executionId="8ffe4b64-368b-45f8-bda2-d9b4e330e842" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="05cb870e-1505-1291-4c6b-c2bf3d53094c" executionId="55f5af15-a73c-44f5-bb01-57d40c1a7357" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d69e7c50-ab41-059a-648e-bd9ad093a70f" executionId="3b6787fc-bcd4-4d22-8d8d-4b7c80a77375" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b55517a-39eb-b05e-e35c-980e76295fcc" executionId="8ef90d1a-4788-4412-a562-682e87dc8cb0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="21" executed="21" passed="20" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.12]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.86]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.89]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.32]       Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:06.32]       Range:  (0 - 1E-10)&#xD;
+[xUnit.net 00:00:06.32]       Actual: 7.7041059176607973E-07&#xD;
+[xUnit.net 00:00:06.32]       Stack Trace:&#xD;
+[xUnit.net 00:00:06.33]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialOriginalRepair20261205Tests.cs(81,0): at OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen()&#xD;
+[xUnit.net 00:00:06.33]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:06.33]       Output:&#xD;
+[xUnit.net 00:00:06.33]         Detector 3: max pixel error 7.704105917660797E-07 W&#xD;
+[xUnit.net 00:00:06.33]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-05T13:53:09.0438948+08:00">
+        <Text>[xUnit.net 00:00:06.32]     OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

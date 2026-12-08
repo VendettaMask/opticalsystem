@@ -5,6 +5,10 @@ public static class AnalysisResourceLimits
     public const int MaximumFftGridSize = 2_048;
     public const long MaximumImagePixels = 262_144;
     public const long MaximumSimulationPixels = 1_048_576;
+    // Detector resampling does not allocate source-sized PSF coefficient maps.
+    // Bound that separate lattice while retaining the existing source/work and
+    // aggregate spectral-allocation limits.
+    public const long MaximumSimulationOutputPixels = 2_097_152;
     // Intensity kernels use compact, contiguous reconstruction; coherent and general-purpose
     // direct convolutions retain their original work budget.
     internal const long MaximumIntensityConvolutionWork = 6_000_000_000;
@@ -72,6 +76,9 @@ public static class AnalysisResourceLimits
 
     public static void ValidateSimulationDimensions(int width, int height, string description)
         => ValidateRasterDimensions(width, height, description, MaximumSimulationPixels);
+
+    public static void ValidateSimulationOutputDimensions(int width, int height, string description)
+        => ValidateRasterDimensions(width, height, description, MaximumSimulationOutputPixels);
 
     private static void ValidateRasterDimensions(int width, int height, string description, long maxPixels)
     {
@@ -276,9 +283,8 @@ public static class AnalysisResourceLimits
         if (config.SourcePhaseRadians is not null)
             throw new ArgumentException("Source phase is supported only by the mutual-intensity image model.", nameof(config));
 
-        ValidatePsfConfiguration(config);
-        var components = Math.Min(config.Components, config.PsfGridRows * config.PsfGridColumns);
-        if ((long)preparedWidth * preparedHeight * components > MaximumAggregateGridCells
+        ValidatePsfSampling(config, 1);
+        if ((long)config.PsfGridRows * config.PsfGridColumns * config.PsfSize * config.PsfSize > MaximumAggregateGridCells
             || (long)dimensions.OutputWidth * dimensions.OutputHeight * config.WavelengthsMicrometers.Count > MaximumAggregateGridCells)
             throw new ArgumentOutOfRangeException(nameof(config), "Image coefficient maps or spectral output exceed the allocation budget.");
         ValidateImageDistortion(angularImageSpace ? dimensions.OutputWidth : preparedWidth,
@@ -286,12 +292,8 @@ public static class AnalysisResourceLimits
             config.DistortionPolynomialDegree, config.WavelengthsMicrometers.Count);
         if (angularImageSpace) ValidateAngularPupilWork(config, config.WavelengthsMicrometers.Count);
         if (!string.Equals(config.AberrationMode, "None", StringComparison.OrdinalIgnoreCase))
-            ValidateIntensityWork(preparedWidth, preparedHeight, config.PsfSize, config.PsfSize,
-                components,
+            ValidateSampledPsfWork(preparedWidth, preparedHeight, config.PsfSize, config.PsfGridRows, config.PsfGridColumns,
                 config.WavelengthsMicrometers.Count);
-        if (checked(PsfDecompositionOperations(config) * config.WavelengthsMicrometers.Count)
-            > MaximumPsfDecompositionOperations)
-            throw new ArgumentOutOfRangeException(nameof(config), "Image simulation PSF decomposition exceeds the supported work budget.");
         var basisOperations = PsfBasisOperations(config);
         if (checked(basisOperations * config.WavelengthsMicrometers.Count)
             > MaximumImageSimulationPsfOperations)
@@ -316,7 +318,7 @@ public static class AnalysisResourceLimits
         ValidateSimulationDimensions(preparedWidth, preparedHeight, "Prepared image");
         var outputWidth = config.OutputWidth > 0 ? config.OutputWidth : preparedWidth;
         var outputHeight = config.OutputHeight > 0 ? config.OutputHeight : preparedHeight;
-        ValidateSimulationDimensions(outputWidth, outputHeight, "Output image");
+        ValidateSimulationOutputDimensions(outputWidth, outputHeight, "Output image");
         return (preparedWidth, preparedHeight, outputWidth, outputHeight);
     }
 
@@ -326,7 +328,7 @@ public static class AnalysisResourceLimits
     public static int ValidateImageDistortion(int width, int height, int numGridPoints, int degree,
         int wavelengthCount = 1)
     {
-        ValidateSimulationDimensions(width, height, "Distortion image");
+        ValidateSimulationOutputDimensions(width, height, "Distortion image");
         if (numGridPoints is < 2 or > MaximumImageDistortionGridSize)
             throw new ArgumentOutOfRangeException(nameof(numGridPoints),
                 $"Distortion sampling must be between 2 and {MaximumImageDistortionGridSize} points per side.");
@@ -379,7 +381,8 @@ public static class AnalysisResourceLimits
             throw new ArgumentOutOfRangeException(nameof(config), "PSF size or pupil sampling is outside the supported range.");
         }
 
-        ValidateDirectPsfWork(config.NumRays, PsfSamplingSize(config));
+        if (!IsGeometricPsf(config) && !string.Equals(config.AberrationMode, "None", StringComparison.OrdinalIgnoreCase))
+            ValidateDirectPsfWork(config.NumRays, PsfSamplingSize(config));
         var work = PsfBasisOperations(config);
         if (work > MaximumPsfBasisOperations || checked(work * wavelengthCount) > MaximumImageSimulationPsfOperations)
         {
@@ -409,6 +412,14 @@ public static class AnalysisResourceLimits
             throw new ArgumentOutOfRangeException(nameof(kernelWidth), "Image intensity convolution exceeds the supported work budget.");
     }
 
+    internal static void ValidateSampledPsfWork(int width, int height, int size, int rows, int columns, int wavelengths = 1)
+    {
+        // Four nonnegative interpolation terms and one normalized scatter pass.
+        // Kernel masses are calculated once per field, outside the pixel loop.
+        var neighbours = (rows > 1 ? 2 : 1) * (columns > 1 ? 2 : 1);
+        ValidateIntensityWork(width, height, size, size, neighbours - 1, wavelengths);
+    }
+
     public static void ValidateConvolutionWork(int width, int height, int kernelWidth, int kernelHeight,
         int kernelCount = 1, int wavelengthCount = 1)
     {
@@ -420,10 +431,21 @@ public static class AnalysisResourceLimits
             throw new ArgumentOutOfRangeException(nameof(kernelWidth), "Image convolution exceeds the supported work budget.");
     }
 
-    private static long PsfBasisOperations(ImageSimulationConfig config) => checked(
-        (long)config.NumRays * config.NumRays
-        * PsfSamplingSize(config) * PsfSamplingSize(config)
-        * config.PsfGridRows * config.PsfGridColumns);
+    private static bool IsGeometricPsf(ImageSimulationConfig config) =>
+        string.Equals(config.AberrationMode, "Geometric", StringComparison.OrdinalIgnoreCase);
+
+    private static long PsfBasisOperations(ImageSimulationConfig config)
+    {
+        var fields = checked((long)config.PsfGridRows * config.PsfGridColumns);
+        var pixels = checked((long)config.PsfSize * config.PsfSize);
+        // Geometric PSFs bin each traced ray once and allocate one kernel. They
+        // never evaluate a direct Fourier sum at every kernel pixel. Four pupil
+        // planes conservatively cover the doubled afocal sampling axes too.
+        if (IsGeometricPsf(config)) return checked(fields * (4L * config.NumRays * config.NumRays + pixels));
+        if (string.Equals(config.AberrationMode, "None", StringComparison.OrdinalIgnoreCase)) return checked(fields * pixels);
+        return checked((long)config.NumRays * config.NumRays
+            * PsfSamplingSize(config) * PsfSamplingSize(config) * fields);
+    }
 
     private static int PsfSamplingSize(ImageSimulationConfig config) =>
         string.Equals(config.AberrationMode, "None", StringComparison.OrdinalIgnoreCase)

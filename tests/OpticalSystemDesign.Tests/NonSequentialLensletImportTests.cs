@@ -170,13 +170,15 @@ public sealed class NonSequentialLensletImportTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void OriginalProjectorKeepsEveryMappedObjectButItsUnresolvedDetectorFlagRemainsBlocking()
+    public void OriginalProjectorPreservesHiddenDrawingAndInactiveDetectorFlagsInATraceableScene()
     {
-        var import=ZemaxNonSequentialReader.Read(OriginalPath);Assert.False(import.CanApply);
+        var import=ZemaxNonSequentialReader.Read(OriginalPath);Assert.True(import.CanApply,string.Join("\n",import.Diagnostics));
         Assert.Equal(File.ReadAllBytes(OriginalPath),import.OriginalBytes());Assert.Equal(8,import.Objects.Count(o=>o.MappedObject is not null));
-        var blocker=Assert.Single(import.Diagnostics,d=>d.Code=="UnmappedObjectRecord");Assert.Equal(4,blocker.ObjectNumber);
-        Assert.Contains(import.Diagnostics,d=>d.Blocking&&d.Code=="SceneValidation"&&d.Message.Contains("镜像"));Assert.Null(import.Document);
-        var doc=import.OpenDocument();Assert.Equal(7,doc.Objects.Count);Assert.Throws<NotSupportedException>(doc.RequireTraceableScene);
+        Assert.DoesNotContain(import.Diagnostics,d=>d.Blocking);
+        var doc=import.OpenDocument();Assert.Equal(8,doc.Objects.Count);doc.RequireTraceableScene();
+        Assert.False(doc.Objects[3].Visible);Assert.True(doc.Objects[3].Enabled);
+        Assert.False(doc.TraceSettings.UsePolarization);
+        Assert.Equal(1,Assert.IsType<DetectorRectangleParameters>(doc.Objects[6].Parameters).PolarizationComponent);
     }
 
     internal static string DeclaredControlText()
@@ -219,7 +221,15 @@ public sealed class NonSequentialLensletImportTests(ITestOutputHelper output)
         var hit=NonSequentialDocumentTracer.CompileIntersections(doc).Intersect(new(new(3,0,2),new(-1,0,0),550))!;
         Assert.Equal(1.5,hit.Position.X,12);Assert.Equal(3,hit.FaceNumber);Assert.True(hit.Entering);
         var trace=new NonSequentialDocumentTracer().Trace(doc,Optic.CreateBlank().Materials,new(DirectRay:new(new(3,0,2),new(-1,0,0),550)));
-        Assert.Equal(1,material=="MIRROR"?trace.EnergyBalance.EscapedPowerWatts:trace.EnergyBalance.AbsorbedPowerWatts,12);
+        var expected=1d;
+        if(material=="MIRROR")
+        {
+            var n=new System.Numerics.Complex(.7,7);var cosine=4/Math.Sqrt(17);
+            var q=System.Numerics.Complex.Sqrt(n*n-(1-cosine*cosine));
+            var rs=(cosine-q)/(cosine+q);var rp=(n*n*cosine-q)/(n*n*cosine+q);
+            expected=(rs.Magnitude*rs.Magnitude+rp.Magnitude*rp.Magnitude)/2;
+        }
+        Assert.Equal(expected,material=="MIRROR"?trace.EnergyBalance.EscapedPowerWatts:trace.EnergyBalance.AbsorbedPowerWatts,12);
     }
     private sealed class SavedProgress:IProgress<NonSequentialTraceProgress>
     {public NonSequentialTraceProgress? Last;public void Report(NonSequentialTraceProgress p)=>Last=p;}

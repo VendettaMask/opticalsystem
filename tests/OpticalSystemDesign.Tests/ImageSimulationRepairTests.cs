@@ -68,24 +68,33 @@ public sealed class ImageSimulationRepairTests
     }
 
     [Theory]
-    [InlineData(2, .5)]
-    [InlineData(3, .5)]
-    [InlineData(3, .9)]
-    public void PsfCoefficientRowsRunFromHighFieldToLowField(int rows, double center)
+    [InlineData("Objectives/Double Gauss 28 degree field.zmx", 2, .5, .01)]
+    [InlineData("Objectives/Double Gauss 28 degree field.zmx", 3, .5, .01)]
+    [InlineData("Objectives/Double Gauss 28 degree field.zmx", 3, .9, .01)]
+    [InlineData("Objectives/Double Gauss 28 degree field.zmx", 3, -.9, .01)]
+    [InlineData("Image Simulation/Example 1, A singlet eyepiece.ZMX", 3, .9, 1)]
+    [InlineData("Image Simulation/Example 1, A singlet eyepiece.ZMX", 3, -.9, 1)]
+    public async Task PsfCoefficientRowsRunFromHighFieldToLowField(string relative, int rows, double center, double pixelPitch)
     {
-        var optic = PrimaryOptic();
-        var wavelength = new Wavelength { Nanometers = 440 };
-        var basis = ImageSimulationEngine.GenerateBasis(optic, wavelength, BasisConfig(rows, center, 1.8));
-        var high = ImageSimulationEngine.GenerateBasis(optic, wavelength,
-            BasisConfig(1, Math.Min(1, center + .2), 1e-8));
-        var low = ImageSimulationEngine.GenerateBasis(optic, wavelength,
-            BasisConfig(1, Math.Max(-1, center - .2), 1e-8));
+        var path = Path.Combine(ProductDependencyArchitectureTests.RepositoryRoot(),
+            "src/OpticalSystemDesign.App/Assets/SequentialExamples", relative);
+        var optic = await new ZemaxZmxImporter().ImportFileAsync(path);
+        var reference = await new ZemaxZmxImporter().ImportFileAsync(path);
+        var radius = optic.Fields.Max(field => Math.Sqrt(field.X * field.X + field.Y * field.Y));
+        // Independently widen the field definition. The physical field stays
+        // the same when its normalized coordinate is divided by two.
+        foreach (var field in reference.Fields) { field.X *= 2; field.Y *= 2; }
+        var wavelength = optic.Wavelengths.First(wave => wave.IsPrimary);
+        var basis = ImageSimulationEngine.GenerateBasis(optic, wavelength, BasisConfig(rows, center, .4 * radius, pixelPitch));
+        var high = ImageSimulationEngine.GenerateBasis(reference, wavelength,
+            BasisConfig(1, (center + .2) / 2, 1e-8, pixelPitch));
+        var low = ImageSimulationEngine.GenerateBasis(reference, wavelength,
+            BasisConfig(1, (center - .2) / 2, 1e-8, pixelPitch));
         EqualPixels(high.MeanPsf, Reconstruct(basis, 0), 1e-7);
         EqualPixels(low.MeanPsf, Reconstruct(basis, rows - 1), 1e-7);
         if (rows > 2)
         {
-            var midpoint = (Math.Max(-1, center - .2) + Math.Min(1, center + .2)) / 2;
-            var middle = ImageSimulationEngine.GenerateBasis(optic, wavelength, BasisConfig(1, midpoint, 1e-8));
+            var middle = ImageSimulationEngine.GenerateBasis(reference, wavelength, BasisConfig(1, center / 2, 1e-8, pixelPitch));
             EqualPixels(middle.MeanPsf, Reconstruct(basis, 1), 1e-7);
         }
         Assert.Contains(basis.CoefficientGrid.Cast<double>(), value => Math.Abs(value) > 1e-4);
@@ -426,7 +435,7 @@ public sealed class ImageSimulationRepairTests
             DistortionPolynomialDegree = degree
         };
 
-    private static ImageSimulationConfig BasisConfig(int rows, double center, double height) => new()
+    private static ImageSimulationConfig BasisConfig(int rows, double center, double height, double pixelPitch) => new()
     {
         ImageWidth = 16,
         ImageHeight = 16,
@@ -436,7 +445,7 @@ public sealed class ImageSimulationRepairTests
         NumRays = 16,
         Components = rows,
         Padding = 0,
-        PixelSizeMillimeters = .0005,
+        PixelSizeMillimeters = pixelPitch,
         FieldHeight = height,
         FieldCenterY = center,
         AberrationMode = "Geometric",

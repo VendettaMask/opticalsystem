@@ -9,12 +9,12 @@ public static partial class ZemaxNonSequentialReader
     {
         var mappedRows = new HashSet<ZemaxNscRecord>();
         var faces = new List<NonSequentialGaussianFace>();
-        if (!pureNonSequential || type is not ("NSC_RECT" or "NSC_POBJ")) return (null, mappedRows);
+        if (!pureNonSequential || type is not ("NSC_RECT" or "NSC_POBJ" or "NSC_SLID")) return (null, mappedRows);
         foreach (var row in rows.Where(r => r.Keyword == "NSCS" && r.Values is { Count: 10 } v
             && v[0] == "2" && v[2] is "2" or "4" && v.Skip(6).All(s => Number(s) == 0)))
         {
             var v = row.Values; var nativeFace = Integer(v[1]);
-            if (nativeFace < 0 || type == "NSC_RECT" && nativeFace != 0) continue;
+            if (nativeFace < 0 || type is "NSC_RECT" or "NSC_SLID" && nativeFace != 0) continue;
             var face = type == "NSC_POBJ" ? checked(nativeFace + 1) : 1;
             if (v[2] == "2")
                 faces.Add(new(face, Number(v[3]), Number(v[4]), Number(v[4]), Integer(v[5])));

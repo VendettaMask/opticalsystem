@@ -90,7 +90,7 @@ public sealed partial class NonSequentialDocumentTracer
                     if (!alone&&!necessary) continue;
                     contributors++;boundary=candidate;
                     var properties=candidate.Hit.Item.Parameters;
-                    optical|=properties.IdealCoatings?.Transmission(candidate.Hit.FaceNumber) is not null
+                    optical|=properties.IdealCoatings?.Transmission(candidate.Hit.FaceNumber, document.TraceSettings.UsePolarization) is not null
                         || candidate.Hit.FaceNumber==1&&properties.Grating is not null
                         || document.TraceSettings.TraceSurfaceScattering && properties.LambertianSettings?.Face(candidate.Hit.FaceNumber) is not null;
                 }

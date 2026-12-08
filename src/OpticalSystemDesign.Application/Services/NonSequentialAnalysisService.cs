@@ -321,6 +321,8 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                     var priorTruncated = previous?.TruncatedPowerWatts ?? 0;
                     var energy = result.EnergyBalance;
                     var warnings = new List<string>();
+                    if (energy.DeclaredPowerGainWatts > 0)
+                        warnings.Add($"衍射效率表额外指定 {energy.DeclaredPowerGainWatts:G6} W 功率；这不是被动系统。");
                     if (energy.TruncatedPowerWatts > Math.Max(1e-15, energy.SourcePowerWatts * 1e-9))
                     {
                         warnings.Add($"有 {energy.TruncatedPowerWatts:G6} W 因能量、段数或分支上限被截断。");
@@ -356,7 +358,8 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                         warnings,
                         traceConfigurationFingerprint,
                         previous is not null && previous.BsdfStatistics is null ? null
-                            : MergeBsdfStatistics(previous?.BsdfStatistics, ToBsdfStatistics(result.BsdfStatistics)));
+                            : MergeBsdfStatistics(previous?.BsdfStatistics, ToBsdfStatistics(result.BsdfStatistics)))
+                        { DeclaredPowerGainWatts = (previous?.DeclaredPowerGainWatts ?? 0) + energy.DeclaredPowerGainWatts };
 
                     response = new NonSequentialTraceRunResultDto(
                         result.TotalBranchCount,
@@ -376,7 +379,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                         passCount,
                         false,
                         warnings,
-                        ToBsdfStatistics(result.BsdfStatistics));
+                        ToBsdfStatistics(result.BsdfStatistics)) { DeclaredPowerGainWatts = energy.DeclaredPowerGainWatts };
                     stream.Flush(true);
                 }
                 var published = false;
@@ -603,16 +606,6 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
     {
         ArgumentNullException.ThrowIfNull(request);
         cancellationToken.ThrowIfCancellationRequested();
-        if (request.Space == NonSequentialDetectorSpace.Position
-            && request.DataType == NonSequentialDetectorDataType.RadiantIntensity)
-        {
-            throw new ArgumentException("位置空间不能显示辐射强度；请选择像素功率、辐照度或命中数。", nameof(request));
-        }
-        if (request.Space == NonSequentialDetectorSpace.Angle
-            && request.DataType == NonSequentialDetectorDataType.IncoherentIrradiance)
-        {
-            throw new ArgumentException("角度空间不能显示辐照度；请选择像素功率、辐射强度或命中数。", nameof(request));
-        }
         NonSequentialDocument document;
         long revision;
         OpticalSystemDesign.Core.Materials.MaterialRegistry materials;
@@ -634,6 +627,11 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             && item.Kind == CoreObjectKind.DetectorRectangle)
             ?? throw new InvalidOperationException("指定的矩形探测器不存在或已禁用。");
         var detector = (CoreDetectorRectangleParameters)detectorObject.Parameters;
+        if (detector.Polar is not null) request = request with { Space = NonSequentialDetectorSpace.Angle };
+        if (request.Space == NonSequentialDetectorSpace.Position && request.DataType == NonSequentialDetectorDataType.RadiantIntensity)
+            throw new ArgumentException("位置空间不能显示辐射强度；请选择像素功率、辐照度或命中数。", nameof(request));
+        if (request.Space == NonSequentialDetectorSpace.Angle && request.DataType == NonSequentialDetectorDataType.IncoherentIrradiance)
+            throw new ArgumentException("角度空间不能显示辐照度；请选择像素功率、辐射强度或命中数。", nameof(request));
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
         using var reader = new NonSequentialRayDatabaseReader(stream);
         cancellationToken.ThrowIfCancellationRequested();
@@ -713,7 +711,11 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         var xMax = request.Space == NonSequentialDetectorSpace.Position ? detector.WidthMillimeters / 2 : detector.AngularXMaxDegrees;
         var yMin = request.Space == NonSequentialDetectorSpace.Position ? -detector.HeightMillimeters / 2 : detector.AngularYMinDegrees;
         var yMax = request.Space == NonSequentialDetectorSpace.Position ? detector.HeightMillimeters / 2 : detector.AngularYMaxDegrees;
-        var statistics = Statistics(values, frame, request, xMin, xMax, yMin, yMax, cancellationToken);
+        if (detector.Polar is { } polar)
+        {
+            xMin = 0; xMax = polar.MaximumAngleDegrees; yMin = 0; yMax = 360;
+        }
+        var statistics = Statistics(values, frame, request, xMin, xMax, yMin, yMax, cancellationToken, detector.Polar is not null);
         var xProfile = new double[frame.PixelsX];
         var yProfile = new double[frame.PixelsY];
         for (var y = 0; y < frame.PixelsY; y++)
@@ -748,11 +750,12 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             Path.GetFullPath(path))
         {
             DataType = request.DataType,
+            PolarGrid = detector.Polar is not null,
             Space = request.Space,
             Mirroring = detector.Mirroring,
             FieldSelection = fieldView?.Selection,
             ValidPixels = fieldView?.Valid,
-            Rgb = detector.RecordColor && request.Space == NonSequentialDetectorSpace.Position
+            Rgb = detector.RecordColor && (request.Space == NonSequentialDetectorSpace.Position || detector.Polar is not null)
                     && request.DataType is NonSequentialDetectorDataType.PixelPower or NonSequentialDetectorDataType.IncoherentIrradiance
                     ? NonSequentialColorimetry.DetectorRgb(frame, document, request.WavelengthNumber) : null
         };
@@ -977,23 +980,26 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         double xMax,
         double yMin,
         double yMax,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, bool polarGrid = false)
     {
         var selectedWavelengths = request.WavelengthNumber > 0
             ? new[] { request.WavelengthNumber }
             : frame.PowerByWavelength.Keys.ToArray();
         IReadOnlyList<double> weights = values;
-        if (request.DataType >= NonSequentialDetectorDataType.CoherentPower)
+        if (request.DataType >= NonSequentialDetectorDataType.CoherentPower || request.DataType == NonSequentialDetectorDataType.RadiantIntensity)
         {
             var physicalWeights = new double[values.Count];
+            var flux = request.Space == NonSequentialDetectorSpace.Angle ? frame.AngularPowerByWavelength : frame.PowerByWavelength;
             foreach (var w in selectedWavelengths)
-                if (frame.PowerByWavelength.TryGetValue(w, out var pixels))
+                if (flux?.TryGetValue(w, out var pixels) == true)
                     for (var i = 0; i < physicalWeights.Length; i++) physicalWeights[i] += pixels[i];
             weights = physicalWeights;
         }
         var total = weights.Sum();
         var centroidX = 0.0;
         var centroidY = 0.0;
+        double X(int x) => polarGrid ? xMin + x * (xMax - xMin) / (frame.PixelsX - 1) : xMin + (x + .5) * (xMax - xMin) / frame.PixelsX;
+        double Y(int y) => yMin + (y + (polarGrid ? 0 : .5)) * (yMax - yMin) / frame.PixelsY;
         if (total > 0)
         {
             for (var y = 0; y < frame.PixelsY; y++)
@@ -1002,8 +1008,8 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                 for (var x = 0; x < frame.PixelsX; x++)
                 {
                     var weight = weights[y * frame.PixelsX + x];
-                    centroidX += (xMin + (x + 0.5) * (xMax - xMin) / frame.PixelsX) * weight;
-                    centroidY += (yMin + (y + 0.5) * (yMax - yMin) / frame.PixelsY) * weight;
+                    centroidX += X(x) * weight;
+                    centroidY += Y(y) * weight;
                 }
             }
             centroidX /= total;
@@ -1019,8 +1025,8 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                 for (var x = 0; x < frame.PixelsX; x++)
                 {
                     var weight = weights[y * frame.PixelsX + x];
-                    var px = xMin + (x + 0.5) * (xMax - xMin) / frame.PixelsX;
-                    var py = yMin + (y + 0.5) * (yMax - yMin) / frame.PixelsY;
+                    var px = X(x);
+                    var py = Y(y);
                     varianceX += (px - centroidX) * (px - centroidX) * weight;
                     varianceY += (py - centroidY) * (py - centroidY) * weight;
                 }

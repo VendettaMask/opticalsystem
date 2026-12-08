@@ -1,0 +1,104 @@
+{
+  "originals": 106,
+  "pure": 64,
+  "pureApplicable": 38,
+  "remaining": 26,
+  "mapped": 507,
+  "sourceBytesPreserved": true,
+  "newlyApplicable": [
+    "Coherence Interference and Diffraction\\Interference Example 2- A Mach-Zehnder Interferometer.ZMX",
+    "Geometry Creation\\Ring Array Example 2- Spiral of Archimedes.ZMX",
+    "Scattering\\Mixed Lambertian Gaussian Specular Scattering.ZMX"
+  ],
+  "imageErrors": [
+    {
+      "Name": "Binocular_System",
+      "maximum": 184,
+      "mae": 2.4277886284722223,
+      "right16Mae": 2.355685763888889,
+      "peaks": [
+        {
+          "x": 638,
+          "y": 245,
+          "channel": "B",
+          "actual": 184,
+          "reference": 0
+        }
+      ]
+    },
+    {
+      "Name": "Beam Expander",
+      "maximum": 92,
+      "mae": 0.7707052951388889,
+      "right16Mae": 2.8262586805555556,
+      "peaks": [
+        {
+          "x": 639,
+          "y": 206,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 207,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 208,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 209,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 210,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 211,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 212,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 213,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        },
+        {
+          "x": 639,
+          "y": 214,
+          "channel": "G",
+          "actual": 92,
+          "reference": 0
+        }
+      ]
+    }
+  ],
+  "latestTests": {
+    "Passed": 158
+  }
+}

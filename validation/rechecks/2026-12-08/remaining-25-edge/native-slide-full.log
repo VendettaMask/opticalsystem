@@ -1,0 +1,6 @@
+DONE original
+Traceback (most recent call last):
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-08\remaining-25-edge\native-slide-full.py", line 21, in <module>
+    slide.ScatteringData.GetFaceData(0).ScatterModelSettings._S_Gaussian.ScatterSigma=.19
+AttributeError: 'ZOSAPI_NCERow' object has no attribute 'ScatteringData'. Did you mean: 'ScatterToData'?
+*** FRU__delta_init(): Attempt to start when running!

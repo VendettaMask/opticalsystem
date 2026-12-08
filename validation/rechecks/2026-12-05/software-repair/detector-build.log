@@ -1,0 +1,24 @@
+  OpticalSystemDesign.Core -> D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\bin\Release\net10.0\OpticalSystemDesign.Core.dll
+  OpticalSystemDesign.UserOperandSample -> D:\Projects\opticalsystem\tools\OpticalSystemDesign.UserOperandSample\bin\Release\net10.0\OpticalSystemDesign.UserOperandSample.dll
+  OpticalSystemDesign.CoatingDesign.Engine -> D:\Projects\opticalsystem\labs\CoatingDesign\src\OpticalSystemDesign.CoatingDesign.Engine\bin\Release\net10.0\OpticalSystemDesign.CoatingDesign.Engine.dll
+  OpticalSystemDesign.CameraImaging.Engine -> D:\Projects\opticalsystem\labs\CameraImaging\src\OpticalSystemDesign.CameraImaging.Engine\bin\Release\net10.0\OpticalSystemDesign.CameraImaging.Engine.dll
+  OpticalSystemDesign.OpticalAssembly.Engine -> D:\Projects\opticalsystem\labs\OpticalAssembly\src\OpticalSystemDesign.OpticalAssembly.Engine\bin\Release\net10.0\OpticalSystemDesign.OpticalAssembly.Engine.dll
+  OpticalSystemDesign.Application -> D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\bin\Release\net10.0\OpticalSystemDesign.Application.dll
+  OpticalSystemDesign.InitialStructure.Contracts -> D:\Projects\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Contracts\bin\Release\net10.0\OpticalSystemDesign.InitialStructure.Contracts.dll
+  OpticalSystemDesign.InitialStructure.Engine -> D:\Projects\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Engine\bin\Release\net10.0\OpticalSystemDesign.InitialStructure.Engine.dll
+  OpticalSystemDesign.Modules -> D:\Projects\opticalsystem\src\OpticalSystemDesign.Modules\bin\Release\net10.0\OpticalSystemDesign.Modules.dll
+  OpticalSystemDesign.InitialStructure.Persistence -> D:\Projects\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Persistence\bin\Release\net10.0\OpticalSystemDesign.InitialStructure.Persistence.dll
+  OpticalSystemDesign.App -> D:\Projects\opticalsystem\src\OpticalSystemDesign.App\bin\Release\net10.0\OpticalSystemDesign.App.dll
+  OpticalSystemDesign.LensLibraryBuilder -> D:\Projects\opticalsystem\tools\OpticalSystemDesign.LensLibraryBuilder\bin\Release\net10.0\OpticalSystemDesign.LensLibraryBuilder.dll
+  OpticalSystemDesign.ZemaxLibraryImporter -> D:\Projects\opticalsystem\tools\OpticalSystemDesign.ZemaxLibraryImporter\bin\Release\net10.0\ZemaxLibraryImporter.dll
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorInterpolationTests.cs(89,49): error CS0117: “ZemaxNonSequentialReader”未包含“ReadText”的定义 [D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\OpticalSystemDesign.Tests.csproj]
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorInterpolationEditorTests.cs(62,79): error CS1061: “IOpticalDocumentService”未包含“SaveAsAsync”的定义，并且找不到可接受第一个“IOpticalDocumentService”类型参数的可访问扩展方法“SaveAsAsync”(是否缺少 using 指令或程序集引用?) [D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\OpticalSystemDesign.Tests.csproj]
+
+生成失败。
+
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorInterpolationTests.cs(89,49): error CS0117: “ZemaxNonSequentialReader”未包含“ReadText”的定义 [D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\OpticalSystemDesign.Tests.csproj]
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialDetectorInterpolationEditorTests.cs(62,79): error CS1061: “IOpticalDocumentService”未包含“SaveAsAsync”的定义，并且找不到可接受第一个“IOpticalDocumentService”类型参数的可访问扩展方法“SaveAsAsync”(是否缺少 using 指令或程序集引用?) [D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\OpticalSystemDesign.Tests.csproj]
+    0 个警告
+    2 个错误
+
+已用时间 00:01:22.87

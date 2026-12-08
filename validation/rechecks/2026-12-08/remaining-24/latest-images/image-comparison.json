@@ -1,0 +1,218 @@
+[
+  {
+    "Name": "Binocular_System",
+    "seconds": 3.9416328,
+    "outcome": "Success",
+    "OutcomeReason": null,
+    "GpuDeviceUsed": null,
+    "Width": 640,
+    "Height": 480,
+    "maximum": 183,
+    "mae": 2.324516059027778,
+    "right16Mae": 2.116927083333333,
+    "peaks": [
+      {
+        "x": 638,
+        "y": 245,
+        "channel": "B",
+        "actual": 183,
+        "reference": 0
+      },
+      {
+        "x": 638,
+        "y": 248,
+        "channel": "B",
+        "actual": 183,
+        "reference": 0
+      },
+      {
+        "x": 638,
+        "y": 249,
+        "channel": "B",
+        "actual": 183,
+        "reference": 0
+      }
+    ],
+    "settings": {
+      "Configuration": "Current",
+      "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+      "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+      "SourceFile": "D:\\Projects\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images/Demo picture -  640 x 480.bmp",
+      "PreviewReduction": "1",
+      "ImageWidth": "640",
+      "ImageHeight": "480",
+      "FieldHeight": "2.1213203",
+      "Oversampling": "\u65E0",
+      "SourceFlip": "\u65E0",
+      "GuardBand": "\u65E0",
+      "SourceRotation": "\u65E0",
+      "WavelengthNumber": "RGB",
+      "FieldNumber": "1 - On axis",
+      "NumRays": "32 x 32",
+      "PsfSize": "32 x 32",
+      "PsfGridColumns": "3",
+      "PsfGridRows": "3",
+      "UsePolarization": "false",
+      "AberrationMode": "\u51E0\u4F55\u7684",
+      "ApplyFixedApertures": "true",
+      "RelativeIllumination": "true",
+      "DisplayAs": "\u4EFF\u771F\u56FE",
+      "Reference": "\u4E3B\u5149\u7EBF",
+      "ImageFlip": "\u65E0",
+      "PixelSize": "0.0",
+      "DetectorXPixels": "0",
+      "DetectorYPixels": "0",
+      "CompressFrame": "false",
+      "OutputFile": "D:\\Projects\\opticalsystem\\validation\\rechecks\\2026-12-08\\remaining-24\\latest-images\\Binocular_System.png",
+      "DistortionGridSize": "9",
+      "DistortionPolynomialDegree": "5"
+    },
+    "referenceSha256": "0E9D2AD9B51215A5588EE0F0CA85D6919108AA7425A6EC3BA8937B981092B9F8"
+  },
+  {
+    "Name": "Beam Expander",
+    "seconds": 4.205686,
+    "outcome": "Success",
+    "OutcomeReason": null,
+    "GpuDeviceUsed": null,
+    "Width": 640,
+    "Height": 480,
+    "maximum": 92,
+    "mae": 0.6190212673611111,
+    "right16Mae": 2.6389756944444445,
+    "peaks": [
+      {
+        "x": 639,
+        "y": 204,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      },
+      {
+        "x": 639,
+        "y": 205,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      },
+      {
+        "x": 639,
+        "y": 206,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      },
+      {
+        "x": 639,
+        "y": 207,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      },
+      {
+        "x": 639,
+        "y": 208,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      },
+      {
+        "x": 639,
+        "y": 209,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      },
+      {
+        "x": 639,
+        "y": 210,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      },
+      {
+        "x": 639,
+        "y": 211,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      },
+      {
+        "x": 639,
+        "y": 212,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      },
+      {
+        "x": 639,
+        "y": 213,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      },
+      {
+        "x": 639,
+        "y": 214,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      },
+      {
+        "x": 639,
+        "y": 215,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      },
+      {
+        "x": 639,
+        "y": 216,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      },
+      {
+        "x": 639,
+        "y": 217,
+        "channel": "G",
+        "actual": 92,
+        "reference": 0
+      }
+    ],
+    "settings": {
+      "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+      "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+      "SourceFile": "D:\\Projects\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images/Demo picture -  640 x 480.bmp",
+      "PreviewReduction": "1",
+      "ImageWidth": "64",
+      "ImageHeight": "48",
+      "FieldHeight": "0.1",
+      "Oversampling": "\u65E0",
+      "SourceFlip": "\u65E0",
+      "GuardBand": "\u65E0",
+      "SourceRotation": "\u65E0",
+      "WavelengthNumber": "RGB",
+      "FieldNumber": "1 - On axis",
+      "NumRays": "32 x 32",
+      "PsfSize": "32 x 32",
+      "PsfGridColumns": "3",
+      "PsfGridRows": "3",
+      "UsePolarization": "false",
+      "AberrationMode": "\u51E0\u4F55\u7684",
+      "ApplyFixedApertures": "true",
+      "RelativeIllumination": "true",
+      "DisplayAs": "\u4EFF\u771F\u56FE",
+      "Reference": "\u4E3B\u5149\u7EBF",
+      "ImageFlip": "\u65E0",
+      "PixelSize": "0",
+      "DetectorXPixels": "0",
+      "DetectorYPixels": "0",
+      "CompressFrame": "false",
+      "OutputFile": "D:\\Projects\\opticalsystem\\validation\\rechecks\\2026-12-08\\remaining-24\\latest-images\\Beam Expander.png",
+      "DistortionGridSize": "9",
+      "DistortionPolynomialDegree": "5"
+    },
+    "referenceSha256": "448428DA137DF5E0DBD4C00DACDE6A0772DD8CD5A6F33390D128E0AC7B12198B"
+  }
+]

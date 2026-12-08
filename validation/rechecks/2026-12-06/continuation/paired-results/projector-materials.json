@@ -1,0 +1,97 @@
+[
+  {
+    "Key": "SCHOTT:BK7",
+    "Name": "BK7",
+    "n550": 1.5185223876207927,
+    "Value": {
+      "Kind": "catalog_glass",
+      "Numbers": {
+        "minimumWavelengthNanometers": 310,
+        "maximumWavelengthNanometers": 2325,
+        "c0": 1.03961212,
+        "c1": 0.00600069867,
+        "c2": 0.231792344,
+        "c3": 0.0200179144,
+        "c4": 1.01046945,
+        "c5": 103.560653,
+        "c6": 0,
+        "c7": 0,
+        "c8": 0,
+        "c9": 0,
+        "kw0": 310,
+        "kw1": 320,
+        "kw2": 334,
+        "kw3": 350,
+        "kw4": 365,
+        "kw5": 370,
+        "kw6": 380,
+        "kw7": 390,
+        "kw8": 400,
+        "kw9": 420,
+        "kw10": 460,
+        "kw11": 500,
+        "kw12": 580,
+        "kw13": 660,
+        "kw14": 700,
+        "kw15": 850,
+        "kw16": 1060,
+        "kw17": 1260,
+        "kw18": 1529,
+        "kw19": 1970.1,
+        "kw20": 2325,
+        "k0": 2.624053155036444E-06,
+        "k1": 1.0693400350796784E-06,
+        "k2": 2.778712610024157E-07,
+        "k3": 8.084989141787349E-08,
+        "k4": 3.658683590062652E-08,
+        "k5": 3.102652683031599E-08,
+        "k6": 2.4436741574007414E-08,
+        "k7": 1.3731154690747474E-08,
+        "k8": 1.151103360496914E-08,
+        "k9": 9.391218400494482E-09,
+        "k10": 8.811814818180615E-09,
+        "k11": 6.378964174363901E-09,
+        "k12": 7.399598442262124E-09,
+        "k13": 6.312008500310431E-09,
+        "k14": 4.4608006956911496E-09,
+        "k15": 5.416686559053539E-09,
+        "k16": 6.7549267677608835E-09,
+        "k17": 3.625975585565279E-08,
+        "k18": 7.355744286312254E-08,
+        "k19": 1.0191599558195713E-06,
+        "k20": 4.1600762059766165E-06
+      },
+      "Text": {
+        "name": "BK7",
+        "manufacturer": "SCHOTT",
+        "formula": "zemax formula 2",
+        "zemaxData": "{\u0022Name\u0022:\u0022BK7\u0022,\u0022DispersionFormulaNumber\u0022:2,\u0022MilNumber\u0022:\u0022517642\u0022,\u0022ReferenceIndexD\u0022:1.5168,\u0022ReferenceAbbeNumber\u0022:64.167336,\u0022ExcludeSubstitution\u0022:false,\u0022Status\u0022:2,\u0022MeltFrequency\u0022:0,\u0022Comment\u0022:\u0022\u0022,\u0022ThermalExpansionLow\u0022:7.1,\u0022ThermalExpansionHigh\u0022:8.3,\u0022Density\u0022:2.51,\u0022RelativePartialDispersionDeviation\u0022:-0.0009,\u0022IgnoreThermalExpansion\u0022:false,\u0022DispersionCoefficients\u0022:[1.03961212,0.00600069867,0.231792344,0.0200179144,1.01046945,103.560653,0,0,0,0],\u0022ThermalCoefficients\u0022:[1.86E-06,1.31E-08,-1.37E-11,4.34E-07,6.27E-10,0.17,20],\u0022MechanicalData\u0022:[],\u0022OtherData\u0022:[1,2,0,1,2,2.3],\u0022MinimumWavelengthMicrometers\u0022:0.31,\u0022MaximumWavelengthMicrometers\u0022:2.325,\u0022InternalTransmissions\u0022:[{\u0022WavelengthMicrometers\u0022:0.31,\u0022Transmission\u0022:0.07,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.32,\u0022Transmission\u0022:0.35,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.334,\u0022Transmission\u0022:0.77,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.35,\u0022Transmission\u0022:0.93,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.365,\u0022Transmission\u0022:0.969,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.37,\u0022Transmission\u0022:0.974,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.38,\u0022Transmission\u0022:0.98,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.39,\u0022Transmission\u0022:0.989,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.4,\u0022Transmission\u0022:0.991,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.42,\u0022Transmission\u0022:0.993,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.46,\u0022Transmission\u0022:0.994,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.5,\u0022Transmission\u0022:0.996,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.58,\u0022Transmission\u0022:0.996,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.66,\u0022Transmission\u0022:0.997,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.7,\u0022Transmission\u0022:0.998,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:0.85,\u0022Transmission\u0022:0.998,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:1.06,\u0022Transmission\u0022:0.998,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:1.26,\u0022Transmission\u0022:0.991,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:1.529,\u0022Transmission\u0022:0.985,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:1.9701,\u0022Transmission\u0022:0.85,\u0022ThicknessMillimeters\u0022:25},{\u0022WavelengthMicrometers\u0022:2.325,\u0022Transmission\u0022:0.57,\u0022ThicknessMillimeters\u0022:25}],\u0022StressData\u0022:[],\u0022UnrecognizedRecords\u0022:[]}"
+      },
+      "Children": null
+    }
+  },
+  {
+    "catalog": "SCHOTT",
+    "requestedName": "B270",
+    "Name": "B270",
+    "n550": 1.5249869338307083
+  },
+  {
+    "catalog": "SCHOTT",
+    "requestedName": "BK7",
+    "Name": "BK7",
+    "n550": 1.5185223876207927
+  },
+  {
+    "catalog": "SCHOTT",
+    "requestedName": "N-BK7",
+    "Name": "N-BK7",
+    "n550": 1.5185223876207927
+  },
+  {
+    "catalog": "MISC",
+    "requestedName": "B270",
+    "Name": "B270",
+    "n550": 1.5249869338307083
+  }
+]

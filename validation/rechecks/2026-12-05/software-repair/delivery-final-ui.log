@@ -1,0 +1,22 @@
+VSTest 版本 18.6.0 (x64)
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)
+[xUnit.net 00:00:00.17]   Discovering: OpticalSystemDesign.Tests
+[xUnit.net 00:00:04.88]   Discovered:  OpticalSystemDesign.Tests
+[xUnit.net 00:00:04.92]   Starting:    OpticalSystemDesign.Tests
+  已通过 OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.OverUnityOriginalTableRemainsEditableAndReportsDeclaredGainInsteadOfRenormalizing [520 ms]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: "Light", language: "zh-CN") [3 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: "Dark", language: "en-US") [1 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: "Light", language: "ja-JP") [3 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Light", language: "zh-CN") [4 s]
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Dark", language: "en-US") [2 s]
+[xUnit.net 00:00:25.74]   Finished:    OpticalSystemDesign.Tests
+  已通过 OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: "Light", language: "ja-JP") [4 s]
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-05\software-repair\delivery-final-ui.trx
+
+测试运行成功。
+测试总数: 7
+     通过数: 7
+总时间: 26.1687 秒

@@ -1,0 +1,118 @@
+[
+  {
+    "input": [
+      0,
+      0,
+      0
+    ],
+    "resolved": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "status": {
+      "succeeded": true,
+      "errors": 0.0,
+      "message": "None"
+    },
+    "detectors": [
+      {
+        "number": 2,
+        "ok": true,
+        "power": 1.0
+      },
+      {
+        "number": 3,
+        "ok": true,
+        "power": 0.0
+      }
+    ]
+  },
+  {
+    "input": [
+      0,
+      0,
+      1
+    ],
+    "resolved": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "status": {
+      "succeeded": true,
+      "errors": 0.0,
+      "message": "None"
+    },
+    "detectors": [
+      {
+        "number": 2,
+        "ok": true,
+        "power": 1.0
+      },
+      {
+        "number": 3,
+        "ok": true,
+        "power": 0.0
+      }
+    ]
+  },
+  {
+    "input": [
+      0,
+      0,
+      -1
+    ],
+    "resolved": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "status": {
+      "succeeded": true,
+      "errors": 0.0,
+      "message": "None"
+    },
+    "detectors": [
+      {
+        "number": 2,
+        "ok": true,
+        "power": 0.0
+      },
+      {
+        "number": 3,
+        "ok": true,
+        "power": 0.0
+      }
+    ]
+  },
+  {
+    "input": [
+      2,
+      1,
+      0
+    ],
+    "resolved": [
+      1.0,
+      1.0,
+      0.0
+    ],
+    "status": {
+      "succeeded": true,
+      "errors": 0.0,
+      "message": "None"
+    },
+    "detectors": [
+      {
+        "number": 2,
+        "ok": true,
+        "power": 0.0
+      },
+      {
+        "number": 3,
+        "ok": true,
+        "power": 0.0
+      }
+    ]
+  }
+]

@@ -15,6 +15,7 @@ public static class NonSequentialDetectorAngles
 
     public static double PixelSolidAngle(DetectorRectangleParameters detector, int x, int y)
     {
+        if (detector.Polar is { } polar) return polar.PixelSolidAngle(x, detector.PixelsX, detector.PixelsY);
         const double radians = Math.PI / 180;
         var x0 = (detector.AngularXMinDegrees + x * (detector.AngularXMaxDegrees - detector.AngularXMinDegrees) / detector.PixelsX) * radians;
         var x1 = (detector.AngularXMinDegrees + (x + 1) * (detector.AngularXMaxDegrees - detector.AngularXMinDegrees) / detector.PixelsX) * radians;

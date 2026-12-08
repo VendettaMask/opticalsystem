@@ -1,0 +1,302 @@
+[
+  {
+    "Name": "Binocular_System",
+    "seconds": 10.329523,
+    "outcome": "Success",
+    "OutcomeReason": null,
+    "Width": 640,
+    "Height": 480,
+    "maximum": 183,
+    "mae": 3.828490668402778,
+    "right16Mae": 4.07890625,
+    "peaks": [
+      {
+        "x": 638,
+        "y": 207,
+        "channel": "B",
+        "actual": 0,
+        "reference": 183
+      }
+    ],
+    "settings": {
+      "Configuration": "Current",
+      "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+      "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+      "SourceFile": "D:\\Projects\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images/Demo picture -  640 x 480.bmp",
+      "PreviewReduction": "1",
+      "ImageWidth": "640",
+      "ImageHeight": "480",
+      "FieldHeight": "2.1213203",
+      "Oversampling": "\u65E0",
+      "SourceFlip": "\u65E0",
+      "GuardBand": "\u65E0",
+      "SourceRotation": "\u65E0",
+      "WavelengthNumber": "RGB",
+      "FieldNumber": "1 - On axis",
+      "NumRays": "32 x 32",
+      "PsfSize": "32 x 32",
+      "PsfGridColumns": "3",
+      "PsfGridRows": "3",
+      "UsePolarization": "false",
+      "AberrationMode": "\u51E0\u4F55\u7684",
+      "ApplyFixedApertures": "true",
+      "RelativeIllumination": "true",
+      "DisplayAs": "\u4EFF\u771F\u56FE",
+      "Reference": "\u4E3B\u5149\u7EBF",
+      "ImageFlip": "\u65E0",
+      "PixelSize": "0.0",
+      "DetectorXPixels": "0",
+      "DetectorYPixels": "0",
+      "CompressFrame": "false",
+      "OutputFile": "D:\\Projects\\opticalsystem\\validation\\rechecks\\2026-12-06\\continuation\\angular-x-origin-images\\Binocular_System.png",
+      "EigenPsfComponents": "3",
+      "DistortionGridSize": "9",
+      "DistortionPolynomialDegree": "5"
+    },
+    "referenceSha256": "0E9D2AD9B51215A5588EE0F0CA85D6919108AA7425A6EC3BA8937B981092B9F8"
+  },
+  {
+    "Name": "Beam Expander",
+    "seconds": 6.3211295,
+    "outcome": "Success",
+    "OutcomeReason": null,
+    "Width": 640,
+    "Height": 480,
+    "maximum": 95,
+    "mae": 1.0789789496527777,
+    "right16Mae": 4.204513888888889,
+    "peaks": [
+      {
+        "x": 634,
+        "y": 206,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 207,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 208,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 209,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 210,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 211,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 212,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 213,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 214,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 215,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 216,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 217,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 218,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 219,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 220,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 221,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 222,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 225,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 229,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 230,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 231,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 232,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 233,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 234,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 235,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 236,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 237,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      },
+      {
+        "x": 634,
+        "y": 238,
+        "channel": "B",
+        "actual": 0,
+        "reference": 95
+      }
+    ],
+    "settings": {
+      "SourceImage": "\u5F69\u8272\u6D4B\u8BD5\u5361",
+      "SourceMode": "\u5916\u90E8\u4F4D\u56FE",
+      "SourceFile": "D:\\Projects\\opticalsystem\\src/OpticalSystemDesign.App/Assets/SequentialExamples\\Images/Demo picture -  640 x 480.bmp",
+      "PreviewReduction": "1",
+      "ImageWidth": "64",
+      "ImageHeight": "48",
+      "FieldHeight": "0.1",
+      "Oversampling": "\u65E0",
+      "SourceFlip": "\u65E0",
+      "GuardBand": "\u65E0",
+      "SourceRotation": "\u65E0",
+      "WavelengthNumber": "RGB",
+      "FieldNumber": "1 - On axis",
+      "NumRays": "32 x 32",
+      "PsfSize": "32 x 32",
+      "PsfGridColumns": "3",
+      "PsfGridRows": "3",
+      "UsePolarization": "false",
+      "AberrationMode": "\u51E0\u4F55\u7684",
+      "ApplyFixedApertures": "true",
+      "RelativeIllumination": "true",
+      "DisplayAs": "\u4EFF\u771F\u56FE",
+      "Reference": "\u4E3B\u5149\u7EBF",
+      "ImageFlip": "\u65E0",
+      "PixelSize": "0",
+      "DetectorXPixels": "0",
+      "DetectorYPixels": "0",
+      "CompressFrame": "false",
+      "OutputFile": "D:\\Projects\\opticalsystem\\validation\\rechecks\\2026-12-06\\continuation\\angular-x-origin-images\\Beam Expander.png",
+      "EigenPsfComponents": "3",
+      "DistortionGridSize": "9",
+      "DistortionPolynomialDegree": "5"
+    },
+    "referenceSha256": "448428DA137DF5E0DBD4C00DACDE6A0772DD8CD5A6F33390D128E0AC7B12198B"
+  }
+]

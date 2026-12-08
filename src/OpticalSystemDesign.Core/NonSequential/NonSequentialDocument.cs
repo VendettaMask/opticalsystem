@@ -81,6 +81,7 @@ public sealed record NonSequentialTraceSettings(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? MaximumIntersectionsPerRay = null)
 {
     public bool UseUnpolarizedFresnel { get; init; } = true;
+    public bool ApplyBulkAbsorption { get; init; } = true;
     public bool TraceSurfaceScattering { get; init; } = true;
 }
 
@@ -116,6 +117,10 @@ public sealed record NonSequentialTraceSettings(
 [JsonDerivedType(typeof(NullObjectParameters), "null")]
 public abstract record NonSequentialObjectParameters
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialSlideTransmission? Slide { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialMirrorSubstrate? MirrorSubstrate { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NonSequentialWaveplate? Waveplate { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -370,6 +375,8 @@ public sealed record DetectorRectangleParameters(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] NonSequentialOpticalInterface? IncidentSurface = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool NormalizeCoherentPower = false) : NonSequentialObjectParameters
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public NonSequentialPolarDetector? Polar { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool UsePixelInterpolation { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public int PsfWavelengthNumber { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public NonSequentialDetectorMirroring Mirroring { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool RecordColor { get; init; }
@@ -394,6 +401,8 @@ public sealed record NonSequentialObjectDefinition(
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? DisplayOpacity { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool DrawLocalAxes { get; init; }
 
     public static NonSequentialObjectDefinition Create(NonSequentialObjectKind kind, string? name = null, Guid? id = null) => new(
         id ?? Guid.NewGuid(),
@@ -506,9 +515,14 @@ public sealed class NonSequentialDocument
         NonSequentialTraceSettings? traceSettings = null,
         IReadOnlyList<NonSequentialMeshAsset>? meshAssets = null,
         NonSequentialOrganization? organization = null,
-        ZemaxNscSource? zemaxSource = null)
+        ZemaxNscSource? zemaxSource = null,
+        IReadOnlyDictionary<string, Serialization.ComponentSnapshot>? materialSnapshots = null)
     {
         ZemaxSource = zemaxSource;
+        _materialSnapshots = (materialSnapshots ?? new Dictionary<string, Serialization.ComponentSnapshot>())
+            .ToDictionary(p => p.Key, p => CopyMaterial(p.Value), StringComparer.OrdinalIgnoreCase);
+        if (_materialSnapshots.Count > 4096 || _materialSnapshots.Keys.Any(string.IsNullOrWhiteSpace))
+            throw new InvalidDataException("Invalid non-sequential material bindings.");
         Name = string.IsNullOrWhiteSpace(name) ? "Non-Sequential Scene" : name.Trim();
         AmbientMaterial = string.IsNullOrWhiteSpace(ambientMaterial) ? "Air" : ambientMaterial.Trim();
         TraceSettings = traceSettings ?? new NonSequentialTraceSettings();
@@ -525,6 +539,19 @@ public sealed class NonSequentialDocument
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ZemaxNscSource? ZemaxSource { get; }
+    private readonly IReadOnlyDictionary<string, Serialization.ComponentSnapshot> _materialSnapshots;
+    public IReadOnlyDictionary<string, Serialization.ComponentSnapshot> MaterialSnapshots =>
+        _materialSnapshots.ToDictionary(p => p.Key, p => CopyMaterial(p.Value), StringComparer.OrdinalIgnoreCase);
+    private static Serialization.ComponentSnapshot CopyMaterial(Serialization.ComponentSnapshot value) => new(
+        value.Kind, new(value.Numbers), new(value.Text), value.Children?.ToDictionary(p => p.Key, p => CopyMaterial(p.Value)));
+    internal Materials.MaterialRegistry ResolveMaterials(Materials.MaterialRegistry materials)
+    {
+        if (_materialSnapshots.Count == 0) return materials;
+        var resolved = materials.Clone();
+        foreach (var entry in _materialSnapshots)
+            resolved.Register(entry.Key, Serialization.ComponentSnapshotFactory.ToMaterial(entry.Value, entry.Key, resolved));
+        return resolved;
+    }
     public string Name { get; set; }
     public string AmbientMaterial { get; set; }
     public NonSequentialTraceSettings TraceSettings { get; set; }
@@ -550,7 +577,7 @@ public sealed class NonSequentialDocument
         AmbientMaterial,
         TraceSettings,
         _meshAssets.ToArray(),
-        Organization, ZemaxSource);
+        Organization, ZemaxSource, _materialSnapshots);
 
     public string ResolveLensMaterial(StandardLensParameters lens)
     {
@@ -899,6 +926,9 @@ public sealed class NonSequentialDocument
         }
 
         ValidateParameters(item.Name, item.Parameters, meshAssetsById);
+        if (item.Parameters.MirrorSubstrate is not null
+            && NonSequentialDocumentTracer.Behavior(item) != NonSequentialSurfaceBehavior.Reflective)
+            throw new InvalidDataException("复折射率镜面基底只能用于反射对象。");
         if (item.Parameters is OpticalAssemblyParameters && (item.SurfaceBsdf is not null || item.ContainingObjectId is not null))
             throw new InvalidDataException("复合光学组件使用逐面光学属性，不接受对象级 BSDF 或包含介质覆盖。");
         item.SurfaceBsdf?.Validate(item.Parameters);
@@ -916,6 +946,7 @@ public sealed class NonSequentialDocument
                 ||item.Parameters.GaussianScattering is not null||item.Parameters.LambertianSettings is not null)
                 throw new NotSupportedException("透镜阵列的对象级相位、散射或嵌套属性尚未接通。");
         }
+        item.Parameters.Slide?.Validate(item);
         item.Parameters.GaussianScattering?.Validate(item, TraceSettings, meshAssetsById);
         item.Parameters.Grating?.Validate(item);
         item.Parameters.LambertianSettings?.Validate(item, TraceSettings, meshAssetsById, NonSequentialFieldBudget.HasPsf(this));
@@ -1203,6 +1234,7 @@ public sealed class NonSequentialDocument
                 }
                 break;
             case DetectorRectangleParameters detector:
+                detector.Polar?.Validate(detector);
                 RequirePositive(detector.WidthMillimeters, detector.HeightMillimeters);
                 if (!double.IsFinite(detector.AngularXMinDegrees) || !double.IsFinite(detector.AngularXMaxDegrees) ||
                     !double.IsFinite(detector.AngularYMinDegrees) || !double.IsFinite(detector.AngularYMaxDegrees) ||

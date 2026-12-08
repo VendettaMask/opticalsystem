@@ -8,9 +8,11 @@ public sealed record NonSequentialIdealFaceCoating(int FaceNumber, double Transm
 public sealed class NonSequentialMeshCoatings
 {
     public IReadOnlyList<NonSequentialIdealFaceCoating> Faces { get; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool RequiresPolarizedTracing { get; }
 
     [JsonConstructor]
-    public NonSequentialMeshCoatings(IReadOnlyList<NonSequentialIdealFaceCoating> faces)
+    public NonSequentialMeshCoatings(IReadOnlyList<NonSequentialIdealFaceCoating> faces, bool requiresPolarizedTracing = false)
     {
         ArgumentNullException.ThrowIfNull(faces);
         if (faces.Count is < 1 or > 1024 || faces.Any(f => f is null || f.FaceNumber <= 0
@@ -18,9 +20,12 @@ public sealed class NonSequentialMeshCoatings
             || faces.Select(f => f.FaceNumber).Distinct().Count() != faces.Count)
             throw new InvalidDataException("逐面理想膜需要唯一的正面号及 0 到 1 之间的透射率。");
         Faces = Array.AsReadOnly(faces.OrderBy(f => f.FaceNumber).ToArray());
+        RequiresPolarizedTracing = requiresPolarizedTracing;
     }
 
     internal double? Transmission(int faceNumber) => Faces.FirstOrDefault(f => f.FaceNumber == faceNumber)?.Transmittance;
+    internal double? Transmission(int faceNumber, bool polarizedTracing) =>
+        RequiresPolarizedTracing && !polarizedTracing ? null : Transmission(faceNumber);
 
     internal void ValidateLens(StandardLensParameters lens)
     {

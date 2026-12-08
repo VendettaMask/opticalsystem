@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Binocular_System",
+    "maximum": 183,
+    "mae": 2.324516059027778,
+    "largest": {
+      "x": 638,
+      "y": 245,
+      "c": 2,
+      "actual": 183,
+      "reference": 0
+    },
+    "method": "Direct bilinear interpolation of all nine normalized, nonnegative PSFs; independent diagnostic",
+    "pitch": 0.0006170083819857626
+  },
+  {
+    "name": "Beam Expander",
+    "maximum": 92,
+    "mae": 0.6190212673611111,
+    "largest": {
+      "x": 639,
+      "y": 204,
+      "c": 1,
+      "actual": 92,
+      "reference": 0
+    },
+    "method": "Direct bilinear interpolation of all nine normalized, nonnegative PSFs; independent diagnostic",
+    "pitch": 1.2262726782254613E-06
+  }
+]

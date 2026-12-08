@@ -1,0 +1,140 @@
+[
+  {
+    "file": "Binocular_System",
+    "variant": "source-x1",
+    "seconds": 0.5271606999999676,
+    "shape": [
+      640,
+      480
+    ],
+    "waves": [
+      0.4861327,
+      0.5875618,
+      0.6562725
+    ],
+    "originalSha256": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "inputSha256": "80ee09e36891d6d1245c9bda08a41bd1d72df37811a206441d0519371dfeab1c",
+    "pupilSampling": "S_32x32",
+    "psfSampling": "S_32x32",
+    "guard": "None",
+    "oversampling": "None",
+    "pixelSize": 0.0006170083819857626,
+    "xPixels": 640,
+    "yPixels": 480,
+    "rgbGrids": []
+  },
+  {
+    "file": "Binocular_System",
+    "variant": "source-x2",
+    "seconds": 1.1260471999999027,
+    "shape": [
+      640,
+      480
+    ],
+    "waves": [
+      0.4861327,
+      0.5875618,
+      0.6562725
+    ],
+    "originalSha256": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "inputSha256": "80ee09e36891d6d1245c9bda08a41bd1d72df37811a206441d0519371dfeab1c",
+    "pupilSampling": "S_32x32",
+    "psfSampling": "S_64x64",
+    "guard": "None",
+    "oversampling": "X2",
+    "pixelSize": 0.0006170083819857626,
+    "xPixels": 640,
+    "yPixels": 480,
+    "rgbGrids": []
+  },
+  {
+    "file": "Binocular_System",
+    "variant": "source-x4",
+    "seconds": 3.7294550999999956,
+    "shape": [
+      640,
+      480
+    ],
+    "waves": [
+      0.4861327,
+      0.5875618,
+      0.6562725
+    ],
+    "originalSha256": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "inputSha256": "80ee09e36891d6d1245c9bda08a41bd1d72df37811a206441d0519371dfeab1c",
+    "pupilSampling": "S_32x32",
+    "psfSampling": "S_128x128",
+    "guard": "None",
+    "oversampling": "X4",
+    "pixelSize": 0.0006170083819857626,
+    "xPixels": 640,
+    "yPixels": 480,
+    "rgbGrids": []
+  },
+  {
+    "file": "Beam Expander",
+    "variant": "source-x1",
+    "seconds": 0.8562168000000838,
+    "shape": [
+      640,
+      480
+    ],
+    "waves": [
+      0.55
+    ],
+    "originalSha256": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "inputSha256": "80ee09e36891d6d1245c9bda08a41bd1d72df37811a206441d0519371dfeab1c",
+    "pupilSampling": "S_32x32",
+    "psfSampling": "S_32x32",
+    "guard": "None",
+    "oversampling": "None",
+    "pixelSize": 1.2262726782259223e-06,
+    "xPixels": 640,
+    "yPixels": 480,
+    "rgbGrids": []
+  },
+  {
+    "file": "Beam Expander",
+    "variant": "source-x2",
+    "seconds": 10.176965900000141,
+    "shape": [
+      640,
+      480
+    ],
+    "waves": [
+      0.55
+    ],
+    "originalSha256": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "inputSha256": "80ee09e36891d6d1245c9bda08a41bd1d72df37811a206441d0519371dfeab1c",
+    "pupilSampling": "S_32x32",
+    "psfSampling": "S_64x64",
+    "guard": "None",
+    "oversampling": "X2",
+    "pixelSize": 1.2262726782259223e-06,
+    "xPixels": 640,
+    "yPixels": 480,
+    "rgbGrids": []
+  },
+  {
+    "file": "Beam Expander",
+    "variant": "source-x4",
+    "seconds": 195.28777330000003,
+    "shape": [
+      640,
+      480
+    ],
+    "waves": [
+      0.55
+    ],
+    "originalSha256": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "inputSha256": "80ee09e36891d6d1245c9bda08a41bd1d72df37811a206441d0519371dfeab1c",
+    "pupilSampling": "S_32x32",
+    "psfSampling": "S_128x128",
+    "guard": "None",
+    "oversampling": "X4",
+    "pixelSize": 1.2262726782259223e-06,
+    "xPixels": 640,
+    "yPixels": 480,
+    "rgbGrids": []
+  }
+]

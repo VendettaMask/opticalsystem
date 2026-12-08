@@ -148,7 +148,20 @@ internal static class NonSequentialVisualizationBuilder
                 DetectorRectangleParameters => SceneSurfaceRenderRole.Detector,
                 _ => SceneSurfaceRenderRole.NonSequentialObject
             },
-            DisplayWavelengthNanometers: SourceDisplayWavelength(document, item), Opacity: item.DisplayOpacity ?? 1);
+            DisplayWavelengthNanometers: SourceDisplayWavelength(document, item), Opacity: item.DisplayOpacity ?? 1,
+            LocalFrame: item.DrawLocalAxes ? LocalFrame() : null);
+
+        SceneLocalFrame3Dto LocalFrame()
+        {
+            var points = localFaces.SelectMany(f => f).ToArray();
+            var length = points.Length == 0 ? 1 : Math.Max(1e-6,
+                Math.Max(points.Max(p => p.X)-points.Min(p => p.X), Math.Max(points.Max(p => p.Y)-points.Min(p => p.Y),
+                    points.Max(p => p.Z)-points.Min(p => p.Z))) * .2);
+            return new(ToPoint(document.ToWorldPoint(item.Id, new(0,0,0))),
+                ToPoint(document.ToWorldPoint(item.Id, new(length,0,0))),
+                ToPoint(document.ToWorldPoint(item.Id, new(0,length,0))),
+                ToPoint(document.ToWorldPoint(item.Id, new(0,0,length))), true, false);
+        }
     }
 
     private static double? SourceDisplayWavelength(

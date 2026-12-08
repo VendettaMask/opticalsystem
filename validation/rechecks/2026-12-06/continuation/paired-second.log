@@ -1,0 +1,72 @@
+VSTest 版本 18.6.0 (x64)
+
+正在启动测试执行，请稍候...
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:08.62]     OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.ImportedCoatingsFollowPolarizedExecutionWhileOwnIdealCoatingsKeepTheirDefinition [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.ImportedCoatingsFollowPolarizedExecutionWhileOwnIdealCoatingsKeepTheirDefinition [13 ms]
+  错误消息:
+   ZemaxNscDiagnostic { Line = 7, ObjectNumber = 1, Code = ObjectDefinition, Message = 缺少参数 6。, Blocking = True }
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.ImportedCoatingsFollowPolarizedExecutionWhileOwnIdealCoatingsKeepTheirDefinition() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialInactiveDetectorTests.cs:line 20
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:09.71]     OpticalSystemDesign.Tests.NonSequentialProjectorNativeTests.CompleteProjectorMatchesNativeForEachPairedLaunchAndKeepsAllResultsOnReopen [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialProjectorNativeTests.CompleteProjectorMatchesNativeForEachPairedLaunchAndKeepsAllResultsOnReopen [1 s]
+  错误消息:
+   Assert.InRange() Failure: Value not in range
+Range:  (0 - 1E-10)
+Actual: 0.012184184792431552
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialProjectorNativeTests.CompleteProjectorMatchesNativeForEachPairedLaunchAndKeepsAllResultsOnReopen() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialProjectorNativeTests.cs:line 59
+--- End of stack trace from previous location ---
+  标准输出消息:
+ {"control":0,"position":0.012184184792431552,"direction":0,"path":0.011953895894293964,"pixel":0}
+
+
+[xUnit.net 00:00:27.43]     OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: "ja-JP") [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: "ja-JP") [10 s]
+  错误消息:
+   System.InvalidOperationException : Sequence contains no matching element
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowNoMatchException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   at OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.<>c__DisplayClass0_0.<<ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialProjectorEditorTests.cs:line 54
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialProjectorEditorTests.cs:line 22
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:31.18]     OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: "en-US") [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: "en-US") [3 s]
+  错误消息:
+   System.InvalidOperationException : Sequence contains no matching element
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowNoMatchException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   at OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.<>c__DisplayClass0_0.<<ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialProjectorEditorTests.cs:line 54
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialProjectorEditorTests.cs:line 22
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:35.67]     OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: "zh-CN") [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(language: "zh-CN") [4 s]
+  错误消息:
+   System.InvalidOperationException : Sequence contains no matching element
+  堆栈跟踪:
+     at System.Linq.ThrowHelper.ThrowNoMatchException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   at OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.<>c__DisplayClass0_0.<<ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialProjectorEditorTests.cs:line 54
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialProjectorEditorTests.cs:line 22
+--- End of stack trace from previous location ---
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-06\continuation\paired-second.trx
+
+失败!  - 失败:     5，通过:    33，已跳过:     0，总计:    38，持续时间: 27 s - OpticalSystemDesign.Tests.dll (net10.0)

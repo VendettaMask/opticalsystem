@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-05\nsc-completion\native-ring-ray-control.py", line 53, in <module>
+    valid,ray=read(data,'ReadNextResult')
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-05\nsc-completion\native-ring-ray-control.py", line 16, in read
+    method=next(m for m in data.GetType().GetMethods() if m.Name==name)
+AttributeError: 'NoneType' object has no attribute 'GetType'
+*** FRU__delta_init(): Attempt to start when running!
