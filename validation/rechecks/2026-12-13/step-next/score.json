@@ -1,0 +1,70 @@
+{
+  "wavelengthNanometers": 465,
+  "lumensPerWatt": 50.473699999999994,
+  "cases": {
+    "original": {
+      "pixels": 10201,
+      "launchCount": 100000,
+      "nativePowerW": 0.019626265781445808,
+      "corePowerW": 0.019626268677961314,
+      "signedPowerDifferenceW": 2.896515506611852e-09,
+      "maeW": 2.8394427047331755e-13,
+      "maximumW": 1.3139456038637311e-12,
+      "worstColumn": 49,
+      "worstRow": 51,
+      "nativeAtWorstW": 8.981675289116882e-06,
+      "coreAtWorstW": 8.981676603062486e-06,
+      "above1eMinus12W": 69,
+      "corePixelChangeW": 0.0,
+      "nativePixelChangeW": 0.0
+    },
+    "edited": {
+      "pixels": 10201,
+      "launchCount": 100000,
+      "nativePowerW": 0.019626265781445808,
+      "corePowerW": 0.019626268677961314,
+      "signedPowerDifferenceW": 2.896515506611852e-09,
+      "maeW": 2.839442704711345e-13,
+      "maximumW": 1.3139456038637311e-12,
+      "worstColumn": 49,
+      "worstRow": 51,
+      "nativeAtWorstW": 8.981675289116882e-06,
+      "coreAtWorstW": 8.981676603062486e-06,
+      "above1eMinus12W": 69,
+      "corePixelChangeW": 0.0,
+      "nativePixelChangeW": 3.3881317890172014e-21
+    },
+    "reopened": {
+      "pixels": 10201,
+      "launchCount": 100000,
+      "nativePowerW": 0.019626265781445808,
+      "corePowerW": 0.019626268677961314,
+      "signedPowerDifferenceW": 2.896515506611852e-09,
+      "maeW": 2.8394427046923623e-13,
+      "maximumW": 1.3139456021696652e-12,
+      "worstColumn": 49,
+      "worstRow": 51,
+      "nativeAtWorstW": 8.981675289116884e-06,
+      "coreAtWorstW": 8.981676603062486e-06,
+      "above1eMinus12W": 69,
+      "corePixelChangeW": 0.0,
+      "nativePixelChangeW": 6.776263578034403e-21
+    }
+  },
+  "attributionOnly": {
+    "method": "CAD unchanged. Reweight saved DAT flux from P7 with float32 relative weight in independent collector only.",
+    "normalProductRun": false,
+    "pixels": 10201,
+    "signedPowerDifferenceW": 2.6557870486110247e-10,
+    "maximumW": 1.2153921430748966e-13,
+    "maeW": 2.6034575255611703e-14,
+    "above1eMinus12W": 0,
+    "withIndependentSingleDetectorRatio": {
+      "controlLumensPerWatt": 50.473699317000126,
+      "detectorControlPixels": 961,
+      "signedPowerDifferenceW": 4.85722573273506e-17,
+      "maximumW": 3.518066643126011e-17,
+      "maeW": 2.599875089974802e-19
+    }
+  }
+}

@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="bf709564-dc45-4ec1-b1c7-99a717ada03d" name="allen@DESKTOP-SET3SNR 2026-12-13 20:37:30" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T20:37:30.6906768+08:00" queuing="2026-12-13T20:37:30.6906772+08:00" start="2026-12-13T20:37:19.8987179+08:00" finish="2026-12-13T20:39:12.9934537+08:00" />
+  <TestSettings name="default" id="b4095ce9-0efe-45ff-9651-0cf737896c49">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-13_20_37_30" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ab750234-5d96-4843-b36d-a4f4e8fb9895" testId="579c2dbb-d590-cb02-d840-5a8534200583" testName="OpticalSystemDesign.Tests.NonSequentialGrinTests.FullNativeArrayMatchesBothRaysAndUsesLocalCellCoordinates" computerName="DESKTOP-SET3SNR" duration="00:00:00.0581493" startTime="2026-12-13T20:37:29.1732490+08:00" endTime="2026-12-13T20:37:29.2204873+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ab750234-5d96-4843-b36d-a4f4e8fb9895" />
+    <UnitTestResult executionId="023cc3bb-b85f-4896-81d9-1824911bbc52" testId="b220ada7-dbd8-01ea-e25b-1982dd4df520" testName="OpticalSystemDesign.Tests.NonSequentialFiberGrinTests.MeasuredInputPolarizationsMatchNativeBranchesBeforeAndAfterGradientEdit" computerName="DESKTOP-SET3SNR" duration="00:00:00.0336797" startTime="2026-12-13T20:39:12.6771608+08:00" endTime="2026-12-13T20:39:12.7108488+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="023cc3bb-b85f-4896-81d9-1824911bbc52" />
+    <UnitTestResult executionId="3b8d72ee-2ab7-4ecf-83bb-a868c94bb754" testId="d1eef21c-a711-2a17-e7bf-bd920166ba71" testName="OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" computerName="DESKTOP-SET3SNR" duration="00:00:35.5557076" startTime="2026-12-13T20:37:37.0614041+08:00" endTime="2026-12-13T20:38:12.6365380+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b8d72ee-2ab7-4ecf-83bb-a868c94bb754">
+      <Output>
+        <ErrorInfo>
+          <Message>System.IO.InvalidDataException : 光线数据库分段对象或数值无效。</Message>
+          <StackTrace>   at OpticalSystemDesign.Core.NonSequential.NonSequentialRayDatabaseReader.ValidateBranch(NonSequentialRayBranch branch, HashSet`1 objects, String bsdfProtocol, Boolean bulkEvents) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialRayDatabase.cs:line 608&#xD;
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialRayDatabaseReader.ReadChunkLocked(ChunkIndex entry) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialRayDatabase.cs:line 543&#xD;
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialRayDatabaseReader.ReadChunk(ChunkIndex entry) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialRayDatabase.cs:line 518&#xD;
+   at OpticalSystemDesign.Core.NonSequential.NonSequentialRayDatabaseReader.ReadBranches(NonSequentialPathFilter filter, Int32 maximumCount)+MoveNext() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialRayDatabase.cs:line 319&#xD;
+   at OpticalSystemDesign.Application.Services.NonSequentialResultSession.LoadLayoutBranches(NonSequentialDocument document, Boolean includeStale, Int32 maximumCount, MaterialRegistry materials) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialAnalysisSession.cs:line 203&#xD;
+   at OpticalSystemDesign.Application.Services.VisualizationService.&lt;&gt;c__DisplayClass7_0.&lt;BuildNonSequentialSceneWorkerAsync&gt;b__0() in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\VisualizationService.cs:line 170&#xD;
+   at System.Threading.Tasks.Task`1.InnerInvoke()&#xD;
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Application.Services.VisualizationService.BuildNonSequentialSceneWorkerAsync(Optic optic, NonSequentialDocument document, Int64 sourceRevision, OpticalDocumentSnapshot summary, VisualizationRequestDto request, CancellationTokenSource linked, NonSequentialLayoutSession layoutSession) in D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\VisualizationService.cs:line 158&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.&lt;&gt;c__DisplayClass3_0.&lt;&lt;EditUndoRedoTraceRenderAndReopenRunThroughTheApplication&gt;g__Check|3&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGrinPrismTests.cs:line 100&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.&lt;&gt;c.&lt;&lt;EditUndoRedoTraceRenderAndReopenRunThroughTheApplication&gt;b__3_0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGrinPrismTests.cs:line 65&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGrinPrismTests.cs:line 55&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f318c670-fbb2-427d-9b1e-399ff5adfb2c" testId="fcb4353d-9a79-73c4-4b73-44127532cc9f" testName="OpticalSystemDesign.Tests.NonSequentialGrinTests.UnsupportedNativeLawsInvalidProfilesAndIncompatibleExecutionRemainBlocked" computerName="DESKTOP-SET3SNR" duration="00:00:00.0472960" startTime="2026-12-13T20:37:29.2432364+08:00" endTime="2026-12-13T20:37:29.2679147+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f318c670-fbb2-427d-9b1e-399ff5adfb2c" />
+    <UnitTestResult executionId="efbd935e-e288-4a46-8c62-e08e12e2d5b0" testId="82ea9913-e6d4-63df-4387-c1240b9d20d1" testName="OpticalSystemDesign.Tests.NonSequentialGradiumTests.NativeAxialMomentumAndIndexMatchTheFullDataTrajectory" computerName="DESKTOP-SET3SNR" duration="00:00:00.0060946" startTime="2026-12-13T20:38:58.4798883+08:00" endTime="2026-12-13T20:38:58.4855079+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="efbd935e-e288-4a46-8c62-e08e12e2d5b0" />
+    <UnitTestResult executionId="8c1e7ee7-9aa2-4f2a-8159-9b0bdfa9efd1" testId="579efc85-6449-6066-9cd6-c213a6d93471" testName="OpticalSystemDesign.Tests.NonSequentialFiberGrinTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" computerName="DESKTOP-SET3SNR" duration="00:00:13.9061729" startTime="2026-12-13T20:38:58.4858095+08:00" endTime="2026-12-13T20:39:12.6367526+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8c1e7ee7-9aa2-4f2a-8159-9b0bdfa9efd1" />
+    <UnitTestResult executionId="058ab0ec-2cc7-479c-bfba-c774ef7bcf15" testId="e6625c0e-b33e-d0d7-2a3e-84e1eedda7ac" testName="OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.SplitsInBothHemispheresBeforePropagatingAndRejectsInvalidMedia" computerName="DESKTOP-SET3SNR" duration="00:00:00.0688880" startTime="2026-12-13T20:37:36.9924990+08:00" endTime="2026-12-13T20:37:37.0612804+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="058ab0ec-2cc7-479c-bfba-c774ef7bcf15" />
+    <UnitTestResult executionId="163d6691-88e2-433a-9c64-e5f0d62af8ab" testId="682d564a-9c61-1a7f-179a-2a6774bf5a44" testName="OpticalSystemDesign.Tests.NonSequentialGradiumTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" computerName="DESKTOP-SET3SNR" duration="00:00:45.8407399" startTime="2026-12-13T20:38:12.6415059+08:00" endTime="2026-12-13T20:38:58.4792395+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="163d6691-88e2-433a-9c64-e5f0d62af8ab" />
+    <UnitTestResult executionId="eff432b5-c0f0-481f-b4c4-846d5b61a644" testId="500cb927-2b3e-2f8e-bbf1-4e995d64f600" testName="OpticalSystemDesign.Tests.NonSequentialGrinTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" computerName="DESKTOP-SET3SNR" duration="00:00:07.7110774" startTime="2026-12-13T20:37:29.2685703+08:00" endTime="2026-12-13T20:37:36.9808452+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eff432b5-c0f0-481f-b4c4-846d5b61a644" />
+    <UnitTestResult executionId="b7cef582-a746-4a59-8bef-5f14a82f3119" testId="1f35ce0e-5303-5c20-5427-488720f59279" testName="OpticalSystemDesign.Tests.NonSequentialGrinTests.CylinderSideNumberIsReportedOnlyForNativeBlocksAndTheirInstances" computerName="DESKTOP-SET3SNR" duration="00:00:00.0046396" startTime="2026-12-13T20:37:36.9823515+08:00" endTime="2026-12-13T20:37:36.9862427+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b7cef582-a746-4a59-8bef-5f14a82f3119" />
+    <UnitTestResult executionId="3cd4a0f2-ff64-4f7f-8b1a-209f1c12d9fa" testId="95edb637-5a61-68d4-89c6-a86b494eb00a" testName="OpticalSystemDesign.Tests.NonSequentialGrinTests.ReverseAxialSideAndInteriorRaysRespectTheAnalyticBoundaryAndBudgets" computerName="DESKTOP-SET3SNR" duration="00:00:00.0047235" startTime="2026-12-13T20:37:36.9863308+08:00" endTime="2026-12-13T20:37:36.9910392+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3cd4a0f2-ff64-4f7f-8b1a-209f1c12d9fa" />
+    <UnitTestResult executionId="da6e9b02-897c-4e9a-8106-ce0962c0e85a" testId="6142a116-fc92-4716-5e63-2d8cb43fb7c2" testName="OpticalSystemDesign.Tests.NonSequentialFiberGrinTests.PreservesFilmsBulkModelAndBlocksUnsupportedTransport" computerName="DESKTOP-SET3SNR" duration="00:00:00.0401870" startTime="2026-12-13T20:39:12.6379263+08:00" endTime="2026-12-13T20:39:12.6770339+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="da6e9b02-897c-4e9a-8106-ce0962c0e85a" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialFiberGrinTests.PreservesFilmsBulkModelAndBlocksUnsupportedTransport" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="6142a116-fc92-4716-5e63-2d8cb43fb7c2">
+      <Execution id="da6e9b02-897c-4e9a-8106-ce0962c0e85a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialFiberGrinTests" name="PreservesFilmsBulkModelAndBlocksUnsupportedTransport" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGrinTests.ReverseAxialSideAndInteriorRaysRespectTheAnalyticBoundaryAndBudgets" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="95edb637-5a61-68d4-89c6-a86b494eb00a">
+      <Execution id="3cd4a0f2-ff64-4f7f-8b1a-209f1c12d9fa" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGrinTests" name="ReverseAxialSideAndInteriorRaysRespectTheAnalyticBoundaryAndBudgets" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="d1eef21c-a711-2a17-e7bf-bd920166ba71">
+      <Execution id="3b8d72ee-2ab7-4ecf-83bb-a868c94bb754" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGrinPrismTests" name="EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGrinTests.CylinderSideNumberIsReportedOnlyForNativeBlocksAndTheirInstances" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="1f35ce0e-5303-5c20-5427-488720f59279">
+      <Execution id="b7cef582-a746-4a59-8bef-5f14a82f3119" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGrinTests" name="CylinderSideNumberIsReportedOnlyForNativeBlocksAndTheirInstances" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.SplitsInBothHemispheresBeforePropagatingAndRejectsInvalidMedia" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="e6625c0e-b33e-d0d7-2a3e-84e1eedda7ac">
+      <Execution id="058ab0ec-2cc7-479c-bfba-c774ef7bcf15" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGrinPrismTests" name="SplitsInBothHemispheresBeforePropagatingAndRejectsInvalidMedia" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGrinTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="500cb927-2b3e-2f8e-bbf1-4e995d64f600">
+      <Execution id="eff432b5-c0f0-481f-b4c4-846d5b61a644" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGrinTests" name="EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGrinTests.FullNativeArrayMatchesBothRaysAndUsesLocalCellCoordinates" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="579c2dbb-d590-cb02-d840-5a8534200583">
+      <Execution id="ab750234-5d96-4843-b36d-a4f4e8fb9895" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGrinTests" name="FullNativeArrayMatchesBothRaysAndUsesLocalCellCoordinates" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGradiumTests.NativeAxialMomentumAndIndexMatchTheFullDataTrajectory" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="82ea9913-e6d4-63df-4387-c1240b9d20d1">
+      <Execution id="efbd935e-e288-4a46-8c62-e08e12e2d5b0" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGradiumTests" name="NativeAxialMomentumAndIndexMatchTheFullDataTrajectory" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGradiumTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="682d564a-9c61-1a7f-179a-2a6774bf5a44">
+      <Execution id="163d6691-88e2-433a-9c64-e5f0d62af8ab" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGradiumTests" name="EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialFiberGrinTests.MeasuredInputPolarizationsMatchNativeBranchesBeforeAndAfterGradientEdit" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="b220ada7-dbd8-01ea-e25b-1982dd4df520">
+      <Execution id="023cc3bb-b85f-4896-81d9-1824911bbc52" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialFiberGrinTests" name="MeasuredInputPolarizationsMatchNativeBranchesBeforeAndAfterGradientEdit" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialFiberGrinTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="579efc85-6449-6066-9cd6-c213a6d93471">
+      <Execution id="8c1e7ee7-9aa2-4f2a-8159-9b0bdfa9efd1" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialFiberGrinTests" name="EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGrinTests.UnsupportedNativeLawsInvalidProfilesAndIncompatibleExecutionRemainBlocked" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="fcb4353d-9a79-73c4-4b73-44127532cc9f">
+      <Execution id="f318c670-fbb2-427d-9b1e-399ff5adfb2c" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGrinTests" name="UnsupportedNativeLawsInvalidProfilesAndIncompatibleExecutionRemainBlocked" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="579c2dbb-d590-cb02-d840-5a8534200583" executionId="ab750234-5d96-4843-b36d-a4f4e8fb9895" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b220ada7-dbd8-01ea-e25b-1982dd4df520" executionId="023cc3bb-b85f-4896-81d9-1824911bbc52" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d1eef21c-a711-2a17-e7bf-bd920166ba71" executionId="3b8d72ee-2ab7-4ecf-83bb-a868c94bb754" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fcb4353d-9a79-73c4-4b73-44127532cc9f" executionId="f318c670-fbb2-427d-9b1e-399ff5adfb2c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="82ea9913-e6d4-63df-4387-c1240b9d20d1" executionId="efbd935e-e288-4a46-8c62-e08e12e2d5b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="579efc85-6449-6066-9cd6-c213a6d93471" executionId="8c1e7ee7-9aa2-4f2a-8159-9b0bdfa9efd1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e6625c0e-b33e-d0d7-2a3e-84e1eedda7ac" executionId="058ab0ec-2cc7-479c-bfba-c774ef7bcf15" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="682d564a-9c61-1a7f-179a-2a6774bf5a44" executionId="163d6691-88e2-433a-9c64-e5f0d62af8ab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="500cb927-2b3e-2f8e-bbf1-4e995d64f600" executionId="eff432b5-c0f0-481f-b4c4-846d5b61a644" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f35ce0e-5303-5c20-5427-488720f59279" executionId="b7cef582-a746-4a59-8bef-5f14a82f3119" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="95edb637-5a61-68d4-89c6-a86b494eb00a" executionId="3cd4a0f2-ff64-4f7f-8b1a-209f1c12d9fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6142a116-fc92-4716-5e63-2d8cb43fb7c2" executionId="da6e9b02-897c-4e9a-8106-ce0962c0e85a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="12" executed="12" passed="11" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.74]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:08.00]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:08.05]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:51.55]       System.IO.InvalidDataException : 光线数据库分段对象或数值无效。&#xD;
+[xUnit.net 00:00:51.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:51.55]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialRayDatabase.cs(608,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialRayDatabaseReader.ValidateBranch(NonSequentialRayBranch branch, HashSet`1 objects, String bsdfProtocol, Boolean bulkEvents)&#xD;
+[xUnit.net 00:00:51.55]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialRayDatabase.cs(543,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialRayDatabaseReader.ReadChunkLocked(ChunkIndex entry)&#xD;
+[xUnit.net 00:00:51.55]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialRayDatabase.cs(518,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialRayDatabaseReader.ReadChunk(ChunkIndex entry)&#xD;
+[xUnit.net 00:00:51.55]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\NonSequential\NonSequentialRayDatabase.cs(319,0): at OpticalSystemDesign.Core.NonSequential.NonSequentialRayDatabaseReader.ReadBranches(NonSequentialPathFilter filter, Int32 maximumCount)+MoveNext()&#xD;
+[xUnit.net 00:00:51.55]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\NonSequentialAnalysisSession.cs(203,0): at OpticalSystemDesign.Application.Services.NonSequentialResultSession.LoadLayoutBranches(NonSequentialDocument document, Boolean includeStale, Int32 maximumCount, MaterialRegistry materials)&#xD;
+[xUnit.net 00:00:51.55]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\VisualizationService.cs(170,0): at OpticalSystemDesign.Application.Services.VisualizationService.&lt;&gt;c__DisplayClass7_0.&lt;BuildNonSequentialSceneWorkerAsync&gt;b__0()&#xD;
+[xUnit.net 00:00:51.55]            at System.Threading.Tasks.Task`1.InnerInvoke()&#xD;
+[xUnit.net 00:00:51.55]            at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:51.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:51.55]            at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+[xUnit.net 00:00:51.55]            at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+[xUnit.net 00:00:51.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:51.55]         D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\Services\VisualizationService.cs(158,0): at OpticalSystemDesign.Application.Services.VisualizationService.BuildNonSequentialSceneWorkerAsync(Optic optic, NonSequentialDocument document, Int64 sourceRevision, OpticalDocumentSnapshot summary, VisualizationRequestDto request, CancellationTokenSource linked, NonSequentialLayoutSession layoutSession)&#xD;
+[xUnit.net 00:00:51.55]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGrinPrismTests.cs(100,0): at OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.&lt;&gt;c__DisplayClass3_0.&lt;&lt;EditUndoRedoTraceRenderAndReopenRunThroughTheApplication&gt;g__Check|3&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:51.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:51.55]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGrinPrismTests.cs(65,0): at OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.&lt;&gt;c.&lt;&lt;EditUndoRedoTraceRenderAndReopenRunThroughTheApplication&gt;b__3_0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:51.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:51.55]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:51.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:51.55]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:51.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:51.55]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGrinPrismTests.cs(55,0): at OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication()&#xD;
+[xUnit.net 00:00:51.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:51.70]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-13T20:38:12.6385415+08:00">
+        <Text>[xUnit.net 00:00:51.55]     OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

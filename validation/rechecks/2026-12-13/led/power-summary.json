@@ -1,0 +1,86 @@
+{
+  "roundtrips": {
+    "samePower": 200,
+    "sameDetector": 200,
+    "sameBranches": 200,
+    "sameReconstruction": 200,
+    "sameParameters": 200,
+    "sameSettings": 200
+  },
+  "maxPixelSumDiff": 0.0,
+  "sourceHashes": {
+    "core-final.json": "8f895995cfb0f3ed93c36c3752c8e35d0bbc35f1918a31366fc9c45703219790",
+    "native-sweep.json": "b593c4cbc358e3c2922cbd8e78c39749f74e68aa061a4e372db50d6f9eca4098"
+  },
+  "unchangedFromPrior": true,
+  "ledOriginal": [
+    {
+      "angle": 0,
+      "step": 0,
+      "rawSegmentMax": 7.83484388477973e-13,
+      "rawSegmentPass": true,
+      "rawDetector": 7.902567489281864e-13,
+      "coreLastVsDetector": 3.1086244689504383e-15,
+      "nativeLastVsDetector": 3.6637359812630166e-15,
+      "coreLastVsFresnel": 2.220446049250313e-16
+    },
+    {
+      "angle": 20,
+      "step": 0,
+      "rawSegmentMax": 6.582512313002553e-13,
+      "rawSegmentPass": true,
+      "rawDetector": 6.582512313002553e-13,
+      "coreLastVsDetector": 0.0,
+      "nativeLastVsDetector": 0.0,
+      "coreLastVsFresnel": 1.1102230246251565e-16
+    },
+    {
+      "angle": 60,
+      "step": 0,
+      "rawSegmentMax": 2.138400567730514e-12,
+      "rawSegmentPass": false,
+      "rawDetector": 2.138400567730514e-12,
+      "coreLastVsDetector": 0.0,
+      "nativeLastVsDetector": 0.0,
+      "coreLastVsFresnel": 3.3306690738754696e-16
+    },
+    {
+      "angle": 120,
+      "step": 0,
+      "rawSegmentMax": 2.1724844145865063e-12,
+      "rawSegmentPass": false,
+      "rawDetector": 2.1724844145865063e-12,
+      "coreLastVsDetector": 0.0,
+      "nativeLastVsDetector": 0.0,
+      "coreLastVsFresnel": 1.1102230246251565e-15
+    },
+    {
+      "angle": 150,
+      "step": 0,
+      "rawSegmentMax": 1.9966250874858815e-12,
+      "rawSegmentPass": false,
+      "rawDetector": 1.9966250874858815e-12,
+      "coreLastVsDetector": 0.0,
+      "nativeLastVsDetector": 0.0,
+      "coreLastVsFresnel": 1.1102230246251565e-16
+    }
+  ],
+  "ledSweepFailed": 120,
+  "ledMax": {
+    "rawSegmentMax": 2.455147196656071e-12,
+    "rawDetector": 2.455147196656071e-12,
+    "coreLastVsDetector": 3.1086244689504383e-15,
+    "nativeLastVsDetector": 4.6629367034256575e-15,
+    "coreLastVsFresnel": 1.4432899320127035e-15
+  },
+  "nativeXYZ": 0.9999999999980623,
+  "detectorMax": {
+    "rawPower": 1.913802449848845e-12,
+    "rawPixel": 1.913802449848845e-12,
+    "coreVsProjection": 1.6653345369377348e-16,
+    "nativeVsProjectedXYZ": 1.1102230246251565e-16
+  },
+  "detectorSupportMatches": 40,
+  "polarizedFailed": 8,
+  "unpolarizedFailed": 0
+}

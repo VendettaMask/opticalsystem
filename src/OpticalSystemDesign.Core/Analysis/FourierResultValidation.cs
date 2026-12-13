@@ -239,7 +239,9 @@ public sealed class FourierResultValidationAnalysis : BaseAnalysis
                         return Unavailable("The optical source changed during streamed Fourier validation.");
                     if (data.Values.GetValueOrDefault("StreamedFourierPupil") is not StreamedFourierPupilDiagnostics diagnostics)
                         return Unavailable("Streamed pupil diagnostics are unavailable.");
-                    streamedNodes += diagnostics.TracedNodes;
+                    // Keep the entire sampling charge even if several independent
+                    // reductions consume the same retained raw optical nodes.
+                    streamedNodes += diagnostics.TracedNodes + diagnostics.ReusedNodes;
                     var resolved = phase.Count == 1 && phase[0].Status == FftPhaseSamplingStatus.ResolvedAtNodes;
                     var projected = data.Outcome == AnalysisOutcome.Success ? Project(data, domain) : null;
                     var error = previous is null || projected is null ? ((double Rms, double Max)?)null : Difference(previous, projected);

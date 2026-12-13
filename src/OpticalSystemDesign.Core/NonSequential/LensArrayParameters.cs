@@ -4,7 +4,7 @@ using OpticalSystemDesign.Core.Coordinates;
 
 namespace OpticalSystemDesign.Core.NonSequential;
 
-/// <summary>A live template reference and exact rigid placements of disjoint uniform lenses or Boolean solids.</summary>
+/// <summary>A live template reference and rigid placements of uniform lenses or disjoint Boolean solids.</summary>
 public sealed record LensArrayParameters : NonSequentialObjectParameters
 {
     public Guid TemplateId { get; }
@@ -20,7 +20,7 @@ public sealed record LensArrayParameters : NonSequentialObjectParameters
     public Vector3D Cubic { get; }
     public Vector3D Quartic { get; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RingArrayLayout? Ring { get; }
+    public RingArrayLayout? Ring { get; private init; }
     [JsonIgnore] internal IReadOnlyList<CoordinateSystem> Placements { get; }
 
     [JsonConstructor]
@@ -76,6 +76,63 @@ public sealed record LensArrayParameters : NonSequentialObjectParameters
     }
 
     internal NonSequentialObjectDefinition Template(NonSequentialDocument document) => document.FindObject(TemplateId);
+    internal static bool RequiresSharedLensMedium(NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Parameters is LensArrayParameters { Ring.SharedLensMedium: true }) == true;
+
+    internal LensArrayParameters WithNativeRingMedium(NonSequentialObjectDefinition template)
+    {
+        if (Ring is null || template.Parameters is not StandardLensParameters lens || !SupportsSharedMedium(lens))
+            return this;
+        // Opt in only when overlap or contact is independently proven, never
+        // to bypass a small positive gap or an inconclusive bound.
+        for (var i = 1; i < Placements.Count; i++)
+        for (var j = 0; j < i; j++)
+        {
+            Services.ComputationCancellation.ThrowIfCancellationRequested();
+            if (CertifiedContactOrOverlap(lens, i, j)) return this with { Ring = Ring with { SharedLensMedium = true } };
+        }
+        return this;
+    }
+
+    private static bool SupportsSharedMedium(StandardLensParameters lens) =>
+        lens is { InnerRadiusMillimeters: 0, FrontConic: 0, BackConic: 0, FrontRadiusMillimeters: > 0, BackRadiusMillimeters: < 0 }
+        && (lens.BackMechanicalRadius ?? lens.SemiDiameterMillimeters) == lens.SemiDiameterMillimeters
+        && (lens.FrontClearRadius ?? lens.SemiDiameterMillimeters) == lens.SemiDiameterMillimeters
+        && (lens.BackClearRadius ?? lens.SemiDiameterMillimeters) == lens.SemiDiameterMillimeters;
+
+    private bool CertifiedContactOrOverlap(StandardLensParameters lens, int i, int j)
+    {
+        var a = Placements[i];
+        var b = Placements[j];
+        var thickness = lens.CenterThicknessMillimeters;
+        var radius = lens.SemiDiameterMillimeters;
+        var ca = a.ToGlobalPoint(new(0, 0, thickness / 2));
+        var cb = b.ToGlobalPoint(new(0, 0, thickness / 2));
+        if ((cb - ca).Length <= 1e-7) return false;
+        var point = (ca + cb) / 2;
+        bool StrictlyInside(CoordinateSystem frame)
+        {
+            var p = frame.ToLocalPoint(point);
+            var r2 = p.X * p.X + p.Y * p.Y;
+            if (Math.Sqrt(r2) + 1e-7 >= radius) return false;
+            double Sag(double r) => r2 / (r + Math.Sqrt(r * r - r2));
+            return p.Z > Sag(lens.FrontRadiusMillimeters) + 1e-7
+                && thickness - p.Z > Sag(-lens.BackRadiusMillimeters) + 1e-7;
+        }
+        if (StrictlyInside(a) && StrictlyInside(b)) return true;
+        if (Ring is not { Mode: 0, Beta: 0 } ring) return false;
+        // Distinct analytic case: exact external tangency between parallel
+        // cylindrical rims. Compare defining parameters, not rounded cosines.
+        var arcA = i * ring.Delta / CountX;
+        var arcB = j * ring.Delta / CountX;
+        var radiusA = ring.Radius + ring.Epsilon * Math.Floor(arcA / 360);
+        var radiusB = ring.Radius + ring.Epsilon * Math.Floor(arcB / 360);
+        var arc = Math.Abs(arcA - arcB) % 360;
+        return arc == 0 && Math.Abs(radiusA - radiusB) == 2 * radius
+            || arc == 180 && Math.Abs(radiusA + radiusB) == 2 * radius
+            || arc is 60 or 300 && radiusA == radiusB && Math.Abs(radiusA) == 2 * radius;
+    }
+
     public string Material(NonSequentialDocument document) => Template(document).Parameters switch
     {
         StandardLensParameters lens => document.ResolveLensMaterial(lens),
@@ -101,6 +158,8 @@ public sealed record LensArrayParameters : NonSequentialObjectParameters
     internal void Validate(NonSequentialDocument document,IReadOnlyDictionary<Guid,NonSequentialObjectDefinition> objects)
     {
         var boolean = objects.TryGetValue(TemplateId,out var template) && template.Parameters is BooleanSolidParameters;
+        if (Ring?.SharedLensMedium == true && (boolean || !SupportsSharedMedium(Element(objects))))
+            throw new NotSupportedException("Shared ring media require homogeneous spherical biconvex lenses with straight rims.");
         (Vector3D Min,Vector3D Max)[] boxes;
         NonSequentialArrayEnvelope? envelope=null;
         if(boolean)
@@ -125,7 +184,8 @@ public sealed record LensArrayParameters : NonSequentialObjectParameters
             if(a.Min.X<b.Max.X+1e-7&&b.Min.X<a.Max.X+1e-7&&a.Min.Y<b.Max.Y+1e-7&&b.Min.Y<a.Max.Y+1e-7
                 &&a.Min.Z<b.Max.Z+1e-7&&b.Min.Z<a.Max.Z+1e-7
                 && (envelope is null || !envelope.Separates(Placements[i],Placements[j]))
-                && (boolean || !CylinderSeparates(Element(objects), Placements[i], Placements[j])))
+                && (boolean || !CylinderSeparates(Element(objects), Placements[i], Placements[j]))
+                && !(Ring?.SharedLensMedium == true && CertifiedContactOrOverlap(Element(objects), i, j)))
                 throw new NotSupportedException("透镜阵列实例的包围盒重叠；尚未认证相交实例的介质传播。");
         }
     }

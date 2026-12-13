@@ -14,7 +14,7 @@ public struct SequentialGpuSurface
     public RotationalSurfaceEquation Equation;
     public Vector3D Origin;
     public double IndexAfter, ExtinctionAfter, ApertureBoundary, Transmission, Reflection;
-    public int Backtrack;
+    public int Backtrack, SignedAbsorption;
 }
 
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -152,7 +152,7 @@ public static partial class DesignGpu
             var opd = surface.Backtrack != 0 ? segment * n : Math.Abs(segment * n);
             path += segment; optical += opd; ray.Opd += opd;
             if ((ignoreApertures & 2) == 0 && extinction > 0)
-                ray.Intensity *= Math.Exp((-4.0 * Math.PI * extinction * Math.Abs(segment) * 1000.0) / (ray.WavelengthNanometers / 1000.0));
+                ray.Intensity *= Math.Exp((-4.0 * Math.PI * extinction * (surface.SignedAbsorption != 0 ? segment : Math.Abs(segment)) * 1000.0) / (ray.WavelengthNanometers / 1000.0));
             var sample = new SequentialGpuSample
             {
                 Present = 1,

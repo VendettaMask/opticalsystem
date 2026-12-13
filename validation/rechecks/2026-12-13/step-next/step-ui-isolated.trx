@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="950c4e75-39bc-48d6-8c33-daba8861d357" name="allen@DESKTOP-SET3SNR 2026-12-13 21:46:57" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T21:46:57.0080607+08:00" queuing="2026-12-13T21:46:57.0080609+08:00" start="2026-12-13T21:46:40.7006918+08:00" finish="2026-12-13T21:46:57.8140014+08:00" />
+  <TestSettings name="default" id="53a2e4dc-738c-4011-9dc2-5e50e1ca4ece">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-13_21_46_57" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="efc2d8dd-2f89-4026-9ef5-f5b579bd01dd" testId="efd8fabb-6ea7-0d50-31a6-b4114c3a234b" testName="OpticalSystemDesign.Tests.NonSequentialStepDisplayTests.NeitherActivationNorRemovingSourceMetadataCanTurnADrawingIntoOpticalFacets" computerName="DESKTOP-SET3SNR" duration="00:00:00.2427391" startTime="2026-12-13T21:46:57.4650440+08:00" endTime="2026-12-13T21:46:57.7075937+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="efc2d8dd-2f89-4026-9ef5-f5b579bd01dd" />
+    <UnitTestResult executionId="58ffab86-962d-46eb-a598-d0b3550e828e" testId="5ca24aa7-3919-1c4f-4048-876afb1569a7" testName="OpticalSystemDesign.Tests.NonSequentialStepDisplayTests.VisibleIgnoredCadIsClosedAndContainsEveryNativeFace(group: &quot;Phosphors and Fluorescence&quot;, name: &quot;White LED Phosphor.zmx&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.2320861" startTime="2026-12-13T21:46:57.2332135+08:00" endTime="2026-12-13T21:46:57.4647640+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="58ffab86-962d-46eb-a598-d0b3550e828e" />
+    <UnitTestResult executionId="4bc3d5d5-9d91-4301-8d11-25fcb36a45fc" testId="5f3ef77b-8884-15a3-54d0-447540a206aa" testName="OpticalSystemDesign.Tests.NonSequentialStepDisplayTests.CadScaleChangesDrawingWithoutActivatingItAndSurvivesUndoSaveAndReopen" computerName="DESKTOP-SET3SNR" duration="00:00:07.0174706" startTime="2026-12-13T21:46:49.9629220+08:00" endTime="2026-12-13T21:46:56.9715696+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4bc3d5d5-9d91-4301-8d11-25fcb36a45fc" />
+    <UnitTestResult executionId="39135740-0957-43fa-ae32-9769fb6196a7" testId="fa15f1a4-b73b-0eda-901e-89ab762f3cba" testName="OpticalSystemDesign.Tests.NonSequentialStepDisplayTests.VisibleIgnoredCadIsClosedAndContainsEveryNativeFace(group: &quot;Miscellaneous&quot;, name: &quot;Freeform optimization.zmx&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.2596525" startTime="2026-12-13T21:46:56.9977522+08:00" endTime="2026-12-13T21:46:57.2326173+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="39135740-0957-43fa-ae32-9769fb6196a7" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialStepDisplayTests.VisibleIgnoredCadIsClosedAndContainsEveryNativeFace(group: &quot;Miscellaneous&quot;, name: &quot;Freeform optimization.zmx&quot;)" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="fa15f1a4-b73b-0eda-901e-89ab762f3cba">
+      <Execution id="39135740-0957-43fa-ae32-9769fb6196a7" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialStepDisplayTests" name="VisibleIgnoredCadIsClosedAndContainsEveryNativeFace" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialStepDisplayTests.NeitherActivationNorRemovingSourceMetadataCanTurnADrawingIntoOpticalFacets" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="efd8fabb-6ea7-0d50-31a6-b4114c3a234b">
+      <Execution id="efc2d8dd-2f89-4026-9ef5-f5b579bd01dd" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialStepDisplayTests" name="NeitherActivationNorRemovingSourceMetadataCanTurnADrawingIntoOpticalFacets" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialStepDisplayTests.VisibleIgnoredCadIsClosedAndContainsEveryNativeFace(group: &quot;Phosphors and Fluorescence&quot;, name: &quot;White LED Phosphor.zmx&quot;)" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="5ca24aa7-3919-1c4f-4048-876afb1569a7">
+      <Execution id="58ffab86-962d-46eb-a598-d0b3550e828e" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialStepDisplayTests" name="VisibleIgnoredCadIsClosedAndContainsEveryNativeFace" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialStepDisplayTests.CadScaleChangesDrawingWithoutActivatingItAndSurvivesUndoSaveAndReopen" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="5f3ef77b-8884-15a3-54d0-447540a206aa">
+      <Execution id="4bc3d5d5-9d91-4301-8d11-25fcb36a45fc" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialStepDisplayTests" name="CadScaleChangesDrawingWithoutActivatingItAndSurvivesUndoSaveAndReopen" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="efd8fabb-6ea7-0d50-31a6-b4114c3a234b" executionId="efc2d8dd-2f89-4026-9ef5-f5b579bd01dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ca24aa7-3919-1c4f-4048-876afb1569a7" executionId="58ffab86-962d-46eb-a598-d0b3550e828e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5f3ef77b-8884-15a3-54d0-447540a206aa" executionId="4bc3d5d5-9d91-4301-8d11-25fcb36a45fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fa15f1a4-b73b-0eda-901e-89ab762f3cba" executionId="39135740-0957-43fa-ae32-9769fb6196a7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.37]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:08.17]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:08.19]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:15.97]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

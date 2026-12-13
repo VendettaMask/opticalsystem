@@ -1,0 +1,252 @@
+{
+  "unchanged": [
+    110,
+    140,
+    170,
+    200,
+    230,
+    252,
+    274,
+    296,
+    348,
+    370,
+    392,
+    504,
+    534,
+    774,
+    796,
+    818,
+    840,
+    1102,
+    1190,
+    1212,
+    1234,
+    1256,
+    1278,
+    1330,
+    1418,
+    1468,
+    1506,
+    1704,
+    1742,
+    1794,
+    2056,
+    2078,
+    2100,
+    2122,
+    2144,
+    2166,
+    2188,
+    2258,
+    2552,
+    2604,
+    2648,
+    2708,
+    2884,
+    2906,
+    2928
+  ],
+  "controls": [
+    {
+      "density": 5,
+      "reference": 3.633979335364326,
+      "before": 0.00016859899465249129,
+      "after": 5.0603965462414635e-11
+    },
+    {
+      "density": 10,
+      "reference": 3.470932608493867,
+      "before": 0.00016299301589040027,
+      "after": 4.8911985572885897e-11
+    },
+    {
+      "density": 20,
+      "reference": 3.3933173500555904,
+      "before": 0.0001607426076266627,
+      "after": 4.827915844884956e-11
+    },
+    {
+      "density": 40,
+      "reference": 3.3551948391087656,
+      "before": 0.00016393930489888575,
+      "after": 4.926992147602505e-11
+    }
+  ],
+  "policy": {
+    "absolute": 1e-05,
+    "relative": 0.002,
+    "nrmse": 0.003,
+    "closeNrmse": 0.01,
+    "minimumCoverage": 0.95
+  },
+  "ri": {
+    "beforeByIndex": {
+      "maximum": 0.006454225266659064,
+      "mean": 0.0003091202915945514,
+      "nrmse": 0.0014084379495638733,
+      "allWithinPointTolerance": false
+    },
+    "afterOnNativeGrid": {
+      "maximum": 2.6478819137309983e-13,
+      "mean": 2.8617320153790344e-14,
+      "nrmse": 6.287221700165856e-14,
+      "allWithinPointTolerance": true
+    }
+  },
+  "efno": {
+    "beforeByIndex": {
+      "maximum": 0.010807601371659814,
+      "mean": 0.010297604142515697,
+      "nrmse": 0.0031073199644759894,
+      "allWithinPointTolerance": false
+    },
+    "afterOnNativeGrid": {
+      "maximum": 4.827915844884956e-11,
+      "mean": 4.7709603463664233e-11,
+      "nrmse": 1.405992608816432e-11,
+      "allWithinPointTolerance": true
+    }
+  },
+  "phase": [
+    {
+      "name": "original",
+      "maximumMm": 3.2736259562238246e-05,
+      "coordinates": [
+        -1.0,
+        0.8,
+        0.6
+      ],
+      "axisEdgeMm": -1.8481690088140157e-05
+    },
+    {
+      "name": "mode3",
+      "maximumMm": 2.947078345250098e-14,
+      "coordinates": [
+        0.25,
+        0.25,
+        0
+      ],
+      "axisEdgeMm": 3.0808688933348094e-15
+    },
+    {
+      "name": "stop-0",
+      "maximumMm": 2.3938184767757775e-11,
+      "coordinates": [
+        -1.0,
+        0,
+        -1
+      ],
+      "axisEdgeMm": -1.2887393084410159e-11
+    },
+    {
+      "name": "stop-1",
+      "maximumMm": 9.417355784080428e-12,
+      "coordinates": [
+        1.0,
+        0,
+        1
+      ],
+      "axisEdgeMm": -4.874323167314287e-12
+    },
+    {
+      "name": "stop-2",
+      "maximumMm": 1.8114398869784054e-12,
+      "coordinates": [
+        0.5,
+        0,
+        -1
+      ],
+      "axisEdgeMm": -8.810729923425242e-13
+    },
+    {
+      "name": "stop-3",
+      "maximumMm": 2.3034352203410435e-12,
+      "coordinates": [
+        0.5,
+        0.5,
+        -0.25
+      ],
+      "axisEdgeMm": -1.4210854715202004e-14
+    },
+    {
+      "name": "stop-4",
+      "maximumMm": 3.5313418855764667e-12,
+      "coordinates": [
+        0.5,
+        0.8,
+        -0.6
+      ],
+      "axisEdgeMm": 1.818063332406827e-12
+    },
+    {
+      "name": "stop-5",
+      "maximumMm": 1.3570256029993288e-12,
+      "coordinates": [
+        0.7037037037037037,
+        0,
+        -1
+      ],
+      "axisEdgeMm": 4.130408578798877e-13
+    },
+    {
+      "name": "stop-6",
+      "maximumMm": 2.842170943040401e-14,
+      "coordinates": [
+        0.25,
+        0.125,
+        0
+      ],
+      "axisEdgeMm": 1.4210854715202004e-14
+    },
+    {
+      "name": "stop-7",
+      "maximumMm": 6.779706982031951e-15,
+      "coordinates": [
+        0.5,
+        0,
+        1
+      ],
+      "axisEdgeMm": 0.0
+    },
+    {
+      "name": "stop-8",
+      "maximumMm": 2.8832491949515315e-13,
+      "coordinates": [
+        -1.0,
+        0,
+        1
+      ],
+      "axisEdgeMm": 4.694313221099581e-14
+    },
+    {
+      "name": "stop-0.7m3",
+      "maximumMm": 2.120525977034049e-14,
+      "coordinates": [
+        1.0,
+        0.5,
+        0.25
+      ],
+      "axisEdgeMm": 1.3284783576172414e-14
+    },
+    {
+      "name": "stop-0.7d",
+      "maximumMm": 2.3842039453825237e-14,
+      "coordinates": [
+        1.0,
+        -0.5,
+        0.25
+      ],
+      "axisEdgeMm": -9.260711390295901e-16
+    },
+    {
+      "name": "stop-0.7f",
+      "maximumMm": 3.013422844588831e-12,
+      "coordinates": [
+        0.25,
+        0.8,
+        0.6
+      ],
+      "axisEdgeMm": -2.842170943040401e-14
+    }
+  ]
+}

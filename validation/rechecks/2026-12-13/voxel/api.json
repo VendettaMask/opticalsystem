@@ -1,0 +1,4838 @@
+{
+  "sha": "a0811d51070e60e03efc6801e2802dc20accaa62a806795e6b2a6a186143d01e",
+  "version": [
+    26,
+    1
+  ],
+  "methods": [
+    "System.Collections.Generic.List`1[System.String] get_AllDetectors()",
+    "System.String[] AvailableDetectorNames()",
+    "Boolean GetDetectorDimensions(Int32, UInt32 ByRef, UInt32 ByRef)",
+    "UInt32 GetDetectorSize(Int32)",
+    "Boolean GetDetectorData(Int32, Int32, Int32, Double ByRef)",
+    "Boolean GetAllDetectorData(Int32, Int32, UInt32, Double[])",
+    "Double[,] GetAllDetectorDataSafe(Int32, Int32)",
+    "Boolean GetPolarDetectorData(Int32, Int32, ZOSAPI.Editors.NCE.PolarDetectorDataType, Double ByRef)",
+    "Boolean GetAllPolarDetectorData(Int32, ZOSAPI.Editors.NCE.PolarDetectorDataType, UInt32, Double[])",
+    "Double[,] GetAllPolarDetectorDataSafe(Int32, ZOSAPI.Editors.NCE.PolarDetectorDataType)",
+    "Boolean GetColorDetectorData(Int32, Int32, Boolean, Int32, Int32, Double, Double ByRef)",
+    "Boolean GetAllColorDetectorData(Int32, Boolean, Int32, UInt32, Double[])",
+    "Double[,] GetAllColorDetectorDataSafe(Int32, Boolean, Int32)",
+    "Boolean LoadDetector(Int32, System.String, Boolean)",
+    "Boolean SaveDetector(Int32, System.String)"
+  ],
+  "objects": {
+    "1": {
+      "info": {
+        "Bookmark": "",
+        "CADData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECADTab",
+        "CoatScatterData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECoatScatterTab",
+        "Comment": "",
+        "CommentCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CurrentTypeSettings": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_ObjectTypeSettings",
+        "DiffractionData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDiffractionTab",
+        "DrawData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDrawTab",
+        "Editor": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCE",
+        "IndexData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEIndexTab",
+        "InsideOf": 0,
+        "InsideOfCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "IsActive": true,
+        "IsValidRow": true,
+        "Material": "-",
+        "MaterialCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "ObjectData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_SourceTubeObject",
+        "ObjectId": 3,
+        "ObjectNumber": 1,
+        "RefObject": 0,
+        "RefObjectCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "RowIndex": 0,
+        "RowTypeName": "管光源",
+        "ScatterToData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEScatterToTab",
+        "SourcesData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCESourcesTab",
+        "TiltAboutX": 0.0,
+        "TiltAboutXCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "TiltAboutY": 0.0,
+        "TiltAboutYCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "TiltAboutZ": 0.0,
+        "TiltAboutZCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Type": "SourceTube",
+        "TypeData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCETypeTab",
+        "TypeName": "管光源",
+        "VolumePhysicsData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEVolumePhysicsTab",
+        "XPosition": 0.0,
+        "XPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "YPosition": -5.0,
+        "YPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "ZPosition": 0.0,
+        "ZPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell"
+      },
+      "parameters": {
+        "ColorNumber": 0,
+        "ColorNumberCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Id": 3,
+        "IsValid": true,
+        "Length": 10.0,
+        "LengthCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "NumberOfAnalysisRays": 1000000,
+        "NumberOfAnalysisRaysCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "NumberOfLayoutRays": 55,
+        "NumberOfLayoutRaysCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par1": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par10": {
+          "exception": "ArgumentException"
+        },
+        "Par100": {
+          "exception": "ArgumentException"
+        },
+        "Par101": {
+          "exception": "ArgumentException"
+        },
+        "Par102": {
+          "exception": "ArgumentException"
+        },
+        "Par103": {
+          "exception": "ArgumentException"
+        },
+        "Par104": {
+          "exception": "ArgumentException"
+        },
+        "Par105": {
+          "exception": "ArgumentException"
+        },
+        "Par106": {
+          "exception": "ArgumentException"
+        },
+        "Par107": {
+          "exception": "ArgumentException"
+        },
+        "Par108": {
+          "exception": "ArgumentException"
+        },
+        "Par109": {
+          "exception": "ArgumentException"
+        },
+        "Par11": {
+          "exception": "ArgumentException"
+        },
+        "Par110": {
+          "exception": "ArgumentException"
+        },
+        "Par111": {
+          "exception": "ArgumentException"
+        },
+        "Par112": {
+          "exception": "ArgumentException"
+        },
+        "Par113": {
+          "exception": "ArgumentException"
+        },
+        "Par114": {
+          "exception": "ArgumentException"
+        },
+        "Par115": {
+          "exception": "ArgumentException"
+        },
+        "Par116": {
+          "exception": "ArgumentException"
+        },
+        "Par117": {
+          "exception": "ArgumentException"
+        },
+        "Par118": {
+          "exception": "ArgumentException"
+        },
+        "Par119": {
+          "exception": "ArgumentException"
+        },
+        "Par12": {
+          "exception": "ArgumentException"
+        },
+        "Par120": {
+          "exception": "ArgumentException"
+        },
+        "Par121": {
+          "exception": "ArgumentException"
+        },
+        "Par122": {
+          "exception": "ArgumentException"
+        },
+        "Par123": {
+          "exception": "ArgumentException"
+        },
+        "Par124": {
+          "exception": "ArgumentException"
+        },
+        "Par125": {
+          "exception": "ArgumentException"
+        },
+        "Par126": {
+          "exception": "ArgumentException"
+        },
+        "Par127": {
+          "exception": "ArgumentException"
+        },
+        "Par128": {
+          "exception": "ArgumentException"
+        },
+        "Par129": {
+          "exception": "ArgumentException"
+        },
+        "Par13": {
+          "exception": "ArgumentException"
+        },
+        "Par130": {
+          "exception": "ArgumentException"
+        },
+        "Par131": {
+          "exception": "ArgumentException"
+        },
+        "Par132": {
+          "exception": "ArgumentException"
+        },
+        "Par133": {
+          "exception": "ArgumentException"
+        },
+        "Par134": {
+          "exception": "ArgumentException"
+        },
+        "Par135": {
+          "exception": "ArgumentException"
+        },
+        "Par136": {
+          "exception": "ArgumentException"
+        },
+        "Par137": {
+          "exception": "ArgumentException"
+        },
+        "Par138": {
+          "exception": "ArgumentException"
+        },
+        "Par139": {
+          "exception": "ArgumentException"
+        },
+        "Par14": {
+          "exception": "ArgumentException"
+        },
+        "Par140": {
+          "exception": "ArgumentException"
+        },
+        "Par141": {
+          "exception": "ArgumentException"
+        },
+        "Par142": {
+          "exception": "ArgumentException"
+        },
+        "Par143": {
+          "exception": "ArgumentException"
+        },
+        "Par144": {
+          "exception": "ArgumentException"
+        },
+        "Par145": {
+          "exception": "ArgumentException"
+        },
+        "Par146": {
+          "exception": "ArgumentException"
+        },
+        "Par147": {
+          "exception": "ArgumentException"
+        },
+        "Par148": {
+          "exception": "ArgumentException"
+        },
+        "Par149": {
+          "exception": "ArgumentException"
+        },
+        "Par15": {
+          "exception": "ArgumentException"
+        },
+        "Par150": {
+          "exception": "ArgumentException"
+        },
+        "Par151": {
+          "exception": "ArgumentException"
+        },
+        "Par152": {
+          "exception": "ArgumentException"
+        },
+        "Par153": {
+          "exception": "ArgumentException"
+        },
+        "Par154": {
+          "exception": "ArgumentException"
+        },
+        "Par155": {
+          "exception": "ArgumentException"
+        },
+        "Par156": {
+          "exception": "ArgumentException"
+        },
+        "Par157": {
+          "exception": "ArgumentException"
+        },
+        "Par158": {
+          "exception": "ArgumentException"
+        },
+        "Par159": {
+          "exception": "ArgumentException"
+        },
+        "Par16": {
+          "exception": "ArgumentException"
+        },
+        "Par160": {
+          "exception": "ArgumentException"
+        },
+        "Par161": {
+          "exception": "ArgumentException"
+        },
+        "Par162": {
+          "exception": "ArgumentException"
+        },
+        "Par163": {
+          "exception": "ArgumentException"
+        },
+        "Par164": {
+          "exception": "ArgumentException"
+        },
+        "Par165": {
+          "exception": "ArgumentException"
+        },
+        "Par166": {
+          "exception": "ArgumentException"
+        },
+        "Par167": {
+          "exception": "ArgumentException"
+        },
+        "Par168": {
+          "exception": "ArgumentException"
+        },
+        "Par169": {
+          "exception": "ArgumentException"
+        },
+        "Par17": {
+          "exception": "ArgumentException"
+        },
+        "Par170": {
+          "exception": "ArgumentException"
+        },
+        "Par171": {
+          "exception": "ArgumentException"
+        },
+        "Par172": {
+          "exception": "ArgumentException"
+        },
+        "Par173": {
+          "exception": "ArgumentException"
+        },
+        "Par174": {
+          "exception": "ArgumentException"
+        },
+        "Par175": {
+          "exception": "ArgumentException"
+        },
+        "Par176": {
+          "exception": "ArgumentException"
+        },
+        "Par177": {
+          "exception": "ArgumentException"
+        },
+        "Par178": {
+          "exception": "ArgumentException"
+        },
+        "Par179": {
+          "exception": "ArgumentException"
+        },
+        "Par18": {
+          "exception": "ArgumentException"
+        },
+        "Par180": {
+          "exception": "ArgumentException"
+        },
+        "Par181": {
+          "exception": "ArgumentException"
+        },
+        "Par182": {
+          "exception": "ArgumentException"
+        },
+        "Par183": {
+          "exception": "ArgumentException"
+        },
+        "Par184": {
+          "exception": "ArgumentException"
+        },
+        "Par185": {
+          "exception": "ArgumentException"
+        },
+        "Par186": {
+          "exception": "ArgumentException"
+        },
+        "Par187": {
+          "exception": "ArgumentException"
+        },
+        "Par188": {
+          "exception": "ArgumentException"
+        },
+        "Par189": {
+          "exception": "ArgumentException"
+        },
+        "Par19": {
+          "exception": "ArgumentException"
+        },
+        "Par190": {
+          "exception": "ArgumentException"
+        },
+        "Par191": {
+          "exception": "ArgumentException"
+        },
+        "Par192": {
+          "exception": "ArgumentException"
+        },
+        "Par193": {
+          "exception": "ArgumentException"
+        },
+        "Par194": {
+          "exception": "ArgumentException"
+        },
+        "Par195": {
+          "exception": "ArgumentException"
+        },
+        "Par196": {
+          "exception": "ArgumentException"
+        },
+        "Par197": {
+          "exception": "ArgumentException"
+        },
+        "Par198": {
+          "exception": "ArgumentException"
+        },
+        "Par199": {
+          "exception": "ArgumentException"
+        },
+        "Par2": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par20": {
+          "exception": "ArgumentException"
+        },
+        "Par200": {
+          "exception": "ArgumentException"
+        },
+        "Par201": {
+          "exception": "ArgumentException"
+        },
+        "Par202": {
+          "exception": "ArgumentException"
+        },
+        "Par203": {
+          "exception": "ArgumentException"
+        },
+        "Par204": {
+          "exception": "ArgumentException"
+        },
+        "Par205": {
+          "exception": "ArgumentException"
+        },
+        "Par206": {
+          "exception": "ArgumentException"
+        },
+        "Par207": {
+          "exception": "ArgumentException"
+        },
+        "Par208": {
+          "exception": "ArgumentException"
+        },
+        "Par209": {
+          "exception": "ArgumentException"
+        },
+        "Par21": {
+          "exception": "ArgumentException"
+        },
+        "Par210": {
+          "exception": "ArgumentException"
+        },
+        "Par211": {
+          "exception": "ArgumentException"
+        },
+        "Par212": {
+          "exception": "ArgumentException"
+        },
+        "Par213": {
+          "exception": "ArgumentException"
+        },
+        "Par214": {
+          "exception": "ArgumentException"
+        },
+        "Par215": {
+          "exception": "ArgumentException"
+        },
+        "Par216": {
+          "exception": "ArgumentException"
+        },
+        "Par217": {
+          "exception": "ArgumentException"
+        },
+        "Par218": {
+          "exception": "ArgumentException"
+        },
+        "Par219": {
+          "exception": "ArgumentException"
+        },
+        "Par22": {
+          "exception": "ArgumentException"
+        },
+        "Par220": {
+          "exception": "ArgumentException"
+        },
+        "Par221": {
+          "exception": "ArgumentException"
+        },
+        "Par222": {
+          "exception": "ArgumentException"
+        },
+        "Par223": {
+          "exception": "ArgumentException"
+        },
+        "Par224": {
+          "exception": "ArgumentException"
+        },
+        "Par225": {
+          "exception": "ArgumentException"
+        },
+        "Par226": {
+          "exception": "ArgumentException"
+        },
+        "Par227": {
+          "exception": "ArgumentException"
+        },
+        "Par228": {
+          "exception": "ArgumentException"
+        },
+        "Par229": {
+          "exception": "ArgumentException"
+        },
+        "Par23": {
+          "exception": "ArgumentException"
+        },
+        "Par230": {
+          "exception": "ArgumentException"
+        },
+        "Par231": {
+          "exception": "ArgumentException"
+        },
+        "Par232": {
+          "exception": "ArgumentException"
+        },
+        "Par233": {
+          "exception": "ArgumentException"
+        },
+        "Par234": {
+          "exception": "ArgumentException"
+        },
+        "Par235": {
+          "exception": "ArgumentException"
+        },
+        "Par236": {
+          "exception": "ArgumentException"
+        },
+        "Par237": {
+          "exception": "ArgumentException"
+        },
+        "Par238": {
+          "exception": "ArgumentException"
+        },
+        "Par239": {
+          "exception": "ArgumentException"
+        },
+        "Par24": {
+          "exception": "ArgumentException"
+        },
+        "Par240": {
+          "exception": "ArgumentException"
+        },
+        "Par241": {
+          "exception": "ArgumentException"
+        },
+        "Par242": {
+          "exception": "ArgumentException"
+        },
+        "Par243": {
+          "exception": "ArgumentException"
+        },
+        "Par244": {
+          "exception": "ArgumentException"
+        },
+        "Par245": {
+          "exception": "ArgumentException"
+        },
+        "Par246": {
+          "exception": "ArgumentException"
+        },
+        "Par247": {
+          "exception": "ArgumentException"
+        },
+        "Par248": {
+          "exception": "ArgumentException"
+        },
+        "Par249": {
+          "exception": "ArgumentException"
+        },
+        "Par25": {
+          "exception": "ArgumentException"
+        },
+        "Par250": {
+          "exception": "ArgumentException"
+        },
+        "Par26": {
+          "exception": "ArgumentException"
+        },
+        "Par27": {
+          "exception": "ArgumentException"
+        },
+        "Par28": {
+          "exception": "ArgumentException"
+        },
+        "Par29": {
+          "exception": "ArgumentException"
+        },
+        "Par3": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par30": {
+          "exception": "ArgumentException"
+        },
+        "Par31": {
+          "exception": "ArgumentException"
+        },
+        "Par32": {
+          "exception": "ArgumentException"
+        },
+        "Par33": {
+          "exception": "ArgumentException"
+        },
+        "Par34": {
+          "exception": "ArgumentException"
+        },
+        "Par35": {
+          "exception": "ArgumentException"
+        },
+        "Par36": {
+          "exception": "ArgumentException"
+        },
+        "Par37": {
+          "exception": "ArgumentException"
+        },
+        "Par38": {
+          "exception": "ArgumentException"
+        },
+        "Par39": {
+          "exception": "ArgumentException"
+        },
+        "Par4": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par40": {
+          "exception": "ArgumentException"
+        },
+        "Par41": {
+          "exception": "ArgumentException"
+        },
+        "Par42": {
+          "exception": "ArgumentException"
+        },
+        "Par43": {
+          "exception": "ArgumentException"
+        },
+        "Par44": {
+          "exception": "ArgumentException"
+        },
+        "Par45": {
+          "exception": "ArgumentException"
+        },
+        "Par46": {
+          "exception": "ArgumentException"
+        },
+        "Par47": {
+          "exception": "ArgumentException"
+        },
+        "Par48": {
+          "exception": "ArgumentException"
+        },
+        "Par49": {
+          "exception": "ArgumentException"
+        },
+        "Par5": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par50": {
+          "exception": "ArgumentException"
+        },
+        "Par51": {
+          "exception": "ArgumentException"
+        },
+        "Par52": {
+          "exception": "ArgumentException"
+        },
+        "Par53": {
+          "exception": "ArgumentException"
+        },
+        "Par54": {
+          "exception": "ArgumentException"
+        },
+        "Par55": {
+          "exception": "ArgumentException"
+        },
+        "Par56": {
+          "exception": "ArgumentException"
+        },
+        "Par57": {
+          "exception": "ArgumentException"
+        },
+        "Par58": {
+          "exception": "ArgumentException"
+        },
+        "Par59": {
+          "exception": "ArgumentException"
+        },
+        "Par6": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par60": {
+          "exception": "ArgumentException"
+        },
+        "Par61": {
+          "exception": "ArgumentException"
+        },
+        "Par62": {
+          "exception": "ArgumentException"
+        },
+        "Par63": {
+          "exception": "ArgumentException"
+        },
+        "Par64": {
+          "exception": "ArgumentException"
+        },
+        "Par65": {
+          "exception": "ArgumentException"
+        },
+        "Par66": {
+          "exception": "ArgumentException"
+        },
+        "Par67": {
+          "exception": "ArgumentException"
+        },
+        "Par68": {
+          "exception": "ArgumentException"
+        },
+        "Par69": {
+          "exception": "ArgumentException"
+        },
+        "Par7": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par70": {
+          "exception": "ArgumentException"
+        },
+        "Par71": {
+          "exception": "ArgumentException"
+        },
+        "Par72": {
+          "exception": "ArgumentException"
+        },
+        "Par73": {
+          "exception": "ArgumentException"
+        },
+        "Par74": {
+          "exception": "ArgumentException"
+        },
+        "Par75": {
+          "exception": "ArgumentException"
+        },
+        "Par76": {
+          "exception": "ArgumentException"
+        },
+        "Par77": {
+          "exception": "ArgumentException"
+        },
+        "Par78": {
+          "exception": "ArgumentException"
+        },
+        "Par79": {
+          "exception": "ArgumentException"
+        },
+        "Par8": {
+          "exception": "ArgumentException"
+        },
+        "Par80": {
+          "exception": "ArgumentException"
+        },
+        "Par81": {
+          "exception": "ArgumentException"
+        },
+        "Par82": {
+          "exception": "ArgumentException"
+        },
+        "Par83": {
+          "exception": "ArgumentException"
+        },
+        "Par84": {
+          "exception": "ArgumentException"
+        },
+        "Par85": {
+          "exception": "ArgumentException"
+        },
+        "Par86": {
+          "exception": "ArgumentException"
+        },
+        "Par87": {
+          "exception": "ArgumentException"
+        },
+        "Par88": {
+          "exception": "ArgumentException"
+        },
+        "Par89": {
+          "exception": "ArgumentException"
+        },
+        "Par9": {
+          "exception": "ArgumentException"
+        },
+        "Par90": {
+          "exception": "ArgumentException"
+        },
+        "Par91": {
+          "exception": "ArgumentException"
+        },
+        "Par92": {
+          "exception": "ArgumentException"
+        },
+        "Par93": {
+          "exception": "ArgumentException"
+        },
+        "Par94": {
+          "exception": "ArgumentException"
+        },
+        "Par95": {
+          "exception": "ArgumentException"
+        },
+        "Par96": {
+          "exception": "ArgumentException"
+        },
+        "Par97": {
+          "exception": "ArgumentException"
+        },
+        "Par98": {
+          "exception": "ArgumentException"
+        },
+        "Par99": {
+          "exception": "ArgumentException"
+        },
+        "Power": 1.0,
+        "PowerCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "RadiusA": 0.1,
+        "RadiusACell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Row": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCERow",
+        "Type": "SourceTube",
+        "WaveNumber": 0,
+        "WaveNumberCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell"
+      },
+      "description": []
+    },
+    "2": {
+      "info": {
+        "Bookmark": "",
+        "CADData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECADTab",
+        "CoatScatterData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECoatScatterTab",
+        "Comment": "",
+        "CommentCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CurrentTypeSettings": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_ObjectTypeSettings",
+        "DiffractionData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDiffractionTab",
+        "DrawData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDrawTab",
+        "Editor": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCE",
+        "IndexData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEIndexTab",
+        "InsideOf": 0,
+        "InsideOfCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "IsActive": true,
+        "IsValidRow": true,
+        "Material": "-",
+        "MaterialCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "ObjectData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_SourceTubeObject",
+        "ObjectId": 4,
+        "ObjectNumber": 2,
+        "RefObject": 0,
+        "RefObjectCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "RowIndex": 1,
+        "RowTypeName": "管光源",
+        "ScatterToData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEScatterToTab",
+        "SourcesData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCESourcesTab",
+        "TiltAboutX": 0.0,
+        "TiltAboutXCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "TiltAboutY": 0.0,
+        "TiltAboutYCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "TiltAboutZ": 0.0,
+        "TiltAboutZCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Type": "SourceTube",
+        "TypeData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCETypeTab",
+        "TypeName": "管光源",
+        "VolumePhysicsData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEVolumePhysicsTab",
+        "XPosition": 0.0,
+        "XPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "YPosition": 5.0,
+        "YPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "ZPosition": 0.0,
+        "ZPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell"
+      },
+      "parameters": {
+        "ColorNumber": 0,
+        "ColorNumberCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Id": 4,
+        "IsValid": true,
+        "Length": 10.0,
+        "LengthCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "NumberOfAnalysisRays": 1000000,
+        "NumberOfAnalysisRaysCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "NumberOfLayoutRays": 55,
+        "NumberOfLayoutRaysCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par1": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par10": {
+          "exception": "ArgumentException"
+        },
+        "Par100": {
+          "exception": "ArgumentException"
+        },
+        "Par101": {
+          "exception": "ArgumentException"
+        },
+        "Par102": {
+          "exception": "ArgumentException"
+        },
+        "Par103": {
+          "exception": "ArgumentException"
+        },
+        "Par104": {
+          "exception": "ArgumentException"
+        },
+        "Par105": {
+          "exception": "ArgumentException"
+        },
+        "Par106": {
+          "exception": "ArgumentException"
+        },
+        "Par107": {
+          "exception": "ArgumentException"
+        },
+        "Par108": {
+          "exception": "ArgumentException"
+        },
+        "Par109": {
+          "exception": "ArgumentException"
+        },
+        "Par11": {
+          "exception": "ArgumentException"
+        },
+        "Par110": {
+          "exception": "ArgumentException"
+        },
+        "Par111": {
+          "exception": "ArgumentException"
+        },
+        "Par112": {
+          "exception": "ArgumentException"
+        },
+        "Par113": {
+          "exception": "ArgumentException"
+        },
+        "Par114": {
+          "exception": "ArgumentException"
+        },
+        "Par115": {
+          "exception": "ArgumentException"
+        },
+        "Par116": {
+          "exception": "ArgumentException"
+        },
+        "Par117": {
+          "exception": "ArgumentException"
+        },
+        "Par118": {
+          "exception": "ArgumentException"
+        },
+        "Par119": {
+          "exception": "ArgumentException"
+        },
+        "Par12": {
+          "exception": "ArgumentException"
+        },
+        "Par120": {
+          "exception": "ArgumentException"
+        },
+        "Par121": {
+          "exception": "ArgumentException"
+        },
+        "Par122": {
+          "exception": "ArgumentException"
+        },
+        "Par123": {
+          "exception": "ArgumentException"
+        },
+        "Par124": {
+          "exception": "ArgumentException"
+        },
+        "Par125": {
+          "exception": "ArgumentException"
+        },
+        "Par126": {
+          "exception": "ArgumentException"
+        },
+        "Par127": {
+          "exception": "ArgumentException"
+        },
+        "Par128": {
+          "exception": "ArgumentException"
+        },
+        "Par129": {
+          "exception": "ArgumentException"
+        },
+        "Par13": {
+          "exception": "ArgumentException"
+        },
+        "Par130": {
+          "exception": "ArgumentException"
+        },
+        "Par131": {
+          "exception": "ArgumentException"
+        },
+        "Par132": {
+          "exception": "ArgumentException"
+        },
+        "Par133": {
+          "exception": "ArgumentException"
+        },
+        "Par134": {
+          "exception": "ArgumentException"
+        },
+        "Par135": {
+          "exception": "ArgumentException"
+        },
+        "Par136": {
+          "exception": "ArgumentException"
+        },
+        "Par137": {
+          "exception": "ArgumentException"
+        },
+        "Par138": {
+          "exception": "ArgumentException"
+        },
+        "Par139": {
+          "exception": "ArgumentException"
+        },
+        "Par14": {
+          "exception": "ArgumentException"
+        },
+        "Par140": {
+          "exception": "ArgumentException"
+        },
+        "Par141": {
+          "exception": "ArgumentException"
+        },
+        "Par142": {
+          "exception": "ArgumentException"
+        },
+        "Par143": {
+          "exception": "ArgumentException"
+        },
+        "Par144": {
+          "exception": "ArgumentException"
+        },
+        "Par145": {
+          "exception": "ArgumentException"
+        },
+        "Par146": {
+          "exception": "ArgumentException"
+        },
+        "Par147": {
+          "exception": "ArgumentException"
+        },
+        "Par148": {
+          "exception": "ArgumentException"
+        },
+        "Par149": {
+          "exception": "ArgumentException"
+        },
+        "Par15": {
+          "exception": "ArgumentException"
+        },
+        "Par150": {
+          "exception": "ArgumentException"
+        },
+        "Par151": {
+          "exception": "ArgumentException"
+        },
+        "Par152": {
+          "exception": "ArgumentException"
+        },
+        "Par153": {
+          "exception": "ArgumentException"
+        },
+        "Par154": {
+          "exception": "ArgumentException"
+        },
+        "Par155": {
+          "exception": "ArgumentException"
+        },
+        "Par156": {
+          "exception": "ArgumentException"
+        },
+        "Par157": {
+          "exception": "ArgumentException"
+        },
+        "Par158": {
+          "exception": "ArgumentException"
+        },
+        "Par159": {
+          "exception": "ArgumentException"
+        },
+        "Par16": {
+          "exception": "ArgumentException"
+        },
+        "Par160": {
+          "exception": "ArgumentException"
+        },
+        "Par161": {
+          "exception": "ArgumentException"
+        },
+        "Par162": {
+          "exception": "ArgumentException"
+        },
+        "Par163": {
+          "exception": "ArgumentException"
+        },
+        "Par164": {
+          "exception": "ArgumentException"
+        },
+        "Par165": {
+          "exception": "ArgumentException"
+        },
+        "Par166": {
+          "exception": "ArgumentException"
+        },
+        "Par167": {
+          "exception": "ArgumentException"
+        },
+        "Par168": {
+          "exception": "ArgumentException"
+        },
+        "Par169": {
+          "exception": "ArgumentException"
+        },
+        "Par17": {
+          "exception": "ArgumentException"
+        },
+        "Par170": {
+          "exception": "ArgumentException"
+        },
+        "Par171": {
+          "exception": "ArgumentException"
+        },
+        "Par172": {
+          "exception": "ArgumentException"
+        },
+        "Par173": {
+          "exception": "ArgumentException"
+        },
+        "Par174": {
+          "exception": "ArgumentException"
+        },
+        "Par175": {
+          "exception": "ArgumentException"
+        },
+        "Par176": {
+          "exception": "ArgumentException"
+        },
+        "Par177": {
+          "exception": "ArgumentException"
+        },
+        "Par178": {
+          "exception": "ArgumentException"
+        },
+        "Par179": {
+          "exception": "ArgumentException"
+        },
+        "Par18": {
+          "exception": "ArgumentException"
+        },
+        "Par180": {
+          "exception": "ArgumentException"
+        },
+        "Par181": {
+          "exception": "ArgumentException"
+        },
+        "Par182": {
+          "exception": "ArgumentException"
+        },
+        "Par183": {
+          "exception": "ArgumentException"
+        },
+        "Par184": {
+          "exception": "ArgumentException"
+        },
+        "Par185": {
+          "exception": "ArgumentException"
+        },
+        "Par186": {
+          "exception": "ArgumentException"
+        },
+        "Par187": {
+          "exception": "ArgumentException"
+        },
+        "Par188": {
+          "exception": "ArgumentException"
+        },
+        "Par189": {
+          "exception": "ArgumentException"
+        },
+        "Par19": {
+          "exception": "ArgumentException"
+        },
+        "Par190": {
+          "exception": "ArgumentException"
+        },
+        "Par191": {
+          "exception": "ArgumentException"
+        },
+        "Par192": {
+          "exception": "ArgumentException"
+        },
+        "Par193": {
+          "exception": "ArgumentException"
+        },
+        "Par194": {
+          "exception": "ArgumentException"
+        },
+        "Par195": {
+          "exception": "ArgumentException"
+        },
+        "Par196": {
+          "exception": "ArgumentException"
+        },
+        "Par197": {
+          "exception": "ArgumentException"
+        },
+        "Par198": {
+          "exception": "ArgumentException"
+        },
+        "Par199": {
+          "exception": "ArgumentException"
+        },
+        "Par2": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par20": {
+          "exception": "ArgumentException"
+        },
+        "Par200": {
+          "exception": "ArgumentException"
+        },
+        "Par201": {
+          "exception": "ArgumentException"
+        },
+        "Par202": {
+          "exception": "ArgumentException"
+        },
+        "Par203": {
+          "exception": "ArgumentException"
+        },
+        "Par204": {
+          "exception": "ArgumentException"
+        },
+        "Par205": {
+          "exception": "ArgumentException"
+        },
+        "Par206": {
+          "exception": "ArgumentException"
+        },
+        "Par207": {
+          "exception": "ArgumentException"
+        },
+        "Par208": {
+          "exception": "ArgumentException"
+        },
+        "Par209": {
+          "exception": "ArgumentException"
+        },
+        "Par21": {
+          "exception": "ArgumentException"
+        },
+        "Par210": {
+          "exception": "ArgumentException"
+        },
+        "Par211": {
+          "exception": "ArgumentException"
+        },
+        "Par212": {
+          "exception": "ArgumentException"
+        },
+        "Par213": {
+          "exception": "ArgumentException"
+        },
+        "Par214": {
+          "exception": "ArgumentException"
+        },
+        "Par215": {
+          "exception": "ArgumentException"
+        },
+        "Par216": {
+          "exception": "ArgumentException"
+        },
+        "Par217": {
+          "exception": "ArgumentException"
+        },
+        "Par218": {
+          "exception": "ArgumentException"
+        },
+        "Par219": {
+          "exception": "ArgumentException"
+        },
+        "Par22": {
+          "exception": "ArgumentException"
+        },
+        "Par220": {
+          "exception": "ArgumentException"
+        },
+        "Par221": {
+          "exception": "ArgumentException"
+        },
+        "Par222": {
+          "exception": "ArgumentException"
+        },
+        "Par223": {
+          "exception": "ArgumentException"
+        },
+        "Par224": {
+          "exception": "ArgumentException"
+        },
+        "Par225": {
+          "exception": "ArgumentException"
+        },
+        "Par226": {
+          "exception": "ArgumentException"
+        },
+        "Par227": {
+          "exception": "ArgumentException"
+        },
+        "Par228": {
+          "exception": "ArgumentException"
+        },
+        "Par229": {
+          "exception": "ArgumentException"
+        },
+        "Par23": {
+          "exception": "ArgumentException"
+        },
+        "Par230": {
+          "exception": "ArgumentException"
+        },
+        "Par231": {
+          "exception": "ArgumentException"
+        },
+        "Par232": {
+          "exception": "ArgumentException"
+        },
+        "Par233": {
+          "exception": "ArgumentException"
+        },
+        "Par234": {
+          "exception": "ArgumentException"
+        },
+        "Par235": {
+          "exception": "ArgumentException"
+        },
+        "Par236": {
+          "exception": "ArgumentException"
+        },
+        "Par237": {
+          "exception": "ArgumentException"
+        },
+        "Par238": {
+          "exception": "ArgumentException"
+        },
+        "Par239": {
+          "exception": "ArgumentException"
+        },
+        "Par24": {
+          "exception": "ArgumentException"
+        },
+        "Par240": {
+          "exception": "ArgumentException"
+        },
+        "Par241": {
+          "exception": "ArgumentException"
+        },
+        "Par242": {
+          "exception": "ArgumentException"
+        },
+        "Par243": {
+          "exception": "ArgumentException"
+        },
+        "Par244": {
+          "exception": "ArgumentException"
+        },
+        "Par245": {
+          "exception": "ArgumentException"
+        },
+        "Par246": {
+          "exception": "ArgumentException"
+        },
+        "Par247": {
+          "exception": "ArgumentException"
+        },
+        "Par248": {
+          "exception": "ArgumentException"
+        },
+        "Par249": {
+          "exception": "ArgumentException"
+        },
+        "Par25": {
+          "exception": "ArgumentException"
+        },
+        "Par250": {
+          "exception": "ArgumentException"
+        },
+        "Par26": {
+          "exception": "ArgumentException"
+        },
+        "Par27": {
+          "exception": "ArgumentException"
+        },
+        "Par28": {
+          "exception": "ArgumentException"
+        },
+        "Par29": {
+          "exception": "ArgumentException"
+        },
+        "Par3": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par30": {
+          "exception": "ArgumentException"
+        },
+        "Par31": {
+          "exception": "ArgumentException"
+        },
+        "Par32": {
+          "exception": "ArgumentException"
+        },
+        "Par33": {
+          "exception": "ArgumentException"
+        },
+        "Par34": {
+          "exception": "ArgumentException"
+        },
+        "Par35": {
+          "exception": "ArgumentException"
+        },
+        "Par36": {
+          "exception": "ArgumentException"
+        },
+        "Par37": {
+          "exception": "ArgumentException"
+        },
+        "Par38": {
+          "exception": "ArgumentException"
+        },
+        "Par39": {
+          "exception": "ArgumentException"
+        },
+        "Par4": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par40": {
+          "exception": "ArgumentException"
+        },
+        "Par41": {
+          "exception": "ArgumentException"
+        },
+        "Par42": {
+          "exception": "ArgumentException"
+        },
+        "Par43": {
+          "exception": "ArgumentException"
+        },
+        "Par44": {
+          "exception": "ArgumentException"
+        },
+        "Par45": {
+          "exception": "ArgumentException"
+        },
+        "Par46": {
+          "exception": "ArgumentException"
+        },
+        "Par47": {
+          "exception": "ArgumentException"
+        },
+        "Par48": {
+          "exception": "ArgumentException"
+        },
+        "Par49": {
+          "exception": "ArgumentException"
+        },
+        "Par5": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par50": {
+          "exception": "ArgumentException"
+        },
+        "Par51": {
+          "exception": "ArgumentException"
+        },
+        "Par52": {
+          "exception": "ArgumentException"
+        },
+        "Par53": {
+          "exception": "ArgumentException"
+        },
+        "Par54": {
+          "exception": "ArgumentException"
+        },
+        "Par55": {
+          "exception": "ArgumentException"
+        },
+        "Par56": {
+          "exception": "ArgumentException"
+        },
+        "Par57": {
+          "exception": "ArgumentException"
+        },
+        "Par58": {
+          "exception": "ArgumentException"
+        },
+        "Par59": {
+          "exception": "ArgumentException"
+        },
+        "Par6": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par60": {
+          "exception": "ArgumentException"
+        },
+        "Par61": {
+          "exception": "ArgumentException"
+        },
+        "Par62": {
+          "exception": "ArgumentException"
+        },
+        "Par63": {
+          "exception": "ArgumentException"
+        },
+        "Par64": {
+          "exception": "ArgumentException"
+        },
+        "Par65": {
+          "exception": "ArgumentException"
+        },
+        "Par66": {
+          "exception": "ArgumentException"
+        },
+        "Par67": {
+          "exception": "ArgumentException"
+        },
+        "Par68": {
+          "exception": "ArgumentException"
+        },
+        "Par69": {
+          "exception": "ArgumentException"
+        },
+        "Par7": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par70": {
+          "exception": "ArgumentException"
+        },
+        "Par71": {
+          "exception": "ArgumentException"
+        },
+        "Par72": {
+          "exception": "ArgumentException"
+        },
+        "Par73": {
+          "exception": "ArgumentException"
+        },
+        "Par74": {
+          "exception": "ArgumentException"
+        },
+        "Par75": {
+          "exception": "ArgumentException"
+        },
+        "Par76": {
+          "exception": "ArgumentException"
+        },
+        "Par77": {
+          "exception": "ArgumentException"
+        },
+        "Par78": {
+          "exception": "ArgumentException"
+        },
+        "Par79": {
+          "exception": "ArgumentException"
+        },
+        "Par8": {
+          "exception": "ArgumentException"
+        },
+        "Par80": {
+          "exception": "ArgumentException"
+        },
+        "Par81": {
+          "exception": "ArgumentException"
+        },
+        "Par82": {
+          "exception": "ArgumentException"
+        },
+        "Par83": {
+          "exception": "ArgumentException"
+        },
+        "Par84": {
+          "exception": "ArgumentException"
+        },
+        "Par85": {
+          "exception": "ArgumentException"
+        },
+        "Par86": {
+          "exception": "ArgumentException"
+        },
+        "Par87": {
+          "exception": "ArgumentException"
+        },
+        "Par88": {
+          "exception": "ArgumentException"
+        },
+        "Par89": {
+          "exception": "ArgumentException"
+        },
+        "Par9": {
+          "exception": "ArgumentException"
+        },
+        "Par90": {
+          "exception": "ArgumentException"
+        },
+        "Par91": {
+          "exception": "ArgumentException"
+        },
+        "Par92": {
+          "exception": "ArgumentException"
+        },
+        "Par93": {
+          "exception": "ArgumentException"
+        },
+        "Par94": {
+          "exception": "ArgumentException"
+        },
+        "Par95": {
+          "exception": "ArgumentException"
+        },
+        "Par96": {
+          "exception": "ArgumentException"
+        },
+        "Par97": {
+          "exception": "ArgumentException"
+        },
+        "Par98": {
+          "exception": "ArgumentException"
+        },
+        "Par99": {
+          "exception": "ArgumentException"
+        },
+        "Power": 1.0,
+        "PowerCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "RadiusA": 0.1,
+        "RadiusACell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Row": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCERow",
+        "Type": "SourceTube",
+        "WaveNumber": 0,
+        "WaveNumberCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell"
+      },
+      "description": []
+    },
+    "3": {
+      "info": {
+        "Bookmark": "",
+        "CADData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECADTab",
+        "CoatScatterData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECoatScatterTab",
+        "Comment": "",
+        "CommentCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CurrentTypeSettings": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_ObjectTypeSettings",
+        "DiffractionData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDiffractionTab",
+        "DrawData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDrawTab",
+        "Editor": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCE",
+        "IndexData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEIndexTab",
+        "InsideOf": 0,
+        "InsideOfCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "IsActive": true,
+        "IsValidRow": true,
+        "Material": "MIRROR",
+        "MaterialCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "ObjectData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_ToroidalSurfaceObject",
+        "ObjectId": 5,
+        "ObjectNumber": 3,
+        "RefObject": 0,
+        "RefObjectCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "RowIndex": 2,
+        "RowTypeName": "Toroidal面",
+        "ScatterToData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEScatterToTab",
+        "SourcesData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCESourcesTab",
+        "TiltAboutX": 90.0,
+        "TiltAboutXCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "TiltAboutY": 0.0,
+        "TiltAboutYCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "TiltAboutZ": 0.0,
+        "TiltAboutZCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Type": "ToroidalSurface",
+        "TypeData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCETypeTab",
+        "TypeName": "Toroidal面",
+        "VolumePhysicsData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEVolumePhysicsTab",
+        "XPosition": 0.0,
+        "XPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "YPosition": -6.0,
+        "YPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "ZPosition": 0.0,
+        "ZPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell"
+      },
+      "parameters": {
+        "CoeffYPower10": 0.0,
+        "CoeffYPower10Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CoeffYPower12": 0.0,
+        "CoeffYPower12Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CoeffYPower14": 0.0,
+        "CoeffYPower14Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CoeffYPower2": 0.0,
+        "CoeffYPower2Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CoeffYPower4": 0.0,
+        "CoeffYPower4Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CoeffYPower6": 0.0,
+        "CoeffYPower6Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CoeffYPower8": 0.0,
+        "CoeffYPower8Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Conic": 0.0,
+        "ConicCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Id": 5,
+        "IsValid": true,
+        "Par1": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par10": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par100": {
+          "exception": "ArgumentException"
+        },
+        "Par101": {
+          "exception": "ArgumentException"
+        },
+        "Par102": {
+          "exception": "ArgumentException"
+        },
+        "Par103": {
+          "exception": "ArgumentException"
+        },
+        "Par104": {
+          "exception": "ArgumentException"
+        },
+        "Par105": {
+          "exception": "ArgumentException"
+        },
+        "Par106": {
+          "exception": "ArgumentException"
+        },
+        "Par107": {
+          "exception": "ArgumentException"
+        },
+        "Par108": {
+          "exception": "ArgumentException"
+        },
+        "Par109": {
+          "exception": "ArgumentException"
+        },
+        "Par11": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par110": {
+          "exception": "ArgumentException"
+        },
+        "Par111": {
+          "exception": "ArgumentException"
+        },
+        "Par112": {
+          "exception": "ArgumentException"
+        },
+        "Par113": {
+          "exception": "ArgumentException"
+        },
+        "Par114": {
+          "exception": "ArgumentException"
+        },
+        "Par115": {
+          "exception": "ArgumentException"
+        },
+        "Par116": {
+          "exception": "ArgumentException"
+        },
+        "Par117": {
+          "exception": "ArgumentException"
+        },
+        "Par118": {
+          "exception": "ArgumentException"
+        },
+        "Par119": {
+          "exception": "ArgumentException"
+        },
+        "Par12": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par120": {
+          "exception": "ArgumentException"
+        },
+        "Par121": {
+          "exception": "ArgumentException"
+        },
+        "Par122": {
+          "exception": "ArgumentException"
+        },
+        "Par123": {
+          "exception": "ArgumentException"
+        },
+        "Par124": {
+          "exception": "ArgumentException"
+        },
+        "Par125": {
+          "exception": "ArgumentException"
+        },
+        "Par126": {
+          "exception": "ArgumentException"
+        },
+        "Par127": {
+          "exception": "ArgumentException"
+        },
+        "Par128": {
+          "exception": "ArgumentException"
+        },
+        "Par129": {
+          "exception": "ArgumentException"
+        },
+        "Par13": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par130": {
+          "exception": "ArgumentException"
+        },
+        "Par131": {
+          "exception": "ArgumentException"
+        },
+        "Par132": {
+          "exception": "ArgumentException"
+        },
+        "Par133": {
+          "exception": "ArgumentException"
+        },
+        "Par134": {
+          "exception": "ArgumentException"
+        },
+        "Par135": {
+          "exception": "ArgumentException"
+        },
+        "Par136": {
+          "exception": "ArgumentException"
+        },
+        "Par137": {
+          "exception": "ArgumentException"
+        },
+        "Par138": {
+          "exception": "ArgumentException"
+        },
+        "Par139": {
+          "exception": "ArgumentException"
+        },
+        "Par14": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par140": {
+          "exception": "ArgumentException"
+        },
+        "Par141": {
+          "exception": "ArgumentException"
+        },
+        "Par142": {
+          "exception": "ArgumentException"
+        },
+        "Par143": {
+          "exception": "ArgumentException"
+        },
+        "Par144": {
+          "exception": "ArgumentException"
+        },
+        "Par145": {
+          "exception": "ArgumentException"
+        },
+        "Par146": {
+          "exception": "ArgumentException"
+        },
+        "Par147": {
+          "exception": "ArgumentException"
+        },
+        "Par148": {
+          "exception": "ArgumentException"
+        },
+        "Par149": {
+          "exception": "ArgumentException"
+        },
+        "Par15": {
+          "exception": "ArgumentException"
+        },
+        "Par150": {
+          "exception": "ArgumentException"
+        },
+        "Par151": {
+          "exception": "ArgumentException"
+        },
+        "Par152": {
+          "exception": "ArgumentException"
+        },
+        "Par153": {
+          "exception": "ArgumentException"
+        },
+        "Par154": {
+          "exception": "ArgumentException"
+        },
+        "Par155": {
+          "exception": "ArgumentException"
+        },
+        "Par156": {
+          "exception": "ArgumentException"
+        },
+        "Par157": {
+          "exception": "ArgumentException"
+        },
+        "Par158": {
+          "exception": "ArgumentException"
+        },
+        "Par159": {
+          "exception": "ArgumentException"
+        },
+        "Par16": {
+          "exception": "ArgumentException"
+        },
+        "Par160": {
+          "exception": "ArgumentException"
+        },
+        "Par161": {
+          "exception": "ArgumentException"
+        },
+        "Par162": {
+          "exception": "ArgumentException"
+        },
+        "Par163": {
+          "exception": "ArgumentException"
+        },
+        "Par164": {
+          "exception": "ArgumentException"
+        },
+        "Par165": {
+          "exception": "ArgumentException"
+        },
+        "Par166": {
+          "exception": "ArgumentException"
+        },
+        "Par167": {
+          "exception": "ArgumentException"
+        },
+        "Par168": {
+          "exception": "ArgumentException"
+        },
+        "Par169": {
+          "exception": "ArgumentException"
+        },
+        "Par17": {
+          "exception": "ArgumentException"
+        },
+        "Par170": {
+          "exception": "ArgumentException"
+        },
+        "Par171": {
+          "exception": "ArgumentException"
+        },
+        "Par172": {
+          "exception": "ArgumentException"
+        },
+        "Par173": {
+          "exception": "ArgumentException"
+        },
+        "Par174": {
+          "exception": "ArgumentException"
+        },
+        "Par175": {
+          "exception": "ArgumentException"
+        },
+        "Par176": {
+          "exception": "ArgumentException"
+        },
+        "Par177": {
+          "exception": "ArgumentException"
+        },
+        "Par178": {
+          "exception": "ArgumentException"
+        },
+        "Par179": {
+          "exception": "ArgumentException"
+        },
+        "Par18": {
+          "exception": "ArgumentException"
+        },
+        "Par180": {
+          "exception": "ArgumentException"
+        },
+        "Par181": {
+          "exception": "ArgumentException"
+        },
+        "Par182": {
+          "exception": "ArgumentException"
+        },
+        "Par183": {
+          "exception": "ArgumentException"
+        },
+        "Par184": {
+          "exception": "ArgumentException"
+        },
+        "Par185": {
+          "exception": "ArgumentException"
+        },
+        "Par186": {
+          "exception": "ArgumentException"
+        },
+        "Par187": {
+          "exception": "ArgumentException"
+        },
+        "Par188": {
+          "exception": "ArgumentException"
+        },
+        "Par189": {
+          "exception": "ArgumentException"
+        },
+        "Par19": {
+          "exception": "ArgumentException"
+        },
+        "Par190": {
+          "exception": "ArgumentException"
+        },
+        "Par191": {
+          "exception": "ArgumentException"
+        },
+        "Par192": {
+          "exception": "ArgumentException"
+        },
+        "Par193": {
+          "exception": "ArgumentException"
+        },
+        "Par194": {
+          "exception": "ArgumentException"
+        },
+        "Par195": {
+          "exception": "ArgumentException"
+        },
+        "Par196": {
+          "exception": "ArgumentException"
+        },
+        "Par197": {
+          "exception": "ArgumentException"
+        },
+        "Par198": {
+          "exception": "ArgumentException"
+        },
+        "Par199": {
+          "exception": "ArgumentException"
+        },
+        "Par2": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par20": {
+          "exception": "ArgumentException"
+        },
+        "Par200": {
+          "exception": "ArgumentException"
+        },
+        "Par201": {
+          "exception": "ArgumentException"
+        },
+        "Par202": {
+          "exception": "ArgumentException"
+        },
+        "Par203": {
+          "exception": "ArgumentException"
+        },
+        "Par204": {
+          "exception": "ArgumentException"
+        },
+        "Par205": {
+          "exception": "ArgumentException"
+        },
+        "Par206": {
+          "exception": "ArgumentException"
+        },
+        "Par207": {
+          "exception": "ArgumentException"
+        },
+        "Par208": {
+          "exception": "ArgumentException"
+        },
+        "Par209": {
+          "exception": "ArgumentException"
+        },
+        "Par21": {
+          "exception": "ArgumentException"
+        },
+        "Par210": {
+          "exception": "ArgumentException"
+        },
+        "Par211": {
+          "exception": "ArgumentException"
+        },
+        "Par212": {
+          "exception": "ArgumentException"
+        },
+        "Par213": {
+          "exception": "ArgumentException"
+        },
+        "Par214": {
+          "exception": "ArgumentException"
+        },
+        "Par215": {
+          "exception": "ArgumentException"
+        },
+        "Par216": {
+          "exception": "ArgumentException"
+        },
+        "Par217": {
+          "exception": "ArgumentException"
+        },
+        "Par218": {
+          "exception": "ArgumentException"
+        },
+        "Par219": {
+          "exception": "ArgumentException"
+        },
+        "Par22": {
+          "exception": "ArgumentException"
+        },
+        "Par220": {
+          "exception": "ArgumentException"
+        },
+        "Par221": {
+          "exception": "ArgumentException"
+        },
+        "Par222": {
+          "exception": "ArgumentException"
+        },
+        "Par223": {
+          "exception": "ArgumentException"
+        },
+        "Par224": {
+          "exception": "ArgumentException"
+        },
+        "Par225": {
+          "exception": "ArgumentException"
+        },
+        "Par226": {
+          "exception": "ArgumentException"
+        },
+        "Par227": {
+          "exception": "ArgumentException"
+        },
+        "Par228": {
+          "exception": "ArgumentException"
+        },
+        "Par229": {
+          "exception": "ArgumentException"
+        },
+        "Par23": {
+          "exception": "ArgumentException"
+        },
+        "Par230": {
+          "exception": "ArgumentException"
+        },
+        "Par231": {
+          "exception": "ArgumentException"
+        },
+        "Par232": {
+          "exception": "ArgumentException"
+        },
+        "Par233": {
+          "exception": "ArgumentException"
+        },
+        "Par234": {
+          "exception": "ArgumentException"
+        },
+        "Par235": {
+          "exception": "ArgumentException"
+        },
+        "Par236": {
+          "exception": "ArgumentException"
+        },
+        "Par237": {
+          "exception": "ArgumentException"
+        },
+        "Par238": {
+          "exception": "ArgumentException"
+        },
+        "Par239": {
+          "exception": "ArgumentException"
+        },
+        "Par24": {
+          "exception": "ArgumentException"
+        },
+        "Par240": {
+          "exception": "ArgumentException"
+        },
+        "Par241": {
+          "exception": "ArgumentException"
+        },
+        "Par242": {
+          "exception": "ArgumentException"
+        },
+        "Par243": {
+          "exception": "ArgumentException"
+        },
+        "Par244": {
+          "exception": "ArgumentException"
+        },
+        "Par245": {
+          "exception": "ArgumentException"
+        },
+        "Par246": {
+          "exception": "ArgumentException"
+        },
+        "Par247": {
+          "exception": "ArgumentException"
+        },
+        "Par248": {
+          "exception": "ArgumentException"
+        },
+        "Par249": {
+          "exception": "ArgumentException"
+        },
+        "Par25": {
+          "exception": "ArgumentException"
+        },
+        "Par250": {
+          "exception": "ArgumentException"
+        },
+        "Par26": {
+          "exception": "ArgumentException"
+        },
+        "Par27": {
+          "exception": "ArgumentException"
+        },
+        "Par28": {
+          "exception": "ArgumentException"
+        },
+        "Par29": {
+          "exception": "ArgumentException"
+        },
+        "Par3": {
+          "exception": "ArgumentException"
+        },
+        "Par30": {
+          "exception": "ArgumentException"
+        },
+        "Par31": {
+          "exception": "ArgumentException"
+        },
+        "Par32": {
+          "exception": "ArgumentException"
+        },
+        "Par33": {
+          "exception": "ArgumentException"
+        },
+        "Par34": {
+          "exception": "ArgumentException"
+        },
+        "Par35": {
+          "exception": "ArgumentException"
+        },
+        "Par36": {
+          "exception": "ArgumentException"
+        },
+        "Par37": {
+          "exception": "ArgumentException"
+        },
+        "Par38": {
+          "exception": "ArgumentException"
+        },
+        "Par39": {
+          "exception": "ArgumentException"
+        },
+        "Par4": {
+          "exception": "ArgumentException"
+        },
+        "Par40": {
+          "exception": "ArgumentException"
+        },
+        "Par41": {
+          "exception": "ArgumentException"
+        },
+        "Par42": {
+          "exception": "ArgumentException"
+        },
+        "Par43": {
+          "exception": "ArgumentException"
+        },
+        "Par44": {
+          "exception": "ArgumentException"
+        },
+        "Par45": {
+          "exception": "ArgumentException"
+        },
+        "Par46": {
+          "exception": "ArgumentException"
+        },
+        "Par47": {
+          "exception": "ArgumentException"
+        },
+        "Par48": {
+          "exception": "ArgumentException"
+        },
+        "Par49": {
+          "exception": "ArgumentException"
+        },
+        "Par5": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par50": {
+          "exception": "ArgumentException"
+        },
+        "Par51": {
+          "exception": "ArgumentException"
+        },
+        "Par52": {
+          "exception": "ArgumentException"
+        },
+        "Par53": {
+          "exception": "ArgumentException"
+        },
+        "Par54": {
+          "exception": "ArgumentException"
+        },
+        "Par55": {
+          "exception": "ArgumentException"
+        },
+        "Par56": {
+          "exception": "ArgumentException"
+        },
+        "Par57": {
+          "exception": "ArgumentException"
+        },
+        "Par58": {
+          "exception": "ArgumentException"
+        },
+        "Par59": {
+          "exception": "ArgumentException"
+        },
+        "Par6": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par60": {
+          "exception": "ArgumentException"
+        },
+        "Par61": {
+          "exception": "ArgumentException"
+        },
+        "Par62": {
+          "exception": "ArgumentException"
+        },
+        "Par63": {
+          "exception": "ArgumentException"
+        },
+        "Par64": {
+          "exception": "ArgumentException"
+        },
+        "Par65": {
+          "exception": "ArgumentException"
+        },
+        "Par66": {
+          "exception": "ArgumentException"
+        },
+        "Par67": {
+          "exception": "ArgumentException"
+        },
+        "Par68": {
+          "exception": "ArgumentException"
+        },
+        "Par69": {
+          "exception": "ArgumentException"
+        },
+        "Par7": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par70": {
+          "exception": "ArgumentException"
+        },
+        "Par71": {
+          "exception": "ArgumentException"
+        },
+        "Par72": {
+          "exception": "ArgumentException"
+        },
+        "Par73": {
+          "exception": "ArgumentException"
+        },
+        "Par74": {
+          "exception": "ArgumentException"
+        },
+        "Par75": {
+          "exception": "ArgumentException"
+        },
+        "Par76": {
+          "exception": "ArgumentException"
+        },
+        "Par77": {
+          "exception": "ArgumentException"
+        },
+        "Par78": {
+          "exception": "ArgumentException"
+        },
+        "Par79": {
+          "exception": "ArgumentException"
+        },
+        "Par8": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par80": {
+          "exception": "ArgumentException"
+        },
+        "Par81": {
+          "exception": "ArgumentException"
+        },
+        "Par82": {
+          "exception": "ArgumentException"
+        },
+        "Par83": {
+          "exception": "ArgumentException"
+        },
+        "Par84": {
+          "exception": "ArgumentException"
+        },
+        "Par85": {
+          "exception": "ArgumentException"
+        },
+        "Par86": {
+          "exception": "ArgumentException"
+        },
+        "Par87": {
+          "exception": "ArgumentException"
+        },
+        "Par88": {
+          "exception": "ArgumentException"
+        },
+        "Par89": {
+          "exception": "ArgumentException"
+        },
+        "Par9": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par90": {
+          "exception": "ArgumentException"
+        },
+        "Par91": {
+          "exception": "ArgumentException"
+        },
+        "Par92": {
+          "exception": "ArgumentException"
+        },
+        "Par93": {
+          "exception": "ArgumentException"
+        },
+        "Par94": {
+          "exception": "ArgumentException"
+        },
+        "Par95": {
+          "exception": "ArgumentException"
+        },
+        "Par96": {
+          "exception": "ArgumentException"
+        },
+        "Par97": {
+          "exception": "ArgumentException"
+        },
+        "Par98": {
+          "exception": "ArgumentException"
+        },
+        "Par99": {
+          "exception": "ArgumentException"
+        },
+        "Radius": 0.0,
+        "RadiusCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "RotationR": -2.0,
+        "RotationRCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Row": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCERow",
+        "Type": "ToroidalSurface",
+        "XHalfWidth": 1.9,
+        "XHalfWidthCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "YHalfWidth": 10.0,
+        "YHalfWidthCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell"
+      },
+      "description": []
+    },
+    "4": {
+      "info": {
+        "Bookmark": "",
+        "CADData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECADTab",
+        "CoatScatterData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECoatScatterTab",
+        "Comment": "",
+        "CommentCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CurrentTypeSettings": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_ObjectTypeSettings",
+        "DiffractionData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDiffractionTab",
+        "DrawData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDrawTab",
+        "Editor": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCE",
+        "IndexData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEIndexTab",
+        "InsideOf": 0,
+        "InsideOfCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "IsActive": true,
+        "IsValidRow": true,
+        "Material": "MIRROR",
+        "MaterialCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "ObjectData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_ToroidalSurfaceObject",
+        "ObjectId": 6,
+        "ObjectNumber": 4,
+        "RefObject": 0,
+        "RefObjectCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "RowIndex": 3,
+        "RowTypeName": "Toroidal面",
+        "ScatterToData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEScatterToTab",
+        "SourcesData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCESourcesTab",
+        "TiltAboutX": 90.0,
+        "TiltAboutXCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "TiltAboutY": 0.0,
+        "TiltAboutYCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "TiltAboutZ": 0.0,
+        "TiltAboutZCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Type": "ToroidalSurface",
+        "TypeData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCETypeTab",
+        "TypeName": "Toroidal面",
+        "VolumePhysicsData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEVolumePhysicsTab",
+        "XPosition": 0.0,
+        "XPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "YPosition": 6.0,
+        "YPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "ZPosition": 0.0,
+        "ZPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell"
+      },
+      "parameters": {
+        "CoeffYPower10": 0.0,
+        "CoeffYPower10Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CoeffYPower12": 0.0,
+        "CoeffYPower12Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CoeffYPower14": 0.0,
+        "CoeffYPower14Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CoeffYPower2": 0.0,
+        "CoeffYPower2Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CoeffYPower4": 0.0,
+        "CoeffYPower4Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CoeffYPower6": 0.0,
+        "CoeffYPower6Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CoeffYPower8": 0.0,
+        "CoeffYPower8Cell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Conic": 0.0,
+        "ConicCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Id": 6,
+        "IsValid": true,
+        "Par1": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par10": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par100": {
+          "exception": "ArgumentException"
+        },
+        "Par101": {
+          "exception": "ArgumentException"
+        },
+        "Par102": {
+          "exception": "ArgumentException"
+        },
+        "Par103": {
+          "exception": "ArgumentException"
+        },
+        "Par104": {
+          "exception": "ArgumentException"
+        },
+        "Par105": {
+          "exception": "ArgumentException"
+        },
+        "Par106": {
+          "exception": "ArgumentException"
+        },
+        "Par107": {
+          "exception": "ArgumentException"
+        },
+        "Par108": {
+          "exception": "ArgumentException"
+        },
+        "Par109": {
+          "exception": "ArgumentException"
+        },
+        "Par11": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par110": {
+          "exception": "ArgumentException"
+        },
+        "Par111": {
+          "exception": "ArgumentException"
+        },
+        "Par112": {
+          "exception": "ArgumentException"
+        },
+        "Par113": {
+          "exception": "ArgumentException"
+        },
+        "Par114": {
+          "exception": "ArgumentException"
+        },
+        "Par115": {
+          "exception": "ArgumentException"
+        },
+        "Par116": {
+          "exception": "ArgumentException"
+        },
+        "Par117": {
+          "exception": "ArgumentException"
+        },
+        "Par118": {
+          "exception": "ArgumentException"
+        },
+        "Par119": {
+          "exception": "ArgumentException"
+        },
+        "Par12": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par120": {
+          "exception": "ArgumentException"
+        },
+        "Par121": {
+          "exception": "ArgumentException"
+        },
+        "Par122": {
+          "exception": "ArgumentException"
+        },
+        "Par123": {
+          "exception": "ArgumentException"
+        },
+        "Par124": {
+          "exception": "ArgumentException"
+        },
+        "Par125": {
+          "exception": "ArgumentException"
+        },
+        "Par126": {
+          "exception": "ArgumentException"
+        },
+        "Par127": {
+          "exception": "ArgumentException"
+        },
+        "Par128": {
+          "exception": "ArgumentException"
+        },
+        "Par129": {
+          "exception": "ArgumentException"
+        },
+        "Par13": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par130": {
+          "exception": "ArgumentException"
+        },
+        "Par131": {
+          "exception": "ArgumentException"
+        },
+        "Par132": {
+          "exception": "ArgumentException"
+        },
+        "Par133": {
+          "exception": "ArgumentException"
+        },
+        "Par134": {
+          "exception": "ArgumentException"
+        },
+        "Par135": {
+          "exception": "ArgumentException"
+        },
+        "Par136": {
+          "exception": "ArgumentException"
+        },
+        "Par137": {
+          "exception": "ArgumentException"
+        },
+        "Par138": {
+          "exception": "ArgumentException"
+        },
+        "Par139": {
+          "exception": "ArgumentException"
+        },
+        "Par14": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par140": {
+          "exception": "ArgumentException"
+        },
+        "Par141": {
+          "exception": "ArgumentException"
+        },
+        "Par142": {
+          "exception": "ArgumentException"
+        },
+        "Par143": {
+          "exception": "ArgumentException"
+        },
+        "Par144": {
+          "exception": "ArgumentException"
+        },
+        "Par145": {
+          "exception": "ArgumentException"
+        },
+        "Par146": {
+          "exception": "ArgumentException"
+        },
+        "Par147": {
+          "exception": "ArgumentException"
+        },
+        "Par148": {
+          "exception": "ArgumentException"
+        },
+        "Par149": {
+          "exception": "ArgumentException"
+        },
+        "Par15": {
+          "exception": "ArgumentException"
+        },
+        "Par150": {
+          "exception": "ArgumentException"
+        },
+        "Par151": {
+          "exception": "ArgumentException"
+        },
+        "Par152": {
+          "exception": "ArgumentException"
+        },
+        "Par153": {
+          "exception": "ArgumentException"
+        },
+        "Par154": {
+          "exception": "ArgumentException"
+        },
+        "Par155": {
+          "exception": "ArgumentException"
+        },
+        "Par156": {
+          "exception": "ArgumentException"
+        },
+        "Par157": {
+          "exception": "ArgumentException"
+        },
+        "Par158": {
+          "exception": "ArgumentException"
+        },
+        "Par159": {
+          "exception": "ArgumentException"
+        },
+        "Par16": {
+          "exception": "ArgumentException"
+        },
+        "Par160": {
+          "exception": "ArgumentException"
+        },
+        "Par161": {
+          "exception": "ArgumentException"
+        },
+        "Par162": {
+          "exception": "ArgumentException"
+        },
+        "Par163": {
+          "exception": "ArgumentException"
+        },
+        "Par164": {
+          "exception": "ArgumentException"
+        },
+        "Par165": {
+          "exception": "ArgumentException"
+        },
+        "Par166": {
+          "exception": "ArgumentException"
+        },
+        "Par167": {
+          "exception": "ArgumentException"
+        },
+        "Par168": {
+          "exception": "ArgumentException"
+        },
+        "Par169": {
+          "exception": "ArgumentException"
+        },
+        "Par17": {
+          "exception": "ArgumentException"
+        },
+        "Par170": {
+          "exception": "ArgumentException"
+        },
+        "Par171": {
+          "exception": "ArgumentException"
+        },
+        "Par172": {
+          "exception": "ArgumentException"
+        },
+        "Par173": {
+          "exception": "ArgumentException"
+        },
+        "Par174": {
+          "exception": "ArgumentException"
+        },
+        "Par175": {
+          "exception": "ArgumentException"
+        },
+        "Par176": {
+          "exception": "ArgumentException"
+        },
+        "Par177": {
+          "exception": "ArgumentException"
+        },
+        "Par178": {
+          "exception": "ArgumentException"
+        },
+        "Par179": {
+          "exception": "ArgumentException"
+        },
+        "Par18": {
+          "exception": "ArgumentException"
+        },
+        "Par180": {
+          "exception": "ArgumentException"
+        },
+        "Par181": {
+          "exception": "ArgumentException"
+        },
+        "Par182": {
+          "exception": "ArgumentException"
+        },
+        "Par183": {
+          "exception": "ArgumentException"
+        },
+        "Par184": {
+          "exception": "ArgumentException"
+        },
+        "Par185": {
+          "exception": "ArgumentException"
+        },
+        "Par186": {
+          "exception": "ArgumentException"
+        },
+        "Par187": {
+          "exception": "ArgumentException"
+        },
+        "Par188": {
+          "exception": "ArgumentException"
+        },
+        "Par189": {
+          "exception": "ArgumentException"
+        },
+        "Par19": {
+          "exception": "ArgumentException"
+        },
+        "Par190": {
+          "exception": "ArgumentException"
+        },
+        "Par191": {
+          "exception": "ArgumentException"
+        },
+        "Par192": {
+          "exception": "ArgumentException"
+        },
+        "Par193": {
+          "exception": "ArgumentException"
+        },
+        "Par194": {
+          "exception": "ArgumentException"
+        },
+        "Par195": {
+          "exception": "ArgumentException"
+        },
+        "Par196": {
+          "exception": "ArgumentException"
+        },
+        "Par197": {
+          "exception": "ArgumentException"
+        },
+        "Par198": {
+          "exception": "ArgumentException"
+        },
+        "Par199": {
+          "exception": "ArgumentException"
+        },
+        "Par2": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par20": {
+          "exception": "ArgumentException"
+        },
+        "Par200": {
+          "exception": "ArgumentException"
+        },
+        "Par201": {
+          "exception": "ArgumentException"
+        },
+        "Par202": {
+          "exception": "ArgumentException"
+        },
+        "Par203": {
+          "exception": "ArgumentException"
+        },
+        "Par204": {
+          "exception": "ArgumentException"
+        },
+        "Par205": {
+          "exception": "ArgumentException"
+        },
+        "Par206": {
+          "exception": "ArgumentException"
+        },
+        "Par207": {
+          "exception": "ArgumentException"
+        },
+        "Par208": {
+          "exception": "ArgumentException"
+        },
+        "Par209": {
+          "exception": "ArgumentException"
+        },
+        "Par21": {
+          "exception": "ArgumentException"
+        },
+        "Par210": {
+          "exception": "ArgumentException"
+        },
+        "Par211": {
+          "exception": "ArgumentException"
+        },
+        "Par212": {
+          "exception": "ArgumentException"
+        },
+        "Par213": {
+          "exception": "ArgumentException"
+        },
+        "Par214": {
+          "exception": "ArgumentException"
+        },
+        "Par215": {
+          "exception": "ArgumentException"
+        },
+        "Par216": {
+          "exception": "ArgumentException"
+        },
+        "Par217": {
+          "exception": "ArgumentException"
+        },
+        "Par218": {
+          "exception": "ArgumentException"
+        },
+        "Par219": {
+          "exception": "ArgumentException"
+        },
+        "Par22": {
+          "exception": "ArgumentException"
+        },
+        "Par220": {
+          "exception": "ArgumentException"
+        },
+        "Par221": {
+          "exception": "ArgumentException"
+        },
+        "Par222": {
+          "exception": "ArgumentException"
+        },
+        "Par223": {
+          "exception": "ArgumentException"
+        },
+        "Par224": {
+          "exception": "ArgumentException"
+        },
+        "Par225": {
+          "exception": "ArgumentException"
+        },
+        "Par226": {
+          "exception": "ArgumentException"
+        },
+        "Par227": {
+          "exception": "ArgumentException"
+        },
+        "Par228": {
+          "exception": "ArgumentException"
+        },
+        "Par229": {
+          "exception": "ArgumentException"
+        },
+        "Par23": {
+          "exception": "ArgumentException"
+        },
+        "Par230": {
+          "exception": "ArgumentException"
+        },
+        "Par231": {
+          "exception": "ArgumentException"
+        },
+        "Par232": {
+          "exception": "ArgumentException"
+        },
+        "Par233": {
+          "exception": "ArgumentException"
+        },
+        "Par234": {
+          "exception": "ArgumentException"
+        },
+        "Par235": {
+          "exception": "ArgumentException"
+        },
+        "Par236": {
+          "exception": "ArgumentException"
+        },
+        "Par237": {
+          "exception": "ArgumentException"
+        },
+        "Par238": {
+          "exception": "ArgumentException"
+        },
+        "Par239": {
+          "exception": "ArgumentException"
+        },
+        "Par24": {
+          "exception": "ArgumentException"
+        },
+        "Par240": {
+          "exception": "ArgumentException"
+        },
+        "Par241": {
+          "exception": "ArgumentException"
+        },
+        "Par242": {
+          "exception": "ArgumentException"
+        },
+        "Par243": {
+          "exception": "ArgumentException"
+        },
+        "Par244": {
+          "exception": "ArgumentException"
+        },
+        "Par245": {
+          "exception": "ArgumentException"
+        },
+        "Par246": {
+          "exception": "ArgumentException"
+        },
+        "Par247": {
+          "exception": "ArgumentException"
+        },
+        "Par248": {
+          "exception": "ArgumentException"
+        },
+        "Par249": {
+          "exception": "ArgumentException"
+        },
+        "Par25": {
+          "exception": "ArgumentException"
+        },
+        "Par250": {
+          "exception": "ArgumentException"
+        },
+        "Par26": {
+          "exception": "ArgumentException"
+        },
+        "Par27": {
+          "exception": "ArgumentException"
+        },
+        "Par28": {
+          "exception": "ArgumentException"
+        },
+        "Par29": {
+          "exception": "ArgumentException"
+        },
+        "Par3": {
+          "exception": "ArgumentException"
+        },
+        "Par30": {
+          "exception": "ArgumentException"
+        },
+        "Par31": {
+          "exception": "ArgumentException"
+        },
+        "Par32": {
+          "exception": "ArgumentException"
+        },
+        "Par33": {
+          "exception": "ArgumentException"
+        },
+        "Par34": {
+          "exception": "ArgumentException"
+        },
+        "Par35": {
+          "exception": "ArgumentException"
+        },
+        "Par36": {
+          "exception": "ArgumentException"
+        },
+        "Par37": {
+          "exception": "ArgumentException"
+        },
+        "Par38": {
+          "exception": "ArgumentException"
+        },
+        "Par39": {
+          "exception": "ArgumentException"
+        },
+        "Par4": {
+          "exception": "ArgumentException"
+        },
+        "Par40": {
+          "exception": "ArgumentException"
+        },
+        "Par41": {
+          "exception": "ArgumentException"
+        },
+        "Par42": {
+          "exception": "ArgumentException"
+        },
+        "Par43": {
+          "exception": "ArgumentException"
+        },
+        "Par44": {
+          "exception": "ArgumentException"
+        },
+        "Par45": {
+          "exception": "ArgumentException"
+        },
+        "Par46": {
+          "exception": "ArgumentException"
+        },
+        "Par47": {
+          "exception": "ArgumentException"
+        },
+        "Par48": {
+          "exception": "ArgumentException"
+        },
+        "Par49": {
+          "exception": "ArgumentException"
+        },
+        "Par5": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par50": {
+          "exception": "ArgumentException"
+        },
+        "Par51": {
+          "exception": "ArgumentException"
+        },
+        "Par52": {
+          "exception": "ArgumentException"
+        },
+        "Par53": {
+          "exception": "ArgumentException"
+        },
+        "Par54": {
+          "exception": "ArgumentException"
+        },
+        "Par55": {
+          "exception": "ArgumentException"
+        },
+        "Par56": {
+          "exception": "ArgumentException"
+        },
+        "Par57": {
+          "exception": "ArgumentException"
+        },
+        "Par58": {
+          "exception": "ArgumentException"
+        },
+        "Par59": {
+          "exception": "ArgumentException"
+        },
+        "Par6": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par60": {
+          "exception": "ArgumentException"
+        },
+        "Par61": {
+          "exception": "ArgumentException"
+        },
+        "Par62": {
+          "exception": "ArgumentException"
+        },
+        "Par63": {
+          "exception": "ArgumentException"
+        },
+        "Par64": {
+          "exception": "ArgumentException"
+        },
+        "Par65": {
+          "exception": "ArgumentException"
+        },
+        "Par66": {
+          "exception": "ArgumentException"
+        },
+        "Par67": {
+          "exception": "ArgumentException"
+        },
+        "Par68": {
+          "exception": "ArgumentException"
+        },
+        "Par69": {
+          "exception": "ArgumentException"
+        },
+        "Par7": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par70": {
+          "exception": "ArgumentException"
+        },
+        "Par71": {
+          "exception": "ArgumentException"
+        },
+        "Par72": {
+          "exception": "ArgumentException"
+        },
+        "Par73": {
+          "exception": "ArgumentException"
+        },
+        "Par74": {
+          "exception": "ArgumentException"
+        },
+        "Par75": {
+          "exception": "ArgumentException"
+        },
+        "Par76": {
+          "exception": "ArgumentException"
+        },
+        "Par77": {
+          "exception": "ArgumentException"
+        },
+        "Par78": {
+          "exception": "ArgumentException"
+        },
+        "Par79": {
+          "exception": "ArgumentException"
+        },
+        "Par8": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par80": {
+          "exception": "ArgumentException"
+        },
+        "Par81": {
+          "exception": "ArgumentException"
+        },
+        "Par82": {
+          "exception": "ArgumentException"
+        },
+        "Par83": {
+          "exception": "ArgumentException"
+        },
+        "Par84": {
+          "exception": "ArgumentException"
+        },
+        "Par85": {
+          "exception": "ArgumentException"
+        },
+        "Par86": {
+          "exception": "ArgumentException"
+        },
+        "Par87": {
+          "exception": "ArgumentException"
+        },
+        "Par88": {
+          "exception": "ArgumentException"
+        },
+        "Par89": {
+          "exception": "ArgumentException"
+        },
+        "Par9": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par90": {
+          "exception": "ArgumentException"
+        },
+        "Par91": {
+          "exception": "ArgumentException"
+        },
+        "Par92": {
+          "exception": "ArgumentException"
+        },
+        "Par93": {
+          "exception": "ArgumentException"
+        },
+        "Par94": {
+          "exception": "ArgumentException"
+        },
+        "Par95": {
+          "exception": "ArgumentException"
+        },
+        "Par96": {
+          "exception": "ArgumentException"
+        },
+        "Par97": {
+          "exception": "ArgumentException"
+        },
+        "Par98": {
+          "exception": "ArgumentException"
+        },
+        "Par99": {
+          "exception": "ArgumentException"
+        },
+        "Radius": 0.0,
+        "RadiusCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "RotationR": 2.0,
+        "RotationRCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Row": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCERow",
+        "Type": "ToroidalSurface",
+        "XHalfWidth": 1.9,
+        "XHalfWidthCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "YHalfWidth": 10.0,
+        "YHalfWidthCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell"
+      },
+      "description": []
+    },
+    "5": {
+      "info": {
+        "Bookmark": "",
+        "CADData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECADTab",
+        "CoatScatterData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECoatScatterTab",
+        "Comment": "",
+        "CommentCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CurrentTypeSettings": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_ObjectTypeSettings",
+        "DiffractionData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDiffractionTab",
+        "DrawData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDrawTab",
+        "Editor": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCE",
+        "IndexData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEIndexTab",
+        "InsideOf": 0,
+        "InsideOfCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "IsActive": true,
+        "IsValidRow": true,
+        "Material": "",
+        "MaterialCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "ObjectData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_DetectorVolumeObject",
+        "ObjectId": 7,
+        "ObjectNumber": 5,
+        "RefObject": 0,
+        "RefObjectCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "RowIndex": 4,
+        "RowTypeName": "体探测器",
+        "ScatterToData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEScatterToTab",
+        "SourcesData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCESourcesTab",
+        "TiltAboutX": 0.0,
+        "TiltAboutXCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "TiltAboutY": 0.0,
+        "TiltAboutYCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "TiltAboutZ": 0.0,
+        "TiltAboutZCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Type": "DetectorVolume",
+        "TypeData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCETypeTab",
+        "TypeName": "体探测器",
+        "VolumePhysicsData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEVolumePhysicsTab",
+        "XPosition": 0.0,
+        "XPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "YPosition": 0.0,
+        "YPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "ZPosition": 0.0,
+        "ZPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell"
+      },
+      "parameters": {
+        "Id": 7,
+        "IsValid": true,
+        "NumberXPixels": 101,
+        "NumberXPixelsCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "NumberYPixels": 101,
+        "NumberYPixelsCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "NumberZPixels": 25,
+        "NumberZPixelsCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par1": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par10": {
+          "exception": "ArgumentException"
+        },
+        "Par100": {
+          "exception": "ArgumentException"
+        },
+        "Par101": {
+          "exception": "ArgumentException"
+        },
+        "Par102": {
+          "exception": "ArgumentException"
+        },
+        "Par103": {
+          "exception": "ArgumentException"
+        },
+        "Par104": {
+          "exception": "ArgumentException"
+        },
+        "Par105": {
+          "exception": "ArgumentException"
+        },
+        "Par106": {
+          "exception": "ArgumentException"
+        },
+        "Par107": {
+          "exception": "ArgumentException"
+        },
+        "Par108": {
+          "exception": "ArgumentException"
+        },
+        "Par109": {
+          "exception": "ArgumentException"
+        },
+        "Par11": {
+          "exception": "ArgumentException"
+        },
+        "Par110": {
+          "exception": "ArgumentException"
+        },
+        "Par111": {
+          "exception": "ArgumentException"
+        },
+        "Par112": {
+          "exception": "ArgumentException"
+        },
+        "Par113": {
+          "exception": "ArgumentException"
+        },
+        "Par114": {
+          "exception": "ArgumentException"
+        },
+        "Par115": {
+          "exception": "ArgumentException"
+        },
+        "Par116": {
+          "exception": "ArgumentException"
+        },
+        "Par117": {
+          "exception": "ArgumentException"
+        },
+        "Par118": {
+          "exception": "ArgumentException"
+        },
+        "Par119": {
+          "exception": "ArgumentException"
+        },
+        "Par12": {
+          "exception": "ArgumentException"
+        },
+        "Par120": {
+          "exception": "ArgumentException"
+        },
+        "Par121": {
+          "exception": "ArgumentException"
+        },
+        "Par122": {
+          "exception": "ArgumentException"
+        },
+        "Par123": {
+          "exception": "ArgumentException"
+        },
+        "Par124": {
+          "exception": "ArgumentException"
+        },
+        "Par125": {
+          "exception": "ArgumentException"
+        },
+        "Par126": {
+          "exception": "ArgumentException"
+        },
+        "Par127": {
+          "exception": "ArgumentException"
+        },
+        "Par128": {
+          "exception": "ArgumentException"
+        },
+        "Par129": {
+          "exception": "ArgumentException"
+        },
+        "Par13": {
+          "exception": "ArgumentException"
+        },
+        "Par130": {
+          "exception": "ArgumentException"
+        },
+        "Par131": {
+          "exception": "ArgumentException"
+        },
+        "Par132": {
+          "exception": "ArgumentException"
+        },
+        "Par133": {
+          "exception": "ArgumentException"
+        },
+        "Par134": {
+          "exception": "ArgumentException"
+        },
+        "Par135": {
+          "exception": "ArgumentException"
+        },
+        "Par136": {
+          "exception": "ArgumentException"
+        },
+        "Par137": {
+          "exception": "ArgumentException"
+        },
+        "Par138": {
+          "exception": "ArgumentException"
+        },
+        "Par139": {
+          "exception": "ArgumentException"
+        },
+        "Par14": {
+          "exception": "ArgumentException"
+        },
+        "Par140": {
+          "exception": "ArgumentException"
+        },
+        "Par141": {
+          "exception": "ArgumentException"
+        },
+        "Par142": {
+          "exception": "ArgumentException"
+        },
+        "Par143": {
+          "exception": "ArgumentException"
+        },
+        "Par144": {
+          "exception": "ArgumentException"
+        },
+        "Par145": {
+          "exception": "ArgumentException"
+        },
+        "Par146": {
+          "exception": "ArgumentException"
+        },
+        "Par147": {
+          "exception": "ArgumentException"
+        },
+        "Par148": {
+          "exception": "ArgumentException"
+        },
+        "Par149": {
+          "exception": "ArgumentException"
+        },
+        "Par15": {
+          "exception": "ArgumentException"
+        },
+        "Par150": {
+          "exception": "ArgumentException"
+        },
+        "Par151": {
+          "exception": "ArgumentException"
+        },
+        "Par152": {
+          "exception": "ArgumentException"
+        },
+        "Par153": {
+          "exception": "ArgumentException"
+        },
+        "Par154": {
+          "exception": "ArgumentException"
+        },
+        "Par155": {
+          "exception": "ArgumentException"
+        },
+        "Par156": {
+          "exception": "ArgumentException"
+        },
+        "Par157": {
+          "exception": "ArgumentException"
+        },
+        "Par158": {
+          "exception": "ArgumentException"
+        },
+        "Par159": {
+          "exception": "ArgumentException"
+        },
+        "Par16": {
+          "exception": "ArgumentException"
+        },
+        "Par160": {
+          "exception": "ArgumentException"
+        },
+        "Par161": {
+          "exception": "ArgumentException"
+        },
+        "Par162": {
+          "exception": "ArgumentException"
+        },
+        "Par163": {
+          "exception": "ArgumentException"
+        },
+        "Par164": {
+          "exception": "ArgumentException"
+        },
+        "Par165": {
+          "exception": "ArgumentException"
+        },
+        "Par166": {
+          "exception": "ArgumentException"
+        },
+        "Par167": {
+          "exception": "ArgumentException"
+        },
+        "Par168": {
+          "exception": "ArgumentException"
+        },
+        "Par169": {
+          "exception": "ArgumentException"
+        },
+        "Par17": {
+          "exception": "ArgumentException"
+        },
+        "Par170": {
+          "exception": "ArgumentException"
+        },
+        "Par171": {
+          "exception": "ArgumentException"
+        },
+        "Par172": {
+          "exception": "ArgumentException"
+        },
+        "Par173": {
+          "exception": "ArgumentException"
+        },
+        "Par174": {
+          "exception": "ArgumentException"
+        },
+        "Par175": {
+          "exception": "ArgumentException"
+        },
+        "Par176": {
+          "exception": "ArgumentException"
+        },
+        "Par177": {
+          "exception": "ArgumentException"
+        },
+        "Par178": {
+          "exception": "ArgumentException"
+        },
+        "Par179": {
+          "exception": "ArgumentException"
+        },
+        "Par18": {
+          "exception": "ArgumentException"
+        },
+        "Par180": {
+          "exception": "ArgumentException"
+        },
+        "Par181": {
+          "exception": "ArgumentException"
+        },
+        "Par182": {
+          "exception": "ArgumentException"
+        },
+        "Par183": {
+          "exception": "ArgumentException"
+        },
+        "Par184": {
+          "exception": "ArgumentException"
+        },
+        "Par185": {
+          "exception": "ArgumentException"
+        },
+        "Par186": {
+          "exception": "ArgumentException"
+        },
+        "Par187": {
+          "exception": "ArgumentException"
+        },
+        "Par188": {
+          "exception": "ArgumentException"
+        },
+        "Par189": {
+          "exception": "ArgumentException"
+        },
+        "Par19": {
+          "exception": "ArgumentException"
+        },
+        "Par190": {
+          "exception": "ArgumentException"
+        },
+        "Par191": {
+          "exception": "ArgumentException"
+        },
+        "Par192": {
+          "exception": "ArgumentException"
+        },
+        "Par193": {
+          "exception": "ArgumentException"
+        },
+        "Par194": {
+          "exception": "ArgumentException"
+        },
+        "Par195": {
+          "exception": "ArgumentException"
+        },
+        "Par196": {
+          "exception": "ArgumentException"
+        },
+        "Par197": {
+          "exception": "ArgumentException"
+        },
+        "Par198": {
+          "exception": "ArgumentException"
+        },
+        "Par199": {
+          "exception": "ArgumentException"
+        },
+        "Par2": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par20": {
+          "exception": "ArgumentException"
+        },
+        "Par200": {
+          "exception": "ArgumentException"
+        },
+        "Par201": {
+          "exception": "ArgumentException"
+        },
+        "Par202": {
+          "exception": "ArgumentException"
+        },
+        "Par203": {
+          "exception": "ArgumentException"
+        },
+        "Par204": {
+          "exception": "ArgumentException"
+        },
+        "Par205": {
+          "exception": "ArgumentException"
+        },
+        "Par206": {
+          "exception": "ArgumentException"
+        },
+        "Par207": {
+          "exception": "ArgumentException"
+        },
+        "Par208": {
+          "exception": "ArgumentException"
+        },
+        "Par209": {
+          "exception": "ArgumentException"
+        },
+        "Par21": {
+          "exception": "ArgumentException"
+        },
+        "Par210": {
+          "exception": "ArgumentException"
+        },
+        "Par211": {
+          "exception": "ArgumentException"
+        },
+        "Par212": {
+          "exception": "ArgumentException"
+        },
+        "Par213": {
+          "exception": "ArgumentException"
+        },
+        "Par214": {
+          "exception": "ArgumentException"
+        },
+        "Par215": {
+          "exception": "ArgumentException"
+        },
+        "Par216": {
+          "exception": "ArgumentException"
+        },
+        "Par217": {
+          "exception": "ArgumentException"
+        },
+        "Par218": {
+          "exception": "ArgumentException"
+        },
+        "Par219": {
+          "exception": "ArgumentException"
+        },
+        "Par22": {
+          "exception": "ArgumentException"
+        },
+        "Par220": {
+          "exception": "ArgumentException"
+        },
+        "Par221": {
+          "exception": "ArgumentException"
+        },
+        "Par222": {
+          "exception": "ArgumentException"
+        },
+        "Par223": {
+          "exception": "ArgumentException"
+        },
+        "Par224": {
+          "exception": "ArgumentException"
+        },
+        "Par225": {
+          "exception": "ArgumentException"
+        },
+        "Par226": {
+          "exception": "ArgumentException"
+        },
+        "Par227": {
+          "exception": "ArgumentException"
+        },
+        "Par228": {
+          "exception": "ArgumentException"
+        },
+        "Par229": {
+          "exception": "ArgumentException"
+        },
+        "Par23": {
+          "exception": "ArgumentException"
+        },
+        "Par230": {
+          "exception": "ArgumentException"
+        },
+        "Par231": {
+          "exception": "ArgumentException"
+        },
+        "Par232": {
+          "exception": "ArgumentException"
+        },
+        "Par233": {
+          "exception": "ArgumentException"
+        },
+        "Par234": {
+          "exception": "ArgumentException"
+        },
+        "Par235": {
+          "exception": "ArgumentException"
+        },
+        "Par236": {
+          "exception": "ArgumentException"
+        },
+        "Par237": {
+          "exception": "ArgumentException"
+        },
+        "Par238": {
+          "exception": "ArgumentException"
+        },
+        "Par239": {
+          "exception": "ArgumentException"
+        },
+        "Par24": {
+          "exception": "ArgumentException"
+        },
+        "Par240": {
+          "exception": "ArgumentException"
+        },
+        "Par241": {
+          "exception": "ArgumentException"
+        },
+        "Par242": {
+          "exception": "ArgumentException"
+        },
+        "Par243": {
+          "exception": "ArgumentException"
+        },
+        "Par244": {
+          "exception": "ArgumentException"
+        },
+        "Par245": {
+          "exception": "ArgumentException"
+        },
+        "Par246": {
+          "exception": "ArgumentException"
+        },
+        "Par247": {
+          "exception": "ArgumentException"
+        },
+        "Par248": {
+          "exception": "ArgumentException"
+        },
+        "Par249": {
+          "exception": "ArgumentException"
+        },
+        "Par25": {
+          "exception": "ArgumentException"
+        },
+        "Par250": {
+          "exception": "ArgumentException"
+        },
+        "Par26": {
+          "exception": "ArgumentException"
+        },
+        "Par27": {
+          "exception": "ArgumentException"
+        },
+        "Par28": {
+          "exception": "ArgumentException"
+        },
+        "Par29": {
+          "exception": "ArgumentException"
+        },
+        "Par3": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par30": {
+          "exception": "ArgumentException"
+        },
+        "Par31": {
+          "exception": "ArgumentException"
+        },
+        "Par32": {
+          "exception": "ArgumentException"
+        },
+        "Par33": {
+          "exception": "ArgumentException"
+        },
+        "Par34": {
+          "exception": "ArgumentException"
+        },
+        "Par35": {
+          "exception": "ArgumentException"
+        },
+        "Par36": {
+          "exception": "ArgumentException"
+        },
+        "Par37": {
+          "exception": "ArgumentException"
+        },
+        "Par38": {
+          "exception": "ArgumentException"
+        },
+        "Par39": {
+          "exception": "ArgumentException"
+        },
+        "Par4": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par40": {
+          "exception": "ArgumentException"
+        },
+        "Par41": {
+          "exception": "ArgumentException"
+        },
+        "Par42": {
+          "exception": "ArgumentException"
+        },
+        "Par43": {
+          "exception": "ArgumentException"
+        },
+        "Par44": {
+          "exception": "ArgumentException"
+        },
+        "Par45": {
+          "exception": "ArgumentException"
+        },
+        "Par46": {
+          "exception": "ArgumentException"
+        },
+        "Par47": {
+          "exception": "ArgumentException"
+        },
+        "Par48": {
+          "exception": "ArgumentException"
+        },
+        "Par49": {
+          "exception": "ArgumentException"
+        },
+        "Par5": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par50": {
+          "exception": "ArgumentException"
+        },
+        "Par51": {
+          "exception": "ArgumentException"
+        },
+        "Par52": {
+          "exception": "ArgumentException"
+        },
+        "Par53": {
+          "exception": "ArgumentException"
+        },
+        "Par54": {
+          "exception": "ArgumentException"
+        },
+        "Par55": {
+          "exception": "ArgumentException"
+        },
+        "Par56": {
+          "exception": "ArgumentException"
+        },
+        "Par57": {
+          "exception": "ArgumentException"
+        },
+        "Par58": {
+          "exception": "ArgumentException"
+        },
+        "Par59": {
+          "exception": "ArgumentException"
+        },
+        "Par6": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par60": {
+          "exception": "ArgumentException"
+        },
+        "Par61": {
+          "exception": "ArgumentException"
+        },
+        "Par62": {
+          "exception": "ArgumentException"
+        },
+        "Par63": {
+          "exception": "ArgumentException"
+        },
+        "Par64": {
+          "exception": "ArgumentException"
+        },
+        "Par65": {
+          "exception": "ArgumentException"
+        },
+        "Par66": {
+          "exception": "ArgumentException"
+        },
+        "Par67": {
+          "exception": "ArgumentException"
+        },
+        "Par68": {
+          "exception": "ArgumentException"
+        },
+        "Par69": {
+          "exception": "ArgumentException"
+        },
+        "Par7": {
+          "exception": "ArgumentException"
+        },
+        "Par70": {
+          "exception": "ArgumentException"
+        },
+        "Par71": {
+          "exception": "ArgumentException"
+        },
+        "Par72": {
+          "exception": "ArgumentException"
+        },
+        "Par73": {
+          "exception": "ArgumentException"
+        },
+        "Par74": {
+          "exception": "ArgumentException"
+        },
+        "Par75": {
+          "exception": "ArgumentException"
+        },
+        "Par76": {
+          "exception": "ArgumentException"
+        },
+        "Par77": {
+          "exception": "ArgumentException"
+        },
+        "Par78": {
+          "exception": "ArgumentException"
+        },
+        "Par79": {
+          "exception": "ArgumentException"
+        },
+        "Par8": {
+          "exception": "ArgumentException"
+        },
+        "Par80": {
+          "exception": "ArgumentException"
+        },
+        "Par81": {
+          "exception": "ArgumentException"
+        },
+        "Par82": {
+          "exception": "ArgumentException"
+        },
+        "Par83": {
+          "exception": "ArgumentException"
+        },
+        "Par84": {
+          "exception": "ArgumentException"
+        },
+        "Par85": {
+          "exception": "ArgumentException"
+        },
+        "Par86": {
+          "exception": "ArgumentException"
+        },
+        "Par87": {
+          "exception": "ArgumentException"
+        },
+        "Par88": {
+          "exception": "ArgumentException"
+        },
+        "Par89": {
+          "exception": "ArgumentException"
+        },
+        "Par9": {
+          "exception": "ArgumentException"
+        },
+        "Par90": {
+          "exception": "ArgumentException"
+        },
+        "Par91": {
+          "exception": "ArgumentException"
+        },
+        "Par92": {
+          "exception": "ArgumentException"
+        },
+        "Par93": {
+          "exception": "ArgumentException"
+        },
+        "Par94": {
+          "exception": "ArgumentException"
+        },
+        "Par95": {
+          "exception": "ArgumentException"
+        },
+        "Par96": {
+          "exception": "ArgumentException"
+        },
+        "Par97": {
+          "exception": "ArgumentException"
+        },
+        "Par98": {
+          "exception": "ArgumentException"
+        },
+        "Par99": {
+          "exception": "ArgumentException"
+        },
+        "Row": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCERow",
+        "Type": "DetectorVolume",
+        "XHalfWidth": 1.2,
+        "XHalfWidthCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "YHalfWidth": 1.2,
+        "YHalfWidthCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "ZHalfWidth": 10.0,
+        "ZHalfWidthCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell"
+      },
+      "description": []
+    },
+    "6": {
+      "info": {
+        "Bookmark": "",
+        "CADData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECADTab",
+        "CoatScatterData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECoatScatterTab",
+        "Comment": "",
+        "CommentCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "CurrentTypeSettings": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_ObjectTypeSettings",
+        "DiffractionData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDiffractionTab",
+        "DrawData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDrawTab",
+        "Editor": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCE",
+        "IndexData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEIndexTab",
+        "InsideOf": 5,
+        "InsideOfCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "IsActive": true,
+        "IsValidRow": true,
+        "Material": "BK7",
+        "MaterialCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "ObjectData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_CylinderVolumeObject",
+        "ObjectId": 8,
+        "ObjectNumber": 6,
+        "RefObject": 0,
+        "RefObjectCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "RowIndex": 5,
+        "RowTypeName": "圆柱体",
+        "ScatterToData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEScatterToTab",
+        "SourcesData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCESourcesTab",
+        "TiltAboutX": 0.0,
+        "TiltAboutXCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "TiltAboutY": 0.0,
+        "TiltAboutYCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "TiltAboutZ": 0.0,
+        "TiltAboutZCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Type": "CylinderVolume",
+        "TypeData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCETypeTab",
+        "TypeName": "圆柱体",
+        "VolumePhysicsData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEVolumePhysicsTab",
+        "XPosition": 0.0,
+        "XPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "YPosition": 0.0,
+        "YPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "ZPosition": -10.0,
+        "ZPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell"
+      },
+      "parameters": {
+        "BackR": 1.0,
+        "BackRCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "FrontR": 1.0,
+        "FrontRCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Id": 8,
+        "IsValid": true,
+        "Par1": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par10": {
+          "exception": "ArgumentException"
+        },
+        "Par100": {
+          "exception": "ArgumentException"
+        },
+        "Par101": {
+          "exception": "ArgumentException"
+        },
+        "Par102": {
+          "exception": "ArgumentException"
+        },
+        "Par103": {
+          "exception": "ArgumentException"
+        },
+        "Par104": {
+          "exception": "ArgumentException"
+        },
+        "Par105": {
+          "exception": "ArgumentException"
+        },
+        "Par106": {
+          "exception": "ArgumentException"
+        },
+        "Par107": {
+          "exception": "ArgumentException"
+        },
+        "Par108": {
+          "exception": "ArgumentException"
+        },
+        "Par109": {
+          "exception": "ArgumentException"
+        },
+        "Par11": {
+          "exception": "ArgumentException"
+        },
+        "Par110": {
+          "exception": "ArgumentException"
+        },
+        "Par111": {
+          "exception": "ArgumentException"
+        },
+        "Par112": {
+          "exception": "ArgumentException"
+        },
+        "Par113": {
+          "exception": "ArgumentException"
+        },
+        "Par114": {
+          "exception": "ArgumentException"
+        },
+        "Par115": {
+          "exception": "ArgumentException"
+        },
+        "Par116": {
+          "exception": "ArgumentException"
+        },
+        "Par117": {
+          "exception": "ArgumentException"
+        },
+        "Par118": {
+          "exception": "ArgumentException"
+        },
+        "Par119": {
+          "exception": "ArgumentException"
+        },
+        "Par12": {
+          "exception": "ArgumentException"
+        },
+        "Par120": {
+          "exception": "ArgumentException"
+        },
+        "Par121": {
+          "exception": "ArgumentException"
+        },
+        "Par122": {
+          "exception": "ArgumentException"
+        },
+        "Par123": {
+          "exception": "ArgumentException"
+        },
+        "Par124": {
+          "exception": "ArgumentException"
+        },
+        "Par125": {
+          "exception": "ArgumentException"
+        },
+        "Par126": {
+          "exception": "ArgumentException"
+        },
+        "Par127": {
+          "exception": "ArgumentException"
+        },
+        "Par128": {
+          "exception": "ArgumentException"
+        },
+        "Par129": {
+          "exception": "ArgumentException"
+        },
+        "Par13": {
+          "exception": "ArgumentException"
+        },
+        "Par130": {
+          "exception": "ArgumentException"
+        },
+        "Par131": {
+          "exception": "ArgumentException"
+        },
+        "Par132": {
+          "exception": "ArgumentException"
+        },
+        "Par133": {
+          "exception": "ArgumentException"
+        },
+        "Par134": {
+          "exception": "ArgumentException"
+        },
+        "Par135": {
+          "exception": "ArgumentException"
+        },
+        "Par136": {
+          "exception": "ArgumentException"
+        },
+        "Par137": {
+          "exception": "ArgumentException"
+        },
+        "Par138": {
+          "exception": "ArgumentException"
+        },
+        "Par139": {
+          "exception": "ArgumentException"
+        },
+        "Par14": {
+          "exception": "ArgumentException"
+        },
+        "Par140": {
+          "exception": "ArgumentException"
+        },
+        "Par141": {
+          "exception": "ArgumentException"
+        },
+        "Par142": {
+          "exception": "ArgumentException"
+        },
+        "Par143": {
+          "exception": "ArgumentException"
+        },
+        "Par144": {
+          "exception": "ArgumentException"
+        },
+        "Par145": {
+          "exception": "ArgumentException"
+        },
+        "Par146": {
+          "exception": "ArgumentException"
+        },
+        "Par147": {
+          "exception": "ArgumentException"
+        },
+        "Par148": {
+          "exception": "ArgumentException"
+        },
+        "Par149": {
+          "exception": "ArgumentException"
+        },
+        "Par15": {
+          "exception": "ArgumentException"
+        },
+        "Par150": {
+          "exception": "ArgumentException"
+        },
+        "Par151": {
+          "exception": "ArgumentException"
+        },
+        "Par152": {
+          "exception": "ArgumentException"
+        },
+        "Par153": {
+          "exception": "ArgumentException"
+        },
+        "Par154": {
+          "exception": "ArgumentException"
+        },
+        "Par155": {
+          "exception": "ArgumentException"
+        },
+        "Par156": {
+          "exception": "ArgumentException"
+        },
+        "Par157": {
+          "exception": "ArgumentException"
+        },
+        "Par158": {
+          "exception": "ArgumentException"
+        },
+        "Par159": {
+          "exception": "ArgumentException"
+        },
+        "Par16": {
+          "exception": "ArgumentException"
+        },
+        "Par160": {
+          "exception": "ArgumentException"
+        },
+        "Par161": {
+          "exception": "ArgumentException"
+        },
+        "Par162": {
+          "exception": "ArgumentException"
+        },
+        "Par163": {
+          "exception": "ArgumentException"
+        },
+        "Par164": {
+          "exception": "ArgumentException"
+        },
+        "Par165": {
+          "exception": "ArgumentException"
+        },
+        "Par166": {
+          "exception": "ArgumentException"
+        },
+        "Par167": {
+          "exception": "ArgumentException"
+        },
+        "Par168": {
+          "exception": "ArgumentException"
+        },
+        "Par169": {
+          "exception": "ArgumentException"
+        },
+        "Par17": {
+          "exception": "ArgumentException"
+        },
+        "Par170": {
+          "exception": "ArgumentException"
+        },
+        "Par171": {
+          "exception": "ArgumentException"
+        },
+        "Par172": {
+          "exception": "ArgumentException"
+        },
+        "Par173": {
+          "exception": "ArgumentException"
+        },
+        "Par174": {
+          "exception": "ArgumentException"
+        },
+        "Par175": {
+          "exception": "ArgumentException"
+        },
+        "Par176": {
+          "exception": "ArgumentException"
+        },
+        "Par177": {
+          "exception": "ArgumentException"
+        },
+        "Par178": {
+          "exception": "ArgumentException"
+        },
+        "Par179": {
+          "exception": "ArgumentException"
+        },
+        "Par18": {
+          "exception": "ArgumentException"
+        },
+        "Par180": {
+          "exception": "ArgumentException"
+        },
+        "Par181": {
+          "exception": "ArgumentException"
+        },
+        "Par182": {
+          "exception": "ArgumentException"
+        },
+        "Par183": {
+          "exception": "ArgumentException"
+        },
+        "Par184": {
+          "exception": "ArgumentException"
+        },
+        "Par185": {
+          "exception": "ArgumentException"
+        },
+        "Par186": {
+          "exception": "ArgumentException"
+        },
+        "Par187": {
+          "exception": "ArgumentException"
+        },
+        "Par188": {
+          "exception": "ArgumentException"
+        },
+        "Par189": {
+          "exception": "ArgumentException"
+        },
+        "Par19": {
+          "exception": "ArgumentException"
+        },
+        "Par190": {
+          "exception": "ArgumentException"
+        },
+        "Par191": {
+          "exception": "ArgumentException"
+        },
+        "Par192": {
+          "exception": "ArgumentException"
+        },
+        "Par193": {
+          "exception": "ArgumentException"
+        },
+        "Par194": {
+          "exception": "ArgumentException"
+        },
+        "Par195": {
+          "exception": "ArgumentException"
+        },
+        "Par196": {
+          "exception": "ArgumentException"
+        },
+        "Par197": {
+          "exception": "ArgumentException"
+        },
+        "Par198": {
+          "exception": "ArgumentException"
+        },
+        "Par199": {
+          "exception": "ArgumentException"
+        },
+        "Par2": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par20": {
+          "exception": "ArgumentException"
+        },
+        "Par200": {
+          "exception": "ArgumentException"
+        },
+        "Par201": {
+          "exception": "ArgumentException"
+        },
+        "Par202": {
+          "exception": "ArgumentException"
+        },
+        "Par203": {
+          "exception": "ArgumentException"
+        },
+        "Par204": {
+          "exception": "ArgumentException"
+        },
+        "Par205": {
+          "exception": "ArgumentException"
+        },
+        "Par206": {
+          "exception": "ArgumentException"
+        },
+        "Par207": {
+          "exception": "ArgumentException"
+        },
+        "Par208": {
+          "exception": "ArgumentException"
+        },
+        "Par209": {
+          "exception": "ArgumentException"
+        },
+        "Par21": {
+          "exception": "ArgumentException"
+        },
+        "Par210": {
+          "exception": "ArgumentException"
+        },
+        "Par211": {
+          "exception": "ArgumentException"
+        },
+        "Par212": {
+          "exception": "ArgumentException"
+        },
+        "Par213": {
+          "exception": "ArgumentException"
+        },
+        "Par214": {
+          "exception": "ArgumentException"
+        },
+        "Par215": {
+          "exception": "ArgumentException"
+        },
+        "Par216": {
+          "exception": "ArgumentException"
+        },
+        "Par217": {
+          "exception": "ArgumentException"
+        },
+        "Par218": {
+          "exception": "ArgumentException"
+        },
+        "Par219": {
+          "exception": "ArgumentException"
+        },
+        "Par22": {
+          "exception": "ArgumentException"
+        },
+        "Par220": {
+          "exception": "ArgumentException"
+        },
+        "Par221": {
+          "exception": "ArgumentException"
+        },
+        "Par222": {
+          "exception": "ArgumentException"
+        },
+        "Par223": {
+          "exception": "ArgumentException"
+        },
+        "Par224": {
+          "exception": "ArgumentException"
+        },
+        "Par225": {
+          "exception": "ArgumentException"
+        },
+        "Par226": {
+          "exception": "ArgumentException"
+        },
+        "Par227": {
+          "exception": "ArgumentException"
+        },
+        "Par228": {
+          "exception": "ArgumentException"
+        },
+        "Par229": {
+          "exception": "ArgumentException"
+        },
+        "Par23": {
+          "exception": "ArgumentException"
+        },
+        "Par230": {
+          "exception": "ArgumentException"
+        },
+        "Par231": {
+          "exception": "ArgumentException"
+        },
+        "Par232": {
+          "exception": "ArgumentException"
+        },
+        "Par233": {
+          "exception": "ArgumentException"
+        },
+        "Par234": {
+          "exception": "ArgumentException"
+        },
+        "Par235": {
+          "exception": "ArgumentException"
+        },
+        "Par236": {
+          "exception": "ArgumentException"
+        },
+        "Par237": {
+          "exception": "ArgumentException"
+        },
+        "Par238": {
+          "exception": "ArgumentException"
+        },
+        "Par239": {
+          "exception": "ArgumentException"
+        },
+        "Par24": {
+          "exception": "ArgumentException"
+        },
+        "Par240": {
+          "exception": "ArgumentException"
+        },
+        "Par241": {
+          "exception": "ArgumentException"
+        },
+        "Par242": {
+          "exception": "ArgumentException"
+        },
+        "Par243": {
+          "exception": "ArgumentException"
+        },
+        "Par244": {
+          "exception": "ArgumentException"
+        },
+        "Par245": {
+          "exception": "ArgumentException"
+        },
+        "Par246": {
+          "exception": "ArgumentException"
+        },
+        "Par247": {
+          "exception": "ArgumentException"
+        },
+        "Par248": {
+          "exception": "ArgumentException"
+        },
+        "Par249": {
+          "exception": "ArgumentException"
+        },
+        "Par25": {
+          "exception": "ArgumentException"
+        },
+        "Par250": {
+          "exception": "ArgumentException"
+        },
+        "Par26": {
+          "exception": "ArgumentException"
+        },
+        "Par27": {
+          "exception": "ArgumentException"
+        },
+        "Par28": {
+          "exception": "ArgumentException"
+        },
+        "Par29": {
+          "exception": "ArgumentException"
+        },
+        "Par3": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+        "Par30": {
+          "exception": "ArgumentException"
+        },
+        "Par31": {
+          "exception": "ArgumentException"
+        },
+        "Par32": {
+          "exception": "ArgumentException"
+        },
+        "Par33": {
+          "exception": "ArgumentException"
+        },
+        "Par34": {
+          "exception": "ArgumentException"
+        },
+        "Par35": {
+          "exception": "ArgumentException"
+        },
+        "Par36": {
+          "exception": "ArgumentException"
+        },
+        "Par37": {
+          "exception": "ArgumentException"
+        },
+        "Par38": {
+          "exception": "ArgumentException"
+        },
+        "Par39": {
+          "exception": "ArgumentException"
+        },
+        "Par4": {
+          "exception": "ArgumentException"
+        },
+        "Par40": {
+          "exception": "ArgumentException"
+        },
+        "Par41": {
+          "exception": "ArgumentException"
+        },
+        "Par42": {
+          "exception": "ArgumentException"
+        },
+        "Par43": {
+          "exception": "ArgumentException"
+        },
+        "Par44": {
+          "exception": "ArgumentException"
+        },
+        "Par45": {
+          "exception": "ArgumentException"
+        },
+        "Par46": {
+          "exception": "ArgumentException"
+        },
+        "Par47": {
+          "exception": "ArgumentException"
+        },
+        "Par48": {
+          "exception": "ArgumentException"
+        },
+        "Par49": {
+          "exception": "ArgumentException"
+        },
+        "Par5": {
+          "exception": "ArgumentException"
+        },
+        "Par50": {
+          "exception": "ArgumentException"
+        },
+        "Par51": {
+          "exception": "ArgumentException"
+        },
+        "Par52": {
+          "exception": "ArgumentException"
+        },
+        "Par53": {
+          "exception": "ArgumentException"
+        },
+        "Par54": {
+          "exception": "ArgumentException"
+        },
+        "Par55": {
+          "exception": "ArgumentException"
+        },
+        "Par56": {
+          "exception": "ArgumentException"
+        },
+        "Par57": {
+          "exception": "ArgumentException"
+        },
+        "Par58": {
+          "exception": "ArgumentException"
+        },
+        "Par59": {
+          "exception": "ArgumentException"
+        },
+        "Par6": {
+          "exception": "ArgumentException"
+        },
+        "Par60": {
+          "exception": "ArgumentException"
+        },
+        "Par61": {
+          "exception": "ArgumentException"
+        },
+        "Par62": {
+          "exception": "ArgumentException"
+        },
+        "Par63": {
+          "exception": "ArgumentException"
+        },
+        "Par64": {
+          "exception": "ArgumentException"
+        },
+        "Par65": {
+          "exception": "ArgumentException"
+        },
+        "Par66": {
+          "exception": "ArgumentException"
+        },
+        "Par67": {
+          "exception": "ArgumentException"
+        },
+        "Par68": {
+          "exception": "ArgumentException"
+        },
+        "Par69": {
+          "exception": "ArgumentException"
+        },
+        "Par7": {
+          "exception": "ArgumentException"
+        },
+        "Par70": {
+          "exception": "ArgumentException"
+        },
+        "Par71": {
+          "exception": "ArgumentException"
+        },
+        "Par72": {
+          "exception": "ArgumentException"
+        },
+        "Par73": {
+          "exception": "ArgumentException"
+        },
+        "Par74": {
+          "exception": "ArgumentException"
+        },
+        "Par75": {
+          "exception": "ArgumentException"
+        },
+        "Par76": {
+          "exception": "ArgumentException"
+        },
+        "Par77": {
+          "exception": "ArgumentException"
+        },
+        "Par78": {
+          "exception": "ArgumentException"
+        },
+        "Par79": {
+          "exception": "ArgumentException"
+        },
+        "Par8": {
+          "exception": "ArgumentException"
+        },
+        "Par80": {
+          "exception": "ArgumentException"
+        },
+        "Par81": {
+          "exception": "ArgumentException"
+        },
+        "Par82": {
+          "exception": "ArgumentException"
+        },
+        "Par83": {
+          "exception": "ArgumentException"
+        },
+        "Par84": {
+          "exception": "ArgumentException"
+        },
+        "Par85": {
+          "exception": "ArgumentException"
+        },
+        "Par86": {
+          "exception": "ArgumentException"
+        },
+        "Par87": {
+          "exception": "ArgumentException"
+        },
+        "Par88": {
+          "exception": "ArgumentException"
+        },
+        "Par89": {
+          "exception": "ArgumentException"
+        },
+        "Par9": {
+          "exception": "ArgumentException"
+        },
+        "Par90": {
+          "exception": "ArgumentException"
+        },
+        "Par91": {
+          "exception": "ArgumentException"
+        },
+        "Par92": {
+          "exception": "ArgumentException"
+        },
+        "Par93": {
+          "exception": "ArgumentException"
+        },
+        "Par94": {
+          "exception": "ArgumentException"
+        },
+        "Par95": {
+          "exception": "ArgumentException"
+        },
+        "Par96": {
+          "exception": "ArgumentException"
+        },
+        "Par97": {
+          "exception": "ArgumentException"
+        },
+        "Par98": {
+          "exception": "ArgumentException"
+        },
+        "Par99": {
+          "exception": "ArgumentException"
+        },
+        "Row": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCERow",
+        "Type": "CylinderVolume",
+        "ZLength": 20.0,
+        "ZLengthCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell"
+      },
+      "description": []
+    }
+  }
+}

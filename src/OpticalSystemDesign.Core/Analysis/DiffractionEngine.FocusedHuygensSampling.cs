@@ -41,7 +41,7 @@ public static partial class DiffractionEngine
             throw new AnalysisDataUnavailableException(analysis,
                 "checked focal Huygens integration requires a scalar axial field, a centered circular pupil without aiming, and a coaxial refractive system with a plane image");
         AnalysisResourceLimits.ValidateAnalysisGrid(imageSize, imageSize, analysis);
-        var pupilDistance = Math.Abs(optic.Paraxial.EstimateExitPupilLocation());
+        var pupilDistance = Math.Abs(FinitePencilPupil.Distance(optic));
         if (!double.IsFinite(pitch) || pitch <= 0 || !double.IsFinite(pupilDistance) || pupilDistance <= 0
             || UsesSphericalFocusedHuygens(optic, wavelength, pupilDistance, imageSize, pitch, null))
             throw new AnalysisDataUnavailableException(analysis,
@@ -163,7 +163,7 @@ public static partial class DiffractionEngine
         }
     }
 
-    private static bool IsCenteredRefractingSurface(OpticalSurface surface) =>
+    internal static bool IsCenteredRefractingSurface(OpticalSurface surface) =>
         surface.CoordinateSystem.Origin.X == 0 && surface.CoordinateSystem.Origin.Y == 0
         && surface.CoordinateSystem.RotationXDegrees == 0 && surface.CoordinateSystem.RotationYDegrees == 0
         && surface.Geometry is PlaneGeometry { ReferenceIncidenceNormal: null } or StandardGeometry

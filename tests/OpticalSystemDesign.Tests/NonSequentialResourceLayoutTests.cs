@@ -102,7 +102,11 @@ public sealed class NonSequentialResourceLayoutTests
             var absorbed = Shoot(0.4);
             Assert.Equal(1, absorbed.EnergyBalance.AbsorbedPowerWatts, 12);
             var reflected = Shoot(-0.4);
-            Assert.Equal(0, reflected.EnergyBalance.AbsorbedPowerWatts, 12);
+            // At normal incidence the uncoated native metal absorbs
+            // 4n / ((1+n)^2 + k^2) of the incident power.
+            const double loss = 4 * .7 / (1.7 * 1.7 + 7 * 7);
+            Assert.Equal(loss, reflected.EnergyBalance.AbsorbedPowerWatts, 12);
+            Assert.Equal(1 - loss, reflected.EnergyBalance.EscapedPowerWatts, 12);
             Assert.Contains(reflected.Branches.SelectMany(b => b.Segments), s =>
                 s.FaceNumber == 1 && s.InteractionKind == OpticalSystemDesign.Core.Interactions.RayInteractionKind.Reflected);
         }

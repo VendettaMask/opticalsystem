@@ -1,5 +1,6 @@
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Coordinates;
+using System.Text.Json.Serialization;
 
 namespace OpticalSystemDesign.Core.NonSequential;
 
@@ -7,6 +8,11 @@ namespace OpticalSystemDesign.Core.NonSequential;
 public sealed record RingArrayLayout(int Mode, double Radius, double Alpha, double Beta,
     double Gamma, double Delta, double Epsilon)
 {
+    // Native ring instances can share the template's homogeneous optical medium.
+    // Default and previously saved layouts retain the strict separation contract.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool SharedLensMedium { get; init; }
+
     internal IReadOnlyList<CoordinateSystem> CreatePlacements(int count)
     {
         if (Mode is not (0 or 1) || count is < 1 or > 1000

@@ -1,0 +1,112 @@
+{
+  "version": [
+    26,
+    1
+  ],
+  "file": "led_model.ZMX",
+  "sha": "4bd31577ec3ffd4def9fd8f1f87158cee3b1d930ecb8decbdad8ded55ef3ace1",
+  "cases": {
+    "sample": {
+      "key": "sample",
+      "count": 512,
+      "errorPower": 0.019563293259727596,
+      "threshold": 6.5303887095580835e-06,
+      "progress": 100,
+      "sourcePower": 10.0,
+      "ignoreErrors": true,
+      "saveRays": true,
+      "filter": "",
+      "success": true,
+      "error": "None",
+      "seconds": 0.5398488999999245,
+      "size": 2303896,
+      "head": [
+        2005,
+        5000,
+        14
+      ],
+      "detectorPower": 9.580455350797484
+    },
+    "error_sample": {
+      "key": "error_sample",
+      "count": 10000,
+      "errorPower": 0.00711146881927106,
+      "threshold": 6.140129074071078e-06,
+      "progress": 100,
+      "sourcePower": 10.0,
+      "ignoreErrors": true,
+      "saveRays": true,
+      "filter": "E",
+      "success": true,
+      "error": "None",
+      "seconds": 0.5141963999994914,
+      "size": 0,
+      "head": []
+    },
+    "sample2": {
+      "key": "sample2",
+      "count": 8192,
+      "errorPower": 0.01238960048722781,
+      "threshold": 6.118040987558868e-06,
+      "progress": 100,
+      "sourcePower": 10.0,
+      "ignoreErrors": true,
+      "saveRays": true,
+      "filter": "",
+      "success": true,
+      "error": "None",
+      "seconds": 0.505264299998089,
+      "size": 36251416,
+      "head": [
+        2005,
+        5000,
+        15
+      ]
+    },
+    "strict": {
+      "key": "strict",
+      "count": 1000000,
+      "errorPower": 2.6100428549099517e-09,
+      "threshold": 5.36502546746265e-10,
+      "progress": 100,
+      "sourcePower": 10.0,
+      "ignoreErrors": false,
+      "saveRays": false,
+      "filter": "",
+      "success": true,
+      "error": "None",
+      "seconds": 0.5139449000016612,
+      "detectorPower": 0.0009735984018383783
+    },
+    "ordinary": {
+      "key": "ordinary",
+      "count": 1000000,
+      "errorPower": 0.0061954356901522045,
+      "threshold": 6.194231438014893e-06,
+      "progress": 100,
+      "sourcePower": 10.0,
+      "ignoreErrors": true,
+      "saveRays": false,
+      "filter": "",
+      "success": true,
+      "error": "None",
+      "seconds": 3.041770700001507,
+      "detectorPower": 9.55469399719185
+    },
+    "higher-budget": {
+      "key": "higher-budget",
+      "count": 1000000,
+      "errorPower": 0.006636305501767077,
+      "threshold": 6.170025586983149e-06,
+      "progress": 100,
+      "sourcePower": 10.0,
+      "ignoreErrors": true,
+      "saveRays": false,
+      "filter": "",
+      "success": true,
+      "error": "None",
+      "seconds": 3.0321866999984195,
+      "detectorPower": 9.556404409433279
+    }
+  }
+}

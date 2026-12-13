@@ -1,0 +1,77 @@
+{
+  "SourceSha256": "A6E1E21C226625C859F11F5C34C4E3934C55799F6981E675D87926035AAF8839",
+  "Diagnostics": [
+    {
+      "Line": 106,
+      "ObjectNumber": 1,
+      "Code": "TristimulusSpectrumFit",
+      "Message": "XYZ \u989C\u8272\u5DF2\u6309\u975E\u8D1F\u5149\u8C31\u62DF\u5408\u5BFC\u5165\uFF0C\u5149\u8C31\u6743\u91CD\u968F\u5DE5\u7A0B\u4FDD\u5B58\u3002",
+      "Blocking": false
+    },
+    {
+      "Line": 367,
+      "ObjectNumber": 3,
+      "Code": "VariableSnapshot",
+      "Message": "\u4F18\u5316\u53D8\u91CF\u6309\u6587\u4EF6\u5F53\u524D\u503C\u5BFC\u5165\uFF1B\u539F\u53D8\u91CF\u6807\u8BB0\u4FDD\u5B58\u5728\u5BFC\u5165\u8BB0\u5F55\u4E2D\u3002",
+      "Blocking": false
+    },
+    {
+      "Line": 526,
+      "ObjectNumber": null,
+      "Code": "ArchivedMeritFunction",
+      "Message": "\u8BC4\u4EF7\u51FD\u6570\u53CA\u539F\u751F\u7EA6\u675F\u5DF2\u4FDD\u7559\u5728\u53EA\u8BFB\u539F\u4EF6\u5FEB\u7167\u4E2D\uFF0C\u7F16\u8F91\u4E0D\u56DE\u5199\u8FD9\u4E9B\u7EA6\u675F\u3002\u666E\u901A\u975E\u5E8F\u5217\u8FFD\u8FF9\u4E0D\u6267\u884C\u539F\u751F\u4F18\u5316\u6216 LightningTrace\u3002",
+      "Blocking": false
+    }
+  ],
+  "FileName": "Lightning Trace Optimization Demonstration.ZMX",
+  "HasDormantCoatings": false,
+  "TraceSettings": {
+    "LayoutRaysPerSource": 20,
+    "AnalysisRaysPerSource": 10000,
+    "MaximumTotalSourceRays": 10000000,
+    "MaximumSegmentsPerRay": 500,
+    "MaximumActiveBranches": 1000000,
+    "MinimumRelativeIntensity": 0.001,
+    "RandomSeed": 1,
+    "SplitFresnelRays": false,
+    "MaximumIntersectionsPerRay": 100,
+    "UseUnpolarizedFresnel": false,
+    "ApplyBulkAbsorption": false,
+    "TraceSurfaceScattering": false
+  },
+  "rays": 10000000,
+  "TotalBranchCount": 10000000,
+  "EnergyBalance": {
+    "SourcePowerWatts": 6.0547355048045075,
+    "DetectorPowerWatts": 6.0547355048045075,
+    "AbsorbedPowerWatts": 0,
+    "EscapedPowerWatts": 0,
+    "TruncatedPowerWatts": 0,
+    "AccountedPowerWatts": 6.0547355048045075
+  },
+  "counts": [
+    {
+      "index": 1,
+      "kind": "SourcePoint",
+      "faces": 1
+    },
+    {
+      "index": 2,
+      "kind": "ConicSurface",
+      "faces": 512
+    },
+    {
+      "index": 3,
+      "kind": "DetectorRectangle",
+      "faces": 1
+    }
+  ],
+  "geometry": "6C00CBDF68F375EA31A311D600E91AB51FC2E2BE840B74D5EDCB7142ACCF8F38",
+  "width": 40,
+  "PixelsX": 100,
+  "PixelsY": 1000,
+  "TotalPowerWatts": 6.054735506160926,
+  "power": 1999.9997970590996,
+  "nonzero": 18149,
+  "hash": "FCFEA8C4275596849DF4A0E75C864D26CC27AD5CB5033E7E188479EA03C6CAB8"
+}

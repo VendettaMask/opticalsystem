@@ -1,0 +1,716 @@
+{
+  "vertices": 3319,
+  "triangles": 6650,
+  "edges": 9975,
+  "surfaceCount": 86,
+  "positiveVolumeMm3": 15.729110499042852,
+  "surfaceAreaMm2": 47.952959033150805,
+  "boundsMm": [
+    [
+      -1.4,
+      -1.7750036889398457,
+      -1.025
+    ],
+    [
+      1.4,
+      1.775,
+      0.800000000000001
+    ]
+  ],
+  "distinctSourceAdjacentFacePairs": 222,
+  "meshAdjacentFacePairs": 222,
+  "meshAdjacencyEqualsSource": true,
+  "edgeUsesExactlyTwoOpposite": true,
+  "maxVertexResidualMm": 2.6853919865517384e-05,
+  "maxCentroidResidualMm": 0.00042159464140692493,
+  "faces": [
+    {
+      "face": "#1173",
+      "type": "PLANE",
+      "triangles": 8,
+      "vertices": 10,
+      "maxVertexResidualMm": 8.027069078180832e-14,
+      "maxCentroidResidualMm": 5.315920856165064e-14
+    },
+    {
+      "face": "#1187",
+      "type": "PLANE",
+      "triangles": 8,
+      "vertices": 10,
+      "maxVertexResidualMm": 8.027843530613507e-14,
+      "maxCentroidResidualMm": 5.316695308597738e-14
+    },
+    {
+      "face": "#988",
+      "type": "PLANE",
+      "triangles": 78,
+      "vertices": 80,
+      "maxVertexResidualMm": 1.865174681370263e-14,
+      "maxCentroidResidualMm": 1.865174681370263e-14
+    },
+    {
+      "face": "#963",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 3.885780586188048e-15,
+      "maxCentroidResidualMm": 2.55351295663786e-15
+    },
+    {
+      "face": "#983",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 3.774758283725532e-15,
+      "maxCentroidResidualMm": 2.4424906541753444e-15
+    },
+    {
+      "face": "#973",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 1.1102230246251565e-16,
+      "maxCentroidResidualMm": 0.0
+    },
+    {
+      "face": "#1028",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 1.1102230246251565e-16,
+      "maxCentroidResidualMm": 0.0
+    },
+    {
+      "face": "#1073",
+      "type": "CONICAL_SURFACE",
+      "triangles": 80,
+      "vertices": 82,
+      "maxVertexResidualMm": 1.2906342661267445e-14,
+      "maxCentroidResidualMm": 0.00011592791977216299
+    },
+    {
+      "face": "#998",
+      "type": "CONICAL_SURFACE",
+      "triangles": 80,
+      "vertices": 82,
+      "maxVertexResidualMm": 1.292022044907526e-14,
+      "maxCentroidResidualMm": 0.00011592791977214911
+    },
+    {
+      "face": "#1001",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 0.0,
+      "maxCentroidResidualMm": 0.0
+    },
+    {
+      "face": "#1011",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 3.173850071647166e-14,
+      "maxCentroidResidualMm": 3.4263587355129466e-05
+    },
+    {
+      "face": "#1054",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 0.0,
+      "maxCentroidResidualMm": 0.0
+    },
+    {
+      "face": "#1105",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 3.166217288352868e-14,
+      "maxCentroidResidualMm": 3.4263587355129466e-05
+    },
+    {
+      "face": "#1120",
+      "type": "PLANE",
+      "triangles": 6,
+      "vertices": 8,
+      "maxVertexResidualMm": 1.1435297153639112e-14,
+      "maxCentroidResidualMm": 5.10702591327572e-15
+    },
+    {
+      "face": "#1147",
+      "type": "PLANE",
+      "triangles": 6,
+      "vertices": 8,
+      "maxVertexResidualMm": 1.1324274851176597e-14,
+      "maxCentroidResidualMm": 5.10702591327572e-15
+    },
+    {
+      "face": "#1102",
+      "type": "TOROIDAL_SURFACE",
+      "triangles": 2320,
+      "vertices": 1230,
+      "maxVertexResidualMm": 2.7478019859472624e-15,
+      "maxCentroidResidualMm": 0.00042159464140685554
+    },
+    {
+      "face": "#1118",
+      "type": "TOROIDAL_SURFACE",
+      "triangles": 2320,
+      "vertices": 1230,
+      "maxVertexResidualMm": 2.609024107869118e-15,
+      "maxCentroidResidualMm": 0.00042159464140692493
+    },
+    {
+      "face": "#1149",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 3.3306690738754696e-16,
+      "maxCentroidResidualMm": 0.00011992255570411614
+    },
+    {
+      "face": "#1242",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 5.560829574591253e-14,
+      "maxCentroidResidualMm": 3.4263587344277036e-05
+    },
+    {
+      "face": "#1220",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 3.3306690738754696e-16,
+      "maxCentroidResidualMm": 0.00011992255570411614
+    },
+    {
+      "face": "#1235",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 5.560829574591253e-14,
+      "maxCentroidResidualMm": 3.4263587344277036e-05
+    },
+    {
+      "face": "#1229",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 0.0,
+      "maxCentroidResidualMm": 1.1102230246251565e-16
+    },
+    {
+      "face": "#1273",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 0.0,
+      "maxCentroidResidualMm": 1.1102230246251565e-16
+    },
+    {
+      "face": "#1269",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 80,
+      "vertices": 82,
+      "maxVertexResidualMm": 1.1102230246251565e-16,
+      "maxCentroidResidualMm": 0.0003426358734387458
+    },
+    {
+      "face": "#1268",
+      "type": "RATIONAL_B_SPLINE_SURFACE",
+      "triangles": 104,
+      "vertices": 106,
+      "maxVertexResidualMm": 4.611102534756203e-16,
+      "maxCentroidResidualMm": 0.00028773807996538425
+    },
+    {
+      "face": "#12",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 1.6819878823071122e-14,
+      "maxCentroidResidualMm": 0.00011992255570936194
+    },
+    {
+      "face": "#1255",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 6.38378239159465e-16,
+      "maxCentroidResidualMm": 1.942890293094024e-16
+    },
+    {
+      "face": "#949",
+      "type": "PLANE",
+      "triangles": 4,
+      "vertices": 6,
+      "maxVertexResidualMm": 2.220446049250313e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#608",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 1.6819878823071122e-14,
+      "maxCentroidResidualMm": 0.00011992255570936194
+    },
+    {
+      "face": "#619",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 8.326672684688674e-17,
+      "maxCentroidResidualMm": 5.551115123125783e-17
+    },
+    {
+      "face": "#603",
+      "type": "PLANE",
+      "triangles": 4,
+      "vertices": 6,
+      "maxVertexResidualMm": 2.220446049250313e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#590",
+      "type": "PLANE",
+      "triangles": 108,
+      "vertices": 108,
+      "maxVertexResidualMm": 7.327471962526033e-15,
+      "maxCentroidResidualMm": 5.10702591327572e-15
+    },
+    {
+      "face": "#633",
+      "type": "PLANE",
+      "triangles": 4,
+      "vertices": 6,
+      "maxVertexResidualMm": 2.220446049250313e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#60",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 19,
+      "vertices": 21,
+      "maxVertexResidualMm": 2.2563600294386865e-05,
+      "maxCentroidResidualMm": 0.00014224935176189446
+    },
+    {
+      "face": "#62",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 18,
+      "vertices": 20,
+      "maxVertexResidualMm": 1.5550543637873893e-05,
+      "maxCentroidResidualMm": 0.0002436303100146614
+    },
+    {
+      "face": "#74",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 15,
+      "vertices": 17,
+      "maxVertexResidualMm": 6.270806801197959e-06,
+      "maxCentroidResidualMm": 0.00021813693670046097
+    },
+    {
+      "face": "#59",
+      "type": "RATIONAL_B_SPLINE_SURFACE",
+      "triangles": 18,
+      "vertices": 20,
+      "maxVertexResidualMm": 1.2746062501730562e-05,
+      "maxCentroidResidualMm": 0.0001574684970190633
+    },
+    {
+      "face": "#41",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 2.685391986485125e-05,
+      "maxCentroidResidualMm": 0.00014224935391365934
+    },
+    {
+      "face": "#27",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 16,
+      "vertices": 18,
+      "maxVertexResidualMm": 5.400734744066826e-06,
+      "maxCentroidResidualMm": 8.564530460928449e-05
+    },
+    {
+      "face": "#94",
+      "type": "PLANE",
+      "triangles": 6,
+      "vertices": 8,
+      "maxVertexResidualMm": 2.2581026856910357e-13,
+      "maxCentroidResidualMm": 1.5046470007997622e-13
+    },
+    {
+      "face": "#83",
+      "type": "PLANE",
+      "triangles": 4,
+      "vertices": 6,
+      "maxVertexResidualMm": 2.220446049250313e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#142",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 19,
+      "vertices": 21,
+      "maxVertexResidualMm": 2.2563563692325206e-05,
+      "maxCentroidResidualMm": 0.000142249351767626
+    },
+    {
+      "face": "#114",
+      "type": "RATIONAL_B_SPLINE_SURFACE",
+      "triangles": 16,
+      "vertices": 18,
+      "maxVertexResidualMm": 1.5550556547492478e-05,
+      "maxCentroidResidualMm": 0.0002549957244591335
+    },
+    {
+      "face": "#78",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 15,
+      "vertices": 17,
+      "maxVertexResidualMm": 6.270806801197959e-06,
+      "maxCentroidResidualMm": 0.00021813693670046097
+    },
+    {
+      "face": "#97",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 19,
+      "vertices": 21,
+      "maxVertexResidualMm": 1.405964581741026e-05,
+      "maxCentroidResidualMm": 0.00018298281380411952
+    },
+    {
+      "face": "#111",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 2.6853919865517384e-05,
+      "maxCentroidResidualMm": 0.0001422562414083589
+    },
+    {
+      "face": "#131",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 16,
+      "vertices": 18,
+      "maxVertexResidualMm": 5.400734744205604e-06,
+      "maxCentroidResidualMm": 8.564530460928449e-05
+    },
+    {
+      "face": "#422",
+      "type": "PLANE",
+      "triangles": 6,
+      "vertices": 8,
+      "maxVertexResidualMm": 2.2581026856910357e-13,
+      "maxCentroidResidualMm": 1.5046470007997622e-13
+    },
+    {
+      "face": "#311",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 29,
+      "vertices": 31,
+      "maxVertexResidualMm": 1.5820400766475284e-05,
+      "maxCentroidResidualMm": 0.0001935320522042927
+    },
+    {
+      "face": "#294",
+      "type": "PLANE",
+      "triangles": 85,
+      "vertices": 87,
+      "maxVertexResidualMm": 2.220446049250313e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#235",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 23,
+      "vertices": 25,
+      "maxVertexResidualMm": 1.8766137644329883e-05,
+      "maxCentroidResidualMm": 0.0001670430622992547
+    },
+    {
+      "face": "#256",
+      "type": "PLANE",
+      "triangles": 11,
+      "vertices": 13,
+      "maxVertexResidualMm": 1.1102230246251565e-16,
+      "maxCentroidResidualMm": 0.0
+    },
+    {
+      "face": "#302",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 22,
+      "vertices": 24,
+      "maxVertexResidualMm": 1.8766137644565806e-05,
+      "maxCentroidResidualMm": 0.0001670430622915109
+    },
+    {
+      "face": "#360",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 28,
+      "vertices": 30,
+      "maxVertexResidualMm": 1.582040076625324e-05,
+      "maxCentroidResidualMm": 0.00019353205221606107
+    },
+    {
+      "face": "#323",
+      "type": "PLANE",
+      "triangles": 11,
+      "vertices": 13,
+      "maxVertexResidualMm": 7.216449660063518e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#331",
+      "type": "PLANE",
+      "triangles": 85,
+      "vertices": 87,
+      "maxVertexResidualMm": 6.661338147750939e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#343",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 2.220446049250313e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#376",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 27,
+      "vertices": 29,
+      "maxVertexResidualMm": 1.582040076694713e-05,
+      "maxCentroidResidualMm": 0.00019353205222613634
+    },
+    {
+      "face": "#395",
+      "type": "PLANE",
+      "triangles": 85,
+      "vertices": 87,
+      "maxVertexResidualMm": 2.220446049250313e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#525",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 22,
+      "vertices": 24,
+      "maxVertexResidualMm": 1.876613764471846e-05,
+      "maxCentroidResidualMm": 0.00016704306231067612
+    },
+    {
+      "face": "#585",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 23,
+      "vertices": 25,
+      "maxVertexResidualMm": 1.8766137644329883e-05,
+      "maxCentroidResidualMm": 0.0001670430622992547
+    },
+    {
+      "face": "#623",
+      "type": "PLANE",
+      "triangles": 11,
+      "vertices": 13,
+      "maxVertexResidualMm": 0.0,
+      "maxCentroidResidualMm": 0.0
+    },
+    {
+      "face": "#556",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 29,
+      "vertices": 31,
+      "maxVertexResidualMm": 1.582040076625324e-05,
+      "maxCentroidResidualMm": 0.00019353205221606107
+    },
+    {
+      "face": "#514",
+      "type": "PLANE",
+      "triangles": 11,
+      "vertices": 13,
+      "maxVertexResidualMm": 7.216449660063518e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#583",
+      "type": "PLANE",
+      "triangles": 85,
+      "vertices": 87,
+      "maxVertexResidualMm": 6.661338147750939e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#117",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 2.220446049250313e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#183",
+      "type": "PLANE",
+      "triangles": 3,
+      "vertices": 5,
+      "maxVertexResidualMm": 0.0,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#192",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 1.3600232051658168e-15,
+      "maxCentroidResidualMm": 0.00011992255570436594
+    },
+    {
+      "face": "#175",
+      "type": "PLANE",
+      "triangles": 18,
+      "vertices": 20,
+      "maxVertexResidualMm": 6.661338147750939e-16,
+      "maxCentroidResidualMm": 4.440892098500626e-16
+    },
+    {
+      "face": "#160",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 2.942091015256665e-15,
+      "maxCentroidResidualMm": 0.0001199225557053929
+    },
+    {
+      "face": "#167",
+      "type": "PLANE",
+      "triangles": 3,
+      "vertices": 5,
+      "maxVertexResidualMm": 2.220446049250313e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#230",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 0.0,
+      "maxCentroidResidualMm": 0.0
+    },
+    {
+      "face": "#213",
+      "type": "PLANE",
+      "triangles": 3,
+      "vertices": 5,
+      "maxVertexResidualMm": 0.0,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#221",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 1.3600232051658168e-15,
+      "maxCentroidResidualMm": 0.00011992255570436594
+    },
+    {
+      "face": "#203",
+      "type": "PLANE",
+      "triangles": 18,
+      "vertices": 20,
+      "maxVertexResidualMm": 6.661338147750939e-16,
+      "maxCentroidResidualMm": 4.440892098500626e-16
+    },
+    {
+      "face": "#270",
+      "type": "CYLINDRICAL_SURFACE",
+      "triangles": 20,
+      "vertices": 22,
+      "maxVertexResidualMm": 2.942091015256665e-15,
+      "maxCentroidResidualMm": 0.0001199225557053929
+    },
+    {
+      "face": "#196",
+      "type": "PLANE",
+      "triangles": 3,
+      "vertices": 5,
+      "maxVertexResidualMm": 2.220446049250313e-16,
+      "maxCentroidResidualMm": 2.220446049250313e-16
+    },
+    {
+      "face": "#463",
+      "type": "PLANE",
+      "triangles": 1,
+      "vertices": 3,
+      "maxVertexResidualMm": 4.6074255521944e-15,
+      "maxCentroidResidualMm": 3.552713678800501e-15
+    },
+    {
+      "face": "#447",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 0.0,
+      "maxCentroidResidualMm": 0.0
+    },
+    {
+      "face": "#454",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 8.477166932298256e-14,
+      "maxCentroidResidualMm": 1.8180482304819006e-14
+    },
+    {
+      "face": "#438",
+      "type": "PLANE",
+      "triangles": 8,
+      "vertices": 10,
+      "maxVertexResidualMm": 1.7549648280677012e-13,
+      "maxCentroidResidualMm": 9.819793934440067e-14
+    },
+    {
+      "face": "#484",
+      "type": "PLANE",
+      "triangles": 2,
+      "vertices": 4,
+      "maxVertexResidualMm": 1.7527443820184509e-13,
+      "maxCentroidResidualMm": 9.004957278984666e-14
+    },
+    {
+      "face": "#493",
+      "type": "PLANE",
+      "triangles": 6,
+      "vertices": 8,
+      "maxVertexResidualMm": 1.7549648280677012e-13,
+      "maxCentroidResidualMm": 9.020191667583104e-14
+    },
+    {
+      "face": "#481",
+      "type": "PLANE",
+      "triangles": 4,
+      "vertices": 6,
+      "maxVertexResidualMm": 1.1909133167223267e-13,
+      "maxCentroidResidualMm": 7.146974604614467e-14
+    },
+    {
+      "face": "#467",
+      "type": "PLANE",
+      "triangles": 147,
+      "vertices": 147,
+      "maxVertexResidualMm": 9.992007221626409e-16,
+      "maxCentroidResidualMm": 6.661338147750939e-16
+    },
+    {
+      "face": "#539",
+      "type": "PLANE",
+      "triangles": 140,
+      "vertices": 142,
+      "maxVertexResidualMm": 4.440892098500626e-16,
+      "maxCentroidResidualMm": 3.3306690738754696e-16
+    }
+  ]
+}

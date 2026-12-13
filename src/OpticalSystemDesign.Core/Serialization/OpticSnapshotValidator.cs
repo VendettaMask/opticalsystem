@@ -10,8 +10,12 @@ namespace OpticalSystemDesign.Core.Serialization;
 public static class OpticSnapshotValidator
 {
     public const int MinimumSupportedSchemaVersion = 1;
-    public const int CurrentSchemaVersion = 16;
+    public const int CurrentSchemaVersion = 17;
     public const int DefaultSchemaVersion = 15;
+
+    internal static bool HasParaxialWorkingAperture(OpticSnapshot snapshot) =>
+        Enum.TryParse<ApertureKind>(snapshot.Aperture?.Kind, out var kind)
+        && kind == ApertureKind.ParaxialWorkingFNumber;
 
     internal static bool HasDynamicVariables(OpticSnapshot snapshot)
     {
@@ -177,6 +181,8 @@ public static class OpticSnapshotValidator
         }
 
         RequireText(snapshot.Name, "$.name");
+        if (snapshot.SchemaVersion < 17 && HasParaxialWorkingAperture(snapshot))
+            Invalid("$.schemaVersion", "paraxial working F-number aperture requires schema 17");
         if (snapshot.SchemaVersion < 16 && snapshot.MeritAnalysisContext?.GeometricImage?.TraceSettings is not null)
             Invalid("$.schemaVersion", "geometric-image physical settings require schema 16");
         if (snapshot.SchemaVersion < 15 && ExtendedMeritFeatures.RequiresSchema15(snapshot))
@@ -371,7 +377,7 @@ public static class OpticSnapshotValidator
             return;
         }
 
-        if (!Enum.TryParse<ApertureKind>(aperture.Kind, ignoreCase: false, out var kind))
+        if (!Enum.TryParse<ApertureKind>(aperture.Kind, ignoreCase: false, out var kind) || !Enum.IsDefined(kind))
         {
             Invalid("$.aperture.kind", $"'{aperture.Kind}' is not a supported aperture kind");
         }
@@ -1413,7 +1419,7 @@ public static class OpticSnapshotValidator
         if (role == ComponentRole.Interaction && component.Kind == "paraxial_lens")
         {
             foreach (var key in new[] { "powerX", "powerY", "opdMode" }) RequireNumberKey(component, key, path);
-            if (component.Numbers["opdMode"] is not (0 or 1 or 2)) Invalid(path, "unsupported paraxial OPD mode");
+            if (component.Numbers["opdMode"] is not (0 or 1 or 2 or 3)) Invalid(path, "unsupported paraxial OPD mode");
         }
         if (role == ComponentRole.Interaction && component.Kind == "birefringent_interface")
         {

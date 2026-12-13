@@ -10,7 +10,7 @@ public sealed class ParaxialLensInteractionModel : IInteractionModel
     {
         if (!double.IsFinite(powerX) || !double.IsFinite(powerY)) throw new ArgumentOutOfRangeException(nameof(powerX));
         if (powerX != powerY && opdMode != 1) throw new NotSupportedException("独立 X/Y 近轴光焦度使用光束积分 OPD 模式 1。");
-        if (opdMode is not (0 or 1 or 2)) throw new NotSupportedException("近轴面支持模式 1/2，以及已证明准直光束的模式 0；其他共轭模式仍需验证。");
+        if (opdMode is not (0 or 1 or 2 or 3)) throw new NotSupportedException("近轴面支持模式 1/2，准直入射的模式 0，以及前焦面物点的模式 0/3。");
         PowerX = powerX; PowerY = powerY; OpdMode = opdMode;
     }
 

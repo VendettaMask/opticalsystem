@@ -1,0 +1,43 @@
+  正在确定要还原的项目…
+  已还原 D:\Projects\opticalsystem\labs\CameraImaging\src\OpticalSystemDesign.CameraImaging.Engine\OpticalSystemDesign.CameraImaging.Engine.csproj (用时 194 毫秒)。
+  已还原 D:\Projects\opticalsystem\labs\CoatingDesign\src\OpticalSystemDesign.CoatingDesign.Engine\OpticalSystemDesign.CoatingDesign.Engine.csproj (用时 194 毫秒)。
+  已还原 D:\Projects\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Contracts\OpticalSystemDesign.InitialStructure.Contracts.csproj (用时 194 毫秒)。
+  已还原 D:\Projects\opticalsystem\src\OpticalSystemDesign.Core\OpticalSystemDesign.Core.csproj (用时 194 毫秒)。
+  已还原 D:\Projects\opticalsystem\labs\OpticalAssembly\src\OpticalSystemDesign.OpticalAssembly.Engine\OpticalSystemDesign.OpticalAssembly.Engine.csproj (用时 194 毫秒)。
+  已还原 D:\Projects\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Engine\OpticalSystemDesign.InitialStructure.Engine.csproj (用时 194 毫秒)。
+  已还原 D:\Projects\opticalsystem\tools\OpticalSystemDesign.UserOperandSample\OpticalSystemDesign.UserOperandSample.csproj (用时 194 毫秒)。
+  已还原 D:\Projects\opticalsystem\tools\OpticalSystemDesign.LensLibraryBuilder\OpticalSystemDesign.LensLibraryBuilder.csproj (用时 195 毫秒)。
+  已还原 D:\Projects\opticalsystem\labs\InitialStructure\src\OpticalSystemDesign.InitialStructure.Persistence\OpticalSystemDesign.InitialStructure.Persistence.csproj (用时 194 毫秒)。
+  已还原 D:\Projects\opticalsystem\src\OpticalSystemDesign.Application\OpticalSystemDesign.Application.csproj (用时 194 毫秒)。
+  已还原 D:\Projects\opticalsystem\tools\OpticalSystemDesign.ZemaxLibraryImporter\OpticalSystemDesign.ZemaxLibraryImporter.csproj (用时 194 毫秒)。
+  已还原 D:\Projects\opticalsystem\src\OpticalSystemDesign.Modules\OpticalSystemDesign.Modules.csproj (用时 195 毫秒)。
+  已还原 D:\Projects\opticalsystem\src\OpticalSystemDesign.App\OpticalSystemDesign.App.csproj (用时 242 毫秒)。
+  已还原 D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\OpticalSystemDesign.Tests.csproj (用时 257 毫秒)。
+  OpticalSystemDesign.Core -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.Core\release\OpticalSystemDesign.Core.dll
+  OpticalSystemDesign.UserOperandSample -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.UserOperandSample\release\OpticalSystemDesign.UserOperandSample.dll
+  OpticalSystemDesign.CoatingDesign.Engine -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.CoatingDesign.Engine\release\OpticalSystemDesign.CoatingDesign.Engine.dll
+  OpticalSystemDesign.CameraImaging.Engine -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.CameraImaging.Engine\release\OpticalSystemDesign.CameraImaging.Engine.dll
+  OpticalSystemDesign.OpticalAssembly.Engine -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.OpticalAssembly.Engine\release\OpticalSystemDesign.OpticalAssembly.Engine.dll
+  OpticalSystemDesign.Application -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.Application\release\OpticalSystemDesign.Application.dll
+  OpticalSystemDesign.InitialStructure.Contracts -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.InitialStructure.Contracts\release\OpticalSystemDesign.InitialStructure.Contracts.dll
+  OpticalSystemDesign.InitialStructure.Engine -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.InitialStructure.Engine\release\OpticalSystemDesign.InitialStructure.Engine.dll
+  OpticalSystemDesign.Modules -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.Modules\release\OpticalSystemDesign.Modules.dll
+  OpticalSystemDesign.InitialStructure.Persistence -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.InitialStructure.Persistence\release\OpticalSystemDesign.InitialStructure.Persistence.dll
+  OpticalSystemDesign.App -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.App\release\OpticalSystemDesign.App.dll
+  OpticalSystemDesign.LensLibraryBuilder -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.LensLibraryBuilder\release\OpticalSystemDesign.LensLibraryBuilder.dll
+  OpticalSystemDesign.ZemaxLibraryImporter -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.ZemaxLibraryImporter\release\ZemaxLibraryImporter.dll
+  OpticalSystemDesign.Tests -> D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll
+  Exception: D:\Projects\opticalsystem\tools\validation\EvidenceAliases.ps1:156
+  Line |
+   156 |              throw 'Generated output must be separate from captured ev …
+       |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       | Generated output must be separate from captured evidence.
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\OpticalSystemDesign.Tests.csproj(258,5): error MSB3073: 命令“pwsh -NoProfile -File "D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests/../../tools/validation/EvidenceAliases.ps1" -Mode Materialize -RepositoryRoot "D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests/../.." -DestinationRoot "D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.Tests\release\." -FixtureLayout -FetchLfs -ProjectPath "D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\OpticalSystemDesign.Tests.csproj"”已退出，代码为 1。
+
+生成失败。
+
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\OpticalSystemDesign.Tests.csproj(258,5): error MSB3073: 命令“pwsh -NoProfile -File "D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests/../../tools/validation/EvidenceAliases.ps1" -Mode Materialize -RepositoryRoot "D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests/../.." -DestinationRoot "D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.Tests\release\." -FixtureLayout -FetchLfs -ProjectPath "D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\OpticalSystemDesign.Tests.csproj"”已退出，代码为 1。
+    0 个警告
+    1 个错误
+
+已用时间 00:01:02.02

@@ -20,9 +20,11 @@
 
 SDRW／SRTS 使用真实表面号，允许物面 0，插入表面后引用随表面身份移动；被引用的表面不能直接删除。这两项只改变绘图，保留真实追迹的逐面位置、方向、功率和渐晕结果。普通表面属性页、独立绘图设置及系统设置均保护对应拾取目标，远心切换引起的孔径类型变更也使用同一检查。
 
-APDT／APDF 使用现有 Zemax 光瞳变迹模型。SATP 支持类型 0、1、2、3、5，4 所需的工作 F 数孔径模型仍开放。APER 保留只读摘要；浮动孔径读取实际光阑半口径。导入按每个结构的视场类型转换长度单位，渐晕、变迹和状态值不作长度缩放。
+APDT／APDF 使用现有 Zemax 光瞳变迹模型。SATP 可选择全部六种[系统孔径类型](https://ansyshelp.ansys.com/public/views/secured/zemax/v26103/en/opticstudio_user_guide/OpticStudio_Help/topics/Aperture_Type.html)。APER 保留只读摘要，浮动孔径读取实际光阑半口径。导入按每个结构的视场类型转换长度单位，渐晕、变迹和状态值不作长度缩放。
 
-含新增类型的工程按需使用 STAROPT 载荷 v38，旧版本夹带新类型会拒绝。仅含原五类系统行时继续使用 v32，容器和顺序快照版本保持原契约。新增多配置行不增加评价函数的 341／383 执行计数。
+SATP 4 对应 ZMX 的 `FNUM value 1`。系统选项中的“近轴工作 F 数”使用指定共轭处的[近轴边缘光线斜率与像方折射率](https://ansyshelp.ansys.com/public/Views/Secured/Zemax/v26102/en/OpticStudio_User_Guide/OpticStudio_Help/topics/Paraxial_Working_F.html)。改变物距、光阑位置、材料或光焦度时会重新计算入瞳直径。SATP 1 对应 `FNUM value 0`，使用无限共轭像方 F 数。两者均无量纲。倾斜的非共轴光瞳尚未实现近轴多方向平均，遇到该组合会明确拒绝求值。
+
+含近轴工作 F 数的配置要求 STAROPT 载荷 v67 与该配置的顺序快照 schema 17。其他新增系统行仍按需使用 v38。仅含原五类系统行时继续使用 v32。SATP 属于多配置操作数，评价函数的可执行目录单独统计。
 
 ## 已接通的链路
 
@@ -40,4 +42,4 @@ APDT／APDF 使用现有 Zemax 光瞳变迹模型。SATP 支持类型 0、1、2�
 
 本地变量的初始搜索范围沿用产品的局部范围策略：视场坐标至少覆盖初值 ±10，波长／权重至少覆盖初值附近 1；波长及权重有物理下限。这是优化搜索范围，不是外部软件默认值或数值容差。
 
-ZMX 中尚未核实的求解代码仍保留原诊断，不自动当作仿射拾取执行。TEMP／PRES 的完整热光学链路、其余模型缺口及 SATP 4 仍在后续计划中。评价函数注册表的 341／383 执行计数保持原范围。后续见[接通计划](OPERAND_COMPATIBILITY_PLAN.md)。运行结果及实际画面集中记录在[当前状态](CURRENT_STATUS.md)。
+ZMX 中尚未核实的求解代码仍保留原诊断，不自动当作仿射拾取执行。TEMP／PRES 的完整热光学链路仍需验证。后续见[接通计划](OPERAND_COMPATIBILITY_PLAN.md)。[近轴工作 F 数控制记录](../validation/rechecks/2026-12-12/accuracy/optimization/README.md)与[当前状态](CURRENT_STATUS.md)分别列出专项结果和整体验证范围。

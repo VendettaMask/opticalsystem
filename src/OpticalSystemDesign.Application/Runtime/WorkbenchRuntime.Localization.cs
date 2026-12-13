@@ -77,6 +77,7 @@ public partial class WorkbenchRuntime
         {
             "入瞳直径" => ApertureKind.EntrancePupilDiameter,
             "像方 F 数" or "F 数" => ApertureKind.FNumber,
+            "近轴工作 F 数" => ApertureKind.ParaxialWorkingFNumber,
             "物方数值孔径" or "数值孔径" => ApertureKind.NumericalAperture,
             "物方锥半角 (°)" => ApertureKind.ObjectConeAngle,
             "按光阑面尺寸浮动" => ApertureKind.FloatByStopSize,
@@ -85,6 +86,7 @@ public partial class WorkbenchRuntime
 
         return name is "入瞳直径"
             or "像方 F 数"
+            or "近轴工作 F 数"
             or "F 数"
             or "物方数值孔径"
             or "数值孔径"

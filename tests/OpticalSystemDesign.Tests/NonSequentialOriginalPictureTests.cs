@@ -23,7 +23,22 @@ public sealed class NonSequentialOriginalPictureTests
         var root=Path.Combine(AppContext.BaseDirectory,"Examples","NonSequential");
         var applicable=Directory.EnumerateFiles(root,"*",SearchOption.AllDirectories).Where(p=>Path.GetExtension(p).Equals(".zmx",StringComparison.OrdinalIgnoreCase))
             .Order(StringComparer.Ordinal).Select(p=>(Path:p,Import:ZemaxNonSequentialReader.Read(p))).Where(p=>p.Import.Mode=="NSC"&&p.Import.CanApply).ToArray();
-        Assert.Equal(32,applicable.Length);
+        // The packaged catalogue has 60 self-contained scenes plus native
+        // scatter profiles and coatings that may live in the user's external data directory.
+        var zemax = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Zemax");
+        var fiber = Path.Combine(root, "Fibers", "grating-grin-fiber.ZMX");
+        var hasCoatings = File.Exists(Path.Combine(Path.GetDirectoryName(fiber)!, "COATING.DAT"))
+            || File.Exists(Path.Combine(zemax, "Coatings", "COATING.DAT"));
+        Assert.Equal(hasCoatings, applicable.Any(item => item.Path.Equals(fiber, StringComparison.OrdinalIgnoreCase)));
+        Assert.Contains(applicable, item => Path.GetFileName(item.Path).Equals("Gradium NSC.ZMX", StringComparison.OrdinalIgnoreCase));
+        foreach (var name in new[] { "Example 4 An Array of White LEDs Illuminates a Wineglass.ZMX",
+            "GRIN prism.ZMX", "Freeform optimization.zmx", "Voxel detector for flash lamp pumping.ZMX",
+            "Fluorescence Example using Waveshift.ZMX", "White LED Phosphor.zmx" })
+            Assert.Contains(applicable, item => Path.GetFileName(item.Path).Equals(name, StringComparison.OrdinalIgnoreCase));
+        var expectedCount = 60 + (hasCoatings ? 1 : 0)
+            + (File.Exists(Path.Combine(zemax, "ABg_Data", "ABG_DATA.DAT")) ? 1 : 0)
+            + (File.Exists(Path.Combine(zemax, "ScatterData", "BrownVinyl.bsdf")) ? 2 : 0);
+        Assert.Equal(expectedCount, applicable.Length);
         using var ui=SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
         await ui.Dispatch(async()=>
         {

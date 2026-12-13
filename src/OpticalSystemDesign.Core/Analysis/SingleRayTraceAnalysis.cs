@@ -293,6 +293,7 @@ public sealed class SingleRayTraceAnalysis : BaseAnalysis
         var incidentDirection = sourceRay.Direction;
         var firstPhysical = Optic.SurfaceGroup.Items.Skip(1).FirstOrDefault(surface => !IsIgnored(surface));
         var ignoredPathLength = 0.0;
+        var propagationSign = 1;
         foreach (var sample in history)
         {
             var surface = Optic.SurfaceGroup.Items.FirstOrDefault(item => item.Number == sample.SurfaceNumber);
@@ -342,12 +343,15 @@ public sealed class SingleRayTraceAnalysis : BaseAnalysis
                 direction,
                 normal,
                 pathLength,
-                IncidenceAngleDegrees(localIncident, surface.Geometry is PlaneGeometry { ReferenceIncidenceNormal: { } referenceNormal }
-                    ? referenceNormal : localNormal),
+                surface.Geometry is PlaneGeometry { ReferenceIncidenceNormal: { } referenceNormal }
+                    ? IncidenceAngleDegrees(localIncident, referenceNormal, propagationSign)
+                    : IncidenceAngleDegrees(localIncident, localNormal),
                 sample.Vignetted,
                 sample.Intensity,
                 sample.Position,
                 false));
+            if (surface.IsReflective || surface.Geometry is NonSequentialGroupGeometry { ReverseRays: true })
+                propagationSign = -propagationSign;
             incidentDirection = sample.Direction;
         }
 
@@ -716,12 +720,15 @@ public sealed class SingleRayTraceAnalysis : BaseAnalysis
             || _type.Contains("Yc", StringComparison.OrdinalIgnoreCase);
     }
 
-    private static double IncidenceAngleDegrees(Vector3D direction, Vector3D normal)
+    private static double IncidenceAngleDegrees(Vector3D direction, Vector3D normal, int? referenceSign = null)
     {
         var unitDirection = Normalize(direction);
         var unitNormal = Normalize(normal);
-        var cosine = Math.Clamp(Math.Abs(Dot(unitDirection, unitNormal)), 0, 1);
-        return Math.Acos(cosine) * 180 / Math.PI;
+        // A coordinate break reports the angle to the incoming frame's +Z axis in
+        // signed-index coordinates. It has no physical interface to face the ray.
+        var dot = Dot(unitDirection, unitNormal);
+        var cosine = referenceSign is { } sign ? sign * dot : Math.Abs(dot);
+        return Math.Acos(Math.Clamp(cosine, -1, 1)) * 180 / Math.PI;
     }
 
     private static Vector3D Normalize(Vector3D value)

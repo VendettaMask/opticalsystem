@@ -149,10 +149,11 @@ public sealed class ImageSimulationFullPsfTests(ITestOutputHelper log)
     }
 
     [CudaTheory]
-    [InlineData(4, 0, false)]
-    [InlineData(19, 3, false)]
-    [InlineData(20, 3, true)]
-    public void CompleteGridInterpolationKeepsTheSamePowerAndEdgesOnHardware(int size, int padding, bool angular)
+    [InlineData(4, 0, false, false)]
+    [InlineData(19, 3, false, false)]
+    [InlineData(20, 3, true, false)]
+    [InlineData(20, 3, true, true)]
+    public void CompleteGridInterpolationKeepsTheSamePowerAndEdgesOnHardware(int size, int padding, bool angular, bool fieldsAtEdges)
     {
         var source = new double[192, 256];
         for (var y = padding; y < 192 - padding; y++) for (var x = padding; x < 256 - padding; x++)
@@ -162,15 +163,15 @@ public sealed class ImageSimulationFullPsfTests(ITestOutputHelper log)
             samples[field, tap] = .1 + ((tap * 13 + field * 7) % 31) / 31d;
         PsfIntensityConvolutionResult cpu;
         using (var session = new AnalysisGpuSession(false))
-            cpu = ImageSimulationEngine.ConvolveSampledPsfGrid(source, samples, 2, 3, size, padding, angular);
+            cpu = ImageSimulationEngine.ConvolveSampledPsfGrid(source, samples, 2, 3, size, padding, angular, fieldsAtEdges);
         using var gpu = new AnalysisGpuSession(true);
-        var actual = ImageSimulationEngine.ConvolveSampledPsfGrid(source, samples, 2, 3, size, padding, angular);
+        var actual = ImageSimulationEngine.ConvolveSampledPsfGrid(source, samples, 2, 3, size, padding, angular, fieldsAtEdges);
         Assert.NotNull(gpu.UsedDevice);
         var maximum = actual.Values.Cast<double>().Zip(cpu.Values.Cast<double>(), (a, b) => Math.Abs(a - b)).Max();
         log.WriteLine($"{gpu.UsedDevice}: complete PSF grid maximum absolute difference {maximum:G17}");
         Assert.InRange(maximum, 0, 1e-12);
         Assert.Equal(0, actual.CorrectedKernelCount);
         source[padding + 2, padding + 2] = double.NaN;
-        Assert.Throws<ArgumentException>(() => ImageSimulationEngine.ConvolveSampledPsfGrid(source, samples, 2, 3, size, padding, angular));
+        Assert.Throws<ArgumentException>(() => ImageSimulationEngine.ConvolveSampledPsfGrid(source, samples, 2, 3, size, padding, angular, fieldsAtEdges));
     }
 }

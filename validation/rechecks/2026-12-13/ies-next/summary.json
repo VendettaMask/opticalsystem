@@ -1,0 +1,130 @@
+{
+  "source": {
+    "sha": "9ff736f4fc3dab15cd655ccfb49695ac31ced2875aba77201889d8e332ab0d5c",
+    "asset": "e1eba63d9a9601834dabbd96cd4b57b5d98dc13bbfcf43f027582bab5b08910a",
+    "version": [
+      26,
+      1
+    ],
+    "total": 1.0,
+    "status": true,
+    "dead": 0.0,
+    "power": 0.9987629999999765,
+    "rays": 1000000,
+    "launchSha": "93fcaef0450847d3be818e4ffd0d22cbe1cd723836901837f6be4d4dcda6ff95"
+  },
+  "localHash": "51a82d439a0b37912889727be52c413476f47385cbe6bb8cea291d0be0e80062",
+  "builds": {
+    "Core": "6AAC4D29E778F7C29D679F4BC2D6B53E632DE276AC191E4307E672A37F136AE3",
+    "Application": "6809D371F42F05BB507E20E204FC39AF79DA578CBFA3DC8D35D40883E1DB3383"
+  },
+  "nativeZeroIntervals": 265,
+  "localZeroIntervals": 0,
+  "count": 1000000,
+  "nativeResidualUV": [
+    9.999804206906049e-09,
+    9.999991612552606e-09
+  ],
+  "localResidualUV": [
+    5.551115123125783e-16,
+    9.992007221626409e-16
+  ],
+  "litMaxDegrees": [
+    3.996476617729172e-05,
+    1.5239099486308305e-05
+  ],
+  "stages": {
+    "original": {
+      "x": 0,
+      "native": 0.9987629999999765,
+      "before": {
+        "power": 0.9972240000000173,
+        "delta": -0.0015390000000001115,
+        "mae": 4.044899999999993e-06,
+        "peak": 2.8e-05,
+        "cellsChanged": 8265
+      },
+      "after": {
+        "power": 0.9987680000000291,
+        "delta": 4.999999999895811e-06,
+        "mae": 5.110000000001045e-08,
+        "peak": 4.000000000000002e-06,
+        "cellsChanged": 283
+      },
+      "fullGridReconstructed": true,
+      "litDisagreements": 0,
+      "nativeOutlierMisses": 12,
+      "localCorrespondingMisses": 7,
+      "budget": {
+        "SourcePowerWatts": 1,
+        "DetectorPowerWatts": 0.998768,
+        "AbsorbedPowerWatts": 0,
+        "EscapedPowerWatts": 0.001232,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 1
+      }
+    },
+    "edited": {
+      "x": 0.01,
+      "native": 0.9987629999999765,
+      "before": {
+        "power": 0.9972240000000171,
+        "delta": -0.0015390000000001121,
+        "mae": 4.0460999999999925e-06,
+        "peak": 2.8e-05,
+        "cellsChanged": 8280
+      },
+      "after": {
+        "power": 0.9987680000000276,
+        "delta": 4.9999999998950725e-06,
+        "mae": 5.110000000001052e-08,
+        "peak": 4.000000000000002e-06,
+        "cellsChanged": 283
+      },
+      "fullGridReconstructed": true,
+      "litDisagreements": 0,
+      "nativeOutlierMisses": 12,
+      "localCorrespondingMisses": 7,
+      "budget": {
+        "SourcePowerWatts": 1,
+        "DetectorPowerWatts": 0.998768,
+        "AbsorbedPowerWatts": 0,
+        "EscapedPowerWatts": 0.001232,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 1
+      }
+    },
+    "reopened": {
+      "x": 0.01,
+      "native": 0.9987629999999765,
+      "before": {
+        "power": 0.9972240000000171,
+        "delta": -0.001539000000000111,
+        "mae": 4.0460999999999925e-06,
+        "peak": 2.8e-05,
+        "cellsChanged": 8280
+      },
+      "after": {
+        "power": 0.9987680000000276,
+        "delta": 4.99999999989657e-06,
+        "mae": 5.110000000001036e-08,
+        "peak": 4.000000000000002e-06,
+        "cellsChanged": 283
+      },
+      "fullGridReconstructed": true,
+      "litDisagreements": 0,
+      "nativeOutlierMisses": 12,
+      "localCorrespondingMisses": 7,
+      "budget": {
+        "SourcePowerWatts": 1,
+        "DetectorPowerWatts": 0.998768,
+        "AbsorbedPowerWatts": 0,
+        "EscapedPowerWatts": 0.001232,
+        "TruncatedPowerWatts": 0,
+        "AccountedPowerWatts": 1
+      }
+    }
+  },
+  "layoutEqual": true,
+  "traceEqual": true
+}

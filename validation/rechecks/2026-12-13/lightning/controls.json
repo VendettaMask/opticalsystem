@@ -1,0 +1,416 @@
+{
+  "version": [
+    26,
+    1
+  ],
+  "cases": {
+    "demo": {
+      "file": "Lightning Trace Demonstration 2.ZMX",
+      "sha": "825acaaf7a7dbd06ba6a68bc6a53c162d5021df2f8f8b9f17c37bd47a98571c9",
+      "groups": {
+        "1": {
+          "base": {
+            "MFE": 59,
+            "env": true,
+            "full": {
+              "detector": 13,
+              "nx": 500,
+              "ny": 500,
+              "halfWidth": 1100.0,
+              "configured": 1000000,
+              "seconds": 1.5469856999989133,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "source": 1.0,
+              "split": false,
+              "scatter": false,
+              "polar": false,
+              "power": 0.7511629999993417,
+              "nonzero": 113353,
+              "sha": "004765d51eca15bb340ab5196bafbf6a7806ba322e4b9e46d1c80b4510e07fa4"
+            },
+            "trace": {
+              "key": "demo-1-base",
+              "configured": 1000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "13": {
+                  "width": 500,
+                  "height": 500,
+                  "power": 0.765625
+                }
+              },
+              "rays": 64
+            }
+          },
+          "noMfe": {
+            "MFE": 1,
+            "env": true,
+            "full": {
+              "detector": 13,
+              "nx": 500,
+              "ny": 500,
+              "halfWidth": 1100.0,
+              "configured": 1000000,
+              "seconds": 1.527649300000121,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "source": 1.0,
+              "split": false,
+              "scatter": false,
+              "polar": false,
+              "power": 0.7511629999993417,
+              "nonzero": 113353,
+              "sha": "004765d51eca15bb340ab5196bafbf6a7806ba322e4b9e46d1c80b4510e07fa4"
+            },
+            "trace": {
+              "key": "demo-1-noMfe",
+              "configured": 1000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "13": {
+                  "width": 500,
+                  "height": 500,
+                  "power": 0.765625
+                }
+              },
+              "rays": 64
+            }
+          },
+          "noAR": {
+            "MFE": 59,
+            "env": true,
+            "full": {
+              "detector": 13,
+              "nx": 500,
+              "ny": 500,
+              "halfWidth": 1100.0,
+              "configured": 1000000,
+              "seconds": 1.515592400000969,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "source": 1.0,
+              "split": false,
+              "scatter": false,
+              "polar": false,
+              "power": 0.7511629999993417,
+              "nonzero": 113353,
+              "sha": "004765d51eca15bb340ab5196bafbf6a7806ba322e4b9e46d1c80b4510e07fa4"
+            },
+            "trace": {
+              "key": "demo-1-noAR",
+              "configured": 1000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "13": {
+                  "width": 500,
+                  "height": 500,
+                  "power": 0.765625
+                }
+              },
+              "rays": 64
+            }
+          },
+          "noEnv": {
+            "MFE": 59,
+            "env": false,
+            "full": {
+              "detector": 13,
+              "nx": 500,
+              "ny": 500,
+              "halfWidth": 1100.0,
+              "configured": 1000000,
+              "seconds": 1.5287490000009711,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "source": 1.0,
+              "split": false,
+              "scatter": false,
+              "polar": false,
+              "power": 0.7511629999993417,
+              "nonzero": 113353,
+              "sha": "004765d51eca15bb340ab5196bafbf6a7806ba322e4b9e46d1c80b4510e07fa4"
+            },
+            "trace": {
+              "key": "demo-1-noEnv",
+              "configured": 1000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "13": {
+                  "width": 500,
+                  "height": 500,
+                  "power": 0.765625
+                }
+              },
+              "rays": 64
+            }
+          }
+        },
+        "2": {
+          "base": {
+            "MFE": 59,
+            "env": true,
+            "trace": {
+              "key": "demo-2-base",
+              "configured": 1000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "13": {
+                  "width": 500,
+                  "height": 500,
+                  "power": 0.78125
+                }
+              },
+              "rays": 64
+            }
+          },
+          "noMfe": {
+            "MFE": 1,
+            "env": true,
+            "trace": {
+              "key": "demo-2-noMfe",
+              "configured": 1000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "13": {
+                  "width": 500,
+                  "height": 500,
+                  "power": 0.78125
+                }
+              },
+              "rays": 64
+            }
+          },
+          "noAR": {
+            "MFE": 59,
+            "env": true,
+            "trace": {
+              "key": "demo-2-noAR",
+              "configured": 1000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "13": {
+                  "width": 500,
+                  "height": 500,
+                  "power": 0.78125
+                }
+              },
+              "rays": 64
+            }
+          },
+          "noEnv": {
+            "MFE": 59,
+            "env": false,
+            "trace": {
+              "key": "demo-2-noEnv",
+              "configured": 1000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "13": {
+                  "width": 500,
+                  "height": 500,
+                  "power": 0.78125
+                }
+              },
+              "rays": 64
+            }
+          }
+        },
+        "3": {
+          "base": {
+            "MFE": 59,
+            "env": true,
+            "trace": {
+              "key": "demo-3-base",
+              "configured": 1000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "13": {
+                  "width": 500,
+                  "height": 500,
+                  "power": 0.765625
+                }
+              },
+              "rays": 64
+            }
+          },
+          "noMfe": {
+            "MFE": 1,
+            "env": true,
+            "trace": {
+              "key": "demo-3-noMfe",
+              "configured": 1000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "13": {
+                  "width": 500,
+                  "height": 500,
+                  "power": 0.765625
+                }
+              },
+              "rays": 64
+            }
+          },
+          "noAR": {
+            "MFE": 59,
+            "env": true,
+            "trace": {
+              "key": "demo-3-noAR",
+              "configured": 1000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "13": {
+                  "width": 500,
+                  "height": 500,
+                  "power": 0.765625
+                }
+              },
+              "rays": 64
+            }
+          },
+          "noEnv": {
+            "MFE": 59,
+            "env": false,
+            "trace": {
+              "key": "demo-3-noEnv",
+              "configured": 1000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "13": {
+                  "width": 500,
+                  "height": 500,
+                  "power": 0.765625
+                }
+              },
+              "rays": 64
+            }
+          }
+        }
+      }
+    },
+    "opt": {
+      "file": "Lightning Trace Optimization Demonstration.ZMX",
+      "sha": "a6e1e21c226625c859f11f5c34c4e3934c55799f6981e675d87926035aaf8839",
+      "groups": {
+        "1": {
+          "base": {
+            "MFE": 7,
+            "env": false,
+            "full": {
+              "detector": 3,
+              "nx": 100,
+              "ny": 1000,
+              "halfWidth": 20.0,
+              "configured": 10000000,
+              "seconds": 2.5344612000008055,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "source": 2000.0,
+              "split": false,
+              "scatter": false,
+              "polar": false,
+              "power": 2000.0000000000016,
+              "nonzero": 17151,
+              "sha": "6aa409888c9ddf7ed14eaddea3a2793a594e75d0620d80decdbcaf85c790e257"
+            },
+            "trace": {
+              "key": "opt-1-base",
+              "configured": 10000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "3": {
+                  "width": 100,
+                  "height": 1000,
+                  "power": 1999.9999999999995
+                }
+              },
+              "rays": 64
+            }
+          },
+          "noMfe": {
+            "MFE": 1,
+            "env": false,
+            "full": {
+              "detector": 3,
+              "nx": 100,
+              "ny": 1000,
+              "halfWidth": 20.0,
+              "configured": 10000000,
+              "seconds": 2.53284899999926,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "source": 2000.0,
+              "split": false,
+              "scatter": false,
+              "polar": false,
+              "power": 2000.0000000000016,
+              "nonzero": 17151,
+              "sha": "649832837abbdfe1a6a4b7e6d880bd43d2ba49c6583155ea4ef82dbedc6777ca"
+            },
+            "trace": {
+              "key": "opt-1-noMfe",
+              "configured": 10000000,
+              "launched": 64,
+              "success": true,
+              "errors": 0.0,
+              "message": "None",
+              "detectors": {
+                "3": {
+                  "width": 100,
+                  "height": 1000,
+                  "power": 1999.9999999999995
+                }
+              },
+              "rays": 64
+            }
+          }
+        }
+      }
+    }
+  }
+}

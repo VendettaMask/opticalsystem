@@ -1,0 +1,46 @@
+Before []
+Started [4688]
+train codes-rgb False True 0 054d9768efe6
+train codes-0.465 True False 0 1e7486b0d637
+NATIVE train codes- 0.465 different RGB [    0     0 15755] max RGB [  0   0 252] MAE [0.         0.         0.20515951]
+train codes-0.4653 True False 0 054d9768efe6
+NATIVE train codes- 0.4653 different RGB [0 0 0] max RGB [0 0 0] MAE [0. 0. 0.]
+train image-rgb False True 0 f57a3660b113
+train image-0.465 True False 0 79f423850467
+NATIVE train image- 0.465 different RGB [     0      0 209538] max RGB [ 0  0 44] MAE [0.         0.         2.41276367]
+train image-0.4653 True False 0 f57a3660b113
+NATIVE train image- 0.4653 different RGB [0 0 0] max RGB [0 0 0] MAE [0. 0. 0.]
+train image-0.4652999 True False 0 ef0235f4c05a
+SIDE train 0.4652999 [0 0 3]
+train image-0.4653001 True False 0 7d688840ff5f
+SIDE train 0.4653001 [0 0 4]
+Binocular_System codes-rgb False True 0 3ac05edc5a32
+Binocular_System codes-0.465 True False 0 6e38410c3a13
+NATIVE Binocular_System codes- 0.465 different RGB [  0   0 189] max RGB [  0   0 254] MAE [0.         0.         0.00972656]
+Binocular_System codes-0.4653 True False 0 3ac05edc5a32
+NATIVE Binocular_System codes- 0.4653 different RGB [0 0 0] max RGB [0 0 0] MAE [0. 0. 0.]
+Binocular_System image-rgb False True 0 d83f61553ac1
+Binocular_System image-0.465 True False 0 6e8b74ce4345
+NATIVE Binocular_System image- 0.465 different RGB [   0    0 3405] max RGB [  0   0 180] MAE [0.         0.         0.02008138]
+Binocular_System image-0.4653 True False 0 d83f61553ac1
+NATIVE Binocular_System image- 0.4653 different RGB [0 0 0] max RGB [0 0 0] MAE [0. 0. 0.]
+Binocular_System verify-fixed-rgb False True 0 0e50797775ad
+Binocular_System verify-fixed-0.4653 True False 0 0e50797775ad
+FIXED Binocular_System different bytes 0
+MAGNIFICATION Binocular_System [1.0001525849536763, 1.0001503475219216]
+Beam Expander codes-rgb False True 0 f910f0d0fcfa
+Beam Expander codes-0.465 True False 0 5b5c9b3af65e
+NATIVE Beam Expander codes- 0.465 different RGB [   0    0 3792] max RGB [0 0 5] MAE [0.        0.        0.0490918]
+Beam Expander codes-0.4653 True False 0 f910f0d0fcfa
+NATIVE Beam Expander codes- 0.4653 different RGB [0 0 0] max RGB [0 0 0] MAE [0. 0. 0.]
+Beam Expander image-rgb False True 0 5a0b249ae4a9
+Beam Expander image-0.465 True False 0 c57590e16f0b
+NATIVE Beam Expander image- 0.465 different RGB [    0     0 57829] max RGB [ 0  0 17] MAE [0.         0.         0.26395508]
+Beam Expander image-0.4653 True False 0 5a0b249ae4a9
+NATIVE Beam Expander image- 0.4653 different RGB [0 0 0] max RGB [0 0 0] MAE [0. 0. 0.]
+Beam Expander verify-fixed-rgb False True 0 f910f0d0fcfa
+Beam Expander verify-fixed-0.4653 True False 0 f910f0d0fcfa
+FIXED Beam Expander different bytes 0
+MAGNIFICATION Beam Expander [1.0172504100406963, 1.0171578383319249]
+*** FRU__delta_init(): Attempt to start when running!
+After CloseApplication []

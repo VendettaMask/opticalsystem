@@ -1,0 +1,46 @@
+{
+  "AutoUpdate": false,
+  "CanCancel": true,
+  "DeadRayErrors": 0.0,
+  "DeadRayThreshold": 0.0,
+  "ErrorMessage": null,
+  "Filter": "",
+  "HPCEstimatedTimeS": 0.0,
+  "HPCHasTimeEstimate": false,
+  "HPCQueuePosition": 0,
+  "HPCRemainingTimeS": 0.0,
+  "HPCState": "NotRunning",
+  "HPCTimeToStartS": 0.0,
+  "HasHPCUnsupportedDetectors": false,
+  "IgnoreErrors": true,
+  "IsAsynchronous": true,
+  "IsCancelling": false,
+  "IsFiniteDuration": true,
+  "IsHPCEnabled": false,
+  "IsRunning": false,
+  "IsValid": true,
+  "NumberOfCores": 20,
+  "Parent": "ZemaxUI.ZOSAPI.Tools.SystemTools",
+  "Progress": 100,
+  "RayMultiplier": 1.0,
+  "SavePaths": false,
+  "SavePathsFile": "voxel.PAF",
+  "SaveRays": true,
+  "SaveRaysFile": "first.ZRD",
+  "ScatterNSCRays": false,
+  "SplitNSCRays": false,
+  "Status": null,
+  "Succeeded": true,
+  "ToolClosedEvent": {
+    "exception": "AttributeError"
+  },
+  "ToolCompletedEvent": {
+    "exception": "AttributeError"
+  },
+  "ToolStartedEvent": {
+    "exception": "AttributeError"
+  },
+  "Tools": "ZemaxUI.ZOSAPI.Tools.SystemTools",
+  "UsePolarization": false,
+  "ZRDFormat": "UncompressedFullData"
+}

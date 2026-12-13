@@ -1,0 +1,277 @@
+{
+  "version": [
+    26,
+    1
+  ],
+  "cases": {
+    "disp-repeat": {
+      "original": "04c63f13c80a5929285900427f1f735fe3561087cbfab3d838d306ea22c9de7a",
+      "runFile": "04c63f13c80a5929285900427f1f735fe3561087cbfab3d838d306ea22c9de7a",
+      "runs": [
+        {
+          "key": "disp-repeat0",
+          "configured": 100000,
+          "launched": 100000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "3": {
+              "width": 100,
+              "height": 100,
+              "power": 0.4392333110205991
+            },
+            "4": {
+              "width": 250,
+              "height": 250,
+              "power": 0.4538584176314585
+            }
+          }
+        },
+        {
+          "key": "disp-repeat1",
+          "configured": 100000,
+          "launched": 100000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "3": {
+              "width": 100,
+              "height": 100,
+              "power": 0.44078348920679444
+            },
+            "4": {
+              "width": 250,
+              "height": 250,
+              "power": 0.45225665869976034
+            }
+          }
+        },
+        {
+          "key": "disp-repeat2",
+          "configured": 100000,
+          "launched": 100000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "3": {
+              "width": 100,
+              "height": 100,
+              "power": 0.43991518711667404
+            },
+            "4": {
+              "width": 250,
+              "height": 250,
+              "power": 0.45313145806921623
+            }
+          }
+        },
+        {
+          "key": "disp-repeat3",
+          "configured": 100000,
+          "launched": 100000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "3": {
+              "width": 100,
+              "height": 100,
+              "power": 0.43944553733055947
+            },
+            "4": {
+              "width": 250,
+              "height": 250,
+              "power": 0.45362421350046545
+            }
+          }
+        },
+        {
+          "key": "disp-repeat4",
+          "configured": 100000,
+          "launched": 100000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "3": {
+              "width": 100,
+              "height": 100,
+              "power": 0.4404017036594582
+            },
+            "4": {
+              "width": 250,
+              "height": 250,
+              "power": 0.4526347208662683
+            }
+          }
+        }
+      ]
+    },
+    "disp-fixed": {
+      "original": "04c63f13c80a5929285900427f1f735fe3561087cbfab3d838d306ea22c9de7a",
+      "runFile": "111bd1db5656732e7c328ea9ad50373915b6bd20590956df8f34f69d194d9c3c",
+      "runs": [
+        {
+          "key": "disp-fixed0",
+          "configured": 100000,
+          "launched": 100000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "3": {
+              "width": 100,
+              "height": 100,
+              "power": 0.43995421074071994
+            },
+            "4": {
+              "width": 250,
+              "height": 250,
+              "power": 0.45310950574167363
+            }
+          }
+        },
+        {
+          "key": "disp-fixed1",
+          "configured": 100000,
+          "launched": 100000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "3": {
+              "width": 100,
+              "height": 100,
+              "power": 0.4399462357496665
+            },
+            "4": {
+              "width": 250,
+              "height": 250,
+              "power": 0.45310467461816034
+            }
+          }
+        }
+      ]
+    },
+    "cube-repeat": {
+      "original": "7ddbc511dc5624a9ff8582024339fb09130f529e222c62dd89371c4f450ecfc4",
+      "runFile": "7ddbc511dc5624a9ff8582024339fb09130f529e222c62dd89371c4f450ecfc4",
+      "runs": [
+        {
+          "key": "cube-repeat0",
+          "configured": 1000000,
+          "launched": 1000000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "width": 250,
+              "height": 250,
+              "power": 0.25580548264918684
+            }
+          }
+        },
+        {
+          "key": "cube-repeat1",
+          "configured": 1000000,
+          "launched": 1000000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "width": 250,
+              "height": 250,
+              "power": 0.2557970241471835
+            }
+          }
+        },
+        {
+          "key": "cube-repeat2",
+          "configured": 1000000,
+          "launched": 1000000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "width": 250,
+              "height": 250,
+              "power": 0.2557985925239885
+            }
+          }
+        },
+        {
+          "key": "cube-repeat3",
+          "configured": 1000000,
+          "launched": 1000000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "width": 250,
+              "height": 250,
+              "power": 0.2557969337701925
+            }
+          }
+        },
+        {
+          "key": "cube-repeat4",
+          "configured": 1000000,
+          "launched": 1000000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "width": 250,
+              "height": 250,
+              "power": 0.255800780146538
+            }
+          }
+        }
+      ]
+    },
+    "cube-fixed": {
+      "original": "7ddbc511dc5624a9ff8582024339fb09130f529e222c62dd89371c4f450ecfc4",
+      "runFile": "ba711cb5241ca28255d7c3be7b4719feb3d28e37ffa218a660bf23e7e3158f79",
+      "runs": [
+        {
+          "key": "cube-fixed0",
+          "configured": 1000000,
+          "launched": 1000000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "width": 250,
+              "height": 250,
+              "power": 0.2557918688916673
+            }
+          }
+        },
+        {
+          "key": "cube-fixed1",
+          "configured": 1000000,
+          "launched": 1000000,
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "width": 250,
+              "height": 250,
+              "power": 0.2557918688916673
+            }
+          }
+        }
+      ]
+    }
+  }
+}

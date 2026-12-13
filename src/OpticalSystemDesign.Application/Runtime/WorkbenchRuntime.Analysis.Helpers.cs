@@ -104,6 +104,13 @@ public partial class WorkbenchRuntime
     private static AnalysisRow FormatAnalysisRow(string analysisKey, KeyValuePair<string, object> item, AnalysisData data)
     {
         var (key, value) = item;
+        if (analysisKey == "Relative Illumination" && data.Values.GetValueOrDefault("Normalization") is "OneSidedAngularProbePeak")
+        {
+            if (key == "Normalization") return new AnalysisRow("相对照度曲线归一化", "单侧探测角范围内的峰值");
+            if (key == "PlotMaximumFieldDegrees" && value is double limit)
+                return new AnalysisRow("曲线探测角范围 (°)", limit.ToString("G12", CultureInfo.InvariantCulture));
+            if (key == "PhysicalAxisRelativeIllumination") return new AnalysisRow("物理轴上相对照度（以轴上值归一化）", FormatAnalysisValue(value));
+        }
         if (analysisKey is "Fourier MTF vs Field" or "Huygens MTF vs Field" or "Geometric MTF vs Field"
             && value is double[] numbers)
         {
@@ -120,8 +127,28 @@ public partial class WorkbenchRuntime
         if (analysisKey == "MTF" && key == "WavelengthsMicrometers" && value is double[] wavelengths)
             return new AnalysisRow(DisplayAnalysisKey(key), string.Join("、", wavelengths.Select(
                 wavelength => wavelength.ToString("G8", CultureInfo.InvariantCulture))));
+        var hasPlateProbe = analysisKey == "First Order" && data.Values.ContainsKey("WalkOffProbeFocalLengthMillimeters");
         var label = analysisKey switch
         {
+            "First Order" when hasPlateProbe => key switch
+            {
+                "EffectiveFocalLength" => "居中近轴有效焦距 (mm)",
+                "ImageSpaceEffectiveFocalLength" => "居中近轴像方有效焦距 (mm)",
+                "FNumber" => "居中近轴 F 数",
+                "OpticalPowerInverseMillimeters" => "居中近轴光焦度 (mm⁻¹)",
+                "EffectiveFocalLengthStatus" => "有效焦距状态",
+                "CardinalParametersApplicable" => "基点参数适用",
+                "FirstOrderReferenceConvention" => "居中近轴计算依据",
+                "IncludesChiefRayWalkOff" => "居中近轴量包含主光线走离",
+                "DirectionalMediumUsesOrdinaryIndex" => "居中近轴量对非常光采用普通光折射率",
+                "ImageSpaceAfocal" => "像方无焦",
+                "WalkOffProbeHeightMillimeters" => "主波长 +Y 光线入瞳高度 h (mm)",
+                "WalkOffProbeChiefSlopeY" => "轴上主光线出射斜率 (Y/Z)",
+                "WalkOffProbeSlopeY" => "+Y 光线出射斜率 u (Y/Z)",
+                "WalkOffProbeFocalLengthMillimeters" => "平板单边焦距 −h/u（含走离，mm）",
+                "WalkOffProbeFNumber" => "平板单边 F 数（焦距绝对值/入瞳直径）",
+                _ => DisplayAnalysisKey(key)
+            },
             "MTF" when key is "CutoffFrequency" or "MaximumFrequency"
                 && data.Values.GetValueOrDefault("FrequencyUnit") is string mtfUnit =>
                 key == "CutoffFrequency" ? $"截止频率 ({mtfUnit})" : $"最大频率 ({mtfUnit})",
@@ -146,12 +173,18 @@ public partial class WorkbenchRuntime
             "Huygens PSF Cross Section" when key == "ProfileType" => "截面方向",
             _ => DisplayAnalysisKey(key)
         };
+        if (hasPlateProbe && value is bool flag) return new AnalysisRow(label, flag ? "是" : "否");
+        if (hasPlateProbe && key == "EffectiveFocalLengthStatus" && value is "Finite")
+            return new AnalysisRow(label, "有限");
+        if (hasPlateProbe && key == "FirstOrderReferenceConvention" && value is FirstOrderAnalysis.ReferenceConvention)
+            return new AnalysisRow(label, "顶点光焦度与普通光折射率");
         if (key == "SpatialFrequency" && data.Values.GetValueOrDefault("FrequencyUnit") is string frequencyUnit)
             label = $"空间频率 ({frequencyUnit})";
         if (key == "DeltaFocus" && data.Values.GetValueOrDefault("DefocusUnit") is string defocusUnit)
             label = $"离焦范围 (±{defocusUnit})";
         var format = analysisKey switch
         {
+            "First Order" when key.StartsWith("WalkOffProbe", StringComparison.Ordinal) => "G15",
             "Full Field Spot Diagram" when key is "RmsRadius" or "GeometricRadius"
                 or "RmsRadiusMicrometers" or "GeometricRadiusMicrometers" or "ScaleBarMicrometers"
                 or "RmsRadiusMilliradians" or "GeometricRadiusMilliradians" or "ScaleBarMilliradians" => "F2",

@@ -245,12 +245,11 @@ public sealed partial class SequentialRayTracer
                     var globalHit = surface.CoordinateSystem.ToGlobalPoint(localHit);
                     var extinction = materials[rayIndex]
                         .ExtinctionCoefficient(incoming.WavelengthNanometers);
-                    var wavelengthMicrometers = incoming.WavelengthNanometers / 1000.0;
                     var attenuation = extinction <= 0
                         ? 1.0
-                        : Math.Exp(
-                            (-4.0 * Math.PI * extinction * Math.Abs(segmentLength) * 1000.0)
-                            / wavelengthMicrometers);
+                        : HomogeneousPowerAttenuation.EvaluateSegment(extinction, incoming.WavelengthNanometers, segmentLength,
+                            segmentLength < 0 && surfaceIndex > 1 && surfaceIndex < surfaceCount - 1
+                            && surface.IsNeutralVirtualReference(materials[rayIndex], incoming.WavelengthNanometers));
                     var propagatedIntensity = incoming.Intensity * attenuation;
                     var propagatedOpd = incoming.OpticalPathDifference + segmentOpticalPathLength;
 

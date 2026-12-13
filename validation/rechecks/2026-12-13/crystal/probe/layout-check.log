@@ -1,0 +1,15 @@
+prism: True 
+1 NSC_SRCE OpticalSystemDesign.Core.NonSequential.SourceEllipseParameters 
+PRISM45.POB OpticalSystemDesign.Core.NonSequential.MeshObjectParameters NonSequentialWaveplate { ExtraordinaryMaterial = BIREFRINGENT:KDP-E, LocalAxis = Vector3D { X = 0, Y = 1, Z = 0, Length = 1 }, TraceReflections = True, SplitEigenmodes = True }
+PRISM45.POB OpticalSystemDesign.Core.NonSequential.MeshObjectParameters NonSequentialWaveplate { ExtraordinaryMaterial = BIREFRINGENT:KDP-E, LocalAxis = Vector3D { X = 1, Y = 0, Z = 0, Length = 1 }, TraceReflections = True, SplitEigenmodes = True }
+4 NSC_DETE OpticalSystemDesign.Core.NonSequential.DetectorRectangleParameters 
+prism 0.075s 56 NonSequentialEnergyBalance { SourcePowerWatts = 1, DetectorPowerWatts = 0.9999999799543503, AbsorbedPowerWatts = 0, EscapedPowerWatts = 0, TruncatedPowerWatts = 2.0045649827696472E-08, DeclaredPowerGainWatts = 0, BelowMinimumIntensityWatts = 2.0045649827696472E-08, AccountedPowerWatts = 1.0000000000000002 }
+prism 0.004s 56 NonSequentialEnergyBalance { SourcePowerWatts = 1, DetectorPowerWatts = 0.9999999799543503, AbsorbedPowerWatts = 0, EscapedPowerWatts = 0, TruncatedPowerWatts = 2.0045649827696472E-08, DeclaredPowerGainWatts = 0, BelowMinimumIntensityWatts = 2.0045649827696472E-08, AccountedPowerWatts = 1.0000000000000002 }
+cube: True 
+1 NSC_SRCR OpticalSystemDesign.Core.NonSequential.SourceRectangleParameters 
+LETTERF.BMP OpticalSystemDesign.Core.NonSequential.PlaneRectangleParameters 
+3 NSC_RBLK OpticalSystemDesign.Core.NonSequential.MeshObjectParameters NonSequentialWaveplate { ExtraordinaryMaterial = BIREFRINGENT:CALCITE-E, LocalAxis = Vector3D { X = 0.5773502691896257, Y = 0.5773502691896257, Z = 0.5773502691896257, Length = 1 }, TraceReflections = False, SplitEigenmodes = True }
+4 NSC_EVAS OpticalSystemDesign.Core.NonSequential.OpticalAssemblyParameters 
+5 NSC_DETE OpticalSystemDesign.Core.NonSequential.DetectorRectangleParameters 
+cube 0.028s 32 NonSequentialEnergyBalance { SourcePowerWatts = 1, DetectorPowerWatts = 0.33572004872684896, AbsorbedPowerWatts = 0.625523600842067, EscapedPowerWatts = 0, TruncatedPowerWatts = 0.03875635043108409, DeclaredPowerGainWatts = 0, BelowMinimumIntensityWatts = 6.7196371174905836E-09, AccountedPowerWatts = 1.0000000000000002 }
+cube 0.020s 32 NonSequentialEnergyBalance { SourcePowerWatts = 1, DetectorPowerWatts = 0.33572004872684896, AbsorbedPowerWatts = 0.625523600842067, EscapedPowerWatts = 0, TruncatedPowerWatts = 0.03875635043108409, DeclaredPowerGainWatts = 0, BelowMinimumIntensityWatts = 6.7196371174905836E-09, AccountedPowerWatts = 1.0000000000000002 }

@@ -1,0 +1,649 @@
+{
+  "pixelsPerFrame": 307200,
+  "bytesPerFrame": 921600,
+  "equalFrames": 8,
+  "cases": [
+    {
+      "name": "train",
+      "kind": "codes",
+      "referenceRGB": "054d9768efe6e99e967a02df9c37a2816ac0f06422788b51933c36382d0f1821",
+      "explicit4653": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      },
+      "explicit465": {
+        "changed": [
+          0,
+          0,
+          15755
+        ],
+        "maximum": [
+          0,
+          0,
+          252
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.20515950520833334
+        ],
+        "firstMaximumXYC": [
+          380,
+          14,
+          "B"
+        ]
+      }
+    },
+    {
+      "name": "train",
+      "kind": "image",
+      "referenceRGB": "f57a3660b113bc9966df1ae2a37e39dc36c423775c94018408c8749c0bc44005",
+      "explicit4653": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      },
+      "explicit465": {
+        "changed": [
+          0,
+          0,
+          209538
+        ],
+        "maximum": [
+          0,
+          0,
+          44
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          2.412763671875
+        ],
+        "firstMaximumXYC": [
+          101,
+          360,
+          "B"
+        ]
+      },
+      "interiorMaximumDifference": 44,
+      "right16MaximumDifference": 0,
+      "blueChecks": [
+        {
+          "x": 638,
+          "y": 218,
+          "nativeRGB": 0,
+          "explicit465": 0
+        },
+        {
+          "x": 638,
+          "y": 221,
+          "nativeRGB": 0,
+          "explicit465": 0
+        },
+        {
+          "x": 638,
+          "y": 245,
+          "nativeRGB": 0,
+          "explicit465": 0
+        },
+        {
+          "x": 59,
+          "y": 213,
+          "nativeRGB": 86,
+          "explicit465": 84
+        },
+        {
+          "x": 620,
+          "y": 233,
+          "nativeRGB": 120,
+          "explicit465": 115
+        },
+        {
+          "x": 639,
+          "y": 422,
+          "nativeRGB": 0,
+          "explicit465": 0
+        },
+        {
+          "x": 639,
+          "y": 469,
+          "nativeRGB": 0,
+          "explicit465": 0
+        }
+      ],
+      "0.4652999": {
+        "changed": [
+          0,
+          0,
+          3
+        ],
+        "maximum": [
+          0,
+          0,
+          18
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          7.486979166666666e-05
+        ],
+        "firstMaximumXYC": [
+          100,
+          337,
+          "B"
+        ]
+      },
+      "0.4653001": {
+        "changed": [
+          0,
+          0,
+          4
+        ],
+        "maximum": [
+          0,
+          0,
+          17
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          9.114583333333334e-05
+        ],
+        "firstMaximumXYC": [
+          100,
+          338,
+          "B"
+        ]
+      }
+    },
+    {
+      "name": "Binocular_System",
+      "kind": "codes",
+      "referenceRGB": "3ac05edc5a3251c10f2667ca44533603fff12cde9758d1b0de265673cd9288e9",
+      "explicit4653": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      },
+      "explicit465": {
+        "changed": [
+          0,
+          0,
+          189
+        ],
+        "maximum": [
+          0,
+          0,
+          254
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0097265625
+        ],
+        "firstMaximumXYC": [
+          638,
+          70,
+          "B"
+        ]
+      },
+      "originalWavelengthRGB": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      }
+    },
+    {
+      "name": "Binocular_System",
+      "kind": "image",
+      "referenceRGB": "d83f61553ac14b5afa957675cce2342756365eb3fae865ad1a06f0bbbbfe59e1",
+      "explicit4653": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      },
+      "explicit465": {
+        "changed": [
+          0,
+          0,
+          3405
+        ],
+        "maximum": [
+          0,
+          0,
+          180
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.020081380208333333
+        ],
+        "firstMaximumXYC": [
+          638,
+          218,
+          "B"
+        ]
+      },
+      "interiorMaximumDifference": 86,
+      "right16MaximumDifference": 180,
+      "blueChecks": [
+        {
+          "x": 638,
+          "y": 218,
+          "nativeRGB": 0,
+          "explicit465": 180
+        },
+        {
+          "x": 638,
+          "y": 221,
+          "nativeRGB": 0,
+          "explicit465": 0
+        },
+        {
+          "x": 638,
+          "y": 245,
+          "nativeRGB": 0,
+          "explicit465": 0
+        },
+        {
+          "x": 59,
+          "y": 213,
+          "nativeRGB": 170,
+          "explicit465": 92
+        },
+        {
+          "x": 620,
+          "y": 233,
+          "nativeRGB": 180,
+          "explicit465": 180
+        },
+        {
+          "x": 639,
+          "y": 422,
+          "nativeRGB": 0,
+          "explicit465": 0
+        },
+        {
+          "x": 639,
+          "y": 469,
+          "nativeRGB": 0,
+          "explicit465": 0
+        }
+      ],
+      "originalWavelengthRGB": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      },
+      "archivedNative": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      }
+    },
+    {
+      "name": "Binocular_System",
+      "kind": "verify-fixed",
+      "referenceRGB": "0e50797775ad32558eee392771623fe7e45d9236182e406f2f24901d2402c275",
+      "explicit4653": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      },
+      "originalWavelengthRGB": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      }
+    },
+    {
+      "name": "Beam Expander",
+      "kind": "codes",
+      "referenceRGB": "f910f0d0fcfa3912759e6d4f47cfa8d0d94d5ac8ab4e12c0d44a002d08b70648",
+      "explicit4653": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      },
+      "explicit465": {
+        "changed": [
+          0,
+          0,
+          3792
+        ],
+        "maximum": [
+          0,
+          0,
+          5
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.049091796875
+        ],
+        "firstMaximumXYC": [
+          56,
+          7,
+          "B"
+        ]
+      },
+      "originalWavelengthRGB": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      }
+    },
+    {
+      "name": "Beam Expander",
+      "kind": "image",
+      "referenceRGB": "5a0b249ae4a919fb5277b57cf0b82c3e289b45972ddc12e3b2ba70cba112a8dd",
+      "explicit4653": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      },
+      "explicit465": {
+        "changed": [
+          0,
+          0,
+          57829
+        ],
+        "maximum": [
+          0,
+          0,
+          17
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.263955078125
+        ],
+        "firstMaximumXYC": [
+          156,
+          390,
+          "B"
+        ]
+      },
+      "interiorMaximumDifference": 17,
+      "right16MaximumDifference": 4,
+      "blueChecks": [
+        {
+          "x": 638,
+          "y": 218,
+          "nativeRGB": 0,
+          "explicit465": 0
+        },
+        {
+          "x": 638,
+          "y": 221,
+          "nativeRGB": 0,
+          "explicit465": 0
+        },
+        {
+          "x": 638,
+          "y": 245,
+          "nativeRGB": 0,
+          "explicit465": 0
+        },
+        {
+          "x": 59,
+          "y": 213,
+          "nativeRGB": 134,
+          "explicit465": 133
+        },
+        {
+          "x": 620,
+          "y": 233,
+          "nativeRGB": 189,
+          "explicit465": 178
+        },
+        {
+          "x": 639,
+          "y": 422,
+          "nativeRGB": 0,
+          "explicit465": 0
+        },
+        {
+          "x": 639,
+          "y": 469,
+          "nativeRGB": 0,
+          "explicit465": 0
+        }
+      ],
+      "originalWavelengthRGB": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      },
+      "archivedNative": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      }
+    },
+    {
+      "name": "Beam Expander",
+      "kind": "verify-fixed",
+      "referenceRGB": "f910f0d0fcfa3912759e6d4f47cfa8d0d94d5ac8ab4e12c0d44a002d08b70648",
+      "explicit4653": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      },
+      "originalWavelengthRGB": {
+        "changed": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          0,
+          0,
+          0
+        ],
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "firstMaximumXYC": null
+      }
+    }
+  ]
+}

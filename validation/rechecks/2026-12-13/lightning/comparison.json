@@ -1,0 +1,286 @@
+{
+  "demo": {
+    "file": "Lightning Trace Demonstration 2.ZMX",
+    "sourceSha": "825acaaf7a7dbd06ba6a68bc6a53c162d5021df2f8f8b9f17c37bd47a98571c9",
+    "unit": "W",
+    "MFErows": 59,
+    "comparisons": {
+      "original": {
+        "nativeTotal": 0.7552019999999999,
+        "candidateTotal": 0.754427,
+        "difference": -0.0007749999999999702,
+        "pixels": 250000,
+        "mae": 1.330164e-06,
+        "maxError": 2.0000000000000005e-05,
+        "maxPixelXY": [
+          138,
+          308
+        ],
+        "changed": 109417,
+        "rays": 1000000,
+        "closure": 6.836531341036789e-12
+      },
+      "edited": {
+        "nativeTotal": 0.7554969999999999,
+        "candidateTotal": 0.754427,
+        "difference": -0.0010699999999999044,
+        "pixels": 250000,
+        "mae": 1.397728e-06,
+        "maxError": 1.6000000000000006e-05,
+        "maxPixelXY": [
+          207,
+          160
+        ],
+        "changed": 119835,
+        "rays": 1000000,
+        "closure": 6.836531341036789e-12
+      },
+      "reopened": {
+        "nativeTotal": 0.7548789999999999,
+        "candidateTotal": 0.754427,
+        "difference": -0.00045199999999989693,
+        "pixels": 250000,
+        "mae": 1.4044319999999999e-06,
+        "maxError": 1.7000000000000003e-05,
+        "maxPixelXY": [
+          188,
+          171
+        ],
+        "changed": 119965,
+        "rays": 1000000,
+        "closure": 6.836531341036789e-12
+      }
+    },
+    "controls": {
+      "1-noMfe": {
+        "wlNm": 486.1327,
+        "rays": 64,
+        "identicalZrdSegments": 942,
+        "full": {
+          "nativeTotal": 0.7511629999999999,
+          "candidateTotal": 0.7511629999999999,
+          "difference": 0.0,
+          "pixels": 250000,
+          "mae": 0.0,
+          "maxError": 0.0,
+          "maxPixelXY": [
+            0,
+            0
+          ],
+          "changed": 0
+        }
+      },
+      "1-noAR": {
+        "wlNm": 486.1327,
+        "rays": 64,
+        "identicalZrdSegments": 942,
+        "full": {
+          "nativeTotal": 0.7511629999999999,
+          "candidateTotal": 0.7511629999999999,
+          "difference": 0.0,
+          "pixels": 250000,
+          "mae": 0.0,
+          "maxError": 0.0,
+          "maxPixelXY": [
+            0,
+            0
+          ],
+          "changed": 0
+        }
+      },
+      "1-noEnv": {
+        "wlNm": 486.1327,
+        "rays": 64,
+        "identicalZrdSegments": 942,
+        "full": {
+          "nativeTotal": 0.7511629999999999,
+          "candidateTotal": 0.7511629999999999,
+          "difference": 0.0,
+          "pixels": 250000,
+          "mae": 0.0,
+          "maxError": 0.0,
+          "maxPixelXY": [
+            0,
+            0
+          ],
+          "changed": 0
+        }
+      },
+      "2-noMfe": {
+        "wlNm": 587.5618000000001,
+        "rays": 64,
+        "identicalZrdSegments": 953
+      },
+      "2-noAR": {
+        "wlNm": 587.5618000000001,
+        "rays": 64,
+        "identicalZrdSegments": 953
+      },
+      "2-noEnv": {
+        "wlNm": 587.5618000000001,
+        "rays": 64,
+        "identicalZrdSegments": 953
+      },
+      "3-noMfe": {
+        "wlNm": 656.2725,
+        "rays": 64,
+        "identicalZrdSegments": 941
+      },
+      "3-noAR": {
+        "wlNm": 656.2725,
+        "rays": 64,
+        "identicalZrdSegments": 941
+      },
+      "3-noEnv": {
+        "wlNm": 656.2725,
+        "rays": 64,
+        "identicalZrdSegments": 941
+      }
+    },
+    "nativeEditedVsReopened": {
+      "nativeTotal": 0.7554969999999999,
+      "candidateTotal": 0.7548789999999999,
+      "difference": -0.0006180000000000074,
+      "pixels": 250000,
+      "mae": 1.4015040000000002e-06,
+      "maxError": 1.7000000000000003e-05,
+      "maxPixelXY": [
+        274,
+        375
+      ],
+      "changed": 116106
+    },
+    "editedAndReopenedIdentical": true,
+    "pairedRays": {
+      "1": {
+        "count": 64,
+        "hits": 49,
+        "surfaces": 829,
+        "max": 2.049518613753201e-12,
+        "dir": 2.0540092923930093e-15,
+        "maxLength": 1.1823431123048067e-11,
+        "maxOpl": 1.1823431123048067e-11,
+        "sensorDelta": 2.049518613753201e-12
+      },
+      "2": {
+        "count": 64,
+        "hits": 50,
+        "surfaces": 839,
+        "max": 1.9633621422111153e-12,
+        "dir": 2.5797012094108214e-15,
+        "maxLength": 1.2732925824820995e-11,
+        "maxOpl": 1.2732925824820995e-11,
+        "sensorDelta": 1.9633621422111153e-12
+      },
+      "3": {
+        "count": 64,
+        "hits": 49,
+        "surfaces": 828,
+        "max": 1.780388147763668e-12,
+        "dir": 2.4562116258158654e-15,
+        "maxLength": 1.1823431123048067e-11,
+        "maxOpl": 1.2732925824820995e-11,
+        "sensorDelta": 1.780388147763668e-12
+      }
+    }
+  },
+  "opt": {
+    "file": "Lightning Trace Optimization Demonstration.ZMX",
+    "sourceSha": "a6e1e21c226625c859f11f5c34c4e3934c55799f6981e675d87926035aaf8839",
+    "unit": "lm",
+    "MFErows": 7,
+    "comparisons": {
+      "original": {
+        "nativeTotal": 2000.1999920065582,
+        "candidateTotal": 1999.9997970590975,
+        "difference": -0.20019494746065902,
+        "pixels": 100000,
+        "mae": 0.0002929067959867321,
+        "maxError": 0.016930235470872135,
+        "maxPixelXY": [
+          50,
+          497
+        ],
+        "changed": 18186,
+        "rays": 10000000,
+        "closure": 0.0
+      },
+      "edited": {
+        "nativeTotal": 2000.2443435856958,
+        "candidateTotal": 1999.9997970590975,
+        "difference": -0.24454652659824205,
+        "pixels": 100000,
+        "mae": 0.0003036711748679473,
+        "maxError": 0.015539452400915255,
+        "maxPixelXY": [
+          48,
+          468
+        ],
+        "changed": 20117,
+        "rays": 10000000,
+        "closure": 0.0
+      },
+      "reopened": {
+        "nativeTotal": 1999.8716409022145,
+        "candidateTotal": 1999.9997970590975,
+        "difference": 0.12815615688305115,
+        "pixels": 100000,
+        "mae": 0.0003064668592933726,
+        "maxError": 0.017826276845445355,
+        "maxPixelXY": [
+          48,
+          442
+        ],
+        "changed": 20117,
+        "rays": 10000000,
+        "closure": 0.0
+      }
+    },
+    "controls": {
+      "1-noMfe": {
+        "wlNm": 550.0,
+        "rays": 64,
+        "identicalZrdSegments": 192,
+        "full": {
+          "nativeTotal": 2000.0,
+          "candidateTotal": 2000.0,
+          "difference": 0.0,
+          "pixels": 100000,
+          "mae": 2.1307082617369468e-18,
+          "maxError": 2.220446049250313e-16,
+          "maxPixelXY": [
+            54,
+            485
+          ],
+          "changed": 6993
+        }
+      }
+    },
+    "nativeEditedVsReopened": {
+      "nativeTotal": 2000.2443435856958,
+      "candidateTotal": 1999.8716409022145,
+      "difference": -0.3727026834812932,
+      "pixels": 100000,
+      "mae": 0.0003883852491902016,
+      "maxError": 0.023438252016815764,
+      "maxPixelXY": [
+        54,
+        545
+      ],
+      "changed": 18872
+    },
+    "editedAndReopenedIdentical": true,
+    "pairedRays": {
+      "1": {
+        "count": 64,
+        "hits": 64,
+        "surfaces": 128,
+        "max": 8.027580416757247e-14,
+        "dir": 1.9249647303265174e-15,
+        "maxLength": 7.815970093361102e-14,
+        "maxOpl": 8.526512829121202e-14,
+        "sensorDelta": 8.027580416757247e-14
+      }
+    }
+  }
+}

@@ -57,8 +57,21 @@ public sealed class RelativeIlluminationAnalysis : BaseAnalysis
 
         var workingOptic = AnalysisTrace.PrepareVignettingFactors(Optic, _removeVignettingFactors);
 
-        var wavelength = SelectWavelength(workingOptic);
         var maximumField = FieldCoordinates.MaximumRadius(workingOptic.Fields);
+        var plotMaximum = maximumField;
+        // At a directional jump the on-axis value does not describe its
+        // one-sided angular limit. The finite-cosine graph samples a 1 µdeg
+        // interval. Keep the actual field extent and axis normalization separate.
+        if (maximumField == 0 && _sampling == IlluminationSamplingKind.FiniteImageCosine
+            && workingOptic.Fields.All(f => PupilVignetting.FromField(f) == PupilVignetting.Identity)
+            && FinitePencilPupil.Measure(workingOptic) is not null)
+        {
+            plotMaximum = 1e-6;
+            workingOptic = workingOptic.CreateMeritEvaluationCopy();
+            var (x, y) = AnalysisTrace.ScanField(_scanDirection, plotMaximum);
+            workingOptic.Fields.Add(new FieldPoint { X = x, Y = y });
+        }
+        var wavelength = SelectWavelength(workingOptic);
         var rawIllumination = new double[_fieldDensity];
         var effectiveFNumbers = new double[_fieldDensity];
         var validRays = new int[_fieldDensity];
@@ -67,7 +80,7 @@ public sealed class RelativeIlluminationAnalysis : BaseAnalysis
         var fields = Enumerable.Range(0, _fieldDensity)
             .Select(index => AnalysisTrace.ScanField(_scanDirection, index / (_fieldDensity - 1.0))).ToArray();
         IReadOnlyList<IlluminationMetricResult> results;
-        if (maximumField == 0)
+        if (plotMaximum == 0)
         {
             try
             {
@@ -101,7 +114,7 @@ public sealed class RelativeIlluminationAnalysis : BaseAnalysis
             .Select(index => new AnalysisPoint(
                 AnalysisTrace.ScanFieldValue(
                     _scanDirection,
-                    maximumField * index / (_fieldDensity - 1.0)),
+                    plotMaximum * index / (_fieldDensity - 1.0)),
                 maximumIllumination > 0 ? rawIllumination[index] / maximumIllumination : 0))
             .ToArray();
         var fieldAxisLabel = ScanFieldAxisLabel(workingOptic, _scanDirection);
@@ -116,7 +129,7 @@ public sealed class RelativeIlluminationAnalysis : BaseAnalysis
             YQuantity: AnalysisAxisQuantity.Irradiance,
             YUnit: AnalysisAxisUnit.Dimensionless);
 
-        return new AnalysisData(Name, new Dictionary<string, object>
+        var values = new Dictionary<string, object>
         {
             [AnalysisTrace.MaximumFieldValueKey(workingOptic)] = maximumField,
             ["FieldUnit"] = fieldUnit,
@@ -145,7 +158,16 @@ public sealed class RelativeIlluminationAnalysis : BaseAnalysis
                 IlluminationSamplingKind.UniformImageCosine => "Uniform image-cosine cell-center quadrature",
                 _ => _includeScalarTransmission ? "Adaptive full-pupil power quadrature" : "Adaptive full-pupil geometric quadrature"
             }
-        }, series, new[] { series }, new AnalysisPlotOptions(
+        };
+        if (plotMaximum != maximumField)
+        {
+            values["PlotMaximumFieldDegrees"] = plotMaximum;
+            values["Normalization"] = "OneSidedAngularProbePeak";
+            if (rawIllumination[0] > 0)
+                values["PhysicalAxisRelativeIllumination"] = IlluminationMetrics.RelativeToAxis(Optic, (0, 0),
+                    wavelength.Micrometers, _rayDensity, _usePolarization, _sampling, _includeScalarTransmission);
+        }
+        return new AnalysisData(Name, values, series, new[] { series }, new AnalysisPlotOptions(
             Title: $"Relative Illumination, λ = {wavelength.Micrometers:0.0000} µm",
             XMinimum: points.Min(point => point.X),
             XMaximum: points.Max(point => point.X),

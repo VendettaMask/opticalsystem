@@ -1,0 +1,955 @@
+{
+  "absorb": {
+    "Scale": 1,
+    "Surfaces": 6,
+    "Sha256": "929C6687A06CF3E3A76AA75AF108BCC80273D1F33D12A2AFB556BBE6562B63B3",
+    "SurfaceMapSha256": "0C5F3E6357BFE7CC152AE9D5059FB08E95FA47615BF0F215071F1A65670689C5",
+    "triangles": 12,
+    "segments": [
+      {
+        "hitObj": 2,
+        "hitFace": 0,
+        "end": [
+          1.25,
+          0.31,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 2,
+        "CumulativeOpticalPathLength": 2
+      }
+    ],
+    "detectors": [
+      0,
+      0
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 0,
+      "AbsorbedPowerWatts": 1,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "forward": {
+    "Scale": 1,
+    "Surfaces": 6,
+    "Sha256": "929C6687A06CF3E3A76AA75AF108BCC80273D1F33D12A2AFB556BBE6562B63B3",
+    "SurfaceMapSha256": "0C5F3E6357BFE7CC152AE9D5059FB08E95FA47615BF0F215071F1A65670689C5",
+    "triangles": 12,
+    "segments": [
+      {
+        "hitObj": 2,
+        "hitFace": 0,
+        "end": [
+          1.3548155585660824,
+          0.31,
+          0
+        ],
+        "direction": [
+          0.034465054101008905,
+          0,
+          0.9994059035476099
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 2.0027446919958423,
+        "CumulativeOpticalPathLength": 2.0027446919958423
+      },
+      {
+        "hitObj": 2,
+        "hitFace": 1,
+        "end": [
+          1.4237866422442307,
+          0.31,
+          2
+        ],
+        "direction": [
+          0.052335956242943835,
+          0,
+          0.9986295347545739
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 4.003933591221434,
+        "CumulativeOpticalPathLength": 5.041594837328114
+      },
+      {
+        "hitObj": 3,
+        "hitFace": 0,
+        "end": [
+          1.7382333179424778,
+          0.31,
+          8
+        ],
+        "direction": [
+          0.052335956242943835,
+          0,
+          0.9986295347545739
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 10.01216766720896,
+        "CumulativeOpticalPathLength": 11.04982891331564
+      }
+    ],
+    "detectors": [
+      1,
+      0
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 1,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "mirror": {
+    "Scale": 1,
+    "Surfaces": 6,
+    "Sha256": "929C6687A06CF3E3A76AA75AF108BCC80273D1F33D12A2AFB556BBE6562B63B3",
+    "SurfaceMapSha256": "0C5F3E6357BFE7CC152AE9D5059FB08E95FA47615BF0F215071F1A65670689C5",
+    "triangles": 12,
+    "segments": [
+      {
+        "hitObj": 2,
+        "hitFace": 0,
+        "end": [
+          1.3548155585660824,
+          0.31,
+          0
+        ],
+        "direction": [
+          0.052335956242943835,
+          0,
+          -0.9986295347545739
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 2.0027446919958423,
+        "CumulativeOpticalPathLength": 2.0027446919958423
+      },
+      {
+        "hitObj": 4,
+        "hitFace": 0,
+        "end": [
+          1.5644466756982471,
+          0.31,
+          -3.9999999999999996
+        ],
+        "direction": [
+          0.052335956242943835,
+          0,
+          -0.9986295347545739
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 6.0082340759875255,
+        "CumulativeOpticalPathLength": 6.0082340759875255
+      }
+    ],
+    "detectors": [
+      0,
+      1
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 1,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "back": {
+    "Scale": 1,
+    "Surfaces": 6,
+    "Sha256": "929C6687A06CF3E3A76AA75AF108BCC80273D1F33D12A2AFB556BBE6562B63B3",
+    "SurfaceMapSha256": "0C5F3E6357BFE7CC152AE9D5059FB08E95FA47615BF0F215071F1A65670689C5",
+    "triangles": 12,
+    "segments": [
+      {
+        "hitObj": 2,
+        "hitFace": 1,
+        "end": [
+          1.0403688828678361,
+          0.31,
+          2
+        ],
+        "direction": [
+          -0.03446505410100873,
+          0,
+          -0.9994059035476099
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 4.005489383991684,
+        "CumulativeOpticalPathLength": 4.005489383991684
+      },
+      {
+        "hitObj": 2,
+        "hitFace": 0,
+        "end": [
+          0.971397799189688,
+          0.31,
+          0
+        ],
+        "direction": [
+          -0.05233595624294357,
+          0,
+          -0.9986295347545739
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 6.006678283217276,
+        "CumulativeOpticalPathLength": 7.044339529323956
+      },
+      {
+        "hitObj": 4,
+        "hitFace": 0,
+        "end": [
+          0.7617666820575243,
+          0.31,
+          -3.9999999999999996
+        ],
+        "direction": [
+          -0.05233595624294357,
+          0,
+          -0.9986295347545739
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 10.01216766720896,
+        "CumulativeOpticalPathLength": 11.04982891331564
+      }
+    ],
+    "detectors": [
+      0,
+      1
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 1,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "switched": {
+    "Scale": 1,
+    "Surfaces": 6,
+    "Sha256": "929C6687A06CF3E3A76AA75AF108BCC80273D1F33D12A2AFB556BBE6562B63B3",
+    "SurfaceMapSha256": "0C5F3E6357BFE7CC152AE9D5059FB08E95FA47615BF0F215071F1A65670689C5",
+    "triangles": 12,
+    "segments": [
+      {
+        "hitObj": 3,
+        "hitFace": 0,
+        "end": [
+          1.25,
+          0.31,
+          8
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 10,
+        "CumulativeOpticalPathLength": 10
+      }
+    ],
+    "detectors": [
+      1,
+      0
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 1,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "unscaled": {
+    "Scale": 1,
+    "Surfaces": 6,
+    "Sha256": "929C6687A06CF3E3A76AA75AF108BCC80273D1F33D12A2AFB556BBE6562B63B3",
+    "SurfaceMapSha256": "0C5F3E6357BFE7CC152AE9D5059FB08E95FA47615BF0F215071F1A65670689C5",
+    "triangles": 12,
+    "segments": [
+      {
+        "hitObj": 3,
+        "hitFace": 0,
+        "end": [
+          2.7,
+          0.31,
+          8
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 10,
+        "CumulativeOpticalPathLength": 10
+      }
+    ],
+    "detectors": [
+      1,
+      0
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 1,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "scaled": {
+    "Scale": 1.5,
+    "Surfaces": 6,
+    "Sha256": "929C6687A06CF3E3A76AA75AF108BCC80273D1F33D12A2AFB556BBE6562B63B3",
+    "SurfaceMapSha256": "0C5F3E6357BFE7CC152AE9D5059FB08E95FA47615BF0F215071F1A65670689C5",
+    "triangles": 12,
+    "segments": [
+      {
+        "hitObj": 2,
+        "hitFace": 0,
+        "end": [
+          2.7,
+          0.31,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 2,
+        "CumulativeOpticalPathLength": 2
+      }
+    ],
+    "detectors": [
+      0,
+      0
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 0,
+      "AbsorbedPowerWatts": 1,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "flip": {
+    "Scale": 1,
+    "Surfaces": 6,
+    "Sha256": "F391E259DC311CEB35C3FB8D957A6222C59B4E59F9DBF604DAA2EA358F8ACF85",
+    "SurfaceMapSha256": "0C5F3E6357BFE7CC152AE9D5059FB08E95FA47615BF0F215071F1A65670689C5",
+    "triangles": 12,
+    "segments": [
+      {
+        "hitObj": 2,
+        "hitFace": 0,
+        "end": [
+          1.3548155585660824,
+          0.31,
+          0
+        ],
+        "direction": [
+          0.034465054101008905,
+          0,
+          0.9994059035476099
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 2.0027446919958423,
+        "CumulativeOpticalPathLength": 2.0027446919958423
+      },
+      {
+        "hitObj": 2,
+        "hitFace": 1,
+        "end": [
+          1.4237866422442307,
+          0.31,
+          2
+        ],
+        "direction": [
+          0.052335956242943835,
+          0,
+          0.9986295347545739
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 4.003933591221434,
+        "CumulativeOpticalPathLength": 5.041594837328114
+      },
+      {
+        "hitObj": 3,
+        "hitFace": 0,
+        "end": [
+          1.7382333179424778,
+          0.31,
+          8
+        ],
+        "direction": [
+          0.052335956242943835,
+          0,
+          0.9986295347545739
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 10.01216766720896,
+        "CumulativeOpticalPathLength": 11.04982891331564
+      }
+    ],
+    "detectors": [
+      1,
+      0
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 1,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "notch": {
+    "Scale": 1,
+    "Surfaces": 8,
+    "Sha256": "C4F9A4D956409059AD637D152E6E3DBBB79528C1CBDBA0C645492DF639B5FB66",
+    "SurfaceMapSha256": "A07DA587740F530B7D86C4088196BC71F3E9D7AD08D37529448A2D51D418123A",
+    "triangles": 20,
+    "segments": [
+      {
+        "hitObj": 3,
+        "hitFace": 0,
+        "end": [
+          1.25,
+          0.31,
+          8
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 10,
+        "CumulativeOpticalPathLength": 10
+      }
+    ],
+    "detectors": [
+      1,
+      0
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 1,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "arm": {
+    "Scale": 1,
+    "Surfaces": 8,
+    "Sha256": "C4F9A4D956409059AD637D152E6E3DBBB79528C1CBDBA0C645492DF639B5FB66",
+    "SurfaceMapSha256": "A07DA587740F530B7D86C4088196BC71F3E9D7AD08D37529448A2D51D418123A",
+    "triangles": 20,
+    "segments": [
+      {
+        "hitObj": 2,
+        "hitFace": 0,
+        "end": [
+          -1.25,
+          0.31,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 2,
+        "CumulativeOpticalPathLength": 2
+      }
+    ],
+    "detectors": [
+      0,
+      0
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 0,
+      "AbsorbedPowerWatts": 1,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "hole": {
+    "Scale": 1,
+    "Surfaces": 10,
+    "Sha256": "CD863CF1C2E67C269483382CEA90C1CF3C2225365990ED8D838537829CD662D4",
+    "SurfaceMapSha256": "8F6EE17F2D0A08AD57ADD6E24F6FCD9A45700E5830CA38FE2D57CCA5E7AFB45A",
+    "triangles": 32,
+    "segments": [
+      {
+        "hitObj": 3,
+        "hitFace": 0,
+        "end": [
+          0.25,
+          0.31,
+          8
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 10,
+        "CumulativeOpticalPathLength": 10
+      }
+    ],
+    "detectors": [
+      1,
+      0
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 1,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "wall": {
+    "Scale": 1,
+    "Surfaces": 10,
+    "Sha256": "CD863CF1C2E67C269483382CEA90C1CF3C2225365990ED8D838537829CD662D4",
+    "SurfaceMapSha256": "8F6EE17F2D0A08AD57ADD6E24F6FCD9A45700E5830CA38FE2D57CCA5E7AFB45A",
+    "triangles": 32,
+    "segments": [
+      {
+        "hitObj": 2,
+        "hitFace": 0,
+        "end": [
+          -1.25,
+          0.31,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 2,
+        "CumulativeOpticalPathLength": 2
+      }
+    ],
+    "detectors": [
+      0,
+      0
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 0,
+      "AbsorbedPowerWatts": 1,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "lateral": {
+    "Scale": 1,
+    "Surfaces": 10,
+    "Sha256": "CD863CF1C2E67C269483382CEA90C1CF3C2225365990ED8D838537829CD662D4",
+    "SurfaceMapSha256": "8F6EE17F2D0A08AD57ADD6E24F6FCD9A45700E5830CA38FE2D57CCA5E7AFB45A",
+    "triangles": 32,
+    "segments": [
+      {
+        "hitObj": 2,
+        "hitFace": 8,
+        "end": [
+          0.9999999999999998,
+          0.31,
+          1.5337785487356292
+        ],
+        "direction": [
+          0.7953239948681011,
+          0,
+          0.6061845784800574
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 3.838956997871178,
+        "CumulativeOpticalPathLength": 3.838956997871178
+      },
+      {
+        "hitObj": 2,
+        "hitFace": 1,
+        "end": [
+          1.611690102777799,
+          0.31,
+          2
+        ],
+        "direction": [
+          0.7953239948681011,
+          0,
+          -0.6061845784800574
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 4.60806506794675,
+        "CumulativeOpticalPathLength": 5.006864820780756
+      },
+      {
+        "hitObj": 2,
+        "hitFace": 3,
+        "end": [
+          2,
+          0.31,
+          1.7040357478384496
+        ],
+        "direction": [
+          0.3907311284892736,
+          0,
+          -0.9205048534524405
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 5.096306212094047,
+        "CumulativeOpticalPathLength": 5.7482699287260175
+      },
+      {
+        "hitObj": 4,
+        "hitFace": 0,
+        "end": [
+          4.421219525716739,
+          0.31,
+          -4
+        ],
+        "direction": [
+          0.3907311284892736,
+          0,
+          -0.9205048534524405
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 11.292944639849125,
+        "CumulativeOpticalPathLength": 11.944908356481097
+      }
+    ],
+    "detectors": [
+      0,
+      1
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 1,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "rescale": {
+    "Scale": 1.27,
+    "Surfaces": 6,
+    "Sha256": "929C6687A06CF3E3A76AA75AF108BCC80273D1F33D12A2AFB556BBE6562B63B3",
+    "SurfaceMapSha256": "0C5F3E6357BFE7CC152AE9D5059FB08E95FA47615BF0F215071F1A65670689C5",
+    "triangles": 12,
+    "segments": [
+      {
+        "hitObj": 2,
+        "hitFace": 0,
+        "end": [
+          1.3548155585660824,
+          0.31,
+          0
+        ],
+        "direction": [
+          0.034465054101008905,
+          0,
+          0.9994059035476099
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 2.0027446919958423,
+        "CumulativeOpticalPathLength": 2.0027446919958423
+      },
+      {
+        "hitObj": 2,
+        "hitFace": 1,
+        "end": [
+          1.442408834837331,
+          0.31,
+          2.54
+        ],
+        "direction": [
+          0.052335956242943835,
+          0,
+          0.9986295347545739
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 4.544254594012344,
+        "CumulativeOpticalPathLength": 5.862084376567828
+      },
+      {
+        "hitObj": 3,
+        "hitFace": 0,
+        "end": [
+          1.728555309722736,
+          0.31,
+          8
+        ],
+        "direction": [
+          0.052335956242943835,
+          0,
+          0.9986295347545739
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 10.011747603160991,
+        "CumulativeOpticalPathLength": 11.329577385716476
+      }
+    ],
+    "detectors": [
+      1,
+      0
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 1,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  },
+  "map": {
+    "Scale": 1,
+    "Surfaces": 6,
+    "Sha256": "929C6687A06CF3E3A76AA75AF108BCC80273D1F33D12A2AFB556BBE6562B63B3",
+    "SurfaceMapSha256": "D7FBAB0E078FB8FC2ED1E117F0A0A1409393B97D3D4EC6D08948F43F28347A86",
+    "triangles": 12,
+    "segments": [
+      {
+        "hitObj": 2,
+        "hitFace": 5,
+        "end": [
+          1.3548155585660824,
+          0.31,
+          0
+        ],
+        "direction": [
+          0.034465054101008905,
+          0,
+          0.9994059035476099
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 2.0027446919958423,
+        "CumulativeOpticalPathLength": 2.0027446919958423
+      },
+      {
+        "hitObj": 2,
+        "hitFace": 4,
+        "end": [
+          1.4237866422442307,
+          0.31,
+          2
+        ],
+        "direction": [
+          0.052335956242943835,
+          0,
+          0.9986295347545739
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 4.003933591221434,
+        "CumulativeOpticalPathLength": 5.041594837328114
+      },
+      {
+        "hitObj": 3,
+        "hitFace": 0,
+        "end": [
+          1.7382333179424778,
+          0.31,
+          8
+        ],
+        "direction": [
+          0.052335956242943835,
+          0,
+          0.9986295347545739
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "Intensity": 1,
+        "CumulativePathLength": 10.01216766720896,
+        "CumulativeOpticalPathLength": 11.04982891331564
+      }
+    ],
+    "detectors": [
+      1,
+      0
+    ],
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 1,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    }
+  }
+}

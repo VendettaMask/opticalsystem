@@ -1,0 +1,186 @@
+[
+  {
+    "name": "Binocular_System",
+    "channel": "R",
+    "unavailable": 2194,
+    "rightmostNoSignalRanges": [
+      [
+        0,
+        479
+      ]
+    ],
+    "secondFromRightNoSignalRanges": [
+      [
+        0,
+        43
+      ],
+      [
+        144,
+        161
+      ],
+      [
+        318,
+        336
+      ],
+      [
+        436,
+        479
+      ]
+    ],
+    "full": {
+      "decoded": 305006,
+      "rawAddressDifferences": 108889,
+      "registeredAddressDifferences": 3562
+    },
+    "interior": {
+      "decoded": 272384,
+      "rawAddressDifferences": 97033,
+      "registeredAddressDifferences": 111
+    }
+  },
+  {
+    "name": "Binocular_System",
+    "channel": "G",
+    "unavailable": 2171,
+    "rightmostNoSignalRanges": [
+      [
+        0,
+        479
+      ]
+    ],
+    "secondFromRightNoSignalRanges": [
+      [
+        0,
+        43
+      ],
+      [
+        139,
+        155
+      ],
+      [
+        325,
+        340
+      ],
+      [
+        436,
+        479
+      ]
+    ],
+    "full": {
+      "decoded": 305029,
+      "rawAddressDifferences": 103561,
+      "registeredAddressDifferences": 3497
+    },
+    "interior": {
+      "decoded": 272384,
+      "rawAddressDifferences": 91648,
+      "registeredAddressDifferences": 131
+    }
+  },
+  {
+    "name": "Binocular_System",
+    "channel": "B",
+    "unavailable": 2365,
+    "rightmostNoSignalRanges": [
+      [
+        0,
+        479
+      ]
+    ],
+    "secondFromRightNoSignalRanges": [
+      [
+        0,
+        69
+      ],
+      [
+        218,
+        261
+      ],
+      [
+        410,
+        479
+      ]
+    ],
+    "full": {
+      "decoded": 304835,
+      "rawAddressDifferences": 109299,
+      "registeredAddressDifferences": 4241
+    },
+    "interior": {
+      "decoded": 272384,
+      "rawAddressDifferences": 97199,
+      "registeredAddressDifferences": 167
+    }
+  },
+  {
+    "name": "Beam Expander",
+    "channel": "R",
+    "unavailable": 480,
+    "rightmostNoSignalRanges": [
+      [
+        0,
+        0
+      ]
+    ],
+    "secondFromRightNoSignalRanges": [],
+    "full": {
+      "decoded": 306720,
+      "rawAddressDifferences": 0,
+      "registeredAddressDifferences": 0
+    },
+    "interior": {
+      "decoded": 272384,
+      "rawAddressDifferences": 0,
+      "registeredAddressDifferences": 0
+    }
+  },
+  {
+    "name": "Beam Expander",
+    "channel": "G",
+    "unavailable": 480,
+    "rightmostNoSignalRanges": [
+      [
+        0,
+        479
+      ]
+    ],
+    "secondFromRightNoSignalRanges": [],
+    "full": {
+      "decoded": 306720,
+      "rawAddressDifferences": 470,
+      "registeredAddressDifferences": 10
+    },
+    "interior": {
+      "decoded": 272384,
+      "rawAddressDifferences": 0,
+      "registeredAddressDifferences": 0
+    }
+  },
+  {
+    "name": "Beam Expander",
+    "channel": "B",
+    "unavailable": 9840,
+    "rightmostNoSignalRanges": [
+      [
+        0,
+        479
+      ]
+    ],
+    "secondFromRightNoSignalRanges": [
+      [
+        0,
+        479
+      ]
+    ],
+    "full": {
+      "decoded": 297360,
+      "rawAddressDifferences": 97756,
+      "registeredAddressDifferences": 7012
+    },
+    "interior": {
+      "decoded": 272384,
+      "rawAddressDifferences": 92750,
+      "registeredAddressDifferences": 1666
+    }
+  }
+]

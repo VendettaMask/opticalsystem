@@ -1,0 +1,875 @@
+{
+  "assembly": "F626BC58B1C674190A1B91C08D3AC89D5C0521F081C554ED5BE8FBA4873BB01A",
+  "variants": [
+    {
+      "id": 0,
+      "sha256": "595DEBD15E9801AB624E876E79E5E92AB48D15AEF3FD0DB5664F9AE47BA3F407",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": false,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.0,
+        "WalkOffProbeSlopeY": -2E-05,
+        "WalkOffProbeFocalLengthMillimeters": 100.0,
+        "WalkOffProbeFNumber": 5.0
+      },
+      "comparison": {
+        "nativeEfl": 100.0,
+        "nativeEflOverEpd": 5.0,
+        "absDeltaMm": 0.0,
+        "absDeltaRatio": 0.0
+      }
+    },
+    {
+      "id": 0,
+      "sha256": "595DEBD15E9801AB624E876E79E5E92AB48D15AEF3FD0DB5664F9AE47BA3F407",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.05457143484338205,
+        "WalkOffProbeSlopeY": 0.05455143484338205,
+        "WalkOffProbeFocalLengthMillimeters": -0.03666264701821371,
+        "WalkOffProbeFNumber": 0.0018331323509106854
+      },
+      "comparison": {
+        "nativeEfl": -0.036662647018213756,
+        "nativeEflOverEpd": 0.0018331323509106878,
+        "absDeltaMm": 4.85722573273506E-17,
+        "absDeltaRatio": 2.3852447794681098E-18
+      }
+    },
+    {
+      "id": 1,
+      "sha256": "22010DFE2217F648FF145029266453FB2673250A0525515C9DF5C01493057A2F",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 12.5,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": false,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.0008,
+        "WalkOffProbeChiefSlopeY": 0.0,
+        "WalkOffProbeSlopeY": -8.000000000000001E-06,
+        "WalkOffProbeFocalLengthMillimeters": 99.99999999999999,
+        "WalkOffProbeFNumber": 12.499999999999998
+      },
+      "comparison": {
+        "nativeEfl": 100.0,
+        "nativeEflOverEpd": 12.5,
+        "absDeltaMm": 1.4210854715202004E-14,
+        "absDeltaRatio": 1.7763568394002505E-15
+      }
+    },
+    {
+      "id": 1,
+      "sha256": "22010DFE2217F648FF145029266453FB2673250A0525515C9DF5C01493057A2F",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 12.5,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.0008,
+        "WalkOffProbeChiefSlopeY": 0.05457143484338205,
+        "WalkOffProbeSlopeY": 0.05456343484338205,
+        "WalkOffProbeFocalLengthMillimeters": -0.014661833557515326,
+        "WalkOffProbeFNumber": 0.0018327291946894158
+      },
+      "comparison": {
+        "nativeEfl": -0.014661833557515349,
+        "nativeEflOverEpd": 0.0018327291946894186,
+        "absDeltaMm": 2.2551405187698492E-17,
+        "absDeltaRatio": 2.8189256484623115E-18
+      }
+    },
+    {
+      "id": 2,
+      "sha256": "391149AB571350F41203E7C0D8341EAE6D020ACEA91647B07652F188F97BA5E9",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 6.25,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": false,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.0016,
+        "WalkOffProbeChiefSlopeY": 0.0,
+        "WalkOffProbeSlopeY": -1.6000000000000006E-05,
+        "WalkOffProbeFocalLengthMillimeters": 99.99999999999997,
+        "WalkOffProbeFNumber": 6.249999999999998
+      },
+      "comparison": {
+        "nativeEfl": 99.99999999999999,
+        "nativeEflOverEpd": 6.249999999999999,
+        "absDeltaMm": 1.4210854715202004E-14,
+        "absDeltaRatio": 8.881784197001252E-16
+      }
+    },
+    {
+      "id": 2,
+      "sha256": "391149AB571350F41203E7C0D8341EAE6D020ACEA91647B07652F188F97BA5E9",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 6.25,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.0016,
+        "WalkOffProbeChiefSlopeY": 0.05457143484338205,
+        "WalkOffProbeSlopeY": 0.05455543484338205,
+        "WalkOffProbeFocalLengthMillimeters": -0.02932796713275746,
+        "WalkOffProbeFNumber": 0.0018329979457973413
+      },
+      "comparison": {
+        "nativeEfl": -0.029327967132757506,
+        "nativeEflOverEpd": 0.0018329979457973441,
+        "absDeltaMm": 4.5102810375396984E-17,
+        "absDeltaRatio": 2.8189256484623115E-18
+      }
+    },
+    {
+      "id": 3,
+      "sha256": "B8497DEA7FF4DE65D1ABC9BB0ABCAFCD0C8E92B93893D2172884CA89CD6ED62A",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 3.7037037037037037,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": false,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.0027,
+        "WalkOffProbeChiefSlopeY": 0.0,
+        "WalkOffProbeSlopeY": -2.7000000000000002E-05,
+        "WalkOffProbeFocalLengthMillimeters": 100.0,
+        "WalkOffProbeFNumber": 3.7037037037037037
+      },
+      "comparison": {
+        "nativeEfl": 100.0,
+        "nativeEflOverEpd": 3.7037037037037037,
+        "absDeltaMm": 0.0,
+        "absDeltaRatio": 0.0
+      }
+    },
+    {
+      "id": 3,
+      "sha256": "B8497DEA7FF4DE65D1ABC9BB0ABCAFCD0C8E92B93893D2172884CA89CD6ED62A",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 3.7037037037037037,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.0027,
+        "WalkOffProbeChiefSlopeY": 0.05457143484338205,
+        "WalkOffProbeSlopeY": 0.05454443484338205,
+        "WalkOffProbeFocalLengthMillimeters": -0.04950092539693066,
+        "WalkOffProbeFNumber": 0.0018333676072937284
+      },
+      "comparison": {
+        "nativeEfl": -0.049500925396930746,
+        "nativeEflOverEpd": 0.0018333676072937314,
+        "absDeltaMm": 8.326672684688674E-17,
+        "absDeltaRatio": 3.0357660829594124E-18
+      }
+    },
+    {
+      "id": 4,
+      "sha256": "251952DAB4EBC7B0CFA310A370711F3703DC01744E1F721AE9FC55AC5C27DFF5",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": false,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 170.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.0,
+        "WalkOffProbeSlopeY": -2E-05,
+        "WalkOffProbeFocalLengthMillimeters": 100.0,
+        "WalkOffProbeFNumber": 5.0
+      },
+      "comparison": {
+        "nativeEfl": 100.0,
+        "nativeEflOverEpd": 5.0,
+        "absDeltaMm": 0.0,
+        "absDeltaRatio": 0.0
+      }
+    },
+    {
+      "id": 4,
+      "sha256": "251952DAB4EBC7B0CFA310A370711F3703DC01744E1F721AE9FC55AC5C27DFF5",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 170.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.027285717421691037,
+        "WalkOffProbeSlopeY": 0.027265717421691038,
+        "WalkOffProbeFocalLengthMillimeters": -0.07335218688978691,
+        "WalkOffProbeFNumber": 0.0036676093444893455
+      },
+      "comparison": {
+        "nativeEfl": -0.07335218688978706,
+        "nativeEflOverEpd": 0.0036676093444893533,
+        "absDeltaMm": 1.5265566588595902E-16,
+        "absDeltaRatio": 7.806255641895632E-18
+      }
+    },
+    {
+      "id": 5,
+      "sha256": "524666DB305A5A5C07EA05EDF7742E0C741CADAB94967C051546F709F9BE123C",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": false,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 220.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.0,
+        "WalkOffProbeSlopeY": -2E-05,
+        "WalkOffProbeFocalLengthMillimeters": 100.0,
+        "WalkOffProbeFNumber": 5.0
+      },
+      "comparison": {
+        "nativeEfl": 100.0,
+        "nativeEflOverEpd": 5.0,
+        "absDeltaMm": 0.0,
+        "absDeltaRatio": 0.0
+      }
+    },
+    {
+      "id": 5,
+      "sha256": "524666DB305A5A5C07EA05EDF7742E0C741CADAB94967C051546F709F9BE123C",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 220.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.08185715226507306,
+        "WalkOffProbeSlopeY": 0.08183715226507306,
+        "WalkOffProbeFocalLengthMillimeters": -0.024438778044499135,
+        "WalkOffProbeFNumber": 0.0012219389022249567
+      },
+      "comparison": {
+        "nativeEfl": -0.024438778044499166,
+        "nativeEflOverEpd": 0.0012219389022249583,
+        "absDeltaMm": 3.122502256758253E-17,
+        "absDeltaRatio": 1.5178830414797062E-18
+      }
+    },
+    {
+      "id": 6,
+      "sha256": "FD85944FDC5944EBECB1EB701C18173B45836F586085E5559006CC5C19EB4EBD",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": false,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.0,
+        "WalkOffProbeSlopeY": -2E-05,
+        "WalkOffProbeFocalLengthMillimeters": 100.0,
+        "WalkOffProbeFNumber": 5.0
+      },
+      "comparison": {
+        "nativeEfl": 100.0,
+        "nativeEflOverEpd": 5.0,
+        "absDeltaMm": 0.0,
+        "absDeltaRatio": 0.0
+      }
+    },
+    {
+      "id": 6,
+      "sha256": "FD85944FDC5944EBECB1EB701C18173B45836F586085E5559006CC5C19EB4EBD",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.04998817534935287,
+        "WalkOffProbeSlopeY": 0.04996817534935287,
+        "WalkOffProbeFocalLengthMillimeters": -0.040025475935772825,
+        "WalkOffProbeFNumber": 0.002001273796788641
+      },
+      "comparison": {
+        "nativeEfl": -0.040025475935772825,
+        "nativeEflOverEpd": 0.002001273796788641,
+        "absDeltaMm": 0.0,
+        "absDeltaRatio": 0.0
+      }
+    },
+    {
+      "id": 7,
+      "sha256": "6F2582FEB32FC8B3B2326876286EE4CDE145978C5803229D0660B57C263B6294",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": false,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.0,
+        "WalkOffProbeSlopeY": -2E-05,
+        "WalkOffProbeFocalLengthMillimeters": 100.0,
+        "WalkOffProbeFNumber": 5.0
+      },
+      "comparison": {
+        "nativeEfl": 100.0,
+        "nativeEflOverEpd": 5.0,
+        "absDeltaMm": 0.0,
+        "absDeltaRatio": 0.0
+      }
+    },
+    {
+      "id": 7,
+      "sha256": "6F2582FEB32FC8B3B2326876286EE4CDE145978C5803229D0660B57C263B6294",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.044814649187188436,
+        "WalkOffProbeSlopeY": 0.04479464918718844,
+        "WalkOffProbeFocalLengthMillimeters": -0.044648189823797375,
+        "WalkOffProbeFNumber": 0.0022324094911898686
+      },
+      "comparison": {
+        "nativeEfl": -0.04464818982379734,
+        "nativeEflOverEpd": 0.002232409491189867,
+        "absDeltaMm": 3.469446951953614E-17,
+        "absDeltaRatio": 1.734723475976807E-18
+      }
+    },
+    {
+      "id": 8,
+      "sha256": "13489F6B1D43E188743C0D6CD9BE6FF19A4DBE5FC16DF12366B30DB8F3E8CE5B",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": false,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.0,
+        "WalkOffProbeSlopeY": -2E-05,
+        "WalkOffProbeFocalLengthMillimeters": 100.0,
+        "WalkOffProbeFNumber": 5.0
+      },
+      "comparison": {
+        "nativeEfl": 100.0,
+        "nativeEflOverEpd": 5.0,
+        "absDeltaMm": 0.0,
+        "absDeltaRatio": 0.0
+      }
+    },
+    {
+      "id": 8,
+      "sha256": "13489F6B1D43E188743C0D6CD9BE6FF19A4DBE5FC16DF12366B30DB8F3E8CE5B",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": -0.05457143484338205,
+        "WalkOffProbeSlopeY": -0.05459143484338205,
+        "WalkOffProbeFocalLengthMillimeters": 0.03663578372207694,
+        "WalkOffProbeFNumber": 0.0018317891861038469
+      },
+      "comparison": {
+        "nativeEfl": 0.036635783722077,
+        "nativeEflOverEpd": 0.0018317891861038501,
+        "absDeltaMm": 6.245004513516506E-17,
+        "absDeltaRatio": 3.2526065174565133E-18
+      }
+    },
+    {
+      "id": 9,
+      "sha256": "C75EC1913DC7399CF123D50D1CB1DB27D01A015C434E8FB0C07733B648033FE3",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 150.0,
+        "ImageSpaceEffectiveFocalLength": 150.0,
+        "FNumber": 7.5,
+        "OpticalPowerInverseMillimeters": 0.006666666666666667,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": false,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 245.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.0,
+        "WalkOffProbeSlopeY": -1.3333333333333335E-05,
+        "WalkOffProbeFocalLengthMillimeters": 149.99999999999997,
+        "WalkOffProbeFNumber": 7.499999999999998
+      },
+      "comparison": {
+        "nativeEfl": 149.99999999999997,
+        "nativeEflOverEpd": 7.499999999999998,
+        "absDeltaMm": 0.0,
+        "absDeltaRatio": 0.0
+      }
+    },
+    {
+      "id": 9,
+      "sha256": "C75EC1913DC7399CF123D50D1CB1DB27D01A015C434E8FB0C07733B648033FE3",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 150.0,
+        "ImageSpaceEffectiveFocalLength": 150.0,
+        "FNumber": 7.5,
+        "OpticalPowerInverseMillimeters": 0.006666666666666667,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 245.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.03638095656225471,
+        "WalkOffProbeSlopeY": 0.03636762322892138,
+        "WalkOffProbeFocalLengthMillimeters": -0.05499397052732054,
+        "WalkOffProbeFNumber": 0.002749698526366027
+      },
+      "comparison": {
+        "nativeEfl": -0.05499397052732064,
+        "nativeEflOverEpd": 0.002749698526366032,
+        "absDeltaMm": 1.0408340855860843E-16,
+        "absDeltaRatio": 5.204170427930421E-18
+      }
+    },
+    {
+      "id": 10,
+      "sha256": "59F085A333E576E9E2FA81802DE3E29A6BA2A552D260C834900F30DC98567AF5",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 65.0,
+        "ImageSpaceEffectiveFocalLength": 65.0,
+        "FNumber": 3.25,
+        "OpticalPowerInverseMillimeters": 0.015384615384615385,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": false,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 160.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.0,
+        "WalkOffProbeSlopeY": -3.0769230769230774E-05,
+        "WalkOffProbeFocalLengthMillimeters": 64.99999999999999,
+        "WalkOffProbeFNumber": 3.249999999999999
+      },
+      "comparison": {
+        "nativeEfl": 64.99999999999999,
+        "nativeEflOverEpd": 3.249999999999999,
+        "absDeltaMm": 0.0,
+        "absDeltaRatio": 0.0
+      }
+    },
+    {
+      "id": 10,
+      "sha256": "59F085A333E576E9E2FA81802DE3E29A6BA2A552D260C834900F30DC98567AF5",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 65.0,
+        "ImageSpaceEffectiveFocalLength": 65.0,
+        "FNumber": 3.25,
+        "OpticalPowerInverseMillimeters": 0.015384615384615385,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 160.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.08395605360520315,
+        "WalkOffProbeSlopeY": 0.08392528437443392,
+        "WalkOffProbeFocalLengthMillimeters": -0.02383072056183891,
+        "WalkOffProbeFNumber": 0.0011915360280919454
+      },
+      "comparison": {
+        "nativeEfl": -0.02383072056183894,
+        "nativeEflOverEpd": 0.001191536028091947,
+        "absDeltaMm": 3.122502256758253E-17,
+        "absDeltaRatio": 1.5178830414797062E-18
+      }
+    },
+    {
+      "id": 11,
+      "sha256": "4DA9933E84DC4D7E844729C542B37D69030127E2E481CB2D6495B1721CFF6EC5",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 80.0,
+        "ImageSpaceEffectiveFocalLength": 80.0,
+        "FNumber": 8.0,
+        "OpticalPowerInverseMillimeters": 0.0125,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": false,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 167.0,
+        "WalkOffProbeHeightMillimeters": 0.001,
+        "WalkOffProbeChiefSlopeY": 0.0,
+        "WalkOffProbeSlopeY": -1.25E-05,
+        "WalkOffProbeFocalLengthMillimeters": 80.0,
+        "WalkOffProbeFNumber": 8.0
+      },
+      "comparison": {
+        "nativeEfl": 79.99999999999999,
+        "nativeEflOverEpd": 7.999999999999998,
+        "absDeltaMm": 1.4210854715202004E-14,
+        "absDeltaRatio": 1.7763568394002505E-15
+      }
+    },
+    {
+      "id": 11,
+      "sha256": "4DA9933E84DC4D7E844729C542B37D69030127E2E481CB2D6495B1721CFF6EC5",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 80.0,
+        "ImageSpaceEffectiveFocalLength": 80.0,
+        "FNumber": 8.0,
+        "OpticalPowerInverseMillimeters": 0.0125,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 167.0,
+        "WalkOffProbeHeightMillimeters": 0.001,
+        "WalkOffProbeChiefSlopeY": 0.05710577524619943,
+        "WalkOffProbeSlopeY": 0.05709327524619943,
+        "WalkOffProbeFocalLengthMillimeters": -0.017515197642590453,
+        "WalkOffProbeFNumber": 0.0017515197642590454
+      },
+      "comparison": {
+        "nativeEfl": -0.01751519764259046,
+        "nativeEflOverEpd": 0.001751519764259046,
+        "absDeltaMm": 6.938893903907228E-18,
+        "absDeltaRatio": 6.505213034913027E-19
+      }
+    }
+  ],
+  "sourceControls": [
+    {
+      "request": 95,
+      "sha256": "BF6D27E96FF4B37B47C607404A38D925B90156EDCB62AFA41410FE1E1E58E627",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": false,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.0,
+        "WalkOffProbeSlopeY": -2E-05,
+        "WalkOffProbeFocalLengthMillimeters": 100.0,
+        "WalkOffProbeFNumber": 5.0
+      },
+      "comparison": {
+        "nativeEfl": 100.0,
+        "nativeEflOverEpd": 5.0,
+        "absDeltaMm": 0.0,
+        "absDeltaRatio": 0.0
+      }
+    },
+    {
+      "request": 125,
+      "sha256": "BF6D27E96FF4B37B47C607404A38D925B90156EDCB62AFA41410FE1E1E58E627",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 5.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0,
+        "WalkOffProbeHeightMillimeters": 0.002,
+        "WalkOffProbeChiefSlopeY": 0.05457143484338205,
+        "WalkOffProbeSlopeY": 0.05455143484338205,
+        "WalkOffProbeFocalLengthMillimeters": -0.03666264701821371,
+        "WalkOffProbeFNumber": 0.0018331323509106854
+      },
+      "comparison": {
+        "nativeEfl": -0.036662647018213756,
+        "nativeEflOverEpd": 0.0018331323509106878,
+        "absDeltaMm": 4.85722573273506E-17,
+        "absDeltaRatio": 2.3852447794681098E-18
+      }
+    },
+    {
+      "request": 155,
+      "sha256": "4ED8318A47F9F8FEE3934D0BDC55F4C37B1CCC2B5445B8F2F1BB33268F239401",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 10.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0
+      },
+      "comparison": null
+    },
+    {
+      "request": 185,
+      "sha256": "4ED8318A47F9F8FEE3934D0BDC55F4C37B1CCC2B5445B8F2F1BB33268F239401",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 10.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0
+      },
+      "comparison": null
+    },
+    {
+      "request": 215,
+      "sha256": "5C7162E88E15ED5E18F3B52F9FCDA84F879B55A3F52E842332BF397C90BC3032",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 10.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0
+      },
+      "comparison": null
+    },
+    {
+      "request": 237,
+      "sha256": "5C7162E88E15ED5E18F3B52F9FCDA84F879B55A3F52E842332BF397C90BC3032",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 10.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0
+      },
+      "comparison": null
+    },
+    {
+      "request": 259,
+      "sha256": "2F7445DE8DC5683FD4752193AEDFC4F387AF10BBB8332AE84BEDC51805A7FD0B",
+      "config": 1,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 10.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0
+      },
+      "comparison": null
+    },
+    {
+      "request": 281,
+      "sha256": "2F7445DE8DC5683FD4752193AEDFC4F387AF10BBB8332AE84BEDC51805A7FD0B",
+      "config": 2,
+      "report": {
+        "EffectiveFocalLength": 100.0,
+        "ImageSpaceEffectiveFocalLength": 100.0,
+        "FNumber": 10.0,
+        "OpticalPowerInverseMillimeters": 0.01,
+        "EffectiveFocalLengthStatus": "Finite",
+        "CardinalParametersApplicable": true,
+        "FirstOrderReferenceConvention": "CenteredVertexOrdinaryIndexV1",
+        "IncludesChiefRayWalkOff": false,
+        "DirectionalMediumUsesOrdinaryIndex": true,
+        "ImageSpaceAfocal": false,
+        "TotalTrack": 195.0
+      },
+      "comparison": null
+    }
+  ]
+}

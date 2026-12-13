@@ -52,10 +52,14 @@ public sealed partial class SequentialRayTracer
             var model = (ParaxialLensInteractionModel)surface.InteractionModel;
             var planeWavePrefix = _planeWavePrefixes.GetOrAdd(surfaceIndex,
                 index => ParaxialPhaseRules.IsPlaneWavePrefix(owner._optic.SurfaceGroup.Items.Take(index).ToArray()));
-            if (model.OpdMode == 0 && !planeWavePrefix)
-                throw new NotSupportedException("模式 0 目前只验证了平面均匀介质链保持的准直光束；不能代替有限共轭或有像差的旁轴共轭计算。");
             var objectSurface = owner._optic.SurfaceGroup.Items[0];
             var infinite = ObjectConjugate.IsInfinite(objectSurface);
+            var frontFocal = surfaceIndex == 1 && model.OpdMode is 0 or 1 or 3
+                && model.PowerX == model.PowerY && context.RefractiveIndexBefore == 1 && localRay.Direction.Z > 0
+                && ParaxialPhaseRules.IsFrontFocalPlane(objectSurface, surface.CoordinateSystem, model.PowerX)
+                && objectSurface.CoordinateSystem.ToLocalPoint(source.Origin).Z == 0;
+            if (!frontFocal && (model.OpdMode == 3 || model.OpdMode == 0 && !planeWavePrefix))
+                throw new NotSupportedException("近轴面模式 0/3 要求物点位于前焦面，模式 0 另支持均匀平面链保持的准直入射。");
             if (!infinite && surfaceIndex == 1 && surface.IsStop && model.OpdMode == 1 && localRay.Direction.Z > 0
                 && objectSurface is { Geometry: PlaneGeometry, InteractionModel: RefractiveReflectiveInteractionModel, IsReflective: false }
                 && objectSurface.MaterialAfter.PropagationModel is HomogeneousPropagationModel
@@ -91,15 +95,48 @@ public sealed partial class SequentialRayTracer
             {
                 var stop = owner._optic.SurfaceGroup.Items.Select((s, i) => (s, i)).FirstOrDefault(x => x.s.IsStop).i;
                 if (stop == 0) stop = Math.Min(1, owner._optic.SurfaceGroup.Items.Count - 1);
-                var chiefSource = beam.Aim(stop, 0, 0).Source;
+                var chiefSource = AimChief(stop);
                 var sample = owner.TraceIncidentGeometry(chiefSource, surfaceIndex);
                 return new(surface.CoordinateSystem.ToLocalPoint(sample.Position),
                     surface.CoordinateSystem.ToLocalDirection(sample.Direction));
+
+                RealRay AimChief(int target)
+                {
+                    if (frontFocal)
+                    {
+                        // The same object point must use one phase reference even
+                        // when its rays are traced individually or reordered.
+                        var seed = source with
+                        {
+                            Direction = surface.CoordinateSystem.Origin - source.Origin, IsNormalized = false
+                        };
+                        try { return new Beam(owner, seed.Normalize(), false).Aim(target, 0, 0).Source; }
+                        catch (ArithmeticException)
+                        {
+                            // A decentered downstream train may not admit the
+                            // vertex ray. Retain the physical launch as a seed.
+                        }
+                    }
+                    return beam.Aim(target, 0, 0).Source;
+                }
             }, LazyThreadSafetyMode.ExecutionAndPublication)).Value;
-            if (model.OpdMode == 0 && (localRay.Direction - chief.Direction).Length > 1e-10)
+            if (!frontFocal && model.OpdMode == 0 && (localRay.Direction - chief.Direction).Length > 1e-10)
                 throw new NotSupportedException("模式 0 的光线在近轴面上不属于同一准直光束。");
             var delta = localRay.Origin - chief.Position;
             if (delta.X == 0 && delta.Y == 0) return 0;
+            if (frontFocal)
+            {
+                // Exact eikonal jump: outgoing plane wave minus incident sphere,
+                // referenced to the actual chief hit. Rationalize the difference
+                // of the two incident lengths to preserve near-chief accuracy.
+                var start = surface.CoordinateSystem.ToLocalPoint(source.Origin);
+                var a = localRay.Origin - start;
+                var b = chief.Position - start;
+                var incidentPath = ((a.X + b.X) * delta.X + (a.Y + b.Y) * delta.Y) / (a.Length + b.Length);
+                var after = context.RefractiveIndexAfter;
+                var outgoing = new Vector3D(-model.PowerX * start.X / after, -model.PowerY * start.Y / after, 1);
+                return after * (outgoing.X * delta.X + outgoing.Y * delta.Y) / outgoing.Length - incidentPath;
+            }
             if (model.OpdMode == 2 && chief.Position.X == 0 && chief.Position.Y == 0
                 && chief.Direction.X == 0 && chief.Direction.Y == 0 && chief.Direction.Z == 1)
                 return model.AxialPlaneWavePhaseMillimeters(delta.X, delta.Y, context.RefractiveIndexAfter);

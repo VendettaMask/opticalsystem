@@ -25,6 +25,24 @@ public sealed class CatalogTransmissionInterpolationTests
     }
 
     [Fact]
+    public void EqualThicknessItInterpolatesRawTransmissionBeforeChangingPathLength()
+    {
+        var data = new OpticalGlassDefinition { InternalTransmissions = [new(.546, .996, 25), new(.580, .995, 25)] };
+        var material = new CatalogGlassMaterial("control", "control", "zemax formula 1", 300, 1000,
+            [1.5, 0, 0, 0, 0, 0], zemaxData: data);
+        var restored = ComponentSnapshotFactory.ToMaterial(ComponentSnapshotFactory.FromMaterial(material), "control", new MaterialRegistry());
+        foreach (var glass in new IMaterial[] { material, restored })
+        {
+            foreach (var (wave, t) in new[] { (546d, .996), (550d, .996 - .001 * 4 / 34), (580d, .995) })
+            {
+                var k = glass.ExtinctionCoefficient(wave);
+                Assert.Equal(t, Math.Exp(-4 * Math.PI * k * 25 / (wave * 1e-6)), 14);
+                Assert.Equal(Math.Pow(t, .2), Math.Exp(-4 * Math.PI * k * 5 / (wave * 1e-6)), 14);
+            }
+        }
+    }
+
+    [Fact]
     public void IntermediateWavelengthInterpolatesBeerCoefficientsBeforeConversionToExtinction()
     {
         var data=new OpticalGlassDefinition { InternalTransmissions=[new(.4,.81,2),new(.8,.4096,4)] };

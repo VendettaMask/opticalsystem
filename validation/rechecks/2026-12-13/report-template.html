@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光学计算复核 · 2026 年 12 月 13 日</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#182e40;font:15px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1180px;margin:auto;padding:24px 28px 80px}h1,h2,h3{line-height:1.28}h1{margin:14px 0 10px;font-size:32px}header{padding:20px 0 24px}header small{font-weight:bold;color:#236272;letter-spacing:1px}a{color:#09657e;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:18px}p{max-width:90ch}section{background:white;border:1px solid #d5dfe3;border-radius:10px;padding:20px 24px;margin-bottom:24px;scroll-margin-top:16px}h2{margin-top:0;font-size:23px}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #b9cdd5;border-radius:5px;padding:6px 12px;max-width:100%}button{cursor:pointer}button[aria-pressed=true]{color:white;background:#135c70;border-color:#135c70}button:hover{border-color:#135c70}input[type=number]{width:85px}input[type=search]{flex:1;min-width:180px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}figure{margin:0;padding:0;min-width:0}figcaption{font-weight:600;padding:7px 0}.side{display:grid;grid-template-columns:1fr 1fr;gap:14px}canvas,img{display:block;max-width:100%;height:auto}canvas{width:100%;image-rendering:pixelated;cursor:crosshair}output{display:block;font-family:Consolas,monospace;white-space:pre-wrap;background:#eff5f6;padding:12px;border-radius:4px;margin:10px 0}table{width:100%;border-collapse:collapse;text-align:right;margin:12px 0}td,th{padding:7px 9px;border-bottom:1px solid #e0e7ea}th{background:#eff4f7;font-size:14px}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}small{color:#506574;overflow-wrap:anywhere}summary{cursor:pointer;padding:10px 0;font-size:14px;overflow-wrap:anywhere}details{border-top:1px solid #dde6eb;overflow-x:auto}details[open]{padding-bottom:18px}details[open] summary{font-weight:bold}summary span{display:inline-block;font-weight:bold;width:134px;color:#286b74}.Blocked,.Check{color:#a93423}.GeometryOnly,.Other{color:#735217}li{margin-bottom:6px;overflow-wrap:anywhere}details img{max-height:510px}strong{color:#983321}
+@media(max-width:720px){main{padding:12px}section{padding:14px}h1{font-size:26px}.side{grid-template-columns:1fr}summary span{width:auto;margin-right:10px}th,td{white-space:nowrap}}
+</style></head><body>
+<main>
+<header><small>光学系统设计　/　2026 年 12 月 13 日　/　内部验证</small>
+<h1>光学计算复核</h1>
+<p>混合模式 <!--MixedRayPass--> 份通过整机光线对照。纯非序列 <!--Executable--> 份可编辑和重开，其中 <!--GeometryOnly--> 份原件没有光源，本机仍有 <!--Blocked--> 份导入阻断。两张无焦图像仍有局部差异，LED 和偏振分量仍有严格物理功率检查超差。</p>
+<nav><a href="#image">全图差异</a><a href="#power">功率</a><a href="#nsc">106 份非序列相关文件</a><a href="#seq">95 份顺序示例</a><a href="README.md">复核记录</a></nav></header>
+<section id="image"><h2>无焦图像 · 640 × 480</h2>
+<div class="tools"><button id="a" aria-pressed="true">双筒望远镜</button><button id="b" aria-pressed="false">扩束镜</button>
+<select id="mode" aria-label="查看方式"><option value="preAngle">上轮与本轮差值</option><option value="original">最初与本轮差值</option><option value="native">原生参考与本轮图像</option><option value="dec12">12 月 12 日与本轮差值</option><option value="firstRelease">首次投影与本轮差值</option><option value="preSpectrum">波长校正前与本轮差值</option><option value="preEdge">边缘校正前与本轮差值</option></select></div>
+<div class="scroll"><table><thead><tr><th>版本</th><th>全图均差</th><th>右 16 列均差</th><th>内部均差</th><th>内部最大</th><th>全图最大</th></tr></thead><tbody id="scores"></tbody></table></div>
+<div class="side"><figure><figcaption id="left">上轮差值</figcaption><canvas id="old" width="640" height="480"></canvas></figure>
+<figure><figcaption id="right">本轮差值</figcaption><canvas id="new" width="640" height="480"></canvas></figure></div>
+<p id="legend">两图同色标。按每个像素最大的通道绝对差着色，由黑到橙再到白，使用平方根增强暗部。下方读数始终为原始 RGB。</p>
+<div class="tools"><label>X <input type="number" min="0" max="639" id="x" value="638"></label><label>Y <input type="number" min="0" max="479" id="y" value="245"></label><button id="max">本轮最大差</button><button id="inner">内部最大差</button><select id="outliers" aria-label="逐个查看最大单通道差达到 64 的像素"></select></div>
+<output id="read">正在读取本地像素…</output>
+<small>点击任一图像查看同一坐标。左上角为零点，内部区域四边各去 16 像素，仅用于区分误差来源。全图均含全部 921,600 个通道值。</small>
+<p id="change"></p>
+<p>下拉列表按差值从大到小排列。64 仅用于查看分布，所有像素都参与计算。<a href="seq/Probe/tail-audit.json">按行分组</a>　<a href="verification/step-audit.json">上轮与本轮统计</a></p>
+<p><a href="verification/edge-step.svg">上轮与本轮右侧 16 列差图</a>　<a href="verification/edges.png">最初与本轮右侧差图</a>　<a href="verification/all-pixels.png">全图静态对照</a>　<a href="image-refine/README.md">无焦角坐标与点扩散函数</a>　<a href="edge-next/README.md">边缘复核</a>　<a href="seq/REGISTRATION.md">历史步骤与限制</a></p></section>
+<p><a href="focus39.trx">定向测试 <!--focus39.trx--></a>　<a href="focus41.trx">最终复核 <!--focus41.trx--></a>　<a href="focus42.trx">原始功率 <!--focus42.trx--></a>　<a href="desktop-final.log">启动入口核验</a></p>
+<section id="power"><h2>散射与偏振功率</h2>
+<p>LED 的有限口径凹面现在检查第二个有效交点。百万次发射下原件平均绝对误差从 34.1164 降至 34.0623 μW，编辑组从 33.7544 升至 33.8561 μW。原件总功率差从 +7.4739 增至 +7.4928 mW。严格原生追迹提前停止，继续追迹的结果单列。<a href="led-input/README.md">几何修复</a>　<a href="led-input/paired/README.md">三组同版本对照</a>　<a href="led-proof/README.md">固定输入核算</a>　<a href="led-total/README.md">接缝对照</a></p>
+<p>普通表格散射的探测器总功率差由 560.23 降至 31.30 µW。使用目标球的三路功率差绝对值均低于 0.00012 µW。各自使用原始百万条源光线，两侧随机样本未逐条配对。</p>
+<p>LED 固定光路有 3 / 5 超过 1 pW，最大差 2.17248 pW。偏振分量有 8 / 20 超过同一门槛，最大差 1.91380 pW。物理结果与 80 位独立计算的差不超过 0.00118 pW。使用相隔四分之一周期的两个正弦计算分量，可以复现原生数值波动。该对照不改变光线能量。</p>
+<div class="scroll"><table><thead><tr><th>固定光路</th><th>原始物理值对 Zemax 最大差</th><th>独立比较值对 Zemax 最大差</th><th>比较值通过数</th></tr></thead><tbody><!--POWER--></tbody></table></div>
+<p>另有 128 组独立光路。物理功率与 80 位解析值对照、比较功率与 Zemax 对照均为 128 / 128。28 组的两个允许区间完全不相交。比较功率只用于复核，原始物理读数与 Zemax 直接比较时只有 60 / 128 通过。</p>
+<nav><a href="led/POWER-COMPARISON.md">两种功率的用途和范围</a><a href="led/csharp-dual.csv">128 组逐项读数</a></nav>
+<p>布尔光栅的百万条源光线产生 2,630,219 个分支。7 份设计的 13 块探测器均差下降，部分峰值与总功率差仍有上升。光管的严格原生追迹中断，保留原有失败记录。</p>
+<nav><a href="led/analytic-summary.json">独立功率核算</a><a href="led/POWER-REGRESSION.md">反射探测器重建</a><a href="boolean-scatter/SOBOL.md">按探测器比较</a><a href="seq/registration/controls.csv">385 组平面控制</a></nav>
+<nav><a href="bsdf/comparison.json">散射逐探测器结果</a><a href="led/closure-led.csv">LED 逐段数据</a><a href="led/closure-detector.csv">偏振探测器控制</a></nav></section>
+<section id="nsc"><h2>非序列与混合模式</h2>
+<nav><a href="gradium/README.md">Gradium 轴向梯度</a><a href="fiber/README.md">光栅梯度光纤</a><a href="sweep/README.md">圆弧扫掠体</a><a href="nsc-grin/README.md">梯度阵列</a><a href="lightning/RESULTS.md">LightningTrace 文件的普通追迹</a><a href="crystal/README.md">晶体、微镜与活动波长</a><a href="verification/blocked.md">新增 6 份完整分析及数值差异</a><a href="verification/remaining-ledger.md">当前导入诊断</a></nav>
+<nav><a href="wine/README.md">酒杯阵列</a><a href="grin-prism/README.md">梯度棱镜</a><a href="voxel/README.md">体素探测器</a><a href="step-next/README.md">导光管与 STEP</a><a href="waveshift-next/README.md">波长转换</a><a href="phosphor/README.md">荧光粉白光 LED</a><a href="verification/edge-step.svg">本轮边缘差图</a></nav>
+<p>五配置布尔体共测 60 条入射光线、144 个交点。原始面号 24 处不同，切除面法向 48 处相反。交换操作数后逐一确认了父球归属和两套法向约定。<a href="boolean-multi/README.md">查看验证范围</a>　<a href="boolean-multi/comparison.json">查看原始和编辑后结果</a>。</p>
+<p>混合模式按原件及编辑重开的 742 条光线核对。两份 LightningTrace 示例已接通普通非序列追迹，仍未运行原生专用 NSLT 及评价函数。纯非序列记录离屏布局，显示支数可能受视图上限限制。布局光线数与全量分析光线数分别统计。</p>
+<div class="tools"><input type="search" aria-label="搜索非序列文件" placeholder="搜索文件名或阻断原因">
+<select aria-label="非序列筛选"><option value="">全部</option><option value="Blocked">阻断</option><option value="MixedRayPass">混合模式通过</option><option value="LayoutTraced">布局有光线</option><option value="GeometryOnly">原件无光源</option></select><span></span><a href="catalog.csv">逐件 CSV</a></div>
+<!--NSC--></section>
+<section id="seq"><h2>顺序模式 · 历史批次</h2><p>12 月 12 日的 3,024 项原始判断保留原值。展开可见当时没有通过的记录。12 月 13 日的专项复核单独记录，未将界面恢复计作数值通过。</p>
+<nav><a href="seq/phase-next/README.md">轴上照度</a><a href="seq/phase-focus/README.md">模式 1 光程</a><a href="seq/spectral/README.md">蓝光波长</a><a href="seq/geometry/README.md">前焦面准直</a><a href="seq/geometry/HUYGENS.md">惠更斯</a><a href="seq/geometry/PUPIL.md">出瞳与轴锥</a><a href="seq/geometry/PLATE.md">双折射平板</a><a href="seq/registration/kernels.csv">140 组平面核对</a></nav>
+<div class="tools"><input type="search" aria-label="搜索顺序示例" placeholder="搜索文件名或待核分析"><select aria-label="顺序筛选"><option value="">全部</option><option value="Check">含接近、差异或错误</option><option value="Other">其余记录</option></select><span></span><a href="../2026-12-12/accuracy/study-95/requests.csv">3,024 项原始表</a></div>
+<!--SEQ--></section></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+for (const area of [$("nsc"),$("seq")]){
+ const input=area.querySelector("input"), select=area.querySelector("select"), count=area.querySelector(".tools span");
+ const items=Array.from(area.querySelectorAll("details"));
+ const filter=()=>{
+  const query=input.value.toLowerCase().trim();let n=0;
+  for(const item of items){
+   item.hidden=!!(select.value && item.dataset.state!==select.value)||!item.textContent.toLowerCase().includes(query);
+   if(!item.hidden)n++;
+  }
+  count.textContent=n+" / "+items.length;
+ };
+ input.oninput=select.onchange=filter;filter();
+}
+const samples=/*SAMPLES*/[];
+const stages=/*IMAGE_STAGES*/[];
+const size=640*480*3,labels=[...stages.map(t=>t[1]),"原生"];
+const indexOf=key=>key==="native"?stages.length:stages.findIndex(t=>t[0]===key);
+const current=indexOf("current"),native=indexOf("native");
+let selected=0;
+function loadOutliers(s) {
+ const menu=$("outliers");
+ if(!s.points) {
+  const points=[];
+  for(let p=0;p<size;p+=3){
+   let error=0, channel=0;
+   for(let k=0;k<3;k++){
+    const delta=Math.abs(s.raw[current*size+p+k]-s.raw[native*size+p+k]);
+    if(delta>error){error=delta;channel=k}
+   }
+   if(error>=64) points.push({p,error,channel});
+  }
+  points.sort((a,b)=>b.error-a.error || a.p-b.p);
+  if(points.length!==s.rimAudit.current.pixelsAtLeast64)throw Error("Pixel count mismatch");
+  s.points=points;
+ }
+ menu.innerHTML='<option value="">差值 ≥ 64 的像素，共 '+s.points.length+' 个</option>'+
+   s.points.map(({p,error,channel},i)=>'<option value="'+p+'">'+(i+1)+'　('+((p/3)%640)+', '+Math.floor(p/1920)+')　'+"RGB"[channel]+' 差 '+error+'</option>').join('');
+}
+$("outliers").onchange=()=>{
+ const value=$("outliers").value;
+ if(value==="")return;
+ const p=Number(value);
+ $("x").value=(p/3)%640;$("y").value=Math.floor(p/1920);inspect();
+};
+function inspect(){
+ const read=(id,m)=>Math.max(0,Math.min(m,Math.round(Number($(id).value)||0)));
+ const x=read("x",639), y=read("y",479), pos=(y*640+x)*3;
+ const raw=samples[selected].raw;
+ if(!(raw instanceof Uint8Array))return;
+ const menu=$("outliers");
+ menu.value=samples[selected].points.some(t=>t.p===pos)?String(pos):"";
+ const rgb=labels.map((_,i)=>Array.from(raw.slice(i*size+pos,i*size+pos+3)));
+ const fmt=v=>v.map(q=>String(q).padStart(3)).join("  ");
+ $("read").textContent=[native,...stages.keys()].map(i=>labels[i]+"  "+fmt(rgb[i])+(i===native?"    RGB":"    绝对差  "+fmt(rgb[i].map((q,c)=>Math.abs(q-rgb[native][c]))))).join("\n");
+}
+function jump(stage){
+ const [x,y]=samples[selected].current[stage].at;
+ $("x").value=x;$("y").value=y;inspect();
+}
+function draw(){
+ const s=samples[selected],mode=indexOf($("mode").value);
+ $("a").setAttribute("aria-pressed",selected===0);$("b").setAttribute("aria-pressed",selected===1);
+ $("scores").innerHTML=stages.map(([k],i)=>{
+ const v=s[k];return "<tr><td>"+labels[i]+"</td>"+[v.full.mae.toFixed(6),v.right16.mae.toFixed(6),v.interior.mae.toFixed(6),v.interior.max,v.full.max].map(n=>"<td>"+n+"</td>").join("")+"</tr>";
+ }).join("");
+ $("left").textContent=mode===native?"Zemax 原生参考":labels[mode]+"差值";
+ $("right").textContent=mode===native?"本轮输出":"本轮差值";
+ $("legend").hidden=mode===native;
+ const audit=s.stepAudit;
+ $("change").textContent="与上轮相比，"+audit.smallerErrors+" 个通道值更接近 Zemax，"+audit.largerErrors+" 个偏差变大。最大通道差达到 64 的像素由 "+audit.prior.pixelsAtLeast64+" 个变为 "+audit.current.pixelsAtLeast64+" 个。";
+ if(!(s.raw instanceof Uint8Array))return;
+ loadOutliers(s);
+ for(const [id,stage] of [["old",mode],["new",current]]){
+  const ctx=$(id).getContext("2d"),img=ctx.createImageData(640,480),v=img.data;
+  for(let i=0,j=0;i<size;i+=3,j+=4){
+   if(mode===native){for(let k=0;k<3;k++)v[j+k]=s.raw[stage*size+i+k]}
+   else{
+    let d=0;for(let k=0;k<3;k++)d=Math.max(d,Math.abs(s.raw[stage*size+i+k]-s.raw[native*size+i+k]));
+    const t=Math.sqrt(d/255);
+    v[j]=Math.min(255,510*t);v[j+1]=Math.max(0,330*t-45);v[j+2]=Math.max(0,560*t-305);
+   }
+   v[j+3]=255;
+  }
+  ctx.putImageData(img,0,0);
+ }
+ inspect();
+}
+for(const id of ["old","new"])$(id).onclick=e=>{
+ const r=$(id).getBoundingClientRect();
+ $("x").value=Math.min(639,Math.floor((e.clientX-r.left)*640/r.width));
+ $("y").value=Math.min(479,Math.floor((e.clientY-r.top)*480/r.height));inspect();
+};
+$("a").onclick=()=>{selected=0;draw();jump("full")};
+$("b").onclick=()=>{selected=1;draw();jump("full")};
+$("mode").onchange=draw;$("x").oninput=$("y").oninput=inspect;
+$("max").onclick=()=>jump("full");$("inner").onclick=()=>jump("interior");
+draw();
+Promise.all(samples.map(async s=>{
+ const data=Uint8Array.from(atob(s.raw),c=>c.charCodeAt(0));
+ const decoded=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer();
+ if(decoded.byteLength!==labels.length*size)throw Error("Invalid raster");
+ s.raw=new Uint8Array(decoded);
+})).then(()=>{draw();jump("full")}).catch(()=>{$("read").textContent="当前浏览器无法解压本地数据，请在新版 Edge 中打开或使用下方静态对照。"});
+</script></body></html>

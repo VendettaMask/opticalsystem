@@ -1,0 +1,216 @@
+{
+  "version": [
+    26,
+    1
+  ],
+  "cases": {
+    "inter1": {
+      "file": "Coherence Interference and Diffraction\\Interference Example 1- A Simple Interferometer.ZMX",
+      "sha": "f0afdbbd4b25b32a1cece7a008ff224cc1bab943ad00b635692d30517725253a",
+      "settings": [
+        100.0,
+        2000.0,
+        0.0,
+        0.0001,
+        10.0,
+        1e-06,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        1000000.0,
+        0.0,
+        2.0
+      ],
+      "det": [
+        6,
+        7
+      ],
+      "sources": [
+        1
+      ],
+      "full": {
+        "key": "inter1",
+        "configured": 300000,
+        "launched": 300000,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "6": {
+            "width": 100,
+            "height": 100,
+            "power": 0.4807438897980055
+          },
+          "7": {
+            "width": 100,
+            "height": 100,
+            "power": 0.48062751215439947
+          }
+        }
+      },
+      "control": {
+        "key": "inter1",
+        "configured": 32,
+        "launched": 32,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "6": {
+            "width": 100,
+            "height": 100,
+            "power": 0.4807438897973101
+          },
+          "7": {
+            "width": 100,
+            "height": 100,
+            "power": 0.4806275121537063
+          }
+        },
+        "rays": 32
+      }
+    },
+    "inter3": {
+      "file": "Coherence Interference and Diffraction\\Interference Example 3- Coherence Length Reduces Fringe Visibility.ZMX",
+      "sha": "7022560c3e5bfa4fcc70b55d0fe4062c8dcf9bd3e7d7f13e8890b0cf05ec21cf",
+      "settings": [
+        100.0,
+        2000.0,
+        0.0,
+        1e-06,
+        40.0,
+        1e-06,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1000000.0,
+        0.0,
+        2.0
+      ],
+      "det": [
+        3,
+        4,
+        5
+      ],
+      "sources": [
+        1,
+        2
+      ],
+      "full": {
+        "key": "inter3",
+        "configured": 50000,
+        "launched": 50000,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "3": {
+            "width": 40,
+            "height": 40,
+            "power": 2.0000000000000013
+          },
+          "4": {
+            "width": 40,
+            "height": 40,
+            "power": 1.999999999999999
+          },
+          "5": {
+            "width": 40,
+            "height": 40,
+            "power": 1.9999999999999996
+          }
+        }
+      },
+      "control": {
+        "key": "inter3",
+        "configured": 32,
+        "launched": 32,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "3": {
+            "width": 40,
+            "height": 40,
+            "power": 2.000000000000003
+          },
+          "4": {
+            "width": 40,
+            "height": 40,
+            "power": 2.0000000000000013
+          },
+          "5": {
+            "width": 40,
+            "height": 40,
+            "power": 2.0000000000000018
+          }
+        },
+        "rays": 64
+      }
+    },
+    "fringes": {
+      "file": "Diffractives\\Diffraction grating fringes.zmx",
+      "sha": "2c39b166e839c2530c20c9b01f311aeb678a136b4bd80bc38522bc0cd4d5d89c",
+      "settings": [
+        100.0,
+        2000.0,
+        0.0,
+        1e-06,
+        10.0,
+        1e-06,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        1000000.0,
+        0.0,
+        2.0
+      ],
+      "det": [
+        3
+      ],
+      "sources": [
+        1
+      ],
+      "full": {
+        "key": "fringes",
+        "configured": 50000,
+        "launched": 50000,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "3": {
+            "width": 50,
+            "height": 50,
+            "power": 0.9998233659645289
+          }
+        }
+      },
+      "control": {
+        "key": "fringes",
+        "configured": 32,
+        "launched": 32,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "3": {
+            "width": 50,
+            "height": 50,
+            "power": 0.9998233659291678
+          }
+        },
+        "rays": 32
+      }
+    }
+  }
+}

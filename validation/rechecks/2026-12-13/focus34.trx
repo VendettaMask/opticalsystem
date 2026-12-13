@@ -1,0 +1,252 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="322d1a14-2b10-4700-8bb3-2a1f30520627" name="allen@DESKTOP-SET3SNR 2026-12-13 19:59:02" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T19:59:02.0204727+08:00" queuing="2026-12-13T19:59:02.0204730+08:00" start="2026-12-13T19:58:54.9644866+08:00" finish="2026-12-13T19:59:52.2498557+08:00" />
+  <TestSettings name="default" id="c0395a55-ccb2-414e-812e-d207d813618b">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-13_19_59_02" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="2c01adbe-8a08-4650-acae-44ed876e6f03" testId="a1fd406f-703b-db65-c07a-29efeac66847" testName="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.RgbPresetUsesDispersiveControlLinesWithoutRoundingExplicitWavelengths" computerName="DESKTOP-SET3SNR" duration="00:00:00.0065570" startTime="2026-12-13T19:59:02.0502068+08:00" endTime="2026-12-13T19:59:02.0567589+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2c01adbe-8a08-4650-acae-44ed876e6f03" />
+    <UnitTestResult executionId="d9ddd852-bfad-461f-8abf-5a3ca97cd477" testId="1b9b07ee-e091-f376-7d13-7040d364e193" testName="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.GeometricBudgetCountsBinnedRaysAndStillRejectsUnexecutedOrExcessiveWork" computerName="DESKTOP-SET3SNR" duration="00:00:00.0004762" startTime="2026-12-13T19:59:04.7868314+08:00" endTime="2026-12-13T19:59:04.7872332+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d9ddd852-bfad-461f-8abf-5a3ca97cd477" />
+    <UnitTestResult executionId="24610492-241e-43ec-8379-8e6568d5b399" testId="392335c0-7950-d648-5761-4a83a8f51257" testName="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.CurvedDisplacementCanCrossTheSameEdgeTwiceWithoutMovingTheTangentBin" computerName="DESKTOP-SET3SNR" duration="00:00:00.0076167" startTime="2026-12-13T19:59:02.0207423+08:00" endTime="2026-12-13T19:59:02.0335820+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="24610492-241e-43ec-8379-8e6568d5b399">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 9 decimal places&#xD;
+Expected: 0.56250030200000001 (rounded from 0.56250030218368341)&#xD;
+Actual:   1 (rounded from 1)</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.CurvedDisplacementCanCrossTheSameEdgeTwiceWithoutMovingTheTangentBin() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\AngularBoundaryFootprintTests.cs:line 135&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b4e015ed-19d4-45f0-a16d-009fdf3dc347" testId="1be6526b-a7e2-7196-8729-cabd7df2a87c" testName="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.FoldedFieldKeepsTheTangentialRegistrationOnEachSideOfTheReflectedStrip(w: 504, h: 302, window: 32)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0381997" startTime="2026-12-13T19:59:01.9637374+08:00" endTime="2026-12-13T19:59:02.0017776+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4e015ed-19d4-45f0-a16d-009fdf3dc347" />
+    <UnitTestResult executionId="dbb6f4da-3aff-4874-bf86-ac95b64ac9dd" testId="76affd61-738f-e373-8f18-bdaca396167e" testName="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.FixedDetectorPitchIsIndependentOfSourceAndCentersOnTheSelectedField(center: 0)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0014793" startTime="2026-12-13T19:59:01.8831975+08:00" endTime="2026-12-13T19:59:01.8832600+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dbb6f4da-3aff-4874-bf86-ac95b64ac9dd" />
+    <UnitTestResult executionId="f2c78573-168d-4848-b7dc-a8ba3a2b3737" testId="ea3d7008-d261-5604-be53-b8b30878dab2" testName="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.StraddlingEdgeUsesTheTwoLocalIntegratedBins(size: 101, kernel: 12, stretch: 0.02)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0021042" startTime="2026-12-13T19:59:02.0472654+08:00" endTime="2026-12-13T19:59:02.0492619+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f2c78573-168d-4848-b7dc-a8ba3a2b3737" />
+    <UnitTestResult executionId="73b44cdc-3395-4281-8710-bfbcfc976154" testId="330553a6-a5c2-385f-c3d1-d3bc01ba0877" testName="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.DetectorOutputHasItsOwnBudgetWithoutChangingSourceOrConvolutionLimits" computerName="DESKTOP-SET3SNR" duration="00:00:00.0021364" startTime="2026-12-13T19:59:04.4368793+08:00" endTime="2026-12-13T19:59:04.4389741+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="73b44cdc-3395-4281-8710-bfbcfc976154" />
+    <UnitTestResult executionId="9716713c-5f36-4ec6-8e4f-fb726e466813" testId="6823084e-4e78-6a36-2e60-d1d389c4f479" testName="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.FixedDetectorPitchIsIndependentOfSourceAndCentersOnTheSelectedField(center: 0.40000000000000002)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0010673" startTime="2026-12-13T19:59:01.8838330+08:00" endTime="2026-12-13T19:59:01.8838797+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9716713c-5f36-4ec6-8e4f-fb726e466813" />
+    <UnitTestResult executionId="7e6e38c2-04a5-4188-97eb-185aa1621663" testId="b033dc5e-e21e-99dc-858e-ff8e2ce11cc8" testName="OpticalSystemDesign.Tests.NonSequentialOriginalPictureTests.EveryApplicableOriginalProducesItsOwnNativeLayoutAndRealRenderedPicture" computerName="DESKTOP-SET3SNR" duration="00:00:01.9038101" startTime="2026-12-13T19:59:04.8912618+08:00" endTime="2026-12-13T19:59:06.7965221+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7e6e38c2-04a5-4188-97eb-185aa1621663">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: 57&#xD;
+Actual:   58</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialOriginalPictureTests.EveryApplicableOriginalProducesItsOwnNativeLayoutAndRealRenderedPicture() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialOriginalPictureTests.cs:line 36&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="81a3a4c4-25db-4141-84e7-717835c6f43f" testId="9697deab-fe7f-115f-6e03-8dbd9f8c8d63" testName="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.AnUnresolvedWorkingPupilUsesTheDisclosedRealGeometricPsfFallback" computerName="DESKTOP-SET3SNR" duration="00:00:00.3451123" startTime="2026-12-13T19:59:04.4413175+08:00" endTime="2026-12-13T19:59:04.7867113+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="81a3a4c4-25db-4141-84e7-717835c6f43f" />
+    <UnitTestResult executionId="7cb55683-129d-44b3-a241-fde28a285a32" testId="b7cd6095-994d-1efc-c819-301995a86d00" testName="OpticalSystemDesign.Tests.NonSequentialOriginalDesignTests.OrdinarySceneRetainsOriginalConstraintsAfterEditingAndReopening(suffix: &quot;Optimization Demonstration&quot;, meritRows: 7, objectCount: 3, rays: 10000000, coatings: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.6144267" startTime="2026-12-13T19:59:01.7518741+08:00" endTime="2026-12-13T19:59:02.3564447+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7cb55683-129d-44b3-a241-fde28a285a32" />
+    <UnitTestResult executionId="e110c219-1798-4b42-bd12-b72495e29205" testId="ba41562b-b12a-3763-777f-f8a37e21ebc2" testName="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.FullyContainedConvolutionDoesNotBlurTheEdgeTwice" computerName="DESKTOP-SET3SNR" duration="00:00:00.0006522" startTime="2026-12-13T19:59:02.0381389+08:00" endTime="2026-12-13T19:59:02.0381713+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e110c219-1798-4b42-bd12-b72495e29205" />
+    <UnitTestResult executionId="2a4c5b3d-92c5-4f9e-9a62-8a360d4c70b6" testId="682d564a-9c61-1a7f-179a-2a6774bf5a44" testName="OpticalSystemDesign.Tests.NonSequentialGradiumTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" computerName="DESKTOP-SET3SNR" duration="00:00:45.3500362" startTime="2026-12-13T19:59:06.7977080+08:00" endTime="2026-12-13T19:59:52.1469485+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2a4c5b3d-92c5-4f9e-9a62-8a360d4c70b6" />
+    <UnitTestResult executionId="367261dc-b2ed-46a4-b308-920e1d7f4622" testId="4541e620-952f-8d34-d2f8-20b61e5fd9bc" testName="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.IsotropicPlaneCrossesAndRecoversWithoutReadingAnotherRow(w: 384, h: 224, window: 32)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0507588" startTime="2026-12-13T19:59:01.9128356+08:00" endTime="2026-12-13T19:59:01.9635875+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="367261dc-b2ed-46a4-b308-920e1d7f4622" />
+    <UnitTestResult executionId="6536c1a9-e337-4a58-ad74-57840eb66813" testId="f13ba77b-9f7b-fce5-3a36-2ec89a81e716" testName="OpticalSystemDesign.Tests.NonSequentialOriginalDesignTests.ALocalFilmCatalogueDoesNotActivateArchivedGeometricCoatings" computerName="DESKTOP-SET3SNR" duration="00:00:00.0311921" startTime="2026-12-13T19:59:03.2419297+08:00" endTime="2026-12-13T19:59:03.2729241+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6536c1a9-e337-4a58-ad74-57840eb66813" />
+    <UnitTestResult executionId="2d3f31e4-ec39-43ac-b0c2-c02088df4203" testId="0266f539-48a1-6e05-60b3-9b73973190ae" testName="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.ResidualCellFootprintCanStraddleTheSourceBoundaryWithoutDroppingTheInsideArea" computerName="DESKTOP-SET3SNR" duration="00:00:00.0007909" startTime="2026-12-13T19:59:02.0493808+08:00" endTime="2026-12-13T19:59:02.0501095+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2d3f31e4-ec39-43ac-b0c2-c02088df4203" />
+    <UnitTestResult executionId="b2ff2b31-b677-4f0e-8ce0-05b7f006e376" testId="b3f5c83d-f4b8-4b63-05ff-a18ae10edcac" testName="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.FoldedFieldKeepsTheTangentialRegistrationOnEachSideOfTheReflectedStrip(w: 368, h: 220, window: 16)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0186036" startTime="2026-12-13T19:59:02.0092968+08:00" endTime="2026-12-13T19:59:02.0204673+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2ff2b31-b677-4f0e-8ce0-05b7f006e376" />
+    <UnitTestResult executionId="3a16869f-0e11-4ba4-ae4e-1b53ff1ce073" testId="c4ed80e8-d7a9-dcfd-2a8d-38c92c899ad5" testName="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.IsotropicPlaneCrossesAndRecoversWithoutReadingAnotherRow(w: 512, h: 512, window: 64)" computerName="DESKTOP-SET3SNR" duration="00:00:00.1747037" startTime="2026-12-13T19:59:01.7507942+08:00" endTime="2026-12-13T19:59:01.9127169+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3a16869f-0e11-4ba4-ae4e-1b53ff1ce073" />
+    <UnitTestResult executionId="460ac63a-e15a-4973-b6f0-a0d03dabf87d" testId="e153d396-3069-fc02-e789-e28ad8e822a5" testName="OpticalSystemDesign.Tests.NonSequentialOriginalDesignTests.OrdinarySceneRetainsOriginalConstraintsAfterEditingAndReopening(suffix: &quot;Demonstration 2&quot;, meritRows: 59, objectCount: 13, rays: 1000000, coatings: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.2984443" startTime="2026-12-13T19:59:02.3591774+08:00" endTime="2026-12-13T19:59:02.6559939+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="460ac63a-e15a-4973-b6f0-a0d03dabf87d" />
+    <UnitTestResult executionId="a26fda2f-e73b-440d-a5fc-72238aeac664" testId="773a5d3a-9893-acad-e8a1-00c8e7ff2f88" testName="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.StraddlingEdgeUsesTheTwoLocalIntegratedBins(size: 128, kernel: 16, stretch: 0.014999999999999999)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0126664" startTime="2026-12-13T19:59:02.0382589+08:00" endTime="2026-12-13T19:59:02.0471245+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a26fda2f-e73b-440d-a5fc-72238aeac664" />
+    <UnitTestResult executionId="104222ba-fb5a-4e7a-aff1-076898fdba48" testId="8aa9aaa0-0c4c-60cf-ef57-03d163233087" testName="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.AchromaticScalarIlluminationMatchesIndependentBandsWithFewerRealTraces" computerName="DESKTOP-SET3SNR" duration="00:00:00.1179974" startTime="2026-12-13T19:59:01.8840407+08:00" endTime="2026-12-13T19:59:01.9964816+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="104222ba-fb5a-4e7a-aff1-076898fdba48" />
+    <UnitTestResult executionId="e812e4e0-9819-4329-9a16-6f0f1ec7fd7e" testId="60586d89-c3aa-272b-2075-de4136b7d70d" testName="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.AfocalPsfGridUsesTheCapturedPixelOriginInEveryRgbBand" computerName="DESKTOP-SET3SNR" duration="00:00:02.4394393" startTime="2026-12-13T19:59:01.9966532+08:00" endTime="2026-12-13T19:59:04.4362006+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e812e4e0-9819-4329-9a16-6f0f1ec7fd7e" />
+    <UnitTestResult executionId="4dc6adf0-f125-4405-93b2-e2ae5349c806" testId="7f5764da-c8ba-bd83-2a1b-eef3a3af48dd" testName="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.NativeFineBarsRemainFullResolutionWithTheOriginalDetectorAndAllThreeFields" computerName="DESKTOP-SET3SNR" duration="00:00:00.1032085" startTime="2026-12-13T19:59:04.7872885+08:00" endTime="2026-12-13T19:59:04.8907846+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4dc6adf0-f125-4405-93b2-e2ae5349c806" />
+    <UnitTestResult executionId="7ea74aab-eaf6-4409-b6b4-7774686e5374" testId="61c4351f-3e00-423f-6a20-0c3578f60a14" testName="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.SourceConvolutionAndDetectorSamplingHaveIndependentDimensions" computerName="DESKTOP-SET3SNR" duration="00:00:00.0006165" startTime="2026-12-13T19:59:04.4406890+08:00" endTime="2026-12-13T19:59:04.4412618+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7ea74aab-eaf6-4409-b6b4-7774686e5374" />
+    <UnitTestResult executionId="c74cce52-6efc-4749-b8c6-90959e9571ed" testId="84e70b27-e43e-262c-6e2a-041cadc0de61" testName="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.SpectralReuseRechecksMaterialsCoatingsAndAbsorptionAfterMutation" computerName="DESKTOP-SET3SNR" duration="00:00:00.0005246" startTime="2026-12-13T19:59:04.4363389+08:00" endTime="2026-12-13T19:59:04.4367975+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c74cce52-6efc-4749-b8c6-90959e9571ed" />
+    <UnitTestResult executionId="d920a08b-ac3f-4ab2-9fc8-8e1133a5a591" testId="9d9e591d-bce9-e448-c5b5-0b831c46350d" testName="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.ImageProgressReportsCompletedPhasesAndCancellationRestoresTheObserver" computerName="DESKTOP-SET3SNR" duration="00:00:00.1358196" startTime="2026-12-13T19:59:01.7519182+08:00" endTime="2026-12-13T19:59:01.8755757+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d920a08b-ac3f-4ab2-9fc8-8e1133a5a591" />
+    <UnitTestResult executionId="0caeb2bf-39da-4eb3-a4b2-3fc006031a51" testId="82ea9913-e6d4-63df-4387-c1240b9d20d1" testName="OpticalSystemDesign.Tests.NonSequentialGradiumTests.NativeAxialMomentumAndIndexMatchTheFullDataTrajectory" computerName="DESKTOP-SET3SNR" duration="00:00:00.0029206" startTime="2026-12-13T19:59:52.1473112+08:00" endTime="2026-12-13T19:59:52.1499265+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0caeb2bf-39da-4eb3-a4b2-3fc006031a51" />
+    <UnitTestResult executionId="8d8390a0-bab9-4042-8471-c64e2a6e60c4" testId="0189d2a5-89f7-36b0-0b3d-b0bbcddebf34" testName="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.TerminalRowIncludesAnInwardRegisteredCellEvenWhenItsUnshiftedCenterIsOutside" computerName="DESKTOP-SET3SNR" duration="00:00:00.0004645" startTime="2026-12-13T19:59:02.0379893+08:00" endTime="2026-12-13T19:59:02.0380273+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8d8390a0-bab9-4042-8471-c64e2a6e60c4" />
+    <UnitTestResult executionId="de4397a8-4154-49b2-b271-4a3e5d669d05" testId="431343cb-98c0-c8f7-ce4f-150f24112c3f" testName="OpticalSystemDesign.Tests.NonSequentialOriginalDesignTests.ActiveCoatingsAndUnrecognizedOperandsStayBlocked" computerName="DESKTOP-SET3SNR" duration="00:00:00.5844896" startTime="2026-12-13T19:59:02.6571207+08:00" endTime="2026-12-13T19:59:03.2416439+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="de4397a8-4154-49b2-b271-4a3e5d669d05" />
+    <UnitTestResult executionId="990d8740-4487-434a-b7d6-e08e2ecbf393" testId="5013f285-2041-e939-cb65-cb7ddd4d7301" testName="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.SourceAtTheOuterFieldRetainsBothHalvesWithoutChangingThePrescription" computerName="DESKTOP-SET3SNR" duration="00:00:00.0015876" startTime="2026-12-13T19:59:04.4390319+08:00" endTime="2026-12-13T19:59:04.4406150+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="990d8740-4487-434a-b7d6-e08e2ecbf393" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.IsotropicPlaneCrossesAndRecoversWithoutReadingAnotherRow(w: 384, h: 224, window: 32)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4541e620-952f-8d34-d2f8-20b61e5fd9bc">
+      <Execution id="367261dc-b2ed-46a4-b308-920e1d7f4622" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests" name="IsotropicPlaneCrossesAndRecoversWithoutReadingAnotherRow" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGradiumTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="682d564a-9c61-1a7f-179a-2a6774bf5a44">
+      <Execution id="2a4c5b3d-92c5-4f9e-9a62-8a360d4c70b6" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGradiumTests" name="EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.AchromaticScalarIlluminationMatchesIndependentBandsWithFewerRealTraces" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8aa9aaa0-0c4c-60cf-ef57-03d163233087">
+      <Execution id="104222ba-fb5a-4e7a-aff1-076898fdba48" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ImageSimulationSamplingTests" name="AchromaticScalarIlluminationMatchesIndependentBandsWithFewerRealTraces" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.FixedDetectorPitchIsIndependentOfSourceAndCentersOnTheSelectedField(center: 0)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="76affd61-738f-e373-8f18-bdaca396167e">
+      <Execution id="dbb6f4da-3aff-4874-bf86-ac95b64ac9dd" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ImageSimulationSamplingTests" name="FixedDetectorPitchIsIndependentOfSourceAndCentersOnTheSelectedField" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.FoldedFieldKeepsTheTangentialRegistrationOnEachSideOfTheReflectedStrip(w: 368, h: 220, window: 16)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b3f5c83d-f4b8-4b63-05ff-a18ae10edcac">
+      <Execution id="b2ff2b31-b677-4f0e-8ce0-05b7f006e376" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests" name="FoldedFieldKeepsTheTangentialRegistrationOnEachSideOfTheReflectedStrip" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGradiumTests.NativeAxialMomentumAndIndexMatchTheFullDataTrajectory" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="82ea9913-e6d4-63df-4387-c1240b9d20d1">
+      <Execution id="0caeb2bf-39da-4eb3-a4b2-3fc006031a51" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGradiumTests" name="NativeAxialMomentumAndIndexMatchTheFullDataTrajectory" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.NativeFineBarsRemainFullResolutionWithTheOriginalDetectorAndAllThreeFields" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7f5764da-c8ba-bd83-2a1b-eef3a3af48dd">
+      <Execution id="4dc6adf0-f125-4405-93b2-e2ae5349c806" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ImageSimulationSamplingTests" name="NativeFineBarsRemainFullResolutionWithTheOriginalDetectorAndAllThreeFields" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.ImageProgressReportsCompletedPhasesAndCancellationRestoresTheObserver" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9d9e591d-bce9-e448-c5b5-0b831c46350d">
+      <Execution id="d920a08b-ac3f-4ab2-9fc8-8e1133a5a591" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ImageSimulationSamplingTests" name="ImageProgressReportsCompletedPhasesAndCancellationRestoresTheObserver" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalDesignTests.OrdinarySceneRetainsOriginalConstraintsAfterEditingAndReopening(suffix: &quot;Optimization Demonstration&quot;, meritRows: 7, objectCount: 3, rays: 10000000, coatings: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b7cd6095-994d-1efc-c819-301995a86d00">
+      <Execution id="7cb55683-129d-44b3-a241-fde28a285a32" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalDesignTests" name="OrdinarySceneRetainsOriginalConstraintsAfterEditingAndReopening" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.FullyContainedConvolutionDoesNotBlurTheEdgeTwice" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="ba41562b-b12a-3763-777f-f8a37e21ebc2">
+      <Execution id="e110c219-1798-4b42-bd12-b72495e29205" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests" name="FullyContainedConvolutionDoesNotBlurTheEdgeTwice" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.DetectorOutputHasItsOwnBudgetWithoutChangingSourceOrConvolutionLimits" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="330553a6-a5c2-385f-c3d1-d3bc01ba0877">
+      <Execution id="73b44cdc-3395-4281-8710-bfbcfc976154" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ImageSimulationSamplingTests" name="DetectorOutputHasItsOwnBudgetWithoutChangingSourceOrConvolutionLimits" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalDesignTests.OrdinarySceneRetainsOriginalConstraintsAfterEditingAndReopening(suffix: &quot;Demonstration 2&quot;, meritRows: 59, objectCount: 13, rays: 1000000, coatings: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e153d396-3069-fc02-e789-e28ad8e822a5">
+      <Execution id="460ac63a-e15a-4973-b6f0-a0d03dabf87d" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalDesignTests" name="OrdinarySceneRetainsOriginalConstraintsAfterEditingAndReopening" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.FixedDetectorPitchIsIndependentOfSourceAndCentersOnTheSelectedField(center: 0.40000000000000002)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6823084e-4e78-6a36-2e60-d1d389c4f479">
+      <Execution id="9716713c-5f36-4ec6-8e4f-fb726e466813" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ImageSimulationSamplingTests" name="FixedDetectorPitchIsIndependentOfSourceAndCentersOnTheSelectedField" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.CurvedDisplacementCanCrossTheSameEdgeTwiceWithoutMovingTheTangentBin" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="392335c0-7950-d648-5761-4a83a8f51257">
+      <Execution id="24610492-241e-43ec-8379-8e6568d5b399" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests" name="CurvedDisplacementCanCrossTheSameEdgeTwiceWithoutMovingTheTangentBin" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.RgbPresetUsesDispersiveControlLinesWithoutRoundingExplicitWavelengths" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a1fd406f-703b-db65-c07a-29efeac66847">
+      <Execution id="2c01adbe-8a08-4650-acae-44ed876e6f03" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests" name="RgbPresetUsesDispersiveControlLinesWithoutRoundingExplicitWavelengths" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.AfocalPsfGridUsesTheCapturedPixelOriginInEveryRgbBand" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="60586d89-c3aa-272b-2075-de4136b7d70d">
+      <Execution id="e812e4e0-9819-4329-9a16-6f0f1ec7fd7e" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ImageSimulationSamplingTests" name="AfocalPsfGridUsesTheCapturedPixelOriginInEveryRgbBand" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.TerminalRowIncludesAnInwardRegisteredCellEvenWhenItsUnshiftedCenterIsOutside" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0189d2a5-89f7-36b0-0b3d-b0bbcddebf34">
+      <Execution id="8d8390a0-bab9-4042-8471-c64e2a6e60c4" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests" name="TerminalRowIncludesAnInwardRegisteredCellEvenWhenItsUnshiftedCenterIsOutside" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.AnUnresolvedWorkingPupilUsesTheDisclosedRealGeometricPsfFallback" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9697deab-fe7f-115f-6e03-8dbd9f8c8d63">
+      <Execution id="81a3a4c4-25db-4141-84e7-717835c6f43f" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ImageSimulationSamplingTests" name="AnUnresolvedWorkingPupilUsesTheDisclosedRealGeometricPsfFallback" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.IsotropicPlaneCrossesAndRecoversWithoutReadingAnotherRow(w: 512, h: 512, window: 64)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c4ed80e8-d7a9-dcfd-2a8d-38c92c899ad5">
+      <Execution id="3a16869f-0e11-4ba4-ae4e-1b53ff1ce073" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests" name="IsotropicPlaneCrossesAndRecoversWithoutReadingAnotherRow" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.FoldedFieldKeepsTheTangentialRegistrationOnEachSideOfTheReflectedStrip(w: 504, h: 302, window: 32)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1be6526b-a7e2-7196-8729-cabd7df2a87c">
+      <Execution id="b4e015ed-19d4-45f0-a16d-009fdf3dc347" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests" name="FoldedFieldKeepsTheTangentialRegistrationOnEachSideOfTheReflectedStrip" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.GeometricBudgetCountsBinnedRaysAndStillRejectsUnexecutedOrExcessiveWork" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1b9b07ee-e091-f376-7d13-7040d364e193">
+      <Execution id="d9ddd852-bfad-461f-8abf-5a3ca97cd477" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ImageSimulationSamplingTests" name="GeometricBudgetCountsBinnedRaysAndStillRejectsUnexecutedOrExcessiveWork" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.StraddlingEdgeUsesTheTwoLocalIntegratedBins(size: 101, kernel: 12, stretch: 0.02)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="ea3d7008-d261-5604-be53-b8b30878dab2">
+      <Execution id="f2c78573-168d-4848-b7dc-a8ba3a2b3737" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests" name="StraddlingEdgeUsesTheTwoLocalIntegratedBins" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.SourceAtTheOuterFieldRetainsBothHalvesWithoutChangingThePrescription" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="5013f285-2041-e939-cb65-cb7ddd4d7301">
+      <Execution id="990d8740-4487-434a-b7d6-e08e2ecbf393" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ImageSimulationSamplingTests" name="SourceAtTheOuterFieldRetainsBothHalvesWithoutChangingThePrescription" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.ResidualCellFootprintCanStraddleTheSourceBoundaryWithoutDroppingTheInsideArea" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0266f539-48a1-6e05-60b3-9b73973190ae">
+      <Execution id="2d3f31e4-ec39-43ac-b0c2-c02088df4203" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests" name="ResidualCellFootprintCanStraddleTheSourceBoundaryWithoutDroppingTheInsideArea" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.StraddlingEdgeUsesTheTwoLocalIntegratedBins(size: 128, kernel: 16, stretch: 0.014999999999999999)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="773a5d3a-9893-acad-e8a1-00c8e7ff2f88">
+      <Execution id="a26fda2f-e73b-440d-a5fc-72238aeac664" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.AngularBoundaryFootprintTests" name="StraddlingEdgeUsesTheTwoLocalIntegratedBins" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalDesignTests.ALocalFilmCatalogueDoesNotActivateArchivedGeometricCoatings" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f13ba77b-9f7b-fce5-3a36-2ec89a81e716">
+      <Execution id="6536c1a9-e337-4a58-ad74-57840eb66813" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalDesignTests" name="ALocalFilmCatalogueDoesNotActivateArchivedGeometricCoatings" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.SourceConvolutionAndDetectorSamplingHaveIndependentDimensions" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="61c4351f-3e00-423f-6a20-0c3578f60a14">
+      <Execution id="7ea74aab-eaf6-4409-b6b4-7774686e5374" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ImageSimulationSamplingTests" name="SourceConvolutionAndDetectorSamplingHaveIndependentDimensions" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalPictureTests.EveryApplicableOriginalProducesItsOwnNativeLayoutAndRealRenderedPicture" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b033dc5e-e21e-99dc-858e-ff8e2ce11cc8">
+      <Execution id="7e6e38c2-04a5-4188-97eb-185aa1621663" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalPictureTests" name="EveryApplicableOriginalProducesItsOwnNativeLayoutAndRealRenderedPicture" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalDesignTests.ActiveCoatingsAndUnrecognizedOperandsStayBlocked" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="431343cb-98c0-c8f7-ce4f-150f24112c3f">
+      <Execution id="de4397a8-4154-49b2-b271-4a3e5d669d05" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalDesignTests" name="ActiveCoatingsAndUnrecognizedOperandsStayBlocked" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ImageSimulationSamplingTests.SpectralReuseRechecksMaterialsCoatingsAndAbsorptionAfterMutation" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="84e70b27-e43e-262c-6e2a-041cadc0de61">
+      <Execution id="c74cce52-6efc-4749-b8c6-90959e9571ed" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ImageSimulationSamplingTests" name="SpectralReuseRechecksMaterialsCoatingsAndAbsorptionAfterMutation" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a1fd406f-703b-db65-c07a-29efeac66847" executionId="2c01adbe-8a08-4650-acae-44ed876e6f03" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b9b07ee-e091-f376-7d13-7040d364e193" executionId="d9ddd852-bfad-461f-8abf-5a3ca97cd477" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="392335c0-7950-d648-5761-4a83a8f51257" executionId="24610492-241e-43ec-8379-8e6568d5b399" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1be6526b-a7e2-7196-8729-cabd7df2a87c" executionId="b4e015ed-19d4-45f0-a16d-009fdf3dc347" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="76affd61-738f-e373-8f18-bdaca396167e" executionId="dbb6f4da-3aff-4874-bf86-ac95b64ac9dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ea3d7008-d261-5604-be53-b8b30878dab2" executionId="f2c78573-168d-4848-b7dc-a8ba3a2b3737" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="330553a6-a5c2-385f-c3d1-d3bc01ba0877" executionId="73b44cdc-3395-4281-8710-bfbcfc976154" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6823084e-4e78-6a36-2e60-d1d389c4f479" executionId="9716713c-5f36-4ec6-8e4f-fb726e466813" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b033dc5e-e21e-99dc-858e-ff8e2ce11cc8" executionId="7e6e38c2-04a5-4188-97eb-185aa1621663" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9697deab-fe7f-115f-6e03-8dbd9f8c8d63" executionId="81a3a4c4-25db-4141-84e7-717835c6f43f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b7cd6095-994d-1efc-c819-301995a86d00" executionId="7cb55683-129d-44b3-a241-fde28a285a32" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba41562b-b12a-3763-777f-f8a37e21ebc2" executionId="e110c219-1798-4b42-bd12-b72495e29205" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="682d564a-9c61-1a7f-179a-2a6774bf5a44" executionId="2a4c5b3d-92c5-4f9e-9a62-8a360d4c70b6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4541e620-952f-8d34-d2f8-20b61e5fd9bc" executionId="367261dc-b2ed-46a4-b308-920e1d7f4622" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f13ba77b-9f7b-fce5-3a36-2ec89a81e716" executionId="6536c1a9-e337-4a58-ad74-57840eb66813" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0266f539-48a1-6e05-60b3-9b73973190ae" executionId="2d3f31e4-ec39-43ac-b0c2-c02088df4203" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b3f5c83d-f4b8-4b63-05ff-a18ae10edcac" executionId="b2ff2b31-b677-4f0e-8ce0-05b7f006e376" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c4ed80e8-d7a9-dcfd-2a8d-38c92c899ad5" executionId="3a16869f-0e11-4ba4-ae4e-1b53ff1ce073" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e153d396-3069-fc02-e789-e28ad8e822a5" executionId="460ac63a-e15a-4973-b6f0-a0d03dabf87d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="773a5d3a-9893-acad-e8a1-00c8e7ff2f88" executionId="a26fda2f-e73b-440d-a5fc-72238aeac664" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8aa9aaa0-0c4c-60cf-ef57-03d163233087" executionId="104222ba-fb5a-4e7a-aff1-076898fdba48" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="60586d89-c3aa-272b-2075-de4136b7d70d" executionId="e812e4e0-9819-4329-9a16-6f0f1ec7fd7e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7f5764da-c8ba-bd83-2a1b-eef3a3af48dd" executionId="4dc6adf0-f125-4405-93b2-e2ae5349c806" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="61c4351f-3e00-423f-6a20-0c3578f60a14" executionId="7ea74aab-eaf6-4409-b6b4-7774686e5374" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="84e70b27-e43e-262c-6e2a-041cadc0de61" executionId="c74cce52-6efc-4749-b8c6-90959e9571ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9d9e591d-bce9-e448-c5b5-0b831c46350d" executionId="d920a08b-ac3f-4ab2-9fc8-8e1133a5a591" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="82ea9913-e6d4-63df-4387-c1240b9d20d1" executionId="0caeb2bf-39da-4eb3-a4b2-3fc006031a51" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0189d2a5-89f7-36b0-0b3d-b0bbcddebf34" executionId="8d8390a0-bab9-4042-8471-c64e2a6e60c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="431343cb-98c0-c8f7-ce4f-150f24112c3f" executionId="de4397a8-4154-49b2-b271-4a3e5d669d05" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5013f285-2041-e939-cb65-cb7ddd4d7301" executionId="990d8740-4487-434a-b7d6-e08e2ecbf393" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="30" executed="30" passed="28" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.98]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.34]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.38]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.70]       Assert.Equal() Failure: Values are not within 9 decimal places&#xD;
+[xUnit.net 00:00:06.70]       Expected: 0.56250030200000001 (rounded from 0.56250030218368341)&#xD;
+[xUnit.net 00:00:06.70]       Actual:   1 (rounded from 1)&#xD;
+[xUnit.net 00:00:06.70]       Stack Trace:&#xD;
+[xUnit.net 00:00:06.71]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\AngularBoundaryFootprintTests.cs(135,0): at OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.CurvedDisplacementCanCrossTheSameEdgeTwiceWithoutMovingTheTangentBin()&#xD;
+[xUnit.net 00:00:06.71]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:00:06.71]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:06.71]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:11.47]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:11.47]       Expected: 57&#xD;
+[xUnit.net 00:00:11.47]       Actual:   58&#xD;
+[xUnit.net 00:00:11.47]       Stack Trace:&#xD;
+[xUnit.net 00:00:11.47]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialOriginalPictureTests.cs(36,0): at OpticalSystemDesign.Tests.NonSequentialOriginalPictureTests.EveryApplicableOriginalProducesItsOwnNativeLayoutAndRealRenderedPicture()&#xD;
+[xUnit.net 00:00:11.47]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:56.82]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-13T19:59:02.0354595+08:00">
+        <Text>[xUnit.net 00:00:06.70]     OpticalSystemDesign.Tests.AngularBoundaryFootprintTests.CurvedDisplacementCanCrossTheSameEdgeTwiceWithoutMovingTheTangentBin [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-13T19:59:06.7969049+08:00">
+        <Text>[xUnit.net 00:00:11.47]     OpticalSystemDesign.Tests.NonSequentialOriginalPictureTests.EveryApplicableOriginalProducesItsOwnNativeLayoutAndRealRenderedPicture [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

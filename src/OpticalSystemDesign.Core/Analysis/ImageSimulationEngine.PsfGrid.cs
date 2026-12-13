@@ -34,6 +34,7 @@ public static partial class ImageSimulationEngine
         var raster = new double[config.WavelengthsMicrometers.Count, height, width];
         var cellWidth = activeWidth / cols;
         var cellHeight = activeHeight / rows;
+        var localPeak = optic.ImageSpaceAfocal && NormalizeAberrationMode(config.AberrationMode) == "Geometric";
         double peak = 0;
         for (var channel = 0; channel < raster.GetLength(0); channel++)
         {
@@ -42,14 +43,21 @@ public static partial class ImageSimulationEngine
                 optic.ImageSpaceAfocal ? config.NumRays : Math.Clamp(config.NumRays, 5, 33), fieldCenter.X, fieldCenter.Y, config.UsePolarization, config.UseRelativeIllumination, rows, cols) : null;
             if (weights is not null && !weights.Cast<double>().Any(power => power > 0)) continue;
             var (samples, _, _) = SamplePsfGrid(working, wavelength, config, halfX, halfY, pitch, weights);
-            // Display each wavelength relative to its monochromatic PSF peak.
-            // Apply field transmission afterwards so relative illumination survives.
-            var kernelPeak = 0.0;
-            foreach (var intensity in samples) kernelPeak = Math.Max(kernelPeak, intensity);
-            if (kernelPeak <= 0) continue;
+            // The afocal geometric grid compares the shapes of separate spot histograms.
+            // A broader off-axis spot has fewer rays in its brightest bin even at
+            // equal transmission. Normalize its display locally, then apply the
+            // measured field power. The energy-normalized convolution PSFs are unchanged.
+            var channelPeak = 0.0;
+            if (!localPeak)
+                foreach (var intensity in samples) channelPeak = Math.Max(channelPeak, intensity);
             for (var field = 0; field < rows * cols; field++)
             {
                 ComputationCancellation.ThrowIfCancellationRequested();
+                var kernelPeak = channelPeak;
+                if (localPeak)
+                    for (var bin = 0; bin < samples.GetLength(1); bin++)
+                        kernelPeak = Math.Max(kernelPeak, samples[field, bin]);
+                if (kernelPeak <= 0) continue;
                 var power = (weights?[field / cols, field % cols] ?? 1) / kernelPeak;
                 var startX = config.Padding + (2 * (field % cols) + 1) * cellWidth / 2
                     - PsfCenterColumn(config.PsfSize, optic.ImageSpaceAfocal);

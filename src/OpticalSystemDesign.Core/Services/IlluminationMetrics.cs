@@ -239,9 +239,12 @@ public static partial class IlluminationMetrics
             if (sampling == IlluminationSamplingKind.FiniteImageCosine)
             {
                 _finiteImageCenter = localHit;
-                // The native finite profile uses the system primary-wavelength
-                // paraxial pupil reference, even for an explicitly selected wave.
-                var pupilLocation = _optic.Paraxial.EstimateExitPupilLocation(out var pupilAtInfinity);
+                // Reference the primary-wavelength exit pupil even for a selected
+                // wave. At a conical apex the finite pencil and the vertex
+                // derivative can locate different planes.
+                var pupilAtInfinity = false;
+                var pupilLocation = FinitePencilPupil.Measure(_optic)?.Z
+                    ?? _optic.Paraxial.EstimateExitPupilLocation(out pupilAtInfinity);
                 // At infinity the image-point correction tends to zero. Keep
                 // the traced incident directions and the same finite quadrature.
                 if (!pupilAtInfinity)

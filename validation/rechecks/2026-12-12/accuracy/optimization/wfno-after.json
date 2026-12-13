@@ -1,0 +1,507 @@
+[
+  {
+    "file": "paraxial-0.zmx",
+    "errors": {
+      "WFNO": {
+        "Value": 3.9355903152736236,
+        "expected": 3.935590315273721,
+        "delta": 9.725553695716371E-14
+      },
+      "ISNA": {
+        "Value": 0.12403473458920845,
+        "expected": 0.12403473458920869,
+        "delta": 2.3592239273284576E-16
+      },
+      "ISFN": {
+        "Value": 4,
+        "expected": 4,
+        "delta": 0
+      },
+      "EPDI": {
+        "Value": 13.356561601888716,
+        "expected": 13.356561601888714,
+        "delta": 1.7763568394002505E-15
+      },
+      "TFNO": {
+        "Value": 3.9355903152736236,
+        "expected": 3.935590315273721,
+        "delta": 9.725553695716371E-14
+      },
+      "SFNO": {
+        "Value": 3.9355903152736236,
+        "expected": 3.935590315273721,
+        "delta": 9.725553695716371E-14
+      },
+      "axes": {
+        "Tangential": 3.9355903152736236,
+        "Sagittal": 3.9355903152736236
+      },
+      "trace": [
+        {
+          "i": 0,
+          "n": 1,
+          "before": "Air",
+          "after": "Air",
+          "k": 0,
+          "type": "PlaneGeometry",
+          "Y": 6.678280800944358,
+          "Z": -13.356561601888716,
+          "L": 0,
+          "M": 1,
+          "CumulativeOpticalPathLength": 0,
+          "Vignetted": false,
+          "Intensity": 1
+        },
+        {
+          "i": 1,
+          "n": 1.5185223876207927,
+          "before": "Air",
+          "after": "N-BK7",
+          "k": 7.223665195904832E-09,
+          "type": "StandardGeometry",
+          "Y": 6.678280800944358,
+          "Z": 0.37282024492741606,
+          "L": -0.03816271220221258,
+          "M": 0.9992715383705127,
+          "CumulativeOpticalPathLength": 13.729381846816132,
+          "Vignetted": false,
+          "Intensity": 1
+        },
+        {
+          "i": 2,
+          "n": 1,
+          "before": "N-BK7",
+          "after": "Air",
+          "k": 0,
+          "type": "StandardGeometry",
+          "Y": 6.517860152064856,
+          "Z": 4.573354728504352,
+          "L": -0.12704574408051358,
+          "M": 0.9918968590085507,
+          "CumulativeOpticalPathLength": 20.112637456884,
+          "Vignetted": false,
+          "Intensity": 0.999306454153954
+        },
+        {
+          "i": 3,
+          "n": 1,
+          "before": "Air",
+          "after": "Air",
+          "k": 0,
+          "type": "PlaneGeometry",
+          "Y": -1.8622216636164701,
+          "Z": 70,
+          "L": -0.12704574408051358,
+          "M": 0.9918968590085507,
+          "CumulativeOpticalPathLength": 86.07377512687599,
+          "Vignetted": false,
+          "Intensity": 0.999306454153954
+        }
+      ]
+    }
+  },
+  {
+    "file": "paraxial-1.zmx",
+    "errors": {
+      "WFNO": {
+        "Value": 3.8483481721508697,
+        "expected": 3.848348172150858,
+        "delta": 1.1546319456101628E-14
+      },
+      "ISNA": {
+        "Value": 0.12403473458920844,
+        "expected": 0.12403473458920869,
+        "delta": 2.498001805406602E-16
+      },
+      "ISFN": {
+        "Value": 2.9679614681966924,
+        "expected": 2.967961468196692,
+        "delta": 4.440892098500626E-16
+      },
+      "EPDI": {
+        "Value": 18.00099057216406,
+        "expected": 18.00099057216406,
+        "delta": 0
+      },
+      "TFNO": {
+        "Value": 3.8483481721508697,
+        "expected": 3.848348172150858,
+        "delta": 1.1546319456101628E-14
+      },
+      "SFNO": {
+        "Value": 3.8483481721508697,
+        "expected": 3.848348172150858,
+        "delta": 1.1546319456101628E-14
+      },
+      "axes": {
+        "Tangential": 3.8483481721508697,
+        "Sagittal": 3.8483481721508697
+      },
+      "trace": [
+        {
+          "i": 0,
+          "n": 1,
+          "before": "Air",
+          "after": "Air",
+          "k": 0,
+          "type": "PlaneGeometry",
+          "Y": 0,
+          "Z": -200,
+          "L": 0.04495697550831819,
+          "M": 0.9989889240392731,
+          "CumulativeOpticalPathLength": 0,
+          "Vignetted": false,
+          "Intensity": 1
+        },
+        {
+          "i": 1,
+          "n": 1.5185223876207927,
+          "before": "Air",
+          "after": "N-BK7",
+          "k": 7.223665195904832E-09,
+          "type": "StandardGeometry",
+          "Y": 9.031258577035638,
+          "Z": 0.6835910686199327,
+          "L": -0.022447265045985678,
+          "M": 0.9997480284011343,
+          "CumulativeOpticalPathLength": 200.88670278463516,
+          "Vignetted": false,
+          "Intensity": 1
+        },
+        {
+          "i": 2,
+          "n": 1,
+          "before": "N-BK7",
+          "after": "Air",
+          "k": 0,
+          "type": "StandardGeometry",
+          "Y": 8.952484507179914,
+          "Z": 4.192001597299371,
+          "L": -0.1299258740719781,
+          "M": 0.9915237098761847,
+          "CumulativeOpticalPathLength": 206.21564545960547,
+          "Vignetted": false,
+          "Intensity": 0.9994209729293025
+        },
+        {
+          "i": 3,
+          "n": 1,
+          "before": "Air",
+          "after": "Air",
+          "k": 0,
+          "type": "PlaneGeometry",
+          "Y": 0.32922958323471896,
+          "Z": 70,
+          "L": -0.1299258740719781,
+          "M": 0.9915237098761847,
+          "CumulativeOpticalPathLength": 272.5862201087163,
+          "Vignetted": false,
+          "Intensity": 0.9994209729293025
+        }
+      ]
+    }
+  },
+  {
+    "file": "paraxial-2.zmx",
+    "errors": {
+      "WFNO": {
+        "Value": 7.925062366004534,
+        "expected": 7.925062366003882,
+        "delta": 6.519229600598919E-13
+      },
+      "ISNA": {
+        "Value": 0.062378286155180526,
+        "expected": 0.06237828615518131,
+        "delta": 7.840950111415168E-16
+      },
+      "ISFN": {
+        "Value": 5.8370114734777045,
+        "expected": 5.8370114734777045,
+        "delta": 0
+      },
+      "EPDI": {
+        "Value": 9.153013772598152,
+        "expected": 9.15301377259815,
+        "delta": 1.7763568394002505E-15
+      },
+      "TFNO": {
+        "Value": 7.925062366004534,
+        "expected": 7.925062366003882,
+        "delta": 6.519229600598919E-13
+      },
+      "SFNO": {
+        "Value": 7.925062366004534,
+        "expected": 7.925062366003882,
+        "delta": 6.519229600598919E-13
+      },
+      "axes": {
+        "Tangential": 7.925062366004534,
+        "Sagittal": 7.925062366004534
+      },
+      "trace": [
+        {
+          "i": 0,
+          "n": 1,
+          "before": "Air",
+          "after": "Air",
+          "k": 0,
+          "type": "PlaneGeometry",
+          "Y": 0,
+          "Z": -200,
+          "L": 0.022495544124505475,
+          "M": 0.9997469432284064,
+          "CumulativeOpticalPathLength": 0,
+          "Vignetted": false,
+          "Intensity": 1
+        },
+        {
+          "i": 1,
+          "n": 1.5185223876207927,
+          "before": "Air",
+          "after": "N-BK7",
+          "k": 7.223665195904832E-09,
+          "type": "StandardGeometry",
+          "Y": 4.50405695064065,
+          "Z": 0.16929324347410102,
+          "L": -0.010899472239698884,
+          "M": 0.999940598988208,
+          "CumulativeOpticalPathLength": 200.21996026022615,
+          "Vignetted": false,
+          "Intensity": 1
+        },
+        {
+          "i": 2,
+          "n": 1,
+          "before": "N-BK7",
+          "after": "Air",
+          "k": 0,
+          "type": "StandardGeometry",
+          "Y": 4.453567932739115,
+          "Z": 4.801262360190007,
+          "L": -0.06309098615359883,
+          "M": 0.9980077792613474,
+          "CumulativeOpticalPathLength": 207.25412689934282,
+          "Vignetted": false,
+          "Intensity": 0.9992357591790342
+        },
+        {
+          "i": 3,
+          "n": 1,
+          "before": "Air",
+          "after": "Air",
+          "k": 0,
+          "type": "PlaneGeometry",
+          "Y": 0.3319040147385426,
+          "Z": 70,
+          "L": -0.06309098615359883,
+          "M": 0.9980077792613474,
+          "CumulativeOpticalPathLength": 272.5830141030732,
+          "Vignetted": false,
+          "Intensity": 0.9992357591790342
+        }
+      ]
+    }
+  },
+  {
+    "file": "paraxial-3.zmx",
+    "errors": {
+      "WFNO": {
+        "Value": 3.4484538044318267,
+        "expected": 3.4484538044317725,
+        "delta": 5.417888360170764E-14
+      },
+      "ISNA": {
+        "Value": 0.12403473458920845,
+        "expected": 0.12403473458920869,
+        "delta": 2.3592239273284576E-16
+      },
+      "ISFN": {
+        "Value": 1.9359229363933852,
+        "expected": 1.9359229363933852,
+        "delta": 0
+      },
+      "EPDI": {
+        "Value": 27.59730018338834,
+        "expected": 27.597300183388338,
+        "delta": 3.552713678800501E-15
+      },
+      "TFNO": {
+        "Value": 3.4484538044318267,
+        "expected": 3.4484538044317725,
+        "delta": 5.417888360170764E-14
+      },
+      "SFNO": {
+        "Value": 3.4484538044318267,
+        "expected": 3.4484538044317725,
+        "delta": 5.417888360170764E-14
+      },
+      "axes": {
+        "Tangential": 3.4484538044318267,
+        "Sagittal": 3.4484538044318267
+      },
+      "trace": [
+        {
+          "i": 0,
+          "n": 1,
+          "before": "Air",
+          "after": "Air",
+          "k": 0,
+          "type": "PlaneGeometry",
+          "Y": 0,
+          "Z": -100,
+          "L": 0.1366913169176182,
+          "M": 0.990613690536996,
+          "CumulativeOpticalPathLength": 0,
+          "Vignetted": false,
+          "Intensity": 1
+        },
+        {
+          "i": 1,
+          "n": 1.5185223876207927,
+          "before": "Air",
+          "after": "N-BK7",
+          "k": 7.223665195904832E-09,
+          "type": "StandardGeometry",
+          "Y": 14.028114016727093,
+          "Z": 1.6629447337826377,
+          "L": 0.006423635956132531,
+          "M": 0.9999793682377168,
+          "CumulativeOpticalPathLength": 102.626226252408,
+          "Vignetted": false,
+          "Intensity": 1
+        },
+        {
+          "i": 2,
+          "n": 1,
+          "before": "N-BK7",
+          "after": "Air",
+          "k": 0,
+          "type": "StandardGeometry",
+          "Y": 14.036634214917113,
+          "Z": 2.9892998481600896,
+          "L": -0.14499251790974252,
+          "M": 0.9894327515047159,
+          "CumulativeOpticalPathLength": 104.64036774281394,
+          "Vignetted": false,
+          "Intensity": 0.9997811099479555
+        },
+        {
+          "i": 3,
+          "n": 1,
+          "before": "Air",
+          "after": "Air",
+          "k": 0,
+          "type": "PlaneGeometry",
+          "Y": 4.216815609626357,
+          "Z": 70,
+          "L": -0.14499251790974255,
+          "M": 0.989432751504716,
+          "CumulativeOpticalPathLength": 172.36674939930444,
+          "Vignetted": false,
+          "Intensity": 0.9997811099479555
+        }
+      ]
+    }
+  },
+  {
+    "file": "paraxial-4.zmx",
+    "errors": {
+      "WFNO": {
+        "Value": 2.2185086294064393,
+        "expected": 2.218508629406428,
+        "delta": 1.1546319456101628E-14
+      },
+      "ISNA": {
+        "Value": 0.12403473458920844,
+        "expected": 0.12403473458920869,
+        "delta": 2.498001805406602E-16
+      },
+      "ISFN": {
+        "Value": 1.657641874694625,
+        "expected": 1.6576418746946258,
+        "delta": 6.661338147750939E-16
+      },
+      "EPDI": {
+        "Value": 69.80604438491771,
+        "expected": 69.80604438491768,
+        "delta": 2.842170943040401E-14
+      },
+      "TFNO": {
+        "Value": 2.2185086294064393,
+        "expected": 2.218508629406428,
+        "delta": 1.1546319456101628E-14
+      },
+      "SFNO": {
+        "Value": 2.2185086294064393,
+        "expected": 2.218508629406428,
+        "delta": 1.1546319456101628E-14
+      },
+      "axes": {
+        "Tangential": 2.2185086294064393,
+        "Sagittal": 2.2185086294064393
+      },
+      "trace": [
+        {
+          "i": 0,
+          "n": 1,
+          "before": "Air",
+          "after": "Air",
+          "k": 0,
+          "type": "PlaneGeometry",
+          "Y": 0,
+          "Z": -200,
+          "L": 0.16913477541150243,
+          "M": 0.9855929320700817,
+          "CumulativeOpticalPathLength": 0,
+          "Vignetted": false,
+          "Intensity": 1
+        },
+        {
+          "i": 1,
+          "n": 1.5185223876207927,
+          "before": "Air",
+          "after": "N-BK7",
+          "k": 7.223665195904832E-09,
+          "type": "StandardGeometry",
+          "Y": 36.43756753292346,
+          "Z": 12.331313503688364,
+          "L": -0.14841837861840002,
+          "M": 0.9889246608757845,
+          "CumulativeOpticalPathLength": 215.4351016476144,
+          "Vignetted": false,
+          "Intensity": 1
+        },
+        {
+          "i": 2,
+          "n": 1.5185223876207927,
+          "before": "N-BK7",
+          "after": "N-BK7",
+          "k": 7.223665195904832E-09,
+          "type": "StandardGeometry",
+          "Y": 40.67854932133236,
+          "Z": -15.926719739390776,
+          "L": -0.14841837861840002,
+          "M": 0.9889246608757845,
+          "CumulativeOpticalPathLength": 172.04407520506712,
+          "Vignetted": false,
+          "Intensity": 1.004727243789235
+        },
+        {
+          "i": 3,
+          "n": 1,
+          "before": "N-BK7",
+          "after": "Air",
+          "k": 0,
+          "type": "PlaneGeometry",
+          "Y": 27.782618085858886,
+          "Z": 70,
+          "L": -0.2253766306664196,
+          "M": 0.9742717148462499,
+          "CumulativeOpticalPathLength": 303.9870358584386,
+          "Vignetted": false,
+          "Intensity": 0.9904215913398792
+        }
+      ]
+    }
+  }
+]

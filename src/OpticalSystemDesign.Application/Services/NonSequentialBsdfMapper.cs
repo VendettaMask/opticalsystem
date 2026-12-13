@@ -20,7 +20,10 @@ internal static class NonSequentialBsdfMapper
                 p.IncidentThetaDegrees, p.OutgoingThetaDegrees, p.OutgoingPhiDegrees, p.BrdfPerSteradian, p.BtdfPerSteradian, p.IncidentPhiDegrees)).ToArray()), d.DataSha256,
             (BsdfCoordinates)d.Coordinates, d.SourceFormat, d.ImportNotes, d.ZemaxDefinition is { } z
                 ? new(z.Transmission, z.IncidentIndex, z.TransmittedIndex, z.Integrals.Select(t => new ZemaxBsdfTis((BsdfSide)t.Side, t.SpecularThetaDegrees, t.SampleRotationDegrees, t.Fraction)).ToArray()) : null, (BsdfStoredQuantity)d.StoredQuantity, d.SpeosPeak, d.ZemaxXyz, d.SpeosSpectral, (BsdfAngularSupport)d.AngularSupport, d.LogInterpolation);
-        var result = new CoreModel((CoreKind)(int)model.Kind, model.Reflectance, data, model.MaterialAxis is { } a ? new(a.X, a.Y, a.Z) : null); _ = result.Create(); return result;
+        var result = new CoreModel((CoreKind)(int)model.Kind, model.Reflectance, data,
+            model.MaterialAxis is { } a ? new(a.X, a.Y, a.Z) : null, model.MirrorScatterRays);
+        _ = result.Create();
+        return result;
     }
     public static NonSequentialSurfaceBsdf? ToDto(CoreModel? model)
     {
@@ -31,6 +34,6 @@ internal static class NonSequentialBsdfMapper
                 p.WavelengthNanometers, p.IncidentThetaDegrees, p.OutgoingThetaDegrees, p.OutgoingPhiDegrees,
                 p.BrdfPerSteradian, p.BtdfPerSteradian, p.IncidentPhiDegrees)).ToArray()), (int)d.Coordinates, d.SourceFormat, d.ImportNotes,
                 d.ZemaxDefinition is { } z ? new(z.Transmission, z.IncidentIndex, z.TransmittedIndex, Array.AsReadOnly(z.Integrals.Select(t => new ZemaxBsdfTisDto((int)t.Side, t.SpecularThetaDegrees, t.SampleRotationDegrees, t.Fraction)).ToArray())) : null, (int)d.StoredQuantity, d.SpeosPeak, d.ZemaxXyz, d.SpeosSpectral, (int)d.AngularSupport, d.LogInterpolation),
-            model.MaterialAxis is { } axis ? new(axis.X, axis.Y, axis.Z) : null);
+            model.MaterialAxis is { } axis ? new(axis.X, axis.Y, axis.Z) : null, model.MirrorScatterRays);
     }
 }

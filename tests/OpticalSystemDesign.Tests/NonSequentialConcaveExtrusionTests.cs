@@ -163,7 +163,7 @@ public sealed class NonSequentialConcaveExtrusionTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void OriginalLetterCGeometryMapsButUnsupportedOpticalInheritanceStillBlocksTheOriginalScene()
+    public void OriginalLetterCGeometryMapsWithTheLiveReflectiveGratingBoundary()
     {
         var path=Path.Combine(AppContext.BaseDirectory,"Examples","NonSequential","Geometry Creation",
             "Boolean Example 3-  a diffractive scattering Boolean object.ZMX");
@@ -171,8 +171,9 @@ public sealed class NonSequentialConcaveExtrusionTests(ITestOutputHelper output)
         Assert.IsType<MeshObjectParameters>(import.Objects[2].MappedObject!.Parameters);
         Assert.IsType<BooleanSolidParameters>(import.Objects[3].MappedObject!.Parameters);
         Assert.DoesNotContain(import.Diagnostics,d=>d.Code=="ObjectDefinition");
-        Assert.False(import.CanApply); Assert.Null(import.Document);
-        Assert.Contains(import.Diagnostics,d=>d.Code=="UnmappedObjectRecord"&&d.Blocking);
+        Assert.True(import.CanApply, string.Join("\n", import.Diagnostics));
+        Assert.NotNull(import.Document);
+        Assert.Contains(import.Diagnostics,d=>d.Code=="InheritedGratingScatter"&&!d.Blocking);
         var contour=File.ReadAllText(Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(path))!,"Objects","Apertures","letterC.uda"));
         var mesh=Assert.Single(RequireScene(Import(contour)).MeshAssets);
         Assert.True(mesh.IsClosed&&mesh.IsManifold&&!mesh.HasSelfIntersections);

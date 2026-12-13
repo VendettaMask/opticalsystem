@@ -1,0 +1,11 @@
+Original cases ['disp', 'cube', 'prism'] boundary controls 13 segments 146
+{'active': Counter({1: 56, 2: 6, 3: 2}), 'cases': 64, 'executable': 53, 'configurations': 57, 'layouts': 45, 'blocked': ['Colorimetry/Example 4 An Array of White LEDs Illuminates a Wineglass.ZMX', 'Fibers/grating-grin-fiber.ZMX', 'Geometry Creation/Array Example 2-  an array of GRIN lenses.ZMX', 'GRINs/Gradium NSC.ZMX', 'GRINs/GRIN prism.ZMX', 'LightningTrace/Lightning Trace Demonstration 2.ZMX', 'LightningTrace/Lightning Trace Optimization Demonstration.ZMX', 'Miscellaneous/Freeform optimization.zmx', 'Miscellaneous/Voxel detector for flash lamp pumping.ZMX', 'Phosphors and Fluorescence/Fluorescence Example using Waveshift.ZMX', 'Phosphors and Fluorescence/White LED Phosphor.zmx']}
+{'inter1': {'1': {'count': 32, 'maxYMillimeters': 0.0}}, 'inter3': {'1': {'count': 32, 'maxYMillimeters': 0.0}, '2': {'count': 32, 'maxYMillimeters': 0.0}}, 'cube': {'1': {'count': 32, 'maxYMillimeters': 0.0}}, 'fringes': {'1': {'count': 32, 'maxYMillimeters': 0.0}}}
+Geometry controls 12 hits 341
+orders [(3, -7.185624411942815e-05, 1.4314259777492566e-09), (4, -6.938893903907228e-18, -6.938893903907228e-18)]
+mems [(6, -0.3034900000000001, -0.3034900000000001), (7, -0.0001699999999999341, -0.0001699999999999341), (8, 0.3042700000000007, 0.3042700000000008)]
+diode [(2, -1.9999999979480876e-06, -1.999999994506396e-06)]
+ronchi [(5, -0.0023630317933739375, -3.118352243092204e-09)]
+twyman [(6, -0.0012590535790131252, -0.001019947945937294)]
+simple [('original', -7.153748008095762e-05, 1.1279429953022189e-06, 1.0750530401774344e-05), ('edited', -6.10523948743058e-05, 1.06629334873896e-06, 1.2741369365066316e-05), ('reopened', -6.10523948743058e-05, 1.06629334873896e-06, 1.2741369365066289e-05)]
+led [('original', 0.007472360823435054, 3.411658184356189e-05, 0.0005194072024093019), ('edited', 0.006430508873043195, 3.3752658344991395e-05, 0.00043381878493015504), ('reopened', 0.005421986014463087, 3.386901679255363e-05, 0.0004753872025881922)]

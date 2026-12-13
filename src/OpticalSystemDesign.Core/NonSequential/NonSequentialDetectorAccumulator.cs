@@ -16,15 +16,21 @@ internal sealed partial class NonSequentialDetectorAccumulator
     private readonly Dictionary<int, NonSequentialMomentAccumulator> _moments = [];
     private readonly NonSequentialPsfWork _psfWork;
     private readonly NonSequentialStokesStorage? _stokesStorage;
+    private readonly NonSequentialSparseDetector? _sparse;
+    private readonly double[]? _spectrum;
+    private double[]? _continuousTristimulus;
 
     public NonSequentialDetectorAccumulator(NonSequentialObjectDefinition item, bool collectMoments = false, NonSequentialPsfWork? psfWork = null,
         NonSequentialStokesStorage? stokesStorage = null)
     {
         _item = item;
         _parameters = (DetectorRectangleParameters)item.Parameters;
+        if (_parameters.SpectralRecording is { } recording) _spectrum = new double[recording.Bins];
         _collectMoments = collectMoments;
         _psfWork = psfWork ?? new();
         _stokesStorage = stokesStorage;
+        if (stokesStorage?.SparseScalar == true)
+            _sparse = new(_parameters.PixelsX * _parameters.PixelsY, stokesStorage);
     }
 
     public bool Accepts(Vector3D direction) =>
@@ -39,8 +45,8 @@ internal sealed partial class NonSequentialDetectorAccumulator
             AddSingle(point, normalizedDirection, wavelength, power, field, document, worldDirection, wavelengthNanometers, coherent, geometricPhase);
             return;
         }
-        if (field is not null || coherent || _parameters.PsfWavelengthNumber > 0)
-            throw new NotSupportedException("Detector mirroring cannot infer Jones or coherent phase symmetry.");
+        if (coherent || _parameters.PsfWavelengthNumber > 0)
+            throw new NotSupportedException("Detector mirroring cannot infer coherent phase symmetry.");
         var mode = (int)_parameters.Mirroring;
         if (mode is < 1 or > 6) throw new InvalidDataException("Invalid detector mirroring mode.");
         var axes = (mode - 1) % 3 + 1;
@@ -52,13 +58,14 @@ internal sealed partial class NonSequentialDetectorAccumulator
         {
             var sx = ix == 0 ? 1 : -1; var sy = iy == 0 ? 1 : -1;
             AddSingle(new(sx * point.X, sy * point.Y, point.Z), normalizedDirection is { } k ? new(sx * k.X, sy * k.Y, k.Z) : null,
-                wavelength, share, document: document, wavelengthNanometers: wavelengthNanometers);
+                wavelength, share, field, document, worldDirection, wavelengthNanometers, transverseParity: sx * sy);
         }
     }
 
     private void AddSingle(Vector3D point, Vector3D? normalizedDirection, int wavelength, double power,
         NonSequentialIncidentField? field = null, NonSequentialDocument? document = null, Vector3D? worldDirection = null,
-        double wavelengthNanometers = 0, bool coherent = false, NonSequentialScalarPhase? geometricPhase = null)
+        double wavelengthNanometers = 0, bool coherent = false, NonSequentialScalarPhase? geometricPhase = null,
+        int transverseParity = 1)
     {
         // A saved component flag selects the transported electric field only
         // while polarized tracing is active. Keep the input flag when inactive;
@@ -97,7 +104,12 @@ internal sealed partial class NonSequentialDetectorAccumulator
         }
         if (!NonSequentialDetectorPixels.TrySpatialIndex(point.X, _parameters.WidthMillimeters, _parameters.PixelsX, out var x)
             || !NonSequentialDetectorPixels.TrySpatialIndex(point.Y, _parameters.HeightMillimeters, _parameters.PixelsY, out var y)) return;
-        if (!_pixels.TryGetValue(wavelength, out var values))
+        if (_spectrum is not null)
+        {
+            int bin = _parameters.SpectralRecording!.Bin(wavelengthNanometers);
+            if (bin >= 0) _spectrum[bin] += power;
+        }
+        if (!_pixels.TryGetValue(wavelength, out var values) && _sparse is null)
         {
             values = new double[_parameters.PixelsX * _parameters.PixelsY];
             _pixels[wavelength] = values;
@@ -111,10 +123,22 @@ internal sealed partial class NonSequentialDetectorAccumulator
         {
             var contribution = contributions[i];
             var share = power * contribution.Weight;
-            values[contribution.Y * _parameters.PixelsX + contribution.X] += share;
+            var index = contribution.Y * _parameters.PixelsX + contribution.X;
+            // Slot zero contains the continuous spectrum. Retain XYZ at the real
+            // photon wavelength before accumulating the spatial power map.
+            if (_parameters.RecordColor && wavelength == 0 && wavelengthNanometers > 0)
+            {
+                _continuousTristimulus ??= new double[checked(3 * _parameters.PixelsX * _parameters.PixelsY)];
+                var response = NonSequentialColorimetry.Response(wavelengthNanometers);
+                _continuousTristimulus[3 * index] += share * response.X;
+                _continuousTristimulus[3 * index + 1] += share * response.Y;
+                _continuousTristimulus[3 * index + 2] += share * response.Z;
+            }
+            if (_sparse is not null) _sparse.Add(wavelength, index, share, 0);
+            else values![index] += share;
             if (field is not null)
                 AddField(contribution.X, contribution.Y, point, normalizedDirection, wavelength, share, field,
-                    document ?? throw new ArgumentNullException(nameof(document)), wavelengthNanometers, coherent && _parameters.PsfWavelengthNumber == 0);
+                    document ?? throw new ArgumentNullException(nameof(document)), wavelengthNanometers, coherent && _parameters.PsfWavelengthNumber == 0, transverseParity);
         }
         if (_collectMoments)
         {
@@ -123,14 +147,15 @@ internal sealed partial class NonSequentialDetectorAccumulator
         }
         if (_parameters.PsfWavelengthNumber > 0)
             AddPsf(point, normalizedDirection, wavelength, power, geometricPhase, document, wavelengthNanometers);
-        if (!_hits.TryGetValue(wavelength, out var hitValues))
+        if (!_hits.TryGetValue(wavelength, out var hitValues) && _sparse is null)
         {
             hitValues = new long[_parameters.PixelsX * _parameters.PixelsY];
             _hits[wavelength] = hitValues;
         }
         // Count the physical intersection once. Interpolated contributions are
         // power samples, not additional rays or additional angular hits.
-        hitValues[y * _parameters.PixelsX + x]++;
+        if (_sparse is not null) _sparse.Add(wavelength, y * _parameters.PixelsX + x, 0, 1);
+        else hitValues![y * _parameters.PixelsX + x]++;
 
         if (normalizedDirection is not Vector3D normalized) return;
         var (angleX, angleY) = NonSequentialDetectorAngles.Project(normalized);
@@ -138,6 +163,11 @@ internal sealed partial class NonSequentialDetectorAccumulator
                 _parameters.AngularXMaxDegrees - _parameters.AngularXMinDegrees, _parameters.PixelsX, out var angularX) ||
             !NonSequentialDetectorPixels.TryIndex(angleY - (_parameters.AngularYMinDegrees + _parameters.AngularYMaxDegrees) / 2,
                 _parameters.AngularYMaxDegrees - _parameters.AngularYMinDegrees, _parameters.PixelsY, out var angularY)) return;
+        if (_sparse is not null)
+        {
+            _sparse.Add(wavelength, angularY * _parameters.PixelsX + angularX, power, 1, angular: true);
+            return;
+        }
         if (!_angularPixels.TryGetValue(wavelength, out var angularValues))
         {
             angularValues = new double[_parameters.PixelsX * _parameters.PixelsY];
@@ -181,7 +211,9 @@ internal sealed partial class NonSequentialDetectorAccumulator
 
     public NonSequentialDetectorFrame ToFrame()
     {
-        var values = Snapshot(_pixels);
+        var spatial = _sparse?.Snapshot(false);
+        var angular = _sparse?.Snapshot(true);
+        var values = spatial?.Power ?? Snapshot(_pixels);
         return new NonSequentialDetectorFrame(
             _item.Id,
             _item.Name,
@@ -189,11 +221,13 @@ internal sealed partial class NonSequentialDetectorAccumulator
             _parameters.PixelsY,
             values,
             values.Values.Sum(pixels => pixels.Sum()),
-            Snapshot(_hits),
-            Snapshot(_angularPixels),
-            Snapshot(_angularHits))
+            spatial?.Hits ?? Snapshot(_hits),
+            angular?.Power ?? Snapshot(_angularPixels),
+            angular?.Hits ?? Snapshot(_angularHits))
         {
             StokesByWavelength = StokesSnapshot(),
+            SpectralPowerWatts = _spectrum is null ? null : Array.AsReadOnly(_spectrum.ToArray()),
+            ContinuousTristimulus = _continuousTristimulus is null ? null : Array.AsReadOnly(_continuousTristimulus.ToArray()),
             CoherentByWavelength = _parameters.PsfWavelengthNumber > 0 ? PsfSnapshot() : CoherentSnapshot(),
             MomentsByWavelength = _collectMoments ? new System.Collections.ObjectModel.ReadOnlyDictionary<int, NonSequentialDetectorMoments>(
                 _moments.ToDictionary(p => p.Key, p => p.Value.Snapshot())) : null

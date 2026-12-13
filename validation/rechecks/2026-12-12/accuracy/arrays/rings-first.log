@@ -1,0 +1,50 @@
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:01:22.96]     OpticalSystemDesign.Tests.NonSequentialSharedRingTests.AllIndependentNativeRingRaysRetainInternalCrossingsAndOpticalPaths [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialSharedRingTests.AllIndependentNativeRingRaysRetainInternalCrossingsAndOpticalPaths [18 ms]
+  错误消息:
+   Assert.InRange() Failure: Value not in range
+Range:  (0 - 9.9999999999999998E-13)
+Actual: 0.00037020423446332273
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialSharedRingTests.AllIndependentNativeRingRaysRetainInternalCrossingsAndOpticalPaths() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialSharedRingTests.cs:line 78
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  标准输出消息:
+ control-0.zrd
+ control-1.zrd
+ control-2.zrd
+ control-3.zrd
+ control-4.zrd
+ control-5.zrd
+ control-6.zrd
+ control-7.zrd
+ control-8.zrd
+ control-9.zrd
+ control-10.zrd
+ control-11.zrd
+ control-12.zrd
+ control-13.zrd
+ control-14.zrd
+ control-15.zrd
+ control-16.zrd
+ control-17.zrd
+ control-18.zrd
+ control-19.zrd
+ control-20.zrd
+ control-21.zrd
+ control-22.zrd
+ control-23.zrd
+ control-24.zrd
+ control-25.zrd
+ control-26.zrd
+ control-27.zrd
+ control-28.zrd
+ control-29.zrd
+ {"position":3.134994826544636E-13,"direction":3.5325957250288635E-14,"path":8.526512829121202E-14,"power":0.00037020423446332273}
+
+
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-12\accuracy\arrays\rings-first.trx
+
+失败!  - 失败:     1，通过:     8，已跳过:     0，总计:     9，持续时间: 1 m 14 s - OpticalSystemDesign.Tests.dll (net10.0)

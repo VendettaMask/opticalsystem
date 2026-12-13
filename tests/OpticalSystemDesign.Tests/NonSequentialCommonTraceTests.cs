@@ -45,7 +45,8 @@ public sealed class NonSequentialCommonTraceTests(ITestOutputHelper output)
     public void MultipleOrdersPreservePowerAndScalarPhaseAndReplayEveryChildOnce()
     {
         var doc=Scene(true,true); var trace=new NonSequentialDocumentTracer().Trace(doc,Optic.CreateBlank().Materials);
-        Assert.True(trace.TotalBranchCount>=4); Assert.Equal(1,trace.EnergyBalance.DetectorPowerWatts,12);
+        Assert.Equal(4,trace.TotalBranchCount); Assert.Equal(4,trace.Branches.Select(b=>b.Id).Distinct().Count());
+        Assert.Equal(1,trace.EnergyBalance.DetectorPowerWatts,12);
         Assert.Equal(1,trace.EnergyBalance.AccountedPowerWatts,12);
         var children=trace.Branches.Where(b=>b.TerminationReason==global::OpticalSystemDesign.Core.Raytrace.NonSequentialTerminationReason.DetectorHit).ToArray();Assert.Equal(3,children.Length);
         var directions=children.Select(b=>b.Segments[0].OutgoingDirection.Y).Order().ToArray();

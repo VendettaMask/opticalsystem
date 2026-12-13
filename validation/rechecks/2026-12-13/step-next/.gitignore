@@ -1,0 +1,16 @@
+/obj/
+/bin/
+/artifacts/
+/TestResults/
+/*.staropt
+/*.raw
+/__pycache__/
+# One-off diagnostics. actual/ contains the independent final replay.
+/Probe.csproj
+/Program.cs
+/packages.lock.json
+/step-ui.trx
+# Incomplete testhost handshake and local temporary drive full
+/step-guard.trx
+/step-guard-isolated.trx
+/temp/

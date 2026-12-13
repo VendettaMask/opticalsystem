@@ -1,0 +1,90 @@
+{
+  "index": "1.50003621676030073320578165512974262014843538",
+  "maxGeometryErrorMm": 1.6233599209855997e-15,
+  "maxOplErrorMm": 2.0056534291110346e-15,
+  "maxCoreVsAnalyticW": 1.1787541395004344e-15,
+  "analyticVsReferenceFixedW": {
+    "LED-0": 7.833527139339252e-13,
+    "LED-120": 2.1714719546156886e-12,
+    "LED-150": 1.996419856135435e-12,
+    "LED-20": 6.582297461334594e-13,
+    "LED-60": 2.1380130007356905e-12,
+    "component-0-mirror-0": 0.0,
+    "component-0-mirror-3": 0.0,
+    "component-1-mirror-0": 6.876770089846525e-13,
+    "component-1-mirror-3": 6.876770089846525e-13,
+    "component-2-mirror-0": 1.2263199677665392e-12,
+    "component-2-mirror-3": 1.2263199677665392e-12,
+    "component-3-mirror-0": 2.3677002850569988e-14,
+    "component-3-mirror-3": 2.3677002850569988e-14,
+    "component-4-mirror-0": 1.913830443297498e-12,
+    "component-4-mirror-3": 1.913830443297498e-12,
+    "component-5-mirror-0": 7.113522771117466e-13,
+    "component-5-mirror-3": 7.113522771117466e-13,
+    "component-6-mirror-0": 1.249939724742402e-12,
+    "component-6-mirror-3": 1.249939724742402e-12,
+    "component-7-mirror-0": 6.876770089846525e-13,
+    "component-7-mirror-3": 6.876770089846525e-13,
+    "component-8-mirror-0": 1.2263199677665392e-12,
+    "component-8-mirror-3": 1.2263199677665392e-12,
+    "component-9-mirror-0": 2.3677002850569988e-14,
+    "component-9-mirror-3": 2.3677002850569988e-14
+  },
+  "requiredPhysicalErrorForPassW": {
+    "LED-120": 1.1714719546156886e-12,
+    "LED-150": 9.96419856135435e-13,
+    "LED-60": 1.1380130007356905e-12,
+    "component-2-mirror-0": 2.2631996776653917e-13,
+    "component-2-mirror-3": 2.2631996776653917e-13,
+    "component-4-mirror-0": 9.13830443297498e-13,
+    "component-4-mirror-3": 9.13830443297498e-13,
+    "component-6-mirror-0": 2.49939724742402e-13,
+    "component-6-mirror-3": 2.49939724742402e-13,
+    "component-8-mirror-0": 2.2631996776653917e-13,
+    "component-8-mirror-3": 2.2631996776653917e-13
+  },
+  "orders": {
+    "analytic": {
+      "ledStrictFailures": 3,
+      "componentStrictFailures": 8,
+      "maxPixelDiffW": 1.913830443297498e-12,
+      "maxDiffNativeW": 2.1714719546156886e-12,
+      "maxDiffIdealW": 0.0
+    },
+    "sincos": {
+      "ledStrictFailures": 3,
+      "componentStrictFailures": 8,
+      "maxPixelDiffW": 1.9137577029532428e-12,
+      "maxDiffNativeW": 2.171591924469345e-12,
+      "maxDiffIdealW": 1.1996985365606945e-16
+    },
+    "opl-remainder": {
+      "ledStrictFailures": 3,
+      "componentStrictFailures": 8,
+      "maxPixelDiffW": 1.9138392057160828e-12,
+      "maxDiffNativeW": 2.1713959026663992e-12,
+      "maxDiffIdealW": 1.0194263993736241e-16
+    },
+    "shifted-sine": {
+      "ledStrictFailures": 0,
+      "componentStrictFailures": 0,
+      "maxPixelDiffW": 2.0334300586797874e-16,
+      "maxDiffNativeW": 3.887562199698453e-16,
+      "maxDiffIdealW": 2.1714993988955304e-12
+    },
+    "shifted-sine-unit": {
+      "ledStrictFailures": 3,
+      "componentStrictFailures": 8,
+      "maxPixelDiffW": 1.9139495694434442e-12,
+      "maxDiffNativeW": 2.17155390319189e-12,
+      "maxDiffIdealW": 2.476882856680816e-16
+    },
+    "shifted-sine-80digit": {
+      "ledStrictFailures": 3,
+      "componentStrictFailures": 8,
+      "maxPixelDiffW": 1.913830443297498e-12,
+      "maxDiffNativeW": 2.1714719546156886e-12,
+      "maxDiffIdealW": 2.9881860070086918e-77
+    }
+  }
+}

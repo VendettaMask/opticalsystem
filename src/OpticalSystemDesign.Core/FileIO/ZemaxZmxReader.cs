@@ -1531,8 +1531,10 @@ internal static partial class ZemaxZmxReader
             var index = result.Count;
             var surfaceOrigin = index == 0 ? ObjectSurfaceOrigin(source.Thickness) : origin;
             var coordinate = CoordinateFrom(surfaceOrigin, rotation);
-            source.CollimatedParaxialMode = source.Type == "PARAXIAL" && source.Parameter(1) == 0
-                && ParaxialPhaseRules.IsPlaneWavePrefix(result.Select(s => s.Surface).ToArray());
+            source.CollimatedParaxialMode = source.Type == "PARAXIAL" && source.Parameter(1) is 0 or 3
+                && (source.Parameter(1) == 0 && ParaxialPhaseRules.IsPlaneWavePrefix(result.Select(s => s.Surface).ToArray())
+                    || index == 1 && source.Parameter(0) > 0
+                        && ParaxialPhaseRules.IsFrontFocalPlane(result[0].Surface, coordinate, 1 / source.Parameter(0)));
             // A referenced coordinate break is transparent at its transformed plane.
             var referencePlane = source.RetainReferencePlane;
             var geometry = source.NativePortScene is { } scene
@@ -1785,7 +1787,7 @@ internal static partial class ZemaxZmxReader
 
     private static bool IsComputableParaxial(ZemaxSurface surface) => surface.Type == "PARAXIAL"
         && !surface.IsMirror && !surface.Material.Equals("MIRROR", StringComparison.OrdinalIgnoreCase)
-        && (surface.Parameter(1) is 1 or 2 || surface.Parameter(1) == 0 && surface.CollimatedParaxialMode)
+        && (surface.Parameter(1) is 1 or 2 || surface.CollimatedParaxialMode)
         && !surface.Parameters.Any(p => p.Key is not (0 or 1) && p.Value != 0)
         && !surface.ExtraData.Any(p => p.Value != 0);
 
@@ -2044,6 +2046,8 @@ internal static partial class ZemaxZmxReader
         if (optic.Aperture.Kind == ApertureKind.ObjectConeAngle
             && (!double.IsFinite(optic.Aperture.Value) || optic.Aperture.Value is <= 0 or > 180))
             throw new InvalidDataException("Zemax object cone half-angle must be in (0, 180] degrees.");
+        if (kind == ApertureKind.ParaxialWorkingFNumber && optic.Aperture.Value <= 0)
+            throw new InvalidDataException("Zemax paraxial working F-number must be positive.");
     }
 
     private static void ConfigureFields(
@@ -2581,12 +2585,13 @@ internal static partial class ZemaxZmxReader
     private static void ReadFNumber(ZemaxDocument document, IReadOnlyList<string> tokens)
     {
         var subtype = RequiredInt(tokens, 2, "FNUM");
-        if (subtype != 0)
+        var kind = subtype switch
         {
-            throw new NotSupportedException("Zemax paraxial-image F-number (FNUM subtype 1) is not supported.");
-        }
-
-        document.UpsertAperture("imageFNO", ApertureKind.FNumber, RequiredDouble(tokens, 1, "FNUM"));
+            0 => ApertureKind.FNumber,
+            1 => ApertureKind.ParaxialWorkingFNumber,
+            _ => throw new NotSupportedException($"Unsupported Zemax FNUM subtype {subtype}.")
+        };
+        document.UpsertAperture("imageFNO", kind, RequiredDouble(tokens, 1, "FNUM"));
     }
 
     private static void ReadObjectAperture(ZemaxDocument document, IReadOnlyList<string> tokens)

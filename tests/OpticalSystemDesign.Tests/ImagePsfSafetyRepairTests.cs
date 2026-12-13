@@ -11,7 +11,7 @@ namespace OpticalSystemDesign.Tests;
 public sealed class ImagePsfSafetyRepairTests
 {
     [Fact]
-    public void SimulationNormalizesTheNonnegativePointResponseBeforeImageWarping()
+    public void LegacyEigenPsfNormalizesTheNonnegativePointResponseBeforeImageWarping()
     {
         var optic = OpticalFormatCatalog.Import(EvidenceFiles.ReadAllText(
             Path.Combine(AppContext.BaseDirectory, "Fixtures", "zemax-123456.ZMX")), ".zmx");
@@ -55,13 +55,46 @@ public sealed class ImagePsfSafetyRepairTests
         var grid = ImageSimulationEngine.GenerateDistortionGrid(optic, wavelength, 65, 65, 5, 1,
             referenceWavelength: optic.Wavelengths.First(item => item.IsPrimary));
         var expected = ImageSimulationEngine.WarpImage(expectedResponse, grid);
-        var values = new double[1, 65, 65]; values[0, 64, 64] = 1;
-        var actual = ImageSimulationEngine.Simulate(optic, new RgbImage(values), config);
-        Assert.All(actual.Simulated.Values.Cast<double>(), value => Assert.True(double.IsFinite(value) && value >= 0));
-        Assert.InRange(expected.Cast<double>().Zip(actual.Simulated.Values.Cast<double>(),
-            (a, b) => Math.Abs(a - b)).Max(), 0, 1e-12);
-        Assert.Equal(1, actual.PsfIntensityCorrectionCount);
-        Assert.True(actual.MaximumPsfNegativeMass > 1e-4);
+        // The signed basis is an explicit diagnostic. Formal image simulation
+        // retains the full sampled grid and cannot exercise this correction.
+        var values = new double[65, 65]; values[64, 64] = 1;
+        var convolution = ImageSimulationEngine.ConvolvePsfIntensity(values, basis.EigenPsfs,
+            ImageSimulationEngine.ResizeCoefficientMaps(basis.CoefficientGrid, 65, 65), basis.MeanPsf);
+        EqualPixels(expectedResponse, convolution.Values);
+        var actual = ImageSimulationEngine.WarpImage(convolution.Values, grid);
+        Assert.All(actual.Cast<double>(), value => Assert.True(double.IsFinite(value) && value >= 0));
+        EqualPixels(expected, actual);
+        Assert.Equal(1, convolution.CorrectedKernelCount);
+        Assert.True(convolution.MaximumNegativeMass > 1e-4);
+    }
+
+    [Fact]
+    public void SimulationRetainsTheFullPointResponseRegardlessOfLegacyComponentCount()
+    {
+        var optic = ThinLens(10.25);
+        var values = new double[1, 65, 65];
+        values[0, 32, 32] = 1;
+        values[0, 49, 51] = 2;
+        double[,,] Run(int components)
+        {
+            var config = new ImageSimulationConfig
+            {
+                ImageWidth = 65, ImageHeight = 65, Padding = 0, WavelengthsMicrometers = [.55],
+                PsfGridRows = 3, PsfGridColumns = 3, PsfSize = 33, NumRays = 12,
+                Components = components, AberrationMode = "Geometric", UseRelativeIllumination = false,
+                DistortionGridSize = 5, DistortionPolynomialDegree = 1
+            };
+            var result = ImageSimulationEngine.Simulate(optic, new RgbImage(values), config);
+            Assert.Equal(0, result.PsfIntensityCorrectionCount);
+            Assert.Equal(0, result.MaximumPsfNegativeMass);
+            Assert.All(result.Simulated.Values.Cast<double>(), value => Assert.True(double.IsFinite(value) && value >= 0));
+            Assert.True(result.Simulated.Values.Cast<double>().Count(v => v > 0) > 2);
+            return result.Simulated.Values;
+        }
+        var complete = Run(9);
+        foreach (var count in new[] { 1, 3 })
+            Assert.InRange(complete.Cast<double>().Zip(Run(count).Cast<double>(),
+                (a, b) => Math.Abs(a - b)).Max(), 0, 1e-12);
     }
 
     [Theory]
@@ -267,8 +300,11 @@ public sealed class ImagePsfSafetyRepairTests
     [InlineData(450)]
     public void OversizedRotatedDetectorIsRejectedBeforeTracing(int rotation)
     {
-        var source = new RgbImage(new double[1, 768, 16]);
+        // Detector and source now have separate allocation limits. At height
+        // 2048 the last legal detector width is 1024, including after rotation.
+        var source = new RgbImage(new double[1, 1025, 16]);
         var config = SmallConfig(rotation, outputHeight: 2048);
+        AnalysisResourceLimits.ValidateImageSimulation(new RgbImage(new double[1, 1024, 16]), config);
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             AnalysisResourceLimits.ValidateImageSimulation(source, config));
     }
@@ -296,8 +332,9 @@ public sealed class ImagePsfSafetyRepairTests
     [InlineData(270, false)]
     public void RotatedAutomaticHeightIsAlsoChecked(int rotation, bool oversized)
     {
-        var source = oversized ? new RgbImage(new double[1, 16, 768]) : new RgbImage(new double[1, 256, 16]);
+        var source = oversized ? new RgbImage(new double[1, 16, 1025]) : new RgbImage(new double[1, 256, 16]);
         var config = SmallConfig(rotation, outputWidth: 2048);
+        AnalysisResourceLimits.ValidateImageSimulation(new RgbImage(new double[1, 16, 1024]), config);
         if (oversized)
             Assert.Throws<ArgumentOutOfRangeException>(() => AnalysisResourceLimits.ValidateImageSimulation(source, config));
         else

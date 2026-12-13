@@ -1,0 +1,475 @@
+{
+  "stages": {
+    "original": {
+      "rayCount": 1000000,
+      "theoreticalShiftProbability": 0.6321205588285577,
+      "localShifts": 633097,
+      "nativeShifts": 632038,
+      "energy": {
+        "SourcePowerWatts": 1.000000000007918,
+        "DetectorPowerWatts": 0.8052009230687402,
+        "AbsorbedPowerWatts": 0.19479907692164225,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 4.41627619335172e-35,
+        "BelowMinimumIntensityWatts": 4.41627619335172e-35,
+        "AccountedPowerWatts": 0.9999999999903825
+      },
+      "geometry": [
+        {
+          "Kind": 11,
+          "faces": 1
+        },
+        {
+          "Kind": 7,
+          "faces": 6
+        },
+        {
+          "Kind": 7,
+          "faces": 6
+        },
+        {
+          "Kind": 10,
+          "faces": 1
+        },
+        {
+          "Kind": 10,
+          "faces": 1
+        }
+      ],
+      "sha": "f24169e6f31c0b44f6d2536fa8f7e811a16c06d848e4b414a5a6abdf85cde392",
+      "core": "2EC596A33263395B4F27EADE18D01968C6EAB4829F289394C5E5BF03194494A6",
+      "detectors": {
+        "4": {
+          "wavelength": "2",
+          "pixels": 10000,
+          "localW": 0.43829792307692306,
+          "nativeW": 0.43756476923088083,
+          "deltaW": 0.0007331538460422056,
+          "theoreticalW": 0.4376219253428476,
+          "mae": 3.122143084480651e-06,
+          "peak": 3.167645694210843e-05,
+          "rms": 5.2746633367006755e-06,
+          "peakCell": 4253
+        },
+        "5": {
+          "wavelength": "1",
+          "pixels": 10000,
+          "localW": 0.366903,
+          "nativeW": 0.36796200000003443,
+          "deltaW": -0.001059000000034462,
+          "theoreticalW": 0.36787944117144233,
+          "mae": 8.990206571924682e-07,
+          "peak": 5.963467912343829e-05,
+          "rms": 4.853678422278574e-06,
+          "peakCell": 3951
+        }
+      }
+    },
+    "edited": {
+      "rayCount": 1000000,
+      "theoreticalShiftProbability": 0.486582880967408,
+      "localShifts": 487354,
+      "nativeShifts": 487443,
+      "energy": {
+        "SourcePowerWatts": 1.000000000007918,
+        "DetectorPowerWatts": 0.8500449230717676,
+        "AbsorbedPowerWatts": 0.14995507692221974,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 3.3530271261919796e-35,
+        "BelowMinimumIntensityWatts": 3.3530271261919796e-35,
+        "AccountedPowerWatts": 0.9999999999939874
+      },
+      "geometry": [
+        {
+          "Kind": 11,
+          "faces": 1
+        },
+        {
+          "Kind": 7,
+          "faces": 6
+        },
+        {
+          "Kind": 7,
+          "faces": 6
+        },
+        {
+          "Kind": 10,
+          "faces": 1
+        },
+        {
+          "Kind": 10,
+          "faces": 1
+        }
+      ],
+      "sha": "08a65830696f98b5f8221cd10fc04514f2ca303f5c57151f8f5a2f3adb641e9a",
+      "core": "2EC596A33263395B4F27EADE18D01968C6EAB4829F289394C5E5BF03194494A6",
+      "detectors": {
+        "4": {
+          "wavelength": "2",
+          "pixels": 10000,
+          "localW": 0.3373989230769231,
+          "nativeW": 0.33746053846162505,
+          "deltaW": -6.161538470193551e-05,
+          "theoreticalW": 0.33686507143897476,
+          "mae": 2.680828207594546e-06,
+          "peak": 2.625468509166807e-05,
+          "rms": 4.4767251319265e-06,
+          "peakCell": 3237
+        },
+        "5": {
+          "wavelength": "1",
+          "pixels": 10000,
+          "localW": 0.5126459999999999,
+          "nativeW": 0.5125570000000477,
+          "deltaW": 8.89999999523264e-05,
+          "theoreticalW": 0.513417119032592,
+          "mae": 8.665114804947447e-07,
+          "peak": 6.915505469994379e-05,
+          "rms": 4.678918117042563e-06,
+          "peakCell": 3947
+        }
+      }
+    },
+    "reopened": {
+      "rayCount": 1000000,
+      "theoreticalShiftProbability": 0.486582880967408,
+      "localShifts": 487354,
+      "nativeShifts": 485934,
+      "energy": {
+        "SourcePowerWatts": 1.000000000007918,
+        "DetectorPowerWatts": 0.8500449230717676,
+        "AbsorbedPowerWatts": 0.14995507692221974,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 3.3530271261919796e-35,
+        "BelowMinimumIntensityWatts": 3.3530271261919796e-35,
+        "AccountedPowerWatts": 0.9999999999939874
+      },
+      "geometry": [
+        {
+          "Kind": 11,
+          "faces": 1
+        },
+        {
+          "Kind": 7,
+          "faces": 6
+        },
+        {
+          "Kind": 7,
+          "faces": 6
+        },
+        {
+          "Kind": 10,
+          "faces": 1
+        },
+        {
+          "Kind": 10,
+          "faces": 1
+        }
+      ],
+      "sha": "08a65830696f98b5f8221cd10fc04514f2ca303f5c57151f8f5a2f3adb641e9a",
+      "core": "2EC596A33263395B4F27EADE18D01968C6EAB4829F289394C5E5BF03194494A6",
+      "detectors": {
+        "4": {
+          "wavelength": "2",
+          "pixels": 10000,
+          "localW": 0.3373989230769231,
+          "nativeW": 0.33641584615393183,
+          "deltaW": 0.0009830769229912464,
+          "theoreticalW": 0.33686507143897476,
+          "mae": 2.6841308727712256e-06,
+          "peak": 2.6654130281601092e-05,
+          "rms": 4.536658243048662e-06,
+          "peakCell": 5559
+        },
+        "5": {
+          "wavelength": "1",
+          "pixels": 10000,
+          "localW": 0.5126459999999999,
+          "nativeW": 0.5140660000000472,
+          "deltaW": -0.0014200000000471973,
+          "theoreticalW": 0.513417119032592,
+          "mae": 8.963010334753676e-07,
+          "peak": 7.002698725620078e-05,
+          "rms": 4.807270282413916e-06,
+          "peakCell": 4051
+        }
+      }
+    }
+  },
+  "controls": {
+    "many": {
+      "rays": 512,
+      "counts": {
+        "4": 91,
+        "6": 78,
+        "5": 83,
+        "2": 40,
+        "9": 15,
+        "7": 55,
+        "1": 22,
+        "3": 66,
+        "8": 42,
+        "0": 1,
+        "10": 9,
+        "11": 6,
+        "14": 1,
+        "12": 3
+      },
+      "shiftCount": 511,
+      "maxQuantumRatioError": 1.142419492339286e-13,
+      "maxFinalPowerError": 1.98582469912445e-15,
+      "detectors": {
+        "4": {
+          "count": 350,
+          "power": 0.47325721153860506
+        },
+        "5": {
+          "count": 1,
+          "power": 0.0019531250000016575
+        }
+      }
+    },
+    "once": {
+      "rays": 512,
+      "counts": {
+        "1": 512
+      },
+      "shiftCount": 512,
+      "maxQuantumRatioError": 1.1446399383885364e-13,
+      "maxFinalPowerError": 2.088823905510573e-15,
+      "detectors": {
+        "4": {
+          "count": 512,
+          "power": 0.6923076923078543
+        },
+        "5": {
+          "count": 0,
+          "power": 0.0
+        }
+      }
+    },
+    "never": {
+      "rays": 512,
+      "counts": {
+        "0": 512
+      },
+      "shiftCount": 0,
+      "maxQuantumRatioError": null,
+      "maxFinalPowerError": 2.2794266474335245e-15,
+      "detectors": {
+        "4": {
+          "count": 0,
+          "power": 0.0
+        },
+        "5": {
+          "count": 512,
+          "power": 1.0000000000001061
+        }
+      }
+    },
+    "single": {
+      "rays": 512,
+      "counts": {
+        "0": 183,
+        "1": 329
+      },
+      "shiftCount": 329,
+      "maxQuantumRatioError": 1.1435297153639112e-13,
+      "maxFinalPowerError": 2.2798603283025187e-15,
+      "detectors": {
+        "4": {
+          "count": 329,
+          "power": 0.44486177884625744
+        },
+        "5": {
+          "count": 183,
+          "power": 0.3574218750000371
+        }
+      }
+    },
+    "w2": {
+      "rays": 512,
+      "counts": {
+        "1": 332,
+        "0": 180
+      },
+      "shiftCount": 0,
+      "maxQuantumRatioError": null,
+      "maxFinalPowerError": 3.2252846227098786e-15,
+      "detectors": {
+        "4": {
+          "count": 0,
+          "power": 0.0
+        },
+        "5": {
+          "count": 512,
+          "power": 1.0000000000002212
+        }
+      }
+    },
+    "double": {
+      "rays": 512,
+      "counts": {
+        "1": 315,
+        "0": 197
+      },
+      "shiftCount": 315,
+      "maxQuantumRatioError": 1.1457501614131615e-13,
+      "maxFinalPowerError": 2.2789929665645303e-15,
+      "detectors": {
+        "4": {
+          "count": 315,
+          "power": 0.42593149038473027
+        },
+        "5": {
+          "count": 197,
+          "power": 0.3847656250000422
+        }
+      }
+    },
+    "zrd": {
+      "rays": 16384,
+      "counts": {
+        "0": 6224,
+        "1": 10160
+      },
+      "shiftCount": 10160,
+      "maxQuantumRatioError": 1.1468603844377867e-13,
+      "maxFinalPowerError": 7.128629284092192e-17,
+      "detectors": {
+        "4": {
+          "count": 10160,
+          "power": 0.42931189903857075
+        },
+        "5": {
+          "count": 6224,
+          "power": 0.37988281250003464
+        }
+      },
+      "meanCosine": 0.9924399219311013,
+      "minCosine": 0.9848090228673456,
+      "meanFirstFlight": 0.2101605990522151,
+      "expectedCosine": 0.9924038765061041,
+      "expectedConditionalFlight": 0.20901164656533677
+    },
+    "noshift": {
+      "rays": 512,
+      "counts": {
+        "0": 192,
+        "1": 320
+      },
+      "shiftCount": 0,
+      "maxQuantumRatioError": null,
+      "maxFinalPowerError": 3.1138286393783687e-15,
+      "detectors": {
+        "4": {
+          "count": 0,
+          "power": 0.0
+        },
+        "5": {
+          "count": 512,
+          "power": 1.0000000000001603
+        }
+      }
+    },
+    "fraction": {
+      "rays": 16384,
+      "counts": {
+        "1": 10404,
+        "0": 5980
+      },
+      "shiftCount": 10404,
+      "maxQuantumRatioError": 1.1468603844377867e-13,
+      "maxFinalPowerError": 7.125918778660978e-17,
+      "detectors": {
+        "4": {
+          "count": 10404,
+          "power": 0.43962214543280537
+        },
+        "5": {
+          "count": 5980,
+          "power": 0.36499023437503414
+        }
+      }
+    },
+    "off": {
+      "rays": 512,
+      "counts": {
+        "0": 512
+      },
+      "shiftCount": 0,
+      "maxQuantumRatioError": null,
+      "maxFinalPowerError": 2.280294009171513e-15,
+      "detectors": {
+        "4": {
+          "count": 0,
+          "power": 0.0
+        },
+        "5": {
+          "count": 512,
+          "power": 1.0000000000001061
+        }
+      }
+    },
+    "short": {
+      "rays": 512,
+      "counts": {
+        "1": 510,
+        "0": 2
+      },
+      "shiftCount": 510,
+      "maxQuantumRatioError": 1.1435297153639112e-13,
+      "maxFinalPowerError": 2.0252896582029223e-15,
+      "detectors": {
+        "4": {
+          "count": 510,
+          "power": 0.6896033653847984
+        },
+        "5": {
+          "count": 2,
+          "power": 0.003906250000003161
+        }
+      }
+    },
+    "second": {
+      "rays": 512,
+      "counts": {
+        "1": 325,
+        "0": 187
+      },
+      "shiftCount": 0,
+      "maxQuantumRatioError": null,
+      "maxFinalPowerError": 3.1151296819853513e-15,
+      "detectors": {
+        "4": {
+          "count": 0,
+          "power": 0.0
+        },
+        "5": {
+          "count": 512,
+          "power": 1.0000000000001887
+        }
+      }
+    },
+    "reverse": {
+      "rays": 16384,
+      "counts": {
+        "1": 10400,
+        "0": 5984
+      },
+      "shiftCount": 10400,
+      "maxQuantumRatioError": 1.1468603844377867e-13,
+      "maxFinalPowerError": 7.125918778660978e-17,
+      "detectors": {
+        "4": {
+          "count": 10400,
+          "power": 0.43945312500011446
+        },
+        "5": {
+          "count": 5984,
+          "power": 0.36523437500003303
+        }
+      }
+    }
+  }
+}

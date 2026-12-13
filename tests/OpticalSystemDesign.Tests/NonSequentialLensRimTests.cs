@@ -154,7 +154,12 @@ public sealed class NonSequentialLensRimTests
         app.NonSequential.UpdateObject(NonSequentialOrganizationTests.Update(lens) with { Parameters=p with { BackMechanicalRadius=7 } });
         Assert.True(app.Documents.Undo()); Assert.True(app.Documents.Redo());
         var path = files.Path("rim.staropt"); await app.Documents.SaveAsync(path);
-        NonSequentialGaussianScatteringTests.RejectDowngrade(path, 43);
+        // A standalone native rim only requires v43. The imported source also
+        // carries the Zemax positive-time convention and requires v62.
+        var standalone = files.Path("rim-without-imported-source.staropt");
+        await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()], 0, NonSequentialDocument: Scene()), standalone);
+        NonSequentialGaussianScatteringTests.RejectDowngrade(standalone, 43);
+        NonSequentialGaussianScatteringTests.RejectDowngrade(path, 62);
         await app.Documents.OpenAsync(path);
         var loaded = Assert.IsType<Dto.StandardLensParameters>(app.NonSequential.GetDocument().Objects[1].Parameters);
         Assert.Equal(7, loaded.BackMechanicalRadius); Assert.Equal(4, loaded.FrontClearRadius); Assert.Equal(3, loaded.BackClearRadius);

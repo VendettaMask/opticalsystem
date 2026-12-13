@@ -1,0 +1,294 @@
+{
+  "strict": {
+    "zrd": {
+      "records": 134,
+      "requested": 102400,
+      "sourceW": 0.0012522182159840065,
+      "detectorW": 0.00022276209311285515,
+      "endings": {
+        "(1, 0)": 108,
+        "(257, 4)": 1,
+        "(1, 5)": 25
+      }
+    },
+    "original": {
+      "nativeComplete": false,
+      "localCount": 2500000,
+      "cells": 10000,
+      "sha": "c0204d9b27bfc563690b7aa90a27831b503295f7369d04de996bb5400cf0429e",
+      "geometry": [
+        {
+          "Kind": 32,
+          "faces": 6
+        },
+        {
+          "Kind": 9,
+          "faces": 6650
+        },
+        {
+          "Kind": 8,
+          "faces": 352
+        },
+        {
+          "Kind": 8,
+          "faces": 352
+        },
+        {
+          "Kind": 10,
+          "faces": 1
+        }
+      ],
+      "ending": {
+        "Split": 4473032,
+        "Escaped": 1973825,
+        "DetectorHit": 525806,
+        "MaximumSegments": 369
+      },
+      "localW": 0.1952205759213608,
+      "nativeW": 1.3749297568959846e-05,
+      "absDeltaW": 0.19520682662379185,
+      "nativeDeadRayErrors": 5.145599743859421e-05,
+      "mae": 1.9520682662379184e-05,
+      "peak": 4.203215168260569e-05,
+      "peakCell": 5246,
+      "rms": 2.07208720963879e-05
+    },
+    "edited": {
+      "nativeComplete": false,
+      "localCount": 2500000,
+      "cells": 10000,
+      "sha": "c88f6069211517af5764778ccd7386f03ff8385655cdfc762d2b3e8d7c75af6a",
+      "geometry": [
+        {
+          "Kind": 32,
+          "faces": 6
+        },
+        {
+          "Kind": 9,
+          "faces": 6650
+        },
+        {
+          "Kind": 8,
+          "faces": 352
+        },
+        {
+          "Kind": 8,
+          "faces": 352
+        },
+        {
+          "Kind": 10,
+          "faces": 1
+        }
+      ],
+      "ending": {
+        "Split": 4232729,
+        "DetectorHit": 592338,
+        "Escaped": 1907364,
+        "MaximumSegments": 298
+      },
+      "localW": 0.23270759133759358,
+      "nativeW": 6.640641446772162e-05,
+      "absDeltaW": 0.23264118492312585,
+      "nativeDeadRayErrors": 0.0002029938459909852,
+      "mae": 2.3264118492312587e-05,
+      "peak": 4.97171250521092e-05,
+      "peakCell": 4451,
+      "rms": 2.470202186968715e-05
+    },
+    "reopened": {
+      "nativeComplete": false,
+      "localCount": 2500000,
+      "cells": 10000,
+      "sha": "c88f6069211517af5764778ccd7386f03ff8385655cdfc762d2b3e8d7c75af6a",
+      "geometry": [
+        {
+          "Kind": 32,
+          "faces": 6
+        },
+        {
+          "Kind": 9,
+          "faces": 6650
+        },
+        {
+          "Kind": 8,
+          "faces": 352
+        },
+        {
+          "Kind": 8,
+          "faces": 352
+        },
+        {
+          "Kind": 10,
+          "faces": 1
+        }
+      ],
+      "ending": {
+        "Split": 4232729,
+        "DetectorHit": 592338,
+        "Escaped": 1907364,
+        "MaximumSegments": 298
+      },
+      "localW": 0.23270759133759358,
+      "nativeW": 6.592684521040547e-05,
+      "absDeltaW": 0.2326416644923832,
+      "nativeDeadRayErrors": 0.00047631232538458175,
+      "mae": 2.3264166449238317e-05,
+      "peak": 4.97171250521092e-05,
+      "peakCell": 4451,
+      "rms": 2.4702072916973557e-05
+    }
+  },
+  "continued": {
+    "zrd": {
+      "records": 102400,
+      "requested": 102400,
+      "sourceW": 0.9999993958060506,
+      "detectorW": 0.1999463805877577,
+      "endings": {
+        "(1, 5)": 22098,
+        "(1, 0)": 79947,
+        "(2307, 3)": 10,
+        "(257, 4)": 340,
+        "(257, 0)": 1,
+        "(2307, 4)": 2,
+        "(261, 4)": 1,
+        "(2315, 3)": 1
+      }
+    },
+    "original": {
+      "nativeComplete": null,
+      "localCount": 2500000,
+      "cells": 10000,
+      "sha": "c0204d9b27bfc563690b7aa90a27831b503295f7369d04de996bb5400cf0429e",
+      "geometry": [
+        {
+          "Kind": 32,
+          "faces": 6
+        },
+        {
+          "Kind": 9,
+          "faces": 6650
+        },
+        {
+          "Kind": 8,
+          "faces": 352
+        },
+        {
+          "Kind": 8,
+          "faces": 352
+        },
+        {
+          "Kind": 10,
+          "faces": 1
+        }
+      ],
+      "ending": {
+        "Split": 4473032,
+        "Escaped": 1973825,
+        "DetectorHit": 525806,
+        "MaximumSegments": 369
+      },
+      "localW": 0.1952205759213608,
+      "nativeW": 0.19555451345550778,
+      "absDeltaW": 0.000333937534146983,
+      "nativeDeadRayErrors": 1.0234916536029124,
+      "mae": 2.4482735169558483e-06,
+      "peak": 1.4109901198457198e-05,
+      "peakCell": 5638,
+      "rms": 3.1059035226651903e-06
+    },
+    "edited": {
+      "nativeComplete": null,
+      "localCount": 2500000,
+      "cells": 10000,
+      "sha": "c88f6069211517af5764778ccd7386f03ff8385655cdfc762d2b3e8d7c75af6a",
+      "geometry": [
+        {
+          "Kind": 32,
+          "faces": 6
+        },
+        {
+          "Kind": 9,
+          "faces": 6650
+        },
+        {
+          "Kind": 8,
+          "faces": 352
+        },
+        {
+          "Kind": 8,
+          "faces": 352
+        },
+        {
+          "Kind": 10,
+          "faces": 1
+        }
+      ],
+      "ending": {
+        "Split": 4232729,
+        "DetectorHit": 592338,
+        "Escaped": 1907364,
+        "MaximumSegments": 298
+      },
+      "localW": 0.23270759133759358,
+      "nativeW": 0.23240343585858614,
+      "absDeltaW": 0.0003041554790074452,
+      "nativeDeadRayErrors": 0.9137448838152447,
+      "mae": 2.7290158641997854e-06,
+      "peak": 1.8575066468567677e-05,
+      "peakCell": 5633,
+      "rms": 3.452932864630794e-06
+    },
+    "reopened": {
+      "nativeComplete": null,
+      "localCount": 2500000,
+      "cells": 10000,
+      "sha": "c88f6069211517af5764778ccd7386f03ff8385655cdfc762d2b3e8d7c75af6a",
+      "geometry": [
+        {
+          "Kind": 32,
+          "faces": 6
+        },
+        {
+          "Kind": 9,
+          "faces": 6650
+        },
+        {
+          "Kind": 8,
+          "faces": 352
+        },
+        {
+          "Kind": 8,
+          "faces": 352
+        },
+        {
+          "Kind": 10,
+          "faces": 1
+        }
+      ],
+      "ending": {
+        "Split": 4232729,
+        "DetectorHit": 592338,
+        "Escaped": 1907364,
+        "MaximumSegments": 298
+      },
+      "localW": 0.23270759133759358,
+      "nativeW": 0.23253481415983313,
+      "absDeltaW": 0.0001727771777604581,
+      "nativeDeadRayErrors": 0.8608216819392783,
+      "mae": 2.709578995788413e-06,
+      "peak": 1.61757235210201e-05,
+      "peakCell": 3755,
+      "rms": 3.4515996866449906e-06
+    }
+  },
+  "firstFlight": {
+    "entered": 102250,
+    "shifted": 83452,
+    "measuredMfp": 0.08421941632857563,
+    "theoryMfp": 0.08436717746169854,
+    "meanCosine": 0.6661739478166365,
+    "meanSquaredCosine": 0.4994313050423752,
+    "meanEmissionNm": 589.5683327375086
+  }
+}

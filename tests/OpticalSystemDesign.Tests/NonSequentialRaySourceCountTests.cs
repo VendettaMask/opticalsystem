@@ -89,8 +89,26 @@ public sealed class NonSequentialRaySourceCountTests
         var saved = (await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;
         var savedSource = Assert.IsType<SourceRayParameters>(saved.Objects.First().Parameters);
         Assert.Equal(7, savedSource.LayoutRayCount); Assert.Equal(513, savedSource.AnalysisRayCount);
-        NonSequentialGaussianScatteringTests.RejectDowngrade(path);
+        Assert.True(savedSource.Physics?.PositiveTimePhaseConvention);
+        NonSequentialGaussianScatteringTests.RejectDowngrade(path, 62);
         await app.Documents.OpenAsync(path);
         Assert.Equal(513, ((Dto.SourceRayParameters)app.NonSequential.GetDocument().Objects.First().Parameters).AnalysisRayCount);
+    }
+
+    [Fact]
+    public async Task IndependentRayCountsStillRequireVersion41WithoutZemaxSourcePhase()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        var source = NonSequentialObjectDefinition.Create(NonSequentialObjectKind.SourceRay) with
+        {
+            Parameters = new SourceRayParameters(LayoutRayCount: 7, AnalysisRayCount: 513)
+        };
+        var scene = new NonSequentialDocument("counts", [new("green", 550, 1, true)], [source]);
+        var path = files.Path("counts.staropt");
+        await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()], 0, NonSequentialDocument: scene), path);
+        NonSequentialGaussianScatteringTests.RejectDowngrade(path, 41);
+        var restored = (await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;
+        Assert.Equal(513, NonSequentialDocumentTracer.SourceRayCount(restored));
+        Assert.Equal(7, NonSequentialDocumentTracer.SourceRayCount(restored, new(NonSequentialTracePurpose.Layout)));
     }
 }

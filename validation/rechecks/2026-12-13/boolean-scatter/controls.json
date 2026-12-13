@@ -1,0 +1,117 @@
+{
+  "zosVersion": [
+    26,
+    1
+  ],
+  "file": "Boolean Example 3-  a diffractive scattering Boolean object.ZMX",
+  "sourceSha256": "f3aff8cbbbbe8e404a91da7cb20b47a943b4c7476746756494539a9d75f081a1",
+  "udaSha256": "587a4865c021a50c850d4e477a0c2103b39f71b172a8a6a061b032b623c2a7e6",
+  "cases": {
+    "count1": {
+      "inputSha": "3eae264b3c4f4c11a08f5341e86fbf69f3e8d664aaa4758e2634e14e4fc5bea3",
+      "edits": {
+        "5": 1
+      },
+      "resaved": [
+        "NSCS 2 1 1 4.000000000000E-01 0.000000000000E+00 1 0 0.000000000000E+00 1 0",
+        "NSCS 2 0 1 4.000000000000E-01 0.000000000000E+00 1 0 0.000000000000E+00 1 0"
+      ],
+      "control": {
+        "rays": 64,
+        "scatter": true,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "5": 0.453125,
+          "6": 0.33750000000019187
+        }
+      }
+    },
+    "count5": {
+      "inputSha": "6c9d2f42a45b426bba0af14e73f92c29047317960f66d55d9e575d7396428fa3",
+      "edits": {
+        "5": 5
+      },
+      "resaved": [
+        "NSCS 2 1 1 4.000000000000E-01 0.000000000000E+00 5 0 0.000000000000E+00 1 0",
+        "NSCS 2 0 1 4.000000000000E-01 0.000000000000E+00 5 0 0.000000000000E+00 1 0"
+      ],
+      "control": {
+        "rays": 64,
+        "scatter": true,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "5": 0.453125,
+          "6": 0.3687500000001849
+        }
+      }
+    },
+    "all": {
+      "inputSha": "6c4381ceee9e9c52daa8c93c1f31244813b93ccaadca7af4b74ec85d723d9a54",
+      "edits": {
+        "3": 1
+      },
+      "resaved": [
+        "NSCS 2 1 1 1.000000000000E+00 0.000000000000E+00 3 0 0.000000000000E+00 1 0",
+        "NSCS 2 0 1 1.000000000000E+00 0.000000000000E+00 3 0 0.000000000000E+00 1 0"
+      ],
+      "control": {
+        "rays": 64,
+        "scatter": true,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "5": 0.453125,
+          "6": 0.08750000000003134
+        }
+      }
+    },
+    "none": {
+      "inputSha": "92a9beaa55b8078fbd61fc9e390561578d7dc1f671929364ef3c2bbbc51e318e",
+      "edits": {
+        "3": 0
+      },
+      "resaved": [
+        "NSCS 2 1 1 0.000000000000E+00 0.000000000000E+00 3 0 0.000000000000E+00 1 0",
+        "NSCS 2 0 1 0.000000000000E+00 0.000000000000E+00 3 0 0.000000000000E+00 1 0"
+      ],
+      "control": {
+        "rays": 64,
+        "scatter": true,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "5": 0.453125,
+          "6": 0.5468750000003042
+        }
+      }
+    },
+    "half": {
+      "inputSha": "cabee888c65888266cade8b531fa8d29277211b9ddc202ade5f3420acbc5fafc",
+      "edits": {
+        "3": 0.5,
+        "5": 7
+      },
+      "resaved": [
+        "NSCS 2 1 1 5.000000000000E-01 0.000000000000E+00 7 0 0.000000000000E+00 1 0",
+        "NSCS 2 0 1 5.000000000000E-01 0.000000000000E+00 7 0 0.000000000000E+00 1 0"
+      ],
+      "control": {
+        "rays": 64,
+        "scatter": true,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "5": 0.453125,
+          "6": 0.3500000000002133
+        }
+      }
+    }
+  }
+}

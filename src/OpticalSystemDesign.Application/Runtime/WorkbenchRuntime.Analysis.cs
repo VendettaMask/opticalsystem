@@ -115,6 +115,10 @@ public partial class WorkbenchRuntime
         IReadOnlyDictionary<string, string>? settings = null,
         CancellationToken cancellationToken = default)
     {
+        // The batch runner sets a deadline for the whole request. Passing a
+        // default token to BaseAnalysis would shadow it during FFT refinement.
+        if (!cancellationToken.CanBeCanceled) cancellationToken = ComputationCancellation.Current;
+        cancellationToken.ThrowIfCancellationRequested();
         if (!WorkbenchAnalysisCatalog.TryGetDescriptor(analysisName, out var descriptor))
         {
             throw new UnknownAnalysisException(analysisName);

@@ -99,8 +99,10 @@ public sealed class ImageSimulationConfig
 
     public IReadOnlyList<double> WavelengthsMicrometers { get; init; } = RgbWavelengthsMicrometers;
 
+    // Effective preset wavelengths from a dispersive RGB/explicit-triplet
+    // null test. User-specified spectral lines keep their original precision.
     public static IReadOnlyList<double> RgbWavelengthsMicrometers { get; } =
-        Array.AsReadOnly(new[] { 0.606, 0.535, 0.465 });
+        Array.AsReadOnly(new[] { 0.606, 0.535, 0.4653 });
 
     public int PsfGridRows { get; init; } = 3;
 
@@ -264,7 +266,7 @@ public static partial class ImageSimulationEngine
                     Math.Clamp(config.NumRays, 5, 33), fieldCenter.X, fieldCenter.Y, false, true);
                 illuminationGrids.Add((wave.Micrometers, grid));
             }
-            ApplyIlluminationGrid(values, grid, grid.Cast<double>().Max());
+            ApplyIlluminationGrid(values, grid, grid.Cast<double>().Max(), optic.ImageSpaceAfocal);
         }
         for (var channel = 0; channel < config.WavelengthsMicrometers.Count; channel++)
         {
@@ -287,7 +289,7 @@ public static partial class ImageSimulationEngine
                     kernel.MaximumIntensityPixelPitchMillimeters));
                 var intensity = SliceChannel(oversampled, Math.Min(channel, source.Channels - 1));
                 if (fieldWeights is not null)
-                    ApplyIlluminationGrid(intensity, fieldWeights, exposure);
+                    ApplyIlluminationGrid(intensity, fieldWeights, exposure, optic.ImageSpaceAfocal);
                 else if (config.UseRelativeIllumination)
                     ApplyScalarIllumination(intensity, wavelength);
                 var phase = sourcePhase is null ? null
@@ -312,13 +314,19 @@ public static partial class ImageSimulationEngine
             }
             var sourceChannel = SliceChannel(oversampled, Math.Min(channel, source.Channels - 1));
             if (fieldWeights is not null)
-                ApplyIlluminationGrid(sourceChannel, fieldWeights, exposure);
+                ApplyIlluminationGrid(sourceChannel, fieldWeights, exposure, optic.ImageSpaceAfocal);
             else if (config.UseRelativeIllumination)
             {
                 ApplyScalarIllumination(sourceChannel, wavelength);
             }
 
             var blurred = PadChannel(sourceChannel, config.Padding);
+            double[,]? concentration = null;
+            // Geometric PSFs are already integrated in angular bins when
+            // the detector and the convolution share the same lattice.
+            var matchedBins = optic.ImageSpaceAfocal && NormalizeAberrationMode(config.AberrationMode) == "Geometric"
+                && detectorPitch == pixelPitch && detectorWidth == blurred.GetLength(1) && detectorHeight == blurred.GetLength(0)
+                && detectorWidth > 1 && detectorHeight > 1;
             if (string.Equals(config.AberrationMode, "None", StringComparison.OrdinalIgnoreCase))
             {
                 // The normalized delta PSF is the identity at every field and wavelength.
@@ -343,16 +351,18 @@ public static partial class ImageSimulationEngine
                 fallbackCount += sampled.Fallbacks;
                 var convolution = ConvolveSampledPsfGrid(blurred, sampled.Samples,
                     config.PsfGridRows, config.PsfGridColumns, config.PsfSize, config.Padding,
-                    angularRaster: optic.ImageSpaceAfocal);
+                    angularRaster: optic.ImageSpaceAfocal, fieldsAtEdges: optic.ImageSpaceAfocal, includeHalo: matchedBins);
                 blurred = convolution.Values;
+                if (matchedBins)
+                    concentration = PsfConcentration(sampled.Samples, config.PsfGridRows, config.PsfGridColumns);
                 correctionCount += convolution.CorrectedKernelCount;
                 maximumNegativeMass = Math.Max(maximumNegativeMass, convolution.MaximumNegativeMass);
             }
             var distortionGrid = GenerateDistortionGrid(
                 workingOptic,
                 wavelength,
-                blurred.GetLength(0),
-                blurred.GetLength(1),
+                prepared.GetLength(1),
+                prepared.GetLength(2),
                 config.DistortionGridSize,
                 config.DistortionPolynomialDegree,
                 halfFieldX,
@@ -361,7 +371,9 @@ public static partial class ImageSimulationEngine
                 fieldCenter.X,
                 fieldCenter.Y,
                 config.Padding, detectorPitch, detectorWidth, detectorHeight);
-            var warped = WarpImage(blurred, distortionGrid, discretePixels: optic.ImageSpaceAfocal);
+            var warped = WarpImage(blurred, distortionGrid, optic.ImageSpaceAfocal,
+                matchedBins ? config.PsfSize : 0, hasHalo: matchedBins,
+                concentration: concentration, padding: config.Padding);
             CopyChannel(output, channel, warped);
         }
 
@@ -986,7 +998,7 @@ public static partial class ImageSimulationEngine
         if (usePolarization)
         {
             var image = optic.SurfaceGroup.Items.Last();
-            var descriptor = ImageSpaceAnalysisSupport.CoordinateDescriptor(optic, directionCosines: optic.ImageSpaceAfocal);
+            var descriptor = ImageSpaceAnalysisSupport.CoordinateDescriptor(optic);
             SpotRayData? Trace(RealRay ray)
             {
                 var diagnostic = optic.SequentialRayTracer.DiagnoseAperturesForPower(ray,
@@ -1018,7 +1030,8 @@ public static partial class ImageSimulationEngine
                     0, 0, wavelength.Micrometers, optic.RayAimingEnabled).Rays.Single();
                 if (Trace(chief) is { Intensity: > 0 } point) center = (point.X, point.Y);
             }
-            return rays.Select(ray => ray with { X = ray.X - center.X, Y = ray.Y - center.Y }).ToArray();
+            var centered = rays.Select(ray => ray with { X = ray.X - center.X, Y = ray.Y - center.Y }).ToArray();
+            return optic.ImageSpaceAfocal ? AngularPsfOffsets(centered, reference) : centered;
         }
 
         var spot = SpotAnalysisEngine.Generate(
@@ -1027,15 +1040,46 @@ public static partial class ImageSimulationEngine
             new[] { wavelength },
             Math.Max(2, sampleParameter),
             "uniform",
-            directionCosines: optic.ImageSpaceAfocal,
+            directionCosines: false,
             reference: string.Equals(reference, "centroid", StringComparison.OrdinalIgnoreCase)
                 ? "centroid"
                 : "chief",
             aimAtStop: optic.RayAimingEnabled,
             explicitPupilSamples: pupils,
             importanceSampledPupil: equalFlux is not null);
-        return spot.Fields.FirstOrDefault()?.Wavelengths.FirstOrDefault()?.Rays
+        var offsets = spot.Fields.FirstOrDefault()?.Wavelengths.FirstOrDefault()?.Rays
             ?? Array.Empty<SpotRayData>();
+        return optic.ImageSpaceAfocal ? AngularPsfOffsets(offsets, reference) : offsets;
+    }
+
+    // A geometric PSF has equal angular pitch on each detector axis. The
+    // ordinary afocal spot coordinates are atan2(L,N) and atan2(M,N) in
+    // milliradians. Convert their differences to radians before binning.
+    // The separate chief-ray warp still locates the PSF on the detector.
+    internal static IReadOnlyList<SpotRayData> AngularPsfOffsets(IReadOnlyList<SpotRayData> centered, string reference)
+    {
+        if (centered.Count == 0) return centered;
+        const double scale = ImageSpaceAnalysisSupport.MilliradiansPerRadian;
+        var centroid = string.Equals(reference, "centroid", StringComparison.OrdinalIgnoreCase);
+        // A reverse-going bundle can straddle the branch cut at +/- pi.
+        // Unwrap around one ray before forming its intensity centroid.
+        var x0 = centroid ? centered[0].X : 0;
+        var y0 = centroid ? centered[0].Y : 0;
+        var offsets = new SpotRayData[centered.Count];
+        for (var i = 0; i < centered.Count; i++)
+        {
+            var ray = centered[i];
+            offsets[i] = ray with
+            {
+                X = Math.IEEERemainder((ray.X - x0) / scale, Math.Tau),
+                Y = Math.IEEERemainder((ray.Y - y0) / scale, Math.Tau)
+            };
+        }
+        if (!centroid) return offsets;
+        var point = SpotAnalysisEngine.Centroid(offsets);
+        for (var i = 0; i < offsets.Length; i++)
+            offsets[i] = offsets[i] with { X = offsets[i].X - point.X, Y = offsets[i].Y - point.Y };
+        return offsets;
     }
 
     // Angular PSF axes sample [-N/2, N/2) for even N. Reversing optical Y
@@ -1198,7 +1242,7 @@ public static partial class ImageSimulationEngine
     {
         var grid = ImageIlluminationGrid(optic, wavelength, halfFieldX, halfFieldY, rayDensity,
             fieldCenterX, fieldCenterY, usePolarization, relativeIllumination: true);
-        ApplyIlluminationGrid(source, grid, grid.Cast<double>().Max());
+        ApplyIlluminationGrid(source, grid, grid.Cast<double>().Max(), optic.ImageSpaceAfocal);
     }
 
     private static double[,] ImageIlluminationGrid(Optic optic, Wavelength wavelength,
@@ -1275,15 +1319,15 @@ public static partial class ImageSimulationEngine
         return power / bundle.Rays.Count;
     }
 
-    private static void ApplyIlluminationGrid(double[,] source, double[,] illumination, double maximum)
+    internal static void ApplyIlluminationGrid(double[,] source, double[,] illumination, double maximum, bool fieldsAtEdges)
     {
         if (maximum <= 0) { Array.Clear(source); return; }
         for (var row = 0; row < source.GetLength(0); row++)
         {
-            var y = row * (illumination.GetLength(0) - 1.0) / Math.Max(1, source.GetLength(0) - 1);
+            var y = SampledFieldPosition(row, source.GetLength(0), illumination.GetLength(0), fieldsAtEdges);
             for (var column = 0; column < source.GetLength(1); column++)
             {
-                var x = column * (illumination.GetLength(1) - 1.0) / Math.Max(1, source.GetLength(1) - 1);
+                var x = SampledFieldPosition(column, source.GetLength(1), illumination.GetLength(1), fieldsAtEdges);
                 source[row, column] *= Bilinear(illumination, y, x) / maximum;
             }
         }
@@ -1507,18 +1551,25 @@ public static partial class ImageSimulationEngine
     }
 
     public static double[,] WarpImage(double[,] source, (double X, double Y)[,] grid)
-        => WarpImage(source, grid, discretePixels: false);
+        => WarpImage(source, grid, angular: false);
 
-    private static double[,] WarpImage(double[,] source, (double X, double Y)[,] grid, bool discretePixels)
+    internal static double[,] WarpImage(double[,] source, (double X, double Y)[,] grid, bool angular,
+        int binWindow = 0, bool hasHalo = false, double[,]? concentration = null, int padding = 0)
     {
         ComputationCancellation.ThrowIfCancellationRequested();
         ArgumentNullException.ThrowIfNull(source);
         ArgumentNullException.ThrowIfNull(grid);
-        AnalysisResourceLimits.ValidateSimulationDimensions(source.GetLength(1), source.GetLength(0), "Warp source");
+        int halo = hasHalo ? 1 : 0;
+        int sourceWidth = source.GetLength(1) - 2 * halo, sourceHeight = source.GetLength(0) - 2 * halo;
+        AnalysisResourceLimits.ValidateSimulationDimensions(sourceWidth, sourceHeight, "Warp source");
         var height = grid.GetLength(0);
         var width = grid.GetLength(1);
         AnalysisResourceLimits.ValidateSimulationOutputDimensions(width, height, "Warp output");
         var output = new double[height, width];
+        bool binned = angular && binWindow > 0 && width == sourceWidth && height == sourceHeight
+            && width > 1 && height > 1;
+        if (hasHalo && !binned) throw new ArgumentException("A convolution halo requires matching angular bins.");
+        var registration = binned ? AngularBinRegistration.Measure(grid) : default;
         for (var row = 0; row < height; row++)
         {
             ComputationCancellation.ThrowIfCancellationRequested();
@@ -1530,24 +1581,451 @@ public static partial class ImageSimulationEngine
                     || source.GetLength(1) == 1 && Math.Abs(point.X) > 1
                     || source.GetLength(0) == 1 && Math.Abs(point.Y) > 1)
                     continue;
-                var sourceX = (point.X + 1) * (source.GetLength(1) - 1) / 2;
-                var sourceY = (point.Y + 1) * (source.GetLength(0) - 1) / 2;
-                if (sourceX <= -1 || sourceX >= source.GetLength(1)
-                    || sourceY <= -1 || sourceY >= source.GetLength(0))
+                var sourceX = (point.X + 1) * (sourceWidth - 1) / 2;
+                var sourceY = (point.Y + 1) * (sourceHeight - 1) / 2;
+                if (sourceX <= -1 || sourceX >= sourceWidth
+                    || sourceY <= -1 || sourceY >= sourceHeight)
                     continue;
-                if (discretePixels)
+                if (binned)
                 {
-                    // Read the field pixel containing the mapped detector center after PSF convolution.
-                    var ix = (int)Math.Floor(sourceX + .5);
-                    var iy = (int)Math.Floor(sourceY + .5);
-                    if ((uint)ix < (uint)source.GetLength(1) && (uint)iy < (uint)source.GetLength(0))
-                        output[row, column] = source[iy, ix];
+                    double pointWeight = 0;
+                    if (concentration is not null)
+                    {
+                        var fy = SampledFieldPosition(sourceY - padding, height - 2 * padding, concentration.GetLength(0), true);
+                        var fx = SampledFieldPosition(sourceX - padding, width - 2 * padding, concentration.GetLength(1), true);
+                        pointWeight = Math.Sqrt(Bilinear(concentration, fy, fx));
+                    }
+                    output[row, column] = registration.Sample(source, grid, row, column, sourceX, sourceY,
+                        binWindow, halo, pointWeight);
+                    continue;
                 }
-                else output[row, column] = BilinearWithZeroPadding(source, sourceY, sourceX);
+                output[row, column] = angular
+                    ? SampleAngularIrradiance(source, sourceX, sourceY)
+                    : BilinearWithZeroPadding(source, sourceY, sourceX);
             }
         }
 
         return output;
+    }
+
+    // Keep the optical inverse map in physical pixel centres. The discrete
+    // geometric image uses one-based bins from the lower left. Registration
+    // spans the first edge to the last centre (N - 1/2 pitches). It belongs
+    // to the final raster, never to a chief ray or to the distortion fit.
+    private readonly record struct AngularBinRegistration(bool SpansField, bool MirrorRows, bool ExpandsBothAxes)
+    {
+        public static AngularBinRegistration Measure((double X, double Y)[,] grid)
+        {
+            int h = grid.GetLength(0), w = grid.GetLength(1);
+            bool left = false, right = false, above = false, below = false, symmetric = true;
+            const double roundoff = 128 * 2.2204460492503131e-16;
+            for (int r = 0; r < h; r++)
+            {
+                ComputationCancellation.ThrowIfCancellationRequested();
+                for (int c = 0; c < w; c++)
+                {
+                    var p = grid[r, c];
+                    var opposite = grid[h - 1 - r, c];
+                    left |= p.X < -1 - roundoff;
+                    right |= p.X > 1 + roundoff;
+                    above |= p.Y < -1 - roundoff;
+                    below |= p.Y > 1 + roundoff;
+                    symmetric &= Math.Abs(p.X - opposite.X) <= roundoff && Math.Abs(p.Y + opposite.Y) <= roundoff;
+                }
+            }
+            // A translated lattice can extend past one side without
+            // expanding. Require both extents before using the plane response.
+            return new(left || right || above || below, symmetric, left && right && above && below);
+        }
+
+        public double Sample(double[,] source, (double X, double Y)[,] grid,
+            int r, int c, double x, double y, int window, int halo, double pointWeight)
+        {
+            int h = grid.GetLength(0), w = grid.GetLength(1);
+            double dx = Math.Min(x, w - 1 - x), dy = Math.Min(y, h - 1 - y);
+            bool outside = dx < -.5 || dy < -.5;
+            if (outside && (halo == 0 || pointWeight <= 0 || pointWeight >= 1)) return 0;
+            double coverage = 1;
+            var physicalX = x;
+            var physicalY = y;
+            // For a unit-mass PSF, 1 / sum(p²) is its effective number of
+            // bins. In the limiting one-bin case retain the point intercept.
+            var concentration = pointWeight * pointWeight;
+            var effectiveBins = concentration > 0 ? 1 / concentration : 1;
+            var multipleBins = Math.Clamp(effectiveBins - 1, 0, 1);
+            double binWeight = 0, binValue = 0, rimWeight = 0, rimValue = 0;
+            double projectedCell = 0, projectedShare = 0;
+            // At a clipped field edge the point reconstruction only has
+            // two-sided support on the largest centred square that fits.
+            // Weight it by that area relative to the PSF and its halo, then
+            // renormalize. A single-bin kernel stays a point response.
+            if (pointWeight is > 0 and < 1)
+            {
+                var side = Math.Clamp(2 * Math.Min(dx, dy) / (window + 2d * halo), 0, 1);
+                var supported = pointWeight * side * side;
+                pointWeight = supported / (1 - pointWeight + supported);
+            }
+            if (SpansField || multipleBins > 0)
+            {
+                int left = Math.Max(c - 1, 0), right = Math.Min(c + 1, w - 1);
+                int top = Math.Max(r - 1, 0), bottom = Math.Min(r + 1, h - 1);
+                double u = SpansField ? (c + 1d) / (2 * w - 1) : 0;
+                double v = SpansField ? (MirrorRows && r < h / 2 ? r + 1d : r - h) / (2 * h - 1) : 0;
+                // Apply the local inverse Jacobian, including cross-axis distortion.
+                double xx = .5 * (w - 1) * (grid[r, right].X - grid[r, left].X) / (right - left);
+                double xy = .5 * (w - 1) * (grid[bottom, c].X - grid[top, c].X) / (bottom - top);
+                double yx = .5 * (h - 1) * (grid[r, right].Y - grid[r, left].Y) / (right - left);
+                double yy = .5 * (h - 1) * (grid[bottom, c].Y - grid[top, c].Y) / (bottom - top);
+                double sx = u * xx + v * xy;
+                double sy = u * yx + v * yy;
+                if (!double.IsFinite(sx) || !double.IsFinite(sy))
+                    return SampleAngularIrradiance(source, halo + x, halo + y);
+                // At the end of the detector the bin has only one neighbour.
+                // Account for partial coverage without wrapping across scan lines.
+                if (SpansField)
+                {
+                    var edgeWeight = multipleBins * concentration;
+                    coverage *= RegisteredCoverage(x + sx, w, dx, c == w - 1, edgeWeight);
+                    coverage *= RegisteredCoverage(y + sy, h, dy, r == 0 || MirrorRows && r == h - 1, edgeWeight);
+                }
+                // The geometric convolution already integrates a unit cell.
+                // Project the remaining displacement (J - I) of that square
+                // onto each axis. A wider footprint cannot be handled by a
+                // two-cell overlap, so keep the continuous reconstruction.
+                var widthX = Math.Abs(xx - 1) + Math.Abs(xy);
+                var widthY = Math.Abs(yy - 1) + Math.Abs(yx);
+                // With a real convolution halo, an in-bounds integrated cell
+                // does not need a second reconstruction at the detector rim.
+                // Project the footprint before testing its outer half pitch.
+                if (halo > 0 && multipleBins > 0 && widthX < 1 && widthY < 1
+                    && dx >= -.5 * (1 + widthX) && dy >= -.5 * (1 + widthY))
+                {
+                    if (!SpansField && multipleBins == 1)
+                        return Project(source, halo, x, y, xx, xy, yx, yy);
+                    // At the folded outer strip the plane controls recover
+                    // both unregistered coordinates. Keep the actual local
+                    // convolution, including shear and partial cell areas.
+                    if (MirrorRows && ExpandsBothAxes && multipleBins == 1 && dx >= 0 && dy >= 0
+                        && xx >= 1 && yy >= 1 && OuterFold(w - 1 - c, x - c, Math.Max(widthX, widthY)))
+                        return Project(source, halo, x, y, xx, xy, yx, yy);
+                    // The last half cell has no symmetric neighbours. Beyond
+                    // it, restore the interior reconstruction over half the
+                    // equivalent PSF side (effectiveBins is an area).
+                    var rimWidth = .5 * Math.Min(window, Math.Sqrt(effectiveBins));
+                    var clearance = Math.Max(0, Math.Min(dx, dy) - .5);
+                    if (SpansField && clearance < rimWidth && c > 0 && c < w - 1 && r > 0 && r < h - 1)
+                    {
+                        rimWeight = multipleBins * (1 - clearance / rimWidth);
+                        rimValue = Project(source, halo, x, y, xx, xy, yx, yy);
+                        double crossX = CrossingWeight(grid, r, c, window / 2, x + sx, true, xx, xy);
+                        double crossY = CrossingWeight(grid, r, c, window / 2, y + sy, false, yy, yx);
+                        // A crossing on one axis does not move the other
+                        // coordinate. At a corner integrate the product weights.
+                        if (crossX > 0)
+                            rimValue += crossX * (Project(source, halo, x + sx, y, xx, xy, yx, yy) - rimValue);
+                        if (crossY > 0)
+                        {
+                            var shifted = Project(source, halo, x, y + sy, xx, xy, yx, yy);
+                            if (crossX > 0)
+                                shifted += crossX * (Project(source, halo, x + sx, y + sy, xx, xy, yx, yy) - shifted);
+                            rimValue += crossY * (shifted - rimValue);
+                        }
+                        if (rimWeight == 1) return rimValue;
+                    }
+                }
+                if (halo > 0 && multipleBins > 0 && widthX < 1 && widthY < 1 && SpansField
+                    && (c == 0 || c == w - 1) != (r == 0 || r == h - 1))
+                {
+                    // On a single terminal edge the registration may move
+                    // the intercept back into the active cell. Only the
+                    // portion backed by active bins can replace the existing
+                    // halo reconstruction. Corners have two truncated axes.
+                    bool horizontal = c == 0 || c == w - 1;
+                    double offset = horizontal ? x : y;
+                    double shift = horizontal ? sx : sy;
+                    if ((horizontal ? dx : dy) < 0 && (offset < 0 ? shift > 0 : shift < 0))
+                    {
+                        double px = RegisteredOverlap(x + sx, xx - 1, xy);
+                        double py = RegisteredOverlap(y + sy, yy - 1, yx);
+                        rimWeight = multipleBins * Coverage(px, w) * Coverage(py, h);
+                        rimValue = BilinearWithZeroPadding(source, halo + py, halo + px);
+                        if (rimWeight == 1) return rimValue;
+                    }
+                }
+                if (outside) return rimWeight * rimValue;
+                // Only the normal component reverses across a folded field.
+                // The overlap at the fold is measured in output pitches,
+                // independently of the size of the convolution kernel.
+                var fold = MirrorRows && ExpandsBothAxes
+                    ? FoldOverlap(Math.Abs(r - .5 * (h - 1)), yy - 1) : 0;
+                var normal = MirrorRows ? Math.Min(1, Math.Abs(2 * y - (h - 1)) / window) : 1;
+                if (multipleBins > 0 && widthX <= 1 && widthY <= 1)
+                {
+                    // A detector window can project onto a smaller part of the
+                    // source. Its width on each axis is the L1 norm of the
+                    // corresponding Jacobian row times the window width.
+                    var radius = .5 * Math.Min(window, effectiveBins);
+                    var radiusX = Math.Min(radius, .5 * window * (Math.Abs(xx) + Math.Abs(xy)));
+                    var radiusY = Math.Min(radius, .5 * window * (Math.Abs(yx) + Math.Abs(yy)));
+                    // The excess effective bin count is an area. Use its
+                    // linear extent for the transition from a point response.
+                    var spread = Math.Sqrt(multipleBins);
+                    var shiftY = sy * normal;
+                    if (SpansField && spread < 1 && Math.Max(widthX, widthY) > 0)
+                    {
+                        // An already integrated PSF wider than the residual
+                        // displacement covers that displacement. Taper this
+                        // correction where the projected square spans a tie.
+                        var confidence = Math.Min(CellMargin(x + sx, widthX), CellMargin(y + shiftY, widthY));
+                        spread += confidence * (Math.Min(1, spread / Math.Max(widthX, widthY)) - spread);
+                    }
+                    binWeight = spread * Math.Clamp(Math.Min(dx - radiusX, dy - radiusY), 0, 1);
+                    if (binWeight > 0)
+                    {
+                        // Only the vertical registration changes sign at
+                        // the mirror axis. Keep the horizontal overlap there.
+                        binValue = BilinearWithZeroPadding(source,
+                            halo + (SpansField ? RegisteredOverlap(y + shiftY, yy - 1, yx) : OverlapCoordinate(y, widthY)),
+                            halo + (SpansField ? RegisteredOverlap(x + sx, xx - 1, xy) : OverlapCoordinate(x, widthX)));
+                        if (fold > 0)
+                            binValue += fold * (Project(source, halo, x, y + shiftY, xx, xy, yx, yy) - binValue);
+                        if (binWeight == 1) return coverage * binValue;
+                    }
+                }
+                // A complete convolution window is needed for the interior
+                // convention. Return continuously to the actual intercept at
+                // the support boundary and across the reflected half field.
+                // The integrated weight of the linear tent over a fraction
+                // t of its half-width is 1 - (1-t)^2. The reflection axis
+                // is not an object edge; continue its signed offset linearly.
+                var t = Math.Clamp(2 * Math.Min(dx, dy) / window, 0, 1);
+                var blend = t * (2 - t);
+                if (halo > 0 && SpansField && multipleBins > 0 && widthX < 1 && widthY < 1 && dx >= 0 && dy >= 0)
+                {
+                    // The residual square stays integrated even for a partially
+                    // supported window. Taper its centre, not its width.
+                    var px = x + blend * sx;
+                    var py = y + blend * normal * sy;
+                    projectedCell = Project(source, halo, px, py, xx, xy, yx, yy);
+                    if (fold > 0)
+                        projectedCell += fold * (Project(source, halo, x, py, xx, xy, yx, yy) - projectedCell);
+                    projectedShare = multipleBins;
+                }
+                x += blend * normal * sx;
+                y += blend * normal * sy;
+            }
+            if (outside) return 0;
+            // A footprint straddling the active border still receives PSF
+            // spill from illuminated neighbours. Integrate the two fractions
+            // using the actually convolved samples on both sides.
+            if (halo > 0 && (dx < 0 || dy < 0))
+                return rimWeight * rimValue + (1 - rimWeight) * coverage * BilinearWithZeroPadding(source,
+                    halo + (dy < 0 ? y : BinCoordinate(y)), halo + (dx < 0 ? x : BinCoordinate(x)));
+            // A compact PSF can collapse to a single bin. In that limit retain
+            // the continuous intercept instead of quantizing the object twice.
+            // Broader kernels increasingly represent integrated cell power.
+            var point = SampleAngularIrradiance(source, halo + physicalX, halo + physicalY);
+            var cell = projectedShare == 1 ? projectedCell
+                : projectedShare * projectedCell + (1 - projectedShare) *
+                    SampleAngularIrradiance(source, halo + BinCoordinate(x), halo + BinCoordinate(y));
+            var reconstructed = pointWeight * point + (1 - pointWeight) * cell;
+            return rimWeight * rimValue + (1 - rimWeight) * coverage * (binWeight * binValue + (1 - binWeight) * reconstructed);
+        }
+
+        private static double Project(double[,] source, int halo, double x, double y,
+            double xx, double xy, double yx, double yy) =>
+            BilinearWithZeroPadding(source, halo + RegisteredOverlap(y, yy - 1, yx),
+                halo + RegisteredOverlap(x, xx - 1, xy));
+
+        private static double CellMargin(double x, double width) =>
+            width == 0 ? 1 : Math.Min(1, 2 * Math.Abs(x - Math.Floor(x) - .5) / width);
+
+        // Empirical detector registration from independent uniform plane
+        // sweeps (validation/rechecks/2026-12-13/seq/registration). These are
+        // raster phases in pixel pitches, never distances along optical rays.
+        // The central reflected strip spans pitches [3,7] on each half.
+        private static double FoldOverlap(double distance, double stretch)
+        {
+            // The available one-based shift at the midpoint is a quarter
+            // pitch. The strip no longer overlaps if its outer half cell
+            // drifts farther than this across the reflected extension.
+            const double near = 3 - .5, far = 7 + .5;
+            if (stretch < 0 || far * stretch > .25) return 0;
+            return Math.Clamp(Math.Min(distance - near, far - distance), 0, 1);
+        }
+
+        // Independent plane sweeps (2026-12-13/edge-next/margin-check.csv).
+        // In the [5,6) outward displacement interval a second four-pitch
+        // strip occurs at the increasing, one-based X end. Only use its
+        // measured domain: at most a quarter-pitch drift to the midpoint.
+        private static bool OuterFold(int distance, double displacement, double drift) =>
+            distance is >= 13 and <= 16 && displacement is >= 5 and < 6
+            && .5 * (13 + 16) * drift <= .25;
+
+        // Integrate over the measured distortion lattice. A secant across
+        // the entire half-window misses curvature and pairs of crossings.
+        private double CrossingWeight((double X, double Y)[,] grid, int row, int col, int radius,
+            double registered, bool horizontal, double axial, double shear)
+        {
+            int h = grid.GetLength(0), w = grid.GetLength(1), count = horizontal ? w : h;
+            double excess = Math.Max(-.5 - registered, registered - (count - .5));
+            if (excess <= 0 || radius < 1) return 0;
+            int sign = registered < 0 ? -1 : 1;
+            double Axis(int y, int x) => horizontal ? grid[y, x].X : grid[y, x].Y;
+            bool mirror = MirrorRows;
+            double RegisteredAt(int i, out double normal, out double tangent)
+            {
+                int r = horizontal ? row : row - sign * i;
+                int c = horizontal ? col - sign * i : col;
+                double u = (c + 1d) / (2 * w - 1);
+                double v = (mirror && r < h / 2 ? r + 1d : r - h) / (2 * h - 1);
+                double du = .5 * (Axis(r, c + 1) - Axis(r, c - 1));
+                double dv = .5 * (Axis(r + 1, c) - Axis(r - 1, c));
+                double scale = .5 * (count - 1);
+                normal = scale * (horizontal ? du : dv);
+                tangent = scale * (horizontal ? dv : du);
+                return scale * (1 + Axis(r, c) + (u * du + v * dv));
+            }
+            // A two-axis enlargement has a first outward bin transition
+            // followed by recovery. Plane sweeps locate the transition
+            // 3.5 pitches inward, with a phase interval of about 1/24 pitch.
+            // Integrate over the full residual footprint, including shear.
+            // For a one-dimensional field keep the window integral below.
+            if (ExpandsBothAxes && axial > 1 && (horizontal ? sign > 0 : sign < 0 || MirrorRows))
+            {
+                var offset = sign * (registered - (horizontal ? col : row));
+                var slope = axial * (1 + 1d / (2 * count - 1)) - 1;
+                var phase = offset - 1.5 - 3.5 * slope;
+                // A curved inverse map cannot be extrapolated reliably from
+                // the rim. Interpolate displacement and both Jacobian terms
+                // at the same half pitch. Short windows keep the local slope.
+                int fourth = (horizontal ? col : row) - 4 * sign;
+                if (radius >= 4 && fourth > 0 && fourth < count - 1)
+                {
+                    double a = RegisteredAt(3, out double na, out double ta);
+                    double b = RegisteredAt(4, out double nb, out double tb);
+                    double normal = .5 * (na + nb), tangent = .5 * (ta + tb);
+                    if (double.IsFinite(a) && double.IsFinite(b) && normal > 1
+                        && normal - 1 + Math.Abs(tangent) < 1)
+                    {
+                        phase = sign * (.5 * (a + b) - (horizontal ? col : row)) + 3.5 - 1.5;
+                        axial = normal;
+                        shear = tangent;
+                    }
+                }
+                double Cumulative(double p) =>
+                    RegisteredOverlap(Math.Clamp(.5 + p, 0, 1), axial - 1, shear);
+                return Cumulative(phase) - Cumulative(phase - 1d / 24);
+            }
+            int far = (horizontal ? col : row) - sign * radius;
+            if (far <= 0 || far >= count - 1) return 0;
+            var previous = excess;
+            double p = 0;
+            for (int i = 1; i <= radius; i++)
+            {
+                double inward = RegisteredAt(i, out _, out _);
+                if (!double.IsFinite(inward)) return 0;
+                var current = excess - (sign * (registered - inward) - i);
+                if ((previous > 0) != (current > 0))
+                {
+                    double t = (i - 1 + previous / (previous - current)) / radius;
+                    double integral = t + Math.Sin(Math.PI * t) / Math.PI;
+                    p += previous > 0 ? integral : -integral;
+                }
+                previous = current;
+            }
+            p = Math.Clamp(previous > 0 ? p + 1 : p, 0, 1);
+            return 2 * p * (1 - p);
+        }
+
+        private static double Coverage(double t, int count) => Math.Clamp(Math.Min(t + 1, count - t), 0, 1);
+
+        private static double RegisteredCoverage(double coordinate, int count, double distance,
+            bool terminal, double weight)
+        {
+            var covered = Coverage(coordinate, count);
+            if (terminal) return covered;
+            // Distortion can place an interior detector bin across the final
+            // source centre. Only the straddling half-cell shares this loss.
+            var overlap = Math.Max(0, 1 - 2 * Math.Abs(distance));
+            return 1 - weight * overlap * (1 - covered);
+        }
+
+        // Projecting both components of the residual displacement of a
+        // registered square gives the sum of two uniform variables. Its
+        // marginal density has a plateau and two triangular shoulders.
+        private static double RegisteredOverlap(double center, double axial, double shear)
+        {
+            var large = Math.Max(Math.Abs(axial), Math.Abs(shear));
+            var small = Math.Min(Math.Abs(axial), Math.Abs(shear));
+            if (small == 0) return OverlapCoordinate(center, large);
+            var index = Math.Floor(center);
+            var offset = center - index - .5;
+            var distance = Math.Abs(offset);
+            var remaining = .5 * (large + small) - distance;
+            if (remaining <= 0) return offset < 0 ? index : index + 1;
+            var tail = remaining >= small ? .5 - distance / large : .5 * (remaining / small) * (remaining / large);
+            return index + (offset < 0 ? tail : 1 - tail);
+        }
+
+        private static double OverlapCoordinate(double center, double width)
+        {
+            var i = Math.Floor(center);
+            var offset = center - i - .5;
+            if (width == 0) return offset == 0 ? center : offset < 0 ? i : i + 1;
+            return i + Math.Clamp(.5 + offset / width, 0, 1);
+        }
+
+        // Fourth-power inverse-distance weights for adjacent integrated
+        // cells. Preserve the cell centres and the shared half-power boundary.
+        private static double BinCoordinate(double t)
+        {
+            double i = Math.Floor(t), f = t - i;
+            double a = f * f, b = (1 - f) * (1 - f);
+            return i + a * a / (a * a + b * b);
+        }
+    }
+
+    // Reconstruct convolved irradiance at the continuous inverse chief-ray intercept.
+    // The outer half cells belong to the end samples. Outside the physical raster
+    // there is no light. A guard band, when requested, is part of this raster.
+    internal static double SampleAngularIrradiance(double[,] source, double x, double y)
+    {
+        int width = source.GetLength(1), height = source.GetLength(0);
+        if (!(x >= -.5 && x < width - .5 && y >= -.5 && y < height - .5)) return 0;
+        x = Math.Clamp(x, 0, width - 1);
+        y = Math.Clamp(y, 0, height - 1);
+        int ix = (int)x, iy = (int)y;
+        double dx = x - ix, dy = y - iy;
+        if (dx == 0 && dy == 0) return source[iy, ix];
+        double Row(int row)
+        {
+            if (dx == 0) return source[row, ix];
+            return InterpolateMonotone(source[row, Math.Max(ix - 1, 0)], source[row, ix],
+                source[row, ix + 1], source[row, Math.Min(ix + 2, width - 1)], dx);
+        }
+        if (dy == 0) return Row(iy);
+        return InterpolateMonotone(Row(Math.Max(iy - 1, 0)), Row(iy),
+            Row(iy + 1), Row(Math.Min(iy + 2, height - 1)), dy);
+    }
+
+    // Uniform-grid Hermite interpolation. Harmonic slopes vanish at extrema,
+    // so a bright point cannot introduce negative rings in a neighbouring cell.
+    private static double InterpolateMonotone(double a, double b, double c, double d, double t)
+    {
+        static double Slope(double p, double q)
+        {
+            if (p == 0 || q == 0 || (p < 0) != (q < 0)) return 0;
+            if (Math.Abs(p) > Math.Abs(q)) (p, q) = (q, p);
+            return p / (.5 + .5 * (p / q));
+        }
+        var delta = c - b;
+        if (delta == 0) return b;
+        var left = Slope(b - a, delta);
+        var right = Slope(delta, d - c);
+        var value = b + t * t * (3 - 2 * t) * delta
+            + t * (1 - t) * ((1 - t) * left - t * right);
+        return Math.Clamp(value, Math.Min(b, c), Math.Max(b, c));
     }
 
     private static Wavelength ResolveWavelength(Optic optic, double micrometers)

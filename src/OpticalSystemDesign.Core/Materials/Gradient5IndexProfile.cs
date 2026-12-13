@@ -82,7 +82,16 @@ public sealed class Gradient5Dispersion
     public IReadOnlyList<IReadOnlyList<double>> K { get; }
     public IReadOnlyList<IReadOnlyList<double>> L { get; }
 
-    internal (double Index, double Derivative) Evaluate(double referenceIndex, double wavelengthNanometers)
+    internal (double Index, double Derivative) Evaluate(double referenceIndex, double wavelengthNanometers) =>
+        EvaluateDispersion(referenceIndex, wavelengthNanometers, gradiumTransport: false);
+
+    // Native NSOG GRADIUM transports axial momentum with the opposite sign
+    // on the Sellmeier pole term. Keep that convention out of d(n)/d(n_ref)
+    // used by the analytical sequential model.
+    internal (double Index, double Slope) GradiumTransport(double referenceIndex, double wavelengthNanometers) =>
+        EvaluateDispersion(referenceIndex, wavelengthNanometers, gradiumTransport: true);
+
+    private (double Index, double Derivative) EvaluateDispersion(double referenceIndex, double wavelengthNanometers, bool gradiumTransport)
     {
         _ = SpatialIndexValidation.Sample(referenceIndex, Vector3D.Zero);
         ValidateWavelength(wavelengthNanometers);
@@ -99,7 +108,7 @@ public sealed class Gradient5Dispersion
             if (!double.IsFinite(denominator) || denominator == 0)
                 throw new SpatialIndexDomainException("GRIN 色散波长位于 Sellmeier 极点或超出有限数值范围。");
             indexSquared += difference * k / denominator;
-            slope += difference / denominator * (dk + k * dl / denominator);
+            slope += difference / denominator * (dk + (gradiumTransport ? -k : k) * dl / denominator);
         }
         if (!double.IsFinite(indexSquared) || indexSquared <= 0)
             throw new SpatialIndexDomainException("GRIN 色散后的折射率平方必须为有限正数。");

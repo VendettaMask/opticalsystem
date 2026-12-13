@@ -7,6 +7,31 @@ namespace OpticalSystemDesign.Tests;
 
 public sealed class ZemaxSurfaceFrameTests
 {
+    // OpticStudio 2026 R1 original local reports 984, 1001, 2064, 2086 and 1316.
+    // The last control crosses a rotated plane backwards without an upstream mirror.
+    [Theory]
+    [InlineData("Miscellaneous/Beam splitter.zmx", 2, 1, 5, false, 90.203754624)]
+    [InlineData("Miscellaneous/Beam splitter.zmx", 2, 3, 5, false, 87.167428031)]
+    [InlineData("Optical testing/Mach Zender Interferometer.zmx", 1, 1, 14, false, 90.000172367)]
+    [InlineData("Optical testing/Mach Zender Interferometer.zmx", 2, 1, 4, false, 90.000172367)]
+    [InlineData("Miscellaneous/Parabolas at 90 degrees.zmx", 1, 1, 1, true, 10.388857816)]
+    public async Task ReferencePlaneIncidenceKeepsTheSignedIncomingFrame(
+        string file, int configuration, int field, int surface, bool rayAiming, double degrees)
+    {
+        var source = Path.Combine(ProductDependencyArchitectureTests.RepositoryRoot(),
+            "src/OpticalSystemDesign.App/Assets/SequentialExamples", file);
+        var imported = await new ZemaxZmxImporter().ImportConfigurationSetFileAsync(source);
+        var optic = imported.Configurations[configuration - 1];
+        foreach (var global in new[] { false, true })
+        {
+            var report = new SingleRayTraceAnalysis(optic, fieldNumber: field, py: .8,
+                useRayAiming: rayAiming, globalCoordinates: global).GenerateData();
+            var rows = Assert.IsType<double[][]>(report.Values["RealRayData"]);
+            var row = Assert.Single(rows, x => x[0] == surface);
+            Assert.InRange(Math.Abs(row[10] - degrees), 0, 1e-8);
+        }
+    }
+
     [Fact]
     public void CompoundBeforeTransformAndAfterPickupsSetTheSurfaceAndFollowingThicknessFrames()
     {

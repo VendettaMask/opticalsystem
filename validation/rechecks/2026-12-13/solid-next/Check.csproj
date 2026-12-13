@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+    <CoreFolder Condition="'$(CoreFolder)'==''">../../../../.tmp/step-20261213/bin/OpticalSystemDesign.Core/release</CoreFolder>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="OpticalSystemDesign.Core" HintPath="$(CoreFolder)/OpticalSystemDesign.Core.dll"/>
+  </ItemGroup>
+</Project>

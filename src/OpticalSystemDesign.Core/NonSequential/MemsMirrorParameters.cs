@@ -17,6 +17,16 @@ public sealed record MemsMirrorParameters : NonSequentialObjectParameters
     public int AddressMode { get; }
     public IReadOnlyList<int> PackedStates { get; }
 
+    // Geometry is always right-handed. This optional display convention carries
+    // no optical state, so readers that ignore it still trace the same mirrors.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool DisplayZemaxAngles { get; init; }
+
+    // Both rotations reverse sign between NSC_DMDT and the local right-handed
+    // frame. This conversion is its own inverse, including for a clocked axis.
+    public static double ConvertAngle(double degrees, bool zemax) => zemax && degrees != 0 ? -degrees : degrees;
+    public double ConvertEditorAngle(double degrees) => ConvertAngle(degrees, DisplayZemaxAngles);
+
     [JsonConstructor]
     public MemsMirrorParameters(int columns = 1, int rows = 1, double width = 10, double height = 10,
         double angle0 = -10, double angle1 = 0, double angle2 = 10, double axisRotation = 0, int addressMode = 2,

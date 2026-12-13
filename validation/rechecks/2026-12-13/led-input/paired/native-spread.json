@@ -1,0 +1,460 @@
+{
+  "nominal": "4BD31577EC3FFD4DEF9FD8F1F87158CEE3B1D930ECB8DECBDAD8DED55EF3ACE1",
+  "records": {
+    "original": {
+      "file": "crystal/native-led-original.json",
+      "sha": "7A9699A54574823FF16ADEE833E3492DB1EAF6DB2DE2CCE722F2F539BB11D686",
+      "group": "r10_original",
+      "apiDeadW": 0.007059136031085352,
+      "apiW": 9.554295210980149,
+      "gridW": 9.554295210980042,
+      "gridMinusApiW": -1.0658141036401503e-13
+    },
+    "edited": {
+      "file": "crystal/native-led-edited.json",
+      "sha": "E65D1058DB5CA3EA33C1A846B1F7B8A27C3E41A970F374AD1FCCC65BEA8D8788",
+      "group": "r11_edited",
+      "apiDeadW": 0.006602307529307431,
+      "apiW": 9.555337062930436,
+      "gridW": 9.555337062930434,
+      "gridMinusApiW": -1.7763568394002505e-15
+    },
+    "reopened": {
+      "file": "crystal/native-led-reopened.json",
+      "sha": "4277FC6C680AD3423A826891BFE0E0202A1A31B6E62DF22E4C78D1D7AECC8AEA",
+      "group": "r11_edited",
+      "apiDeadW": 0.00665395017599226,
+      "apiW": 9.556345585789026,
+      "gridW": 9.556345585789014,
+      "gridMinusApiW": -1.2434497875801753e-14
+    },
+    "ordinary": {
+      "file": "led-total/ordinary-power.bin.gz",
+      "sha": "9F9B74488452DB6F12EE28F6E1B1568C51EE2577FC16FC6AF2CCF5D8DA4A1422",
+      "group": "r10_original",
+      "apiDeadW": 0.0061954356901522045,
+      "apiW": 9.55469399719185,
+      "gridW": 9.554693997191833,
+      "gridMinusApiW": -1.5987211554602254e-14,
+      "saveZrd": false
+    },
+    "higher-budget": {
+      "file": "led-total/higher-budget-power.bin.gz",
+      "sha": "EDFC12E92832D4F9CD6998E2A41A5BD199233DB61FB9591393A5C4931F726EF7",
+      "group": "higher_budget",
+      "apiDeadW": 0.006636305501767077,
+      "apiW": 9.556404409433279,
+      "gridW": 9.556404409433139,
+      "gridMinusApiW": -1.4033219031261979e-13,
+      "saveZrd": false
+    },
+    "dist6": {
+      "file": "led-total/dist6-power.bin.gz",
+      "sha": "72BAC4C4FF1B4ACDCB2244AA4FE8D2B6F3012CE303D6183FCCC2A16BAC56B728",
+      "group": "r10_original",
+      "apiDeadW": 0.006828723247037191,
+      "apiW": 9.55623169411595,
+      "gridW": 9.556231694116036,
+      "gridMinusApiW": 8.526512829121202e-14,
+      "saveZrd": true
+    },
+    "dist8": {
+      "file": "led-total/dist8-power.bin.gz",
+      "sha": "B7C5694806E64C73158956445326E589A0FCE783DE5FAE6D7908CD77658644E2",
+      "group": "alternative_glue_1e-08",
+      "apiDeadW": 0.0005907477862538969,
+      "apiW": 9.561051164348727,
+      "gridW": 9.56105116434881,
+      "gridMinusApiW": 8.171241461241152e-14,
+      "saveZrd": true
+    },
+    "dist10": {
+      "file": "led-total/dist10-power.bin.gz",
+      "sha": "55C388E4C39A973F4D8FDCBC636E6F072FAF17589E27832F647A08FE4FC94164",
+      "group": "alternative_glue_1e-10",
+      "apiDeadW": 7.245247433109625e-05,
+      "apiW": 9.56309845484883,
+      "gridW": 9.563098454848772,
+      "gridMinusApiW": -5.861977570020827e-14,
+      "saveZrd": true
+    },
+    "fields": {
+      "file": "led-total/fields-power.bin.gz",
+      "sha": "4FAF6BE1B99838E7B105BDEEC0CFF32505E5630CD5F5977F1CC3520195A93DF2",
+      "group": "r10_original",
+      "apiDeadW": 0.006815458944466194,
+      "apiW": 9.555713222476525,
+      "gridW": 9.555713222476417,
+      "gridMinusApiW": -1.0835776720341528e-13,
+      "saveZrd": true
+    },
+    "repeat8": {
+      "file": "led-total/repeat8-power.bin.gz",
+      "sha": "6DD15693A18EAC7AB432EBEAEE007B1D9F92A7DFF44903F87DEE5C6FEFC2FF7C",
+      "group": "alternative_glue_1e-08",
+      "apiDeadW": 0.000681703560357173,
+      "apiW": 9.56162361503978,
+      "gridW": 9.561623615039782,
+      "gridMinusApiW": 1.7763568394002505e-15,
+      "saveZrd": true
+    },
+    "repeat10": {
+      "file": "led-total/repeat10-power.bin.gz",
+      "sha": "95D487C099F3245FD87EDADE860FAA9D4C118E5E1D6571A3A15DF6AA2C7CEB53",
+      "group": "alternative_glue_1e-10",
+      "apiDeadW": 5.010590804495421e-05,
+      "apiW": 9.562640573580097,
+      "gridW": 9.562640573580143,
+      "gridMinusApiW": 4.618527782440651e-14,
+      "saveZrd": true
+    },
+    "tight8": {
+      "file": "led-total/tight8-power.bin.gz",
+      "sha": "FBACB880C15F4C9EB939F04E2C4B664427E89F86ECD14C98D366535BAF869E6B",
+      "group": "alternative_glue_1e-08",
+      "apiDeadW": 0.0007788399004165162,
+      "apiW": 9.560590033972062,
+      "gridW": 9.560590033972131,
+      "gridMinusApiW": 6.927791673660977e-14,
+      "saveZrd": false
+    },
+    "tight10": {
+      "file": "led-total/tight10-power.bin.gz",
+      "sha": "CE18C5E738D84645122E2B3FF004CC0FFCE5B1E8F53A3486024EDFBFF7F37837",
+      "group": "alternative_glue_1e-10",
+      "apiDeadW": 7.218211281711704e-05,
+      "apiW": 9.562627945254492,
+      "gridW": 9.56262794525447,
+      "gridMinusApiW": -2.3092638912203256e-14,
+      "saveZrd": false
+    },
+    "tight12": {
+      "file": "led-total/tight12-power.bin.gz",
+      "sha": "F5BFD4C2702399B4293C0535B1F8CE51B4230D42279F453DB03B1023E612BB02",
+      "group": "alternative_glue_1e-10",
+      "apiDeadW": 0.0001226692420842347,
+      "apiW": 9.561394762954547,
+      "gridW": 9.56139476295446,
+      "gridMinusApiW": -8.704148513061227e-14,
+      "saveZrd": false
+    }
+  },
+  "abortedStrict": {
+    "original": {
+      "success": true,
+      "errors": 1.2126435786835759e-09,
+      "source": 10.0,
+      "message": "None",
+      "nx": 181,
+      "ny": 180,
+      "count": 1000000,
+      "waves": [
+        0.46,
+        0.57
+      ],
+      "power": 0.0034117438211581186
+    },
+    "edited": {
+      "success": true,
+      "errors": 8.68371836174814e-06,
+      "source": 10.0,
+      "message": "None",
+      "nx": 181,
+      "ny": 180,
+      "count": 1000000,
+      "waves": [
+        0.46,
+        0.57
+      ],
+      "power": 0.0024293102601185457
+    },
+    "reopened": {
+      "success": true,
+      "errors": 3.439003037781971e-06,
+      "source": 10.0,
+      "message": "None",
+      "nx": 181,
+      "ny": 180,
+      "count": 1000000,
+      "waves": [
+        0.46,
+        0.57
+      ],
+      "power": 0.0005377707308662327
+    },
+    "strict": {
+      "key": "strict",
+      "count": 1000000,
+      "errorPower": 2.6100428549099517e-09,
+      "threshold": 5.36502546746265e-10,
+      "progress": 100,
+      "sourcePower": 10.0,
+      "ignoreErrors": false,
+      "saveRays": false,
+      "filter": "",
+      "success": true,
+      "error": "None",
+      "seconds": 0.5139449000016612,
+      "detectorPower": 0.0009735984018383783
+    }
+  },
+  "groups": {
+    "alternative_glue_1e-08": {
+      "captures": [
+        "dist8",
+        "repeat8",
+        "tight8"
+      ],
+      "minW": 9.560590033972131,
+      "maxW": 9.561623615039782,
+      "spanW": 0.001033581067650502,
+      "pairwise": {
+        "dist8-repeat8": {
+          "count": 32580,
+          "deltaW": -0.0005724506909722659,
+          "maeW": 3.424798150746954e-05,
+          "rmsW": 5.7977530994969224e-05,
+          "peakW": 0.0005228778414982894,
+          "peakAzimuth": 57,
+          "peakRadial": 28,
+          "different": 32580
+        },
+        "dist8-tight8": {
+          "count": 32580,
+          "deltaW": 0.0004611303766774832,
+          "maeW": 3.398168876432537e-05,
+          "rmsW": 5.7231902514450816e-05,
+          "peakW": 0.0004642379943442781,
+          "peakAzimuth": 102,
+          "peakRadial": 23,
+          "different": 32580
+        },
+        "repeat8-tight8": {
+          "count": 32580,
+          "deltaW": 0.0010335810676497421,
+          "maeW": 3.400609534037746e-05,
+          "rmsW": 5.764797900814058e-05,
+          "peakW": 0.0004616501033146065,
+          "peakAzimuth": 149,
+          "peakRadial": 22,
+          "different": 32580
+        }
+      },
+      "meanPairwiseMae": 3.4078588537390793e-05
+    },
+    "alternative_glue_1e-10": {
+      "captures": [
+        "dist10",
+        "repeat10",
+        "tight10",
+        "tight12"
+      ],
+      "minW": 9.56139476295446,
+      "maxW": 9.563098454848772,
+      "spanW": 0.001703691894311632,
+      "pairwise": {
+        "dist10-repeat10": {
+          "count": 32580,
+          "deltaW": 0.00045788126862948567,
+          "maeW": 3.402729182488226e-05,
+          "rmsW": 5.7287907237786675e-05,
+          "peakW": 0.00045688218263344746,
+          "peakAzimuth": 137,
+          "peakRadial": 24,
+          "different": 32580
+        },
+        "dist10-tight10": {
+          "count": 32580,
+          "deltaW": 0.00047050959430252476,
+          "maeW": 3.368585125851914e-05,
+          "rmsW": 5.682933182659087e-05,
+          "peakW": 0.0006342852211801244,
+          "peakAzimuth": 137,
+          "peakRadial": 24,
+          "different": 32580
+        },
+        "dist10-tight12": {
+          "count": 32580,
+          "deltaW": 0.0017036918943120673,
+          "maeW": 3.384264307085005e-05,
+          "rmsW": 5.7250055641570184e-05,
+          "peakW": 0.00044442854407219243,
+          "peakAzimuth": 175,
+          "peakRadial": 26,
+          "different": 32580
+        },
+        "repeat10-tight10": {
+          "count": 32580,
+          "deltaW": 1.2628325673038655e-05,
+          "maeW": 3.404215212311172e-05,
+          "rmsW": 5.7349376971484935e-05,
+          "peakW": 0.0004660825613069838,
+          "peakAzimuth": 152,
+          "peakRadial": 22,
+          "different": 32580
+        },
+        "repeat10-tight12": {
+          "count": 32580,
+          "deltaW": 0.001245810625682576,
+          "maeW": 3.4211056933742986e-05,
+          "rmsW": 5.779870191362677e-05,
+          "peakW": 0.0005050665089018991,
+          "peakAzimuth": 124,
+          "peakRadial": 20,
+          "different": 32580
+        },
+        "tight10-tight12": {
+          "count": 32580,
+          "deltaW": 0.0012331823000095408,
+          "maeW": 3.373830819531657e-05,
+          "rmsW": 5.6941479254935334e-05,
+          "peakW": 0.0004946756730380914,
+          "peakAzimuth": 47,
+          "peakRadial": 24,
+          "different": 32580
+        }
+      },
+      "meanPairwiseMae": 3.392455056773712e-05
+    },
+    "r10_original": {
+      "captures": [
+        "original",
+        "ordinary",
+        "dist6",
+        "fields"
+      ],
+      "minW": 9.554295210980042,
+      "maxW": 9.556231694116036,
+      "spanW": 0.0019364831359940382,
+      "pairwise": {
+        "original-ordinary": {
+          "count": 32580,
+          "deltaW": -0.0003987862117916909,
+          "maeW": 3.4242105154401586e-05,
+          "rmsW": 5.7530540491982896e-05,
+          "peakW": 0.0003891349997690078,
+          "peakAzimuth": 126,
+          "peakRadial": 21,
+          "different": 32580
+        },
+        "original-dist6": {
+          "count": 32580,
+          "deltaW": -0.001936483135992876,
+          "maeW": 3.376027957786673e-05,
+          "rmsW": 5.70767201105896e-05,
+          "peakW": 0.0005117334647022898,
+          "peakAzimuth": 68,
+          "peakRadial": 22,
+          "different": 32580
+        },
+        "original-fields": {
+          "count": 32580,
+          "deltaW": -0.001418011496375092,
+          "maeW": 3.398881149792801e-05,
+          "rmsW": 5.730725981959161e-05,
+          "peakW": 0.0004893540954947406,
+          "peakAzimuth": 125,
+          "peakRadial": 22,
+          "different": 32580
+        },
+        "ordinary-dist6": {
+          "count": 32580,
+          "deltaW": -0.0015376969242011772,
+          "maeW": 3.4018575877605454e-05,
+          "rmsW": 5.750586416876025e-05,
+          "peakW": 0.00045069944556691316,
+          "peakAzimuth": 68,
+          "peakRadial": 22,
+          "different": 32580
+        },
+        "ordinary-fields": {
+          "count": 32580,
+          "deltaW": -0.0010192252845834023,
+          "maeW": 3.402924745598117e-05,
+          "rmsW": 5.7391739164082264e-05,
+          "peakW": 0.0004421358508936964,
+          "peakAzimuth": 130,
+          "peakRadial": 23,
+          "different": 32580
+        },
+        "dist6-fields": {
+          "count": 32580,
+          "deltaW": 0.0005184716396177801,
+          "maeW": 3.3589894221567534e-05,
+          "rmsW": 5.6870189601474985e-05,
+          "peakW": 0.00042570991199583196,
+          "peakAzimuth": 13,
+          "peakRadial": 20,
+          "different": 32580
+        }
+      },
+      "meanPairwiseMae": 3.3938152297558414e-05
+    },
+    "r11_edited": {
+      "captures": [
+        "edited",
+        "reopened"
+      ],
+      "minW": 9.555337062930434,
+      "maxW": 9.556345585789014,
+      "spanW": 0.0010085228585801076,
+      "pairwise": {
+        "edited-reopened": {
+          "count": 32580,
+          "deltaW": -0.0010085228585798556,
+          "maeW": 3.387960337435106e-05,
+          "rmsW": 5.701719720625952e-05,
+          "peakW": 0.0004046876849854934,
+          "peakAzimuth": 48,
+          "peakRadial": 22,
+          "different": 32580
+        }
+      },
+      "meanPairwiseMae": 3.387960337435106e-05
+    },
+    "r10_no_zrd": {
+      "captures": [
+        "original",
+        "ordinary"
+      ],
+      "minW": 9.554295210980042,
+      "maxW": 9.554693997191833,
+      "spanW": 0.00039878621179134655,
+      "pairwise": {
+        "original-ordinary": {
+          "count": 32580,
+          "deltaW": -0.0003987862117916909,
+          "maeW": 3.4242105154401586e-05,
+          "rmsW": 5.7530540491982896e-05,
+          "peakW": 0.0003891349997690078,
+          "peakAzimuth": 126,
+          "peakRadial": 21,
+          "different": 32580
+        }
+      },
+      "meanPairwiseMae": 3.4242105154401586e-05
+    },
+    "r10_save_zrd": {
+      "captures": [
+        "dist6",
+        "fields"
+      ],
+      "minW": 9.555713222476417,
+      "maxW": 9.556231694116036,
+      "spanW": 0.0005184716396193778,
+      "pairwise": {
+        "dist6-fields": {
+          "count": 32580,
+          "deltaW": 0.0005184716396177801,
+          "maeW": 3.3589894221567534e-05,
+          "rmsW": 5.6870189601474985e-05,
+          "peakW": 0.00042570991199583196,
+          "peakAzimuth": 13,
+          "peakRadial": 20,
+          "different": 32580
+        }
+      },
+      "meanPairwiseMae": 3.3589894221567534e-05
+    }
+  }
+}

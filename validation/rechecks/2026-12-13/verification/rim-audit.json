@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Binocular_System",
+    "prior": {
+      "rgbMae": [
+        0.5819986979166667,
+        1.04375,
+        0.7606282552083333
+      ],
+      "borderMae": 1.1844841452205883,
+      "pixelsAtLeast64": 76
+    },
+    "current": {
+      "rgbMae": [
+        0.576513671875,
+        1.0360091145833332,
+        0.7367220052083333
+      ],
+      "borderMae": 1.0853247549019607,
+      "pixelsAtLeast64": 8
+    },
+    "changedInteriorValues": 3524,
+    "largerErrors": 3397,
+    "smallerErrors": 5515
+  },
+  {
+    "name": "Beam Expander",
+    "prior": {
+      "rgbMae": [
+        0.34214192708333335,
+        0.49853190104166667,
+        0.495625
+      ],
+      "borderMae": 0.7195255055147058,
+      "pixelsAtLeast64": 56
+    },
+    "current": {
+      "rgbMae": [
+        0.34214192708333335,
+        0.4918131510416667,
+        0.29576497395833334
+      ],
+      "borderMae": 0.6332050398284313,
+      "pixelsAtLeast64": 56
+    },
+    "changedInteriorValues": 68633,
+    "largerErrors": 17241,
+    "smallerErrors": 55375
+  }
+]

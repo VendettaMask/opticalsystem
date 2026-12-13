@@ -21,6 +21,7 @@ public interface IWorkbenchModeService
 public interface INonSequentialDocumentService
 {
     NonSequentialDocumentDto GetDocument();
+    void SelectTextConfiguration(int index);
 
     IReadOnlyList<NonSequentialObjectKind> GetObjectKinds();
 

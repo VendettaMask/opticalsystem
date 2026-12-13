@@ -1,0 +1,542 @@
+[
+  {
+    "name": "Binocular_System",
+    "tag": "rgb",
+    "field": 2.1213203,
+    "pitch": 0.0,
+    "geometric": false,
+    "mode": "rgb",
+    "actual123": false,
+    "actualRGB": true,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "3ac05edc5a3251c10f2667ca44533603fff12cde9758d1b0de265673cd9288e9",
+    "inputLens": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "waves": [
+      0.4861327,
+      0.5875618,
+      0.6562725
+    ]
+  },
+  {
+    "name": "Binocular_System",
+    "tag": "rgb-fixed",
+    "field": 2.1213203,
+    "pitch": 0.000617008381986711,
+    "geometric": false,
+    "mode": "rgb",
+    "actual123": false,
+    "actualRGB": true,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "0e50797775ad32558eee392771623fe7e45d9236182e406f2f24901d2402c275",
+    "inputLens": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "waves": [
+      0.4861327,
+      0.5875618,
+      0.6562725
+    ]
+  },
+  {
+    "name": "Binocular_System",
+    "tag": "rgb-photo",
+    "field": 2.1213203,
+    "pitch": 0.0,
+    "geometric": true,
+    "mode": "rgb",
+    "actual123": false,
+    "actualRGB": true,
+    "single": 0,
+    "source": "80ee09e36891d6d1245c9bda08a41bd1d72df37811a206441d0519371dfeab1c",
+    "width": 640,
+    "height": 480,
+    "output": "d83f61553ac14b5afa957675cce2342756365eb3fae865ad1a06f0bbbbfe59e1",
+    "inputLens": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "waves": [
+      0.4861327,
+      0.5875618,
+      0.6562725
+    ]
+  },
+  {
+    "name": "Binocular_System",
+    "tag": "explicit",
+    "field": 2.1213203,
+    "pitch": 0.0,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "6e38410c3a131b67d3ebb0026ec694a6eac5b0f39f0a780dc3b6efd2426767b2",
+    "inputLens": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "waves": [
+      0.606,
+      0.535,
+      0.465
+    ]
+  },
+  {
+    "name": "Binocular_System",
+    "tag": "explicit-fixed",
+    "field": 2.1213203,
+    "pitch": 0.000617008381986711,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "7db5b9b9982bba1858e9a5b8f7c39a4858243521c9e3b1f0faa88a24bddb3e8b",
+    "inputLens": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "waves": [
+      0.606,
+      0.535,
+      0.465
+    ]
+  },
+  {
+    "name": "Binocular_System",
+    "tag": "explicit-photo",
+    "field": 2.1213203,
+    "pitch": 0.0,
+    "geometric": true,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "80ee09e36891d6d1245c9bda08a41bd1d72df37811a206441d0519371dfeab1c",
+    "width": 640,
+    "height": 480,
+    "output": "6e8b74ce434552bc5d6be7228166e444e1691021b31b93c2627906d4d14df402",
+    "inputLens": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "waves": [
+      0.606,
+      0.535,
+      0.465
+    ]
+  },
+  {
+    "name": "Binocular_System",
+    "tag": "blue-only",
+    "field": 2.1213203,
+    "pitch": 0.000617008381986711,
+    "geometric": false,
+    "mode": "3",
+    "actual123": false,
+    "actualRGB": false,
+    "single": 3,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "9638a312027f8de13b7f25682600d5b48b0253933897f834ebd8e1dc7e1c1a09",
+    "inputLens": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "waves": [
+      0.606,
+      0.535,
+      0.465
+    ]
+  },
+  {
+    "name": "Binocular_System",
+    "tag": "blue-0.464",
+    "field": 2.1213203,
+    "pitch": 0.000617008381986711,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "8874bd84872a91349154662e73299c7b6adac086d5f828d5d1da6bc396f6e017",
+    "inputLens": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "waves": [
+      0.606,
+      0.535,
+      0.464
+    ]
+  },
+  {
+    "name": "Binocular_System",
+    "tag": "blue-0.4649",
+    "field": 2.1213203,
+    "pitch": 0.000617008381986711,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "17d4ea484f8471620d1256e2d4df08cd8df665040515419af27c8809388cb251",
+    "inputLens": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "waves": [
+      0.606,
+      0.535,
+      0.4649
+    ]
+  },
+  {
+    "name": "Binocular_System",
+    "tag": "blue-0.46499",
+    "field": 2.1213203,
+    "pitch": 0.000617008381986711,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "ad21d3967218adc57833e2e66399749b38771de2bd916ce4ac9e45ae04461d21",
+    "inputLens": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "waves": [
+      0.606,
+      0.535,
+      0.46499
+    ]
+  },
+  {
+    "name": "Binocular_System",
+    "tag": "blue-0.46501",
+    "field": 2.1213203,
+    "pitch": 0.000617008381986711,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "61f92a5c19388c8ad4d076a5a4e144d2d6420a5db8bde1ed30933bc7cc3060fc",
+    "inputLens": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "waves": [
+      0.606,
+      0.535,
+      0.46501
+    ]
+  },
+  {
+    "name": "Binocular_System",
+    "tag": "blue-0.4651",
+    "field": 2.1213203,
+    "pitch": 0.000617008381986711,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "cb17bbbfbadaee44c2878f17f2efb52aac70e2b4a540b60f74a33de1d9f067ee",
+    "inputLens": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "waves": [
+      0.606,
+      0.535,
+      0.4651
+    ]
+  },
+  {
+    "name": "Binocular_System",
+    "tag": "blue-0.466",
+    "field": 2.1213203,
+    "pitch": 0.000617008381986711,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "fdb4280671e874cce43e45ddb375e5c2c69a85b25edaf4b9c767751cf75eb891",
+    "inputLens": "cee5760013d36157ff2d1fd825a03dfce63e5b7c5e1db91308732fe78eac6540",
+    "waves": [
+      0.606,
+      0.535,
+      0.466
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "tag": "rgb",
+    "field": 0.1,
+    "pitch": 0.0,
+    "geometric": false,
+    "mode": "rgb",
+    "actual123": false,
+    "actualRGB": true,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "f910f0d0fcfa3912759e6d4f47cfa8d0d94d5ac8ab4e12c0d44a002d08b70648",
+    "inputLens": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "waves": [
+      0.55
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "tag": "rgb-fixed",
+    "field": 0.1,
+    "pitch": 1.2262726782254618e-06,
+    "geometric": false,
+    "mode": "rgb",
+    "actual123": false,
+    "actualRGB": true,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "f910f0d0fcfa3912759e6d4f47cfa8d0d94d5ac8ab4e12c0d44a002d08b70648",
+    "inputLens": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "waves": [
+      0.55
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "tag": "rgb-photo",
+    "field": 0.1,
+    "pitch": 0.0,
+    "geometric": true,
+    "mode": "rgb",
+    "actual123": false,
+    "actualRGB": true,
+    "single": 0,
+    "source": "80ee09e36891d6d1245c9bda08a41bd1d72df37811a206441d0519371dfeab1c",
+    "width": 640,
+    "height": 480,
+    "output": "5a0b249ae4a919fb5277b57cf0b82c3e289b45972ddc12e3b2ba70cba112a8dd",
+    "inputLens": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "waves": [
+      0.55
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "tag": "explicit",
+    "field": 0.1,
+    "pitch": 0.0,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "5b5c9b3af65ec01672d0c8eda86df4944b6a6e798d1683f2668af0bf4e78667b",
+    "inputLens": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "waves": [
+      0.606,
+      0.535,
+      0.465
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "tag": "explicit-fixed",
+    "field": 0.1,
+    "pitch": 1.2262726782254618e-06,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "5b5c9b3af65ec01672d0c8eda86df4944b6a6e798d1683f2668af0bf4e78667b",
+    "inputLens": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "waves": [
+      0.606,
+      0.535,
+      0.465
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "tag": "explicit-photo",
+    "field": 0.1,
+    "pitch": 0.0,
+    "geometric": true,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "80ee09e36891d6d1245c9bda08a41bd1d72df37811a206441d0519371dfeab1c",
+    "width": 640,
+    "height": 480,
+    "output": "c57590e16f0ba384b78e433e68f9d9ee540352ec1c9a88d03e82e50f77f4397f",
+    "inputLens": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "waves": [
+      0.606,
+      0.535,
+      0.465
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "tag": "blue-only",
+    "field": 0.1,
+    "pitch": 1.2262726782254618e-06,
+    "geometric": false,
+    "mode": "3",
+    "actual123": false,
+    "actualRGB": false,
+    "single": 3,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "4990055c07ee21daab6bdaa00fce35545912aaa3d725a0904f3024581df26717",
+    "inputLens": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "waves": [
+      0.606,
+      0.535,
+      0.465
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "tag": "blue-0.464",
+    "field": 0.1,
+    "pitch": 1.2262726782254618e-06,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "06a5417a58c6b168054db680bdee30771640e0c714760430e3abdf1b56496540",
+    "inputLens": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "waves": [
+      0.606,
+      0.535,
+      0.464
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "tag": "blue-0.4649",
+    "field": 0.1,
+    "pitch": 1.2262726782254618e-06,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "39b09236cf5549a7f7d7d19e30be1e37c341a792053f3417caa2737239bc36d7",
+    "inputLens": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "waves": [
+      0.606,
+      0.535,
+      0.4649
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "tag": "blue-0.46499",
+    "field": 0.1,
+    "pitch": 1.2262726782254618e-06,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "546628ebf32ccc097228679e43021121464d7fa45561102855c236965f267e18",
+    "inputLens": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "waves": [
+      0.606,
+      0.535,
+      0.46499
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "tag": "blue-0.46501",
+    "field": 0.1,
+    "pitch": 1.2262726782254618e-06,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "97da7e5fd2505c3700eb7236d1b225164bd01511d6d6b9e18c8b90bc58a77a15",
+    "inputLens": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "waves": [
+      0.606,
+      0.535,
+      0.46501
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "tag": "blue-0.4651",
+    "field": 0.1,
+    "pitch": 1.2262726782254618e-06,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "18d043a54ca2743d3d6bfca3536e0f55869aa6b13f4a9d305fac444e4f8de9c2",
+    "inputLens": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "waves": [
+      0.606,
+      0.535,
+      0.4651
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "tag": "blue-0.466",
+    "field": 0.1,
+    "pitch": 1.2262726782254618e-06,
+    "geometric": false,
+    "mode": "123",
+    "actual123": true,
+    "actualRGB": false,
+    "single": 0,
+    "source": "c4572527773c43e82474a8f013d50869dd33ca3212e94196adf12c0634031c46",
+    "width": 640,
+    "height": 480,
+    "output": "0bb9f2a86b4b8ee3ebe8121c7f4b80458d42acb8743f16676f12aa67cc5784f8",
+    "inputLens": "21f7e12aa610b21ca489976c28333053e7c27ad2aad36e27e3472671004c2028",
+    "waves": [
+      0.606,
+      0.535,
+      0.466
+    ]
+  }
+]

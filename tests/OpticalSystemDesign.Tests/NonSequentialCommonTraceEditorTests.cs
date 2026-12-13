@@ -61,7 +61,9 @@ public sealed class NonSequentialCommonTraceEditorTests
                     var saved=(await OpticalSystemDesign.Core.Serialization.StarOptProjectStore.LoadAsync(project)).NonSequentialDocument!;
                     Assert.NotEmpty(saved.MaterialSnapshots);
                     if(!bulk)Assert.True(saved.Objects.Single(o=>o.Parameters.Grating is not null).Parameters.Grating!.EfficienciesIncludeInterfaceLoss);
-                    NonSequentialGaussianScatteringTests.RejectDowngrade(project,62);await app.Documents.OpenAsync(project);Tick(window);
+                    // The Ronchi model also contains polarization-dependent ideal coatings.
+                    NonSequentialGaussianScatteringTests.RejectDowngrade(project, bulk ? 62 : 63);
+                    await app.Documents.OpenAsync(project);Tick(window);
                     Assert.Equal(bulk?6:.275,Value(),12);
                     await app.NonSequentialAnalysis.TraceAsync(new(Dto.NonSequentialTraceOutputMode.RayDatabase,
                         RayDatabasePath:files.Path(bulk?"bulk.starrdb":"grating.starrdb"),RayCountOverride:64));

@@ -9,6 +9,17 @@ namespace OpticalSystemDesign.Tests;
 public sealed class ViewerInteractionTests
 {
     [Fact]
+    public void SplitBranchLayoutRemainsLegibleWithoutChangingSequentialBrightness()
+    {
+        const double weak = 1e-9;
+        Assert.Equal(weak, OpticSceneControl.RayLayoutOpacity(weak, 1, false));
+        Assert.Equal(0, OpticSceneControl.RayLayoutOpacity(0, 1, true));
+        Assert.Equal(1, OpticSceneControl.RayLayoutOpacity(1, 1, true));
+        var opacity = OpticSceneControl.RayLayoutOpacity(weak, 1, true);
+        Assert.True(opacity * 255 > 1 && opacity < OpticSceneControl.RayLayoutOpacity(.5, 1, true));
+    }
+
+    [Fact]
     public void GaussianRayBrightnessUsesRelativeIntensity()
     {
         var edgeIntensity = Math.Exp(-2 * 1.44 * 0.85 * 0.85);

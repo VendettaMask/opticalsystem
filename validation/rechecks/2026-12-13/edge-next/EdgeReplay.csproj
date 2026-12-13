@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>net10.0</TargetFramework>
+  <AssemblyName>OpticalSystemDesign.Tests</AssemblyName>
+  <Nullable>enable</Nullable>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  <IsPackable>false</IsPackable>
+ </PropertyGroup>
+ <ItemGroup>
+  <Using Include="Xunit" />
+  <Compile Include="../../../../tests/OpticalSystemDesign.Tests/Angular*Tests.cs" />
+  <Compile Include="Replay.cs" />
+  <ProjectReference Include="../../../../src/OpticalSystemDesign.Core/OpticalSystemDesign.Core.csproj" />
+  <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+  <PackageReference Include="xunit" Version="2.9.3" />
+  <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+ </ItemGroup>
+</Project>

@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="95521926-7572-48b3-920e-225333b40bcc" name="allen@DESKTOP-SET3SNR 2026-12-13 14:35:24" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T14:35:24.8912330+08:00" queuing="2026-12-13T14:35:24.8912332+08:00" start="2026-12-13T14:35:18.7396998+08:00" finish="2026-12-13T14:35:56.7102807+08:00" />
+  <TestSettings name="default" id="01fd65a8-a253-4060-94e2-0f9080a8a72c">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-13_14_35_24" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="79c5e4fb-a3aa-457d-b370-107ee76345ca" testId="89c64349-2787-44f2-d399-39ef74f39a9f" testName="OpticalSystemDesign.Tests.NonSequentialAbgScatteringTestsUi.RealInspectorRejectsInvalidPowerAndAppliesEditsToRenderedScatterPaths" computerName="DESKTOP-SET3SNR" duration="00:00:04.1200352" startTime="2026-12-13T14:35:52.4483441+08:00" endTime="2026-12-13T14:35:56.5682985+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="79c5e4fb-a3aa-457d-b370-107ee76345ca" />
+    <UnitTestResult executionId="74139d27-e7fa-4c6f-9d0c-81de67755c78" testId="f63bdc07-6a7a-4908-f0e2-76ae54360162" testName="OpticalSystemDesign.Tests.ViewerInteractionTests.WavefrontSurfaceAcceptsCircularPupilGridWithMissingCorners" computerName="DESKTOP-SET3SNR" duration="00:00:00.1093788" startTime="2026-12-13T14:35:24.7631770+08:00" endTime="2026-12-13T14:35:24.8704236+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="74139d27-e7fa-4c6f-9d0c-81de67755c78" />
+    <UnitTestResult executionId="eaf9dad1-ba1f-4348-87c4-9ed6e148a08b" testId="9146fa69-37ba-0cf8-df5a-46da9d45ef82" testName="OpticalSystemDesign.Tests.ViewerInteractionTests.SplitBranchLayoutRemainsLegibleWithoutChangingSequentialBrightness" computerName="DESKTOP-SET3SNR" duration="00:00:00.0041690" startTime="2026-12-13T14:35:24.7528072+08:00" endTime="2026-12-13T14:35:24.7544517+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eaf9dad1-ba1f-4348-87c4-9ed6e148a08b" />
+    <UnitTestResult executionId="1acca2e7-cdfa-4ec5-bad9-866d78f2252f" testId="65b97d50-7a95-4acf-c102-06e842679a2f" testName="OpticalSystemDesign.Tests.ViewerInteractionTests.GaussianRayBrightnessUsesRelativeIntensity" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000870" startTime="2026-12-13T14:35:24.7627577+08:00" endTime="2026-12-13T14:35:24.7627917+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1acca2e7-cdfa-4ec5-bad9-866d78f2252f" />
+    <UnitTestResult executionId="d65e44a9-6e4c-44b4-b175-81c2b537a2ab" testId="c3440095-9dac-863a-63b7-c3c910d0eb15" testName="OpticalSystemDesign.Tests.ViewerInteractionTests.AnnotationPaddingRemainsBoundedInShortViews" computerName="DESKTOP-SET3SNR" duration="00:00:00.0002264" startTime="2026-12-13T14:35:24.7630840+08:00" endTime="2026-12-13T14:35:24.7631126+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d65e44a9-6e4c-44b4-b175-81c2b537a2ab" />
+    <UnitTestResult executionId="bf921d2b-4a44-4050-9cf5-27cae576db87" testId="8d2f18ea-68f9-5755-aa20-2837af8bfded" testName="OpticalSystemDesign.Tests.ViewerInteractionTests.DrawingPreviewZoomButtonsAndResetUpdateZoom" computerName="DESKTOP-SET3SNR" duration="00:00:00.0018670" startTime="2026-12-13T14:35:24.8705646+08:00" endTime="2026-12-13T14:35:24.8723245+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf921d2b-4a44-4050-9cf5-27cae576db87" />
+    <UnitTestResult executionId="13026330-0f04-4057-a3c8-74e04b61499a" testId="545d4d39-0fec-7e40-bbcc-f0ec8df72ede" testName="OpticalSystemDesign.Tests.ViewerInteractionTests.CutawayClipsEveryRaySegmentToTheRetainedHalfSpace" computerName="DESKTOP-SET3SNR" duration="00:00:00.0041807" startTime="2026-12-13T14:35:24.7622149+08:00" endTime="2026-12-13T14:35:24.7622814+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="13026330-0f04-4057-a3c8-74e04b61499a" />
+    <UnitTestResult executionId="ce3ec091-3a65-4062-8f80-96ff614d53b6" testId="57a554f7-c5bb-f620-4fee-491742fe4a32" testName="OpticalSystemDesign.Tests.ViewerInteractionTests.ContourBuilderInterpolatesLevelAcrossGridCells" computerName="DESKTOP-SET3SNR" duration="00:00:00.0090073" startTime="2026-12-13T14:35:24.7629847+08:00" endTime="2026-12-13T14:35:24.7630162+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce3ec091-3a65-4062-8f80-96ff614d53b6" />
+    <UnitTestResult executionId="2edf1b23-1cac-4bef-90fa-312ce28e4598" testId="6f4f8b9b-2edf-3e24-1ba9-053bec1aad30" testName="OpticalSystemDesign.Tests.ViewerInteractionTests.AnnotationLabelsUseAdditionalLanesOnlyWhenTheyOverlap" computerName="DESKTOP-SET3SNR" duration="00:00:00.0032938" startTime="2026-12-13T14:35:24.8724421+08:00" endTime="2026-12-13T14:35:24.8756503+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2edf1b23-1cac-4bef-90fa-312ce28e4598" />
+    <UnitTestResult executionId="79d5f9bf-8437-4298-85a8-1449135eec3a" testId="99758462-2981-2075-e633-12d76f1cc16e" testName="OpticalSystemDesign.Tests.ViewerInteractionTests.SceneViewportMovesAxisAndContentTogether" computerName="DESKTOP-SET3SNR" duration="00:00:00.0017944" startTime="2026-12-13T14:35:24.8809118+08:00" endTime="2026-12-13T14:35:24.8809431+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="79d5f9bf-8437-4298-85a8-1449135eec3a" />
+    <UnitTestResult executionId="95e45e01-1b80-4ef2-b56b-f7594ede228d" testId="06546fb3-bb31-136c-3cc9-ecaa10d6042d" testName="OpticalSystemDesign.Tests.ViewerInteractionTests.SceneViewportZoomKeepsPointerAnchorStable" computerName="DESKTOP-SET3SNR" duration="00:00:00.0006535" startTime="2026-12-13T14:35:24.7628742+08:00" endTime="2026-12-13T14:35:24.7629040+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="95e45e01-1b80-4ef2-b56b-f7594ede228d" />
+    <UnitTestResult executionId="45381559-dc19-4f06-96de-fb29e75507f1" testId="75c4b6c7-a517-1f27-a652-7574d4a43522" testName="OpticalSystemDesign.Tests.ViewerInteractionTests.PsfSurfaceViewRotatesZoomsPansAndResets" computerName="DESKTOP-SET3SNR" duration="00:00:00.0144195" startTime="2026-12-13T14:35:24.8810171+08:00" endTime="2026-12-13T14:35:24.8940515+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="45381559-dc19-4f06-96de-fb29e75507f1" />
+    <UnitTestResult executionId="05932870-9cb3-4b5d-90c4-d7cb24ae31e4" testId="d8d999b7-3077-f406-57e9-0d1f4e849c31" testName="OpticalSystemDesign.Tests.ViewerInteractionTests.SolidRenderingKeepsCurvedSurfaceTessellation" computerName="DESKTOP-SET3SNR" duration="00:00:00.0020157" startTime="2026-12-13T14:35:24.8807426+08:00" endTime="2026-12-13T14:35:24.8807968+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="05932870-9cb3-4b5d-90c4-d7cb24ae31e4" />
+    <UnitTestResult executionId="ba211734-b6cc-4a2d-ba9a-e036777586bb" testId="c8411592-4500-be24-ca2e-22a04fc3b89e" testName="OpticalSystemDesign.Tests.ViewerInteractionTests.CrowdedCardinalAnnotationsReserveIndependentTopAndBottomBands" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000795" startTime="2026-12-13T14:35:24.8941973+08:00" endTime="2026-12-13T14:35:24.8942418+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba211734-b6cc-4a2d-ba9a-e036777586bb" />
+    <UnitTestResult executionId="e469c320-38e9-4c81-8584-cdf954132a91" testId="b033dc5e-e21e-99dc-858e-ff8e2ce11cc8" testName="OpticalSystemDesign.Tests.NonSequentialOriginalPictureTests.EveryApplicableOriginalProducesItsOwnNativeLayoutAndRealRenderedPicture" computerName="DESKTOP-SET3SNR" duration="00:00:27.5490996" startTime="2026-12-13T14:35:24.8960466+08:00" endTime="2026-12-13T14:35:52.4468035+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e469c320-38e9-4c81-8584-cdf954132a91" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.ViewerInteractionTests.AnnotationPaddingRemainsBoundedInShortViews" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c3440095-9dac-863a-63b7-c3c910d0eb15">
+      <Execution id="d65e44a9-6e4c-44b4-b175-81c2b537a2ab" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ViewerInteractionTests" name="AnnotationPaddingRemainsBoundedInShortViews" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ViewerInteractionTests.CutawayClipsEveryRaySegmentToTheRetainedHalfSpace" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="545d4d39-0fec-7e40-bbcc-f0ec8df72ede">
+      <Execution id="13026330-0f04-4057-a3c8-74e04b61499a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ViewerInteractionTests" name="CutawayClipsEveryRaySegmentToTheRetainedHalfSpace" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ViewerInteractionTests.SceneViewportZoomKeepsPointerAnchorStable" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="06546fb3-bb31-136c-3cc9-ecaa10d6042d">
+      <Execution id="95e45e01-1b80-4ef2-b56b-f7594ede228d" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ViewerInteractionTests" name="SceneViewportZoomKeepsPointerAnchorStable" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ViewerInteractionTests.DrawingPreviewZoomButtonsAndResetUpdateZoom" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="8d2f18ea-68f9-5755-aa20-2837af8bfded">
+      <Execution id="bf921d2b-4a44-4050-9cf5-27cae576db87" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ViewerInteractionTests" name="DrawingPreviewZoomButtonsAndResetUpdateZoom" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ViewerInteractionTests.SolidRenderingKeepsCurvedSurfaceTessellation" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="d8d999b7-3077-f406-57e9-0d1f4e849c31">
+      <Execution id="05932870-9cb3-4b5d-90c4-d7cb24ae31e4" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ViewerInteractionTests" name="SolidRenderingKeepsCurvedSurfaceTessellation" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialAbgScatteringTestsUi.RealInspectorRejectsInvalidPowerAndAppliesEditsToRenderedScatterPaths" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="89c64349-2787-44f2-d399-39ef74f39a9f">
+      <Execution id="79c5e4fb-a3aa-457d-b370-107ee76345ca" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialAbgScatteringTestsUi" name="RealInspectorRejectsInvalidPowerAndAppliesEditsToRenderedScatterPaths" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ViewerInteractionTests.WavefrontSurfaceAcceptsCircularPupilGridWithMissingCorners" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="f63bdc07-6a7a-4908-f0e2-76ae54360162">
+      <Execution id="74139d27-e7fa-4c6f-9d0c-81de67755c78" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ViewerInteractionTests" name="WavefrontSurfaceAcceptsCircularPupilGridWithMissingCorners" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ViewerInteractionTests.ContourBuilderInterpolatesLevelAcrossGridCells" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="57a554f7-c5bb-f620-4fee-491742fe4a32">
+      <Execution id="ce3ec091-3a65-4062-8f80-96ff614d53b6" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ViewerInteractionTests" name="ContourBuilderInterpolatesLevelAcrossGridCells" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ViewerInteractionTests.GaussianRayBrightnessUsesRelativeIntensity" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="65b97d50-7a95-4acf-c102-06e842679a2f">
+      <Execution id="1acca2e7-cdfa-4ec5-bad9-866d78f2252f" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ViewerInteractionTests" name="GaussianRayBrightnessUsesRelativeIntensity" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalPictureTests.EveryApplicableOriginalProducesItsOwnNativeLayoutAndRealRenderedPicture" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b033dc5e-e21e-99dc-858e-ff8e2ce11cc8">
+      <Execution id="e469c320-38e9-4c81-8584-cdf954132a91" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalPictureTests" name="EveryApplicableOriginalProducesItsOwnNativeLayoutAndRealRenderedPicture" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ViewerInteractionTests.SceneViewportMovesAxisAndContentTogether" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="99758462-2981-2075-e633-12d76f1cc16e">
+      <Execution id="79d5f9bf-8437-4298-85a8-1449135eec3a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ViewerInteractionTests" name="SceneViewportMovesAxisAndContentTogether" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ViewerInteractionTests.PsfSurfaceViewRotatesZoomsPansAndResets" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="75c4b6c7-a517-1f27-a652-7574d4a43522">
+      <Execution id="45381559-dc19-4f06-96de-fb29e75507f1" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ViewerInteractionTests" name="PsfSurfaceViewRotatesZoomsPansAndResets" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ViewerInteractionTests.SplitBranchLayoutRemainsLegibleWithoutChangingSequentialBrightness" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9146fa69-37ba-0cf8-df5a-46da9d45ef82">
+      <Execution id="eaf9dad1-ba1f-4348-87c4-9ed6e148a08b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ViewerInteractionTests" name="SplitBranchLayoutRemainsLegibleWithoutChangingSequentialBrightness" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ViewerInteractionTests.CrowdedCardinalAnnotationsReserveIndependentTopAndBottomBands" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c8411592-4500-be24-ca2e-22a04fc3b89e">
+      <Execution id="ba211734-b6cc-4a2d-ba9a-e036777586bb" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ViewerInteractionTests" name="CrowdedCardinalAnnotationsReserveIndependentTopAndBottomBands" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ViewerInteractionTests.AnnotationLabelsUseAdditionalLanesOnlyWhenTheyOverlap" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6f4f8b9b-2edf-3e24-1ba9-053bec1aad30">
+      <Execution id="2edf1b23-1cac-4bef-90fa-312ce28e4598" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ViewerInteractionTests" name="AnnotationLabelsUseAdditionalLanesOnlyWhenTheyOverlap" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="89c64349-2787-44f2-d399-39ef74f39a9f" executionId="79c5e4fb-a3aa-457d-b370-107ee76345ca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f63bdc07-6a7a-4908-f0e2-76ae54360162" executionId="74139d27-e7fa-4c6f-9d0c-81de67755c78" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9146fa69-37ba-0cf8-df5a-46da9d45ef82" executionId="eaf9dad1-ba1f-4348-87c4-9ed6e148a08b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="65b97d50-7a95-4acf-c102-06e842679a2f" executionId="1acca2e7-cdfa-4ec5-bad9-866d78f2252f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c3440095-9dac-863a-63b7-c3c910d0eb15" executionId="d65e44a9-6e4c-44b4-b175-81c2b537a2ab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8d2f18ea-68f9-5755-aa20-2837af8bfded" executionId="bf921d2b-4a44-4050-9cf5-27cae576db87" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="545d4d39-0fec-7e40-bbcc-f0ec8df72ede" executionId="13026330-0f04-4057-a3c8-74e04b61499a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="57a554f7-c5bb-f620-4fee-491742fe4a32" executionId="ce3ec091-3a65-4062-8f80-96ff614d53b6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6f4f8b9b-2edf-3e24-1ba9-053bec1aad30" executionId="2edf1b23-1cac-4bef-90fa-312ce28e4598" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="99758462-2981-2075-e633-12d76f1cc16e" executionId="79d5f9bf-8437-4298-85a8-1449135eec3a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="06546fb3-bb31-136c-3cc9-ecaa10d6042d" executionId="95e45e01-1b80-4ef2-b56b-f7594ede228d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="75c4b6c7-a517-1f27-a652-7574d4a43522" executionId="45381559-dc19-4f06-96de-fb29e75507f1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d8d999b7-3077-f406-57e9-0d1f4e849c31" executionId="05932870-9cb3-4b5d-90c4-d7cb24ae31e4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c8411592-4500-be24-ca2e-22a04fc3b89e" executionId="ba211734-b6cc-4a2d-ba9a-e036777586bb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b033dc5e-e21e-99dc-858e-ff8e2ce11cc8" executionId="e469c320-38e9-4c81-8584-cdf954132a91" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="15" executed="15" passed="15" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.41]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.62]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.65]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:37.51]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

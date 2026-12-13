@@ -1,0 +1,1145 @@
+{
+  "source": "4BD31577EC3FFD4DEF9FD8F1F87158CEE3B1D930ECB8DECBDAD8DED55EF3ACE1",
+  "build": {
+    "baselineTracer": "96B2B227687F4803C4FFE011F7E0A9CC8BFE8572B832A71BA6F98124CA2190B1",
+    "splitTracer": "F4D5FC8E6CB385757352784F2DB50104C52FA7F3C1EB1E8A0221F1840BBD5CFC",
+    "hostOn": "FD41D7C0464FC90C062DDDC28EF64DC31864F504979B93D0EC6A2E4D6B6E1B24",
+    "hostOff": "67DFCA50A1E66543A270E0535EDEB3203C6F302CC38EF4948B720F30C0E3F9C6"
+  },
+  "cores": {
+    "before": "AF2213245AC2A172B6E7DE93FACCF5F378A316F4128C0EB56CAE8D825807393A",
+    "after": "C163EF88770F9EC44912F55BDA601BD2FE3E1F9553F1B9EA34848B25609CDB1B",
+    "control": "CC362B0CD7768A162F889AA716801D4F36ACD0700EB1BC4BE0308225F48953AD",
+    "split": "8411689C7242E7827B041C85C95D42B5B0273A7D7200700ADB4F6A25F31AC8F2",
+    "control-off": "CC362B0CD7768A162F889AA716801D4F36ACD0700EB1BC4BE0308225F48953AD",
+    "split-off": "8411689C7242E7827B041C85C95D42B5B0273A7D7200700ADB4F6A25F31AC8F2"
+  },
+  "outputs": {
+    "before": {
+      "fixed": {
+        "sha": "82345DD90FC2B9DA9912B73A61FD1A95645E10180380E9464E6C8B821EE907C6",
+        "gridW": 9.561769096762895,
+        "branches": 36514212,
+        "hits": 6832403,
+        "balance": {
+          "SourcePowerWatts": 9.99999999979059,
+          "DetectorPowerWatts": 9.561769096762534,
+          "AbsorbedPowerWatts": 0.438028395332481,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 0.00020250790458891605,
+          "BelowMinimumIntensityWatts": 0.00011381833537954457,
+          "AccountedPowerWatts": 9.999999999999604
+        },
+        "waveW": {
+          "1": 4.785980313224533,
+          "2": 4.775788783538362
+        },
+        "gridSha": "819771a0190c1c8ada9e34052be9cbcf6e9a7ca10a69d35d1fae9e81c1900150"
+      },
+      "edited": {
+        "sha": "82345DD90FC2B9DA9912B73A61FD1A95645E10180380E9464E6C8B821EE907C6",
+        "gridW": 9.561769096762895,
+        "branches": 36514212,
+        "hits": 6832403,
+        "balance": {
+          "SourcePowerWatts": 9.99999999979059,
+          "DetectorPowerWatts": 9.561769096762534,
+          "AbsorbedPowerWatts": 0.438028395332481,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 0.00020250790458891605,
+          "BelowMinimumIntensityWatts": 0.00011381833537954457,
+          "AccountedPowerWatts": 9.999999999999604
+        },
+        "waveW": {
+          "1": 4.785980313224533,
+          "2": 4.775788783538362
+        },
+        "gridSha": "819771a0190c1c8ada9e34052be9cbcf6e9a7ca10a69d35d1fae9e81c1900150"
+      }
+    },
+    "after": {
+      "fixed": {
+        "sha": "7047CB656218CF5721BA711022B6A39F05C52861F0A211CD4685B87018088683",
+        "gridW": 9.561787973111542,
+        "branches": 14639215,
+        "hits": 6939402,
+        "balance": {
+          "SourcePowerWatts": 9.99999999979059,
+          "DetectorPowerWatts": 9.561787973112214,
+          "AbsorbedPowerWatts": 0.4382057072025336,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 6.319685949038599e-06,
+          "BelowMinimumIntensityWatts": 6.319508540227205e-06,
+          "AccountedPowerWatts": 10.000000000000696
+        },
+        "waveW": {
+          "1": 4.779812084247603,
+          "2": 4.78197588886394
+        },
+        "gridSha": "af01f4abcd711933d6737b4e0f1a68fa7f0ff1569e949e153503b506e93a4e0a"
+      },
+      "edited": {
+        "sha": "7047CB656218CF5721BA711022B6A39F05C52861F0A211CD4685B87018088683",
+        "gridW": 9.561787973111542,
+        "branches": 14639215,
+        "hits": 6939402,
+        "balance": {
+          "SourcePowerWatts": 9.99999999979059,
+          "DetectorPowerWatts": 9.561787973112214,
+          "AbsorbedPowerWatts": 0.4382057072025336,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 6.319685949038599e-06,
+          "BelowMinimumIntensityWatts": 6.319508540227205e-06,
+          "AccountedPowerWatts": 10.000000000000696
+        },
+        "waveW": {
+          "1": 4.779812084247603,
+          "2": 4.78197588886394
+        },
+        "gridSha": "af01f4abcd711933d6737b4e0f1a68fa7f0ff1569e949e153503b506e93a4e0a"
+      }
+    },
+    "control": {
+      "fixed": {
+        "sha": "B6C98C6D000EE211D874C72989239FDBC20854CB7B31C915D09634E70C96851B",
+        "gridW": 9.561787973111542,
+        "branches": 14639215,
+        "hits": 6939402,
+        "balance": {
+          "SourcePowerWatts": 9.99999999979059,
+          "DetectorPowerWatts": 9.561787973112214,
+          "AbsorbedPowerWatts": 0.4382057072025336,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 6.319685949038599e-06,
+          "BelowMinimumIntensityWatts": 6.319508540227205e-06,
+          "AccountedPowerWatts": 10.000000000000696
+        },
+        "waveW": {
+          "1": 4.779812084247603,
+          "2": 4.78197588886394
+        },
+        "gridSha": "af01f4abcd711933d6737b4e0f1a68fa7f0ff1569e949e153503b506e93a4e0a"
+      },
+      "edited": {
+        "sha": "B6C98C6D000EE211D874C72989239FDBC20854CB7B31C915D09634E70C96851B",
+        "gridW": 9.561787973111542,
+        "branches": 14639215,
+        "hits": 6939402,
+        "balance": {
+          "SourcePowerWatts": 9.99999999979059,
+          "DetectorPowerWatts": 9.561787973112214,
+          "AbsorbedPowerWatts": 0.4382057072025336,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 6.319685949038599e-06,
+          "BelowMinimumIntensityWatts": 6.319508540227205e-06,
+          "AccountedPowerWatts": 10.000000000000696
+        },
+        "waveW": {
+          "1": 4.779812084247603,
+          "2": 4.78197588886394
+        },
+        "gridSha": "af01f4abcd711933d6737b4e0f1a68fa7f0ff1569e949e153503b506e93a4e0a"
+      },
+      "reopened": {
+        "sha": "B6C98C6D000EE211D874C72989239FDBC20854CB7B31C915D09634E70C96851B",
+        "gridW": 9.561787973111542,
+        "branches": 14639215,
+        "hits": 6939402,
+        "balance": {
+          "SourcePowerWatts": 9.99999999979059,
+          "DetectorPowerWatts": 9.561787973112214,
+          "AbsorbedPowerWatts": 0.4382057072025336,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 6.319685949038599e-06,
+          "BelowMinimumIntensityWatts": 6.319508540227205e-06,
+          "AccountedPowerWatts": 10.000000000000696
+        },
+        "waveW": {
+          "1": 4.779812084247603,
+          "2": 4.78197588886394
+        },
+        "gridSha": "af01f4abcd711933d6737b4e0f1a68fa7f0ff1569e949e153503b506e93a4e0a"
+      }
+    },
+    "split": {
+      "fixed": {
+        "sha": "EE6E14253D29A8CBE0B4911F29185AA07E665F16E84A90D3B4171B463A35A96F",
+        "gridW": 9.562788472116914,
+        "branches": 14636202,
+        "hits": 6938428,
+        "balance": {
+          "SourcePowerWatts": 9.99999999979059,
+          "DetectorPowerWatts": 9.562788472116457,
+          "AbsorbedPowerWatts": 0.4372051886942227,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 6.33918890497856e-06,
+          "BelowMinimumIntensityWatts": 6.309965150107342e-06,
+          "AccountedPowerWatts": 9.999999999999586
+        },
+        "waveW": {
+          "1": 4.789578568432876,
+          "2": 4.773209903684038
+        },
+        "gridSha": "75c3c14c3109cbf69ef3d5569214577b7ed849b061a52e62fae554522c5bdda6"
+      },
+      "edited": {
+        "sha": "EE6E14253D29A8CBE0B4911F29185AA07E665F16E84A90D3B4171B463A35A96F",
+        "gridW": 9.562788472116914,
+        "branches": 14636202,
+        "hits": 6938428,
+        "balance": {
+          "SourcePowerWatts": 9.99999999979059,
+          "DetectorPowerWatts": 9.562788472116457,
+          "AbsorbedPowerWatts": 0.4372051886942227,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 6.33918890497856e-06,
+          "BelowMinimumIntensityWatts": 6.309965150107342e-06,
+          "AccountedPowerWatts": 9.999999999999586
+        },
+        "waveW": {
+          "1": 4.789578568432876,
+          "2": 4.773209903684038
+        },
+        "gridSha": "75c3c14c3109cbf69ef3d5569214577b7ed849b061a52e62fae554522c5bdda6"
+      },
+      "reopened": {
+        "sha": "EE6E14253D29A8CBE0B4911F29185AA07E665F16E84A90D3B4171B463A35A96F",
+        "gridW": 9.562788472116914,
+        "branches": 14636202,
+        "hits": 6938428,
+        "balance": {
+          "SourcePowerWatts": 9.99999999979059,
+          "DetectorPowerWatts": 9.562788472116457,
+          "AbsorbedPowerWatts": 0.4372051886942227,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 6.33918890497856e-06,
+          "BelowMinimumIntensityWatts": 6.309965150107342e-06,
+          "AccountedPowerWatts": 9.999999999999586
+        },
+        "waveW": {
+          "1": 4.789578568432876,
+          "2": 4.773209903684038
+        },
+        "gridSha": "75c3c14c3109cbf69ef3d5569214577b7ed849b061a52e62fae554522c5bdda6"
+      }
+    },
+    "control-off": {
+      "fixed": {
+        "sha": "D1F900A9F78E773ACB0B31D27408064D5F15939E1720C317B0FDD4AFCC7FD26B",
+        "gridW": 9.563954635869644,
+        "branches": 11124529,
+        "hits": 5539721,
+        "balance": {
+          "SourcePowerWatts": 9.99999999979059,
+          "DetectorPowerWatts": 9.563954635869145,
+          "AbsorbedPowerWatts": 0.4360418502421549,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 3.5138882408876465e-06,
+          "BelowMinimumIntensityWatts": 3.4846644860164396e-06,
+          "AccountedPowerWatts": 9.999999999999542
+        },
+        "waveW": {
+          "1": 4.790138900466117,
+          "2": 4.773815735403526
+        },
+        "gridSha": "465274e0e31294e2011bd6bee8bbe5f5e510bc376c2f1c671bcd4e1b7b6192d4"
+      }
+    },
+    "split-off": {
+      "fixed": {
+        "sha": "8DFFA94AF48FD7F66A5C017DA6C070CF32781B210B710C7E64622A7B5C886B05",
+        "gridW": 9.563954635869644,
+        "branches": 11124529,
+        "hits": 5539721,
+        "balance": {
+          "SourcePowerWatts": 9.99999999979059,
+          "DetectorPowerWatts": 9.563954635869145,
+          "AbsorbedPowerWatts": 0.4360418502421549,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 3.5138882408876465e-06,
+          "BelowMinimumIntensityWatts": 3.4846644860164396e-06,
+          "AccountedPowerWatts": 9.999999999999542
+        },
+        "waveW": {
+          "1": 4.790138900466117,
+          "2": 4.773815735403526
+        },
+        "gridSha": "465274e0e31294e2011bd6bee8bbe5f5e510bc376c2f1c671bcd4e1b7b6192d4"
+      }
+    }
+  },
+  "conic": {
+    "original": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.007473885782852182,
+        "maeW": 3.411644266630651e-05,
+        "rmsW": 5.759147995545952e-05,
+        "peakW": 0.0005194072024093019,
+        "peakAzimuth": 125,
+        "peakRadial": 22,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.007492762131500342,
+        "maeW": 3.406225383888276e-05,
+        "rmsW": 5.759535592330387e-05,
+        "peakW": 0.0004577025536995731,
+        "peakAzimuth": 123,
+        "peakRadial": 22,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -5.4188827423745666e-08,
+        "rmsW": 3.875967844348528e-09,
+        "peakW": -6.170464870972883e-05,
+        "deltaW": 1.8876348648159957e-05
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": false
+    },
+    "edited": {
+      "sourceStage": "edited",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.006432033832460484,
+        "maeW": 3.375435820247345e-05,
+        "rmsW": 5.724877985856895e-05,
+        "peakW": 0.00043381878493015504,
+        "peakAzimuth": 51,
+        "peakRadial": 18,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.006450910181108646,
+        "maeW": 3.385614883886425e-05,
+        "rmsW": 5.7318895907576244e-05,
+        "peakW": 0.00039895898315748363,
+        "peakAzimuth": 122,
+        "peakRadial": 23,
+        "different": 32580
+      },
+      "change": {
+        "maeW": 1.0179063639080061e-07,
+        "rmsW": 7.011604900729513e-08,
+        "peakW": -3.485980177267141e-05,
+        "deltaW": 1.8876348648161692e-05
+      },
+      "maeNotWorse": false,
+      "absolutePowerNotWorse": false
+    },
+    "reopened": {
+      "sourceStage": "edited",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.00542351097388063,
+        "maeW": 3.3870556946700706e-05,
+        "rmsW": 5.701334052776885e-05,
+        "peakW": 0.0004753872025881922,
+        "peakAzimuth": 30,
+        "peakRadial": 26,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.0054423873225287935,
+        "maeW": 3.3767710084602734e-05,
+        "rmsW": 5.696558348963005e-05,
+        "peakW": 0.0004173627690729994,
+        "peakAzimuth": 82,
+        "peakRadial": 20,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -1.0284686209797127e-07,
+        "rmsW": -4.775703813880244e-08,
+        "peakW": -5.8024433515192764e-05,
+        "deltaW": 1.8876348648163427e-05
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": false
+    },
+    "ordinary": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.00707509957106049,
+        "maeW": 3.383974775314376e-05,
+        "rmsW": 5.711424079812243e-05,
+        "peakW": 0.00047191264373726803,
+        "peakAzimuth": 29,
+        "peakRadial": 18,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.007093975919708652,
+        "maeW": 3.4118498731489545e-05,
+        "rmsW": 5.773033323191673e-05,
+        "peakW": 0.0004381440101762377,
+        "peakAzimuth": 118,
+        "peakRadial": 15,
+        "different": 32580
+      },
+      "change": {
+        "maeW": 2.787509783457864e-07,
+        "rmsW": 6.160924337942974e-07,
+        "peakW": -3.3768633561030346e-05,
+        "deltaW": 1.8876348648161692e-05
+      },
+      "maeNotWorse": false,
+      "absolutePowerNotWorse": false
+    },
+    "higher-budget": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.005364687329755159,
+        "maeW": 3.404416134629604e-05,
+        "rmsW": 5.74273051255033e-05,
+        "peakW": 0.0004132755211664434,
+        "peakAzimuth": 119,
+        "peakRadial": 18,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.005383563678403324,
+        "maeW": 3.39496688979355e-05,
+        "rmsW": 5.726497457612624e-05,
+        "peakW": 0.0004644350176973317,
+        "peakAzimuth": 105,
+        "peakRadial": 19,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -9.449244836054151e-08,
+        "rmsW": -1.6233054937705744e-07,
+        "peakW": 5.1159496530888294e-05,
+        "deltaW": 1.887634864816516e-05
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": false
+    },
+    "dist6": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.005537402646859311,
+        "maeW": 3.384038003877842e-05,
+        "rmsW": 5.718197141540835e-05,
+        "peakW": 0.0004413397383276831,
+        "peakAzimuth": 37,
+        "peakRadial": 23,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.005556278995507471,
+        "maeW": 3.3747925798715394e-05,
+        "rmsW": 5.672131173221818e-05,
+        "peakW": 0.0004367587266517457,
+        "peakAzimuth": 85,
+        "peakRadial": 17,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -9.245424006302898e-08,
+        "rmsW": -4.6065968319017336e-07,
+        "peakW": -4.581011675937373e-06,
+        "deltaW": 1.8876348648159957e-05
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": false
+    },
+    "dist8": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.0007179324140853902,
+        "maeW": 3.400602233977244e-05,
+        "rmsW": 5.76509203175775e-05,
+        "peakW": 0.0004548060709069961,
+        "peakAzimuth": 114,
+        "peakRadial": 29,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.000736808762733551,
+        "maeW": 3.386757348227472e-05,
+        "rmsW": 5.73474861441788e-05,
+        "peakW": 0.00043051041200510174,
+        "peakAzimuth": 46,
+        "peakRadial": 23,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -1.384488574977173e-07,
+        "rmsW": -3.0343417339870403e-07,
+        "peakW": -2.4295658901894333e-05,
+        "deltaW": 1.8876348648160825e-05
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": false
+    },
+    "dist10": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": -0.0013293580858773739,
+        "maeW": 3.388242555158658e-05,
+        "rmsW": 5.704960569429353e-05,
+        "peakW": 0.00045004525643090824,
+        "peakAzimuth": 83,
+        "peakRadial": 22,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": -0.0013104817372292087,
+        "maeW": 3.393249999108232e-05,
+        "rmsW": 5.738892456702901e-05,
+        "peakW": 0.0004696256064761696,
+        "peakAzimuth": 108,
+        "peakRadial": 20,
+        "different": 32580
+      },
+      "change": {
+        "maeW": 5.0074439495740306e-08,
+        "rmsW": 3.3931887273547885e-07,
+        "peakW": 1.9580350045261385e-05,
+        "deltaW": 1.887634864816516e-05
+      },
+      "maeNotWorse": false,
+      "absolutePowerNotWorse": true
+    },
+    "fields": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.006055874286477087,
+        "maeW": 3.3549341407591204e-05,
+        "rmsW": 5.6647241400111504e-05,
+        "peakW": 0.0004395182694846803,
+        "peakAzimuth": 104,
+        "peakRadial": 25,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.0060747506351252496,
+        "maeW": 3.380798087969505e-05,
+        "rmsW": 5.717333455819574e-05,
+        "peakW": 0.0004411429171548289,
+        "peakAzimuth": 168,
+        "peakRadial": 18,
+        "different": 32580
+      },
+      "change": {
+        "maeW": 2.5863947210384665e-07,
+        "rmsW": 5.260931580842348e-07,
+        "peakW": 1.6246476701486153e-06,
+        "deltaW": 1.887634864816256e-05
+      },
+      "maeNotWorse": false,
+      "absolutePowerNotWorse": false
+    },
+    "repeat8": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.00014548172311312432,
+        "maeW": 3.404520937358351e-05,
+        "rmsW": 5.7145649074599674e-05,
+        "peakW": 0.00046321461476392183,
+        "peakAzimuth": 41,
+        "peakRadial": 24,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.00016435807176129295,
+        "maeW": 3.392681552695064e-05,
+        "rmsW": 5.71146087097377e-05,
+        "peakW": 0.0004358808939047248,
+        "peakAzimuth": 14,
+        "peakRadial": 16,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -1.1839384663287286e-07,
+        "rmsW": -3.1040364861972586e-08,
+        "peakW": -2.7333720859197032e-05,
+        "deltaW": 1.887634864816863e-05
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": false
+    },
+    "repeat10": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": -0.0008714768172478869,
+        "maeW": 3.3816530981990374e-05,
+        "rmsW": 5.714677777780342e-05,
+        "peakW": 0.0004943100149938644,
+        "peakAzimuth": 135,
+        "peakRadial": 17,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": -0.0008526004685997235,
+        "maeW": 3.3890992612207506e-05,
+        "rmsW": 5.7388824388489426e-05,
+        "peakW": 0.00045428330856229744,
+        "peakAzimuth": 78,
+        "peakRadial": 20,
+        "different": 32580
+      },
+      "change": {
+        "maeW": 7.446163021713163e-08,
+        "rmsW": 2.420466106860093e-07,
+        "peakW": -4.002670643156697e-05,
+        "deltaW": 1.8876348648163427e-05
+      },
+      "maeNotWorse": false,
+      "absolutePowerNotWorse": true
+    },
+    "tight8": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.00117906279076287,
+        "maeW": 3.3765314478360595e-05,
+        "rmsW": 5.695673031058289e-05,
+        "peakW": 0.00045773691110532035,
+        "peakAzimuth": 83,
+        "peakRadial": 22,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.001197939139411035,
+        "maeW": 3.3642839535935624e-05,
+        "rmsW": 5.6954191637110644e-05,
+        "peakW": 0.0004178674450933199,
+        "peakAzimuth": 23,
+        "peakRadial": 14,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -1.2247494242497087e-07,
+        "rmsW": -2.538673472246675e-09,
+        "peakW": -3.986946601200047e-05,
+        "deltaW": 1.887634864816516e-05
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": false
+    },
+    "tight10": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": -0.0008588484915748483,
+        "maeW": 3.3992611157444526e-05,
+        "rmsW": 5.749772018421963e-05,
+        "peakW": 0.00041230124209482824,
+        "peakAzimuth": 101,
+        "peakRadial": 21,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": -0.0008399721429266853,
+        "maeW": 3.3654984577825445e-05,
+        "rmsW": 5.658123839750365e-05,
+        "peakW": 0.00039840897312758096,
+        "peakAzimuth": 17,
+        "peakRadial": 16,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -3.376265796190819e-07,
+        "rmsW": -9.164817867159803e-07,
+        "peakW": -1.3892268967247287e-05,
+        "deltaW": 1.8876348648162993e-05
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": true
+    },
+    "tight12": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.00037433380843469345,
+        "maeW": 3.371931068229111e-05,
+        "rmsW": 5.666268690058978e-05,
+        "peakW": 0.00044636180946765517,
+        "peakAzimuth": 138,
+        "peakRadial": 17,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.0003932101570828569,
+        "maeW": 3.3975797637441725e-05,
+        "rmsW": 5.735226246011097e-05,
+        "peakW": 0.0004866884315441822,
+        "peakAzimuth": 101,
+        "peakRadial": 18,
+        "different": 32580
+      },
+      "change": {
+        "maeW": 2.5648695515061284e-07,
+        "rmsW": 6.895755595211922e-07,
+        "peakW": 4.032662207652704e-05,
+        "deltaW": 1.8876348648163427e-05
+      },
+      "maeNotWorse": false,
+      "absolutePowerNotWorse": false
+    }
+  },
+  "separateRandom": {
+    "original": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.007492762131500342,
+        "maeW": 3.406225383888276e-05,
+        "rmsW": 5.759535592330387e-05,
+        "peakW": 0.0004577025536995731,
+        "peakAzimuth": 123,
+        "peakRadial": 22,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.008493261136872026,
+        "maeW": 3.406512817485852e-05,
+        "rmsW": 5.7386054390387704e-05,
+        "peakW": 0.0004356221382150094,
+        "peakAzimuth": 101,
+        "peakRadial": 19,
+        "different": 32580
+      },
+      "change": {
+        "maeW": 2.8743359757558832e-09,
+        "rmsW": -2.0930153291616682e-07,
+        "peakW": -2.2080415484563697e-05,
+        "deltaW": 0.0010004990053716842
+      },
+      "maeNotWorse": false,
+      "absolutePowerNotWorse": false
+    },
+    "edited": {
+      "sourceStage": "edited",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.006450910181108646,
+        "maeW": 3.385614883886425e-05,
+        "rmsW": 5.7318895907576244e-05,
+        "peakW": 0.00039895898315748363,
+        "peakAzimuth": 122,
+        "peakRadial": 23,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.007451409186480327,
+        "maeW": 3.398727200308476e-05,
+        "rmsW": 5.741753586656264e-05,
+        "peakW": 0.0004440503162808022,
+        "peakAzimuth": 99,
+        "peakRadial": 21,
+        "different": 32580
+      },
+      "change": {
+        "maeW": 1.311231642205107e-07,
+        "rmsW": 9.86399589863958e-08,
+        "peakW": 4.509133312331857e-05,
+        "deltaW": 0.0010004990053716807
+      },
+      "maeNotWorse": false,
+      "absolutePowerNotWorse": false
+    },
+    "reopened": {
+      "sourceStage": "reopened",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.0054423873225287935,
+        "maeW": 3.3767710084602734e-05,
+        "rmsW": 5.696558348963005e-05,
+        "peakW": 0.0004173627690729994,
+        "peakAzimuth": 82,
+        "peakRadial": 20,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.006442886327900476,
+        "maeW": 3.390837563501781e-05,
+        "rmsW": 5.7305950075600563e-05,
+        "peakW": 0.00042814262409466685,
+        "peakAzimuth": 125,
+        "peakRadial": 22,
+        "different": 32580
+      },
+      "change": {
+        "maeW": 1.406655504150749e-07,
+        "rmsW": 3.4036658597051634e-07,
+        "peakW": 1.077985502166744e-05,
+        "deltaW": 0.0010004990053716824
+      },
+      "maeNotWorse": false,
+      "absolutePowerNotWorse": false
+    },
+    "ordinary": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.007093975919708652,
+        "maeW": 3.4118498731489545e-05,
+        "rmsW": 5.773033323191673e-05,
+        "peakW": 0.0004381440101762377,
+        "peakAzimuth": 118,
+        "peakRadial": 15,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.008094474925080329,
+        "maeW": 3.40399286936727e-05,
+        "rmsW": 5.750081801136978e-05,
+        "peakW": 0.00042046411780074556,
+        "peakAzimuth": 39,
+        "peakRadial": 27,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -7.857003781684387e-08,
+        "rmsW": -2.2951522054695186e-07,
+        "peakW": -1.7679892375492123e-05,
+        "deltaW": 0.0010004990053716772
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": false
+    },
+    "higher-budget": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.005383563678403324,
+        "maeW": 3.39496688979355e-05,
+        "rmsW": 5.726497457612624e-05,
+        "peakW": 0.0004644350176973317,
+        "peakAzimuth": 105,
+        "peakRadial": 19,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.006384062683775013,
+        "maeW": 3.3696078900339845e-05,
+        "rmsW": 5.7056473869206004e-05,
+        "peakW": 0.0005247375820451891,
+        "peakAzimuth": 101,
+        "peakRadial": 19,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -2.5358999759565265e-07,
+        "rmsW": -2.0850070692023651e-07,
+        "peakW": 6.030256434785743e-05,
+        "deltaW": 0.0010004990053716894
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": false
+    },
+    "dist6": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.005556278995507471,
+        "maeW": 3.3747925798715394e-05,
+        "rmsW": 5.672131173221818e-05,
+        "peakW": 0.0004367587266517457,
+        "peakAzimuth": 85,
+        "peakRadial": 17,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.006556778000879154,
+        "maeW": 3.358069441779211e-05,
+        "rmsW": 5.685054975897989e-05,
+        "peakW": 0.0004806032480303222,
+        "peakAzimuth": 101,
+        "peakRadial": 19,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -1.6723138092328516e-07,
+        "rmsW": 1.2923802676171052e-07,
+        "peakW": 4.384452137857651e-05,
+        "deltaW": 0.0010004990053716824
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": false
+    },
+    "dist8": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.000736808762733551,
+        "maeW": 3.386757348227472e-05,
+        "rmsW": 5.73474861441788e-05,
+        "peakW": 0.00043051041200510174,
+        "peakAzimuth": 46,
+        "peakRadial": 23,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.0017373077681052357,
+        "maeW": 3.363683526802238e-05,
+        "rmsW": 5.673934140930142e-05,
+        "peakW": 0.0004151601473815585,
+        "peakAzimuth": 49,
+        "peakRadial": 20,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -2.3073821425234392e-07,
+        "rmsW": -6.081447348773813e-07,
+        "peakW": -1.535026462354326e-05,
+        "deltaW": 0.0010004990053716846
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": false
+    },
+    "dist10": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": -0.0013104817372292087,
+        "maeW": 3.393249999108232e-05,
+        "rmsW": 5.738892456702901e-05,
+        "peakW": 0.0004696256064761696,
+        "peakAzimuth": 108,
+        "peakRadial": 20,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": -0.0003099827318575237,
+        "maeW": 3.396704347124747e-05,
+        "rmsW": 5.747118700785229e-05,
+        "peakW": 0.00045678581488897154,
+        "peakAzimuth": 50,
+        "peakRadial": 22,
+        "different": 32580
+      },
+      "change": {
+        "maeW": 3.4543480165148146e-08,
+        "rmsW": 8.226244082328146e-08,
+        "peakW": -1.2839791587198083e-05,
+        "deltaW": 0.001000499005371685
+      },
+      "maeNotWorse": false,
+      "absolutePowerNotWorse": true
+    },
+    "fields": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.0060747506351252496,
+        "maeW": 3.380798087969505e-05,
+        "rmsW": 5.717333455819574e-05,
+        "peakW": 0.0004411429171548289,
+        "peakAzimuth": 168,
+        "peakRadial": 18,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.007075249640496932,
+        "maeW": 3.357820164127503e-05,
+        "rmsW": 5.634750571051084e-05,
+        "peakW": 0.00040059208043546164,
+        "peakAzimuth": 125,
+        "peakRadial": 23,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -2.297792384200201e-07,
+        "rmsW": -8.258288476848964e-07,
+        "peakW": -4.055083671936728e-05,
+        "deltaW": 0.0010004990053716824
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": false
+    },
+    "repeat8": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.00016435807176129295,
+        "maeW": 3.392681552695064e-05,
+        "rmsW": 5.71146087097377e-05,
+        "peakW": 0.0004358808939047248,
+        "peakAzimuth": 14,
+        "peakRadial": 16,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.0011648570771329737,
+        "maeW": 3.4087653449066234e-05,
+        "rmsW": 5.734488615179992e-05,
+        "peakW": 0.0004768926545453739,
+        "peakAzimuth": 99,
+        "peakRadial": 21,
+        "different": 32580
+      },
+      "change": {
+        "maeW": 1.6083792211559579e-07,
+        "rmsW": 2.3027744206221992e-07,
+        "peakW": 4.101176064064908e-05,
+        "deltaW": 0.0010004990053716807
+      },
+      "maeNotWorse": false,
+      "absolutePowerNotWorse": false
+    },
+    "repeat10": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": -0.0008526004685997235,
+        "maeW": 3.3890992612207506e-05,
+        "rmsW": 5.7388824388489426e-05,
+        "peakW": 0.00045428330856229744,
+        "peakAzimuth": 78,
+        "peakRadial": 20,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.00014789853677196112,
+        "maeW": 3.3818800605544215e-05,
+        "rmsW": 5.7246850793251e-05,
+        "peakW": 0.000457742575862269,
+        "peakAzimuth": 79,
+        "peakRadial": 23,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -7.219200666329026e-08,
+        "rmsW": -1.4197359523842337e-07,
+        "peakW": 3.459267299971581e-06,
+        "deltaW": 0.0010004990053716846
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": true
+    },
+    "tight8": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.001197939139411035,
+        "maeW": 3.3642839535935624e-05,
+        "rmsW": 5.6954191637110644e-05,
+        "peakW": 0.0004178674450933199,
+        "peakAzimuth": 23,
+        "peakRadial": 14,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.002198438144782714,
+        "maeW": 3.383680531884717e-05,
+        "rmsW": 5.699626213716004e-05,
+        "peakW": 0.0004772314077920077,
+        "peakAzimuth": 137,
+        "peakRadial": 22,
+        "different": 32580
+      },
+      "change": {
+        "maeW": 1.939657829115463e-07,
+        "rmsW": 4.2070500049399087e-08,
+        "peakW": 5.93639626986878e-05,
+        "deltaW": 0.001000499005371679
+      },
+      "maeNotWorse": false,
+      "absolutePowerNotWorse": false
+    },
+    "tight10": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": -0.0008399721429266853,
+        "maeW": 3.3654984577825445e-05,
+        "rmsW": 5.658123839750365e-05,
+        "peakW": 0.00039840897312758096,
+        "peakAzimuth": 17,
+        "peakRadial": 16,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.00016052686244499327,
+        "maeW": 3.365247686538685e-05,
+        "rmsW": 5.666927541435886e-05,
+        "peakW": 0.00043669339319273525,
+        "peakAzimuth": 129,
+        "peakRadial": 17,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -2.507712438596624e-09,
+        "rmsW": 8.803701685521472e-08,
+        "peakW": 3.828442006515429e-05,
+        "deltaW": 0.0010004990053716785
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": true
+    },
+    "tight12": {
+      "sourceStage": "fixed",
+      "before": {
+        "count": 32580,
+        "deltaW": 0.0003932101570828569,
+        "maeW": 3.3975797637441725e-05,
+        "rmsW": 5.735226246011097e-05,
+        "peakW": 0.0004866884315441822,
+        "peakAzimuth": 101,
+        "peakRadial": 18,
+        "different": 32580
+      },
+      "after": {
+        "count": 32580,
+        "deltaW": 0.0013937091624545376,
+        "maeW": 3.364398157937615e-05,
+        "rmsW": 5.6791055645788784e-05,
+        "peakW": 0.00042201558815999833,
+        "peakAzimuth": 37,
+        "peakRadial": 17,
+        "different": 32580
+      },
+      "change": {
+        "maeW": -3.3181605806557174e-07,
+        "rmsW": -5.612068143221886e-07,
+        "peakW": -6.467284338418388e-05,
+        "deltaW": 0.0010004990053716807
+      },
+      "maeNotWorse": true,
+      "absolutePowerNotWorse": false
+    }
+  },
+  "scatteringOffIdentical": true,
+  "controlEqualsAfterExcludingDllHash": true
+}

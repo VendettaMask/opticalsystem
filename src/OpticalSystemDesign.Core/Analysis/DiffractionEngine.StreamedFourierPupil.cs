@@ -6,7 +6,11 @@ using OpticalSystemDesign.Core.Services;
 namespace OpticalSystemDesign.Core.Analysis;
 
 public sealed record StreamedFourierPupilDiagnostics(int LogicalTransformSize, int RowsPerTraceBatch,
-    long TracedNodes, long TransmittedNodes, long EstimatedButterflies, long FourierWorkingCells);
+    long TracedNodes, long TransmittedNodes, long EstimatedButterflies, long FourierWorkingCells)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public long ReusedNodes { get; init; }
+}
 
 public static partial class DiffractionEngine
 {
@@ -137,7 +141,8 @@ public static partial class DiffractionEngine
     private static StreamedPupilTrace TraceStreamedPupil(Optic optic, (double Hx, double Hy) field,
         Wavelength wavelength, StreamedPupilPlan source, string analysis, bool useLaunchAmplitude,
         Action<IReadOnlyList<(int Row, Complex[] Pupil)>> acceptRows, bool transpose = false,
-        WavefrontReferenceSphere? referenceSphere = null, Wavelength? referenceWavelength = null)
+        WavefrontReferenceSphere? referenceSphere = null, Wavelength? referenceWavelength = null,
+        StreamedRawPupilRow[]? retain = null, StreamedRawPupilRow[]? reuse = null)
     {
         var (x, y, rowWindows, rowsPerBatch, _, _) = source;
         var count = x.Length;
@@ -155,10 +160,17 @@ public static partial class DiffractionEngine
         {
             ComputationCancellation.ThrowIfCancellationRequested();
             var rowCount = Math.Min(rowsPerBatch, count - first);
-            var rows = Enumerable.Range(0, rowCount).Select(_ => new StreamedRawPupilRow(count)).ToArray();
-            var samples = new List<PupilSample>(rowCount * count);
+            var rows = new StreamedRawPupilRow[rowCount];
+            var samples = new List<PupilSample>(reuse is null ? rowCount * count : 0);
             for (var row = 0; row < rowCount; row++)
             {
+                if (reuse is not null)
+                {
+                    rows[row] = reuse[first + row];
+                    continue;
+                }
+                rows[row] = new StreamedRawPupilRow(count);
+                if (retain is not null) retain[first + row] = rows[row];
                 var (left, end) = rowWindows[first + row];
                 for (var column = left; column < end; column++)
                     samples.Add(transpose ? new(y[first + row], x[column], 1) : new(x[column], y[first + row], 1));

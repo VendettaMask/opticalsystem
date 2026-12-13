@@ -1,0 +1,414 @@
+{
+  "version": [
+    26,
+    1
+  ],
+  "sha": "e93f9764dcd368d33f76f17fb719ac3164d40fb421ba43142b08a6b0a6baac4f",
+  "cases": {
+    "original": {
+      "parameters": null,
+      "loaded": [
+        1,
+        15,
+        24.0,
+        24.0,
+        -10.0,
+        0.0,
+        10.0,
+        0.0,
+        2,
+        13245761
+      ],
+      "sample": {
+        "key": "original",
+        "configured": 100000,
+        "launched": 128,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "6": {
+            "width": 40,
+            "height": 40,
+            "power": 0.6171875000000001
+          },
+          "7": {
+            "width": 40,
+            "height": 40,
+            "power": 0.09375000000000001
+          },
+          "8": {
+            "width": 40,
+            "height": 40,
+            "power": 0.27343750000000006
+          }
+        },
+        "rays": 128
+      }
+    },
+    "row": {
+      "parameters": [
+        4,
+        3,
+        24,
+        24,
+        -7,
+        3,
+        11,
+        0,
+        0,
+        11
+      ],
+      "loaded": [
+        4,
+        3,
+        24.0,
+        24.0,
+        -7.0,
+        3.0,
+        11.0,
+        0.0,
+        0,
+        11
+      ],
+      "sample": {
+        "key": "row",
+        "configured": 100000,
+        "launched": 128,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "6": {
+            "width": 40,
+            "height": 40,
+            "power": 0.18750000000000003
+          },
+          "7": {
+            "width": 40,
+            "height": 40,
+            "power": 0.28906250000000006
+          },
+          "8": {
+            "width": 40,
+            "height": 40,
+            "power": 0.23437500000000003
+          }
+        },
+        "rays": 128
+      }
+    },
+    "column": {
+      "parameters": [
+        4,
+        3,
+        24,
+        24,
+        -7,
+        3,
+        11,
+        0,
+        1,
+        65
+      ],
+      "loaded": [
+        4,
+        3,
+        24.0,
+        24.0,
+        -7.0,
+        3.0,
+        11.0,
+        0.0,
+        1,
+        65
+      ],
+      "sample": {
+        "key": "column",
+        "configured": 100000,
+        "launched": 128,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "6": {
+            "width": 40,
+            "height": 40,
+            "power": 0.38281250000000006
+          },
+          "7": {
+            "width": 40,
+            "height": 40,
+            "power": 0.10156250000000001
+          },
+          "8": {
+            "width": 40,
+            "height": 40,
+            "power": 0.14843750000000003
+          }
+        },
+        "rays": 128
+      }
+    },
+    "pixel": {
+      "parameters": [
+        4,
+        3,
+        24,
+        24,
+        -7,
+        3,
+        11,
+        0,
+        2,
+        362135
+      ],
+      "loaded": [
+        4,
+        3,
+        24.0,
+        24.0,
+        -7.0,
+        3.0,
+        11.0,
+        0.0,
+        2,
+        362135
+      ],
+      "sample": {
+        "key": "pixel",
+        "configured": 100000,
+        "launched": 128,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "6": {
+            "width": 40,
+            "height": 40,
+            "power": 0.23437500000000003
+          },
+          "7": {
+            "width": 40,
+            "height": 40,
+            "power": 0.12500000000000003
+          },
+          "8": {
+            "width": 40,
+            "height": 40,
+            "power": 0.20312500000000003
+          }
+        },
+        "rays": 128
+      }
+    },
+    "flat0": {
+      "parameters": [
+        1,
+        1,
+        24,
+        24,
+        9,
+        13,
+        -5,
+        0,
+        2,
+        0
+      ],
+      "loaded": [
+        1,
+        1,
+        24.0,
+        24.0,
+        9.0,
+        13.0,
+        -5.0,
+        0.0,
+        2,
+        0
+      ],
+      "sample": {
+        "key": "flat0",
+        "configured": 100000,
+        "launched": 8,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "6": {
+            "width": 40,
+            "height": 40,
+            "power": 1.0000000000000002
+          },
+          "7": {
+            "width": 40,
+            "height": 40,
+            "power": 0.0
+          },
+          "8": {
+            "width": 40,
+            "height": 40,
+            "power": 0.0
+          }
+        },
+        "rays": 8
+      }
+    },
+    "flat90": {
+      "parameters": [
+        1,
+        1,
+        24,
+        24,
+        9,
+        13,
+        -5,
+        90,
+        2,
+        0
+      ],
+      "loaded": [
+        1,
+        1,
+        24.0,
+        24.0,
+        9.0,
+        13.0,
+        -5.0,
+        90.0,
+        2,
+        0
+      ],
+      "sample": {
+        "key": "flat90",
+        "configured": 100000,
+        "launched": 8,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "6": {
+            "width": 40,
+            "height": 40,
+            "power": 0.0
+          },
+          "7": {
+            "width": 40,
+            "height": 40,
+            "power": 0.0
+          },
+          "8": {
+            "width": 40,
+            "height": 40,
+            "power": 0.0
+          }
+        },
+        "rays": 8
+      }
+    },
+    "flat35": {
+      "parameters": [
+        1,
+        1,
+        24,
+        24,
+        9,
+        13,
+        -5,
+        35,
+        2,
+        0
+      ],
+      "loaded": [
+        1,
+        1,
+        24.0,
+        24.0,
+        9.0,
+        13.0,
+        -5.0,
+        35.0,
+        2,
+        0
+      ],
+      "sample": {
+        "key": "flat35",
+        "configured": 100000,
+        "launched": 8,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "6": {
+            "width": 40,
+            "height": 40,
+            "power": 0.12500000000000003
+          },
+          "7": {
+            "width": 40,
+            "height": 40,
+            "power": 0.0
+          },
+          "8": {
+            "width": 40,
+            "height": 40,
+            "power": 0.0
+          }
+        },
+        "rays": 8
+      }
+    },
+    "flatm15": {
+      "parameters": [
+        1,
+        1,
+        24,
+        24,
+        9,
+        13,
+        -5,
+        -15,
+        2,
+        0
+      ],
+      "loaded": [
+        1,
+        1,
+        24.0,
+        24.0,
+        9.0,
+        13.0,
+        -5.0,
+        -15.0,
+        2,
+        0
+      ],
+      "sample": {
+        "key": "flatm15",
+        "configured": 100000,
+        "launched": 8,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {
+          "6": {
+            "width": 40,
+            "height": 40,
+            "power": 0.3750000000000001
+          },
+          "7": {
+            "width": 40,
+            "height": 40,
+            "power": 0.0
+          },
+          "8": {
+            "width": 40,
+            "height": 40,
+            "power": 0.0
+          }
+        },
+        "rays": 8
+      }
+    }
+  }
+}

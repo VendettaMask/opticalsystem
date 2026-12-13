@@ -1,0 +1,99 @@
+{
+  "version": [
+    26,
+    1
+  ],
+  "sha": "4bd31577ec3ffd4def9fd8f1f87158cee3b1d930ecb8decbdad8ded55ef3ace1",
+  "cases": {
+    "repeat8": {
+      "distance": 1e-08,
+      "properties": {
+        "GlueDistanceInLensUnits": 1e-08,
+        "MaximumIntersectionsPerRay": 100,
+        "MaximumNestedTouchingObjects": 10,
+        "MaximumSegmentsPerRay": 5000,
+        "MaximumSourceFileRaysInMemory": 1000000,
+        "MinimumAbsoluteRayIntensity": 0.0,
+        "MinimumRelativeRayIntensity": 1e-06,
+        "MissedRayDrawDistanceInLensUnits": 0.0,
+        "RetraceSourceRaysUponFileOpen": true,
+        "SimpleRaySplitting": false
+      },
+      "inputHash": "608f677a199a16920ee4c86afe490031cb2141103ff88c77699ac4d5bb836623",
+      "measurement": {
+        "key": "repeat8",
+        "count": 1000000,
+        "errorPower": 0.000681703560357173,
+        "threshold": 6.192688100376903e-06,
+        "progress": 100,
+        "sourcePower": 10.0,
+        "ignoreErrors": true,
+        "saveRays": true,
+        "filter": "",
+        "success": true,
+        "error": "None",
+        "seconds": 7.121267099999386,
+        "size": 4461153528,
+        "head": [
+          2005,
+          5000,
+          13
+        ],
+        "detectorPower": 9.56162361503978
+      },
+      "segments": {
+        "rayCount": 1000000,
+        "segments": 18571473,
+        "seconds": 5.977875200002018,
+        "errorCount": 335,
+        "errorPower": 0.0006817048403019361,
+        "powerWithinOriginalTolerance": false
+      }
+    },
+    "repeat10": {
+      "distance": 1e-10,
+      "properties": {
+        "GlueDistanceInLensUnits": 1e-10,
+        "MaximumIntersectionsPerRay": 100,
+        "MaximumNestedTouchingObjects": 10,
+        "MaximumSegmentsPerRay": 5000,
+        "MaximumSourceFileRaysInMemory": 1000000,
+        "MinimumAbsoluteRayIntensity": 0.0,
+        "MinimumRelativeRayIntensity": 1e-06,
+        "MissedRayDrawDistanceInLensUnits": 0.0,
+        "RetraceSourceRaysUponFileOpen": true,
+        "SimpleRaySplitting": false
+      },
+      "inputHash": "fedb656729c5b71253beffed7e8e803cb6085e895db423552516c8ae07ad72c1",
+      "measurement": {
+        "key": "repeat10",
+        "count": 1000000,
+        "errorPower": 5.010590804495421e-05,
+        "threshold": 6.190603531306137e-06,
+        "progress": 100,
+        "sourcePower": 10.0,
+        "ignoreErrors": true,
+        "saveRays": true,
+        "filter": "",
+        "success": true,
+        "error": "None",
+        "seconds": 8.590073999999731,
+        "size": 4462881288,
+        "head": [
+          2005,
+          5000,
+          36
+        ],
+        "detectorPower": 9.562640573580097
+      },
+      "segments": {
+        "rayCount": 1000000,
+        "segments": 18578672,
+        "seconds": 3.3450326999991375,
+        "errorCount": 56,
+        "errorPower": 5.0107465955091636e-05,
+        "powerWithinOriginalTolerance": false
+      }
+    }
+  }
+}

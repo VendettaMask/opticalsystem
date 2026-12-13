@@ -1,0 +1,332 @@
+{
+  "Binocular_System": {
+    "total": 921600,
+    "peak": 111,
+    "mae": 0.795458984375,
+    "pixelsAtLeast64": 76,
+    "channelsAtLeast64": 76,
+    "groups": {
+      "61 B blank": {
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 1,
+        "maximum": 76
+      },
+      "62 B blank": {
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 1,
+        "maximum": 73
+      },
+      "63 B blank": {
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 1,
+        "maximum": 70
+      },
+      "64 B blank": {
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 1,
+        "maximum": 68
+      },
+      "65 B blank": {
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 1,
+        "maximum": 67
+      },
+      "66 B blank": {
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 1,
+        "maximum": 66
+      },
+      "572 B blank": {
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 1,
+        "maximum": 71
+      },
+      "573 B blank": {
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 1,
+        "maximum": 70
+      },
+      "574 B blank": {
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 1,
+        "maximum": 71
+      },
+      "575 B blank": {
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 1,
+        "maximum": 72
+      },
+      "576 B blank": {
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 1,
+        "maximum": 74
+      },
+      "577 B blank": {
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 1,
+        "maximum": 77
+      },
+      "578 B blank": {
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 1,
+        "maximum": 80
+      },
+      "638 G blank": {
+        "rows": [
+          [
+            139,
+            155
+          ]
+        ],
+        "count": 17,
+        "maximum": 81
+      },
+      "638 B live": {
+        "rows": [
+          [
+            212,
+            217
+          ]
+        ],
+        "count": 6,
+        "maximum": 69
+      },
+      "638 B blank": {
+        "rows": [
+          [
+            218,
+            254
+          ],
+          [
+            261,
+            261
+          ]
+        ],
+        "count": 38,
+        "maximum": 111
+      },
+      "218 B live": {
+        "rows": [
+          [
+            479,
+            479
+          ]
+        ],
+        "count": 1,
+        "maximum": 83
+      },
+      "421 B live": {
+        "rows": [
+          [
+            479,
+            479
+          ]
+        ],
+        "count": 1,
+        "maximum": 80
+      }
+    },
+    "secondFromRight": [
+      {
+        "channel": "R",
+        "dark": [
+          [
+            144,
+            161
+          ],
+          [
+            318,
+            336
+          ]
+        ],
+        "darkCount": 37,
+        "darkPeak": 61,
+        "predicted": [
+          [
+            143,
+            162
+          ],
+          [
+            317,
+            336
+          ]
+        ],
+        "different": 3
+      },
+      {
+        "channel": "G",
+        "dark": [
+          [
+            139,
+            155
+          ],
+          [
+            325,
+            340
+          ]
+        ],
+        "darkCount": 33,
+        "darkPeak": 81,
+        "predicted": [
+          [
+            139,
+            156
+          ],
+          [
+            323,
+            340
+          ]
+        ],
+        "different": 3
+      },
+      {
+        "channel": "B",
+        "dark": [
+          [
+            218,
+            261
+          ]
+        ],
+        "darkCount": 44,
+        "darkPeak": 111,
+        "predicted": [
+          [
+            218,
+            261
+          ]
+        ],
+        "different": 0
+      }
+    ]
+  },
+  "Beam Expander": {
+    "total": 921600,
+    "peak": 76,
+    "mae": 0.44543294270833333,
+    "pixelsAtLeast64": 56,
+    "channelsAtLeast64": 56,
+    "groups": {
+      "639 R live": {
+        "rows": [
+          [
+            413,
+            432
+          ],
+          [
+            439,
+            473
+          ],
+          [
+            475,
+            475
+          ]
+        ],
+        "count": 56,
+        "maximum": 76
+      }
+    },
+    "secondFromRight": [
+      {
+        "channel": "R",
+        "dark": [],
+        "darkCount": 0,
+        "darkPeak": 0,
+        "predicted": [],
+        "different": 0
+      },
+      {
+        "channel": "G",
+        "dark": [],
+        "darkCount": 0,
+        "darkPeak": 0,
+        "predicted": [],
+        "different": 0
+      },
+      {
+        "channel": "B",
+        "dark": [],
+        "darkCount": 0,
+        "darkPeak": 0,
+        "predicted": [],
+        "different": 0
+      }
+    ]
+  },
+  "controls": {
+    "rows": 770,
+    "actual": 132,
+    "predicted": 20,
+    "different": 116
+  },
+  "boundaries": {
+    "rows": 372,
+    "actual": 84,
+    "predicted": 36,
+    "different": 76
+  }
+}

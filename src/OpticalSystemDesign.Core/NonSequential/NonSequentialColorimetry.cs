@@ -128,6 +128,13 @@ public static class NonSequentialColorimetry
         foreach (var band in frame.PowerByWavelength)
         {
             if (wavelengthNumber != 0 && wavelengthNumber != band.Key) continue;
+            if (band.Key == 0)
+            {
+                if (frame.ContinuousTristimulus is not { } continuous || continuous.Count != xyz.Length)
+                    throw new InvalidDataException("Continuous wavelengths require spectral color data.");
+                for (var i = 0; i < xyz.Length; ++i) xyz[i] += continuous[i];
+                continue;
+            }
             var response = Response(document.Wavelengths[band.Key - 1].Nanometers);
             for (var i = 0; i < band.Value.Count; i++) { xyz[3 * i] += band.Value[i] * response.X; xyz[3 * i + 1] += band.Value[i] * response.Y; xyz[3 * i + 2] += band.Value[i] * response.Z; }
         }

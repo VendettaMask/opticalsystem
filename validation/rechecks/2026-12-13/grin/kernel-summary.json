@@ -1,0 +1,60 @@
+{
+  "pointCount": 262144,
+  "rayCount": 484,
+  "evaluations": 976153,
+  "fields": "6CEA467F29F0EE4A03043903D5D6D20AB9D2DDCFFE02BDF20DFE69C15EBDAC2F",
+  "paths": "945CF4FEF0D4BA2F5938F7DA2463D856BA91D5C62AF7CF4BC44FEA21DA26161B",
+  "medians": [
+    {
+      "stage": "before",
+      "msField": 41.7747,
+      "msPath": 152.7931
+    },
+    {
+      "stage": "packed",
+      "msField": 37.6336,
+      "msPath": 148.1565
+    },
+    {
+      "stage": "vectors",
+      "msField": 38.6576,
+      "msPath": 142.3034
+    },
+    {
+      "stage": "rk",
+      "msField": 33.8492,
+      "msPath": 122.9081
+    },
+    {
+      "stage": "query",
+      "msField": 30.5503,
+      "msPath": 106.3577
+    },
+    {
+      "stage": "scalar",
+      "msField": 48.5182,
+      "msPath": 187.8345
+    }
+  ],
+  "equalTrials": 13,
+  "original": {
+    "attempt": 499,
+    "seconds": 994.0083221,
+    "rays": 23508928,
+    "cpus": 12
+  },
+  "candidate": {
+    "attempt": 499,
+    "seconds": 584.3559323,
+    "rays": 23508928,
+    "cpus": 12
+  },
+  "pairedRays": 144.0,
+  "pairedPoints": 2558.0,
+  "originalCore": "AF246C5BD8A99D4E7000C87512A0F6453DEC03789260CEB815983054EBBEF890",
+  "candidateCore": "ADFF1F571998672481F70281804BDBBA4CC11A0102451D160123F6B892E7B307",
+  "retainedSha": "6E0453A493C06D090D7D53E9B090F5CA469265CAB1C47F4F812016CAA832C357",
+  "sameFinalReport": true,
+  "cancelled": false,
+  "validatedWithin900s": true
+}

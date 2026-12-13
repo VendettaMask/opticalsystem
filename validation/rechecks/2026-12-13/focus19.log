@@ -1,0 +1,61 @@
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:22.74]     OpticalSystemDesign.Tests.NonSequentialColorFringesTests.AllOriginalExamplesRemainLosslessAndUnknownActivePhysicsStaysBlocked [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialColorFringesTests.AllOriginalExamplesRemainLosslessAndUnknownActivePhysicsStaysBlocked [6 s]
+  错误消息:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialColorFringesTests.AllOriginalExamplesRemainLosslessAndUnknownActivePhysicsStaysBlocked() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialColorFringesTests.cs:line 98
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:24.59]     OpticalSystemDesign.Tests.HuygensPlanarIntegrationTests.CapturedOffAxisScalarPsfMatchesNativeTangentGrid(name: "psf/field2-gaussian-linear", hy: -0.70666666666666667, centroid: False, factor: 512) [FAIL]
+  失败 OpticalSystemDesign.Tests.HuygensPlanarIntegrationTests.CapturedOffAxisScalarPsfMatchesNativeTangentGrid(name: "psf/field2-gaussian-linear", hy: -0.70666666666666667, centroid: False, factor: 512) [341 ms]
+  错误消息:
+   psf/field2-gaussian-linear: maximum absolute error 0.03567946346356965
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.HuygensPlanarIntegrationTests.CapturedOffAxisScalarPsfMatchesNativeTangentGrid(String name, Double hy, Boolean centroid, Double factor) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\HuygensPlanarIntegrationTests.cs:line 43
+   at InvokeStub_HuygensPlanarIntegrationTests.CapturedOffAxisScalarPsfMatchesNativeTangentGrid(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:25.87]     OpticalSystemDesign.Tests.HuygensPlanarIntegrationTests.CapturedPlanarFieldsCloseAcrossLensesAndPupilIllumination(name: "ms-l7-gaussian512", factor: 512) [FAIL]
+  失败 OpticalSystemDesign.Tests.HuygensPlanarIntegrationTests.CapturedPlanarFieldsCloseAcrossLensesAndPupilIllumination(name: "ms-l7-gaussian512", factor: 512) [183 ms]
+  错误消息:
+   ms-l7-gaussian512: maximum absolute error 0.041142327819701174
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.HuygensPlanarIntegrationTests.CapturedPlanarFieldsCloseAcrossLensesAndPupilIllumination(String name, Double factor) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\HuygensPlanarIntegrationTests.cs:line 72
+   at InvokeStub_HuygensPlanarIntegrationTests.CapturedPlanarFieldsCloseAcrossLensesAndPupilIllumination(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:27.56]     OpticalSystemDesign.Tests.HuygensImplementationRepairTests.FocalPropagationPreservesIndexOverWavelengthAndOpticalPhase [FAIL]
+  失败 OpticalSystemDesign.Tests.HuygensImplementationRepairTests.FocalPropagationPreservesIndexOverWavelengthAndOpticalPhase [42 ms]
+  错误消息:
+   Assert.InRange() Failure: Value not in range
+Range:  (0 - 9.9999999999999995E-08)
+Actual: 0.53007745327063915
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.HuygensImplementationRepairTests.CheckIndexScaling(Boolean afocal) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\HuygensImplementationRepairTests.cs:line 152
+   at OpticalSystemDesign.Tests.HuygensImplementationRepairTests.FocalPropagationPreservesIndexOverWavelengthAndOpticalPhase() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\HuygensImplementationRepairTests.cs:line 26
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:04:44.62]     OpticalSystemDesign.Tests.NonSequentialBooleanScatterTestsUi.EditableProbabilityLivesOnTheParentGrating(locale: "en-US", label: "Face 1 Lambertian scatter probability per reflecte"···) [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialBooleanScatterTestsUi.EditableProbabilityLivesOnTheParentGrating(locale: "en-US", label: "Face 1 Lambertian scatter probability per reflecte"···) [880 ms]
+  错误消息:
+   Assert.Equal() Failure: Strings differ
+                                  ↓ (pos 25)
+Expected: ···"1 Lambertian scatter probability per refl"···
+Actual:   ···"1 Lambertian scattering probability per r"···
+                                  ↑ (pos 25)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialBooleanScatterTestsUi.<>c__DisplayClass0_0.<<EditableProbabilityLivesOnTheParentGrating>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialBooleanScatterTestsUi.cs:line 45
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialBooleanScatterTestsUi.EditableProbabilityLivesOnTheParentGrating(String locale, String label) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialBooleanScatterTestsUi.cs:line 27
+--- End of stack trace from previous location ---
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-13\focus19.trx
+
+失败!  - 失败:     5，通过:   920，已跳过:     0，总计:   925，持续时间: 4 m 45 s - OpticalSystemDesign.Tests.dll (net10.0)

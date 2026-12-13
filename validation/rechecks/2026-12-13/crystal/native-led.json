@@ -1,0 +1,197 @@
+{
+  "version": [
+    26,
+    1
+  ],
+  "cases": {
+    "simple": {
+      "file": "simple LXHL-BD01 LED model.ZMX",
+      "sha": "a165de009a1f6064bbafe1a703822b26ddcb4c7eb081beb9a16df64e2ee0ef2d",
+      "settings": [
+        100.0,
+        500.0,
+        0.0,
+        1e-06,
+        4.0,
+        1e-06,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1000000.0,
+        0.0,
+        2.0
+      ],
+      "ignoreErrors": false,
+      "original": {
+        "success": true,
+        "errors": 0.0,
+        "source": 27.0,
+        "message": "None",
+        "nx": 100,
+        "ny": 100,
+        "count": 1000000,
+        "waves": [
+          0.627
+        ],
+        "power": 26.825580000000336
+      },
+      "edited": {
+        "success": true,
+        "errors": 0.0,
+        "source": 27.0,
+        "message": "None",
+        "nx": 100,
+        "ny": 100,
+        "count": 1000000,
+        "waves": [
+          0.627
+        ],
+        "power": 26.924805000000124
+      },
+      "reopened": {
+        "success": true,
+        "errors": 0.0,
+        "source": 27.0,
+        "message": "None",
+        "nx": 100,
+        "ny": 100,
+        "count": 1000000,
+        "waves": [
+          0.627
+        ],
+        "power": 26.924805000000124
+      }
+    },
+    "led-strict": {
+      "file": "led_model.ZMX",
+      "sha": "4bd31577ec3ffd4def9fd8f1f87158cee3b1d930ecb8decbdad8ded55ef3ace1",
+      "settings": [
+        100.0,
+        5000.0,
+        0.0,
+        1e-06,
+        5.0,
+        1e-06,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1000000.0,
+        0.0,
+        2.0
+      ],
+      "ignoreErrors": false,
+      "original": {
+        "success": true,
+        "errors": 1.2126435786835759e-09,
+        "source": 10.0,
+        "message": "None",
+        "nx": 181,
+        "ny": 180,
+        "count": 1000000,
+        "waves": [
+          0.46,
+          0.57
+        ],
+        "power": 0.0034117438211581186
+      },
+      "edited": {
+        "success": true,
+        "errors": 8.68371836174814e-06,
+        "source": 10.0,
+        "message": "None",
+        "nx": 181,
+        "ny": 180,
+        "count": 1000000,
+        "waves": [
+          0.46,
+          0.57
+        ],
+        "power": 0.0024293102601185457
+      },
+      "reopened": {
+        "success": true,
+        "errors": 3.439003037781971e-06,
+        "source": 10.0,
+        "message": "None",
+        "nx": 181,
+        "ny": 180,
+        "count": 1000000,
+        "waves": [
+          0.46,
+          0.57
+        ],
+        "power": 0.0005377707308662327
+      }
+    },
+    "led": {
+      "file": "led_model.ZMX",
+      "sha": "4bd31577ec3ffd4def9fd8f1f87158cee3b1d930ecb8decbdad8ded55ef3ace1",
+      "settings": [
+        100.0,
+        5000.0,
+        0.0,
+        1e-06,
+        5.0,
+        1e-06,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1000000.0,
+        0.0,
+        2.0
+      ],
+      "ignoreErrors": true,
+      "original": {
+        "success": true,
+        "errors": 0.007059136031085352,
+        "source": 10.0,
+        "message": "None",
+        "nx": 181,
+        "ny": 180,
+        "count": 1000000,
+        "waves": [
+          0.46,
+          0.57
+        ],
+        "power": 9.554295210980149
+      },
+      "edited": {
+        "success": true,
+        "errors": 0.006602307529307431,
+        "source": 10.0,
+        "message": "None",
+        "nx": 181,
+        "ny": 180,
+        "count": 1000000,
+        "waves": [
+          0.46,
+          0.57
+        ],
+        "power": 9.555337062930436
+      },
+      "reopened": {
+        "success": true,
+        "errors": 0.00665395017599226,
+        "source": 10.0,
+        "message": "None",
+        "nx": 181,
+        "ny": 180,
+        "count": 1000000,
+        "waves": [
+          0.46,
+          0.57
+        ],
+        "power": 9.556345585789026
+      }
+    }
+  }
+}

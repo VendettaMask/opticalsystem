@@ -1,0 +1,132 @@
+{
+  "detector": {
+    "steps": 16,
+    "bin": 29,
+    "ranges": {
+      "closureW": [
+        -2.556732603409273e-12,
+        2.5568436257117355e-12
+      ],
+      "scalar": [
+        1.0,
+        1.0
+      ],
+      "field": [
+        0.9999999999974432,
+        1.0000000000025568
+      ],
+      "xy": [
+        0.9878034502217842,
+        0.9878034502268352
+      ]
+    },
+    "lowerBoundXY": 2.525535336417306e-12,
+    "maxAbs": {
+      "scalarVsLast": 0.0,
+      "fieldVsXYZ": 2.220446049250313e-16,
+      "xyVsXplusY": 2.220446049250313e-16,
+      "componentVsField": 2.220446049250313e-16,
+      "componentVsInitial": 2.5256463587197686e-12,
+      "normFractionVsInitial": 3.3306690738754696e-16,
+      "positionDrift": 4.124295487574583e-15
+    }
+  },
+  "led": {
+    "60": {
+      "steps": 16,
+      "step0VsOld": 7.549516567451064e-15,
+      "step0DirectionVsOld": 3.248725804797705e-14,
+      "ranges": {
+        "firstClosure": [
+          -2.4378277174719187e-12,
+          2.4378277174719187e-12
+        ],
+        "lastClosure": [
+          -1.0700329511337259e-12,
+          -1.0695888619238758e-12
+        ],
+        "scalarVsCore": [
+          -2.275291066666796e-12,
+          2.2892798767770728e-12
+        ]
+      },
+      "lowerBoundLast": 2.2822854717219343e-12,
+      "priorSweepLowerBound": 2.3920865288573623e-12,
+      "secondClosure": null,
+      "maxAbs": {
+        "transferChange": 1.1102230246251565e-15,
+        "liveVsScalar": 0.0,
+        "lastFluxChangeAfterFirstFieldRatio": 1.1102230246251565e-15,
+        "positionChange": 4.884981308350689e-15,
+        "directionChange": 2.7755575615628914e-16,
+        "fluxResidualAfterFieldGains": 7.438494264988549e-15
+      }
+    },
+    "120": {
+      "steps": 16,
+      "step0VsOld": -5.88418203051333e-15,
+      "step0DirectionVsOld": 4.1919888233739645e-14,
+      "ranges": {
+        "firstClosure": [
+          -1.6331380692236053e-13,
+          1.638689184346731e-13
+        ],
+        "lastClosure": [
+          1.212363542890671e-12,
+          1.2126966097980585e-12
+        ],
+        "scalarVsCore": [
+          -2.231437257194102e-12,
+          -1.959876705370789e-12
+        ]
+      },
+      "lowerBoundLast": 1.3578027591165664e-13,
+      "priorSweepLowerBound": 2.175037927543144e-12,
+      "secondClosure": [
+        -2.4104052087636774e-12,
+        -2.41007214185629e-12
+      ],
+      "maxAbs": {
+        "transferChange": 4.218847493575595e-15,
+        "liveVsScalar": 0.0,
+        "lastFluxChangeAfterFirstFieldRatio": 3.885780586188048e-15,
+        "positionChange": 5.750740934795086e-14,
+        "directionChange": 1.2639975680773402e-14,
+        "fluxResidualAfterFieldGains": 1.0880185641326534e-14
+      }
+    },
+    "150": {
+      "steps": 16,
+      "step0VsOld": -6.661338147750939e-16,
+      "step0DirectionVsOld": 4.878890208464721e-14,
+      "ranges": {
+        "firstClosure": [
+          -1.5720758028692217e-13,
+          1.574296248918472e-13
+        ],
+        "lastClosure": [
+          6.531442053869796e-13,
+          6.535882945968297e-13
+        ],
+        "scalarVsCore": [
+          1.79045667181299e-12,
+          2.068012427969279e-12
+        ]
+      },
+      "lowerBoundLast": 1.3877787807814457e-13,
+      "priorSweepLowerBound": 2.3462343179403433e-12,
+      "secondClosure": [
+        2.016498079626672e-12,
+        2.0170531911389844e-12
+      ],
+      "maxAbs": {
+        "transferChange": 5.551115123125783e-16,
+        "liveVsScalar": 0.0,
+        "lastFluxChangeAfterFirstFieldRatio": 8.881784197001252e-16,
+        "positionChange": 3.398660884039281e-14,
+        "directionChange": 5.184352219119618e-15,
+        "fluxResidualAfterFieldGains": 9.992007221626409e-16
+      }
+    }
+  }
+}

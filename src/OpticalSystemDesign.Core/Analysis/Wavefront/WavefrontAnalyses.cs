@@ -199,7 +199,7 @@ public sealed class WavefrontAnalysis : BaseAnalysis
             ["ImageSpaceAfocal"] = wavefront.ImageSpaceAfocal,
             ["PupilDiameterMillimeters"] = wavefront.ImageSpaceAfocal
                 ? wavefront.AfocalPupilDiameterMillimeters
-                : Math.Abs(analysisOptic.Paraxial.EstimateExitPupilDiameter(wavelength.Micrometers)),
+                : FinitePencilPupil.Measure(analysisOptic, wavelength.Micrometers)?.Diameter ?? Math.Abs(analysisOptic.Paraxial.EstimateExitPupilDiameter(wavelength.Micrometers)),
             ["FieldHx"] = field.Hx,
             ["FieldHy"] = field.Hy,
             ["WavelengthMicrometers"] = wavelength.Micrometers,

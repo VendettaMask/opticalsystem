@@ -1,0 +1,55 @@
+Angle sweep absolute maxima {'nativeMinusProjected': 4.0376043070056156e-07, 'nativeMinusInterpolatedKnots': 1.942890293094024e-16, 'nativeMinusTrial': 0.04254627245896682, 'RsDifference': 8.260059303211165e-13}
+{
+  "referenceSha256": "080e62169310b46927d7bd66b3186e4d979647d5546ad764823783b338460bc3",
+  "catalogSha256": "66f2ae9ec6cdbd5631a5405b8038b21d29c71761c14d4821c3629dd6ece7f2a1",
+  "reflectance": 0.9433159610260338,
+  "tis": 0.1422462597133879,
+  "nativeTis": 0.14224650982231932,
+  "difference": 2.5010893142662916e-07,
+  "quadrature512": [
+    0.8091396297848105,
+    0.10061370371830851
+  ],
+  "quadrature1024": [
+    0.8091396297848105,
+    0.10061370371905698
+  ],
+  "detectors": [
+    {
+      "objectNumber": 3,
+      "width": 1,
+      "height": 1,
+      "native": 0.8091230790768922,
+      "product": 0.809138912602592,
+      "expectation": 0.8091396297848105,
+      "difference": 1.5833525699782136e-05,
+      "nativeMinusExpectation": -1.6550707918283614e-05,
+      "productMinusExpectation": -7.171822185014776e-07,
+      "maximumPixelAbs": 1.5833525699782136e-05,
+      "x": 0,
+      "y": 0,
+      "nativeAtPeak": 0.8091230790768922,
+      "productAtPeak": 0.809138912602592,
+      "meanAbs": 1.5833525699782136e-05,
+      "rms": 1.5833525699782136e-05
+    },
+    {
+      "objectNumber": 4,
+      "width": 120,
+      "height": 120,
+      "native": 0.1005747364714048,
+      "product": 0.10070935123879764,
+      "expectation": 0.10061370371905698,
+      "difference": 0.00013461476739283496,
+      "nativeMinusExpectation": -3.8967247652177406e-05,
+      "productMinusExpectation": 9.564751974065755e-05,
+      "maximumPixelAbs": 8.5011003047798e-06,
+      "x": 58,
+      "y": 58,
+      "nativeAtPeak": 0.00010888233434769603,
+      "productAtPeak": 0.00011738343465247583,
+      "meanAbs": 3.907767484904978e-07,
+      "rms": 6.234713681800528e-07
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "file": "Tabular BSDF scattering surface.ZMX",
+    "detector": 3,
+    "sourceRays": 1000000,
+    "branches": 6000000,
+    "nativeWatts": 0.1282748532171417,
+    "actualWatts": 0.12883508330438956,
+    "deltaWatts": 0.0005602300872478705,
+    "cells": 40000,
+    "meanAbsWatts": 1.8972862792474252e-07,
+    "maxAbsWatts": 7.962706792194137e-06,
+    "xy": [
+      100,
+      140
+    ],
+    "pairedRandomRays": false
+  },
+  {
+    "file": "Tabular BSDF scattering surface with Importance Sampling.ZMX",
+    "detector": 3,
+    "sourceRays": 1000000,
+    "branches": 7000000,
+    "nativeWatts": 7.933158002584246e-06,
+    "actualWatts": 7.933081955234391e-06,
+    "deltaWatts": -7.604734985451004e-11,
+    "cells": 40000,
+    "meanAbsWatts": 1.4150499293008823e-11,
+    "maxAbsWatts": 3.323969774104013e-10,
+    "xy": [
+      76,
+      69
+    ],
+    "pairedRandomRays": false
+  },
+  {
+    "file": "Tabular BSDF scattering surface with Importance Sampling.ZMX",
+    "detector": 4,
+    "sourceRays": 1000000,
+    "branches": 7000000,
+    "nativeWatts": 1.1283705852432344e-05,
+    "actualWatts": 1.1283591421332013e-05,
+    "deltaWatts": -1.1443110033078656e-10,
+    "cells": 40000,
+    "meanAbsWatts": 2.092814687042797e-11,
+    "maxAbsWatts": 4.926321417266585e-10,
+    "xy": [
+      103,
+      142
+    ],
+    "pairedRandomRays": false
+  },
+  {
+    "file": "Tabular BSDF scattering surface with Importance Sampling.ZMX",
+    "detector": 5,
+    "sourceRays": 1000000,
+    "branches": 7000000,
+    "nativeWatts": 3.628598445052129e-06,
+    "actualWatts": 3.628567739248785e-06,
+    "deltaWatts": -3.070580334414987e-11,
+    "cells": 40000,
+    "meanAbsWatts": 7.518521849528161e-12,
+    "maxAbsWatts": 1.2860506976621078e-10,
+    "xy": [
+      117,
+      127
+    ],
+    "pairedRandomRays": false
+  }
+]

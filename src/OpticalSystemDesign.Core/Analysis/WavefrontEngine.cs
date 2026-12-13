@@ -1,4 +1,5 @@
 using OpticalSystemDesign.Core.Backend;
+using OpticalSystemDesign.Core.Apodization;
 using OpticalSystemDesign.Core.Domain;
 using OpticalSystemDesign.Core.Geometries;
 using OpticalSystemDesign.Core.Rays;
@@ -239,10 +240,11 @@ public static partial class WavefrontEngine
 
     internal static WavefrontResult GenerateChiefRayBatch(Optic optic, (double Hx, double Hy) field,
         Wavelength wavelength, IReadOnlyList<PupilSample> samples, bool aimAtStop,
-        WavefrontReferenceSphere? referenceSphere = null, Wavelength? referenceWavelength = null) =>
+        WavefrontReferenceSphere? referenceSphere = null, Wavelength? referenceWavelength = null,
+        bool keepGeometricSupport = false, bool allowEmpty = true) =>
         GenerateChiefRay(optic, field, wavelength, samples, aimAtStop, referenceSphere: referenceSphere,
             referenceWavelength: referenceWavelength, allowGeometricReference: true,
-            useSystemFocalReference: false, allowEmptyGeometricPupil: true);
+            useSystemFocalReference: false, allowEmptyGeometricPupil: allowEmpty, keepGeometricSupport: keepGeometricSupport);
 
     public static WavefrontReferenceSphere CreateChiefRayReferenceSphere(
         Optic optic,
@@ -280,7 +282,7 @@ public static partial class WavefrontEngine
             ? ParabasalPupilEngine.ReferencePlaneDistance(optic, optic.Wavelengths.FirstOrDefault(w => w.IsPrimary)
                 ?? optic.Wavelengths.FirstOrDefault() ?? wavelength,
                 allowGeometricReference: allowGeometricReference && !usePolarization)
-            : optic.Paraxial.EstimateExitPupilLocation(wavelength.Micrometers);
+            : FinitePencilPupil.Distance(optic, wavelength.Micrometers);
         // The pupil datum is an image-local plane. The sphere passes through
         // the chosen chief's intersection with that plane, not its axial point;
         // a real off-axis chief need not pass through the paraxial pupil center.
@@ -325,7 +327,7 @@ public static partial class WavefrontEngine
         bool allowGeometricReference = false,
         bool phaseInclusiveAfocalReference = true,
         bool useSystemFocalReference = true,
-        bool allowEmptyGeometricPupil = false)
+        bool allowEmptyGeometricPupil = false, bool keepGeometricSupport = false)
     {
         var chiefBundle = optic.SequentialRayTracer.RayGenerator.GenerateGeneric(
             field.Hx,
@@ -420,9 +422,20 @@ public static partial class WavefrontEngine
             pupilSamples,
             aimAtStop,
             resolvedRealImageLaunch);
-        var finalSamples = TraceFinalSamples(optic, bundle, usePolarization);
+        // A Gaussian is positive throughout the aperture, even if its power
+        // underflows. Trace such launches as geometry only, retaining the
+        // original zero launch intensity for field and energy bookkeeping.
+        var traceBundle = bundle;
+        if (keepGeometricSupport && !usePolarization
+            && optic.Apodization is GaussianApodization or SuperGaussianApodization
+                or ZemaxApodization { Type: ZemaxApodizationType.Gaussian }
+            && bundle.Rays.Any(ray => ray.Intensity == 0))
+            traceBundle = RealRayBundle.CopyNormalized(bundle.Rays.Select(ray =>
+                ray.Intensity == 0 ? ray with { Intensity = 1 } : ray).ToArray());
+        var finalSamples = TraceFinalSamples(optic, traceBundle, usePolarization);
         if (geometricReferenceUsed && !allowEmptyGeometricPupil
-            && !finalSamples.Any(sample => sample is { Vignetted: false, Intensity: > 0 }))
+            && !finalSamples.Where((_, i) => bundle.Rays[i].Intensity > 0)
+                .Any(sample => sample is { Vignetted: false, Intensity: > 0 }))
             throw new AnalysisDataUnavailableException("Wavefront", "no transmitted pupil rays reached the image surface");
         var (ux, uy) = LaunchTiltDirection(optic, field, aimAtStop);
         var entrancePupilRadius = optic.Paraxial.EstimateEntrancePupilDiameter() / 2;
@@ -459,7 +472,8 @@ public static partial class WavefrontEngine
             var opdWaves = (referenceOpticalPath - opticalPath) / (wavelength.Micrometers * 1e-3);
             var t = imageIndex <= 1e-30 ? 0 : imagePath / imageIndex;
             var pupilPosition = ray.Position - (ray.Direction * t);
-            var intensity = ray.Intensity;
+            var geometryOnly = keepGeometricSupport && bundle.Rays[index].Intensity == 0;
+            var intensity = geometryOnly ? 0 : ray.Intensity;
             if (intensity <= 0)
             {
                 vignetted++;
@@ -474,7 +488,7 @@ public static partial class WavefrontEngine
                 opdWaves,
                 intensity,
                 ray.Direction.Z)
-            { LaunchIntensity = bundle.Rays[index].Intensity, ImageDirection = ray.Direction });
+            { LaunchIntensity = bundle.Rays[index].Intensity, ImageDirection = geometryOnly && ray.Vignetted ? null : ray.Direction });
         }
 
         return new WavefrontResult(

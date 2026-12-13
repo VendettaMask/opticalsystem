@@ -99,6 +99,25 @@ Polarization Pupil Map|PolarizationPupilMap
 Polarization Transmission|Transmission
 Polarization Phase Aberration|PhaseAberration
 Transmission Fan|TransmissionFan
+GRIN Profile|GrinProfile
+Paraxial Gaussian Beam Data|ParaxialGaussianBeam
+Fiber Coupling|FiberCouplingSettings
+Physical Optics Propagation|PhysicalOpticsPropagation
+Surface Sag Table|SagTable
+Surface Sag|SurfaceSag
+Surface Curvature|SurfaceCurvature
+Surface Slope|SurfaceSlope
+Surface Sag Cross Section|SurfaceSagCross
+Surface Curvature Cross Section|SurfaceCurvatureCross
+Surface Slope Cross Section|SurfaceSlopeCross
+Surface Phase|SurfacePhase
+Surface Phase Slope|SurfacePhaseSlope
+Surface Phase Cross Section|SurfacePhaseCross
+Surface Phase Slope Cross Section|SurfacePhaseSlopeCross
+Transmission vs. Wavelength|TransmissionvsWavelength
+Transmission vs. Angle|TransmissionvsAngle
+Reflection vs. Angle|ReflectionvsAngle
+Phase vs. Angle|PhasevsAngle
 Prescription Report|PrescriptionDataSettings|contract
 System Data Report|SystemData|contract
 Classified Data Report|
@@ -161,6 +180,9 @@ Classified Data Report|
                 "Image Simulation" or "Geometric Image Analysis" or "Geometric Bitmap Image Analysis" or "Light Source Analysis" or "Partially Coherent Image Analysis" or "Extended Diffraction Image Analysis" => ResultKind.Image,
                 "Jones Pupil" or "Polarization Pupil Map" => ResultKind.ComplexField,
                 "Polarization Ray Trace" or "Polarization Transmission" => ResultKind.TextReport,
+                "Surface Sag Table" or "Paraxial Gaussian Beam Data" or "Fiber Coupling" => ResultKind.TextReport,
+                "Physical Optics Propagation" or "Surface Sag" or "Surface Curvature" or "Surface Slope"
+                    or "Surface Phase" or "Surface Phase Slope" => ResultKind.Grid2D,
                 "RMS Field Map" or "Contrast Loss Map" or "Incoherent Irradiance" or "Foucault Analysis" or "Centroid Sphere Wavefront" or "Best Fit Sphere Wavefront"
                     or "FFT Surface MTF" or "FFT MTF Map" or "Huygens Surface MTF" or "Geometric MTF Map" => ResultKind.Grid2D,
                 _ => ResultKind.Series1D

@@ -1,0 +1,215 @@
+{
+  "originalFile": "Boolean Example 3-  a diffractive scattering Boolean object.ZMX",
+  "nativeFull": {
+    "rays": 1000000,
+    "scatter": true,
+    "success": true,
+    "errors": 0.0,
+    "message": "None",
+    "detectors": {
+      "5": 0.4628281243227945,
+      "6": 0.34774403745983307
+    }
+  },
+  "nativeControls": {
+    "original": {
+      "rays": 16,
+      "hits": 11,
+      "children": 33,
+      "scattered": 12,
+      "regular": 21,
+      "maxAbsWeightError": 6.620259895839808e-13,
+      "maxDirectionVectorError": 5.606351459942525e-16,
+      "minScatteredCosine": 0.09307068472092428,
+      "meanScatteredCosine": 0.6789967824592114
+    },
+    "child25": {
+      "rays": 16,
+      "hits": 11,
+      "children": 33,
+      "scattered": 9,
+      "regular": 24,
+      "maxAbsWeightError": 6.619704784327496e-13,
+      "maxDirectionVectorError": 5.585701844806365e-16,
+      "minScatteredCosine": 0.33803638234409267,
+      "meanScatteredCosine": 0.7213503862080851
+    },
+    "parent25": {
+      "rays": 16,
+      "hits": 11,
+      "children": 33,
+      "scattered": 7,
+      "regular": 26,
+      "maxAbsWeightError": 6.619704784327496e-13,
+      "maxDirectionVectorError": 5.606351459942525e-16,
+      "minScatteredCosine": 0.29067033318600166,
+      "meanScatteredCosine": 0.7125348513595654
+    },
+    "clearChild": {
+      "rays": 16,
+      "hits": 11,
+      "children": 33,
+      "scattered": 12,
+      "regular": 21,
+      "maxAbsWeightError": 6.622480341889059e-13,
+      "maxDirectionVectorError": 5.585701844806365e-16,
+      "minScatteredCosine": 0.14621511251158448,
+      "meanScatteredCosine": 0.6157068275717813
+    },
+    "clearParent": {
+      "deadRayErrors": 0.048500013826028546
+    },
+    "clearBoth": {
+      "deadRayErrors": 0.01616998113244133
+    },
+    "flag2": {
+      "rays": 16,
+      "hits": 11,
+      "children": 33,
+      "scattered": 14,
+      "regular": 19,
+      "maxAbsWeightError": 6.620259895839808e-13,
+      "maxDirectionVectorError": 5.564975606931872e-16,
+      "minScatteredCosine": 0.33544506270985786,
+      "meanScatteredCosine": 0.6310130681745971
+    },
+    "noScatter": {
+      "rays": 16,
+      "hits": 11,
+      "children": 33,
+      "scattered": 0,
+      "regular": 33,
+      "maxAbsWeightError": 6.618594561302871e-13,
+      "maxDirectionVectorError": 5.606351459942525e-16,
+      "minScatteredCosine": null,
+      "meanScatteredCosine": null
+    },
+    "count1": {
+      "rays": 64,
+      "hits": 35,
+      "children": 105,
+      "scattered": 48,
+      "regular": 57,
+      "maxAbsWeightError": 6.616929226765933e-13,
+      "maxDirectionVectorError": 6.684427777288335e-16,
+      "minScatteredCosine": 0.18750309931156814,
+      "meanScatteredCosine": 0.711307777535224
+    },
+    "count5": {
+      "rays": 64,
+      "hits": 35,
+      "children": 105,
+      "scattered": 43,
+      "regular": 62,
+      "maxAbsWeightError": 6.618039449790558e-13,
+      "maxDirectionVectorError": 6.684427777288335e-16,
+      "minScatteredCosine": 0.20808808136427895,
+      "meanScatteredCosine": 0.7360066096739195
+    },
+    "all": {
+      "rays": 64,
+      "hits": 35,
+      "children": 105,
+      "scattered": 105,
+      "regular": 0,
+      "maxAbsWeightError": 6.619704784327496e-13,
+      "maxDirectionVectorError": null,
+      "minScatteredCosine": 0.09366430973499151,
+      "meanScatteredCosine": 0.6979881099280095
+    },
+    "none": {
+      "rays": 64,
+      "hits": 35,
+      "children": 105,
+      "scattered": 0,
+      "regular": 105,
+      "maxAbsWeightError": 6.619704784327496e-13,
+      "maxDirectionVectorError": 6.684427777288335e-16,
+      "minScatteredCosine": null,
+      "meanScatteredCosine": null
+    },
+    "half": {
+      "rays": 64,
+      "hits": 35,
+      "children": 105,
+      "scattered": 42,
+      "regular": 63,
+      "maxAbsWeightError": 6.618039449790558e-13,
+      "maxDirectionVectorError": 6.684427777288335e-16,
+      "minScatteredCosine": 0.1702926142937435,
+      "meanScatteredCosine": 0.6187692266236405
+    }
+  },
+  "coreBranches": 2630219,
+  "balance": {
+    "SourcePowerWatts": 1.000000000007918,
+    "DetectorPowerWatts": 0.8104907829959933,
+    "AbsorbedPowerWatts": 1.3859613759603024e-07,
+    "EscapedPowerWatts": 0.1895074671884709,
+    "TruncatedPowerWatts": 1.611230957111886e-06,
+    "BelowMinimumIntensityWatts": 1.611230957111886e-06,
+    "AccountedPowerWatts": 1.000000000011559
+  },
+  "audit": {
+    "Launched": 1000000,
+    "Hits": 537172,
+    "Orders": 1611516,
+    "Diffuse": 644615,
+    "FirstOrderSum": 0.5371720000117389,
+    "SecondaryBranches": 18703
+  },
+  "detectors": {
+    "5": {
+      "width": 100,
+      "height": 100,
+      "cellCount": 10000,
+      "nativePower": 0.4628281243227945,
+      "corePower": 0.46282805068590915,
+      "signedErrorWatts": -7.3636885367101e-08,
+      "relativeError": -1.5910201108639575e-07,
+      "maeWatts": 2.2938019824286363e-11,
+      "rmsWatts": 2.01620122852652e-10,
+      "maxAbsErrorWatts": 6.053179660469599e-09,
+      "x0": 22,
+      "y0": 16,
+      "nativeAtMax": 6.053179660469599e-09,
+      "coreAtMax": 0.0,
+      "beforeSobol": {
+        "power": 0.4628670547143067,
+        "signedErrorWatts": 3.893039151220412e-05,
+        "maeWatts": 2.097504259679699e-07,
+        "maxAbsErrorWatts": 3.062464082941542e-06,
+        "x0": 9,
+        "y0": 65
+      },
+      "isolatedToProductMaximumWatts": 0.0
+    },
+    "6": {
+      "width": 250,
+      "height": 250,
+      "cellCount": 62500,
+      "nativePower": 0.34774403745983307,
+      "corePower": 0.3476627323000606,
+      "signedErrorWatts": -8.130515977244901e-05,
+      "relativeError": -0.00023380748773252607,
+      "maeWatts": 2.869051195664356e-07,
+      "rmsWatts": 7.264409996417176e-07,
+      "maxAbsErrorWatts": 9.405220937995507e-05,
+      "x0": 125,
+      "y0": 146,
+      "nativeAtMax": 0.039582685949756134,
+      "coreAtMax": 0.03948863374037618,
+      "beforeSobol": {
+        "power": 0.34770711461042747,
+        "signedErrorWatts": -3.69228494055962e-05,
+        "maeWatts": 2.890138502605479e-07,
+        "maxAbsErrorWatts": 0.00011568075165675068,
+        "x0": 124,
+        "y0": 146
+      },
+      "isolatedToProductMaximumWatts": 0.0
+    }
+  },
+  "nonCutoffTruncatedWatts": 0.0,
+  "scatteredOrderFraction": 0.40000533658989423
+}

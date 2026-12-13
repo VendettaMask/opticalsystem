@@ -29,7 +29,8 @@ internal abstract class NonSequentialResultSession : IDisposable
         bool ownsDatabase,
         long expectedPublicationGeneration,
         Action publishFile,
-        bool notifyChanged = true)
+        bool notifyChanged = true,
+        string? stagedPath = null)
     {
         ArgumentNullException.ThrowIfNull(session);
         ArgumentNullException.ThrowIfNull(publishFile);
@@ -41,18 +42,24 @@ internal abstract class NonSequentialResultSession : IDisposable
                 return false;
             }
 
-            publishFile();
-            previous = _selection;
-            var file = new FileInfo(session.RayDatabasePath);
-            using var identityStream = new FileStream(session.RayDatabasePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+            // Validate while the file is still owned by the trace's finally block.
+            // Keep the same read handle through the atomic no-replace rename.
+            using var identityStream = new FileStream(stagedPath ?? session.RayDatabasePath,
+                FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
             using var identityReader = new NonSequentialRayDatabaseReader(identityStream);
-            _selection = new Selection(
-                Path.GetFullPath(session.RayDatabasePath),
+            var path = Path.GetFullPath(session.RayDatabasePath);
+            var lease = ownsDatabase ? new NonSequentialTemporaryDatabase(path, identityStream) : null;
+            var next = new Selection(
+                path,
                 session.FilterExpression,
                 session,
-                ownsDatabase,
-                file.Length,
-                identityReader.Header);
+                identityStream.Length,
+                identityReader.Header,
+                lease);
+            publishFile();
+            lease?.Register();
+            previous = _selection;
+            _selection = next;
         }
         DeleteOwned(previous, session.RayDatabasePath);
         if (notifyChanged)
@@ -88,7 +95,7 @@ internal abstract class NonSequentialResultSession : IDisposable
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         var fullPath = Path.GetFullPath(path);
-        using var stream = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read);
+        using var stream = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(stream);
         var splitting = reader.Header.SplittingMode is { } storedSplitting
             ? (OpticalSystemDesign.Application.Contracts.NonSequentialSplittingMode)(int)storedSplitting
@@ -111,7 +118,7 @@ internal abstract class NonSequentialResultSession : IDisposable
                 && fullPath.Equals(existing.Path, StringComparison.Ordinal)
                 && existing.FileLength == stream.Length
                 && existing.Session.SceneHash.Equals(reader.Header.SceneHash, StringComparison.OrdinalIgnoreCase)
-                && existing.Session.CreatedUtc == reader.Header.CreatedUtc
+                && existing.DatabaseHeader.CreatedUtc == reader.Header.CreatedUtc
                 && existing.Session.BranchCount == reader.BranchCount)
             {
                 _selection = existing with
@@ -123,22 +130,17 @@ internal abstract class NonSequentialResultSession : IDisposable
             else
             {
                 previous = _selection;
-                var ownsDatabase = existingOwnsDatabase(_selection, fullPath);
+                // A changed identity at an old temporary path is an external file.
                 _selection = new Selection(
                     fullPath,
                     filterExpression,
-                    loadedSession with { IsTemporaryDatabase = ownsDatabase },
-                    ownsDatabase,
+                    loadedSession,
                     stream.Length,
                     reader.Header);
             }
         }
         DeleteOwned(previous, fullPath);
         NotifyChanged();
-
-        static bool existingOwnsDatabase(Selection? selection, string candidatePath) =>
-            selection is { OwnsDatabase: true }
-            && candidatePath.Equals(selection.Path, StringComparison.Ordinal);
     }
 
     public NonSequentialTraceSessionDto? Snapshot(NonSequentialDocument document, long revision,
@@ -181,7 +183,7 @@ internal abstract class NonSequentialResultSession : IDisposable
     {
         var selection = SelectionSnapshot();
         if (selection is null || !File.Exists(selection.Path)) return null;
-        using var stream = new FileStream(selection.Path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        using var stream = new FileStream(selection.Path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(stream);
         var currentSceneHash = NonSequentialSceneHasher.Compute(document, materials);
         var stale = !reader.Header.SceneHash.Equals(
@@ -219,7 +221,7 @@ internal abstract class NonSequentialResultSession : IDisposable
     {
         var selection = SelectionSnapshot();
         if (selection is null || !File.Exists(selection.Path)) return null;
-        using var stream = new FileStream(selection.Path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        using var stream = new FileStream(selection.Path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(stream);
         if (reader.IsStale(document, materials)) return null;
         var filter = NonSequentialPathFilter.Parse(selection.FilterExpression);
@@ -261,24 +263,21 @@ internal abstract class NonSequentialResultSession : IDisposable
 
     private static void DeleteOwned(Selection? selection, string? exceptPath = null)
     {
-        if (selection is not { OwnsDatabase: true }) return;
-        if (exceptPath is not null
-            && Path.GetFullPath(exceptPath).Equals(selection.Path, StringComparison.OrdinalIgnoreCase)) return;
-        try
-        {
-            if (File.Exists(selection.Path)) File.Delete(selection.Path);
-        }
-        catch (IOException) { }
-        catch (UnauthorizedAccessException) { }
+        if (selection?.Lease is not { } lease) return;
+        if (exceptPath is not null &&
+            Path.GetFullPath(exceptPath).Equals(selection.Path, StringComparison.OrdinalIgnoreCase))
+            lease.Relinquish();
+        else
+            lease.Release();
     }
 
     private sealed record Selection(
         string Path,
         string? FilterExpression,
         NonSequentialTraceSessionDto Session,
-        bool OwnsDatabase,
         long FileLength,
-        NonSequentialRayDatabaseHeader DatabaseHeader);
+        NonSequentialRayDatabaseHeader DatabaseHeader,
+        NonSequentialTemporaryDatabase? Lease = null);
 }
 
 internal sealed class NonSequentialAnalysisSession : NonSequentialResultSession

@@ -399,7 +399,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                             linkedCancellation.Token.ThrowIfCancellationRequested();
                             PublishFile(temporaryPath, targetPath);
                         },
-                        notifyChanged: false);
+                        notifyChanged: false, stagedPath: temporaryPath);
                 }
                 if (!published)
                 {
@@ -444,7 +444,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             document = Runtime.CurrentNonSequentialDocument.Clone();
             materials = Runtime.CurrentOptic.Materials.CreateSnapshot();
         }
-        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(stream);
         long cacheGeneration;
         lock (_cacheGate) cacheGeneration = _cacheGeneration;
@@ -520,7 +520,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             document = Runtime.CurrentNonSequentialDocument.Clone();
             materials = Runtime.CurrentOptic.Materials.CreateSnapshot();
         }
-        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(stream);
         cancellationToken.ThrowIfCancellationRequested();
         var filter = NonSequentialPathFilter.Parse(pathFilterExpression ?? _analysisSession.SelectedFilter);
@@ -624,15 +624,26 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         }
         var detectorObject = document.Objects.SingleOrDefault(item => item.Enabled
             && item.Id == request.DetectorId
-            && item.Kind == CoreObjectKind.DetectorRectangle)
+            && item.Kind is CoreObjectKind.DetectorRectangle or CoreObjectKind.DetectorVolume)
             ?? throw new InvalidOperationException("指定的矩形探测器不存在或已禁用。");
-        var detector = (CoreDetectorRectangleParameters)detectorObject.Parameters;
+        var volume = detectorObject.Parameters as Core.NonSequential.DetectorVolumeParameters;
+        var displayType = request.DataType;
+        if (displayType == NonSequentialDetectorDataType.VolumeAbsorption)
+        {
+            if (volume is null) throw new ArgumentException("吸收功率仅适用于体素探测器。", nameof(request));
+            request = request with { DataType = NonSequentialDetectorDataType.PixelPower };
+        }
+        if (volume is not null && (request.Space != NonSequentialDetectorSpace.Position ||
+            request.DataType is not (NonSequentialDetectorDataType.PixelPower or NonSequentialDetectorDataType.HitCount)))
+            throw new ArgumentException("体素探测器仅支持位置空间的功率和命中数。");
+        var detector = volume is null ? (CoreDetectorRectangleParameters)detectorObject.Parameters
+            : new CoreDetectorRectangleParameters(2*volume.HalfWidthX,2*volume.HalfWidthY,volume.PixelsX,volume.PixelsY);
         if (detector.Polar is not null) request = request with { Space = NonSequentialDetectorSpace.Angle };
         if (request.Space == NonSequentialDetectorSpace.Position && request.DataType == NonSequentialDetectorDataType.RadiantIntensity)
             throw new ArgumentException("位置空间不能显示辐射强度；请选择像素功率、辐照度或命中数。", nameof(request));
         if (request.Space == NonSequentialDetectorSpace.Angle && request.DataType == NonSequentialDetectorDataType.IncoherentIrradiance)
             throw new ArgumentException("角度空间不能显示辐照度；请选择像素功率、辐射强度或命中数。", nameof(request));
-        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(stream);
         cancellationToken.ThrowIfCancellationRequested();
         if (reader.IsStale(document, materials))
@@ -671,6 +682,8 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         }
         var frame = frames
             .Single(item => item.DetectorId == request.DetectorId);
+        if (volume is not null)
+            frame = volume.Project(frame, request.VolumeSlice, displayType == NonSequentialDetectorDataType.VolumeAbsorption);
         // PSF wavelength numbers select a physical wavelength. Duplicate editor
         // rows retain their identities but use the accumulator's canonical bin.
         var dataRequest = request;
@@ -749,7 +762,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             reader.IsStale(document, materials) || selectedSessionIsStale,
             Path.GetFullPath(path))
         {
-            DataType = request.DataType,
+            DataType = displayType,
             PolarGrid = detector.Polar is not null,
             Space = request.Space,
             Mirroring = detector.Mirroring,
@@ -810,7 +823,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         CancellationToken cancellationToken)
     {
         long maximumBranchId = 0;
-        using var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        using var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(input);
         foreach (var branch in reader.ReadBranches())
         {

@@ -1,0 +1,31 @@
+{
+  "native.json": {
+    "sha256": "3138adb7bced23cd1e2f2c7012668826fda340d509ac916b15b3510e77d02e90",
+    "segments": 619,
+    "changes": [],
+    "allOtherFieldsIdentical": true
+  },
+  "boundary-native.json": {
+    "sha256": "293709d97ebac4bf70053812f46d12e18b19f00fa20c08c6b1db0cdca2d390d4",
+    "segments": 82,
+    "changes": [
+      {
+        "case": "original",
+        "ray": 1,
+        "step": 1,
+        "before": 3,
+        "after": 0,
+        "reference": 0
+      },
+      {
+        "case": "original",
+        "ray": 1,
+        "step": 26,
+        "before": 3,
+        "after": 0,
+        "reference": 0
+      }
+    ],
+    "allOtherFieldsIdentical": true
+  }
+}

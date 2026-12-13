@@ -1,0 +1,213 @@
+{
+  "source": "43C4E2E95DA8BB950BF6E701CAD61AC7AE143D1EE7F04B508D87754939DCE9D0",
+  "cases": {
+    "original": {
+      "sha": "43C4E2E95DA8BB950BF6E701CAD61AC7AE143D1EE7F04B508D87754939DCE9D0",
+      "rays": 100000,
+      "succeeded": true,
+      "errors": 1.0234916536029124,
+      "source": 2.485572,
+      "scatter": true,
+      "split": false,
+      "polarized": false,
+      "ignoreErrors": true,
+      "message": "None",
+      "detectors": {
+        "5": {
+          "total": 0.1955545134555078
+        }
+      }
+    },
+    "edited": {
+      "sha": "CEBF0BC4036727EFC195F41777EF57CCDACAEEB4CD7FFF85144C61003F727C95",
+      "rays": 100000,
+      "succeeded": true,
+      "errors": 0.9137448838152447,
+      "source": 2.485572,
+      "scatter": true,
+      "split": false,
+      "polarized": false,
+      "ignoreErrors": true,
+      "message": "None",
+      "detectors": {
+        "5": {
+          "total": 0.23240343585858614
+        }
+      }
+    },
+    "reopened": {
+      "sha": "A5B22352C0491A749E3614B96CF949519DF34F0E967AAE52E8D72D230FB86C3A",
+      "rays": 100000,
+      "succeeded": true,
+      "errors": 0.8608216819392783,
+      "source": 2.485572,
+      "scatter": true,
+      "split": false,
+      "polarized": false,
+      "ignoreErrors": true,
+      "message": "None",
+      "detectors": {
+        "5": {
+          "total": 0.23253481415983313
+        }
+      }
+    },
+    "zrd": {
+      "sha": "43C4E2E95DA8BB950BF6E701CAD61AC7AE143D1EE7F04B508D87754939DCE9D0",
+      "rays": 4096,
+      "succeeded": true,
+      "errors": 1.0078389184184855,
+      "source": 2.485572,
+      "scatter": true,
+      "split": false,
+      "polarized": false,
+      "ignoreErrors": true,
+      "message": "None",
+      "detectors": {
+        "5": {
+          "total": 0.19994638058775752
+        }
+      },
+      "zrd": "8F2B772ED7DF82F7F0A215E3EC21E4580729D761A1A0B8F57247A135F283D768"
+    }
+  },
+  "version": [
+    26,
+    1
+  ],
+  "shapes": [
+    {
+      "index": 1,
+      "type": "SourceFile",
+      "material": "-"
+    },
+    {
+      "index": 2,
+      "type": "CADPartSTEPIGESSAT",
+      "material": ""
+    },
+    {
+      "index": 3,
+      "type": "CylinderVolume",
+      "material": "PMMA"
+    },
+    {
+      "index": 4,
+      "type": "StandardLens",
+      "material": "PMMA"
+    },
+    {
+      "index": 5,
+      "type": "DetectorColor",
+      "material": "ABSORB"
+    }
+  ],
+  "bulk": {
+    "IsValid": "True",
+    "IsVolumePhysicsAvailable": "True",
+    "Model": "PhotoluminescenceModel",
+    "ModelSettings": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEVolumePhysicsModelSettings",
+    "RowData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCERow",
+    "RowIndex": "2",
+    "WavelengthShift": ""
+  },
+  "keys": [
+    "Equals",
+    "Finalize",
+    "GetHashCode",
+    "GetType",
+    "IsValid",
+    "IsVolumePhysicsAvailable",
+    "MemberwiseClone",
+    "Model",
+    "ModelSettings",
+    "Overloads",
+    "ReferenceEquals",
+    "RowData",
+    "RowIndex",
+    "ToString",
+    "WavelengthShift",
+    "__class__",
+    "__delattr__",
+    "__dir__",
+    "__doc__",
+    "__eq__",
+    "__format__",
+    "__ge__",
+    "__getattribute__",
+    "__gt__",
+    "__hash__",
+    "__init__",
+    "__init_subclass__",
+    "__le__",
+    "__lt__",
+    "__module__",
+    "__ne__",
+    "__new__",
+    "__overloads__",
+    "__reduce__",
+    "__reduce_ex__",
+    "__repr__",
+    "__setattr__",
+    "__sizeof__",
+    "__str__",
+    "__subclasshook__",
+    "get_IsValid",
+    "get_IsVolumePhysicsAvailable",
+    "get_Model",
+    "get_ModelSettings",
+    "get_RowData",
+    "get_RowIndex",
+    "get_WavelengthShift",
+    "set_Model",
+    "set_WavelengthShift"
+  ],
+  "detector": {
+    "Bookmark": "",
+    "CADData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECADTab",
+    "CoatScatterData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECoatScatterTab",
+    "Comment": "",
+    "CommentCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+    "CurrentTypeSettings": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_ObjectTypeSettings",
+    "DiffractionData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDiffractionTab",
+    "DrawData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEDrawTab",
+    "Editor": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCE",
+    "IndexData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEIndexTab",
+    "InsideOf": "0",
+    "InsideOfCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+    "IsActive": "True",
+    "IsValidRow": "True",
+    "Material": "ABSORB",
+    "MaterialCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+    "ObjectData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_DetectorColorObject",
+    "ObjectId": "7",
+    "ObjectNumber": "5",
+    "RefObject": "0",
+    "RefObjectCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+    "RowIndex": "4",
+    "RowTypeName": "\u989c\u8272\u63a2\u6d4b\u5668",
+    "ScatterToData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEScatterToTab",
+    "SourcesData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCESourcesTab",
+    "TiltAboutX": "0.0",
+    "TiltAboutXCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+    "TiltAboutY": "0.0",
+    "TiltAboutYCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+    "TiltAboutZ": "0.0",
+    "TiltAboutZCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+    "Type": "DetectorColor",
+    "TypeData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCETypeTab",
+    "TypeName": "\u989c\u8272\u63a2\u6d4b\u5668",
+    "VolumePhysicsData": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCEVolumePhysicsTab",
+    "XPosition": "0.0",
+    "XPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+    "YPosition": "0.0",
+    "YPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell",
+    "ZPosition": "7.0",
+    "ZPositionCell": "ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCECell"
+  },
+  "waves": [
+    0.47
+  ],
+  "editedRows": "D:\\Projects\\opticalsystem\\validation\\rechecks\\2026-12-13\\phosphor\\temp\\continued-edited\\edited-copy.zmx",
+  "closed": true
+}

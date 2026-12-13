@@ -1,0 +1,552 @@
+{
+  "predictionSha256": "73936f2715e7529511e16d66c250e69a197dfedad1fe50bd6cf486c415f676a9",
+  "nativeSha256": "c4c7f0f696fac8c6e5d7e5eeb92f44d4ab6713da60d11657af066d598bc51d2f",
+  "limitWatts": "0.000000000001",
+  "physicalPrecisionDecimalDigits": 80,
+  "analytic": {
+    "detector": {
+      "n": 80,
+      "nativePass": 56,
+      "physicalPass": 80,
+      "bothPass": 56,
+      "disjointIntervals": 4,
+      "peakCase": [
+        "detector",
+        4,
+        7
+      ],
+      "maxSegmentErrorW": 0.0,
+      "maxLiveErrorW": 2.5255633298659593e-12,
+      "maxNativeErrorW": 2.5255633298659593e-12,
+      "maxPhysicalErrorW": 0.0
+    },
+    "prescribed": {
+      "led": {
+        "n": 48,
+        "nativePass": 4,
+        "physicalPass": 48,
+        "bothPass": 4,
+        "disjointIntervals": 24,
+        "peakCase": [
+          "led",
+          60,
+          11
+        ],
+        "maxSegmentErrorW": 2.2896674437718963e-12,
+        "maxLiveErrorW": 2.2896674437718963e-12,
+        "maxNativeErrorW": 2.2896674437718963e-12,
+        "maxPhysicalErrorW": 0.0
+      },
+      "all": {
+        "n": 128,
+        "nativePass": 60,
+        "physicalPass": 128,
+        "bothPass": 60,
+        "disjointIntervals": 28,
+        "peakCase": [
+          "detector",
+          4,
+          7
+        ],
+        "maxSegmentErrorW": 2.2896674437718963e-12,
+        "maxLiveErrorW": 2.5255633298659593e-12,
+        "maxNativeErrorW": 2.5255633298659593e-12,
+        "maxPhysicalErrorW": 0.0
+      },
+      "60": {
+        "n": 16,
+        "nativePass": 4,
+        "physicalPass": 16,
+        "bothPass": 4,
+        "disjointIntervals": 8,
+        "peakCase": [
+          "led",
+          60,
+          11
+        ],
+        "maxSegmentErrorW": 2.2896674437718963e-12,
+        "maxLiveErrorW": 2.2896674437718963e-12,
+        "maxNativeErrorW": 2.2896674437718963e-12,
+        "maxPhysicalErrorW": 0.0
+      },
+      "120": {
+        "n": 16,
+        "nativePass": 0,
+        "physicalPass": 16,
+        "bothPass": 0,
+        "disjointIntervals": 12,
+        "peakCase": [
+          "led",
+          120,
+          7
+        ],
+        "maxSegmentErrorW": 2.2304247972232844e-12,
+        "maxLiveErrorW": 2.2304247972232844e-12,
+        "maxNativeErrorW": 2.2304247972232844e-12,
+        "maxPhysicalErrorW": 0.0
+      },
+      "150": {
+        "n": 16,
+        "nativePass": 0,
+        "physicalPass": 16,
+        "bothPass": 0,
+        "disjointIntervals": 4,
+        "peakCase": [
+          "led",
+          150,
+          1
+        ],
+        "maxSegmentErrorW": 2.0678071966188325e-12,
+        "maxLiveErrorW": 2.0678071966188325e-12,
+        "maxNativeErrorW": 2.0678071966188325e-12,
+        "maxPhysicalErrorW": 0.0
+      }
+    },
+    "zmx": {
+      "led": {
+        "n": 48,
+        "nativePass": 4,
+        "physicalPass": 48,
+        "bothPass": 4,
+        "disjointIntervals": 24,
+        "peakCase": [
+          "led",
+          60,
+          11
+        ],
+        "maxSegmentErrorW": 2.2827043525402406e-12,
+        "maxLiveErrorW": 2.2827043525402406e-12,
+        "maxNativeErrorW": 2.2827043525402406e-12,
+        "maxPhysicalErrorW": 0.0
+      },
+      "all": {
+        "n": 128,
+        "nativePass": 60,
+        "physicalPass": 128,
+        "bothPass": 60,
+        "disjointIntervals": 28,
+        "peakCase": [
+          "detector",
+          4,
+          7
+        ],
+        "maxSegmentErrorW": 2.2827043525402406e-12,
+        "maxLiveErrorW": 2.5255633298659593e-12,
+        "maxNativeErrorW": 2.5255633298659593e-12,
+        "maxPhysicalErrorW": 0.0
+      },
+      "60": {
+        "n": 16,
+        "nativePass": 4,
+        "physicalPass": 16,
+        "bothPass": 4,
+        "disjointIntervals": 8,
+        "peakCase": [
+          "led",
+          60,
+          11
+        ],
+        "maxSegmentErrorW": 2.2827043525402406e-12,
+        "maxLiveErrorW": 2.2827043525402406e-12,
+        "maxNativeErrorW": 2.2827043525402406e-12,
+        "maxPhysicalErrorW": 0.0
+      },
+      "120": {
+        "n": 16,
+        "nativePass": 0,
+        "physicalPass": 16,
+        "bothPass": 0,
+        "disjointIntervals": 12,
+        "peakCase": [
+          "led",
+          120,
+          7
+        ],
+        "maxSegmentErrorW": 2.2240776725267678e-12,
+        "maxLiveErrorW": 2.2240776725267678e-12,
+        "maxNativeErrorW": 2.2240776725267678e-12,
+        "maxPhysicalErrorW": 0.0
+      },
+      "150": {
+        "n": 16,
+        "nativePass": 0,
+        "physicalPass": 16,
+        "bothPass": 0,
+        "disjointIntervals": 4,
+        "peakCase": [
+          "led",
+          150,
+          1
+        ],
+        "maxSegmentErrorW": 2.0687951905625715e-12,
+        "maxLiveErrorW": 2.0687951905625715e-12,
+        "maxNativeErrorW": 2.0687951905625715e-12,
+        "maxPhysicalErrorW": 0.0
+      }
+    }
+  },
+  "shifted-sine": {
+    "detector": {
+      "n": 80,
+      "nativePass": 80,
+      "physicalPass": 56,
+      "bothPass": 56,
+      "disjointIntervals": 4,
+      "peakCase": [
+        "detector",
+        4,
+        8
+      ],
+      "maxSegmentErrorW": 0.0,
+      "maxLiveErrorW": 7.075511283463036e-16,
+      "maxNativeErrorW": 7.075511283463036e-16,
+      "maxPhysicalErrorW": 2.5256700497422364e-12
+    },
+    "prescribed": {
+      "led": {
+        "n": 48,
+        "nativePass": 48,
+        "physicalPass": 4,
+        "bothPass": 4,
+        "disjointIntervals": 24,
+        "peakCase": [
+          "led",
+          120,
+          9
+        ],
+        "maxSegmentErrorW": 9.843561116448733e-15,
+        "maxLiveErrorW": 9.843561116448733e-15,
+        "maxNativeErrorW": 9.843561116448733e-15,
+        "maxPhysicalErrorW": 2.2821034331679106e-12
+      },
+      "all": {
+        "n": 128,
+        "nativePass": 128,
+        "physicalPass": 60,
+        "bothPass": 60,
+        "disjointIntervals": 28,
+        "peakCase": [
+          "led",
+          120,
+          9
+        ],
+        "maxSegmentErrorW": 9.843561116448733e-15,
+        "maxLiveErrorW": 9.843561116448733e-15,
+        "maxNativeErrorW": 9.843561116448733e-15,
+        "maxPhysicalErrorW": 2.5256700497422364e-12
+      },
+      "60": {
+        "n": 16,
+        "nativePass": 16,
+        "physicalPass": 4,
+        "bothPass": 4,
+        "disjointIntervals": 8,
+        "peakCase": [
+          "led",
+          60,
+          0
+        ],
+        "maxSegmentErrorW": 7.611319380123516e-15,
+        "maxLiveErrorW": 7.611319380123516e-15,
+        "maxNativeErrorW": 7.611319380123516e-15,
+        "maxPhysicalErrorW": 2.2821034331679106e-12
+      },
+      "120": {
+        "n": 16,
+        "nativePass": 16,
+        "physicalPass": 0,
+        "bothPass": 0,
+        "disjointIntervals": 12,
+        "peakCase": [
+          "led",
+          120,
+          9
+        ],
+        "maxSegmentErrorW": 9.843561116448733e-15,
+        "maxLiveErrorW": 9.843561116448733e-15,
+        "maxNativeErrorW": 9.843561116448733e-15,
+        "maxPhysicalErrorW": 2.2236207576926224e-12
+      },
+      "150": {
+        "n": 16,
+        "nativePass": 16,
+        "physicalPass": 0,
+        "bothPass": 0,
+        "disjointIntervals": 4,
+        "peakCase": [
+          "led",
+          150,
+          9
+        ],
+        "maxSegmentErrorW": 1.4245750032315114e-15,
+        "maxLiveErrorW": 1.4245750032315114e-15,
+        "maxNativeErrorW": 1.4245750032315114e-15,
+        "maxPhysicalErrorW": 2.0683053527670276e-12
+      }
+    },
+    "zmx": {
+      "led": {
+        "n": 48,
+        "nativePass": 48,
+        "physicalPass": 4,
+        "bothPass": 4,
+        "disjointIntervals": 24,
+        "peakCase": [
+          "led",
+          120,
+          1
+        ],
+        "maxSegmentErrorW": 4.45122273790721e-15,
+        "maxLiveErrorW": 4.45122273790721e-15,
+        "maxNativeErrorW": 4.45122273790721e-15,
+        "maxPhysicalErrorW": 2.282046349628592e-12
+      },
+      "all": {
+        "n": 128,
+        "nativePass": 128,
+        "physicalPass": 60,
+        "bothPass": 60,
+        "disjointIntervals": 28,
+        "peakCase": [
+          "led",
+          120,
+          1
+        ],
+        "maxSegmentErrorW": 4.45122273790721e-15,
+        "maxLiveErrorW": 4.45122273790721e-15,
+        "maxNativeErrorW": 4.45122273790721e-15,
+        "maxPhysicalErrorW": 2.5256700497422364e-12
+      },
+      "60": {
+        "n": 16,
+        "nativePass": 16,
+        "physicalPass": 4,
+        "bothPass": 4,
+        "disjointIntervals": 8,
+        "peakCase": [
+          "led",
+          60,
+          11
+        ],
+        "maxSegmentErrorW": 7.003032278381328e-16,
+        "maxLiveErrorW": 7.003032278381328e-16,
+        "maxNativeErrorW": 7.003032278381328e-16,
+        "maxPhysicalErrorW": 2.282046349628592e-12
+      },
+      "120": {
+        "n": 16,
+        "nativePass": 16,
+        "physicalPass": 0,
+        "bothPass": 0,
+        "disjointIntervals": 12,
+        "peakCase": [
+          "led",
+          120,
+          1
+        ],
+        "maxSegmentErrorW": 4.45122273790721e-15,
+        "maxLiveErrorW": 4.45122273790721e-15,
+        "maxNativeErrorW": 4.45122273790721e-15,
+        "maxPhysicalErrorW": 2.2237466391501564e-12
+      },
+      "150": {
+        "n": 16,
+        "nativePass": 16,
+        "physicalPass": 0,
+        "bothPass": 0,
+        "disjointIntervals": 4,
+        "peakCase": [
+          "led",
+          150,
+          8
+        ],
+        "maxSegmentErrorW": 7.771536597932473e-16,
+        "maxLiveErrorW": 7.771536597932473e-16,
+        "maxNativeErrorW": 7.771536597932473e-16,
+        "maxPhysicalErrorW": 2.0685262050082883e-12
+      }
+    }
+  },
+  "shifted-sine-80digit": {
+    "detector": {
+      "n": 80,
+      "nativePass": 56,
+      "physicalPass": 80,
+      "bothPass": 56,
+      "disjointIntervals": 4,
+      "peakCase": [
+        "detector",
+        4,
+        7
+      ],
+      "maxSegmentErrorW": 0.0,
+      "maxLiveErrorW": 2.5255633298659593e-12,
+      "maxNativeErrorW": 2.5255633298659593e-12,
+      "maxPhysicalErrorW": 3.944995892336294e-77
+    },
+    "prescribed": {
+      "led": {
+        "n": 48,
+        "nativePass": 4,
+        "physicalPass": 48,
+        "bothPass": 4,
+        "disjointIntervals": 24,
+        "peakCase": [
+          "led",
+          60,
+          11
+        ],
+        "maxSegmentErrorW": 2.2896674437718963e-12,
+        "maxLiveErrorW": 2.2896674437718963e-12,
+        "maxNativeErrorW": 2.2896674437718963e-12,
+        "maxPhysicalErrorW": 3.111951410862218e-77
+      },
+      "all": {
+        "n": 128,
+        "nativePass": 60,
+        "physicalPass": 128,
+        "bothPass": 60,
+        "disjointIntervals": 28,
+        "peakCase": [
+          "detector",
+          4,
+          7
+        ],
+        "maxSegmentErrorW": 2.2896674437718963e-12,
+        "maxLiveErrorW": 2.5255633298659593e-12,
+        "maxNativeErrorW": 2.5255633298659593e-12,
+        "maxPhysicalErrorW": 3.944995892336294e-77
+      },
+      "60": {
+        "n": 16,
+        "nativePass": 4,
+        "physicalPass": 16,
+        "bothPass": 4,
+        "disjointIntervals": 8,
+        "peakCase": [
+          "led",
+          60,
+          11
+        ],
+        "maxSegmentErrorW": 2.2896674437718963e-12,
+        "maxLiveErrorW": 2.2896674437718963e-12,
+        "maxNativeErrorW": 2.2896674437718963e-12,
+        "maxPhysicalErrorW": 2.586949953289338e-77
+      },
+      "120": {
+        "n": 16,
+        "nativePass": 0,
+        "physicalPass": 16,
+        "bothPass": 0,
+        "disjointIntervals": 12,
+        "peakCase": [
+          "led",
+          120,
+          7
+        ],
+        "maxSegmentErrorW": 2.2304247972232844e-12,
+        "maxLiveErrorW": 2.2304247972232844e-12,
+        "maxNativeErrorW": 2.2304247972232844e-12,
+        "maxPhysicalErrorW": 2.4640279252712702e-77
+      },
+      "150": {
+        "n": 16,
+        "nativePass": 0,
+        "physicalPass": 16,
+        "bothPass": 0,
+        "disjointIntervals": 4,
+        "peakCase": [
+          "led",
+          150,
+          1
+        ],
+        "maxSegmentErrorW": 2.0678071966188325e-12,
+        "maxLiveErrorW": 2.0678071966188325e-12,
+        "maxNativeErrorW": 2.0678071966188325e-12,
+        "maxPhysicalErrorW": 3.111951410862218e-77
+      }
+    },
+    "zmx": {
+      "led": {
+        "n": 48,
+        "nativePass": 4,
+        "physicalPass": 48,
+        "bothPass": 4,
+        "disjointIntervals": 24,
+        "peakCase": [
+          "led",
+          60,
+          11
+        ],
+        "maxSegmentErrorW": 2.2827043525402406e-12,
+        "maxLiveErrorW": 2.2827043525402406e-12,
+        "maxNativeErrorW": 2.2827043525402406e-12,
+        "maxPhysicalErrorW": 3.111951410862218e-77
+      },
+      "all": {
+        "n": 128,
+        "nativePass": 60,
+        "physicalPass": 128,
+        "bothPass": 60,
+        "disjointIntervals": 28,
+        "peakCase": [
+          "detector",
+          4,
+          7
+        ],
+        "maxSegmentErrorW": 2.2827043525402406e-12,
+        "maxLiveErrorW": 2.5255633298659593e-12,
+        "maxNativeErrorW": 2.5255633298659593e-12,
+        "maxPhysicalErrorW": 3.944995892336294e-77
+      },
+      "60": {
+        "n": 16,
+        "nativePass": 4,
+        "physicalPass": 16,
+        "bothPass": 4,
+        "disjointIntervals": 8,
+        "peakCase": [
+          "led",
+          60,
+          11
+        ],
+        "maxSegmentErrorW": 2.2827043525402406e-12,
+        "maxLiveErrorW": 2.2827043525402406e-12,
+        "maxNativeErrorW": 2.2827043525402406e-12,
+        "maxPhysicalErrorW": 2.5870553752687704e-77
+      },
+      "120": {
+        "n": 16,
+        "nativePass": 0,
+        "physicalPass": 16,
+        "bothPass": 0,
+        "disjointIntervals": 12,
+        "peakCase": [
+          "led",
+          120,
+          7
+        ],
+        "maxSegmentErrorW": 2.2240776725267678e-12,
+        "maxLiveErrorW": 2.2240776725267678e-12,
+        "maxNativeErrorW": 2.2240776725267678e-12,
+        "maxPhysicalErrorW": 2.4640279252712702e-77
+      },
+      "150": {
+        "n": 16,
+        "nativePass": 0,
+        "physicalPass": 16,
+        "bothPass": 0,
+        "disjointIntervals": 4,
+        "peakCase": [
+          "led",
+          150,
+          1
+        ],
+        "maxSegmentErrorW": 2.0687951905625715e-12,
+        "maxLiveErrorW": 2.0687951905625715e-12,
+        "maxNativeErrorW": 2.0687951905625715e-12,
+        "maxPhysicalErrorW": 3.111951410862218e-77
+      }
+    }
+  }
+}

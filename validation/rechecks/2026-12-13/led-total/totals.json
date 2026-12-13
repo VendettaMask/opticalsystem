@@ -1,0 +1,336 @@
+{
+  "sha": "4bd31577ec3ffd4def9fd8f1f87158cee3b1d930ecb8decbdad8ded55ef3ace1",
+  "groups": {
+    "original": {
+      "count": 1000000,
+      "coreHash": "B86F52589A869E5197C2E7D00D41440E5343977F15688927D3BE92FB63E7938F",
+      "sourceW": 10.0,
+      "coreTotal": 9.561767571803477,
+      "nativeTotal": 9.554295210980042,
+      "energyBalance": {
+        "SourcePowerWatts": 9.99999999979059,
+        "DetectorPowerWatts": 9.561767571803129,
+        "AbsorbedPowerWatts": 0.4380299504520307,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0.00020247774445920888,
+        "BelowMinimumIntensityWatts": 0.00011378817524983674,
+        "AccountedPowerWatts": 9.999999999999618
+      },
+      "nativeDeadRayReported": 0.007059136031085352,
+      "unassignedResidualAfterSubtractingReportedDeadEnergy": 0.0004132247923497017,
+      "fullDetector": {
+        "count": 32580,
+        "signed": 0.007472360823435275,
+        "mae": 3.4116581843561894e-05,
+        "peak": 0.0005194072024093019,
+        "rms": 5.7597300477248014e-05,
+        "peakRadial": 22,
+        "peakAzimuth": 125,
+        "radialRms": 0.0009110763215940771,
+        "azimuthRms": 0.0008042028564905364
+      }
+    },
+    "edited": {
+      "count": 1000000,
+      "coreHash": "B86F52589A869E5197C2E7D00D41440E5343977F15688927D3BE92FB63E7938F",
+      "sourceW": 10.0,
+      "coreTotal": 9.561767571803477,
+      "nativeTotal": 9.555337062930434,
+      "energyBalance": {
+        "SourcePowerWatts": 9.99999999979059,
+        "DetectorPowerWatts": 9.561767571803129,
+        "AbsorbedPowerWatts": 0.4380299504520307,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0.00020247774445920888,
+        "BelowMinimumIntensityWatts": 0.00011378817524983674,
+        "AccountedPowerWatts": 9.999999999999618
+      },
+      "nativeDeadRayReported": 0.006602307529307431,
+      "unassignedResidualAfterSubtractingReportedDeadEnergy": -0.00017179865626423645,
+      "fullDetector": {
+        "count": 32580,
+        "signed": 0.006430508873043576,
+        "mae": 3.3752658344991395e-05,
+        "peak": 0.00043381878493015504,
+        "rms": 5.7250950567416226e-05,
+        "peakRadial": 18,
+        "peakAzimuth": 51,
+        "radialRms": 0.000998922763645308,
+        "azimuthRms": 0.0007793964224887987
+      }
+    },
+    "reopened": {
+      "count": 1000000,
+      "coreHash": "B86F52589A869E5197C2E7D00D41440E5343977F15688927D3BE92FB63E7938F",
+      "sourceW": 10.0,
+      "coreTotal": 9.561767571803477,
+      "nativeTotal": 9.556345585789014,
+      "energyBalance": {
+        "SourcePowerWatts": 9.99999999979059,
+        "DetectorPowerWatts": 9.561767571803129,
+        "AbsorbedPowerWatts": 0.4380299504520307,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0.00020247774445920888,
+        "BelowMinimumIntensityWatts": 0.00011378817524983674,
+        "AccountedPowerWatts": 9.999999999999618
+      },
+      "nativeDeadRayReported": 0.00665395017599226,
+      "unassignedResidualAfterSubtractingReportedDeadEnergy": -0.0012319641615291732,
+      "fullDetector": {
+        "count": 32580,
+        "signed": 0.0054219860144637255,
+        "mae": 3.386901679255363e-05,
+        "peak": 0.0004753872025881922,
+        "rms": 5.70136688721193e-05,
+        "peakRadial": 26,
+        "peakAzimuth": 30,
+        "radialRms": 0.0008616481588394592,
+        "azimuthRms": 0.0007241618302234038
+      }
+    },
+    "ordinary": {
+      "count": 1000000,
+      "coreHash": "B86F52589A869E5197C2E7D00D41440E5343977F15688927D3BE92FB63E7938F",
+      "sourceW": 10.0,
+      "coreTotal": 9.561767571803477,
+      "nativeTotal": 9.554693997191833,
+      "energyBalance": {
+        "SourcePowerWatts": 9.99999999979059,
+        "DetectorPowerWatts": 9.561767571803129,
+        "AbsorbedPowerWatts": 0.4380299504520307,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0.00020247774445920888,
+        "BelowMinimumIntensityWatts": 0.00011378817524983674,
+        "AccountedPowerWatts": 9.999999999999618
+      },
+      "nativeDeadRayReported": 0.0061954356901522045,
+      "unassignedResidualAfterSubtractingReportedDeadEnergy": 0.0008781389214915026,
+      "fullDetector": {
+        "count": 32580,
+        "signed": 0.007073574611643586,
+        "mae": 3.3835952295971006e-05,
+        "peak": 0.00047191264373726803,
+        "rms": 5.7110090575439036e-05,
+        "peakRadial": 18,
+        "peakAzimuth": 29,
+        "radialRms": 0.0009707787150365724,
+        "azimuthRms": 0.0007664018734134817
+      }
+    },
+    "higher-budget": {
+      "count": 1000000,
+      "coreHash": "B86F52589A869E5197C2E7D00D41440E5343977F15688927D3BE92FB63E7938F",
+      "sourceW": 10.0,
+      "coreTotal": 9.561767571803477,
+      "nativeTotal": 9.556404409433139,
+      "energyBalance": {
+        "SourcePowerWatts": 9.99999999979059,
+        "DetectorPowerWatts": 9.561767571803129,
+        "AbsorbedPowerWatts": 0.4380299504520307,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 0.00020247774445920888,
+        "BelowMinimumIntensityWatts": 0.00011378817524983674,
+        "AccountedPowerWatts": 9.999999999999618
+      },
+      "nativeDeadRayReported": 0.006636305501767077,
+      "unassignedResidualAfterSubtractingReportedDeadEnergy": -0.0012731431314285625,
+      "fullDetector": {
+        "count": 32580,
+        "signed": 0.005363162370338258,
+        "mae": 3.4041645922604874e-05,
+        "peak": 0.00041327564747145064,
+        "rms": 5.743103613491246e-05,
+        "peakRadial": 18,
+        "peakAzimuth": 119,
+        "radialRms": 0.0008203191869051998,
+        "azimuthRms": 0.000758941745031465
+      }
+    }
+  },
+  "reruns": {
+    "originalNativeEditedVsReopened": {
+      "count": 32580,
+      "signed": -0.0010085228585798556,
+      "mae": 3.387960337435106e-05,
+      "peak": 0.0004046876849854934,
+      "rms": 5.701719720625952e-05,
+      "peakRadial": 22,
+      "peakAzimuth": 48,
+      "radialRms": 0.0009567026764873022,
+      "azimuthRms": 0.0007035401039546419
+    },
+    "nativeOriginalVsordinary": {
+      "count": 32580,
+      "signed": -0.0003987862117916909,
+      "mae": 3.4242105154401586e-05,
+      "peak": 0.0003891349997690078,
+      "rms": 5.7530540491982896e-05,
+      "peakRadial": 21,
+      "peakAzimuth": 126,
+      "radialRms": 0.0009352710353418523,
+      "azimuthRms": 0.0008265678768788816
+    },
+    "nativeOriginalVshigher-budget": {
+      "count": 32580,
+      "signed": -0.002109198453097011,
+      "mae": 3.407977926894547e-05,
+      "peak": 0.0004337357993597524,
+      "rms": 5.733436075148495e-05,
+      "peakRadial": 22,
+      "peakAzimuth": 68,
+      "radialRms": 0.0008773600694666896,
+      "azimuthRms": 0.0007805350631395254
+    }
+  },
+  "strictAborts": {
+    "original": {
+      "success": true,
+      "errors": 1.2126435786835759e-09,
+      "source": 10.0,
+      "message": "None",
+      "nx": 181,
+      "ny": 180,
+      "count": 1000000,
+      "waves": [
+        0.46,
+        0.57
+      ],
+      "power": 0.0034117438211581186
+    },
+    "edited": {
+      "success": true,
+      "errors": 8.68371836174814e-06,
+      "source": 10.0,
+      "message": "None",
+      "nx": 181,
+      "ny": 180,
+      "count": 1000000,
+      "waves": [
+        0.46,
+        0.57
+      ],
+      "power": 0.0024293102601185457
+    },
+    "reopened": {
+      "success": true,
+      "errors": 3.439003037781971e-06,
+      "source": 10.0,
+      "message": "None",
+      "nx": 181,
+      "ny": 180,
+      "count": 1000000,
+      "waves": [
+        0.46,
+        0.57
+      ],
+      "power": 0.0005377707308662327
+    },
+    "strict": {
+      "key": "strict",
+      "count": 1000000,
+      "errorPower": 2.6100428549099517e-09,
+      "threshold": 5.36502546746265e-10,
+      "progress": 100,
+      "sourcePower": 10.0,
+      "ignoreErrors": false,
+      "saveRays": false,
+      "filter": "",
+      "success": true,
+      "error": "None",
+      "seconds": 0.5139449000016612,
+      "detectorPower": 0.0009735984018383783
+    }
+  },
+  "distanceControls": {
+    "tight8": {
+      "requested": 1e-08,
+      "effective": 1e-08,
+      "dead": 0.0007788399004165162,
+      "threshold": 6.196180142343514e-06,
+      "source": 10.0,
+      "detector": 9.560590033972131,
+      "fullDetector": {
+        "count": 32580,
+        "signed": 0.0011775378313459662,
+        "mae": 3.37667815371086e-05,
+        "peak": 0.0004582390551484414,
+        "rms": 5.6967062622645064e-05,
+        "peakRadial": 22,
+        "peakAzimuth": 83,
+        "radialRms": 0.000848642384436619,
+        "azimuthRms": 0.0007785932815441063
+      },
+      "nativeOriginalVsControl": {
+        "count": 32580,
+        "signed": -0.00629482299208931,
+        "mae": 3.37918564977028e-05,
+        "peak": 0.000497938373495797,
+        "rms": 5.695304221522536e-05,
+        "peakRadial": 16,
+        "peakAzimuth": 119,
+        "radialRms": 0.0008688267654939192,
+        "azimuthRms": 0.0008175012428509518
+      }
+    },
+    "tight10": {
+      "requested": 1e-10,
+      "effective": 1e-10,
+      "dead": 7.218211281711704e-05,
+      "threshold": 6.191729245560503e-06,
+      "source": 10.0,
+      "detector": 9.56262794525447,
+      "fullDetector": {
+        "count": 32580,
+        "signed": -0.0008603734509917572,
+        "mae": 3.399614520760762e-05,
+        "peak": 0.00041230124209482824,
+        "rms": 5.750686097023833e-05,
+        "peakRadial": 21,
+        "peakAzimuth": 101,
+        "radialRms": 0.001004405021782688,
+        "azimuthRms": 0.0008286480651765724
+      },
+      "nativeOriginalVsControl": {
+        "count": 32580,
+        "signed": -0.008332734274427026,
+        "mae": 3.389685344684755e-05,
+        "peak": 0.0005282644031201992,
+        "rms": 5.731301115518453e-05,
+        "peakRadial": 22,
+        "peakAzimuth": 125,
+        "radialRms": 0.001007537630086595,
+        "azimuthRms": 0.0007565837503703638
+      }
+    },
+    "tight12": {
+      "requested": 1e-12,
+      "effective": 1e-10,
+      "dead": 0.0001226692420842347,
+      "threshold": 6.198936704729949e-06,
+      "source": 10.0,
+      "detector": 9.56139476295446,
+      "fullDetector": {
+        "count": 32580,
+        "signed": 0.0003728088490177837,
+        "mae": 3.372434790669397e-05,
+        "peak": 0.00044636180946765517,
+        "rms": 5.666437847076789e-05,
+        "peakRadial": 17,
+        "peakAzimuth": 138,
+        "radialRms": 0.0009888556692322912,
+        "azimuthRms": 0.0007302650937323459
+      },
+      "nativeOriginalVsControl": {
+        "count": 32580,
+        "signed": -0.007099551974417487,
+        "mae": 3.4087331062068365e-05,
+        "peak": 0.0005437053986303317,
+        "rms": 5.7686012355144675e-05,
+        "peakRadial": 20,
+        "peakAzimuth": 124,
+        "radialRms": 0.0009294439622479938,
+        "azimuthRms": 0.0007742502827471261
+      }
+    }
+  }
+}

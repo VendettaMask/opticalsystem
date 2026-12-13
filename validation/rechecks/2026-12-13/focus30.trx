@@ -1,0 +1,191 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="5c8376f3-20b2-4640-8db4-4b12808aa876" name="allen@DESKTOP-SET3SNR 2026-12-13 18:48:04" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T18:48:04.3361303+08:00" queuing="2026-12-13T18:48:04.3361307+08:00" start="2026-12-13T18:47:56.2010900+08:00" finish="2026-12-13T18:48:04.3407673+08:00" />
+  <TestSettings name="default" id="89291b2c-1fb5-402b-9f72-c47c9d38feaa">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-13_18_48_04" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5d19a269-f845-4adc-8a40-46aceb67a263" testId="2b024852-232c-6d9a-151b-34e66b196537" testName="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.1342461" startTime="2026-12-13T18:48:04.1223060+08:00" endTime="2026-12-13T18:48:04.2559083+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5d19a269-f845-4adc-8a40-46aceb67a263" />
+    <UnitTestResult executionId="9db5f163-b40e-4539-8322-49c0e549e754" testId="621d2fbe-9c34-0a56-7932-a374a02cc828" testName="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower" computerName="DESKTOP-SET3SNR" duration="00:00:00.2660672" startTime="2026-12-13T18:48:03.3904722+08:00" endTime="2026-12-13T18:48:03.6325812+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9db5f163-b40e-4539-8322-49c0e549e754">
+      <Output>
+        <StdOut>{"file":"control-0.zmx","position":1.7763568394002505E-15,"direction":0,"path":0,"power":7.83484388477973E-13}&#xD;
+{"file":"control-1.zmx","position":2.275280134513746E-15,"direction":6.004449063730082E-16,"path":1.7763568394002505E-15,"power":6.582512313002553E-13}&#xD;
+{"file":"control-2.zmx","position":5.043883840194739E-15,"direction":4.577566798522237E-16,"path":1.7763568394002505E-15,"power":2.138400567730514E-12}&#xD;
+{"file":"control-3.zmx","position":2.1413206232596582E-15,"direction":1.1102230246251565E-16,"path":1.7763568394002505E-15,"power":2.1724844145865063E-12}&#xD;
+{"file":"control-4.zmx","position":1.4043333874306805E-15,"direction":2.0206364052201326E-16,"path":8.881784197001252E-16,"power":1.9966250874858815E-12}</StdOut>
+        <ErrorInfo>
+          <Message>Assert.All() Failure: 3 out of 5 items in the collection did not pass.&#xD;
+[2]: Item:  2.138400567730514E-12&#xD;
+     Error: Assert.InRange() Failure: Value not in range&#xD;
+            Range:  (0 - 9.9999999999999998E-13)&#xD;
+            Actual: 2.138400567730514E-12&#xD;
+[3]: Item:  2.1724844145865063E-12&#xD;
+     Error: Assert.InRange() Failure: Value not in range&#xD;
+            Range:  (0 - 9.9999999999999998E-13)&#xD;
+            Actual: 2.1724844145865063E-12&#xD;
+[4]: Item:  1.9966250874858815E-12&#xD;
+     Error: Assert.InRange() Failure: Value not in range&#xD;
+            Range:  (0 - 9.9999999999999998E-13)&#xD;
+            Actual: 1.9966250874858815E-12</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs:line 122&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9d160444-6a56-4f7d-9108-bbb752113382" testId="c07dd848-c150-b5c4-5382-863b6e490a86" testName="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.ImportedCoatingsFollowPolarizedExecutionWhileOwnIdealCoatingsKeepTheirDefinition" computerName="DESKTOP-SET3SNR" duration="00:00:00.2891941" startTime="2026-12-13T18:48:03.6452223+08:00" endTime="2026-12-13T18:48:03.9262315+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d160444-6a56-4f7d-9108-bbb752113382" />
+    <UnitTestResult executionId="622694c8-b628-46f0-8550-c2c443a5895d" testId="6b50be63-5af1-0203-c960-c88deb6db8c9" testName="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.1830616" startTime="2026-12-13T18:48:03.9375085+08:00" endTime="2026-12-13T18:48:04.1214488+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="622694c8-b628-46f0-8550-c2c443a5895d">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.All() Failure: 8 out of 20 items in the collection did not pass.&#xD;
+[4]:  Item:  Tuple (2, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.2264633753034104E-12&#xD;
+[5]:  Item:  Tuple (2, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.2264633753034104E-12&#xD;
+[8]:  Item:  Tuple (4, 0, 1.9138024498488448E-12, 1.9138024498488448E-12)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.9138024498488448E-12&#xD;
+[9]:  Item:  Tuple (4, 3, 1.9138024498488448E-12, 4.7845061246221121E-13)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.9138024498488448E-12&#xD;
+[12]: Item:  Tuple (6, 0, 1.2501111257279263E-12, 1.2501111257279263E-12)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.2501111257279263E-12&#xD;
+[13]: Item:  Tuple (6, 3, 1.2501111257279263E-12, 3.1252778143198157E-13)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.2501111257279263E-12&#xD;
+[16]: Item:  Tuple (8, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.2264633753034104E-12&#xD;
+[17]: Item:  Tuple (8, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.2264633753034104E-12</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(Boolean polarized) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialInactiveDetectorTests.cs:line 74&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e9d90f5f-a43d-4455-85ee-2216c81338b3" testId="963a6ac6-510f-92ae-b366-80a8d325df7e" testName="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.NativeHiddenDrawingDoesNotDisableTheObjectAndIsEditableAfterReopen" computerName="DESKTOP-SET3SNR" duration="00:00:00.0099925" startTime="2026-12-13T18:48:03.9272564+08:00" endTime="2026-12-13T18:48:03.9372445+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e9d90f5f-a43d-4455-85ee-2216c81338b3" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="621d2fbe-9c34-0a56-7932-a374a02cc828">
+      <Execution id="9db5f163-b40e-4539-8322-49c0e549e754" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests" name="CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="2b024852-232c-6d9a-151b-34e66b196537">
+      <Execution id="5d19a269-f845-4adc-8a40-46aceb67a263" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests" name="EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6b50be63-5af1-0203-c960-c88deb6db8c9">
+      <Execution id="622694c8-b628-46f0-8550-c2c443a5895d" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests" name="EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.ImportedCoatingsFollowPolarizedExecutionWhileOwnIdealCoatingsKeepTheirDefinition" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c07dd848-c150-b5c4-5382-863b6e490a86">
+      <Execution id="9d160444-6a56-4f7d-9108-bbb752113382" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests" name="ImportedCoatingsFollowPolarizedExecutionWhileOwnIdealCoatingsKeepTheirDefinition" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.NativeHiddenDrawingDoesNotDisableTheObjectAndIsEditableAfterReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="963a6ac6-510f-92ae-b366-80a8d325df7e">
+      <Execution id="e9d90f5f-a43d-4455-85ee-2216c81338b3" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests" name="NativeHiddenDrawingDoesNotDisableTheObjectAndIsEditableAfterReopen" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="2b024852-232c-6d9a-151b-34e66b196537" executionId="5d19a269-f845-4adc-8a40-46aceb67a263" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="621d2fbe-9c34-0a56-7932-a374a02cc828" executionId="9db5f163-b40e-4539-8322-49c0e549e754" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c07dd848-c150-b5c4-5382-863b6e490a86" executionId="9d160444-6a56-4f7d-9108-bbb752113382" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6b50be63-5af1-0203-c960-c88deb6db8c9" executionId="622694c8-b628-46f0-8550-c2c443a5895d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="963a6ac6-510f-92ae-b366-80a8d325df7e" executionId="e9d90f5f-a43d-4455-85ee-2216c81338b3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="5" executed="5" passed="3" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.45]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.78]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.81]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:07.11]       Assert.All() Failure: 3 out of 5 items in the collection did not pass.&#xD;
+[xUnit.net 00:00:07.11]       [2]: Item:  2.138400567730514E-12&#xD;
+[xUnit.net 00:00:07.11]            Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.11]                   Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.11]                   Actual: 2.138400567730514E-12&#xD;
+[xUnit.net 00:00:07.11]       [3]: Item:  2.1724844145865063E-12&#xD;
+[xUnit.net 00:00:07.11]            Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.11]                   Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.11]                   Actual: 2.1724844145865063E-12&#xD;
+[xUnit.net 00:00:07.11]       [4]: Item:  1.9966250874858815E-12&#xD;
+[xUnit.net 00:00:07.11]            Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.11]                   Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.11]                   Actual: 1.9966250874858815E-12&#xD;
+[xUnit.net 00:00:07.11]       Stack Trace:&#xD;
+[xUnit.net 00:00:07.11]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs(122,0): at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower()&#xD;
+[xUnit.net 00:00:07.11]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:07.11]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:07.11]       Output:&#xD;
+[xUnit.net 00:00:07.11]         {"file":"control-0.zmx","position":1.7763568394002505E-15,"direction":0,"path":0,"power":7.83484388477973E-13}&#xD;
+[xUnit.net 00:00:07.11]         {"file":"control-1.zmx","position":2.275280134513746E-15,"direction":6.004449063730082E-16,"path":1.7763568394002505E-15,"power":6.582512313002553E-13}&#xD;
+[xUnit.net 00:00:07.11]         {"file":"control-2.zmx","position":5.043883840194739E-15,"direction":4.577566798522237E-16,"path":1.7763568394002505E-15,"power":2.138400567730514E-12}&#xD;
+[xUnit.net 00:00:07.11]         {"file":"control-3.zmx","position":2.1413206232596582E-15,"direction":1.1102230246251565E-16,"path":1.7763568394002505E-15,"power":2.1724844145865063E-12}&#xD;
+[xUnit.net 00:00:07.11]         {"file":"control-4.zmx","position":1.4043333874306805E-15,"direction":2.0206364052201326E-16,"path":8.881784197001252E-16,"power":1.9966250874858815E-12}&#xD;
+[xUnit.net 00:00:07.59]       Assert.All() Failure: 8 out of 20 items in the collection did not pass.&#xD;
+[xUnit.net 00:00:07.59]       [4]:  Item:  Tuple (2, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)&#xD;
+[xUnit.net 00:00:07.59]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.59]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.59]                    Actual: 1.2264633753034104E-12&#xD;
+[xUnit.net 00:00:07.59]       [5]:  Item:  Tuple (2, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)&#xD;
+[xUnit.net 00:00:07.59]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.59]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.59]                    Actual: 1.2264633753034104E-12&#xD;
+[xUnit.net 00:00:07.59]       [8]:  Item:  Tuple (4, 0, 1.9138024498488448E-12, 1.9138024498488448E-12)&#xD;
+[xUnit.net 00:00:07.59]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.59]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.59]                    Actual: 1.9138024498488448E-12&#xD;
+[xUnit.net 00:00:07.59]       [9]:  Item:  Tuple (4, 3, 1.9138024498488448E-12, 4.7845061246221121E-13)&#xD;
+[xUnit.net 00:00:07.59]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.59]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.59]                    Actual: 1.9138024498488448E-12&#xD;
+[xUnit.net 00:00:07.59]       [12]: Item:  Tuple (6, 0, 1.2501111257279263E-12, 1.2501111257279263E-12)&#xD;
+[xUnit.net 00:00:07.59]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.59]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.59]                    Actual: 1.2501111257279263E-12&#xD;
+[xUnit.net 00:00:07.59]       [13]: Item:  Tuple (6, 3, 1.2501111257279263E-12, 3.1252778143198157E-13)&#xD;
+[xUnit.net 00:00:07.59]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.59]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.59]                    Actual: 1.2501111257279263E-12&#xD;
+[xUnit.net 00:00:07.59]       [16]: Item:  Tuple (8, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)&#xD;
+[xUnit.net 00:00:07.59]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.59]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.59]                    Actual: 1.2264633753034104E-12&#xD;
+[xUnit.net 00:00:07.59]       [17]: Item:  Tuple (8, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)&#xD;
+[xUnit.net 00:00:07.59]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.59]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.59]                    Actual: 1.2264633753034104E-12&#xD;
+[xUnit.net 00:00:07.59]       Stack Trace:&#xD;
+[xUnit.net 00:00:07.59]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialInactiveDetectorTests.cs(74,0): at OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(Boolean polarized)&#xD;
+[xUnit.net 00:00:07.59]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:07.73]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-13T18:48:03.6346542+08:00">
+        <Text>[xUnit.net 00:00:07.11]     OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-13T18:48:04.1218059+08:00">
+        <Text>[xUnit.net 00:00:07.59]     OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

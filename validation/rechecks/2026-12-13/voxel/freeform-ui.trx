@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="eeffb46b-478d-491c-99f0-8a6586fdd93f" name="allen@DESKTOP-SET3SNR 2026-12-13 21:07:58" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T21:07:58.3800244+08:00" queuing="2026-12-13T21:07:58.3800248+08:00" start="2026-12-13T21:07:42.6210472+08:00" finish="2026-12-13T21:07:58.3841511+08:00" />
+  <TestSettings name="default" id="024b51b1-600d-4557-9bba-825735c5a59d">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-13_21_07_58" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="e9eb28b6-4ab7-47f2-ba08-dbce9c15b0f9" testId="b3a16a4d-b6cf-ebd6-f45a-ab16943a9fe5" testName="OpticalSystemDesign.Tests.NonSequentialFreeformZEditorTests.WineglassKeepsBothCurvesArrayAndLayoutAcrossEditUndoAndReopen" computerName="DESKTOP-SET3SNR" duration="00:00:07.8567078" startTime="2026-12-13T21:07:50.4316436+08:00" endTime="2026-12-13T21:07:58.2758311+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e9eb28b6-4ab7-47f2-ba08-dbce9c15b0f9">
+      <Output>
+        <StdOut>{"stage":"original","radius":4.548656525538,"SourcePowerWatts":271,"BranchCount":271,"SegmentCount":799,"DetectorPowerWatts":255,"EscapedPowerWatts":16,"AbsorbedPowerWatts":0,"TruncatedPowerWatts":0,"rays":271,"mesh":[{"SurfaceNumber":1,"faces":0},{"SurfaceNumber":2,"faces":4098},{"SurfaceNumber":3,"faces":4098},{"SurfaceNumber":4,"faces":271},{"SurfaceNumber":5,"faces":1}]}&#xD;
+{"stage":"edited","radius":4.65,"SourcePowerWatts":271,"BranchCount":271,"SegmentCount":790,"DetectorPowerWatts":254,"EscapedPowerWatts":17,"AbsorbedPowerWatts":0,"TruncatedPowerWatts":0,"rays":271,"mesh":[{"SurfaceNumber":1,"faces":0},{"SurfaceNumber":2,"faces":4098},{"SurfaceNumber":3,"faces":4098},{"SurfaceNumber":4,"faces":271},{"SurfaceNumber":5,"faces":1}]}&#xD;
+{"stage":"reopened","radius":4.65,"SourcePowerWatts":271,"BranchCount":271,"SegmentCount":790,"DetectorPowerWatts":254,"EscapedPowerWatts":17,"AbsorbedPowerWatts":0,"TruncatedPowerWatts":0,"rays":271,"mesh":[{"SurfaceNumber":1,"faces":0},{"SurfaceNumber":2,"faces":4098},{"SurfaceNumber":3,"faces":4098},{"SurfaceNumber":4,"faces":271},{"SurfaceNumber":5,"faces":1}]}</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialFreeformZEditorTests.WineglassKeepsBothCurvesArrayAndLayoutAcrossEditUndoAndReopen" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="b3a16a4d-b6cf-ebd6-f45a-ab16943a9fe5">
+      <Execution id="e9eb28b6-4ab7-47f2-ba08-dbce9c15b0f9" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\artifacts\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialFreeformZEditorTests" name="WineglassKeepsBothCurvesArrayAndLayoutAcrossEditUndoAndReopen" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b3a16a4d-b6cf-ebd6-f45a-ab16943a9fe5" executionId="e9eb28b6-4ab7-47f2-ba08-dbce9c15b0f9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.04]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:07.35]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:07.39]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:15.28]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

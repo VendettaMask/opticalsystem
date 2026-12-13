@@ -1,0 +1,206 @@
+[
+  {
+    "name": "original",
+    "launches": 56,
+    "sweepFacets": 4288,
+    "hits": 90,
+    "faces": {
+      "1/1": 2,
+      "1/2": 2,
+      "2/3": 36,
+      "2/1": 36,
+      "2/0": 2,
+      "2/2": 6,
+      "1/0": 2,
+      "2/5": 2,
+      "2/4": 2
+    },
+    "failures": [],
+    "maxima": {
+      "xyz": {
+        "value": 5.575044364460956e-14,
+        "ray": 51,
+        "hit": 2
+      },
+      "direction": {
+        "value": 1.1123893155135927e-16,
+        "ray": 12,
+        "hit": 0
+      },
+      "normal": {
+        "value": 3.6837876490040885e-13,
+        "ray": 52,
+        "hit": 0
+      },
+      "path": {
+        "value": 5.684341886080802e-14,
+        "ray": 51,
+        "hit": 2
+      },
+      "opl": {
+        "value": 5.684341886080802e-14,
+        "ray": 51,
+        "hit": 2
+      },
+      "power": {
+        "value": 0.0,
+        "ray": 0,
+        "hit": 0
+      }
+    },
+    "rawParentRimRemaps": 2,
+    "rawParentRearReversals": 2
+  },
+  {
+    "name": "edited",
+    "launches": 56,
+    "sweepFacets": 2902,
+    "hits": 88,
+    "faces": {
+      "1/1": 2,
+      "1/2": 2,
+      "2/3": 36,
+      "2/1": 36,
+      "2/0": 2,
+      "2/2": 6,
+      "2/5": 2,
+      "2/4": 2
+    },
+    "failures": [],
+    "maxima": {
+      "xyz": {
+        "value": 8.747542958250513e-15,
+        "ray": 54,
+        "hit": 1
+      },
+      "direction": {
+        "value": 1.2412670766236366e-16,
+        "ray": 54,
+        "hit": 0
+      },
+      "normal": {
+        "value": 7.878949002089867e-14,
+        "ray": 54,
+        "hit": 0
+      },
+      "path": {
+        "value": 5.329070518200751e-15,
+        "ray": 53,
+        "hit": 1
+      },
+      "opl": {
+        "value": 5.329070518200751e-15,
+        "ray": 53,
+        "hit": 1
+      },
+      "power": {
+        "value": 0.0,
+        "ray": 0,
+        "hit": 0
+      }
+    },
+    "rawParentRimRemaps": 0,
+    "rawParentRearReversals": 2
+  },
+  {
+    "name": "whole",
+    "launches": 52,
+    "sweepFacets": 8448,
+    "hits": 106,
+    "faces": {
+      "1/1": 2,
+      "1/2": 2,
+      "2/1": 48,
+      "2/3": 48,
+      "2/0": 3,
+      "2/2": 3
+    },
+    "failures": [],
+    "maxima": {
+      "xyz": {
+        "value": 7.944109290391274e-15,
+        "ray": 51,
+        "hit": 2
+      },
+      "direction": {
+        "value": 1.2412670766236366e-16,
+        "ray": 50,
+        "hit": 0
+      },
+      "normal": {
+        "value": 0.8239810190795369,
+        "ray": 14,
+        "hit": 0
+      },
+      "path": {
+        "value": 7.105427357601002e-15,
+        "ray": 51,
+        "hit": 3
+      },
+      "opl": {
+        "value": 7.105427357601002e-15,
+        "ray": 51,
+        "hit": 3
+      },
+      "power": {
+        "value": 0.0,
+        "ray": 0,
+        "hit": 0
+      }
+    },
+    "rawParentRimRemaps": 0,
+    "rawParentRearReversals": 2
+  },
+  {
+    "name": "glass",
+    "launches": 56,
+    "sweepFacets": 3628,
+    "hits": 100,
+    "faces": {
+      "1/1": 2,
+      "1/2": 2,
+      "2/3": 36,
+      "2/1": 36,
+      "2/0": 4,
+      "2/2": 14,
+      "1/0": 2,
+      "2/5": 2,
+      "2/4": 2
+    },
+    "failures": [],
+    "maxima": {
+      "xyz": {
+        "value": 2.6186188613778234e-12,
+        "ray": 52,
+        "hit": 1
+      },
+      "direction": {
+        "value": 1.74390105346683e-13,
+        "ray": 52,
+        "hit": 5
+      },
+      "normal": {
+        "value": 3.683787649005402e-13,
+        "ray": 52,
+        "hit": 0
+      },
+      "path": {
+        "value": 2.490452288839151e-12,
+        "ray": 52,
+        "hit": 1
+      },
+      "opl": {
+        "value": 3.7836400679225335e-12,
+        "ray": 52,
+        "hit": 1
+      },
+      "power": {
+        "value": 0.0,
+        "ray": 0,
+        "hit": 0
+      }
+    },
+    "rawParentRimRemaps": 2,
+    "rawParentRearReversals": 2
+  }
+]

@@ -1,3 +1,4 @@
+using System.Runtime.Intrinsics;
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Coordinates;
 using OpticalSystemDesign.Core.Geometries;
@@ -83,16 +84,24 @@ public static class GradientIndexRayIntegrator
 
     // Direction is a unit tangent for ordinary analytic profiles and canonical
     // momentum for GGD. Do not normalize the latter at accepted step boundaries.
-    private readonly record struct State(Vector3D Position, Vector3D Direction, double OpticalPath)
+    // Put the path integral in the fourth position lane. All Runge–Kutta
+    // stage operations remain independent double multiplies and adds, in
+    // their original order. No horizontal reduction or fused multiply-add.
+    private readonly record struct State(Vector256<double> PositionAndPath, Vector256<double> Momentum)
     {
+        internal State(Vector3D position, Vector3D direction, double path) : this(
+            Vector256.Create(position.X, position.Y, position.Z, path),
+            Vector256.Create(direction.X, direction.Y, direction.Z, 0)) { }
+        internal Vector3D Position => new(PositionAndPath[0], PositionAndPath[1], PositionAndPath[2]);
+        internal Vector3D Direction => new(Momentum[0], Momentum[1], Momentum[2]);
+        internal double OpticalPath => PositionAndPath[3];
         public static State operator +(State a, State b) =>
-            new(a.Position + b.Position, a.Direction + b.Direction, a.OpticalPath + b.OpticalPath);
+            new(a.PositionAndPath + b.PositionAndPath, a.Momentum + b.Momentum);
         public static State operator -(State a, State b) =>
-            new(a.Position - b.Position, a.Direction - b.Direction, a.OpticalPath - b.OpticalPath);
+            new(a.PositionAndPath - b.PositionAndPath, a.Momentum - b.Momentum);
         public static State operator *(State a, double scale) =>
-            new(a.Position * scale, a.Direction * scale, a.OpticalPath * scale);
+            new(a.PositionAndPath * scale, a.Momentum * scale);
     }
-
     private sealed class Integration
     {
         private readonly ISpatialRefractiveIndex _profile;
@@ -103,6 +112,7 @@ public static class GradientIndexRayIntegrator
         private readonly CancellationToken _token;
         private readonly List<GradientIndexPathPoint>? _path;
         private State _state;
+        private State? _gridStartDerivative;
         private double _length;
         private int _attempts;
         private int _evaluations;
@@ -129,7 +139,7 @@ public static class GradientIndexRayIntegrator
             if (localOrigin is { } precise) SpatialIndexValidation.Input(precise, wavelength);
             _state = new State(localOrigin ?? coordinates.ToLocalPoint(origin), coordinates.ToLocalDirection(direction / direction.Length), 0);
             if (profile is GridGradientIndexProfile grid)
-                _state = _state with { Direction = _state.Direction * grid.InterfaceRefractiveIndex(_state.Position, wavelength) };
+                _state = new(_state.Position, _state.Direction * grid.InterfaceRefractiveIndex(_state.Position, wavelength), 0);
         }
 
         internal GradientIndexTraceResult Run(IGeometry? geometry, CoordinateSystem? targetCoordinates)
@@ -149,7 +159,7 @@ public static class GradientIndexRayIntegrator
                 h = Math.Min(h, _limit - _length);
                 if (!double.IsFinite(h) || h <= 0 || _length + h == _length)
                     throw new InvalidOperationException("GRIN 积分步长小于当前数值分辨率。");
-                var (next, error) = Step(_state, h);
+                var (next, error) = Step(_state, h, out var endDerivative);
                 if (error > 1)
                 {
                     h = Reduce(h, error);
@@ -157,7 +167,7 @@ public static class GradientIndexRayIntegrator
                 }
                 if (geometry is not null)
                 {
-                    var (middle, middleError) = Step(_state, h / 2);
+                    var (middle, middleError) = Step(_state, h / 2, out _);
                     if (middleError > 1)
                     {
                         h = Reduce(h, middleError);
@@ -190,6 +200,9 @@ public static class GradientIndexRayIntegrator
                     gap = nextGap;
                 }
                 _state = NormalizeState(next);
+                // Dormand–Prince evaluates k7 at the accepted high-order state.
+                // Only GGD preserves that state exactly (canonical momentum).
+                if (_profile is GridGradientIndexProfile) _gridStartDerivative = endDerivative;
                 _length += h;
                 AddPoint();
                 h = Math.Min(_options.MaximumStep, h * (error == 0 ? 5 : Math.Clamp(0.9 * Math.Pow(error, -0.2), 0.2, 5)));
@@ -216,7 +229,7 @@ public static class GradientIndexRayIntegrator
 
         private State AccurateOffset(State start, double distance)
         {
-            var (next, error) = Step(start, distance);
+            var (next, error) = Step(start, distance, out _);
             if (error <= 1) return next;
             // An accepted enclosing step does not certify every intermediate
             // RK trial. Refine that trial with the same error estimator and
@@ -228,12 +241,13 @@ public static class GradientIndexRayIntegrator
             return AccurateOffset(middle, distance - half);
         }
 
-        private (State State, double Error) Step(State start, double h)
+        private (State State, double Error) Step(State start, double h, out State endDerivative)
         {
+            endDerivative = default;
             _token.ThrowIfCancellationRequested();
             if (++_attempts > _options.MaximumAttempts)
                 throw new InvalidOperationException("GRIN 积分超过尝试次数上限；未返回近似成功结果。");
-            try { return ComputeStep(start, h); }
+            try { return ComputeStep(start, h, out endDerivative); }
             catch (SpatialIndexDomainException)
             {
                 // A large trial step can leave the valid domain even when the
@@ -242,19 +256,29 @@ public static class GradientIndexRayIntegrator
             }
         }
 
-        private (State State, double Error) ComputeStep(State start, double h)
+        private (State State, double Error) ComputeStep(State start, double h, out State k7)
         {
-            var k1 = Derivative(start);
-            var k2 = Derivative(start + k1 * (h / 5));
-            var k3 = Derivative(start + (k1 * (3.0 / 40) + k2 * (9.0 / 40)) * h);
-            var k4 = Derivative(start + (k1 * (44.0 / 45) - k2 * (56.0 / 15) + k3 * (32.0 / 9)) * h);
-            var k5 = Derivative(start + (k1 * (19372.0 / 6561) - k2 * (25360.0 / 2187)
-                + k3 * (64448.0 / 6561) - k4 * (212.0 / 729)) * h);
-            var k6 = Derivative(start + (k1 * (9017.0 / 3168) - k2 * (355.0 / 33)
-                + k3 * (46732.0 / 5247) + k4 * (49.0 / 176) - k5 * (5103.0 / 18656)) * h);
+            k7 = default;
+            State k1;
+            // Retries, midpoint checks and surface bisection share the ray's
+            // current state. Recursive refinements can have a different start.
+            if (_gridStartDerivative is { } cached && start == _state) k1 = cached;
+            else
+            {
+                if (!TryDerivative(start, out k1)) return (start, double.PositiveInfinity);
+                if (_profile is GridGradientIndexProfile && start == _state) _gridStartDerivative = k1;
+            }
+            if (!TryDerivative(start + k1 * (h / 5), out var k2)
+                || !TryDerivative(start + (k1 * (3.0 / 40) + k2 * (9.0 / 40)) * h, out var k3)
+                || !TryDerivative(start + (k1 * (44.0 / 45) - k2 * (56.0 / 15) + k3 * (32.0 / 9)) * h, out var k4)
+                || !TryDerivative(start + (k1 * (19372.0 / 6561) - k2 * (25360.0 / 2187)
+                    + k3 * (64448.0 / 6561) - k4 * (212.0 / 729)) * h, out var k5)
+                || !TryDerivative(start + (k1 * (9017.0 / 3168) - k2 * (355.0 / 33)
+                    + k3 * (46732.0 / 5247) + k4 * (49.0 / 176) - k5 * (5103.0 / 18656)) * h, out var k6))
+                return (start, double.PositiveInfinity);
             var high = start + (k1 * (35.0 / 384) + k3 * (500.0 / 1113) + k4 * (125.0 / 192)
                 - k5 * (2187.0 / 6784) + k6 * (11.0 / 84)) * h;
-            var k7 = Derivative(high);
+            if (!TryDerivative(high, out k7)) return (start, double.PositiveInfinity);
             var low = start + (k1 * (5179.0 / 57600) + k3 * (7571.0 / 16695) + k4 * (393.0 / 640)
                 - k5 * (92097.0 / 339200) + k6 * (187.0 / 2100) + k7 * (1.0 / 40)) * h;
             var delta = high - low;
@@ -268,20 +292,28 @@ public static class GradientIndexRayIntegrator
             return (high, error);
         }
 
-        private State Derivative(State state)
+        private bool TryDerivative(State state, out State derivative)
         {
             _evaluations++;
-            var sample = Sample(state.Position);
-            if (_profile is GridGradientIndexProfile)
+            if (_profile is GridGradientIndexProfile grid)
             {
+                _token.ThrowIfCancellationRequested();
+                if (!grid.TryPropagationSample(state.Position, _wavelength, out var volume))
+                {
+                    derivative = default;
+                    return false;
+                }
                 var magnitude = state.Direction.Length;
                 if (!double.IsFinite(magnitude) || magnitude <= 0)
                     throw new SpatialIndexDomainException("GGD 光学动量必须为正的有限模长。");
-                return new State(state.Direction / magnitude, sample.Gradient * (sample.Index / magnitude),
-                    sample.Index * sample.Index / magnitude);
+                derivative = new State(state.Direction / magnitude, volume.Gradient * (volume.Index / magnitude),
+                    volume.Index * volume.Index / magnitude);
+                return true;
             }
+            var sample = Sample(state.Position);
             var along = Dot(state.Direction, sample.Gradient);
-            return new State(state.Direction, (sample.Gradient - state.Direction * along) / sample.Index, sample.Index);
+            derivative = new State(state.Direction, (sample.Gradient - state.Direction * along) / sample.Index, sample.Index);
+            return true;
         }
 
         private SpatialIndexSample Sample(Vector3D position)
@@ -348,7 +380,7 @@ public static class GradientIndexRayIntegrator
     {
         var length = state.Direction.Length;
         if (!double.IsFinite(length) || length <= 0) throw new InvalidOperationException("GRIN 光线方向无效。");
-        return state with { Direction = state.Direction / length };
+        return new(state.Position, state.Direction / length, state.OpticalPath);
     }
 
     private static bool Crosses(double a, double b) => a == 0 || b == 0 || Math.Sign(a) != Math.Sign(b);

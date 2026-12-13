@@ -1,0 +1,156 @@
+{
+  "base": "Documents/Zemax",
+  "files": {
+    "Colorimetry/Example 4 An Array of White LEDs Illuminates a Wineglass.ZMX": {
+      "sha256": "158385306698e5ccef33ceca1ec8108c18c95c42ffd1b1ea7b43de6d9d9500d8",
+      "dependencies": [],
+      "records": [
+        "NSOH NSC_NULL 0 0",
+        "NSOH NSC_SPLZ 0 0 Outer",
+        "NSOH NSC_SPLZ 2 0 inner",
+        "NSOH NSC_SRCE 0 0",
+        "NSOH NSC_DETC 4 0"
+      ]
+    },
+    "Fibers/grating-grin-fiber.ZMX": {
+      "sha256": "b82f6c39f3d3ad522e47864802f7775240c1aa7b61e8cfbe6bbdc05866ad4bd5",
+      "dependencies": [
+        "DLL/GradientIndex/grin1.DLL"
+      ],
+      "records": [
+        "NSOH NSC_SRCP 0 0",
+        "NSOH NSC_SRCP 0 0",
+        "NSOH NSC_SRCP 0 0",
+        "NSOH NSC_DGRL 0 0",
+        "NSOH NSC_SLEN 0 0",
+        "NSOH NSC_RBLK 0 0",
+        "NSOG 0 1.000000000000E+00 grin1.dll",
+        "NSOH NSC_NULL 6 0",
+        "NSOH NSC_CBLK 7 0",
+        "NSOH NSC_CBLK 7 0",
+        "NSOH NSC_CBLK 7 0",
+        "NSOH NSC_DETE 8 0",
+        "NSOH NSC_DETE 9 0",
+        "NSOH NSC_DETE 10 0"
+      ]
+    },
+    "GRINs/Gradium NSC.ZMX": {
+      "sha256": "e972f905585d2182d86bca55f4f1f56a500164ac0c696daa736910eb5e98d925",
+      "dependencies": [
+        "DLL/GradientIndex/GRADIUM.dll"
+      ],
+      "records": [
+        "NSOH NSC_SRCE 0 0",
+        "NSOH NSC_SLEN 0 0",
+        "NSOG 0 2.500000000000E-01 GRADIUM.dll",
+        "NSOH NSC_DETE 0 0"
+      ]
+    },
+    "GRINs/GRIN prism.ZMX": {
+      "sha256": "ebd44ebf46488ae793c2c85fc4a60ef31447be345f74341e6806407898bb93f5",
+      "dependencies": [
+        "DLL/GradientIndex/grin1.DLL",
+        "Objects/Polygon Objects/pechan.pob"
+      ],
+      "records": [
+        "NSOH NSC_SRCE 0 0",
+        "NSOH NSC_CBLK 0 0 PRISM45",
+        "NSOG 0 1.000000000000E+00 GRIN1.DLL",
+        "NSOH NSC_POBJ 0 0 PECHAN.POB",
+        "NSOG 0 1.000000000000E+00 grin1.DLL",
+        "NSOH NSC_DETE 0 0"
+      ]
+    },
+    "Miscellaneous/Freeform optimization.zmx": {
+      "sha256": "145650ffa8c0178892f8e7097e3c74c9656150b7387fd4efbab7f05829025acf",
+      "dependencies": [
+        "Objects/CAD Files/LB_T67C_190608_GEOMETRY.STEP",
+        "Objects/Sources/Source Files/RAYFILE_LB_T67C_100K_190608_ZEMAX.DAT"
+      ],
+      "records": [
+        "NSOH NSC_IMPT 0 0 LB_T67C_190608_GEOMETRY.STEP",
+        "NSOH NSC_SFIL 0 0 RAYFILE_LB_T67C_100K_190608_ZEMAX.DAT",
+        "NSOH NSC_SPLZ 0 0 lightpipe",
+        "NSOH NSC_DETE 3 0 located at end of lightpipe",
+        "NSOH NSC_NULL 0 0"
+      ]
+    },
+    "Miscellaneous/Voxel detector for flash lamp pumping.ZMX": {
+      "sha256": "a0811d51070e60e03efc6801e2802dc20accaa62a806795e6b2a6a186143d01e",
+      "dependencies": [],
+      "records": [
+        "NSOH NSC_STUB 0 0",
+        "NSOH NSC_STUB 0 0",
+        "NSOH NSC_TSUR 0 0",
+        "NSOH NSC_TSUR 0 0",
+        "NSOH NSC_DETV 0 0",
+        "NSOH NSC_CBLK 0 5"
+      ]
+    },
+    "Phosphors and Fluorescence/Fluorescence Example using Waveshift.ZMX": {
+      "sha256": "e299731dd2247d9f260f8266f7f5f0a9f129cb008170e85e9bc7bc2a674d6e1d",
+      "dependencies": [],
+      "records": [
+        "NSOH NSC_SRCE 0 0",
+        "NSOH NSC_RBLK 0 0 BULK SCATTERING OBJECT",
+        "NSOH NSC_RBLK 0 0 BEAM SPLITTER",
+        "NSOH NSC_DETC 0 0 SCATTERED LIGHT",
+        "NSOH NSC_DETC 0 0 UNSCATTERED LIGHT"
+      ]
+    },
+    "Phosphors and Fluorescence/White LED Phosphor.zmx": {
+      "sha256": "43c4e2e95da8bb950bf6e701cad61ac7ae143d1ee7f04b508d87754939dce9d0",
+      "dependencies": [
+        "Objects/CAD Files/LB_T67C_190608_GEOMETRY.STEP",
+        "Objects/Phosphors and Fluorescence Files/_sample_3.ZAS",
+        "Objects/Phosphors and Fluorescence Files/_sample_3.ZES",
+        "Objects/Phosphors and Fluorescence Files/_sample_3.zqe",
+        "Objects/Sources/Source Files/RAYFILE_LB_T67C_100K_190608_ZEMAX.DAT"
+      ],
+      "records": [
+        "NSOH NSC_SFIL 0 0 RAYFILE_LB_T67C_100K_190608_ZEMAX.DAT",
+        "NSOH NSC_IMPT 0 0 LB_T67C_190608_GEOMETRY.STEP",
+        "NSOH NSC_CBLK 0 0",
+        "NSOB 225 _sample_3.ZAS",
+        "NSOB 226 _sample_3.ZES",
+        "NSOB 228 _sample_3.zqe",
+        "NSOH NSC_SLEN 0 0",
+        "NSOH NSC_DETC 0 0"
+      ]
+    }
+  },
+  "resources": {
+    "DLL/GradientIndex/GRADIUM.dll": {
+      "bytes": 27968,
+      "sha256": "88d6e50c900add248ea46e39d6e81f2004c21ddd237f9c8ab1cd87d10486285d"
+    },
+    "DLL/GradientIndex/grin1.DLL": {
+      "bytes": 23872,
+      "sha256": "571aaa551367285db4c6820868a3a70b6cd70518cce565279771dbe7078c64dd"
+    },
+    "Objects/CAD Files/LB_T67C_190608_GEOMETRY.STEP": {
+      "bytes": 235570,
+      "sha256": "1190a7f8673868f5d96d44e77f16e8f5539d655986f564cfc01b0eed26bc1a4c"
+    },
+    "Objects/Phosphors and Fluorescence Files/_sample_3.ZAS": {
+      "bytes": 4385,
+      "sha256": "500274f5ce4313ccfd13d63c5cf5d9e0fc9c488c434f94ae95ced2c485eb349d"
+    },
+    "Objects/Phosphors and Fluorescence Files/_sample_3.ZES": {
+      "bytes": 35179,
+      "sha256": "67a90c8f2b615457bfe00d46e7cb2439cc4642162119f01be90ac25685d88638"
+    },
+    "Objects/Phosphors and Fluorescence Files/_sample_3.zqe": {
+      "bytes": 176,
+      "sha256": "71cb832111dd322c7c7b963f09ab5bc577f5019afa68854ccd3953ebf6f257c0"
+    },
+    "Objects/Polygon Objects/pechan.pob": {
+      "bytes": 994,
+      "sha256": "427a544f23bd1fc07c1a4dca28b5be17f0cd5bf7b4fabeecc21c361fe1b09fa6"
+    },
+    "Objects/Sources/Source Files/RAYFILE_LB_T67C_100K_190608_ZEMAX.DAT": {
+      "bytes": 2800208,
+      "sha256": "3648c9e07c90ffae15bd5bc28e8fd3e38444edb996e9cc80bb3371eebdeddc70"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <OutputType>Exe</OutputType><NuGetAudit>false</NuGetAudit>
+    <CorePath>../../../../../src/OpticalSystemDesign.Core</CorePath>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="../../../../../third_party/colorimetry/CIE_xyz_1931_2deg.csv" LogicalName="OpticalSystemDesign.Core.Colorimetry.CIE1931.csv" />
+    <EmbeddedResource Include="../../../../../src/OpticalSystemDesign.Core/Materials/Data/gradium-catalog.json" LogicalName="OpticalSystemDesign.Core.Materials.Data.gradium-catalog.json" />
+    <EmbeddedResource Include="../../../../../src/OpticalSystemDesign.Core/Materials/Data/gradient9-catalog.json" LogicalName="OpticalSystemDesign.Core.Materials.Data.gradient9-catalog.json" />
+    <EmbeddedResource Include="../../../../../src/OpticalSystemDesign.Core/Materials/Data/sample-grid-gradient.ggd" LogicalName="OpticalSystemDesign.Core.Materials.Data.sample-grid-gradient.ggd" />
+    <EmbeddedResource Include="../../../../../src/OpticalSystemDesign.Core/Materials/Data/autolens-e58-materials.json" LogicalName="OpticalSystemDesign.Core.Materials.Data.autolens-e58-materials.json" />
+    <PackageReference Include="ILGPU" Version="1.5.3" />
+    <PackageReference Include="ILGPU.Algorithms" Version="1.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="../../../../../src/OpticalSystemDesign.Core/Materials/Data/zemax-mil-profiles.json"
+                      LogicalName="OpticalSystemDesign.Core.Materials.Data.zemax-mil-profiles.json" />
+    <EmbeddedResource Include="../../../../../src/OpticalSystemDesign.Core/Materials/Data/glass-catalog.json"
+                      LogicalName="OpticalSystemDesign.Core.Materials.Data.glass-catalog.json" />
+    <EmbeddedResource Include="../../../../../src/OpticalSystemDesign.Core/Materials/Data/zemax-glass-catalogs.ogdb"
+                      LogicalName="OpticalSystemDesign.Core.Materials.Data.zemax-glass-catalogs.ogdb" />
+  </ItemGroup>
+
+<ItemGroup>
+    <Compile Include="$(CorePath)/**/*.cs" Exclude="$(CorePath)/bin/**;$(CorePath)/obj/**" />
+    <Compile Include="Program.cs;Paired.cs" />
+  </ItemGroup>
+</Project>
+

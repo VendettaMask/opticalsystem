@@ -1,0 +1,180 @@
+{
+  "source": "E299731DD2247D9F260F8266F7F5F0A9F129CB008170E85E9BC7BC2A674D6E1D",
+  "catalog": {
+    "sha": "9A090E5429C6F174726383C916EAC24DB38640F0D59C62421984DFB821189EE7",
+    "count": 2,
+    "table": [
+      "TABLE BEAMSPLIT",
+      "ANGL 0.0",
+      "WAVE 0.45 1.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0",
+      "WAVE 0.65 0.0 0.0 1.0 1.0 0.0 0.0 0.0 0.0"
+    ]
+  },
+  "vendor": {
+    "sha": "E402ACEE1136C57BECBC936D2CFEF60A65E22084C23B98315A3CD78270748730",
+    "count": 2,
+    "table": [
+      "TABLE BEAMSPLIT",
+      "ANGL 0.0",
+      "WAVE 0.45 1.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0",
+      "WAVE 0.65 0.0 0.0 1.0 1.0 0.0 0.0 0.0 0.0"
+    ]
+  },
+  "cases": {
+    "many": {
+      "sha": "5FC3ABCAB441A3C11596AFCFE7224FD9FD33EA7DAFC60E3E14526F29E7A4B80E",
+      "rays": 512,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "sourceMode": "Many",
+      "sampling": "Sobol",
+      "volumeMode": "AngleScattering",
+      "shift": "1,2,1",
+      "detectors": {
+        "4": {
+          "firstPixel": 0.0
+        },
+        "5": {
+          "firstPixel": 0.0
+        }
+      },
+      "zrd": "940690B9D6ED0D599442AE3C025E988C543B43C6BE6C3F94835D13BC328080CD"
+    },
+    "once": {
+      "sha": "4431A41058023FC72432467A640D2F39311821276EECF406143079477D47ACCC",
+      "rays": 512,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "sourceMode": "Once",
+      "sampling": "Sobol",
+      "volumeMode": "AngleScattering",
+      "shift": "1,2,1",
+      "detectors": {
+        "4": {
+          "firstPixel": 0.0
+        },
+        "5": {
+          "firstPixel": 0.0
+        }
+      },
+      "zrd": "7BF4A7AE68C208541E28B9C87EA7FD32FF94A0B9D0090E52E9BAF665A1BAE107"
+    },
+    "never": {
+      "sha": "CEE5133F5BB26BF6F18AFCE72CAE078AD79B788E63EDE714CBCA41E980C380F2",
+      "rays": 512,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "sourceMode": "Never",
+      "sampling": "Sobol",
+      "volumeMode": "AngleScattering",
+      "shift": "1,2,1",
+      "detectors": {
+        "4": {
+          "firstPixel": 0.0
+        },
+        "5": {
+          "firstPixel": 0.0
+        }
+      },
+      "zrd": "B44052CCD5CC0FA1BA25642CC3DE2FF3C9A1B6046CA63B14B3C7F71767D26844"
+    },
+    "single": {
+      "sha": "83B28C17E46B13C90C7F21E1164B45B3773B1714C5CF494C708EDAA7DE201717",
+      "rays": 512,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "sourceMode": "Once",
+      "sampling": "Sobol",
+      "volumeMode": "AngleScattering",
+      "shift": "1,2,0.4",
+      "detectors": {
+        "4": {
+          "firstPixel": 0.0
+        },
+        "5": {
+          "firstPixel": 0.0
+        }
+      },
+      "zrd": "2E5AAD02AA314F6AEEB7573922D38205D309EED640B8AAF8C16A6B98A8341F15"
+    },
+    "w2": {
+      "sha": "A54B9AE48F3E2F1B1171C7FF00C15962F1A75A672A12767A6F2E205FD89F7718",
+      "rays": 512,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "sourceMode": "Once",
+      "sampling": "Sobol",
+      "volumeMode": "AngleScattering",
+      "shift": "2,2,1",
+      "detectors": {
+        "4": {
+          "firstPixel": 0.0
+        },
+        "5": {
+          "firstPixel": 0.0
+        }
+      },
+      "zrd": "F5DDD9D94074ADC978FE0DEAD6D32A60CB1181943FE95B7B14A2EF7CABB3C7AF"
+    },
+    "double": {
+      "sha": "94CA82602E1402475586168216743A9C3D47349E0E4459E5CBC73918E2A7ACB6",
+      "rays": 512,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "sourceMode": "Once",
+      "sampling": "Sobol",
+      "volumeMode": "AngleScattering",
+      "shift": "1,2,1; 2,1,1",
+      "detectors": {
+        "4": {
+          "firstPixel": 0.0
+        },
+        "5": {
+          "firstPixel": 0.0
+        }
+      },
+      "zrd": "9C312CF8F69ACF3390901B149AC5271EAC84394CF68D9716D77C2B0CD87E349B"
+    }
+  },
+  "version": [
+    26,
+    1
+  ],
+  "closed": true
+}

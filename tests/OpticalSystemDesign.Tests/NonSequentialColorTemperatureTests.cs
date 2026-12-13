@@ -107,19 +107,31 @@ public sealed class NonSequentialColorTemperatureTests
     }
 
     [Fact]
-    public void OriginalLightingFilesRetainUnmappedDetectorSettingsAfterTheirColorIsRecovered()
+    public void OriginalLightingFilesRecoverTheirColorAndRejectUnknownActiveObjectSettings()
     {
         foreach (var name in new[] { "Lightning Trace Demonstration 1.ZMX", "Lightning Trace Optimization Demonstration.ZMX" })
         {
             var file = NonSequentialExampleCatalog.Examples.Single(e => e.RelativePath == "LightningTrace/" + name).FilePath;
             var result = ZemaxNonSequentialReader.Read(file);
-            Assert.False(result.CanApply);
+            Assert.True(result.CanApply, string.Join("\n", result.Diagnostics));
             Assert.DoesNotContain(result.Diagnostics, d => d.Code == "ObjectDefinition");
             var p = Assert.IsAssignableFrom<SourceParameters>(result.Objects[0].MappedObject!.Parameters);
             Assert.Equal(7, p.Physics!.Spectrum!.Count);
             var color = Color(p.Physics.Spectrum);
             Assert.InRange(Math.Abs(color.X - .313525), 0, 5e-5);
-            Assert.Contains(result.Diagnostics, d => d.Blocking && d.Code == "UnmappedObjectRecord");
+            var source = ZemaxZmxReader.Decode(result.OriginalBytes());
+            // NSCS 24 enables importance sampling. Activating it with no targets
+            // is invalid, independently of the unknown-property guard below.
+            var incomplete = source.Replace("NSCS 24 0 0", "NSCS 24 0 1", StringComparison.Ordinal);
+            Assert.NotEqual(source, incomplete);
+            var invalid = ZemaxNonSequentialReader.Parse(incomplete, name, Path.GetDirectoryName(file));
+            Assert.False(invalid.CanApply);
+            Assert.Contains(invalid.Diagnostics, d => d.Blocking && d.Code == "ImportanceSampling");
+            var unsupported = source.Replace("NSCS 24 0 0", "NSCS 9999 0 1", StringComparison.Ordinal);
+            Assert.NotEqual(source, unsupported);
+            var blocked = ZemaxNonSequentialReader.Parse(unsupported, name, Path.GetDirectoryName(file));
+            Assert.False(blocked.CanApply);
+            Assert.Contains(blocked.Diagnostics, d => d.Blocking && d.Code == "UnmappedObjectRecord");
         }
     }
 }

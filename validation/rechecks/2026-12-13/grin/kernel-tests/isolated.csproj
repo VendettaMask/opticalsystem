@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+  <TargetFramework>net10.0</TargetFramework>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <AssemblyName>OpticalSystemDesign.Tests</AssemblyName>
+  <Nullable>enable</Nullable>
+  <GrinCoreDir Condition="'$(GrinCoreDir)' == ''">../../../../../src/OpticalSystemDesign.App/bin/Release/net10.0</GrinCoreDir>
+</PropertyGroup>
+<ItemGroup>
+<Reference Include="OpticalSystemDesign.Core"><HintPath>$(GrinCoreDir)/OpticalSystemDesign.Core.dll</HintPath></Reference>
+<Reference Include="ILGPU"><HintPath>$(GrinCoreDir)/ILGPU.dll</HintPath></Reference>
+<Reference Include="ILGPU.Algorithms"><HintPath>$(GrinCoreDir)/ILGPU.Algorithms.dll</HintPath></Reference>
+<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+<PackageReference Include="xunit" Version="2.9.3" />
+<PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+<Using Include="Xunit" />
+<Compile Include="../../../../../tests/OpticalSystemDesign.Tests/GridGradientIntegrationTests.cs" />
+<Compile Include="../../../../../tests/OpticalSystemDesign.Tests/GradientIndexIntegrationTests.cs" />
+</ItemGroup>
+</Project>

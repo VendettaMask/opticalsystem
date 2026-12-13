@@ -47,7 +47,7 @@ public sealed class MultiConfigurationExtendedSystemTests
     [InlineData("APDT 0 2 3")]
     [InlineData("APDT 0 2 .5")]
     [InlineData("APDF 0 2 -1")]
-    [InlineData("SATP 0 2 4")]
+    [InlineData("SATP 0 2 6")]
     [InlineData("SATP 0 2 1.5")]
     [InlineData("SDRW 1 2 .5")]
     [InlineData("SRTS 1 2 2")]
@@ -162,6 +162,7 @@ public sealed class MultiConfigurationExtendedSystemTests
     [InlineData(1, 2.8)]
     [InlineData(2, .2)]
     [InlineData(3, 50)]
+    [InlineData(4, 10)]
     [InlineData(5, 10)]
     public void ConfiguredApertureTypeUsesItsActualUnitsAndFloatingStop(int nativeType, double expected)
     {

@@ -236,7 +236,11 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
         {
             throw new InvalidDataException("光线数据库分块超过读取器支持的大小。");
         }
-        var compressed = Compress(json);
+        // Long split paths share their entire launch prefix. Brotli quality 1
+        // misses distant repetitions of polarized segments. Quality 2 retains
+        // the same window, decoded bytes, digest, chunk layout and limits.
+        var sharedPaths = _pending.Any(b => b.ParentId.HasValue && b.Segments.Count > 1);
+        var compressed = Compress(json, sharedPaths);
         var offset = _stream.Position;
         var header = new byte[ChunkHeaderLength];
         ChunkMagic.CopyTo(header, 0);
@@ -251,10 +255,12 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
         _pendingSegmentCount = 0;
     }
 
-    private static byte[] Compress(ReadOnlySpan<byte> data)
+    private static byte[] Compress(ReadOnlySpan<byte> data, bool sharedPaths = false)
     {
         using var output = new MemoryStream();
-        using (var brotli = new BrotliStream(output, CompressionLevel.Fastest, leaveOpen: true))
+        using (var brotli = sharedPaths
+            ? new BrotliStream(output, new BrotliCompressionOptions { Quality = 2 }, leaveOpen: true)
+            : new BrotliStream(output, CompressionLevel.Fastest, leaveOpen: true))
         {
             brotli.Write(data);
         }
@@ -683,6 +689,8 @@ public static class NonSequentialSceneHasher
             PlaneRectangleParameters p => new[] { p.MaterialBefore, p.MaterialAfter },
             SphereParameters p => new[] { p.Material },
             TorusSurfaceParameters { Solid: true } p => new[] { p.Material },
+            FreeformZParameters p => new[] { p.Material },
+            SweptObjectParameters p => new[] { p.Material },
             CylinderParameters p => new[] { p.Material },
             BoxParameters p => new[] { p.Material },
             StandardLensParameters p => new[] { document.ResolveLensMaterial(p) },
@@ -707,10 +715,23 @@ public static class NonSequentialSceneHasher
             hash.AppendData(bytes);
         }
         Add("non-sequential-scene/v3");
+        if (document.Objects.Any(o => o.Parameters is DetectorVolumeParameters)) Add("volume-monitor-flight/1");
+        if (document.Objects.Any(o => o.Parameters.Waveplate is { SplitEigenmodes: true })) Add("crystal-eigenmodes/1");
+        if (document.Objects.Any(o => o.Parameters is OpticalAssemblyParameters { IdealCoatings: not null })) Add("assembly-ideal-coatings/1");
         if (document.Objects.Any(o => o.Parameters.Slide is not null)) Add("embedded-slide-transmission/1");
         if (BooleanSolidParameters.RequiresSurfaceTransport56(document)) Add("inherited-boolean-and-reflective-grating-optics/1");
-        if (NonSequentialLambertianSettings.RequiresSurfaceTransport57(document)) Add("face-lambertian-splitting/1");
+        if (NonSequentialLambertianSettings.RequiresSurfaceTransport57(document)) Add("face-lambertian-splitting/2");
+        if (NonSequentialLambertianSettings.RequiresReflectiveGrating71(document)) Add("reflective-grating-order-scattering/1");
+        if (document.Objects.Any(o => NonSequentialSobolSource.UsesEllipseTransform(o.Parameters))) Add("sobol-ellipse-and-order-directions/1");
+        if (document.Objects.Any(o => NonSequentialSobolSource.UsesRectangleTransform(o.Parameters))) Add("sobol-rectangle/1");
+        if (document.Objects.Any(o => o.Parameters is SourcePointParameters { Photometry: null, Physics.UseSobolSampling: true }))
+            Add("sobol-point-cone/1");
+        if (document.Objects.Any(o => o.Parameters is SourcePointParameters { Photometry: not null, Physics.UseSobolSampling: true }))
+            Add("sobol-photometric-quantiles/1");
+        if (document.Objects.Any(o => o.SurfaceBsdf is { MirrorScatterRays: > 0 })) Add("tabular-mirror-projected-flux/1");
         if (NonSequentialLambertianSettings.RequiresPolarizedTransport65(document)) Add("polarized-lambertian-projection/1");
+        if (NonSequentialFieldBudget.RequiresPolarizedMirroring66(document)) Add("detector-local-polarized-mirroring/1");
+        if (LensArrayParameters.RequiresSharedLensMedium(document)) Add("ring-shared-lens-medium/1");
         if (document.Objects.Any(o => o.Parameters is DetectorRectangleParameters { Polar: not null })) Add("faceted-polar-detector/1");
         if (document.Objects.Any(o => o.Parameters is SourceParameters { Physics.ZeroJonesDefaultsToY: true })) Add("native-zero-jones-y/1");
         if (BooleanSolidParameters.RequiresAnalyticArray58(document)) Add("analytic-boolean-array/1");
@@ -719,6 +740,7 @@ public static class NonSequentialSceneHasher
         if (!document.TraceSettings.UsePolarization && document.Objects.Any(o =>
             o.Parameters is DetectorRectangleParameters { PolarizationComponent: not 0 }))
             Add("inactive-detector-polarization/1");
+        if (document.Objects.Any(o => o.Parameters.Grating is not null)) Add("unique-grating-split-parent/1");
         if (NonSequentialRuledGrating.HasIncidentEfficiencies(document)) Add("incident-power-grating/1");
         if (document.MaterialSnapshots.Count > 0 || document.Objects.Any(o => o.Parameters is OpticalAssemblyParameters))
             Add("agf-per-mm-transmission/1");

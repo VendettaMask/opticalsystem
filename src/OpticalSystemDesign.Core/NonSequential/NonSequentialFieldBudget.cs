@@ -2,12 +2,16 @@ namespace OpticalSystemDesign.Core.NonSequential;
 
 internal static class NonSequentialFieldBudget
 {
+    internal static bool RequiresPolarizedMirroring66(NonSequentialDocument? document) =>
+        document?.TraceSettings.UsePolarization == true && document.Objects.Any(o =>
+            o.Parameters is DetectorRectangleParameters { Mirroring: not NonSequentialDetectorMirroring.None });
+
     internal static void Validate(NonSequentialDocument document)
     {
         if (document.Objects.Any(o => o.Enabled && o.Parameters is DetectorRectangleParameters d
             && d.Mirroring != NonSequentialDetectorMirroring.None
-            && (document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection || d.PsfWavelengthNumber > 0)))
-            throw new NotSupportedException("探测器镜像目前支持非偏振、非相干数据；偏振、复场或 PSF 镜像尚未实现。");
+            && (document.TraceSettings.CoherentDetection || d.PsfWavelengthNumber > 0)))
+            throw new NotSupportedException("探测器镜像支持非相干偏振数据，尚不支持相干复场或 PSF 镜像。");
         foreach (var source in document.Objects.Select(o => o.Parameters).OfType<SourceParameters>())
         {
             if (source.Physics is not { } p) continue;
@@ -28,7 +32,7 @@ internal static class NonSequentialFieldBudget
         var values = NumericSlots(document);
         if (values > NonSequentialDocument.MaximumDetectorPixelWavelengths
             && !(document.TraceSettings.UsePolarization && !document.TraceSettings.CoherentDetection && !HasPsf(document)
-                && ScalarSlots(document) <= NonSequentialDocument.MaximumDetectorPixelWavelengths))
+                && (ScalarSlots(document) <= NonSequentialDocument.MaximumDetectorPixelWavelengths || CanUseSparseDetector(document))))
             throw new InvalidOperationException($"偏振/相干探测器状态需要 {values:N0} 个数值槽，超过既有 {NonSequentialDocument.MaximumDetectorPixelWavelengths:N0} 限额。");
     }
     internal static long NumericSlots(NonSequentialDocument document, Guid? detector = null)
@@ -50,6 +54,10 @@ internal static class NonSequentialFieldBudget
         return checked(pixels * (18L * wavelengths + (document.TraceSettings.CoherentDetection ? 40L * Math.Max(1, groups) : 0)
             + (HasPsf(document) ? 12L * Math.Max(1, groups) : 0)));
     }
+
+    internal static bool CanUseSparseDetector(NonSequentialDocument document) =>
+        document.TraceSettings.UsePolarization && !document.TraceSettings.CoherentDetection && !HasPsf(document)
+        && !document.Objects.Any(o => o.Enabled && o.Parameters is DetectorRectangleParameters { Polar: not null });
 
     internal static long ScalarSlots(NonSequentialDocument document, Guid? detector = null)
     {

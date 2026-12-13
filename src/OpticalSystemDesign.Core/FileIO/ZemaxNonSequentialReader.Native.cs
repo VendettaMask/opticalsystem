@@ -41,6 +41,7 @@ public static partial class ZemaxNonSequentialReader
         }
         var unit = records.FirstOrDefault(r => r.Keyword == "UNIT")?.Values.FirstOrDefault() ?? "MM";
         var pureNonSequential = records.FirstOrDefault(r => r.Keyword == "MODE")?.Values.FirstOrDefault() == "NSC";
+        var abgCatalog = new Lazy<AbgCatalog>(() => ReadAbgCatalog(records, assetDirectory));
         var coherenceGroup = "nsc-" + Guid.NewGuid().ToString("N");
         var visiting = new HashSet<(int Object, int Column)>();
         var resolved = new Dictionary<(int Object, int Column), double>();
@@ -106,14 +107,33 @@ public static partial class ZemaxNonSequentialReader
             try
             {
                 var rows = source.Records.ToArray(); var header = rows[0];
+                var execution = records.FirstOrDefault(r => r.Keyword == "NSCD");
+                // Named films are field interactions. Loading a catalogue must not turn a
+                // dormant surface into a polarized one in a geometric prescription.
+                // ArchiveDesign retains supported dormant rows and rejects unknown ones.
+                var namedFilm = pureNonSequential && source.Type is ("NSC_DGRL" or "NSC_SLEN")
+                    && execution?.Values.ElementAtOrDefault(9) == "1"
+                    ? ReadFilm(rows, records, assetDirectory) : null;
+                var axial = pureNonSequential && source.Type == "NSC_SLEN" ? ReadGradium(rows, records, assetDirectory) : null;
+                var gradient = pureNonSequential && source.Type is "NSC_CBLK" or "NSC_SLEN" or "NSC_RBLK" or "NSC_POBJ"
+                    ? ReadRadialGradient(rows) : null;
                 var gaussian = MapGaussianScattering(source.Type, rows, pureNonSequential);
+                var abg = MapAbgScattering(source.Type, rows, pureNonSequential, abgCatalog);
+                var tabular = MapTabularReflection(source.Type, rows, pureNonSequential, records, contents);
                 var diffraction = ReadGratingTable(source.Type, rows);
                 var emptyDiffraction = source.Type == "NSC_DGRL" ? [] : EmptyDiffractionProperties(rows);
-                var bulk = ReadBulkScatter(rows, ZemaxZmxReader.MillimetersPerUnit(unit));
+                var bulk = ReadBulkScatter(rows, ZemaxZmxReader.MillimetersPerUnit(unit),
+                    pureNonSequential && source.Type is "NSC_CBLK" or "NSC_SLEN" ? contents : null);
+                var spectrumRow = pureNonSequential && source.Type == "NSC_DETC"
+                    ? rows.SingleOrDefault(r => r.Keyword == "NSCS" && r.Values is ["40", "1", _, _, _, "0", "0"]) : null;
+                if (!pureNonSequential && bulk.Model?.WavelengthShift is not null)
+                    throw new NotSupportedException("混合模式暂不支持体散射波长转换。");
+                var spectral = pureNonSequential && source.Type == "NSC_RBLK"
+                    ? ReadSpectralCoating(rows, records, assetDirectory) : null;
                 var scatterRows = rows.Where(r => r.Keyword == "NSCS" && r.Values.Count >= 3 && r.Values[0] == "2" && r.Values[2] != "0").ToArray();
-                var execution = records.FirstOrDefault(r => r.Keyword == "NSCD");
                 var physicalLambertian = pureNonSequential ? scatterRows.Where(r => r.Values is { Count: 10 } v
-                    && v[2] == "1" && Number(v[4]) == 0 && v.Skip(6).All(s => Number(s) == 0)
+                    && v[2] == "1" && Number(v[4]) == 0 && (v.Skip(6).All(s => Number(s) == 0)
+                        || source.Type == "NSC_DGRL" && v[1] == "1" && ReflectiveLambertianRow(r))
                     && LambertianPhysicalFaces(source.Type, Integer(v[1])) is not null).ToHashSet() : [];
                 var savedLambertian = pureNonSequential && execution?.Values[8] == "0"
                     ? scatterRows.Where(r => r.Values is { Count: 10 } v && v[2] == "1" && Number(v[4]) == 0
@@ -129,11 +149,34 @@ public static partial class ZemaxNonSequentialReader
                         && r.Values.Skip(2).SequenceEqual(v.Skip(2))))
                     && execution is not null && (execution.Values[9] == "0" || execution.Values[8] == "0");
                 foreach (var row in rows.Where(r => r.Keyword is not ("NSOH" or "NSOP" or "NSOD")))
-                    if (!(diffuse && scatterRows.Contains(row)) && !gaussian.Rows.Contains(row) && !diffraction.Rows.Contains(row)
+                    if (!(diffuse && scatterRows.Contains(row)) && !gaussian.Rows.Contains(row) && !abg.Rows.Contains(row)
+                        && !tabular.Rows.Contains(row) && !diffraction.Rows.Contains(row)
+                        && !(spectral is not null && row.Keyword == "NSCS" && row.Values is ["1", var side, var label]
+                            && Integer(side) == spectral.FaceNumber && label == spectral.Name)
+                        && !((gradient is not null || axial is not null) && row.Keyword == "NSOG")
+                        && !(namedFilm is not null && row.Keyword == "NSCS" && row.Values is ["1", var filmFace, var filmName]
+                            && Integer(filmFace) == namedFilm.FaceNumber && filmName == namedFilm.Name)
+                        && !(pureNonSequential && (source.Type == "NSC_CBLK" || source.Type == "NSC_RBLK" && gradient is not null)
+                            && IsIdealCoatingRow(row) && row.Values[1] is "1" or "2")
+                        && !(gradient is not null && source.Type == "NSC_CBLK" && IsIdealCoatingRow(row) && row.Values[1] == "0")
+                        && !(pureNonSequential && row.Keyword == "NSCS" && row.Values.FirstOrDefault() == "24")
                         && !emptyDiffraction.Contains(row) && !bulk.Rows.Contains(row) && !savedLambertian.Contains(row) && !physicalLambertian.Contains(row)
                         && !(source.Type is "NSC_NATB" or "NSC_COMB" && IsNativeBooleanCadRow(row))
+                        && !(pureNonSequential && source.Type == "NSC_SWEE" && IsSweepCadRow(row))
+                        && !(pureNonSequential && source.Type == "NSC_NATB" && ReflectiveLambertianRow(row))
+                        && !(pureNonSequential && source.Type is "NSC_EVAS" or "NSC_OVAS" && IsIdealCoatingRow(row) && row.Values[1] is "1" or "2")
                         && !(pureNonSequential && source.Type is "NSC_POBJ" or "NSC_SLEN" or "NSC_DGRL" or "NSC_LET2" && IsIdealCoatingRow(row)))
+                    {
+                        if (pureNonSequential && source.Type == "NSC_SRCE" && row.Keyword == "NSCS"
+                            && row.Values is ["7","1","4",_,"0"] or ["7","2",_,_]
+                            && rows.Any(r => r.Keyword == "NSCS" && r.Values is ["7","1","4",_,"0"])) continue;
+                        if (source.Type == "NSC_SFIL" && IsRayFileProperty(row)) continue;
+                        if (ReferenceEquals(row, spectrumRow)) continue;
+                        if (source.Type == "NSC_IMPT" && row.Keyword=="NSCS" &&
+                            row.Values is ["37", var tolerance,"2",var angle,"0","1",var factor,var edge,"0"] &&
+                            Number(tolerance)==0 && Number(angle)==10 && Number(factor)==1 && Number(edge)==0) continue;
                         CheckNativeProperty(row, source.Number, issues);
+                    }
                 var pose = rows.Single(r => r.Keyword == "NSOP");
                 double scale = ZemaxZmxReader.MillimetersPerUnit(unit);
                 var poseValues = Enumerable.Range(1, 6).Select(c => F(Value(source.Number, c) * (c <= 3 ? scale : 1))).Concat(pose.Values.Skip(6)).ToArray();
@@ -142,7 +185,7 @@ public static partial class ZemaxNonSequentialReader
                     { IntrinsicXyz = rows.FirstOrDefault(r => r.Keyword == "NSCS" && r.Values.Count == 11 && r.Values[0] == "4")?.Values[6] != "1" };
                 var parent = source.ReferenceObject == 0 ? Coordinates.CoordinateSystem.Global : objects[source.ReferenceObject - 1].GroupPose;
                 source = objects[i] = source with { GroupPose = parent is null ? null : local.MoveWithFrame(Coordinates.CoordinateSystem.Global, parent) };
-                if (scale != 1 && source.Type is not ("NSC_SSUR" or "NSC_ANNU" or "NSC_ELLI" or "NSC_CONE" or "NSC_CPIP" or "NSC_NULL" or "NSC_SHLX" or "NSC_SRAY" or "NSC_DMDT" or "NSC_STUB" or "NSC_TSUR" or "NSC_VSRR" or "NSC_VSRE" or "NSC_VSRC" or "NSC_ASUR" or "NSC_LET2" or "NSC_EXTR" or "NSC_SLID" or "NSC_DETP"))
+                if (scale != 1 && source.Type is not ("NSC_SSUR" or "NSC_ANNU" or "NSC_ELLI" or "NSC_CONE" or "NSC_CPIP" or "NSC_NULL" or "NSC_SFIL" or "NSC_SHLX" or "NSC_SRAY" or "NSC_DMDT" or "NSC_STUB" or "NSC_TSUR" or "NSC_VSRR" or "NSC_VSRE" or "NSC_VSRC" or "NSC_ASUR" or "NSC_LET2" or "NSC_EXTR" or "NSC_SLID" or "NSC_DETP" or "NSC_DETV"))
                 {
                     issues.Add(new(header.Line, source.Number, "Units", $"该对象类型尚未支持 {unit} 到 mm 的单位换算。"));
                     continue;
@@ -218,13 +261,31 @@ public static partial class ZemaxNonSequentialReader
                         PowerWatts:P(3),WavelengthNumber:checked((int)P(4)),LayoutRayCount:checked((int)P(1)),AnalysisRayCount:checked((int)P(2)),
                         AngularDistribution:NonSequentialVolumeSourceAngularDistribution.UniformSphere,SurfaceOnly:true,FrontOrigin:true),NonSequentialObjectKind.SourceVolumeCylinder);
                 }
+                else if (source.Type == "NSC_SPLZ")
+                {
+                    if (!pureNonSequential || P(1) is <5 or >124 || P(1)!=Math.Truncate(P(1)) || P(2) is not (0 or 1)
+                        || !parameters.Keys.Order().SequenceEqual(Enumerable.Range(1,2+2*(int)P(1))))
+                        throw new NotSupportedException("旋转自由曲面需要完整的轴向控制点和实体标记。");
+                    var profile = Enumerable.Range(0,(int)P(1)).Select(i =>
+                        new FreeformZPoint(P(3+2*i)*scale,Math.Abs(P(4+2*i))*scale)).ToArray();
+                    mapped = NativeObject(new FreeformZParameters(profile, P(2)==1, Medium(), behavior), NonSequentialObjectKind.FreeformZ);
+                }
                 else if (source.Type == "NSC_TSUR")
                 {
                     // The documented third/fourth parameters are unused; retain them in provenance.
-                    if (!pureNonSequential || !parameters.Keys.Order().SequenceEqual(Enumerable.Range(1,14)) || P(5) != 0 || Enumerable.Range(8,7).Any(n=>P(n)!=0)
+                    if (!pureNonSequential || !parameters.Keys.Order().SequenceEqual(Enumerable.Range(1,14)) || P(5) != 0 && (P(6) != 0 || P(7) != 0) || Enumerable.Range(8,7).Any(n=>P(n)!=0)
                         || behavior == NonSequentialSurfaceBehavior.Refractive)
-                        throw new NotSupportedException("环面薄壳当前支持零旋转半径、无多项式项的反射或吸收柱面。");
-                    mapped=NativeObject(new CylindricalSurfaceParameters(P(6)*scale,P(7),P(1)*scale,P(2)*scale,behavior),NonSequentialObjectKind.CylindricalSurface);
+                        throw new NotSupportedException("环面薄壳当前支持单轴弯曲且无多项式项的反射或吸收柱面。");
+                    mapped=NativeObject(new CylindricalSurfaceParameters((P(5)!=0?P(5):P(6))*scale,P(7),P(1)*scale,P(2)*scale,behavior)
+                        { CurvedAlongX = P(5)!=0 },NonSequentialObjectKind.CylindricalSurface);
+                }
+                else if (source.Type == "NSC_DETV")
+                {
+                    if (!pureNonSequential || materialName.Length!=0 || !parameters.Keys.Order().SequenceEqual(Enumerable.Range(1,6))
+                        || Enumerable.Range(4,3).Any(n=>P(n)!=Math.Truncate(P(n))))
+                        throw new NotSupportedException("体素探测器需要透明无材料的矩形体积和整数网格。");
+                    mapped=NativeObject(new DetectorVolumeParameters(P(1)*scale,P(2)*scale,P(3)*scale,
+                        checked((int)P(4)),checked((int)P(5)),checked((int)P(6))),NonSequentialObjectKind.DetectorVolume);
                 }
                 else if (source.Type is "NSC_NATB" or "NSC_COMB")
                 {
@@ -251,9 +312,43 @@ public static partial class ZemaxNonSequentialReader
                             throw new InvalidDataException("组合实体需要前面的已映射父对象。");
                         parents.Add(template.Id);
                     }
-                    mapped=NativeObject(new BooleanSolidParameters(string.Join(" ",header.Values.Skip(3)),parents,Medium(),behavior,cad),NonSequentialObjectKind.BooleanSolid);
+                    var solid = new BooleanSolidParameters(string.Join(" ",header.Values.Skip(3)),parents,Medium(),behavior,cad);
+                    // Native Boolean face entries are regenerated from the contributing parents.
+                    // Require an exact match and resolve optics on the actual boundary at trace time.
+                    if (!cad && scatterRows.Any(ReflectiveLambertianRow))
+                    {
+                        var inherited = solid.Expression.Where(char.IsAsciiLetterUpper).Distinct()
+                            .Select(letter => objects.First(o => o.MappedObject?.Id == parents[letter - 'A']).MappedObject!.Parameters)
+                            .Where(p => p.Grating is not null && p.LambertianSettings?.ReflectiveGrating == true)
+                            .Select(p => p.LambertianSettings!.Faces.Single(f => f.ForceReflection)).ToArray();
+                        var child = scatterRows.Where(ReflectiveLambertianRow).ToArray();
+                        if (child.Select(r => Integer(r.Values[1])).Distinct().Count() != child.Length ||
+                            child.Any(r => !inherited.Any(f => f.Fraction == Number(r.Values[3]) && f.ScatterRayCount == Integer(r.Values[5]))))
+                            throw new NotSupportedException("布尔结果的反射散射记录与父光栅面的设置不一致。");
+                        issues.Add(new(child[0].Line, source.Number, "InheritedGratingScatter",
+                            "布尔结果面继承对应父光栅的反射、衍射及逐级朗伯散射设置。", false));
+                    }
+                    mapped=NativeObject(solid,NonSequentialObjectKind.BooleanSolid);
                     if(cad)issues.Add(new(header.Line,source.Number,"AnalyticBooleanReconstruction",
                         "使用精确的平面／球面原生父几何重建布尔实体；保留 CAD 拟合与加速参数，不调用 NURBS 内核。",false));
+                }
+                else if (source.Type == "NSC_SWEE")
+                {
+                    if (!pureNonSequential || !parameters.Keys.Order().SequenceEqual(Enumerable.Range(1, 12).Append(16))
+                        || P(1) != Math.Truncate(P(1)) || P(1) < 1 || P(1) >= source.Number
+                        || objects[(int)P(1) - 1].MappedObject is not { Parameters: StandardLensParameters } template)
+                        throw new InvalidDataException("扫掠体需要完整的截面参数和在前的标准透镜父对象。");
+                    if (P(12) != 3 || P(16) != 1)
+                        throw new NotSupportedException("当前支持带双端帽的实体扫掠。");
+                    var cadRows = rows.Where(IsSweepCadRow).ToArray();
+                    if (cadRows.Length > 1)
+                        throw new InvalidDataException("扫掠体的 CAD 属性重复。");
+                    var cad = cadRows.SingleOrDefault();
+                    var sweep = new SweptObjectParameters(template.Id,
+                        new(P(2), P(3), P(4)), new(P(5), P(6), P(7)), new(P(8), P(9), P(10)),
+                        P(11), Medium(), behavior, cad is null ? 0 : Number(cad.Values[1]));
+                    sweep.Validate(template);
+                    mapped = NativeObject(sweep, NonSequentialObjectKind.SweptObject);
                 }
                 else if(source.Type == "NSC_EXTR")
                 {
@@ -277,7 +372,7 @@ public static partial class ZemaxNonSequentialReader
                         throw new InvalidDataException("环形阵列模板必须是前面的已映射对象。");
                     var ring = new RingArrayLayout(Exact(2), P(4), P(5), P(6), P(7), P(8), P(9));
                     mapped = NativeObject(new LensArrayParameters(template.Id, Exact(3), 1, 1, default,
-                        new(1, 0, 0), new(0, 1, 0), new(0, 0, 1), default, ring: ring), NonSequentialObjectKind.LensArray);
+                        new(1, 0, 0), new(0, 1, 0), new(0, 0, 1), default, ring: ring).WithNativeRingMedium(template), NonSequentialObjectKind.LensArray);
                 }
                 else if (source.Type == "NSC_ARRA")
                 {
@@ -297,14 +392,26 @@ public static partial class ZemaxNonSequentialReader
                     if (!pureNonSequential || materialName != "MIRROR" || parameters.Count < 10 || parameters.Keys.Any(k=>k<1||k>259))
                         throw new InvalidDataException("MEMS 需要镜面材料和完整状态字。");
                     int Exact(int n) => P(n)==Math.Truncate(P(n))?checked((int)P(n)):throw new InvalidDataException("MEMS 数量和状态字须为整数。");
-                    mapped=NativeObject(new MemsMirrorParameters(Exact(1),Exact(2),P(3)*scale,P(4)*scale,P(5),P(6),P(7),P(8),Exact(9),
-                        Enumerable.Range(10,parameters.Count-9).Select(Exact).ToArray()),NonSequentialObjectKind.MemsMirror);
+                    double Angle(int n) => MemsMirrorParameters.ConvertAngle(P(n), zemax: true);
+                    mapped=NativeObject(new MemsMirrorParameters(Exact(1),Exact(2),P(3)*scale,P(4)*scale,Angle(5),Angle(6),Angle(7),Angle(8),Exact(9),
+                        Enumerable.Range(10,parameters.Count-9).Select(Exact).ToArray()) { DisplayZemaxAngles = true },NonSequentialObjectKind.MemsMirror);
                 }
                 else if (source.Type == "NSC_CBL2")
                 {
                     if (parameters.Count != 6) throw new InvalidDataException("倾斜端面圆柱需要六个参数。");
                     mapped = NativeObject(new CylinderParameters(P(1) * scale, P(2) * scale, Medium(), behavior)
                         { EndPlanes = new(P(5), P(3), P(6), P(4)) }, NonSequentialObjectKind.Cylinder);
+                }
+                else if (source.Type == "NSC_SFIL")
+                {
+                    string reference = string.Join(" ",header.Values.Skip(3));
+                    if (!pureNonSequential || materialName.Length != 0 || parameters.Keys.Any(k => k < 1 || k > 9)
+                        || !Path.GetExtension(reference).Equals(".dat",StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidDataException("文件光源需要独立非序列模式、空材料和 DAT 文件。");
+                    if (!contents.TryGetValue(reference,out var encoded))
+                        throw new InvalidDataException($"缺少光线文件 {reference} 或文件超出读取限额。");
+                    var emitterData = new RayFileData(reference,encoded);
+                    mapped = NativeObject(ReadRayFileSource(emitterData,rows,n => P(n),scale),NonSequentialObjectKind.SourceFile);
                 }
                 else if (source.Type == "NSC_SIES")
                 {
@@ -356,6 +463,14 @@ public static partial class ZemaxNonSequentialReader
                     sheet.Validate();
                     mapped = NativeObject(sheet, NonSequentialObjectKind.ConicSurface);
                 }
+                else if (source.Type == "NSC_RBLK" && (gradient is not null || spectral is not null || bulk.Model?.WavelengthShift is not null))
+                {
+                    if (parameters.Keys.Any(k => k is < 1 or > 9) || P(1) != P(4) || P(2) != P(5)
+                        || Enumerable.Range(6,4).Any(k => P(k) != 0))
+                        throw new NotSupportedException("矩形光学介质要求平行端面和等截面。");
+                    mapped = NativeObject(new BoxParameters(2 * P(1), 2 * P(2), P(3), Medium(), behavior)
+                        { Gradient = gradient, SpectralCoating = spectral }, NonSequentialObjectKind.Box);
+                }
                 else if (source.Type is "NSC_RBLK" or "NSC_RPIP")
                 {
                     if (parameters.Keys.Any(k => k is < 1 or > 9)) throw new InvalidDataException("矩形体含未知参数。");
@@ -390,6 +505,27 @@ public static partial class ZemaxNonSequentialReader
                     var mesh = ReadFacetTable(name, encoded, source.Type == "NSC_TFTO", parameters, behavior);
                     mapped = NativeObject(new MeshObjectParameters(RegisterMesh(mesh), behavior, Medium()));
                 }
+                else if (source.Type == "NSC_IMPT")
+                {
+                    string reference=string.Join(" ",header.Values.Skip(3));
+                    if (!pureNonSequential)
+                        throw new NotSupportedException(NonSequentialStepDisplay.DisplayOnly);
+                    bool ignored=rows.SingleOrDefault(r=>r.Keyword=="NSCS" && r.Values.FirstOrDefault()=="4")
+                        ?.Values is ["4",_,"1",..];
+                    if (!parameters.Keys.Order().SequenceEqual(new[]{1,2,3,4,5,9}) ||
+                        P(1)<=0 || P(2)!=1 || P(9)!=0 || Enumerable.Range(3,3).Any(i=>!double.IsInteger(P(i))) ||
+                        Path.GetExtension(reference).ToLowerInvariant() is not (".step" or ".stp") ||
+                        !contents.TryGetValue(reference,out var encoded))
+                        throw new InvalidDataException(NonSequentialStepDisplay.InvalidSource);
+                    var (mesh,display)=NonSequentialStepDisplay.Create(reference,encoded,contents.GetValueOrDefault(reference+".ZMN"),
+                        P(1),checked((int)P(3)),checked((int)P(4)),checked((int)P(5)));
+                    if (display.BoundaryDeviation)
+                        issues.Add(new(header.Line,source.Number,"StepBoundaryDeviation",NonSequentialStepDisplay.BoundaryWarning,false));
+                    if (!display.CanTrace && (!ignored || materialName.Length!=0))
+                        throw new NotSupportedException(NonSequentialStepDisplay.DisplayOnly);
+                    mapped=NativeObject(new MeshObjectParameters(RegisterMesh(mesh),
+                        display.CanTrace ? behavior : NonSequentialSurfaceBehavior.Absorbing,Medium()) { StepDisplay=display });
+                }
                 else if (source.Type == "NSC_POBJ")
                 {
                     if (parameters.Count != 2) throw new InvalidDataException("多边形对象需要缩放和体积标记两个参数。");
@@ -407,13 +543,19 @@ public static partial class ZemaxNonSequentialReader
                         polygon = BoundedFile.ReadAllText(path, 1024 * 1024, "Polygon object");
                     }
                     var (mesh, faceBehavior) = ReadPolygon(polygon, reference, P(1), P(2) != 0, behavior);
-                    if (P(2) != 0 && (!mesh.IsClosed || !mesh.IsManifold || !mesh.IsConnected || !mesh.IsOrientable
+                    if (gradient is not null)
+                    {
+                        if (P(2) != 1 || faceBehavior != NonSequentialSurfaceBehavior.Refractive)
+                            throw new NotSupportedException("梯度多边形对象需要闭合折射体。");
+                        _ = NonSequentialGradientPolyhedra.Get(mesh);
+                    }
+                    else if (P(2) != 0 && (!mesh.IsClosed || !mesh.IsManifold || !mesh.IsConnected || !mesh.IsOrientable
                         || mesh.HasSelfIntersections || mesh.SignedVolumeCubicMillimeters <= 0))
                     {
                         issues.Add(new(header.Line, source.Number, "PolygonVolumeTopology",
                             "多边形体的边界未通过闭合体检查；可显示原始多边形，完整体传播不可用。"));
                     }
-                    mapped = NativeObject(new MeshObjectParameters(RegisterMesh(mesh), faceBehavior, Medium()));
+                    mapped = NativeObject(new MeshObjectParameters(RegisterMesh(mesh), faceBehavior, Medium()) { Gradient = gradient });
                 }
                 else if (source.Type == "NSC_DETP")
                 {
@@ -436,7 +578,7 @@ public static partial class ZemaxNonSequentialReader
                         ?P(1)==P(3)?NativeObject(new CylinderParameters(P(1),P(2),Medium(),behavior){EndPlanes=new()},NonSequentialObjectKind.Cylinder)
                             :NativeObject(new StandardLensParameters(0,0,0,0,P(2),P(1),Medium()){BackMechanicalRadius=P(3),Behavior=behavior},NonSequentialObjectKind.StandardLens)
                         :P(1) == P(3) ? NativeObject(new StandardLensParameters(0, 0,
-                        0, 0, P(2), P(1), Medium()), NonSequentialObjectKind.StandardLens)
+                        0, 0, P(2), P(1), Medium()) { CylinderBlockFaceNumbers = pureNonSequential }, NonSequentialObjectKind.StandardLens)
                         : NativeObject(RotationalLens(0, 0, 0, 0, P(2), P(1), P(3)), NonSequentialObjectKind.OpticalAssembly);
                 }
                 else if (source.Type == "NSC_SPHE")
@@ -528,18 +670,31 @@ public static partial class ZemaxNonSequentialReader
                     }
                     mapped = Map(source.Number, source.Type == "NSC_DETC" ? "NSC_DETE" : source.Type, mapRows.ToArray(), issues);
                     if (mapped?.Parameters is DetectorRectangleParameters detector && source.Type == "NSC_DETC")
-                        mapped = mapped with { Parameters = detector with { RecordColor = true } };
+                        mapped = mapped with { Parameters = detector with { RecordColor = true,
+                            SpectralRecording = spectrumRow is null ? null : new(Integer(spectrumRow.Values[2]),
+                                1000 * Number(spectrumRow.Values[3]), 1000 * Number(spectrumRow.Values[4])) } };
                 }
+                if ((!pureNonSequential || mapped?.Parameters is not SourceParameters)
+                    && rows.Any(r => r.Keyword == "NSCS" && r.Values.Count == 12 && r.Values[0] == "6" && r.Values[11] != "0"))
+                    throw new NotSupportedException("体散射次数只适用于独立非序列光源。");
                 if (mapped is not null && mapped.Parameters is SourceParameters emitter)
                 {
                     var pol = rows.FirstOrDefault(r => r.Keyword == "NSCS" && r.Values[0] == "6");
                     var physics = pol is null ? emitter.Physics : new NonSequentialSourcePhysics(Integer(pol.Values[1]) != 0
                         ? new SystemPolarization(true) : new SystemPolarization(false,
                             Number(pol.Values[2]), Number(pol.Values[3]), Number(pol.Values[4]), Number(pol.Values[5])), PhaseDegrees: Number(pol.Values[6]))
-                    { PositiveTimePhaseConvention = true, UseSobolSampling = pol.Values[10] == "1", CoherenceLengthMillimeters = Number(pol.Values[7]) * scale };
+                    { PositiveTimePhaseConvention = true, UseSobolSampling = pol.Values[10] == "1", CoherenceLengthMillimeters = Number(pol.Values[7]) * scale,
+                        BulkScatterMode = (NonSequentialBulkScatterMode)Integer(pol.Values[11]) };
                     physics = (physics ?? new()) with { PositiveTimePhaseConvention = true,
                         ZeroJonesDefaultsToY = physics?.Polarization is { Unpolarized: false, Jx: 0, Jy: 0 } };
                     if (pureNonSequential) physics = physics with { CoherenceGroup = coherenceGroup };
+                    if (pureNonSequential && emitter is SourceEllipseParameters ellipse
+                        && rows.SingleOrDefault(r => r.Keyword == "NSCS" && r.Values is ["7","1","4",_,"0"]) is { } hex)
+                    {
+                        var pitch = rows.SingleOrDefault(r => r.Keyword == "NSCS" && r.Values is ["7","2",_,_]);
+                        if (pitch is null || Number(pitch.Values[3])!=0) throw new InvalidDataException("六角阵列缺少有效单元间距。");
+                        emitter = ellipse with { HexagonalArray = new(Integer(hex.Values[3]),Number(pitch.Values[2])*scale) };
+                    }
                     var spectrum = rows.FirstOrDefault(r => r.Keyword == "NSCS" && r.Values[0] == "7" && r.Values.ElementAtOrDefault(1) == "3");
                     if (spectrum is not null && Integer(spectrum.Values[2]) != 0)
                     {
@@ -565,7 +720,10 @@ public static partial class ZemaxNonSequentialReader
                 {
                     if (rows.FirstOrDefault(r => r.Keyword == "NSCS" && r.Values.FirstOrDefault() == "4") is { Values.Count: 11 } objectOptions)
                         mapped = mapped with { Enabled = objectOptions.Values[2] != "1", Visible = objectOptions.Values[5] != "1",
-                            DrawLocalAxes = objectOptions.Values[7] == "1" };
+                            DrawLocalAxes = objectOptions.Values[7] == "1",
+                            Parameters = mapped.Parameters with { ExportAsTriangles = objectOptions.Values[10] == "1" } };
+                    if (pureNonSequential && source.Type == "NSC_DETE" && mapped.Parameters is DetectorRectangleParameters rectangle)
+                        mapped = mapped with { Parameters = rectangle with { NativeDetectorFaceZero = true } };
                     if (mapped.Parameters is DetectorRectangleParameters nativeDetector
                         && rows.FirstOrDefault(r => r.Keyword == "NSCS" && r.Values.FirstOrDefault() == "22") is { Values.Count: 6 } detectorOptions)
                         mapped = mapped with { Parameters = nativeDetector with
@@ -573,12 +731,16 @@ public static partial class ZemaxNonSequentialReader
                             UsePixelInterpolation = detectorOptions.Values[3] == "1",
                             NormalizeCoherentPower = detectorOptions.Values[5] == "1"
                         } };
-                    if (pureNonSequential && mapped.Parameters is MeshObjectParameters or StandardLensParameters or RectangularLensletArrayParameters)
+                    if (pureNonSequential && source.Type == "NSC_CBLK" && rows.Any(IsIdealCoatingRow)
+                        && mapped.Parameters is not (StandardLensParameters { Behavior: NonSequentialSurfaceBehavior.Refractive } or OpticalAssemblyParameters))
+                        throw new NotSupportedException("圆柱端面理想膜要求折射介质。");
+                    if (pureNonSequential && mapped.Parameters is MeshObjectParameters or StandardLensParameters or RectangularLensletArrayParameters or OpticalAssemblyParameters or BoxParameters { Gradient: not null })
                     {
                         var coatings = rows.Where(IsIdealCoatingRow).SelectMany(row =>
                         {
                             var face = Integer(row.Values[1]);
                             var faces = source.Type == "NSC_POBJ" ? new[] { checked(face + 1) }
+                                : source.Type == "NSC_CBLK" && face == 0 ? new[] { 3 }
                                 : face == 0 ? mapped.Parameters is RectangularLensletArrayParameters ? new[]{3} : new[] { 3, 4, 5 } : new[] { face };
                             return faces.Select(id => new NonSequentialIdealFaceCoating(id, Number(row.Values[2][1..])));
                         }).ToArray();
@@ -593,7 +755,8 @@ public static partial class ZemaxNonSequentialReader
                 }
                 var crystal = rows.FirstOrDefault(r => r.Keyword == "NSBR" && r.Values[0] == "0");
                 if (mapped is not null && crystal is not null &&
-                    (Integer(crystal.Values[1]) != 3 || Integer(crystal.Values[2]) is not (0 or 1)))
+                    (!(Integer(crystal.Values[1]) == 3 || pureNonSequential && Integer(crystal.Values[1]) == 0)
+                        || Integer(crystal.Values[2]) is not (0 or 1)))
                 {
                     issues.Add(new(crystal.Line,source.Number,"BirefringentPropagation",
                         "该晶体的寻常光与非寻常光传播模式尚未映射。"));
@@ -609,7 +772,7 @@ public static partial class ZemaxNonSequentialReader
                         Parameters = mapped.Parameters with
                         {
                             Waveplate = new(Material(material + "-E"), vector / vector.Length)
-                            { TraceReflections = Integer(crystal.Values[2]) == 0 }
+                            { TraceReflections = Integer(crystal.Values[2]) == 0, SplitEigenmodes = Integer(crystal.Values[1]) == 0 }
                         }
                     };
                 }
@@ -617,13 +780,35 @@ public static partial class ZemaxNonSequentialReader
                     mapped = mapped with { SurfaceBsdf = new NonSequentialSurfaceBsdf(NonSequentialBsdfKind.LambertianReflection, 1) };
                 if (gaussian.Model is not null && mapped is not null)
                     mapped = mapped with { Parameters = mapped.Parameters with { GaussianScattering = gaussian.Model } };
+                if (abg.Model is not null && mapped is not null)
+                    mapped = mapped with { Parameters = mapped.Parameters with { AbgScattering = abg.Model } };
+                if (tabular.Model is not null && mapped is not null)
+                    mapped = mapped with { SurfaceBsdf = tabular.Model };
                 if (!diffuse && physicalLambertian.Count > 0 && mapped is not null)
                     mapped = mapped with { Parameters = mapped.Parameters with { LambertianSettings = new(physicalLambertian.SelectMany(r =>
                         LambertianPhysicalFaces(source.Type, Integer(r.Values[1]))!.Select(face =>
-                            new NonSequentialLambertianFace(face, Number(r.Values[3]), Integer(r.Values[5])))).ToArray(), true) } };
+                            new NonSequentialLambertianFace(face, Number(r.Values[3]), Integer(r.Values[5]), r.Values[8] == "1"))).ToArray(), true) } };
                 else if (!diffuse && savedLambertian.Count > 0 && mapped is not null)
                     mapped = mapped with { Parameters = mapped.Parameters with { LambertianSettings = new(savedLambertian.Select(r =>
                         new NonSequentialLambertianFace(Integer(r.Values[1]), Number(r.Values[3]), Integer(r.Values[5]))).ToArray()) } };
+                if (namedFilm is not null)
+                {
+                    if (mapped?.Parameters is not StandardLensParameters filmLens)
+                        throw new NotSupportedException("该膜层需要标准折射透镜的前后表面。");
+                    mapped = mapped with { Parameters = filmLens with { LayeredCoating = namedFilm } };
+                }
+                if (axial is not null)
+                {
+                    if (mapped?.Parameters is not StandardLensParameters axialLens)
+                        throw new NotSupportedException("该轴向梯度介质需要标准透镜。");
+                    mapped = mapped with { Parameters = axialLens with { Gradium = axial } };
+                }
+                if (gradient is not null && source.Type is not ("NSC_RBLK" or "NSC_POBJ"))
+                {
+                    if (mapped?.Parameters is not StandardLensParameters lensWithGradient)
+                        throw new NotSupportedException("该梯度介质需要等径平端圆柱。");
+                    mapped = mapped with { Parameters = lensWithGradient with { Gradient = gradient } };
+                }
                 if (mapped is not null && bulk.Model is not null)
                     mapped = mapped with { Parameters = mapped.Parameters with { BulkScatter = bulk.Model } };
                 if (pureNonSequential && mapped is not null && frontDiffraction is Interactions.RuledGratingInteractionModel grating)
@@ -674,6 +859,58 @@ public static partial class ZemaxNonSequentialReader
         &&row.Values is ["37",var chord,"2",var angle,"0","1",var unity,var zero,"0"]
         &&Number(chord)>=0&&Number(angle)==10&&Number(unity)==1&&Number(zero)==0;
 
+    private static bool IsSweepCadRow(ZemaxNscRecord row) => row.Keyword == "NSCS"
+        && row.Values is ["37", var chord, "2", var angle, "0", "1", var unity, var zero, "0"]
+        && Number(chord) >= 0 && Number(angle) == 0 && Number(unity) == 1 && Number(zero) == 0;
+
+    // Match the data schema only. Never resolve a supplied filename or invoke a native library.
+    private static NonSequentialGradium? ReadGradium(ZemaxNscRecord[] rows, List<ZemaxNscRecord> records, string? directory)
+    {
+        var data = rows.Where(r => r.Keyword == "NSOG").ToArray();
+        if (data.Length != 13) return null;
+        var values = new double[13];
+        var seen = new bool[13];
+        foreach (var row in data)
+        {
+            if (row.Values.Count < 2) return null;
+            var id = Integer(row.Values[0]);
+            if (id is < 0 or > 12 || seen[id] || row.Values.Count != (id == 0 ? 3 : 2)
+                || id == 0 && !row.Values[2].Equals("GRADIUM.dll", StringComparison.OrdinalIgnoreCase)) return null;
+            seen[id] = true;
+            values[id] = Number(row.Values[1]);
+            if (!double.IsFinite(values[id]) || id > 2 && values[id] != 0) return null;
+        }
+        var number = (int)values[1];
+        if (number != values[1] || Materials.GradiumProfile.StockAt(number) is not { } stock) return null;
+        // Row numbers are meaningful only with the matching profile catalog.
+        // Never substitute the standard table for a custom name or a local override.
+        var files = records.LastOrDefault(r => r.Keyword == "COFN")?.Values;
+        var profile = files?.ElementAtOrDefault(files.FirstOrDefault() == "QF" ? 4 : 3);
+        if (profile is not null && !profile.Equals("PROFILE.GRD", StringComparison.OrdinalIgnoreCase)) return null;
+        if (directory is not null && File.Exists(Path.Combine(directory, "PROFILE.GRD"))) return null;
+        return new(stock, values[2], values[0]);
+    }
+
+    private static NonSequentialRadialGradient? ReadRadialGradient(ZemaxNscRecord[] rows)
+    {
+        var data = rows.Where(r => r.Keyword == "NSOG").ToArray();
+        if (data.Length != 13) return null;
+        var values = new double[13];
+        var seen = new bool[13];
+        foreach (var row in data)
+        {
+            if (row.Values.Count < 2) return null;
+            var id = Integer(row.Values[0]);
+            if (id is < 0 or > 12 || seen[id] || row.Values.Count != (id == 0 ? 3 : 2)
+                || id == 0 && !string.Equals(row.Values[2], "GRIN1.DLL", StringComparison.OrdinalIgnoreCase))
+                return null;
+            seen[id] = true;
+            values[id] = Number(row.Values[1]);
+            if (!double.IsFinite(values[id]) || id > 5 && values[id] != 0) return null;
+        }
+        return new(values[0], values[1], values[2], values[3], values[4], values[5]);
+    }
+
     private static void CheckNativeProperty(ZemaxNscRecord row, int number, List<ZemaxNscDiagnostic> issues)
     {
         if (row.Keyword is "NOID" or "NSOA" or "NSOV" or "NSOU" or "NSOW" or "NSOS" or "NSOO" or "NSOQ" or "NSBR") return;
@@ -683,14 +920,15 @@ public static partial class ZemaxNonSequentialReader
         if (row.Keyword == "NSCS")
         {
             var v = row.Values;
-            var known = v[0] switch
+            var known = v.FirstOrDefault() switch
             {
                 "1" => v.Count == 3 && v[2] is "_NONE_" or "",
-                "2" => v.Count >= 6 && v[2] == "0" && Number(v[3]) is >= 0 and <= 1 && Number(v[4]) == 0
+                // Model zero is None even when the native file retains the previous width.
+                "2" => v.Count >= 6 && v[2] == "0" && Number(v[3]) is >= 0 and <= 1 && Number(v[4]) >= 0
                     && Integer(v[5]) is >= 0 and <= 1_000_000 && v.Skip(6).All(s => Number(s) == 0),
-                "4" => v.Count == 11 && v[2] is "0" or "1" && v[3] == "0" && v[4] is "0" or "2" && v[5] is "0" or "1" && v[6] is "0" or "1" && v[7] is "0" or "1" && v[8] == "1" && v[9] == "0" && v[10] == "0",
+                "4" => v.Count == 11 && v[2] is "0" or "1" && v[3] == "0" && v[4] is "0" or "2" && v[5] is "0" or "1" && v[6] is "0" or "1" && v[7] is "0" or "1" && v[8] == "1" && v[9] == "0" && v[10] is "0" or "1",
                 "6" => v.Count == 12 && Number(v[7]) >= 0 && v.Skip(8).Take(2).All(s => Number(s) == 0)
-                    && v[10] is "0" or "1" && v[11] == "0",
+                    && v[10] is "0" or "1" && v[11] is "0" or "1" or "2",
                 "7" => v.Count >= 2 && v[1] switch
                 {
                     "1" => v.SequenceEqual(new[] { "7", "1", "0", "1", "1" }),

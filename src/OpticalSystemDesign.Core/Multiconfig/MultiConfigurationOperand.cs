@@ -129,7 +129,7 @@ public sealed record MultiConfigurationOperand(MultiConfigurationOperandKind Kin
                 MultiConfigurationOperandKind.FieldDefinition => (int)optic.FieldDefinition,
                 MultiConfigurationOperandKind.AfocalImageSpace => optic.ImageSpaceAfocal ? 1 : 0,
                 MultiConfigurationOperandKind.ObjectSpaceTelecentric => optic.ObjectSpaceTelecentric ? 1 : 0,
-                MultiConfigurationOperandKind.ApertureType => optic.Aperture.Kind == Apertures.ApertureKind.ObjectConeAngle ? 5 : (int)optic.Aperture.Kind,
+                MultiConfigurationOperandKind.ApertureType => ApertureCode(optic.Aperture.Kind),
                 MultiConfigurationOperandKind.ApodizationType => ApodizationState(optic).Type,
                 MultiConfigurationOperandKind.ApodizationFactor => ApodizationState(optic).Factor,
                 MultiConfigurationOperandKind.HideSurface => ValidateSurface(optic).Drawing.HideSurface ? 1 : 0,
@@ -247,13 +247,21 @@ public sealed record MultiConfigurationOperand(MultiConfigurationOperandKind Kin
             throw new ArgumentException("多配置行必须引用有效的一基视场号或波长号，且不能附带表面参数。");
     }
 
+    // Keep the existing enum ordinals for saved native projects. SATP has its own numbering.
+    public static int ApertureCode(Apertures.ApertureKind kind) => kind switch
+    {
+        Apertures.ApertureKind.ParaxialWorkingFNumber => 4,
+        Apertures.ApertureKind.ObjectConeAngle => 5,
+        _ => (int)kind
+    };
+
     public static Apertures.ApertureKind ApertureKindFromCode(double value) => value switch
     {
         0 => Apertures.ApertureKind.EntrancePupilDiameter,
         1 => Apertures.ApertureKind.FNumber,
         2 => Apertures.ApertureKind.NumericalAperture,
         3 => Apertures.ApertureKind.FloatByStopSize,
-        4 => throw new NotSupportedException("SATP 4 requires a paraxial working-F-number aperture model."),
+        4 => Apertures.ApertureKind.ParaxialWorkingFNumber,
         5 => Apertures.ApertureKind.ObjectConeAngle,
         _ => throw new ArgumentOutOfRangeException(nameof(value), "Unknown system aperture type.")
     };

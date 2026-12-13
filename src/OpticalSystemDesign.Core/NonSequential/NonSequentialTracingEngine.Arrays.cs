@@ -36,6 +36,8 @@ public sealed partial class NonSequentialDocumentTracer
     {
         var element=array.Template(document).Parameters;var geometry=ArrayGeometry(document,array);
         var ray=new RealRay(origin,direction,550);LocalHit? nearest=null;var best=double.PositiveInfinity;
+        var shared = array.Ring?.SharedLensMedium == true;
+        var containing = 0;
         for(var i=0;i<array.Placements.Count;i++)
         {
             Services.ComputationCancellation.ThrowIfCancellationRequested();
@@ -44,9 +46,32 @@ public sealed partial class NonSequentialDocumentTracer
             var hit=element is StandardLensParameters lens ? IntersectLens(pointIn,directionIn,lens)
                 : IntersectBoolean(document,pointIn,directionIn,(BooleanSolidParameters)element);
             if(hit is null)continue;
+            // A closed convex lens whose first crossing is an exit contains
+            // the ray origin. Count every such instance, not just the closest.
+            if (shared && !hit.Entering) containing++;
             var point=frame.ToGlobalPoint(hit.Point);var distance=(point-origin).Length;
+            if (shared && nearest is not null && Math.Abs(distance - best) <= 64 * (Math.BitIncrement(best) - best))
+            {
+                // Coincident front caps have no unique normal. At a contact
+                // between opposing rims use the incident solid's exit normal.
+                if (hit.Entering == nearest.Entering)
+                {
+                    nearest = nearest with { UndefinedNormal = true };
+                    continue;
+                }
+                if (hit.Entering) continue;
+                nearest = hit with { Point = point, Normal = frame.ToGlobalDirection(hit.Normal) };
+                best = distance;
+                continue;
+            }
             if(distance>=best)continue;
             nearest=hit with {Point=point,Normal=frame.ToGlobalDirection(hit.Normal)};best=distance;
+        }
+        if (nearest is not null && containing > (nearest.Entering ? 0 : 1))
+        {
+            // An interior crossing keeps the same glass on both sides. For
+            // origin material queries this counts as beginning inside the array.
+            return nearest with { Entering = false, SharedMediumInterior = true };
         }
         return nearest;
     }

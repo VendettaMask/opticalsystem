@@ -1,0 +1,75 @@
+{
+  "configurations": [
+    {
+      "configuration": 1,
+      "kind": "ImageSpaceFNum",
+      "value": 4.0,
+      "epdi": 13.356561601888714
+    },
+    {
+      "configuration": 2,
+      "kind": "ParaxialWorkingFNum",
+      "value": 4.0,
+      "epdi": 18.00099057216406
+    }
+  ],
+  "availability": {
+    "EPDI": {
+      "inAvailableList": true,
+      "changed": true,
+      "actual": "EPDI",
+      "label": "EPDI"
+    },
+    "OGSS": {
+      "inAvailableList": true,
+      "changed": true,
+      "actual": "OGSS",
+      "label": "OGSS"
+    },
+    "SPHD": {
+      "inAvailableList": true,
+      "changed": true,
+      "actual": "SPHD",
+      "label": "SPHD"
+    },
+    "BIPF": {
+      "inAvailableList": true,
+      "changed": true,
+      "actual": "BIPF",
+      "label": "BIPF"
+    },
+    "COSA": {
+      "inAvailableList": true,
+      "changed": true,
+      "actual": "COSA",
+      "label": "COSA"
+    },
+    "HACG": {
+      "inAvailableList": true,
+      "changed": true,
+      "actual": "HACG",
+      "label": "HACG"
+    },
+    "QOAC": {
+      "inAvailableList": true,
+      "changed": true,
+      "actual": "QOAC",
+      "label": "QOAC"
+    },
+    "TRAN": {
+      "inAvailableList": true,
+      "changed": true,
+      "actual": "TRAN",
+      "label": "TRAN"
+    }
+  },
+  "sha256": "382e7a31325c3d9b76a6caebdaa978bae2818647701ba3847fc74719fb42b77f",
+  "records": [
+    "FNUM 4 1",
+    "MNUM 2 2",
+    "SATP   0   1 1.000000000000E+00 0 0 0 1 1 1.000000000000E+00 0.000000000000E+00 0 \"\" 0",
+    "SATP   0   2 4.000000000000E+00 0 0 0 1 1 1.000000000000E+00 0.000000000000E+00 0 \"\" 0",
+    "APER   0   1 4.000000000000E+00 0 0 0 1 1 1.000000000000E+00 0.000000000000E+00 0 \"\" 0",
+    "APER   0   2 4.000000000000E+00 0 0 0 1 1 1.000000000000E+00 0.000000000000E+00 0 \"\" 0"
+  ]
+}

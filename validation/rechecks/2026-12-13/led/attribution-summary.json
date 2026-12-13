@@ -1,0 +1,132 @@
+{
+  "case=flag0, flight=1": {
+    "event": "Terminated",
+    "maxAbs": {
+      "rawOutputDiffW": 0.0,
+      "inheritedW": 0.0,
+      "localClosureContributionW": 0.0,
+      "residualW": 0.0,
+      "decompositionRoundingW": 0.0
+    }
+  },
+  "case=flag1, flight=1": {
+    "event": "Terminated",
+    "maxAbs": {
+      "rawOutputDiffW": 9.074407891773717e-13,
+      "inheritedW": 0.0,
+      "localClosureContributionW": 9.074433935119325e-13,
+      "residualW": 1.6653345369377348e-16,
+      "decompositionRoundingW": 2.432195462290399e-17
+    }
+  },
+  "case=flag2, flight=1": {
+    "event": "Terminated",
+    "maxAbs": {
+      "rawOutputDiffW": 1.6184831252985532e-12,
+      "inheritedW": 0.0,
+      "localClosureContributionW": 1.6182155616501545e-12,
+      "residualW": 4.440892098500626e-16,
+      "decompositionRoundingW": 5.5502260760879025e-17
+    }
+  },
+  "case=flag3, flight=1": {
+    "event": "Terminated",
+    "maxAbs": {
+      "rawOutputDiffW": 3.118685865111104e-14,
+      "inheritedW": 0.0,
+      "localClosureContributionW": 3.118467054964942e-14,
+      "residualW": 8.673617379884035e-18,
+      "decompositionRoundingW": 6.843448405146595e-19
+    }
+  },
+  "case=flag4, flight=1": {
+    "event": "Terminated",
+    "maxAbs": {
+      "rawOutputDiffW": 2.525979425627156e-12,
+      "inheritedW": 0.0,
+      "localClosureContributionW": 2.525658955162087e-12,
+      "residualW": 6.661338147750939e-16,
+      "decompositionRoundingW": 4.707669345531625e-17
+    }
+  },
+  "case=60, flight=1": {
+    "event": "Transmitted",
+    "maxAbs": {
+      "rawOutputDiffW": 2.282618538629322e-12,
+      "inheritedW": 0.0,
+      "localClosureContributionW": 2.2820270657267973e-12,
+      "residualW": 7.771561172376096e-16,
+      "decompositionRoundingW": 5.4796041044854104e-17
+    }
+  },
+  "case=60, flight=2": {
+    "event": "Terminated",
+    "maxAbs": {
+      "rawOutputDiffW": 2.282618538629322e-12,
+      "inheritedW": 2.282618538629322e-12,
+      "localClosureContributionW": 0.0,
+      "residualW": 0.0,
+      "decompositionRoundingW": 0.0
+    }
+  },
+  "case=120, flight=1": {
+    "event": "Reflected",
+    "maxAbs": {
+      "rawOutputDiffW": 1.5432100042289676e-13,
+      "inheritedW": 0.0,
+      "localClosureContributionW": 1.5431734568377964e-13,
+      "residualW": 8.881784197001252e-16,
+      "decompositionRoundingW": 4.0254879112913805e-17
+    }
+  },
+  "case=120, flight=2": {
+    "event": "Transmitted",
+    "maxAbs": {
+      "rawOutputDiffW": 2.2235546737192635e-12,
+      "inheritedW": 1.3381623995670322e-13,
+      "localClosureContributionW": 2.0901326515827245e-12,
+      "residualW": 6.661338147750939e-16,
+      "decompositionRoundingW": 5.741171589177093e-17
+    }
+  },
+  "case=120, flight=3": {
+    "event": "Terminated",
+    "maxAbs": {
+      "rawOutputDiffW": 2.2235546737192635e-12,
+      "inheritedW": 2.2235546737192635e-12,
+      "localClosureContributionW": 0.0,
+      "residualW": 0.0,
+      "decompositionRoundingW": 0.0
+    }
+  },
+  "case=150, flight=1": {
+    "event": "Reflected",
+    "maxAbs": {
+      "rawOutputDiffW": 1.4510614931850796e-13,
+      "inheritedW": 0.0,
+      "localClosureContributionW": 1.4524707050315197e-13,
+      "residualW": 5.551115123125783e-16,
+      "decompositionRoundingW": 5.5349327780288714e-17
+    }
+  },
+  "case=150, flight=2": {
+    "event": "Transmitted",
+    "maxAbs": {
+      "rawOutputDiffW": 2.0687895840865167e-12,
+      "inheritedW": 1.388313722241087e-13,
+      "localClosureContributionW": 1.9298304288964095e-12,
+      "residualW": 7.771561172376096e-16,
+      "decompositionRoundingW": 7.382891862941892e-17
+    }
+  },
+  "case=150, flight=3": {
+    "event": "Terminated",
+    "maxAbs": {
+      "rawOutputDiffW": 2.0687895840865167e-12,
+      "inheritedW": 2.0687895840865167e-12,
+      "localClosureContributionW": 0.0,
+      "residualW": 0.0,
+      "decompositionRoundingW": 0.0
+    }
+  }
+}

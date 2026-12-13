@@ -35,7 +35,8 @@ public static partial class DiffractionEngine
     }
 
     internal static StreamedFourierEnergy ComputeStreamedFocalFftEnergy(Optic optic, (double Hx, double Hy) field,
-        Wavelength wave, int count, double maximumRadius, int knots, bool useCentroid, long maximumTraceNodes)
+        Wavelength wave, int count, double maximumRadius, int knots, bool useCentroid, long maximumTraceNodes,
+        long maximumWorkingCells = AnalysisResourceLimits.MaximumAggregateGridCells)
     {
         const string analysis = "Diffraction Encircled Energy";
         const int workers = 4;
@@ -67,14 +68,26 @@ public static partial class DiffractionEngine
             + (passes - 1L) * source.ActiveRows * momentSize * BitOperations.Log2((uint)momentSize) / 2;
         var cells = 2L * count * side + 2L * side * side + (4L * source.RowsPerBatch + 8) * count
             + workers * (2L * intervalSize + momentSize);
-        if (cells > AnalysisResourceLimits.MaximumAggregateGridCells || butterflies > MaximumStreamedEnergyButterflies)
+        maximumWorkingCells = Math.Min(maximumWorkingCells, AnalysisResourceLimits.MaximumAggregateGridCells);
+        if (cells > maximumWorkingCells || butterflies > MaximumStreamedEnergyButterflies)
             throw new AnalysisDataUnavailableException(analysis, "streamed energy exceeds its transform or allocation budget");
 
+        // One complex cell per raw (amplitude, phase) pair. Retain only for
+        // this single source and trial. The first and last passes use the
+        // same batches in the same order. The transposed centroid trace
+        // retains its original SIMD lane and scalar tail assignments.
+        var retainedCells = (long)count * count;
+        var identity = useCentroid && !symmetry && cells + retainedCells <= maximumWorkingCells
+            && optic.SurfaceGroup.Items.All(surface => surface.ScatteringModel is null)
+            ? PupilSourceIdentity.Capture(optic)?.Fingerprint : null;
+        var retained = identity is not null ? new StreamedRawPupilRow[count] : null;
+        if (retained is not null) cells += retainedCells;
         var reference = optic.Wavelengths.FirstOrDefault(w => w.IsPrimary) ?? wave;
         var sphere = CumulativeEnergyReferenceSphere(optic, field, reference);
         var parallel = new ParallelOptions { MaxDegreeOfParallelism = workers };
         var center = (X: 0d, Y: 0d);
         var tracedNodes = 0L;
+        var reusedNodes = 0L;
         if (useCentroid)
         {
             var x = 0d;
@@ -127,9 +140,13 @@ public static partial class DiffractionEngine
 
         StreamedPupilTrace Trace(Action<IReadOnlyList<(int Row, Complex[] Pupil)>> read, bool transpose = false)
         {
+            var replay = retained is not null && !transpose && tracedNodes != 0;
+            if (replay && PupilSourceIdentity.Capture(optic)?.Fingerprint != identity)
+                throw new AnalysisDataUnavailableException(analysis, "optical source changed during energy pupil evaluation");
             var result = TraceStreamedPupil(optic, field, wave, source, analysis, useLaunchAmplitude: false,
-                read, transpose, sphere, reference);
-            tracedNodes += source.TraceNodes;
+                read, transpose, sphere, reference, retain: tracedNodes == 0 ? retained : null, reuse: replay ? retained : null);
+            if (replay) reusedNodes += source.TraceNodes;
+            else tracedNodes += source.TraceNodes;
             if (!(result.TotalPower > 0) || !double.IsFinite(result.TotalPower))
                 throw new AnalysisDataUnavailableException(analysis, "no finite illuminated energy pupil");
             return result;
@@ -192,7 +209,8 @@ public static partial class DiffractionEngine
         }
 
         StreamedFourierPupilDiagnostics Diagnostics(StreamedPupilTrace trace) =>
-            new(intervalSize, source.RowsPerBatch, tracedNodes, trace.TransmittedNodes, butterflies, cells);
+            new(intervalSize, source.RowsPerBatch, tracedNodes, trace.TransmittedNodes, butterflies, cells)
+            { ReusedNodes = reusedNodes };
         StreamedFourierEnergy Unresolved(StreamedPupilTrace trace) => new(null, null, (0, 0), trace.Phase, Diagnostics(trace), symmetry);
         static double Power(Complex value) => value.Real * value.Real + value.Imaginary * value.Imaginary;
     }

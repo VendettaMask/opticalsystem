@@ -1,0 +1,35 @@
+orders: True 
+1 NSC_SRCE OpticalSystemDesign.Core.NonSequential.SourceEllipseParameters 
+2 NSC_DGRL OpticalSystemDesign.Core.NonSequential.StandardLensParameters 
+Transmitted OpticalSystemDesign.Core.NonSequential.DetectorRectangleParameters 
+Reflected OpticalSystemDesign.Core.NonSequential.DetectorRectangleParameters 
+orders 0.147s 16 NonSequentialEnergyBalance { SourcePowerWatts = 1, DetectorPowerWatts = 0.9996860423886571, AbsorbedPowerWatts = 0.00031394811448243296, EscapedPowerWatts = 0, TruncatedPowerWatts = 9.496860566574613E-09, DeclaredPowerGainWatts = 0, BelowMinimumIntensityWatts = 9.496860566574613E-09, AccountedPowerWatts = 1.0000000000000002 }
+mems: True 
+1 NSC_SRCR OpticalSystemDesign.Core.NonSequential.SourceRectangleParameters 
+2 NSC_DMDT OpticalSystemDesign.Core.NonSequential.MemsMirrorParameters 
+3 NSC_NULL OpticalSystemDesign.Core.NonSequential.NullObjectParameters 
+4 NSC_NULL OpticalSystemDesign.Core.NonSequential.NullObjectParameters 
+5 NSC_NULL OpticalSystemDesign.Core.NonSequential.NullObjectParameters 
+6 NSC_DETE OpticalSystemDesign.Core.NonSequential.DetectorRectangleParameters 
+7 NSC_DETE OpticalSystemDesign.Core.NonSequential.DetectorRectangleParameters 
+8 NSC_DETE OpticalSystemDesign.Core.NonSequential.DetectorRectangleParameters 
+mems 1.099s 100000 NonSequentialEnergyBalance { SourcePowerWatts = 0.9999999999980838, DetectorPowerWatts = 0.974889999998198, AbsorbedPowerWatts = 0, EscapedPowerWatts = 0.025109999999999147, TruncatedPowerWatts = 0, DeclaredPowerGainWatts = 0, BelowMinimumIntensityWatts = 0, AccountedPowerWatts = 0.9999999999981972 }
+diode: True 
+1 NSC_SDIO OpticalSystemDesign.Core.NonSequential.SourceDiodeParameters 
+2 NSC_DETE OpticalSystemDesign.Core.NonSequential.DetectorRectangleParameters 
+diode 1.473s 1000000 NonSequentialEnergyBalance { SourcePowerWatts = 1.000000000007918, DetectorPowerWatts = 0.9999980000079182, AbsorbedPowerWatts = 0, EscapedPowerWatts = 2E-06, TruncatedPowerWatts = 0, DeclaredPowerGainWatts = 0, BelowMinimumIntensityWatts = 0, AccountedPowerWatts = 1.000000000007918 }
+ronchi: True 
+1 NSC_SRCE OpticalSystemDesign.Core.NonSequential.SourceEllipseParameters 
+surfaces 2-3 OpticalSystemDesign.Core.NonSequential.StandardLensParameters 
+3 NSC_DGRL OpticalSystemDesign.Core.NonSequential.StandardLensParameters 
+surfaces 2-3 OpticalSystemDesign.Core.NonSequential.StandardLensParameters 
+5 NSC_DETE OpticalSystemDesign.Core.NonSequential.DetectorRectangleParameters 
+ronchi 28.266s 5949250 NonSequentialEnergyBalance { SourcePowerWatts = 1.0000000000045934, DetectorPowerWatts = 0, AbsorbedPowerWatts = 0.005472399691797884, EscapedPowerWatts = 1.973623441613797, TruncatedPowerWatts = 5.5653357760574203E-08, DeclaredPowerGainWatts = 0.9790958969588973, BelowMinimumIntensityWatts = 5.5653357760574203E-08, AccountedPowerWatts = 1.9790958969589525 }
+twyman: True 
+LASER OpticalSystemDesign.Core.NonSequential.SourceEllipseParameters 
+PRISM45.POB OpticalSystemDesign.Core.NonSequential.MeshObjectParameters 
+PRISM45.POB OpticalSystemDesign.Core.NonSequential.MeshObjectParameters 
+TEST SURFACE OpticalSystemDesign.Core.NonSequential.ConicSurfaceParameters 
+REFERENCE FLAT OpticalSystemDesign.Core.NonSequential.ConicSurfaceParameters 
+DETECTOR OpticalSystemDesign.Core.NonSequential.DetectorRectangleParameters 
+twyman 58.424s 15984284 NonSequentialEnergyBalance { SourcePowerWatts = 1.000000000007918, DetectorPowerWatts = 0.47069176473835334, AbsorbedPowerWatts = 0.05696785359603076, EscapedPowerWatts = 0.47234034278500603, TruncatedPowerWatts = 3.8857784456392384E-08, DeclaredPowerGainWatts = 0, BelowMinimumIntensityWatts = 3.8857784456392384E-08, AccountedPowerWatts = 0.9999999999771746 }

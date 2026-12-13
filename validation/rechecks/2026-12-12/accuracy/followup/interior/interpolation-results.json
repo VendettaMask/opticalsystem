@@ -1,0 +1,440 @@
+{
+  "Binocular_System": {
+    "nativeReferenceSha256": "0e9d2ad9b51215a5588ee0f0ca85d6919108aa7425a6ec3ba8937b981092b9f8",
+    "rgbBinSha256": "521a2fc2eb4d27393c15fe41761a1dc247850790f3ac192c406918d27a0829f0",
+    "settings": "same saved 640x480 input/output, RGB, 32x32 pupil, 32x32 PSF, no crop",
+    "planes": [
+      {
+        "channel": "R",
+        "dumpSha256": "eac7501d22a0221aaa1803d8aa57285df37b0566779c7e359aa5c327b644a440",
+        "gridRange": [
+          -1.8203053187033424,
+          640.820357418601,
+          -1.3862384503332048,
+          480.38623740123614
+        ]
+      },
+      {
+        "channel": "G",
+        "dumpSha256": "d02e7894432299145e0e54d2fc34dea0eeff3ce9862bc111a005a4a85b2b55e0",
+        "gridRange": [
+          -1.828360101356045,
+          640.8284107259765,
+          -1.392281293307338,
+          480.39228024490836
+        ]
+      },
+      {
+        "channel": "B",
+        "dumpSha256": "1a7f258e524074f9dd39a116db61e043c545e47010d3e825779ca6fa8ebc0faf",
+        "gridRange": [
+          -1.9930818526934402,
+          640.9931311455847,
+          -1.515800386640012,
+          480.515799339163
+        ]
+      }
+    ],
+    "methods": {
+      "nearest": {
+        "toZemaxFull": {
+          "mae": 2.505961371527778,
+          "rms": 8.341019892508482,
+          "max": 191,
+          "channels64": 3064,
+          "pixels64": 1749
+        },
+        "toZemaxInterior": {
+          "mae": 2.3281458039630327,
+          "rms": 6.359373027547064,
+          "max": 138,
+          "channels64": 1128,
+          "pixels64": null
+        },
+        "toCoreOutput": {
+          "mae": 70.74267252604167,
+          "rms": 86.30488740792605,
+          "max": 251,
+          "channels64": 460756,
+          "pixels64": 266231
+        },
+        "peakAtNativeDifference": null,
+        "prewarpPeak": 0.9965499164699181,
+        "interiorPeak": {
+          "x": 478,
+          "y": 340,
+          "channelDifference": 138,
+          "core": [
+            174,
+            97,
+            116
+          ],
+          "native": [
+            215,
+            216,
+            212
+          ],
+          "candidate": [
+            106,
+            118,
+            74
+          ]
+        }
+      },
+      "bilinear": {
+        "toZemaxFull": {
+          "mae": 2.715244140625,
+          "rms": 7.7977945627852225,
+          "max": 191,
+          "channels64": 2264,
+          "pixels64": 1205
+        },
+        "toZemaxInterior": {
+          "mae": 2.513742853226817,
+          "rms": 5.505228543323434,
+          "max": 111,
+          "channels64": 331,
+          "pixels64": null
+        },
+        "toCoreOutput": {
+          "mae": 70.60887586805555,
+          "rms": 86.14737480986838,
+          "max": 251,
+          "channels64": 460053,
+          "pixels64": 266131
+        },
+        "peakAtNativeDifference": null,
+        "prewarpPeak": 0.9961297763263443,
+        "interiorPeak": {
+          "x": 478,
+          "y": 339,
+          "channelDifference": 111,
+          "core": [
+            134,
+            216,
+            159
+          ],
+          "native": [
+            218,
+            219,
+            215
+          ],
+          "candidate": [
+            128,
+            135,
+            104
+          ]
+        }
+      },
+      "bicubic": {
+        "toZemaxFull": {
+          "mae": 2.7426247829861112,
+          "rms": 7.913568404149469,
+          "max": 191,
+          "channels64": 2327,
+          "pixels64": 1244
+        },
+        "toZemaxInterior": {
+          "mae": 2.5413937676221803,
+          "rms": 5.682949656115033,
+          "max": 115,
+          "channels64": 392,
+          "pixels64": null
+        },
+        "toCoreOutput": {
+          "mae": 70.7024045138889,
+          "rms": 86.25074142948232,
+          "max": 251,
+          "channels64": 460739,
+          "pixels64": 266340
+        },
+        "peakAtNativeDifference": null,
+        "prewarpPeak": 0.9971607977044984,
+        "interiorPeak": {
+          "x": 478,
+          "y": 339,
+          "channelDifference": 115,
+          "core": [
+            134,
+            216,
+            159
+          ],
+          "native": [
+            218,
+            219,
+            215
+          ],
+          "candidate": [
+            124,
+            134,
+            100
+          ]
+        }
+      },
+      "lanczos3": {
+        "toZemaxFull": {
+          "mae": 3.025354817708333,
+          "rms": 9.080926250729084,
+          "max": 183,
+          "channels64": 4265,
+          "pixels64": 2170
+        },
+        "toZemaxInterior": {
+          "mae": 2.552921610667293,
+          "rms": 5.7201554289087335,
+          "max": 115,
+          "channels64": 402,
+          "pixels64": null
+        },
+        "toCoreOutput": {
+          "mae": 70.54866319444444,
+          "rms": 85.84106069837975,
+          "max": 250,
+          "channels64": 460810,
+          "pixels64": 266636
+        },
+        "peakAtNativeDifference": null,
+        "prewarpPeak": 0.9971776837464079,
+        "interiorPeak": {
+          "x": 478,
+          "y": 339,
+          "channelDifference": 115,
+          "core": [
+            134,
+            216,
+            159
+          ],
+          "native": [
+            218,
+            219,
+            215
+          ],
+          "candidate": [
+            124,
+            134,
+            100
+          ]
+        }
+      }
+    }
+  },
+  "Beam Expander": {
+    "nativeReferenceSha256": "448428da137df5e0dbd4c00dacde6a0772dd8cd5a6f33390d128e0ac7b12198b",
+    "rgbBinSha256": "01a59a8da9d18f69c42dbd934bedf3f866b18354a76f459fcb2e084a62f262cf",
+    "settings": "same saved 640x480 input/output, RGB, 32x32 pupil, 32x32 PSF, no crop",
+    "planes": [
+      {
+        "channel": "R",
+        "dumpSha256": "ce42344ec72f55e10bb00fbf488576bcd51f28552cd602f618471a524d2f5035",
+        "gridRange": [
+          3.6960384726295263,
+          635.3039615273705,
+          2.7705372474942713,
+          476.2294627525057
+        ]
+      },
+      {
+        "channel": "G",
+        "dumpSha256": "49e8fdea80fc592b8b826e3f0a9a4b8d95d738a6cd1bd1ae0762adc04f09be96",
+        "gridRange": [
+          -0.0010151139836831469,
+          639.0010151139837,
+          -0.0008081405657577312,
+          479.00080814056594
+        ]
+      },
+      {
+        "channel": "B",
+        "dumpSha256": "a0721703b58c6d9f98d034b3edc9ee36eccbbbefc1dfca64492a6a95d783e83b",
+        "gridRange": [
+          -5.512607555254071,
+          644.5126075552542,
+          -4.132348621633656,
+          483.1323486216338
+        ]
+      }
+    ],
+    "methods": {
+      "nearest": {
+        "toZemaxFull": {
+          "mae": 0.8657693142361111,
+          "rms": 4.7610554139301815,
+          "max": 114,
+          "channels64": 2089,
+          "pixels64": 2089
+        },
+        "toZemaxInterior": {
+          "mae": 0.5899820351660401,
+          "rms": 1.2663159199676572,
+          "max": 26,
+          "channels64": 0,
+          "pixels64": null
+        },
+        "toCoreOutput": {
+          "mae": 61.65041015625,
+          "rms": 75.85631135105498,
+          "max": 249,
+          "channels64": 388973,
+          "pixels64": 241044
+        },
+        "peakAtNativeDifference": null,
+        "prewarpPeak": 0.955681843866461,
+        "interiorPeak": {
+          "x": 172,
+          "y": 334,
+          "channelDifference": 26,
+          "core": [
+            165,
+            158,
+            104
+          ],
+          "native": [
+            140,
+            127,
+            117
+          ],
+          "candidate": [
+            141,
+            127,
+            143
+          ]
+        }
+      },
+      "bilinear": {
+        "toZemaxFull": {
+          "mae": 1.0096636284722222,
+          "rms": 4.752539982443306,
+          "max": 114,
+          "channels64": 2089,
+          "pixels64": 2089
+        },
+        "toZemaxInterior": {
+          "mae": 0.7141082687186717,
+          "rms": 1.2199869413808184,
+          "max": 18,
+          "channels64": 0,
+          "pixels64": null
+        },
+        "toCoreOutput": {
+          "mae": 61.65888346354166,
+          "rms": 75.86972835287169,
+          "max": 249,
+          "channels64": 388819,
+          "pixels64": 240955
+        },
+        "peakAtNativeDifference": null,
+        "prewarpPeak": 0.9553126186468863,
+        "interiorPeak": {
+          "x": 185,
+          "y": 335,
+          "channelDifference": 18,
+          "core": [
+            128,
+            58,
+            156
+          ],
+          "native": [
+            181,
+            156,
+            144
+          ],
+          "candidate": [
+            177,
+            156,
+            126
+          ]
+        }
+      },
+      "bicubic": {
+        "toZemaxFull": {
+          "mae": 1.0144118923611112,
+          "rms": 4.754500335208737,
+          "max": 114,
+          "channels64": 2089,
+          "pixels64": 2089
+        },
+        "toZemaxInterior": {
+          "mae": 0.7185150375939849,
+          "rms": 1.229440095325912,
+          "max": 18,
+          "channels64": 0,
+          "pixels64": null
+        },
+        "toCoreOutput": {
+          "mae": 61.65891384548611,
+          "rms": 75.86829537608295,
+          "max": 249,
+          "channels64": 388810,
+          "pixels64": 240957
+        },
+        "peakAtNativeDifference": null,
+        "prewarpPeak": 0.9555909916479346,
+        "interiorPeak": {
+          "x": 185,
+          "y": 335,
+          "channelDifference": 18,
+          "core": [
+            128,
+            58,
+            156
+          ],
+          "native": [
+            181,
+            156,
+            144
+          ],
+          "candidate": [
+            177,
+            156,
+            126
+          ]
+        }
+      },
+      "lanczos3": {
+        "toZemaxFull": {
+          "mae": 1.0529698350694445,
+          "rms": 4.89961057746061,
+          "max": 101,
+          "channels64": 2120,
+          "pixels64": 2120
+        },
+        "toZemaxInterior": {
+          "mae": 0.7172814849624061,
+          "rms": 1.23351738671454,
+          "max": 18,
+          "channels64": 0,
+          "pixels64": null
+        },
+        "toCoreOutput": {
+          "mae": 61.305753038194446,
+          "rms": 75.22765141728416,
+          "max": 249,
+          "channels64": 387073,
+          "pixels64": 240569
+        },
+        "peakAtNativeDifference": null,
+        "prewarpPeak": 0.9555879597937053,
+        "interiorPeak": {
+          "x": 172,
+          "y": 334,
+          "channelDifference": 18,
+          "core": [
+            165,
+            158,
+            104
+          ],
+          "native": [
+            140,
+            127,
+            117
+          ],
+          "candidate": [
+            139,
+            127,
+            135
+          ]
+        }
+      }
+    }
+  }
+}

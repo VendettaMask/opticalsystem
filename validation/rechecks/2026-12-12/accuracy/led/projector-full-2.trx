@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a15ab05f-a51c-4561-9d02-5f540c44fbec" name="allen@DESKTOP-SET3SNR 2026-12-12 14:03:28" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-12T14:03:28.9196161+08:00" queuing="2026-12-12T14:03:28.9196166+08:00" start="2026-12-12T14:01:35.8030667+08:00" finish="2026-12-12T14:03:28.9311661+08:00" />
+  <TestSettings name="default" id="08663365-e23f-4ca1-b692-f4aec4856749">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-12_14_03_28" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="29452b7b-49a7-42d9-a9eb-1baa9d73cbfa" testId="1285e51d-36d3-d5f3-430c-68ad66400f44" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;Miscellaneous/Digital_projector_flys_eye_homogeniz&quot;···)" computerName="DESKTOP-SET3SNR" duration="00:01:46.4517712" startTime="2026-12-12T14:01:42.3745713+08:00" endTime="2026-12-12T14:03:28.7825968+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="29452b7b-49a7-42d9-a9eb-1baa9d73cbfa">
+      <Output>
+        <StdOut>{"File":"Miscellaneous/Digital_projector_flys_eye_homogenizer.zmx","SourceRays":1000000,"TotalBranchCount":1000000,"TotalSegmentCount":6693815,"EnergyBalance":{"SourcePowerWatts":14.715600745431544,"DetectorPowerWatts":9.746910907048925,"AbsorbedPowerWatts":0.6225797609946698,"EscapedPowerWatts":4.346109451331795,"TruncatedPowerWatts":6.262011326447045E-07,"AccountedPowerWatts":14.715600745576522},"OriginalDetectors":[{"DetectorName":"Before Fly\u0027s Eye","TotalPowerWatts":10.819391244175828},{"DetectorName":"Homog. Plane","TotalPowerWatts":4.849893094136171}],"SavedAndReopenedExactly":true}</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry(relative: &quot;Miscellaneous/Digital_projector_flys_eye_homogeniz&quot;···)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="1285e51d-36d3-d5f3-430c-68ad66400f44">
+      <Execution id="29452b7b-49a7-42d9-a9eb-1baa9d73cbfa" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="NewlySupportedOriginalsTraceEverySavedRayAndReopenTheEditedGeometry" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1285e51d-36d3-d5f3-430c-68ad66400f44" executionId="29452b7b-49a7-42d9-a9eb-1baa9d73cbfa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.20]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.11]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.15]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:01:52.64]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

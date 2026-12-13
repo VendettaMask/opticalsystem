@@ -1,0 +1,22 @@
+4BD31577EC3FFD4DEF9FD8F1F87158CEE3B1D930ECB8DECBDAD8DED55EF3ACE1
+{"LayoutRaysPerSource":20,"AnalysisRaysPerSource":10000,"MaximumTotalSourceRays":1000000,"MaximumSegmentsPerRay":5000,"MaximumActiveBranches":1000000,"MinimumRelativeIntensity":1E-06,"RandomSeed":1,"SplitFresnelRays":true,"UsePolarization":true,"MaximumIntersectionsPerRay":100,"UseUnpolarizedFresnel":false,"ApplyBulkAbsorption":true,"TraceSurfaceScattering":true}
+{"$type":"source-volume-rectangle","WidthMillimeters":0.4,"HeightMillimeters":0.4,"DepthMillimeters":0.02,"AngularHalfAngleDegrees":20,"AngularDistribution":1,"PowerWatts":10,"WavelengthNumber":0,"LayoutRayCount":200,"AnalysisRayCount":1000000,"Physics":{"Polarization":{"Unpolarized":true,"Jx":1,"Jy":0,"XPhaseDegrees":0,"YPhaseDegrees":0,"ReferenceAxis":0,"Input":{"Jx":1,"Jy":0,"XPhaseDegrees":0,"YPhaseDegrees":0,"ReferenceAxis":0}},"CoherenceGroup":"nsc-fac0bf8eb9384f61a0b4d2045e8493da","PhaseDegrees":0,"PositiveTimePhaseConvention":true}}
+0 angles 0.95999536418752451 0 0 0
+0 sameK 0.95999536418752451 0 0 0
+0 sameKJones 0.95999536418752451 0 0 0
+20 angles 0.96399255490219127 4.041E-16 0 0
+20 sameK 0.96399255490219138 0 0 0
+20 sameKJones 0.96399255490219138 0 0 0
+60 angles 0.93609037643287341 3.554E-16 0 0
+60 sameK 0.93609037643287318 0 0 0
+60 sameKJones 0.93609037643287318 0 0 0
+120 angles 0.81658603781642036 3.331E-16 0 0
+120 sameK 0.8165860378164197 0 0 0
+120 sameKJones 0.81658603781641925 0 0 0
+150 angles 0.88271949892637169 2.559E-16 0 0
+150 sameK 0.88271949892637258 0 0 0
+150 sameKJones 0.88271949892637258 0 0 0
+sample 512 roots sha256=50CF3C5D82AC7C178E3EED8F6B9838F4157F3DE9ACEF438BE5A6B2EC01155468
+{"name":"sample","TotalBranchCount":7256,"TotalSegmentCount":43084,"EnergyBalance":{"SourcePowerWatts":10,"DetectorPowerWatts":9.598738104392284,"AbsorbedPowerWatts":0.4012555667272374,"EscapedPowerWatts":0,"TruncatedPowerWatts":6.328880482537798E-06,"BelowMinimumIntensityWatts":6.328880482537798E-06,"AccountedPowerWatts":10.000000000000004}}
+sample2 8192 roots sha256=CE2B4379B0951B237F56E193171F34C628785CBC32FC52BE19C43F5E1437EEE9
+{"name":"sample2","TotalBranchCount":114922,"TotalSegmentCount":671206,"EnergyBalance":{"SourcePowerWatts":10,"DetectorPowerWatts":9.566403574986895,"AbsorbedPowerWatts":0.433590265799083,"EscapedPowerWatts":0,"TruncatedPowerWatts":6.1592139756875525E-06,"BelowMinimumIntensityWatts":6.1592139756875525E-06,"AccountedPowerWatts":9.999999999999954}}

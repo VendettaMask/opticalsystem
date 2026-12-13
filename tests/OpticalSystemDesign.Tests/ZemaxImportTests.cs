@@ -474,9 +474,12 @@ public sealed class ZemaxImportTests
                 .Distinct(StringComparer.Ordinal)
                 .Count());
         Assert.Equal(
-            371,
+            376,
             ZemaxOperandRegistry.Descriptors.Count(
                 descriptor => descriptor.SupportLevel == ZemaxOperandSupportLevel.Executable));
+        Assert.Equal(new[] { "BIPF", "COSA", "HACG", "OGSS", "QOAC", "SPHD", "TRAN" },
+            ZemaxOperandRegistry.Descriptors.Where(d => d.SupportLevel != ZemaxOperandSupportLevel.Executable)
+                .Select(d => d.Code).Order(StringComparer.Ordinal).ToArray());
         Assert.True(ZemaxOperandRegistry.TryGet("DISA", out var descriptor));
         Assert.Equal(ZemaxOperandSupportLevel.Executable, descriptor.SupportLevel);
         Assert.Equal(8, descriptor.Parameters.Count);
@@ -1386,10 +1389,12 @@ public sealed class ZemaxImportTests
         Assert.True(double.IsFinite(evaluations["EXPD"].Value));
         Assert.True(evaluations["ISNA"].Value >= 0);
         // This thickness fixture has no valid full-pupil real ray through its steep conic.
-        // SFNO must now report that failure rather than reuse a paraxial system F number.
+        // Both working F numbers require valid full-pupil rays.
         Assert.Contains("全瞳", evaluations["SFNO"].Error);
         Assert.True(double.IsPositiveInfinity(evaluations["SFNO"].Contribution));
-        Assert.Equal(evaluations["ISFN"].Value, evaluations["WFNO"].Value, precision: 12);
+        Assert.True(double.IsFinite(evaluations["ISFN"].Value));
+        Assert.Contains("全瞳", evaluations["WFNO"].Error);
+        Assert.True(double.IsPositiveInfinity(evaluations["WFNO"].Contribution));
         Assert.Equal(4, evaluations["CTLT"].Value, precision: 12);
         Assert.Equal(4, evaluations["CTVA"].Value, precision: 12);
         Assert.Equal(3, evaluations["ETGT"].Value, precision: 12);
@@ -1425,7 +1430,20 @@ public sealed class ZemaxImportTests
         Assert.Equal(3, evaluations["XNET"].Value, precision: 12);
         Assert.Equal(curvedAirEdgeThickness, evaluations["XXET"].Value, precision: 12);
         Assert.Equal(10, evaluations["TGTH"].Value, precision: 12);
-        Assert.All(evaluations.Where(pair => pair.Key != "SFNO"), pair => Assert.Empty(pair.Value.Error));
+        Assert.All(evaluations, pair =>
+        {
+            if (pair.Key is "SFNO" or "WFNO")
+            {
+                Assert.Equal("全瞳边缘光线未到达像面，无法计算工作 F 数。", pair.Value.Error);
+                Assert.True(double.IsNaN(pair.Value.Value));
+                Assert.True(double.IsPositiveInfinity(pair.Value.Contribution));
+            }
+            else
+            {
+                Assert.Empty(pair.Value.Error);
+                Assert.True(double.IsFinite(pair.Value.Value));
+            }
+        });
     }
 
     [Fact]

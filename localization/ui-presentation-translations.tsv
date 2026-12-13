@@ -1140,6 +1140,9 @@ XYZ 颜色已按非负光谱拟合导入，光谱权重随工程保存。	XYZ co
 视图设置	View settings	表示設定
 视角	Orientation	視点
 追迹设置	Trace settings	追跡設定
+仅普通追迹 · 导出原件	Standard tracing only · Export original	通常追跡のみ · 原本を出力
+原生优化和 LightningTrace 不执行。导出原始 ZMX，保留原有约束，不包含后续编辑。	Native optimization and LightningTrace are inactive. Export the original ZMX with its constraints and without subsequent edits.	ネイティブ最適化と LightningTrace は実行されません。元の制約を保持し、その後の編集を含めずに元の ZMX を出力します。
+导出原始 ZMX	Export original ZMX	元の ZMX を出力
 Fresnel 分裂	Fresnel splitting	Fresnel分岐
 {0} 个对象 · {1} 个光源 · {2} 个探测器	Objects {0} · Sources {1} · Detectors {2}	{0} オブジェクト · {1} 光源 · {2} 検出器
 {0} 个波长 · 主波长 {1} nm	{0} wavelengths · primary {1} nm	{0} 波長 · 主波長 {1} nm
@@ -1164,6 +1167,12 @@ Fresnel 分裂	Fresnel splitting	Fresnel分岐
 双折射输出	Birefringent Out	複屈折出射
 追迹模式	Trace Mode	追跡モード
 晶轴方向	Crystal Axis	結晶軸方向
+非寻常光材料	Extraordinary material	異常光の材料
+局部晶轴 X	Local crystal axis X	局所結晶軸 X
+局部晶轴 Y	Local crystal axis Y	局所結晶軸 Y
+局部晶轴 Z	Local crystal axis Z	局所結晶軸 Z
+分开追迹寻常光和非寻常光	Trace ordinary and extraordinary rays separately	常光線と異常光線を別々に追跡
+追迹晶体反射光	Trace crystal reflections	結晶の反射光を追跡
 晶轴显示长度	Axis Display Length	結晶軸の表示長
 寻常光	Ordinary Ray	常光線
 非寻常光	Extraordinary Ray	異常光線
@@ -1321,6 +1330,43 @@ Y 最小角度 (°)	Minimum Y angle (°)	Y 最小角度 (°)
 后端 X 方向倾斜 (°)	Rear X tilt (°)	後端 X 傾斜 (°)
 后端 Y 方向倾斜 (°)	Rear Y tilt (°)	後端 Y 傾斜 (°)
 圆环面	Torus	トーラス
+ABg {0} A	ABg {0} A	ABg {0} A
+ABg {0} B	ABg {0} B	ABg {0} B
+ABg {0} g	ABg {0} g	ABg {0} g
+ABg {0} 入射角 (°)	ABg {0} angle of incidence (°)	ABg {0} 入射角 (°)
+ABg {0} 参考波长 (μm)	ABg {0} reference wavelength (μm)	ABg {0} 基準波長 (μm)
+ABg 反射散射	ABg reflection scattering	ABg 反射散乱
+ABg 散射射线数	ABg scattered ray count	ABg 散乱光線数
+目标 {0} 半径 (mm)	Target {0} radius (mm)	ターゲット {0} 半径 (mm)
+目标 {0} 立体角上限 (sr)	Target {0} maximum solid angle (sr)	ターゲット {0} 最大立体角 (sr)
+目标球重要性采样	Target sphere importance sampling	ターゲット球の重点サンプリング
+范围为 0 到 1。每个反射级次单独决定是否散射，保留该级次的功率。	Enter a value from 0 to 1. Scattering is sampled independently for each reflected order and preserves its power.	0 ～ 1 の値を指定してください。反射次数ごとに散乱の有無を個別に判定し、各次数のパワーを保持します。
+镜面 BRDF 散射线数	Mirror BRDF scattered ray count	ミラー BRDF 散乱光線数
+面 {0} 各反射级次的朗伯散射概率	Face {0} Lambertian scattering probability per reflected order	面 {0} の反射次数ごとのランバート散乱確率
+扫掠体	Swept object	スイープオブジェクト
+标准透镜父对象编号	Standard lens parent number	親の標準レンズ番号
+扫角 (°)	Sweep angle (°)	スイープ角 (°)
+扫角弦高公差 (mm)	Arc chord tolerance (mm)	円弧の弦高公差 (mm)
+扫角 {0}°，{1}	Sweep {0}°, {1}	スイープ {0}°、{1}
+模板对象编号无效。	Invalid template object number.	テンプレートのオブジェクト番号が無効です。
+扫掠体需要在其前方的父对象。	The parent must precede the swept object.	親オブジェクトをスイープオブジェクトの前に配置してください。
+扫掠截面需要无内孔、无台阶且前后等口径的标准透镜。	Use a standard lens with equal diameters, no central hole and no shoulders.	前後の径が等しく、中心穴や段差のない標準レンズを使用してください。
+扫掠轴必须平行于透镜局部 Z 轴，截面方向必须是非零 XY 向量。	Use an axis parallel to the local lens Z axis and a nonzero section vector in XY.	回転軸をレンズのローカル Z 軸と平行にし、断面方向にゼロ以外の XY ベクトルを指定してください。
+扫掠中心、有向角、材料或弦高公差无效。	Invalid sweep center, signed angle, material or chord tolerance.	スイープ中心、符号付き角度、材料または弦高公差が無効です。
+截面必须与父对象相交，且不能跨越旋转轴。	The section must intersect the parent and stay on one side of the axis.	断面は親オブジェクトと交差し、回転軸をまたがないようにしてください。
+扫掠体的弦高公差超出三维显示面片预算。	The chord tolerance requires too many faces for 3D display.	指定の弦高公差では面数が 3D 表示の上限を超えます。
+扫掠体需要完整的截面参数和在前的标准透镜父对象。	Specify the section parameters and a preceding standard lens as parent.	断面パラメーターを指定し、前にある標準レンズを親に設定してください。
+当前支持带双端帽的实体扫掠。	Solid sweeps require both end caps.	両端にキャップのあるソリッドスイープが必要です。
+扫掠体的 CAD 属性重复。	Duplicate CAD properties on the swept object.	スイープオブジェクトの CAD 属性が重複しています。
+扫掠中心 (mm) X	Sweep center X (mm)	スイープ中心 X (mm)
+旋转轴（局部 Z 向） X	Axis (local Z) X	回転軸（ローカル Z 方向） X
+截面方向（局部 XY） X	Section direction (local XY) X	断面方向（ローカル XY） X
+扫掠中心 (mm) Y	Sweep center Y (mm)	スイープ中心 Y (mm)
+旋转轴（局部 Z 向） Y	Axis (local Z) Y	回転軸（ローカル Z 方向） Y
+截面方向（局部 XY） Y	Section direction (local XY) Y	断面方向（ローカル XY） Y
+扫掠中心 (mm) Z	Sweep center Z (mm)	スイープ中心 Z (mm)
+旋转轴（局部 Z 向） Z	Axis (local Z) Z	回転軸（ローカル Z 方向） Z
+截面方向（局部 XY） Z	Section direction (local XY) Z	断面方向（ローカル XY） Z
 封闭实体	Closed solid	閉じたソリッド
 截面半径 (mm)	Cross-section radius (mm)	断面半径 (mm)
 整机三维光线追迹	Full-system 3D ray trace	全系 3D 光線追跡
@@ -1495,6 +1541,8 @@ Cons# 按实际光学构建全息面的顺序编号：1/2 为第一个面的两�
 Wave 为波长编号。当前 Zone=0 使用 Welford 的 OSC′，包含近轴出瞳与纵向球差距离修正：物方正弦/近轴斜率比×像方近轴斜率/实际正弦×近轴焦点至出瞳距离/实际焦点至出瞳距离−1；无穷远物方以实际/近轴光线高度比替代。出瞳无穷远时距离比取解析极限 1。支持共轴旋转对称、均匀介质的透射有限像系统；失败边缘光线、奇异归一化、偏心、非对称和反射明确拒绝。Zone 非零的 Shack 全实光线定义尚未接通，不用 Welford 数值替代。原文件行继续只读，未新增原生认证。	Wave selects wavelength. Zone=0 implements Welford OSC', including the longitudinal spherical-aberration/exit-pupil correction: (object sine/paraxial slope)*(image paraxial slope/real sine)*(paraxial-focus-to-pupil distance/real-focus-to-pupil distance)-1. At infinite object distance the object factor is the real/paraxial ray-height ratio; an infinite exit pupil has distance-ratio limit 1. Current scope is centered rotationally symmetric homogeneous transmissive focal systems. Failed marginal rays, singular normalization, decenter, asymmetry and reflection fail explicitly. Nonzero Zone requires the unconnected all-real-ray Shack definition and is not replaced with Welford values. Imported rows remain read-only; no new native certification.	Wave は波長番号。Zone=0 は縦球面収差と射出瞳補正を含む Welford OSC' を計算します：(物体側正弦/近軸勾配)*(像側近軸勾配/実正弦)*(近軸焦点から瞳までの距離/実焦点から瞳までの距離)-1。無限遠物体では実/近軸光線高さ比を使い、無限遠射出瞳の距離比は極限 1 です。同軸回転対称・均質媒質・透過型の有限像系に対応。失敗した周辺光線、特異正規化、偏心、非対称、反射は拒否します。Zone 非ゼロの Shack 全実光線定義は未接続で、Welford 値に置換しません。元の行は読み取り専用、追加のネイティブ認証はありません。
 Mac# 为工程内保存的宏编号。Data=0 执行，Data=1..50 读取同镜头本轮已成功 OPTRETURN 写入的槽；六个传入值通过 PV 函数获取。支持数组、字符串、逻辑运算、IF、FOR、LABEL/GOTO、GOSUB/SUB/RETURN、PRINT/FORMAT/$STR、RAYTRACE 及坐标/方向/法线读取。SURP 支持注释、曲率、厚度、玻璃、圆锥、固定半口径和热膨胀；STOPSURF/UPDATE 作用于独立副本，不修改当前工程。OPEV/OPEW 使用 OCOD 名称调用共享 Core。检查运行使用六个零传入值显示实际输出。文件、CALLMACRO、GUI 命令、完整属性/求解器及失败光线的原始错误码尚未接通，未知命令与预算超限明确报错。源码随工程保存并可撤销，原始导入行只读；不能视为完整语言认证。	Mac# selects saved macro source. Data=0 executes; Data=1..50 reads successful OPTRETURN slots for the same lens and evaluation. Six pass values use PV functions. Supports arrays, strings, logic, IF, FOR, LABEL/GOTO, GOSUB/SUB/RETURN, PRINT/FORMAT/$STR and RAYTRACE coordinate/direction/normal queries. SURP supports comment, curvature, thickness, glass, conic, fixed semi-diameter and thermal expansion; STOPSURF/UPDATE operate on an isolated copy. OPEV/OPEW query shared Core using OCOD names. Test run uses six zero arguments and displays actual output. Files, CALLMACRO, GUI commands, the full property/solver catalog and original failed-ray codes are not connected. Unknown commands and budget overflow fail explicitly. Source is portable and undoable; imported rows remain read-only. This is not full language certification.	Mac# は保存マクロ番号。Data=0 で実行し、Data=1..50 は同じレンズの今回評価で成功した OPTRETURN スロットを読みます。6 引数は PV 関数で取得。配列、文字列、論理、IF、FOR、LABEL/GOTO、GOSUB/SUB/RETURN、PRINT/FORMAT/$STR、RAYTRACE 座標/方向/法線に対応します。SURP はコメント、曲率、厚さ、ガラス、円錐、固定半口径、熱膨張を扱い、STOPSURF/UPDATE は分離コピーで実行します。OPEV/OPEW は OCOD 名で共有 Core に問い合わせます。テスト実行は 6 引数をゼロにして実出力を表示。ファイル、CALLMACRO、GUI、全属性/ソルバー、失敗光線の元のエラーコードは未接続です。不明コマンドと予算超過は拒否。ソース保存と取消に対応し、インポート行は読み取り専用。完全な言語認証ではありません。
 当前没有可用平面，请先在镜头数据中添加平面。	No eligible plane. Add a planar surface in Lens Data first.	対象となる平面がありません。レンズデータに平面を追加してください。
+MEMS 倾角和转轴方位角沿用 Zemax 约定，正方向与本地右手旋转相反。	MEMS tilt and hinge azimuth follow the Zemax convention, opposite to local right-handed rotation.	MEMS の傾きと回転軸の方位角は Zemax の規約に従い、正方向はローカルの右手系回転と逆です。
+MEMS 倾角遵循右手定则，转轴方位角从 +X 向 +Y 量取。	MEMS tilt follows the right-hand rule. Hinge azimuth is measured from +X toward +Y.	MEMS の傾きは右手の法則に従い、回転軸の方位角は +X から +Y に向けて測ります。
 MEMS 微镜阵列	MEMS mirror array	MEMS ミラーアレイ
 X 像素数	X pixels	X 画素数
 Y 像素数	Y pixels	Y 画素数

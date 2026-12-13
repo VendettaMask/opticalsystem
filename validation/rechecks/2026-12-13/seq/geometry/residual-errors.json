@@ -1,0 +1,146 @@
+{
+  "125": {
+    "source": "BF6D27E96FF4B37B47C607404A38D925B90156EDCB62AFA41410FE1E1E58E627",
+    "frozen": "5c55b43fef2407fd006a54347d1715d3d59116c4b5ecdc9d158def88dc78a949",
+    "policy": {
+      "EffectiveFocalLength": {
+        "absolute": 1e-08,
+        "relative": 1e-06,
+        "nrmse": 1e-06,
+        "closeNrmse": 1e-05,
+        "minimumCoverage": 0.95
+      },
+      "FNumber": {
+        "absolute": 1e-08,
+        "relative": 1e-06,
+        "nrmse": 1e-06,
+        "closeNrmse": 1e-05,
+        "minimumCoverage": 0.95
+      }
+    },
+    "scope": "Ordinary-index centered vertex convention with native paraxial Ignore surface 2 only, real ray mode unchanged",
+    "originalErrors": {
+      "EffectiveFocalLength": 100.03666264701822,
+      "FNumber": 4.998166867649089
+    },
+    "ordinaryIndex": {
+      "reference": {
+        "EffectiveFocalLength": 100,
+        "FNumber": 5
+      },
+      "errors": {
+        "EffectiveFocalLength": 0.0,
+        "FNumber": 0.0
+      }
+    }
+  },
+  "847": {
+    "source": "CE3178977E7FE160560A0333B2BDCFCAA549915C87FF8E7003433D36E59225FF",
+    "frozen": "654b3541bd702af16b88e1c204235052dbcaa3b76936bbc19a0e6216c32261df",
+    "policy": {
+      "EffectiveFocalLength": {
+        "absolute": 1e-08,
+        "relative": 1e-06,
+        "nrmse": 1e-06,
+        "closeNrmse": 1e-05,
+        "minimumCoverage": 0.95
+      },
+      "FNumber": {
+        "absolute": 1e-08,
+        "relative": 1e-06,
+        "nrmse": 1e-06,
+        "closeNrmse": 1e-05,
+        "minimumCoverage": 0.95
+      }
+    },
+    "scope": "Two original-prescription near-axis real-ray focal length limits; F-number is that limit divided by the entrance-pupil diameter derived from original object aperture. Collimated net-zero-air removal is an additional altered-prescription control.",
+    "originalErrors": {
+      "EffectiveFocalLength": 0.00040578550924497137,
+      "FNumber": 9.939674426660902e-11
+    },
+    "frozenRays": {
+      "reference": {
+        "EffectiveFocalLength": 2.4246132911388094,
+        "FNumber": 5.939065386860277e-07
+      },
+      "errors": {
+        "EffectiveFocalLength": 2.6185110435505976e-07,
+        "FNumber": 6.414015940921648e-14
+      }
+    },
+    "fineRays": {
+      "reference": {
+        "EffectiveFocalLength": 2.4246136165589327,
+        "FNumber": 5.939066183973531e-07
+      },
+      "errors": {
+        "EffectiveFocalLength": 5.872712276477898e-07,
+        "FNumber": 1.4385148483588196e-13
+      }
+    }
+  },
+  "954": {
+    "source": "2306D27415B9ADCD38497A6B9885C9727577A0EA7D7409E46DCB2BB8CA9B705F",
+    "frozen": "b3dd2e942c3bd98551552710a87b55f310699f588d0e2fdcd42bf45fbf82eaac",
+    "policy": {
+      "Irradiance": {
+        "absolute": 1e-05,
+        "relative": 0.002,
+        "nrmse": 0.003,
+        "closeNrmse": 0.01,
+        "minimumCoverage": 0.95
+      }
+    },
+    "scope": "Unique physical axial field, original density 20. Native RELI at that one field matches exactly. The frozen graph normalizes over an appended 0\u20131e-6 degree interval and has a different physical domain.",
+    "domainDegrees": [
+      0,
+      1e-06
+    ],
+    "RELI": {
+      "nativeOperand": 1,
+      "current": 1.0,
+      "absoluteError": 0.0,
+      "nativePlotAtZero": 0.9935457747333409
+    },
+    "EFNO": {
+      "nativeOperand": 3.3933173500555904,
+      "current": 3.3931566074479638,
+      "absoluteError": 0.0001607426076266627,
+      "nativePlotAtZero": 3.3933173500555904
+    }
+  },
+  "2216": {
+    "source": "4E0986ACBDA55315669B6CA8A35DA5462A09CBFC015EBF4CB355119EA7CE1D64",
+    "frozen": "44dc8655631417f324cc5559d0cf3d1493673c6c00829a45cda42ab70bd911b0",
+    "policy": {
+      "WavefrontError": {
+        "absolute": 1e-05,
+        "relative": 0.001,
+        "nrmse": 0.003,
+        "closeNrmse": 0.01,
+        "minimumCoverage": 0.95
+      }
+    },
+    "scope": "Original focal request, same native Absolute and ExitPupil rays. Stable plane and all sign/radius surrogate controls for the collapsed zero-radius sphere; frozen numerics include ULP quantization.",
+    "count": 82,
+    "frozenMaxWaves": 0.0009121537694981691,
+    "planeMaxWaves": 1.7623236381343334e-12
+  },
+  "2220": {
+    "source": "4E0986ACBDA55315669B6CA8A35DA5462A09CBFC015EBF4CB355119EA7CE1D64",
+    "frozen": "02e574dfe1d0c8d4c6765883214be90a3531c0c22884051a6e84ad419d6acbe0",
+    "policy": {
+      "WavefrontError": {
+        "absolute": 1e-05,
+        "relative": 0.001,
+        "nrmse": 0.003,
+        "closeNrmse": 0.01,
+        "minimumCoverage": 0.95
+      }
+    },
+    "scope": "Original focal request, same native Absolute and ExitPupil rays. Stable plane and all sign/radius surrogate controls for the collapsed zero-radius sphere; frozen numerics include ULP quantization.",
+    "count": 82,
+    "frozenMaxWaves": 0.0009119713569855207,
+    "planeMaxWaves": 1.7761792214781026e-12
+  }
+}

@@ -91,7 +91,11 @@ public sealed class NonSequentialLambertianSplitTests
             /(Optic.CreateBlank().Materials.Resolve("BK7").RefractiveIndex(550)+1),2);
         Assert.Equal(r,result.EnergyBalance.TruncatedPowerWatts,12);
         Assert.Equal(1,result.EnergyBalance.AccountedPowerWatts,12);
-        foreach(var limited in new[]{Trace(Scene(),maxBranches:1),Trace(Scene(),minimum:.2)})
+        var branchCap = Trace(Scene(),maxBranches:1);
+        var intensityCutoff = Trace(Scene(),minimum:.2);
+        Assert.Equal(0, branchCap.EnergyBalance.BelowMinimumIntensityWatts);
+        Assert.Equal(.4, intensityCutoff.EnergyBalance.BelowMinimumIntensityWatts, 12);
+        foreach(var limited in new[]{branchCap,intensityCutoff})
         {Assert.Equal(.4,limited.EnergyBalance.TruncatedPowerWatts,12);Assert.Equal(1,limited.EnergyBalance.AccountedPowerWatts,12);}
     }
 

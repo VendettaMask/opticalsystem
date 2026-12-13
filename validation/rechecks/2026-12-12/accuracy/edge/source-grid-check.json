@@ -1,0 +1,556 @@
+[
+  {
+    "name": "Binocular_System",
+    "all640x480vsOriginal": {
+      "n": 921600,
+      "maximum": 183,
+      "mae": 2.324516059027778,
+      "peak": [
+        638,
+        245,
+        "B"
+      ],
+      "changedPixels": 292964
+    },
+    "nativeAutoVsExplicit": {
+      "n": 921600,
+      "maximum": 12,
+      "mae": 7.8125e-05,
+      "peak": [
+        478,
+        182,
+        "R"
+      ],
+      "changedPixels": 22
+    },
+    "nativeSizeSensitivityOnly": {
+      "n": 921600,
+      "maximum": 186,
+      "mae": 0.270693359375,
+      "peak": [
+        638,
+        249,
+        "B"
+      ],
+      "changedPixels": 21579
+    },
+    "points": [
+      {
+        "x": 638,
+        "y": 245,
+        "channel": "R",
+        "sourceContinuous": [
+          638.9564362250541,
+          245.01763804638702
+        ],
+        "sourceNearest": [
+          639,
+          245
+        ],
+        "nativeCodeModulo64": [
+          63,
+          53
+        ],
+        "unwrappedIfInBounds": [
+          639,
+          245
+        ],
+        "sourceValueAtUnwrapped": 103,
+        "nativeNone": 102,
+        "nativeOn": 90,
+        "core": 90,
+        "nativeExplicit": 90,
+        "nativeExpandedSameLocation": 90
+      },
+      {
+        "x": 478,
+        "y": 340,
+        "channel": "R",
+        "sourceContinuous": [
+          478.15175981794704,
+          340.09942918335366
+        ],
+        "sourceNearest": [
+          478,
+          340
+        ],
+        "nativeCodeModulo64": [
+          31,
+          20
+        ],
+        "unwrappedIfInBounds": [
+          479,
+          340
+        ],
+        "sourceValueAtUnwrapped": 233,
+        "nativeNone": 232,
+        "nativeOn": 215,
+        "core": 106,
+        "nativeExplicit": 215,
+        "nativeExpandedSameLocation": 215
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "channel": "R",
+        "sourceContinuous": [
+          320.00082369264976,
+          -0.3641528949220718
+        ],
+        "sourceNearest": [
+          320,
+          0
+        ],
+        "nativeCodeModulo64": null,
+        "unwrappedIfInBounds": null,
+        "sourceValueAtUnwrapped": null,
+        "nativeNone": 0,
+        "nativeOn": 0,
+        "core": 60,
+        "nativeExplicit": 0,
+        "nativeExpandedSameLocation": 60
+      },
+      {
+        "x": 638,
+        "y": 245,
+        "channel": "G",
+        "sourceContinuous": [
+          638.9408870283955,
+          245.01736959616144
+        ],
+        "sourceNearest": [
+          639,
+          245
+        ],
+        "nativeCodeModulo64": [
+          63,
+          53
+        ],
+        "unwrappedIfInBounds": [
+          639,
+          245
+        ],
+        "sourceValueAtUnwrapped": 160,
+        "nativeNone": 159,
+        "nativeOn": 140,
+        "core": 142,
+        "nativeExplicit": 140,
+        "nativeExpandedSameLocation": 140
+      },
+      {
+        "x": 478,
+        "y": 340,
+        "channel": "G",
+        "sourceContinuous": [
+          478.125848763954,
+          340.0830073357129
+        ],
+        "sourceNearest": [
+          478,
+          340
+        ],
+        "nativeCodeModulo64": [
+          31,
+          20
+        ],
+        "unwrappedIfInBounds": [
+          479,
+          340
+        ],
+        "sourceValueAtUnwrapped": 239,
+        "nativeNone": 238,
+        "nativeOn": 216,
+        "core": 118,
+        "nativeExplicit": 216,
+        "nativeExpandedSameLocation": 117
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "channel": "G",
+        "sourceContinuous": [
+          320.00076181406865,
+          -0.33501183813537383
+        ],
+        "sourceNearest": [
+          320,
+          0
+        ],
+        "nativeCodeModulo64": null,
+        "unwrappedIfInBounds": null,
+        "sourceValueAtUnwrapped": null,
+        "nativeNone": 0,
+        "nativeOn": 0,
+        "core": 115,
+        "nativeExplicit": 0,
+        "nativeExpandedSameLocation": 114
+      },
+      {
+        "x": 638,
+        "y": 245,
+        "channel": "B",
+        "sourceContinuous": [
+          639.0744773596771,
+          245.01967843333907
+        ],
+        "sourceNearest": [
+          639,
+          245
+        ],
+        "nativeCodeModulo64": null,
+        "unwrappedIfInBounds": null,
+        "sourceValueAtUnwrapped": null,
+        "nativeNone": 0,
+        "nativeOn": 0,
+        "core": 183,
+        "nativeExplicit": 0,
+        "nativeExpandedSameLocation": 185
+      },
+      {
+        "x": 478,
+        "y": 340,
+        "channel": "B",
+        "sourceContinuous": [
+          478.1668453064499,
+          340.1090260858076
+        ],
+        "sourceNearest": [
+          478,
+          340
+        ],
+        "nativeCodeModulo64": [
+          31,
+          20
+        ],
+        "unwrappedIfInBounds": [
+          479,
+          340
+        ],
+        "sourceValueAtUnwrapped": 217,
+        "nativeNone": 216,
+        "nativeOn": 212,
+        "core": 74,
+        "nativeExplicit": 212,
+        "nativeExpandedSameLocation": 212
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "channel": "B",
+        "sourceContinuous": [
+          320.0009201492807,
+          -0.41121893905945406
+        ],
+        "sourceNearest": [
+          320,
+          0
+        ],
+        "nativeCodeModulo64": null,
+        "unwrappedIfInBounds": null,
+        "sourceValueAtUnwrapped": null,
+        "nativeNone": 0,
+        "nativeOn": 0,
+        "core": 157,
+        "nativeExplicit": 0,
+        "nativeExpandedSameLocation": 157
+      }
+    ],
+    "codeChecks": [
+      {
+        "channel": "R",
+        "inBounds": 305006,
+        "outOfRange": 0,
+        "noSignal": 2194,
+        "maxVsPhotoNone": 1
+      },
+      {
+        "channel": "G",
+        "inBounds": 305029,
+        "outOfRange": 0,
+        "noSignal": 2171,
+        "maxVsPhotoNone": 1
+      },
+      {
+        "channel": "B",
+        "inBounds": 304835,
+        "outOfRange": 0,
+        "noSignal": 2365,
+        "maxVsPhotoNone": 1
+      }
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "all640x480vsOriginal": {
+      "n": 921600,
+      "maximum": 92,
+      "mae": 0.6190212673611111,
+      "peak": [
+        639,
+        204,
+        "G"
+      ],
+      "changedPixels": 240221
+    },
+    "nativeAutoVsExplicit": {
+      "n": 921600,
+      "maximum": 0,
+      "mae": 0.0,
+      "peak": [
+        0,
+        0,
+        "R"
+      ],
+      "changedPixels": 0
+    },
+    "nativeSizeSensitivityOnly": {
+      "n": 921600,
+      "maximum": 92,
+      "mae": 0.0835763888888889,
+      "peak": [
+        639,
+        204,
+        "G"
+      ],
+      "changedPixels": 8791
+    },
+    "points": [
+      {
+        "x": 639,
+        "y": 204,
+        "channel": "R",
+        "sourceContinuous": [
+          635.3035748963434,
+          204.41069866812973
+        ],
+        "sourceNearest": [
+          635,
+          204
+        ],
+        "nativeCodeModulo64": [
+          3,
+          11
+        ],
+        "unwrappedIfInBounds": null,
+        "sourceValueAtUnwrapped": null,
+        "nativeNone": 56,
+        "nativeOn": 44,
+        "core": 63,
+        "nativeExplicit": 44,
+        "nativeExpandedSameLocation": 63
+      },
+      {
+        "x": 639,
+        "y": 206,
+        "channel": "R",
+        "sourceContinuous": [
+          635.3035739452762,
+          206.38756079504145
+        ],
+        "sourceNearest": [
+          635,
+          206
+        ],
+        "nativeCodeModulo64": [
+          3,
+          13
+        ],
+        "unwrappedIfInBounds": null,
+        "sourceValueAtUnwrapped": null,
+        "nativeNone": 56,
+        "nativeOn": 44,
+        "core": 63,
+        "nativeExplicit": 44,
+        "nativeExpandedSameLocation": 63
+      },
+      {
+        "x": 172,
+        "y": 334,
+        "channel": "R",
+        "sourceContinuous": [
+          173.70666806903037,
+          332.9065805310752
+        ],
+        "sourceNearest": [
+          174,
+          333
+        ],
+        "nativeCodeModulo64": [
+          46,
+          13
+        ],
+        "unwrappedIfInBounds": [
+          174,
+          333
+        ],
+        "sourceValueAtUnwrapped": 164,
+        "nativeNone": 163,
+        "nativeOn": 140,
+        "core": 141,
+        "nativeExplicit": 140,
+        "nativeExpandedSameLocation": 140
+      },
+      {
+        "x": 639,
+        "y": 204,
+        "channel": "G",
+        "sourceContinuous": [
+          639.000607362406,
+          203.99991674176326
+        ],
+        "sourceNearest": [
+          639,
+          204
+        ],
+        "nativeCodeModulo64": null,
+        "unwrappedIfInBounds": null,
+        "sourceValueAtUnwrapped": null,
+        "nativeNone": 0,
+        "nativeOn": 0,
+        "core": 92,
+        "nativeExplicit": 0,
+        "nativeExpandedSameLocation": 92
+      },
+      {
+        "x": 639,
+        "y": 206,
+        "channel": "G",
+        "sourceContinuous": [
+          639.0006063593847,
+          205.9999215171623
+        ],
+        "sourceNearest": [
+          639,
+          206
+        ],
+        "nativeCodeModulo64": null,
+        "unwrappedIfInBounds": null,
+        "sourceValueAtUnwrapped": null,
+        "nativeNone": 0,
+        "nativeOn": 0,
+        "core": 92,
+        "nativeExplicit": 0,
+        "nativeExpandedSameLocation": 92
+      },
+      {
+        "x": 172,
+        "y": 334,
+        "channel": "G",
+        "sourceContinuous": [
+          171.99991117793797,
+          334.00006224798096
+        ],
+        "sourceNearest": [
+          172,
+          334
+        ],
+        "nativeCodeModulo64": [
+          44,
+          14
+        ],
+        "unwrappedIfInBounds": [
+          172,
+          334
+        ],
+        "sourceValueAtUnwrapped": 114,
+        "nativeNone": 113,
+        "nativeOn": 127,
+        "core": 127,
+        "nativeExplicit": 127,
+        "nativeExpandedSameLocation": 127
+      },
+      {
+        "x": 639,
+        "y": 204,
+        "channel": "B",
+        "sourceContinuous": [
+          644.5121667284839,
+          203.38752042617475
+        ],
+        "sourceNearest": [
+          645,
+          203
+        ],
+        "nativeCodeModulo64": null,
+        "unwrappedIfInBounds": null,
+        "sourceValueAtUnwrapped": null,
+        "nativeNone": 0,
+        "nativeOn": 0,
+        "core": 0,
+        "nativeExplicit": 0,
+        "nativeExpandedSameLocation": 0
+      },
+      {
+        "x": 639,
+        "y": 206,
+        "channel": "B",
+        "sourceContinuous": [
+          644.5121656441017,
+          205.42202640991016
+        ],
+        "sourceNearest": [
+          645,
+          205
+        ],
+        "nativeCodeModulo64": null,
+        "unwrappedIfInBounds": null,
+        "sourceValueAtUnwrapped": null,
+        "nativeNone": 0,
+        "nativeOn": 0,
+        "core": 0,
+        "nativeExplicit": 0,
+        "nativeExpandedSameLocation": 0
+      },
+      {
+        "x": 172,
+        "y": 334,
+        "channel": "B",
+        "sourceContinuous": [
+          169.45546808950357,
+          335.63023115197404
+        ],
+        "sourceNearest": [
+          169,
+          336
+        ],
+        "nativeCodeModulo64": [
+          42,
+          15
+        ],
+        "unwrappedIfInBounds": [
+          170,
+          335
+        ],
+        "sourceValueAtUnwrapped": 24,
+        "nativeNone": 23,
+        "nativeOn": 117,
+        "core": 143,
+        "nativeExplicit": 117,
+        "nativeExpandedSameLocation": 117
+      }
+    ],
+    "codeChecks": [
+      {
+        "channel": "R",
+        "inBounds": 306720,
+        "outOfRange": 479,
+        "noSignal": 1,
+        "maxVsPhotoNone": 1
+      },
+      {
+        "channel": "G",
+        "inBounds": 306720,
+        "outOfRange": 0,
+        "noSignal": 480,
+        "maxVsPhotoNone": 1
+      },
+      {
+        "channel": "B",
+        "inBounds": 297360,
+        "outOfRange": 0,
+        "noSignal": 9840,
+        "maxVsPhotoNone": 1
+      }
+    ]
+  }
+]

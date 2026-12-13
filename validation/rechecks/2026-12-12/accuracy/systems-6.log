@@ -1,0 +1,65 @@
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:12.95]     OpticalSystemDesign.Tests.NonSequentialLensRimTests.IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialLensRimTests.IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen [135 ms]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: 43
+Actual:   62
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 240
+   at OpticalSystemDesign.Tests.NonSequentialLensRimTests.IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialLensRimTests.cs:line 157
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:14.32]     OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True) [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True) [1 s]
+  错误消息:
+   Assert.All() Failure: 8 out of 20 items in the collection did not pass.
+[4]:  Item:  Tuple (2, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+[5]:  Item:  Tuple (2, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+[8]:  Item:  Tuple (4, 0, 1.9138024498488448E-12, 1.9138024498488448E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.9138024498488448E-12
+[9]:  Item:  Tuple (4, 3, 1.9138024498488448E-12, 4.7845061246221121E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.9138024498488448E-12
+[12]: Item:  Tuple (6, 0, 1.2501111257279263E-12, 1.2501111257279263E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2501111257279263E-12
+[13]: Item:  Tuple (6, 3, 1.2501111257279263E-12, 3.1252778143198157E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2501111257279263E-12
+[16]: Item:  Tuple (8, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+[17]: Item:  Tuple (8, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(Boolean polarized) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialInactiveDetectorTests.cs:line 74
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:14.46]     OpticalSystemDesign.Tests.ZemaxImportTests.RequiredSequentialOperandRegistryContainsExactlyTheVerified2026R1Codes [FAIL]
+  失败 OpticalSystemDesign.Tests.ZemaxImportTests.RequiredSequentialOperandRegistryContainsExactlyTheVerified2026R1Codes [1 ms]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: 371
+Actual:   376
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ZemaxImportTests.RequiredSequentialOperandRegistryContainsExactlyTheVerified2026R1Codes() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ZemaxImportTests.cs:line 476
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-12\accuracy\systems-6.trx
+
+失败!  - 失败:     3，通过:   357，已跳过:     0，总计:   360，持续时间: 1 m 48 s - OpticalSystemDesign.Tests.dll (net10.0)

@@ -1,0 +1,1501 @@
+[
+  {
+    "name": "Binocular_System",
+    "referenceSha256": "0E9D2AD9B51215A5588EE0F0CA85D6919108AA7425A6EC3BA8937B981092B9F8",
+    "sourceSha256": "80EE09E36891D6D1245C9BDA08A41BD1D72DF37811A206441D0519371DFEAB1C",
+    "before": {
+      "whole": {
+        "nPixels": 307200,
+        "nChannels": 921600,
+        "mae": 2.324516059027778,
+        "rmse": 6.932215204311598,
+        "maximum": 183,
+        "firstPeak": [
+          638,
+          245,
+          "B"
+        ],
+        "actual": 183,
+        "reference": 0,
+        "channelsAtLeast64": 1752,
+        "pixelsAtLeast64": 1165
+      },
+      "border16": {
+        "nPixels": 34816,
+        "nChannels": 104448,
+        "mae": 2.2961186427696076,
+        "rmse": 10.374190203602145,
+        "maximum": 183,
+        "firstPeak": [
+          638,
+          245,
+          "B"
+        ],
+        "actual": 183,
+        "reference": 0,
+        "channelsAtLeast64": 624,
+        "pixelsAtLeast64": 374
+      },
+      "interior": {
+        "nPixels": 272384,
+        "nChannels": 817152,
+        "mae": 2.3281458039630327,
+        "rmse": 6.359373027547064,
+        "maximum": 138,
+        "firstPeak": [
+          478,
+          340,
+          "B"
+        ],
+        "actual": 74,
+        "reference": 212,
+        "channelsAtLeast64": 1128,
+        "pixelsAtLeast64": 791
+      },
+      "top16": {
+        "nPixels": 10240,
+        "nChannels": 30720,
+        "mae": 3.942578125,
+        "rmse": 16.82127249447358,
+        "maximum": 157,
+        "firstPeak": [
+          320,
+          0,
+          "B"
+        ],
+        "actual": 157,
+        "reference": 0,
+        "channelsAtLeast64": 550,
+        "pixelsAtLeast64": 307
+      },
+      "right16": {
+        "nPixels": 7680,
+        "nChannels": 23040,
+        "mae": 2.116927083333333,
+        "rmse": 9.089051143790778,
+        "maximum": 183,
+        "firstPeak": [
+          638,
+          245,
+          "B"
+        ],
+        "actual": 183,
+        "reference": 0,
+        "channelsAtLeast64": 71,
+        "pixelsAtLeast64": 64
+      },
+      "left16": {
+        "nPixels": 7680,
+        "nChannels": 23040,
+        "mae": 1.329470486111111,
+        "rmse": 3.266976228954774,
+        "maximum": 98,
+        "firstPeak": [
+          1,
+          409,
+          "B"
+        ],
+        "actual": 0,
+        "reference": 98,
+        "channelsAtLeast64": 1,
+        "pixelsAtLeast64": 1
+      },
+      "bottom16": {
+        "nPixels": 10240,
+        "nChannels": 30720,
+        "mae": 1.42314453125,
+        "rmse": 3.774214356712754,
+        "maximum": 112,
+        "firstPeak": [
+          218,
+          479,
+          "B"
+        ],
+        "actual": 0,
+        "reference": 112,
+        "channelsAtLeast64": 2,
+        "pixelsAtLeast64": 2
+      }
+    },
+    "after": {
+      "whole": {
+        "nPixels": 307200,
+        "nChannels": 921600,
+        "mae": 2.4577180989583334,
+        "rmse": 6.37645995333291,
+        "maximum": 183,
+        "firstPeak": [
+          638,
+          245,
+          "B"
+        ],
+        "actual": 183,
+        "reference": 0,
+        "channelsAtLeast64": 1111,
+        "pixelsAtLeast64": 717
+      },
+      "border16": {
+        "nPixels": 34816,
+        "nChannels": 104448,
+        "mae": 2.644818474264706,
+        "rmse": 10.458147799307335,
+        "maximum": 183,
+        "firstPeak": [
+          638,
+          245,
+          "B"
+        ],
+        "actual": 183,
+        "reference": 0,
+        "channelsAtLeast64": 625,
+        "pixelsAtLeast64": 374
+      },
+      "interior": {
+        "nPixels": 272384,
+        "nChannels": 817152,
+        "mae": 2.433803013392857,
+        "rmse": 5.645909883450651,
+        "maximum": 120,
+        "firstPeak": [
+          478,
+          340,
+          "B"
+        ],
+        "actual": 92,
+        "reference": 212,
+        "channelsAtLeast64": 486,
+        "pixelsAtLeast64": 343
+      },
+      "top16": {
+        "nPixels": 10240,
+        "nChannels": 30720,
+        "mae": 3.8361328125,
+        "rmse": 16.805935056550705,
+        "maximum": 157,
+        "firstPeak": [
+          320,
+          0,
+          "B"
+        ],
+        "actual": 157,
+        "reference": 0,
+        "channelsAtLeast64": 551,
+        "pixelsAtLeast64": 307
+      },
+      "right16": {
+        "nPixels": 7680,
+        "nChannels": 23040,
+        "mae": 2.2707899305555554,
+        "rmse": 9.06996579452695,
+        "maximum": 183,
+        "firstPeak": [
+          638,
+          245,
+          "B"
+        ],
+        "actual": 183,
+        "reference": 0,
+        "channelsAtLeast64": 71,
+        "pixelsAtLeast64": 64
+      },
+      "left16": {
+        "nPixels": 7680,
+        "nChannels": 23040,
+        "mae": 2.2174913194444446,
+        "rmse": 4.330322471633416,
+        "maximum": 98,
+        "firstPeak": [
+          1,
+          409,
+          "B"
+        ],
+        "actual": 0,
+        "reference": 98,
+        "channelsAtLeast64": 1,
+        "pixelsAtLeast64": 1
+      },
+      "bottom16": {
+        "nPixels": 10240,
+        "nChannels": 30720,
+        "mae": 1.9867513020833334,
+        "rmse": 3.9222381140003044,
+        "maximum": 112,
+        "firstPeak": [
+          218,
+          479,
+          "B"
+        ],
+        "actual": 0,
+        "reference": 112,
+        "channelsAtLeast64": 2,
+        "pixelsAtLeast64": 2
+      }
+    },
+    "times": [
+      3.6415196,
+      5.8405074
+    ],
+    "completeParity": false,
+    "independentSourceDensityDiagnostics": {
+      "x2": {
+        "before": {
+          "whole": {
+            "nPixels": 307200,
+            "nChannels": 921600,
+            "mae": 1.8435145399305555,
+            "rmse": 3.2462660507988934,
+            "maximum": 146,
+            "firstPeak": [
+              421,
+              0,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 146,
+            "channelsAtLeast64": 9,
+            "pixelsAtLeast64": 9
+          },
+          "border16": {
+            "nPixels": 34816,
+            "nChannels": 104448,
+            "mae": 1.688198912377451,
+            "rmse": 3.4605358381871225,
+            "maximum": 146,
+            "firstPeak": [
+              421,
+              0,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 146,
+            "channelsAtLeast64": 7,
+            "pixelsAtLeast64": 7
+          },
+          "interior": {
+            "nPixels": 272384,
+            "nChannels": 817152,
+            "mae": 1.863366913377193,
+            "rmse": 3.2178499453325498,
+            "maximum": 82,
+            "firstPeak": [
+              91,
+              373,
+              "B"
+            ],
+            "actual": 140,
+            "reference": 58,
+            "channelsAtLeast64": 2,
+            "pixelsAtLeast64": 2
+          },
+          "top16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 1.1238606770833333,
+            "rmse": 2.65852231237894,
+            "maximum": 146,
+            "firstPeak": [
+              421,
+              0,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 146,
+            "channelsAtLeast64": 3,
+            "pixelsAtLeast64": 3
+          },
+          "right16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 1.6200954861111112,
+            "rmse": 3.1366934000809055,
+            "maximum": 92,
+            "firstPeak": [
+              638,
+              70,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 92,
+            "channelsAtLeast64": 1,
+            "pixelsAtLeast64": 1
+          },
+          "left16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 2.818229166666667,
+            "rmse": 4.788812555785039,
+            "maximum": 83,
+            "firstPeak": [
+              1,
+              409,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 83,
+            "channelsAtLeast64": 1,
+            "pixelsAtLeast64": 1
+          },
+          "bottom16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 1.4867838541666667,
+            "rmse": 3.2685269203674405,
+            "maximum": 106,
+            "firstPeak": [
+              218,
+              479,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 106,
+            "channelsAtLeast64": 2,
+            "pixelsAtLeast64": 2
+          }
+        },
+        "after": {
+          "whole": {
+            "nPixels": 307200,
+            "nChannels": 921600,
+            "mae": 1.5547808159722223,
+            "rmse": 2.8467509349110025,
+            "maximum": 146,
+            "firstPeak": [
+              421,
+              0,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 146,
+            "channelsAtLeast64": 7,
+            "pixelsAtLeast64": 7
+          },
+          "border16": {
+            "nPixels": 34816,
+            "nChannels": 104448,
+            "mae": 1.4172602634803921,
+            "rmse": 3.0036295955974697,
+            "maximum": 146,
+            "firstPeak": [
+              421,
+              0,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 146,
+            "channelsAtLeast64": 7,
+            "pixelsAtLeast64": 7
+          },
+          "interior": {
+            "nPixels": 272384,
+            "nChannels": 817152,
+            "mae": 1.572358630952381,
+            "rmse": 2.8260711457930356,
+            "maximum": 54,
+            "firstPeak": [
+              219,
+              220,
+              "B"
+            ],
+            "actual": 179,
+            "reference": 125,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "top16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 1.0523111979166666,
+            "rmse": 2.5208311811285578,
+            "maximum": 146,
+            "firstPeak": [
+              421,
+              0,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 146,
+            "channelsAtLeast64": 3,
+            "pixelsAtLeast64": 3
+          },
+          "right16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 1.3454861111111112,
+            "rmse": 2.861790305036342,
+            "maximum": 92,
+            "firstPeak": [
+              638,
+              70,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 92,
+            "channelsAtLeast64": 1,
+            "pixelsAtLeast64": 1
+          },
+          "left16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 1.9327256944444444,
+            "rmse": 3.62863802119871,
+            "maximum": 83,
+            "firstPeak": [
+              1,
+              409,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 83,
+            "channelsAtLeast64": 1,
+            "pixelsAtLeast64": 1
+          },
+          "bottom16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 1.4651692708333333,
+            "rmse": 3.0968208664962633,
+            "maximum": 106,
+            "firstPeak": [
+              218,
+              479,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 106,
+            "channelsAtLeast64": 2,
+            "pixelsAtLeast64": 2
+          }
+        }
+      },
+      "x4": {
+        "before": {
+          "whole": {
+            "nPixels": 307200,
+            "nChannels": 921600,
+            "mae": 1.529396701388889,
+            "rmse": 2.9112143979503355,
+            "maximum": 126,
+            "firstPeak": [
+              421,
+              0,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 126,
+            "channelsAtLeast64": 6,
+            "pixelsAtLeast64": 6
+          },
+          "border16": {
+            "nPixels": 34816,
+            "nChannels": 104448,
+            "mae": 1.7854434742647058,
+            "rmse": 4.0189573559776255,
+            "maximum": 126,
+            "firstPeak": [
+              421,
+              0,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 126,
+            "channelsAtLeast64": 5,
+            "pixelsAtLeast64": 5
+          },
+          "interior": {
+            "nPixels": 272384,
+            "nChannels": 817152,
+            "mae": 1.4966689183897244,
+            "rmse": 2.7375021278931086,
+            "maximum": 68,
+            "firstPeak": [
+              91,
+              373,
+              "B"
+            ],
+            "actual": 140,
+            "reference": 72,
+            "channelsAtLeast64": 1,
+            "pixelsAtLeast64": 1
+          },
+          "top16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 1.4154296875,
+            "rmse": 3.4467489210849114,
+            "maximum": 126,
+            "firstPeak": [
+              421,
+              0,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 126,
+            "channelsAtLeast64": 1,
+            "pixelsAtLeast64": 1
+          },
+          "right16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 1.6032118055555555,
+            "rmse": 3.457705766352404,
+            "maximum": 81,
+            "firstPeak": [
+              638,
+              70,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 81,
+            "channelsAtLeast64": 1,
+            "pixelsAtLeast64": 1
+          },
+          "left16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 2.408984375,
+            "rmse": 4.7671701729992115,
+            "maximum": 72,
+            "firstPeak": [
+              1,
+              409,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 72,
+            "channelsAtLeast64": 1,
+            "pixelsAtLeast64": 1
+          },
+          "bottom16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 1.8876627604166667,
+            "rmse": 4.400886954874362,
+            "maximum": 92,
+            "firstPeak": [
+              218,
+              479,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 92,
+            "channelsAtLeast64": 2,
+            "pixelsAtLeast64": 2
+          }
+        },
+        "after": {
+          "whole": {
+            "nPixels": 307200,
+            "nChannels": 921600,
+            "mae": 1.0694173177083333,
+            "rmse": 1.9313929850880225,
+            "maximum": 126,
+            "firstPeak": [
+              421,
+              0,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 126,
+            "channelsAtLeast64": 5,
+            "pixelsAtLeast64": 5
+          },
+          "border16": {
+            "nPixels": 34816,
+            "nChannels": 104448,
+            "mae": 1.3313897824754901,
+            "rmse": 3.4309582919146426,
+            "maximum": 126,
+            "firstPeak": [
+              421,
+              0,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 126,
+            "channelsAtLeast64": 5,
+            "pixelsAtLeast64": 5
+          },
+          "interior": {
+            "nPixels": 272384,
+            "nChannels": 817152,
+            "mae": 1.0359321154448622,
+            "rmse": 1.6439150907689528,
+            "maximum": 24,
+            "firstPeak": [
+              91,
+              366,
+              "B"
+            ],
+            "actual": 102,
+            "reference": 78,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "top16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 1.2283854166666666,
+            "rmse": 3.1887865050830855,
+            "maximum": 126,
+            "firstPeak": [
+              421,
+              0,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 126,
+            "channelsAtLeast64": 1,
+            "pixelsAtLeast64": 1
+          },
+          "right16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 1.0898871527777778,
+            "rmse": 2.9280507001720064,
+            "maximum": 81,
+            "firstPeak": [
+              638,
+              70,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 81,
+            "channelsAtLeast64": 1,
+            "pixelsAtLeast64": 1
+          },
+          "left16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 1.4313802083333333,
+            "rmse": 3.422765136633765,
+            "maximum": 72,
+            "firstPeak": [
+              1,
+              409,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 72,
+            "channelsAtLeast64": 1,
+            "pixelsAtLeast64": 1
+          },
+          "bottom16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 1.5664388020833333,
+            "rmse": 4.017940723337018,
+            "maximum": 92,
+            "firstPeak": [
+              218,
+              479,
+              "B"
+            ],
+            "actual": 0,
+            "reference": 92,
+            "channelsAtLeast64": 2,
+            "pixelsAtLeast64": 2
+          }
+        }
+      }
+    },
+    "fixedCoordinates": [
+      {
+        "x": 638,
+        "y": 245,
+        "reference": [
+          90,
+          140,
+          0
+        ],
+        "before": [
+          90,
+          142,
+          183
+        ],
+        "after": [
+          91,
+          142,
+          183
+        ]
+      },
+      {
+        "x": 478,
+        "y": 340,
+        "reference": [
+          215,
+          216,
+          212
+        ],
+        "before": [
+          106,
+          118,
+          74
+        ],
+        "after": [
+          116,
+          129,
+          92
+        ]
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "reference": [
+          0,
+          0,
+          0
+        ],
+        "before": [
+          60,
+          115,
+          157
+        ],
+        "after": [
+          60,
+          115,
+          157
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Beam Expander",
+    "referenceSha256": "448428DA137DF5E0DBD4C00DACDE6A0772DD8CD5A6F33390D128E0AC7B12198B",
+    "sourceSha256": "80EE09E36891D6D1245C9BDA08A41BD1D72DF37811A206441D0519371DFEAB1C",
+    "before": {
+      "whole": {
+        "nPixels": 307200,
+        "nChannels": 921600,
+        "mae": 0.6190212673611111,
+        "rmse": 2.1670507472074165,
+        "maximum": 92,
+        "firstPeak": [
+          639,
+          204,
+          "G"
+        ],
+        "actual": 92,
+        "reference": 0,
+        "channelsAtLeast64": 285,
+        "pixelsAtLeast64": 285
+      },
+      "border16": {
+        "nPixels": 34816,
+        "nChannels": 104448,
+        "mae": 0.8462105545343137,
+        "rmse": 5.375015140482552,
+        "maximum": 92,
+        "firstPeak": [
+          639,
+          204,
+          "G"
+        ],
+        "actual": 92,
+        "reference": 0,
+        "channelsAtLeast64": 285,
+        "pixelsAtLeast64": 285
+      },
+      "interior": {
+        "nPixels": 272384,
+        "nChannels": 817152,
+        "mae": 0.5899820351660401,
+        "rmse": 1.2663159199676572,
+        "maximum": 26,
+        "firstPeak": [
+          172,
+          334,
+          "B"
+        ],
+        "actual": 143,
+        "reference": 117,
+        "channelsAtLeast64": 0,
+        "pixelsAtLeast64": 0
+      },
+      "top16": {
+        "nPixels": 10240,
+        "nChannels": 30720,
+        "mae": 0.27294921875,
+        "rmse": 1.3882528925775737,
+        "maximum": 58,
+        "firstPeak": [
+          639,
+          15,
+          "G"
+        ],
+        "actual": 58,
+        "reference": 0,
+        "channelsAtLeast64": 0,
+        "pixelsAtLeast64": 0
+      },
+      "right16": {
+        "nPixels": 7680,
+        "nChannels": 23040,
+        "mae": 2.6389756944444445,
+        "rmse": 11.289044898582972,
+        "maximum": 92,
+        "firstPeak": [
+          639,
+          204,
+          "G"
+        ],
+        "actual": 92,
+        "reference": 0,
+        "channelsAtLeast64": 285,
+        "pixelsAtLeast64": 285
+      },
+      "left16": {
+        "nPixels": 7680,
+        "nChannels": 23040,
+        "mae": 0.4747395833333333,
+        "rmse": 1.6381678027601445,
+        "maximum": 23,
+        "firstPeak": [
+          7,
+          385,
+          "B"
+        ],
+        "actual": 77,
+        "reference": 54,
+        "channelsAtLeast64": 0,
+        "pixelsAtLeast64": 0
+      },
+      "bottom16": {
+        "nPixels": 10240,
+        "nChannels": 30720,
+        "mae": 0.39658203125,
+        "rmse": 1.9126855166013743,
+        "maximum": 76,
+        "firstPeak": [
+          639,
+          469,
+          "R"
+        ],
+        "actual": 45,
+        "reference": 121,
+        "channelsAtLeast64": 11,
+        "pixelsAtLeast64": 11
+      }
+    },
+    "after": {
+      "whole": {
+        "nPixels": 307200,
+        "nChannels": 921600,
+        "mae": 0.7360405815972222,
+        "rmse": 2.1313306945459893,
+        "maximum": 92,
+        "firstPeak": [
+          639,
+          204,
+          "G"
+        ],
+        "actual": 92,
+        "reference": 0,
+        "channelsAtLeast64": 285,
+        "pixelsAtLeast64": 285
+      },
+      "border16": {
+        "nPixels": 34816,
+        "nChannels": 104448,
+        "mae": 1.0740464154411764,
+        "rmse": 5.372797941537374,
+        "maximum": 92,
+        "firstPeak": [
+          639,
+          204,
+          "G"
+        ],
+        "actual": 92,
+        "reference": 0,
+        "channelsAtLeast64": 285,
+        "pixelsAtLeast64": 285
+      },
+      "interior": {
+        "nPixels": 272384,
+        "nChannels": 817152,
+        "mae": 0.6928368283991229,
+        "rmse": 1.1972628500703266,
+        "maximum": 17,
+        "firstPeak": [
+          172,
+          334,
+          "B"
+        ],
+        "actual": 134,
+        "reference": 117,
+        "channelsAtLeast64": 0,
+        "pixelsAtLeast64": 0
+      },
+      "top16": {
+        "nPixels": 10240,
+        "nChannels": 30720,
+        "mae": 0.38567708333333334,
+        "rmse": 1.4408249590078595,
+        "maximum": 58,
+        "firstPeak": [
+          639,
+          15,
+          "G"
+        ],
+        "actual": 58,
+        "reference": 0,
+        "channelsAtLeast64": 0,
+        "pixelsAtLeast64": 0
+      },
+      "right16": {
+        "nPixels": 7680,
+        "nChannels": 23040,
+        "mae": 2.8638020833333333,
+        "rmse": 11.24795891978234,
+        "maximum": 92,
+        "firstPeak": [
+          639,
+          204,
+          "G"
+        ],
+        "actual": 92,
+        "reference": 0,
+        "channelsAtLeast64": 285,
+        "pixelsAtLeast64": 285
+      },
+      "left16": {
+        "nPixels": 7680,
+        "nChannels": 23040,
+        "mae": 0.7756076388888888,
+        "rmse": 1.5684608520598926,
+        "maximum": 14,
+        "firstPeak": [
+          7,
+          401,
+          "B"
+        ],
+        "actual": 80,
+        "reference": 66,
+        "channelsAtLeast64": 0,
+        "pixelsAtLeast64": 0
+      },
+      "bottom16": {
+        "nPixels": 10240,
+        "nChannels": 30720,
+        "mae": 0.7015299479166667,
+        "rmse": 2.1021210146936515,
+        "maximum": 77,
+        "firstPeak": [
+          639,
+          469,
+          "R"
+        ],
+        "actual": 44,
+        "reference": 121,
+        "channelsAtLeast64": 11,
+        "pixelsAtLeast64": 11
+      }
+    },
+    "times": [
+      4.073697,
+      6.4828412
+    ],
+    "completeParity": false,
+    "independentSourceDensityDiagnostics": {
+      "x2": {
+        "before": {
+          "whole": {
+            "nPixels": 307200,
+            "nChannels": 921600,
+            "mae": 1.2265353732638888,
+            "rmse": 2.5820597078823417,
+            "maximum": 92,
+            "firstPeak": [
+              639,
+              204,
+              "G"
+            ],
+            "actual": 92,
+            "reference": 0,
+            "channelsAtLeast64": 290,
+            "pixelsAtLeast64": 290
+          },
+          "border16": {
+            "nPixels": 34816,
+            "nChannels": 104448,
+            "mae": 1.4884440104166667,
+            "rmse": 5.643078417200275,
+            "maximum": 92,
+            "firstPeak": [
+              639,
+              204,
+              "G"
+            ],
+            "actual": 92,
+            "reference": 0,
+            "channelsAtLeast64": 290,
+            "pixelsAtLeast64": 290
+          },
+          "interior": {
+            "nPixels": 272384,
+            "nChannels": 817152,
+            "mae": 1.1930583294172932,
+            "rmse": 1.857116310719755,
+            "maximum": 24,
+            "firstPeak": [
+              116,
+              345,
+              "B"
+            ],
+            "actual": 124,
+            "reference": 148,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "top16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 0.4822916666666667,
+            "rmse": 1.5572202464113203,
+            "maximum": 58,
+            "firstPeak": [
+              639,
+              15,
+              "G"
+            ],
+            "actual": 58,
+            "reference": 0,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "right16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 2.8551649305555555,
+            "rmse": 11.309136624011382,
+            "maximum": 92,
+            "firstPeak": [
+              639,
+              204,
+              "G"
+            ],
+            "actual": 92,
+            "reference": 0,
+            "channelsAtLeast64": 290,
+            "pixelsAtLeast64": 290
+          },
+          "left16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 1.3435329861111112,
+            "rmse": 2.461376999996366,
+            "maximum": 20,
+            "firstPeak": [
+              15,
+              407,
+              "B"
+            ],
+            "actual": 122,
+            "reference": 102,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "bottom16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 1.6648111979166667,
+            "rmse": 3.2781582656399206,
+            "maximum": 76,
+            "firstPeak": [
+              639,
+              464,
+              "R"
+            ],
+            "actual": 46,
+            "reference": 122,
+            "channelsAtLeast64": 9,
+            "pixelsAtLeast64": 9
+          }
+        },
+        "after": {
+          "whole": {
+            "nPixels": 307200,
+            "nChannels": 921600,
+            "mae": 1.1958203125,
+            "rmse": 2.5139135396274517,
+            "maximum": 92,
+            "firstPeak": [
+              639,
+              204,
+              "G"
+            ],
+            "actual": 92,
+            "reference": 0,
+            "channelsAtLeast64": 290,
+            "pixelsAtLeast64": 290
+          },
+          "border16": {
+            "nPixels": 34816,
+            "nChannels": 104448,
+            "mae": 1.4944087009803921,
+            "rmse": 5.583054390163991,
+            "maximum": 92,
+            "firstPeak": [
+              639,
+              204,
+              "G"
+            ],
+            "actual": 92,
+            "reference": 0,
+            "channelsAtLeast64": 290,
+            "pixelsAtLeast64": 290
+          },
+          "interior": {
+            "nPixels": 272384,
+            "nChannels": 817152,
+            "mae": 1.157654879385965,
+            "rmse": 1.7729499549958536,
+            "maximum": 22,
+            "firstPeak": [
+              85,
+              357,
+              "R"
+            ],
+            "actual": 93,
+            "reference": 115,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "top16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 0.5618815104166667,
+            "rmse": 1.5775421778566387,
+            "maximum": 58,
+            "firstPeak": [
+              639,
+              15,
+              "G"
+            ],
+            "actual": 58,
+            "reference": 0,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "right16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 3.053689236111111,
+            "rmse": 11.308752832430285,
+            "maximum": 92,
+            "firstPeak": [
+              639,
+              204,
+              "G"
+            ],
+            "actual": 92,
+            "reference": 0,
+            "channelsAtLeast64": 290,
+            "pixelsAtLeast64": 290
+          },
+          "left16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 1.4498697916666667,
+            "rmse": 2.39509952530393,
+            "maximum": 17,
+            "firstPeak": [
+              15,
+              407,
+              "B"
+            ],
+            "actual": 119,
+            "reference": 102,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "bottom16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 1.3560872395833334,
+            "rmse": 2.909524365123963,
+            "maximum": 76,
+            "firstPeak": [
+              639,
+              464,
+              "R"
+            ],
+            "actual": 46,
+            "reference": 122,
+            "channelsAtLeast64": 9,
+            "pixelsAtLeast64": 9
+          }
+        }
+      },
+      "x4": {
+        "before": {
+          "whole": {
+            "nPixels": 307200,
+            "nChannels": 921600,
+            "mae": 1.320993923611111,
+            "rmse": 2.743281724150029,
+            "maximum": 92,
+            "firstPeak": [
+              639,
+              204,
+              "G"
+            ],
+            "actual": 92,
+            "reference": 0,
+            "channelsAtLeast64": 274,
+            "pixelsAtLeast64": 274
+          },
+          "border16": {
+            "nPixels": 34816,
+            "nChannels": 104448,
+            "mae": 1.9664617800245099,
+            "rmse": 6.001538846014461,
+            "maximum": 92,
+            "firstPeak": [
+              639,
+              204,
+              "G"
+            ],
+            "actual": 92,
+            "reference": 0,
+            "channelsAtLeast64": 274,
+            "pixelsAtLeast64": 274
+          },
+          "interior": {
+            "nPixels": 272384,
+            "nChannels": 817152,
+            "mae": 1.2384905133928572,
+            "rmse": 1.9706974221855817,
+            "maximum": 26,
+            "firstPeak": [
+              113,
+              337,
+              "B"
+            ],
+            "actual": 105,
+            "reference": 131,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "top16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 0.7391927083333333,
+            "rmse": 1.7419270638672943,
+            "maximum": 58,
+            "firstPeak": [
+              639,
+              15,
+              "G"
+            ],
+            "actual": 58,
+            "reference": 0,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "right16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 2.9477864583333333,
+            "rmse": 11.172866360443651,
+            "maximum": 92,
+            "firstPeak": [
+              639,
+              204,
+              "G"
+            ],
+            "actual": 92,
+            "reference": 0,
+            "channelsAtLeast64": 274,
+            "pixelsAtLeast64": 274
+          },
+          "left16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 2.075607638888889,
+            "rmse": 3.504238505010753,
+            "maximum": 26,
+            "firstPeak": [
+              4,
+              474,
+              "R"
+            ],
+            "actual": 128,
+            "reference": 102,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "bottom16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 2.4671223958333335,
+            "rmse": 4.755232863207998,
+            "maximum": 73,
+            "firstPeak": [
+              639,
+              464,
+              "R"
+            ],
+            "actual": 46,
+            "reference": 119,
+            "channelsAtLeast64": 7,
+            "pixelsAtLeast64": 7
+          }
+        },
+        "after": {
+          "whole": {
+            "nPixels": 307200,
+            "nChannels": 921600,
+            "mae": 1.2427983940972223,
+            "rmse": 2.590637565309294,
+            "maximum": 92,
+            "firstPeak": [
+              639,
+              204,
+              "G"
+            ],
+            "actual": 92,
+            "reference": 0,
+            "channelsAtLeast64": 277,
+            "pixelsAtLeast64": 277
+          },
+          "border16": {
+            "nPixels": 34816,
+            "nChannels": 104448,
+            "mae": 1.8459903492647058,
+            "rmse": 5.787718294595725,
+            "maximum": 92,
+            "firstPeak": [
+              639,
+              204,
+              "G"
+            ],
+            "actual": 92,
+            "reference": 0,
+            "channelsAtLeast64": 277,
+            "pixelsAtLeast64": 277
+          },
+          "interior": {
+            "nPixels": 272384,
+            "nChannels": 817152,
+            "mae": 1.165698670504386,
+            "rmse": 1.8131720164396634,
+            "maximum": 27,
+            "firstPeak": [
+              107,
+              317,
+              "B"
+            ],
+            "actual": 102,
+            "reference": 75,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "top16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 0.7869466145833334,
+            "rmse": 1.7172436580899053,
+            "maximum": 58,
+            "firstPeak": [
+              639,
+              15,
+              "G"
+            ],
+            "actual": 58,
+            "reference": 0,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "right16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 3.0398871527777778,
+            "rmse": 11.11649760928424,
+            "maximum": 92,
+            "firstPeak": [
+              639,
+              204,
+              "G"
+            ],
+            "actual": 92,
+            "reference": 0,
+            "channelsAtLeast64": 277,
+            "pixelsAtLeast64": 277
+          },
+          "left16": {
+            "nPixels": 7680,
+            "nChannels": 23040,
+            "mae": 1.817013888888889,
+            "rmse": 2.9260266479381976,
+            "maximum": 22,
+            "firstPeak": [
+              4,
+              474,
+              "R"
+            ],
+            "actual": 124,
+            "reference": 102,
+            "channelsAtLeast64": 0,
+            "pixelsAtLeast64": 0
+          },
+          "bottom16": {
+            "nPixels": 10240,
+            "nChannels": 30720,
+            "mae": 2.1020833333333333,
+            "rmse": 4.163363273844837,
+            "maximum": 73,
+            "firstPeak": [
+              639,
+              464,
+              "R"
+            ],
+            "actual": 46,
+            "reference": 119,
+            "channelsAtLeast64": 7,
+            "pixelsAtLeast64": 7
+          }
+        }
+      }
+    },
+    "fixedCoordinates": [
+      {
+        "x": 639,
+        "y": 204,
+        "reference": [
+          44,
+          0,
+          0
+        ],
+        "before": [
+          63,
+          92,
+          0
+        ],
+        "after": [
+          63,
+          92,
+          0
+        ]
+      },
+      {
+        "x": 172,
+        "y": 334,
+        "reference": [
+          140,
+          127,
+          117
+        ],
+        "before": [
+          141,
+          127,
+          143
+        ],
+        "after": [
+          139,
+          127,
+          134
+        ]
+      }
+    ]
+  }
+]

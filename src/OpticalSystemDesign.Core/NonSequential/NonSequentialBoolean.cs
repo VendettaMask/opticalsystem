@@ -6,7 +6,7 @@ namespace OpticalSystemDesign.Core.NonSequential;
 /// <summary>A live, left-to-right solid expression. Letters address ParentIds, irrespective of visibility.</summary>
 public sealed record BooleanSolidParameters : NonSequentialObjectParameters
 {
-    public string Expression { get; }
+    public string Expression { get; private init; }
     public IReadOnlyList<Guid> ParentIds { get; }
     public string Material { get; }
     public NonSequentialSurfaceBehavior Behavior { get; }
@@ -29,6 +29,12 @@ public sealed record BooleanSolidParameters : NonSequentialObjectParameters
             || Expression.Where((c,i) => i%2 == 1).Any(c => !"+-&^$".Contains(c)))
             throw new InvalidDataException("组合实体需要有效的父对象和从左到右的布尔表达式。");
     }
+
+    // Validate the new expression, retaining all inherited face and transport settings.
+    internal BooleanSolidParameters WithExpression(string expression) => this with
+    {
+        Expression = new BooleanSolidParameters(expression, ParentIds, Material, Behavior, AnalyticCadReconstruction).Expression
+    };
 
     internal Guid FrameId => ParentIds[Expression[0]-'A'];
     internal static bool RequiresAnalyticArray58(NonSequentialDocument? document) => document is not null
@@ -58,15 +64,15 @@ public sealed record BooleanSolidParameters : NonSequentialObjectParameters
         {
             if(!positions.TryGetValue(id,out var index)||index>=ownIndex)throw new InvalidDataException("组合实体的父对象必须位于该对象之前。");
             var parent=objects[id];var p=parent.Parameters;
-            var solid=p is SphereParameters or CylinderParameters or BoxParameters
-                or StandardLensParameters {Fresnel:null,Toroid:null} or TorusSurfaceParameters {Solid:true};
-            if(p is MeshObjectParameters m)
+            var solid=p is SphereParameters or CylinderParameters or BoxParameters { FrontReferenced: false }
+                or StandardLensParameters {Fresnel:null,Toroid:null,Gradient:null,Gradium:null,LayeredCoating:null} or TorusSurfaceParameters {Solid:true};
+            if(p is MeshObjectParameters { Gradient: null, StepDisplay: null } m)
                 solid=m.TwoSided&&meshes.TryGetValue(m.MeshAssetId,out var asset)&&asset.IsClosed&&asset.IsManifold
                     &&asset.IsConnected&&asset.IsOrientable&&!asset.HasSelfIntersections
                     // STAROPT first deserializes mesh metadata, attaches verified bytes, then validates again.
                     &&(!asset.HasGeometry||asset.GetGeometry().Triangles.All(t=>t.Interaction==MeshFacetInteraction.Inherit&&t.FaceNumber<1_000_000));
             if(!solid)throw new NotSupportedException("该父对象尚不能用于组合实体的精确体求交。");
-            if (AnalyticCadReconstruction && p is not (SphereParameters or CylinderParameters or BoxParameters or MeshObjectParameters
+            if (AnalyticCadReconstruction && p is not (SphereParameters or CylinderParameters or BoxParameters { FrontReferenced: false } or MeshObjectParameters
                 or StandardLensParameters { FrontConic: 0, BackConic: 0, Fresnel: null, Toroid: null }))
                 throw new NotSupportedException("CAD 布尔重建只支持平面网格和球面／平面的精确原生父几何，不能替代一般 NURBS 或拟合非球面。");
             if(parent.SurfaceBsdf is not null||p.Waveplate is not null

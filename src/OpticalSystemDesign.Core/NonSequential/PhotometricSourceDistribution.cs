@@ -4,7 +4,7 @@ using OpticalSystemDesign.Core.Backend;
 
 namespace OpticalSystemDesign.Core.NonSequential;
 
-/// <summary>Portable LM-63 type A/C far-field intensity data with a bilinear angular distribution and solid-angle normalization.</summary>
+/// <summary>Portable LM-63 type A/C far-field intensity data with solid-angle normalization.</summary>
 public sealed class PhotometricSourceDistribution
 {
     public string Text { get; }
@@ -26,6 +26,7 @@ public sealed class PhotometricSourceDistribution
         private readonly int _type;
         private readonly List<Cell> _cells = [];
         private readonly double _total;
+        private readonly PhotometricAngularQuantiles? _angular;
 
         internal Distribution(string text)
         {
@@ -72,6 +73,14 @@ public sealed class PhotometricSourceDistribution
                 copies = _horizontal[0] == 0 ? 2 : 1;
             }
             var max = _values.Max();
+            // In a measured type-A table the horizontal angle is the marginal
+            // and the vertical angle its conditional. A point at a pole alone
+            // has zero sampled solid angle; retain continuous cell integration
+            // when nodal quadrature would discard a nonzero polar intensity.
+            if (_type == 3 && Enumerable.Range(0, nh).All(h =>
+                (_vertical[0] > -halfPi || Value(h, 0) == 0) &&
+                (_vertical[^1] < halfPi || Value(h, nv - 1) == 0)))
+                _angular = new PhotometricAngularQuantiles(_horizontal, _vertical, _values, max);
             for (int h = 0; h < Math.Max(1, nh - 1); h++)
                 for (int v = 0; v < nv - 1; v++)
                 {
@@ -107,6 +116,11 @@ public sealed class PhotometricSourceDistribution
 
         internal Vector3D Next(Random random)
         {
+            if (_angular is not null && random is NonSequentialSobolSource sobol)
+            {
+                var (horizontalDraw, verticalDraw) = sobol.PointCoordinates();
+                return _angular.Direction(horizontalDraw, verticalDraw);
+            }
             var draw = random.NextDouble() * _total;
             int low = 0, high = _cells.Count - 1;
             while (low < high)

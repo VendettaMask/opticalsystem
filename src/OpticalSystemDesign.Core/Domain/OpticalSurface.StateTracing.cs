@@ -33,6 +33,16 @@ public sealed partial class OpticalSurface
         ? GridReferencePlane.SurfaceNormal(localPoint)
         : Geometry.SurfaceNormal(localPoint);
 
+    internal bool IsNeutralVirtualReference(IMaterial incoming, double wavelengthNanometers) =>
+        Geometry is StandardGeometry or PlaneGeometry or TiltedPlaneGeometry
+        && !IsReflective && InteractionModel is RefractiveReflectiveInteractionModel { IsReflective: false }
+        && CoatingModel is OpticalSystemDesign.Core.Coatings.NoneCoatingModel && ScatteringModel is null
+        && incoming.PropagationModel is HomogeneousPropagationModel
+        && MaterialAfter.PropagationModel is HomogeneousPropagationModel
+        && incoming.Name == MaterialAfter.Name
+        && incoming.RefractiveIndex(wavelengthNanometers) == MaterialAfter.RefractiveIndex(wavelengthNanometers)
+        && incoming.ExtinctionCoefficient(wavelengthNanometers) == MaterialAfter.ExtinctionCoefficient(wavelengthNanometers);
+
     internal SurfaceRayTraceStateResult TraceRayState(
         RayState inputRay,
         IMaterial materialBefore,
@@ -48,7 +58,8 @@ public sealed partial class OpticalSurface
         Func<RealRay, SurfaceInteractionContext, double>? surfacePhaseOpticalPath = null,
         bool useObjectConeIntersection = false,
         FloatingConicEdge? floatingConicEdge = null, bool recordCompoundInteractions = false,
-        bool capabilityPreflightCompleted = false, bool geometryOnly = false, double exitPortSemiDiameter = double.PositiveInfinity)
+        bool capabilityPreflightCompleted = false, bool geometryOnly = false, double exitPortSemiDiameter = double.PositiveInfinity,
+        bool interiorReferenceCandidate = false)
     {
         if (!capabilityPreflightCompleted) OpticCapabilityPreflight.EnsureSurfaceSupported(this, OpticCapabilityOperation.RayTrace);
         var ray = inputRay.Normalize();
@@ -165,7 +176,8 @@ public sealed partial class OpticalSurface
         var extinctionCoefficient = materialBefore.ExtinctionCoefficient(ray.WavelengthNanometers);
         var attenuation = ignoreMaterialAbsorption || extinctionCoefficient <= 0
             ? 1.0
-            : HomogeneousPowerAttenuation.Evaluate(extinctionCoefficient, ray.WavelengthNanometers, segmentLength);
+            : HomogeneousPowerAttenuation.EvaluateSegment(extinctionCoefficient, ray.WavelengthNanometers, segmentLength,
+                segmentLength < 0 && interiorReferenceCandidate && IsNeutralVirtualReference(materialBefore, ray.WavelengthNanometers));
         propagated = propagated with
         {
             OpticalPathDifference = ray.OpticalPathDifference + segmentOpticalPathLength,

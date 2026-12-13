@@ -1,0 +1,32 @@
+{
+  "coreSha256": "1683003f38044a660e06f4d9b2cd607d68489d73531036f25381e1d6fb1838e9",
+  "repository": "D:\\Projects\\opticalsystem",
+  "prior": "D:\\Projects\\opticalsystem\\artifacts\\zemax-sequential-corpus\\20261021\\full-v1",
+  "policy": "D:\\Projects\\opticalsystem\\tools/OpticalSystemDesign.ZemaxComparison/comparison-settings.json",
+  "policySha256": "30c27e7976710867d0edc6dd4099edac54ca9e070245dea679b3afdd88fd28f5",
+  "repositoryPolicySha256": "30c27e7976710867d0edc6dd4099edac54ca9e070245dea679b3afdd88fd28f5",
+  "indexSha256": "87880dbba4869af29a3ab22eac0202b3d1dd61cffb2c0b0981887481da20fdef",
+  "baselineItemsSha256": "c821fd62168f37949f6a2a64031347d236e4fa6d52b90498304c616094a8b03c",
+  "baselineResultsSha256": "40019bc134d22ec56dd86fca273e987caaa2670a9b7dfe41a49951d4e4e0bc6b",
+  "nativeReference": "FrozenOpticStudio2026R1_20261021",
+  "freshNativeCapture": false,
+  "freshSourceImport": true,
+  "lensCount": 95,
+  "requests": 3024,
+  "eligible": 2904,
+  "startedUtc": "2026-12-12T06:02:11.2672247+00:00",
+  "assemblies": [
+    {
+      "path": "D:\\Projects\\opticalsystem\\tools\\diagnostics\\ExampleAccuracy20261031\\bin\\Release\\net10.0\\OpticalSystemDesign.Core.dll",
+      "sha256": "1683003f38044a660e06f4d9b2cd607d68489d73531036f25381e1d6fb1838e9"
+    },
+    {
+      "path": "D:\\Projects\\opticalsystem\\tools\\diagnostics\\ExampleAccuracy20261031\\bin\\Release\\net10.0\\OpticalSystemDesign.ZemaxComparison.dll",
+      "sha256": "8ab9a162b1598c3505145cbf0385bafc41c2da29731e1014a17cd9fd19c0b83c"
+    },
+    {
+      "path": "D:\\Projects\\opticalsystem\\tools\\diagnostics\\ExampleAccuracy20261031\\bin\\Release\\net10.0\\ExampleAccuracy20261031.dll",
+      "sha256": "4459a35568b4ae92f40fc287d71d799a628cd75308ae27e5a5891d6b9fa7b846"
+    }
+  ]
+}

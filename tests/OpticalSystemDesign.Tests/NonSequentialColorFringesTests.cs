@@ -93,11 +93,40 @@ public sealed class NonSequentialColorFringesTests
         var capture = Environment.GetEnvironmentVariable("NSC_COLOR_CAPTURE_DIR");
         if (!string.IsNullOrWhiteSpace(capture)) File.WriteAllText(Path.Combine(capture, "import-audit.json"), JsonSerializer.Serialize(audit, new JsonSerializerOptions { WriteIndented = true }));
         var text = File.ReadAllText(Source);
-        foreach (var changed in new[] { text.Replace("NSBR 0 3 1", "NSBR 0 0 1"), text.Replace("NSCS 7 1 0 1 1", "NSCS 7 1 1 1 1"), text + "\nENVD 40 1 0", text.Replace("NSCS 24 0 0", "NSCS 24 0 1") })
+        foreach (var changed in new[] { text.Replace("NSBR 0 3 1", "NSBR 0 1 1"), text.Replace("NSBR 0 3 1", "NSBR 0 2 1"),
+            text.Replace("NSCS 7 1 0 1 1", "NSCS 7 1 1 1 1"), text + "\nENVD 40 1 0", text.Replace("NSCS 24 0 0", "NSCS 24 0 1") })
         {
             var result = ZemaxNonSequentialReader.Parse(changed); Assert.False(result.CanApply); Assert.Null(result.Document);
             Assert.Contains(result.Diagnostics, d => d.Blocking);
         }
+    }
+
+    [Fact]
+    public void ExplicitSplitModeMatchesBothNativeQuartzExitRaysAt440Nanometers()
+    {
+        // Same NSBR substitution and first launch as modes/mode0-rays.json in the 2026-12-13 crystal audit.
+        var read = ZemaxNonSequentialReader.Parse(File.ReadAllText(Source).Replace("NSBR 0 3 1", "NSBR 0 0 1"));
+        Assert.True(read.CanApply, string.Join("\n", read.Diagnostics));
+        var doc = read.OpenDocument();
+        Assert.All(doc.Objects.Skip(1).Take(2), o =>
+            Assert.True(o.Parameters.Waveplate is { SplitEigenmodes: true, TraceReflections: false }));
+        var emitter = doc.Objects[0];
+        var old = Assert.IsType<SourceEllipseParameters>(emitter.Parameters);
+        Assert.Equal(440, doc.Wavelengths[1].Nanometers);
+        doc.Replace(emitter.Id, emitter with
+        {
+            Kind = NonSequentialObjectKind.SourceRay,
+            Parameters = new SourceRayParameters(PowerWatts: .0625, WavelengthNumber: 2)
+            { Physics = old.Physics! with { Spectrum = null, SpectrumProtocol = null } }
+        });
+        var result = new NonSequentialDocumentTracer().Trace(doc, new MaterialRegistry());
+        var hits = result.Branches.SelectMany(b => b.Segments).Where(s => s.ObjectId == doc.Objects[3].Id)
+            .OrderBy(s => s.End.Y).ToArray();
+        Assert.Equal(2, hits.Length);
+        Assert.Equal(-.0009750497791492731, hits[0].End.Y, 12);
+        Assert.Equal(-.0009417660261381046, hits[1].End.Y, 12);
+        Assert.Equal(.02834590057737183, hits[0].Intensity, 12);
+        Assert.Equal(.028348248637397044, hits[1].Intensity, 12);
     }
 
     [Fact]

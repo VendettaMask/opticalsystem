@@ -1,0 +1,35 @@
+{
+  "core": "2C1CE523246407E5F84CA5EC166A70A5207FC4CA95432586CB4B04B762CF0874",
+  "points": 262144,
+  "wavelengths": [
+    500,
+    550,
+    600
+  ],
+  "times": [
+    {
+      "workers": 1,
+      "hash": "6CEA467F29F0EE4A03043903D5D6D20AB9D2DDCFFE02BDF20DFE69C15EBDAC2F",
+      "durations": [
+        105.0162,
+        99.5783,
+        82.2179,
+        58.074,
+        58.9309
+      ],
+      "median": 82.2179
+    },
+    {
+      "workers": 8,
+      "hash": "6CEA467F29F0EE4A03043903D5D6D20AB9D2DDCFFE02BDF20DFE69C15EBDAC2F",
+      "durations": [
+        13.7772,
+        12.6376,
+        12.6879,
+        12.9836,
+        12.7973
+      ],
+      "median": 12.7973
+    }
+  ]
+}

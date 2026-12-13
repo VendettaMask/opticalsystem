@@ -1,0 +1,104 @@
+{
+  "index": "[1.5000362167603007332057816551297426201484353797400014152860773240919589401208, 1.5000362167603007332057816551297426201484353797400014152860773240919589408283]",
+  "maxHitErrorMm": 1.8119663639847475e-15,
+  "detector": {
+    "0": {
+      "exactPairSumDeficit": "4363/1125899906842624",
+      "pairSumDeficit": 3.875122445151646e-12,
+      "necessaryMaxError": 1.2917074817172154e-12
+    },
+    "3": {
+      "exactPairSumDeficit": "4363/1125899906842624",
+      "pairSumDeficit": 3.875122445151646e-12,
+      "necessaryMaxError": 1.2917074817172154e-12
+    }
+  },
+  "nativeLaunchSensitivity": {
+    "0": {
+      "maxPhysicalChange": 3.7849908649783524e-72,
+      "residualOnRecordedLaunch": 7.833527139339252e-13
+    },
+    "20": {
+      "maxPhysicalChange": 3.8095807528216406e-18,
+      "residualOnRecordedLaunch": 6.582335557142123e-13
+    },
+    "60": {
+      "maxPhysicalChange": 4.8729513712281035e-17,
+      "residualOnRecordedLaunch": 2.137964271221978e-12
+    },
+    "120": {
+      "maxPhysicalChange": 4.7718864547909155e-17,
+      "residualOnRecordedLaunch": 2.171519673480237e-12
+    },
+    "150": {
+      "maxPhysicalChange": 5.1062261373598145e-18,
+      "residualOnRecordedLaunch": 1.99642209663482e-12
+    }
+  },
+  "angle120WithSharedIndex": {
+    "totalSubintervals": 28,
+    "minimumResidualBound": "[0.0000000000010156619063429542487209661319805437746224444102872570507023523808985286753088, 0.0000000000010156619063429542487209661319805437746224444102872570507023523808985286753088]"
+  },
+  "angle150WithSharedIndex": {
+    "subintervals": 7,
+    "worsens60": 3,
+    "fails150": 4
+  },
+  "totalPixels": 960,
+  "pixelFailures": 4,
+  "sharedIndex": {
+    "minimumIndex": "[1.5000362167463686937604479777367470453959530569785758595500253631626026267806, 1.5000362167463686937604479777367470453959530569785758595500253631626026276296]",
+    "maximumIndex": "[1.5000362167619932410936464073299889742229395382496403357569830797053898622774, 1.5000362167619932410936464073299889742229395382496403357569830797053898632678]",
+    "minimum60PowerLowerBound": "[0.93609037643235912160814560071130692043670604356500943749069377900982576601983, 0.93609037643235912160814560071130692043670604356500943749069377900982592555543]",
+    "minErrorAt60": 1.6241165992471035e-12,
+    "excessOverThreshold": 6.241165992471035e-13
+  },
+  "maxDefaultPhysicalError": 1.1787541395004344e-15,
+  "unalteredFailures": [
+    "LED-120",
+    "LED-150",
+    "LED-60",
+    "component-2-mirror-0",
+    "component-2-mirror-3",
+    "component-4-mirror-0",
+    "component-4-mirror-3",
+    "component-6-mirror-0",
+    "component-6-mirror-3",
+    "component-8-mirror-0",
+    "component-8-mirror-3"
+  ],
+  "idealFailures": [
+    "LED-120",
+    "LED-150",
+    "LED-60",
+    "component-2-mirror-0",
+    "component-2-mirror-3",
+    "component-4-mirror-0",
+    "component-4-mirror-3",
+    "component-6-mirror-0",
+    "component-6-mirror-3",
+    "component-8-mirror-0",
+    "component-8-mirror-3"
+  ],
+  "roundedFailures": [
+    "LED-120",
+    "LED-150",
+    "LED-60",
+    "component-2-mirror-0",
+    "component-2-mirror-3",
+    "component-4-mirror-0",
+    "component-4-mirror-3",
+    "component-6-mirror-0",
+    "component-6-mirror-3",
+    "component-8-mirror-0",
+    "component-8-mirror-3"
+  ],
+  "hashes": {
+    "src/OpticalSystemDesign.App/Assets/NonSequentialExamples/Sources/led_model.ZMX": "4bd31577ec3ffd4def9fd8f1f87158cee3b1d930ecb8decbdad8ded55ef3ace1",
+    "src/OpticalSystemDesign.Core/Materials/Data/autolens-e58-materials.json": "00a36d77853c0c6fc74ae445a35a985ec99744f592b775b85e17bb8a3f0ac249",
+    "validation/rechecks/2026-12-08/remaining-24/native-led-paired/native-led-paired.json": "d81de67019e9134698d53b7730ad7a4ebd85d0719de617d02bf7bb2b0d2810be",
+    "validation/rechecks/2026-12-13/led/comparison-led.json": "3cbbc4664c49a8b95d80fd6fc89bc7ebdeb9c139772d1bc99533a3d6b26df913",
+    "validation/rechecks/2026-12-06/continuation/detector-controls/native-detector-components.json": "373b3c2d7a2c491c6151db8fd581974df7373495caa700994cb9eb857481467b",
+    "validation/rechecks/2026-12-13/led/comparison-components.json": "85a52064427b5da2891186148cc2b0a0a141a8998da3ba71c68b33b70807f45a"
+  }
+}

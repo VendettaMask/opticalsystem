@@ -4,6 +4,7 @@ using OpticalSystemDesign.Core;
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.NonSequential;
+using OpticalSystemDesign.Core.Rays;
 using OpticalSystemDesign.Core.Serialization;
 using Dto = OpticalSystemDesign.Application.Contracts;
 
@@ -101,15 +102,47 @@ public sealed class NonSequentialDetectorMirroringTests
     }
 
     [Theory]
-    [InlineData("polarization")]
+    [InlineData(1,1)]
+    [InlineData(2,1)]
+    [InlineData(3,1)]
+    [InlineData(4,2)]
+    [InlineData(5,2)]
+    [InlineData(6,4)]
+    public void PolarizedMirrorTransformsStokesInDetectorCoordinatesAndReplays(int mode,int expectedPower)
+    {
+        var doc=Scene(mode,27);
+        var src=doc.Objects.First();
+        doc.Replace(src.Id,src with { Parameters=((SourceRayParameters)src.Parameters) with
+            { Physics=new(new SystemPolarization(false,.6,.8,0,45)) } });
+        doc.TraceSettings=doc.TraceSettings with { UsePolarization=true };
+        var trace=new NonSequentialDocumentTracer().Trace(doc,Optic.CreateBlank().Materials);
+        var frame=Assert.Single(trace.Detectors);var s=frame.StokesByWavelength![1];
+        Assert.Equal(expectedPower,frame.TotalPowerWatts,12);
+        Assert.Equal(1,trace.EnergyBalance.DetectorPowerWatts,12);
+        var cells=Enumerable.Range(0,48).Where(i=>frame.PowerByWavelength[1][i]>0).ToArray();
+        Assert.Equal(mode is 3 or 6 ? 4 : 2,cells.Length);
+        Assert.True(Math.Abs(s.U[29])>.001 && Math.Abs(s.V[29])>.001);
+        foreach(var i in cells)
+        {
+            var parity=i is 21 or 26 ? -1 : 1;
+            Assert.Equal(s.I[29],s.I[i],14);Assert.Equal(s.Q[29],s.Q[i],14);
+            Assert.Equal(parity*s.U[29],s.U[i],14);Assert.Equal(parity*s.V[29],s.V[i],14);
+            Assert.Equal(frame.PowerByWavelength[1][i],s.I[i]+s.LongitudinalPowerWatts[i],14);
+        }
+        var replay=NonSequentialDetectorReconstruction.Reconstruct(doc,trace.Branches).Single().StokesByWavelength![1];
+        Assert.Equal(s.I,replay.I);Assert.Equal(s.Q,replay.Q);Assert.Equal(s.U,replay.U);
+        Assert.Equal(s.V,replay.V);Assert.Equal(s.LongitudinalPowerWatts,replay.LongitudinalPowerWatts);
+    }
+
+    [Theory]
     [InlineData("coherence")]
     [InlineData("psf")]
     public void UnsupportedActiveFieldSymmetriesAreNotGuessed(string mode)
     {
         var doc=Scene(1);var detector=doc.Objects.Last();
-        if(mode=="polarization"||mode=="coherence")
+        if(mode=="coherence")
         {
-            doc.TraceSettings=doc.TraceSettings with {UsePolarization=mode=="polarization",CoherentDetection=mode=="coherence"};
+            doc.TraceSettings=doc.TraceSettings with {UsePolarization=true,CoherentDetection=true};
             Assert.Throws<NotSupportedException>(doc.Validate);
             doc.Replace(detector.Id,detector with {Enabled=false});doc.Validate();
         }

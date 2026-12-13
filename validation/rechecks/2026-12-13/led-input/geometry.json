@@ -1,0 +1,195 @@
+{
+  "sphere": {
+    "root": 370,
+    "analytic": [
+      {
+        "distance": 1.2592252922717109,
+        "radius": 0.9025580856707406,
+        "z": 2.069431884610149,
+        "vertexSheet": true,
+        "inClear": false,
+        "nativeError": 1.1508219692218666
+      },
+      {
+        "distance": 2.4100472614935873,
+        "radius": 0.10436057951513425,
+        "z": 1.5054604736646886,
+        "vertexSheet": true,
+        "inClear": true,
+        "nativeError": 8.893142084129858e-15
+      }
+    ],
+    "native": {
+      "obj": 2,
+      "face": 2,
+      "xyz": [
+        -0.08643118450179377,
+        0.058487442261993206,
+        1.505460473664693
+      ]
+    },
+    "before": {
+      "branches": 2075,
+      "obj": 2,
+      "face": 3,
+      "point": [
+        -0.46196809927204985,
+        0.19127329990087838,
+        1.2815258569427872
+      ],
+      "error": 0.4569537951592521
+    },
+    "after": {
+      "branches": 12,
+      "obj": 2,
+      "face": 2,
+      "point": [
+        -0.08643118450179599,
+        0.058487442261994316,
+        1.505460473664688
+      ],
+      "error": 5.678440763176882e-15
+    }
+  },
+  "bends": [
+    {
+      "root": 2853,
+      "step": 4,
+      "start": [
+        0.023026308816897604,
+        -0.47628252325825526,
+        1.5460607985830543
+      ],
+      "direction": [
+        0.03251671932714145,
+        -0.7563687373266372,
+        0.6533368167791466
+      ],
+      "priorPositionError": 1.8544510392421952e-16,
+      "incidentDirectionError": 2.059905059335007e-15,
+      "nativeObject": 9,
+      "nativeDistance": 0.030748956777673725,
+      "localObject": 10,
+      "localDistance": 0.030822566028068103,
+      "torusCandidates": [
+        {
+          "distance": 0.030748956777673798,
+          "angleDegrees": 90.16875933005528,
+          "insideQuarter": false
+        },
+        {
+          "distance": 0.13976930323284975,
+          "angleDegrees": 70.16904037740925,
+          "insideQuarter": true
+        }
+      ],
+      "contactWireResidual": 9.020562075079397e-17
+    },
+    {
+      "root": 4492,
+      "step": 6,
+      "start": [
+        -0.3262069977688213,
+        1.0929793889939587,
+        4.6428588039880925
+      ],
+      "direction": [
+        0.12075856432357152,
+        -0.16554147708139666,
+        -0.9787815836581456
+      ],
+      "priorPositionError": 8.206831378257683e-14,
+      "incidentDirectionError": 7.248851475317776e-14,
+      "nativeObject": 6,
+      "nativeDistance": 3.115316649679578,
+      "localObject": 6,
+      "localDistance": 3.1010774003216532,
+      "torusCandidates": [
+        {
+          "distance": 3.1010774003213517,
+          "angleDegrees": 68.05127135669512,
+          "insideQuarter": true
+        },
+        {
+          "distance": 3.1153166496793787,
+          "angleDegrees": 67.18188287493851,
+          "insideQuarter": true
+        }
+      ]
+    },
+    {
+      "root": 7108,
+      "step": 3,
+      "start": [
+        -0.23166662288191217,
+        -1.98653733311068,
+        1.5822907180324992
+      ],
+      "direction": [
+        0.13077765361336813,
+        0.9913809495143406,
+        -0.007811418272467119
+      ],
+      "priorPositionError": 8.010741897413915e-16,
+      "incidentDirectionError": 4.60391819477679e-16,
+      "nativeObject": 9,
+      "nativeDistance": 1.4130924342577822,
+      "localObject": 9,
+      "localDistance": 1.393131378560646,
+      "torusCandidates": [
+        {
+          "distance": 1.393131378560651,
+          "angleDegrees": 56.85204215808212,
+          "insideQuarter": true
+        },
+        {
+          "distance": 1.4130924342577305,
+          "angleDegrees": 62.03187625386327,
+          "insideQuarter": true
+        },
+        {
+          "distance": 1.5226504954291258,
+          "angleDegrees": 98.15654918816732,
+          "insideQuarter": false
+        },
+        {
+          "distance": 1.6925954717997922,
+          "angleDegrees": 140.28086580776508,
+          "insideQuarter": false
+        }
+      ]
+    },
+    {
+      "root": 7727,
+      "step": 3,
+      "start": [
+        0.3156740845328738,
+        1.9262800151098007,
+        3.435654881463429
+      ],
+      "direction": [
+        -0.0874456664051648,
+        -0.8094679608731153,
+        -0.5806159451366057
+      ],
+      "priorPositionError": 2.7755575615628914e-16,
+      "incidentDirectionError": 2.0175840826237853e-15,
+      "nativeObject": 1,
+      "nativeDistance": 4.846829533090797,
+      "localObject": 9,
+      "localDistance": 3.169831584323374,
+      "torusCandidates": [
+        {
+          "distance": 3.169831584323346,
+          "angleDegrees": 52.99234598371752,
+          "insideQuarter": true
+        },
+        {
+          "distance": 3.2041579402237286,
+          "angleDegrees": 44.63597987677334,
+          "insideQuarter": true
+        }
+      ]
+    }
+  ]
+}

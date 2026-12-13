@@ -12,10 +12,13 @@ public static class NonSequentialDisplayGeometry
             BooleanSolidParameters boolean => BooleanFaces(document,boolean),
             MemsMirrorParameters mems => mems.Faces(),
             LensArrayParameters array => ArrayFaces(document,array),
+            FreeformZParameters profile => profile.Faces(),
+            SweptObjectParameters sweep => sweep.Section(document).Faces(),
             Core.NonSequential.TorusSurfaceParameters torus => torus.Faces(),
             Core.NonSequential.ConeShellParameters shell => ConeShell(shell),
             Core.NonSequential.ConicSurfaceParameters sheet => ConicSheet(sheet),
             CylindricalSurfaceParameters sheet => sheet.Faces(),
+            DetectorVolumeParameters volume => Box(2 * volume.HalfWidthX, 2 * volume.HalfWidthY, 2 * volume.HalfWidthZ),
             RectangularLensletArrayParameters lenslets => lenslets.Faces(),
             PlaneRectangleParameters value => Plane(value.WidthMillimeters, value.HeightMillimeters),
             DetectorRectangleParameters { Polar: { } polar } => polar.Faces(),
@@ -25,12 +28,14 @@ public static class NonSequentialDisplayGeometry
                 .Select(face => face.Select(p => p with { Z = p.Z + value.LengthMillimeters / 2 +
                     (p.Z < 0 ? caps.FrontSlope.X * p.X + caps.FrontSlope.Y * p.Y : caps.BackSlope.X * p.X + caps.BackSlope.Y * p.Y) }).ToArray()).ToArray(),
             CylinderParameters value => Cylinder(value.RadiusMillimeters, value.LengthMillimeters),
+            BoxParameters { FrontReferenced: true } prism => Box(prism.WidthMillimeters, prism.HeightMillimeters, prism.LengthMillimeters)
+                .Select(face => face.Select(p => p + new Vector3D(0, 0, prism.LengthMillimeters / 2)).ToArray()).ToArray(),
             BoxParameters value => Box(value.WidthMillimeters, value.HeightMillimeters, value.LengthMillimeters),
             StandardLensParameters { Fresnel: { } profile } => profile.Faces(),
             StandardLensParameters { Toroid: not null } lens => ToroidalLensBoundary.Faces(lens),
             StandardLensParameters value => Lens(value),
             OpticalSystemDesign.Core.NonSequential.OpticalAssemblyParameters value => OpticalAssembly(value),
-            MeshObjectParameters value => Mesh(document.FindMeshAsset(value.MeshAssetId)),
+            MeshObjectParameters value => Mesh(document.FindMeshAsset(value.MeshAssetId), value.StepDisplay?.Scale ?? 1),
             SourceRadialParameters r when r.XHalfWidth != 0 || r.YHalfWidth != 0 =>
                 r.XHalfWidth < 0 || r.YHalfWidth < 0 ? Ellipse(2 * Math.Abs(r.XHalfWidth), 2 * Math.Abs(r.YHalfWidth))
                     : Plane(2 * r.XHalfWidth, 2 * r.YHalfWidth),
@@ -38,6 +43,10 @@ public static class NonSequentialDisplayGeometry
             SourceRectangleParameters value => Plane(value.WidthMillimeters, value.HeightMillimeters),
             SourceGaussianParameters value => Ellipse(value.WaistXMillimeters * 2, value.WaistYMillimeters * 2),
             SourceFilamentParameters value => value.SymbolFaces(),
+            SourceFileParameters file => FileSource(file),
+            SourceEllipseParameters { HexagonalArray: { } hex } source => hex.Centers()
+                .SelectMany(center => Ellipse(source.WidthMillimeters,source.HeightMillimeters)
+                    .Select(face => face.Select(p => p + center).ToArray())).ToArray(),
             SourceEllipseParameters value => Ellipse(value.WidthMillimeters, value.HeightMillimeters),
             SourceDiodeParameters diode => (
                 from i in Enumerable.Range(0, diode.X.Count)
@@ -209,6 +218,13 @@ public static class NonSequentialDisplayGeometry
             0)).ToArray()
     };
 
+    private static Vector3D[][] FileSource(SourceFileParameters file)
+    {
+        var (center, size) = file.Envelope();
+        var faces = size.Length == 0 ? Plane(.5,.5) : Box(size.X,size.Y,size.Z);
+        return faces.Select(face => face.Select(p => p+center).ToArray()).ToArray();
+    }
+
     private static Vector3D[][] Box(double width, double height, double length)
     {
         var x = width / 2; var y = height / 2; var z = length / 2;
@@ -333,15 +349,15 @@ public static class NonSequentialDisplayGeometry
         return result.ToArray();
     }
 
-    private static Vector3D[][] Mesh(NonSequentialMeshAsset asset)
+    private static Vector3D[][] Mesh(NonSequentialMeshAsset asset, double scale = 1)
     {
         var geometry = asset.GetGeometry();
         return geometry.Triangles
             .Select(triangle => new[]
             {
-                geometry.Vertices[triangle.A],
-                geometry.Vertices[triangle.B],
-                geometry.Vertices[triangle.C]
+                geometry.Vertices[triangle.A] * scale,
+                geometry.Vertices[triangle.B] * scale,
+                geometry.Vertices[triangle.C] * scale
             })
             .ToArray();
     }

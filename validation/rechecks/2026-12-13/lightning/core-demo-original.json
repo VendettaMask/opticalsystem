@@ -1,0 +1,141 @@
+{
+  "SourceSha256": "825ACAAF7A7DBD06BA6A68BC6A53C162D5021DF2F8F8B9F17C37BD47A98571C9",
+  "Diagnostics": [
+    {
+      "Line": 1585,
+      "ObjectNumber": 12,
+      "Code": "VariableSnapshot",
+      "Message": "\u4F18\u5316\u53D8\u91CF\u6309\u6587\u4EF6\u5F53\u524D\u503C\u5BFC\u5165\uFF1B\u539F\u53D8\u91CF\u6807\u8BB0\u4FDD\u5B58\u5728\u5BFC\u5165\u8BB0\u5F55\u4E2D\u3002",
+      "Blocking": false
+    },
+    {
+      "Line": 1714,
+      "ObjectNumber": 13,
+      "Code": "VariableSnapshot",
+      "Message": "\u4F18\u5316\u53D8\u91CF\u6309\u6587\u4EF6\u5F53\u524D\u503C\u5BFC\u5165\uFF1B\u539F\u53D8\u91CF\u6807\u8BB0\u4FDD\u5B58\u5728\u5BFC\u5165\u8BB0\u5F55\u4E2D\u3002",
+      "Blocking": false
+    },
+    {
+      "Line": 1873,
+      "ObjectNumber": null,
+      "Code": "ArchivedMeritFunction",
+      "Message": "\u8BC4\u4EF7\u51FD\u6570\u53CA\u539F\u751F\u7EA6\u675F\u5DF2\u4FDD\u7559\u5728\u53EA\u8BFB\u539F\u4EF6\u5FEB\u7167\u4E2D\uFF0C\u7F16\u8F91\u4E0D\u56DE\u5199\u8FD9\u4E9B\u7EA6\u675F\u3002\u666E\u901A\u975E\u5E8F\u5217\u8FFD\u8FF9\u4E0D\u6267\u884C\u539F\u751F\u4F18\u5316\u6216 LightningTrace\u3002",
+      "Blocking": false
+    },
+    {
+      "Line": 646,
+      "ObjectNumber": null,
+      "Code": "DormantAntiReflection",
+      "Message": "\u539F\u6587\u4EF6\u7684 AR \u819C\u5C42\u5DF2\u5F52\u6863\u3002\u4EC5\u652F\u6301\u5173\u95ED\u504F\u632F\u3001\u5206\u675F\u3001\u6563\u5C04\u548C\u83F2\u6D85\u8033\u635F\u8017\u7684\u666E\u901A\u51E0\u4F55\u8FFD\u8FF9\u3002",
+      "Blocking": false
+    },
+    {
+      "Line": 15,
+      "ObjectNumber": null,
+      "Code": "ReferenceEnvironment",
+      "Message": "\u73AF\u5883\u8865\u507F\u5904\u4E8E\u76EE\u5F55\u53C2\u8003\u6761\u4EF6\uFF0820 \u00B0C\u30011 atm\uFF09\uFF0C\u4F7F\u7528\u53C2\u8003\u6298\u5C04\u7387\u3002",
+      "Blocking": false
+    }
+  ],
+  "FileName": "Lightning Trace Demonstration 2.ZMX",
+  "HasDormantCoatings": true,
+  "TraceSettings": {
+    "LayoutRaysPerSource": 20,
+    "AnalysisRaysPerSource": 10000,
+    "MaximumTotalSourceRays": 1000000,
+    "MaximumSegmentsPerRay": 2000,
+    "MaximumActiveBranches": 1000000,
+    "MinimumRelativeIntensity": 1E-06,
+    "RandomSeed": 1,
+    "SplitFresnelRays": false,
+    "MaximumIntersectionsPerRay": 500,
+    "UseUnpolarizedFresnel": false,
+    "ApplyBulkAbsorption": false,
+    "TraceSurfaceScattering": false
+  },
+  "rays": 1000000,
+  "TotalBranchCount": 1000000,
+  "EnergyBalance": {
+    "SourcePowerWatts": 1.000000000007918,
+    "DetectorPowerWatts": 0,
+    "AbsorbedPowerWatts": 0.24557300000022492,
+    "EscapedPowerWatts": 0.7544270000008566,
+    "TruncatedPowerWatts": 0,
+    "AccountedPowerWatts": 1.0000000000010816
+  },
+  "counts": [
+    {
+      "index": 1,
+      "kind": "SourcePoint",
+      "faces": 1
+    },
+    {
+      "index": 2,
+      "kind": "StandardLens",
+      "faces": 384
+    },
+    {
+      "index": 3,
+      "kind": "StandardLens",
+      "faces": 384
+    },
+    {
+      "index": 4,
+      "kind": "ConicSurface",
+      "faces": 64
+    },
+    {
+      "index": 5,
+      "kind": "StandardLens",
+      "faces": 384
+    },
+    {
+      "index": 6,
+      "kind": "StandardLens",
+      "faces": 384
+    },
+    {
+      "index": 7,
+      "kind": "StandardLens",
+      "faces": 384
+    },
+    {
+      "index": 8,
+      "kind": "ConicSurface",
+      "faces": 64
+    },
+    {
+      "index": 9,
+      "kind": "StandardLens",
+      "faces": 384
+    },
+    {
+      "index": 10,
+      "kind": "StandardLens",
+      "faces": 384
+    },
+    {
+      "index": 11,
+      "kind": "StandardLens",
+      "faces": 384
+    },
+    {
+      "index": 12,
+      "kind": "PlaneRectangle",
+      "faces": 1
+    },
+    {
+      "index": 13,
+      "kind": "DetectorRectangle",
+      "faces": 1
+    }
+  ],
+  "geometry": "BB7F32CDA47FA97F5BDDA7C7105BA7FE4B4D8926C5D87CF33CFDB8532C8BFC70",
+  "width": 2200,
+  "PixelsX": 500,
+  "PixelsY": 500,
+  "TotalPowerWatts": 0.7544270000005673,
+  "power": 0.7544269999995301,
+  "nonzero": 117765,
+  "hash": "B04E0859307A16E7CCB03A4D6B19BDDFF434E6A93299F1D688B7F2AAD48A2BCB"
+}

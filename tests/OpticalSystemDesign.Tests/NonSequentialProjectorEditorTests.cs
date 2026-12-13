@@ -17,7 +17,7 @@ public sealed class NonSequentialProjectorEditorTests
     [InlineData("zh-CN")]
     [InlineData("en-US")]
     [InlineData("ja-JP")]
-    public async Task ImportedHiddenDetectorAndInactiveComponentEditUndoAndReopenWithCompleteGeometry(string language)
+    public async Task ImportedHiddenDetectorAndActiveComponentEditUndoAndReopenWithCompleteGeometry(string language)
     {
         using var ui=SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
         await ui.Dispatch(async()=>
@@ -29,7 +29,7 @@ public sealed class NonSequentialProjectorEditorTests
                 "src/OpticalSystemDesign.App/Assets/NonSequentialExamples/Miscellaneous/Digital_projector_flys_eye_homogenizer.zmx"));
             var original=app.NonSequential.GetDocument();Assert.Equal(8,original.Objects.Count);
             var detector=original.Objects[3];Assert.False(detector.Visible);Assert.True(detector.Enabled);
-            Assert.False(original.TraceSettings.UsePolarization);
+            Assert.True(original.TraceSettings.UsePolarization);
             Assert.Equal(0,Assert.IsType<Dto.DetectorRectangleParameters>(detector.Parameters).PolarizationComponent);
             Assert.Equal(1,Assert.IsType<Dto.DetectorRectangleParameters>(original.Objects[6].Parameters).PolarizationComponent);
             using var editor=new NonSequentialObjectEditorPanel(app.NonSequential,app.Events);

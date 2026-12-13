@@ -1,0 +1,288 @@
+{
+  "files": {
+    "native.json": "ae764f6b87a28445606f756c0dfe8ac59449b4bac8815a9637a0a18a087eb68a",
+    "pre-projection-core.json": "01f968b47af3b1c9460a400896718bbf3a99ed9defeaa07dcb0174b389b80e0e",
+    "BrownVinyl.bsdf": "ce9add9d357898e4f2284e0d06cd8fcc1820a6ca09dadf51733b8c411da9cac4"
+  },
+  "sourceRays": 1000000,
+  "branchesPerSource": 5,
+  "singleZrdTis": 0.13715770000022195,
+  "declaredTis": 0.1371577,
+  "Rs": 0.9532102793508628,
+  "Rp": 0.9379074435268774,
+  "R": 0.9455588614388701,
+  "unpolarizedScatterWatts": 0.12969067864957412,
+  "coreDetectorPlusEscapedWatts": 0.12969067866347705,
+  "nativeDetector": 0.1282748532171417,
+  "coreDetector": 0.12883508330439,
+  "delta": 0.0005602300872483146,
+  "nativeImpliedEscape": 0.0014158254324324326,
+  "coreImpliedEscape": 0.0008555953451841181,
+  "nominalChildWatts": 2.5938135729914824e-08,
+  "combinedSigmaIndependent": 7.780566599870466e-06,
+  "combinedSigmaPrimaryClusters": 1.7147270985753792e-05,
+  "nominalSigmaCount": 72.00376477178943,
+  "clusterSigmaCount": 32.67167631011151,
+  "support": [
+    {
+      "label": "native",
+      "outermost": [
+        92,
+        169
+      ],
+      "minDegreesInOutermost": 80.96096885539298,
+      "thresholds": [
+        {
+          "aboveDeg": 80,
+          "poweredCells": 340,
+          "powerWatts": 0.00017175605964608285
+        },
+        {
+          "aboveDeg": 80.5,
+          "poweredCells": 164,
+          "powerWatts": 4.925601657159317e-05
+        },
+        {
+          "aboveDeg": 80.8,
+          "poweredCells": 47,
+          "powerWatts": 6.8501781042899125e-06
+        },
+        {
+          "aboveDeg": 81,
+          "poweredCells": 0,
+          "powerWatts": 0.0
+        }
+      ]
+    },
+    {
+      "label": "core",
+      "outermost": [
+        90,
+        168
+      ],
+      "minDegreesInOutermost": 79.9864178351004,
+      "thresholds": [
+        {
+          "aboveDeg": 80,
+          "poweredCells": 0,
+          "powerWatts": 0.0
+        },
+        {
+          "aboveDeg": 80.5,
+          "poweredCells": 0,
+          "powerWatts": 0.0
+        },
+        {
+          "aboveDeg": 80.8,
+          "poweredCells": 0,
+          "powerWatts": 0.0
+        },
+        {
+          "aboveDeg": 81,
+          "poweredCells": 0,
+          "powerWatts": 0.0
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "interpolation": "linear",
+      "projectAtNode": false,
+      "edge": "80",
+      "hemisphere": 0.1269367656632699,
+      "detector": 0.12610989686439442,
+      "predictedWatts": 0.12884587080276957,
+      "deltaFromNative": 0.0005710175856278865,
+      "quadratureChange": 9.744260953681305e-12,
+      "grazingPower": 0.00302761338873138,
+      "grazingPearson": 25838.892267689618
+    },
+    {
+      "interpolation": "cos",
+      "projectAtNode": false,
+      "edge": "80",
+      "hemisphere": 0.12718890176246453,
+      "detector": 0.1263501262378045,
+      "predictedWatts": 0.12883540460034168,
+      "deltaFromNative": 0.000560551383199992,
+      "quadratureChange": 9.197614891931494e-12,
+      "grazingPower": 0.003034571439732229,
+      "grazingPearson": 25378.195059482845
+    },
+    {
+      "interpolation": "linear",
+      "projectAtNode": false,
+      "edge": "80.5",
+      "hemisphere": 0.12734694626883003,
+      "detector": 0.12650310405433302,
+      "predictedWatts": 0.12883130610333143,
+      "deltaFromNative": 0.0005564528861897455,
+      "quadratureChange": 2.320557634938325e-11,
+      "grazingPower": 0.0030178615389259656,
+      "grazingPearson": 25959.050001215975
+    },
+    {
+      "interpolation": "cos",
+      "projectAtNode": false,
+      "edge": "80.5",
+      "hemisphere": 0.12759908236802467,
+      "detector": 0.1267433334277431,
+      "predictedWatts": 0.12882090232548843,
+      "deltaFromNative": 0.0005460491083467411,
+      "quadratureChange": 2.263408904745745e-11,
+      "grazingPower": 0.003024816492222694,
+      "grazingPearson": 25494.89901139078
+    },
+    {
+      "interpolation": "linear",
+      "projectAtNode": true,
+      "edge": "80",
+      "hemisphere": 0.1275255170235064,
+      "detector": 0.12617614208448624,
+      "predictedWatts": 0.12831839366944742,
+      "deltaFromNative": 4.354045230572923e-05,
+      "quadratureChange": 6.857750478594937e-11,
+      "grazingPower": 0.003249107328445262,
+      "grazingPearson": 20284.668557395176
+    },
+    {
+      "interpolation": "cos",
+      "projectAtNode": true,
+      "edge": "80",
+      "hemisphere": 0.128066774938332,
+      "detector": 0.12669151164143633,
+      "predictedWatts": 0.12829797683146296,
+      "deltaFromNative": 2.31236143212743e-05,
+      "quadratureChange": 6.782371886338012e-11,
+      "grazingPower": 0.00326576691870795,
+      "grazingPearson": 20153.119015619202,
+      "edgePower": 0.0012518761082513218,
+      "edgeUnsupportedWatts": 0.00017834830883412358,
+      "edgeL1": 0.0004799687489224803,
+      "edgeFreemanTukey": 38798.38905588198
+    },
+    {
+      "interpolation": "linear",
+      "projectAtNode": true,
+      "edge": "80.5",
+      "hemisphere": 0.12793970870238938,
+      "detector": 0.12657137978602587,
+      "predictedWatts": 0.12830362292169356,
+      "deltaFromNative": 2.876970455187311e-05,
+      "quadratureChange": 8.598999290398979e-11,
+      "grazingPower": 0.003238588676864069,
+      "grazingPearson": 20332.02761722863
+    },
+    {
+      "interpolation": "cos",
+      "projectAtNode": true,
+      "edge": "80.5",
+      "hemisphere": 0.12848096661721495,
+      "detector": 0.12708674934297595,
+      "predictedWatts": 0.12828333412811108,
+      "deltaFromNative": 8.480910969388411e-06,
+      "quadratureChange": 8.516531924129822e-11,
+      "grazingPower": 0.003255238873048626,
+      "grazingPearson": 20195.69911802585,
+      "edgePower": 0.001647049437658822,
+      "edgeUnsupportedWatts": 5.153878620017996e-05,
+      "edgeL1": 0.00026116279739095454,
+      "edgeFreemanTukey": 11765.214147576018
+    },
+    {
+      "interpolation": "linear",
+      "projectAtNode": true,
+      "edge": "81",
+      "hemisphere": 0.12835450568766452,
+      "detector": 0.12696529730590142,
+      "predictedWatts": 0.12828700858087433,
+      "deltaFromNative": 1.2155363732641034e-05,
+      "quadratureChange": 4.5534659376400555e-11,
+      "grazingPower": 0.003228122688058204,
+      "grazingPearson": 20382.078856440094
+    },
+    {
+      "interpolation": "cos",
+      "projectAtNode": true,
+      "edge": "81",
+      "hemisphere": 0.1288957636024901,
+      "detector": 0.1274806668628515,
+      "predictedWatts": 0.12826685484505781,
+      "deltaFromNative": -7.998372083872773e-06,
+      "quadratureChange": 4.488248661616012e-11,
+      "grazingPower": 0.003244763251250417,
+      "grazingPearson": 20240.955734125182,
+      "edgePower": 0.0020380640734243365,
+      "edgeUnsupportedWatts": 0.0,
+      "edgeL1": 0.0004527781057477077,
+      "edgeFreemanTukey": 9468.114485335918
+    },
+    {
+      "interpolation": "linear",
+      "projectAtNode": true,
+      "edge": "ramp",
+      "hemisphere": 0.1279398095870442,
+      "detector": 0.1265711597514713,
+      "predictedWatts": 0.12830329870441082,
+      "deltaFromNative": 2.8445487269129766e-05,
+      "quadratureChange": 4.7073400732955406e-11,
+      "grazingPower": 0.003238586123132734,
+      "grazingPearson": 20332.039472323515
+    },
+    {
+      "interpolation": "cos",
+      "projectAtNode": true,
+      "edge": "ramp",
+      "hemisphere": 0.12848106750186977,
+      "detector": 0.12708652930842138,
+      "predictedWatts": 0.12828301129260386,
+      "deltaFromNative": 8.158075462172398e-06,
+      "quadratureChange": 4.641267925542536e-11,
+      "grazingPower": 0.0032552363170016037,
+      "grazingPearson": 20195.70980804722,
+      "edgePower": 0.001646688896615,
+      "edgeUnsupportedWatts": 0.0,
+      "edgeL1": 0.00019540186448440853,
+      "edgeFreemanTukey": 3302.101077872946
+    },
+    {
+      "interpolation": "linear",
+      "projectAtNode": true,
+      "edge": "half",
+      "hemisphere": 0.1279400113555855,
+      "detector": 0.12657071969519385,
+      "predictedWatts": 0.12830265028515703,
+      "deltaFromNative": 2.7797068015339432e-05,
+      "quadratureChange": 5.701869532082071e-11,
+      "grazingPower": 0.003238581015701595,
+      "grazingPearson": 20332.0631828888
+    },
+    {
+      "interpolation": "cos",
+      "projectAtNode": true,
+      "edge": "half",
+      "hemisphere": 0.12848126927041106,
+      "detector": 0.12708608925214393,
+      "predictedWatts": 0.12828236563683007,
+      "deltaFromNative": 7.5124196883824546e-06,
+      "quadratureChange": 5.631609067968668e-11,
+      "grazingPower": 0.0032552312049390674,
+      "grazingPearson": 20195.73118847281,
+      "edgePower": 0.0016462382541170503,
+      "edgeUnsupportedWatts": 0.0,
+      "edgeL1": 0.00013262038710330586,
+      "edgeFreemanTukey": 1072.4028856164832
+    }
+  ],
+  "grazingDiagnostic": {
+    "cells": 19340,
+    "nativePower": 0.0031698817392059437,
+    "corePower": 0.0030377707041447043
+  },
+  "tailDiagnostic": {
+    "cells": 1004,
+    "nativePower": 0.001684634553343552,
+    "corePower": 0.0012565989235714494
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "Binocular_System": {
+    "total": 921600,
+    "peak": 90,
+    "mae": 0.7830815972222223,
+    "pixelsAtLeast64": 8,
+    "channelsAtLeast64": 8,
+    "groups": {
+      "638 B live": {
+        "rows": [
+          [
+            215,
+            217
+          ],
+          [
+            262,
+            263
+          ]
+        ],
+        "count": 5,
+        "maximum": 90
+      },
+      "638 B blank": {
+        "rows": [
+          [
+            218,
+            220
+          ]
+        ],
+        "count": 3,
+        "maximum": 81
+      }
+    },
+    "secondFromRight": [
+      {
+        "channel": "R",
+        "dark": [
+          [
+            144,
+            161
+          ],
+          [
+            318,
+            336
+          ]
+        ],
+        "darkCount": 37,
+        "darkPeak": 27,
+        "predicted": [
+          [
+            143,
+            162
+          ],
+          [
+            317,
+            336
+          ]
+        ],
+        "different": 3
+      },
+      {
+        "channel": "G",
+        "dark": [
+          [
+            139,
+            155
+          ],
+          [
+            325,
+            340
+          ]
+        ],
+        "darkCount": 33,
+        "darkPeak": 63,
+        "predicted": [
+          [
+            139,
+            156
+          ],
+          [
+            323,
+            340
+          ]
+        ],
+        "different": 3
+      },
+      {
+        "channel": "B",
+        "dark": [
+          [
+            218,
+            261
+          ]
+        ],
+        "darkCount": 44,
+        "darkPeak": 81,
+        "predicted": [
+          [
+            216,
+            263
+          ]
+        ],
+        "different": 4
+      }
+    ]
+  },
+  "Beam Expander": {
+    "total": 921600,
+    "peak": 76,
+    "mae": 0.3765733506944444,
+    "pixelsAtLeast64": 56,
+    "channelsAtLeast64": 56,
+    "groups": {
+      "639 R live": {
+        "rows": [
+          [
+            413,
+            432
+          ],
+          [
+            439,
+            473
+          ],
+          [
+            475,
+            475
+          ]
+        ],
+        "count": 56,
+        "maximum": 76
+      }
+    },
+    "secondFromRight": [
+      {
+        "channel": "R",
+        "dark": [],
+        "darkCount": 0,
+        "darkPeak": 0,
+        "predicted": [],
+        "different": 0
+      },
+      {
+        "channel": "G",
+        "dark": [],
+        "darkCount": 0,
+        "darkPeak": 0,
+        "predicted": [],
+        "different": 0
+      },
+      {
+        "channel": "B",
+        "dark": [],
+        "darkCount": 0,
+        "darkPeak": 0,
+        "predicted": [],
+        "different": 0
+      }
+    ]
+  },
+  "controls": {
+    "rows": 770,
+    "actual": 132,
+    "predicted": 20,
+    "different": 116
+  },
+  "boundaries": {
+    "rows": 372,
+    "actual": 84,
+    "predicted": 36,
+    "different": 76
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "core": "2E6B2680D16D030E5EB92D578AEB35CE5DB45CC7AE07CEA50352C7BDBF2FDC95",
+  "samples": [
+    {
+      "name": "Binocular_System",
+      "referenceSha256": "04ed99045f1cd2cc89c760247200994b75e6cb4b73fac0beebc9b3e96988aca0",
+      "unequalChannelsVsApp": 0,
+      "before": {
+        "full": {
+          "channels": 921600,
+          "mae": 1.868330078125,
+          "rms": 4.5162309762569475,
+          "maximum": 170,
+          "at": [
+            638,
+            245,
+            "B"
+          ],
+          "native": 0,
+          "product": 170
+        },
+        "right16": {
+          "channels": 23040,
+          "mae": 2.1049913194444443,
+          "rms": 8.739624304631814,
+          "maximum": 170,
+          "at": [
+            638,
+            245,
+            "B"
+          ],
+          "native": 0,
+          "product": 170
+        },
+        "interior": {
+          "channels": 817152,
+          "mae": 1.8655831473214286,
+          "rms": 4.192711081857472,
+          "maximum": 102,
+          "at": [
+            474,
+            339,
+            "B"
+          ],
+          "native": 75,
+          "product": 177
+        },
+        "border": {
+          "channels": 104448,
+          "mae": 1.8898207720588236,
+          "rms": 6.5145423202368455,
+          "maximum": 170,
+          "at": [
+            638,
+            245,
+            "B"
+          ],
+          "native": 0,
+          "product": 170
+        },
+        "channelMAE": [
+          1.5382942708333334,
+          1.778818359375,
+          2.287877604166667
+        ],
+        "pixelsAtLeast64": 279
+      },
+      "after": {
+        "full": {
+          "channels": 921600,
+          "mae": 0.7830815972222223,
+          "rms": 1.3798690620751746,
+          "maximum": 90,
+          "at": [
+            638,
+            217,
+            "B"
+          ],
+          "native": 180,
+          "product": 90
+        },
+        "right16": {
+          "channels": 23040,
+          "mae": 1.0718315972222223,
+          "rms": 3.033629507060991,
+          "maximum": 90,
+          "at": [
+            638,
+            217,
+            "B"
+          ],
+          "native": 180,
+          "product": 90
+        },
+        "interior": {
+          "channels": 817152,
+          "mae": 0.7444490131578947,
+          "rms": 1.097426019138057,
+          "maximum": 42,
+          "at": [
+            478,
+            339,
+            "G"
+          ],
+          "native": 219,
+          "product": 177
+        },
+        "border": {
+          "channels": 104448,
+          "mae": 1.0853247549019607,
+          "rms": 2.7162697160523543,
+          "maximum": 90,
+          "at": [
+            638,
+            217,
+            "B"
+          ],
+          "native": 180,
+          "product": 90
+        },
+        "channelMAE": [
+          0.576513671875,
+          1.0360091145833332,
+          0.7367220052083333
+        ],
+        "pixelsAtLeast64": 8
+      },
+      "historicalProjectionUnequalBytes": 0,
+      "redGreenUpstreamIdentical": true,
+      "correctedBlueUpstreamMatchesSpectralControl": true,
+      "spectralControlOnly": {
+        "full": {
+          "channels": 921600,
+          "mae": 0.7941644965277778,
+          "rms": 1.631591199948688,
+          "maximum": 110,
+          "at": [
+            638,
+            220,
+            "B"
+          ],
+          "native": 0,
+          "product": 110
+        },
+        "right16": {
+          "channels": 23040,
+          "mae": 1.4148871527777778,
+          "rms": 5.989874992898896,
+          "maximum": 110,
+          "at": [
+            638,
+            220,
+            "B"
+          ],
+          "native": 0,
+          "product": 110
+        },
+        "interior": {
+          "channels": 817152,
+          "mae": 0.7444698171209273,
+          "rms": 1.0975235878668783,
+          "maximum": 42,
+          "at": [
+            478,
+            339,
+            "G"
+          ],
+          "native": 219,
+          "product": 177
+        },
+        "border": {
+          "channels": 104448,
+          "mae": 1.1829522824754901,
+          "rms": 3.7503510354489666,
+          "maximum": 110,
+          "at": [
+            638,
+            220,
+            "B"
+          ],
+          "native": 0,
+          "product": 110
+        }
+      },
+      "priorEdgeUnequalBytes": 0,
+      "independentProbeMaxFloatDifference": 8.410827589955261e-12,
+      "independentProbeUnequalBytes": 0
+    },
+    {
+      "name": "Beam Expander",
+      "referenceSha256": "f87c8c8ec93a7e497ddbaa2dfa33084ab12ab46abe86ee1ccc4a8fb1c1f0d673",
+      "unequalChannelsVsApp": 0,
+      "before": {
+        "full": {
+          "channels": 921600,
+          "mae": 0.5256651475694445,
+          "rms": 1.5232019939049815,
+          "maximum": 77,
+          "at": [
+            639,
+            469,
+            "R"
+          ],
+          "native": 121,
+          "product": 44
+        },
+        "right16": {
+          "channels": 23040,
+          "mae": 2.2085503472222223,
+          "rms": 8.006944143297671,
+          "maximum": 77,
+          "at": [
+            639,
+            469,
+            "R"
+          ],
+          "native": 121,
+          "product": 44
+        },
+        "interior": {
+          "channels": 817152,
+          "mae": 0.49584654996867167,
+          "rms": 0.8477898044178978,
+          "maximum": 13,
+          "at": [
+            620,
+            233,
+            "B"
+          ],
+          "native": 189,
+          "product": 176
+        },
+        "border": {
+          "channels": 104448,
+          "mae": 0.7589518229166666,
+          "rms": 3.853403557866657,
+          "maximum": 77,
+          "at": [
+            639,
+            469,
+            "R"
+          ],
+          "native": 121,
+          "product": 44
+        },
+        "channelMAE": [
+          0.448203125,
+          0.50173828125,
+          0.6270540364583334
+        ],
+        "pixelsAtLeast64": 56
+      },
+      "after": {
+        "full": {
+          "channels": 921600,
+          "mae": 0.3765733506944444,
+          "rms": 1.3649490604048196,
+          "maximum": 76,
+          "at": [
+            639,
+            422,
+            "R"
+          ],
+          "native": 126,
+          "product": 50
+        },
+        "right16": {
+          "channels": 23040,
+          "mae": 1.6975694444444445,
+          "rms": 7.649584683715406,
+          "maximum": 76,
+          "at": [
+            639,
+            422,
+            "R"
+          ],
+          "native": 126,
+          "product": 50
+        },
+        "interior": {
+          "channels": 817152,
+          "mae": 0.34377080396303256,
+          "rms": 0.5956113236995859,
+          "maximum": 8,
+          "at": [
+            612,
+            463,
+            "B"
+          ],
+          "native": 116,
+          "product": 124
+        },
+        "border": {
+          "channels": 104448,
+          "mae": 0.6332050398284313,
+          "rms": 3.6964272235159723,
+          "maximum": 76,
+          "at": [
+            639,
+            422,
+            "R"
+          ],
+          "native": 126,
+          "product": 50
+        },
+        "channelMAE": [
+          0.34214192708333335,
+          0.4918131510416667,
+          0.29576497395833334
+        ],
+        "pixelsAtLeast64": 56
+      },
+      "historicalProjectionUnequalBytes": 0,
+      "redGreenUpstreamIdentical": true,
+      "correctedBlueUpstreamMatchesSpectralControl": true,
+      "spectralControlOnly": {
+        "full": {
+          "channels": 921600,
+          "mae": 0.39073676215277775,
+          "rms": 1.4155521811047997,
+          "maximum": 76,
+          "at": [
+            639,
+            422,
+            "R"
+          ],
+          "native": 126,
+          "product": 50
+        },
+        "right16": {
+          "channels": 23040,
+          "mae": 2.0742621527777776,
+          "rms": 7.9481037002894945,
+          "maximum": 76,
+          "at": [
+            639,
+            422,
+            "R"
+          ],
+          "native": 126,
+          "product": 50
+        },
+        "interior": {
+          "channels": 817152,
+          "mae": 0.34893263432017546,
+          "rms": 0.6200510911648829,
+          "maximum": 24,
+          "at": [
+            620,
+            237,
+            "B"
+          ],
+          "native": 166,
+          "product": 190
+        },
+        "border": {
+          "channels": 104448,
+          "mae": 0.7177925857843137,
+          "rms": 3.83048584165093,
+          "maximum": 76,
+          "at": [
+            639,
+            422,
+            "R"
+          ],
+          "native": 126,
+          "product": 50
+        }
+      },
+      "priorEdgeUnequalBytes": 0,
+      "independentProbeMaxFloatDifference": 2.3281376826389533e-13,
+      "independentProbeUnequalBytes": 0
+    }
+  ]
+}

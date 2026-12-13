@@ -8,10 +8,19 @@ internal sealed class NonSequentialStokesStorage
 {
     private long _remaining;
     internal bool Sparse { get; }
+    internal bool SparseScalar { get; }
     internal NonSequentialStokesStorage(NonSequentialDocument document, Guid? detector = null)
     {
         Sparse = document.TraceSettings.UsePolarization && !document.TraceSettings.CoherentDetection && !NonSequentialFieldBudget.HasPsf(document);
-        _remaining = NonSequentialDocument.MaximumDetectorPixelWavelengths - NonSequentialFieldBudget.ScalarSlots(document, detector);
+        var dense = NonSequentialFieldBudget.ScalarSlots(document, detector);
+        SparseScalar = dense > NonSequentialDocument.MaximumDetectorPixelWavelengths && NonSequentialFieldBudget.CanUseSparseDetector(document);
+        _remaining = NonSequentialDocument.MaximumDetectorPixelWavelengths - (SparseScalar ? 0 : dense);
+    }
+    internal void ReserveBand()
+    {
+        // Dictionaries, immutable plane wrappers and snapshot metadata for an occupied band.
+        if (_remaining < 256) throw new InvalidOperationException("探测器的实际稀疏存储超过既有数值槽预算。");
+        _remaining -= 256;
     }
     internal void ReserveCell()
     {

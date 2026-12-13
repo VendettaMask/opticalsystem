@@ -1462,7 +1462,7 @@ public static partial class DiffractionEngine
         // controls verify this projection independently of the MTF transform.
         if (!optic.ImageSpaceAfocal)
         {
-            var pupilDistance = Math.Abs(optic.Paraxial.EstimateExitPupilLocation());
+            var pupilDistance = Math.Abs(FinitePencilPupil.Distance(optic));
             if (double.IsFinite(pupilDistance) && pupilDistance > 0)
             {
                 return ComputeFocusedHuygensPsf(optic, field, wavelength, numRays, imageSize,
@@ -1730,9 +1730,8 @@ public static partial class DiffractionEngine
         var pupils = HuygensPupilSamples(pupilSampling);
         WavefrontResult Wavefront((double Hx, double Hy) sourceField)
         {
-            var result = WavefrontEngine.GenerateChiefRaySamples(optic, sourceField, wavelength,
-                pupils.Select(p => (p.X, p.Y)).ToArray(), aimAtStop: aimAtStop,
-                allowGeometricReference: true, useSystemFocalReference: false);
+            var result = WavefrontEngine.GenerateChiefRayBatch(optic, sourceField, wavelength, pupils,
+                aimAtStop, keepGeometricSupport: true, allowEmpty: false);
             if (!useUnpolarizedPower) return result;
             // Native Unpolarized mode averages the two transported input powers
             // before the scalar Huygens sum. It does not retain their XYZ fields.
@@ -1778,19 +1777,16 @@ public static partial class DiffractionEngine
         var frame = CreateHuygensImageFrame(optic, field, referenceWavelength ?? wavelength, aimAtStop);
         var center = frame.Center + frame.TangentX * (imageCenterOffset?.X ?? 0)
             + frame.TangentY * (imageCenterOffset?.Y ?? 0);
-        var pupilDiameter = Math.Abs(optic.Paraxial.EstimateExitPupilDiameter());
-        var pupilDistance = Math.Abs(optic.Paraxial.EstimateExitPupilLocation());
+        var measuredPupil = FinitePencilPupil.Measure(optic);
+        var pupilDiameter = measuredPupil?.Diameter ?? Math.Abs(optic.Paraxial.EstimateExitPupilDiameter());
+        var signedPupilDistance = measuredPupil?.Z ?? optic.Paraxial.EstimateExitPupilLocation();
+        var pupilDistance = Math.Abs(signedPupilDistance);
         var wavelengthMillimeters = wavelength.Micrometers * .001;
-        // The finite sampling footprint is the transform of a rectangular
-        // pupil cell. Its first zero is half the pupil interval count times
-        // the paraxial Airy radius (1.22 lambda R/D), in the image medium.
-        var halfExtent = FocusedHuygensHalfExtent(pupilSampling, wavelengthMillimeters, pupilDistance,
-            pupilDiameter, wavefront.ImageRefractiveIndex, limitingPupilRatio);
         // The exit-pupil distance is measured from the image vertex in its
         // local frame. Recover the emitter on that plane before evaluating
         // spherical propagation, including when the image frame is folded.
         var imageCoordinates = optic.SurfaceGroup.Items[^1].CoordinateSystem;
-        var pupilPlaneZ = spherical ? optic.Paraxial.EstimateExitPupilLocation() : 0;
+        var pupilPlaneZ = spherical ? signedPupilDistance : 0;
         var emitters = wavefront.Samples.Select((sample, index) => (sample, index))
             .Where(item => item.sample.Intensity > 0 && item.sample.ImageDirection is { Length: > 0 })
             .Select(item =>
@@ -1807,6 +1803,13 @@ public static partial class DiffractionEngine
                     : FieldAmplitudeFromPower(vectorFields[index].SquaredNorm),
                 VectorField: vectorFields is null ? default : vectorFields[index]);
         }).ToArray();
+        var directions = new HuygensDirectionSupport();
+        foreach (var sample in wavefront.Samples)
+            if ((sample.Intensity > 0 || sample.LaunchIntensity == 0) && sample.ImageDirection is { Length: > 0 } rayDirection)
+                directions.Add(Dot(frame.TangentX, rayDirection), Dot(frame.TangentY, rayDirection));
+        var halfExtent = FocusedHuygensHalfExtent(pupilSampling, wavelengthMillimeters, pupilDistance,
+            pupilDiameter, directions, wavefront.ImageRefractiveIndex,
+            optic.SurfaceGroup.Items[0].MaterialAfter.RefractiveIndex(wavelength.Nanometers), limitingPupilRatio);
         if (!spherical)
         {
             var transmitted = emitters.Where(emitter => emitter.Amplitude > 0 && emitter.Direction.Length > 0);
@@ -1893,13 +1896,58 @@ public static partial class DiffractionEngine
 
     }
 
+    // The finite-cell transfer function depends on the angular bandwidth
+    // in the actual image tangent frame. A common tilt only shifts the
+    // carrier phase, so measure the support about the pupil mean.
+    private struct HuygensDirectionSupport
+    {
+        private int _count;
+        private double _sumX, _sumY, _minX, _maxX, _minY, _maxY;
+
+        public void Add(double x, double y)
+        {
+            if (_count == 0)
+            {
+                _minX = _maxX = x;
+                _minY = _maxY = y;
+            }
+            else
+            {
+                _minX = Math.Min(_minX, x); _maxX = Math.Max(_maxX, x);
+                _minY = Math.Min(_minY, y); _maxY = Math.Max(_maxY, y);
+            }
+            _sumX += x; _sumY += y; _count++;
+        }
+
+        public readonly double Radius
+        {
+            get
+            {
+                if (_count < 2) return 0;
+                var x = _sumX / _count;
+                var y = _sumY / _count;
+                return Math.Max(Math.Max(x - _minX, _maxX - x), Math.Max(y - _minY, _maxY - y));
+            }
+        }
+    }
+
     private static double FocusedHuygensHalfExtent(int pupilSampling, double wavelengthMillimeters,
-        double pupilDistance, double pupilDiameter, double imageIndex, double? limitingPupilRatio = null)
+        double pupilDistance, double pupilDiameter, HuygensDirectionSupport directions,
+        double imageIndex, double objectIndex, double? limitingPupilRatio = null)
     {
         var intervals = pupilSampling >= 8 && pupilSampling % 2 == 0 ? pupilSampling - 2 : pupilSampling - 1;
-        return limitingPupilRatio.HasValue
-            ? .61 * wavelengthMillimeters * limitingPupilRatio.Value * intervals / imageIndex
-            : .61 * wavelengthMillimeters * pupilDistance * intervals / (imageIndex * pupilDiameter);
+        if (limitingPupilRatio.HasValue)
+            return .61 * wavelengthMillimeters * limitingPupilRatio.Value * intervals / imageIndex;
+
+        // The finite grid is specified at launch. Use its object-space
+        // wavelength for both widths, retaining the image index in the
+        // emitter phase. A common index and wavelength scaling cancels.
+        wavelengthMillimeters /= objectIndex;
+        var paraxial = .61 * wavelengthMillimeters * pupilDistance * intervals / pupilDiameter;
+        var radius = directions.Radius;
+        if (!(radius > 0)) return paraxial;
+        var angular = wavelengthMillimeters * intervals / (4 * radius);
+        return Math.Max(paraxial, angular);
     }
 
     private static double HuygensCellSinc(double argument) => Math.Abs(argument) < 1e-8

@@ -16,7 +16,7 @@ internal sealed partial class NonSequentialAnalysisService
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         cancellationToken.ThrowIfCancellationRequested();
         path = Path.GetFullPath(path);
-        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(stream);
         var key = DatabaseCacheKey.Create(path, "", reader.Header.SceneHash, stream.Length,
             reader.Header, reader.BranchCount);

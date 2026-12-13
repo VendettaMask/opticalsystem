@@ -1,0 +1,250 @@
+[
+  {
+    "capture": "native",
+    "case": "original",
+    "dead": 0.005834232514675013,
+    "nativeInput": 9,
+    "detectorHits": 31,
+    "detectorW": 0.05346907549255788,
+    "zrdSHA256": "0082b93df99ee141fbec3038d0569247650036805aef28bec92a60774a86d541",
+    "matchedAfter": {
+      "native": 10,
+      "local": 10,
+      "matched": 10,
+      "total": 115,
+      "pos": 5.740217573269035e-06,
+      "dir": 9.253284133705211e-08,
+      "opl": 7.014919731318514e-06,
+      "power": 1.0416196117440935e-11,
+      "det": 5.740217573269035e-06
+    },
+    "matchedBefore": {
+      "native": 10,
+      "local": 10,
+      "matched": 10,
+      "total": 115,
+      "pos": 5.740217573269035e-06,
+      "dir": 9.253284133705211e-08,
+      "opl": 7.014919731318514e-06,
+      "power": 0.0005705656842735817,
+      "det": 5.740217573269035e-06
+    }
+  },
+  {
+    "capture": "native",
+    "case": "edited",
+    "dead": 0.0013524315962563983,
+    "nativeInput": 5,
+    "detectorHits": 14,
+    "detectorW": 0.03216758858819214,
+    "zrdSHA256": "f88c32d7da2a454b3b76f9cb04cec722e4b295a99a2f3100f727a6b3e0b345c5",
+    "matchedAfter": {
+      "native": 5,
+      "local": 5,
+      "matched": 5,
+      "total": 60,
+      "pos": 7.138997629046714e-06,
+      "dir": 1.7089751071523202e-07,
+      "opl": 6.457982010488195e-06,
+      "power": 8.54409728731631e-12,
+      "det": 4.80464797725233e-06
+    },
+    "matchedBefore": {
+      "native": 5,
+      "local": 5,
+      "matched": 5,
+      "total": 60,
+      "pos": 7.138997629046714e-06,
+      "dir": 1.7089751071523202e-07,
+      "opl": 6.457982010488195e-06,
+      "power": 0.0005704387822186392,
+      "det": 4.80464797725233e-06
+    }
+  },
+  {
+    "capture": "native",
+    "case": "control-original",
+    "dead": 0.0016280484986896738,
+    "nativeInput": 5,
+    "detectorHits": 20,
+    "detectorW": 0.03353032134854883,
+    "zrdSHA256": "575ea4d8e705e3b224253f2f8a05ce31f3b8d8024b6f9eb4010c0c666f7f3cf0",
+    "matchedAfter": {
+      "native": 20,
+      "local": 20,
+      "matched": 20,
+      "total": 299,
+      "pos": 1.679804140675145e-05,
+      "dir": 9.827743033142242e-07,
+      "opl": 2.759807966867811e-05,
+      "power": 5.883824850949626e-11,
+      "det": 1.679804140675145e-05
+    },
+    "matchedBefore": {
+      "native": 20,
+      "local": 34,
+      "matched": 20,
+      "total": 299,
+      "pos": 1.679804140675145e-05,
+      "dir": 9.827743033142242e-07,
+      "opl": 2.759807966867811e-05,
+      "power": 0.0011297974242271804,
+      "det": 1.679804140675145e-05
+    }
+  },
+  {
+    "capture": "native",
+    "case": "control-edited",
+    "dead": 0.0021278275803276593,
+    "nativeInput": 3,
+    "detectorHits": 9,
+    "detectorW": 0.021113040178887606,
+    "zrdSHA256": "5ee8bfa363edc4b2d9d70f2d7085c20203b27b87e4f1b48ce82a876582ace1c0",
+    "matchedAfter": {
+      "native": 9,
+      "local": 12,
+      "matched": 9,
+      "total": 137,
+      "pos": 1.2216828719324724e-05,
+      "dir": 3.0754799701400385e-07,
+      "opl": 1.2743000752379885e-05,
+      "power": 5.0998138004243465e-12,
+      "det": 1.2216828719324724e-05
+    },
+    "matchedBefore": {
+      "native": 9,
+      "local": 18,
+      "matched": 9,
+      "total": 137,
+      "pos": 1.2216828719324724e-05,
+      "dir": 3.0754799701400385e-07,
+      "opl": 1.2743000752379885e-05,
+      "power": 0.0011407165569310707,
+      "det": 1.2216828719324724e-05
+    }
+  },
+  {
+    "capture": "supplemental",
+    "case": "original",
+    "dead": 0.004838872836602343,
+    "nativeInput": 100,
+    "detectorHits": 276,
+    "detectorW": 0.6292126489340399,
+    "zrdSHA256": "badbc7c27afde3131be0e7d20f1389ba28ba3dcd31d251f1fec2984937e6ee80",
+    "matchedAfter": {
+      "native": 126,
+      "local": 126,
+      "matched": 126,
+      "total": 1362,
+      "pos": 1.4044980607061958e-05,
+      "dir": 3.7655766505448786e-07,
+      "opl": 1.661060360902411e-05,
+      "power": 7.402956854300757e-10,
+      "det": 1.2639718997453642e-05
+    },
+    "matchedBefore": {
+      "native": 126,
+      "local": 126,
+      "matched": 126,
+      "total": 1362,
+      "pos": 1.4044980607061958e-05,
+      "dir": 3.7655766505448786e-07,
+      "opl": 1.661060360902411e-05,
+      "power": 0.0005741986489215291,
+      "det": 1.2639718997453642e-05
+    }
+  },
+  {
+    "capture": "supplemental",
+    "case": "edited",
+    "dead": 0.010489420929605295,
+    "nativeInput": 100,
+    "detectorHits": 231,
+    "detectorW": 0.617359239705331,
+    "zrdSHA256": "086d89efb95be4b70fe4d572c5752a5c67b59d1ccb7b34f3a0fd907542f244ad",
+    "matchedAfter": {
+      "native": 116,
+      "local": 116,
+      "matched": 116,
+      "total": 1289,
+      "pos": 3.508482149250369e-05,
+      "dir": 9.956222287454284e-07,
+      "opl": 2.458462586218957e-05,
+      "power": 7.333563912387264e-09,
+      "det": 3.508482149250369e-05
+    },
+    "matchedBefore": {
+      "native": 116,
+      "local": 116,
+      "matched": 116,
+      "total": 1289,
+      "pos": 3.508482149250369e-05,
+      "dir": 9.956222287454284e-07,
+      "opl": 2.458462586218957e-05,
+      "power": 0.0005760133030116091,
+      "det": 3.508482149250369e-05
+    }
+  },
+  {
+    "capture": "supplemental",
+    "case": "control-original",
+    "dead": 0.0036164462185322285,
+    "nativeInput": 100,
+    "detectorHits": 385,
+    "detectorW": 0.6732836825819276,
+    "zrdSHA256": "fab4451403a03c3a3e2060cdbc09d48c713099213f2ebe861c34149924b11941",
+    "matchedAfter": {
+      "native": 385,
+      "local": 386,
+      "matched": 385,
+      "total": 5812,
+      "pos": 2.4212068627925863e-05,
+      "dir": 1.2199762269172216e-06,
+      "opl": 2.244529434847209e-05,
+      "power": 3.2226522232031707e-09,
+      "det": 2.034800662409353e-05
+    },
+    "matchedBefore": {
+      "native": 385,
+      "local": 636,
+      "matched": 385,
+      "total": 5812,
+      "pos": 2.4212068627925863e-05,
+      "dir": 1.2199762269172216e-06,
+      "opl": 2.244529434847209e-05,
+      "power": 0.0011469105530987943,
+      "det": 2.034800662409353e-05
+    }
+  },
+  {
+    "capture": "supplemental",
+    "case": "control-edited",
+    "dead": 0.0023610850459817047,
+    "nativeInput": 100,
+    "detectorHits": 432,
+    "detectorW": 0.6635202636098428,
+    "zrdSHA256": "2bff4e531f1bf7b95f62dde33a0b942ded0cebc9b371796c6af673f1f1714b90",
+    "matchedAfter": {
+      "native": 432,
+      "local": 432,
+      "matched": 432,
+      "total": 6314,
+      "pos": 2.544003938560358e-05,
+      "dir": 1.2546713841270873e-06,
+      "opl": 3.148428197619069e-05,
+      "power": 3.961844297073469e-09,
+      "det": 2.370288017683464e-05
+    },
+    "matchedBefore": {
+      "native": 432,
+      "local": 660,
+      "matched": 432,
+      "total": 6314,
+      "pos": 2.544003938560358e-05,
+      "dir": 1.2546713841270873e-06,
+      "opl": 3.148428197619069e-05,
+      "power": 0.0011507265974260274,
+      "det": 2.370288017683464e-05
+    }
+  }
+]

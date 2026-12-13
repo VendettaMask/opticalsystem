@@ -1,0 +1,48 @@
+{
+  "version": [
+    26,
+    1
+  ],
+  "file": "led_model.ZMX",
+  "sha": "4bd31577ec3ffd4def9fd8f1f87158cee3b1d930ecb8decbdad8ded55ef3ace1",
+  "properties": {
+    "GlueDistanceInLensUnits": 1e-06,
+    "MaximumIntersectionsPerRay": 100,
+    "MaximumNestedTouchingObjects": 10,
+    "MaximumSegmentsPerRay": 5000,
+    "MaximumSourceFileRaysInMemory": 1000000,
+    "MinimumAbsoluteRayIntensity": 0.0,
+    "MinimumRelativeRayIntensity": 1e-06,
+    "MissedRayDrawDistanceInLensUnits": 0.0,
+    "RetraceSourceRaysUponFileOpen": true,
+    "SimpleRaySplitting": false
+  },
+  "measurement": {
+    "key": "fields",
+    "count": 1000000,
+    "errorPower": 0.006815458944466194,
+    "threshold": 6.179001497824252e-06,
+    "progress": 100,
+    "sourcePower": 10.0,
+    "ignoreErrors": true,
+    "saveRays": true,
+    "filter": "",
+    "success": true,
+    "error": "None",
+    "seconds": 7.129605000001902,
+    "size": 4454243208,
+    "head": [
+      2005,
+      5000,
+      10
+    ],
+    "detectorPower": 9.555713222476525
+  },
+  "summary": {
+    "rayCount": 1000000,
+    "segments": 18542680,
+    "seconds": 2.5395449999996345,
+    "errorCount": 3104,
+    "errorPower": 0.006815459622846864
+  }
+}

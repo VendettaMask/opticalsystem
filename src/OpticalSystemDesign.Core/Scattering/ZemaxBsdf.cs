@@ -159,6 +159,10 @@ internal sealed class ZemaxBsdfDistribution : IMeasuredBsdfDistribution
     {
         var input = Inputs(c); var d = BsdfContext.Unit(direction); var muNormal = Dot(d, c.SurfaceNormal);
         if (_definition.Transmission ? muNormal >= 0 : muNormal <= 0) return 0;
+        return Interpolate(c, d, input);
+    }
+    private double Interpolate(BsdfContext c, Vector3D d, Weighted[] input)
+    {
         double sum = 0;
         foreach (var w in input)
         {
@@ -167,16 +171,83 @@ internal sealed class ZemaxBsdfDistribution : IMeasuredBsdfDistribution
         }
         return sum;
     }
+    // Native NSC importance rays are drawn independently of the BSDF. They use
+    // the absolute measured ordinate for the angular bin, not the continuous
+    // distribution normalized to TIS that generates ordinary scattered rays.
+    internal double TargetReflection(BsdfContext context, Vector3D direction)
+    {
+        if (_fixed || _definition.Transmission)
+            throw new NotSupportedException("目标球表格仅支持相对入射平面的反射数据。");
+        var total = 0d;
+        foreach (var input in Inputs(context))
+        {
+            var frame = Frame(context, input.Slice);
+            var mu = Math.Clamp(Dot(direction, frame.S), -1, 1);
+            var phi = Math.Atan2(Dot(direction, frame.F), Dot(direction, frame.E));
+            if (phi < 0) phi += 2 * Math.PI;
+            total += input.Weight * input.Slice.AngularBin(mu, phi);
+        }
+        return total;
+    }
+
+    // An ordinary NSC mirror samples projected power per steradian. Keep the
+    // absolute table and the target-ray lookup on the original, unprojected grid.
+    internal sealed class MirrorReflection
+    {
+        private readonly ZemaxBsdfDistribution _grid;
+        private readonly BsdfContext _context;
+        private readonly Weighted[] _input;
+        public double Energy { get; }
+        public MirrorReflection(ZemaxBsdfDistribution grid, BsdfContext context)
+        {
+            if (grid._fixed || grid._definition.Transmission)
+                throw new NotSupportedException("逐镜面投影需要相对入射平面的反射数据。");
+            _grid = grid;
+            _context = context;
+            _input = grid.Inputs(context);
+            for (int i = 0; i < _input.Length; i++)
+            {
+                var w = _input[i];
+                _input[i] = new(w.Slice.MirrorProjection, w.Weight);
+                Energy += w.Weight * w.Slice.Energy;
+            }
+        }
+        public double Pdf(Vector3D direction)
+        {
+            var d = BsdfContext.Unit(direction);
+            var cosine = Dot(d, _context.SurfaceNormal);
+            if (cosine <= 0) return 0;
+            return Energy == 0 ? cosine / Math.PI : _grid.Interpolate(_context, d, _input) / Energy;
+        }
+        public BsdfSample Sample(double u1, double u2, Random? stream = null)
+        {
+            if (!Finite(u1, 0, Math.BitDecrement(1d)) || !Finite(u2, 0, Math.BitDecrement(1d))) throw new ArgumentOutOfRangeException(nameof(u1));
+            if (Energy == 0) return new LambertianReflectionBsdf(0).Sample(_context, u1, u2);
+            var d = _grid.SampleDirection(_context, _input, Energy, u1, u2, stream);
+            var cosine = Dot(d, _context.SurfaceNormal);
+            var pdf = Pdf(d);
+            if (cosine <= 0 || !(pdf > 0) || !double.IsFinite(pdf))
+                throw new InvalidDataException("表格镜面的投影采样超出可见半球或有效分布。");
+            return new(d, Energy * pdf / cosine, pdf, BsdfLobe.DiffuseReflection);
+        }
+    }
+
     public BsdfSample Sample(MeasuredBsdf model, BsdfContext c, double u1, double u2)
     {
         if (!Finite(u1, 0, Math.BitDecrement(1d)) || !Finite(u2, 0, Math.BitDecrement(1d))) throw new ArgumentOutOfRangeException(nameof(u1));
         var input = Inputs(c); var total = input.Sum(w => w.Weight * w.Slice.Energy); if (total == 0) return new LambertianReflectionBsdf(0).Sample(c, u1, u2);
+        var d = SampleDirection(c, input, total, u1, u2, null);
+        return new(d, model.Evaluate(c, d), model.Pdf(c, d), _definition.Transmission ? BsdfLobe.DiffuseTransmission : BsdfLobe.DiffuseReflection);
+    }
+
+    private Vector3D SampleDirection(BsdfContext c, Weighted[] input, double total, double u1, double u2, Random? stream)
+    {
         u1 = Math.Clamp(u1, 5.551115123125783e-17, Math.BitDecrement(1d)); var target = u1 * total; var selected = input.Last(w => w.Weight * w.Slice.Energy > 0);
         double before = 0;
         foreach (var w in input) { var mass = w.Weight * w.Slice.Energy; if (mass > 0 && target < before + mass) { selected = w; break; } before += mass; }
-        var (mu, phi) = selected.Slice.Sample(Math.Clamp((target - before) / (selected.Weight * selected.Slice.Energy), 0, Math.BitDecrement(1d)), u2);
-        var f = Frame(c, selected.Slice); var r = Math.Sqrt(Math.Max(0, 1 - mu * mu)); var d = BsdfContext.Unit(f.S * mu + f.E * (r * Math.Cos(phi)) + f.F * (r * Math.Sin(phi)));
-        return new(d, model.Evaluate(c, d), model.Pdf(c, d), _definition.Transmission ? BsdfLobe.DiffuseTransmission : BsdfLobe.DiffuseReflection);
+        var (mu, phi) = selected.Slice.Sample(Math.Clamp((target - before) / (selected.Weight * selected.Slice.Energy), 0, Math.BitDecrement(1d)), u2, stream);
+        var f = Frame(c, selected.Slice); var r = Math.Sqrt(Math.Max(0, 1 - mu * mu));
+        return BsdfContext.Unit(f.S * mu + f.E * (r * Math.Cos(phi)) + f.F * (r * Math.Sin(phi)));
     }
 
     private sealed class Slice
@@ -188,6 +259,8 @@ internal sealed class ZemaxBsdfDistribution : IMeasuredBsdfDistribution
         public double SinTheta { get; }
         public double[] Mus => _mu; public double[] Phis => _phi;
         public double RawIntegral => _integral;
+        private Slice? _mirror;
+        public Slice MirrorProjection => LazyInitializer.EnsureInitialized(ref _mirror, () => new Slice(this));
         private readonly double[] _mu, _phi, _values; private readonly Cell[] _cells; private readonly double[] _cdf; private readonly double _integral;
         public Slice(MeasuredBsdfPoint[] nodes, double energy, double incidentCosine, bool transmission)
         {
@@ -202,15 +275,37 @@ internal sealed class ZemaxBsdfDistribution : IMeasuredBsdfDistribution
                 if (_phi[0] == 0 && _phi[^1] == 2 * Math.PI && !MeasuredBsdfGrid.Close(_values[i * _phi.Length], _values[(i + 1) * _phi.Length - 1])) throw new InvalidDataException("Zemax 出射方位接缝不一致。");
                 if (Math.Abs(_mu[i]) == 1) for (var p = 1; p < _phi.Length; p++) if (!MeasuredBsdfGrid.Close(_values[i * _phi.Length], _values[i * _phi.Length + p])) throw new InvalidDataException("Zemax 镜面中心极点不唯一。");
             }
+            (_cells, _cdf, _integral) = BuildCells(projected: false);
+        }
+        private Slice(Slice source)
+        {
+            Energy = source.Energy; IncidentCosine = source.IncidentCosine; Rotation = source.Rotation;
+            CosTheta = source.CosTheta; SinTheta = source.SinTheta;
+            _mu = source._mu; _phi = source._phi;
+            _values = new double[source._values.Length];
+            for (int m = 0; m < _mu.Length; m++)
+            {
+                var radial = Math.Sqrt(Math.Max(0, 1 - _mu[m] * _mu[m]));
+                for (int p = 0; p < _phi.Length; p++)
+                {
+                    var cosine = CosTheta * _mu[m] + SinTheta * radial * Math.Cos(_phi[p]);
+                    var index = m * _phi.Length + p;
+                    _values[index] = source._values[index] * Math.Max(0, cosine);
+                }
+            }
+            (_cells, _cdf, _integral) = BuildCells(projected: true);
+        }
+        private (Cell[], double[], double) BuildCells(bool projected)
+        {
             var cells = new List<Cell>(); var cdf = new List<double>(); double sum = 0;
             for (var m = 0; m < _mu.Length - 1; m++) for (var p = 0; p < _phi.Length - 1; p++)
             {
                 ComputationCancellation.ThrowIfCancellationRequested(); var at = m * _phi.Length + p;
-                var cell = new Cell(_mu[m], _mu[m + 1], _phi[p], _phi[p + 1], _values[at], _values[at + 1], _values[at + _phi.Length], _values[at + _phi.Length + 1], CosTheta, SinTheta);
+                var cell = new Cell(_mu[m], _mu[m + 1], _phi[p], _phi[p + 1], _values[at], _values[at + 1], _values[at + _phi.Length], _values[at + _phi.Length + 1], CosTheta, SinTheta, projected);
                 if (cell.Mass > 0) { sum += cell.Mass; cells.Add(cell); cdf.Add(sum); }
             }
-            _cells = cells.ToArray(); _cdf = cdf.ToArray(); _integral = sum;
-            if (!double.IsFinite(sum) || sum <= 0 && energy > 0) throw new InvalidDataException("Zemax 非零 TIS 没有有效出射半球分布。");
+            if (!double.IsFinite(sum) || sum <= 0 && Energy > 0) throw new InvalidDataException("Zemax 非零 TIS 没有有效出射半球分布。");
+            return (cells.ToArray(), cdf.ToArray(), sum);
         }
         public bool Same(Slice b) => MeasuredBsdfGrid.Close(Energy, b.Energy) && _mu.SequenceEqual(b._mu) && _phi.SequenceEqual(b._phi) && _values.Zip(b._values).All(v => MeasuredBsdfGrid.Close(v.First, v.Second));
         public double NormalValue(double mu, double phi, bool transmission)
@@ -225,22 +320,41 @@ internal sealed class ZemaxBsdfDistribution : IMeasuredBsdfDistribution
                 + (At(m.High, p.Low) * (1 - p.T) + At(m.High, p.High) * p.T) * m.T;
             return v * Energy / _integral;
         }
-        public (double Mu, double Phi) Sample(double u, double v)
+        public double AngularBin(double mu, double phi)
+        {
+            // In the NSC target lookup the last measured degree owns its
+            // half-degree boundary. It is not a constant tail to 180 degrees.
+            var theta = Math.Acos(mu);
+            const double halfDegree = Math.PI / 360;
+            if (Energy == 0 || theta > Math.Acos(_mu[0]) + halfDegree ||
+                theta < Math.Acos(_mu[^1]) - halfDegree || phi < _phi[0] || phi > _phi[^1]) return 0;
+            var m = MeasuredBsdfGrid.Bracket(_mu, Math.Clamp(mu, _mu[0], _mu[^1]));
+            var p = MeasuredBsdfGrid.Bracket(_phi, Math.Clamp(phi, _phi[0], _phi[^1]));
+            // Boundaries bisect angles, not their cosines. Do not quantize
+            // the individual ray angle or interpolate a second TIS factor.
+            var radial = theta < .5 * (Math.Acos(_mu[m.Low]) + Math.Acos(_mu[m.High])) ? m.High : m.Low;
+            var azimuth = p.T > .5 ? p.High : p.Low;
+            return _values[radial * _phi.Length + azimuth];
+        }
+        public (double Mu, double Phi) Sample(double u, double v, Random? stream)
         {
             var target = Math.Clamp(u, 5.551115123125783e-17, Math.BitDecrement(1d)) * _integral;
             var i = Array.BinarySearch(_cdf, target); if (i < 0) i = ~i; i = Math.Min(i, _cdf.Length - 1);
-            return _cells[i].Sample(target - (i == 0 ? 0 : _cdf[i - 1]), v);
+            return stream is null ? _cells[i].Sample(target - (i == 0 ? 0 : _cdf[i - 1]), v)
+                : _cells[i].SampleStream(stream, v);
         }
     }
 
     // The physical cosine is A*mu+B*sqrt(1-mu²)*cos(phi). Integrate its positive region analytically in phi.
     private sealed class Cell
     {
+        private readonly bool _projected;
         private readonly double _lo, _hi, _p0, _p1, _v00, _v01, _v10, _v11, _a, _b, _scale;
         private readonly double[] _cuts;
         public double Mass { get; }
-        public Cell(double lo, double hi, double p0, double p1, double v00, double v01, double v10, double v11, double a, double b)
+        public Cell(double lo, double hi, double p0, double p1, double v00, double v01, double v10, double v11, double a, double b, bool projected)
         {
+            _projected = projected;
             (_lo, _hi, _p0, _p1, _v00, _v01, _v10, _v11, _a, _b) = (lo, hi, p0, p1, v00, v01, v10, v11, a, b);
             _scale = Math.Max(Math.Max(v00, v01), Math.Max(v10, v11));
             var cuts = new List<double> { lo, hi };
@@ -264,7 +378,9 @@ internal sealed class ZemaxBsdfDistribution : IMeasuredBsdfDistribution
             foreach (var (l, h) in intervals)
             {
                 var width = h - l; var fl = left + slope * (l - _p0);
-                sum += c * (fl * width + slope * width * width / 2)
+                var linear = fl * width + slope * width * width / 2;
+                if (_projected) { sum += linear; continue; }
+                sum += c * linear
                     + d * (fl * (Math.Sin(h) - Math.Sin(l)) + slope * (width * Math.Sin(h) + Math.Cos(h) - Math.Cos(l)));
             }
             return Math.Max(0, sum);
@@ -277,20 +393,51 @@ internal sealed class ZemaxBsdfDistribution : IMeasuredBsdfDistribution
             {
                 // Integrate in radial angle: the sin(theta) Jacobian removes the square-root endpoint singularity in mu.
                 var l = Math.Acos(cuts[k + 1]); var h = Math.Acos(cuts[k]); var m = (l + h) / 2;
+                var tolerance = Math.Max(1e-300, _scale * (_p1 - _p0) * (cuts[k + 1] - cuts[k]) * 2e-11);
+                if (_projected)
+                {
+                    // The visible azimuth interval can open as sqrt(theta - theta0).
+                    // A cubic change of variable has zero slope at both angular cuts.
+                    var mid = ProjectedMass(.5, l, h - l);
+                    sum += Refine(0, 1, 0, mid, 0, 4 * mid / 6, tolerance, 18, l, h - l);
+                    continue;
+                }
                 var fl = ThetaMass(l); var fm = ThetaMass(m); var fh = ThetaMass(h); var whole = (h - l) * (fl + 4 * fm + fh) / 6;
-                sum += Refine(l, h, fl, fm, fh, whole, Math.Max(1e-300, _scale * (_p1 - _p0) * (cuts[k + 1] - cuts[k]) * 2e-11), 18);
+                sum += Refine(l, h, fl, fm, fh, whole, tolerance, 18);
             }
             return Math.Max(0, sum);
         }
         private double ThetaMass(double theta) => PhiMass(Math.Cos(theta), _p1) * Math.Sin(theta);
-        private double Refine(double l, double h, double fl, double fm, double fh, double whole, double tolerance, int depth)
+        private double ProjectedMass(double u, double start, double span) =>
+            ThetaMass(start + span * u * u * (3 - 2 * u)) * (6 * span * u * (1 - u));
+        private double Refine(double l, double h, double fl, double fm, double fh, double whole, double tolerance, int depth,
+            double start = 0, double span = 0)
         {
-            var m = (l + h) / 2; var f1 = ThetaMass((l + m) / 2); var f2 = ThetaMass((m + h) / 2);
+            double At(double u) => _projected ? ProjectedMass(u, start, span) : ThetaMass(u);
+            var m = (l + h) / 2; var f1 = At((l + m) / 2); var f2 = At((m + h) / 2);
             var a = (m - l) * (fl + 4 * f1 + fm) / 6; var b = (h - m) * (fm + 4 * f2 + fh) / 6; var delta = a + b - whole;
             if (Math.Abs(delta) <= 15 * tolerance) return a + b + delta / 15;
             if (depth == 0) throw new InvalidDataException("Zemax 投影积分未收敛，不能生成不可靠 PDF。");
-            return Refine(l, m, fl, f1, fm, a, tolerance / 2, depth - 1) + Refine(m, h, fm, f2, fh, b, tolerance / 2, depth - 1);
+            return Refine(l, m, fl, f1, fm, a, tolerance / 2, depth - 1, start, span) + Refine(m, h, fm, f2, fh, b, tolerance / 2, depth - 1, start, span);
         }
+        // Cell selection still uses the integrated, hemisphere-clipped CDF. Inside
+        // that cell a bilinear value is bounded by its largest corner, and the
+        // projected cosine is at most one. Keep the exact inverse as a fallback
+        // for narrow slivers so there is no ray loss or grazing-angle cutoff.
+        public (double Mu, double Phi) SampleStream(Random stream, double u)
+        {
+            for (var attempt = 0; attempt < 32; attempt++, u = stream.NextDouble())
+            {
+                var v = stream.NextDouble();
+                var mu = _lo + (_hi - _lo) * u;
+                var phi = _p0 + (_p1 - _p0) * v;
+                var cosine = _a * mu + _b * Math.Sqrt(Math.Max(0, 1 - mu * mu)) * Math.Cos(phi);
+                var value = (1 - u) * ((1 - v) * _v00 + v * _v01) + u * ((1 - v) * _v10 + v * _v11);
+                if (cosine > 0 && stream.NextDouble() * _scale < (_projected ? value : value * cosine)) return (mu, phi);
+            }
+            return Sample(stream.NextDouble() * Mass, stream.NextDouble());
+        }
+
         public (double Mu, double Phi) Sample(double mass, double v)
         {
             var low = _lo; var high = _hi; var mu = low + (high - low) * Math.Clamp(mass / Mass, 1e-12, 1 - 1e-12);

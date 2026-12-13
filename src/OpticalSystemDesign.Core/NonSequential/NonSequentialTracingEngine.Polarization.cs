@@ -32,7 +32,8 @@ public sealed partial class NonSequentialDocumentTracer
 
     private static (NonSequentialFieldState? R, NonSequentialFieldState? T, double Reflection, double Transmission) InterfaceFields(
         BranchState state, Vector3D normal, Vector3D reflection, Vector3D transmission, IMaterial before, IMaterial after,
-        bool tir, ICoatingModel? coating = null, bool reverse = false, double? idealTransmission = null)
+        bool tir, ICoatingModel? coating = null, bool reverse = false, double? idealTransmission = null, bool realFilmPorts = false,
+        bool zeroPhaseTable = false)
     {
         if (state.Field is not { } field) throw new InvalidOperationException("Missing polarization state.");
         var wave = state.Ray.WavelengthNanometers; var n1 = before.RefractiveIndex(wave); var n2 = after.RefractiveIndex(wave);
@@ -45,7 +46,7 @@ public sealed partial class NonSequentialDocumentTracer
         {
             // IDEAL convention: zero transmission phase, reflection changes sign
             // on the lower-to-higher-index boundary. The p basis reverses on reflection.
-            var amplitude = (n1 > n2 ? 1 : -1) * Math.Sqrt(1 - transmittance);
+            var amplitude = (zeroPhaseTable || n1 > n2 ? 1 : -1) * Math.Sqrt(1 - transmittance);
             rs = amplitude; rp = -amplitude; ts = tp = Math.Sqrt(transmittance);
         }
         else if (coating is null or NoneCoatingModel)
@@ -62,6 +63,11 @@ public sealed partial class NonSequentialDocumentTracer
         }
         else if (coating is CoherentMultilayerCoating film)
         {
+            // Tabulated transparent NSC glasses supply bulk extinction separately.
+            // The lossless exterior ports of an imported dielectric stack use the
+            // real ray indices. Keep the original propagation loss on every segment.
+            if (realFilmPorts)
+                context = context with { ExtinctionCoefficientBefore = 0, ExtinctionCoefficientAfter = 0 };
             if (reverse) film = new(film.Layers.Reverse());
             var r = film.EvaluateJones(context with { IsReflective = true }); rs = r.S; rp = r.P;
             var t = tir ? new CoatingJonesPower(Complex.Zero, Complex.Zero) : film.EvaluateJones(context); ts = t.S; tp = t.P;
@@ -70,6 +76,10 @@ public sealed partial class NonSequentialDocumentTracer
         var rState = field.Apply(state.Ray.Direction, reflection, normal, rs, rp);
         var tState = tir ? (State: field, Fraction: 0d) : field.Apply(state.Ray.Direction, transmission, normal, ts, tp);
         if (rState.Fraction + tState.Fraction > 1 + 1e-10) throw new ArithmeticException("Non-passive polarized boundary.");
+        // The table is lossless and identical in both polarizations. In particular
+        // its endpoints must not become spurious split branches from basis roundoff.
+        if (zeroPhaseTable && idealTransmission is { } tPower && !tir)
+            return (rState.State, tState.State, 1 - tPower, tPower);
         return (rState.State, tState.State, rState.Fraction, tState.Fraction);
     }
 }

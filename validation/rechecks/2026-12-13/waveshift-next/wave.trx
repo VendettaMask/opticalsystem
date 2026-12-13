@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="592739ad-a539-41c1-a2fe-14f783ccbd8c" name="allen@DESKTOP-SET3SNR 2026-12-13 21:39:30" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T21:39:30.2707594+08:00" queuing="2026-12-13T21:39:30.2707603+08:00" start="2026-12-13T21:39:15.4559256+08:00" finish="2026-12-13T21:39:41.2448075+08:00" />
+  <TestSettings name="default" id="f5322493-9e67-473f-9313-c51d7d76fa60">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-13_21_39_30" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="92874511-6c57-4fd3-ac72-6fdee48bd999" testId="2f770f70-a110-fadc-f7dc-259f74b42ca0" testName="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.VolumeEventsRetainTheMediumPowerPhaseSeedAndDatabaseReplay(polarization: True, coherent: False)" computerName="DESKTOP-SET3SNR" duration="00:00:02.1352663" startTime="2026-12-13T21:39:28.7211896+08:00" endTime="2026-12-13T21:39:30.7762567+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="92874511-6c57-4fd3-ac72-6fdee48bd999" />
+    <UnitTestResult executionId="db926ee5-6bf8-4ab3-83cc-8bb4cda807a1" testId="e7e6233f-edcd-54e0-3f69-d1ca4c6e8f1d" testName="OpticalSystemDesign.Tests.NonSequentialPowerComparisonTests.RejectPartialCoherentOrSplitPaths" computerName="DESKTOP-SET3SNR" duration="00:00:00.0119567" startTime="2026-12-13T21:39:29.3815393+08:00" endTime="2026-12-13T21:39:29.3816534+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="db926ee5-6bf8-4ab3-83cc-8bb4cda807a1" />
+    <UnitTestResult executionId="1de85e49-f107-41fb-9d21-6570677885ed" testId="7b7d469b-5412-abe5-11b1-7c09250eb8ea" testName="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.UnverifiedCoatingNeverBecomesBareGlass(from: &quot;ANGL 0&quot;, to: &quot;ANGL 60&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0121581" startTime="2026-12-13T21:39:41.1016688+08:00" endTime="2026-12-13T21:39:41.1138004+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1de85e49-f107-41fb-9d21-6570677885ed" />
+    <UnitTestResult executionId="465c78d1-cdb7-4996-9190-d63552660a48" testId="cfaeabc8-4d72-5711-db95-7acdc0de421e" testName="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.EditorRoundTripPreservesSourceModeShiftFaceAndGeometry" computerName="DESKTOP-SET3SNR" duration="00:00:07.7622983" startTime="2026-12-13T21:39:33.0458462+08:00" endTime="2026-12-13T21:39:40.8178218+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="465c78d1-cdb7-4996-9190-d63552660a48">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Sequence contains no matching element</Message>
+          <StackTrace>   at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.&lt;EditorRoundTripPreservesSourceModeShiftFaceAndGeometry&gt;g__Field|4_3(String key, &lt;&gt;c__DisplayClass4_0&amp;) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialWavelengthShiftTests.cs:line 132&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.&lt;&gt;c.&lt;&lt;EditorRoundTripPreservesSourceModeShiftFaceAndGeometry&gt;b__4_0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialWavelengthShiftTests.cs:line 104&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.EditorRoundTripPreservesSourceModeShiftFaceAndGeometry() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialWavelengthShiftTests.cs:line 91&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e66a7fa7-0992-4eec-9577-7a79fb094614" testId="68332a2d-9bdc-7814-5a94-97a2ec3a85df" testName="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.NativeModeControlsFreeFlightAndEachConversionConservesPhotons(mode: Never)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0808011" startTime="2026-12-13T21:39:40.8242722+08:00" endTime="2026-12-13T21:39:40.8984535+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e66a7fa7-0992-4eec-9577-7a79fb094614" />
+    <UnitTestResult executionId="1daaf7f5-fcbb-462e-ac0a-a8df94a2552e" testId="859b1b79-81ed-ac20-038e-0bacd546dde3" testName="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.UnverifiedCoatingNeverBecomesBareGlass(from: &quot;1 1 0 0&quot;, to: &quot;1 0 0 0&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0194425" startTime="2026-12-13T21:39:41.0650595+08:00" endTime="2026-12-13T21:39:41.0843661+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1daaf7f5-fcbb-462e-ac0a-a8df94a2552e" />
+    <UnitTestResult executionId="732ce606-ecae-40fb-b022-f6c404228fe4" testId="b82c6e9d-21af-7b99-d399-dae5bec2c1fa" testName="OpticalSystemDesign.Tests.NonSequentialPowerComparisonTests.LedComparisonUsesLocalFlightsAndPreservesPhysicalFlux" computerName="DESKTOP-SET3SNR" duration="00:00:00.7063916" startTime="2026-12-13T21:39:28.7233153+08:00" endTime="2026-12-13T21:39:29.3505669+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="732ce606-ecae-40fb-b022-f6c404228fe4" />
+    <UnitTestResult executionId="55e7e5cf-6248-48dc-a49a-27597184aa67" testId="2343ff95-37ab-bded-26bd-86c56f68eada" testName="OpticalSystemDesign.Tests.NonSequentialBulkAbsorptionSwitchTests.BulkPowerIsIndependentOfInterfacePowerAndKeepsTheExactPhysicalPathOnReopen(absorb: False, expected: 1)" computerName="DESKTOP-SET3SNR" duration="00:00:01.0685704" startTime="2026-12-13T21:39:28.7234761+08:00" endTime="2026-12-13T21:39:29.7207142+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="55e7e5cf-6248-48dc-a49a-27597184aa67" />
+    <UnitTestResult executionId="9a748a89-3d1e-41db-b145-b048873ef32d" testId="61b6dc2b-4f86-1fef-b588-1f1e0792bfd8" testName="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.InvalidPhysicalSettingsRemainRejected(path: 1, angle: -1)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0012585" startTime="2026-12-13T21:39:32.9900007+08:00" endTime="2026-12-13T21:39:32.9911384+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9a748a89-3d1e-41db-b145-b048873ef32d" />
+    <UnitTestResult executionId="5af21a81-0869-4dd5-b512-15cc166bf439" testId="66a47349-831e-3fa3-224b-61cae30bfd9e" testName="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.NativeModeControlsFreeFlightAndEachConversionConservesPhotons(mode: Many)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0767831" startTime="2026-12-13T21:39:40.9675399+08:00" endTime="2026-12-13T21:39:41.0442699+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5af21a81-0869-4dd5-b512-15cc166bf439" />
+    <UnitTestResult executionId="48569b48-8099-409c-990b-06bf8ffc0e8b" testId="1184364b-2e3c-d85a-765e-cd4b498fb3c1" testName="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.ScalarTracingStillAttenuatesAbsorbingMediaWithoutEnablingPolarization" computerName="DESKTOP-SET3SNR" duration="00:00:00.0383568" startTime="2026-12-13T21:39:32.9522828+08:00" endTime="2026-12-13T21:39:32.9897307+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="48569b48-8099-409c-990b-06bf8ffc0e8b" />
+    <UnitTestResult executionId="e1230798-22e6-48b9-a726-66625a079756" testId="b157a290-f34e-3a65-9dee-febf2d901b8f" testName="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.VolumeEventsRetainTheMediumPowerPhaseSeedAndDatabaseReplay(polarization: False, coherent: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.6166101" startTime="2026-12-13T21:39:30.7767412+08:00" endTime="2026-12-13T21:39:31.3931226+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e1230798-22e6-48b9-a726-66625a079756" />
+    <UnitTestResult executionId="6ad73858-948a-4bd1-a331-574b22b13e0e" testId="045282c9-ba29-390b-cd54-77fd948ad8d8" testName="OpticalSystemDesign.Tests.NonSequentialPowerComparisonTests.ComponentComparisonMatchesEveryNativePixelWithoutChangingPhysicalDetector" computerName="DESKTOP-SET3SNR" duration="00:00:00.0578373" startTime="2026-12-13T21:39:29.3827427+08:00" endTime="2026-12-13T21:39:29.4206873+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6ad73858-948a-4bd1-a331-574b22b13e0e" />
+    <UnitTestResult executionId="ba09d612-9f04-4a37-a15c-6df624850635" testId="32c69384-2b64-4086-ba42-a4ced783c568" testName="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.InvalidPhysicalSettingsRemainRejected(path: 1, angle: 181)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0005305" startTime="2026-12-13T21:39:32.9913118+08:00" endTime="2026-12-13T21:39:32.9917461+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba09d612-9f04-4a37-a15c-6df624850635" />
+    <UnitTestResult executionId="9540d490-891e-4bd2-bc69-fb8415fe8a48" testId="4fa47e89-4732-67f3-d43e-051a3b71891d" testName="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.VolumeEventsRetainTheMediumPowerPhaseSeedAndDatabaseReplay(polarization: True, coherent: True)" computerName="DESKTOP-SET3SNR" duration="00:00:01.5571100" startTime="2026-12-13T21:39:31.3934762+08:00" endTime="2026-12-13T21:39:32.9509814+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9540d490-891e-4bd2-bc69-fb8415fe8a48" />
+    <UnitTestResult executionId="c53ba9fa-d041-4d7e-85d9-0d9f13bdc33a" testId="e38648e5-eaba-48bb-b37e-0a00d93ffb87" testName="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.NativeModeControlsFreeFlightAndEachConversionConservesPhotons(mode: Once)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0685589" startTime="2026-12-13T21:39:40.8987878+08:00" endTime="2026-12-13T21:39:40.9672231+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c53ba9fa-d041-4d7e-85d9-0d9f13bdc33a" />
+    <UnitTestResult executionId="5874aa70-02af-4a12-84ba-23047e9e3b57" testId="cc800947-cdab-86ff-5c01-f34789df4190" testName="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.UnverifiedCoatingNeverBecomesBareGlass(from: &quot;0.65&quot;, to: &quot;0.64&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0169711" startTime="2026-12-13T21:39:41.0845741+08:00" endTime="2026-12-13T21:39:41.1014909+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5874aa70-02af-4a12-84ba-23047e9e3b57" />
+    <UnitTestResult executionId="d3c85634-e52e-425d-b90a-b1a16bf5c2fe" testId="b3477fe1-4db4-cd75-5997-22d88d4ab66b" testName="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.UnverifiedCoatingNeverBecomesBareGlass(from: &quot;1 1 0 0&quot;, to: &quot;1 1 1 1&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0201751" startTime="2026-12-13T21:39:41.0445939+08:00" endTime="2026-12-13T21:39:41.0647751+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d3c85634-e52e-425d-b90a-b1a16bf5c2fe" />
+    <UnitTestResult executionId="58800ea6-af85-4d49-89dc-c5c90d7f88f2" testId="4c9966d5-7401-a448-6cf7-fa65050e1a51" testName="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.InvalidPhysicalSettingsRemainRejected(path: 0, angle: 30)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000613" startTime="2026-12-13T21:39:32.9918557+08:00" endTime="2026-12-13T21:39:32.9918827+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="58800ea6-af85-4d49-89dc-c5c90d7f88f2" />
+    <UnitTestResult executionId="4eb838f2-6462-4557-88e9-7b69e7bb1fc6" testId="bf0d7598-f167-c849-442b-6e809dce0a38" testName="OpticalSystemDesign.Tests.NonSequentialBulkAbsorptionSwitchTests.BulkPowerIsIndependentOfInterfacePowerAndKeepsTheExactPhysicalPathOnReopen(absorb: True, expected: 0.5)" computerName="DESKTOP-SET3SNR" duration="00:00:00.1539347" startTime="2026-12-13T21:39:29.7226043+08:00" endTime="2026-12-13T21:39:29.9264471+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4eb838f2-6462-4557-88e9-7b69e7bb1fc6" />
+    <UnitTestResult executionId="e6de1559-4bf6-4972-87f0-19ce4fde5f82" testId="10135af4-a0c0-a3de-5908-8efe08f88868" testName="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.FreeFlightsFollowTheExponentialLawAndSolidAngleCone" computerName="DESKTOP-SET3SNR" duration="00:00:00.0517392" startTime="2026-12-13T21:39:32.9919523+08:00" endTime="2026-12-13T21:39:33.0438230+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6de1559-4bf6-4972-87f0-19ce4fde5f82" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.NativeModeControlsFreeFlightAndEachConversionConservesPhotons(mode: Many)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="66a47349-831e-3fa3-224b-61cae30bfd9e">
+      <Execution id="5af21a81-0869-4dd5-b512-15cc166bf439" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests" name="NativeModeControlsFreeFlightAndEachConversionConservesPhotons" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.VolumeEventsRetainTheMediumPowerPhaseSeedAndDatabaseReplay(polarization: False, coherent: False)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="b157a290-f34e-3a65-9dee-febf2d901b8f">
+      <Execution id="e1230798-22e6-48b9-a726-66625a079756" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests" name="VolumeEventsRetainTheMediumPowerPhaseSeedAndDatabaseReplay" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.InvalidPhysicalSettingsRemainRejected(path: 1, angle: -1)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="61b6dc2b-4f86-1fef-b588-1f1e0792bfd8">
+      <Execution id="9a748a89-3d1e-41db-b145-b048873ef32d" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests" name="InvalidPhysicalSettingsRemainRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.UnverifiedCoatingNeverBecomesBareGlass(from: &quot;1 1 0 0&quot;, to: &quot;1 0 0 0&quot;)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="859b1b79-81ed-ac20-038e-0bacd546dde3">
+      <Execution id="1daaf7f5-fcbb-462e-ac0a-a8df94a2552e" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests" name="UnverifiedCoatingNeverBecomesBareGlass" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.UnverifiedCoatingNeverBecomesBareGlass(from: &quot;ANGL 0&quot;, to: &quot;ANGL 60&quot;)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="7b7d469b-5412-abe5-11b1-7c09250eb8ea">
+      <Execution id="1de85e49-f107-41fb-9d21-6570677885ed" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests" name="UnverifiedCoatingNeverBecomesBareGlass" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.FreeFlightsFollowTheExponentialLawAndSolidAngleCone" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="10135af4-a0c0-a3de-5908-8efe08f88868">
+      <Execution id="e6de1559-4bf6-4972-87f0-19ce4fde5f82" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests" name="FreeFlightsFollowTheExponentialLawAndSolidAngleCone" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.InvalidPhysicalSettingsRemainRejected(path: 1, angle: 181)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="32c69384-2b64-4086-ba42-a4ced783c568">
+      <Execution id="ba09d612-9f04-4a37-a15c-6df624850635" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests" name="InvalidPhysicalSettingsRemainRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.EditorRoundTripPreservesSourceModeShiftFaceAndGeometry" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="cfaeabc8-4d72-5711-db95-7acdc0de421e">
+      <Execution id="465c78d1-cdb7-4996-9190-d63552660a48" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests" name="EditorRoundTripPreservesSourceModeShiftFaceAndGeometry" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.InvalidPhysicalSettingsRemainRejected(path: 0, angle: 30)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="4c9966d5-7401-a448-6cf7-fa65050e1a51">
+      <Execution id="58800ea6-af85-4d49-89dc-c5c90d7f88f2" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests" name="InvalidPhysicalSettingsRemainRejected" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.NativeModeControlsFreeFlightAndEachConversionConservesPhotons(mode: Once)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="e38648e5-eaba-48bb-b37e-0a00d93ffb87">
+      <Execution id="c53ba9fa-d041-4d7e-85d9-0d9f13bdc33a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests" name="NativeModeControlsFreeFlightAndEachConversionConservesPhotons" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPowerComparisonTests.RejectPartialCoherentOrSplitPaths" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="e7e6233f-edcd-54e0-3f69-d1ca4c6e8f1d">
+      <Execution id="db926ee5-6bf8-4ab3-83cc-8bb4cda807a1" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPowerComparisonTests" name="RejectPartialCoherentOrSplitPaths" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.ScalarTracingStillAttenuatesAbsorbingMediaWithoutEnablingPolarization" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="1184364b-2e3c-d85a-765e-cd4b498fb3c1">
+      <Execution id="48569b48-8099-409c-990b-06bf8ffc0e8b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests" name="ScalarTracingStillAttenuatesAbsorbingMediaWithoutEnablingPolarization" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.VolumeEventsRetainTheMediumPowerPhaseSeedAndDatabaseReplay(polarization: True, coherent: True)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="4fa47e89-4732-67f3-d43e-051a3b71891d">
+      <Execution id="9540d490-891e-4bd2-bc69-fb8415fe8a48" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests" name="VolumeEventsRetainTheMediumPowerPhaseSeedAndDatabaseReplay" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPowerComparisonTests.ComponentComparisonMatchesEveryNativePixelWithoutChangingPhysicalDetector" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="045282c9-ba29-390b-cd54-77fd948ad8d8">
+      <Execution id="6ad73858-948a-4bd1-a331-574b22b13e0e" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPowerComparisonTests" name="ComponentComparisonMatchesEveryNativePixelWithoutChangingPhysicalDetector" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.UnverifiedCoatingNeverBecomesBareGlass(from: &quot;0.65&quot;, to: &quot;0.64&quot;)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="cc800947-cdab-86ff-5c01-f34789df4190">
+      <Execution id="5874aa70-02af-4a12-84ba-23047e9e3b57" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests" name="UnverifiedCoatingNeverBecomesBareGlass" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests.VolumeEventsRetainTheMediumPowerPhaseSeedAndDatabaseReplay(polarization: True, coherent: False)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="2f770f70-a110-fadc-f7dc-259f74b42ca0">
+      <Execution id="92874511-6c57-4fd3-ac72-6fdee48bd999" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialBulkScatterTests" name="VolumeEventsRetainTheMediumPowerPhaseSeedAndDatabaseReplay" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPowerComparisonTests.LedComparisonUsesLocalFlightsAndPreservesPhysicalFlux" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="b82c6e9d-21af-7b99-d399-dae5bec2c1fa">
+      <Execution id="732ce606-ecae-40fb-b022-f6c404228fe4" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPowerComparisonTests" name="LedComparisonUsesLocalFlightsAndPreservesPhysicalFlux" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.NativeModeControlsFreeFlightAndEachConversionConservesPhotons(mode: Never)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="68332a2d-9bdc-7814-5a94-97a2ec3a85df">
+      <Execution id="e66a7fa7-0992-4eec-9577-7a79fb094614" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests" name="NativeModeControlsFreeFlightAndEachConversionConservesPhotons" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.UnverifiedCoatingNeverBecomesBareGlass(from: &quot;1 1 0 0&quot;, to: &quot;1 1 1 1&quot;)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="b3477fe1-4db4-cd75-5997-22d88d4ab66b">
+      <Execution id="d3c85634-e52e-425d-b90a-b1a16bf5c2fe" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests" name="UnverifiedCoatingNeverBecomesBareGlass" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialBulkAbsorptionSwitchTests.BulkPowerIsIndependentOfInterfacePowerAndKeepsTheExactPhysicalPathOnReopen(absorb: True, expected: 0.5)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="bf0d7598-f167-c849-442b-6e809dce0a38">
+      <Execution id="4eb838f2-6462-4557-88e9-7b69e7bb1fc6" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialBulkAbsorptionSwitchTests" name="BulkPowerIsIndependentOfInterfacePowerAndKeepsTheExactPhysicalPathOnReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialBulkAbsorptionSwitchTests.BulkPowerIsIndependentOfInterfacePowerAndKeepsTheExactPhysicalPathOnReopen(absorb: False, expected: 1)" storage="d:\projects\opticalsystem\obj\waveshift-next-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="2343ff95-37ab-bded-26bd-86c56f68eada">
+      <Execution id="55e7e5cf-6248-48dc-a49a-27597184aa67" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\waveshift-next-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialBulkAbsorptionSwitchTests" name="BulkPowerIsIndependentOfInterfacePowerAndKeepsTheExactPhysicalPathOnReopen" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="2f770f70-a110-fadc-f7dc-259f74b42ca0" executionId="92874511-6c57-4fd3-ac72-6fdee48bd999" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e7e6233f-edcd-54e0-3f69-d1ca4c6e8f1d" executionId="db926ee5-6bf8-4ab3-83cc-8bb4cda807a1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b7d469b-5412-abe5-11b1-7c09250eb8ea" executionId="1de85e49-f107-41fb-9d21-6570677885ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cfaeabc8-4d72-5711-db95-7acdc0de421e" executionId="465c78d1-cdb7-4996-9190-d63552660a48" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="68332a2d-9bdc-7814-5a94-97a2ec3a85df" executionId="e66a7fa7-0992-4eec-9577-7a79fb094614" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="859b1b79-81ed-ac20-038e-0bacd546dde3" executionId="1daaf7f5-fcbb-462e-ac0a-a8df94a2552e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b82c6e9d-21af-7b99-d399-dae5bec2c1fa" executionId="732ce606-ecae-40fb-b022-f6c404228fe4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2343ff95-37ab-bded-26bd-86c56f68eada" executionId="55e7e5cf-6248-48dc-a49a-27597184aa67" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="61b6dc2b-4f86-1fef-b588-1f1e0792bfd8" executionId="9a748a89-3d1e-41db-b145-b048873ef32d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="66a47349-831e-3fa3-224b-61cae30bfd9e" executionId="5af21a81-0869-4dd5-b512-15cc166bf439" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1184364b-2e3c-d85a-765e-cd4b498fb3c1" executionId="48569b48-8099-409c-990b-06bf8ffc0e8b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b157a290-f34e-3a65-9dee-febf2d901b8f" executionId="e1230798-22e6-48b9-a726-66625a079756" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="045282c9-ba29-390b-cd54-77fd948ad8d8" executionId="6ad73858-948a-4bd1-a331-574b22b13e0e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="32c69384-2b64-4086-ba42-a4ced783c568" executionId="ba09d612-9f04-4a37-a15c-6df624850635" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4fa47e89-4732-67f3-d43e-051a3b71891d" executionId="9540d490-891e-4bd2-bc69-fb8415fe8a48" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e38648e5-eaba-48bb-b37e-0a00d93ffb87" executionId="c53ba9fa-d041-4d7e-85d9-0d9f13bdc33a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cc800947-cdab-86ff-5c01-f34789df4190" executionId="5874aa70-02af-4a12-84ba-23047e9e3b57" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b3477fe1-4db4-cd75-5997-22d88d4ab66b" executionId="d3c85634-e52e-425d-b90a-b1a16bf5c2fe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4c9966d5-7401-a448-6cf7-fa65050e1a51" executionId="58800ea6-af85-4d49-89dc-c5c90d7f88f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bf0d7598-f167-c849-442b-6e809dce0a38" executionId="4eb838f2-6462-4557-88e9-7b69e7bb1fc6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="10135af4-a0c0-a3de-5908-8efe08f88868" executionId="e6de1559-4bf6-4972-87f0-19ce4fde5f82" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="21" executed="21" passed="20" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:02.28]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:11.35]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:11.39]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:23.60]       System.InvalidOperationException : Sequence contains no matching element&#xD;
+[xUnit.net 00:00:23.60]       Stack Trace:&#xD;
+[xUnit.net 00:00:23.60]            at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+[xUnit.net 00:00:23.60]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+[xUnit.net 00:00:23.60]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialWavelengthShiftTests.cs(132,0): at OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.&lt;EditorRoundTripPreservesSourceModeShiftFaceAndGeometry&gt;g__Field|4_3(String key, &lt;&gt;c__DisplayClass4_0&amp;)&#xD;
+[xUnit.net 00:00:23.60]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialWavelengthShiftTests.cs(104,0): at OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.&lt;&gt;c.&lt;&lt;EditorRoundTripPreservesSourceModeShiftFaceAndGeometry&gt;b__4_0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:23.60]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:23.60]         D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs(87,0): at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.&lt;&gt;c__DisplayClass9_0.&lt;&lt;Dispatch&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:23.60]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:23.60]            at Avalonia.Headless.HeadlessUnitTestSession.&lt;&gt;c__DisplayClass12_0`1.&lt;DispatchCore&gt;b__0()&#xD;
+[xUnit.net 00:00:23.60]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:23.60]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialWavelengthShiftTests.cs(91,0): at OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.EditorRoundTripPreservesSourceModeShiftFaceAndGeometry()&#xD;
+[xUnit.net 00:00:23.60]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:23.90]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-13T21:39:40.8202046+08:00">
+        <Text>[xUnit.net 00:00:23.60]     OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.EditorRoundTripPreservesSourceModeShiftFaceAndGeometry [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

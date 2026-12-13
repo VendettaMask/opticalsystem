@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+using System.Runtime.Intrinsics;
 using OpticalSystemDesign.Core.Backend;
 
 namespace OpticalSystemDesign.Core.Materials;
@@ -6,7 +8,9 @@ namespace OpticalSystemDesign.Core.Materials;
 public sealed class GridGradientIndexProfile : ISpatialRefractiveIndex
 {
     private readonly object _cacheGate = new();
-    private readonly Dictionary<double, SplineField> _fields = new();
+    // Publish complete immutable wavelength tables. Rays can share the spline
+    // and its lazy derivatives without taking a monitor at every RK stage.
+    private (double Wave, SplineField Field)[] _fields = [];
     public GridGradientIndexProfile(int nx, int ny, int nz, Vector3D origin, Vector3D spacing,
         IReadOnlyList<double> values, string sourceName = "", string sourceSha256 = "")
     {
@@ -32,9 +36,12 @@ public sealed class GridGradientIndexProfile : ISpatialRefractiveIndex
     private SplineField Field(double wavelength)
     {
         if (!double.IsFinite(wavelength) || wavelength <= 0) throw new ArgumentOutOfRangeException(nameof(wavelength));
+        foreach (var item in Volatile.Read(ref _fields))
+            if (item.Wave == wavelength) return item.Field;
         lock (_cacheGate)
         {
-            if (_fields.TryGetValue(wavelength, out var cached)) return cached;
+            foreach (var item in _fields)
+                if (item.Wave == wavelength) return item.Field;
             var lambda2 = wavelength * wavelength * 1e-6;
             var powers = new[] { 1d, lambda2, 1 / lambda2, 1 / (lambda2 * lambda2), 1 / Math.Pow(lambda2, 3), 1 / Math.Pow(lambda2, 4) };
             var indices = new double[Nx * Ny * Nz];
@@ -46,8 +53,11 @@ public sealed class GridGradientIndexProfile : ISpatialRefractiveIndex
                 SpatialIndexValidation.Sample(indices[i], Vector3D.Zero);
             }
             var field = new SplineField(this, indices);
-            if (_fields.Count == 4) _fields.Remove(_fields.Keys.First());
-            _fields.Add(wavelength, field); return field;
+            var updated = new (double Wave, SplineField Field)[Math.Min(4, _fields.Length + 1)];
+            updated[0] = (wavelength, field);
+            Array.Copy(_fields, 0, updated, 1, updated.Length - 1);
+            Volatile.Write(ref _fields, updated);
+            return field;
         }
     }
     public double RefractiveIndex(Vector3D localPosition, double wavelengthNanometers) => Evaluate(localPosition, wavelengthNanometers).Index;
@@ -64,9 +74,13 @@ public sealed class GridGradientIndexProfile : ISpatialRefractiveIndex
     internal SpatialIndexSample PropagationSample(Vector3D point, double wavelength)
     {
         SpatialIndexValidation.Input(point, wavelength);
-        var field = Field(wavelength);
-        return SpatialIndexValidation.Sample(field.QueryIndex(point), field.AtGlobal(point, gradientOnly: true).Gradient);
+        if (TryPropagationSample(point, wavelength, out var sample)) return sample;
+        throw new SpatialIndexDomainException("The ray has left the finite index grid.");
     }
+    // An RK trial can overstep the grid even when its accepted endpoint is
+    // inside. Only this ordinary domain rejection is non-throwing.
+    internal bool TryPropagationSample(Vector3D point, double wavelength, out SpatialIndexSample sample) =>
+        Field(wavelength).TryPropagationSample(point, out sample);
     public SpatialIndexSample Evaluate(Vector3D localPosition, double wavelengthNanometers)
     {
         SpatialIndexValidation.Input(localPosition, wavelengthNanometers);
@@ -121,27 +135,31 @@ public sealed class GridGradientIndexProfile : ISpatialRefractiveIndex
     private sealed class SplineField
     {
         private readonly GridGradientIndexProfile _grid;
-        private readonly double[] _nodes;
-        private readonly Lazy<double[][]> _globalDerivatives;
+        // The eight masks of one Hermite corner are consumed together. Keep
+        // one contiguous table per wavelength, with no second packed copy.
+        [InlineArray(8)]
+        private struct Node { private double _value; }
+        private readonly Lazy<Node[]> _globalDerivatives;
         internal SplineField(GridGradientIndexProfile grid, double[] nodes)
         {
-            _grid = grid; _nodes = nodes;
-            _globalDerivatives = new(BuildGlobalDerivatives, LazyThreadSafetyMode.ExecutionAndPublication);
+            _grid = grid;
+            _globalDerivatives = new(() => BuildGlobalDerivatives(nodes), LazyThreadSafetyMode.ExecutionAndPublication);
         }
-        private double[][] BuildGlobalDerivatives()
+        private Node[] BuildGlobalDerivatives(double[] nodes)
         {
-            var derivatives = new double[8][]; derivatives[0] = _nodes; var grid = _grid;
+            var derivatives = new Node[nodes.Length]; var grid = _grid;
+            for (var i = 0; i < nodes.Length; i++) derivatives[i][0] = nodes[i];
             for (var mask = 1; mask < 8; mask++)
             {
-                var axis = (mask & 1) != 0 ? 0 : (mask & 2) != 0 ? 1 : 2; var source = derivatives[mask ^ (1 << axis)];
+                var axis = (mask & 1) != 0 ? 0 : (mask & 2) != 0 ? 1 : 2; var source = mask ^ (1 << axis);
                 var count = axis == 0 ? grid.Nx : axis == 1 ? grid.Ny : grid.Nz;
                 var stride = axis == 0 ? grid.Ny * grid.Nz : axis == 1 ? grid.Nz : 1;
                 var h = axis == 0 ? grid.Spacing.X : axis == 1 ? grid.Spacing.Y : grid.Spacing.Z;
-                var output = new double[_nodes.Length]; var values = new double[count];
-                for (var start = 0; start < _nodes.Length; start++)
+                var values = new double[count];
+                for (var start = 0; start < nodes.Length; start++)
                 {
                     if (start / stride % count != 0) continue;
-                    for (var i = 0; i < count; i++) values[i] = source[start + i * stride];
+                    for (var i = 0; i < count; i++) values[i] = derivatives[start + i * stride][source];
                     var m = new double[count]; var upper = new double[count]; var rhs = new double[count];
                     for (var i = 1; i < count - 1; i++)
                     {
@@ -149,56 +167,194 @@ public sealed class GridGradientIndexProfile : ISpatialRefractiveIndex
                         rhs[i] = (6 * (values[i - 1] - 2 * values[i] + values[i + 1]) / (h * h) - rhs[i - 1]) / d;
                     }
                     for (var i = count - 2; i >= 1; i--) m[i] = rhs[i] - upper[i] * m[i + 1];
-                    for (var i = 0; i < count - 1; i++) output[start + i * stride] = (values[i + 1] - values[i]) / h - h * (2 * m[i] + m[i + 1]) / 6;
-                    output[start + (count - 1) * stride] = (values[count - 1] - values[count - 2]) / h + h * (m[count - 2] + 2 * m[count - 1]) / 6;
+                    for (var i = 0; i < count - 1; i++) derivatives[start + i * stride][mask] = (values[i + 1] - values[i]) / h - h * (2 * m[i] + m[i + 1]) / 6;
+                    derivatives[start + (count - 1) * stride][mask] = (values[count - 1] - values[count - 2]) / h + h * (m[count - 2] + 2 * m[count - 1]) / 6;
                 }
-                derivatives[mask] = output;
             }
             return derivatives;
         }
-        internal Differential AtGlobal(Vector3D point, bool gradientOnly = false)
+        private readonly record struct GridCell(int X, int Y, int Z, double U, double V, double W);
+        private bool TryLocate(Vector3D point, out GridCell cell)
         {
             var g = _grid; var u = (point.X - g.Origin.X) / g.Spacing.X; var v = (point.Y - g.Origin.Y) / g.Spacing.Y;
             var w = (point.Z - g.Origin.Z) / g.Spacing.Z; var ix = Cell(ref u, g.Nx); var iy = Cell(ref v, g.Ny); var iz = Cell(ref w, g.Nz);
+            cell = new(ix, iy, iz, u, v, w);
+            return ix >= 0 && iy >= 0 && iz >= 0;
+        }
+        private GridCell Locate(Vector3D point) => TryLocate(point, out var cell) ? cell
+            : throw new SpatialIndexDomainException("The ray has left the finite index grid.");
+        internal bool TryPropagationSample(Vector3D point, out SpatialIndexSample sample)
+        {
+            sample = default;
+            if (!TryLocate(point, out var cell)) return false;
+            var index = QueryIndex(point, cell);
+            var gradient = Vector256.IsHardwareAccelerated ? GradientAtCell(cell, _globalDerivatives.Value)
+                : AtGlobal(cell, gradientOnly: true).Gradient;
+            sample = SpatialIndexValidation.Sample(index, gradient);
+            return true;
+        }
+        internal Differential AtGlobal(Vector3D point) => AtGlobal(Locate(point), gradientOnly: false);
+        private Differential AtGlobal(GridCell cell, bool gradientOnly)
+        {
+            var g = _grid;
+            var (ix, iy, iz, u, v, w) = cell;
             Span<double> x = stackalloc double[12]; Span<double> y = stackalloc double[12]; Span<double> z = stackalloc double[12];
-            Hermite(u, g.Spacing.X, x); Hermite(v, g.Spacing.Y, y); Hermite(w, g.Spacing.Z, z);
+            Hermite(u, g.Spacing.X, x, gradientOnly); Hermite(v, g.Spacing.Y, y, gradientOnly); Hermite(w, g.Spacing.Z, z, gradientOnly);
             double n = 0, dx = 0, dy = 0, dz = 0, dxx = 0, dyy = 0, dzz = 0; var derivatives = _globalDerivatives.Value;
+            if (gradientOnly)
+            {
+                // Preserve the exact mask order and multiplication order of the
+                // full tensor product. Each corner has eight derivative entries.
+                for (var a = 0; a < 2; a++) for (var b = 0; b < 2; b++) for (var c = 0; c < 2; c++)
+                {
+                    var node = ((ix + a) * g.Ny + iy + b) * g.Nz + iz + c;
+                    var p = 2 * a; var q = 2 * b; var r = 2 * c;
+                    for (var k = 0; k < 8; k += 2)
+                    {
+                        var j = q + ((k >> 1) & 1); var l = r + (k >> 2);
+                        var even = derivatives[node][k]; var odd = derivatives[node][k + 1];
+                        dx += even * x[p + 4] * y[j] * z[l];
+                        dy += even * x[p] * y[j + 4] * z[l];
+                        dz += even * x[p] * y[j] * z[l + 4];
+                        dx += odd * x[p + 5] * y[j] * z[l];
+                        dy += odd * x[p + 1] * y[j + 4] * z[l];
+                        dz += odd * x[p + 1] * y[j] * z[l + 4];
+                    }
+                }
+                return new(0, new(dx, dy, dz), default);
+            }
             for (var a = 0; a < 2; a++) for (var b = 0; b < 2; b++) for (var c = 0; c < 2; c++) for (var mask = 0; mask < 8; mask++)
             {
                 var p = 2 * a + (mask & 1); var q = 2 * b + ((mask >> 1) & 1); var r = 2 * c + ((mask >> 2) & 1);
-                var f = derivatives[mask][((ix + a) * g.Ny + iy + b) * g.Nz + iz + c];
+                var f = derivatives[((ix + a) * g.Ny + iy + b) * g.Nz + iz + c][mask];
                 dx += f * x[p + 4] * y[q] * z[r]; dy += f * x[p] * y[q + 4] * z[r]; dz += f * x[p] * y[q] * z[r + 4];
-                if (!gradientOnly)
-                {
-                    n += f * x[p] * y[q] * z[r];
-                    dxx += f * x[p + 8] * y[q] * z[r]; dyy += f * x[p] * y[q + 8] * z[r]; dzz += f * x[p] * y[q] * z[r + 8];
-                }
+                n += f * x[p] * y[q] * z[r];
+                dxx += f * x[p + 8] * y[q] * z[r]; dyy += f * x[p] * y[q + 8] * z[r]; dzz += f * x[p] * y[q] * z[r + 8];
             }
             return new(n, new(dx, dy, dz), new(dxx, dyy, dzz));
         }
-        private static void Hermite(double t, double h, Span<double> b)
+        private readonly record struct BasisVectors(Vector256<double> A, Vector256<double> B, Vector256<double> C, Vector256<double> D);
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        private static BasisVectors GradientBasis(double t, double h, int axis)
+        {
+            var cube = t * t * t;
+            var twiceCube = 2 * t * t * t;
+            var tripleSquare = 3 * t * t;
+            var gap = (6 * t * t - 6 * t) / h;
+            return new(Vector256.Create(twiceCube - tripleSquare + 1).WithElement(axis, gap),
+                Vector256.Create((cube - 2 * t * t + t) * h).WithElement(axis, tripleSquare - 4 * t + 1),
+                Vector256.Create(-twiceCube + tripleSquare).WithElement(axis, (-6 * t * t + 6 * t) / h),
+                Vector256.Create((cube - t * t) * h).WithElement(axis, tripleSquare - 2 * t));
+        }
+
+        private Vector3D GradientAtCell(GridCell cell, Node[] derivatives)
+        {
+            var g = _grid;
+            var x = GradientBasis(cell.U, g.Spacing.X, 0);
+            var y = GradientBasis(cell.V, g.Spacing.Y, 1);
+            var z = GradientBasis(cell.W, g.Spacing.Z, 2);
+            // Accumulate all three derivatives in parallel, but visit corners,
+            // masks and factors in the same order as the scalar tensor.
+            var sum = Vector256<double>.Zero;
+            for (var a = 0; a < 2; a++)
+            {
+                var x0 = a == 0 ? x.A : x.C; var x1 = a == 0 ? x.B : x.D;
+                for (var b = 0; b < 2; b++)
+                {
+                    var y0 = b == 0 ? y.A : y.C; var y1 = b == 0 ? y.B : y.D;
+                    var node = ((cell.X + a) * g.Ny + cell.Y + b) * g.Nz + cell.Z;
+                    sum = AddCorner(sum, in derivatives[node], x0, x1, y0, y1, z.A, z.B);
+                    sum = AddCorner(sum, in derivatives[node + 1], x0, x1, y0, y1, z.C, z.D);
+                }
+            }
+            return new(sum[0], sum[1], sum[2]);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        private static Vector256<double> AddCorner(Vector256<double> sum, in Node entry,
+            Vector256<double> x0, Vector256<double> x1, Vector256<double> y0, Vector256<double> y1,
+            Vector256<double> z0, Vector256<double> z1)
+        {
+            sum += Vector256.Create(entry[0]) * x0 * y0 * z0;
+            sum += Vector256.Create(entry[1]) * x1 * y0 * z0;
+            sum += Vector256.Create(entry[2]) * x0 * y1 * z0;
+            sum += Vector256.Create(entry[3]) * x1 * y1 * z0;
+            sum += Vector256.Create(entry[4]) * x0 * y0 * z1;
+            sum += Vector256.Create(entry[5]) * x1 * y0 * z1;
+            sum += Vector256.Create(entry[6]) * x0 * y1 * z1;
+            sum += Vector256.Create(entry[7]) * x1 * y1 * z1;
+            return sum;
+        }
+        private static void Hermite(double t, double h, Span<double> b, bool gradientOnly = false)
         {
             b[0] = 2 * t * t * t - 3 * t * t + 1; b[1] = (t * t * t - 2 * t * t + t) * h;
             b[2] = -2 * t * t * t + 3 * t * t; b[3] = (t * t * t - t * t) * h;
+            if (b.Length == 4) return;
             b[4] = (6 * t * t - 6 * t) / h; b[5] = 3 * t * t - 4 * t + 1;
             b[6] = (-6 * t * t + 6 * t) / h; b[7] = 3 * t * t - 2 * t;
+            if (gradientOnly) return;
             b[8] = (12 * t - 6) / (h * h); b[9] = (6 * t - 4) / h; b[10] = (-12 * t + 6) / (h * h); b[11] = (6 * t - 2) / h;
         }
-        internal double QueryIndex(Vector3D point)
+        internal double QueryIndex(Vector3D point) => QueryIndex(point, Locate(point));
+        private double QueryIndex(Vector3D point, GridCell cell)
         {
             var g = _grid;
-            var u = (point.X - g.Origin.X) / g.Spacing.X; var v = (point.Y - g.Origin.Y) / g.Spacing.Y;
-            var w = (point.Z - g.Origin.Z) / g.Spacing.Z;
-            var ix = Cell(ref u, g.Nx); var iy = Cell(ref v, g.Ny); var iz = Cell(ref w, g.Nz);
+            var (ix, iy, iz, u, v, w) = cell;
             var sx = QueryWindow(point.X, g.Origin.X, g.Spacing.X, g.Nx);
             var sy = QueryWindow(point.Y, g.Origin.Y, g.Spacing.Y, g.Ny);
-            Span<double> x = stackalloc double[12]; Span<double> y = stackalloc double[12]; Span<double> z = stackalloc double[12];
-            Basis(ix - sx, u, g.Spacing.X, x); Basis(iy - sy, v, g.Spacing.Y, y); Hermite(w, g.Spacing.Z, z);
+            if (Vector256.IsHardwareAccelerated) return QueryVector(cell, sx, sy);
+            Span<double> x = stackalloc double[4]; Span<double> y = stackalloc double[4]; Span<double> z = stackalloc double[4];
+            Basis(ix - sx, u, x); Basis(iy - sy, v, y); Hermite(w, g.Spacing.Z, z);
             var derivatives = _globalDerivatives.Value; var value = 0d;
-            for (var a = 0; a < 4; a++) for (var b = 0; b < 4; b++) for (var c = 0; c < 2; c++)
+            for (var a = 0; a < 4; a++) for (var b = 0; b < 4; b++)
             {
-                var index = ((sx + a) * g.Ny + sy + b) * g.Nz + iz + c;
-                value += x[a] * y[b] * (derivatives[0][index] * z[2 * c] + derivatives[4][index] * z[2 * c + 1]);
+                var index = ((sx + a) * g.Ny + sy + b) * g.Nz + iz;
+                var weight = x[a] * y[b];
+                value += weight * (derivatives[index][0] * z[0] + derivatives[index][4] * z[1]);
+                value += weight * (derivatives[index + 1][0] * z[2] + derivatives[index + 1][4] * z[3]);
+            }
+            return value;
+        }
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        private static Vector256<double> VectorBasis(int interval, double t)
+        {
+            var first = Vector256.Create(4d, -9d, 6d, -1d);
+            var second = Vector256.Create(-1d, 6d, -9d, 4d);
+            var s = 1 - t;
+            var linear = interval switch
+            {
+                0 => Vector256.Create(s, t, 0, 0),
+                1 => Vector256.Create(0, s, t, 0),
+                2 => Vector256.Create(0, 0, s, t),
+                -1 => Vector256.Create(t, 0, 0, 0),
+                3 => Vector256.Create(0, 0, 0, s),
+                _ => Vector256<double>.Zero
+            };
+            var left = interval == 1 ? first : interval == 2 ? second : Vector256<double>.Zero;
+            var right = interval == 0 ? first : interval == 1 ? second : Vector256<double>.Zero;
+            return linear + ((s * s * s - s) * left + (t * t * t - t) * right) / 15d;
+        }
+
+        // Vectorize only the independent weights. Axial interpolation and both
+        // ordered additions per transverse sample follow the scalar path.
+        private double QueryVector(GridCell cell, int sx, int sy)
+        {
+            var g = _grid; var v = cell.W; var h = g.Spacing.Z;
+            var vx = VectorBasis(cell.X - sx, cell.U); var vy = VectorBasis(cell.Y - sy, cell.V);
+            var z0 = 2 * v * v * v - 3 * v * v + 1; var z1 = (v * v * v - 2 * v * v + v) * h;
+            var z2 = -2 * v * v * v + 3 * v * v; var z3 = (v * v * v - v * v) * h;
+            var nodes = _globalDerivatives.Value; var value = 0d;
+            var n = (sx * g.Ny + sy) * g.Nz + cell.Z;
+            for (var a = 0; a < 4; a++, n += g.Ny * g.Nz)
+            {
+                var weights = vx[a] * vy;
+                for (var b = 0; b < 4; b++)
+                {
+                    var index = n + b * g.Nz;
+                    value += weights[b] * (nodes[index][0] * z0 + nodes[index][4] * z1);
+                    value += weights[b] * (nodes[index + 1][0] * z2 + nodes[index + 1][4] * z3);
+                }
             }
             return value;
         }
@@ -211,11 +367,11 @@ public sealed class GridGradientIndexProfile : ISpatialRefractiveIndex
             const double epsilon = 2.2204460492503131e-16;
             var tolerance = 64 * epsilon * count;
             if (!double.IsFinite(coordinate) || coordinate < -tolerance || coordinate > count - 1 + tolerance)
-                throw new SpatialIndexDomainException("The ray has left the finite index grid.");
+                return -1;
             coordinate = Math.Clamp(coordinate, 0, count - 1);
             var i = Math.Min(count - 2, (int)Math.Floor(coordinate)); coordinate -= i; return i;
         }
-        private static void Basis(int interval, double t, double h, Span<double> b)
+        private static void Basis(int interval, double t, Span<double> b)
         {
             // Solve the two interior natural-spline second derivatives:
             // 4 M1 + M2 = 6 Δ²f1/h², M1 + 4 M2 = 6 Δ²f2/h².
@@ -228,9 +384,6 @@ public sealed class GridGradientIndexProfile : ISpatialRefractiveIndex
                 var right = interval == 0 ? m1[i] : interval == 1 ? m2[i] : 0;
                 b[i] = (i == interval ? s : i == interval + 1 ? t : 0)
                     + ((s * s * s - s) * left + (t * t * t - t) * right) / 15;
-                b[i + 4] = ((i == interval ? -1 : i == interval + 1 ? 1 : 0)
-                    + ((1 - 3 * s * s) * left + (3 * t * t - 1) * right) / 15) / h;
-                b[i + 8] = (6 * s * left + 6 * t * right) / (15 * h * h);
             }
         }
     }

@@ -8,7 +8,8 @@ public enum ApertureKind
     FNumber,
     NumericalAperture,
     FloatByStopSize,
-    ObjectConeAngle
+    ObjectConeAngle,
+    ParaxialWorkingFNumber
 }
 
 public sealed class SystemAperture : OpticalSystemDesign.Core.Domain.NotifyObject

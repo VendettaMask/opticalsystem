@@ -168,6 +168,12 @@
     "Japanese": "*図 {0}\u3000{1}*\n"
   },
   {
+    "Source": "+Y 光线出射斜率 u (Y/Z)",
+    "Chinese": "+Y 光线出射斜率 u (Y/Z)",
+    "English": "+Y ray output slope u (Y/Z)",
+    "Japanese": "+Y 光線の出射傾斜 u (Y/Z)"
+  },
+  {
     "Source": "-1 - 像面",
     "Chinese": "-1 - 像面",
     "English": "-1 - Image Surface",
@@ -346,6 +352,48 @@
     "Chinese": "A4 竖向",
     "English": "A4 Portrait",
     "Japanese": "A4縦"
+  },
+  {
+    "Source": "ABg {0} A",
+    "Chinese": "ABg {0} A",
+    "English": "ABg {0} A",
+    "Japanese": "ABg {0} A"
+  },
+  {
+    "Source": "ABg {0} B",
+    "Chinese": "ABg {0} B",
+    "English": "ABg {0} B",
+    "Japanese": "ABg {0} B"
+  },
+  {
+    "Source": "ABg {0} g",
+    "Chinese": "ABg {0} g",
+    "English": "ABg {0} g",
+    "Japanese": "ABg {0} g"
+  },
+  {
+    "Source": "ABg {0} 入射角 (°)",
+    "Chinese": "ABg {0} 入射角 (°)",
+    "English": "ABg {0} angle of incidence (°)",
+    "Japanese": "ABg {0} 入射角 (°)"
+  },
+  {
+    "Source": "ABg {0} 参考波长 (μm)",
+    "Chinese": "ABg {0} 参考波长 (μm)",
+    "English": "ABg {0} reference wavelength (μm)",
+    "Japanese": "ABg {0} 基準波長 (μm)"
+  },
+  {
+    "Source": "ABg 反射散射",
+    "Chinese": "ABg 反射散射",
+    "English": "ABg reflection scattering",
+    "Japanese": "ABg 反射散乱"
+  },
+  {
+    "Source": "ABg 散射射线数",
+    "Chinese": "ABg 散射射线数",
+    "English": "ABg scattered ray count",
+    "Japanese": "ABg 散乱光線数"
   },
   {
     "Source": "ADC 位深",
@@ -930,6 +978,42 @@
     "Japanese": "GQ 角度方向点数"
   },
   {
+    "Source": "GRADIUM 坯料",
+    "Chinese": "GRADIUM 坯料",
+    "English": "GRADIUM stock",
+    "Japanese": "GRADIUM 素材"
+  },
+  {
+    "Source": "GRADIUM 坯料、轴向偏移或积分步长无效。",
+    "Chinese": "GRADIUM 坯料、轴向偏移或积分步长无效。",
+    "English": "Invalid GRADIUM stock, axial offset or integration step.",
+    "Japanese": "GRADIUM 素材、軸方向オフセットまたは積分ステップが無効です。"
+  },
+  {
+    "Source": "GRADIUM 坯料厚度、偏移、端盖或系数无效。",
+    "Chinese": "GRADIUM 坯料厚度、偏移、端盖或系数无效。",
+    "English": "Invalid GRADIUM stock thickness, offset, end cap or coefficients.",
+    "Japanese": "GRADIUM 素材の厚み、オフセット、エンドキャップまたは係数が無効です。"
+  },
+  {
+    "Source": "GRADIUM 坯料库为空。",
+    "Chinese": "GRADIUM 坯料库为空。",
+    "English": "The GRADIUM stock catalog is empty.",
+    "Japanese": "GRADIUM 素材カタログが空です。"
+  },
+  {
+    "Source": "GRADIUM 必须包含坯料色散。",
+    "Chinese": "GRADIUM 必须包含坯料色散。",
+    "English": "GRADIUM requires stock dispersion data.",
+    "Japanese": "GRADIUM には素材の分散データが必要です。"
+  },
+  {
+    "Source": "GRADIUM 轴向偏移 (mm)",
+    "Chinese": "GRADIUM 轴向偏移 (mm)",
+    "English": "GRADIUM axial offset (mm)",
+    "Japanese": "GRADIUM 軸方向オフセット (mm)"
+  },
+  {
     "Source": "GRIN 分布类型",
     "Chinese": "GRIN 分布类型",
     "English": "GRIN Profile Type",
@@ -1180,6 +1264,18 @@
     "Chinese": "MECS / MECT（Moore-Elliott 对比度）",
     "English": "MECS / MECT (Moore-Elliott contrast)",
     "Japanese": "MECS / MECT（Moore-Elliott コントラスト）"
+  },
+  {
+    "Source": "MEMS 倾角和转轴方位角沿用 Zemax 约定，正方向与本地右手旋转相反。",
+    "Chinese": "MEMS 倾角和转轴方位角沿用 Zemax 约定，正方向与本地右手旋转相反。",
+    "English": "MEMS tilt and hinge azimuth follow the Zemax convention, opposite to local right-handed rotation.",
+    "Japanese": "MEMS の傾きと回転軸の方位角は Zemax の規約に従い、正方向はローカルの右手系回転と逆です。"
+  },
+  {
+    "Source": "MEMS 倾角遵循右手定则，转轴方位角从 +X 向 +Y 量取。",
+    "Chinese": "MEMS 倾角遵循右手定则，转轴方位角从 +X 向 +Y 量取。",
+    "English": "MEMS tilt follows the right-hand rule. Hinge azimuth is measured from +X toward +Y.",
+    "Japanese": "MEMS の傾きは右手の法則に従い、回転軸の方位角は +X から +Y に向けて測ります。"
   },
   {
     "Source": "MEMS 微镜阵列",
@@ -1788,6 +1884,12 @@
     "Japanese": "SFRは浮動小数点の線形画素を直接使用し、プレビューは計算に使用しません。選択視野の局所一定スカラーPSFを使用し、全視野歪曲・偏光・CFA・ADC・ISPは含みません。有限PSFを捕捉エネルギーで明示的に正規化し、エネルギーと窓の確認を表示します。ISO 12233適合認証ではありません。"
   },
   {
+    "Source": "SHA-256 {0}",
+    "Chinese": "SHA-256 {0}",
+    "English": "SHA-256 {0}",
+    "Japanese": "SHA-256 {0}"
+  },
+  {
     "Source": "SPC准备原规格验收通过",
     "Chinese": "SPC准备原规格验收通过",
     "English": "SPC preparation passed original-spec validation",
@@ -1900,6 +2002,54 @@
     "Chinese": "STEP CAD 模型",
     "English": "STEP CAD Model",
     "Japanese": "STEP CAD モデル"
+  },
+  {
+    "Source": "STEP 仅用于显示，尚不支持参与追迹。",
+    "Chinese": "STEP 仅用于显示，尚不支持参与追迹。",
+    "English": "STEP parts can be displayed only. Tracing is unavailable.",
+    "Japanese": "STEP 部品は表示専用です。光線追跡には使用できません。"
+  },
+  {
+    "Source": "STEP 几何或边界无效，或包含未支持的曲面。",
+    "Chinese": "STEP 几何或边界无效，或包含未支持的曲面。",
+    "English": "Invalid STEP geometry or boundary, or unsupported surface type.",
+    "Japanese": "STEP の形状または境界が無効か、未対応の曲面が含まれています。"
+  },
+  {
+    "Source": "STEP 显示零件的参数或源文件无效。",
+    "Chinese": "STEP 显示零件的参数或源文件无效。",
+    "English": "Invalid parameters or source file for the STEP display part.",
+    "Japanese": "表示用 STEP 部品のパラメーターまたは元ファイルが無効です。"
+  },
+  {
+    "Source": "STEP 曲面数",
+    "Chinese": "STEP 曲面数",
+    "English": "STEP face count",
+    "Japanese": "STEP 面数"
+  },
+  {
+    "Source": "STEP 源文件",
+    "Chinese": "STEP 源文件",
+    "English": "STEP source file",
+    "Japanese": "STEP 元ファイル"
+  },
+  {
+    "Source": "STEP 缩放",
+    "Chinese": "STEP 缩放",
+    "English": "STEP scale",
+    "Japanese": "STEP 倍率"
+  },
+  {
+    "Source": "STEP 边界与母面偏差超过文件声明精度，已保留原始边界。",
+    "Chinese": "STEP 边界与母面偏差超过文件声明精度，已保留原始边界。",
+    "English": "STEP edges deviate from the supporting surface beyond the declared tolerance. The original edges have been retained.",
+    "Japanese": "STEP 境界と基底面の偏差がファイルの指定精度を超えています。元の境界を保持しました。"
+  },
+  {
+    "Source": "STEP 零件",
+    "Chinese": "STEP 零件",
+    "English": "STEP part",
+    "Japanese": "STEP 部品"
   },
   {
     "Source": "STL 导入失败：{0}",
@@ -2152,6 +2302,12 @@
     "Chinese": "Viridis（紫—绿—黄）",
     "English": "Viridis (purple–green–yellow)",
     "Japanese": "Viridis（紫・緑・黄）"
+  },
+  {
+    "Source": "VolumeAbsorption",
+    "Chinese": "体素吸收功率",
+    "English": "Absorbed voxel power",
+    "Japanese": "ボクセル吸収パワー"
   },
   {
     "Source": "W(ρ, θ) = Σ c_j Z_j(ρ, θ)。ρ 为归一化瞳孔半径，θ 为方位角，系数单位为波。",
@@ -2410,6 +2566,12 @@
     "Chinese": "X 角度分箱",
     "English": "X Angular Bins",
     "Japanese": "X 角度ビン数"
+  },
+  {
+    "Source": "X 间距 (mm)",
+    "Chinese": "X 间距 (mm)",
+    "English": "X pitch (mm)",
+    "Japanese": "X ピッチ (mm)"
   },
   {
     "Source": "X-对数",
@@ -2700,6 +2862,12 @@
     "Japanese": "Y 角度ビン数"
   },
   {
+    "Source": "Y 间距 (mm)",
+    "Chinese": "Y 间距 (mm)",
+    "English": "Y pitch (mm)",
+    "Japanese": "Y ピッチ (mm)"
+  },
+  {
     "Source": "Y-对数",
     "Chinese": "Y-对数",
     "English": "Y-Logarithmic",
@@ -2748,10 +2916,28 @@
     "Japanese": "Z オフセット ({0})"
   },
   {
+    "Source": "Z 像素数",
+    "Chinese": "Z 像素数",
+    "English": "Z pixels",
+    "Japanese": "Z 方向の画素数"
+  },
+  {
+    "Source": "Z 半宽 (mm)",
+    "Chinese": "Z 半宽 (mm)",
+    "English": "Z half-width (mm)",
+    "Japanese": "Z 半幅 (mm)"
+  },
+  {
     "Source": "Z 半轴 (mm)",
     "Chinese": "Z 半轴 (mm)",
     "English": "Z Semi-axis (mm)",
     "Japanese": "Z半軸 (mm)"
+  },
+  {
+    "Source": "Z 层（0 为全部）",
+    "Chinese": "Z 层（0 为全部）",
+    "English": "Z slice (0 for all)",
+    "Japanese": "Z スライス（0 ですべて）"
   },
   {
     "Source": "Z 方向个数",
@@ -3070,6 +3256,12 @@
     "Chinese": "{0} mm · F/{1} · 半视场 {2}°\n当前保留 {3} 个方案，{4} 个达标；其余方案的具体差距见详情。",
     "English": "{0} mm · F/{1} · half field {2}°\n{3} designs retained, {4} qualified; see details for remaining differences.",
     "Japanese": "{0} mm · F/{1} · 半視野 {2}°\n{3}設計を保持し、{4}設計が適合しています。その他の差は詳細を確認してください。"
+  },
+  {
+    "Source": "{0} nm 透射率",
+    "Chinese": "{0} nm 透射率",
+    "English": "Transmission at {0} nm",
+    "Japanese": "{0} nm での透過率"
   },
   {
     "Source": "{0} of {1} chapters",
@@ -4110,6 +4302,12 @@
     "Japanese": "不合格の試行"
   },
   {
+    "Source": "不支持的光线文件长度单位。",
+    "Chinese": "不支持的光线文件长度单位。",
+    "English": "Unsupported length unit in the ray file.",
+    "Japanese": "光線ファイルの長さの単位に対応していません。"
+  },
+  {
     "Source": "不新增面型分支时独立释放已有面的锥常数；面型分支已有的变量规则保持",
     "Chinese": "不新增面型分支时独立释放已有面的锥常数；面型分支已有的变量规则保持",
     "English": "Release existing conic coordinates without adding profile branches; existing profile-branch variable rules are preserved",
@@ -4210,6 +4408,12 @@
     "Chinese": "中心与边界检查",
     "English": "Center and rim checks",
     "Japanese": "中心と周辺の検査"
+  },
+  {
+    "Source": "中心单元为第一环，功率与射线数均按单元设置。",
+    "Chinese": "中心单元为第一环，功率与射线数均按单元设置。",
+    "English": "The center emitter is the first ring. Set power and ray counts per emitter.",
+    "Japanese": "中心の発光素子を第 1 リングとし、パワーと光線数は素子ごとに設定します。"
   },
   {
     "Source": "中心厚度",
@@ -4366,6 +4570,12 @@
     "Chinese": "主波长",
     "English": "Primary Wavelength",
     "Japanese": "主波長"
+  },
+  {
+    "Source": "主波长 +Y 光线入瞳高度 h (mm)",
+    "Chinese": "主波长 +Y 光线入瞳高度 h (mm)",
+    "English": "Primary wavelength +Y ray entrance height h (mm)",
+    "Japanese": "主波長 +Y 光線の入射瞳高さ h (mm)"
   },
   {
     "Source": "主波长 · 全部已定义视场 · 每视场 7 个瞳采样 · A 共 {0} 条轨迹 · mm",
@@ -4566,6 +4776,12 @@
     "Japanese": "明部セルの放射輝度 (W/m²/sr)"
   },
   {
+    "Source": "仅一次",
+    "Chinese": "仅一次",
+    "English": "Once",
+    "Japanese": "1 回のみ"
+  },
+  {
     "Source": "仅从达标处方减片",
     "Chinese": "仅从达标处方减片",
     "English": "Reduce Only Qualified Designs",
@@ -4596,10 +4812,22 @@
     "Japanese": "表側のみ受光"
   },
   {
+    "Source": "仅支持二进制 DAT 的独立通量记录，不能忽略逐光线波长。",
+    "Chinese": "仅支持二进制 DAT 的独立通量记录，不能忽略逐光线波长。",
+    "English": "Binary DAT records must contain flux without wavelength. Per-ray wavelengths cannot be discarded.",
+    "Japanese": "バイナリ DAT は波長を含まないフラックス形式にのみ対応しています。光線ごとの波長は無視できません。"
+  },
+  {
     "Source": "仅显示最严重的 N 项（0=全部）",
     "Chinese": "仅显示最严重的 N 项（0=全部）",
     "English": "Show Worst N Only (0=all)",
     "Japanese": "最悪のN項目のみ表示（0=すべて）"
+  },
+  {
+    "Source": "仅普通追迹 · 导出原件",
+    "Chinese": "仅普通追迹 · 导出原件",
+    "English": "Standard tracing only · Export original",
+    "Japanese": "通常追跡のみ · 原本を出力"
   },
   {
     "Source": "仅柱侧面发射",
@@ -4684,6 +4912,12 @@
     "Chinese": "介质与膜料设置",
     "English": "Media and Materials…",
     "Japanese": "媒質と膜材料…"
+  },
+  {
+    "Source": "从不",
+    "Chinese": "从不",
+    "English": "Never",
+    "Japanese": "なし"
   },
   {
     "Source": "从主题列表选择外观，下方可预览配色",
@@ -5026,6 +5260,42 @@
     "Chinese": "低折射率 / 第一膜料",
     "English": "Low Index / First Film Material",
     "Japanese": "低屈折率 / 第1膜材料"
+  },
+  {
+    "Source": "体散射次数",
+    "Chinese": "体散射次数",
+    "English": "Bulk scattering events",
+    "Japanese": "体積散乱回数"
+  },
+  {
+    "Source": "体素吸收功率",
+    "Chinese": "体素吸收功率",
+    "English": "Absorbed voxel power",
+    "Japanese": "ボクセル吸収パワー"
+  },
+  {
+    "Source": "体素探测器",
+    "Chinese": "体素探测器",
+    "English": "Volume Detector",
+    "Japanese": "体積ディテクタ"
+  },
+  {
+    "Source": "体素探测器仅支持位置空间的功率和命中数。",
+    "Chinese": "体素探测器仅支持位置空间的功率和命中数。",
+    "English": "Volume detectors support power and hit counts in position space only.",
+    "Japanese": "体積ディテクタでは位置空間のパワーとヒット数のみを表示できます。"
+  },
+  {
+    "Source": "体素探测器需要有效的三轴半宽和网格数。",
+    "Chinese": "体素探测器需要有效的三轴半宽和网格数。",
+    "English": "Specify valid half-widths and cell counts for all three volume detector axes.",
+    "Japanese": "体積ディテクタの各軸に有効な半幅とセル数を指定してください。"
+  },
+  {
+    "Source": "体素探测器需要透明无材料的矩形体积和整数网格。",
+    "Chinese": "体素探测器需要透明无材料的矩形体积和整数网格。",
+    "English": "A volume detector requires a transparent rectangular volume with no material assigned and integer cell counts.",
+    "Japanese": "体積ディテクタには、材料を指定しない透明な直方体と整数のセル数が必要です。"
   },
   {
     "Source": "余弦分布",
@@ -7188,6 +7458,60 @@
     "Japanese": "光線データベースビューアー"
   },
   {
+    "Source": "光线文件",
+    "Chinese": "光线文件",
+    "English": "Ray File",
+    "Japanese": "光線ファイル"
+  },
+  {
+    "Source": "光线文件名或内容长度无效。",
+    "Chinese": "光线文件名或内容长度无效。",
+    "English": "The ray file name or data length is invalid.",
+    "Japanese": "光線ファイル名またはデータ長が無効です。"
+  },
+  {
+    "Source": "光线文件头无效。",
+    "Chinese": "光线文件头无效。",
+    "English": "Invalid ray file header.",
+    "Japanese": "光線ファイルのヘッダーが無効です。"
+  },
+  {
+    "Source": "光线文件总通量无效。",
+    "Chinese": "光线文件总通量无效。",
+    "English": "Invalid total flux in the ray file.",
+    "Japanese": "光線ファイルの合計フラックスが無効です。"
+  },
+  {
+    "Source": "光线文件的位置、方向或通量无效。",
+    "Chinese": "光线文件的位置、方向或通量无效。",
+    "English": "The ray file contains an invalid position, direction or flux.",
+    "Japanese": "光線ファイルの位置、方向またはフラックスが無効です。"
+  },
+  {
+    "Source": "光线文件的声明数量与记录长度不符。",
+    "Chinese": "光线文件的声明数量与记录长度不符。",
+    "English": "The declared ray count does not match the record length.",
+    "Japanese": "宣言された光線数とレコード長が一致しません。"
+  },
+  {
+    "Source": "光线文件编码无效。",
+    "Chinese": "光线文件编码无效。",
+    "English": "Invalid ray file encoding.",
+    "Japanese": "光線ファイルのエンコードが無効です。"
+  },
+  {
+    "Source": "光线文件记录数量超出声明。",
+    "Chinese": "光线文件记录数量超出声明。",
+    "English": "The ray file contains more records than declared.",
+    "Japanese": "光線ファイルのレコード数が宣言値を超えています。"
+  },
+  {
+    "Source": "光线文件超过读取限额。",
+    "Chinese": "光线文件超过读取限额。",
+    "English": "The ray file exceeds the read limit.",
+    "Japanese": "光線ファイルが読み込み上限を超えています。"
+  },
+  {
     "Source": "光线梯度",
     "Chinese": "光线梯度",
     "English": "Ray Gradients",
@@ -7218,6 +7542,12 @@
     "Japanese": "光線の矢印"
   },
   {
+    "Source": "光线超出 GRADIUM 坯料的轴向范围。",
+    "Chinese": "光线超出 GRADIUM 坯料的轴向范围。",
+    "English": "The ray is outside the axial range of the GRADIUM stock.",
+    "Japanese": "光線が GRADIUM 素材の軸方向の範囲外にあります。"
+  },
+  {
     "Source": "光线路径",
     "Chinese": "光线路径",
     "English": "Ray paths",
@@ -7240,6 +7570,12 @@
     "Chinese": "光谱与候选",
     "English": "Spectra and Candidates",
     "Japanese": "スペクトルと候補"
+  },
+  {
+    "Source": "光谱分箱数",
+    "Chinese": "光谱分箱数",
+    "English": "Spectral bins",
+    "Japanese": "スペクトルビン数"
   },
   {
     "Source": "光谱响应",
@@ -7896,6 +8232,24 @@
     "Japanese": "六角サンプリング輪帯数"
   },
   {
+    "Source": "六角阵列",
+    "Chinese": "六角阵列",
+    "English": "Hexagonal array",
+    "Japanese": "六角配列"
+  },
+  {
+    "Source": "六角阵列缺少有效单元间距。",
+    "Chinese": "六角阵列缺少有效单元间距。",
+    "English": "The hexagonal array has no valid pitch.",
+    "Japanese": "六角配列に有効な素子間隔が指定されていません。"
+  },
+  {
+    "Source": "六角阵列需要正间距，单元总数不得超过一百万。",
+    "Chinese": "六角阵列需要正间距，单元总数不得超过一百万。",
+    "English": "A hexagonal array requires a positive pitch and no more than one million elements.",
+    "Japanese": "六角配列には正のピッチを指定し、素子数を百万以下にしてください。"
+  },
+  {
     "Source": "六边",
     "Chinese": "六边",
     "English": "Hexapolar",
@@ -8502,6 +8856,12 @@
     "Japanese": "ナイフエッジ陰影図"
   },
   {
+    "Source": "分光膜 {0} 面号",
+    "Chinese": "分光膜 {0} 面号",
+    "English": "Beam splitter {0} face number",
+    "Japanese": "ビームスプリッター {0} の面番号"
+  },
+  {
     "Source": "分布",
     "Chinese": "分布",
     "English": "Distribution",
@@ -8518,6 +8878,12 @@
     "Chinese": "分布类型",
     "English": "Distribution Type",
     "Japanese": "分布タイプ"
+  },
+  {
+    "Source": "分开追迹寻常光和非寻常光",
+    "Chinese": "分开追迹寻常光和非寻常光",
+    "English": "Trace ordinary and extraordinary rays separately",
+    "Japanese": "常光線と異常光線を別々に追跡"
   },
   {
     "Source": "分支",
@@ -9282,6 +9648,12 @@
     "Japanese": "単位：DIP"
   },
   {
+    "Source": "单侧探测角范围内的峰值",
+    "Chinese": "单侧探测角范围内的峰值",
+    "English": "Peak over the one-sided angular probe",
+    "Japanese": "片側の測定角度範囲内のピーク値"
+  },
+  {
     "Source": "单光线光源",
     "Chinese": "单光线光源",
     "English": "Single ray source",
@@ -9628,6 +10000,12 @@
     "Chinese": "原生 C# 适配 · 非官方成功处方 · 每次上限 4000 次评价 / 1 分钟",
     "English": "Native C# adaptation · Not an upstream solved prescription · Up to 4000 evaluations / 1 minute",
     "Japanese": "C# 実装 · 公式の完成処方ではありません · 4000 回評価 / 1 分が上限"
+  },
+  {
+    "Source": "原生优化和 LightningTrace 不执行。导出原始 ZMX，保留原有约束，不包含后续编辑。",
+    "Chinese": "原生优化和 LightningTrace 不执行。导出原始 ZMX，保留原有约束，不包含后续编辑。",
+    "English": "Native optimization and LightningTrace are inactive. Export the original ZMX with its constraints and without subsequent edits.",
+    "Japanese": "ネイティブ最適化と LightningTrace は実行されません。元の制約を保持し、その後の編集を含めずに元の ZMX を出力します。"
   },
   {
     "Source": "原生信赖域（默认）",
@@ -10590,6 +10968,12 @@
     "Japanese": "同じ固定レンズ・シーン・全センサーで各光源スペクトルの画像を生成します。浮動小数点パワーと放射照度を、共通目盛の16ビット線形PNGと保存します。既定サンプリングは手順確認用で、正式MTFと収束は別途検証が必要です。"
   },
   {
+    "Source": "同一平面的梯度多面体分片需要一致的面号与交互类型。",
+    "Chinese": "同一平面的梯度多面体分片需要一致的面号与交互类型。",
+    "English": "Coplanar facets of a GRIN polyhedron must share a face number and interaction type.",
+    "Japanese": "GRIN 多面体の同一平面上のファセットには同じ面番号と相互作用の種類を指定してください。"
+  },
+  {
     "Source": "同一次试验使用同一份共享制造误差。各配置同时达标才计入整机良率。",
     "Chinese": "同一次试验使用同一份共享制造误差。各配置同时达标才计入整机良率。",
     "English": "Each trial shares one realization of manufacturing errors. It contributes to system yield only when every configuration passes.",
@@ -10876,6 +11260,12 @@
     "Chinese": "吸收",
     "English": "Absorption",
     "Japanese": "吸収"
+  },
+  {
+    "Source": "吸收功率仅适用于体素探测器。",
+    "Chinese": "吸收功率仅适用于体素探测器。",
+    "English": "Absorbed power is available only for volume detectors.",
+    "Japanese": "吸収パワーを表示できるのは体積ディテクタのみです。"
   },
   {
     "Source": "吸收率",
@@ -11628,6 +12018,12 @@
     "Japanese": "基板（検索して選択）"
   },
   {
+    "Source": "基点参数适用",
+    "Chinese": "基点参数适用",
+    "English": "Cardinal parameters applicable",
+    "Japanese": "基点パラメータが適用可能"
+  },
+  {
     "Source": "基础 ISP",
     "Chinese": "基础 ISP",
     "English": "Basic ISP",
@@ -11938,6 +12334,12 @@
     "Chinese": "多文档窗口（MDI）",
     "English": "Multiple documents (MDI)",
     "Japanese": "マルチドキュメント（MDI）"
+  },
+  {
+    "Source": "多次",
+    "Chinese": "多次",
+    "English": "Multiple",
+    "Japanese": "複数回"
   },
   {
     "Source": "多结构候选竞争与分阶段优化",
@@ -12870,6 +13272,12 @@
     "Japanese": "光源スペクトル CSV を読み込む"
   },
   {
+    "Source": "导入光线文件",
+    "Chinese": "导入光线文件",
+    "English": "Import ray file",
+    "Japanese": "光線ファイルを読み込む"
+  },
+  {
     "Source": "导入光谱响应 CSV",
     "Chinese": "导入光谱响应 CSV",
     "English": "Import Spectral Response CSV",
@@ -13072,6 +13480,12 @@
     "Chinese": "导出初始结构",
     "English": "Export Initial Structure",
     "Japanese": "初期構成を出力"
+  },
+  {
+    "Source": "导出原始 ZMX",
+    "Chinese": "导出原始 ZMX",
+    "English": "Export original ZMX",
+    "Japanese": "元の ZMX を出力"
   },
   {
     "Source": "导出图片超过尺寸上限，请降低导出像素尺寸或减少同时显示的内容",
@@ -13464,6 +13878,24 @@
     "Japanese": "局所最適化手法"
   },
   {
+    "Source": "局部晶轴 X",
+    "Chinese": "局部晶轴 X",
+    "English": "Local crystal axis X",
+    "Japanese": "局所結晶軸 X"
+  },
+  {
+    "Source": "局部晶轴 Y",
+    "Chinese": "局部晶轴 Y",
+    "English": "Local crystal axis Y",
+    "Japanese": "局所結晶軸 Y"
+  },
+  {
+    "Source": "局部晶轴 Z",
+    "Chinese": "局部晶轴 Z",
+    "English": "Local crystal axis Z",
+    "Japanese": "局所結晶軸 Z"
+  },
+  {
     "Source": "局部材料轴 X",
     "Chinese": "局部材料轴 X",
     "English": "Local material axis X",
@@ -13540,6 +13972,48 @@
     "Chinese": "层级",
     "English": "Hierarchy",
     "Japanese": "階層"
+  },
+  {
+    "Source": "居中近轴 F 数",
+    "Chinese": "居中近轴 F 数",
+    "English": "Centered paraxial F-number",
+    "Japanese": "中心近軸 F ナンバー"
+  },
+  {
+    "Source": "居中近轴像方有效焦距 (mm)",
+    "Chinese": "居中近轴像方有效焦距 (mm)",
+    "English": "Centered paraxial image-space EFL (mm)",
+    "Japanese": "中心近軸像側有効焦点距離 (mm)"
+  },
+  {
+    "Source": "居中近轴光焦度 (mm⁻¹)",
+    "Chinese": "居中近轴光焦度 (mm⁻¹)",
+    "English": "Centered paraxial power (mm⁻¹)",
+    "Japanese": "中心近軸屈折力 (mm⁻¹)"
+  },
+  {
+    "Source": "居中近轴有效焦距 (mm)",
+    "Chinese": "居中近轴有效焦距 (mm)",
+    "English": "Centered paraxial EFL (mm)",
+    "Japanese": "中心近軸有効焦点距離 (mm)"
+  },
+  {
+    "Source": "居中近轴计算依据",
+    "Chinese": "居中近轴计算依据",
+    "English": "Centered paraxial convention",
+    "Japanese": "中心近軸計算の基準"
+  },
+  {
+    "Source": "居中近轴量包含主光线走离",
+    "Chinese": "居中近轴量包含主光线走离",
+    "English": "Centered paraxial results include chief ray walk-off",
+    "Japanese": "中心近軸値に主光線のウォークオフを含む"
+  },
+  {
+    "Source": "居中近轴量对非常光采用普通光折射率",
+    "Chinese": "居中近轴量对非常光采用普通光折射率",
+    "English": "Centered model uses ordinary index for extraordinary rays",
+    "Japanese": "中心近軸モデルは異常光線に常光線の屈折率を適用"
   },
   {
     "Source": "展开完整参数与计算记录",
@@ -14352,6 +14826,18 @@
     "Japanese": "平均：{0} 波"
   },
   {
+    "Source": "平板单边 F 数（焦距绝对值/入瞳直径）",
+    "Chinese": "平板单边 F 数（焦距绝对值/入瞳直径）",
+    "English": "One-sided plate F-number (|f|/entrance pupil diameter)",
+    "Japanese": "平板の片側 F ナンバー（焦点距離の絶対値/入射瞳径）"
+  },
+  {
+    "Source": "平板单边焦距 −h/u（含走离，mm）",
+    "Chinese": "平板单边焦距 −h/u（含走离，mm）",
+    "English": "One-sided plate focal length −h/u (with walk-off, mm)",
+    "Japanese": "平板の片側焦点距離 −h/u（ウォークオフ込み、mm）"
+  },
+  {
     "Source": "平滑半径",
     "Chinese": "平滑半径",
     "English": "Smoothing Radius",
@@ -14490,10 +14976,10 @@
     "Japanese": "適用は現在の構成の座標パラメータを更新します。挿入と削除は全構成に反映されます。変更は元に戻せ、プロジェクトに保存されます。"
   },
   {
-    "Source": "应用会替换该表面后的材料，可撤销。当前桌面入口限共轴、旋转对称和轴上可微的分布；边界面形仍由镜头表设置。独立倾斜矢高项和 LPTD 尚未实现。",
-    "Chinese": "应用会替换该表面后的材料，可撤销。当前桌面入口限共轴、旋转对称和轴上可微的分布；边界面形仍由镜头表设置。独立倾斜矢高项和 LPTD 尚未实现。",
-    "English": "Apply replaces the material after this surface and supports undo. This desktop entry supports coaxial, rotationally symmetric profiles differentiable on-axis; boundary shapes remain in Lens Data. Independent tilted sag terms and LPTD are not implemented.",
-    "Japanese": "適用でこの面の後の材料を置換し、元に戻せます。現在の画面は共軸・回転対称で軸上微分可能な分布のみ対応し、境界面形状はレンズ表で設定します。独立した傾斜サグ項とLPTDは未実装です。"
+    "Source": "应用会替换该表面后的材料，可撤销。当前桌面入口限共轴、旋转对称和轴上可微的分布；边界面形仍由镜头表设置。独立倾斜矢高项尚未实现。新建的 LPTD 可计算 Gradient 5 单调性，导入的 LPTD 只读。",
+    "Chinese": "应用会替换该表面后的材料，可撤销。当前桌面入口限共轴、旋转对称和轴上可微的分布；边界面形仍由镜头表设置。独立倾斜矢高项尚未实现。新建的 LPTD 可计算 Gradient 5 单调性，导入的 LPTD 只读。",
+    "English": "Apply replaces the material after this surface and supports undo. This desktop entry supports coaxial, rotationally symmetric profiles differentiable on-axis; boundary shapes remain in Lens Data. Independent tilted sag terms are unavailable. New LPTD rows evaluate Gradient 5 monotonicity. Imported LPTD rows are read-only.",
+    "Japanese": "適用でこの面の後の材料を置換し、元に戻せます。現在の画面は共軸・回転対称で軸上微分可能な分布のみ対応し、境界面形状はレンズ表で設定します。独立した傾斜サグ項は未実装です。新規の LPTD は Gradient 5 の単調性を評価します。インポートした LPTD は読み取り専用です。"
   },
   {
     "Source": "应用偏振",
@@ -14892,6 +15378,12 @@
     "Japanese": "現在の操作は中止できません"
   },
   {
+    "Source": "当前支持带双端帽的实体扫掠。",
+    "Chinese": "当前支持带双端帽的实体扫掠。",
+    "English": "Solid sweeps require both end caps.",
+    "Japanese": "両端にキャップのあるソリッドスイープが必要です。"
+  },
+  {
     "Source": "当前散射模型：{0}",
     "Chinese": "当前散射模型：{0}",
     "English": "Current scattering model: {0}",
@@ -15192,6 +15684,18 @@
     "Japanese": "カラーチャート"
   },
   {
+    "Source": "径向一次项 B (mm⁻¹)",
+    "Chinese": "径向一次项 B (mm⁻¹)",
+    "English": "Linear radial term B (mm⁻¹)",
+    "Japanese": "半径方向の一次係数 B (mm⁻¹)"
+  },
+  {
+    "Source": "径向二次项 A (mm⁻²)",
+    "Chinese": "径向二次项 A (mm⁻²)",
+    "English": "Quadratic radial term A (mm⁻²)",
+    "Japanese": "半径方向の二次係数 A (mm⁻²)"
+  },
+  {
     "Source": "径向像素",
     "Chinese": "径向像素",
     "English": "Radial pixels",
@@ -15202,6 +15706,18 @@
     "Chinese": "径向光源",
     "English": "Radial source",
     "Japanese": "放射分布光源"
+  },
+  {
+    "Source": "径向梯度介质仅支持无嵌套和附加材料的等径平端圆柱。",
+    "Chinese": "径向梯度介质仅支持无嵌套和附加材料的等径平端圆柱。",
+    "English": "Radial GRIN media require flat-ended cylinders of constant diameter without nesting or additional materials.",
+    "Japanese": "径方向 GRIN 媒質では、両端が平面で直径が一定の円柱のみ使用でき、入れ子や追加材料には対応していません。"
+  },
+  {
+    "Source": "径向梯度折射率参数无效。步长必须为正，两个周期应同时为零或同时为正。",
+    "Chinese": "径向梯度折射率参数无效。步长必须为正，两个周期应同时为零或同时为正。",
+    "English": "Invalid radial GRIN parameters. The step size must be positive and both periods must be zero or both positive.",
+    "Japanese": "径方向 GRIN パラメータが無効です。ステップ幅を正にし、両方の周期をゼロまたは両方とも正にしてください。"
   },
   {
     "Source": "微镜阵列",
@@ -15604,6 +16120,30 @@
     "Chinese": "截面半径 (mm)",
     "English": "Cross-section radius (mm)",
     "Japanese": "断面半径 (mm)"
+  },
+  {
+    "Source": "截面必须与父对象相交，且不能跨越旋转轴。",
+    "Chinese": "截面必须与父对象相交，且不能跨越旋转轴。",
+    "English": "The section must intersect the parent and stay on one side of the axis.",
+    "Japanese": "断面は親オブジェクトと交差し、回転軸をまたがないようにしてください。"
+  },
+  {
+    "Source": "截面方向（局部 XY） X",
+    "Chinese": "截面方向（局部 XY） X",
+    "English": "Section direction (local XY) X",
+    "Japanese": "断面方向（ローカル XY） X"
+  },
+  {
+    "Source": "截面方向（局部 XY） Y",
+    "Chinese": "截面方向（局部 XY） Y",
+    "English": "Section direction (local XY) Y",
+    "Japanese": "断面方向（ローカル XY） Y"
+  },
+  {
+    "Source": "截面方向（局部 XY） Z",
+    "Chinese": "截面方向（局部 XY） Z",
+    "English": "Section direction (local XY) Z",
+    "Japanese": "断面方向（ローカル XY） Z"
   },
   {
     "Source": "截面角度 (°)",
@@ -16044,6 +16584,72 @@
     "Japanese": "拡がり"
   },
   {
+    "Source": "扫掠中心 (mm) X",
+    "Chinese": "扫掠中心 (mm) X",
+    "English": "Sweep center X (mm)",
+    "Japanese": "スイープ中心 X (mm)"
+  },
+  {
+    "Source": "扫掠中心 (mm) Y",
+    "Chinese": "扫掠中心 (mm) Y",
+    "English": "Sweep center Y (mm)",
+    "Japanese": "スイープ中心 Y (mm)"
+  },
+  {
+    "Source": "扫掠中心 (mm) Z",
+    "Chinese": "扫掠中心 (mm) Z",
+    "English": "Sweep center Z (mm)",
+    "Japanese": "スイープ中心 Z (mm)"
+  },
+  {
+    "Source": "扫掠中心、有向角、材料或弦高公差无效。",
+    "Chinese": "扫掠中心、有向角、材料或弦高公差无效。",
+    "English": "Invalid sweep center, signed angle, material or chord tolerance.",
+    "Japanese": "スイープ中心、符号付き角度、材料または弦高公差が無効です。"
+  },
+  {
+    "Source": "扫掠体",
+    "Chinese": "扫掠体",
+    "English": "Swept object",
+    "Japanese": "スイープオブジェクト"
+  },
+  {
+    "Source": "扫掠体的 CAD 属性重复。",
+    "Chinese": "扫掠体的 CAD 属性重复。",
+    "English": "Duplicate CAD properties on the swept object.",
+    "Japanese": "スイープオブジェクトの CAD 属性が重複しています。"
+  },
+  {
+    "Source": "扫掠体的弦高公差超出三维显示面片预算。",
+    "Chinese": "扫掠体的弦高公差超出三维显示面片预算。",
+    "English": "The chord tolerance requires too many faces for 3D display.",
+    "Japanese": "指定の弦高公差では面数が 3D 表示の上限を超えます。"
+  },
+  {
+    "Source": "扫掠体需要在其前方的父对象。",
+    "Chinese": "扫掠体需要在其前方的父对象。",
+    "English": "The parent must precede the swept object.",
+    "Japanese": "親オブジェクトをスイープオブジェクトの前に配置してください。"
+  },
+  {
+    "Source": "扫掠体需要完整的截面参数和在前的标准透镜父对象。",
+    "Chinese": "扫掠体需要完整的截面参数和在前的标准透镜父对象。",
+    "English": "Specify the section parameters and a preceding standard lens as parent.",
+    "Japanese": "断面パラメーターを指定し、前にある標準レンズを親に設定してください。"
+  },
+  {
+    "Source": "扫掠截面需要无内孔、无台阶且前后等口径的标准透镜。",
+    "Chinese": "扫掠截面需要无内孔、无台阶且前后等口径的标准透镜。",
+    "English": "Use a standard lens with equal diameters, no central hole and no shoulders.",
+    "Japanese": "前後の径が等しく、中心穴や段差のない標準レンズを使用してください。"
+  },
+  {
+    "Source": "扫掠轴必须平行于透镜局部 Z 轴，截面方向必须是非零 XY 向量。",
+    "Chinese": "扫掠轴必须平行于透镜局部 Z 轴，截面方向必须是非零 XY 向量。",
+    "English": "Use an axis parallel to the local lens Z axis and a nonzero section vector in XY.",
+    "Japanese": "回転軸をレンズのローカル Z 軸と平行にし、断面方向にゼロ以外の XY ベクトルを指定してください。"
+  },
+  {
     "Source": "扫描实际双反射组合的近轴鬼瞳、鬼像位置或瞳放大率",
     "Chinese": "扫描实际双反射组合的近轴鬼瞳、鬼像位置或瞳放大率",
     "English": "Paraxial ghost pupil or image location and pupil magnification over actual double-bounce pairs",
@@ -16066,6 +16672,24 @@
     "Chinese": "扫描起点 (mm)",
     "English": "Scan start (mm)",
     "Japanese": "走査始点 (mm)"
+  },
+  {
+    "Source": "扫角 (°)",
+    "Chinese": "扫角 (°)",
+    "English": "Sweep angle (°)",
+    "Japanese": "スイープ角 (°)"
+  },
+  {
+    "Source": "扫角 {0}°，{1}",
+    "Chinese": "扫角 {0}°，{1}",
+    "English": "Sweep {0}°, {1}",
+    "Japanese": "スイープ {0}°、{1}"
+  },
+  {
+    "Source": "扫角弦高公差 (mm)",
+    "Chinese": "扫角弦高公差 (mm)",
+    "English": "Arc chord tolerance (mm)",
+    "Japanese": "円弧の弦高公差 (mm)"
   },
   {
     "Source": "批准",
@@ -16132,6 +16756,18 @@
     "Chinese": "折射率",
     "English": "Refractive Index",
     "Japanese": "屈折率"
+  },
+  {
+    "Source": "折射率 X 周期 (mm)",
+    "Chinese": "折射率 X 周期 (mm)",
+    "English": "X index period (mm)",
+    "Japanese": "屈折率の X 周期 (mm)"
+  },
+  {
+    "Source": "折射率 Y 周期 (mm)",
+    "Chinese": "折射率 Y 周期 (mm)",
+    "English": "Y index period (mm)",
+    "Japanese": "屈折率の Y 周期 (mm)"
   },
   {
     "Source": "折射率偏移",
@@ -16758,6 +17394,30 @@
     "Japanese": "受信曲率半径 Y（0=平面、mm）"
   },
   {
+    "Source": "控制点",
+    "Chinese": "控制点",
+    "English": "Control point",
+    "Japanese": "制御点"
+  },
+  {
+    "Source": "控制点 {0} · {1}",
+    "Chinese": "控制点 {0} · {1}",
+    "English": "Control point {0} · {1}",
+    "Japanese": "制御点 {0} · {1}"
+  },
+  {
+    "Source": "控制点间距无效。",
+    "Chinese": "控制点间距无效。",
+    "English": "Invalid control point spacing.",
+    "Japanese": "制御点の間隔が無効です。"
+  },
+  {
+    "Source": "控制点须按 Z 严格递增，半径须为非负有限值。",
+    "Chinese": "控制点须按 Z 严格递增，半径须为非负有限值。",
+    "English": "Control point Z values must increase strictly. Radii must be finite and nonnegative.",
+    "Japanese": "制御点の Z 座標は狭義単調増加、半径は有限の非負値である必要があります。"
+  },
+  {
     "Source": "控制连续光线与近轴积分的计算预算和误差。路径长度与位置误差采用镜头长度单位；此处设置不作为优化变量。",
     "Chinese": "控制连续光线与近轴积分的计算预算和误差。路径长度与位置误差采用镜头长度单位；此处设置不作为优化变量。",
     "English": "Controls work budgets and errors for continuous rays and paraxial integration. Path-length and position errors use lens length units; these settings are not optimization variables.",
@@ -17238,6 +17898,12 @@
     "Japanese": "この指数以上で科学表記を使用"
   },
   {
+    "Source": "整个通光孔径内的折射率必须有限且不小于 1。",
+    "Chinese": "整个通光孔径内的折射率必须有限且不小于 1。",
+    "English": "The refractive index must be finite and at least 1 throughout the clear aperture.",
+    "Japanese": "有効開口全体で屈折率は 1 以上の有限値である必要があります。"
+  },
+  {
     "Source": "整像元总 QE",
     "Chinese": "整像元总 QE",
     "English": "Whole pixel",
@@ -17314,6 +17980,30 @@
     "Chinese": "文件中的自定义源",
     "English": "Custom Source from File",
     "Japanese": "ファイル内のカスタム光源"
+  },
+  {
+    "Source": "文件光源",
+    "Chinese": "文件光源",
+    "English": "File Source",
+    "Japanese": "ファイル光源"
+  },
+  {
+    "Source": "文件光源的阵列、预传播、布局或分析射线数无效。",
+    "Chinese": "文件光源的阵列、预传播、布局或分析射线数无效。",
+    "English": "Invalid file source array, pre-propagation distance, layout ray count or analysis ray count.",
+    "Japanese": "ファイル光源の配列、事前伝搬距離、レイアウト光線数または解析光線数が無効です。"
+  },
+  {
+    "Source": "文件光源需要独立非序列模式、空材料和 DAT 文件。",
+    "Chinese": "文件光源需要独立非序列模式、空材料和 DAT 文件。",
+    "English": "A file source requires pure non-sequential mode, a blank material and a DAT file.",
+    "Japanese": "ファイル光源には純非順次モード、空欄の材料と DAT ファイルが必要です。"
+  },
+  {
+    "Source": "文件光线数",
+    "Chinese": "文件光线数",
+    "English": "File rays",
+    "Japanese": "ファイル内の光線数"
   },
   {
     "Source": "文件名必须为 ZPL00.ZPL 至 ZPL99.ZPL。",
@@ -17664,6 +18354,48 @@
     "Japanese": "回転半径 (mm)"
   },
   {
+    "Source": "旋转自由曲面",
+    "Chinese": "旋转自由曲面",
+    "English": "Freeform Z",
+    "Japanese": "回転自由曲面"
+  },
+  {
+    "Source": "旋转自由曲面的口径或交互无效，折射需要封闭实体与材料。",
+    "Chinese": "旋转自由曲面的口径或交互无效，折射需要封闭实体与材料。",
+    "English": "Invalid Freeform Z aperture or interaction. Refraction requires a closed solid and a material.",
+    "Japanese": "回転自由曲面の開口または相互作用が無効です。屈折には閉じたソリッドと材料が必要です。"
+  },
+  {
+    "Source": "旋转自由曲面需要从 Z = 0 开始的 5 至 124 个控制点。",
+    "Chinese": "旋转自由曲面需要从 Z = 0 开始的 5 至 124 个控制点。",
+    "English": "Freeform Z requires 5 to 124 control points starting at Z = 0.",
+    "Japanese": "回転自由曲面には Z = 0 から始まる 5 ～ 124 個の制御点が必要です。"
+  },
+  {
+    "Source": "旋转自由曲面需要完整的轴向控制点和实体标记。",
+    "Chinese": "旋转自由曲面需要完整的轴向控制点和实体标记。",
+    "English": "Freeform Z requires all axial control points and the solid flag.",
+    "Japanese": "回転自由曲面にはすべての軸方向制御点とソリッド指定が必要です。"
+  },
+  {
+    "Source": "旋转轴（局部 Z 向） X",
+    "Chinese": "旋转轴（局部 Z 向） X",
+    "English": "Axis (local Z) X",
+    "Japanese": "回転軸（ローカル Z 方向） X"
+  },
+  {
+    "Source": "旋转轴（局部 Z 向） Y",
+    "Chinese": "旋转轴（局部 Z 向） Y",
+    "English": "Axis (local Z) Y",
+    "Japanese": "回転軸（ローカル Z 方向） Y"
+  },
+  {
+    "Source": "旋转轴（局部 Z 向） Z",
+    "Chinese": "旋转轴（局部 Z 向） Z",
+    "English": "Axis (local Z) Z",
+    "Japanese": "回転軸（ローカル Z 方向） Z"
+  },
+  {
     "Source": "无",
     "Chinese": "无",
     "English": "None",
@@ -17692,6 +18424,12 @@
     "Chinese": "无效主光线",
     "English": "Invalid Chief Rays",
     "Japanese": "無効な主光線"
+  },
+  {
+    "Source": "无效的光线数值。",
+    "Chinese": "无效的光线数值。",
+    "English": "Invalid ray value.",
+    "Japanese": "光線の数値が無効です。"
   },
   {
     "Source": "无有光焦度面",
@@ -18430,6 +19168,12 @@
     "Chinese": "曲率（mm⁻¹）",
     "English": "Curvature (mm⁻¹)",
     "Japanese": "曲率（mm⁻¹）"
+  },
+  {
+    "Source": "曲线探测角范围 (°)",
+    "Chinese": "曲线探测角范围 (°)",
+    "English": "Angular probe span (°)",
+    "Japanese": "曲線の測定角度幅 (°)"
   },
   {
     "Source": "曲线线宽：细、标准、粗",
@@ -19194,6 +19938,12 @@
     "Japanese": "有効焦点距離 EFL / mm"
   },
   {
+    "Source": "有效焦距状态",
+    "Chinese": "有效焦距状态",
+    "English": "EFL status",
+    "Japanese": "有効焦点距離の状態"
+  },
+  {
     "Source": "有效焦距：",
     "Chinese": "有效焦距：",
     "English": "Effective Focal Length:",
@@ -19222,6 +19972,12 @@
     "Chinese": "有未应用的更改",
     "English": "Unapplied changes",
     "Japanese": "未適用の変更あり"
+  },
+  {
+    "Source": "有限",
+    "Chinese": "有限",
+    "English": "Finite",
+    "Japanese": "有限"
   },
   {
     "Source": "朗伯光源",
@@ -19288,6 +20044,12 @@
     "Chinese": "未应用：{0}",
     "English": "Not applied: {0}",
     "Japanese": "未適用：{0}"
+  },
+  {
+    "Source": "未找到光线所在的梯度透镜阵列单元。",
+    "Chinese": "未找到光线所在的梯度透镜阵列单元。",
+    "English": "No GRIN lens array element contains the ray.",
+    "Japanese": "光線を含む GRIN レンズアレイの素子が見つかりません。"
   },
   {
     "Source": "未找到所选范围内的可用更新，或暂时无法访问发布信息。请稍后重试或打开发布页。",
@@ -19944,6 +20706,12 @@
     "Japanese": "標準レンズ"
   },
   {
+    "Source": "标准透镜父对象编号",
+    "Chinese": "标准透镜父对象编号",
+    "English": "Standard lens parent number",
+    "Japanese": "親の標準レンズ番号"
+  },
+  {
     "Source": "标准面",
     "Chinese": "标准面",
     "English": "Standard",
@@ -20076,6 +20844,90 @@
     "Japanese": "勾配"
   },
   {
+    "Source": "梯度介质与其他对象的包围盒相交，暂不支持嵌套或接触边界。",
+    "Chinese": "梯度介质与其他对象的包围盒相交，暂不支持嵌套或接触边界。",
+    "English": "The GRIN medium intersects another object's bounding box. Nested or touching boundaries are currently unsupported.",
+    "Japanese": "GRIN 媒質が他のオブジェクトの境界ボックスと交差しています。入れ子や境界の接触には現在対応していません。"
+  },
+  {
+    "Source": "梯度介质内暂不支持启用体散射。",
+    "Chinese": "梯度介质内暂不支持启用体散射。",
+    "English": "Volume scattering in GRIN media is currently unsupported.",
+    "Japanese": "GRIN 媒質内の体積散乱には現在対応していません。"
+  },
+  {
+    "Source": "梯度介质暂不支持相干或 PSF 相位传播，偏振仅支持矩形体、圆柱块与多面体。",
+    "Chinese": "梯度介质暂不支持相干或 PSF 相位传播，偏振仅支持矩形体、圆柱块与多面体。",
+    "English": "GRIN media currently do not support coherent or PSF phase propagation. Polarization is supported only for rectangular solids, cylinders and polyhedra.",
+    "Japanese": "GRIN 媒質ではコヒーレント伝搬と PSF 位相伝搬には現在対応していません。偏光を使用できるのは直方体、円柱および多面体のみです。"
+  },
+  {
+    "Source": "梯度介质步进长度或光程无效。",
+    "Chinese": "梯度介质步进长度或光程无效。",
+    "English": "Invalid step length or optical path length in the GRIN medium.",
+    "Japanese": "GRIN 媒質のステップ長または光路長が無効です。"
+  },
+  {
+    "Source": "梯度介质步长或动量无效，无法继续传播。",
+    "Chinese": "梯度介质步长或动量无效，无法继续传播。",
+    "English": "Propagation stopped because the GRIN step size or momentum is invalid.",
+    "Japanese": "GRIN 媒質のステップ幅または運動量が無効なため、伝搬を続行できません。"
+  },
+  {
+    "Source": "梯度光线无法确定下一处有效边界。",
+    "Chinese": "梯度光线无法确定下一处有效边界。",
+    "English": "The next valid boundary could not be determined for the GRIN ray.",
+    "Japanese": "GRIN 媒質内の光線が次に到達する有効な境界を特定できません。"
+  },
+  {
+    "Source": "梯度圆柱仅支持前面、后面和侧面上的单光线各向同性高斯散射。",
+    "Chinese": "梯度圆柱仅支持前面、后面和侧面上的单光线各向同性高斯散射。",
+    "English": "GRIN cylinders support only single-ray isotropic Gaussian scattering on the front, rear and side faces.",
+    "Japanese": "GRIN 円柱では前面、後面、側面での単一光線による等方性ガウス散乱にのみ対応しています。"
+  },
+  {
+    "Source": "梯度圆柱高斯散射需要偏振和全分裂追迹。",
+    "Chinese": "梯度圆柱高斯散射需要偏振和全分裂追迹。",
+    "English": "Gaussian scattering in a GRIN cylinder requires polarization and full ray splitting.",
+    "Japanese": "GRIN 円柱でガウス散乱を扱うには偏光と完全な光線分割を有効にしてください。"
+  },
+  {
+    "Source": "梯度多边形对象需要闭合折射体。",
+    "Chinese": "梯度多边形对象需要闭合折射体。",
+    "English": "A GRIN polygon object requires a closed refracting solid.",
+    "Japanese": "GRIN ポリゴンオブジェクトには閉じた屈折ソリッドが必要です。"
+  },
+  {
+    "Source": "梯度多面体之间需要有明确分隔平面。",
+    "Chinese": "梯度多面体之间需要有明确分隔平面。",
+    "English": "A separating plane is required between GRIN polyhedra.",
+    "Japanese": "GRIN 多面体の間に分離平面が必要です。"
+  },
+  {
+    "Source": "梯度多面体内部的折射率必须有限且为正。",
+    "Chinese": "梯度多面体内部的折射率必须有限且为正。",
+    "English": "The refractive index inside a GRIN polyhedron must be finite and positive.",
+    "Japanese": "GRIN 多面体内部の屈折率は有限の正の値である必要があります。"
+  },
+  {
+    "Source": "梯度多面体要求每个独立闭合壳体均为凸体。",
+    "Chinese": "梯度多面体要求每个独立闭合壳体均为凸体。",
+    "English": "Each separate closed shell of a GRIN polyhedron must be convex.",
+    "Japanese": "GRIN 多面体の独立した閉じたシェルはそれぞれ凸である必要があります。"
+  },
+  {
+    "Source": "梯度多面体需要独立的双面折射体。",
+    "Chinese": "梯度多面体需要独立的双面折射体。",
+    "English": "A GRIN polyhedron must be a standalone solid that refracts rays from both sides.",
+    "Japanese": "GRIN 多面体には、両側からの光線を屈折させる独立したソリッドが必要です。"
+  },
+  {
+    "Source": "梯度多面体需要闭合、可定向且无自相交的 POB 流形。",
+    "Chinese": "梯度多面体需要闭合、可定向且无自相交的 POB 流形。",
+    "English": "A GRIN polyhedron requires a closed, orientable POB manifold without self-intersections.",
+    "Japanese": "GRIN 多面体には、自己交差のない閉じた向き付け可能な POB 多様体が必要です。"
+  },
+  {
     "Source": "梯度折射率分布",
     "Chinese": "梯度折射率分布",
     "English": "GRIN Profile",
@@ -20122,6 +20974,12 @@
     "Chinese": "梯度折射率面 9",
     "English": "Gradient 9",
     "Japanese": "屈折率分布面 9"
+  },
+  {
+    "Source": "梯度积分步长 (mm)",
+    "Chinese": "梯度积分步长 (mm)",
+    "English": "GRIN integration step (mm)",
+    "Japanese": "GRIN 積分刻み (mm)"
   },
   {
     "Source": "检查孔径",
@@ -20374,6 +21232,12 @@
     "Chinese": "模板对象编号",
     "English": "Template object number",
     "Japanese": "テンプレート物体番号"
+  },
+  {
+    "Source": "模板对象编号无效。",
+    "Chinese": "模板对象编号无效。",
+    "English": "Invalid template object number.",
+    "Japanese": "テンプレートのオブジェクト番号が無効です。"
   },
   {
     "Source": "横向像差 X 分量",
@@ -21126,6 +21990,12 @@
     "Japanese": "ブロックあたりの完全行数"
   },
   {
+    "Source": "每条光线应包含坐标、方向和通量共七项。",
+    "Chinese": "每条光线应包含坐标、方向和通量共七项。",
+    "English": "Each ray must contain seven values for position, direction and flux.",
+    "Japanese": "光線ごとに位置、方向、フラックスの計七つの値が必要です。"
+  },
+  {
     "Source": "每条最大段数",
     "Chinese": "每条最大段数",
     "English": "Maximum Segments per Ray",
@@ -21388,6 +22258,12 @@
     "Chinese": "没有需要恢复的工程副本。",
     "English": "No project copies need recovery.",
     "Japanese": "復元が必要なプロジェクトのコピーはありません。"
+  },
+  {
+    "Source": "沿 X 方向弯曲",
+    "Chinese": "沿 X 方向弯曲",
+    "English": "Curve along X",
+    "Japanese": "X 方向に湾曲"
   },
   {
     "Source": "沿制造约束恢复",
@@ -21816,10 +22692,22 @@
     "Japanese": "現在のパネルをフロート"
   },
   {
+    "Source": "消光波长 (nm)",
+    "Chinese": "消光波长 (nm)",
+    "English": "Extinction wavelength (nm)",
+    "Japanese": "吸光波長 (nm)"
+  },
+  {
     "Source": "消光系数",
     "Chinese": "消光系数",
     "English": "Extinction Coefficient",
     "Japanese": "消衰係数"
+  },
+  {
+    "Source": "消光系数 (L/mol/cm)",
+    "Chinese": "消光系数 (L/mol/cm)",
+    "English": "Extinction coefficient (L/mol/cm)",
+    "Japanese": "吸光係数 (L/mol/cm)"
   },
   {
     "Source": "消光系数偏移",
@@ -22572,6 +23460,12 @@
     "Japanese": "物理平面ベクトル角スペクトル"
   },
   {
+    "Source": "物理轴上相对照度（以轴上值归一化）",
+    "Chinese": "物理轴上相对照度（以轴上值归一化）",
+    "English": "Physical on-axis illumination (axis-normalized)",
+    "Japanese": "実際の軸上相対照度（軸上値で正規化）"
+  },
+  {
     "Source": "物镜",
     "Chinese": "物镜",
     "English": "Objectives",
@@ -22732,6 +23626,12 @@
     "Chinese": "环形阵列元素数",
     "English": "Ring element count",
     "Japanese": "リング要素数"
+  },
+  {
+    "Source": "环面薄壳当前支持单轴弯曲且无多项式项的反射或吸收柱面。",
+    "Chinese": "环面薄壳当前支持单轴弯曲且无多项式项的反射或吸收柱面。",
+    "English": "Toroidal shells currently support reflective or absorbing cylinders curved along a single axis without polynomial terms.",
+    "Japanese": "トロイダルシェルは現在、多項式項がなく一軸方向に湾曲した反射または吸収円筒面に対応しています。"
   },
   {
     "Source": "环／参考球半径 (mm)",
@@ -23166,6 +24066,18 @@
     "Japanese": "目標FWHM (nm)"
   },
   {
+    "Source": "目标 {0} 半径 (mm)",
+    "Chinese": "目标 {0} 半径 (mm)",
+    "English": "Target {0} radius (mm)",
+    "Japanese": "ターゲット {0} 半径 (mm)"
+  },
+  {
+    "Source": "目标 {0} 立体角上限 (sr)",
+    "Chinese": "目标 {0} 立体角上限 (sr)",
+    "English": "Target {0} maximum solid angle (sr)",
+    "Japanese": "ターゲット {0} 最大立体角 (sr)"
+  },
+  {
     "Source": "目标反射率 (%)",
     "Chinese": "目标反射率 (%)",
     "English": "Target Reflectance (%)",
@@ -23188,6 +24100,12 @@
     "Chinese": "目标焦距 / F数",
     "English": "Target focal length / F-number",
     "Japanese": "目標焦点距離 / F値"
+  },
+  {
+    "Source": "目标球重要性采样",
+    "Chinese": "目标球重要性采样",
+    "English": "Target sphere importance sampling",
+    "Japanese": "ターゲット球の重点サンプリング"
   },
   {
     "Source": "直径上偏差",
@@ -23272,6 +24190,12 @@
     "Chinese": "相对照度",
     "English": "Relative Illumination",
     "Japanese": "相対照度"
+  },
+  {
+    "Source": "相对照度曲线归一化",
+    "Chinese": "相对照度曲线归一化",
+    "English": "Relative illumination plot normalization",
+    "Japanese": "相対照度曲線の正規化"
   },
   {
     "Source": "相干、干涉与衍射",
@@ -23536,6 +24460,18 @@
     "Chinese": "矩形探测器",
     "English": "Rectangular detector",
     "Japanese": "矩形検出器"
+  },
+  {
+    "Source": "矩形梯度介质不支持附加材料、嵌套、特殊界面或散射。",
+    "Chinese": "矩形梯度介质不支持附加材料、嵌套、特殊界面或散射。",
+    "English": "Rectangular GRIN media do not support additional materials, nesting, special interfaces or scattering.",
+    "Japanese": "直方体の GRIN 媒質は追加材料、入れ子、特殊な界面および散乱に対応していません。"
+  },
+  {
+    "Source": "矩形梯度介质要求平行端面和等截面。",
+    "Chinese": "矩形梯度介质要求平行端面和等截面。",
+    "English": "Rectangular GRIN media require parallel end faces and a uniform cross section.",
+    "Japanese": "直方体の GRIN 媒質には平行な端面と一定の断面が必要です。"
   },
   {
     "Source": "矩形阵列",
@@ -24100,6 +25036,12 @@
     "Chinese": "类型待支持",
     "English": "Unsupported type",
     "Japanese": "未対応の種類"
+  },
+  {
+    "Source": "粒子密度 (cm⁻³)",
+    "Chinese": "粒子密度 (cm⁻³)",
+    "English": "Particle density (cm⁻³)",
+    "Japanese": "粒子密度 (cm⁻³)"
   },
   {
     "Source": "粗",
@@ -24930,6 +25872,18 @@
     "Japanese": "拡大率が許可範囲外"
   },
   {
+    "Source": "缺少 GRADIUM 坯料库。",
+    "Chinese": "缺少 GRADIUM 坯料库。",
+    "English": "The GRADIUM stock catalog is missing.",
+    "Japanese": "GRADIUM 素材カタログが見つかりません。"
+  },
+  {
+    "Source": "缺少光线文件 {0} 或文件超出读取限额。",
+    "Chinese": "缺少光线文件 {0} 或文件超出读取限额。",
+    "English": "Ray file {0} is missing or exceeds the read limit.",
+    "Japanese": "光線ファイル {0} が見つからないか、読み込み上限を超えています。"
+  },
+  {
     "Source": "缺少有效波长或热数据",
     "Chinese": "缺少有效波长或热数据",
     "English": "Missing valid wavelength or thermal data",
@@ -25510,6 +26464,12 @@
     "Chinese": "英寸",
     "English": "Inches",
     "Japanese": "インチ"
+  },
+  {
+    "Source": "范围为 0 到 1。每个反射级次单独决定是否散射，保留该级次的功率。",
+    "Chinese": "范围为 0 到 1。每个反射级次单独决定是否散射，保留该级次的功率。",
+    "English": "Enter a value from 0 to 1. Scattering is sampled independently for each reflected order and preserves its power.",
+    "Japanese": "0 ～ 1 の値を指定してください。反射次数ごとに散乱の有無を個別に判定し、各次数のパワーを保持します。"
   },
   {
     "Source": "范围：{0} 至 {1}",
@@ -26916,6 +27876,18 @@
     "Japanese": "閲覧用の記録データを書き出しました。元のチェックポイントの代わりにはなりません"
   },
   {
+    "Source": "记录最短波长 (nm)",
+    "Chinese": "记录最短波长 (nm)",
+    "English": "Minimum recorded wavelength (nm)",
+    "Japanese": "記録する最短波長 (nm)"
+  },
+  {
+    "Source": "记录最长波长 (nm)",
+    "Chinese": "记录最长波长 (nm)",
+    "English": "Maximum recorded wavelength (nm)",
+    "Japanese": "記録する最長波長 (nm)"
+  },
+  {
     "Source": "记录的补偿前／后评价值 {0} / {1}",
     "Chinese": "记录的补偿前／后评价值 {0} / {1}",
     "English": "Recorded criterion before and after compensation {0} / {1}",
@@ -27258,6 +28230,12 @@
     "Japanese": "試行フィルター"
   },
   {
+    "Source": "该 STEP 的曲面或边界不支持光学追迹，仅用于显示。",
+    "Chinese": "该 STEP 的曲面或边界不支持光学追迹，仅用于显示。",
+    "English": "This STEP part is for display only. Its surfaces or boundaries are unsupported for optical tracing.",
+    "Japanese": "この STEP 部品の曲面または境界は光線追跡に対応していないため、表示専用です。"
+  },
+  {
     "Source": "该参数由多配置拾取控制，请先移除拾取。",
     "Chinese": "该参数由多配置拾取控制，请先移除拾取。",
     "English": "This parameter is controlled by a configuration pickup. Remove the pickup first.",
@@ -27274,6 +28252,12 @@
     "Chinese": "该数值由求解控制，请修改驱动参数。",
     "English": "This value is controlled by a solve. Edit its driving parameter.",
     "Japanese": "この値はソルブで制御されています。駆動パラメーターを変更してください。"
+  },
+  {
+    "Source": "该梯度介质需要等径平端圆柱。",
+    "Chinese": "该梯度介质需要等径平端圆柱。",
+    "English": "This GRIN medium requires a flat-ended cylinder of constant diameter.",
+    "Japanese": "この GRIN 媒質には両端が平面で直径が一定の円柱が必要です。"
   },
   {
     "Source": "该父对象尚不能用于组合实体的精确体求交。",
@@ -27298,6 +28282,12 @@
     "Chinese": "该表面的附加相位模型尚未接入表面分析。",
     "English": "This surface's added phase model is not connected to surface analysis.",
     "Japanese": "この面の追加位相モデルは面解析に未対応です。"
+  },
+  {
+    "Source": "该轴向梯度介质需要标准透镜。",
+    "Chinese": "该轴向梯度介质需要标准透镜。",
+    "English": "This axial GRIN medium requires a standard lens.",
+    "Japanese": "この軸方向 GRIN 媒質には標準レンズが必要です。"
   },
   {
     "Source": "详细计算记录",
@@ -27568,6 +28558,12 @@
     "Chinese": "请检查表面采样、方向、截面角度和移除设置。",
     "English": "Check the surface sampling, direction, section angle and removal settings.",
     "Japanese": "面のサンプリング、方向、断面角度、除去設定を確認してください。"
+  },
+  {
+    "Source": "请求的射线数超过光线文件的记录数量。",
+    "Chinese": "请求的射线数超过光线文件的记录数量。",
+    "English": "The requested ray count exceeds the number of records in the ray file.",
+    "Japanese": "要求された光線数が光線ファイルのレコード数を超えています。"
   },
   {
     "Source": "请补全三维参数后保存：{0}",
@@ -28032,6 +29028,24 @@
     "Japanese": "経路フィルターが変更されました。NSC結果を読み込んでください。"
   },
   {
+    "Source": "转换前波长编号",
+    "Chinese": "转换前波长编号",
+    "English": "Input wavelength number",
+    "Japanese": "変換前の波長番号"
+  },
+  {
+    "Source": "转换后波长编号",
+    "Chinese": "转换后波长编号",
+    "English": "Output wavelength number",
+    "Japanese": "変換後の波長番号"
+  },
+  {
+    "Source": "转换权重",
+    "Chinese": "转换权重",
+    "English": "Conversion weight",
+    "Japanese": "変換の重み"
+  },
+  {
     "Source": "转轴方位角 (°)",
     "Chinese": "转轴方位角 (°)",
     "English": "Hinge azimuth (°)",
@@ -28042,6 +29056,18 @@
     "Chinese": "软件版本",
     "English": "Software Version",
     "Japanese": "ソフトウェアバージョン"
+  },
+  {
+    "Source": "轴上主光线出射斜率 (Y/Z)",
+    "Chinese": "轴上主光线出射斜率 (Y/Z)",
+    "English": "On-axis chief ray output slope (Y/Z)",
+    "Japanese": "軸上主光線の出射傾斜 (Y/Z)"
+  },
+  {
+    "Source": "轴上折射率 N0",
+    "Chinese": "轴上折射率 N0",
+    "English": "On-axis refractive index N0",
+    "Japanese": "軸上屈折率 N0"
   },
   {
     "Source": "轴上标量复场与高斯接收模式的相干重叠",
@@ -28060,6 +29086,18 @@
     "Chinese": "轴向像差",
     "English": "Axial Aberration",
     "Japanese": "軸上収差"
+  },
+  {
+    "Source": "轴向梯度介质需要独立的等径平凸或平端透镜。",
+    "Chinese": "轴向梯度介质需要独立的等径平凸或平端透镜。",
+    "English": "Axial GRIN media require a standalone plano-convex or flat-ended lens with equal end diameters.",
+    "Japanese": "軸方向 GRIN 媒質には、両端が同径で独立した平凸レンズまたは平行平板レンズが必要です。"
+  },
+  {
+    "Source": "轴向梯度材料无有效出射边界。",
+    "Chinese": "轴向梯度材料无有效出射边界。",
+    "English": "No valid exit boundary was found for the axial GRIN material.",
+    "Japanese": "軸方向 GRIN 材料の有効な出射境界が見つかりません。"
   },
   {
     "Source": "轴向色差",
@@ -28536,6 +29574,12 @@
     "Japanese": "読み込んだ近軸パラメータを保持します。ここでは読み取り専用です。"
   },
   {
+    "Source": "近轴工作 F 数",
+    "Chinese": "近轴工作 F 数",
+    "English": "Paraxial Working F/#",
+    "Japanese": "近軸実効 F ナンバー"
+  },
+  {
     "Source": "近轴找像位置；有限孔径像见右侧预览",
     "Chinese": "近轴找像位置；有限孔径像见右侧预览",
     "English": "Paraxial focus position; see the preview for the finite-aperture image",
@@ -28732,6 +29776,12 @@
     "Chinese": "追迹控制",
     "English": "Trace Control",
     "Japanese": "追跡制御"
+  },
+  {
+    "Source": "追迹晶体反射光",
+    "Chinese": "追迹晶体反射光",
+    "English": "Trace crystal reflections",
+    "Japanese": "結晶の反射光を追跡"
   },
   {
     "Source": "追迹模式",
@@ -29976,6 +31026,12 @@
     "Japanese": "群の終端面は開始面より後に指定してください。"
   },
   {
+    "Source": "镜面 BRDF 散射线数",
+    "Chinese": "镜面 BRDF 散射线数",
+    "English": "Mirror BRDF scattered ray count",
+    "Japanese": "ミラー BRDF 散乱光線数"
+  },
+  {
     "Source": "镜面基底 k",
     "Chinese": "镜面基底 k",
     "English": "Mirror substrate k",
@@ -30012,6 +31068,12 @@
     "Japanese": "疑問符は出典カタログに値がないことを示します。"
   },
   {
+    "Source": "阵列 X 数量",
+    "Chinese": "阵列 X 数量",
+    "English": "Array count X",
+    "Japanese": "配列の X 方向の個数"
+  },
+  {
     "Source": "阵列 X 轴 X",
     "Chinese": "阵列 X 轴 X",
     "English": "Array X axis X",
@@ -30028,6 +31090,12 @@
     "Chinese": "阵列 X 轴 Z",
     "English": "Array X axis Z",
     "Japanese": "アレイ X 軸 Z"
+  },
+  {
+    "Source": "阵列 Y 数量",
+    "Chinese": "阵列 Y 数量",
+    "English": "Array count Y",
+    "Japanese": "配列の Y 方向の個数"
   },
   {
     "Source": "阵列 Y 轴 X",
@@ -30064,6 +31132,18 @@
     "Chinese": "阵列 Z 轴 Z",
     "English": "Array Z axis Z",
     "Japanese": "アレイ Z 軸 Z"
+  },
+  {
+    "Source": "阵列环数",
+    "Chinese": "阵列环数",
+    "English": "Array rings",
+    "Japanese": "配列のリング数"
+  },
+  {
+    "Source": "阵列间距 (mm)",
+    "Chinese": "阵列间距 (mm)",
+    "English": "Array pitch (mm)",
+    "Japanese": "配列ピッチ (mm)"
   },
   {
     "Source": "阵列间距 (mm) X",
@@ -30324,6 +31404,12 @@
     "Japanese": "乱数シード"
   },
   {
+    "Source": "随机顺序",
+    "Chinese": "随机顺序",
+    "English": "Randomize ray order",
+    "Japanese": "光線の順序をランダム化"
+  },
+  {
     "Source": "随软件加载 {0} 个本地镜头",
     "Chinese": "随软件加载 {0} 个本地镜头",
     "English": "{0} Local Lenses Loaded with the Software",
@@ -30424,6 +31510,12 @@
     "Chinese": "非寻常光",
     "English": "Extraordinary Ray",
     "Japanese": "異常光線"
+  },
+  {
+    "Source": "非寻常光材料",
+    "Chinese": "非寻常光材料",
+    "English": "Extraordinary material",
+    "Japanese": "異常光の材料"
   },
   {
     "Source": "非序列",
@@ -30622,6 +31714,12 @@
     "Chinese": "面 1 到束腰 (mm)",
     "English": "Surface 1 to waist (mm)",
     "Japanese": "面 1 からウエストまで (mm)"
+  },
+  {
+    "Source": "面 {0} 各反射级次的朗伯散射概率",
+    "Chinese": "面 {0} 各反射级次的朗伯散射概率",
+    "English": "Face {0} Lambertian scattering probability per reflected order",
+    "Japanese": "面 {0} の反射次数ごとのランバート散乱確率"
   },
   {
     "Source": "面 {0} 散射射线数",
@@ -30852,6 +31950,12 @@
     "Japanese": "頂点像"
   },
   {
+    "Source": "顶点光焦度与普通光折射率",
+    "Chinese": "顶点光焦度与普通光折射率",
+    "English": "Vertex power and ordinary refractive index",
+    "Japanese": "頂点屈折力と常光線の屈折率"
+  },
+  {
     "Source": "顶点相位",
     "Chinese": "顶点相位",
     "English": "Vertex phase",
@@ -30880,6 +31984,12 @@
     "Chinese": "顺序模式",
     "English": "Sequential Mode",
     "Japanese": "シーケンシャルモード"
+  },
+  {
+    "Source": "预传播 (mm)",
+    "Chinese": "预传播 (mm)",
+    "English": "Pre-propagation (mm)",
+    "Japanese": "事前伝搬 (mm)"
   },
   {
     "Source": "预检查",

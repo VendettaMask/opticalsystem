@@ -48,6 +48,8 @@ public sealed partial class SequentialRayTracer
                 ExtinctionAfter = extinction,
                 ApertureBoundary = s.PhysicalAperture is CircularAperture a ? a.Radius + CircularAperture.BoundaryTolerance(a.Radius) : double.PositiveInfinity,
                 Backtrack = AllowsReferenceBacktrack(surfaces, i) ? 1 : 0,
+                SignedAbsorption = i > 1 && i < surfaces.Count - 1
+                    && s.IsNeutralVirtualReference(s.MaterialBefore, wavelength) ? 1 : 0,
                 Transmission = 1,
                 Reflection = 1
             };

@@ -1,0 +1,369 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b21d2d45-0a94-4453-99b0-609ffd0852f9" name="allen@DESKTOP-SET3SNR 2026-12-12 14:29:58" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-12T14:29:58.3994913+08:00" queuing="2026-12-12T14:29:58.3994923+08:00" start="2026-12-12T14:29:51.5502578+08:00" finish="2026-12-12T14:49:13.6352343+08:00" />
+  <TestSettings name="default" id="0e303615-d8ee-4f2d-a7c7-37dfec4fa8bb">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-12_14_29_58" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="8ff2d5b7-fb46-4c85-9d08-614a4da9264a" testId="0fa86bb7-34c2-fa4b-73ee-4514bed8ed7e" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.HighSagCapsRemainInsideTheAccelerationBounds" computerName="DESKTOP-SET3SNR" duration="00:00:00.0008051" startTime="2026-12-12T14:29:58.4038003+08:00" endTime="2026-12-12T14:29:58.4044404+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8ff2d5b7-fb46-4c85-9d08-614a4da9264a" />
+    <UnitTestResult executionId="12be2b6e-f604-446f-a8b9-063b41d8209a" testId="b02f1bf8-0fdd-d039-72f8-e316792aee35" testName="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.ImportedPhysicsSwitchesMatchTheIndependentlySavedNativeFields" computerName="DESKTOP-SET3SNR" duration="00:00:00.0573555" startTime="2026-12-12T14:29:58.3794042+08:00" endTime="2026-12-12T14:29:58.3853476+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="12be2b6e-f604-446f-a8b9-063b41d8209a" />
+    <UnitTestResult executionId="a4038c43-666d-44fa-b367-0714faebc57e" testId="c16d81fb-82f5-3108-b3f9-38ade84febf5" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.NativeLensMapsItsFourIndependentRadiiAndRetainsTheOriginalPsfMode" computerName="DESKTOP-SET3SNR" duration="00:00:00.0103000" startTime="2026-12-12T14:29:58.7700762+08:00" endTime="2026-12-12T14:29:58.7803610+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a4038c43-666d-44fa-b367-0714faebc57e" />
+    <UnitTestResult executionId="0515e60d-b875-4426-8d0f-7395c072da56" testId="9663f127-1462-d26a-d3bf-4dbee0e8eb48" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 2, firstFace: 1, lastFace: 2)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0006310" startTime="2026-12-12T14:29:58.4025298+08:00" endTime="2026-12-12T14:29:58.4030410+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0515e60d-b875-4426-8d0f-7395c072da56" />
+    <UnitTestResult executionId="b113f7d0-c6ef-4f9a-b515-1ee79dd80a22" testId="e06b3ea8-dcef-a1da-0897-f7ff911feb6c" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;clear&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0040798" startTime="2026-12-12T14:29:58.3576876+08:00" endTime="2026-12-12T14:29:58.3586634+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b113f7d0-c6ef-4f9a-b515-1ee79dd80a22" />
+    <UnitTestResult executionId="1c0ff007-3693-4f83-8203-e2ab93829544" testId="c07dd848-c150-b5c4-5382-863b6e490a86" testName="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.ImportedCoatingsFollowPolarizedExecutionWhileOwnIdealCoatingsKeepTheirDefinition" computerName="DESKTOP-SET3SNR" duration="00:00:00.4447549" startTime="2026-12-12T14:29:58.3576411+08:00" endTime="2026-12-12T14:29:58.7687035+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1c0ff007-3693-4f83-8203-e2ab93829544" />
+    <UnitTestResult executionId="2f918b84-31ca-4753-8f4d-01e70b280df6" testId="90b767e1-be88-c9a1-e29d-e24854334e38" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.MechanicalRadiusParticipatesInSceneIdentityAndNullDefaultsRemainCanonical" computerName="DESKTOP-SET3SNR" duration="00:00:00.1377707" startTime="2026-12-12T14:29:58.4060845+08:00" endTime="2026-12-12T14:29:58.5423723+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f918b84-31ca-4753-8f4d-01e70b280df6" />
+    <UnitTestResult executionId="f8ef9f7e-3030-4178-b12f-531d50900639" testId="cedee23b-0877-dda4-67dc-4e235b723d0d" testName="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteSolidAngleIncludesHalfWidthEndBins(angle: 180)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0003081" startTime="2026-12-12T14:29:58.3689770+08:00" endTime="2026-12-12T14:29:58.3692855+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f8ef9f7e-3030-4178-b12f-531d50900639" />
+    <UnitTestResult executionId="6637f45e-e397-428d-849a-42771b170e7e" testId="a84d0604-d634-dd7e-b300-4bfe19088008" testName="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteSolidAngleIncludesHalfWidthEndBins(angle: 90)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0034853" startTime="2026-12-12T14:29:58.3561368+08:00" endTime="2026-12-12T14:29:58.3623022+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6637f45e-e397-428d-849a-42771b170e7e" />
+    <UnitTestResult executionId="a20c9aeb-e1d5-48a1-8631-fefefdcbf5a8" testId="6b50be63-5af1-0203-c960-c88deb6db8c9" testName="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.2859456" startTime="2026-12-12T14:29:58.7898474+08:00" endTime="2026-12-12T14:29:59.0853049+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a20c9aeb-e1d5-48a1-8631-fefefdcbf5a8">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.All() Failure: 8 out of 20 items in the collection did not pass.&#xD;
+[4]:  Item:  Tuple (2, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.2264633753034104E-12&#xD;
+[5]:  Item:  Tuple (2, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.2264633753034104E-12&#xD;
+[8]:  Item:  Tuple (4, 0, 1.9138024498488448E-12, 1.9138024498488448E-12)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.9138024498488448E-12&#xD;
+[9]:  Item:  Tuple (4, 3, 1.9138024498488448E-12, 4.7845061246221121E-13)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.9138024498488448E-12&#xD;
+[12]: Item:  Tuple (6, 0, 1.2501111257279263E-12, 1.2501111257279263E-12)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.2501111257279263E-12&#xD;
+[13]: Item:  Tuple (6, 3, 1.2501111257279263E-12, 3.1252778143198157E-13)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.2501111257279263E-12&#xD;
+[16]: Item:  Tuple (8, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.2264633753034104E-12&#xD;
+[17]: Item:  Tuple (8, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)&#xD;
+      Error: Assert.InRange() Failure: Value not in range&#xD;
+             Range:  (0 - 9.9999999999999998E-13)&#xD;
+             Actual: 1.2264633753034104E-12</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(Boolean polarized) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialInactiveDetectorTests.cs:line 74&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="df2d002c-2761-4916-aff1-28b8cda2af9b" testId="b1912c93-e65e-d2b7-2f73-0a0e4b18a2ec" testName="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.OriginalLedRunsItsCompleteSourceBudgetAndKeepsAllEditedPixelsOnReopen" computerName="DESKTOP-SET3SNR" duration="00:19:14.1259665" startTime="2026-12-12T14:29:59.3803073+08:00" endTime="2026-12-12T14:49:13.5063565+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="df2d002c-2761-4916-aff1-28b8cda2af9b">
+      <Output>
+        <StdOut>{"sourceRays":1000000,"passes":3,"editedReopenMaximumPixelDifference":0}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1a06a189-9a61-44a3-a14b-cdc28f57fd4e" testId="7b2b2b2f-3803-36ef-f30b-06ad9753a323" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;domain&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0002643" startTime="2026-12-12T14:29:58.3690044+08:00" endTime="2026-12-12T14:29:58.3690847+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1a06a189-9a61-44a3-a14b-cdc28f57fd4e" />
+    <UnitTestResult executionId="23f6f76b-6ed1-401d-8df2-6879dc238cc3" testId="919ae09d-c42a-e2b0-f397-9b0b382b5985" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.DisplayUsesFlatAnnuliAndBothFullRims" computerName="DESKTOP-SET3SNR" duration="00:00:00.0070606" startTime="2026-12-12T14:29:58.5426443+08:00" endTime="2026-12-12T14:29:58.5494862+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="23f6f76b-6ed1-401d-8df2-6879dc238cc3" />
+    <UnitTestResult executionId="58d14a89-2a0a-4f53-8a43-7a243ab60aa4" testId="294713a9-a382-dc6d-f5c5-d73f7df0ca48" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen" computerName="DESKTOP-SET3SNR" duration="00:00:00.2157547" startTime="2026-12-12T14:29:58.5515265+08:00" endTime="2026-12-12T14:29:58.7687622+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="58d14a89-2a0a-4f53-8a43-7a243ab60aa4" />
+    <UnitTestResult executionId="afb475ef-cab1-427c-ba66-4fedc4f8edf1" testId="6f53462c-e916-bc5a-6a93-990fcddb142d" testName="OpticalSystemDesign.Tests.ZemaxImportTests.RequiredSequentialOperandRegistryContainsExactlyTheVerified2026R1Codes" computerName="DESKTOP-SET3SNR" duration="00:00:00.0468294" startTime="2026-12-12T14:29:58.3577050+08:00" endTime="2026-12-12T14:29:58.3813129+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="afb475ef-cab1-427c-ba66-4fedc4f8edf1" />
+    <UnitTestResult executionId="d3cdadf7-2d5a-4e85-9ab4-2ff56e8b7739" testId="3c4c8498-daab-805a-8a12-8a055dc2a990" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.TaperIntersectionsWithTheCurvedCapAreRejectedEvenWhenTheTwoFacesDoNotOverlap" computerName="DESKTOP-SET3SNR" duration="00:00:00.0212921" startTime="2026-12-12T14:29:58.3806658+08:00" endTime="2026-12-12T14:29:58.3807460+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d3cdadf7-2d5a-4e85-9ab4-2ff56e8b7739" />
+    <UnitTestResult executionId="08ceabbf-40a6-4cf4-8e8d-1fbf63880da8" testId="add9230c-050e-d5ed-d1ac-24008ef7107d" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 5.5, firstFace: 4, lastFace: 3)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0002324" startTime="2026-12-12T14:29:58.4034080+08:00" endTime="2026-12-12T14:29:58.4036065+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="08ceabbf-40a6-4cf4-8e8d-1fbf63880da8" />
+    <UnitTestResult executionId="519d6868-c8ba-45f5-8230-e7c9224a45a8" testId="963a6ac6-510f-92ae-b366-80a8d325df7e" testName="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.NativeHiddenDrawingDoesNotDisableTheObjectAndIsEditableAfterReopen" computerName="DESKTOP-SET3SNR" duration="00:00:00.0191578" startTime="2026-12-12T14:29:58.7700504+08:00" endTime="2026-12-12T14:29:58.7896283+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="519d6868-c8ba-45f5-8230-e7c9224a45a8" />
+    <UnitTestResult executionId="34410019-9070-4b70-92c8-f1c43e4fb17e" testId="b2ab53c9-cf74-5b46-9191-ad98e27ae33e" testName="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(name: &quot;native-polar-cap90&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.4574196" startTime="2026-12-12T14:29:58.9244032+08:00" endTime="2026-12-12T14:29:59.3800705+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="34410019-9070-4b70-92c8-f1c43e4fb17e">
+      <Output>
+        <StdOut>{"theta":0,"position":0,"path":0,"outgoing":0,"pixel":0,"atan":0,"acos":0,"actual":[{"pixel":1,"power":0.08333333333333333},{"pixel":11,"power":0.08333333333333333},{"pixel":21,"power":0.08333333333333333},{"pixel":31,"power":0.08333333333333333},{"pixel":41,"power":0.08333333333333333},{"pixel":51,"power":0.08333333333333333},{"pixel":61,"power":0.08333333333333333},{"pixel":71,"power":0.08333333333333333},{"pixel":81,"power":0.08333333333333333},{"pixel":91,"power":0.08333333333333333},{"pixel":101,"power":0.08333333333333333},{"pixel":111,"power":0.08333333333333333}]}&#xD;
+{"theta":12,"position":2.4973849386715747E-15,"path":8.881784197001252E-16,"outgoing":0,"pixel":0,"atan":12,"acos":11.999999999999986,"actual":[{"pixel":12,"power":1}]}&#xD;
+{"theta":40,"position":1.8444410139024814E-15,"path":1.7763568394002505E-15,"outgoing":1.6653345369377348E-16,"pixel":0,"atan":40.00000000000001,"acos":39.99999999999999,"actual":[{"pixel":25,"power":1}]}&#xD;
+{"theta":47.7,"position":1.9929972195927004E-15,"path":2.6645352591003757E-15,"outgoing":0,"pixel":0,"atan":47.7,"acos":47.7,"actual":[{"pixel":6,"power":1}]}&#xD;
+{"theta":85,"position":1.8192080739802764E-15,"path":2.6645352591003757E-15,"outgoing":0,"pixel":0,"atan":85,"acos":85,"actual":[{"pixel":9,"power":1}]}&#xD;
+{"theta":0,"position":0,"path":0,"outgoing":0,"pixel":0,"atan":0,"acos":0,"actual":[{"pixel":1,"power":0.08333333333333333},{"pixel":11,"power":0.08333333333333333},{"pixel":21,"power":0.08333333333333333},{"pixel":31,"power":0.08333333333333333},{"pixel":41,"power":0.08333333333333333},{"pixel":51,"power":0.08333333333333333},{"pixel":61,"power":0.08333333333333333},{"pixel":71,"power":0.08333333333333333},{"pixel":81,"power":0.08333333333333333},{"pixel":91,"power":0.08333333333333333},{"pixel":101,"power":0.08333333333333333},{"pixel":111,"power":0.08333333333333333}]}&#xD;
+{"theta":12,"position":2.4973849386715747E-15,"path":8.881784197001252E-16,"outgoing":0,"pixel":1.3322676295501878E-15,"atan":12,"acos":11.999999999999986,"actual":[{"pixel":2,"power":0.43333333333333335},{"pixel":12,"power":0.5666666666666667}]}&#xD;
+{"theta":40,"position":1.8444410139024814E-15,"path":1.7763568394002505E-15,"outgoing":1.6653345369377348E-16,"pixel":1.7763568394002505E-15,"atan":40.00000000000001,"acos":39.99999999999999,"actual":[{"pixel":25,"power":0.9333333333333331},{"pixel":35,"power":0.06666666666666687}]}&#xD;
+{"theta":47.7,"position":1.9929972195927004E-15,"path":2.6645352591003757E-15,"outgoing":0,"pixel":0,"atan":47.7,"acos":47.7,"actual":[{"pixel":6,"power":0.9333333333333336},{"pixel":116,"power":0.06666666666666643}]}&#xD;
+{"theta":85,"position":1.8192080739802764E-15,"path":2.6645352591003757E-15,"outgoing":0,"pixel":2.7755575615628914E-17,"atan":85,"acos":85,"actual":[{"pixel":9,"power":0.8333333333333334},{"pixel":19,"power":0.16666666666666663}]}&#xD;
+[{"name":"native-polar-cap90","theta":0,"phi":0,"interpolation":false,"position":0,"path":0,"outgoing":0,"pixel":0},{"name":"native-polar-cap90","theta":12,"phi":17,"interpolation":false,"position":2.4973849386715747E-15,"path":8.881784197001252E-16,"outgoing":0,"pixel":0},{"name":"native-polar-cap90","theta":40,"phi":62,"interpolation":false,"position":1.8444410139024814E-15,"path":1.7763568394002505E-15,"outgoing":1.6653345369377348E-16,"pixel":0},{"name":"native-polar-cap90","theta":47.7,"phi":358,"interpolation":false,"position":1.9929972195927004E-15,"path":2.6645352591003757E-15,"outgoing":0,"pixel":0},{"name":"native-polar-cap90","theta":85,"phi":5,"interpolation":false,"position":1.8192080739802764E-15,"path":2.6645352591003757E-15,"outgoing":0,"pixel":0},{"name":"native-polar-cap90","theta":0,"phi":0,"interpolation":true,"position":0,"path":0,"outgoing":0,"pixel":0},{"name":"native-polar-cap90","theta":12,"phi":17,"interpolation":true,"position":2.4973849386715747E-15,"path":8.881784197001252E-16,"outgoing":0,"pixel":1.3322676295501878E-15},{"name":"native-polar-cap90","theta":40,"phi":62,"interpolation":true,"position":1.8444410139024814E-15,"path":1.7763568394002505E-15,"outgoing":1.6653345369377348E-16,"pixel":1.7763568394002505E-15},{"name":"native-polar-cap90","theta":47.7,"phi":358,"interpolation":true,"position":1.9929972195927004E-15,"path":2.6645352591003757E-15,"outgoing":0,"pixel":0},{"name":"native-polar-cap90","theta":85,"phi":5,"interpolation":true,"position":1.8192080739802764E-15,"path":2.6645352591003757E-15,"outgoing":0,"pixel":2.7755575615628914E-17}]</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fab21f81-7b26-4b1e-85f7-c08634f49085" testId="78a6a436-a12d-b778-0cd2-1d04e9cb0905" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 4.5, firstFace: 4, lastFace: 5)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0002409" startTime="2026-12-12T14:29:58.4031422+08:00" endTime="2026-12-12T14:29:58.4033246+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fab21f81-7b26-4b1e-85f7-c08634f49085" />
+    <UnitTestResult executionId="4561069a-fd9e-43fc-8e58-e98f1a039cc8" testId="0c20066d-19bb-2679-8950-9a61705e4185" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;nan&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000374" startTime="2026-12-12T14:29:58.3692336+08:00" endTime="2026-12-12T14:29:58.3693461+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4561069a-fd9e-43fc-8e58-e98f1a039cc8" />
+    <UnitTestResult executionId="4d65c397-8be9-4d0c-abea-42d1f24fa1e0" testId="dc245fba-e265-88d6-18dc-f53ddfadefc6" testName="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(name: &quot;native-polar-controls-corrected&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.5370847" startTime="2026-12-12T14:29:58.3855204+08:00" endTime="2026-12-12T14:29:58.9225414+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d65c397-8be9-4d0c-abea-42d1f24fa1e0">
+      <Output>
+        <StdOut>{"theta":0,"position":1.7763568394002505E-15,"path":1.7763568394002505E-15,"outgoing":0,"pixel":0,"atan":0,"acos":0,"actual":[{"pixel":1,"power":0.027777777777777776},{"pixel":20,"power":0.027777777777777776},{"pixel":39,"power":0.027777777777777776},{"pixel":58,"power":0.027777777777777776},{"pixel":77,"power":0.027777777777777776},{"pixel":96,"power":0.027777777777777776},{"pixel":115,"power":0.027777777777777776},{"pixel":134,"power":0.027777777777777776},{"pixel":153,"power":0.027777777777777776},{"pixel":172,"power":0.027777777777777776},{"pixel":191,"power":0.027777777777777776},{"pixel":210,"power":0.027777777777777776},{"pixel":229,"power":0.027777777777777776},{"pixel":248,"power":0.027777777777777776},{"pixel":267,"power":0.027777777777777776},{"pixel":286,"power":0.027777777777777776},{"pixel":305,"power":0.027777777777777776},{"pixel":324,"power":0.027777777777777776},{"pixel":343,"power":0.027777777777777776},{"pixel":362,"power":0.027777777777777776},{"pixel":381,"power":0.027777777777777776},{"pixel":400,"power":0.027777777777777776},{"pixel":419,"power":0.027777777777777776},{"pixel":438,"power":0.027777777777777776},{"pixel":457,"power":0.027777777777777776},{"pixel":476,"power":0.027777777777777776},{"pixel":495,"power":0.027777777777777776},{"pixel":514,"power":0.027777777777777776},{"pixel":533,"power":0.027777777777777776},{"pixel":552,"power":0.027777777777777776},{"pixel":571,"power":0.027777777777777776},{"pixel":590,"power":0.027777777777777776},{"pixel":609,"power":0.027777777777777776},{"pixel":628,"power":0.027777777777777776},{"pixel":647,"power":0.027777777777777776},{"pixel":666,"power":0.027777777777777776}]}&#xD;
+{"theta":12,"position":5.408279139559813E-15,"path":0,"outgoing":0,"pixel":0,"atan":12,"acos":11.999999999999986,"actual":[{"pixel":40,"power":1}]}&#xD;
+{"theta":40,"position":4.2826412465193164E-15,"path":1.7763568394002505E-15,"outgoing":1.6653345369377348E-16,"pixel":0,"atan":40.00000000000001,"acos":39.99999999999999,"actual":[{"pixel":119,"power":1}]}&#xD;
+{"theta":95,"position":8.951076313741272E-15,"path":8.881784197001252E-15,"outgoing":0,"pixel":0,"atan":95,"acos":95,"actual":[{"pixel":10,"power":1}]}&#xD;
+{"theta":175,"position":4.47545209131181E-16,"path":0,"outgoing":0,"pixel":0,"atan":175.00000000000003,"acos":175.00000000000003,"actual":[{"pixel":18,"power":1}]}&#xD;
+{"theta":0,"position":1.7763568394002505E-15,"path":1.7763568394002505E-15,"outgoing":0,"pixel":0,"atan":0,"acos":0,"actual":[{"pixel":1,"power":0.027777777777777776},{"pixel":20,"power":0.027777777777777776},{"pixel":39,"power":0.027777777777777776},{"pixel":58,"power":0.027777777777777776},{"pixel":77,"power":0.027777777777777776},{"pixel":96,"power":0.027777777777777776},{"pixel":115,"power":0.027777777777777776},{"pixel":134,"power":0.027777777777777776},{"pixel":153,"power":0.027777777777777776},{"pixel":172,"power":0.027777777777777776},{"pixel":191,"power":0.027777777777777776},{"pixel":210,"power":0.027777777777777776},{"pixel":229,"power":0.027777777777777776},{"pixel":248,"power":0.027777777777777776},{"pixel":267,"power":0.027777777777777776},{"pixel":286,"power":0.027777777777777776},{"pixel":305,"power":0.027777777777777776},{"pixel":324,"power":0.027777777777777776},{"pixel":343,"power":0.027777777777777776},{"pixel":362,"power":0.027777777777777776},{"pixel":381,"power":0.027777777777777776},{"pixel":400,"power":0.027777777777777776},{"pixel":419,"power":0.027777777777777776},{"pixel":438,"power":0.027777777777777776},{"pixel":457,"power":0.027777777777777776},{"pixel":476,"power":0.027777777777777776},{"pixel":495,"power":0.027777777777777776},{"pixel":514,"power":0.027777777777777776},{"pixel":533,"power":0.027777777777777776},{"pixel":552,"power":0.027777777777777776},{"pixel":571,"power":0.027777777777777776},{"pixel":590,"power":0.027777777777777776},{"pixel":609,"power":0.027777777777777776},{"pixel":628,"power":0.027777777777777776},{"pixel":647,"power":0.027777777777777776},{"pixel":666,"power":0.027777777777777776}]}&#xD;
+{"theta":12,"position":5.408279139559813E-15,"path":0,"outgoing":0,"pixel":3.9968028886505635E-15,"atan":12,"acos":11.999999999999986,"actual":[{"pixel":21,"power":0.30000000000000004},{"pixel":40,"power":0.7}]}&#xD;
+{"theta":40,"position":4.2826412465193164E-15,"path":1.7763568394002505E-15,"outgoing":1.6653345369377348E-16,"pixel":4.440892098500626E-15,"atan":40.00000000000001,"acos":39.99999999999999,"actual":[{"pixel":119,"power":0.7999999999999998},{"pixel":138,"power":0.20000000000000018}]}&#xD;
+{"theta":95,"position":8.951076313741272E-15,"path":8.881784197001252E-15,"outgoing":0,"pixel":7.105427357601002E-15,"atan":95,"acos":95,"actual":[{"pixel":10,"power":0.7999999999999972},{"pixel":675,"power":0.20000000000000284}]}&#xD;
+{"theta":175,"position":4.47545209131181E-16,"path":0,"outgoing":0,"pixel":2.220446049250313E-16,"atan":175.00000000000003,"acos":175.00000000000003,"actual":[{"pixel":18,"power":0.5},{"pixel":37,"power":0.5}]}&#xD;
+[{"name":"native-polar-controls-corrected","theta":0,"phi":0,"interpolation":false,"position":1.7763568394002505E-15,"path":1.7763568394002505E-15,"outgoing":0,"pixel":0},{"name":"native-polar-controls-corrected","theta":12,"phi":17,"interpolation":false,"position":5.408279139559813E-15,"path":0,"outgoing":0,"pixel":0},{"name":"native-polar-controls-corrected","theta":40,"phi":62,"interpolation":false,"position":4.2826412465193164E-15,"path":1.7763568394002505E-15,"outgoing":1.6653345369377348E-16,"pixel":0},{"name":"native-polar-controls-corrected","theta":95,"phi":358,"interpolation":false,"position":8.951076313741272E-15,"path":8.881784197001252E-15,"outgoing":0,"pixel":0},{"name":"native-polar-controls-corrected","theta":175,"phi":5,"interpolation":false,"position":4.47545209131181E-16,"path":0,"outgoing":0,"pixel":0},{"name":"native-polar-controls-corrected","theta":0,"phi":0,"interpolation":true,"position":1.7763568394002505E-15,"path":1.7763568394002505E-15,"outgoing":0,"pixel":0},{"name":"native-polar-controls-corrected","theta":12,"phi":17,"interpolation":true,"position":5.408279139559813E-15,"path":0,"outgoing":0,"pixel":3.9968028886505635E-15},{"name":"native-polar-controls-corrected","theta":40,"phi":62,"interpolation":true,"position":4.2826412465193164E-15,"path":1.7763568394002505E-15,"outgoing":1.6653345369377348E-16,"pixel":4.440892098500626E-15},{"name":"native-polar-controls-corrected","theta":95,"phi":358,"interpolation":true,"position":8.951076313741272E-15,"path":8.881784197001252E-15,"outgoing":0,"pixel":7.105427357601002E-15},{"name":"native-polar-controls-corrected","theta":175,"phi":5,"interpolation":true,"position":4.47545209131181E-16,"path":0,"outgoing":0,"pixel":2.220446049250313E-16}]</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8a6e08be-b12c-4a0a-912b-cd9d27113f82" testId="dee464f7-3dab-78e4-f830-bb169b022461" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;negative&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000303" startTime="2026-12-12T14:29:58.3694177+08:00" endTime="2026-12-12T14:29:58.3694559+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8a6e08be-b12c-4a0a-912b-cd9d27113f82" />
+    <UnitTestResult executionId="9952d8e3-ac58-4e76-8c67-5835014007c4" testId="0d6a64f8-5c3d-ad34-8ae9-3ce96a26a074" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;thickness&quot;)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0000769" startTime="2026-12-12T14:29:58.3695205+08:00" endTime="2026-12-12T14:29:58.3695570+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9952d8e3-ac58-4e76-8c67-5835014007c4" />
+    <UnitTestResult executionId="4435bfbe-d769-48d7-8019-f00ce19541d4" testId="621d2fbe-9c34-0a56-7932-a374a02cc828" testName="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower" computerName="DESKTOP-SET3SNR" duration="00:00:00.0562395" startTime="2026-12-12T14:49:13.5070630+08:00" endTime="2026-12-12T14:49:13.5630080+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4435bfbe-d769-48d7-8019-f00ce19541d4">
+      <Output>
+        <StdOut>{"file":"control-0.zmx","position":1.7763568394002505E-15,"direction":0,"path":0,"power":7.83484388477973E-13}&#xD;
+{"file":"control-1.zmx","position":2.275280134513746E-15,"direction":6.004449063730082E-16,"path":1.7763568394002505E-15,"power":6.582512313002553E-13}&#xD;
+{"file":"control-2.zmx","position":5.043883840194739E-15,"direction":4.577566798522237E-16,"path":1.7763568394002505E-15,"power":2.138400567730514E-12}&#xD;
+{"file":"control-3.zmx","position":2.1413206232596582E-15,"direction":1.1102230246251565E-16,"path":1.7763568394002505E-15,"power":2.1724844145865063E-12}&#xD;
+{"file":"control-4.zmx","position":1.4043333874306805E-15,"direction":2.0206364052201326E-16,"path":8.881784197001252E-16,"power":1.9966250874858815E-12}</StdOut>
+        <ErrorInfo>
+          <Message>Assert.All() Failure: 3 out of 5 items in the collection did not pass.&#xD;
+[2]: Item:  2.138400567730514E-12&#xD;
+     Error: Assert.InRange() Failure: Value not in range&#xD;
+            Range:  (0 - 9.9999999999999998E-13)&#xD;
+            Actual: 2.138400567730514E-12&#xD;
+[3]: Item:  2.1724844145865063E-12&#xD;
+     Error: Assert.InRange() Failure: Value not in range&#xD;
+            Range:  (0 - 9.9999999999999998E-13)&#xD;
+            Actual: 2.1724844145865063E-12&#xD;
+[4]: Item:  1.9966250874858815E-12&#xD;
+     Error: Assert.InRange() Failure: Value not in range&#xD;
+            Range:  (0 - 9.9999999999999998E-13)&#xD;
+            Actual: 1.9966250874858815E-12</Message>
+          <StackTrace>   at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs:line 122&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9acf23e9-444d-47fa-aa6e-94c65fdaab2b" testId="13d9a578-f5d2-927c-15ba-be7b073954bf" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 3.5, firstFace: 1, lastFace: 5)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0528880" startTime="2026-12-12T14:29:58.3812433+08:00" endTime="2026-12-12T14:29:58.4023593+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9acf23e9-444d-47fa-aa6e-94c65fdaab2b" />
+    <UnitTestResult executionId="1ad26b10-3b71-454e-a88a-a33a56fd39b4" testId="2b024852-232c-6d9a-151b-34e66b196537" testName="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.2207102" startTime="2026-12-12T14:29:59.0911201+08:00" endTime="2026-12-12T14:29:59.3058775+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1ad26b10-3b71-454e-a88a-a33a56fd39b4" />
+    <UnitTestResult executionId="dca9dc17-88bc-494f-9d6c-4bcf0a2869d2" testId="346bb142-3c91-601f-fff9-3e024dd1eb3c" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 8)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0004142" startTime="2026-12-12T14:29:58.5510709+08:00" endTime="2026-12-12T14:29:58.5514155+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dca9dc17-88bc-494f-9d6c-4bcf0a2869d2" />
+    <UnitTestResult executionId="84cb781d-dcd4-4c2f-b812-c4ee62684024" testId="6b40c7b7-b07f-cc3a-1382-43b06537b50b" testName="OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 5)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0014191" startTime="2026-12-12T14:29:58.5496600+08:00" endTime="2026-12-12T14:29:58.5509583+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="84cb781d-dcd4-4c2f-b812-c4ee62684024" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(name: &quot;native-polar-cap90&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b2ab53c9-cf74-5b46-9191-ad98e27ae33e">
+      <Execution id="34410019-9070-4b70-92c8-f1c43e4fb17e" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests" name="PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 2, firstFace: 1, lastFace: 2)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9663f127-1462-d26a-d3bf-4dbee0e8eb48">
+      <Execution id="0515e60d-b875-4426-8d0f-7395c072da56" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.TaperIntersectionsWithTheCurvedCapAreRejectedEvenWhenTheTwoFacesDoNotOverlap" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="3c4c8498-daab-805a-8a12-8a055dc2a990">
+      <Execution id="d3cdadf7-2d5a-4e85-9ab4-2ff56e8b7739" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="TaperIntersectionsWithTheCurvedCapAreRejectedEvenWhenTheTwoFacesDoNotOverlap" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6b50be63-5af1-0203-c960-c88deb6db8c9">
+      <Execution id="a20c9aeb-e1d5-48a1-8631-fefefdcbf5a8" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests" name="EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.NativeLensMapsItsFourIndependentRadiiAndRetainsTheOriginalPsfMode" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c16d81fb-82f5-3108-b3f9-38ade84febf5">
+      <Execution id="a4038c43-666d-44fa-b367-0714faebc57e" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="NativeLensMapsItsFourIndependentRadiiAndRetainsTheOriginalPsfMode" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.ImportedCoatingsFollowPolarizedExecutionWhileOwnIdealCoatingsKeepTheirDefinition" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="c07dd848-c150-b5c4-5382-863b6e490a86">
+      <Execution id="1c0ff007-3693-4f83-8203-e2ab93829544" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests" name="ImportedCoatingsFollowPolarizedExecutionWhileOwnIdealCoatingsKeepTheirDefinition" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;nan&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0c20066d-19bb-2679-8950-9a61705e4185">
+      <Execution id="4561069a-fd9e-43fc-8e58-e98f1a039cc8" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="InvalidMechanicalGeometryIsRejectedBeforeTracing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.MechanicalRadiusParticipatesInSceneIdentityAndNullDefaultsRemainCanonical" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="90b767e1-be88-c9a1-e29d-e24854334e38">
+      <Execution id="2f918b84-31ca-4753-8f4d-01e70b280df6" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="MechanicalRadiusParticipatesInSceneIdentityAndNullDefaultsRemainCanonical" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 8)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="346bb142-3c91-601f-fff9-3e024dd1eb3c">
+      <Execution id="dca9dc17-88bc-494f-9d6c-4bcf0a2869d2" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;negative&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="dee464f7-3dab-78e4-f830-bb169b022461">
+      <Execution id="8a6e08be-b12c-4a0a-912b-cd9d27113f82" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="InvalidMechanicalGeometryIsRejectedBeforeTracing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.ImportedPhysicsSwitchesMatchTheIndependentlySavedNativeFields" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b02f1bf8-0fdd-d039-72f8-e316792aee35">
+      <Execution id="12be2b6e-f604-446f-a8b9-063b41d8209a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests" name="ImportedPhysicsSwitchesMatchTheIndependentlySavedNativeFields" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.HighSagCapsRemainInsideTheAccelerationBounds" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0fa86bb7-34c2-fa4b-73ee-4514bed8ed7e">
+      <Execution id="8ff2d5b7-fb46-4c85-9d08-614a4da9264a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="HighSagCapsRemainInsideTheAccelerationBounds" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="621d2fbe-9c34-0a56-7932-a374a02cc828">
+      <Execution id="4435bfbe-d769-48d7-8019-f00ce19541d4" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests" name="CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.DisplayUsesFlatAnnuliAndBothFullRims" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="919ae09d-c42a-e2b0-f397-9b0b382b5985">
+      <Execution id="23f6f76b-6ed1-401d-8df2-6879dc238cc3" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="DisplayUsesFlatAnnuliAndBothFullRims" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteSolidAngleIncludesHalfWidthEndBins(angle: 90)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a84d0604-d634-dd7e-b300-4bfe19088008">
+      <Execution id="6637f45e-e397-428d-849a-42771b170e7e" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests" name="CompleteSolidAngleIncludesHalfWidthEndBins" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteSolidAngleIncludesHalfWidthEndBins(angle: 180)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="cedee23b-0877-dda4-67dc-4e235b723d0d">
+      <Execution id="f8ef9f7e-3030-4178-b12f-531d50900639" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests" name="CompleteSolidAngleIncludesHalfWidthEndBins" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 5.5, firstFace: 4, lastFace: 3)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="add9230c-050e-d5ed-d1ac-24008ef7107d">
+      <Execution id="08ceabbf-40a6-4cf4-8e8d-1fbf63880da8" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="2b024852-232c-6d9a-151b-34e66b196537">
+      <Execution id="1ad26b10-3b71-454e-a88a-a33a56fd39b4" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests" name="EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;thickness&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="0d6a64f8-5c3d-ad34-8ae9-3ce96a26a074">
+      <Execution id="9952d8e3-ac58-4e76-8c67-5835014007c4" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="InvalidMechanicalGeometryIsRejectedBeforeTracing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;clear&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e06b3ea8-dcef-a1da-0897-f7ff911feb6c">
+      <Execution id="b113f7d0-c6ef-4f9a-b515-1ee79dd80a22" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="InvalidMechanicalGeometryIsRejectedBeforeTracing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.NativeHiddenDrawingDoesNotDisableTheObjectAndIsEditableAfterReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="963a6ac6-510f-92ae-b366-80a8d325df7e">
+      <Execution id="519d6868-c8ba-45f5-8230-e7c9224a45a8" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests" name="NativeHiddenDrawingDoesNotDisableTheObjectAndIsEditableAfterReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.InvalidMechanicalGeometryIsRejectedBeforeTracing(failure: &quot;domain&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="7b2b2b2f-3803-36ef-f30b-06ad9753a323">
+      <Execution id="1a06a189-9a61-44a3-a14b-cdc28f57fd4e" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="InvalidMechanicalGeometryIsRejectedBeforeTracing" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(rearRadius: 5)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6b40c7b7-b07f-cc3a-1382-43b06537b50b">
+      <Execution id="84cb781d-dcd4-4c2f-b812-c4ee62684024" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="294713a9-a382-dc6d-f5c5-d73f7df0ca48">
+      <Execution id="58d14a89-2a0a-4f53-8a43-7a243ab60aa4" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 4.5, firstFace: 4, lastFace: 5)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="78a6a436-a12d-b778-0cd2-1d04e9cb0905">
+      <Execution id="fab21f81-7b26-4b1e-85f7-c08634f49085" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialLensRimTests.RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations(x: 3.5, firstFace: 1, lastFace: 5)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="13d9a578-f5d2-927c-15ba-be7b073954bf">
+      <Execution id="9acf23e9-444d-47fa-aa6e-94c65fdaab2b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialLensRimTests" name="RaysMeetCurvedCapsFlatShouldersAndTheTaperAtTheirAnalyticalLocations" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.ZemaxImportTests.RequiredSequentialOperandRegistryContainsExactlyTheVerified2026R1Codes" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6f53462c-e916-bc5a-6a93-990fcddb142d">
+      <Execution id="afb475ef-cab1-427c-ba66-4fedc4f8edf1" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.ZemaxImportTests" name="RequiredSequentialOperandRegistryContainsExactlyTheVerified2026R1Codes" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls(name: &quot;native-polar-controls-corrected&quot;)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="dc245fba-e265-88d6-18dc-f53ddfadefc6">
+      <Execution id="4d65c397-8be9-4d0c-abea-42d1f24fa1e0" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests" name="PhysicalFacetsPathAndEveryAngularPixelMatchIndependentNativeControls" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.OriginalLedRunsItsCompleteSourceBudgetAndKeepsAllEditedPixelsOnReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b1912c93-e65e-d2b7-2f73-0a0e4b18a2ec">
+      <Execution id="df2d002c-2761-4916-aff1-28b8cda2af9b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests" name="OriginalLedRunsItsCompleteSourceBudgetAndKeepsAllEditedPixelsOnReopen" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="0fa86bb7-34c2-fa4b-73ee-4514bed8ed7e" executionId="8ff2d5b7-fb46-4c85-9d08-614a4da9264a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b02f1bf8-0fdd-d039-72f8-e316792aee35" executionId="12be2b6e-f604-446f-a8b9-063b41d8209a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c16d81fb-82f5-3108-b3f9-38ade84febf5" executionId="a4038c43-666d-44fa-b367-0714faebc57e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9663f127-1462-d26a-d3bf-4dbee0e8eb48" executionId="0515e60d-b875-4426-8d0f-7395c072da56" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e06b3ea8-dcef-a1da-0897-f7ff911feb6c" executionId="b113f7d0-c6ef-4f9a-b515-1ee79dd80a22" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c07dd848-c150-b5c4-5382-863b6e490a86" executionId="1c0ff007-3693-4f83-8203-e2ab93829544" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="90b767e1-be88-c9a1-e29d-e24854334e38" executionId="2f918b84-31ca-4753-8f4d-01e70b280df6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cedee23b-0877-dda4-67dc-4e235b723d0d" executionId="f8ef9f7e-3030-4178-b12f-531d50900639" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a84d0604-d634-dd7e-b300-4bfe19088008" executionId="6637f45e-e397-428d-849a-42771b170e7e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6b50be63-5af1-0203-c960-c88deb6db8c9" executionId="a20c9aeb-e1d5-48a1-8631-fefefdcbf5a8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b1912c93-e65e-d2b7-2f73-0a0e4b18a2ec" executionId="df2d002c-2761-4916-aff1-28b8cda2af9b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b2b2b2f-3803-36ef-f30b-06ad9753a323" executionId="1a06a189-9a61-44a3-a14b-cdc28f57fd4e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="919ae09d-c42a-e2b0-f397-9b0b382b5985" executionId="23f6f76b-6ed1-401d-8df2-6879dc238cc3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="294713a9-a382-dc6d-f5c5-d73f7df0ca48" executionId="58d14a89-2a0a-4f53-8a43-7a243ab60aa4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6f53462c-e916-bc5a-6a93-990fcddb142d" executionId="afb475ef-cab1-427c-ba66-4fedc4f8edf1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3c4c8498-daab-805a-8a12-8a055dc2a990" executionId="d3cdadf7-2d5a-4e85-9ab4-2ff56e8b7739" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="add9230c-050e-d5ed-d1ac-24008ef7107d" executionId="08ceabbf-40a6-4cf4-8e8d-1fbf63880da8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="963a6ac6-510f-92ae-b366-80a8d325df7e" executionId="519d6868-c8ba-45f5-8230-e7c9224a45a8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b2ab53c9-cf74-5b46-9191-ad98e27ae33e" executionId="34410019-9070-4b70-92c8-f1c43e4fb17e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="78a6a436-a12d-b778-0cd2-1d04e9cb0905" executionId="fab21f81-7b26-4b1e-85f7-c08634f49085" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0c20066d-19bb-2679-8950-9a61705e4185" executionId="4561069a-fd9e-43fc-8e58-e98f1a039cc8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dc245fba-e265-88d6-18dc-f53ddfadefc6" executionId="4d65c397-8be9-4d0c-abea-42d1f24fa1e0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dee464f7-3dab-78e4-f830-bb169b022461" executionId="8a6e08be-b12c-4a0a-912b-cd9d27113f82" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0d6a64f8-5c3d-ad34-8ae9-3ce96a26a074" executionId="9952d8e3-ac58-4e76-8c67-5835014007c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="621d2fbe-9c34-0a56-7932-a374a02cc828" executionId="4435bfbe-d769-48d7-8019-f00ce19541d4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13d9a578-f5d2-927c-15ba-be7b073954bf" executionId="9acf23e9-444d-47fa-aa6e-94c65fdaab2b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2b024852-232c-6d9a-151b-34e66b196537" executionId="1ad26b10-3b71-454e-a88a-a33a56fd39b4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="346bb142-3c91-601f-fff9-3e024dd1eb3c" executionId="dca9dc17-88bc-494f-9d6c-4bcf0a2869d2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6b40c7b7-b07f-cc3a-1382-43b06537b50b" executionId="84cb781d-dcd4-4c2f-b812-c4ee62684024" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="29" executed="29" passed="27" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.24]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.29]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.33]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:07.12]       Assert.All() Failure: 8 out of 20 items in the collection did not pass.&#xD;
+[xUnit.net 00:00:07.12]       [4]:  Item:  Tuple (2, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)&#xD;
+[xUnit.net 00:00:07.12]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.12]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.12]                    Actual: 1.2264633753034104E-12&#xD;
+[xUnit.net 00:00:07.12]       [5]:  Item:  Tuple (2, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)&#xD;
+[xUnit.net 00:00:07.12]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.12]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.12]                    Actual: 1.2264633753034104E-12&#xD;
+[xUnit.net 00:00:07.12]       [8]:  Item:  Tuple (4, 0, 1.9138024498488448E-12, 1.9138024498488448E-12)&#xD;
+[xUnit.net 00:00:07.12]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.12]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.12]                    Actual: 1.9138024498488448E-12&#xD;
+[xUnit.net 00:00:07.12]       [9]:  Item:  Tuple (4, 3, 1.9138024498488448E-12, 4.7845061246221121E-13)&#xD;
+[xUnit.net 00:00:07.12]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.12]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.12]                    Actual: 1.9138024498488448E-12&#xD;
+[xUnit.net 00:00:07.12]       [12]: Item:  Tuple (6, 0, 1.2501111257279263E-12, 1.2501111257279263E-12)&#xD;
+[xUnit.net 00:00:07.12]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.12]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.12]                    Actual: 1.2501111257279263E-12&#xD;
+[xUnit.net 00:00:07.12]       [13]: Item:  Tuple (6, 3, 1.2501111257279263E-12, 3.1252778143198157E-13)&#xD;
+[xUnit.net 00:00:07.12]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.12]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.12]                    Actual: 1.2501111257279263E-12&#xD;
+[xUnit.net 00:00:07.12]       [16]: Item:  Tuple (8, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)&#xD;
+[xUnit.net 00:00:07.12]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.12]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.12]                    Actual: 1.2264633753034104E-12&#xD;
+[xUnit.net 00:00:07.12]       [17]: Item:  Tuple (8, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)&#xD;
+[xUnit.net 00:00:07.12]             Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:00:07.12]                    Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:00:07.12]                    Actual: 1.2264633753034104E-12&#xD;
+[xUnit.net 00:00:07.12]       Stack Trace:&#xD;
+[xUnit.net 00:00:07.13]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialInactiveDetectorTests.cs(74,0): at OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(Boolean polarized)&#xD;
+[xUnit.net 00:00:07.13]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:19:21.60]       Assert.All() Failure: 3 out of 5 items in the collection did not pass.&#xD;
+[xUnit.net 00:19:21.60]       [2]: Item:  2.138400567730514E-12&#xD;
+[xUnit.net 00:19:21.60]            Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:19:21.60]                   Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:19:21.60]                   Actual: 2.138400567730514E-12&#xD;
+[xUnit.net 00:19:21.60]       [3]: Item:  2.1724844145865063E-12&#xD;
+[xUnit.net 00:19:21.60]            Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:19:21.60]                   Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:19:21.60]                   Actual: 2.1724844145865063E-12&#xD;
+[xUnit.net 00:19:21.60]       [4]: Item:  1.9966250874858815E-12&#xD;
+[xUnit.net 00:19:21.60]            Error: Assert.InRange() Failure: Value not in range&#xD;
+[xUnit.net 00:19:21.60]                   Range:  (0 - 9.9999999999999998E-13)&#xD;
+[xUnit.net 00:19:21.60]                   Actual: 1.9966250874858815E-12&#xD;
+[xUnit.net 00:19:21.60]       Stack Trace:&#xD;
+[xUnit.net 00:19:21.60]         D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs(122,0): at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower()&#xD;
+[xUnit.net 00:19:21.60]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)&#xD;
+[xUnit.net 00:19:21.60]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:19:21.60]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:19:21.60]       Output:&#xD;
+[xUnit.net 00:19:21.60]         {"file":"control-0.zmx","position":1.7763568394002505E-15,"direction":0,"path":0,"power":7.83484388477973E-13}&#xD;
+[xUnit.net 00:19:21.60]         {"file":"control-1.zmx","position":2.275280134513746E-15,"direction":6.004449063730082E-16,"path":1.7763568394002505E-15,"power":6.582512313002553E-13}&#xD;
+[xUnit.net 00:19:21.60]         {"file":"control-2.zmx","position":5.043883840194739E-15,"direction":4.577566798522237E-16,"path":1.7763568394002505E-15,"power":2.138400567730514E-12}&#xD;
+[xUnit.net 00:19:21.60]         {"file":"control-3.zmx","position":2.1413206232596582E-15,"direction":1.1102230246251565E-16,"path":1.7763568394002505E-15,"power":2.1724844145865063E-12}&#xD;
+[xUnit.net 00:19:21.60]         {"file":"control-4.zmx","position":1.4043333874306805E-15,"direction":2.0206364052201326E-16,"path":8.881784197001252E-16,"power":1.9966250874858815E-12}&#xD;
+[xUnit.net 00:19:21.60]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-12T14:29:59.0876987+08:00">
+        <Text>[xUnit.net 00:00:07.12]     OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-SET3SNR" outcome="Error" timestamp="2026-12-12T14:49:13.5633674+08:00">
+        <Text>[xUnit.net 00:19:21.60]     OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

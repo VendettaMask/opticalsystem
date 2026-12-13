@@ -1,0 +1,2795 @@
+{
+  "17": {
+    "file": "Diffractives/Diffraction grating multiple orders.zmx",
+    "sha": "FBADED9A4EB4FB11D98FB0AEE31E503006BCC9D1E54AD53387A655EDB65C7EC0",
+    "target": 2,
+    "x": 0.01,
+    "allObjectsMeshed": true,
+    "traceAndLayoutReopenEqual": true,
+    "nativeRepeatedLaunchSet": false,
+    "nativeReopenLaunchSet": false,
+    "stages": {
+      "original": {
+        "rays": 1,
+        "nativeSegmentsInclLaunch": 17,
+        "appSegmentsInclHistory": 36,
+        "appEmittedBranches": 16,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 9.497579129026568e-09,
+        "nativeEscapeCount": 0,
+        "nativeEscapePower": 0,
+        "appTermination": {
+          "Split": 6,
+          "DetectorHit": 10
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0.9997579000642026,
+          "AbsorbedPowerWatts": 0.00024209043821851072,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 9.497579143340866e-09,
+          "BelowMinimumIntensityWatts": 9.497579143340866e-09,
+          "AccountedPowerWatts": 1.0000000000000002
+        },
+        "appImpactSha": "2e08ffc49bde858fd1ad0abd8dfb567e7869d4a12da0257e35797426f682d2fb",
+        "nativeImpactSha": "6975d66cf14625eb4cdb13cf39c83b913e719dd7ae623fe33e016ad4ec551e8d",
+        "detectors": {
+          "3": {
+            "hits": 5,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.9497579000642026,
+            "nativeWatts": 0.9497578986327729,
+            "deltaWatts": 1.4314296414852379e-09,
+            "pixels": {
+              "peak": 0.18995179451049898,
+              "mean": 0.003039225277915161
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.1899517942254616,
+              "mean": 0.0030392252756248355
+            },
+            "nativeRepeatDeltaWatts": -2.353672812205332e-14,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 5,
+                "launchMm": 2.7467706330153874,
+                "positionMm": 2.7467706330153905,
+                "direction": 2.7755575615628914e-17,
+                "power": 2.873452309426483e-10,
+                "maxPosAt": [
+                  -1.6282943992813446,
+                  0.3424277716463987,
+                  0.0,
+                  -1.6282943992813446,
+                  -7.629829838343246,
+                  100.0,
+                  0.0,
+                  -0.09999999999999998,
+                  0.99498743710662,
+                  0.18995168811716326
+                ],
+                "nativeAt": [
+                  -0.5505977490868474,
+                  -2.1840953017798688,
+                  0.0,
+                  -0.5505977490868474,
+                  -10.156352911769517,
+                  100.00000000000001,
+                  0.0,
+                  -0.1,
+                  0.99498743710662,
+                  0.18995168783131233
+                ]
+              }
+            ]
+          },
+          "4": {
+            "hits": 5,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.05,
+            "nativeWatts": 0.05000000000000003,
+            "deltaWatts": -2.7755575615628914e-17,
+            "pixels": {
+              "peak": 0.010000000000000007,
+              "mean": 0.00016000000000000004
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.010000000000000007,
+              "mean": 0.0001600000000000001
+            },
+            "nativeRepeatDeltaWatts": -2.0816681711721685e-17,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 5,
+                "launchMm": 2.7467706330153874,
+                "positionMm": 2.7467706330153887,
+                "direction": 0.0,
+                "power": 6.938893903907228e-18,
+                "maxPosAt": [
+                  -1.6282943992813446,
+                  0.3424277716463987,
+                  0.0,
+                  -1.6282943992813446,
+                  -20.069986751546754,
+                  -80.0,
+                  0.0,
+                  -0.2,
+                  -0.9797958971132712,
+                  0.01
+                ],
+                "nativeAt": [
+                  -0.5505977490868474,
+                  -2.1840953017798688,
+                  0.0,
+                  -0.5505977490868474,
+                  -22.596509824973023,
+                  -80.0,
+                  0.0,
+                  -0.2,
+                  -0.9797958971132712,
+                  0.010000000000000007
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "edited": {
+        "rays": 1,
+        "nativeSegmentsInclLaunch": 17,
+        "appSegmentsInclHistory": 36,
+        "appEmittedBranches": 16,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 9.497579129025493e-09,
+        "nativeEscapeCount": 0,
+        "nativeEscapePower": 0,
+        "appTermination": {
+          "Split": 6,
+          "DetectorHit": 10
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0.9997579000642026,
+          "AbsorbedPowerWatts": 0.00024209043821851072,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 9.497579143340866e-09,
+          "BelowMinimumIntensityWatts": 9.497579143340866e-09,
+          "AccountedPowerWatts": 1.0000000000000002
+        },
+        "appImpactSha": "2e08ffc49bde858fd1ad0abd8dfb567e7869d4a12da0257e35797426f682d2fb",
+        "nativeImpactSha": "1ececf99d44aaaa2f782a353745bf84aafd2ba7724885ab9a073e372ce2cf511",
+        "detectors": {
+          "3": {
+            "hits": 5,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.9497579000642026,
+            "nativeWatts": 0.9497578986326651,
+            "deltaWatts": 1.431537444140929e-09,
+            "pixels": {
+              "peak": 0.18995179451049898,
+              "mean": 0.0030392252779149883
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.18995179422546143,
+              "mean": 0.003039225275624657
+            },
+            "nativeRepeatDeltaWatts": 8.01581023779363e-14,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 5,
+                "launchMm": 5.651898515993448,
+                "positionMm": 5.65189851599345,
+                "direction": 2.7755575615628914e-17,
+                "power": 2.874006310715771e-10,
+                "maxPosAt": [
+                  -1.6282943992813446,
+                  0.3424277716463987,
+                  0.0,
+                  -1.6282943992813446,
+                  -7.629829838343246,
+                  100.0,
+                  0.0,
+                  -0.09999999999999998,
+                  0.99498743710662,
+                  0.18995168811716326
+                ],
+                "nativeAt": [
+                  3.023165330312092,
+                  -2.868160837792608,
+                  0.0,
+                  3.023165330312092,
+                  -10.840418447782257,
+                  100.00000000000001,
+                  0.0,
+                  -0.1,
+                  0.99498743710662,
+                  0.1899516878313141
+                ]
+              }
+            ]
+          },
+          "4": {
+            "hits": 5,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.05,
+            "nativeWatts": 0.049999999999999975,
+            "deltaWatts": 2.7755575615628914e-17,
+            "pixels": {
+              "peak": 0.01,
+              "mean": 0.00015999999999999996
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.010000000000000002,
+              "mean": 0.00015999999999999996
+            },
+            "nativeRepeatDeltaWatts": 3.469446951953614e-17,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 5,
+                "launchMm": 5.651898515993448,
+                "positionMm": 5.651898515993448,
+                "direction": 0.0,
+                "power": 5.204170427930421e-18,
+                "maxPosAt": [
+                  -1.6282943992813446,
+                  0.3424277716463987,
+                  0.0,
+                  -1.6282943992813446,
+                  -20.069986751546754,
+                  -80.0,
+                  0.0,
+                  -0.2,
+                  -0.9797958971132712,
+                  0.01
+                ],
+                "nativeAt": [
+                  3.023165330312092,
+                  -2.868160837792608,
+                  0.0,
+                  3.023165330312092,
+                  -23.28057536098576,
+                  -80.0,
+                  0.0,
+                  -0.2,
+                  -0.9797958971132712,
+                  0.009999999999999995
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopened": {
+        "rays": 1,
+        "nativeSegmentsInclLaunch": 17,
+        "appSegmentsInclHistory": 36,
+        "appEmittedBranches": 16,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 9.497579129026295e-09,
+        "nativeEscapeCount": 0,
+        "nativeEscapePower": 0,
+        "appTermination": {
+          "Split": 6,
+          "DetectorHit": 10
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0.9997579000642026,
+          "AbsorbedPowerWatts": 0.00024209043821851072,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 9.497579143340866e-09,
+          "BelowMinimumIntensityWatts": 9.497579143340866e-09,
+          "AccountedPowerWatts": 1.0000000000000002
+        },
+        "appImpactSha": "2e08ffc49bde858fd1ad0abd8dfb567e7869d4a12da0257e35797426f682d2fb",
+        "nativeImpactSha": "3fe45c904e6b928a3511b481db70c25f76e716885af05d14539fc17a258a3017",
+        "detectors": {
+          "3": {
+            "hits": 5,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.9497579000642026,
+            "nativeWatts": 0.9497578986327453,
+            "deltaWatts": 1.431457286038551e-09,
+            "pixels": {
+              "peak": 0.18995179451049898,
+              "mean": 0.0030392252779151167
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.18995179422546143,
+              "mean": 0.003039225275624657
+            },
+            "nativeRepeatDeltaWatts": -8.01581023779363e-14,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 5,
+                "launchMm": 2.327027549040318,
+                "positionMm": 2.327027549040319,
+                "direction": 2.7755575615628914e-17,
+                "power": 2.873702664718536e-10,
+                "maxPosAt": [
+                  -1.6282943992813446,
+                  0.3424277716463987,
+                  0.0,
+                  -1.6282943992813446,
+                  -7.629829838343246,
+                  100.0,
+                  0.0,
+                  -0.09999999999999998,
+                  0.99498743710662,
+                  0.18995168811716326
+                ],
+                "nativeAt": [
+                  -3.8331169344000804,
+                  -0.4017595721220766,
+                  0.0,
+                  -3.8331169344000804,
+                  -8.374017182111725,
+                  100.00000000000001,
+                  0.0,
+                  -0.1,
+                  0.99498743710662,
+                  0.18995168783132368
+                ]
+              }
+            ]
+          },
+          "4": {
+            "hits": 5,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.05,
+            "nativeWatts": 0.05000000000000001,
+            "deltaWatts": -6.938893903907228e-18,
+            "pixels": {
+              "peak": 0.010000000000000002,
+              "mean": 0.00016000000000000004
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.010000000000000002,
+              "mean": 0.00015999999999999996
+            },
+            "nativeRepeatDeltaWatts": -3.469446951953614e-17,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 5,
+                "launchMm": 2.327027549040318,
+                "positionMm": 2.3270275490403183,
+                "direction": 0.0,
+                "power": 0.0,
+                "maxPosAt": [
+                  -1.6282943992813446,
+                  0.3424277716463987,
+                  0.0,
+                  -1.6282943992813446,
+                  -20.069986751546754,
+                  -80.0,
+                  0.0,
+                  -0.2,
+                  -0.9797958971132712,
+                  0.01
+                ],
+                "nativeAt": [
+                  -3.8331169344000804,
+                  -0.4017595721220766,
+                  0.0,
+                  -3.8331169344000804,
+                  -20.81417409531523,
+                  -80.0,
+                  0.0,
+                  -0.2,
+                  -0.9797958971132712,
+                  0.01
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "83": {
+    "file": "Ray splitting/Beam splitter.ZMX",
+    "sha": "B9E0F8224E747DD11B6931DDE22A90B5D43226828F0D8D19FA78D30BDB4ACB5B",
+    "target": 2,
+    "x": 0.01,
+    "allObjectsMeshed": true,
+    "traceAndLayoutReopenEqual": true,
+    "nativeRepeatedLaunchSet": true,
+    "nativeReopenLaunchSet": true,
+    "stages": {
+      "original": {
+        "rays": 1,
+        "nativeSegmentsInclLaunch": 158,
+        "appSegmentsInclHistory": 1479,
+        "appEmittedBranches": 157,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 2.9214568082180987e-07,
+        "nativeEscapeCount": 0,
+        "nativeEscapePower": 0,
+        "appTermination": {
+          "Split": 94,
+          "DetectorHit": 63
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0.9967936904487072,
+          "AbsorbedPowerWatts": 0.0032060174056025834,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 2.92145690337379e-07,
+          "BelowMinimumIntensityWatts": 2.92145690337379e-07,
+          "AccountedPowerWatts": 1.0000000000000002
+        },
+        "appImpactSha": "c6fae01faf61cea6876abc669513e5f971a94a912c03529a4a725c9f4d3c0d2d",
+        "nativeImpactSha": "b94a6f16f87e3256b949d2b3a4b156de48a4ce57a5e2eedfe74a002968b557a5",
+        "detectors": {
+          "4": {
+            "hits": 21,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.4509231229893882,
+            "nativeWatts": 0.45092312005443536,
+            "deltaWatts": 2.9349528363198374e-09,
+            "pixels": {
+              "peak": 2.913043084529221e-09,
+              "mean": 4.695924515132075e-12
+            },
+            "nativeRepeatPixels": {
+              "peak": 5.551115123125783e-16,
+              "mean": 8.927036085175366e-19
+            },
+            "nativeRepeatDeltaWatts": 5.551115123125783e-16,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 21,
+                "launchMm": 0.0,
+                "positionMm": 1.3145040611561853e-13,
+                "direction": 1.9005983804298843e-15,
+                "power": 2.9130431400403722e-09,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -11.435749987561163,
+                  120.0,
+                  0.0,
+                  -0.08715574274766025,
+                  0.9961946980917453,
+                  1.7346150363781882e-07
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -11.435749987561032,
+                  120.0,
+                  0.0,
+                  -0.08715574274765885,
+                  0.9961946980917465,
+                  1.7346149798794945e-07
+                ]
+              }
+            ]
+          },
+          "5": {
+            "hits": 21,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.4509231229893884,
+            "nativeWatts": 0.45092312005443536,
+            "deltaWatts": 2.9349530583644423e-09,
+            "pixels": {
+              "peak": 2.913043306573826e-09,
+              "mean": 4.69592487005311e-12
+            },
+            "nativeRepeatPixels": {
+              "peak": 7.216449660063518e-16,
+              "mean": 1.1591557791748587e-18
+            },
+            "nativeRepeatDeltaWatts": 7.216449660063518e-16,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 21,
+                "launchMm": 0.0,
+                "positionMm": 1.2789769243681803e-13,
+                "direction": 2.4187594737933548e-15,
+                "power": 2.9130432510626747e-09,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  50.0,
+                  49.43913664769808,
+                  0.0,
+                  0.9961946980917453,
+                  -0.08715574274766068,
+                  1.7346150363781863e-07
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  50.0,
+                  49.439136647698206,
+                  0.0,
+                  0.9961946980917469,
+                  -0.08715574274765903,
+                  1.7346149798794958e-07
+                ]
+              }
+            ]
+          },
+          "6": {
+            "hits": 10,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.022473722234965327,
+            "nativeWatts": 0.022473721942026594,
+            "deltaWatts": 2.929387322991861e-10,
+            "pixels": {
+              "peak": 2.9148791366728766e-10,
+              "mean": 4.687019711257546e-13
+            },
+            "nativeRepeatPixels": {
+              "peak": 5.551115123125783e-17,
+              "mean": 8.904552442623448e-20
+            },
+            "nativeRepeatDeltaWatts": 5.551115123125783e-17,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 10,
+                "launchMm": 0.0,
+                "positionMm": 7.815970093361102e-14,
+                "direction": 1.9681521529460183e-15,
+                "power": 1.4574395683364383e-10,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -50.0,
+                  50.58893401937333,
+                  0.0,
+                  -0.9961946980917453,
+                  -0.08715574274765989,
+                  6.960780301432709e-06
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -50.0,
+                  50.58893401937341,
+                  0.0,
+                  -0.9961946980917469,
+                  -0.08715574274765868,
+                  6.9607801200804235e-06
+                ]
+              }
+            ]
+          },
+          "7": {
+            "hits": 11,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.07247372223496537,
+            "nativeWatts": 0.07247372194420365,
+            "deltaWatts": 2.907617202563273e-10,
+            "pixels": {
+              "peak": 2.914879032589468e-10,
+              "mean": 4.721851349157035e-13
+            },
+            "nativeRepeatPixels": {
+              "peak": 4.85722573273506e-17,
+              "mean": 1.5011863280234295e-19
+            },
+            "nativeRepeatDeltaWatts": 8.326672684688674e-17,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 11,
+                "launchMm": 0.0,
+                "positionMm": 9.947598300641403e-14,
+                "direction": 1.942890293094024e-15,
+                "power": 1.4574396724198468e-10,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -9.411065980626656,
+                  10.0,
+                  0.0,
+                  -0.08715574274765953,
+                  -0.9961946980917455,
+                  6.9607803014327186e-06
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -9.411065980626557,
+                  10.0,
+                  0.0,
+                  -0.08715574274765818,
+                  -0.9961946980917461,
+                  6.9607801200804235e-06
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "edited": {
+        "rays": 1,
+        "nativeSegmentsInclLaunch": 158,
+        "appSegmentsInclHistory": 1479,
+        "appEmittedBranches": 157,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 2.9214568082180945e-07,
+        "nativeEscapeCount": 0,
+        "nativeEscapePower": 0,
+        "appTermination": {
+          "Split": 94,
+          "DetectorHit": 63
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0.9967936904487072,
+          "AbsorbedPowerWatts": 0.0032060174056025834,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 2.92145690337379e-07,
+          "BelowMinimumIntensityWatts": 2.92145690337379e-07,
+          "AccountedPowerWatts": 1.0000000000000002
+        },
+        "appImpactSha": "c6fae01faf61cea6876abc669513e5f971a94a912c03529a4a725c9f4d3c0d2d",
+        "nativeImpactSha": "49c29d34e66267a7cc7cafc37ebce4b8ad3b5dff35f884986f5fba63522f83c0",
+        "detectors": {
+          "4": {
+            "hits": 21,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.4509231229893882,
+            "nativeWatts": 0.450923120054435,
+            "deltaWatts": 2.9349531693867448e-09,
+            "pixels": {
+              "peak": 2.9130434175961284e-09,
+              "mean": 4.695925049781982e-12
+            },
+            "nativeRepeatPixels": {
+              "peak": 8.881784197001252e-16,
+              "mean": 1.4266596259394915e-18
+            },
+            "nativeRepeatDeltaWatts": 8.881784197001252e-16,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 21,
+                "launchMm": 0.0,
+                "positionMm": 1.3145040611561853e-13,
+                "direction": 1.9005983804298843e-15,
+                "power": 2.9130434175961284e-09,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -11.435749987561163,
+                  120.0,
+                  0.0,
+                  -0.08715574274766025,
+                  0.9961946980917453,
+                  1.7346150363781882e-07
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -11.435749987561032,
+                  120.0,
+                  0.0,
+                  -0.08715574274765885,
+                  0.9961946980917465,
+                  1.7346149798794897e-07
+                ]
+              }
+            ]
+          },
+          "5": {
+            "hits": 21,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.4509231229893884,
+            "nativeWatts": 0.45092312005443547,
+            "deltaWatts": 2.93495294734214e-09,
+            "pixels": {
+              "peak": 2.9130431955515235e-09,
+              "mean": 4.695924693467069e-12
+            },
+            "nativeRepeatPixels": {
+              "peak": 6.106226635438361e-16,
+              "mean": 9.815289043774849e-19
+            },
+            "nativeRepeatDeltaWatts": 6.106226635438361e-16,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 21,
+                "launchMm": 0.0,
+                "positionMm": 1.2789769243681803e-13,
+                "direction": 2.4187594737933548e-15,
+                "power": 2.9130431955515235e-09,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  50.0,
+                  49.43913664769808,
+                  0.0,
+                  0.9961946980917453,
+                  -0.08715574274766068,
+                  1.7346150363781863e-07
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  50.0,
+                  49.439136647698206,
+                  0.0,
+                  0.9961946980917469,
+                  -0.08715574274765903,
+                  1.7346149798794908e-07
+                ]
+              }
+            ]
+          },
+          "6": {
+            "hits": 10,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.022473722234965327,
+            "nativeWatts": 0.022473721942026594,
+            "deltaWatts": 2.929387322991861e-10,
+            "pixels": {
+              "peak": 2.9148791366728766e-10,
+              "mean": 4.687019712558589e-13
+            },
+            "nativeRepeatPixels": {
+              "peak": 4.163336342344337e-17,
+              "mean": 6.697116819442961e-20
+            },
+            "nativeRepeatDeltaWatts": 4.163336342344337e-17,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 10,
+                "launchMm": 0.0,
+                "positionMm": 7.815970093361102e-14,
+                "direction": 1.9681521529460183e-15,
+                "power": 1.4574396030309078e-10,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -50.0,
+                  50.58893401937333,
+                  0.0,
+                  -0.9961946980917453,
+                  -0.08715574274765989,
+                  6.960780301432709e-06
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -50.0,
+                  50.58893401937341,
+                  0.0,
+                  -0.9961946980917469,
+                  -0.08715574274765868,
+                  6.960780120080409e-06
+                ]
+              }
+            ]
+          },
+          "7": {
+            "hits": 11,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.07247372223496537,
+            "nativeWatts": 0.07247372194420362,
+            "deltaWatts": 2.907617480119029e-10,
+            "pixels": {
+              "peak": 2.9148792060618156e-10,
+              "mean": 4.721851628339095e-13
+            },
+            "nativeRepeatPixels": {
+              "peak": 5.898059818321144e-17,
+              "mean": 1.7247488159899404e-19
+            },
+            "nativeRepeatDeltaWatts": 1.1102230246251565e-16,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 11,
+                "launchMm": 0.0,
+                "positionMm": 9.947598300641403e-14,
+                "direction": 1.942890293094024e-15,
+                "power": 1.457439724461551e-10,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -9.411065980626656,
+                  10.0,
+                  0.0,
+                  -0.08715574274765953,
+                  -0.9961946980917455,
+                  6.9607803014327186e-06
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -9.411065980626557,
+                  10.0,
+                  0.0,
+                  -0.08715574274765818,
+                  -0.9961946980917461,
+                  6.960780120080413e-06
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopened": {
+        "rays": 1,
+        "nativeSegmentsInclLaunch": 158,
+        "appSegmentsInclHistory": 1479,
+        "appEmittedBranches": 157,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 2.9214568082181093e-07,
+        "nativeEscapeCount": 0,
+        "nativeEscapePower": 0,
+        "appTermination": {
+          "Split": 94,
+          "DetectorHit": 63
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0.9967936904487072,
+          "AbsorbedPowerWatts": 0.0032060174056025834,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 2.92145690337379e-07,
+          "BelowMinimumIntensityWatts": 2.92145690337379e-07,
+          "AccountedPowerWatts": 1.0000000000000002
+        },
+        "appImpactSha": "c6fae01faf61cea6876abc669513e5f971a94a912c03529a4a725c9f4d3c0d2d",
+        "nativeImpactSha": "05838b6c1b326c733eebd23770ce142dd714bfb41d2a9d3a211f8d615376a0fe",
+        "detectors": {
+          "4": {
+            "hits": 21,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.4509231229893882,
+            "nativeWatts": 0.4509231200544359,
+            "deltaWatts": 2.934952281208325e-09,
+            "pixels": {
+              "peak": 2.9130425294177087e-09,
+              "mean": 4.6959236231223555e-12
+            },
+            "nativeRepeatPixels": {
+              "peak": 8.881784197001252e-16,
+              "mean": 1.4266596259394915e-18
+            },
+            "nativeRepeatDeltaWatts": -8.881784197001252e-16,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 21,
+                "launchMm": 0.0,
+                "positionMm": 1.3145040611561853e-13,
+                "direction": 1.9005983804298843e-15,
+                "power": 2.9130424739065575e-09,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -11.435749987561163,
+                  120.0,
+                  0.0,
+                  -0.08715574274766025,
+                  0.9961946980917453,
+                  1.7346150363781882e-07
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -11.435749987561032,
+                  120.0,
+                  0.0,
+                  -0.08715574274765885,
+                  0.9961946980917465,
+                  1.7346149798795014e-07
+                ]
+              }
+            ]
+          },
+          "5": {
+            "hits": 21,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.4509231229893884,
+            "nativeWatts": 0.4509231200544361,
+            "deltaWatts": 2.9349523367194763e-09,
+            "pixels": {
+              "peak": 2.91304258492886e-09,
+              "mean": 4.695923711938164e-12
+            },
+            "nativeRepeatPixels": {
+              "peak": 6.106226635438361e-16,
+              "mean": 9.815289043774849e-19
+            },
+            "nativeRepeatDeltaWatts": -6.106226635438361e-16,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 21,
+                "launchMm": 0.0,
+                "positionMm": 1.2789769243681803e-13,
+                "direction": 2.4187594737933548e-15,
+                "power": 2.91304258492886e-09,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  50.0,
+                  49.43913664769808,
+                  0.0,
+                  0.9961946980917453,
+                  -0.08715574274766068,
+                  1.7346150363781863e-07
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  50.0,
+                  49.439136647698206,
+                  0.0,
+                  0.9961946980917469,
+                  -0.08715574274765903,
+                  1.7346149798795022e-07
+                ]
+              }
+            ]
+          },
+          "6": {
+            "hits": 10,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.022473722234965327,
+            "nativeWatts": 0.022473721942026636,
+            "deltaWatts": 2.929386906658227e-10,
+            "pixels": {
+              "peak": 2.9148787203392423e-10,
+              "mean": 4.687019042846908e-13
+            },
+            "nativeRepeatPixels": {
+              "peak": 4.163336342344337e-17,
+              "mean": 6.697116819442961e-20
+            },
+            "nativeRepeatDeltaWatts": -4.163336342344337e-17,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 10,
+                "launchMm": 0.0,
+                "positionMm": 7.815970093361102e-14,
+                "direction": 1.9681521529460183e-15,
+                "power": 1.457439377516856e-10,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -50.0,
+                  50.58893401937333,
+                  0.0,
+                  -0.9961946980917453,
+                  -0.08715574274765989,
+                  6.960780301432709e-06
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -50.0,
+                  50.58893401937341,
+                  0.0,
+                  -0.9961946980917469,
+                  -0.08715574274765868,
+                  6.9607801200804396e-06
+                ]
+              }
+            ]
+          },
+          "7": {
+            "hits": 11,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.07247372223496537,
+            "nativeWatts": 0.07247372194420373,
+            "deltaWatts": 2.9076163698960045e-10,
+            "pixels": {
+              "peak": 2.914878616255834e-10,
+              "mean": 4.721851457902513e-13
+            },
+            "nativeRepeatPixels": {
+              "peak": 5.898059818321144e-17,
+              "mean": 1.7247488159899404e-19
+            },
+            "nativeRepeatDeltaWatts": -1.1102230246251565e-16,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 11,
+                "launchMm": 0.0,
+                "positionMm": 9.947598300641403e-14,
+                "direction": 1.942890293094024e-15,
+                "power": 1.4574394295585602e-10,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -9.411065980626656,
+                  10.0,
+                  0.0,
+                  -0.08715574274765953,
+                  -0.9961946980917455,
+                  6.9607803014327186e-06
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -9.411065980626557,
+                  10.0,
+                  0.0,
+                  -0.08715574274765818,
+                  -0.9961946980917461,
+                  6.9607801200804455e-06
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "4": {
+    "file": "Birefringence/Wollaston prism using non-sequential ray-tracing.zmx",
+    "sha": "A180B86CAE948CC95E71BA31B2484DD85C4770DFEEB64C878E31EC0065E4335F",
+    "target": 2,
+    "x": 0.01,
+    "allObjectsMeshed": true,
+    "traceAndLayoutReopenEqual": true,
+    "nativeRepeatedLaunchSet": true,
+    "nativeReopenLaunchSet": true,
+    "stages": {
+      "original": {
+        "rays": 1,
+        "nativeSegmentsInclLaunch": 8,
+        "appSegmentsInclHistory": 19,
+        "appEmittedBranches": 7,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 2.0057520275117922e-08,
+        "nativeEscapeCount": 0,
+        "nativeEscapePower": 0,
+        "appTermination": {
+          "Split": 5,
+          "DetectorHit": 2
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0.9999999799543502,
+          "AbsorbedPowerWatts": 0,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 2.0045649827696472e-08,
+          "BelowMinimumIntensityWatts": 2.0045649827696472e-08,
+          "AccountedPowerWatts": 1
+        },
+        "appImpactSha": "80f70985fac4ba233b00659e4ebe156fc638fc41b83e4b0c4650f4e5d8c59396",
+        "nativeImpactSha": "a557b8644e9f9d937076be2d506acf2920edf5748afe95dcbda055bc26ed6c34",
+        "detectors": {
+          "4": {
+            "hits": 2,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.9999999799543502,
+            "nativeWatts": 0.9999999799868664,
+            "deltaWatts": -3.2516211945221585e-11,
+            "pixels": {
+              "peak": 0.13001614538790834,
+              "mean": 0.0004160516651892806
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.1541933766079017,
+              "mean": 0.0004934188051234512
+            },
+            "nativeRepeatDeltaWatts": -1.3646306307180112e-11,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 2,
+                "launchMm": 0.0,
+                "positionMm": 5.377772713953871e-15,
+                "direction": 2.3714374201337736e-16,
+                "power": 0.13001614538790834,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -4.548576730184545,
+                  120.0,
+                  0.0,
+                  -0.04755063777607088,
+                  0.9988688286492321,
+                  0.5000006459533076
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  7.221127162641269e-16,
+                  -4.548576730184539,
+                  120.0,
+                  0.0,
+                  -0.04755063777607076,
+                  0.9988688286492322,
+                  0.36998450059791554
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "edited": {
+        "rays": 1,
+        "nativeSegmentsInclLaunch": 8,
+        "appSegmentsInclHistory": 19,
+        "appEmittedBranches": 7,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 2.007964616588557e-08,
+        "nativeEscapeCount": 0,
+        "nativeEscapePower": 0,
+        "appTermination": {
+          "Split": 5,
+          "DetectorHit": 2
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0.9999999799543502,
+          "AbsorbedPowerWatts": 0,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 2.0045649827696472e-08,
+          "BelowMinimumIntensityWatts": 2.0045649827696472e-08,
+          "AccountedPowerWatts": 1
+        },
+        "appImpactSha": "80f70985fac4ba233b00659e4ebe156fc638fc41b83e4b0c4650f4e5d8c59396",
+        "nativeImpactSha": "73e70cb4ebe62860d1ef8aa27de05ff641bb862626e3ee3e13303fdc7ccf4b51",
+        "detectors": {
+          "4": {
+            "hits": 2,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.9999999799543502,
+            "nativeWatts": 0.9999999799654208,
+            "deltaWatts": -1.1070588890049748e-11,
+            "pixels": {
+              "peak": 0.3723594578827751,
+              "mean": 0.0011915502652071674
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.19807897535114646,
+              "mean": 0.0006338527210956241
+            },
+            "nativeRepeatDeltaWatts": 1.7527868045874584e-11,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 2,
+                "launchMm": 0.0,
+                "positionMm": 5.377772713953871e-15,
+                "direction": 2.3714374201337736e-16,
+                "power": 0.3723594578827751,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -4.548576730184545,
+                  120.0,
+                  0.0,
+                  -0.04755063777607088,
+                  0.9988688286492321,
+                  0.5000006459533076
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  7.221127162641269e-16,
+                  -4.548576730184539,
+                  120.0,
+                  0.0,
+                  -0.04755063777607076,
+                  0.9988688286492322,
+                  0.12764118808160313
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopened": {
+        "rays": 1,
+        "nativeSegmentsInclLaunch": 8,
+        "appSegmentsInclHistory": 19,
+        "appEmittedBranches": 7,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 2.006156159929909e-08,
+        "nativeEscapeCount": 0,
+        "nativeEscapePower": 0,
+        "appTermination": {
+          "Split": 5,
+          "DetectorHit": 2
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0.9999999799543502,
+          "AbsorbedPowerWatts": 0,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 2.0045649827696472e-08,
+          "BelowMinimumIntensityWatts": 2.0045649827696472e-08,
+          "AccountedPowerWatts": 1
+        },
+        "appImpactSha": "80f70985fac4ba233b00659e4ebe156fc638fc41b83e4b0c4650f4e5d8c59396",
+        "nativeImpactSha": "a6a269ecf2764763cafefda10369f9d53bd0156f6f4ef22d799bb4a31caf46a4",
+        "detectors": {
+          "4": {
+            "hits": 2,
+            "size": [
+              25,
+              25
+            ],
+            "watts": 0.9999999799543502,
+            "nativeWatts": 0.9999999799829487,
+            "deltaWatts": -2.8598456935924332e-11,
+            "pixels": {
+              "peak": 0.17428048254915646,
+              "mean": 0.0005576975441115432
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.19807897535114646,
+              "mean": 0.0006338527210956241
+            },
+            "nativeRepeatDeltaWatts": -1.7527868045874584e-11,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 2,
+                "launchMm": 0.0,
+                "positionMm": 5.377772713953871e-15,
+                "direction": 2.3714374201337736e-16,
+                "power": 0.17428048254915657,
+                "maxPosAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  0.0,
+                  -4.548576730184545,
+                  120.0,
+                  0.0,
+                  -0.04755063777607088,
+                  0.9988688286492321,
+                  0.5000006459533076
+                ],
+                "nativeAt": [
+                  0.0,
+                  0.0,
+                  35.0,
+                  7.221127162641269e-16,
+                  -4.548576730184539,
+                  120.0,
+                  0.0,
+                  -0.04755063777607076,
+                  0.9988688286492322,
+                  0.3257201634327497
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "8": {
+    "file": "Coherence Interference and Diffraction/Interference Example 4- Diffraction Limited Imaging.ZMX",
+    "sha": "794C0B1DB9258D4AC9D6764849C70225BAE7D23A3FC4EEEE11BBADAC0C787C84",
+    "target": 2,
+    "x": 0.01,
+    "allObjectsMeshed": true,
+    "traceAndLayoutReopenEqual": true,
+    "nativeRepeatedLaunchSet": true,
+    "nativeReopenLaunchSet": true,
+    "stages": {
+      "original": {
+        "rays": 1000,
+        "nativeSegmentsInclLaunch": 9000,
+        "appSegmentsInclHistory": 8000,
+        "appEmittedBranches": 1000,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 0.0,
+        "nativeEscapeCount": 0,
+        "nativeEscapePower": 0,
+        "appTermination": {
+          "DetectorHit": 1000
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0.7065680262560415,
+          "AbsorbedPowerWatts": 0.002889799963913183,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 0.2905421737800469,
+          "AccountedPowerWatts": 1.0000000000000016
+        },
+        "appImpactSha": "f1aae43cac9f14e062a59d5851be2dab2aa9b35ae5ea6438b8bf979982bd44dc",
+        "nativeImpactSha": "844b855da9ce4080b0303cd92a0267bd30b2cc62e3411ceb3a68d833fbee7302",
+        "detectors": {
+          "5": {
+            "hits": 1000,
+            "size": [
+              99,
+              99
+            ],
+            "watts": 0.7065680262560416,
+            "nativeWatts": 0.7064626502841407,
+            "deltaWatts": 0.00010537597190096726,
+            "pixels": {
+              "peak": 7.845034458442424e-05,
+              "mean": 1.0751553096718529e-08
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.00016563170825911744,
+              "mean": 2.0539743756101004e-08
+            },
+            "nativeRepeatDeltaWatts": 0.00020131002855361402,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 1000,
+                "launchMm": 4.7236214814742803e-07,
+                "positionMm": 1.2346568411917475e-11,
+                "direction": 9.60514974546011e-09,
+                "power": 1.7746831428781958e-05,
+                "maxPosAt": [
+                  -4.889960979434011,
+                  -0.19152635333148338,
+                  -5.0,
+                  1.8965395220504888e-05,
+                  7.428224889360902e-07,
+                  73.853534,
+                  0.09931005370533257,
+                  0.003889702293194503,
+                  0.9950489352032463,
+                  0.0007065447052849596
+                ],
+                "nativeAt": [
+                  -4.8899611187044725,
+                  -0.19152623347768627,
+                  -5.0,
+                  1.89654075670731e-05,
+                  7.428224867156441e-07,
+                  73.853534,
+                  0.0993100566231524,
+                  0.0038896998625885496,
+                  0.995048934921537,
+                  0.0007032311248641435
+                ]
+              }
+            ]
+          },
+          "6": {
+            "hits": 1000,
+            "size": [
+              99,
+              99
+            ],
+            "watts": 0.7065680262560408,
+            "nativeWatts": 0.7064626502841485,
+            "deltaWatts": 0.00010537597189230752,
+            "pixels": {
+              "peak": 0.00010537597189230752,
+              "mean": 1.0751553095837927e-08
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.00020131002855394708,
+              "mean": 2.0539743756141933e-08
+            },
+            "nativeRepeatDeltaWatts": 0.00020131002855394708,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 1000,
+                "launchMm": 4.7236214814742803e-07,
+                "positionMm": 1.2375957187008808e-11,
+                "direction": 9.60514974546011e-09,
+                "power": 1.774683142703379e-05,
+                "maxPosAt": [
+                  -4.889960979434011,
+                  -0.19152635333148338,
+                  -5.0,
+                  1.9963437128273105e-05,
+                  7.819130517996344e-07,
+                  73.853544,
+                  0.09931005370533257,
+                  0.003889702293194503,
+                  0.9950489352032463,
+                  0.0007065447052849596
+                ],
+                "nativeAt": [
+                  -4.8899611187044725,
+                  -0.19152623347768627,
+                  -5.0,
+                  1.9963449504201607e-05,
+                  7.819130251536347e-07,
+                  73.853544,
+                  0.0993100566231524,
+                  0.0038896998625885496,
+                  0.995048934921537,
+                  0.0007032311248625468
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "edited": {
+        "rays": 1000,
+        "nativeSegmentsInclLaunch": 8000,
+        "appSegmentsInclHistory": 6000,
+        "appEmittedBranches": 1000,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 0.0,
+        "nativeEscapeCount": 1000,
+        "nativeEscapePower": 0.7064863364330631,
+        "appTermination": {
+          "Escaped": 1000
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0,
+          "AbsorbedPowerWatts": 0.00288979894534281,
+          "EscapedPowerWatts": 0.7065680255102396,
+          "TruncatedPowerWatts": 0.2905421755444192,
+          "AccountedPowerWatts": 1.0000000000000016
+        },
+        "appImpactSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeImpactSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "detectors": {
+          "5": {
+            "hits": 0,
+            "size": [
+              99,
+              99
+            ],
+            "watts": 0,
+            "nativeWatts": 0.0,
+            "deltaWatts": 0.0,
+            "pixels": {
+              "peak": 0.0,
+              "mean": 0.0
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.0,
+              "mean": 0.0
+            },
+            "nativeRepeatDeltaWatts": 0.0,
+            "pairs": []
+          },
+          "6": {
+            "hits": 0,
+            "size": [
+              99,
+              99
+            ],
+            "watts": 0,
+            "nativeWatts": 0.0,
+            "deltaWatts": 0.0,
+            "pixels": {
+              "peak": 0.0,
+              "mean": 0.0
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.0,
+              "mean": 0.0
+            },
+            "nativeRepeatDeltaWatts": 0.0,
+            "pairs": []
+          }
+        }
+      },
+      "reopened": {
+        "rays": 1000,
+        "nativeSegmentsInclLaunch": 8000,
+        "appSegmentsInclHistory": 6000,
+        "appEmittedBranches": 1000,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 0.0,
+        "nativeEscapeCount": 1000,
+        "nativeEscapePower": 0.7067408199095149,
+        "appTermination": {
+          "Escaped": 1000
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0,
+          "AbsorbedPowerWatts": 0.00288979894534281,
+          "EscapedPowerWatts": 0.7065680255102396,
+          "TruncatedPowerWatts": 0.2905421755444192,
+          "AccountedPowerWatts": 1.0000000000000016
+        },
+        "appImpactSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeImpactSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "detectors": {
+          "5": {
+            "hits": 0,
+            "size": [
+              99,
+              99
+            ],
+            "watts": 0,
+            "nativeWatts": 0.0,
+            "deltaWatts": 0.0,
+            "pixels": {
+              "peak": 0.0,
+              "mean": 0.0
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.0,
+              "mean": 0.0
+            },
+            "nativeRepeatDeltaWatts": 0.0,
+            "pairs": []
+          },
+          "6": {
+            "hits": 0,
+            "size": [
+              99,
+              99
+            ],
+            "watts": 0,
+            "nativeWatts": 0.0,
+            "deltaWatts": 0.0,
+            "pixels": {
+              "peak": 0.0,
+              "mean": 0.0
+            },
+            "nativeRepeatPixels": {
+              "peak": 0.0,
+              "mean": 0.0
+            },
+            "nativeRepeatDeltaWatts": 0.0,
+            "pairs": []
+          }
+        }
+      }
+    }
+  },
+  "7": {
+    "file": "Coherence Interference and Diffraction/Interference Example 3- Coherence Length Reduces Fringe Visibility.ZMX",
+    "sha": "7022560C3E5BFA4FCC70B55D0FE4062C8DCF9BD3E7D7F13E8890B0CF05EC21CF",
+    "target": 3,
+    "x": 0.01,
+    "allObjectsMeshed": true,
+    "traceAndLayoutReopenEqual": true,
+    "nativeRepeatedLaunchSet": true,
+    "nativeReopenLaunchSet": true,
+    "stages": {
+      "original": {
+        "rays": 100000,
+        "nativeSegmentsInclLaunch": 400000,
+        "appSegmentsInclHistory": 300000,
+        "appEmittedBranches": 100000,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 0.0,
+        "nativeEscapeCount": 0,
+        "nativeEscapePower": 0,
+        "appTermination": {
+          "DetectorHit": 100000
+        },
+        "appBalance": {
+          "SourcePowerWatts": 2,
+          "DetectorPowerWatts": 2,
+          "AbsorbedPowerWatts": 0,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 0,
+          "AccountedPowerWatts": 2
+        },
+        "appImpactSha": "d3b3b35b7e76fe196f14ad23e05368b97b3c48c15e4fbe991a291fe82336be1a",
+        "nativeImpactSha": "bba3f544db983eb9589c5bbe58031c84737d46fd77acb3a6a1f4c4f1fc5b4047",
+        "detectors": {
+          "3": {
+            "hits": 100000,
+            "size": [
+              40,
+              40
+            ],
+            "watts": 2.0000000000000013,
+            "nativeWatts": 2.0,
+            "deltaWatts": 1.3322676295501878e-15,
+            "pixels": {
+              "peak": 5.204170427930421e-18,
+              "mean": 8.884105067276728e-19
+            },
+            "nativeRepeatPixels": {
+              "peak": 8.673617379884035e-19,
+              "mean": 1.3631089461926643e-19
+            },
+            "nativeRepeatDeltaWatts": -2.220446049250313e-16,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 3.552717490446719e-15,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  -8.015624989012355,
+                  -1.640625,
+                  0.0004196971433737409,
+                  -8.01562450936416,
+                  -1.640625,
+                  0.009580302895448365,
+                  5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  -8.015624989012354,
+                  -1.640625,
+                  0.00041969714337374096,
+                  -8.015624509364157,
+                  -1.640625,
+                  0.00958030289544836,
+                  5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              },
+              {
+                "source": 2,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 3.552717490446719e-15,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  10.734374985285552,
+                  -3.890625,
+                  0.0005620505604244834,
+                  10.734374461686778,
+                  -3.890625,
+                  0.010562050546716701,
+                  -5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  10.73437498528555,
+                  -3.890625,
+                  0.0005620505604244834,
+                  10.734374461686775,
+                  -3.890625,
+                  0.010562050546716696,
+                  -5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              }
+            ]
+          },
+          "4": {
+            "hits": 100000,
+            "size": [
+              40,
+              40
+            ],
+            "watts": 1.999999999999999,
+            "nativeWatts": 2.0000000000000004,
+            "deltaWatts": -1.5543122344752192e-15,
+            "pixels": {
+              "peak": 5.637851296924623e-18,
+              "mean": 9.008301273167891e-19
+            },
+            "nativeRepeatPixels": {
+              "peak": 8.673617379884035e-19,
+              "mean": 1.2929534423363268e-19
+            },
+            "nativeRepeatDeltaWatts": 0.0,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 4.296434007659337e-14,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  11.518066390461284,
+                  -6.83056640625,
+                  -0.0006030845464816748,
+                  11.524349638954915,
+                  -6.83056640625,
+                  120.00060357803002,
+                  5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  11.518066390461282,
+                  -6.83056640625,
+                  -0.0006030845464816748,
+                  11.52434963895491,
+                  -6.83056640625,
+                  120.00060357802998,
+                  5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              },
+              {
+                "source": 2,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 2.8916994303251375e-14,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  -8.109374988883845,
+                  -8.484375,
+                  -0.000424605881892732,
+                  -8.115658174188157,
+                  -8.484375,
+                  119.99957522962471,
+                  -5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  -8.109374988883843,
+                  -8.484375,
+                  -0.00042460588189273206,
+                  -8.115658174188152,
+                  -8.484375,
+                  119.99957522962468,
+                  -5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              }
+            ]
+          },
+          "5": {
+            "hits": 100000,
+            "size": [
+              40,
+              40
+            ],
+            "watts": 1.999999999999999,
+            "nativeWatts": 2.000000000000001,
+            "deltaWatts": -1.9984014443252818e-15,
+            "pixels": {
+              "peak": 7.15573433840433e-18,
+              "mean": 1.0451391305405042e-18
+            },
+            "nativeRepeatPixels": {
+              "peak": 1.3010426069826053e-18,
+              "mean": 1.3603349132904063e-19
+            },
+            "nativeRepeatDeltaWatts": 0.0,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 5.728578676879116e-14,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  10.499999985606827,
+                  4.5,
+                  -0.0005497787141270056,
+                  10.508377623631205,
+                  4.5,
+                  160.0005504366908,
+                  5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  10.499999985606825,
+                  4.5,
+                  -0.0005497787141270057,
+                  10.508377623631198,
+                  4.5,
+                  160.00055043669073,
+                  5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              },
+              {
+                "source": 2,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 5.728578676879116e-14,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  -9.468749987020443,
+                  -7.21875,
+                  -0.0004957825904181032,
+                  -9.477127567426193,
+                  -7.21875,
+                  159.99950399808506,
+                  -5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  -9.468749987020441,
+                  -7.21875,
+                  -0.0004957825904181034,
+                  -9.477127567426185,
+                  -7.21875,
+                  159.999503998085,
+                  -5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "edited": {
+        "rays": 100000,
+        "nativeSegmentsInclLaunch": 400000,
+        "appSegmentsInclHistory": 300000,
+        "appEmittedBranches": 100000,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 0.0,
+        "nativeEscapeCount": 0,
+        "nativeEscapePower": 0,
+        "appTermination": {
+          "DetectorHit": 100000
+        },
+        "appBalance": {
+          "SourcePowerWatts": 2,
+          "DetectorPowerWatts": 2,
+          "AbsorbedPowerWatts": 0,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 0,
+          "AccountedPowerWatts": 2
+        },
+        "appImpactSha": "39eac42c85e55cb025cd075e1581526380b5a8a1956a4d2b70a680f45218e7e9",
+        "nativeImpactSha": "112d079546402eb81d3a770f8a5b43ecc4f8039c3b681a543d187bbd4eb5491a",
+        "detectors": {
+          "3": {
+            "hits": 100000,
+            "size": [
+              40,
+              40
+            ],
+            "watts": 1.9999999999999991,
+            "nativeWatts": 2.0000000000000004,
+            "deltaWatts": -1.3322676295501878e-15,
+            "pixels": {
+              "peak": 5.637851296924623e-18,
+              "mean": 9.076423897950819e-19
+            },
+            "nativeRepeatPixels": {
+              "peak": 1.0842021724855044e-18,
+              "mean": 1.3398578917905337e-19
+            },
+            "nativeRepeatDeltaWatts": -4.440892098500626e-16,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 3.552717490446719e-15,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  -10.432617173199194,
+                  6.2900390625,
+                  0.0005462505583164807,
+                  -10.432616706803643,
+                  6.2900390625,
+                  0.009453749479811719,
+                  5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  -10.432617173199192,
+                  6.2900390625,
+                  0.0005462505583164808,
+                  -10.432616706803639,
+                  6.2900390625,
+                  0.009453749479811714,
+                  5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              },
+              {
+                "source": 2,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 3.5527153728659915e-15,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  9.374999987148954,
+                  -0.375,
+                  0.0004908738518991121,
+                  9.37499946355018,
+                  -0.375,
+                  0.01049087383819133,
+                  -5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  9.374999987148952,
+                  -0.375,
+                  0.0004908738518991122,
+                  9.374999463550177,
+                  -0.375,
+                  0.010490873838191327,
+                  -5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              }
+            ]
+          },
+          "4": {
+            "hits": 100000,
+            "size": [
+              40,
+              40
+            ],
+            "watts": 1.999999999999999,
+            "nativeWatts": 2.0000000000000004,
+            "deltaWatts": -1.5543122344752192e-15,
+            "pixels": {
+              "peak": 5.204170427930421e-18,
+              "mean": 8.915212352264644e-19
+            },
+            "nativeRepeatPixels": {
+              "peak": 8.673617379884035e-19,
+              "mean": 1.4420312410530837e-19
+            },
+            "nativeRepeatDeltaWatts": 0.0,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 4.296434007659337e-14,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  11.518066390461284,
+                  -6.83056640625,
+                  -0.0006030845464816748,
+                  11.524349638954915,
+                  -6.83056640625,
+                  120.00060357803002,
+                  5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  11.518066390461282,
+                  -6.83056640625,
+                  -0.0006030845464816748,
+                  11.52434963895491,
+                  -6.83056640625,
+                  120.00060357802998,
+                  5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              },
+              {
+                "source": 2,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 2.8916994303251375e-14,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  -8.109374988883845,
+                  -8.484375,
+                  -0.000424605881892732,
+                  -8.115658174188157,
+                  -8.484375,
+                  119.99957522962471,
+                  -5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  -8.109374988883843,
+                  -8.484375,
+                  -0.00042460588189273206,
+                  -8.115658174188152,
+                  -8.484375,
+                  119.99957522962468,
+                  -5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              }
+            ]
+          },
+          "5": {
+            "hits": 100000,
+            "size": [
+              40,
+              40
+            ],
+            "watts": 1.999999999999999,
+            "nativeWatts": 2.000000000000001,
+            "deltaWatts": -1.9984014443252818e-15,
+            "pixels": {
+              "peak": 7.589415207398531e-18,
+              "mean": 1.039565653747571e-18
+            },
+            "nativeRepeatPixels": {
+              "peak": 8.673617379884035e-19,
+              "mean": 1.4602848010664138e-19
+            },
+            "nativeRepeatDeltaWatts": 0.0,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 5.728578676879116e-14,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  10.499999985606827,
+                  4.5,
+                  -0.0005497787141270056,
+                  10.508377623631205,
+                  4.5,
+                  160.0005504366908,
+                  5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  10.499999985606825,
+                  4.5,
+                  -0.0005497787141270057,
+                  10.508377623631198,
+                  4.5,
+                  160.00055043669073,
+                  5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              },
+              {
+                "source": 2,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 5.728578676879116e-14,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  -9.468749987020443,
+                  -7.21875,
+                  -0.0004957825904181032,
+                  -9.477127567426193,
+                  -7.21875,
+                  159.99950399808506,
+                  -5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  -9.468749987020441,
+                  -7.21875,
+                  -0.0004957825904181034,
+                  -9.477127567426185,
+                  -7.21875,
+                  159.999503998085,
+                  -5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopened": {
+        "rays": 100000,
+        "nativeSegmentsInclLaunch": 400000,
+        "appSegmentsInclHistory": 300000,
+        "appEmittedBranches": 100000,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 0.0,
+        "nativeEscapeCount": 0,
+        "nativeEscapePower": 0,
+        "appTermination": {
+          "DetectorHit": 100000
+        },
+        "appBalance": {
+          "SourcePowerWatts": 2,
+          "DetectorPowerWatts": 2,
+          "AbsorbedPowerWatts": 0,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 0,
+          "AccountedPowerWatts": 2
+        },
+        "appImpactSha": "39eac42c85e55cb025cd075e1581526380b5a8a1956a4d2b70a680f45218e7e9",
+        "nativeImpactSha": "758d8d7bb842860666dd969f957ce3ca358484057269d771e0555cad59600eea",
+        "detectors": {
+          "3": {
+            "hits": 100000,
+            "size": [
+              40,
+              40
+            ],
+            "watts": 1.9999999999999991,
+            "nativeWatts": 2.0,
+            "deltaWatts": -8.881784197001252e-16,
+            "pixels": {
+              "peak": 5.637851296924623e-18,
+              "mean": 9.153482720327277e-19
+            },
+            "nativeRepeatPixels": {
+              "peak": 1.0842021724855044e-18,
+              "mean": 1.3398578917905337e-19
+            },
+            "nativeRepeatDeltaWatts": 4.440892098500626e-16,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 3.552717490446719e-15,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  -10.432617173199194,
+                  6.2900390625,
+                  0.0005462505583164807,
+                  -10.432616706803643,
+                  6.2900390625,
+                  0.009453749479811719,
+                  5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  -10.432617173199192,
+                  6.2900390625,
+                  0.0005462505583164808,
+                  -10.432616706803639,
+                  6.2900390625,
+                  0.009453749479811714,
+                  5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              },
+              {
+                "source": 2,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 3.5527153728659915e-15,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  9.374999987148954,
+                  -0.375,
+                  0.0004908738518991121,
+                  9.37499946355018,
+                  -0.375,
+                  0.01049087383819133,
+                  -5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  9.374999987148952,
+                  -0.375,
+                  0.0004908738518991122,
+                  9.374999463550177,
+                  -0.375,
+                  0.010490873838191327,
+                  -5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              }
+            ]
+          },
+          "4": {
+            "hits": 100000,
+            "size": [
+              40,
+              40
+            ],
+            "watts": 1.999999999999999,
+            "nativeWatts": 2.0000000000000004,
+            "deltaWatts": -1.5543122344752192e-15,
+            "pixels": {
+              "peak": 5.204170427930421e-18,
+              "mean": 9.028333602370456e-19
+            },
+            "nativeRepeatPixels": {
+              "peak": 8.673617379884035e-19,
+              "mean": 1.4420312410530837e-19
+            },
+            "nativeRepeatDeltaWatts": 0.0,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 4.296434007659337e-14,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  11.518066390461284,
+                  -6.83056640625,
+                  -0.0006030845464816748,
+                  11.524349638954915,
+                  -6.83056640625,
+                  120.00060357803002,
+                  5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  11.518066390461282,
+                  -6.83056640625,
+                  -0.0006030845464816748,
+                  11.52434963895491,
+                  -6.83056640625,
+                  120.00060357802998,
+                  5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              },
+              {
+                "source": 2,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 2.8916994303251375e-14,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  -8.109374988883845,
+                  -8.484375,
+                  -0.000424605881892732,
+                  -8.115658174188157,
+                  -8.484375,
+                  119.99957522962471,
+                  -5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  -8.109374988883843,
+                  -8.484375,
+                  -0.00042460588189273206,
+                  -8.115658174188152,
+                  -8.484375,
+                  119.99957522962468,
+                  -5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              }
+            ]
+          },
+          "5": {
+            "hits": 100000,
+            "size": [
+              40,
+              40
+            ],
+            "watts": 1.999999999999999,
+            "nativeWatts": 2.000000000000001,
+            "deltaWatts": -1.9984014443252818e-15,
+            "pixels": {
+              "peak": 7.806255641895632e-18,
+              "mean": 1.0430554294902586e-18
+            },
+            "nativeRepeatPixels": {
+              "peak": 8.673617379884035e-19,
+              "mean": 1.4602848010664138e-19
+            },
+            "nativeRepeatDeltaWatts": 0.0,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 5.728578676879116e-14,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  10.499999985606827,
+                  4.5,
+                  -0.0005497787141270056,
+                  10.508377623631205,
+                  4.5,
+                  160.0005504366908,
+                  5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  10.499999985606825,
+                  4.5,
+                  -0.0005497787141270057,
+                  10.508377623631198,
+                  4.5,
+                  160.00055043669073,
+                  5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              },
+              {
+                "source": 2,
+                "hits": 50000,
+                "launchMm": 1.776356842708973e-15,
+                "positionMm": 5.728578676879116e-14,
+                "direction": 1.110223026693108e-16,
+                "power": 0.0,
+                "maxPosAt": [
+                  -9.468749987020443,
+                  -7.21875,
+                  -0.0004957825904181032,
+                  -9.477127567426193,
+                  -7.21875,
+                  159.99950399808506,
+                  -5.2359877535905295e-05,
+                  0.0,
+                  0.9999999986292216,
+                  2e-05
+                ],
+                "nativeAt": [
+                  -9.468749987020441,
+                  -7.21875,
+                  -0.0004957825904181034,
+                  -9.477127567426185,
+                  -7.21875,
+                  159.999503998085,
+                  -5.23598775359053e-05,
+                  0.0,
+                  0.9999999986292215,
+                  2e-05
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "14": {
+    "file": "Diffractives/Diffraction grating fringes.zmx",
+    "sha": "2C39B166E839C2530C20C9B01F311AEB678A136B4BD80BC38522BC0CD4D5D89C",
+    "target": 2,
+    "x": 0.01,
+    "allObjectsMeshed": true,
+    "traceAndLayoutReopenEqual": true,
+    "nativeRepeatedLaunchSet": true,
+    "nativeReopenLaunchSet": true,
+    "stages": {
+      "original": {
+        "rays": 50000,
+        "nativeSegmentsInclLaunch": 5300000,
+        "appSegmentsInclHistory": 33550000,
+        "appEmittedBranches": 5250000,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 2.812458526925873e-06,
+        "nativeEscapeCount": 1500000,
+        "nativeEscapePower": 1.0426955937518636,
+        "appTermination": {
+          "Split": 2250000,
+          "Escaped": 1500000,
+          "DetectorHit": 1500000
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0.9998233637239122,
+          "AbsorbedPowerWatts": 0.00017382381852906346,
+          "EscapedPowerWatts": 1.0426955920368253,
+          "TruncatedPowerWatts": 2.8124575590002864e-06,
+          "DeclaredPowerGainWatts": 1.0426955920368253,
+          "BelowMinimumIntensityWatts": 2.8124575590002864e-06,
+          "AccountedPowerWatts": 2.0426955920368255
+        },
+        "appImpactSha": "a0843a745b6e3b6e33f705a1c724cbe0c98283a617212ed871d92a9935a6a034",
+        "nativeImpactSha": "7fddaedc8c3dae71cc30c04d699e491f58f2ba611f16bb3fdd8c7ba75d64e39b",
+        "detectors": {
+          "3": {
+            "hits": 1500000,
+            "size": [
+              50,
+              50
+            ],
+            "watts": 0.9998233637239102,
+            "nativeWatts": 0.9998233659622785,
+            "deltaWatts": -2.2383682685145345e-09,
+            "pixels": {
+              "peak": 2.6876247213002136e-11,
+              "mean": 3.919653561738933e-12
+            },
+            "nativeRepeatPixels": {
+              "peak": 3.1333163494351446e-11,
+              "mean": 5.550260575487105e-12
+            },
+            "nativeRepeatDeltaWatts": 2.9054536554440347e-13,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 1500000,
+                "launchMm": 0.0,
+                "positionMm": 2.6645352591003757e-15,
+                "direction": 2.220598509946676e-16,
+                "power": 2.1932795037343366e-12,
+                "maxPosAt": [
+                  7.763671875,
+                  -7.998046875,
+                  0.0,
+                  7.763671875,
+                  -7.680737568710642,
+                  100.0,
+                  0.0,
+                  0.004000000000000001,
+                  0.9999919999679999,
+                  8.230724615788581e-11
+                ],
+                "nativeAt": [
+                  7.763671875,
+                  -7.998046875,
+                  0.0,
+                  7.763671875,
+                  -7.680737568710639,
+                  100.0,
+                  0.0,
+                  0.004,
+                  0.9999919999679997,
+                  8.230800898872119e-11
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "edited": {
+        "rays": 50000,
+        "nativeSegmentsInclLaunch": 5300000,
+        "appSegmentsInclHistory": 33550000,
+        "appEmittedBranches": 5250000,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 2.8124577178804836e-06,
+        "nativeEscapeCount": 1500000,
+        "nativeEscapePower": 1.0426955924170918,
+        "appTermination": {
+          "Split": 2250000,
+          "Escaped": 1500000,
+          "DetectorHit": 1500000
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0.9998233637239122,
+          "AbsorbedPowerWatts": 0.00017382381852906346,
+          "EscapedPowerWatts": 1.0426955920368253,
+          "TruncatedPowerWatts": 2.8124575590002864e-06,
+          "DeclaredPowerGainWatts": 1.0426955920368253,
+          "BelowMinimumIntensityWatts": 2.8124575590002864e-06,
+          "AccountedPowerWatts": 2.0426955920368255
+        },
+        "appImpactSha": "25d553a14740033dc4664008e7fbe6d004dd8e74e4ec15a86314aabdd476d1af",
+        "nativeImpactSha": "4528a472070c175c28347921f33a497ae1748986daf5b6ceab48939443dc23fe",
+        "detectors": {
+          "3": {
+            "hits": 1500000,
+            "size": [
+              50,
+              50
+            ],
+            "watts": 0.9998233637239102,
+            "nativeWatts": 0.9998233659635152,
+            "deltaWatts": -2.2396049459416645e-09,
+            "pixels": {
+              "peak": 3.109541595568144e-11,
+              "mean": 3.9629690762300134e-12
+            },
+            "nativeRepeatPixels": {
+              "peak": 3.314717185627647e-11,
+              "mean": 5.482386433646428e-12
+            },
+            "nativeRepeatDeltaWatts": -1.0524914273446484e-13,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 1500000,
+                "launchMm": 0.0,
+                "positionMm": 2.6645352591003757e-15,
+                "direction": 2.220598509946676e-16,
+                "power": 2.1932794613826892e-12,
+                "maxPosAt": [
+                  7.763671875,
+                  -7.998046875,
+                  0.0,
+                  7.763671875,
+                  -7.680737568710642,
+                  100.0,
+                  0.0,
+                  0.004000000000000001,
+                  0.9999919999679999,
+                  8.230724615788581e-11
+                ],
+                "nativeAt": [
+                  7.763671875,
+                  -7.998046875,
+                  0.0,
+                  7.763671875,
+                  -7.680737568710639,
+                  100.0,
+                  0.0,
+                  0.004,
+                  0.9999919999679997,
+                  8.230656863750635e-11
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopened": {
+        "rays": 50000,
+        "nativeSegmentsInclLaunch": 5300000,
+        "appSegmentsInclHistory": 33550000,
+        "appEmittedBranches": 5250000,
+        "nativeDead": 0.0,
+        "nativeErrorFlags": 0,
+        "nativeThreshold": 2.8124577870011245e-06,
+        "nativeEscapeCount": 1500000,
+        "nativeEscapePower": 1.0426955925312809,
+        "appTermination": {
+          "Split": 2250000,
+          "Escaped": 1500000,
+          "DetectorHit": 1500000
+        },
+        "appBalance": {
+          "SourcePowerWatts": 1,
+          "DetectorPowerWatts": 0.9998233637239122,
+          "AbsorbedPowerWatts": 0.00017382381852906346,
+          "EscapedPowerWatts": 1.0426955920368253,
+          "TruncatedPowerWatts": 2.8124575590002864e-06,
+          "DeclaredPowerGainWatts": 1.0426955920368253,
+          "BelowMinimumIntensityWatts": 2.8124575590002864e-06,
+          "AccountedPowerWatts": 2.0426955920368255
+        },
+        "appImpactSha": "25d553a14740033dc4664008e7fbe6d004dd8e74e4ec15a86314aabdd476d1af",
+        "nativeImpactSha": "af0c5c1f72703a1a9211f134e38aba3b2f688d5840507914ba1423499440caa4",
+        "detectors": {
+          "3": {
+            "hits": 1500000,
+            "size": [
+              50,
+              50
+            ],
+            "watts": 0.9998233637239102,
+            "nativeWatts": 0.9998233659634099,
+            "deltaWatts": -2.23949969679893e-09,
+            "pixels": {
+              "peak": 2.344484675842473e-11,
+              "mean": 4.065527998477125e-12
+            },
+            "nativeRepeatPixels": {
+              "peak": 3.314717185627647e-11,
+              "mean": 5.482386433646428e-12
+            },
+            "nativeRepeatDeltaWatts": 1.0524914273446484e-13,
+            "pairs": [
+              {
+                "source": 1,
+                "hits": 1500000,
+                "launchMm": 0.0,
+                "positionMm": 2.6645352591003757e-15,
+                "direction": 2.220598509946676e-16,
+                "power": 2.1932795393097204e-12,
+                "maxPosAt": [
+                  7.763671875,
+                  -7.998046875,
+                  0.0,
+                  7.763671875,
+                  -7.680737568710642,
+                  100.0,
+                  0.0,
+                  0.004000000000000001,
+                  0.9999919999679999,
+                  8.230724615788581e-11
+                ],
+                "nativeAt": [
+                  7.763671875,
+                  -7.998046875,
+                  0.0,
+                  7.763671875,
+                  -7.680737568710639,
+                  100.0,
+                  0.0,
+                  0.004,
+                  0.9999919999679997,
+                  8.23079748697884e-11
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

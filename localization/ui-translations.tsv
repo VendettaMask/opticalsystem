@@ -935,7 +935,7 @@ XYZ 须用实测辐射度校准；镜面峰采用守恒的斜率配准，背景�
 同一冻结镜头、场景与完整传感器，分别生成各源谱的图像。浮点数据直接保存为功率和辐照度，附带同一标尺的 16 位线性 PNG。默认采样用于流程检查；正式 MTF 与收敛另行验证。	Generate each source spectrum's image with the same frozen lens, scene and full sensor. Save floating-point power and irradiance with 16-bit linear PNGs on one scale. Default sampling checks the workflow; formal MTF and convergence require separate verification.	同じ固定レンズ・シーン・全センサーで各光源スペクトルの画像を生成します。浮動小数点パワーと放射照度を、共通目盛の16ビット線形PNGと保存します。既定サンプリングは手順確認用で、正式MTFと収束は別途検証が必要です。
 在完整图上拖框，或填写原始像素坐标。每个 ROI 只放一条斜边，避开棋盘交点、邻边和遮挡；近竖直或近水平偏角须满足原估计器条件。选框不会缩放测量数据。	Drag a box on the complete image or enter original pixel coordinates. Put one slanted edge in each ROI, avoiding checkerboard corners, adjacent edges and occlusion. Near-vertical or near-horizontal angles must satisfy the estimator. Selection does not rescale measurement data.	完全画像上で枠を描くか元の画素座標を入力してください。各ROIには傾斜エッジを1本だけ含め、交点・隣接エッジ・遮蔽を避けます。垂直・水平付近の角度は推定器の条件に従います。選択枠は測定データを拡大縮小しません。
 库文件：{0}	Library file: {0}	ライブラリファイル：{0}
-应用会替换该表面后的材料，可撤销。当前桌面入口限共轴、旋转对称和轴上可微的分布；边界面形仍由镜头表设置。独立倾斜矢高项和 LPTD 尚未实现。	Apply replaces the material after this surface and supports undo. This desktop entry supports coaxial, rotationally symmetric profiles differentiable on-axis; boundary shapes remain in Lens Data. Independent tilted sag terms and LPTD are not implemented.	適用でこの面の後の材料を置換し、元に戻せます。現在の画面は共軸・回転対称で軸上微分可能な分布のみ対応し、境界面形状はレンズ表で設定します。独立した傾斜サグ項とLPTDは未実装です。
+应用会替换该表面后的材料，可撤销。当前桌面入口限共轴、旋转对称和轴上可微的分布；边界面形仍由镜头表设置。独立倾斜矢高项尚未实现。新建的 LPTD 可计算 Gradient 5 单调性，导入的 LPTD 只读。	Apply replaces the material after this surface and supports undo. This desktop entry supports coaxial, rotationally symmetric profiles differentiable on-axis; boundary shapes remain in Lens Data. Independent tilted sag terms are unavailable. New LPTD rows evaluate Gradient 5 monotonicity. Imported LPTD rows are read-only.	適用でこの面の後の材料を置換し、元に戻せます。現在の画面は共軸・回転対称で軸上微分可能な分布のみ対応し、境界面形状はレンズ表で設定します。独立した傾斜サグ項は未実装です。新規の LPTD は Gradient 5 の単調性を評価します。インポートした LPTD は読み取り専用です。
 应用将替换本表面的现有膜层；删除全部层表示无膜层。材料名称需存在于材料库。	Apply replaces existing layers on this surface; deleting all layers removes the coating. Material names must exist in the material library.	適用でこの面の既存膜層を置換します。全層削除で無膜になります。材料名は材料ライブラリに存在する必要があります。
 当前交互模型：{0}	Current interaction model: {0}	現在の相互作用モデル：{0}
 当前显示 {0} 项操作数，其中 {1} 项有计算路径、{2} 项仅保留。具体支持范围见各项说明。	Showing {0} operands: {1} have calculation paths and {2} are retained only. See each description for support details.	{0}オペランドを表示中：{1}は計算経路あり、{2}は保持のみです。対応範囲は各説明を確認してください。
@@ -1640,3 +1640,115 @@ ROI 高	ROI height	ROI 高さ
 后端 Z (mm)	Rear Z (mm)	後端 Z (mm)
 后端半径 (mm)	Rear Radius (mm)	後端半径 (mm)
 锥形薄壳	Conical Shell	円錐シェル
+# Non-sequential volume monitor
+体素探测器	Volume Detector	体積ディテクタ
+Z 半宽 (mm)	Z half-width (mm)	Z 半幅 (mm)
+Z 像素数	Z pixels	Z 方向の画素数
+Z 层（0 为全部）	Z slice (0 for all)	Z スライス（0 ですべて）
+沿 X 方向弯曲	Curve along X	X 方向に湾曲
+体素吸收功率	Absorbed voxel power	ボクセル吸収パワー
+VolumeAbsorption	Absorbed voxel power	ボクセル吸収パワー	体素吸收功率
+体素探测器需要有效的三轴半宽和网格数。	Specify valid half-widths and cell counts for all three volume detector axes.	体積ディテクタの各軸に有効な半幅とセル数を指定してください。
+体素探测器仅支持位置空间的功率和命中数。	Volume detectors support power and hit counts in position space only.	体積ディテクタでは位置空間のパワーとヒット数のみを表示できます。
+吸收功率仅适用于体素探测器。	Absorbed power is available only for volume detectors.	吸収パワーを表示できるのは体積ディテクタのみです。
+体素探测器需要透明无材料的矩形体积和整数网格。	A volume detector requires a transparent rectangular volume with no material assigned and integer cell counts.	体積ディテクタには、材料を指定しない透明な直方体と整数のセル数が必要です。
+环面薄壳当前支持单轴弯曲且无多项式项的反射或吸收柱面。	Toroidal shells currently support reflective or absorbing cylinders curved along a single axis without polynomial terms.	トロイダルシェルは現在、多項式項がなく一軸方向に湾曲した反射または吸収円筒面に対応しています。
+# Non-sequential freeform profiles and hexagonal emitter arrays
+旋转自由曲面	Freeform Z	回転自由曲面
+控制点	Control point	制御点
+控制点 {0} · {1}	Control point {0} · {1}	制御点 {0} · {1}
+六角阵列	Hexagonal array	六角配列
+阵列环数	Array rings	配列のリング数
+阵列间距 (mm)	Array pitch (mm)	配列ピッチ (mm)
+中心单元为第一环，功率与射线数均按单元设置。	The center emitter is the first ring. Set power and ray counts per emitter.	中心の発光素子を第 1 リングとし、パワーと光線数は素子ごとに設定します。
+六角阵列缺少有效单元间距。	The hexagonal array has no valid pitch.	六角配列に有効な素子間隔が指定されていません。
+六角阵列需要正间距，单元总数不得超过一百万。	A hexagonal array requires a positive pitch and no more than one million elements.	六角配列には正のピッチを指定し、素子数を百万以下にしてください。
+旋转自由曲面需要完整的轴向控制点和实体标记。	Freeform Z requires all axial control points and the solid flag.	回転自由曲面にはすべての軸方向制御点とソリッド指定が必要です。
+旋转自由曲面需要从 Z = 0 开始的 5 至 124 个控制点。	Freeform Z requires 5 to 124 control points starting at Z = 0.	回転自由曲面には Z = 0 から始まる 5 ～ 124 個の制御点が必要です。
+控制点须按 Z 严格递增，半径须为非负有限值。	Control point Z values must increase strictly. Radii must be finite and nonnegative.	制御点の Z 座標は狭義単調増加、半径は有限の非負値である必要があります。
+控制点间距无效。	Invalid control point spacing.	制御点の間隔が無効です。
+旋转自由曲面的口径或交互无效，折射需要封闭实体与材料。	Invalid Freeform Z aperture or interaction. Refraction requires a closed solid and a material.	回転自由曲面の開口または相互作用が無効です。屈折には閉じたソリッドと材料が必要です。
+# Non-sequential DAT ray files
+文件光源	File Source	ファイル光源
+光线文件	Ray File	光線ファイル
+随机顺序	Randomize ray order	光線の順序をランダム化
+文件光线数	File rays	ファイル内の光線数
+预传播 (mm)	Pre-propagation (mm)	事前伝搬 (mm)
+阵列 X 数量	Array count X	配列の X 方向の個数
+阵列 Y 数量	Array count Y	配列の Y 方向の個数
+X 间距 (mm)	X pitch (mm)	X ピッチ (mm)
+Y 间距 (mm)	Y pitch (mm)	Y ピッチ (mm)
+导入光线文件	Import ray file	光線ファイルを読み込む
+光线文件名或内容长度无效。	The ray file name or data length is invalid.	光線ファイル名またはデータ長が無効です。
+光线文件编码无效。	Invalid ray file encoding.	光線ファイルのエンコードが無効です。
+光线文件超过读取限额。	The ray file exceeds the read limit.	光線ファイルが読み込み上限を超えています。
+光线文件总通量无效。	Invalid total flux in the ray file.	光線ファイルの合計フラックスが無効です。
+不支持的光线文件长度单位。	Unsupported length unit in the ray file.	光線ファイルの長さの単位に対応していません。
+光线文件的位置、方向或通量无效。	The ray file contains an invalid position, direction or flux.	光線ファイルの位置、方向またはフラックスが無効です。
+仅支持二进制 DAT 的独立通量记录，不能忽略逐光线波长。	Binary DAT records must contain flux without wavelength. Per-ray wavelengths cannot be discarded.	バイナリ DAT は波長を含まないフラックス形式にのみ対応しています。光線ごとの波長は無視できません。
+光线文件的声明数量与记录长度不符。	The declared ray count does not match the record length.	宣言された光線数とレコード長が一致しません。
+光线文件头无效。	Invalid ray file header.	光線ファイルのヘッダーが無効です。
+每条光线应包含坐标、方向和通量共七项。	Each ray must contain seven values for position, direction and flux.	光線ごとに位置、方向、フラックスの計七つの値が必要です。
+无效的光线数值。	Invalid ray value.	光線の数値が無効です。
+光线文件记录数量超出声明。	The ray file contains more records than declared.	光線ファイルのレコード数が宣言値を超えています。
+文件光源的阵列、预传播、布局或分析射线数无效。	Invalid file source array, pre-propagation distance, layout ray count or analysis ray count.	ファイル光源の配列、事前伝搬距離、レイアウト光線数または解析光線数が無効です。
+请求的射线数超过光线文件的记录数量。	The requested ray count exceeds the number of records in the ray file.	要求された光線数が光線ファイルのレコード数を超えています。
+文件光源需要独立非序列模式、空材料和 DAT 文件。	A file source requires pure non-sequential mode, a blank material and a DAT file.	ファイル光源には純非順次モード、空欄の材料と DAT ファイルが必要です。
+缺少光线文件 {0} 或文件超出读取限额。	Ray file {0} is missing or exceeds the read limit.	光線ファイル {0} が見つからないか、読み込み上限を超えています。
+# Non-sequential GRIN media and GRADIUM stock
+GRADIUM 坯料、轴向偏移或积分步长无效。	Invalid GRADIUM stock, axial offset or integration step.	GRADIUM 素材、軸方向オフセットまたは積分ステップが無効です。
+缺少 GRADIUM 坯料库。	The GRADIUM stock catalog is missing.	GRADIUM 素材カタログが見つかりません。
+GRADIUM 坯料库为空。	The GRADIUM stock catalog is empty.	GRADIUM 素材カタログが空です。
+GRADIUM 必须包含坯料色散。	GRADIUM requires stock dispersion data.	GRADIUM には素材の分散データが必要です。
+GRADIUM 坯料厚度、偏移、端盖或系数无效。	Invalid GRADIUM stock thickness, offset, end cap or coefficients.	GRADIUM 素材の厚み、オフセット、エンドキャップまたは係数が無効です。
+光线超出 GRADIUM 坯料的轴向范围。	The ray is outside the axial range of the GRADIUM stock.	光線が GRADIUM 素材の軸方向の範囲外にあります。
+轴向梯度介质需要独立的等径平凸或平端透镜。	Axial GRIN media require a standalone plano-convex or flat-ended lens with equal end diameters.	軸方向 GRIN 媒質には、両端が同径で独立した平凸レンズまたは平行平板レンズが必要です。
+梯度多面体需要闭合、可定向且无自相交的 POB 流形。	A GRIN polyhedron requires a closed, orientable POB manifold without self-intersections.	GRIN 多面体には、自己交差のない閉じた向き付け可能な POB 多様体が必要です。
+梯度多面体要求每个独立闭合壳体均为凸体。	Each separate closed shell of a GRIN polyhedron must be convex.	GRIN 多面体の独立した閉じたシェルはそれぞれ凸である必要があります。
+同一平面的梯度多面体分片需要一致的面号与交互类型。	Coplanar facets of a GRIN polyhedron must share a face number and interaction type.	GRIN 多面体の同一平面上のファセットには同じ面番号と相互作用の種類を指定してください。
+梯度多面体之间需要有明确分隔平面。	A separating plane is required between GRIN polyhedra.	GRIN 多面体の間に分離平面が必要です。
+梯度介质内暂不支持启用体散射。	Volume scattering in GRIN media is currently unsupported.	GRIN 媒質内の体積散乱には現在対応していません。
+梯度介质与其他对象的包围盒相交，暂不支持嵌套或接触边界。	The GRIN medium intersects another object's bounding box. Nested or touching boundaries are currently unsupported.	GRIN 媒質が他のオブジェクトの境界ボックスと交差しています。入れ子や境界の接触には現在対応していません。
+未找到光线所在的梯度透镜阵列单元。	No GRIN lens array element contains the ray.	光線を含む GRIN レンズアレイの素子が見つかりません。
+轴向梯度材料无有效出射边界。	No valid exit boundary was found for the axial GRIN material.	軸方向 GRIN 材料の有効な出射境界が見つかりません。
+梯度光线无法确定下一处有效边界。	The next valid boundary could not be determined for the GRIN ray.	GRIN 媒質内の光線が次に到達する有効な境界を特定できません。
+梯度介质步长或动量无效，无法继续传播。	Propagation stopped because the GRIN step size or momentum is invalid.	GRIN 媒質のステップ幅または運動量が無効なため、伝搬を続行できません。
+梯度介质步进长度或光程无效。	Invalid step length or optical path length in the GRIN medium.	GRIN 媒質のステップ長または光路長が無効です。
+矩形梯度介质不支持附加材料、嵌套、特殊界面或散射。	Rectangular GRIN media do not support additional materials, nesting, special interfaces or scattering.	直方体の GRIN 媒質は追加材料、入れ子、特殊な界面および散乱に対応していません。
+梯度多面体需要独立的双面折射体。	A GRIN polyhedron must be a standalone solid that refracts rays from both sides.	GRIN 多面体には、両側からの光線を屈折させる独立したソリッドが必要です。
+径向梯度介质仅支持无嵌套和附加材料的等径平端圆柱。	Radial GRIN media require flat-ended cylinders of constant diameter without nesting or additional materials.	径方向 GRIN 媒質では、両端が平面で直径が一定の円柱のみ使用でき、入れ子や追加材料には対応していません。
+径向梯度折射率参数无效。步长必须为正，两个周期应同时为零或同时为正。	Invalid radial GRIN parameters. The step size must be positive and both periods must be zero or both positive.	径方向 GRIN パラメータが無効です。ステップ幅を正にし、両方の周期をゼロまたは両方とも正にしてください。
+梯度多面体内部的折射率必须有限且为正。	The refractive index inside a GRIN polyhedron must be finite and positive.	GRIN 多面体内部の屈折率は有限の正の値である必要があります。
+整个通光孔径内的折射率必须有限且不小于 1。	The refractive index must be finite and at least 1 throughout the clear aperture.	有効開口全体で屈折率は 1 以上の有限値である必要があります。
+矩形梯度介质要求平行端面和等截面。	Rectangular GRIN media require parallel end faces and a uniform cross section.	直方体の GRIN 媒質には平行な端面と一定の断面が必要です。
+梯度多边形对象需要闭合折射体。	A GRIN polygon object requires a closed refracting solid.	GRIN ポリゴンオブジェクトには閉じた屈折ソリッドが必要です。
+该轴向梯度介质需要标准透镜。	This axial GRIN medium requires a standard lens.	この軸方向 GRIN 媒質には標準レンズが必要です。
+该梯度介质需要等径平端圆柱。	This GRIN medium requires a flat-ended cylinder of constant diameter.	この GRIN 媒質には両端が平面で直径が一定の円柱が必要です。
+梯度圆柱仅支持前面、后面和侧面上的单光线各向同性高斯散射。	GRIN cylinders support only single-ray isotropic Gaussian scattering on the front, rear and side faces.	GRIN 円柱では前面、後面、側面での単一光線による等方性ガウス散乱にのみ対応しています。
+梯度圆柱高斯散射需要偏振和全分裂追迹。	Gaussian scattering in a GRIN cylinder requires polarization and full ray splitting.	GRIN 円柱でガウス散乱を扱うには偏光と完全な光線分割を有効にしてください。
+梯度介质暂不支持相干或 PSF 相位传播，偏振仅支持矩形体、圆柱块与多面体。	GRIN media currently do not support coherent or PSF phase propagation. Polarization is supported only for rectangular solids, cylinders and polyhedra.	GRIN 媒質ではコヒーレント伝搬と PSF 位相伝搬には現在対応していません。偏光を使用できるのは直方体、円柱および多面体のみです。
+STEP 零件	STEP part	STEP 部品
+STEP 仅用于显示，尚不支持参与追迹。	STEP parts can be displayed only. Tracing is unavailable.	STEP 部品は表示専用です。光線追跡には使用できません。
+STEP 缩放	STEP scale	STEP 倍率
+STEP 曲面数	STEP face count	STEP 面数
+STEP 源文件	STEP source file	STEP 元ファイル
+STEP 边界与母面偏差超过文件声明精度，已保留原始边界。	STEP edges deviate from the supporting surface beyond the declared tolerance. The original edges have been retained.	STEP 境界と基底面の偏差がファイルの指定精度を超えています。元の境界を保持しました。
+STEP 几何或边界无效，或包含未支持的曲面。	Invalid STEP geometry or boundary, or unsupported surface type.	STEP の形状または境界が無効か、未対応の曲面が含まれています。
+STEP 显示零件的参数或源文件无效。	Invalid parameters or source file for the STEP display part.	表示用 STEP 部品のパラメーターまたは元ファイルが無効です。
+体散射次数	Bulk scattering events	体積散乱回数
+多次	Multiple	複数回
+仅一次	Once	1 回のみ
+从不	Never	なし
+转换前波长编号	Input wavelength number	変換前の波長番号
+转换后波长编号	Output wavelength number	変換後の波長番号
+转换权重	Conversion weight	変換の重み
+分光膜 {0} 面号	Beam splitter {0} face number	ビームスプリッター {0} の面番号
+{0} nm 透射率	Transmission at {0} nm	{0} nm での透過率
+消光系数 (L/mol/cm)	Extinction coefficient (L/mol/cm)	吸光係数 (L/mol/cm)
+消光波长 (nm)	Extinction wavelength (nm)	吸光波長 (nm)
+粒子密度 (cm⁻³)	Particle density (cm⁻³)	粒子密度 (cm⁻³)
+光谱分箱数	Spectral bins	スペクトルビン数
+记录最短波长 (nm)	Minimum recorded wavelength (nm)	記録する最短波長 (nm)
+记录最长波长 (nm)	Maximum recorded wavelength (nm)	記録する最長波長 (nm)
+SHA-256 {0}	SHA-256 {0}	SHA-256 {0}
+该 STEP 的曲面或边界不支持光学追迹，仅用于显示。	This STEP part is for display only. Its surfaces or boundaries are unsupported for optical tracing.	この STEP 部品の曲面または境界は光線追跡に対応していないため、表示専用です。

@@ -250,12 +250,13 @@ public sealed class Gradient5MaterialTests
     }
 
     [Fact]
-    public void HelpDistinguishesModelFoundationFromPendingLptdAndNativeExportIsRejected()
+    public void HelpDistinguishesComputedLptdFromReadOnlyImportedRowsAndNativeExportIsRejected()
     {
         using var app = WorkbenchApplication.Create("cooke");
         var types = app.Optimization.GetMeritOperandTypes();
         Assert.Contains("Gradient 1～5", types.Single(t => t.Code == "I3VA").Calculation);
-        var lptd = types.Single(t => t.Code == "LPTD"); Assert.True(lptd.CompatibilityOnly);
+        var lptd = types.Single(t => t.Code == "LPTD"); Assert.False(lptd.CompatibilityOnly);
+        Assert.Contains("导入行继续只读", lptd.Calculation);
         Assert.Contains("约束残差", lptd.Calculation); Assert.Contains("不能用端点", lptd.Calculation);
         Assert.Throws<NotSupportedException>(() => OpticalFormatCatalog.Export(Plate(Profile(Dispersion())), ".zmx"));
     }

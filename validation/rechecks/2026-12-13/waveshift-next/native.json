@@ -1,0 +1,300 @@
+{
+  "source": "E299731DD2247D9F260F8266F7F5F0A9F129CB008170E85E9BC7BC2A674D6E1D",
+  "catalog": {
+    "sha": "9A090E5429C6F174726383C916EAC24DB38640F0D59C62421984DFB821189EE7",
+    "count": 2,
+    "table": [
+      "TABLE BEAMSPLIT",
+      "ANGL 0.0",
+      "WAVE 0.45 1.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0",
+      "WAVE 0.65 0.0 0.0 1.0 1.0 0.0 0.0 0.0 0.0"
+    ]
+  },
+  "vendor": {
+    "sha": "E402ACEE1136C57BECBC936D2CFEF60A65E22084C23B98315A3CD78270748730",
+    "count": 2,
+    "table": [
+      "TABLE BEAMSPLIT",
+      "ANGL 0.0",
+      "WAVE 0.45 1.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0",
+      "WAVE 0.65 0.0 0.0 1.0 1.0 0.0 0.0 0.0 0.0"
+    ]
+  },
+  "cases": {
+    "original": {
+      "sha": "E299731DD2247D9F260F8266F7F5F0A9F129CB008170E85E9BC7BC2A674D6E1D",
+      "rays": 1000000,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "detectors": {
+        "4": {
+          "total": 0.4375647692308809
+        },
+        "5": {
+          "total": 0.36796200000003443
+        }
+      }
+    },
+    "edited": {
+      "sha": "7E61A2352A6FA78A8CF607440C4D84405B6F451EB1B616F783B790DBADC90D77",
+      "rays": 1000000,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "detectors": {
+        "4": {
+          "total": 0.33746053846162505
+        },
+        "5": {
+          "total": 0.5125570000000476
+        }
+      }
+    },
+    "reopened": {
+      "sha": "76F3EE86A2FF120D24F6890A4CE7F9DEDDD115BBD350038A60492F760C6D8D57",
+      "rays": 1000000,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "detectors": {
+        "4": {
+          "total": 0.33641584615393183
+        },
+        "5": {
+          "total": 0.5140660000000471
+        }
+      }
+    },
+    "zrd": {
+      "sha": "E299731DD2247D9F260F8266F7F5F0A9F129CB008170E85E9BC7BC2A674D6E1D",
+      "rays": 16384,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "detectors": {
+        "4": {
+          "total": 0.42931189903857075
+        },
+        "5": {
+          "total": 0.37988281250003464
+        }
+      },
+      "zrd": "A4E4732826C8B0C5A14B2174FE11EF3409FD172082E4DBDE6168BDE396451352"
+    },
+    "off": {
+      "sha": "E299731DD2247D9F260F8266F7F5F0A9F129CB008170E85E9BC7BC2A674D6E1D",
+      "rays": 512,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": false,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "detectors": {
+        "4": {
+          "total": 0.0
+        },
+        "5": {
+          "total": 1.0000000000001061
+        }
+      },
+      "zrd": "519CE48B6E314B2B3F4AA33D459B48B1AA3679A8CE6646E79434F206FBC30AE0"
+    },
+    "noshift": {
+      "sha": "A832C3C7618D7D55E427826237EBEBEB39F5424B442EE78D054B301701943503",
+      "rays": 512,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "detectors": {
+        "4": {
+          "total": 0.0
+        },
+        "5": {
+          "total": 1.0000000000001603
+        }
+      },
+      "zrd": "BC0820A4E020C2258224BE7775F8230DCA209C3C8EFC3D92CAD37BCBDDF3DD19"
+    },
+    "fraction": {
+      "sha": "83B28C17E46B13C90C7F21E1164B45B3773B1714C5CF494C708EDAA7DE201717",
+      "rays": 16384,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "detectors": {
+        "4": {
+          "total": 0.43962214543280537
+        },
+        "5": {
+          "total": 0.36499023437503414
+        }
+      },
+      "zrd": "2730F52BF042F80034915FB5C6B924A139FC6D59EA0372782A7EA6254C5D90CA"
+    },
+    "second": {
+      "sha": "A54B9AE48F3E2F1B1171C7FF00C15962F1A75A672A12767A6F2E205FD89F7718",
+      "rays": 512,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "detectors": {
+        "4": {
+          "total": 0.0
+        },
+        "5": {
+          "total": 1.0000000000001887
+        }
+      },
+      "zrd": "7C010167297E2426F9BA036C659904B4779F65B3D5A64D70D74EB19BE958F0F2"
+    },
+    "short": {
+      "sha": "4431A41058023FC72432467A640D2F39311821276EECF406143079477D47ACCC",
+      "rays": 512,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "detectors": {
+        "4": {
+          "total": 0.6896033653847984
+        },
+        "5": {
+          "total": 0.00390625000000316
+        }
+      },
+      "zrd": "C6BF2EA143CFD20E68E7BAC3D8BE27AD86FFA29DC5A8BCADCA92B99FCFAAB3B5"
+    },
+    "repeat": {
+      "sha": "8E191FF784CD0BA5834F0C83FC4E56F01EE98AAC6F7A7918366994809185CC4C",
+      "rays": 512,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "detectors": {
+        "4": {
+          "total": 0.6868990384617383
+        },
+        "5": {
+          "total": 0.007812500000000222
+        }
+      },
+      "zrd": "ACC34251C61E3519CB89B76CCE5136467F173DF27C6636124A08361ADA420BCF"
+    },
+    "reverse": {
+      "sha": "94CA82602E1402475586168216743A9C3D47349E0E4459E5CBC73918E2A7ACB6",
+      "rays": 16384,
+      "succeeded": true,
+      "errors": 0.0,
+      "source": 1.0,
+      "scatter": true,
+      "split": true,
+      "polarized": true,
+      "ignoreErrors": false,
+      "message": "None",
+      "detectors": {
+        "4": {
+          "total": 0.43945312500011446
+        },
+        "5": {
+          "total": 0.36523437500003303
+        }
+      },
+      "zrd": "829C0E1CA71DF7EE971427ECA988C7F693B6A69F60B0C0C3D03017FD4F1DA666"
+    }
+  },
+  "version": [
+    26,
+    1
+  ],
+  "shapes": [
+    {
+      "index": 1,
+      "type": "SourceEllipse",
+      "material": "-"
+    },
+    {
+      "index": 2,
+      "type": "RectangularVolume",
+      "material": ""
+    },
+    {
+      "index": 3,
+      "type": "RectangularVolume",
+      "material": ""
+    },
+    {
+      "index": 4,
+      "type": "DetectorColor",
+      "material": "ABSORB"
+    },
+    {
+      "index": 5,
+      "type": "DetectorColor",
+      "material": "ABSORB"
+    }
+  ],
+  "bulkKeys": [
+    "CoatScatterData",
+    "ScatterToData",
+    "get_CoatScatterData",
+    "get_ScatterToData"
+  ],
+  "waves": [
+    0.45,
+    0.65
+  ],
+  "objKeys": [
+    "CoatScatterData",
+    "GetCoatingPerformanceData",
+    "get_CoatScatterData"
+  ],
+  "closed": true
+}

@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="71792a1f-73c4-42e3-b098-696050045840" name="allen@DESKTOP-SET3SNR 2026-12-13 17:55:48" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T17:55:48.1675675+08:00" queuing="2026-12-13T17:55:48.1675679+08:00" start="2026-12-13T17:55:37.2647353+08:00" finish="2026-12-13T17:55:56.0008340+08:00" />
+  <TestSettings name="default" id="fc835b4e-de8d-48db-a7e7-6e5483aa181f">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-13_17_55_48" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f82f0016-948d-4059-b4e4-1f51a3111d78" testId="95edb637-5a61-68d4-89c6-a86b494eb00a" testName="OpticalSystemDesign.Tests.NonSequentialGrinTests.ReverseAxialSideAndInteriorRaysRespectTheAnalyticBoundaryAndBudgets" computerName="DESKTOP-SET3SNR" duration="00:00:00.0058747" startTime="2026-12-13T17:55:55.8951354+08:00" endTime="2026-12-13T17:55:55.9002563+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f82f0016-948d-4059-b4e4-1f51a3111d78" />
+    <UnitTestResult executionId="c4027c97-bde9-4ecf-ac91-9e7d44130d11" testId="fcb4353d-9a79-73c4-4b73-44127532cc9f" testName="OpticalSystemDesign.Tests.NonSequentialGrinTests.UnsupportedNativeLawsInvalidProfilesAndIncompatibleExecutionRemainBlocked" computerName="DESKTOP-SET3SNR" duration="00:00:00.0687958" startTime="2026-12-13T17:55:46.6462274+08:00" endTime="2026-12-13T17:55:46.7080895+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c4027c97-bde9-4ecf-ac91-9e7d44130d11" />
+    <UnitTestResult executionId="376fb36e-cd2a-4213-b25a-939ecc987318" testId="500cb927-2b3e-2f8e-bbf1-4e995d64f600" testName="OpticalSystemDesign.Tests.NonSequentialGrinTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" computerName="DESKTOP-SET3SNR" duration="00:00:09.1835262" startTime="2026-12-13T17:55:46.7090213+08:00" endTime="2026-12-13T17:55:55.8934853+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="376fb36e-cd2a-4213-b25a-939ecc987318" />
+    <UnitTestResult executionId="8087558b-cdd2-48bc-9404-d1e8d7a04f2b" testId="579c2dbb-d590-cb02-d840-5a8534200583" testName="OpticalSystemDesign.Tests.NonSequentialGrinTests.FullNativeArrayMatchesBothRaysAndUsesLocalCellCoordinates" computerName="DESKTOP-SET3SNR" duration="00:00:00.0660836" startTime="2026-12-13T17:55:46.5930851+08:00" endTime="2026-12-13T17:55:46.6390198+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8087558b-cdd2-48bc-9404-d1e8d7a04f2b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGrinTests.ReverseAxialSideAndInteriorRaysRespectTheAnalyticBoundaryAndBudgets" storage="d:\projects\opticalsystem\obj\nsc-grin-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="95edb637-5a61-68d4-89c6-a86b494eb00a">
+      <Execution id="f82f0016-948d-4059-b4e4-1f51a3111d78" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\nsc-grin-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGrinTests" name="ReverseAxialSideAndInteriorRaysRespectTheAnalyticBoundaryAndBudgets" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGrinTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" storage="d:\projects\opticalsystem\obj\nsc-grin-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="500cb927-2b3e-2f8e-bbf1-4e995d64f600">
+      <Execution id="376fb36e-cd2a-4213-b25a-939ecc987318" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\nsc-grin-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGrinTests" name="EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGrinTests.FullNativeArrayMatchesBothRaysAndUsesLocalCellCoordinates" storage="d:\projects\opticalsystem\obj\nsc-grin-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="579c2dbb-d590-cb02-d840-5a8534200583">
+      <Execution id="8087558b-cdd2-48bc-9404-d1e8d7a04f2b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\nsc-grin-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGrinTests" name="FullNativeArrayMatchesBothRaysAndUsesLocalCellCoordinates" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGrinTests.UnsupportedNativeLawsInvalidProfilesAndIncompatibleExecutionRemainBlocked" storage="d:\projects\opticalsystem\obj\nsc-grin-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="fcb4353d-9a79-73c4-4b73-44127532cc9f">
+      <Execution id="c4027c97-bde9-4ecf-ac91-9e7d44130d11" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\nsc-grin-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGrinTests" name="UnsupportedNativeLawsInvalidProfilesAndIncompatibleExecutionRemainBlocked" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="95edb637-5a61-68d4-89c6-a86b494eb00a" executionId="f82f0016-948d-4059-b4e4-1f51a3111d78" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fcb4353d-9a79-73c4-4b73-44127532cc9f" executionId="c4027c97-bde9-4ecf-ac91-9e7d44130d11" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="500cb927-2b3e-2f8e-bbf1-4e995d64f600" executionId="376fb36e-cd2a-4213-b25a-939ecc987318" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="579c2dbb-d590-cb02-d840-5a8534200583" executionId="8087558b-cdd2-48bc-9404-d1e8d7a04f2b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.91]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:07.96]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:08.00]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:17.36]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

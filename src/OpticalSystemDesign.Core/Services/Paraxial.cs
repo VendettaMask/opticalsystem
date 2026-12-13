@@ -127,11 +127,47 @@ public sealed partial class Paraxial
         return _optic.Aperture.Kind switch
         {
             ApertureKind.FNumber => Math.Abs(EstimateEffectiveFocalLength()) / Math.Max(1e-12, _optic.Aperture.Value),
+            ApertureKind.ParaxialWorkingFNumber => EntrancePupilDiameterFromWorkingFNumber(),
             ApertureKind.NumericalAperture => EntrancePupilDiameterFromObjectNumericalAperture(),
             ApertureKind.ObjectConeAngle => EntrancePupilDiameterFromObjectCone(),
             ApertureKind.FloatByStopSize => EntrancePupilDiameterFromStop(fallbackDiameter),
             _ => _optic.Aperture.Diameter(fallbackDiameter)
         };
+    }
+
+    private double EntrancePupilDiameterFromWorkingFNumber()
+    {
+        var surfaces = _optic.SurfaceGroup.Items;
+        var fNumber = _optic.Aperture.Value;
+        if (surfaces.Count < 3 || !double.IsFinite(fNumber) || fNumber <= 0)
+            throw new InvalidOperationException("A positive paraxial working F-number and an optical surface are required.");
+        if (HasNonaxialPupil)
+            throw new NotSupportedException("Paraxial working F-number requires an axial pupil.");
+        if (HasGradientIndex) ValidateGradientIndexSystem();
+
+        // W = 1 / (2 n' |u'|) at the actual conjugates. Stop before refraction
+        // by the image row. The matrix starts with an air-referenced object
+        // slope, so |det(M)| = 1/n' also for an immersed image or a fold.
+        var wave = PrimaryWavelengthNanometers();
+        var system = TraceMatrix(0, surfaces.Count - 1, wave, out var determinant);
+        var slopePerRadius = system.C;
+        if (!ObjectConjugate.IsInfinite(surfaces[0]))
+        {
+            // For the on-axis point y0 = 0. A unit input slope gives
+            // y(pupil) = Bstop / Astop, and output slope = Dsystem.
+            var stop = surfaces.ToList().FindIndex(surface => surface.IsStop);
+            if (stop <= 0 || stop >= surfaces.Count - 1)
+                throw new InvalidOperationException("Paraxial working F-number requires a physical stop.");
+            var pupil = TraceMatrix(0, stop, wave);
+            if (Math.Abs(pupil.A) < 1e-12 || Math.Abs(pupil.B) <= 1e-15)
+                throw new InvalidOperationException("The object must have a finite nonzero entrance-pupil distance.");
+            slopePerRadius = system.D * pupil.A / pupil.B;
+        }
+
+        var diameter = Math.Abs(determinant / slopePerRadius) / fNumber;
+        if (!double.IsFinite(diameter) || diameter <= 0)
+            throw new InvalidOperationException("The paraxial marginal ray has no finite working F-number.");
+        return diameter;
     }
 
     private double EntrancePupilDiameterFromObjectCone()
@@ -334,7 +370,34 @@ public sealed partial class Paraxial
         var marginal = MarginalRay(wavelengthMicrometers);
         var imageHeight = marginal.Heights[^1][0];
         var imageSlope = marginal.Slopes[^1][0];
-        return 2 * (imageHeight + (imageSlope * EstimateExitPupilLocation(wavelengthMicrometers)));
+        var pupilDistance = EstimateExitPupilLocation(wavelengthMicrometers, out var atInfinity);
+        var shift = imageSlope * pupilDistance;
+        var radius = imageHeight + shift;
+        // When projection back to the pupil cancels at least half the
+        // significant bits, evaluate the identical transverse magnification
+        // using the known determinant of the stop-to-image transfer instead.
+        var scale = Math.Abs(imageHeight) + Math.Abs(shift);
+        if (!atInfinity && !HasGradientIndex && double.IsFinite(scale)
+            && Math.Abs(radius) < Math.ScaleB(scale, -26))
+        {
+            var surfaces = _optic.SurfaceGroup.Items;
+            var stop = surfaces.ToList().FindIndex(s => s.IsStop);
+            if (stop > 0 && stop < surfaces.Count - 1)
+            {
+                // At z = -B/D the stop slope drops out of y + z*u.
+                // Use the signed index ratio rather than A*D - B*C.
+                var m = TraceMatrix(stop, surfaces.Count, wavelengthMicrometers * 1000,
+                    out var determinant, includeTrailingTranslation: false);
+                var z = -m.B / m.D;
+                if (double.IsFinite(z) && double.IsFinite(m.D)
+                    && Math.Abs(z - pupilDistance) <= Math.ScaleB(Math.Abs(pupilDistance), -44))
+                {
+                    var stable = 2 * marginal.Heights[stop][0] * determinant / m.D;
+                    if (double.IsFinite(stable)) return stable;
+                }
+            }
+        }
+        return 2 * radius;
     }
 
     internal bool HasGridGradientPupil => _optic.SurfaceGroup.Items.Any(s =>

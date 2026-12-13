@@ -1,0 +1,82 @@
+{
+  "agfSha": "40a0a9b25aca9c10ba9eb66c2bc6582582521d856e7c1710573eeaea5bfa5609",
+  "controls": {
+    "17": {
+      "material": "N-BK7",
+      "lambdaMicrons": 1.0,
+      "distance": 2.0,
+      "raySegment": 6,
+      "incident": 1.0,
+      "relativePower": 0.19,
+      "native": 0.1899517961249908,
+      "recoveredTau25": 0.9968333146362474,
+      "AGF": {
+        "tau25": 0.9968333333333333,
+        "differenceTau25": 1.869708599055997e-08,
+        "power": 0.18995179641001697,
+        "powerError": 2.8502616933323566e-10
+      },
+      "roundedNodeHypothesisOnly": {
+        "tau25": 0.9968333146362376,
+        "differenceTau25": -9.769962616701378e-15,
+        "power": 0.18995179612499066,
+        "powerError": -1.3877787807814457e-16
+      }
+    },
+    "14": {
+      "material": "BK7",
+      "lambdaMicrons": 1.0,
+      "distance": 2.000001760129627,
+      "raySegment": 2,
+      "incident": 2e-05,
+      "relativePower": 0.5,
+      "native": 9.998398545341145e-06,
+      "recoveredTau25": 0.9980000257491918,
+      "AGF": {
+        "tau25": 0.998,
+        "differenceTau25": -2.574919177877888e-08,
+        "power": 9.998398524703797e-06,
+        "powerError": -2.0637347896129005e-14
+      },
+      "roundedNodeHypothesisOnly": {
+        "tau25": 0.9980000257492065,
+        "differenceTau25": 1.4765966227514582e-14,
+        "power": 9.998398545341157e-06,
+        "powerError": 1.1858461261560205e-20
+      }
+    },
+    "83": {
+      "material": "BK7",
+      "lambdaMicrons": 0.55,
+      "distance": 11.804089005536493,
+      "raySegment": 3,
+      "incident": 0.9487475175175194,
+      "relativePower": 0.5,
+      "native": 0.4734768811904939,
+      "recoveredTau25": 0.9959999918981323,
+      "AGF": {
+        "tau25": 0.996,
+        "differenceTau25": 8.101867732257517e-09,
+        "power": 0.4734768830090096,
+        "powerError": 1.818515671381249e-09
+      },
+      "roundedNodeHypothesisOnly": {
+        "tau25": 0.9959999918937683,
+        "differenceTau25": -4.363953642894103e-12,
+        "power": 0.47347688118951436,
+        "powerError": -9.795497746267756e-13
+      }
+    }
+  },
+  "ellipse": {
+    "local": {
+      "uxMax": 1.1102230246251565e-15,
+      "vyMax": 4.440892098500626e-16
+    },
+    "native": {
+      "uxMax": 9.99689492298117e-09,
+      "vyMax": 1.1102230246251565e-16
+    },
+    "binsIdentical": true
+  }
+}

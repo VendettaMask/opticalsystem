@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>OpticalSystemDesign.Tests</AssemblyName>
+    <NuGetAudit>false</NuGetAudit>
+    <CoreDll Condition="'$(CoreDll)'==''">bin/full/OpticalSystemDesign.Core.dll</CoreDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="OpticalSystemDesign.Core" HintPath="$(CoreDll)" />
+  </ItemGroup>
+</Project>

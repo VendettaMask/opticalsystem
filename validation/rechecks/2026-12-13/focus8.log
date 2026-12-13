@@ -1,0 +1,190 @@
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:05.56]     OpticalSystemDesign.Tests.NonSequentialAnnularLensTests.LiveMaterialChainsSurviveNativeSaveAndRejectDeletionCyclesAndNonRefractiveMasters [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialAnnularLensTests.LiveMaterialChainsSurviveNativeSaveAndRejectDeletionCyclesAndNonRefractiveMasters [4 ms]
+  错误消息:
+   Assert.Equal() Failure: Values are not within 10 decimal places
+Expected: 6.0740893986 (rounded from 6.0740893986309326)
+Actual:   6.0740895505000001 (rounded from 6.0740895504831709)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialAnnularLensTests.LiveMaterialChainsSurviveNativeSaveAndRejectDeletionCyclesAndNonRefractiveMasters() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialAnnularLensTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:05.57]     OpticalSystemDesign.Tests.NonSequentialAnnularLensTests.NativeReflectingAndAbsorbingSolidsRetainTheirFrontOriginAndActualInteraction(type: "NSC_CBLK", material: "MIRROR") [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialAnnularLensTests.NativeReflectingAndAbsorbingSolidsRetainTheirFrontOriginAndActualInteraction(type: "NSC_CBLK", material: "MIRROR") [2 ms]
+  错误消息:
+   Assert.Equal() Failure: Values are not within 12 decimal places
+Expected: 1 (rounded from 1)
+Actual:   0.94603969936400001 (rounded from 0.94603969936403931)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialAnnularLensTests.NativeReflectingAndAbsorbingSolidsRetainTheirFrontOriginAndActualInteraction(String type, String material) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialAnnularLensTests.cs:line 81
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:05.57]     OpticalSystemDesign.Tests.NonSequentialAnnularLensTests.NativeReflectingAndAbsorbingSolidsRetainTheirFrontOriginAndActualInteraction(type: "NSC_SLEN", material: "MIRROR") [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialAnnularLensTests.NativeReflectingAndAbsorbingSolidsRetainTheirFrontOriginAndActualInteraction(type: "NSC_SLEN", material: "MIRROR") [< 1 ms]
+  错误消息:
+   Assert.Equal() Failure: Values are not within 12 decimal places
+Expected: 1 (rounded from 1)
+Actual:   0.94603969936400001 (rounded from 0.94603969936403931)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialAnnularLensTests.NativeReflectingAndAbsorbingSolidsRetainTheirFrontOriginAndActualInteraction(String type, String material) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialAnnularLensTests.cs:line 81
+   at InvokeStub_NonSequentialAnnularLensTests.NativeReflectingAndAbsorbingSolidsRetainTheirFrontOriginAndActualInteraction(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:06.02]     OpticalSystemDesign.Tests.NonSequentialResourceLayoutTests.MixedPolygonFacetsWithTheSameFaceNumberTraceIndependentlyAfterReopen [FAIL]
+[xUnit.net 00:00:06.03]     OpticalSystemDesign.Tests.NonSequentialRaySourceCountTests.CountsAreEditableAndUndoableAndSurviveNativeSaveReopenWithTheVersionGate [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialResourceLayoutTests.MixedPolygonFacetsWithTheSameFaceNumberTraceIndependentlyAfterReopen [422 ms]
+  错误消息:
+   Assert.Equal() Failure: Values are not within 12 decimal places
+Expected: 0 (rounded from 0)
+Actual:   0.053960300635999998 (rounded from 0.05396030063596069)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialResourceLayoutTests.MixedPolygonFacetsWithTheSameFaceNumberTraceIndependentlyAfterReopen() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialResourceLayoutTests.cs:line 105
+--- End of stack trace from previous location ---
+  失败 OpticalSystemDesign.Tests.NonSequentialRaySourceCountTests.CountsAreEditableAndUndoableAndSurviveNativeSaveReopenWithTheVersionGate [467 ms]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: 41
+Actual:   62
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 240
+   at OpticalSystemDesign.Tests.NonSequentialRaySourceCountTests.CountsAreEditableAndUndoableAndSurviveNativeSaveReopenWithTheVersionGate() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialRaySourceCountTests.cs:line 92
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:06.06]     OpticalSystemDesign.Tests.NonSequentialSourcePreviewTests.UnsupportedDependentScenesOpenWithoutDroppingSourceRecordsOrEnablingPropagation(relative: "Geometry Creation/Array Example 3-  an array of Bo"···, retainsArray: False) [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialSourcePreviewTests.UnsupportedDependentScenesOpenWithoutDroppingSourceRecordsOrEnablingPropagation(relative: "Geometry Creation/Array Example 3-  an array of Bo"···, retainsArray: False) [33 ms]
+  错误消息:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialSourcePreviewTests.UnsupportedDependentScenesOpenWithoutDroppingSourceRecordsOrEnablingPropagation(String relative, Boolean retainsArray) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialSourcePreviewTests.cs:line 16
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:06.42]     OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True) [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True) [369 ms]
+  错误消息:
+   Assert.All() Failure: 8 out of 20 items in the collection did not pass.
+[4]:  Item:  Tuple (2, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+[5]:  Item:  Tuple (2, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+[8]:  Item:  Tuple (4, 0, 1.9138024498488448E-12, 1.9138024498488448E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.9138024498488448E-12
+[9]:  Item:  Tuple (4, 3, 1.9138024498488448E-12, 4.7845061246221121E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.9138024498488448E-12
+[12]: Item:  Tuple (6, 0, 1.2501111257279263E-12, 1.2501111257279263E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2501111257279263E-12
+[13]: Item:  Tuple (6, 3, 1.2501111257279263E-12, 3.1252778143198157E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2501111257279263E-12
+[16]: Item:  Tuple (8, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+[17]: Item:  Tuple (8, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(Boolean polarized) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialInactiveDetectorTests.cs:line 74
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:32.21]     OpticalSystemDesign.Tests.NonSequentialBooleanTests.CavityNormalsInsideLaunchAndResultMaterialDriveActualRefractionAndOpticalPath [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialBooleanTests.CavityNormalsInsideLaunchAndResultMaterialDriveActualRefractionAndOpticalPath [6 ms]
+  错误消息:
+   Assert.Equal() Failure: Values are not within 10 decimal places
+Expected: 3.0370446233999999 (rounded from 3.0370446233893467)
+Actual:   3.0370447752 (rounded from 3.0370447752415854)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialBooleanTests.CavityNormalsInsideLaunchAndResultMaterialDriveActualRefractionAndOpticalPath() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialBooleanTests.cs:line 107
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:16:37.88]     OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower [55 ms]
+  错误消息:
+   Assert.All() Failure: 3 out of 5 items in the collection did not pass.
+[2]: Item:  2.138400567730514E-12
+     Error: Assert.InRange() Failure: Value not in range
+            Range:  (0 - 9.9999999999999998E-13)
+            Actual: 2.138400567730514E-12
+[3]: Item:  2.1724844145865063E-12
+     Error: Assert.InRange() Failure: Value not in range
+            Range:  (0 - 9.9999999999999998E-13)
+            Actual: 2.1724844145865063E-12
+[4]: Item:  1.9966250874858815E-12
+     Error: Assert.InRange() Failure: Value not in range
+            Range:  (0 - 9.9999999999999998E-13)
+            Actual: 1.9966250874858815E-12
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs:line 122
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  标准输出消息:
+ {"file":"control-0.zmx","position":1.7763568394002505E-15,"direction":0,"path":0,"power":7.83484388477973E-13}
+ {"file":"control-1.zmx","position":2.275280134513746E-15,"direction":6.004449063730082E-16,"path":1.7763568394002505E-15,"power":6.582512313002553E-13}
+ {"file":"control-2.zmx","position":5.043883840194739E-15,"direction":4.577566798522237E-16,"path":1.7763568394002505E-15,"power":2.138400567730514E-12}
+ {"file":"control-3.zmx","position":2.1413206232596582E-15,"direction":1.1102230246251565E-16,"path":1.7763568394002505E-15,"power":2.1724844145865063E-12}
+ {"file":"control-4.zmx","position":1.4043333874306805E-15,"direction":2.0206364052201326E-16,"path":8.881784197001252E-16,"power":1.9966250874858815E-12}
+
+
+[xUnit.net 00:18:24.34]     OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen(theme: "Light", language: "zh-CN") [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen(theme: "Light", language: "zh-CN") [2 s]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: 52
+Actual:   62
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 240
+   at OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.<>c__DisplayClass0_0.<<RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialAnnularLensEditorTests.cs:line 47
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen(String theme, String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialAnnularLensEditorTests.cs:line 26
+--- End of stack trace from previous location ---
+[xUnit.net 00:18:25.68]     OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen(theme: "Dark", language: "en-US") [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen(theme: "Dark", language: "en-US") [1 s]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: 52
+Actual:   62
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 240
+   at OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.<>c__DisplayClass0_0.<<RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialAnnularLensEditorTests.cs:line 47
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen(String theme, String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialAnnularLensEditorTests.cs:line 26
+--- End of stack trace from previous location ---
+[xUnit.net 00:18:28.22]     OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen(theme: "Light", language: "ja-JP") [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen(theme: "Light", language: "ja-JP") [2 s]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: 52
+Actual:   62
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialGaussianScatteringTests.RejectDowngrade(String path, Int32 expectedVersion) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialGaussianScatteringTests.cs:line 240
+   at OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.<>c__DisplayClass0_0.<<RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialAnnularLensEditorTests.cs:line 47
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.SafeHeadlessUnitTestSession.<>c__DisplayClass9_0.<<Dispatch>b__0>d.MoveNext() in D:\Projects\opticalsystem\tests\Shared\SafeHeadlessUnitTestSession.cs:line 87
+--- End of stack trace from previous location ---
+   at Avalonia.Headless.HeadlessUnitTestSession.<>c__DisplayClass12_0`1.<DispatchCore>b__0()
+--- End of stack trace from previous location ---
+   at OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen(String theme, String language) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialAnnularLensEditorTests.cs:line 26
+--- End of stack trace from previous location ---
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-13\focus8.trx
+
+失败!  - 失败:    12，通过:   422，已跳过:     0，总计:   434，持续时间: 18 m 25 s - OpticalSystemDesign.Tests.dll (net10.0)

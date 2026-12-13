@@ -1,0 +1,77 @@
+{
+  "version": [
+    26,
+    1
+  ],
+  "sha": "abf16161c24165584c14217a1274232bda4a87018d1ed8c7f8a6455817f64d03",
+  "cases": {
+    "mode3": {
+      "loaded": [
+        "NSBR 0 3 1",
+        "NSBR 0 3 1"
+      ],
+      "properties": {},
+      "sample": {
+        "key": "mode3",
+        "configured": 1000000,
+        "launched": 16,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {},
+        "rays": 16
+      }
+    },
+    "mode0": {
+      "loaded": [
+        "NSBR 0 0 1",
+        "NSBR 0 0 1"
+      ],
+      "properties": {},
+      "sample": {
+        "key": "mode0",
+        "configured": 1000000,
+        "launched": 16,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {},
+        "rays": 16
+      }
+    },
+    "mode1": {
+      "loaded": [
+        "NSBR 0 1 1",
+        "NSBR 0 1 1"
+      ],
+      "properties": {},
+      "sample": {
+        "key": "mode1",
+        "configured": 1000000,
+        "launched": 16,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {},
+        "rays": 16
+      }
+    },
+    "mode2": {
+      "loaded": [
+        "NSBR 0 2 1",
+        "NSBR 0 2 1"
+      ],
+      "properties": {},
+      "sample": {
+        "key": "mode2",
+        "configured": 1000000,
+        "launched": 16,
+        "success": true,
+        "errors": 0.0,
+        "message": "None",
+        "detectors": {},
+        "rays": 16
+      }
+    }
+  }
+}

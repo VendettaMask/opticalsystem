@@ -35,7 +35,11 @@ public enum NonSequentialObjectKind
     LensArray,
     BooleanSolid,
     CylindricalSurface,
-    RectangularLensletArray
+    RectangularLensletArray,
+    SweptObject,
+    FreeformZ = 30,
+    DetectorVolume = 31,
+    SourceFile = 32
 }
 
 public enum NonSequentialSourceApertureShape
@@ -93,12 +97,15 @@ public sealed record NonSequentialTraceSettings(
 [JsonDerivedType(typeof(SourceEllipseParameters), "source-ellipse")]
 [JsonDerivedType(typeof(SourceDiodeParameters), "source-diode")]
 [JsonDerivedType(typeof(SourceFilamentParameters), "source-filament")]
+[JsonDerivedType(typeof(SourceFileParameters), "source-file")]
 [JsonDerivedType(typeof(SourceTwoAngleParameters), "source-two-angle")]
 [JsonDerivedType(typeof(SourceRadialParameters), "source-radial")]
 [JsonDerivedType(typeof(SourceVolumeRectangleParameters), "source-volume-rectangle")]
 [JsonDerivedType(typeof(SourceVolumeEllipseParameters), "source-volume-ellipse")]
 [JsonDerivedType(typeof(SourceVolumeCylinderParameters), "source-volume-cylinder")]
 [JsonDerivedType(typeof(TorusSurfaceParameters), "torus-surface")]
+[JsonDerivedType(typeof(FreeformZParameters), "freeform-z")]
+[JsonDerivedType(typeof(SweptObjectParameters), "swept-object")]
 [JsonDerivedType(typeof(ConeShellParameters), "cone-shell")]
 [JsonDerivedType(typeof(MemsMirrorParameters), "mems-mirror")]
 [JsonDerivedType(typeof(LensArrayParameters), "lens-array")]
@@ -113,6 +120,7 @@ public sealed record NonSequentialTraceSettings(
 [JsonDerivedType(typeof(StandardLensParameters), "standard-lens")]
 [JsonDerivedType(typeof(MeshObjectParameters), "mesh")]
 [JsonDerivedType(typeof(DetectorRectangleParameters), "detector-rectangle")]
+[JsonDerivedType(typeof(DetectorVolumeParameters), "detector-volume")]
 [JsonDerivedType(typeof(OpticalAssemblyParameters), "optical-assembly")]
 [JsonDerivedType(typeof(NullObjectParameters), "null")]
 public abstract record NonSequentialObjectParameters
@@ -125,6 +133,12 @@ public abstract record NonSequentialObjectParameters
     public NonSequentialWaveplate? Waveplate { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NonSequentialGaussianScattering? GaussianScattering { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialAbgScattering? AbgScattering { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialImportanceSampling? ImportanceSampling { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool ExportAsTriangles { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NonSequentialRuledGrating? Grating { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -142,6 +156,8 @@ public sealed record NullObjectParameters : NonSequentialObjectParameters;
 public sealed record NonSequentialWaveplate(string ExtraordinaryMaterial, Vector3D LocalAxis)
 {
     public bool TraceReflections { get; init; } = true;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool SplitEigenmodes { get; init; }
 }
 
 public abstract record SourceParameters(
@@ -220,7 +236,11 @@ public sealed record SourceEllipseParameters(
     double SourceX = 0,
     double SourceY = 0,
     double MinimumXHalfWidthMillimeters = 0,
-    double MinimumYHalfWidthMillimeters = 0) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
+    double MinimumYHalfWidthMillimeters = 0) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public HexagonalSourceArray? HexagonalArray { get; init; }
+}
 
 public sealed record SourceTwoAngleParameters(
     double WidthMillimeters = 10,
@@ -327,7 +347,16 @@ public sealed record BoxParameters(
     double HeightMillimeters = 20,
     double LengthMillimeters = 20,
     string Material = "N-BK7",
-    NonSequentialSurfaceBehavior Behavior = NonSequentialSurfaceBehavior.Refractive) : NonSequentialObjectParameters;
+    NonSequentialSurfaceBehavior Behavior = NonSequentialSurfaceBehavior.Refractive) : NonSequentialObjectParameters
+{
+    // Imported rectangular optical volumes reference their front face.
+    [JsonIgnore]
+    public bool FrontReferenced => Gradient is not null || SpectralCoating is not null || BulkScatter?.WavelengthShift is not null;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialSpectralCoating? SpectralCoating { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialRadialGradient? Gradient { get; init; }
+}
 
 public sealed record StandardLensParameters(
     double FrontRadiusMillimeters = 50,
@@ -348,6 +377,16 @@ public sealed record StandardLensParameters(
     public double InnerRadiusMillimeters { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Guid? MaterialSourceId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialRadialGradient? Gradient { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialGradium? Gradium { get; init; }
+    // Imported cylindrical blocks share the flat lens geometry but report the rim
+    // as face zero. Never infer this provenance from fitted radii or object names.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool CylinderBlockFaceNumbers { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialLayeredCoating? LayeredCoating { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public NonSequentialSurfaceBehavior Behavior { get; init; }
 }
@@ -363,6 +402,10 @@ public sealed record MeshObjectParameters(
     // Preserve the original mesh JSON member order and therefore legacy scene hashes.
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public override NonSequentialMeshCoatings? IdealCoatings { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialRadialGradient? Gradient { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialStepDisplay? StepDisplay { get; init; }
 }
 
 public sealed record DetectorRectangleParameters(
@@ -375,11 +418,14 @@ public sealed record DetectorRectangleParameters(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] NonSequentialOpticalInterface? IncidentSurface = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool NormalizeCoherentPower = false) : NonSequentialObjectParameters
 {
+    // NSC_DETE has a single native face 0. The computational plane still uses face 1.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool NativeDetectorFaceZero { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public NonSequentialPolarDetector? Polar { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool UsePixelInterpolation { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public int PsfWavelengthNumber { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public NonSequentialDetectorMirroring Mirroring { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool RecordColor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public NonSequentialSpectralRecording? SpectralRecording { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public int PolarizationComponent { get; init; }
     public double AngularXMinDegrees { get; init; } = -90;
     public double AngularXMaxDegrees { get; init; } = 90;
@@ -428,6 +474,7 @@ public sealed record NonSequentialObjectDefinition(
             AngularDistribution: NonSequentialSurfaceSourceAngularDistribution.VirtualPoint),
         NonSequentialObjectKind.SourceDiode => new SourceDiodeParameters(new(), new()),
         NonSequentialObjectKind.SourceFilament => new SourceFilamentParameters(),
+        NonSequentialObjectKind.SourceFile => SourceFileParameters.Default(),
         NonSequentialObjectKind.SourceTwoAngle => new SourceTwoAngleParameters(),
         NonSequentialObjectKind.SourceRadial => new SourceRadialParameters(),
         NonSequentialObjectKind.SourceVolumeRectangle => new SourceVolumeRectangleParameters(
@@ -440,6 +487,7 @@ public sealed record NonSequentialObjectDefinition(
         NonSequentialObjectKind.ConeShell => new ConeShellParameters(),
         NonSequentialObjectKind.MemsMirror => new MemsMirrorParameters(),
         NonSequentialObjectKind.ConicSurface => new ConicSurfaceParameters(),
+        NonSequentialObjectKind.FreeformZ => new FreeformZParameters([new(0,3),new(1,4),new(2,4),new(3,3),new(4,3)]),
         NonSequentialObjectKind.CylindricalSurface => new CylindricalSurfaceParameters(),
         NonSequentialObjectKind.RectangularLensletArray => new RectangularLensletArrayParameters(),
         NonSequentialObjectKind.PlaneRectangle => new PlaneRectangleParameters(),
@@ -450,6 +498,7 @@ public sealed record NonSequentialObjectDefinition(
         NonSequentialObjectKind.StandardLens => new StandardLensParameters(),
         NonSequentialObjectKind.Mesh => throw new InvalidOperationException("网格对象必须通过 STL 导入创建，不能使用空资产。"),
         NonSequentialObjectKind.DetectorRectangle => new DetectorRectangleParameters(),
+        NonSequentialObjectKind.DetectorVolume => new DetectorVolumeParameters(),
         _ => throw new ArgumentOutOfRangeException(nameof(kind))
     };
 
@@ -462,12 +511,15 @@ public sealed record NonSequentialObjectDefinition(
         NonSequentialObjectKind.SourceEllipse => "椭圆面光源",
         NonSequentialObjectKind.SourceDiode => "二极管阵列光源",
         NonSequentialObjectKind.SourceFilament => "螺旋灯丝光源",
+        NonSequentialObjectKind.SourceFile => "文件光源",
         NonSequentialObjectKind.SourceTwoAngle => "双角度面光源",
         NonSequentialObjectKind.SourceRadial => "径向分布光源",
         NonSequentialObjectKind.SourceVolumeRectangle => "矩形体光源",
         NonSequentialObjectKind.SourceVolumeEllipse => "椭球体光源",
         NonSequentialObjectKind.SourceVolumeCylinder => "圆柱体光源",
         NonSequentialObjectKind.TorusSurface => "圆环面",
+        NonSequentialObjectKind.FreeformZ => "旋转自由曲面",
+        NonSequentialObjectKind.SweptObject => "扫掠体",
         NonSequentialObjectKind.ConeShell => "锥形薄壳",
         NonSequentialObjectKind.ConicSurface => "圆锥曲面",
         NonSequentialObjectKind.RectangularLensletArray => "矩形微透镜阵列",
@@ -480,6 +532,7 @@ public sealed record NonSequentialObjectDefinition(
         NonSequentialObjectKind.OpticalAssembly => "复合光学组件",
         NonSequentialObjectKind.Mesh => "STL 网格",
         NonSequentialObjectKind.DetectorRectangle => "矩形探测器",
+        NonSequentialObjectKind.DetectorVolume => "体素探测器",
         NonSequentialObjectKind.Null => "空物体",
         _ => kind.ToString()
     };
@@ -516,9 +569,21 @@ public sealed class NonSequentialDocument
         IReadOnlyList<NonSequentialMeshAsset>? meshAssets = null,
         NonSequentialOrganization? organization = null,
         ZemaxNscSource? zemaxSource = null,
-        IReadOnlyDictionary<string, Serialization.ComponentSnapshot>? materialSnapshots = null)
+        IReadOnlyDictionary<string, Serialization.ComponentSnapshot>? materialSnapshots = null,
+        NonSequentialTextConfigurations? textConfigurations = null,
+        IReadOnlyList<NonSequentialWavelength>? inactiveSystemWavelengths = null,
+        ZemaxNscOriginalDesign? originalDesign = null)
     {
         ZemaxSource = zemaxSource;
+        OriginalDesign = originalDesign;
+        TextConfigurations = textConfigurations?.Freeze();
+        if (inactiveSystemWavelengths is { Count: > 0 })
+        {
+            if (inactiveSystemWavelengths.Count > MaximumWavelengthCount || inactiveSystemWavelengths.Any(w =>
+                w is null || w.IsPrimary || string.IsNullOrWhiteSpace(w.Label) || !double.IsFinite(w.Nanometers) || !double.IsFinite(w.Weight)))
+                throw new InvalidDataException("备用波长槽数据无效。");
+            InactiveSystemWavelengths = Array.AsReadOnly(inactiveSystemWavelengths.ToArray());
+        }
         _materialSnapshots = (materialSnapshots ?? new Dictionary<string, Serialization.ComponentSnapshot>())
             .ToDictionary(p => p.Key, p => CopyMaterial(p.Value), StringComparer.OrdinalIgnoreCase);
         if (_materialSnapshots.Count > 4096 || _materialSnapshots.Keys.Any(string.IsNullOrWhiteSpace))
@@ -539,6 +604,24 @@ public sealed class NonSequentialDocument
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ZemaxNscSource? ZemaxSource { get; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NonSequentialTextConfigurations? TextConfigurations { get; private set; }
+    // Import provenance only. Reserved WAVM rows never participate in emission or detector binning.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<NonSequentialWavelength>? InactiveSystemWavelengths { get; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ZemaxNscOriginalDesign? OriginalDesign { get; }
+
+    public void SelectTextConfiguration(int index)
+    {
+        var table = TextConfigurations ?? throw new InvalidOperationException("当前非序列场景没有文本配置。");
+        if (index < 0 || index >= table.Count) throw new ArgumentOutOfRangeException(nameof(index));
+        if (index == table.ActiveIndex) return;
+        var next = table.Rows.Select(row => row.Apply(FindObject(row.ObjectId), index)).ToArray();
+        TextConfigurations = table with { ActiveIndex = index };
+        try { ReplaceObjects(next); }
+        catch { TextConfigurations = table; throw; }
+    }
     private readonly IReadOnlyDictionary<string, Serialization.ComponentSnapshot> _materialSnapshots;
     public IReadOnlyDictionary<string, Serialization.ComponentSnapshot> MaterialSnapshots =>
         _materialSnapshots.ToDictionary(p => p.Key, p => CopyMaterial(p.Value), StringComparer.OrdinalIgnoreCase);
@@ -577,7 +660,7 @@ public sealed class NonSequentialDocument
         AmbientMaterial,
         TraceSettings,
         _meshAssets.ToArray(),
-        Organization, ZemaxSource, _materialSnapshots);
+        Organization, ZemaxSource, _materialSnapshots, TextConfigurations, InactiveSystemWavelengths, OriginalDesign);
 
     public string ResolveLensMaterial(StandardLensParameters lens)
     {
@@ -693,6 +776,8 @@ public sealed class NonSequentialDocument
             throw new ArgumentException("The replacement object must preserve its stable id.", nameof(replacement));
         }
 
+        var table = TextConfigurations;
+        TextConfigurations = table?.Update([replacement]);
         _objects[index] = replacement;
         try
         {
@@ -701,6 +786,7 @@ public sealed class NonSequentialDocument
         }
         catch
         {
+            TextConfigurations = table;
             _objects[index] = previous;
             InvalidateObjectLookup();
             throw;
@@ -710,7 +796,9 @@ public sealed class NonSequentialDocument
     public void Remove(Guid id)
     {
         var dependent = _objects.FirstOrDefault(item => item.ReferenceObjectId == id || item.ContainingObjectId == id
+            || item.Parameters.ImportanceSampling?.Targets.Any(t => t.ObjectId == id) == true
             || item.Parameters is LensArrayParameters a && a.TemplateId == id
+            || item.Parameters is SweptObjectParameters sweep && sweep.ParentId == id
             || item.Parameters is BooleanSolidParameters b && b.ParentIds.Contains(id)
             || item.Parameters is StandardLensParameters l&&l.MaterialSourceId==id);
         if (dependent is not null)
@@ -719,6 +807,7 @@ public sealed class NonSequentialDocument
         }
 
         _objects.RemoveAt(IndexOf(id));
+        TextConfigurations = TextConfigurations?.Without(new HashSet<Guid> { id });
         Organization = Organization.Without(id).Freeze();
         RemoveUnusedMeshAssets();
         InvalidateObjectLookup();
@@ -732,10 +821,13 @@ public sealed class NonSequentialDocument
         var indices = replacements.Select(o => byId.TryGetValue(o.Id, out var index) ? index
             : throw new KeyNotFoundException($"Non-sequential object '{o.Id}' was not found.")).ToArray();
         var previous = indices.Select(i => _objects[i]).ToArray();
+        var table = TextConfigurations;
+        TextConfigurations = table?.Update(replacements);
         for (var i = 0; i < indices.Length; i++) _objects[indices[i]] = replacements[i];
         try { Validate(); RemoveUnusedMeshAssets(); }
         catch
         {
+            TextConfigurations = table;
             for (var i = 0; i < indices.Length; i++) _objects[indices[i]] = previous[i];
             InvalidateObjectLookup();
             throw;
@@ -748,11 +840,14 @@ public sealed class NonSequentialDocument
         var dependent = _objects.FirstOrDefault(o => !ids.Contains(o.Id)
             && (o.ReferenceObjectId is { } reference && ids.Contains(reference)
                 || o.ContainingObjectId is { } container && ids.Contains(container)
+                || o.Parameters.ImportanceSampling?.Targets.Any(t => ids.Contains(t.ObjectId)) == true
                 || o.Parameters is LensArrayParameters array && ids.Contains(array.TemplateId)
+                || o.Parameters is SweptObjectParameters sweep && ids.Contains(sweep.ParentId)
                 || o.Parameters is BooleanSolidParameters solid && solid.ParentIds.Any(ids.Contains)
                 ||o.Parameters is StandardLensParameters l&&l.MaterialSourceId is {} materialId&&ids.Contains(materialId)));
         if (dependent is not null) throw new InvalidOperationException($"对象“{dependent.Name}”仍引用所选对象。");
         _objects.RemoveAll(o => ids.Contains(o.Id));
+        TextConfigurations = TextConfigurations?.Without(ids);
         Organization = new NonSequentialOrganization(
             Organization.Folders.Select(f => f with { ObjectIds = f.ObjectIds.Where(id => !ids.Contains(id)).ToArray() }).ToArray(),
             Organization.SelectionSets.Select(s => s with { ObjectIds = s.ObjectIds.Where(id => !ids.Contains(id)).ToArray() }).ToArray()).Freeze();
@@ -848,6 +943,9 @@ public sealed class NonSequentialDocument
             throw new InvalidDataException("非序列对象必须具有非空且唯一的稳定 ID。");
         }
 
+        if (ZemaxSource is not null && TextConfigurations is not null)
+            throw new InvalidDataException("无法将未解算的源文件与可执行的非序列配置混用。");
+        TextConfigurations?.Validate(byId);
         ValidateMeshAssets(requireGeometry: false);
         var meshAssetsById = _meshAssets.ToDictionary(item => item.Id);
         // Validation may resolve live template geometry. Never read the lookup from
@@ -863,7 +961,7 @@ public sealed class NonSequentialDocument
             if(item.Parameters is StandardLensParameters {MaterialSourceId:{} materialId} linked)
             {
                 if(!positions!.TryGetValue(materialId,out var sourceIndex)||sourceIndex>=positions[item.Id]
-                    ||byId[materialId].Parameters is not StandardLensParameters {Behavior:NonSequentialSurfaceBehavior.Refractive}
+                    ||byId[materialId].Parameters is not StandardLensParameters {Behavior:NonSequentialSurfaceBehavior.Refractive,Gradient:null}
                     ||linked.Behavior!=NonSequentialSurfaceBehavior.Refractive)
                     throw new InvalidDataException("材料引用需要此前定义的折射透镜，引用对象与目标均须保留折射交互。");
             }
@@ -882,8 +980,12 @@ public sealed class NonSequentialDocument
         var totalDetectorPixels = _objects
             .Where(item => item.Enabled)
             .Select(item => item.Parameters)
-            .OfType<DetectorRectangleParameters>()
-            .Sum(detector => checked((long)detector.PixelsX * detector.PixelsY));
+            .Sum(detector => detector switch
+            {
+                DetectorRectangleParameters p => checked((long)p.PixelsX * p.PixelsY),
+                DetectorVolumeParameters p => p.Count,
+                _ => 0L
+            });
         if (totalDetectorPixels > MaximumTotalDetectorPixels)
         {
             throw new InvalidDataException(
@@ -897,6 +999,8 @@ public sealed class NonSequentialDocument
         }
 
         ValidateTraceSettings(TraceSettings);
+        OriginalDesign?.ValidateTransport(TraceSettings);
+        NonSequentialDocumentTracer.ValidateGradientScene(this);
         NonSequentialFieldBudget.Validate(this);
         _objectLookup = byId;
         _meshAssetLookup = meshAssetsById;
@@ -926,12 +1030,25 @@ public sealed class NonSequentialDocument
         }
 
         ValidateParameters(item.Name, item.Parameters, meshAssetsById);
+        if (item.Parameters is MeshObjectParameters { StepDisplay: { } cad } part)
+        {
+            if (item.SurfaceBsdf is not null || item.ContainingObjectId is not null)
+                throw new InvalidDataException(NonSequentialStepDisplay.InvalidSource);
+            if (item.Enabled) cad.RequireOpticalAsset(meshAssetsById[part.MeshAssetId]);
+        }
         if (item.Parameters.MirrorSubstrate is not null
             && NonSequentialDocumentTracer.Behavior(item) != NonSequentialSurfaceBehavior.Reflective)
             throw new InvalidDataException("复折射率镜面基底只能用于反射对象。");
         if (item.Parameters is OpticalAssemblyParameters && (item.SurfaceBsdf is not null || item.ContainingObjectId is not null))
             throw new InvalidDataException("复合光学组件使用逐面光学属性，不接受对象级 BSDF 或包含介质覆盖。");
         item.SurfaceBsdf?.Validate(item.Parameters);
+        if (item.Parameters is SweptObjectParameters sweep)
+        {
+            if (!objectsById.TryGetValue(sweep.ParentId, out var parent) || IndexOf(parent.Id) >= IndexOf(item.Id))
+                throw new InvalidDataException("扫掠体需要在其前方的父对象。");
+            sweep.Validate(parent);
+        }
+        item.Parameters.ImportanceSampling?.Validate(item, objectsById);
         if(item.Parameters is MemsMirrorParameters && (item.Parameters.Waveplate is not null||item.Parameters.Grating is not null
             ||item.Parameters.GaussianScattering is not null||item.Parameters.BulkScatter is not null))
             throw new NotSupportedException("MEMS 微镜的相位、波片和散射组合尚未接通。");
@@ -946,8 +1063,19 @@ public sealed class NonSequentialDocument
                 ||item.Parameters.GaussianScattering is not null||item.Parameters.LambertianSettings is not null)
                 throw new NotSupportedException("透镜阵列的对象级相位、散射或嵌套属性尚未接通。");
         }
+        if (item.Parameters is StandardLensParameters { Gradium: { } axial } axialLens)
+            axial.Validate(item, axialLens);
+        if (item.Parameters is StandardLensParameters { Gradient: { } gradient } lensWithGradient)
+            gradient.Validate(item, lensWithGradient);
+        if (item.Parameters is BoxParameters { Gradient: { } radial } box)
+            radial.Validate(item, box);
+        if (item.Parameters is MeshObjectParameters { Gradient: { } polygonGradient } volume)
+            polygonGradient.Validate(item, volume, meshAssetsById[volume.MeshAssetId]);
+        if (item.Parameters is StandardLensParameters { LayeredCoating: { } film } coated)
+            film.Validate(coated);
         item.Parameters.Slide?.Validate(item);
         item.Parameters.GaussianScattering?.Validate(item, TraceSettings, meshAssetsById);
+        item.Parameters.AbgScattering?.Validate(item, TraceSettings, NonSequentialFieldBudget.HasPsf(this));
         item.Parameters.Grating?.Validate(item);
         item.Parameters.LambertianSettings?.Validate(item, TraceSettings, meshAssetsById, NonSequentialFieldBudget.HasPsf(this));
         if (item.Parameters is BooleanSolidParameters boolean)
@@ -956,8 +1084,20 @@ public sealed class NonSequentialDocument
                     parent.Parameters.LambertianSettings?.ValidateTransport(TraceSettings,
                         NonSequentialFieldBudget.HasPsf(this), item.Enabled);
         item.Parameters.BulkScatter?.Validate(item);
+        item.Parameters.BulkScatter?.WavelengthShift?.Validate(Wavelengths);
+        if (item.Parameters is DetectorRectangleParameters colorDetector) colorDetector.SpectralRecording?.Validate(colorDetector);
+        if (item.Parameters is SourceParameters { Physics: { } sourcePhysics } && !Enum.IsDefined(sourcePhysics.BulkScatterMode))
+            throw new InvalidDataException("光源的体散射次数设置无效。");
+        if (item.Parameters is BoxParameters { SpectralCoating: { } table } block)
+            table.Validate(block, Wavelengths);
         if (item.Parameters is StandardLensParameters lens) item.Parameters.IdealCoatings?.ValidateLens(lens);
-        else if (item.Parameters.IdealCoatings is not null && item.Parameters is not (MeshObjectParameters or RectangularLensletArrayParameters))
+        else if (item.Parameters is OpticalAssemblyParameters { IdealCoatings: { } coatings } assembly)
+        {
+            if (coatings.Faces.Any(f => f.FaceNumber > assembly.Interfaces.Count
+                || assembly.Interfaces[f.FaceNumber - 1].Film is not Coatings.NoneCoatingModel))
+                throw new InvalidDataException("复合镜组理想膜需要真实存在且未叠加其他膜层的界面。");
+        }
+        else if (item.Parameters.IdealCoatings is not null && item.Parameters is not (MeshObjectParameters or RectangularLensletArrayParameters or BoxParameters { Gradient: not null }))
             throw new NotSupportedException("逐面理想膜目前支持透镜与显式网格。");
     }
 
@@ -1014,12 +1154,15 @@ public sealed class NonSequentialDocument
             (NonSequentialObjectKind.SourceEllipse, SourceEllipseParameters) => true,
             (NonSequentialObjectKind.SourceDiode, SourceDiodeParameters) => true,
             (NonSequentialObjectKind.SourceFilament, SourceFilamentParameters) => true,
+            (NonSequentialObjectKind.SourceFile, SourceFileParameters) => true,
             (NonSequentialObjectKind.SourceTwoAngle, SourceTwoAngleParameters) => true,
             (NonSequentialObjectKind.SourceRadial, SourceRadialParameters) => true,
             (NonSequentialObjectKind.SourceVolumeRectangle, SourceVolumeRectangleParameters) => true,
             (NonSequentialObjectKind.SourceVolumeEllipse, SourceVolumeEllipseParameters) => true,
             (NonSequentialObjectKind.SourceVolumeCylinder, SourceVolumeCylinderParameters) => true,
             (NonSequentialObjectKind.TorusSurface, TorusSurfaceParameters) => true,
+            (NonSequentialObjectKind.FreeformZ, FreeformZParameters) => true,
+            (NonSequentialObjectKind.SweptObject, SweptObjectParameters) => true,
             (NonSequentialObjectKind.ConeShell, ConeShellParameters) => true,
             (NonSequentialObjectKind.MemsMirror, MemsMirrorParameters) => true,
             (NonSequentialObjectKind.LensArray, LensArrayParameters) => true,
@@ -1035,6 +1178,7 @@ public sealed class NonSequentialDocument
             (NonSequentialObjectKind.OpticalAssembly, OpticalAssemblyParameters) => true,
             (NonSequentialObjectKind.Mesh, MeshObjectParameters) => true,
             (NonSequentialObjectKind.DetectorRectangle, DetectorRectangleParameters) => true,
+            (NonSequentialObjectKind.DetectorVolume, DetectorVolumeParameters) => true,
             (NonSequentialObjectKind.Null, NullObjectParameters) => true,
             _ => false
         };
@@ -1088,6 +1232,7 @@ public sealed class NonSequentialDocument
                 RequireRange(gaussian.DivergenceHalfAngleDegrees, 0, 90, name);
                 break;
             case SourceEllipseParameters ellipse:
+                ellipse.HexagonalArray?.Validate();
                 ValidateSource(name, ellipse);
                 RequireRange(ellipse.AngularHalfAngleDegrees, 0, 90, name);
                 ValidateSurfaceSourceDistribution(
@@ -1107,6 +1252,10 @@ public sealed class NonSequentialDocument
             case SourceDiodeParameters diode:
                 ValidateSource(name, diode);
                 diode.Validate();
+                break;
+            case SourceFileParameters file:
+                ValidateSource(name, file);
+                file.Validate();
                 break;
             case SourceFilamentParameters filament:
                 ValidateSource(name, filament);
@@ -1149,7 +1298,9 @@ public sealed class NonSequentialDocument
                 RequireRange(volumeCylinder.AngularHalfAngleDegrees, 0, 90, name);
                 ValidateVolumeSourceDistribution(name, volumeCylinder.AngularDistribution);
                 break;
+            case FreeformZParameters profile: profile.Validate(); break;
             case MemsMirrorParameters:
+            case SweptObjectParameters:
             case LensArrayParameters:
             case BooleanSolidParameters:
                 break;
@@ -1163,6 +1314,7 @@ public sealed class NonSequentialDocument
                     throw new InvalidDataException("锥形薄壳的两端坐标或交互无效。");
                 break;
             case CylindricalSurfaceParameters cylinderSheet: cylinderSheet.Validate(); break;
+            case DetectorVolumeParameters volumeDetector: volumeDetector.Validate(); break;
             case ConicSurfaceParameters sheet:
                 sheet.Validate();
                 break;
@@ -1223,10 +1375,22 @@ public sealed class NonSequentialDocument
                     throw new InvalidDataException($"网格对象“{name}”引用不存在的网格资产。");
                 }
                 RequireMaterials(name, mesh.Material);
+                if ((asset.SourceFormat == NonSequentialStepDisplay.Format) != (mesh.StepDisplay is not null) ||
+                    mesh.StepDisplay is { } step && (step.MeshSha256 != asset.Sha256 ||
+                    !double.IsFinite(step.Scale) || step.Scale <= 0 ||
+                    !double.IsFinite(step.Scale * Math.Max(asset.BoundsMaximum.Length, asset.BoundsMinimum.Length)) ||
+                    mesh.Gradient is not null || mesh.IdealCoatings is not null || !mesh.TwoSided ||
+                    mesh.Slide is not null || mesh.Waveplate is not null ||
+                    mesh.AbgScattering is not null || mesh.GaussianScattering is not null || mesh.ImportanceSampling is not null ||
+                    mesh.LambertianSettings is not null || mesh.Grating is not null || mesh.BulkScatter is not null ||
+                    mesh.Behavior is not (NonSequentialSurfaceBehavior.Absorbing or NonSequentialSurfaceBehavior.Reflective
+                        or NonSequentialSurfaceBehavior.Refractive) ||
+                    (mesh.Material != "Air" || mesh.Behavior != NonSequentialSurfaceBehavior.Absorbing) && !step.CanTrace))
+                    throw new InvalidDataException(NonSequentialStepDisplay.InvalidSource);
                 mesh.IdealCoatings?.Validate(mesh.Behavior, asset);
                 // A source-backed preview can display the supplied facets of an unclosed volume.
                 // RequireTraceableScene rejects tracing until all volume boundaries are supported.
-                if (ZemaxSource is null && mesh.Behavior == NonSequentialSurfaceBehavior.Refractive
+                if (mesh.Gradient is null && ZemaxSource is null && mesh.Behavior == NonSequentialSurfaceBehavior.Refractive
                     && (!asset.IsClosed || !asset.IsManifold || !asset.IsConnected || !asset.IsOrientable
                         || asset.HasSelfIntersections || asset.SignedVolumeCubicMillimeters <= 0))
                 {
@@ -1430,7 +1594,7 @@ public sealed class NonSequentialDocument
         if (settings.MaximumIntersectionsPerRay is <= 0 or > MaximumSegmentsPerRay
             || settings.LayoutRaysPerSource <= 0 || settings.LayoutRaysPerSource > 10_000
             || settings.AnalysisRaysPerSource <= 0 || settings.AnalysisRaysPerSource > 1_000_000
-            || settings.MaximumTotalSourceRays <= 0 || settings.MaximumTotalSourceRays > 10_000_000
+            || settings.MaximumTotalSourceRays <= 0 || settings.MaximumTotalSourceRays > 100_000_000
             || settings.MaximumSegmentsPerRay <= 0 || settings.MaximumSegmentsPerRay > MaximumSegmentsPerRay
             || settings.MaximumActiveBranches <= 0 || settings.MaximumActiveBranches > 10_000_000
             || !double.IsFinite(settings.MinimumRelativeIntensity)

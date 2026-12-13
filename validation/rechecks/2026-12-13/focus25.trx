@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="74824699-ce5e-4de9-9256-fb2de90982c5" name="allen@DESKTOP-SET3SNR 2026-12-13 18:11:12" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T18:11:12.6763460+08:00" queuing="2026-12-13T18:11:12.6763462+08:00" start="2026-12-13T18:11:04.9508342+08:00" finish="2026-12-13T18:11:12.6801785+08:00" />
+  <TestSettings name="default" id="e3a596e2-ef20-46d7-9d23-03cbda1e1cfd">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-13_18_11_12" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="12db472b-c06f-4e54-a1bf-a2eae306a5bd" testId="4ab5ddf5-9f9e-e38d-3bde-92f330a42c6f" testName="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.OriginalLightingFilesRecoverTheirColorAndRejectUnknownActiveObjectSettings" computerName="DESKTOP-SET3SNR" duration="00:00:00.0370716" startTime="2026-12-13T18:11:12.5636369+08:00" endTime="2026-12-13T18:11:12.5966386+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="12db472b-c06f-4e54-a1bf-a2eae306a5bd" />
+    <UnitTestResult executionId="09ac0f9e-4d5b-4047-ac9c-aba664742284" testId="9054717f-0ca5-8161-5bbc-fa783886e5ed" testName="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen" computerName="DESKTOP-SET3SNR" duration="00:00:00.4108258" startTime="2026-12-13T18:11:12.1630538+08:00" endTime="2026-12-13T18:11:12.5552343+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="09ac0f9e-4d5b-4047-ac9c-aba664742284">
+      <Output>
+        <StdOut>Detector 3: max pixel error 2.8736912849325336E-10 W&#xD;
+Detector 4: max pixel error 1.734723475976807E-18 W</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9054717f-0ca5-8161-5bbc-fa783886e5ed">
+      <Execution id="09ac0f9e-4d5b-4047-ac9c-aba664742284" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialOriginalRepair20261205Tests" name="IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.OriginalLightingFilesRecoverTheirColorAndRejectUnknownActiveObjectSettings" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4ab5ddf5-9f9e-e38d-3bde-92f330a42c6f">
+      <Execution id="12db472b-c06f-4e54-a1bf-a2eae306a5bd" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests" name="OriginalLightingFilesRecoverTheirColorAndRejectUnknownActiveObjectSettings" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="4ab5ddf5-9f9e-e38d-3bde-92f330a42c6f" executionId="12db472b-c06f-4e54-a1bf-a2eae306a5bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9054717f-0ca5-8161-5bbc-fa783886e5ed" executionId="09ac0f9e-4d5b-4047-ac9c-aba664742284" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.96]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.82]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.85]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:07.33]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

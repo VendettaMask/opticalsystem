@@ -1,0 +1,18 @@
+{
+  "Parent": 0,
+  "Terminated": 1,
+  "Reflected": 2,
+  "Transmitted": 4,
+  "Scattered": 8,
+  "Diffracted": 16,
+  "GhostedFrom": 32,
+  "DiffractedFrom": 64,
+  "ScatteredFrom": 128,
+  "RayError": 256,
+  "BulkScattered": 512,
+  "WaveShifted": 1024,
+  "TIR": 2048,
+  "OrdinaryRay": 65536,
+  "ExtraordinaryRay": 131072,
+  "WaveShiftPL": 262144
+}

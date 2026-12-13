@@ -12,6 +12,7 @@ public sealed class CatalogGlassMaterial : IMaterial
     public bool HoldsTabulatedEndpoints => Formula == PchipTableFormula;
     private readonly PchipInterpolation? _pchipN, _pchipK;
     private readonly double[] _transmissionWavelengths = [], _absorptionPerMillimeter = [];
+    private readonly OpticalGlassTransmission[] _transmissionSamples = [];
     public CatalogGlassMaterial(
         string name,
         string manufacturer,
@@ -60,6 +61,7 @@ public sealed class CatalogGlassMaterial : IMaterial
                 .Where(s => double.IsFinite(s.WavelengthMicrometers) && s.WavelengthMicrometers > 0
                     && double.IsFinite(s.ThicknessMillimeters) && s.ThicknessMillimeters > 0)
                 .OrderBy(s => s.WavelengthMicrometers).ToArray();
+            _transmissionSamples = samples;
             _transmissionWavelengths = samples.Select(s => s.WavelengthMicrometers * 1000).ToArray();
             _absorptionPerMillimeter = samples.Select(s => -Math.Log(Math.Clamp(s.Transmission, 1e-300, 1)) / s.ThicknessMillimeters).ToArray();
         }
@@ -125,11 +127,8 @@ public sealed class CatalogGlassMaterial : IMaterial
     public double ExtinctionCoefficient(double wavelengthNanometers)
     {
         if (_extinctionCache.TryGet(wavelengthNanometers, out var cached)) return cached;
-        // AGF IT rows define intensity transmission per reference thickness.
-        // Interpolate its Beer coefficient per millimeter, then convert to k at the
-        // requested wavelength; interpolating converted k changes bulk loss.
         var value = _transmissionWavelengths.Length > 0
-            ? MaterialInterpolation.Linear(wavelengthNanometers, _transmissionWavelengths, _absorptionPerMillimeter)
+            ? AbsorptionPerMillimeter(wavelengthNanometers)
                 * (wavelengthNanometers * 1e-6) / (4 * Math.PI)
             : _pchipK is not null ? _pchipK.Evaluate(wavelengthNanometers) : MaterialInterpolation.Linear(
             wavelengthNanometers,
@@ -137,6 +136,31 @@ public sealed class CatalogGlassMaterial : IMaterial
             ExtinctionCoefficients);
         _extinctionCache.Store(wavelengthNanometers, value);
         return value;
+    }
+
+    private double AbsorptionPerMillimeter(double wavelength)
+    {
+        // Equal-thickness AGF IT samples describe the same observable. Interpolate
+        // that transmission first, then convert once to a Beer coefficient. Mixed
+        // thicknesses still require a common per-mm basis. Keep measured nodes exact.
+        var upper = Array.BinarySearch(_transmissionWavelengths, wavelength);
+        if (upper >= 0) return _absorptionPerMillimeter[upper];
+        upper = ~upper;
+        if (upper == 0) return _absorptionPerMillimeter[0];
+        if (upper == _transmissionSamples.Length) return _absorptionPerMillimeter[^1];
+        var lower = upper - 1;
+        var a = _transmissionSamples[lower];
+        var b = _transmissionSamples[upper];
+        var fraction = (wavelength - _transmissionWavelengths[lower])
+            / (_transmissionWavelengths[upper] - _transmissionWavelengths[lower]);
+        if (a.ThicknessMillimeters == b.ThicknessMillimeters
+            && a.Transmission is > 0 and <= 1 && b.Transmission is > 0 and <= 1)
+        {
+            var transmission = a.Transmission + fraction * (b.Transmission - a.Transmission);
+            return -Math.Log(transmission) / a.ThicknessMillimeters;
+        }
+        return _absorptionPerMillimeter[lower]
+            + fraction * (_absorptionPerMillimeter[upper] - _absorptionPerMillimeter[lower]);
     }
 
     public IMaterial Clone() => this;

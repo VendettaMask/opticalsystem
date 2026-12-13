@@ -1,0 +1,124 @@
+{
+  "rays": [
+    {
+      "case": "original",
+      "ray": 1,
+      "count": 26,
+      "maxPointMm": 4.440892098500626e-16,
+      "maxDirection": 1.111910312165215e-15,
+      "maxCumulativeOplMm": 4.440892098500626e-16,
+      "maxPowerW": 0.0,
+      "interfaces": [
+        {
+          "segment": 1,
+          "face": 3,
+          "p": [
+            -1,
+            1,
+            2
+          ],
+          "direction": [
+            1,
+            0,
+            6.123233995736766e-17
+          ],
+          "cumulativeOpl": 1,
+          "power": 1
+        },
+        {
+          "segment": 26,
+          "face": 3,
+          "p": [
+            1,
+            1,
+            2
+          ],
+          "direction": [
+            1,
+            0,
+            6.123215741208069e-17
+          ],
+          "cumulativeOpl": 3.6666686525636147,
+          "power": 1
+        }
+      ]
+    },
+    {
+      "case": "original",
+      "ray": 2,
+      "count": 56,
+      "maxPointMm": 1.1234667099445444e-14,
+      "maxDirection": 3.391635943292865e-15,
+      "maxCumulativeOplMm": 1.4210854715202004e-14,
+      "maxPowerW": 0.0,
+      "interfaces": [
+        {
+          "segment": 1,
+          "face": 2,
+          "p": [
+            0,
+            9.823673019291535,
+            15
+          ],
+          "direction": [
+            0,
+            -0.11697777844051094,
+            -0.9931345323525523
+          ],
+          "cumulativeOpl": 1.015426611885745,
+          "power": 1
+        },
+        {
+          "segment": 56,
+          "face": 1,
+          "p": [
+            0,
+            10.21654156288311,
+            10
+          ],
+          "direction": [
+            0,
+            -0.08223696229155802,
+            -0.9966128044697483
+          ],
+          "cumulativeOpl": 8.49179798427297,
+          "power": 1
+        }
+      ]
+    }
+  ],
+  "faceDifferences": [
+    {
+      "ray": 1,
+      "segment": 1,
+      "nativeFace": 0,
+      "modelFace": 3,
+      "modelNormal": [
+        -1,
+        0,
+        0
+      ],
+      "nativeNormal": [
+        -1.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "ray": 1,
+      "segment": 26,
+      "nativeFace": 0,
+      "modelFace": 3,
+      "modelNormal": [
+        1,
+        0,
+        0
+      ],
+      "nativeNormal": [
+        1.0,
+        0.0,
+        -0.0
+      ]
+    }
+  ]
+}

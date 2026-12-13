@@ -34,13 +34,16 @@ public sealed class NonSequentialInactiveDetectorTests
         Assert.Equal(.81,Power(reopened),12);
     }
 
-    [Fact]
-    public async Task EveryInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(bool polarized)
     {
         using var reference=JsonDocument.Parse(File.ReadAllText(Path.Combine(ProductDependencyArchitectureTests.RepositoryRoot(),
             "validation/rechecks/2026-12-06/continuation/detector-controls/native-detector-components.json")));
         using var files=new CameraSensorFileTests.TemporaryFiles();
-        foreach(var row in reference.RootElement.EnumerateArray().Where(r=>!r.GetProperty("polarized").GetBoolean()))
+        var errors=new List<(int Component,int Mirror,double Total,double Pixel)>();
+        foreach(var row in reference.RootElement.EnumerateArray().Where(r=>r.GetProperty("polarized").GetBoolean()==polarized))
         {
             var flag=row.GetProperty("flag").GetInt32();var mirror=row.GetProperty("mirroring").GetInt32();
             var k=new Vector3D(.12,.06,1);k/=k.Length;
@@ -50,22 +53,25 @@ public sealed class NonSequentialInactiveDetectorTests
             var detector=NonSequentialObjectDefinition.Create(NonSequentialObjectKind.DetectorRectangle) with
             {Parameters=new DetectorRectangleParameters(8,6,8,6){PolarizationComponent=flag,Mirroring=(NonSequentialDetectorMirroring)mirror}};
             var document=new NonSequentialDocument("inactive field control",[new("green",550,1,true)],[source,detector],
-                traceSettings:new(){UsePolarization=false,CoherentDetection=false});
+                traceSettings:new(){UsePolarization=polarized,CoherentDetection=false});
             var trace=new NonSequentialDocumentTracer().Trace(document,Optic.CreateBlank().Materials);
             var frame=Assert.Single(trace.Detectors);var native=row.GetProperty("pixels").EnumerateArray().Select(x=>x.GetDouble()).ToArray();
             Assert.True(row.GetProperty("status").GetProperty("succeeded").GetBoolean());
             Assert.Equal(0,row.GetProperty("status").GetProperty("errors").GetDouble());
-            Assert.InRange(Math.Abs(frame.TotalPowerWatts-row.GetProperty("power").GetDouble()),0,1e-12);
-            Assert.InRange(native.Zip(frame.PowerByWavelength[1],(a,b)=>Math.Abs(a-b)).Max(),0,1e-12);
+            errors.Add((flag,mirror,Math.Abs(frame.TotalPowerWatts-row.GetProperty("power").GetDouble()),
+                native.Zip(frame.PowerByWavelength[1],(a,b)=>Math.Abs(a-b)).Max()));
             var replay=NonSequentialDetectorReconstruction.Reconstruct(document,trace.Branches).Single();
             Assert.Equal(frame.PowerByWavelength[1],replay.PowerByWavelength[1]);
-            var path=files.Path($"component-{flag}-{mirror}.staropt");
+            var path=files.Path($"component-{flag}-{mirror}-{polarized}.staropt");
             await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()],0,NonSequentialDocument:document),path);
+            if(polarized && mirror!=0) NonSequentialGaussianScatteringTests.RejectDowngrade(path,66);
             var reopened=(await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;
             Assert.Equal(flag,((DetectorRectangleParameters)reopened.Objects[1].Parameters).PolarizationComponent);
             Assert.Equal(JsonSerializer.Serialize(trace.Detectors),JsonSerializer.Serialize(new NonSequentialDocumentTracer().Trace(reopened,Optic.CreateBlank().Materials).Detectors));
-            if(mirror!=0){reopened.TraceSettings=reopened.TraceSettings with{UsePolarization=true};Assert.Throws<NotSupportedException>(reopened.Validate);}
+            if(mirror!=0){reopened.TraceSettings=reopened.TraceSettings with{CoherentDetection=true};Assert.Throws<NotSupportedException>(reopened.Validate);}
         }
+        Assert.Equal(20,errors.Count);
+        Assert.All(errors,error=>Assert.InRange(Math.Max(error.Total,error.Pixel),0,1e-12));
     }
 
     [Fact]

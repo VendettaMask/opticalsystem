@@ -146,6 +146,7 @@ internal static class NonSequentialVisualizationBuilder
             {
                 OpticalSystemDesign.Core.NonSequential.SourceParameters => SceneSurfaceRenderRole.Source,
                 DetectorRectangleParameters => SceneSurfaceRenderRole.Detector,
+                Core.NonSequential.DetectorVolumeParameters => SceneSurfaceRenderRole.Detector,
                 _ => SceneSurfaceRenderRole.NonSequentialObject
             },
             DisplayWavelengthNanometers: SourceDisplayWavelength(document, item), Opacity: item.DisplayOpacity ?? 1,
@@ -182,9 +183,16 @@ internal static class NonSequentialVisualizationBuilder
     private static string Material(NonSequentialDocument document,NonSequentialObjectDefinition item) => item.Parameters switch
     {
         OpticalSystemDesign.Core.NonSequential.MemsMirrorParameters => "MIRROR",
+        Core.NonSequential.FreeformZParameters profile => profile.Behavior switch
+        {
+            Core.NonSequential.NonSequentialSurfaceBehavior.Reflective => "MIRROR",
+            Core.NonSequential.NonSequentialSurfaceBehavior.Absorbing => "ABSORB",
+            _ => profile.Material
+        },
         OpticalSystemDesign.Core.NonSequential.BooleanSolidParameters boolean => boolean.Material,
         OpticalSystemDesign.Core.NonSequential.LensArrayParameters array => array.Material(document),
         OpticalSystemDesign.Core.NonSequential.TorusSurfaceParameters { Solid: true } value => value.Material,
+        OpticalSystemDesign.Core.NonSequential.SweptObjectParameters sweep => sweep.Behavior == Core.NonSequential.NonSequentialSurfaceBehavior.Reflective ? "MIRROR" : sweep.Material,
         SphereParameters value => value.Material,
         CylinderParameters value => value.Material,
         BoxParameters value => value.Material,
@@ -193,9 +201,11 @@ internal static class NonSequentialVisualizationBuilder
         OpticalSystemDesign.Core.NonSequential.OpticalAssemblyParameters => "OPTICAL ASSEMBLY",
         MeshObjectParameters value => value.Material,
         DetectorRectangleParameters => "DETECTOR",
+        Core.NonSequential.DetectorVolumeParameters => "DETECTOR",
         PlaneRectangleParameters value => value.MaterialAfter,
         SourceRayParameters or SourcePointParameters or SourceRectangleParameters or SourceGaussianParameters
             or SourceEllipseParameters or OpticalSystemDesign.Core.NonSequential.SourceDiodeParameters
+            or OpticalSystemDesign.Core.NonSequential.SourceFileParameters
             or OpticalSystemDesign.Core.NonSequential.SourceFilamentParameters or SourceTwoAngleParameters or SourceRadialParameters
             or SourceVolumeRectangleParameters or SourceVolumeEllipseParameters
             or SourceVolumeCylinderParameters => "SOURCE",

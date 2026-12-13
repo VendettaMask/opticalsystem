@@ -78,7 +78,15 @@ public sealed class NonSequentialAnnularLensTests(ITestOutputHelper output)
         var import=ZemaxNonSequentialReader.Parse(text);Assert.True(import.CanApply,string.Join('\n',import.Diagnostics));
         var trace=new NonSequentialDocumentTracer().Trace(import.Document!,Optic.CreateBlank().Materials,new(DirectRay:new(new(2,0,-1),new(0,0,1),550)));
         var segment=Assert.Single(trace.Branches.Single().Segments);Assert.Equal(0,segment.End.Z,12);
-        if(material=="MIRROR"){Assert.Equal(-1,segment.OutgoingDirection.Z,12);Assert.Equal(1,trace.EnergyBalance.EscapedPowerWatts,12);}
+        if(material=="MIRROR")
+        {
+            // Uncoated native MIRROR has n=0.7 and k=7. At normal incidence
+            // both polarization components have this same power reflectance.
+            const double expected = ((1-.7)*(1-.7)+7*7)/((1+.7)*(1+.7)+7*7);
+            Assert.Equal(-1,segment.OutgoingDirection.Z,12);
+            Assert.Equal(expected,trace.EnergyBalance.EscapedPowerWatts,12);
+            Assert.Equal(1-expected,trace.EnergyBalance.AbsorbedPowerWatts,12);
+        }
         else Assert.Equal(1,trace.EnergyBalance.AbsorbedPowerWatts,12);
     }
 
@@ -93,7 +101,9 @@ public sealed class NonSequentialAnnularLensTests(ITestOutputHelper output)
         doc.Replace(master.Id,master with{Parameters=((StandardLensParameters)master.Parameters) with{Material="BK7"}});
         Assert.Equal("BK7",doc.ResolveLensMaterial((StandardLensParameters)target.Parameters));
         var trace=new NonSequentialDocumentTracer().Trace(doc,Optic.CreateBlank().Materials,new(DirectRay:new(new(2,0,-1),new(0,0,1),550)));
-        var s=trace.Branches.Single().Segments;Assert.Equal((4-1e-7)*Optic.CreateBlank().Materials.Resolve("BK7").RefractiveIndex(550),s[1].CumulativeOpticalPathLength-s[0].CumulativeOpticalPathLength,10);
+        var s=trace.Branches.Single().Segments;
+        Assert.Equal(4,s[1].End.Z-s[0].End.Z,12);
+        Assert.Equal(4*Optic.CreateBlank().Materials.Resolve("BK7").RefractiveIndex(550),s[1].CumulativeOpticalPathLength-s[0].CumulativeOpticalPathLength,10);
         Assert.Throws<InvalidOperationException>(()=>doc.Remove(master.Id));
         Assert.Throws<InvalidOperationException>(()=>doc.RemoveObjects(new HashSet<Guid>{middle.Id}));
         Assert.Throws<InvalidDataException>(()=>doc.Replace(master.Id,master with{Parameters=((StandardLensParameters)master.Parameters) with{MaterialSourceId=target.Id}}));

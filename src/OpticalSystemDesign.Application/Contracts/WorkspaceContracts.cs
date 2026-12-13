@@ -37,7 +37,11 @@ public enum NonSequentialObjectKind
     LensArray,
     BooleanSolid,
     CylindricalSurface,
-    RectangularLensletArray
+    RectangularLensletArray,
+    SweptObject,
+    FreeformZ = 30,
+    DetectorVolume = 31,
+    SourceFile = 32
 }
 
 public enum NonSequentialSourceApertureShape
@@ -94,6 +98,9 @@ public abstract record NonSequentialObjectParameters
     public Core.NonSequential.NonSequentialWaveplate? Waveplate { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Core.NonSequential.NonSequentialGaussianScattering? GaussianScattering { get; init; }
+    public Core.NonSequential.NonSequentialAbgScattering? AbgScattering { get; init; }
+    public Core.NonSequential.NonSequentialImportanceSampling? ImportanceSampling { get; init; }
+    public bool ExportAsTriangles { get; init; }
     public Core.NonSequential.NonSequentialRuledGrating? Grating { get; init; }
     public Core.NonSequential.NonSequentialMeshCoatings? IdealCoatings { get; init; }
     public Core.NonSequential.NonSequentialLambertianSettings? LambertianSettings { get; init; }
@@ -176,10 +183,18 @@ public sealed record SourceEllipseParameters(
     double SourceX = 0,
     double SourceY = 0,
     double MinimumXHalfWidthMillimeters = 0,
-    double MinimumYHalfWidthMillimeters = 0) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
+    double MinimumYHalfWidthMillimeters = 0) : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount)
+{
+    public Core.NonSequential.HexagonalSourceArray? HexagonalArray { get; init; }
+}
 
 public sealed record SourceDiodeParameters(Core.NonSequential.DiodeAxis X, Core.NonSequential.DiodeAxis Y,
     double Astigmatism, double PowerWatts, int WavelengthNumber, int LayoutRayCount, int AnalysisRayCount)
+    : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
+
+public sealed record SourceFileParameters(Core.NonSequential.RayFileData Data, bool Randomize, double PowerWatts,
+    int WavelengthNumber, int LayoutRayCount, int AnalysisRayCount, double PrePropagation,
+    int Columns, int Rows, double PitchX, double PitchY)
     : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
 
 public sealed record SourceFilamentParameters(double LengthMillimeters, double RadiusMillimeters, double Turns,
@@ -247,11 +262,14 @@ public sealed record SourceVolumeCylinderParameters(
     : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount);
 
 public sealed record TorusSurfaceParameters(Core.NonSequential.TorusSurfaceParameters Surface) : NonSequentialObjectParameters;
+public sealed record FreeformZParameters(Core.NonSequential.FreeformZParameters Profile) : NonSequentialObjectParameters;
+public sealed record SweptObjectParameters(Core.NonSequential.SweptObjectParameters Sweep) : NonSequentialObjectParameters;
 public sealed record ConeShellParameters(Core.NonSequential.ConeShellParameters Shell) : NonSequentialObjectParameters;
 public sealed record MemsMirrorParameters(Core.NonSequential.MemsMirrorParameters Mirrors) : NonSequentialObjectParameters;
 public sealed record LensArrayParameters(Core.NonSequential.LensArrayParameters Array) : NonSequentialObjectParameters;
 public sealed record BooleanSolidParameters(Core.NonSequential.BooleanSolidParameters Solid) : NonSequentialObjectParameters;
 public sealed record CylindricalSurfaceParameters(Core.NonSequential.CylindricalSurfaceParameters Surface) : NonSequentialObjectParameters;
+public sealed record DetectorVolumeParameters(Core.NonSequential.DetectorVolumeParameters Volume) : NonSequentialObjectParameters;
 public sealed record RectangularLensletArrayParameters(Core.NonSequential.RectangularLensletArrayParameters Array) : NonSequentialObjectParameters;
 public sealed record ConicSurfaceParameters(Core.NonSequential.ConicSurfaceParameters Surface) : NonSequentialObjectParameters;
 
@@ -281,7 +299,11 @@ public sealed record BoxParameters(
     double HeightMillimeters,
     double LengthMillimeters,
     string Material,
-    NonSequentialSurfaceBehavior Behavior) : NonSequentialObjectParameters;
+    NonSequentialSurfaceBehavior Behavior) : NonSequentialObjectParameters
+{
+    public Core.NonSequential.NonSequentialRadialGradient? Gradient { get; init; }
+    public Core.NonSequential.NonSequentialSpectralCoating? SpectralCoating { get; init; }
+}
 
 public sealed record StandardLensParameters(
     double FrontRadiusMillimeters,
@@ -299,6 +321,10 @@ public sealed record StandardLensParameters(
     public double? BackMechanicalRadius { get; init; }
     public double InnerRadiusMillimeters { get; init; }
     public Guid? MaterialSourceId { get; init; }
+    public Core.NonSequential.NonSequentialRadialGradient? Gradient { get; init; }
+    public Core.NonSequential.NonSequentialGradium? Gradium { get; init; }
+    public bool CylinderBlockFaceNumbers { get; init; }
+    public Core.NonSequential.NonSequentialLayeredCoating? LayeredCoating { get; init; }
     public NonSequentialSurfaceBehavior Behavior { get; init; }
 }
 
@@ -314,6 +340,8 @@ public sealed record MeshObjectParameters(
     bool IsClosed,
     IReadOnlyList<string> Warnings) : NonSequentialObjectParameters
 {
+    public Core.NonSequential.NonSequentialRadialGradient? Gradient { get; init; }
+    public Core.NonSequential.NonSequentialStepDisplay? StepDisplay { get; init; }
 }
 
 public sealed record DetectorRectangleParameters(
@@ -332,7 +360,9 @@ public sealed record DetectorRectangleParameters(
     public int PsfWavelengthNumber { get; init; }
     public Core.NonSequential.NonSequentialDetectorMirroring Mirroring { get; init; }
     public bool RecordColor { get; init; }
+    public Core.NonSequential.NonSequentialSpectralRecording? SpectralRecording { get; init; }
     public int PolarizationComponent { get; init; }
+    public bool NativeDetectorFaceZero { get; init; }
     public double AngularXMinDegrees { get; init; } = -90;
     public double AngularXMaxDegrees { get; init; } = 90;
     public double AngularYMinDegrees { get; init; } = -90;
@@ -375,7 +405,8 @@ public sealed record BsdfImportOptions(BsdfImportSides Sides = BsdfImportSides.F
     double? AstmIncidentThetaDegrees = null, double? AstmLogInterpolationScalePerSteradian = null);
 public sealed record NonSequentialSurfaceBsdf(NonSequentialBsdfKind Kind, double Reflectance,
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] MeasuredBsdfDataDto? MeasuredData = null,
-    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] BsdfMaterialAxisDto? MaterialAxis = null);
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] BsdfMaterialAxisDto? MaterialAxis = null,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] int MirrorScatterRays = 0);
 
 public sealed record NonSequentialObjectRowDto(
     Guid Id,
@@ -416,7 +447,12 @@ public sealed record NonSequentialDocumentDto(
     IReadOnlyList<NonSequentialObjectRowDto> Objects,
     NonSequentialTraceSettings TraceSettings,
     Core.NonSequential.NonSequentialOrganization? Organization = null,
-    Core.FileIO.ZemaxNscSource? ZemaxSource = null);
+    Core.FileIO.ZemaxNscSource? ZemaxSource = null)
+{
+    public Core.FileIO.ZemaxNscOriginalDesign? OriginalDesign { get; init; }
+    public int TextConfigurationCount { get; init; } = 1;
+    public int ActiveTextConfigurationIndex { get; init; }
+}
 
 public sealed record NonSequentialObjectUpdateDto(
     Guid Id,
@@ -614,7 +650,8 @@ public enum NonSequentialDetectorDataType
     FieldReal,
     FieldImaginary,
     FieldMagnitude,
-    FieldPhase
+    FieldPhase,
+    VolumeAbsorption
 }
 
 public sealed record NonSequentialDetectorViewRequestDto(
@@ -626,7 +663,10 @@ public sealed record NonSequentialDetectorViewRequestDto(
     string? RayDatabasePath = null,
     string? CoherenceGroup = null,
     int CoherentMode = 0,
-    Core.NonSequential.NonSequentialFieldComponent FieldComponent = Core.NonSequential.NonSequentialFieldComponent.X);
+    Core.NonSequential.NonSequentialFieldComponent FieldComponent = Core.NonSequential.NonSequentialFieldComponent.X)
+{
+    public int VolumeSlice { get; init; }
+}
 
 public sealed record NonSequentialDetectorStatisticsDto(
     double TotalPowerWatts,

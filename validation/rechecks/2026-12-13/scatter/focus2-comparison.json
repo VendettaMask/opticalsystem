@@ -1,0 +1,54 @@
+{
+  "referenceSha256": "080e62169310b46927d7bd66b3186e4d979647d5546ad764823783b338460bc3",
+  "catalogSha256": "66f2ae9ec6cdbd5631a5405b8038b21d29c71761c14d4821c3629dd6ece7f2a1",
+  "reflectance": 0.9433159610260338,
+  "tis": 0.1422462597133879,
+  "nativeTis": 0.14224650982231932,
+  "difference": 2.5010893142662916e-07,
+  "quadrature512": [
+    0.8091396297848105,
+    0.10061370371830851
+  ],
+  "quadrature1024": [
+    0.8091396297848105,
+    0.10061370371905698
+  ],
+  "detectors": [
+    {
+      "objectNumber": 3,
+      "width": 1,
+      "height": 1,
+      "native": 0.8091230790768922,
+      "product": 0.8091394224986278,
+      "expectation": 0.8091396297848105,
+      "difference": 1.6343421735620645e-05,
+      "nativeMinusExpectation": -1.6550707918283614e-05,
+      "productMinusExpectation": -2.0728618266296905e-07,
+      "maximumPixelAbs": 1.6343421735620645e-05,
+      "x": 0,
+      "y": 0,
+      "nativeAtPeak": 0.8091230790768922,
+      "productAtPeak": 0.8091394224986278,
+      "meanAbs": 1.6343421735620645e-05,
+      "rms": 1.6343421735620645e-05
+    },
+    {
+      "objectNumber": 4,
+      "width": 120,
+      "height": 120,
+      "native": 0.1005747364714048,
+      "product": 0.10060417847235889,
+      "expectation": 0.10061370371905698,
+      "difference": 2.9442000954088554e-05,
+      "nativeMinusExpectation": -3.8967247652177406e-05,
+      "productMinusExpectation": -9.525246698088852e-06,
+      "maximumPixelAbs": 6.170724569065029e-06,
+      "x": 62,
+      "y": 59,
+      "nativeAtPeak": 9.975346760590544e-05,
+      "productAtPeak": 0.00010592419217497047,
+      "meanAbs": 3.880803588203616e-07,
+      "rms": 6.201536557403719e-07
+    }
+  ]
+}

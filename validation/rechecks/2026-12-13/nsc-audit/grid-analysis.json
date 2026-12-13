@@ -1,0 +1,6019 @@
+{
+  "106": {
+    "id": 106,
+    "file": "Sources/sobol sampling.ZMX",
+    "sha": "139392F5D2E2F7A89623C03D78FC5D65485B894277CBF5F7438EA680DC9A23E8",
+    "unit": "W",
+    "editObjective": 2,
+    "x": 0.01,
+    "nominal": 200000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 4,
+          "analysis": 200000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 2.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 200000,
+          "rays": 200000,
+          "segments": 200000,
+          "branches": 200000,
+          "termination": {
+            "DetectorHit": 200000
+          },
+          "digest": "845C6DE71024C9D4EA221F58889B609A645C4ABA0615A4F64A40A4E7405FF70E",
+          "EnergyBalance": {
+            "SourcePowerWatts": 2,
+            "DetectorPowerWatts": 2,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 2
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "2": {
+            "hitsLocal": 100000,
+            "local": 1.0000000000000173,
+            "zos": 1.0000000000000009,
+            "difference": 1.6431300764452317e-14,
+            "pixels": 10000,
+            "peak": 0.00021000000000000006,
+            "mae": 3.0126000000000003e-05,
+            "peakCol": 46,
+            "peakRow": 64,
+            "above1e12W": 6841
+          },
+          "4": {
+            "hitsLocal": 100000,
+            "local": 1.0000000000000198,
+            "zos": 1.000000000000003,
+            "difference": 1.6653345369377348e-14,
+            "pixels": 10000,
+            "peak": 0.00012,
+            "mae": 1.2784000000000002e-05,
+            "peakCol": 31,
+            "peakRow": 67,
+            "above1e12W": 6066
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 4,
+          "analysis": 200000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 2.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 200000,
+          "rays": 200000,
+          "segments": 200000,
+          "branches": 200000,
+          "termination": {
+            "DetectorHit": 200000
+          },
+          "digest": "845C6DE71024C9D4EA221F58889B609A645C4ABA0615A4F64A40A4E7405FF70E",
+          "EnergyBalance": {
+            "SourcePowerWatts": 2,
+            "DetectorPowerWatts": 2,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 2
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "2": {
+            "hitsLocal": 100000,
+            "local": 1.0000000000000173,
+            "zos": 1.0000000000000004,
+            "difference": 1.687538997430238e-14,
+            "pixels": 10000,
+            "peak": 0.00023000000000000003,
+            "mae": 3.0496000000000008e-05,
+            "peakCol": 62,
+            "peakRow": 85,
+            "above1e12W": 6853
+          },
+          "4": {
+            "hitsLocal": 100000,
+            "local": 1.0000000000000198,
+            "zos": 1.000000000000003,
+            "difference": 1.6653345369377348e-14,
+            "pixels": 10000,
+            "peak": 0.00012,
+            "mae": 1.2784000000000002e-05,
+            "peakCol": 31,
+            "peakRow": 67,
+            "above1e12W": 6066
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 4,
+          "analysis": 200000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 2.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 200000,
+          "rays": 200000,
+          "segments": 200000,
+          "branches": 200000,
+          "termination": {
+            "DetectorHit": 200000
+          },
+          "digest": "B00AB438E73199D7C0D8863027D994E8786E103D617E7A8D798FC9EC21ECE547",
+          "EnergyBalance": {
+            "SourcePowerWatts": 2,
+            "DetectorPowerWatts": 2,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 2
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "2": {
+            "hitsLocal": 100000,
+            "local": 1.000000000000019,
+            "zos": 1.000000000000002,
+            "difference": 1.709743457922741e-14,
+            "pixels": 10000,
+            "peak": 0.00022000000000000006,
+            "mae": 3.0322000000000005e-05,
+            "peakCol": 20,
+            "peakRow": 19,
+            "above1e12W": 6818
+          },
+          "4": {
+            "hitsLocal": 100000,
+            "local": 1.0000000000000198,
+            "zos": 1.000000000000003,
+            "difference": 1.6653345369377348e-14,
+            "pixels": 10000,
+            "peak": 0.00012,
+            "mae": 1.2784000000000002e-05,
+            "peakCol": 31,
+            "peakRow": 67,
+            "above1e12W": 6066
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 4,
+          "analysis": 200000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 2.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 200000,
+          "rays": 200000,
+          "segments": 200000,
+          "branches": 200000,
+          "termination": {
+            "DetectorHit": 200000
+          },
+          "digest": "B00AB438E73199D7C0D8863027D994E8786E103D617E7A8D798FC9EC21ECE547",
+          "EnergyBalance": {
+            "SourcePowerWatts": 2,
+            "DetectorPowerWatts": 2,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 2
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "2": {
+            "hitsLocal": 100000,
+            "local": 1.000000000000019,
+            "zos": 1.0000000000000018,
+            "difference": 1.7319479184152442e-14,
+            "pixels": 10000,
+            "peak": 0.00024000000000000014,
+            "mae": 3.047e-05,
+            "peakCol": 44,
+            "peakRow": 32,
+            "above1e12W": 6807
+          },
+          "4": {
+            "hitsLocal": 100000,
+            "local": 1.0000000000000198,
+            "zos": 1.000000000000003,
+            "difference": 1.6653345369377348e-14,
+            "pixels": 10000,
+            "peak": 0.00012,
+            "mae": 1.2784000000000002e-05,
+            "peakCol": 31,
+            "peakRow": 67,
+            "above1e12W": 6066
+          }
+        }
+      }
+    },
+    "diagnostic": {}
+  },
+  "24": {
+    "id": 24,
+    "file": "Fibers/Light pipe.ZMX",
+    "sha": "BD4D232E0C8F69BC7929B24B8A74224B695F94D7CF0DE72B701EADF86CDF2D65",
+    "unit": "W",
+    "editObjective": 1,
+    "x": -49.49,
+    "nominal": 50000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": -49.5,
+          "count": 5,
+          "analysis": 50000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0002,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -49.5,
+          "expected": 50000,
+          "rays": 50000,
+          "segments": 676797,
+          "branches": 50000,
+          "termination": {
+            "DetectorHit": 47163,
+            "Escaped": 2835,
+            "MaximumSegments": 2
+          },
+          "digest": "42292BBE0DE2A2F9955315FBB797EF49A5EACFE6A1540D06964DA0436C7B05E5",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.9432600000000001,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.05670000000000001,
+            "TruncatedPowerWatts": 4e-05,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 47163,
+            "local": 0.9432600000000001,
+            "zos": 0.0012200000000000002,
+            "difference": 0.9420400000000001,
+            "pixels": 2500,
+            "peak": 0.0021600000000000044,
+            "mae": 0.00037681600000000025,
+            "peakCol": 17,
+            "peakRow": 2,
+            "above1e12W": 1990
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": -49.5,
+          "count": 5,
+          "analysis": 50000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 6.000000000000001e-05,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -49.5,
+          "expected": 50000,
+          "rays": 50000,
+          "segments": 676797,
+          "branches": 50000,
+          "termination": {
+            "DetectorHit": 47163,
+            "Escaped": 2835,
+            "MaximumSegments": 2
+          },
+          "digest": "42292BBE0DE2A2F9955315FBB797EF49A5EACFE6A1540D06964DA0436C7B05E5",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.9432600000000001,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.05670000000000001,
+            "TruncatedPowerWatts": 4e-05,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 47163,
+            "local": 0.9432600000000001,
+            "zos": 0.00048000000000000007,
+            "difference": 0.9427800000000001,
+            "pixels": 2500,
+            "peak": 0.0021600000000000044,
+            "mae": 0.00037711200000000036,
+            "peakCol": 17,
+            "peakRow": 2,
+            "above1e12W": 1990
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": -49.49,
+          "count": 5,
+          "analysis": 50000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 6.000000000000001e-05,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -49.49,
+          "expected": 50000,
+          "rays": 50000,
+          "segments": 726796,
+          "branches": 50000,
+          "termination": {
+            "Escaped": 2821,
+            "DetectorHit": 47179
+          },
+          "digest": "450D379F9ECC89A47BC4AD17725E156653B41D629E00D9449B7A2603860DDEB6",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.9435800000000001,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.056420000000000005,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 47179,
+            "local": 0.9435800000000003,
+            "zos": 0.00076,
+            "difference": 0.9428200000000003,
+            "pixels": 2500,
+            "peak": 0.0018400000000000035,
+            "mae": 0.0003771280000000003,
+            "peakCol": 14,
+            "peakRow": 6,
+            "above1e12W": 1991
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": -49.49,
+          "count": 5,
+          "analysis": 50000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 2e-05,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -49.49,
+          "expected": 50000,
+          "rays": 50000,
+          "segments": 726796,
+          "branches": 50000,
+          "termination": {
+            "Escaped": 2821,
+            "DetectorHit": 47179
+          },
+          "digest": "450D379F9ECC89A47BC4AD17725E156653B41D629E00D9449B7A2603860DDEB6",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.9435800000000001,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.056420000000000005,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 47179,
+            "local": 0.9435800000000003,
+            "zos": 6.000000000000001e-05,
+            "difference": 0.9435200000000004,
+            "pixels": 2500,
+            "peak": 0.0018400000000000035,
+            "mae": 0.0003774080000000003,
+            "peakCol": 14,
+            "peakRow": 6,
+            "above1e12W": 1991
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "original": {
+        "native": {
+          "x": -49.5,
+          "count": 5,
+          "analysis": 50000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.07260000000000008,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -49.5,
+          "expected": 50000,
+          "rays": 50000,
+          "segments": 676797,
+          "branches": 50000,
+          "termination": {
+            "DetectorHit": 47163,
+            "Escaped": 2835,
+            "MaximumSegments": 2
+          },
+          "digest": "42292BBE0DE2A2F9955315FBB797EF49A5EACFE6A1540D06964DA0436C7B05E5",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.9432600000000001,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.05670000000000001,
+            "TruncatedPowerWatts": 4e-05,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 47163,
+            "local": 0.9432600000000001,
+            "zos": 0.9271600000000008,
+            "difference": 0.016099999999999337,
+            "pixels": 2500,
+            "peak": 0.0012000000000000038,
+            "mae": 8.836000000000012e-05,
+            "peakCol": 17,
+            "peakRow": 2,
+            "above1e12W": 1875
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": -49.5,
+          "count": 5,
+          "analysis": 50000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.07406000000000008,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -49.5,
+          "expected": 50000,
+          "rays": 50000,
+          "segments": 676797,
+          "branches": 50000,
+          "termination": {
+            "DetectorHit": 47163,
+            "Escaped": 2835,
+            "MaximumSegments": 2
+          },
+          "digest": "42292BBE0DE2A2F9955315FBB797EF49A5EACFE6A1540D06964DA0436C7B05E5",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.9432600000000001,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.05670000000000001,
+            "TruncatedPowerWatts": 4e-05,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 47163,
+            "local": 0.9432600000000001,
+            "zos": 0.9255600000000007,
+            "difference": 0.017699999999999383,
+            "pixels": 2500,
+            "peak": 0.000900000000000003,
+            "mae": 8.912800000000013e-05,
+            "peakCol": 17,
+            "peakRow": 2,
+            "above1e12W": 1892
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": -49.49,
+          "count": 5,
+          "analysis": 50000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.07274000000000008,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -49.49,
+          "expected": 50000,
+          "rays": 50000,
+          "segments": 726796,
+          "branches": 50000,
+          "termination": {
+            "Escaped": 2821,
+            "DetectorHit": 47179
+          },
+          "digest": "450D379F9ECC89A47BC4AD17725E156653B41D629E00D9449B7A2603860DDEB6",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.9435800000000001,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.056420000000000005,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 47179,
+            "local": 0.9435800000000003,
+            "zos": 0.9258800000000007,
+            "difference": 0.017699999999999605,
+            "pixels": 2500,
+            "peak": 0.0007400000000000023,
+            "mae": 8.724000000000013e-05,
+            "peakCol": 17,
+            "peakRow": 48,
+            "above1e12W": 1897
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": -49.49,
+          "count": 5,
+          "analysis": 50000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0699600000000001,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -49.49,
+          "expected": 50000,
+          "rays": 50000,
+          "segments": 726796,
+          "branches": 50000,
+          "termination": {
+            "Escaped": 2821,
+            "DetectorHit": 47179
+          },
+          "digest": "450D379F9ECC89A47BC4AD17725E156653B41D629E00D9449B7A2603860DDEB6",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.9435800000000001,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.056420000000000005,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 47179,
+            "local": 0.9435800000000003,
+            "zos": 0.929160000000001,
+            "difference": 0.014419999999999322,
+            "pixels": 2500,
+            "peak": 0.000740000000000002,
+            "mae": 8.711200000000012e-05,
+            "peakCol": 12,
+            "peakRow": 22,
+            "above1e12W": 1880
+          }
+        }
+      }
+    }
+  },
+  "40": {
+    "id": 40,
+    "file": "Geometry Creation/Ring Array Example 1- Fly's Eye Array.ZMX",
+    "sha": "2B053A13ECD3FFFF3B6977CFE487CC1494241FDB4E97B0583BD7912325B5E3DA",
+    "unit": "W",
+    "editObjective": 2,
+    "x": 0.01,
+    "nominal": 100000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 100000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-05,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 100000,
+          "rays": 100000,
+          "segments": 445032,
+          "branches": 100000,
+          "termination": {
+            "Escaped": 99997,
+            "MaximumSegments": 3
+          },
+          "digest": "B047345C9D6C6CB1FD9A7AB643C7E7B52D53E666360D4FE385CCE237C6D952A7",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.9999700000000001,
+            "TruncatedPowerWatts": 3.0000000000000004e-05,
+            "AccountedPowerWatts": 1.0000000000000002
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 99731,
+            "local": 0.99731,
+            "zos": 0.050069999999999976,
+            "difference": 0.9472400000000001,
+            "pixels": 22801,
+            "peak": 0.031208573383154373,
+            "mae": 4.1934141408492014e-05,
+            "peakCol": 75,
+            "peakRow": 75,
+            "above1e12W": 1251
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 100000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-05,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 100000,
+          "rays": 100000,
+          "segments": 445032,
+          "branches": 100000,
+          "termination": {
+            "Escaped": 99997,
+            "MaximumSegments": 3
+          },
+          "digest": "B047345C9D6C6CB1FD9A7AB643C7E7B52D53E666360D4FE385CCE237C6D952A7",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.9999700000000001,
+            "TruncatedPowerWatts": 3.0000000000000004e-05,
+            "AccountedPowerWatts": 1.0000000000000002
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 99731,
+            "local": 0.99731,
+            "zos": 0.30425000000000013,
+            "difference": 0.6930599999999999,
+            "pixels": 22801,
+            "peak": 0.022993480243487144,
+            "mae": 3.27857164062264e-05,
+            "peakCol": 75,
+            "peakRow": 75,
+            "above1e12W": 1655
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 100000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-05,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 100000,
+          "rays": 100000,
+          "segments": 444987,
+          "branches": 100000,
+          "termination": {
+            "Escaped": 100000
+          },
+          "digest": "2022CD18747683C1D5FA76739A4EB85E0C7DBEF985F134046B76915837E6A806",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 1,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 99732,
+            "local": 0.9973199999999999,
+            "zos": 0.11689000000000002,
+            "difference": 0.8804299999999998,
+            "pixels": 22801,
+            "peak": 0.02602147731168797,
+            "mae": 3.9538227533969625e-05,
+            "peakCol": 75,
+            "peakRow": 75,
+            "above1e12W": 1479
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 100000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-05,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 100000,
+          "rays": 100000,
+          "segments": 444987,
+          "branches": 100000,
+          "termination": {
+            "Escaped": 100000
+          },
+          "digest": "2022CD18747683C1D5FA76739A4EB85E0C7DBEF985F134046B76915837E6A806",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 1,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 99732,
+            "local": 0.9973199999999999,
+            "zos": 0.023959999999999988,
+            "difference": 0.9733599999999999,
+            "pixels": 22801,
+            "peak": 0.028591470108330925,
+            "mae": 4.2887968514438074e-05,
+            "peakCol": 75,
+            "peakRow": 75,
+            "above1e12W": 1000
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 100000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 3.0000000000000004e-05,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 100000,
+          "rays": 100000,
+          "segments": 445032,
+          "branches": 100000,
+          "termination": {
+            "Escaped": 99997,
+            "MaximumSegments": 3
+          },
+          "digest": "B047345C9D6C6CB1FD9A7AB643C7E7B52D53E666360D4FE385CCE237C6D952A7",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.9999700000000001,
+            "TruncatedPowerWatts": 3.0000000000000004e-05,
+            "AccountedPowerWatts": 1.0000000000000002
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 99731,
+            "local": 0.99731,
+            "zos": 0.9865499999999997,
+            "difference": 0.010760000000000325,
+            "pixels": 22801,
+            "peak": 0.010678681363416497,
+            "mae": 9.46813699501672e-06,
+            "peakCol": 91,
+            "peakRow": 102,
+            "above1e12W": 1915
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 100000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 4e-05,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 100000,
+          "rays": 100000,
+          "segments": 445032,
+          "branches": 100000,
+          "termination": {
+            "Escaped": 99997,
+            "MaximumSegments": 3
+          },
+          "digest": "B047345C9D6C6CB1FD9A7AB643C7E7B52D53E666360D4FE385CCE237C6D952A7",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.9999700000000001,
+            "TruncatedPowerWatts": 3.0000000000000004e-05,
+            "AccountedPowerWatts": 1.0000000000000002
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 99731,
+            "local": 0.99731,
+            "zos": 0.9872999999999998,
+            "difference": 0.010010000000000185,
+            "pixels": 22801,
+            "peak": 0.010351251260262217,
+            "mae": 9.565185528664098e-06,
+            "peakCol": 91,
+            "peakRow": 102,
+            "above1e12W": 1903
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 100000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 3.0000000000000004e-05,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 100000,
+          "rays": 100000,
+          "segments": 444987,
+          "branches": 100000,
+          "termination": {
+            "Escaped": 100000
+          },
+          "digest": "2022CD18747683C1D5FA76739A4EB85E0C7DBEF985F134046B76915837E6A806",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 1,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 99732,
+            "local": 0.9973199999999999,
+            "zos": 0.9876800000000006,
+            "difference": 0.009639999999999316,
+            "pixels": 22801,
+            "peak": 0.00997516593698979,
+            "mae": 9.30793308885821e-06,
+            "peakCol": 91,
+            "peakRow": 102,
+            "above1e12W": 1884
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 100000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 2e-05,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 100000,
+          "rays": 100000,
+          "segments": 444987,
+          "branches": 100000,
+          "termination": {
+            "Escaped": 100000
+          },
+          "digest": "2022CD18747683C1D5FA76739A4EB85E0C7DBEF985F134046B76915837E6A806",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 1,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 99732,
+            "local": 0.9973199999999999,
+            "zos": 0.9862899999999999,
+            "difference": 0.011029999999999984,
+            "pixels": 22801,
+            "peak": 0.009876197308440493,
+            "mae": 9.212827225288238e-06,
+            "peakCol": 91,
+            "peakRow": 102,
+            "above1e12W": 1909
+          }
+        }
+      }
+    }
+  },
+  "49": {
+    "id": 49,
+    "file": "Miscellaneous/Cones.zmx",
+    "sha": "EF7AD940EF7FF24F6C5A5CAD9D436ABBB8B37979F6D7945ECDDF758D8C1B96F2",
+    "unit": "W",
+    "editObjective": 4,
+    "x": 0.01,
+    "nominal": 52000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 17,
+          "analysis": 52000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.001,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 52000,
+          "rays": 52000,
+          "segments": 1970448,
+          "branches": 52000,
+          "termination": {
+            "DetectorHit": 46465,
+            "MaximumSegments": 4150,
+            "Escaped": 1385
+          },
+          "digest": "E4E8AFD55BBAEE1E9CABEC75679F1D67D63C688ADD005A9BAFCE4713AE421A02",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 2.74818,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.0816,
+            "TruncatedPowerWatts": 0.17022,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "16": {
+            "hitsLocal": 46465,
+            "local": 2.748180000000027,
+            "zos": 0.018999999999999996,
+            "difference": 2.729180000000027,
+            "pixels": 10000,
+            "peak": 0.06758000000000022,
+            "mae": 0.00027350999999999965,
+            "peakCol": 50,
+            "peakRow": 49,
+            "above1e12W": 4255
+          },
+          "17": {
+            "hitsLocal": 459,
+            "local": 0.03857999999999994,
+            "zos": 0.0009999999999999998,
+            "difference": 0.03757999999999994,
+            "pixels": 10000,
+            "peak": 0.00502,
+            "mae": 3.954000000000001e-06,
+            "peakCol": 49,
+            "peakRow": 49,
+            "above1e12W": 141
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 17,
+          "analysis": 52000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.002,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 52000,
+          "rays": 52000,
+          "segments": 1970448,
+          "branches": 52000,
+          "termination": {
+            "DetectorHit": 46465,
+            "MaximumSegments": 4150,
+            "Escaped": 1385
+          },
+          "digest": "E4E8AFD55BBAEE1E9CABEC75679F1D67D63C688ADD005A9BAFCE4713AE421A02",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 2.74818,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.0816,
+            "TruncatedPowerWatts": 0.17022,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "16": {
+            "hitsLocal": 46465,
+            "local": 2.748180000000027,
+            "zos": 0.018999999999999996,
+            "difference": 2.729180000000027,
+            "pixels": 10000,
+            "peak": 0.06758000000000022,
+            "mae": 0.00027384999999999964,
+            "peakCol": 50,
+            "peakRow": 49,
+            "above1e12W": 4257
+          },
+          "17": {
+            "hitsLocal": 459,
+            "local": 0.03857999999999994,
+            "zos": 0.0009999999999999998,
+            "difference": 0.03757999999999994,
+            "pixels": 10000,
+            "peak": 0.00502,
+            "mae": 3.9420000000000005e-06,
+            "peakCol": 49,
+            "peakRow": 49,
+            "above1e12W": 141
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 17,
+          "analysis": 52000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.001,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 52000,
+          "rays": 52000,
+          "segments": 1967361,
+          "branches": 52000,
+          "termination": {
+            "DetectorHit": 46384,
+            "MaximumSegments": 4119,
+            "Escaped": 1497
+          },
+          "digest": "007B4234666F92643E0F4C4C502BF45D86298935EFB7DDC492301E6160347427",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 2.73774,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.08874,
+            "TruncatedPowerWatts": 0.17352,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "16": {
+            "hitsLocal": 46384,
+            "local": 2.7377400000000365,
+            "zos": 0.017999999999999995,
+            "difference": 2.7197400000000367,
+            "pixels": 10000,
+            "peak": 0.06958000000000023,
+            "mae": 0.0002728299999999997,
+            "peakCol": 50,
+            "peakRow": 49,
+            "above1e12W": 4259
+          },
+          "17": {
+            "hitsLocal": 463,
+            "local": 0.03767999999999995,
+            "zos": 0.0,
+            "difference": 0.03767999999999995,
+            "pixels": 10000,
+            "peak": 0.00406,
+            "mae": 3.7680000000000006e-06,
+            "peakCol": 49,
+            "peakRow": 49,
+            "above1e12W": 141
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 17,
+          "analysis": 52000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.001,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 52000,
+          "rays": 52000,
+          "segments": 1967361,
+          "branches": 52000,
+          "termination": {
+            "DetectorHit": 46384,
+            "MaximumSegments": 4119,
+            "Escaped": 1497
+          },
+          "digest": "007B4234666F92643E0F4C4C502BF45D86298935EFB7DDC492301E6160347427",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 2.73774,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.08874,
+            "TruncatedPowerWatts": 0.17352,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "16": {
+            "hitsLocal": 46384,
+            "local": 2.7377400000000365,
+            "zos": 0.009999999999999998,
+            "difference": 2.7277400000000367,
+            "pixels": 10000,
+            "peak": 0.06958000000000023,
+            "mae": 0.00027323399999999964,
+            "peakCol": 50,
+            "peakRow": 49,
+            "above1e12W": 4258
+          },
+          "17": {
+            "hitsLocal": 463,
+            "local": 0.03767999999999995,
+            "zos": 0.0,
+            "difference": 0.03767999999999995,
+            "pixels": 10000,
+            "peak": 0.00406,
+            "mae": 3.7680000000000006e-06,
+            "peakCol": 49,
+            "peakRow": 49,
+            "above1e12W": 141
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 17,
+          "analysis": 52000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.16674000000000022,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 52000,
+          "rays": 52000,
+          "segments": 1970448,
+          "branches": 52000,
+          "termination": {
+            "DetectorHit": 46465,
+            "MaximumSegments": 4150,
+            "Escaped": 1385
+          },
+          "digest": "E4E8AFD55BBAEE1E9CABEC75679F1D67D63C688ADD005A9BAFCE4713AE421A02",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 2.74818,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.0816,
+            "TruncatedPowerWatts": 0.17022,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "16": {
+            "hitsLocal": 46465,
+            "local": 2.748180000000027,
+            "zos": 2.749440000000024,
+            "difference": -0.0012599999999967082,
+            "pixels": 10000,
+            "peak": 0.011900000000000003,
+            "mae": 0.00016823399999999983,
+            "peakCol": 48,
+            "peakRow": 49,
+            "above1e12W": 4934
+          },
+          "17": {
+            "hitsLocal": 459,
+            "local": 0.03857999999999994,
+            "zos": 0.03797999999999999,
+            "difference": 0.0005999999999999478,
+            "pixels": 10000,
+            "peak": 0.004,
+            "mae": 4.828e-06,
+            "peakCol": 49,
+            "peakRow": 49,
+            "above1e12W": 131
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 17,
+          "analysis": 52000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.1386200000000002,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 52000,
+          "rays": 52000,
+          "segments": 1970448,
+          "branches": 52000,
+          "termination": {
+            "DetectorHit": 46465,
+            "MaximumSegments": 4150,
+            "Escaped": 1385
+          },
+          "digest": "E4E8AFD55BBAEE1E9CABEC75679F1D67D63C688ADD005A9BAFCE4713AE421A02",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 2.74818,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.0816,
+            "TruncatedPowerWatts": 0.17022,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "16": {
+            "hitsLocal": 46465,
+            "local": 2.748180000000027,
+            "zos": 2.7833000000000236,
+            "difference": -0.03511999999999649,
+            "pixels": 10000,
+            "peak": 0.0147800000000003,
+            "mae": 0.00017303599999999976,
+            "peakCol": 49,
+            "peakRow": 50,
+            "above1e12W": 4869
+          },
+          "17": {
+            "hitsLocal": 459,
+            "local": 0.03857999999999994,
+            "zos": 0.03222,
+            "difference": 0.006359999999999942,
+            "pixels": 10000,
+            "peak": 0.0030200000000000005,
+            "mae": 4.204000000000001e-06,
+            "peakCol": 49,
+            "peakRow": 49,
+            "above1e12W": 142
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 17,
+          "analysis": 52000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.1776600000000002,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 52000,
+          "rays": 52000,
+          "segments": 1967361,
+          "branches": 52000,
+          "termination": {
+            "DetectorHit": 46384,
+            "MaximumSegments": 4119,
+            "Escaped": 1497
+          },
+          "digest": "007B4234666F92643E0F4C4C502BF45D86298935EFB7DDC492301E6160347427",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 2.73774,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.08874,
+            "TruncatedPowerWatts": 0.17352,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "16": {
+            "hitsLocal": 46384,
+            "local": 2.7377400000000365,
+            "zos": 2.751500000000024,
+            "difference": -0.01375999999998756,
+            "pixels": 10000,
+            "peak": 0.017999999999999988,
+            "mae": 0.00016917999999999976,
+            "peakCol": 49,
+            "peakRow": 49,
+            "above1e12W": 5042
+          },
+          "17": {
+            "hitsLocal": 463,
+            "local": 0.03767999999999995,
+            "zos": 0.030120000000000004,
+            "difference": 0.007559999999999945,
+            "pixels": 10000,
+            "peak": 0.00302,
+            "mae": 4.408000000000001e-06,
+            "peakCol": 49,
+            "peakRow": 49,
+            "above1e12W": 142
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 17,
+          "analysis": 52000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.16416000000000014,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 52000,
+          "rays": 52000,
+          "segments": 1967361,
+          "branches": 52000,
+          "termination": {
+            "DetectorHit": 46384,
+            "MaximumSegments": 4119,
+            "Escaped": 1497
+          },
+          "digest": "007B4234666F92643E0F4C4C502BF45D86298935EFB7DDC492301E6160347427",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 2.73774,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.08874,
+            "TruncatedPowerWatts": 0.17352,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "16": {
+            "hitsLocal": 46384,
+            "local": 2.7377400000000365,
+            "zos": 2.7584400000000255,
+            "difference": -0.02069999999998906,
+            "pixels": 10000,
+            "peak": 0.017140000000000225,
+            "mae": 0.00016771799999999983,
+            "peakCol": 50,
+            "peakRow": 49,
+            "above1e12W": 4963
+          },
+          "17": {
+            "hitsLocal": 463,
+            "local": 0.03767999999999995,
+            "zos": 0.03319999999999999,
+            "difference": 0.004479999999999956,
+            "pixels": 10000,
+            "peak": 0.00304,
+            "mae": 3.2119999999999995e-06,
+            "peakCol": 49,
+            "peakRow": 49,
+            "above1e12W": 136
+          }
+        }
+      }
+    }
+  },
+  "6": {
+    "id": 6,
+    "file": "Coherence Interference and Diffraction/Interference Example 2- A Mach-Zehnder Interferometer.ZMX",
+    "sha": "E5BF738CE5C176FE3C5F965AA937F0270288FAC8D599690E0CBA710A37DE3A20",
+    "unit": "W",
+    "editObjective": 2,
+    "x": 0.01,
+    "nominal": 150000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 9,
+          "analysis": 150000,
+          "split": true,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.13484404815033613,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 150000,
+          "rays": 150000,
+          "segments": 16350000,
+          "branches": 2550000,
+          "termination": {
+            "Split": 1950000,
+            "DetectorHit": 300000,
+            "Escaped": 300000
+          },
+          "digest": "9E6C222ECAD838E9B154ABBB7481E7AC3A5C8E4167455B247259BE746208BAFF",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.4068745165680867,
+            "AbsorbedPowerWatts": 0.0719308220199922,
+            "EscapedPowerWatts": 0.38635061311717295,
+            "TruncatedPowerWatts": 0.1348440482947513,
+            "BelowMinimumIntensityWatts": 0.1348440482947513,
+            "AccountedPowerWatts": 1.000000000000003
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "9": {
+            "hitsLocal": 300000,
+            "local": 0.4068745165680846,
+            "zos": 0.4068745159539436,
+            "difference": 6.141410158200244e-10,
+            "pixels": 250000,
+            "peak": 4.744355964330574e-06,
+            "mae": 4.22908847441027e-07,
+            "peakCol": 225,
+            "peakRow": 103,
+            "above1e12W": 121262
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 9,
+          "analysis": 150000,
+          "split": true,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.1348440481503361,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 150000,
+          "rays": 150000,
+          "segments": 16350000,
+          "branches": 2550000,
+          "termination": {
+            "Split": 1950000,
+            "DetectorHit": 300000,
+            "Escaped": 300000
+          },
+          "digest": "9E6C222ECAD838E9B154ABBB7481E7AC3A5C8E4167455B247259BE746208BAFF",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.4068745165680867,
+            "AbsorbedPowerWatts": 0.0719308220199922,
+            "EscapedPowerWatts": 0.38635061311717295,
+            "TruncatedPowerWatts": 0.1348440482947513,
+            "BelowMinimumIntensityWatts": 0.1348440482947513,
+            "AccountedPowerWatts": 1.000000000000003
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "9": {
+            "hitsLocal": 300000,
+            "local": 0.4068745165680846,
+            "zos": 0.4068745159539436,
+            "difference": 6.141410158200244e-10,
+            "pixels": 250000,
+            "peak": 4.744355964330574e-06,
+            "mae": 4.22908847441027e-07,
+            "peakCol": 225,
+            "peakRow": 103,
+            "above1e12W": 121262
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 9,
+          "analysis": 150000,
+          "split": true,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.13484412776218585,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 150000,
+          "rays": 150000,
+          "segments": 16350000,
+          "branches": 2550000,
+          "termination": {
+            "Split": 1950000,
+            "DetectorHit": 300000,
+            "Escaped": 300000
+          },
+          "digest": "E7314EBE8281A5CB574B7072A225065EA993AA45EB4CB6C65CA9115EB0EA569C",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.406874479065242,
+            "AbsorbedPowerWatts": 0.0719308155401634,
+            "EscapedPowerWatts": 0.3863505774878806,
+            "TruncatedPowerWatts": 0.13484412790671688,
+            "BelowMinimumIntensityWatts": 0.13484412790671688,
+            "AccountedPowerWatts": 1.0000000000000029
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "9": {
+            "hitsLocal": 300000,
+            "local": 0.40687447906524116,
+            "zos": 0.4068744784496918,
+            "difference": 6.155493337267615e-10,
+            "pixels": 250000,
+            "peak": 4.904845051442115e-06,
+            "mae": 4.2473820000767127e-07,
+            "peakCol": 343,
+            "peakRow": 178,
+            "above1e12W": 121275
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 9,
+          "analysis": 150000,
+          "split": true,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.13484412776218588,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 150000,
+          "rays": 150000,
+          "segments": 16350000,
+          "branches": 2550000,
+          "termination": {
+            "Split": 1950000,
+            "DetectorHit": 300000,
+            "Escaped": 300000
+          },
+          "digest": "E7314EBE8281A5CB574B7072A225065EA993AA45EB4CB6C65CA9115EB0EA569C",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.406874479065242,
+            "AbsorbedPowerWatts": 0.0719308155401634,
+            "EscapedPowerWatts": 0.3863505774878806,
+            "TruncatedPowerWatts": 0.13484412790671688,
+            "BelowMinimumIntensityWatts": 0.13484412790671688,
+            "AccountedPowerWatts": 1.0000000000000029
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "9": {
+            "hitsLocal": 300000,
+            "local": 0.40687447906524116,
+            "zos": 0.4068744784496918,
+            "difference": 6.155493337267615e-10,
+            "pixels": 250000,
+            "peak": 4.904845051442115e-06,
+            "mae": 4.2473820000767127e-07,
+            "peakCol": 343,
+            "peakRow": 178,
+            "above1e12W": 121275
+          }
+        }
+      }
+    },
+    "diagnostic": {}
+  },
+  "100": {
+    "id": 100,
+    "file": "Sources/Array of diodes.ZMX",
+    "sha": "417A819384B27C8591ED8C4ED93C724BAF3166E9907A4B225C8E3D04F25E057A",
+    "unit": "W",
+    "editObjective": 2,
+    "x": 0.01,
+    "nominal": 1000000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 2,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 999607,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 999607,
+            "Escaped": 393
+          },
+          "digest": "F2301F4037217ECD39C935A7AF4421CEE165F4746DDE4F07D9AF2FE9415DBD04",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.9996069999999999,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.00039299999999999996,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 0.9999999999999999
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "2": {
+            "hitsLocal": 999607,
+            "local": 0.9996069999999879,
+            "zos": 0.9995610000000092,
+            "difference": 4.599999997867421e-05,
+            "pixels": 22500,
+            "peak": 0.00010099999999999736,
+            "mae": 4.106755555555582e-06,
+            "peakCol": 14,
+            "peakRow": 42,
+            "above1e12W": 11364
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 2,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 999607,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 999607,
+            "Escaped": 393
+          },
+          "digest": "F2301F4037217ECD39C935A7AF4421CEE165F4746DDE4F07D9AF2FE9415DBD04",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.9996069999999999,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.00039299999999999996,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 0.9999999999999999
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "2": {
+            "hitsLocal": 999607,
+            "local": 0.9996069999999879,
+            "zos": 0.9995920000000091,
+            "difference": 1.4999999978781986e-05,
+            "pixels": 22500,
+            "peak": 9.299999999999662e-05,
+            "mae": 4.097555555555573e-06,
+            "peakCol": 135,
+            "peakRow": 76,
+            "above1e12W": 11315
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 2,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 999607,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 999607,
+            "Escaped": 393
+          },
+          "digest": "F251C1C62BAC1DDC9E2BF040F6DB191C3F4A69ED539FB93EBDCA556B3521731E",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.9996069999999999,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.00039299999999999996,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 0.9999999999999999
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "2": {
+            "hitsLocal": 999607,
+            "local": 0.9996069999999806,
+            "zos": 0.9995900000000074,
+            "difference": 1.699999997317736e-05,
+            "pixels": 22500,
+            "peak": 9.800000000000488e-05,
+            "mae": 4.135866666666686e-06,
+            "peakCol": 13,
+            "peakRow": 43,
+            "above1e12W": 11336
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 2,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 999607,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 999607,
+            "Escaped": 393
+          },
+          "digest": "F251C1C62BAC1DDC9E2BF040F6DB191C3F4A69ED539FB93EBDCA556B3521731E",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.9996069999999999,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.00039299999999999996,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 0.9999999999999999
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "2": {
+            "hitsLocal": 999607,
+            "local": 0.9996069999999806,
+            "zos": 0.9996030000000082,
+            "difference": 3.999999972359447e-06,
+            "pixels": 22500,
+            "peak": 9.700000000000501e-05,
+            "mae": 4.087111111111127e-06,
+            "peakCol": 43,
+            "peakRow": 134,
+            "above1e12W": 11295
+          }
+        }
+      }
+    },
+    "diagnostic": {}
+  },
+  "103": {
+    "id": 103,
+    "file": "Sources/Projector Modeled Using an IES Data File.ZMX",
+    "sha": "9FF736F4FC3DAB15CD655CCFB49695AC31CED2875ABA77201889D8E332AB0D5C",
+    "unit": "W",
+    "editObjective": 2,
+    "x": 0.01,
+    "nominal": 1000000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 3,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 997224,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 997224,
+            "Escaped": 2776
+          },
+          "digest": "5787B49077899F59CEEAD5AD36B52201A57B553C421D793AA46706F056A8B171",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.997224,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.002776,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "2": {
+            "hitsLocal": 997224,
+            "local": 0.9972240000000173,
+            "zos": 0.9987629999999765,
+            "difference": -0.0015389999999592119,
+            "pixels": 10000,
+            "peak": 2.8e-05,
+            "mae": 4.044899999999993e-06,
+            "peakCol": 14,
+            "peakRow": 0,
+            "above1e12W": 8265
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 3,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 997224,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 997224,
+            "Escaped": 2776
+          },
+          "digest": "5787B49077899F59CEEAD5AD36B52201A57B553C421D793AA46706F056A8B171",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.997224,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.002776,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "2": {
+            "hitsLocal": 997224,
+            "local": 0.9972240000000173,
+            "zos": 0.9987629999999765,
+            "difference": -0.0015389999999592119,
+            "pixels": 10000,
+            "peak": 2.8e-05,
+            "mae": 4.044899999999993e-06,
+            "peakCol": 14,
+            "peakRow": 0,
+            "above1e12W": 8265
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 3,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 997224,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 997224,
+            "Escaped": 2776
+          },
+          "digest": "D33EF47A84F16149205AAC3408E4B3164DED45315577003DDB7D7AE9AFB8B325",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.997224,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.002776,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "2": {
+            "hitsLocal": 997224,
+            "local": 0.9972240000000171,
+            "zos": 0.9987629999999765,
+            "difference": -0.001538999999959434,
+            "pixels": 10000,
+            "peak": 2.8e-05,
+            "mae": 4.0460999999999925e-06,
+            "peakCol": 14,
+            "peakRow": 0,
+            "above1e12W": 8280
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 3,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 997224,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 997224,
+            "Escaped": 2776
+          },
+          "digest": "D33EF47A84F16149205AAC3408E4B3164DED45315577003DDB7D7AE9AFB8B325",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.997224,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.002776,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "2": {
+            "hitsLocal": 997224,
+            "local": 0.9972240000000171,
+            "zos": 0.9987629999999765,
+            "difference": -0.001538999999959434,
+            "pixels": 10000,
+            "peak": 2.8e-05,
+            "mae": 4.0460999999999925e-06,
+            "peakCol": 14,
+            "peakRow": 0,
+            "above1e12W": 8280
+          }
+        }
+      }
+    },
+    "diagnostic": {}
+  },
+  "66": {
+    "id": 66,
+    "file": "Miscellaneous/User aperture sample.zmx",
+    "sha": "376648E960A1F71D4E3FC9233E72469EF370CC871A0F9FABCD52DAC6771B1AEB",
+    "unit": "W",
+    "editObjective": 2,
+    "x": 0.01,
+    "nominal": 1000000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 1028537,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 586696,
+            "Escaped": 413304
+          },
+          "digest": "F1222DD8730E9B2997E0EF8D498F00A95E2DC0721747EDFF68DDA6A868E6B052",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.586696,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.413304,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 32564,
+            "local": 0.0325640000000001,
+            "zos": 0.03293,
+            "difference": -0.0003659999999999011,
+            "pixels": 10000,
+            "peak": 2.2999999999999983e-05,
+            "mae": 8.562000000000004e-07,
+            "peakCol": 59,
+            "peakRow": 68,
+            "above1e12W": 1649
+          },
+          "5": {
+            "hitsLocal": 554132,
+            "local": 0.5541319999999997,
+            "zos": 0.553901999999999,
+            "difference": 0.00023000000000072962,
+            "pixels": 10000,
+            "peak": 6.09999999999998e-05,
+            "mae": 5.737599999999989e-06,
+            "peakCol": 81,
+            "peakRow": 73,
+            "above1e12W": 4616
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 1028537,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 586696,
+            "Escaped": 413304
+          },
+          "digest": "F1222DD8730E9B2997E0EF8D498F00A95E2DC0721747EDFF68DDA6A868E6B052",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.586696,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.413304,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 32564,
+            "local": 0.0325640000000001,
+            "zos": 0.032538,
+            "difference": 2.600000000010233e-05,
+            "pixels": 10000,
+            "peak": 2.1999999999999986e-05,
+            "mae": 8.364000000000004e-07,
+            "peakCol": 59,
+            "peakRow": 68,
+            "above1e12W": 1638
+          },
+          "5": {
+            "hitsLocal": 554132,
+            "local": 0.5541319999999997,
+            "zos": 0.5536829999999985,
+            "difference": 0.00044900000000125395,
+            "pixels": 10000,
+            "peak": 6.499999999999986e-05,
+            "mae": 5.814699999999988e-06,
+            "peakCol": 49,
+            "peakRow": 26,
+            "above1e12W": 4618
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 1028537,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 586630,
+            "Escaped": 413370
+          },
+          "digest": "5849A5EF03A6973414D3115949115DF9DA4C91A556A6B2B91C4A45D14F082F98",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.58663,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.41336999999999996,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 32564,
+            "local": 0.0325640000000001,
+            "zos": 0.03269999999999999,
+            "difference": -0.00013599999999989315,
+            "pixels": 10000,
+            "peak": 2.100000000000001e-05,
+            "mae": 8.394000000000002e-07,
+            "peakCol": 42,
+            "peakRow": 66,
+            "above1e12W": 1652
+          },
+          "5": {
+            "hitsLocal": 554066,
+            "local": 0.5540659999999995,
+            "zos": 0.5529239999999989,
+            "difference": 0.0011420000000006425,
+            "pixels": 10000,
+            "peak": 5.2999999999999825e-05,
+            "mae": 5.849999999999988e-06,
+            "peakCol": 97,
+            "peakRow": 58,
+            "above1e12W": 4594
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 1028537,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 586630,
+            "Escaped": 413370
+          },
+          "digest": "5849A5EF03A6973414D3115949115DF9DA4C91A556A6B2B91C4A45D14F082F98",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.58663,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.41336999999999996,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 32564,
+            "local": 0.0325640000000001,
+            "zos": 0.03243499999999999,
+            "difference": 0.0001290000000001082,
+            "pixels": 10000,
+            "peak": 2.299999999999999e-05,
+            "mae": 8.365000000000005e-07,
+            "peakCol": 39,
+            "peakRow": 38,
+            "above1e12W": 1629
+          },
+          "5": {
+            "hitsLocal": 554066,
+            "local": 0.5540659999999995,
+            "zos": 0.5524329999999991,
+            "difference": 0.0016330000000004397,
+            "pixels": 10000,
+            "peak": 4.9999999999999874e-05,
+            "mae": 5.712899999999987e-06,
+            "peakCol": 59,
+            "peakRow": 41,
+            "above1e12W": 4604
+          }
+        }
+      }
+    },
+    "diagnostic": {}
+  },
+  "95": {
+    "id": 95,
+    "file": "Scattering/Bulk scatter.ZMX",
+    "sha": "B3258A3A5EF50E52187821A6DCCB3456F2DF1EFD66A41A97968CF64143EFEDC3",
+    "unit": "W",
+    "editObjective": 2,
+    "x": 0.01,
+    "nominal": 1000000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 3,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": true,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 1e-06,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 13638541,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 601348,
+            "DetectorHit": 398652
+          },
+          "digest": "81C72743FB61C84834660CA5AAB96F9546124D3B7F8786B351CA52E5C2C40E59",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.398652,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.601348,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "3": {
+            "hitsLocal": 398652,
+            "local": 0.3986520000000055,
+            "zos": 0.39889900000000056,
+            "difference": -0.00024699999999505673,
+            "pixels": 625,
+            "peak": 0.0001309999999999852,
+            "mae": 2.614240000000019e-05,
+            "peakCol": 10,
+            "peakRow": 13,
+            "above1e12W": 612
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 3,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": true,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-06,
+          "threshold": 1e-06,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 13638541,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 601348,
+            "DetectorHit": 398652
+          },
+          "digest": "81C72743FB61C84834660CA5AAB96F9546124D3B7F8786B351CA52E5C2C40E59",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.398652,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.601348,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "3": {
+            "hitsLocal": 398652,
+            "local": 0.3986520000000055,
+            "zos": 0.15925999999999996,
+            "difference": 0.23939200000000554,
+            "pixels": 625,
+            "peak": 0.0007859999999999858,
+            "mae": 0.0003830272000000089,
+            "peakCol": 12,
+            "peakRow": 12,
+            "above1e12W": 625
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 3,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": true,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-06,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 13640676,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 601211,
+            "DetectorHit": 398788,
+            "MaximumSegments": 1
+          },
+          "digest": "6DACDDF99970E031F3506A963E8B374D4B505EAF67C2D444E8FA7A5B0BAFA58A",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.398788,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.6012109999999999,
+            "TruncatedPowerWatts": 1e-06,
+            "AccountedPowerWatts": 0.9999999999999999
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "3": {
+            "hitsLocal": 398788,
+            "local": 0.3987880000000052,
+            "zos": 0.04067099999999999,
+            "difference": 0.3581170000000052,
+            "pixels": 625,
+            "peak": 0.0011819999999999864,
+            "mae": 0.0005729872000000088,
+            "peakCol": 12,
+            "peakRow": 12,
+            "above1e12W": 625
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 3,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": true,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-06,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 13640676,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 601211,
+            "DetectorHit": 398788,
+            "MaximumSegments": 1
+          },
+          "digest": "6DACDDF99970E031F3506A963E8B374D4B505EAF67C2D444E8FA7A5B0BAFA58A",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.398788,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.6012109999999999,
+            "TruncatedPowerWatts": 1e-06,
+            "AccountedPowerWatts": 0.9999999999999999
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "3": {
+            "hitsLocal": 398788,
+            "local": 0.3987880000000052,
+            "zos": 0.012914999999999998,
+            "difference": 0.3858730000000052,
+            "pixels": 625,
+            "peak": 0.0012999999999999863,
+            "mae": 0.0006173968000000087,
+            "peakCol": 12,
+            "peakRow": 12,
+            "above1e12W": 625
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 3,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": true,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 3e-06,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 13638541,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 601348,
+            "DetectorHit": 398652
+          },
+          "digest": "81C72743FB61C84834660CA5AAB96F9546124D3B7F8786B351CA52E5C2C40E59",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.398652,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.601348,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "3": {
+            "hitsLocal": 398652,
+            "local": 0.3986520000000055,
+            "zos": 0.3993130000000007,
+            "difference": -0.0006609999999951932,
+            "pixels": 625,
+            "peak": 0.00014799999999998386,
+            "mae": 2.705440000000019e-05,
+            "peakCol": 13,
+            "peakRow": 10,
+            "above1e12W": 618
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 3,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": true,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 13638541,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 601348,
+            "DetectorHit": 398652
+          },
+          "digest": "81C72743FB61C84834660CA5AAB96F9546124D3B7F8786B351CA52E5C2C40E59",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.398652,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.601348,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "3": {
+            "hitsLocal": 398652,
+            "local": 0.3986520000000055,
+            "zos": 0.40032700000000054,
+            "difference": -0.0016749999999950416,
+            "pixels": 625,
+            "peak": 0.0001109999999999925,
+            "mae": 2.759199999999892e-05,
+            "peakCol": 16,
+            "peakRow": 3,
+            "above1e12W": 614
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 3,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": true,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-06,
+          "threshold": 4e-06,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 13640676,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 601211,
+            "DetectorHit": 398788,
+            "MaximumSegments": 1
+          },
+          "digest": "6DACDDF99970E031F3506A963E8B374D4B505EAF67C2D444E8FA7A5B0BAFA58A",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.398788,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.6012109999999999,
+            "TruncatedPowerWatts": 1e-06,
+            "AccountedPowerWatts": 0.9999999999999999
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "3": {
+            "hitsLocal": 398788,
+            "local": 0.3987880000000052,
+            "zos": 0.39827200000000046,
+            "difference": 0.0005160000000047349,
+            "pixels": 625,
+            "peak": 0.00012100000000001498,
+            "mae": 2.7225600000000216e-05,
+            "peakCol": 6,
+            "peakRow": 17,
+            "above1e12W": 617
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 3,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": true,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-06,
+          "threshold": 4.9999999999999996e-06,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 13640676,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 601211,
+            "DetectorHit": 398788,
+            "MaximumSegments": 1
+          },
+          "digest": "6DACDDF99970E031F3506A963E8B374D4B505EAF67C2D444E8FA7A5B0BAFA58A",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.398788,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.6012109999999999,
+            "TruncatedPowerWatts": 1e-06,
+            "AccountedPowerWatts": 0.9999999999999999
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "3": {
+            "hitsLocal": 398788,
+            "local": 0.3987880000000052,
+            "zos": 0.39918200000000065,
+            "difference": -0.00039399999999545354,
+            "pixels": 625,
+            "peak": 0.0001279999999999851,
+            "mae": 2.781439999999965e-05,
+            "peakCol": 10,
+            "peakRow": 13,
+            "above1e12W": 620
+          }
+        }
+      }
+    }
+  },
+  "97": {
+    "id": 97,
+    "file": "Scattering/Mixed Lambertian Gaussian Specular Scattering.ZMX",
+    "sha": "16C42A0384827370322385357124432D788D9F392D447C03ED19FF5CBCF33154",
+    "unit": "W",
+    "editObjective": 2,
+    "x": 0.01,
+    "nominal": 1000000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": true,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 1963893,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 963893,
+            "Escaped": 36107
+          },
+          "digest": "C1ED733A7809A44C93D9A349FE18F16028215C67BE1EC56D96CC8C3FE52B4C07",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.24097325,
+            "AbsorbedPowerWatts": 0.75,
+            "EscapedPowerWatts": 0.00902675,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 963893,
+            "local": 0.24097325000000772,
+            "zos": 0.24105975000000013,
+            "difference": -8.649999999241209e-05,
+            "pixels": 10201,
+            "peak": 0.00010499999999986497,
+            "mae": 6.354769140280067e-07,
+            "peakCol": 50,
+            "peakRow": 50,
+            "above1e12W": 927
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": true,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 1963893,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 963893,
+            "Escaped": 36107
+          },
+          "digest": "C1ED733A7809A44C93D9A349FE18F16028215C67BE1EC56D96CC8C3FE52B4C07",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.24097325,
+            "AbsorbedPowerWatts": 0.75,
+            "EscapedPowerWatts": 0.00902675,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 963893,
+            "local": 0.24097325000000772,
+            "zos": 0.2409622500000001,
+            "difference": 1.1000000007616029e-05,
+            "pixels": 10201,
+            "peak": 7.049999999986169e-05,
+            "mae": 6.450838153121039e-07,
+            "peakCol": 49,
+            "peakRow": 50,
+            "above1e12W": 902
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": true,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 1963889,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 963889,
+            "Escaped": 36111
+          },
+          "digest": "9F4D8701C25AEDCFCDDA43EA84DD086BCD4BAB18A1AFBD444D60C686D8437311",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.24097225,
+            "AbsorbedPowerWatts": 0.75,
+            "EscapedPowerWatts": 0.00902775,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 963889,
+            "local": 0.2409722500000081,
+            "zos": 0.2410280000000001,
+            "difference": -5.57499999919997e-05,
+            "pixels": 10201,
+            "peak": 7.100000000007578e-05,
+            "mae": 5.771247916869076e-07,
+            "peakCol": 32,
+            "peakRow": 51,
+            "above1e12W": 902
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": true,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 1963889,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 963889,
+            "Escaped": 36111
+          },
+          "digest": "9F4D8701C25AEDCFCDDA43EA84DD086BCD4BAB18A1AFBD444D60C686D8437311",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.24097225,
+            "AbsorbedPowerWatts": 0.75,
+            "EscapedPowerWatts": 0.00902775,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 963889,
+            "local": 0.2409722500000081,
+            "zos": 0.2410027500000001,
+            "difference": -3.0499999991995264e-05,
+            "pixels": 10201,
+            "peak": 7.075000000007379e-05,
+            "mae": 5.959709832371299e-07,
+            "peakCol": 62,
+            "peakRow": 51,
+            "above1e12W": 909
+          }
+        }
+      }
+    },
+    "diagnostic": {}
+  },
+  "21": {
+    "id": 21,
+    "file": "Fibers/Fiber with tilted face.ZMX",
+    "sha": "1423C4A1F7B2D06CE5002C53CF66BBBD28A531D61C0A65942DF09D9D5067FA28",
+    "unit": "W",
+    "editObjective": 2,
+    "x": 0.01,
+    "nominal": 1000000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 6286352,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 1000000
+          },
+          "digest": "572E8E45A397A04DDC19C28BB2EE24A31A8EEAB31839B00B7CB1B32FFB1AB0D1",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 1,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "5": {
+            "hitsLocal": 1000000,
+            "local": 1.000000000000053,
+            "zos": 1.0,
+            "difference": 5.306866057708248e-14,
+            "pixels": 10000,
+            "peak": 0.00023799999999939668,
+            "mae": 1.940200000000101e-06,
+            "peakCol": 49,
+            "peakRow": 64,
+            "above1e12W": 752
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 6286352,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 1000000
+          },
+          "digest": "572E8E45A397A04DDC19C28BB2EE24A31A8EEAB31839B00B7CB1B32FFB1AB0D1",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 1,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "5": {
+            "hitsLocal": 1000000,
+            "local": 1.000000000000053,
+            "zos": 0.9999990000000001,
+            "difference": 1.000000052986394e-06,
+            "pixels": 10000,
+            "peak": 0.00024700000000046733,
+            "mae": 1.8795000000007115e-06,
+            "peakCol": 54,
+            "peakRow": 64,
+            "above1e12W": 766
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 6294991,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 1000000
+          },
+          "digest": "A5B69AB1496C2E84AE493705D6728FEB041F84B74DD4D6077BD62BBE1EA2932A",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 1,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "5": {
+            "hitsLocal": 1000000,
+            "local": 1.0000000000000542,
+            "zos": 1.0,
+            "difference": 5.417888360170764e-14,
+            "pixels": 10000,
+            "peak": 0.00028799999999942327,
+            "mae": 1.961400000000333e-06,
+            "peakCol": 45,
+            "peakRow": 62,
+            "above1e12W": 761
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 6294991,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 1000000
+          },
+          "digest": "A5B69AB1496C2E84AE493705D6728FEB041F84B74DD4D6077BD62BBE1EA2932A",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 1,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "5": {
+            "hitsLocal": 1000000,
+            "local": 1.0000000000000542,
+            "zos": 0.9999990000000001,
+            "difference": 1.000000054096617e-06,
+            "pixels": 10000,
+            "peak": 0.00025399999999968503,
+            "mae": 1.9097000000003224e-06,
+            "peakCol": 49,
+            "peakRow": 58,
+            "above1e12W": 745
+          }
+        }
+      }
+    },
+    "diagnostic": {}
+  },
+  "41": {
+    "id": 41,
+    "file": "Geometry Creation/Ring Array Example 2- Spiral of Archimedes.ZMX",
+    "sha": "3ACEB5649DCF5388730AB7DD246ABF403E140267C8A6CF12ACD974D5994DBE62",
+    "unit": "W",
+    "editObjective": 3,
+    "x": 0.01,
+    "nominal": 1000000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 1217394,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 1000000
+          },
+          "digest": "33FF9A6C2067F8E8F5FCD2A750153F06CD3E88BCDC98837AA73C8821B2AE23FC",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 6.465251555490032e-06,
+            "EscapedPowerWatts": 0.9891626431471489,
+            "TruncatedPowerWatts": 0.010830891601295661,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 1000000,
+            "local": 0.9891626431471544,
+            "zos": 0.9892144933895013,
+            "difference": -5.1850242346884734e-05,
+            "pixels": 22801,
+            "peak": 7.877090333088257e-05,
+            "mae": 4.795735607479178e-06,
+            "peakCol": 47,
+            "peakRow": 123,
+            "above1e12W": 22801
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 1217394,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 1000000
+          },
+          "digest": "33FF9A6C2067F8E8F5FCD2A750153F06CD3E88BCDC98837AA73C8821B2AE23FC",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 6.465251555490032e-06,
+            "EscapedPowerWatts": 0.9891626431471489,
+            "TruncatedPowerWatts": 0.010830891601295661,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 1000000,
+            "local": 0.9891626431471544,
+            "zos": 0.9892499884305773,
+            "difference": -8.73452834229127e-05,
+            "pixels": 22801,
+            "peak": 7.76380184732688e-05,
+            "mae": 4.866060545446262e-06,
+            "peakCol": 55,
+            "peakRow": 40,
+            "above1e12W": 22801
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 1217214,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 1000000
+          },
+          "digest": "49013273ED6EB724712188A09C797E714996DA1C8235F4CD9AF9D88775021ED8",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 6.461442795465802e-06,
+            "EscapedPowerWatts": 0.9891780783950626,
+            "TruncatedPowerWatts": 0.010815460162142004,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 1000000,
+            "local": 0.9891780783950684,
+            "zos": 0.9891621350729985,
+            "difference": 1.594332206988902e-05,
+            "pixels": 22801,
+            "peak": 6.212534072987531e-05,
+            "mae": 4.879757141121037e-06,
+            "peakCol": 118,
+            "peakRow": 100,
+            "above1e12W": 22801
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 1217214,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 1000000
+          },
+          "digest": "49013273ED6EB724712188A09C797E714996DA1C8235F4CD9AF9D88775021ED8",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 6.461442795465802e-06,
+            "EscapedPowerWatts": 0.9891780783950626,
+            "TruncatedPowerWatts": 0.010815460162142004,
+            "AccountedPowerWatts": 1
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 1000000,
+            "local": 0.9891780783950684,
+            "zos": 0.9891508897410164,
+            "difference": 2.718865405204607e-05,
+            "pixels": 22801,
+            "peak": 9.183467318694028e-05,
+            "mae": 4.8417603580466736e-06,
+            "peakCol": 123,
+            "peakRow": 75,
+            "above1e12W": 22801
+          }
+        }
+      }
+    },
+    "diagnostic": {}
+  },
+  "42": {
+    "id": 42,
+    "file": "Geometry Creation/Ring Array Example 3- Hexapolar Array.ZMX",
+    "sha": "6805E30D57467807CDBABB89F4CDB946A32CB0FE4508F21C62574D786035CA72",
+    "unit": "W",
+    "editObjective": 2,
+    "x": 0.01,
+    "nominal": 1000000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-06,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 2520552,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 1000000
+          },
+          "digest": "DC589010C0324D5B413F67D3C0A84D068B1EA390CDEE715CF229CD6C25270A3A",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 9.897923354113408e-05,
+            "EscapedPowerWatts": 0.9357502094239541,
+            "TruncatedPowerWatts": 0.06415081134250503,
+            "AccountedPowerWatts": 1.0000000000000004
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 1000000,
+            "local": 0.9357502094239573,
+            "zos": 0.511541355658252,
+            "difference": 0.4242088537657053,
+            "pixels": 22801,
+            "peak": 0.008150769262711514,
+            "mae": 1.8610296659698857e-05,
+            "peakCol": 75,
+            "peakRow": 75,
+            "above1e12W": 7097
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-06,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 2520552,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 1000000
+          },
+          "digest": "DC589010C0324D5B413F67D3C0A84D068B1EA390CDEE715CF229CD6C25270A3A",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 9.897923354113408e-05,
+            "EscapedPowerWatts": 0.9357502094239541,
+            "TruncatedPowerWatts": 0.06415081134250503,
+            "AccountedPowerWatts": 1.0000000000000004
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 1000000,
+            "local": 0.9357502094239573,
+            "zos": 0.16310959889284887,
+            "difference": 0.7726406105311083,
+            "pixels": 22801,
+            "peak": 0.014751605364198412,
+            "mae": 3.3886488661114e-05,
+            "peakCol": 75,
+            "peakRow": 75,
+            "above1e12W": 7072
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-06,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 2520486,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 1000000
+          },
+          "digest": "3C9E80C6F594D2902CB403D7173D82FCB248D641ED72ADB09C9EAFD1A9731034",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 9.897285925563503e-05,
+            "EscapedPowerWatts": 0.9357554872470367,
+            "TruncatedPowerWatts": 0.06414553989370791,
+            "AccountedPowerWatts": 1.0000000000000002
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 1000000,
+            "local": 0.9357554872470402,
+            "zos": 0.4413441140389495,
+            "difference": 0.49441137320809064,
+            "pixels": 22801,
+            "peak": 0.009162095301317563,
+            "mae": 2.1686052089095304e-05,
+            "peakCol": 75,
+            "peakRow": 22,
+            "above1e12W": 7084
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-06,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 2520486,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 1000000
+          },
+          "digest": "3C9E80C6F594D2902CB403D7173D82FCB248D641ED72ADB09C9EAFD1A9731034",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 9.897285925563503e-05,
+            "EscapedPowerWatts": 0.9357554872470367,
+            "TruncatedPowerWatts": 0.06414553989370791,
+            "AccountedPowerWatts": 1.0000000000000002
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 1000000,
+            "local": 0.9357554872470402,
+            "zos": 0.8330628179403244,
+            "difference": 0.10269266930671572,
+            "pixels": 22801,
+            "peak": 0.002085162969985675,
+            "mae": 4.862106720571133e-06,
+            "peakCol": 105,
+            "peakRow": 75,
+            "above1e12W": 7101
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 3e-06,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 2520552,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 1000000
+          },
+          "digest": "DC589010C0324D5B413F67D3C0A84D068B1EA390CDEE715CF229CD6C25270A3A",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 9.897923354113408e-05,
+            "EscapedPowerWatts": 0.9357502094239541,
+            "TruncatedPowerWatts": 0.06415081134250503,
+            "AccountedPowerWatts": 1.0000000000000004
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 1000000,
+            "local": 0.9357502094239573,
+            "zos": 0.9357601974457324,
+            "difference": -9.988021775098055e-06,
+            "pixels": 22801,
+            "peak": 0.00037629492508737053,
+            "mae": 1.4160041799766985e-06,
+            "peakCol": 105,
+            "peakRow": 75,
+            "above1e12W": 7123
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1e-06,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 2520552,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 1000000
+          },
+          "digest": "DC589010C0324D5B413F67D3C0A84D068B1EA390CDEE715CF229CD6C25270A3A",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 9.897923354113408e-05,
+            "EscapedPowerWatts": 0.9357502094239541,
+            "TruncatedPowerWatts": 0.06415081134250503,
+            "AccountedPowerWatts": 1.0000000000000004
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 1000000,
+            "local": 0.9357502094239573,
+            "zos": 0.9357849616124114,
+            "difference": -3.475218845416794e-05,
+            "pixels": 22801,
+            "peak": 0.00021152913824740507,
+            "mae": 1.4170842419196934e-06,
+            "peakCol": 105,
+            "peakRow": 75,
+            "above1e12W": 7108
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 2520486,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 1000000
+          },
+          "digest": "3C9E80C6F594D2902CB403D7173D82FCB248D641ED72ADB09C9EAFD1A9731034",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 9.897285925563503e-05,
+            "EscapedPowerWatts": 0.9357554872470367,
+            "TruncatedPowerWatts": 0.06414553989370791,
+            "AccountedPowerWatts": 1.0000000000000002
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 1000000,
+            "local": 0.9357554872470402,
+            "zos": 0.9357730383811642,
+            "difference": -1.755113412404974e-05,
+            "pixels": 22801,
+            "peak": 0.00028007309976293276,
+            "mae": 1.4258335868462952e-06,
+            "peakCol": 105,
+            "peakRow": 75,
+            "above1e12W": 7122
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 2e-06,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 2520486,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 1000000
+          },
+          "digest": "3C9E80C6F594D2902CB403D7173D82FCB248D641ED72ADB09C9EAFD1A9731034",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0,
+            "AbsorbedPowerWatts": 9.897285925563503e-05,
+            "EscapedPowerWatts": 0.9357554872470367,
+            "TruncatedPowerWatts": 0.06414553989370791,
+            "AccountedPowerWatts": 1.0000000000000002
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "5": {
+            "hitsLocal": 1000000,
+            "local": 0.9357554872470402,
+            "zos": 0.9358125485415858,
+            "difference": -5.706129454563502e-05,
+            "pixels": 22801,
+            "peak": 0.00019574608163741916,
+            "mae": 1.4143464703862076e-06,
+            "peakCol": 60,
+            "peakRow": 49,
+            "above1e12W": 7113
+          }
+        }
+      }
+    }
+  },
+  "55": {
+    "id": 55,
+    "file": "Miscellaneous/Even asphere.zmx",
+    "sha": "FBF7EA34B7AB3B6F8FAF6E1DF91BBD21F402A7050EB571979042A4FC65650DDA",
+    "unit": "W",
+    "editObjective": 3,
+    "x": 0.01,
+    "nominal": 2000000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 2000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 2.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 2000000,
+          "rays": 2000000,
+          "segments": 5966718,
+          "branches": 2000000,
+          "termination": {
+            "DetectorHit": 1966718,
+            "Escaped": 33282
+          },
+          "digest": "65FD2199534AED100D35974CEF53810E8AFA9530D6EB950AE8F7AE1AD213E112",
+          "EnergyBalance": {
+            "SourcePowerWatts": 2,
+            "DetectorPowerWatts": 1.966718,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.033282,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 2
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 1000000,
+            "local": 1.0000000000000344,
+            "zos": 1.0000000000000013,
+            "difference": 3.3084646133829665e-14,
+            "pixels": 10000,
+            "peak": 0.00028700000000628917,
+            "mae": 4.371600000002508e-06,
+            "peakCol": 49,
+            "peakRow": 50,
+            "above1e12W": 1692
+          },
+          "5": {
+            "hitsLocal": 966718,
+            "local": 0.9667180000000136,
+            "zos": 0.9666210000000005,
+            "difference": 9.700000001311437e-05,
+            "pixels": 10000,
+            "peak": 0.0003049999999994394,
+            "mae": 4.222300000000021e-06,
+            "peakCol": 54,
+            "peakRow": 57,
+            "above1e12W": 2670
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 5,
+          "analysis": 2000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 2.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 2000000,
+          "rays": 2000000,
+          "segments": 5966718,
+          "branches": 2000000,
+          "termination": {
+            "DetectorHit": 1966718,
+            "Escaped": 33282
+          },
+          "digest": "65FD2199534AED100D35974CEF53810E8AFA9530D6EB950AE8F7AE1AD213E112",
+          "EnergyBalance": {
+            "SourcePowerWatts": 2,
+            "DetectorPowerWatts": 1.966718,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.033282,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 2
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 1000000,
+            "local": 1.0000000000000344,
+            "zos": 1.0000000000000013,
+            "difference": 3.3084646133829665e-14,
+            "pixels": 10000,
+            "peak": 0.0005370000000062929,
+            "mae": 4.317000000002514e-06,
+            "peakCol": 49,
+            "peakRow": 50,
+            "above1e12W": 1691
+          },
+          "5": {
+            "hitsLocal": 966718,
+            "local": 0.9667180000000136,
+            "zos": 0.9665560000000001,
+            "difference": 0.0001620000000135402,
+            "pixels": 10000,
+            "peak": 0.0002500000000002327,
+            "mae": 4.324400000000132e-06,
+            "peakCol": 51,
+            "peakRow": 21,
+            "above1e12W": 2696
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 2000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 2.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 2000000,
+          "rays": 2000000,
+          "segments": 5966728,
+          "branches": 2000000,
+          "termination": {
+            "DetectorHit": 1966728,
+            "Escaped": 33272
+          },
+          "digest": "7A7DA99EB2CCDF63EE8B2682623C898409229A5E0136362C4173687F3C438023",
+          "EnergyBalance": {
+            "SourcePowerWatts": 2,
+            "DetectorPowerWatts": 1.9667279999999998,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.033271999999999996,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1.9999999999999998
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 1000000,
+            "local": 1.000000000000031,
+            "zos": 1.0000000000000013,
+            "difference": 2.9753977059954195e-14,
+            "pixels": 10000,
+            "peak": 0.00045300000000631294,
+            "mae": 4.42220000000253e-06,
+            "peakCol": 54,
+            "peakRow": 50,
+            "above1e12W": 1692
+          },
+          "5": {
+            "hitsLocal": 966728,
+            "local": 0.9667280000000118,
+            "zos": 0.966645000000001,
+            "difference": 8.300000001082442e-05,
+            "pixels": 10000,
+            "peak": 0.0002850000000004325,
+            "mae": 4.2882999999999256e-06,
+            "peakCol": 51,
+            "peakRow": 58,
+            "above1e12W": 2679
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 5,
+          "analysis": 2000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 2.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 2000000,
+          "rays": 2000000,
+          "segments": 5966728,
+          "branches": 2000000,
+          "termination": {
+            "DetectorHit": 1966728,
+            "Escaped": 33272
+          },
+          "digest": "7A7DA99EB2CCDF63EE8B2682623C898409229A5E0136362C4173687F3C438023",
+          "EnergyBalance": {
+            "SourcePowerWatts": 2,
+            "DetectorPowerWatts": 1.9667279999999998,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 0.033271999999999996,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 1.9999999999999998
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 1000000,
+            "local": 1.000000000000031,
+            "zos": 1.0000000000000016,
+            "difference": 2.9531932455029164e-14,
+            "pixels": 10000,
+            "peak": 0.0003150000000063692,
+            "mae": 4.503400000002536e-06,
+            "peakCol": 54,
+            "peakRow": 49,
+            "above1e12W": 1683
+          },
+          "5": {
+            "hitsLocal": 966728,
+            "local": 0.9667280000000118,
+            "zos": 0.9669000000000008,
+            "difference": -0.00017199999998895876,
+            "pixels": 10000,
+            "peak": 0.00022700000000049937,
+            "mae": 4.176999999999558e-06,
+            "peakCol": 53,
+            "peakRow": 22,
+            "above1e12W": 2679
+          }
+        }
+      }
+    },
+    "diagnostic": {}
+  },
+  "82": {
+    "id": 82,
+    "file": "Ray splitting/A simple brightness enhancement filter.ZMX",
+    "sha": "850C84A2FBEB601D13527CCB8F28F906192EF6F1C46DBB45D3EDB2755C3E1C6B",
+    "unit": "W",
+    "editObjective": 2,
+    "x": 0.01,
+    "nominal": 1000000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 7.018046918529134e-07,
+          "threshold": 4.585702227033507e-08,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 5487193,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 798221,
+            "DetectorHit": 201224,
+            "MinimumIntensity": 550,
+            "MaximumSegments": 5
+          },
+          "digest": "90A4190AA520524178C31D9143912E2EFEC739FC0FD42D53D9828A31ADA571BA",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.16879974113080504,
+            "AbsorbedPowerWatts": 0.037985949586933,
+            "EscapedPowerWatts": 0.5504641611842196,
+            "TruncatedPowerWatts": 0.2427501480980434,
+            "BelowMinimumIntensityWatts": 4.3769639164600365e-07,
+            "AccountedPowerWatts": 1.0000000000000009
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "4": {
+            "hitsLocal": 201224,
+            "local": 0.16879974113080518,
+            "zos": 0.017433857114988165,
+            "difference": 0.15136588401581702,
+            "pixels": 10000,
+            "peak": 4.418856449459431e-05,
+            "mae": 1.5139110102111326e-05,
+            "peakCol": 61,
+            "peakRow": 74,
+            "above1e12W": 9950
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 7.83163127651879e-07,
+          "threshold": 2.3965333413704987e-08,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 5487193,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 798221,
+            "DetectorHit": 201224,
+            "MinimumIntensity": 550,
+            "MaximumSegments": 5
+          },
+          "digest": "90A4190AA520524178C31D9143912E2EFEC739FC0FD42D53D9828A31ADA571BA",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.16879974113080504,
+            "AbsorbedPowerWatts": 0.037985949586933,
+            "EscapedPowerWatts": 0.5504641611842196,
+            "TruncatedPowerWatts": 0.2427501480980434,
+            "BelowMinimumIntensityWatts": 4.3769639164600365e-07,
+            "AccountedPowerWatts": 1.0000000000000009
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "4": {
+            "hitsLocal": 201224,
+            "local": 0.16879974113080518,
+            "zos": 0.0054590374967852205,
+            "difference": 0.16334070363401995,
+            "pixels": 10000,
+            "peak": 4.408399383430472e-05,
+            "mae": 1.6334927381026705e-05,
+            "peakCol": 61,
+            "peakRow": 74,
+            "above1e12W": 9944
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 8.27278762893455e-07,
+          "threshold": 8.938949964397838e-10,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 5487195,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 798221,
+            "DetectorHit": 201224,
+            "MinimumIntensity": 550,
+            "MaximumSegments": 5
+          },
+          "digest": "E10E700ED527411A24228783FAFB79CA4BE5A018026C88212879B7C799472024",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.16879974113080504,
+            "AbsorbedPowerWatts": 0.03798607182351303,
+            "EscapedPowerWatts": 0.5504640389476395,
+            "TruncatedPowerWatts": 0.2427501480980434,
+            "BelowMinimumIntensityWatts": 4.3769639164600354e-07,
+            "AccountedPowerWatts": 1.0000000000000009
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "4": {
+            "hitsLocal": 201224,
+            "local": 0.16879974113080518,
+            "zos": 0.0002233563096484799,
+            "difference": 0.1685763848211567,
+            "pixels": 10000,
+            "peak": 4.590179830730438e-05,
+            "mae": 1.6857638482115656e-05,
+            "peakCol": 61,
+            "peakRow": 74,
+            "above1e12W": 9940
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 8.347961784180666e-07,
+          "threshold": 8.671527205193739e-10,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 5487195,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 798221,
+            "DetectorHit": 201224,
+            "MinimumIntensity": 550,
+            "MaximumSegments": 5
+          },
+          "digest": "E10E700ED527411A24228783FAFB79CA4BE5A018026C88212879B7C799472024",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.16879974113080504,
+            "AbsorbedPowerWatts": 0.03798607182351303,
+            "EscapedPowerWatts": 0.5504640389476395,
+            "TruncatedPowerWatts": 0.2427501480980434,
+            "BelowMinimumIntensityWatts": 4.3769639164600354e-07,
+            "AccountedPowerWatts": 1.0000000000000009
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "4": {
+            "hitsLocal": 201224,
+            "local": 0.16879974113080518,
+            "zos": 2.631144104442077e-05,
+            "difference": 0.16877342968976075,
+            "pixels": 10000,
+            "peak": 4.590179830730438e-05,
+            "mae": 1.6877342968976063e-05,
+            "peakCol": 61,
+            "peakRow": 74,
+            "above1e12W": 9940
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1.5517098919044597e-05,
+          "threshold": 4.5321992257075464e-07,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 5487193,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 798221,
+            "DetectorHit": 201224,
+            "MinimumIntensity": 550,
+            "MaximumSegments": 5
+          },
+          "digest": "90A4190AA520524178C31D9143912E2EFEC739FC0FD42D53D9828A31ADA571BA",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.16879974113080504,
+            "AbsorbedPowerWatts": 0.037985949586933,
+            "EscapedPowerWatts": 0.5504641611842196,
+            "TruncatedPowerWatts": 0.2427501480980434,
+            "BelowMinimumIntensityWatts": 4.3769639164600365e-07,
+            "AccountedPowerWatts": 1.0000000000000009
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "4": {
+            "hitsLocal": 201224,
+            "local": 0.16879974113080518,
+            "zos": 0.16861275492142946,
+            "difference": 0.0001869862093757113,
+            "pixels": 10000,
+            "peak": 2.3469817424579937e-05,
+            "mae": 4.204305832509981e-06,
+            "peakCol": 33,
+            "peakRow": 69,
+            "above1e12W": 9992
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1.9229942064360953e-05,
+          "threshold": 4.662326822593764e-07,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 5487193,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 798221,
+            "DetectorHit": 201224,
+            "MinimumIntensity": 550,
+            "MaximumSegments": 5
+          },
+          "digest": "90A4190AA520524178C31D9143912E2EFEC739FC0FD42D53D9828A31ADA571BA",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.16879974113080504,
+            "AbsorbedPowerWatts": 0.037985949586933,
+            "EscapedPowerWatts": 0.5504641611842196,
+            "TruncatedPowerWatts": 0.2427501480980434,
+            "BelowMinimumIntensityWatts": 4.3769639164600365e-07,
+            "AccountedPowerWatts": 1.0000000000000009
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "4": {
+            "hitsLocal": 201224,
+            "local": 0.16879974113080518,
+            "zos": 0.16869306122176425,
+            "difference": 0.00010667990904092428,
+            "pixels": 10000,
+            "peak": 2.7504372707712914e-05,
+            "mae": 4.149084909615175e-06,
+            "peakCol": 61,
+            "peakRow": 74,
+            "above1e12W": 9995
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 2.4903383848968864e-05,
+          "threshold": 4.3845642878265446e-07,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 5487195,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 798221,
+            "DetectorHit": 201224,
+            "MinimumIntensity": 550,
+            "MaximumSegments": 5
+          },
+          "digest": "E10E700ED527411A24228783FAFB79CA4BE5A018026C88212879B7C799472024",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.16879974113080504,
+            "AbsorbedPowerWatts": 0.03798607182351303,
+            "EscapedPowerWatts": 0.5504640389476395,
+            "TruncatedPowerWatts": 0.2427501480980434,
+            "BelowMinimumIntensityWatts": 4.3769639164600354e-07,
+            "AccountedPowerWatts": 1.0000000000000009
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "4": {
+            "hitsLocal": 201224,
+            "local": 0.16879974113080518,
+            "zos": 0.16865755403325222,
+            "difference": 0.00014218709755295378,
+            "pixels": 10000,
+            "peak": 3.3295511399355e-05,
+            "mae": 4.1889990190412115e-06,
+            "peakCol": 61,
+            "peakRow": 74,
+            "above1e12W": 9990
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 4,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 1.0,
+          "dead": 1.4691630099487381e-05,
+          "threshold": 4.0579950391854364e-07,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 5487195,
+          "branches": 1000000,
+          "termination": {
+            "Escaped": 798221,
+            "DetectorHit": 201224,
+            "MinimumIntensity": 550,
+            "MaximumSegments": 5
+          },
+          "digest": "E10E700ED527411A24228783FAFB79CA4BE5A018026C88212879B7C799472024",
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.16879974113080504,
+            "AbsorbedPowerWatts": 0.03798607182351303,
+            "EscapedPowerWatts": 0.5504640389476395,
+            "TruncatedPowerWatts": 0.2427501480980434,
+            "BelowMinimumIntensityWatts": 4.3769639164600354e-07,
+            "AccountedPowerWatts": 1.0000000000000009
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "4": {
+            "hitsLocal": 201224,
+            "local": 0.16879974113080518,
+            "zos": 0.1684383512179248,
+            "difference": 0.00036138991288037214,
+            "pixels": 10000,
+            "peak": 2.622735590987124e-05,
+            "mae": 4.146743625121508e-06,
+            "peakCol": 71,
+            "peakRow": 24,
+            "above1e12W": 9994
+          }
+        }
+      }
+    }
+  },
+  "86": {
+    "id": 86,
+    "file": "Reflectors/3 helical lamps with reflectors.ZMX",
+    "sha": "7E7BDAEB02A7F3E1B01CD779EDC9D4350F4D0E2F81FB3376356CE273920461B4",
+    "unit": "W",
+    "editObjective": 1,
+    "x": -31.99,
+    "nominal": 3000000,
+    "localEditAndReopenEqual": true,
+    "hidden": [],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": -32.0,
+          "count": 12,
+          "analysis": 3000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -32,
+          "expected": 3000000,
+          "rays": 3000000,
+          "segments": 4278731,
+          "branches": 3000000,
+          "termination": {
+            "DetectorHit": 1946118,
+            "Escaped": 1053882
+          },
+          "digest": "3D6AFA0D4E93956672BB0C0DACF082AE8200BDF9C4D616C4D97F01BE973495F3",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 1.946118,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 1.053882,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "10": {
+            "hitsLocal": 1062760,
+            "local": 1.0627600000000037,
+            "zos": 1.063991999999999,
+            "difference": -0.001231999999995237,
+            "pixels": 9600,
+            "peak": 4.893864520695988e-05,
+            "mae": 7.636531636773654e-06,
+            "peakCol": 51,
+            "peakRow": 11,
+            "above1e12W": 9594
+          },
+          "11": {
+            "hitsLocal": 204952,
+            "local": 0.20495200000000008,
+            "zos": 0.20534300000000003,
+            "difference": -0.00039099999999994695,
+            "pixels": 3200,
+            "peak": 3.4864494834642293e-05,
+            "mae": 5.976135144236678e-06,
+            "peakCol": 90,
+            "peakRow": 16,
+            "above1e12W": 3193
+          },
+          "12": {
+            "hitsLocal": 678406,
+            "local": 0.6784059999999993,
+            "zos": 0.6773449999999999,
+            "difference": 0.0010609999999994235,
+            "pixels": 3072,
+            "peak": 6.129611978749458e-05,
+            "mae": 1.1147146207943374e-05,
+            "peakCol": 70,
+            "peakRow": 16,
+            "above1e12W": 3072
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": -32.0,
+          "count": 12,
+          "analysis": 3000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -32,
+          "expected": 3000000,
+          "rays": 3000000,
+          "segments": 4278731,
+          "branches": 3000000,
+          "termination": {
+            "DetectorHit": 1946118,
+            "Escaped": 1053882
+          },
+          "digest": "3D6AFA0D4E93956672BB0C0DACF082AE8200BDF9C4D616C4D97F01BE973495F3",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 1.946118,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 1.053882,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "10": {
+            "hitsLocal": 1062760,
+            "local": 1.0627600000000037,
+            "zos": 1.0637780000000008,
+            "difference": -0.0010179999999970768,
+            "pixels": 9600,
+            "peak": 4.630038982622627e-05,
+            "mae": 7.748721315378901e-06,
+            "peakCol": 51,
+            "peakRow": 9,
+            "above1e12W": 9594
+          },
+          "11": {
+            "hitsLocal": 204952,
+            "local": 0.20495200000000008,
+            "zos": 0.20499500000000004,
+            "difference": -4.299999999995974e-05,
+            "pixels": 3200,
+            "peak": 3.541502144314724e-05,
+            "mae": 5.897459193261197e-06,
+            "peakCol": 73,
+            "peakRow": 8,
+            "above1e12W": 3193
+          },
+          "12": {
+            "hitsLocal": 678406,
+            "local": 0.6784059999999993,
+            "zos": 0.678393,
+            "difference": 1.29999999992636e-05,
+            "pixels": 3072,
+            "peak": 5.0853689046169144e-05,
+            "mae": 1.1262098218800873e-05,
+            "peakCol": 34,
+            "peakRow": 0,
+            "above1e12W": 3072
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": -31.99,
+          "count": 12,
+          "analysis": 3000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -31.99,
+          "expected": 3000000,
+          "rays": 3000000,
+          "segments": 4278839,
+          "branches": 3000000,
+          "termination": {
+            "DetectorHit": 1946208,
+            "Escaped": 1053792
+          },
+          "digest": "DB10F56E9F0F3B0D99B00B8705DF2E1F6BBCA627D615024B135347D374AECDF6",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 1.946208,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 1.053792,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "10": {
+            "hitsLocal": 1062803,
+            "local": 1.0628029999999968,
+            "zos": 1.0644759999999995,
+            "difference": -0.0016730000000027,
+            "pixels": 9600,
+            "peak": 4.9734203408024265e-05,
+            "mae": 7.614254690212247e-06,
+            "peakCol": 78,
+            "peakRow": 5,
+            "above1e12W": 9596
+          },
+          "11": {
+            "hitsLocal": 204959,
+            "local": 0.20495900000000014,
+            "zos": 0.20539900000000003,
+            "difference": -0.00043999999999988493,
+            "pixels": 3200,
+            "peak": 3.1226829681485816e-05,
+            "mae": 5.8779382589344634e-06,
+            "peakCol": 88,
+            "peakRow": 14,
+            "above1e12W": 3194
+          },
+          "12": {
+            "hitsLocal": 678446,
+            "local": 0.6784459999999993,
+            "zos": 0.6779169999999998,
+            "difference": 0.0005289999999995576,
+            "pixels": 3072,
+            "peak": 4.994438109494245e-05,
+            "mae": 1.0958888422205602e-05,
+            "peakCol": 40,
+            "peakRow": 1,
+            "above1e12W": 3072
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": -31.99,
+          "count": 12,
+          "analysis": 3000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 1e-06,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -31.99,
+          "expected": 3000000,
+          "rays": 3000000,
+          "segments": 4278839,
+          "branches": 3000000,
+          "termination": {
+            "DetectorHit": 1946208,
+            "Escaped": 1053792
+          },
+          "digest": "DB10F56E9F0F3B0D99B00B8705DF2E1F6BBCA627D615024B135347D374AECDF6",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 1.946208,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 1.053792,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "10": {
+            "hitsLocal": 1062803,
+            "local": 1.0628029999999968,
+            "zos": 0.8404350000000003,
+            "difference": 0.22236799999999657,
+            "pixels": 9600,
+            "peak": 0.00011112966920134791,
+            "mae": 2.3309559697305677e-05,
+            "peakCol": 80,
+            "peakRow": 3,
+            "above1e12W": 9593
+          },
+          "11": {
+            "hitsLocal": 204959,
+            "local": 0.20495900000000014,
+            "zos": 0.15882699999999994,
+            "difference": 0.0461320000000002,
+            "pixels": 3200,
+            "peak": 6.119775810246034e-05,
+            "mae": 1.4602424813469273e-05,
+            "peakCol": 90,
+            "peakRow": 13,
+            "above1e12W": 3193
+          },
+          "12": {
+            "hitsLocal": 678446,
+            "local": 0.6784459999999993,
+            "zos": 0.5374579999999998,
+            "difference": 0.14098799999999956,
+            "pixels": 3072,
+            "peak": 0.00010495941055745518,
+            "mae": 4.5897646693235e-05,
+            "peakCol": 48,
+            "peakRow": 12,
+            "above1e12W": 3072
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "original": {
+        "native": {
+          "x": -32.0,
+          "count": 12,
+          "analysis": 3000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -32,
+          "expected": 3000000,
+          "rays": 3000000,
+          "segments": 4278731,
+          "branches": 3000000,
+          "termination": {
+            "DetectorHit": 1946118,
+            "Escaped": 1053882
+          },
+          "digest": "3D6AFA0D4E93956672BB0C0DACF082AE8200BDF9C4D616C4D97F01BE973495F3",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 1.946118,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 1.053882,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "10": {
+            "hitsLocal": 1062760,
+            "local": 1.0627600000000037,
+            "zos": 1.063513,
+            "difference": -0.0007529999999962289,
+            "pixels": 9600,
+            "peak": 4.648367581370737e-05,
+            "mae": 7.713045978888957e-06,
+            "peakCol": 81,
+            "peakRow": 13,
+            "above1e12W": 9595
+          },
+          "11": {
+            "hitsLocal": 204952,
+            "local": 0.20495200000000008,
+            "zos": 0.20553800000000005,
+            "difference": -0.0005859999999999754,
+            "pixels": 3200,
+            "peak": 2.9359747074523407e-05,
+            "mae": 5.926512099524146e-06,
+            "peakCol": 77,
+            "peakRow": 12,
+            "above1e12W": 3195
+          },
+          "12": {
+            "hitsLocal": 678406,
+            "local": 0.6784059999999993,
+            "zos": 0.678958,
+            "difference": -0.0005520000000006631,
+            "pixels": 3072,
+            "peak": 5.990044962724084e-05,
+            "mae": 1.1102898039259157e-05,
+            "peakCol": 70,
+            "peakRow": 0,
+            "above1e12W": 3072
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": -32.0,
+          "count": 12,
+          "analysis": 3000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -32,
+          "expected": 3000000,
+          "rays": 3000000,
+          "segments": 4278731,
+          "branches": 3000000,
+          "termination": {
+            "DetectorHit": 1946118,
+            "Escaped": 1053882
+          },
+          "digest": "3D6AFA0D4E93956672BB0C0DACF082AE8200BDF9C4D616C4D97F01BE973495F3",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 1.946118,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 1.053882,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "10": {
+            "hitsLocal": 1062760,
+            "local": 1.0627600000000037,
+            "zos": 1.062821999999998,
+            "difference": -6.199999999423333e-05,
+            "pixels": 9600,
+            "peak": 4.670965294254896e-05,
+            "mae": 7.663805738687712e-06,
+            "peakCol": 16,
+            "peakRow": 32,
+            "above1e12W": 9594
+          },
+          "11": {
+            "hitsLocal": 204952,
+            "local": 0.20495200000000008,
+            "zos": 0.20523200000000003,
+            "difference": -0.00027999999999994696,
+            "pixels": 3200,
+            "peak": 2.784174284042721e-05,
+            "mae": 5.969635438970566e-06,
+            "peakCol": 85,
+            "peakRow": 17,
+            "above1e12W": 3195
+          },
+          "12": {
+            "hitsLocal": 678406,
+            "local": 0.6784059999999993,
+            "zos": 0.6797829999999998,
+            "difference": -0.0013770000000005167,
+            "pixels": 3072,
+            "peak": 5.373896238720059e-05,
+            "mae": 1.127803984670537e-05,
+            "peakCol": 29,
+            "peakRow": 0,
+            "above1e12W": 3072
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": -31.99,
+          "count": 12,
+          "analysis": 3000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -31.99,
+          "expected": 3000000,
+          "rays": 3000000,
+          "segments": 4278839,
+          "branches": 3000000,
+          "termination": {
+            "DetectorHit": 1946208,
+            "Escaped": 1053792
+          },
+          "digest": "DB10F56E9F0F3B0D99B00B8705DF2E1F6BBCA627D615024B135347D374AECDF6",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 1.946208,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 1.053792,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "10": {
+            "hitsLocal": 1062803,
+            "local": 1.0628029999999968,
+            "zos": 1.064168,
+            "difference": -0.0013650000000031692,
+            "pixels": 9600,
+            "peak": 6.467394606531784e-05,
+            "mae": 7.693123802139709e-06,
+            "peakCol": 17,
+            "peakRow": 3,
+            "above1e12W": 9593
+          },
+          "11": {
+            "hitsLocal": 204959,
+            "local": 0.20495900000000014,
+            "zos": 0.205183,
+            "difference": -0.0002239999999998632,
+            "pixels": 3200,
+            "peak": 3.102601092247737e-05,
+            "mae": 5.892793333109366e-06,
+            "peakCol": 89,
+            "peakRow": 20,
+            "above1e12W": 3195
+          },
+          "12": {
+            "hitsLocal": 678446,
+            "local": 0.6784459999999993,
+            "zos": 0.6778229999999998,
+            "difference": 0.0006229999999994851,
+            "pixels": 3072,
+            "peak": 5.480862526042828e-05,
+            "mae": 1.1192269480210596e-05,
+            "peakCol": 42,
+            "peakRow": 1,
+            "above1e12W": 3072
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": -31.99,
+          "count": 12,
+          "analysis": 3000000,
+          "split": false,
+          "scatter": false,
+          "polarization": false,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 3.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": -31.99,
+          "expected": 3000000,
+          "rays": 3000000,
+          "segments": 4278839,
+          "branches": 3000000,
+          "termination": {
+            "DetectorHit": 1946208,
+            "Escaped": 1053792
+          },
+          "digest": "DB10F56E9F0F3B0D99B00B8705DF2E1F6BBCA627D615024B135347D374AECDF6",
+          "EnergyBalance": {
+            "SourcePowerWatts": 3,
+            "DetectorPowerWatts": 1.946208,
+            "AbsorbedPowerWatts": 0,
+            "EscapedPowerWatts": 1.053792,
+            "TruncatedPowerWatts": 0,
+            "AccountedPowerWatts": 3
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "10": {
+            "hitsLocal": 1062803,
+            "local": 1.0628029999999968,
+            "zos": 1.062977,
+            "difference": -0.00017400000000322713,
+            "pixels": 9600,
+            "peak": 5.355024703765498e-05,
+            "mae": 7.615301901133263e-06,
+            "peakCol": 15,
+            "peakRow": 10,
+            "above1e12W": 9595
+          },
+          "11": {
+            "hitsLocal": 204959,
+            "local": 0.20495900000000014,
+            "zos": 0.20440499999999995,
+            "difference": 0.0005540000000001932,
+            "pixels": 3200,
+            "peak": 3.315033755765669e-05,
+            "mae": 5.879131760419646e-06,
+            "peakCol": 78,
+            "peakRow": 3,
+            "above1e12W": 3194
+          },
+          "12": {
+            "hitsLocal": 678446,
+            "local": 0.6784459999999993,
+            "zos": 0.6782040000000003,
+            "difference": 0.0002419999999990763,
+            "pixels": 3072,
+            "peak": 5.145251686321494e-05,
+            "mae": 1.1297798033828673e-05,
+            "peakCol": 52,
+            "peakRow": 20,
+            "above1e12W": 3072
+          }
+        }
+      }
+    }
+  },
+  "53": {
+    "id": 53,
+    "file": "Miscellaneous/Digital_projector_flys_eye_homogenizer.zmx",
+    "sha": "709EF069A8A05ACE44904C780D3FCD6A275306367C4723152E72CE5934EE0C64",
+    "unit": "lm",
+    "editObjective": 2,
+    "x": 0.01,
+    "nominal": 1000000,
+    "localEditAndReopenEqual": true,
+    "hidden": [
+      4
+    ],
+    "missingVisibleNonNullMeshes": [],
+    "strict": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 8,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 10000.0,
+          "dead": 0.008790278265274011,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 6693815,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 704535,
+            "Escaped": 295465
+          },
+          "digest": "C02D94FF59FA1DC9327CC8FE01503B60676A8F90902FAE5218B3FD4B9F304F46",
+          "EnergyBalance": {
+            "SourcePowerWatts": 14.715600745587281,
+            "DetectorPowerWatts": 9.746910907049324,
+            "AbsorbedPowerWatts": 0.6225797609946565,
+            "EscapedPowerWatts": 4.3461094513421825,
+            "TruncatedPowerWatts": 6.262011326437926e-07,
+            "AccountedPowerWatts": 14.715600745587295
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "4": {
+            "hitsLocal": 3105708,
+            "local": 7352.327255426621,
+            "zos": 4519.250802449662,
+            "difference": 2833.0764529769594,
+            "pixels": 10000,
+            "peak": 1.3006574380677285,
+            "mae": 0.2833165028797297,
+            "peakCol": 40,
+            "peakRow": 39,
+            "above1e12W": null
+          },
+          "7": {
+            "hitsLocal": 2818140,
+            "local": 3295.749305777075,
+            "zos": 2026.6019589464772,
+            "difference": 1269.1473468305976,
+            "pixels": 10000,
+            "peak": 0.6128545823486337,
+            "mae": 0.1273033107160195,
+            "peakCol": 35,
+            "peakRow": 42,
+            "above1e12W": null
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 8,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 10000.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 6693815,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 704535,
+            "Escaped": 295465
+          },
+          "digest": "C02D94FF59FA1DC9327CC8FE01503B60676A8F90902FAE5218B3FD4B9F304F46",
+          "EnergyBalance": {
+            "SourcePowerWatts": 14.715600745587281,
+            "DetectorPowerWatts": 9.746910907049324,
+            "AbsorbedPowerWatts": 0.6225797609946565,
+            "EscapedPowerWatts": 4.3461094513421825,
+            "TruncatedPowerWatts": 6.262011326437926e-07,
+            "AccountedPowerWatts": 14.715600745587295
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 3105708,
+            "local": 7352.327255426621,
+            "zos": 7351.157544197612,
+            "difference": 1.1697112290094083,
+            "pixels": 10000,
+            "peak": 0.226815404727573,
+            "mae": 0.026811288638430675,
+            "peakCol": 40,
+            "peakRow": 39,
+            "above1e12W": null
+          },
+          "7": {
+            "hitsLocal": 2818140,
+            "local": 3295.749305777075,
+            "zos": 3296.417777806312,
+            "difference": -0.668472029237364,
+            "pixels": 10000,
+            "peak": 0.13471301008341485,
+            "mae": 0.009810032849934999,
+            "peakCol": 61,
+            "peakRow": 50,
+            "above1e12W": null
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 8,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 10000.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 6693811,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 704507,
+            "Escaped": 295493
+          },
+          "digest": "653E1FA3D1061A9748C4F8C540C991B35582C5276A46417506A91E8AC8F3C106",
+          "EnergyBalance": {
+            "SourcePowerWatts": 14.715600745587281,
+            "DetectorPowerWatts": 9.746522418445078,
+            "AbsorbedPowerWatts": 0.6225808845564322,
+            "EscapedPowerWatts": 4.34649681638295,
+            "TruncatedPowerWatts": 6.262028350033159e-07,
+            "AccountedPowerWatts": 14.715600745587297
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 3105748,
+            "local": 7352.420697963058,
+            "zos": 7360.95522400945,
+            "difference": -8.534526046391875,
+            "pixels": 10000,
+            "peak": 0.2481689044204778,
+            "mae": 0.02674128536802441,
+            "peakCol": 52,
+            "peakRow": 41,
+            "above1e12W": null
+          },
+          "7": {
+            "hitsLocal": 2818028,
+            "local": 3295.617134931358,
+            "zos": 3302.880289154209,
+            "difference": -7.263154222850972,
+            "pixels": 10000,
+            "peak": 0.1497891557954525,
+            "mae": 0.009648111197928728,
+            "peakCol": 45,
+            "peakRow": 31,
+            "above1e12W": null
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 8,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": false,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 10000.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 6693811,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 704507,
+            "Escaped": 295493
+          },
+          "digest": "653E1FA3D1061A9748C4F8C540C991B35582C5276A46417506A91E8AC8F3C106",
+          "EnergyBalance": {
+            "SourcePowerWatts": 14.715600745587281,
+            "DetectorPowerWatts": 9.746522418445078,
+            "AbsorbedPowerWatts": 0.6225808845564322,
+            "EscapedPowerWatts": 4.34649681638295,
+            "TruncatedPowerWatts": 6.262028350033159e-07,
+            "AccountedPowerWatts": 14.715600745587297
+          }
+        },
+        "strictComplete": true,
+        "detectors": {
+          "4": {
+            "hitsLocal": 3105748,
+            "local": 7352.420697963058,
+            "zos": 7352.182337095726,
+            "difference": 0.23836086733172124,
+            "pixels": 10000,
+            "peak": 0.2686552628851109,
+            "mae": 0.02751184866925655,
+            "peakCol": 50,
+            "peakRow": 62,
+            "above1e12W": null
+          },
+          "7": {
+            "hitsLocal": 2818028,
+            "local": 3295.617134931358,
+            "zos": 3292.9963353256226,
+            "difference": 2.620799605735556,
+            "pixels": 10000,
+            "peak": 0.12254116985834362,
+            "mae": 0.010130844751267088,
+            "peakCol": 71,
+            "peakRow": 50,
+            "above1e12W": null
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "original": {
+        "native": {
+          "x": 0.0,
+          "count": 8,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 10000.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 6693815,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 704535,
+            "Escaped": 295465
+          },
+          "digest": "C02D94FF59FA1DC9327CC8FE01503B60676A8F90902FAE5218B3FD4B9F304F46",
+          "EnergyBalance": {
+            "SourcePowerWatts": 14.715600745587281,
+            "DetectorPowerWatts": 9.746910907049324,
+            "AbsorbedPowerWatts": 0.6225797609946565,
+            "EscapedPowerWatts": 4.3461094513421825,
+            "TruncatedPowerWatts": 6.262011326437926e-07,
+            "AccountedPowerWatts": 14.715600745587295
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "4": {
+            "hitsLocal": 3105708,
+            "local": 7352.327255426621,
+            "zos": 7355.091765385743,
+            "difference": -2.764509959121824,
+            "pixels": 10000,
+            "peak": 0.2371457655429472,
+            "mae": 0.026985472553151042,
+            "peakCol": 36,
+            "peakRow": 55,
+            "above1e12W": null
+          },
+          "7": {
+            "hitsLocal": 2818140,
+            "local": 3295.749305777075,
+            "zos": 3293.1308507443164,
+            "difference": 2.6184550327584475,
+            "pixels": 10000,
+            "peak": 0.16977476583243178,
+            "mae": 0.010455238081342922,
+            "peakCol": 31,
+            "peakRow": 31,
+            "above1e12W": null
+          }
+        }
+      },
+      "repeat": {
+        "native": {
+          "x": 0.0,
+          "count": 8,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 10000.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 6693815,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 704535,
+            "Escaped": 295465
+          },
+          "digest": "C02D94FF59FA1DC9327CC8FE01503B60676A8F90902FAE5218B3FD4B9F304F46",
+          "EnergyBalance": {
+            "SourcePowerWatts": 14.715600745587281,
+            "DetectorPowerWatts": 9.746910907049324,
+            "AbsorbedPowerWatts": 0.6225797609946565,
+            "EscapedPowerWatts": 4.3461094513421825,
+            "TruncatedPowerWatts": 6.262011326437926e-07,
+            "AccountedPowerWatts": 14.715600745587295
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "4": {
+            "hitsLocal": 3105708,
+            "local": 7352.327255426621,
+            "zos": 7359.9554684872455,
+            "difference": -7.628213060624148,
+            "pixels": 10000,
+            "peak": 0.28549343132875826,
+            "mae": 0.02753221565149207,
+            "peakCol": 48,
+            "peakRow": 37,
+            "above1e12W": null
+          },
+          "7": {
+            "hitsLocal": 2818140,
+            "local": 3295.749305777075,
+            "zos": 3296.5704089221563,
+            "difference": -0.8211031450814517,
+            "pixels": 10000,
+            "peak": 0.11318400318929567,
+            "mae": 0.010243170324525633,
+            "peakCol": 72,
+            "peakRow": 49,
+            "above1e12W": null
+          }
+        }
+      },
+      "edited": {
+        "native": {
+          "x": 0.01,
+          "count": 8,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 10000.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 6693811,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 704507,
+            "Escaped": 295493
+          },
+          "digest": "653E1FA3D1061A9748C4F8C540C991B35582C5276A46417506A91E8AC8F3C106",
+          "EnergyBalance": {
+            "SourcePowerWatts": 14.715600745587281,
+            "DetectorPowerWatts": 9.746522418445078,
+            "AbsorbedPowerWatts": 0.6225808845564322,
+            "EscapedPowerWatts": 4.34649681638295,
+            "TruncatedPowerWatts": 6.262028350033159e-07,
+            "AccountedPowerWatts": 14.715600745587297
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "4": {
+            "hitsLocal": 3105748,
+            "local": 7352.420697963058,
+            "zos": 7357.514612563527,
+            "difference": -5.093914600469361,
+            "pixels": 10000,
+            "peak": 0.22190223501763606,
+            "mae": 0.027010807783912894,
+            "peakCol": 55,
+            "peakRow": 37,
+            "above1e12W": null
+          },
+          "7": {
+            "hitsLocal": 2818028,
+            "local": 3295.617134931358,
+            "zos": 3294.139277352597,
+            "difference": 1.4778575787609043,
+            "pixels": 10000,
+            "peak": 0.14212177434850437,
+            "mae": 0.010048805475931098,
+            "peakCol": 50,
+            "peakRow": 28,
+            "above1e12W": null
+          }
+        }
+      },
+      "reopened": {
+        "native": {
+          "x": 0.01,
+          "count": 8,
+          "analysis": 1000000,
+          "split": false,
+          "scatter": false,
+          "polarization": true,
+          "ignoreErrors": true,
+          "success": true,
+          "progress": 100,
+          "sourcePower": 10000.0,
+          "dead": 0.0,
+          "threshold": 0.0,
+          "message": "None"
+        },
+        "local": {
+          "x": 0.01,
+          "expected": 1000000,
+          "rays": 1000000,
+          "segments": 6693811,
+          "branches": 1000000,
+          "termination": {
+            "DetectorHit": 704507,
+            "Escaped": 295493
+          },
+          "digest": "653E1FA3D1061A9748C4F8C540C991B35582C5276A46417506A91E8AC8F3C106",
+          "EnergyBalance": {
+            "SourcePowerWatts": 14.715600745587281,
+            "DetectorPowerWatts": 9.746522418445078,
+            "AbsorbedPowerWatts": 0.6225808845564322,
+            "EscapedPowerWatts": 4.34649681638295,
+            "TruncatedPowerWatts": 6.262028350033159e-07,
+            "AccountedPowerWatts": 14.715600745587297
+          }
+        },
+        "strictComplete": false,
+        "detectors": {
+          "4": {
+            "hitsLocal": 3105748,
+            "local": 7352.420697963058,
+            "zos": 7356.2411638087415,
+            "difference": -3.8204658456834295,
+            "pixels": 10000,
+            "peak": 0.2320405952611604,
+            "mae": 0.02726248695472451,
+            "peakCol": 67,
+            "peakRow": 49,
+            "above1e12W": null
+          },
+          "7": {
+            "hitsLocal": 2818028,
+            "local": 3295.617134931358,
+            "zos": 3295.114166104512,
+            "difference": 0.5029688268459722,
+            "pixels": 10000,
+            "peak": 0.11869705563497801,
+            "mae": 0.00976997578539666,
+            "peakCol": 48,
+            "peakRow": 42,
+            "above1e12W": null
+          }
+        }
+      }
+    }
+  }
+}

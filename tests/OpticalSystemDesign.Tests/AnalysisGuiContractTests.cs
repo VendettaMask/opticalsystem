@@ -2771,11 +2771,11 @@ public sealed class AnalysisGuiContractTests
     }
 
     [Fact]
-    public void SystemApertureOptionsExposeFiveNativeModes()
+    public void SystemApertureOptionsExposeSixNativeModes()
     {
         var connector = new WorkbenchRuntime(Optic.CreateCookeTriplet());
         Assert.Equal(
-            new[] { "入瞳直径", "像方 F 数", "物方数值孔径", "物方锥半角 (°)", "按光阑面尺寸浮动" },
+            new[] { "入瞳直径", "像方 F 数", "近轴工作 F 数", "物方数值孔径", "物方锥半角 (°)", "按光阑面尺寸浮动" },
             connector.ApertureKindNames);
 
         var stop = connector.CurrentOptic.SurfaceGroup.Items.Single(surface => surface.IsStop);

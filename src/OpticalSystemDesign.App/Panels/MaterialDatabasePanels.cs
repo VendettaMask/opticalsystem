@@ -1203,6 +1203,7 @@ internal sealed class LensLibraryPanel : UserControl
         {
             "EntrancePupilDiameter" => $"EPD {value} mm",
             "FNumber" => $"像方 F/{value}",
+            "ParaxialWorkingFNumber" => $"近轴工作 F/{value}",
             "NumericalAperture" => $"物方 NA {value}",
             "ObjectConeAngle" => $"{value}°",
             "FloatByStopSize" => $"浮动光阑 {value}",

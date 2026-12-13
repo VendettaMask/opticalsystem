@@ -1543,8 +1543,7 @@ public static partial class MeritFunctionCatalog
             "CODA" => EvaluateCoatingData(optic, definition),
             "HYLD" => EvaluateHighYield(optic, definition),
             "MNRE" or "MNRI" or "MXRE" or "MXRI" => EvaluateRayAngleRange(optic, definition),
-            "WFNO" => optic.UseExitPupilFNumber && !optic.ImageSpaceAfocal
-                ? optic.Paraxial.ExitPupilFNumber() : optic.Paraxial.EstimateFNumber(),
+            "WFNO" => EvaluateSystemWorkingFNumber(optic),
             "ISNA" => EvaluateImageSpaceNumericalAperture(optic, definition),
             "WLEN" => EvaluateWavelengthMicrometers(optic, definition),
             _ when ZemaxOperandRegistry.IsGradientIndexControl(CanonicalType(definition.Type)) => EvaluateGradientIndexControl(optic, definition),

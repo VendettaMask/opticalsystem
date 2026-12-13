@@ -5,17 +5,20 @@ namespace OpticalSystemDesign.Core.FileIO;
 
 public static partial class ZemaxNonSequentialReader
 {
-    private static string? FindAsset(string? directory, string reference)
+    private static string? FindAsset(string? directory, string reference, bool abgCatalog = false)
     {
         if (directory is null || string.IsNullOrWhiteSpace(reference) || Path.GetFileName(reference) != reference
             || reference.Any(c => c < 32 || "/\\:<>\"|?*".Contains(c))) return null;
-        var relativeFolders = Path.GetExtension(reference).ToLowerInvariant() switch
+        var relativeFolders = abgCatalog ? new[] { "ABg_Data" } : Path.GetExtension(reference).ToLowerInvariant() switch
         {
             ".tob" => new[] { "Objects/Tabulated Objects" },
+            ".bsdf" => new[] { "ScatterData" },
             ".pob" => new[] { "Objects/Polygon Objects" },
+            ".step" or ".stp" or ".zmn" => new[] { "Objects/CAD Files", "CAD Files" },
             ".uda" => new[] { "Objects/Apertures" },
             ".ies" => new[] { "Objects/Sources/IESNA", "Sources/IESNA" },
             ".dat" or ".ray" => new[] { "Objects/Sources/Source Files", "Sources/Source Files" },
+            ".zas" or ".zes" or ".zqe" => new[] { "Objects/Phosphors and Fluorescence Files" },
             ".bmp" or ".png" or ".jpg" or ".jpeg" => new[] { "Objects/Bitmaps", "IMAFiles", "Images" },
             _ => Array.Empty<string>()
         };
@@ -34,6 +37,15 @@ public static partial class ZemaxNonSequentialReader
                     if (matches.Length == 1) return matches[0];
                 }
             }
+        if (Path.GetExtension(reference).ToLowerInvariant() is ".zas" or ".zes" or ".zqe")
+        {
+            var documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            if (!string.IsNullOrWhiteSpace(documents))
+            {
+                var local = Path.Combine(documents, "Zemax", "Objects", "Phosphors and Fluorescence Files", reference);
+                if (File.Exists(local)) return local;
+            }
+        }
         return null;
     }
 

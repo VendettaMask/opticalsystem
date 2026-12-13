@@ -104,7 +104,8 @@ public sealed class NonSequentialBooleanTests(ITestOutputHelper output)
         Assert.All(unchanged.Branches.Single().Segments,s=>Assert.Equal(0,s.OutgoingDirection.X,12));
         var axial=new NonSequentialDocumentTracer().Trace(doc,Optic.CreateBlank().Materials,new(DirectRay:new(new(0,0,0),new(0,0,1),550)));
         var segments=axial.Branches.Single().Segments;var n=Optic.CreateBlank().Materials.Resolve("BK7").RefractiveIndex(550);
-        Assert.Equal((2-1e-7)*n,segments.Last().CumulativeOpticalPathLength-segments.First().CumulativeOpticalPathLength,10);
+        Assert.Equal(2,segments.Last().End.Z-segments.First().End.Z,12);
+        Assert.Equal(2*n,segments.Last().CumulativeOpticalPathLength-segments.First().CumulativeOpticalPathLength,10);
         using var database=new MemoryStream();
         using(var writer=new NonSequentialRayDatabaseWriter(database,NonSequentialRayDatabaseHeader.Create(doc),true))
         {foreach(var branch in axial.Branches)writer.OnBranch(branch);writer.Complete();}

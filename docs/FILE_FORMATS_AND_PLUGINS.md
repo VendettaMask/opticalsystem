@@ -18,7 +18,7 @@
 
 2026-11-30 纯非序列导入保留逐面高斯散射参数和原执行开关，单光线源实际使用保存的布局／分析数量。已知高斯方向模型由共享 Core 计算，不执行外部 DLL；其他活动散射组合仍明确阻断。数据和单源数量扩展按需使用 STAROPT v41，原格式继续按其功能版本读取。[导入范围](NONSEQUENTIAL_IMPORT.md) · [格式契约](STAROPT_FILE_FORMAT.md)
 
-2026-11-30 新增 14 类系统多配置行进入同一绑定链路，含渐晕、主波长、光阑、视场类型、无焦／远心、变迹、支持的孔径类型及两种表面显示控制。全局行目标为 0，显示行绑定真实表面，离散状态采用固定值或拾取，含新类型的工程按需使用 STAROPT v38。SATP 4 和其余未接通系统行继续保留开放状态。见[系统行契约](MULTI_CONFIGURATION_SYSTEM_OPERANDS.md)。
+系统多配置行覆盖渐晕、主波长、光阑、视场类型、无焦／远心、变迹、六种孔径类型及两种表面显示控制。全局行目标为 0，显示行绑定实际表面，离散状态采用固定值或拾取。含这些行的工程按需使用 STAROPT v38。任一配置采用近轴工作 F 数（SATP 4，ZMX `FNUM value 1`）时要求 v67，该配置使用快照 schema 17。共轴模型适用范围见[系统行契约](MULTI_CONFIGURATION_SYSTEM_OPERANDS.md)。
 
 顺序 ZMX 导入的 XFIE／YFIE／FLWT／WAVE／WLWT 现进入有序多配置行表，固定值与变量状态使用实际视场／波长模型，桌面编辑、正式优化和原生工程保存共用绑定。WAVE 使用 µm，长度型视场统一为内部 mm；尚未核实的外部求解列继续诊断保留，不自动变成本地拾取。含这些行按需保存 STAROPT v32，见[系统多配置行](MULTI_CONFIGURATION_SYSTEM_OPERANDS.md)和[唯一格式契约](STAROPT_FILE_FORMAT.md)。
 

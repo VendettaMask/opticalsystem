@@ -1,0 +1,62 @@
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:07.45]     OpticalSystemDesign.Tests.ParaxialWorkingApertureTests.NativeConjugatesMatchPupilAndMarginalHeights(index: 4) [FAIL]
+[xUnit.net 00:00:07.48]     OpticalSystemDesign.Tests.ParaxialWorkingApertureTests.SubmergedNeutralReferencePreservesSignedPathsDirectionsAndAperture [FAIL]
+  失败 OpticalSystemDesign.Tests.ParaxialWorkingApertureTests.NativeConjugatesMatchPupilAndMarginalHeights(index: 4) [5 ms]
+  错误消息:
+   WFNO differs from the native operand by NaN. 全瞳边缘光线未到达像面，无法计算工作 F 数。
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ParaxialWorkingApertureTests.NativeConjugatesMatchPupilAndMarginalHeights(Int32 index) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ParaxialWorkingApertureTests.cs:line 59
+--- End of stack trace from previous location ---
+  标准输出消息:
+ {"index":4,"errors":{"epdi":2.842170943040401E-14,"height1":1.4210854715202004E-14,"height2":1.4210854715202004E-14,"marginalY":2.1316282072803006E-14}}
+
+
+  失败 OpticalSystemDesign.Tests.ParaxialWorkingApertureTests.SubmergedNeutralReferencePreservesSignedPathsDirectionsAndAperture [16 ms]
+  错误消息:
+   Pupil 0.5 failed on S2
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.ParaxialWorkingApertureTests.SubmergedNeutralReferencePreservesSignedPathsDirectionsAndAperture() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\ParaxialWorkingApertureTests.cs:line 83
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:07.89]     OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True) [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True) [312 ms]
+  错误消息:
+   Assert.All() Failure: 8 out of 20 items in the collection did not pass.
+[4]:  Item:  Tuple (2, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+[5]:  Item:  Tuple (2, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+[8]:  Item:  Tuple (4, 0, 1.9138024498488448E-12, 1.9138024498488448E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.9138024498488448E-12
+[9]:  Item:  Tuple (4, 3, 1.9138024498488448E-12, 4.7845061246221121E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.9138024498488448E-12
+[12]: Item:  Tuple (6, 0, 1.2501111257279263E-12, 1.2501111257279263E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2501111257279263E-12
+[13]: Item:  Tuple (6, 3, 1.2501111257279263E-12, 3.1252778143198157E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2501111257279263E-12
+[16]: Item:  Tuple (8, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+[17]: Item:  Tuple (8, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(Boolean polarized) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialInactiveDetectorTests.cs:line 74
+--- End of stack trace from previous location ---
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-12\accuracy\arrays\rings-final.trx
+
+失败!  - 失败:     3，通过:    19，已跳过:     0，总计:    22，持续时间: 54 s - OpticalSystemDesign.Tests.dll (net10.0)

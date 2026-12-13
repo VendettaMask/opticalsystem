@@ -260,7 +260,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
             _surfaceScattering.IsChecked = t.TraceSurfaceScattering;
             _bulkAbsorption.IsChecked = t.ApplyBulkAbsorption;
             _counts.Text = UiLocalization.Format("{0} 个对象 · {1} 个光源 · {2} 个探测器", _document.Objects.Count,
-                _document.Objects.Count(o => o.Parameters is SourceParameters), _document.Objects.Count(o => o.Kind == NonSequentialObjectKind.DetectorRectangle));
+                _document.Objects.Count(o => o.Parameters is SourceParameters), _document.Objects.Count(o => o.Kind is NonSequentialObjectKind.DetectorRectangle or NonSequentialObjectKind.DetectorVolume));
             UpdateWaveSummary(); _baselineDraft = CaptureDraft(); _dirty = false; _apply.IsEnabled = false; _status.Text = "";
         }
         finally { _loading = false; }

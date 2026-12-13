@@ -43,6 +43,8 @@ public sealed class NonSequentialParametricGeometryEditorTests
                     foreach(var section in editor.GetVisualDescendants().OfType<Expander>())section.IsExpanded=section.Name=="nsc-section-geometry";
                     Tick(window);
                     var field=editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+(array?"arrayCountX":"memsStates"));
+                    string? Angle(string key)=>editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-mems"+key).Text;
+                    if(!array) Assert.Equal(("-10","0","10","0"),(Angle("Angle0"),Angle("Angle1"),Angle("Angle2"),Angle("Axis")));
                     var original=field.Text;var revision=app.Events.Revision;field.Text=array?"0":"14348907";
                     editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick(window);
                     Assert.Equal(revision,app.Events.Revision);Assert.Equal(array?"0":"14348907",field.Text);
@@ -65,7 +67,14 @@ public sealed class NonSequentialParametricGeometryEditorTests
                     if(!array)
                     {
                         await app.NonSequentialAnalysis.TraceAsync(new(Dto.NonSequentialTraceOutputMode.RayDatabase,RayDatabasePath:files.Path("mems.starrdb"),RayCountOverride:64));
-                        Assert.True(app.NonSequentialAnalysis.GetDetectorView(new(app.NonSequential.GetDocument().Objects.First(o=>o.Parameters is Dto.DetectorRectangleParameters).Id)).Values.Sum()>0);
+                        var changed=Assert.IsType<Dto.MemsMirrorParameters>(current.Objects.Single(o=>o.Id==item.Id).Parameters).Mirrors;
+                        Assert.True(changed.DisplayZemaxAngles);
+                        Assert.Equal(-10,changed.ConvertEditorAngle(changed.Angle0));
+                        // The all-zero edit sends light to object 8 in the native saved and reopened scenes.
+                        var powers=current.Objects.Where(o=>o.Parameters is Dto.DetectorRectangleParameters)
+                            .Select(o=>app.NonSequentialAnalysis.GetDetectorView(new(o.Id)).Values.Sum()).ToArray();
+                        Assert.Equal(3,powers.Length);
+                        Assert.Equal(0,powers[0]);Assert.Equal(0,powers[1]);Assert.True(powers[2]>0);
                     }
                 }
             }

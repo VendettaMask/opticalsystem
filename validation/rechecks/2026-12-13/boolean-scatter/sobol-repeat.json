@@ -1,0 +1,434 @@
+{
+  "zosVersion": [
+    26,
+    1
+  ],
+  "cases": {
+    "sobol0": {
+      "name": "Birefringence/Color Fringes.ZMX",
+      "sha": "abf16161c24165584c14217a1274232bda4a87018d1ed8c7f8a6455817f64d03",
+      "detectors": [
+        4
+      ],
+      "repeats": [
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "4": {
+              "count": 10000,
+              "total": 0.4468588366161519
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "4": {
+              "count": 10000,
+              "total": 0.4465686498613489
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "4": {
+              "count": 10000,
+              "total": 0.44666960628363483
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "4": {
+              "count": 10000,
+              "total": 0.44624516677037895
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "4": {
+              "count": 10000,
+              "total": 0.44712456516420446
+            }
+          }
+        }
+      ]
+    },
+    "sobol2": {
+      "name": "Coherence Interference and Diffraction/Interference Example 4- Diffraction Limited Imaging.ZMX",
+      "sha": "794c0b1db9258d4ac9d6764849c70225bae7d23a3fc4eeee11bbadac0c787c84",
+      "detectors": [
+        5,
+        6
+      ],
+      "repeats": [
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 9801,
+              "total": 0.7068699013067077
+            },
+            "6": {
+              "count": 9801,
+              "total": 0.7068699013067158
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 9801,
+              "total": 0.7064579386885124
+            },
+            "6": {
+              "count": 9801,
+              "total": 0.7064579386885195
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 9801,
+              "total": 0.7065142463900259
+            },
+            "6": {
+              "count": 9801,
+              "total": 0.7065142463900337
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 9801,
+              "total": 0.7064195352561421
+            },
+            "6": {
+              "count": 9801,
+              "total": 0.7064195352561498
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 9801,
+              "total": 0.7062793229603774
+            },
+            "6": {
+              "count": 9801,
+              "total": 0.7062793229603855
+            }
+          }
+        }
+      ]
+    },
+    "sobol3": {
+      "name": "Colorimetry/Example 3 Grating Splits up Color.ZMX",
+      "sha": "6d92293fc1b564071065d0b4ff5c34bbd60a8aa9390ca2d64212e2caadec3217",
+      "detectors": [
+        3
+      ],
+      "repeats": [
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "3": {
+              "count": 12500,
+              "total": 0.9899999999997996
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "3": {
+              "count": 12500,
+              "total": 0.9899999999997982
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "3": {
+              "count": 12500,
+              "total": 0.9899999999997989
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "3": {
+              "count": 12500,
+              "total": 0.9899999999997975
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "3": {
+              "count": 12500,
+              "total": 0.9899999999997985
+            }
+          }
+        }
+      ]
+    },
+    "sobol6": {
+      "name": "Geometry Creation/Boolean Example 3-  a diffractive scattering Boolean object.ZMX",
+      "sha": "f3aff8cbbbbe8e404a91da7cb20b47a943b4c7476746756494539a9d75f081a1",
+      "detectors": [
+        5,
+        6
+      ],
+      "repeats": [
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 10000,
+              "total": 0.46282810489758885
+            },
+            "6": {
+              "count": 62500,
+              "total": 0.34785815722874347
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 10000,
+              "total": 0.4628280398577778
+            },
+            "6": {
+              "count": 62500,
+              "total": 0.3475675964247511
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 10000,
+              "total": 0.4628282402444708
+            },
+            "6": {
+              "count": 62500,
+              "total": 0.347589848600023
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 10000,
+              "total": 0.46282811463063794
+            },
+            "6": {
+              "count": 62500,
+              "total": 0.34787760428716746
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 10000,
+              "total": 0.46282833064511764
+            },
+            "6": {
+              "count": 62500,
+              "total": 0.34792501253005886
+            }
+          }
+        }
+      ]
+    },
+    "sobol8": {
+      "name": "Ray splitting/Ronchi test.zmx",
+      "sha": "214ea5b6a6df011234f044ddfa73e0e085b11b1e38404be5e9e19298e1ac95c8",
+      "detectors": [
+        5
+      ],
+      "repeats": [
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 40000,
+              "total": 0.9876456477404905
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 40000,
+              "total": 0.9876456477404904
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 40000,
+              "total": 0.9876456477404905
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 40000,
+              "total": 0.9876456477404905
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "5": {
+              "count": 40000,
+              "total": 0.9876456477404905
+            }
+          }
+        }
+      ]
+    },
+    "sobol9": {
+      "name": "Ray splitting/Twyman-Green.ZMX",
+      "sha": "5f6ff4d64edec86acac366f040fdac1815db5ef9935282b10285d1ff13aa3bc7",
+      "detectors": [
+        6
+      ],
+      "repeats": [
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "6": {
+              "count": 10000,
+              "total": 0.4712497896368421
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "6": {
+              "count": 10000,
+              "total": 0.471512085702598
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "6": {
+              "count": 10000,
+              "total": 0.4719394961984887
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "6": {
+              "count": 10000,
+              "total": 0.47149415899027997
+            }
+          }
+        },
+        {
+          "success": true,
+          "errors": 0.0,
+          "message": "None",
+          "detectors": {
+            "6": {
+              "count": 10000,
+              "total": 0.4710525958348772
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -23,7 +23,42 @@ public static class StarOptProjectStore
 {
     public const string Extension = ".staropt";
     public const ushort ContainerVersion = 2;
-    public const int ProjectFormatVersion = 65;
+    public const int ProjectFormatVersion = 86;
+    private static bool RequiresStepOptics86(NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Parameters is MeshObjectParameters { StepDisplay: not null } m &&
+            (o.Enabled || m.Behavior != NonSequentialSurfaceBehavior.Absorbing || m.Material != "Air")) == true;
+    private static bool RequiresPhotoluminescence85(NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Parameters.BulkScatter?.Photoluminescence is not null ||
+            o.Parameters is DetectorRectangleParameters { SpectralRecording: not null }) == true;
+    private static bool RequiresStepDisplay84(NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Parameters is MeshObjectParameters { StepDisplay: not null }) == true
+        || document?.MeshAssets.Any(a => a.SourceFormat == NonSequentialStepDisplay.Format) == true;
+    private static bool RequiresWavelengthShift83(NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Parameters is SourceParameters { Physics.BulkScatterMode: not NonSequentialBulkScatterMode.Many }
+            || o.Parameters.BulkScatter?.WavelengthShift is not null
+            || o.Parameters is BoxParameters { SpectralCoating: not null }) == true;
+    private static bool RequiresRayFile82(NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Kind == NonSequentialObjectKind.SourceFile) == true;
+    private static bool RequiresVoxel81(NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Parameters is DetectorVolumeParameters
+            or CylindricalSurfaceParameters { CurvedAlongX: true }) == true;
+    private static bool RequiresFreeform80(NonSequentialDocument? document) =>
+        document?.TraceSettings.MaximumTotalSourceRays > 10_000_000
+        || document?.Objects.Any(o => o.Kind == NonSequentialObjectKind.FreeformZ
+            || o.Parameters is SourceEllipseParameters { HexagonalArray: not null }) == true;
+    private static bool RequiresGradientPrism79(NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Parameters is MeshObjectParameters { Gradient: not null }
+            || o.Parameters is StandardLensParameters { Gradient: not null } lens
+            && (lens.IdealCoatings is not null || lens.GaussianScattering is not null)) == true;
+    private static bool RequiresGradium78(NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Parameters is StandardLensParameters { Gradium: not null }) == true;
+    private static bool RequiresGradientBoxOrFilm77(NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Parameters is BoxParameters { Gradient: not null }
+            or StandardLensParameters { LayeredCoating: not null }) == true;
+    private static bool RequiresRadialGradient75(NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Parameters is StandardLensParameters { Gradient: not null }) == true;
+    private static bool RequiresCrystalTransport74(NonSequentialDocument? document) => document?.Objects.Any(o =>
+        o.Parameters.Waveplate is { SplitEigenmodes: true } || o.Parameters is OpticalAssemblyParameters { IdealCoatings: not null }) == true;
     public const int MaximumConfigurationCount = 4096;
     public const int MaximumPayloadLength = 256 * 1024 * 1024;
 
@@ -55,7 +90,29 @@ public static class StarOptProjectStore
         }
 
         var project = new StarOptProjectSnapshot(
-            (document.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { Polar: not null }
+            RequiresStepOptics86(document.NonSequentialDocument) ? 86
+            : RequiresPhotoluminescence85(document.NonSequentialDocument) ? 85
+            : RequiresStepDisplay84(document.NonSequentialDocument) ? 84
+            : RequiresWavelengthShift83(document.NonSequentialDocument) ? 83
+            : RequiresRayFile82(document.NonSequentialDocument) ? 82
+            : RequiresVoxel81(document.NonSequentialDocument) ? 81
+            : RequiresFreeform80(document.NonSequentialDocument) ? 80
+            : RequiresGradientPrism79(document.NonSequentialDocument) ? 79
+            : RequiresGradium78(document.NonSequentialDocument) ? 78
+            : RequiresGradientBoxOrFilm77(document.NonSequentialDocument) ? 77
+            : document.NonSequentialDocument?.OriginalDesign is not null ? 76
+            : RequiresRadialGradient75(document.NonSequentialDocument) ? 75
+            : RequiresCrystalTransport74(document.NonSequentialDocument) ? 74
+            : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is SweptObjectParameters) == true ? 73
+            : document.NonSequentialDocument?.TextConfigurations is not null ? 72
+            : NonSequentialLambertianSettings.RequiresReflectiveGrating71(document.NonSequentialDocument) ? 71
+            : document.NonSequentialDocument?.Objects.Any(o => o.SurfaceBsdf?.MirrorScatterRays > 0
+                || o.Parameters.ImportanceSampling is not null || o.Parameters.ExportAsTriangles) == true ? 70
+                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters.AbgScattering is not null) == true ? 69
+                : LensArrayParameters.RequiresSharedLensMedium(document.NonSequentialDocument) ? 68
+                : configurations.Any(OpticSnapshotValidator.HasParaxialWorkingAperture) ? 67
+                : NonSequentialFieldBudget.RequiresPolarizedMirroring66(document.NonSequentialDocument) ? 66
+                : (document.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { Polar: not null }
                 or SourceParameters { Physics.ZeroJonesDefaultsToY: true }) == true
                 || NonSequentialLambertianSettings.RequiresPolarizedTransport65(document.NonSequentialDocument)) ? 65
                 : document.NonSequentialDocument?.Objects.Any(o => o.Parameters.Slide is not null) == true ? 64
@@ -305,6 +362,49 @@ public static class StarOptProjectStore
         var configurations = project.Configurations
             .Select(Optic.FromSnapshot)
             .ToArray();
+        if (project.FormatVersion < 86 && RequiresStepOptics86(project.NonSequentialDocument))
+            throw new InvalidDataException("Optical STEP solids require STAROPT project version 86.");
+        if (project.FormatVersion < 85 && RequiresPhotoluminescence85(project.NonSequentialDocument))
+            throw new InvalidDataException("Photoluminescence and spectral recording require STAROPT project version 85.");
+        if (project.FormatVersion < 84 && RequiresStepDisplay84(project.NonSequentialDocument))
+            throw new InvalidDataException("STEP display parts require STAROPT project version 84.");
+        if (project.FormatVersion < 83 && RequiresWavelengthShift83(project.NonSequentialDocument))
+            throw new InvalidDataException("Bulk scatter modes, wavelength shifts or spectral coatings require STAROPT project version 83.");
+        if (project.FormatVersion < 82 && RequiresRayFile82(project.NonSequentialDocument))
+            throw new InvalidDataException("File sources require STAROPT project version 82.");
+        if (project.FormatVersion < 81 && RequiresVoxel81(project.NonSequentialDocument))
+            throw new InvalidDataException("Volume detectors or rotated cylindrical surfaces require STAROPT project version 81.");
+        if (project.FormatVersion < 80 && RequiresFreeform80(project.NonSequentialDocument))
+            throw new InvalidDataException("Freeform Z or source arrays require STAROPT project version 80.");
+        if (project.FormatVersion < 79 && RequiresGradientPrism79(project.NonSequentialDocument))
+            throw new InvalidDataException("Gradient prisms or coated gradient lenses require STAROPT project version 79.");
+        if (project.FormatVersion < 78 && RequiresGradium78(project.NonSequentialDocument))
+            throw new InvalidDataException("Axial GRADIUM transport requires STAROPT project version 78.");
+        if (project.FormatVersion < 77 && RequiresGradientBoxOrFilm77(project.NonSequentialDocument))
+            throw new InvalidDataException("Gradient boxes and layered NSC coatings require STAROPT project version 77.");
+        if (project.FormatVersion < 76 && project.NonSequentialDocument?.OriginalDesign is not null)
+            throw new InvalidDataException("Zemax original design archives require STAROPT project version 76.");
+        if (project.FormatVersion < 75 && RequiresRadialGradient75(project.NonSequentialDocument))
+            throw new InvalidDataException("Non-sequential radial GRIN transport requires STAROPT project version 75.");
+        if (project.FormatVersion < 74 && RequiresCrystalTransport74(project.NonSequentialDocument))
+            throw new InvalidDataException("Crystal splitting and assembly ideal coatings require STAROPT project version 74.");
+        if (project.FormatVersion < 73 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is SweptObjectParameters) == true)
+            throw new InvalidDataException("Swept objects require STAROPT project version 73.");
+        if (project.FormatVersion < 72 && project.NonSequentialDocument?.TextConfigurations is not null)
+            throw new InvalidDataException("Non-sequential text configurations require STAROPT project version 72.");
+        if (project.FormatVersion < 71 && NonSequentialLambertianSettings.RequiresReflectiveGrating71(project.NonSequentialDocument))
+            throw new InvalidDataException("Reflective grating face scattering requires STAROPT project version 71.");
+        if (project.FormatVersion < 70 && project.NonSequentialDocument?.Objects.Any(o =>
+                o.SurfaceBsdf?.MirrorScatterRays > 0 || o.Parameters.ImportanceSampling is not null || o.Parameters.ExportAsTriangles) == true)
+            throw new InvalidDataException("Tabular mirror scattering and targeted scattering require STAROPT project version 70.");
+        if (project.FormatVersion < 69 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters.AbgScattering is not null) == true)
+            throw new InvalidDataException("Embedded ABg scattering profiles require STAROPT project version 69.");
+        if (project.FormatVersion < 68 && LensArrayParameters.RequiresSharedLensMedium(project.NonSequentialDocument))
+            throw new InvalidDataException("Shared lens media in ring arrays require STAROPT project version 68.");
+        if (project.FormatVersion < 67 && project.Configurations.Any(OpticSnapshotValidator.HasParaxialWorkingAperture))
+            throw new InvalidDataException("Paraxial working F-number aperture requires STAROPT project version 67.");
+        if (project.FormatVersion < 66 && NonSequentialFieldBudget.RequiresPolarizedMirroring66(project.NonSequentialDocument))
+            throw new InvalidDataException("Polarized noncoherent detector mirroring requires STAROPT project version 66.");
         if (project.FormatVersion < 65 && (project.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { Polar: not null }
             or SourceParameters { Physics.ZeroJonesDefaultsToY: true }) == true
             || NonSequentialLambertianSettings.RequiresPolarizedTransport65(project.NonSequentialDocument)))

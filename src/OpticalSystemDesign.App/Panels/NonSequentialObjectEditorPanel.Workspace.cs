@@ -476,7 +476,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     {
         var icon = row.Parameters is SourceParameters ? "source-analysis"
             : row.Kind == NonSequentialObjectKind.Null ? "move"
-            : row.Kind == NonSequentialObjectKind.DetectorRectangle ? "detector-view" : "solid-model";
+            : row.Kind is NonSequentialObjectKind.DetectorRectangle or NonSequentialObjectKind.DetectorVolume ? "detector-view" : "solid-model";
         var state = !row.Enabled ? " · " + UiLocalization.Text("不参与追迹") : !row.Visible ? " · " + UiLocalization.Text("隐藏") : "";
         var node = new NavigationNode(prefix + "object-" + row.Id, $"{row.ObjectNumber}  {row.Name}{state}", icon, row.Id);
         if (row.Parameters is StandardLensParameters)
@@ -512,13 +512,13 @@ public sealed partial class NonSequentialObjectEditorPanel
             }
             Group("sources", "光源", "source-analysis", doc.Objects.Where(o => o.Parameters is SourceParameters));
             var materials = new NavigationNode("materials", UiLocalization.Text("材料"), "materials-library");
-            foreach (var g in doc.Objects.Where(o => o.Parameters is not SourceParameters && o.Kind is not (NonSequentialObjectKind.Null or NonSequentialObjectKind.DetectorRectangle))
+            foreach (var g in doc.Objects.Where(o => o.Parameters is not SourceParameters && o.Kind is not (NonSequentialObjectKind.Null or NonSequentialObjectKind.DetectorRectangle or NonSequentialObjectKind.DetectorVolume))
                 .GroupBy(o => o.Material).OrderBy(g => g.Key, StringComparer.OrdinalIgnoreCase))
             {
                 var material = new NavigationNode("material-" + g.Key, g.Key, "materials-library"); material.Children.AddRange(g.Select(ObjectNode)); materials.Children.Add(material);
             }
             root.Children.Add(materials);
-            Group("detectors", "探测器", "detector-view", doc.Objects.Where(o => o.Kind == NonSequentialObjectKind.DetectorRectangle));
+            Group("detectors", "探测器", "detector-view", doc.Objects.Where(o => o.Kind is NonSequentialObjectKind.DetectorRectangle or NonSequentialObjectKind.DetectorVolume));
             Group("references", "坐标参考", "move", doc.Objects.Where(o => o.Kind == NonSequentialObjectKind.Null));
         }
         else
@@ -612,16 +612,20 @@ public sealed partial class NonSequentialObjectEditorPanel
     private ContextMenu BuildNodeMenu(NavigationNode node)
     {
         var menu = new ContextMenu();
-        void Command(string text, Action action)
+        void Command(string text, Action action, bool available=true)
         {
             var item = new MenuItem { Header = text }; item.Click += (_, _) => { try { action(); } catch (Exception e) { _summary.Text = e.Message; } }; menu.Items.Add(item);
+            if (!available) ControlAvailability.Set(item,false,Core.NonSequential.NonSequentialStepDisplay.DisplayOnly);
         }
         if (node.Command is { } task) { Command("打开", () => RunTask(task)); return menu; }
         Guid[] Targets() => node.ObjectId is { } id && _selectedIds.Contains(id) ? _selectedIds.ToArray() : node.ObjectIds().Distinct().ToArray();
         Command("定位", () => { SelectObjects(Targets()); FocusSelection(); });
         Command("隔离所选", () => { SelectObjects(Targets()); IsolateSelection(); });
         Command("显示", () => SetFlags(Targets(), visible: true)); Command("隐藏", () => SetFlags(Targets(), visible: false));
-        Command("参与追迹", () => SetFlags(Targets(), enabled: true)); Command("不参与追迹", () => SetFlags(Targets(), enabled: false));
+        var selected=Targets().ToHashSet();
+        Command("参与追迹", () => SetFlags(Targets(), enabled: true),
+            _document?.Objects.Any(o=>selected.Contains(o.Id) && o.Parameters is MeshObjectParameters { StepDisplay.CanTrace: false })!=true);
+        Command("不参与追迹", () => SetFlags(Targets(), enabled: false));
         var move = new MenuItem { Header = "移到分组" };
         foreach (var folder in (_document?.Organization ?? NonSequentialOrganization.Empty).Folders.Prepend(new(Guid.Empty, UiLocalization.Text("工程根目录"), null, [])))
         {
@@ -874,6 +878,8 @@ public sealed partial class NonSequentialObjectEditorPanel
             check.IsCheckedChanged += (_, _) => { if (!_loading) { if (check.IsChecked != initial) _batchDirty.Add(key); else _batchDirty.Remove(key); } }; _batchFields[key] = check; flags.Children.Add(check);
         }
         Boolean("visible", "显示", o => o.Visible); Boolean("enabled", "参与追迹", o => o.Enabled);
+        if (rows.Any(o=>o.Parameters is MeshObjectParameters { StepDisplay.CanTrace: false }))
+            ControlAvailability.Set(_batchFields["enabled"],false,Core.NonSequential.NonSequentialStepDisplay.DisplayOnly);
         void Text(string key, string label, IEnumerable<string> values)
         {
             var distinct = values.Distinct().ToArray(); var box = UiLocalization.Preserve(new TextBox
@@ -898,7 +904,7 @@ public sealed partial class NonSequentialObjectEditorPanel
         }
         _parameters.Children.Add(new TextBlock { Text = UiLocalization.Text("仅应用已修改的字段。位置使用各对象的局部坐标。"), TextWrapping = TextWrapping.Wrap });
     }
-    private static bool SupportsMaterial(Application.Contracts.NonSequentialObjectParameters p) => p is StandardLensParameters or SphereParameters or CylinderParameters or BoxParameters or MeshObjectParameters;
+    private static bool SupportsMaterial(Application.Contracts.NonSequentialObjectParameters p) => p is StandardLensParameters or SphereParameters or CylinderParameters or BoxParameters or MeshObjectParameters { StepDisplay: null or { CanTrace: true } };
     private static Application.Contracts.NonSequentialObjectParameters WithMaterial(Application.Contracts.NonSequentialObjectParameters p, string material) => p switch
     { StandardLensParameters x => x with { Material = material }, SphereParameters x => x with { Material = material }, CylinderParameters x => x with { Material = material }, BoxParameters x => x with { Material = material }, MeshObjectParameters x => x with { Material = material }, _ => p };
     private void ApplyBatchProperties()
@@ -952,6 +958,7 @@ public sealed partial class NonSequentialObjectEditorPanel
         NonSequentialObjectKind.SourceGaussian => "高斯光源",
         NonSequentialObjectKind.SourceEllipse => "椭圆面光源",
         NonSequentialObjectKind.SourceDiode => "二极管阵列光源",
+        NonSequentialObjectKind.SourceFile => "文件光源",
         NonSequentialObjectKind.SourceFilament => "螺旋灯丝光源",
         NonSequentialObjectKind.SourceTwoAngle => "双角度光源",
         NonSequentialObjectKind.SourceRadial => "径向光源",
@@ -965,15 +972,18 @@ public sealed partial class NonSequentialObjectEditorPanel
         NonSequentialObjectKind.StandardLens => "标准透镜",
         NonSequentialObjectKind.Mesh => "网格",
         NonSequentialObjectKind.DetectorRectangle => "矩形探测器",
+        NonSequentialObjectKind.DetectorVolume => "体素探测器",
         NonSequentialObjectKind.Null => "坐标参考",
         NonSequentialObjectKind.OpticalAssembly => "光学组件",
         NonSequentialObjectKind.TorusSurface => "圆环面",
+        NonSequentialObjectKind.SweptObject => "扫掠体",
         NonSequentialObjectKind.ConeShell => "锥形薄壳",
         NonSequentialObjectKind.MemsMirror => "MEMS 微镜阵列",
         NonSequentialObjectKind.LensArray => "透镜阵列",
         NonSequentialObjectKind.BooleanSolid => "组合实体",
         NonSequentialObjectKind.ConicSurface => "圆锥曲面",
         NonSequentialObjectKind.CylindricalSurface => "柱面薄壳",
+        NonSequentialObjectKind.FreeformZ => "旋转自由曲面",
         NonSequentialObjectKind.RectangularLensletArray => "矩形微透镜阵列",
         _ => kind.ToString()
     });

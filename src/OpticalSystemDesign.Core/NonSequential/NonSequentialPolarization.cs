@@ -9,6 +9,9 @@ public sealed record NonSequentialSourcePhysics(SystemPolarization? Polarization
     string? CoherenceGroup = null, double PhaseDegrees = 0)
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public NonSequentialBulkScatterMode BulkScatterMode { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool PositiveTimePhaseConvention { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<NonSequentialSpectralSample>? Spectrum { get; init; }
@@ -87,7 +90,7 @@ public sealed record NonSequentialFieldState(NonSequentialComplexVector First, N
         var power = a.SquaredNorm + b.SquaredNorm;
         if (!double.IsFinite(power) || power <= 0)
             throw new InvalidOperationException("散射方向上的横向电场退化，无法定义偏振态。");
-        // Scattering partitions scalar ray flux first. The direction projection
+        // The branch solver carries scalar ray flux. The direction projection
         // changes its polarization, not that already resolved channel power.
         var norm = 1 / Math.Sqrt(power);
         return this with { First = NonSequentialComplexVector.From(a * norm), Second = NonSequentialComplexVector.From(b * norm) };
@@ -120,9 +123,15 @@ public sealed record NonSequentialFieldState(NonSequentialComplexVector First, N
         ComplexElectricField Transform(ComplexElectricField field) => transport.Combine(
             field.X * u.X + field.Y * u.Y + field.Z * u.Z,
             field.X * v.X + field.Y * v.Y + field.Z * v.Z);
-        var a = Transform(First.Field); var b = Transform(Second.Field); var fraction = a.SquaredNorm + b.SquaredNorm;
+        // The ray already carries the incident flux. The transfer coefficient
+        // is a ratio, even if successive unitary phase rotations have left the
+        // normalized Jones modes a few ulps away from unit power.
+        var inputPower = Power;
+        var a = Transform(First.Field); var b = Transform(Second.Field);
+        var outputPower = a.SquaredNorm + b.SquaredNorm;
+        var fraction = inputPower == 0 && outputPower == 0 ? 0 : outputPower / inputPower;
         if (!double.IsFinite(fraction) || fraction < 0) throw new ArithmeticException("Invalid polarized interface power.");
-        var norm = fraction > 0 ? 1 / Math.Sqrt(fraction) : 0;
+        var norm = outputPower > 0 ? 1 / Math.Sqrt(outputPower) : 0;
         return (this with { First = NonSequentialComplexVector.From(a * norm), Second = NonSequentialComplexVector.From(b * norm) }, fraction);
     }
 }

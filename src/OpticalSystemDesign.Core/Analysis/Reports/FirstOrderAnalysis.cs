@@ -2,6 +2,7 @@ using OpticalSystemDesign.Core.Apertures;
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Domain;
 using OpticalSystemDesign.Core.Geometries;
+using OpticalSystemDesign.Core.Interactions;
 using OpticalSystemDesign.Core.Materials;
 using OpticalSystemDesign.Core.Rays;
 using OpticalSystemDesign.Core.Raytrace;
@@ -50,7 +51,7 @@ public sealed class FirstOrderAnalysis : BaseAnalysis
         var (effective, imageSpace, power) = Optic.Paraxial.EstimateFirstOrderFocalLengths();
         var zeroPower = power == 0;
         var diameter = zeroPower ? 0 : Optic.Paraxial.EstimateEntrancePupilDiameter();
-        return new AnalysisData(Name, new Dictionary<string, object>
+        var result = new Dictionary<string, object>
         {
             ["EffectiveFocalLength"] = effective,
             ["ImageSpaceEffectiveFocalLength"] = imageSpace,
@@ -64,7 +65,82 @@ public sealed class FirstOrderAnalysis : BaseAnalysis
                 s.MaterialAfter is UniaxialMaterial { TraceExtraordinary: true, ParaxialIgnore: false }),
             ["ImageSpaceAfocal"] = Optic.ImageSpaceAfocal,
             ["TotalTrack"] = Optic.SurfaceGroup.TotalTrack
-        });
+        };
+        AppendWalkOffProbe(result, diameter);
+        return new AnalysisData(Name, result);
+    }
+
+    // A plate can translate an axial pencil without changing its differential power.
+    // Report the finite +Y ray ratio separately: its slope includes the chief offset.
+    // This is neither the centered EFL above nor a working F-number.
+    private void AppendWalkOffProbe(Dictionary<string, object> result, double diameter)
+    {
+        var surfaces = Optic.SurfaceGroup.Items;
+        if (!(diameter > 0 && double.IsFinite(diameter)) || Optic.ImageSpaceAfocal || Optic.RayAimingEnabled
+            || Optic.Aperture.Kind != ApertureKind.EntrancePupilDiameter || Optic.FieldDefinition != FieldDefinitionKind.Angle
+            || !surfaces.Any(s => s.MaterialAfter is UniaxialMaterial)
+            || !ObjectConjugate.IsInfinite(surfaces.FirstOrDefault()) || !IsAxialPlateTrain(surfaces)) return;
+        var wavelength = Optic.Wavelengths.FirstOrDefault(wave => wave.IsPrimary) ?? Optic.Wavelengths.FirstOrDefault();
+        var tracer = Optic.SequentialRayTracer;
+        if (wavelength is null || tracer.RayGenerator.GetPupilVignetting(0, 0) != PupilVignetting.Identity) return;
+
+        // One ten-thousandth of the entrance diameter, in units of pupil radius.
+        const double diameterFraction = 1e-4;
+        var height = diameter * diameterFraction;
+        if (SlopeY(0) is not { } chief || SlopeY(2 * diameterFraction) is not { } probe || probe == 0) return;
+        var focal = -height / probe;
+        var ratio = Math.Abs(focal) / diameter;
+        if (!double.IsFinite(focal) || !double.IsFinite(ratio)) return;
+        result["WalkOffProbeHeightMillimeters"] = height;
+        result["WalkOffProbeChiefSlopeY"] = chief;
+        result["WalkOffProbeSlopeY"] = probe;
+        result["WalkOffProbeFocalLengthMillimeters"] = focal;
+        result["WalkOffProbeFNumber"] = ratio;
+
+        double? SlopeY(double py)
+        {
+            var bundle = tracer.RayGenerator.GenerateGeneric(0, 0, 0, py, wavelength.Micrometers, false);
+            if (tracer.TraceFinalSamples(bundle).Single() is not { Vignetted: false, Intensity: > 0 } ray) return null;
+            var direction = surfaces[^1].CoordinateSystem.ToLocalDirection(ray.Direction);
+            return direction.Z > 0 && double.IsFinite(direction.Y / direction.Z) ? direction.Y / direction.Z : null;
+        }
+    }
+
+    // Restrict this convention to plane-parallel crystal plates followed by one
+    // centered ideal lens in air. A prism's angular deviation is not plate walk-off.
+    private static bool IsAxialPlateTrain(IReadOnlyList<OpticalSurface> surfaces)
+    {
+        bool inCrystal = false, hasPlate = false, hasLens = false;
+        for (var i = 0; i < surfaces.Count; ++i)
+        {
+            var surface = surfaces[i];
+            var frame = surface.CoordinateSystem;
+            if (surface.Geometry is not PlaneGeometry { ReferenceIncidenceNormal: null }
+                || frame.Origin.X != 0 || frame.Origin.Y != 0 || frame.RotationXDegrees != 0
+                || frame.RotationYDegrees != 0 || frame.RotationZDegrees != 0
+                || surface.IsReflective || surface.ScatteringModel is not null
+                || i > 0 && (!double.IsFinite(surface.Thickness) || surface.Thickness < 0)) return false;
+            switch (surface.InteractionModel, surface.MaterialAfter)
+            {
+                case (RefractiveReflectiveInteractionModel, AirMaterial) when !inCrystal:
+                    break;
+                case (BirefringentInteractionModel { IsExit: false }, UniaxialMaterial { ParaxialIgnore: false })
+                    when !inCrystal && !hasLens && i > 0 && surface.Thickness > 0:
+                    inCrystal = true;
+                    break;
+                case (BirefringentInteractionModel { IsExit: true }, AirMaterial) when inCrystal:
+                    inCrystal = false;
+                    hasPlate = true;
+                    break;
+                case (ParaxialLensInteractionModel lens, AirMaterial)
+                    when hasPlate && !inCrystal && !hasLens && i < surfaces.Count - 1 && lens.PowerY != 0 && lens.PowerX == lens.PowerY:
+                    hasLens = true;
+                    break;
+                default:
+                    return false;
+            }
+        }
+        return hasLens;
     }
 
     private double? AxialMirrorDirectionJump()

@@ -66,8 +66,11 @@ public sealed class NonSequentialOriginalRepair20261205Tests(ITestOutputHelper o
         Assert.True(lens.Parameters.Grating!.EfficienciesIncludeInterfaceLoss);
         using var files=new CameraSensorFileTests.TemporaryFiles();var path=files.Path("orders.staropt");
         await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()],0,NonSequentialDocument:doc),path);
-        NonSequentialGaussianScatteringTests.RejectDowngrade(path,59);
+        // The original has a face coating that is conditional on polarization.
+        Assert.Contains(doc.Objects, o => o.Parameters.IdealCoatings?.RequiresPolarizedTracing == true);
+        NonSequentialGaussianScatteringTests.RejectDowngrade(path,63);
         var reopened=(await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;
+        Assert.Contains(reopened.Objects, o => o.Parameters.IdealCoatings?.RequiresPolarizedTracing == true);
         Assert.True(reopened.FindObject(lens.Id).Parameters.Grating!.EfficienciesIncludeInterfaceLoss);
         var trace=new NonSequentialDocumentTracer().Trace(doc,Optic.CreateBlank().Materials);
         var after=new NonSequentialDocumentTracer().Trace(reopened,Optic.CreateBlank().Materials);
@@ -91,6 +94,16 @@ public sealed class NonSequentialOriginalRepair20261205Tests(ITestOutputHelper o
             if(number==4)Assert.InRange(maximum,0,1e-10);
             else Assert.InRange(actualTotal,.94,.95);
         }
+        // Keep a separate v59 check for the grating without the later coating
+        // and transport flags. This copy is never used in the reference trace.
+        foreach (var o in reopened.Objects.Where(o=>o.Parameters.IdealCoatings is not null).ToArray())
+            reopened.Replace(o.Id, o with { Parameters=o.Parameters with { IdealCoatings=null } });
+        reopened.TraceSettings = reopened.TraceSettings with { ApplyBulkAbsorption=true };
+        var gratingPath = files.Path("orders-only.staropt");
+        await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()],0,NonSequentialDocument:reopened),gratingPath);
+        NonSequentialGaussianScatteringTests.RejectDowngrade(gratingPath,59);
+        var gratingOnly=(await StarOptProjectStore.LoadAsync(gratingPath)).NonSequentialDocument!;
+        Assert.True(gratingOnly.FindObject(lens.Id).Parameters.Grating!.EfficienciesIncludeInterfaceLoss);
     }
 
     [Fact]

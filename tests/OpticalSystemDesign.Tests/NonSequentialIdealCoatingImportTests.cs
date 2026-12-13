@@ -59,7 +59,8 @@ public sealed class NonSequentialIdealCoatingImportTests(Xunit.Abstractions.ITes
         var path = files.Path("interferometer.staropt");
         await app.Documents.SaveAsync(path);
         var saved = (await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;
-        RejectVersionDowngrade(path);
+        Assert.Contains(saved.Objects, o => o.Parameters.IdealCoatings?.RequiresPolarizedTracing == true);
+        RejectVersionDowngrade(path, 63);
         Assert.Null(saved.ZemaxSource);
         Assert.False(saved.TraceSettings.TraceSurfaceScattering);
         Assert.Equal(imported.Document.Wavelengths, saved.Wavelengths);
@@ -97,6 +98,19 @@ public sealed class NonSequentialIdealCoatingImportTests(Xunit.Abstractions.ITes
         var scene = imported.Document!;
         scene.TraceSettings = scene.TraceSettings with { UsePolarization = polarized, CoherentDetection = polarized };
         var tracer = new NonSequentialDocumentTracer();
+        var importedMesh = scene.Objects.Single(o => o.Parameters is MeshObjectParameters);
+        var importedParameters = (MeshObjectParameters)importedMesh.Parameters;
+        Assert.True(importedParameters.IdealCoatings!.RequiresPolarizedTracing);
+        if (!polarized)
+        {
+            var inactive = tracer.Trace(scene, Optic.CreateBlank().Materials);
+            Assert.Equal(1, inactive.Detectors.Single(d => d.DetectorName == "transmitted").TotalPowerWatts, 12);
+            Assert.Equal(0, inactive.Detectors.Single(d => d.DetectorName == "reflected").TotalPowerWatts, 12);
+            // A user-created coating, unlike an imported polarization-dependent one,
+            // also splits the scalar ray. Check exactly the original fractions.
+            scene.Replace(importedMesh.Id, importedMesh with { Parameters = importedParameters with
+                { IdealCoatings = new(importedParameters.IdealCoatings.Faces) } });
+        }
         var trace = tracer.Trace(scene, Optic.CreateBlank().Materials);
         Assert.Equal(transmission, trace.Detectors.Single(d => d.DetectorName == "transmitted").TotalPowerWatts, 12);
         Assert.Equal(1 - transmission, trace.Detectors.Single(d => d.DetectorName == "reflected").TotalPowerWatts, 12);
@@ -130,15 +144,26 @@ public sealed class NonSequentialIdealCoatingImportTests(Xunit.Abstractions.ITes
         Assert.Equal(1, tir.EnergyBalance.AccountedPowerWatts, 12);
     }
 
-    private static void RejectVersionDowngrade(string path)
+    [Fact]
+    public async Task DisabledSurfaceScatteringAloneStillRequiresVersion37()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        var scene = new NonSequentialDocument("Scalar", [new("Primary", 550, 1, true)]);
+        scene.TraceSettings = scene.TraceSettings with { TraceSurfaceScattering = false };
+        var path = files.Path("disabled.staropt");
+        await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()], 0, NonSequentialDocument: scene), path);
+        RejectVersionDowngrade(path, 37);
+    }
+
+    private static void RejectVersionDowngrade(string path, int requiredVersion)
     {
         var bytes = File.ReadAllBytes(path);
         var previousLength = System.Buffers.Binary.BinaryPrimitives.ReadInt32LittleEndian(bytes.AsSpan(16));
         using var original = new MemoryStream(bytes, 52, previousLength);
         using var inflater = new BrotliStream(original, CompressionMode.Decompress);
         var json = System.Text.Json.Nodes.JsonNode.Parse(inflater)!;
-        Assert.Equal(37, json["FormatVersion"]!.GetValue<int>());
-        json["FormatVersion"] = 36;
+        Assert.Equal(requiredVersion, json["FormatVersion"]!.GetValue<int>());
+        json["FormatVersion"] = requiredVersion - 1;
         var payload = System.Text.Encoding.UTF8.GetBytes(json.ToJsonString());
         using var compressed = new MemoryStream();
         using (var compressor = new BrotliStream(compressed, CompressionLevel.Optimal, true)) compressor.Write(payload);
@@ -147,7 +172,7 @@ public sealed class NonSequentialIdealCoatingImportTests(Xunit.Abstractions.ITes
         System.Buffers.Binary.BinaryPrimitives.WriteInt32LittleEndian(header.AsSpan(16), checked((int)compressed.Length));
         System.Security.Cryptography.SHA256.HashData(payload).CopyTo(header, 20);
         var downgraded = header.Concat(compressed.ToArray()).Concat(bytes[(52 + previousLength)..]).ToArray();
-        Assert.Contains("version 37", Assert.Throws<InvalidDataException>(() => StarOptProjectStore.Deserialize(downgraded)).Message);
+        Assert.Contains($"version {requiredVersion}", Assert.Throws<InvalidDataException>(() => StarOptProjectStore.Deserialize(downgraded)).Message);
     }
 
     [Fact]

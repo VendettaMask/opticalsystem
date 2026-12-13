@@ -101,7 +101,7 @@ public partial class WorkbenchRuntime
 
     private void ApplySystemApertureValue(ApertureKind kind, double value)
     {
-        EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.ApertureType, 0, kind == ApertureKind.ObjectConeAngle ? 5 : (int)kind);
+        EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.ApertureType, 0, MultiConfigurationOperand.ApertureCode(kind));
         CurrentOptic.Aperture.Kind = kind;
         CurrentOptic.Aperture.Value = kind switch
         {

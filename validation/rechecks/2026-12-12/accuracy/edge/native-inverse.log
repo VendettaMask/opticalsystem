@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-12\accuracy\edge\native-inverse.py", line 52, in <module>
+    assert math.hypot(*chief[:2])<1e-10,chief
+AssertionError: [9.60675784448766e-07, 6.419531185414238e-10, 0.999999999999539]
+*** FRU__delta_init(): Attempt to start when running!

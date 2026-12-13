@@ -21,10 +21,14 @@ public sealed class DesktopLauncherTests
         var workingDirectory = Path.GetDirectoryName(launcher)!;
         Directory.CreateDirectory(workingDirectory);
         File.Copy(Path.Combine(repository, "Run-OpticalSystemDesign.cmd"), launcher);
+        var localTemp = Path.Combine(workingDirectory, "artifacts", "desktop-temp", Environment.UserName);
+        if (scenario == "workspace") Directory.CreateDirectory(localTemp);
         if (scenario is "workspace" or "workspace-failure")
             File.WriteAllText(Path.Combine(Path.GetDirectoryName(workingDirectory)!, "Start-OpticalSystemDesign.ps1"),
                 "param([switch]$VerifyOnly)\nif ($VerifyOnly -ne " + (verifyOnly ? "$true" : "$false") + ") { throw 'Unexpected action' }\n" +
-                (scenario == "workspace" ? "'SELECTED_WORKSPACE'" : "[Console]::Error.WriteLine('SELECTED_WORKSPACE_FAILED'); exit 23"));
+                (scenario == "workspace" ?
+                    "if ($env:TEMP -ne $env:EXPECTED_TEMP -or $env:TMP -ne $env:EXPECTED_TEMP) { throw 'Unexpected temp' }\n'SELECTED_WORKSPACE'" :
+                    "[Console]::Error.WriteLine('SELECTED_WORKSPACE_FAILED'); exit 23"));
         if (scenario != "missing")
         {
             Directory.CreateDirectory(Path.Combine(workingDirectory, "scripts"));
@@ -42,6 +46,8 @@ public sealed class DesktopLauncherTests
             RedirectStandardError = true
         };
         start.Environment["PATH"] = systemDirectory;
+        start.Environment["EXPECTED_TEMP"] = localTemp;
+        start.Environment["USERNAME"] = Environment.UserName;
         start.Environment["PSModulePath"] = files.Path("incompatible-parent-modules");
         using var process = Process.Start(start)!;
         var outputTask = process.StandardOutput.ReadToEndAsync();
@@ -73,5 +79,6 @@ public sealed class DesktopLauncherTests
             if (scenario == "workspace") Assert.DoesNotContain("SELECTED_LOCAL", output);
         }
         Assert.DoesNotContain("Unexpected action", output);
+        Assert.Equal(scenario == "workspace", Directory.Exists(localTemp));
     }
 }

@@ -44,8 +44,11 @@ public sealed class NonSequentialAnnularLensEditorTests
                 Assert.All(app.NonSequential.GetDocument().Objects.Where(o=>o.Parameters is Dto.StandardLensParameters),o=>Assert.Equal(selectedMaterial,((Dto.StandardLensParameters)o.Parameters).Material));
                 Assert.True(app.Documents.Undo());Assert.Equal(originalMaterial,((Dto.StandardLensParameters)app.NonSequential.GetDocument().Objects[1].Parameters).Material);
                 Assert.True(app.Documents.Redo());
-                var project=files.Path("rings.staropt");await app.Documents.SaveAsync(project);NonSequentialGaussianScatteringTests.RejectDowngrade(project,52);
+                // The imported NSCD disables bulk absorption, which requires v62 even with no source.
+                Assert.False(app.NonSequential.GetDocument().TraceSettings.ApplyBulkAbsorption);
+                var project=files.Path("rings.staropt");await app.Documents.SaveAsync(project);NonSequentialGaussianScatteringTests.RejectDowngrade(project,62);
                 await app.Documents.OpenAsync(project);Tick();Select(ring.Id);
+                Assert.False(app.NonSequential.GetDocument().TraceSettings.ApplyBulkAbsorption);
                 Assert.Equal(selectedMaterial,Material().SelectedItem);Assert.False(Material().IsEffectivelyEnabled);
                 Field("materialSource").Text="0";Apply();Assert.True(Material().IsEffectivelyEnabled);
                 Assert.Null(((Dto.StandardLensParameters)app.NonSequential.GetDocument().Objects[1].Parameters).MaterialSourceId);

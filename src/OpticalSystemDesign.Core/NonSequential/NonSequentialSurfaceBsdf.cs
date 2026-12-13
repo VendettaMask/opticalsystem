@@ -13,7 +13,8 @@ public sealed record BsdfMaterialAxis(double X = 1, double Y = 0, double Z = 0)
 
 public sealed record NonSequentialSurfaceBsdf(NonSequentialBsdfKind Kind, double Reflectance,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] MeasuredBsdfData? MeasuredData = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] BsdfMaterialAxis? MaterialAxis = null)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] BsdfMaterialAxis? MaterialAxis = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] int MirrorScatterRays = 0)
 {
     public IBsdf Create()
     {
@@ -33,6 +34,13 @@ public sealed record NonSequentialSurfaceBsdf(NonSequentialBsdfKind Kind, double
     internal void Validate(NonSequentialObjectParameters parameters)
     {
         _ = Create();
+        if (MirrorScatterRays != 0 && (MirrorScatterRays is < 1 or > 300 || MeasuredData?.ZemaxDefinition is not { Transmission: false }
+            || parameters is not (PlaneRectangleParameters or ConicSurfaceParameters or SphereParameters)
+            || !MeasuredData.HasBothSides || MeasuredData.Coordinates != BsdfCoordinates.IncidentPlane
+            || parameters.MirrorSubstrate is null || parameters.Grating is not null || parameters.Waveplate is not null
+            || parameters.IdealCoatings is not null || parameters.GaussianScattering is not null || parameters.AbgScattering is not null
+            || parameters.LambertianSettings is not null || parameters.BulkScatter is not null))
+            throw new InvalidDataException("逐镜面散射需要独立的反射基底、双侧入射平面 BRDF 及有效的散射线数。");
         var behavior = parameters switch
         {
             TorusSurfaceParameters torus => torus.Behavior,
@@ -66,6 +74,8 @@ public sealed record NonSequentialSurfaceBsdf(NonSequentialBsdfKind Kind, double
         var basis = BaseProtocol(document);
         if (document.Objects.Any(o => o.Parameters is { Slide: not null, GaussianScattering: not null }))
             basis = basis is null ? "SlideGaussian/1" : basis + "+SlideGaussian/1";
+        if (document.Objects.Any(o => o.Parameters is StandardLensParameters { Gradient: not null, GaussianScattering: not null }))
+            basis = basis is null ? "GrinGaussian/1" : basis + "+GrinGaussian/1";
         return NonSequentialLambertianSettings.RequiresSurfaceTransport57(document)
             ? basis is null ? "FaceLambertian/1" : basis + "+FaceLambertian/1" : basis;
     }
@@ -75,6 +85,12 @@ public sealed record NonSequentialSurfaceBsdf(NonSequentialBsdfKind Kind, double
         if (protocol?.EndsWith("+FaceLambertian/1", StringComparison.Ordinal) == true)
         {
             protocol = protocol[..^"+FaceLambertian/1".Length];
+            if (protocol.Length == 0) return false;
+        }
+        if (protocol == "GrinGaussian/1") return true;
+        if (protocol?.EndsWith("+GrinGaussian/1", StringComparison.Ordinal) == true)
+        {
+            protocol = protocol[..^"+GrinGaussian/1".Length];
             if (protocol.Length == 0) return false;
         }
         if (protocol == "SlideGaussian/1") return true;

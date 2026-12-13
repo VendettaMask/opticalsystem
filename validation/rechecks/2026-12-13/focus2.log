@@ -1,0 +1,16 @@
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:13.71]     OpticalSystemDesign.Tests.StreamedEnergyReuseTests.CentroidOrdersAndBothEntireCurvesMatchIndependentRetraces [FAIL]
+  失败 OpticalSystemDesign.Tests.StreamedEnergyReuseTests.CentroidOrdersAndBothEntireCurvesMatchIndependentRetraces [3 s]
+  错误消息:
+   Assert.Equal() Failure: Values differ
+Expected: Tuple (0.04039893071098237, -0.023436583018332617)
+Actual:   Tuple (0.04039893071098237, -0.023436583020281794)
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.StreamedEnergyReuseTests.CentroidOrdersAndBothEntireCurvesMatchIndependentRetraces() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\StreamedEnergyReuseTests.cs:line 38
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-13\focus2.trx
+
+失败!  - 失败:     1，通过:   140，已跳过:     0，总计:   141，持续时间: 2 m 15 s - OpticalSystemDesign.Tests.dll (net10.0)

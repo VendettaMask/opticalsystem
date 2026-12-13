@@ -251,6 +251,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../Shared/SafeHeadlessUnitTestSession.cs" Link="Shared/SafeHeadlessUnitTestSession.cs" />
+    <None Update="Fixtures/StepOptics/*.step" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/camera-xyz-grid8-frozen.zip" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/camera-polar-grid9-frozen.zip" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

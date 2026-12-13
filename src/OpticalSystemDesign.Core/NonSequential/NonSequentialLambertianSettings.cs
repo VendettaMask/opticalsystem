@@ -2,7 +2,8 @@ using System.Text.Json.Serialization;
 
 namespace OpticalSystemDesign.Core.NonSequential;
 
-public sealed record NonSequentialLambertianFace(int FaceNumber, double Fraction, int ScatterRayCount);
+public sealed record NonSequentialLambertianFace(int FaceNumber, double Fraction, int ScatterRayCount,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool ForceReflection = false);
 
 /// <summary>Saved face settings, including when surface scattering is switched off.</summary>
 public sealed class NonSequentialLambertianSettings
@@ -17,6 +18,7 @@ public sealed class NonSequentialLambertianSettings
     {
         if (faces is null || faces.Count is < 1 or > 1024 || faces.Any(f => f is null || f.FaceNumber is < 0 or > 1024
             || physicalFaceNumbers && f.FaceNumber == 0
+            || f.ForceReflection && (!physicalFaceNumbers || f.FaceNumber != 1 || f.ScatterRayCount < 1)
             || !double.IsFinite(f.Fraction) || f.Fraction is < 0 or > 1 || f.ScatterRayCount < (physicalFaceNumbers ? 0 : 1) || f.ScatterRayCount > 1_000_000)
             || faces.Select(f => f.FaceNumber).Distinct().Count() != faces.Count)
             throw new InvalidDataException("逐面朗伯散射设置无效。");
@@ -25,6 +27,10 @@ public sealed class NonSequentialLambertianSettings
     }
     internal NonSequentialLambertianFace? Face(int number) => PhysicalFaceNumbers
         ? Faces.FirstOrDefault(f => f.FaceNumber == number && f.Fraction > 0 && f.ScatterRayCount > 0) : null;
+    // FaceIs is an optical boundary condition even when scattering is switched off.
+    internal bool ReflectiveGrating => Faces[0].ForceReflection;
+    internal static bool RequiresReflectiveGrating71(NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Parameters.LambertianSettings?.ReflectiveGrating == true) == true;
     internal static bool RequiresSurfaceTransport57(NonSequentialDocument? document) =>
         document?.Objects.Any(o => o.Parameters.LambertianSettings?.PhysicalFaceNumbers == true) == true;
 
@@ -52,10 +58,13 @@ public sealed class NonSequentialLambertianSettings
             _ => false
         };
         if (Faces.Any(f => !ValidFace(f.FaceNumber))) throw new InvalidDataException("朗伯散射引用的物理面不存在或尚未支持该对象。");
+        if (ReflectiveGrating && (item.Parameters.Grating is null || item.Parameters.IdealCoatings is not null
+            || item.Parameters.ImportanceSampling is not null || item.SurfaceBsdf is not null))
+            throw new NotSupportedException("指定反射的朗伯面需要独立光栅前表面，不得叠加膜层、目标球或其他散射模型。");
         var active = settings.TraceSurfaceScattering && Faces.Any(f => f.Fraction > 0 && f.ScatterRayCount > 0);
         if (active && (item.SurfaceBsdf is not null || item.Parameters.GaussianScattering is not null
-            || item.Parameters.Waveplate is not null || item.Parameters.BulkScatter is not null
-            || item.Parameters.Grating is not null && Face(1) is not null))
+            || item.Parameters.Waveplate is not null || item.Parameters.BulkScatter is { Photoluminescence: null }
+            || item.Parameters.Grating is not null && Face(1) is { ForceReflection: false }))
             throw new NotSupportedException("逐面朗伯散射与该对象的其他散射、波片、体传播或同面光栅组合尚未接通。");
         if (active && item.Parameters is MeshObjectParameters m && assets[m.MeshAssetId].HasGeometry
             && assets[m.MeshAssetId].GetGeometry().Triangles.Any(t => t.Interaction != MeshFacetInteraction.Inherit))

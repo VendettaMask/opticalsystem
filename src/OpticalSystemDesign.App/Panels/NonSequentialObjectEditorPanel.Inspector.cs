@@ -32,6 +32,7 @@ public sealed partial class NonSequentialObjectEditorPanel
         var material = new List<Control>(); var sampling = new List<Control>();
         var detection = new List<Control>(); var geometry = new List<Control>(); var info = new List<Control>();
         var diffraction = new List<Control>(); var bulk = new List<Control>(); var coatings = new List<Control>();
+        var abg = new List<Control>(); var crystal = new List<Control>();
         foreach (var child in children)
         {
             var group = (child.Tag as string) switch
@@ -40,10 +41,14 @@ public sealed partial class NonSequentialObjectEditorPanel
                     or "mirrorEnabled" or "mirrorN" or "mirrorK" => material,
                 "pixelsX" or "pixelsY" => sampling,
                 "frontOnly" or "absorb" or "normalizeCoherent" or "psfWave" or "mirroring" => detection,
+                "spectralBins" or "spectralMin" or "spectralMax" => detection,
                 "mesh-info" => info,
                 string key when key.StartsWith("grating", StringComparison.Ordinal) => diffraction,
-                "bulkMeanPath" or "bulkAngle" => bulk,
-                string key when key.StartsWith("idealT", StringComparison.Ordinal) => coatings,
+                string key when key.StartsWith("abg", StringComparison.Ordinal) => abg,
+                string key when key.StartsWith("crystal", StringComparison.Ordinal) => crystal,
+                "bulkMeanPath" or "bulkAngle" or "shiftFrom" or "shiftTo" or "shiftWeight" => bulk,
+                "plExtinction" or "plWave" or "plDensity" => bulk,
+                string key when key.StartsWith("idealT", StringComparison.Ordinal) || key.StartsWith("table", StringComparison.Ordinal) => coatings,
                 _ => geometry
             };
             group.Add(child);
@@ -51,7 +56,9 @@ public sealed partial class NonSequentialObjectEditorPanel
         AddPropertyGroup("geometry", parameters is OpticalAssemblyParameters ? "组件处方"
             : parameters is NullObjectParameters ? "坐标参考" : "几何参数", geometry);
         AddPropertyGroup("material", "材料与交互", material);
+        AddPropertyGroup("crystal", "双折射", crystal);
         AddPropertyGroup("diffraction", "衍射光栅", diffraction);
+        AddPropertyGroup("abg", "ABg 反射散射", abg);
         AddPropertyGroup("bulk", "角度体散射", bulk);
         AddPropertyGroup("ideal-coatings", "逐面理想膜", coatings);
         AddPropertyGroup("detector-sampling", "像素采样", sampling);
@@ -131,6 +138,9 @@ public sealed partial class NonSequentialObjectEditorPanel
 
     private static string InspectorChoiceLabel(object item) => item switch
     {
+        Core.NonSequential.NonSequentialBulkScatterMode.Many => "多次",
+        Core.NonSequential.NonSequentialBulkScatterMode.Once => "仅一次",
+        Core.NonSequential.NonSequentialBulkScatterMode.Never => "从不",
         Core.NonSequential.NonSequentialDetectorMirroring mode => NonSequentialDetectorDisplay.MirroringLabel(mode),
         NonSequentialSurfaceBehavior.Refractive => "折射",
         NonSequentialSurfaceBehavior.Reflective => "反射",

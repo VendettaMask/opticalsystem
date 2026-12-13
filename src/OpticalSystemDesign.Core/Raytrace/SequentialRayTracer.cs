@@ -239,6 +239,13 @@ public sealed partial class SequentialRayTracer
         if (index > 0 && surfaces[index].Geometry is PlaneGeometry or TiltedPlaneGeometry) return true;
         if (index == 1 && ObjectConjugate.IsInfinite(surfaces[0])) return true;
         if (index <= 1) return false;
+        // A neutral curved reference can lie behind the preceding sag, even for
+        // positive vertex spacing. Only the signed distance to its vertex branch
+        // changes. The physical stop and both signed OPL segments remain active.
+        var current = surfaces[index];
+        if (index < surfaces.Count - 1 && current.Geometry is StandardGeometry && _optic.Wavelengths.Count > 0
+            && _optic.Wavelengths.All(w => current.IsNeutralVirtualReference(current.MaterialBefore, w.Nanometers)))
+            return true;
         var previous = surfaces[index - 1];
         if (previous.IsReflective
             || previous.InteractionModel is not (RefractiveReflectiveInteractionModel { IsReflective: false } or CoordinateReferenceInteractionModel)
@@ -300,6 +307,7 @@ public sealed partial class SequentialRayTracer
         return surface.TraceRayState(ray, materialBefore, surface.MaterialAfter,
             cumulativePathLength, cumulativeOpticalPathLength, ignorePhysicalAperture, stopBeforeInteraction, bypassCoating,
             allowVirtualIntersection: allowVirtualIntersection, ignoreMaterialAbsorption: ignoreMaterialAbsorption,
+            interiorReferenceCandidate: surfaceIndex > 1 && surfaceIndex < _optic.SurfaceGroup.Items.Count - 1,
             useObjectConeIntersection: objectCone, recordCompoundInteractions: recordCompoundInteractions,
             capabilityPreflightCompleted: capabilityPreflightCompleted, geometryOnly: geometryOnly,
             floatingConicEdge: ignorePhysicalAperture ? null : floatingConicEdge ?? ResolveFloatingConicEdge(surface, surfaceIndex),

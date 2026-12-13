@@ -1,0 +1,270 @@
+{
+  "Binocular_System": {
+    "fullMaximum": {
+      "x": 638,
+      "y": 245,
+      "channel": "B",
+      "delta": 183,
+      "current": [
+        90,
+        142,
+        183
+      ],
+      "reference": [
+        90,
+        140,
+        0
+      ],
+      "withoutAberrations": [
+        103,
+        160,
+        185
+      ],
+      "referenceWithoutAberrations": [
+        102,
+        159,
+        0
+      ]
+    },
+    "fullMAE": 2.324516059027778,
+    "interiorMaximum": {
+      "x": 478,
+      "y": 340,
+      "channel": "B",
+      "delta": 138,
+      "current": [
+        106,
+        118,
+        74
+      ],
+      "reference": [
+        215,
+        216,
+        212
+      ],
+      "withoutAberrations": [
+        60,
+        86,
+        53
+      ],
+      "referenceWithoutAberrations": [
+        232,
+        238,
+        216
+      ]
+    },
+    "outerTwoPixelMaximum": {
+      "x": 638,
+      "y": 245,
+      "channel": "B",
+      "delta": 183,
+      "current": [
+        90,
+        142,
+        183
+      ],
+      "reference": [
+        90,
+        140,
+        0
+      ],
+      "withoutAberrations": [
+        103,
+        160,
+        185
+      ],
+      "referenceWithoutAberrations": [
+        102,
+        159,
+        0
+      ]
+    },
+    "fullChannelCount": 921600,
+    "interiorChannelsAtLeast64": 1134,
+    "ofTheseStillOver32WithoutAberrations": 1134,
+    "diagnosticOnly": [
+      {
+        "channel": "R",
+        "validCodeCount": 305006,
+        "unavailableCodeCount": 2194,
+        "gridAtInteriorPeak": [
+          478.15175981794704,
+          340.09942918335366
+        ],
+        "decodedAtInteriorPeak": [
+          479,
+          340
+        ],
+        "maxUnnormalizedDifferenceWithDecodedCoordinates": 10.70852728532165,
+        "meanUnnormalizedDifferenceWithDecodedCoordinates": 0.6575486836122357,
+        "dumpSha256": "eac7501d22a0221aaa1803d8aa57285df37b0566779c7e359aa5c327b644a440"
+      },
+      {
+        "channel": "G",
+        "validCodeCount": 305029,
+        "unavailableCodeCount": 2171,
+        "gridAtInteriorPeak": [
+          478.125848763954,
+          340.0830073357129
+        ],
+        "decodedAtInteriorPeak": [
+          479,
+          340
+        ],
+        "maxUnnormalizedDifferenceWithDecodedCoordinates": 10.171084286381046,
+        "meanUnnormalizedDifferenceWithDecodedCoordinates": 0.6724471481757066,
+        "dumpSha256": "d02e7894432299145e0e54d2fc34dea0eeff3ce9862bc111a005a4a85b2b55e0"
+      },
+      {
+        "channel": "B",
+        "validCodeCount": 304835,
+        "unavailableCodeCount": 2365,
+        "gridAtInteriorPeak": [
+          478.1668453064499,
+          340.1090260858076
+        ],
+        "decodedAtInteriorPeak": [
+          479,
+          340
+        ],
+        "maxUnnormalizedDifferenceWithDecodedCoordinates": 12.770528755525234,
+        "meanUnnormalizedDifferenceWithDecodedCoordinates": 1.0502293051381801,
+        "dumpSha256": "1a7f258e524074f9dd39a116db61e043c545e47010d3e825779ca6fa8ebc0faf"
+      }
+    ]
+  },
+  "Beam Expander": {
+    "fullMaximum": {
+      "x": 639,
+      "y": 204,
+      "channel": "G",
+      "delta": 92,
+      "current": [
+        63,
+        92,
+        0
+      ],
+      "reference": [
+        44,
+        0,
+        0
+      ],
+      "withoutAberrations": [
+        113,
+        160,
+        0
+      ],
+      "referenceWithoutAberrations": [
+        56,
+        0,
+        0
+      ]
+    },
+    "fullMAE": 0.6190212673611111,
+    "interiorMaximum": {
+      "x": 172,
+      "y": 334,
+      "channel": "B",
+      "delta": 26,
+      "current": [
+        141,
+        127,
+        143
+      ],
+      "reference": [
+        140,
+        127,
+        117
+      ],
+      "withoutAberrations": [
+        164,
+        114,
+        179
+      ],
+      "referenceWithoutAberrations": [
+        163,
+        113,
+        23
+      ]
+    },
+    "outerTwoPixelMaximum": {
+      "x": 639,
+      "y": 204,
+      "channel": "G",
+      "delta": 92,
+      "current": [
+        63,
+        92,
+        0
+      ],
+      "reference": [
+        44,
+        0,
+        0
+      ],
+      "withoutAberrations": [
+        113,
+        160,
+        0
+      ],
+      "referenceWithoutAberrations": [
+        56,
+        0,
+        0
+      ]
+    },
+    "fullChannelCount": 921600,
+    "interiorChannelsAtLeast64": 0,
+    "ofTheseStillOver32WithoutAberrations": 0,
+    "diagnosticOnly": [
+      {
+        "channel": "R",
+        "validCodeCount": 306720,
+        "unavailableCodeCount": 480,
+        "gridAtInteriorPeak": [
+          173.70666806903037,
+          332.9065805310752
+        ],
+        "decodedAtInteriorPeak": [
+          174,
+          333
+        ],
+        "maxUnnormalizedDifferenceWithDecodedCoordinates": 11.437913556532749,
+        "meanUnnormalizedDifferenceWithDecodedCoordinates": 5.679766974766472,
+        "dumpSha256": "ce42344ec72f55e10bb00fbf488576bcd51f28552cd602f618471a524d2f5035"
+      },
+      {
+        "channel": "G",
+        "validCodeCount": 306720,
+        "unavailableCodeCount": 480,
+        "gridAtInteriorPeak": [
+          171.99991117793797,
+          334.00006224798096
+        ],
+        "decodedAtInteriorPeak": [
+          172,
+          334
+        ],
+        "maxUnnormalizedDifferenceWithDecodedCoordinates": 12.103761624716128,
+        "meanUnnormalizedDifferenceWithDecodedCoordinates": 6.34981920677092,
+        "dumpSha256": "49e8fdea80fc592b8b826e3f0a9a4b8d95d738a6cd1bd1ae0762adc04f09be96"
+      },
+      {
+        "channel": "B",
+        "validCodeCount": 297360,
+        "unavailableCodeCount": 9840,
+        "gridAtInteriorPeak": [
+          169.45546808950357,
+          335.63023115197404
+        ],
+        "decodedAtInteriorPeak": [
+          170,
+          335
+        ],
+        "maxUnnormalizedDifferenceWithDecodedCoordinates": 20.188759173581843,
+        "meanUnnormalizedDifferenceWithDecodedCoordinates": 5.266867589416842,
+        "dumpSha256": "a0721703b58c6d9f98d034b3edc9ee36eccbbbefc1dfca64492a6a95d783e83b"
+      }
+    ]
+  }
+}

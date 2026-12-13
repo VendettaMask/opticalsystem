@@ -1,0 +1,129 @@
+{
+  "before": {
+    "branches": 14639215,
+    "hits": 6939402,
+    "cells": 32580,
+    "nativeW": 9.554295210980042,
+    "localW": 9.561787973111542,
+    "deltaW": 0.007492762131500342,
+    "mae": 3.406225383888276e-05,
+    "rms": 5.759535592330387e-05,
+    "peak": 0.0004577025536995731,
+    "peakRadial": 22,
+    "peakAzimuth": 123,
+    "energy": {
+      "SourcePowerWatts": 10,
+      "DetectorPowerWatts": 9.561787973111542,
+      "AbsorbedPowerWatts": 0.43820570720251173,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 6.319685949038461e-06,
+      "BelowMinimumIntensityWatts": 6.319508540227065e-06,
+      "AccountedPowerWatts": 10.000000000000004
+    },
+    "hash": "32F1FB94BC06D4C9229D60AD1BCF78DC3F810E32FFF4938B74AAF942FF3635EA",
+    "fullMatchExceptCodeHash": true,
+    "changedCells": 0,
+    "maximumGridChange": 0.0,
+    "forward": {
+      "tested": 16200,
+      "failures": 839,
+      "occluded": 0,
+      "maxPositionDifference": 6.535818015943803
+    },
+    "reverse": {
+      "tested": 16200,
+      "failures": 9398,
+      "occluded": 0,
+      "maxPositionDifference": 2.600751476323521
+    },
+    "maximumFresnelError": 0.17095693602497297,
+    "traceHash": {
+      "fixed.json": "596112223cb3e52dfa4a97d08ca019abea567741e9d294e14f9bf736017c5d20",
+      "sample.jsonl.gz": "f31a7bb76b2bb527b3ee0d144a6aedfaad2fb41fcc74b097f9f01a3605728162",
+      "sample2.jsonl.gz": "9a5035180fdc47cddd4ad38ad5ae0d201d0dd76a5526348a3a24ec86c23b6ed9"
+    }
+  },
+  "candidate": {
+    "branches": 14639225,
+    "hits": 6939406,
+    "cells": 32580,
+    "nativeW": 9.554295210980042,
+    "localW": 9.561787973078243,
+    "deltaW": 0.007492762098199925,
+    "mae": 3.4062277015083154e-05,
+    "rms": 5.759537999339418e-05,
+    "peak": 0.0004577025536995731,
+    "peakRadial": 22,
+    "peakAzimuth": 123,
+    "energy": {
+      "SourcePowerWatts": 10,
+      "DetectorPowerWatts": 9.561787973078243,
+      "AbsorbedPowerWatts": 0.43820570722737534,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 6.3196943858609735e-06,
+      "BelowMinimumIntensityWatts": 6.319516977049577e-06,
+      "AccountedPowerWatts": 10.000000000000004
+    },
+    "hash": "754D17E7B3EA18ABCC800140BE5736A20AFDA1B8EBC20EFD832897DAEDF76838",
+    "fullMatchExceptCodeHash": false,
+    "changedCells": 16,
+    "maximumGridChange": 2.939423122199584e-07,
+    "forward": {
+      "tested": 16200,
+      "failures": 0,
+      "occluded": 0,
+      "maxPositionDifference": 3.735780875400438e-15
+    },
+    "reverse": {
+      "tested": 16200,
+      "failures": 0,
+      "occluded": 0,
+      "maxPositionDifference": 3.2082612104975405e-15
+    },
+    "maximumFresnelError": 1.1102230246251565e-15
+  },
+  "after": {
+    "branches": 14639215,
+    "hits": 6939402,
+    "cells": 32580,
+    "nativeW": 9.554295210980042,
+    "localW": 9.561787973111542,
+    "deltaW": 0.007492762131500342,
+    "mae": 3.406225383888276e-05,
+    "rms": 5.759535592330387e-05,
+    "peak": 0.0004577025536995731,
+    "peakRadial": 22,
+    "peakAzimuth": 123,
+    "energy": {
+      "SourcePowerWatts": 10,
+      "DetectorPowerWatts": 9.561787973111542,
+      "AbsorbedPowerWatts": 0.43820570720251173,
+      "EscapedPowerWatts": 0,
+      "TruncatedPowerWatts": 6.319685949038461e-06,
+      "BelowMinimumIntensityWatts": 6.319508540227065e-06,
+      "AccountedPowerWatts": 10.000000000000004
+    },
+    "hash": "3BDF83FF12D775CEAF197B49734F75262D97B57335D454EB7B7AE89F583AEA23",
+    "fullMatchExceptCodeHash": true,
+    "changedCells": 0,
+    "maximumGridChange": 0.0,
+    "forward": {
+      "tested": 16200,
+      "failures": 0,
+      "occluded": 0,
+      "maxPositionDifference": 3.735780875400438e-15
+    },
+    "reverse": {
+      "tested": 16200,
+      "failures": 9398,
+      "occluded": 0,
+      "maxPositionDifference": 2.600751476323521
+    },
+    "maximumFresnelError": 1.1102230246251565e-15,
+    "traceHash": {
+      "fixed.json": "596112223cb3e52dfa4a97d08ca019abea567741e9d294e14f9bf736017c5d20",
+      "sample.jsonl.gz": "f31a7bb76b2bb527b3ee0d144a6aedfaad2fb41fcc74b097f9f01a3605728162",
+      "sample2.jsonl.gz": "9a5035180fdc47cddd4ad38ad5ae0d201d0dd76a5526348a3a24ec86c23b6ed9"
+    }
+  }
+}

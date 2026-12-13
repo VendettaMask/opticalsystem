@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="3794a6d2-9654-48e7-9554-26096ebbb56b" name="allen@DESKTOP-SET3SNR 2026-12-13 20:56:02" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T20:56:02.4994655+08:00" queuing="2026-12-13T20:56:02.4994657+08:00" start="2026-12-13T20:56:01.1810934+08:00" finish="2026-12-13T20:56:02.5041265+08:00" />
+  <TestSettings name="default" id="f8b9c2b2-99c7-46bb-8d49-bf06b9b1ba11">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-13_20_56_02" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="c6d4797b-7cd7-4ff2-8ac8-4099b59e3aa3" testId="6860cf1a-785e-5c51-770d-c1cac0ccf0dc" testName="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.AbsorptionSlicesFollowBeerLambertAndReplayWithoutDoubleCounting" computerName="DESKTOP-SET3SNR" duration="00:00:00.0071615" startTime="2026-12-13T20:56:02.4062148+08:00" endTime="2026-12-13T20:56:02.4133645+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c6d4797b-7cd7-4ff2-8ac8-4099b59e3aa3" />
+    <UnitTestResult executionId="5333a9b4-0391-492b-a76a-813fb9bef688" testId="9c8b859f-71ed-9411-466c-ae798820303a" testName="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.CrossingsAreOrderedByXThenYThenZAndDoNotRemoveEnergy(diagonal: False, first: 2, second: 6)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0076570" startTime="2026-12-13T20:56:02.3920758+08:00" endTime="2026-12-13T20:56:02.3997614+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5333a9b4-0391-492b-a76a-813fb9bef688" />
+    <UnitTestResult executionId="08e15e01-d703-4dca-99e1-5f1d6a586ad8" testId="e9f753a5-e79c-1604-c405-29aa1c03fe61" testName="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.SavedVolumeAndSheetReopenWithIdenticalParametersAndPower" computerName="DESKTOP-SET3SNR" duration="00:00:00.6355990" startTime="2026-12-13T20:56:01.7607728+08:00" endTime="2026-12-13T20:56:02.3913401+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="08e15e01-d703-4dca-99e1-5f1d6a586ad8" />
+    <UnitTestResult executionId="d40e1473-3c80-4e14-8d61-aa02b97502cc" testId="2f1b5712-d990-abb6-7395-d297109792bb" testName="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.AContainedOpticalCapWinsOverOnlyTheCoincidentMonitorWall" computerName="DESKTOP-SET3SNR" duration="00:00:00.0384610" startTime="2026-12-13T20:56:01.7106498+08:00" endTime="2026-12-13T20:56:01.7538368+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d40e1473-3c80-4e14-8d61-aa02b97502cc" />
+    <UnitTestResult executionId="ff57e8c6-f3a6-4b94-acc9-53768fab61cd" testId="140c4930-8bf6-82b3-c537-26f5b038c5b5" testName="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.AnAttenuatingInterfaceDoesNotAlterThePowerOfThePrecedingFlight(position: 0.29999999999999999)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0003108" startTime="2026-12-13T20:56:02.4023685+08:00" endTime="2026-12-13T20:56:02.4026582+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ff57e8c6-f3a6-4b94-acc9-53768fab61cd" />
+    <UnitTestResult executionId="e8d716e7-d676-4528-a101-37cf2944b13c" testId="891df51c-0cf1-2c1d-3ef6-b28561af9297" testName="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.InactiveAxisCannotCorruptTheJacobianOrShape" computerName="DESKTOP-SET3SNR" duration="00:00:00.0034234" startTime="2026-12-13T20:56:02.4027203+08:00" endTime="2026-12-13T20:56:02.4061335+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e8d716e7-d676-4528-a101-37cf2944b13c" />
+    <UnitTestResult executionId="20c684b3-30ef-4dd6-97ba-98c05e19e0ac" testId="d6efa4c2-39c2-d4cc-2279-d581a5fcde50" testName="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.CrossingsAreOrderedByXThenYThenZAndDoNotRemoveEnergy(diagonal: True, first: 0, second: 7)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0003910" startTime="2026-12-13T20:56:02.3998337+08:00" endTime="2026-12-13T20:56:02.4001662+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="20c684b3-30ef-4dd6-97ba-98c05e19e0ac" />
+    <UnitTestResult executionId="9ef8eed7-a696-4e79-918e-3b5cb687d1f3" testId="5b6ff3c8-36fc-45f3-e55d-8f0fe87fe8c2" testName="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.AnAttenuatingInterfaceDoesNotAlterThePowerOfThePrecedingFlight(position: 0)" computerName="DESKTOP-SET3SNR" duration="00:00:00.0020963" startTime="2026-12-13T20:56:02.4002469+08:00" endTime="2026-12-13T20:56:02.4023157+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ef8eed7-a696-4e79-918e-3b5cb687d1f3" />
+    <UnitTestResult executionId="ff3b9fcc-9b03-46d2-8036-eea41f3ed48f" testId="4f9ae1c4-df18-8e02-7a1b-077895ae1f82" testName="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.DatabaseReplayDoesNotCountTheSharedIncidentLegOfSplitChildrenTwice" computerName="DESKTOP-SET3SNR" duration="00:00:00.0021909" startTime="2026-12-13T20:56:02.4134483+08:00" endTime="2026-12-13T20:56:02.4155983+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ff3b9fcc-9b03-46d2-8036-eea41f3ed48f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.InactiveAxisCannotCorruptTheJacobianOrShape" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\release\net10.0\checktests.dll" id="891df51c-0cf1-2c1d-3ef6-b28561af9297">
+      <Execution id="e8d716e7-d676-4528-a101-37cf2944b13c" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\Release\net10.0\CheckTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests" name="InactiveAxisCannotCorruptTheJacobianOrShape" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.DatabaseReplayDoesNotCountTheSharedIncidentLegOfSplitChildrenTwice" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\release\net10.0\checktests.dll" id="4f9ae1c4-df18-8e02-7a1b-077895ae1f82">
+      <Execution id="ff3b9fcc-9b03-46d2-8036-eea41f3ed48f" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\Release\net10.0\CheckTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests" name="DatabaseReplayDoesNotCountTheSharedIncidentLegOfSplitChildrenTwice" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.AbsorptionSlicesFollowBeerLambertAndReplayWithoutDoubleCounting" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\release\net10.0\checktests.dll" id="6860cf1a-785e-5c51-770d-c1cac0ccf0dc">
+      <Execution id="c6d4797b-7cd7-4ff2-8ac8-4099b59e3aa3" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\Release\net10.0\CheckTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests" name="AbsorptionSlicesFollowBeerLambertAndReplayWithoutDoubleCounting" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.CrossingsAreOrderedByXThenYThenZAndDoNotRemoveEnergy(diagonal: False, first: 2, second: 6)" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\release\net10.0\checktests.dll" id="9c8b859f-71ed-9411-466c-ae798820303a">
+      <Execution id="5333a9b4-0391-492b-a76a-813fb9bef688" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\Release\net10.0\CheckTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests" name="CrossingsAreOrderedByXThenYThenZAndDoNotRemoveEnergy" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.AnAttenuatingInterfaceDoesNotAlterThePowerOfThePrecedingFlight(position: 0.29999999999999999)" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\release\net10.0\checktests.dll" id="140c4930-8bf6-82b3-c537-26f5b038c5b5">
+      <Execution id="ff57e8c6-f3a6-4b94-acc9-53768fab61cd" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\Release\net10.0\CheckTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests" name="AnAttenuatingInterfaceDoesNotAlterThePowerOfThePrecedingFlight" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.CrossingsAreOrderedByXThenYThenZAndDoNotRemoveEnergy(diagonal: True, first: 0, second: 7)" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\release\net10.0\checktests.dll" id="d6efa4c2-39c2-d4cc-2279-d581a5fcde50">
+      <Execution id="20c684b3-30ef-4dd6-97ba-98c05e19e0ac" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\Release\net10.0\CheckTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests" name="CrossingsAreOrderedByXThenYThenZAndDoNotRemoveEnergy" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.SavedVolumeAndSheetReopenWithIdenticalParametersAndPower" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\release\net10.0\checktests.dll" id="e9f753a5-e79c-1604-c405-29aa1c03fe61">
+      <Execution id="08e15e01-d703-4dca-99e1-5f1d6a586ad8" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\Release\net10.0\CheckTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests" name="SavedVolumeAndSheetReopenWithIdenticalParametersAndPower" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.AContainedOpticalCapWinsOverOnlyTheCoincidentMonitorWall" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\release\net10.0\checktests.dll" id="2f1b5712-d990-abb6-7395-d297109792bb">
+      <Execution id="d40e1473-3c80-4e14-8d61-aa02b97502cc" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\Release\net10.0\CheckTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests" name="AContainedOpticalCapWinsOverOnlyTheCoincidentMonitorWall" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests.AnAttenuatingInterfaceDoesNotAlterThePowerOfThePrecedingFlight(position: 0)" storage="d:\projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\release\net10.0\checktests.dll" id="5b6ff3c8-36fc-45f3-e55d-8f0fe87fe8c2">
+      <Execution id="9ef8eed7-a696-4e79-918e-3b5cb687d1f3" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\unittests\bin\Release\net10.0\CheckTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialVolumeDetectorTests" name="AnAttenuatingInterfaceDoesNotAlterThePowerOfThePrecedingFlight" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="6860cf1a-785e-5c51-770d-c1cac0ccf0dc" executionId="c6d4797b-7cd7-4ff2-8ac8-4099b59e3aa3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9c8b859f-71ed-9411-466c-ae798820303a" executionId="5333a9b4-0391-492b-a76a-813fb9bef688" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e9f753a5-e79c-1604-c405-29aa1c03fe61" executionId="08e15e01-d703-4dca-99e1-5f1d6a586ad8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2f1b5712-d990-abb6-7395-d297109792bb" executionId="d40e1473-3c80-4e14-8d61-aa02b97502cc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="140c4930-8bf6-82b3-c537-26f5b038c5b5" executionId="ff57e8c6-f3a6-4b94-acc9-53768fab61cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="891df51c-0cf1-2c1d-3ef6-b28561af9297" executionId="e8d716e7-d676-4528-a101-37cf2944b13c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d6efa4c2-39c2-d4cc-2279-d581a5fcde50" executionId="20c684b3-30ef-4dd6-97ba-98c05e19e0ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b6ff3c8-36fc-45f3-e55d-8f0fe87fe8c2" executionId="9ef8eed7-a696-4e79-918e-3b5cb687d1f3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4f9ae1c4-df18-8e02-7a1b-077895ae1f82" executionId="ff3b9fcc-9b03-46d2-8036-eea41f3ed48f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="9" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.16]   Discovering: CheckTests&#xD;
+[xUnit.net 00:00:00.19]   Discovered:  CheckTests&#xD;
+[xUnit.net 00:00:00.21]   Starting:    CheckTests&#xD;
+[xUnit.net 00:00:00.93]   Finished:    CheckTests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

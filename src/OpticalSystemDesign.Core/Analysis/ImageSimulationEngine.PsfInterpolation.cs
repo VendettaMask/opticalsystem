@@ -4,11 +4,42 @@ namespace OpticalSystemDesign.Core.Analysis;
 
 public static partial class ImageSimulationEngine
 {
+    // The afocal field extends to the outer edges of the active pixels, as in
+    // GenerateDistortionGrid. Padding never changes a source sample's field.
+    internal static double SampledFieldPosition(double pixel, int activeSize, int nodes, bool atEdges)
+    {
+        var coordinate = atEdges
+            ? (pixel + .5) * (nodes - 1d) / activeSize
+            : activeSize == 1 ? 0 : pixel * (nodes - 1d) / (activeSize - 1);
+        return Math.Max(0, Math.Min(nodes - 1d, coordinate));
+    }
+
+    // Inverse effective number of illuminated bins, independent of exposure.
+    // The square root is the RMS gain of a normalized intensity kernel.
+    internal static double[,] PsfConcentration(double[,] kernels, int rows, int columns)
+    {
+        var values = new double[rows, columns];
+        for (int field = 0; field < kernels.GetLength(0); field++)
+        {
+            ComputationCancellation.ThrowIfCancellationRequested();
+            double mass = 0, energy = 0;
+            for (int tap = 0; tap < kernels.GetLength(1); tap++)
+            {
+                var power = kernels[field, tap];
+                mass += power;
+                energy += power * power;
+            }
+            if (mass <= 0 || !double.IsFinite(energy)) throw InvalidIntensityPsf();
+            values[field / columns, field % columns] = Math.Min(1, energy / (mass * mass));
+        }
+        return values;
+    }
+
     // Formal image synthesis retains every sampled PSF. A source pixel uses at
     // most four neighbouring kernels, without a low-rank fit or negative clipping.
     internal static PsfIntensityConvolutionResult ConvolveSampledPsfGrid(
         double[,] source, double[,] samples, int rows, int columns, int size,
-        int padding = 0, bool angularRaster = false)
+        int padding = 0, bool angularRaster = false, bool fieldsAtEdges = false, bool includeHalo = false)
     {
         ArgumentNullException.ThrowIfNull(source);
         ArgumentNullException.ThrowIfNull(samples);
@@ -37,21 +68,25 @@ public static partial class ImageSimulationEngine
         }
         if (masses.Any(m => !double.IsFinite(m) || m <= 0)) throw InvalidIntensityPsf();
         var anchorX = PsfCenterColumn(size, angularRaster);
+        // Retain the next convolved cell for a fractional edge intercept.
+        // The extra output cells never extend the object or its field grid.
+        int halo = includeHalo ? 1 : 0;
+        int resultWidth = width + 2 * halo, resultHeight = height + 2 * halo;
         using var progress = ComputationProgress.BeginPhase(ComputationStage.Convolution, height);
         if (AnalysisGpuSession.Current is { } gpu && size * size <= 4096
             && taps.Count * 4 >= size * size && HasDenseConvolutionWork(source, taps.Count * 4))
         {
-            var bytes = sizeof(double) * (4L * source.Length + samples.LongLength + masses.Length);
+            var bytes = sizeof(double) * (4L * resultWidth * resultHeight + samples.LongLength + masses.Length);
             PsfIntensityConvolutionResult? accelerated = null;
             if (gpu.TryExecute(bytes, device => accelerated = device.ConvolveSampledGrid(
-                source, samples, masses, rows, columns, size, padding, anchorX)))
+                PadChannel(source, halo), samples, masses, rows, columns, size, padding + halo, anchorX, fieldsAtEdges)))
             {
                 progress.Complete();
                 return accelerated!;
             }
         }
 
-        var result = new double[height, width];
+        var result = new double[resultHeight, resultWidth];
         var activeWidth = width - 2 * padding;
         var activeHeight = height - 2 * padding;
         var fieldIndices = new int[4];
@@ -59,7 +94,7 @@ public static partial class ImageSimulationEngine
         for (var y = 0; y < height; y++)
         {
             ComputationCancellation.ThrowIfCancellationRequested();
-            var v = activeHeight == 1 ? 0 : Math.Clamp((y - padding) * (rows - 1d) / (activeHeight - 1), 0, rows - 1);
+            var v = SampledFieldPosition(y - padding, activeHeight, rows, fieldsAtEdges);
             var top = Math.Min((int)v, Math.Max(0, rows - 2));
             var bottom = Math.Min(top + 1, rows - 1);
             var fy = v - top;
@@ -70,7 +105,7 @@ public static partial class ImageSimulationEngine
                 if (!double.IsFinite(power) || power < 0)
                     throw new ArgumentException("Source intensity must be finite and nonnegative.", nameof(source));
                 if (power == 0) continue;
-                var u = activeWidth == 1 ? 0 : Math.Clamp((x - padding) * (columns - 1d) / (activeWidth - 1), 0, columns - 1);
+                var u = SampledFieldPosition(x - padding, activeWidth, columns, fieldsAtEdges);
                 var left = Math.Min((int)u, Math.Max(0, columns - 2));
                 var right = Math.Min(left + 1, columns - 1);
                 var fx = u - left;
@@ -87,9 +122,9 @@ public static partial class ImageSimulationEngine
                 {
                     double value = 0;
                     for (var k = 0; k < 4; k++) value += weights[k] * samples[fieldIndices[k], tap];
-                    var targetX = x + tap % size - anchorX;
-                    var targetY = y + tap / size - (size - 1) / 2;
-                    if ((uint)targetX < (uint)width && (uint)targetY < (uint)height)
+                    var targetX = x + halo + tap % size - anchorX;
+                    var targetY = y + halo + tap / size - (size - 1) / 2;
+                    if ((uint)targetX < (uint)resultWidth && (uint)targetY < (uint)resultHeight)
                         result[targetY, targetX] += power * (value / mass);
                 }
             }

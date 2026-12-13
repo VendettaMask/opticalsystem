@@ -65,6 +65,20 @@ public static partial class MeritFunctionCatalog
         return definition.Target + (maximum ? violation : -violation);
     }
 
+    private static double EvaluateSystemWorkingFNumber(Optic optic)
+    {
+        if (optic.ImageSpaceAfocal) throw new NotSupportedException("WFNO 需要有焦像空间。");
+        var axes = DiffractionEngine.WorkingFNumbers(optic, (0, 0), RequireWavelength(optic, 0),
+            aimAtStop: optic.RayAimingEnabled, strictFullPupil: true);
+        // RMS of the four real marginal numerical apertures, without the
+        // diffraction display's upper limit or any smaller pupil retry.
+        var u = 1 / axes.Tangential;
+        var v = 1 / axes.Sagittal;
+        var value = 1 / Math.Sqrt((u * u + v * v) / 2);
+        return double.IsFinite(value) && value > 0 ? value
+            : throw new InvalidOperationException("像方数值孔径必须为正有限值。");
+    }
+
     private static double EvaluateDirectionalWorkingFNumber(Optic optic, MeritOperandDefinition definition)
     {
         if (optic.ImageSpaceAfocal) throw new NotSupportedException("SFNO/TFNO 需要有焦像空间。");

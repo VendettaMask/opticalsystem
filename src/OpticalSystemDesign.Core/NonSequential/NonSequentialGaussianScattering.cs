@@ -50,6 +50,14 @@ public sealed class NonSequentialGaussianScattering
                     throw new InvalidDataException("高斯散射引用的网格面不存在。");
             }
         }
+        else if (item.Parameters is StandardLensParameters { Gradient: not null, CylinderBlockFaceNumbers: true })
+        {
+            if (Faces.Any(f => f.FaceNumber is < 1 or > 3 || f.Model != NonSequentialGaussianModel.Isotropic || f.ScatterRayCount != 1))
+                throw new NotSupportedException("梯度圆柱仅支持前面、后面和侧面上的单光线各向同性高斯散射。");
+            if (item.Enabled && settings.TraceSurfaceScattering && (!settings.SplitFresnelRays || !settings.UsePolarization))
+                throw new NotSupportedException("梯度圆柱高斯散射需要偏振和全分裂追迹。");
+            return;
+        }
         else if (item.Parameters is not PlaneRectangleParameters || Faces.Any(f => f.FaceNumber != 1))
             throw new InvalidDataException("高斯散射需要矩形表面或具有明确面号的网格。");
 

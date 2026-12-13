@@ -1,0 +1,96 @@
+{
+  "table": 0.1371577,
+  "singleRayTIS": 0.13715770000022195,
+  "unpolarizedR": 0.9455588614388701,
+  "nativeMillionPower": 0.1282748532171417,
+  "controls": [
+    {
+      "limit": 80,
+      "model": "nearest",
+      "azimuthSamplesPerCell": 1024,
+      "hemisphere": 0.12703248374687698,
+      "detector": 0.1262237773459635,
+      "detectorWatts": 0.11935201119376268,
+      "usingRecordedTisWatts": 0.12886504981142818,
+      "directMinusNative": -0.008922842023379007,
+      "recordedTisMinusNative": 0.0005901965942864962
+    },
+    {
+      "limit": 80,
+      "model": "bilinear",
+      "azimuthSamplesPerCell": 1024,
+      "hemisphere": 0.1269367656604591,
+      "detector": 0.12610989687003551,
+      "detectorWatts": 0.11924433050060411,
+      "usingRecordedTisWatts": 0.1288458708113861,
+      "directMinusNative": -0.009030522716537578,
+      "recordedTisMinusNative": 0.0005710175942444107
+    },
+    {
+      "limit": 80.5,
+      "model": "nearest",
+      "azimuthSamplesPerCell": 1024,
+      "hemisphere": 0.12744300898139896,
+      "detector": 0.12661697468544394,
+      "detectorWatts": 0.11972380242240262,
+      "usingRecordedTisWatts": 0.1288500758633839,
+      "directMinusNative": -0.00855105079473907,
+      "recordedTisMinusNative": 0.0005752226462422128
+    },
+    {
+      "limit": 80.5,
+      "model": "bilinear",
+      "azimuthSamplesPerCell": 1024,
+      "hemisphere": 0.12734694626577295,
+      "detector": 0.1265031040457261,
+      "detectorWatts": 0.11961613102995969,
+      "usingRecordedTisWatts": 0.1288313060976588,
+      "directMinusNative": -0.008658722187182,
+      "recordedTisMinusNative": 0.0005564528805171165
+    },
+    {
+      "limit": 80,
+      "model": "nearest",
+      "azimuthSamplesPerCell": 4096,
+      "hemisphere": 0.12703248374269233,
+      "detector": 0.12622377734373022,
+      "detectorWatts": 0.119352011191651,
+      "usingRecordedTisWatts": 0.12886504981339322,
+      "directMinusNative": -0.008922842025490693,
+      "recordedTisMinusNative": 0.0005901965962515354
+    },
+    {
+      "limit": 80,
+      "model": "bilinear",
+      "azimuthSamplesPerCell": 4096,
+      "hemisphere": 0.12693676566397258,
+      "detector": 0.12610989686631416,
+      "detectorWatts": 0.11924433049708535,
+      "usingRecordedTisWatts": 0.12884587080401771,
+      "directMinusNative": -0.009030522720056333,
+      "recordedTisMinusNative": 0.000571017586876027
+    },
+    {
+      "limit": 80.5,
+      "model": "nearest",
+      "azimuthSamplesPerCell": 4096,
+      "hemisphere": 0.12744300897692554,
+      "detector": 0.12661697469545902,
+      "detectorWatts": 0.11972380243187246,
+      "usingRecordedTisWatts": 0.1288500758780984,
+      "directMinusNative": -0.008551050785269229,
+      "recordedTisMinusNative": 0.0005752226609567201
+    },
+    {
+      "limit": 80.5,
+      "model": "bilinear",
+      "azimuthSamplesPerCell": 4096,
+      "hemisphere": 0.1273469462695943,
+      "detector": 0.12650310405408258,
+      "detectorWatts": 0.11961613103786124,
+      "usingRecordedTisWatts": 0.12883130610230317,
+      "directMinusNative": -0.008658722179280445,
+      "recordedTisMinusNative": 0.0005564528851614847
+    }
+  ]
+}

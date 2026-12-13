@@ -19,7 +19,7 @@ internal sealed partial class NonSequentialDetectorAccumulator
     }
 
     private void AddField(int x, int y, Vector3D point, Vector3D? direction, int wave, double power,
-        NonSequentialIncidentField incident, NonSequentialDocument document, double wavelength, bool coherent)
+        NonSequentialIncidentField incident, NonSequentialDocument document, double wavelength, bool coherent, int transverseParity)
     {
         var count = _parameters.PixelsX * _parameters.PixelsY; var index = y * _parameters.PixelsX + x;
         var a = incident.State.First.Field; var b = incident.State.Second.Field;
@@ -31,7 +31,10 @@ internal sealed partial class NonSequentialDetectorAccumulator
         foreach (var mode in new[] { a, b })
         {
             var xx = mode.X.Magnitude * mode.X.Magnitude; var yy = mode.Y.Magnitude * mode.Y.Magnitude;
-            var cross = mode.X * Complex.Conjugate(mode.Y);
+            // In detector axes E' = (sx Ex, sy Ey, Ez). Diagonal component
+            // selection commutes with this transform. Only the transverse cross
+            // term changes sign, including for a tilted detector or mixed modes.
+            var cross = transverseParity * (mode.X * Complex.Conjugate(mode.Y));
             cell += new NonSequentialStokesCell(power * (xx + yy), power * (xx - yy),
                 power * 2 * cross.Real, power * 2 * cross.Imaginary, power * mode.Z.Magnitude * mode.Z.Magnitude);
         }

@@ -1,0 +1,9 @@
+4BD31577EC3FFD4DEF9FD8F1F87158CEE3B1D930ECB8DECBDAD8DED55EF3ACE1
+{"LayoutRaysPerSource":20,"AnalysisRaysPerSource":10000,"MaximumTotalSourceRays":1000000,"MaximumSegmentsPerRay":5000,"MaximumActiveBranches":1000000,"MinimumRelativeIntensity":1E-06,"RandomSeed":1,"SplitFresnelRays":true,"UsePolarization":true,"MaximumIntersectionsPerRay":100,"UseUnpolarizedFresnel":false,"ApplyBulkAbsorption":true,"TraceSurfaceScattering":true}
+{"$type":"source-volume-rectangle","WidthMillimeters":0.4,"HeightMillimeters":0.4,"DepthMillimeters":0.02,"AngularHalfAngleDegrees":20,"AngularDistribution":1,"PowerWatts":10,"WavelengthNumber":0,"LayoutRayCount":200,"AnalysisRayCount":1000000,"Physics":{"Polarization":{"Unpolarized":true,"Jx":1,"Jy":0,"XPhaseDegrees":0,"YPhaseDegrees":0,"ReferenceAxis":0,"Input":{"Jx":1,"Jy":0,"XPhaseDegrees":0,"YPhaseDegrees":0,"ReferenceAxis":0}},"CoherenceGroup":"nsc-5fe0aa004ac241ce86f65fb77a14b3dc","PhaseDegrees":0,"PositiveTimePhaseConvention":true}}
+1 2E-08 measured 0.8290430658718225 ideal 0.8290430658718216 err 8.8818E-16
+13 1E-08 measured 0.829043063975028 ideal 0.829043063975027 err 9.992E-16
+31 1E-09 measured 0.8290430622679129 ideal 0.829043062267912 err 8.8818E-16
+8 1E-06 measured 0.8290432517575257 ideal 0.8290432517575248 err 8.8818E-16
+5 1E-07 measured 0.8290430810461761 ideal 0.8290430810461764 err -3.3307E-16
+0 0.0001 measured 0.8290620283472813 ideal 0.8290620283472802 err 1.1102E-15

@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="80299108-9204-4bd5-97cd-0d508c82f0b9" name="allen@DESKTOP-SET3SNR 2026-12-13 14:07:41" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T14:07:41.5332543+08:00" queuing="2026-12-13T14:07:41.5332547+08:00" start="2026-12-13T14:07:34.0876327+08:00" finish="2026-12-13T14:08:11.9280284+08:00" />
+  <TestSettings name="default" id="72d60a41-7d7b-4894-bac4-9527f6ac0322">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-13_14_07_41" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f5b75520-0e34-4ed5-8db5-aec8875f6ecd" testId="a1500b01-87bc-8545-cf47-73d31b455117" testName="OpticalSystemDesign.Tests.NonSequentialTabularReflectionTests.NativeReflectionSplitsAfterTheMirrorAndIsSelfContained" computerName="DESKTOP-SET3SNR" duration="00:00:00.5437164" startTime="2026-12-13T14:07:40.0093193+08:00" endTime="2026-12-13T14:07:40.5439185+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f5b75520-0e34-4ed5-8db5-aec8875f6ecd" />
+    <UnitTestResult executionId="7d1c3a60-e765-46a4-b304-c656a90c3792" testId="a8173cf6-d305-70b9-c4b1-0040247051b4" testName="OpticalSystemDesign.Tests.NonSequentialTabularReflectionTests.EntireMirrorDetectorSurvivesReopen" computerName="DESKTOP-SET3SNR" duration="00:00:31.3133288" startTime="2026-12-13T14:07:40.5508376+08:00" endTime="2026-12-13T14:08:11.8586996+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7d1c3a60-e765-46a4-b304-c656a90c3792" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTabularReflectionTests.NativeReflectionSplitsAfterTheMirrorAndIsSelfContained" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a1500b01-87bc-8545-cf47-73d31b455117">
+      <Execution id="f5b75520-0e34-4ed5-8db5-aec8875f6ecd" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTabularReflectionTests" name="NativeReflectionSplitsAfterTheMirrorAndIsSelfContained" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialTabularReflectionTests.EntireMirrorDetectorSurvivesReopen" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a8173cf6-d305-70b9-c4b1-0040247051b4">
+      <Execution id="7d1c3a60-e765-46a4-b304-c656a90c3792" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialTabularReflectionTests" name="EntireMirrorDetectorSurvivesReopen" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a1500b01-87bc-8545-cf47-73d31b455117" executionId="f5b75520-0e34-4ed5-8db5-aec8875f6ecd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a8173cf6-d305-70b9-c4b1-0040247051b4" executionId="7d1c3a60-e765-46a4-b304-c656a90c3792" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.38]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.50]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.52]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:37.41]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

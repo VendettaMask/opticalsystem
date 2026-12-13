@@ -14,6 +14,22 @@ public sealed class RegistryCatalogSynchronizationTests
         Assert.Equal(SupportStatus.AdapterNotImplemented, AnalysisComparisonRegistry.Get("Interferogram").Support);
     }
 
+    [Theory]
+    [InlineData("GRIN Profile", "GrinProfile")]
+    [InlineData("Fiber Coupling", "FiberCouplingSettings")]
+    [InlineData("Physical Optics Propagation", "PhysicalOpticsPropagation")]
+    [InlineData("Paraxial Gaussian Beam Data", "ParaxialGaussianBeam")]
+    [InlineData("Surface Sag Table", "SagTable")]
+    [InlineData("Surface Phase Slope Cross Section", "SurfacePhaseSlopeCross")]
+    [InlineData("Transmission vs. Wavelength", "TransmissionvsWavelength")]
+    public void CatalogIdentitiesWithoutValidatedAdaptersDoNotClaimParity(string key, string nativeId)
+    {
+        var entry = AnalysisComparisonRegistry.Get(key);
+        Assert.Equal(nativeId, entry.ZemaxAnalysisType);
+        Assert.Equal(SupportStatus.AdapterNotImplemented, entry.Support);
+        Assert.Empty(AnalysisComparisonRegistry.NativeOnly([nativeId]));
+    }
+
     [Fact]
     public void HistoricalCoreKeysDoNotRestoreRetiredDesktopAnalyses()
     {

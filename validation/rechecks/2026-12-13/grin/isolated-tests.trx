@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c86bed68-3dab-4218-97f2-fa65968e953d" name="allen@DESKTOP-SET3SNR 2026-12-13 14:15:53" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T14:15:53.6944294+08:00" queuing="2026-12-13T14:15:53.6944297+08:00" start="2026-12-13T14:15:50.6888723+08:00" finish="2026-12-13T14:15:57.0027114+08:00" />
+  <TestSettings name="default" id="baba59de-9bc1-4567-aa31-9167bb464f1c">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-13_14_15_53" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="8b672b05-cffd-4633-a41e-5c28c1864dbf" testId="356c0d9b-0e5e-d092-abe3-30c153e58e74" testName="OpticalSystemDesign.Tests.StreamedEnergyReuseTests.CentroidOrdersAndBothEntireCurvesMatchIndependentRetraces" computerName="DESKTOP-SET3SNR" duration="00:00:04.0321646" startTime="2026-12-13T14:15:52.6947245+08:00" endTime="2026-12-13T14:15:56.7433180+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8b672b05-cffd-4633-a41e-5c28c1864dbf" />
+    <UnitTestResult executionId="9e315b0e-209b-4126-afa0-3604efe42845" testId="23c82b59-45dc-9939-d461-3b0323d91af2" testName="OpticalSystemDesign.Tests.GridGradientIntegrationTests.AcceptedStepsShareOnlyTheCommonEndpointDerivative" computerName="DESKTOP-SET3SNR" duration="00:00:00.1101515" startTime="2026-12-13T14:15:52.7805389+08:00" endTime="2026-12-13T14:15:52.8930288+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9e315b0e-209b-4126-afa0-3604efe42845" />
+    <UnitTestResult executionId="d3b5fcdb-4da1-406f-a352-bf8967c8f947" testId="9e5e31da-05c7-346f-e127-9a690f773760" testName="OpticalSystemDesign.Tests.GridGradientIntegrationTests.VolumeAndInterfaceUseTheSameDomainAndScalarTensorOrder" computerName="DESKTOP-SET3SNR" duration="00:00:00.0071255" startTime="2026-12-13T14:15:52.9374564+08:00" endTime="2026-12-13T14:15:52.9375215+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d3b5fcdb-4da1-406f-a352-bf8967c8f947" />
+    <UnitTestResult executionId="a8ca8efc-7111-4937-88ff-10fc79ad25a6" testId="aca715a6-96c0-f60a-6bc2-519ef986631f" testName="OpticalSystemDesign.Tests.GridGradientIntegrationTests.OvershootIsRejectedWithoutClampingTheRayOrRelaxingItsTolerance" computerName="DESKTOP-SET3SNR" duration="00:00:00.0214728" startTime="2026-12-13T14:15:52.9380876+08:00" endTime="2026-12-13T14:15:52.9551785+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a8ca8efc-7111-4937-88ff-10fc79ad25a6" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.GridGradientIntegrationTests.OvershootIsRejectedWithoutClampingTheRayOrRelaxingItsTolerance" storage="d:\projects\opticalsystem\artifacts\validation\grid-limited-20261213\bin\release\net10.0\opticalsystemdesign.tests.dll" id="aca715a6-96c0-f60a-6bc2-519ef986631f">
+      <Execution id="a8ca8efc-7111-4937-88ff-10fc79ad25a6" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\artifacts\validation\grid-limited-20261213\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GridGradientIntegrationTests" name="OvershootIsRejectedWithoutClampingTheRayOrRelaxingItsTolerance" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.StreamedEnergyReuseTests.CentroidOrdersAndBothEntireCurvesMatchIndependentRetraces" storage="d:\projects\opticalsystem\artifacts\validation\grid-limited-20261213\bin\release\net10.0\opticalsystemdesign.tests.dll" id="356c0d9b-0e5e-d092-abe3-30c153e58e74">
+      <Execution id="8b672b05-cffd-4633-a41e-5c28c1864dbf" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\artifacts\validation\grid-limited-20261213\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.StreamedEnergyReuseTests" name="CentroidOrdersAndBothEntireCurvesMatchIndependentRetraces" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GridGradientIntegrationTests.VolumeAndInterfaceUseTheSameDomainAndScalarTensorOrder" storage="d:\projects\opticalsystem\artifacts\validation\grid-limited-20261213\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9e5e31da-05c7-346f-e127-9a690f773760">
+      <Execution id="d3b5fcdb-4da1-406f-a352-bf8967c8f947" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\artifacts\validation\grid-limited-20261213\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GridGradientIntegrationTests" name="VolumeAndInterfaceUseTheSameDomainAndScalarTensorOrder" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.GridGradientIntegrationTests.AcceptedStepsShareOnlyTheCommonEndpointDerivative" storage="d:\projects\opticalsystem\artifacts\validation\grid-limited-20261213\bin\release\net10.0\opticalsystemdesign.tests.dll" id="23c82b59-45dc-9939-d461-3b0323d91af2">
+      <Execution id="9e315b0e-209b-4126-afa0-3604efe42845" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\artifacts\validation\grid-limited-20261213\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.GridGradientIntegrationTests" name="AcceptedStepsShareOnlyTheCommonEndpointDerivative" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="356c0d9b-0e5e-d092-abe3-30c153e58e74" executionId="8b672b05-cffd-4633-a41e-5c28c1864dbf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="23c82b59-45dc-9939-d461-3b0323d91af2" executionId="9e315b0e-209b-4126-afa0-3604efe42845" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9e5e31da-05c7-346f-e127-9a690f773760" executionId="d3b5fcdb-4da1-406f-a352-bf8967c8f947" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aca715a6-96c0-f60a-6bc2-519ef986631f" executionId="a8ca8efc-7111-4937-88ff-10fc79ad25a6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.13]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:00.35]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:00.45]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:04.53]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

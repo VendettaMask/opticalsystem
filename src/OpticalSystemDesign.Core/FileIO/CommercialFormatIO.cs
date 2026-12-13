@@ -534,6 +534,7 @@ public sealed class ZemaxZmxExporter : IOpticalFormatExporter
     private static string ApertureLine(Optic optic) => optic.Aperture.Kind switch
     {
         ApertureKind.FNumber => $"FNUM {FormatDouble(optic.Aperture.Value)} 0",
+        ApertureKind.ParaxialWorkingFNumber => $"FNUM {FormatDouble(optic.Aperture.Value)} 1",
         ApertureKind.NumericalAperture => $"OBNA {FormatDouble(optic.Aperture.Value)} 0",
         ApertureKind.ObjectConeAngle => $"OBNA {FormatDouble(optic.Aperture.Value)} 1",
         ApertureKind.FloatByStopSize => "FLOA",

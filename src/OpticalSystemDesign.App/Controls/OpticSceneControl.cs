@@ -1920,7 +1920,8 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
                 ray.WavelengthNanometers,
                 ray.Vignetted,
                 RayLineWidth,
-                RayOpacityFor(ray.FinalIntensity, referenceIntensity), ray.ConfigurationNumber, ray.WavelengthIndex);
+                RayLayoutOpacity(ray.FinalIntensity, referenceIntensity, Scene?.NonSequentialLayoutResult is not null),
+                ray.ConfigurationNumber, ray.WavelengthIndex);
             foreach (var segment in ray.Segments)
             {
                 var oriented = OrientSegment(segment);
@@ -2072,6 +2073,15 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
     }
 
     internal static Color ConfigurationColor(int number) => RayColors[Math.Abs(number - 1) % RayColors.Length];
+
+    internal static double RayLayoutOpacity(double intensity, double referenceIntensity, bool nonSequential)
+    {
+        var relative = RayOpacityFor(intensity, referenceIntensity);
+        // Split branches can carry microwatts next to a watt-scale parent.
+        // Keep each positive layout path legible even after 8-bit alpha quantization.
+        // Detector values and the sequential pupil brightness scale stay linear.
+        return nonSequential && relative > 0 ? .45 + .55 * relative : relative;
+    }
 
     internal static double RayOpacityFor(double intensity, double referenceIntensity) =>
         double.IsFinite(intensity) && double.IsFinite(referenceIntensity) && referenceIntensity > 0

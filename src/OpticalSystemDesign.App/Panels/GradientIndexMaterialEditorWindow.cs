@@ -87,7 +87,7 @@ public sealed class GradientIndexMaterialEditorWindow : Window
             Children =
         {
             new TextBlock { Text = $"表面 {surface} 后的梯度材料", FontSize = DisplayTypography.WindowTitle, FontWeight = FontWeight.SemiBold },
-            Note("应用会替换该表面后的材料，可撤销。当前桌面入口限共轴、旋转对称和轴上可微的分布；边界面形仍由镜头表设置。独立倾斜矢高项和 LPTD 尚未实现。")
+            Note("应用会替换该表面后的材料，可撤销。当前桌面入口限共轴、旋转对称和轴上可微的分布；边界面形仍由镜头表设置。独立倾斜矢高项尚未实现。新建的 LPTD 可计算 Gradient 5 单调性，导入的 LPTD 只读。")
         }
         };
         var root = new DockPanel { Margin = new Thickness(20) };

@@ -5,6 +5,12 @@ set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
 set "POWERSHELL_EXE=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 set "WORKSPACE_ENTRY=%~dp0..\Start-OpticalSystemDesign.ps1"
 set "LOCAL_ENTRY=%~dp0scripts\local-desktop.ps1"
+rem A pre-created per-user scratch directory opts this checkout into local
+rem temporary storage. Never touch the caller's existing temp files.
+if exist "%~dp0artifacts\desktop-temp\%USERNAME%\" (
+    set "TEMP=%~dp0artifacts\desktop-temp\%USERNAME%"
+    set "TMP=%~dp0artifacts\desktop-temp\%USERNAME%"
+)
 
 if "%~1"=="" goto start
 if /i "%~1"=="--check" goto verify

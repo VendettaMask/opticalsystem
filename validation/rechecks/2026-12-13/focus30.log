@@ -1,0 +1,72 @@
+D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:07.11]     OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower [FAIL]
+[xUnit.net 00:00:07.59]     OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True) [FAIL]
+  失败 OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower [266 ms]
+  错误消息:
+   Assert.All() Failure: 3 out of 5 items in the collection did not pass.
+[2]: Item:  2.138400567730514E-12
+     Error: Assert.InRange() Failure: Value not in range
+            Range:  (0 - 9.9999999999999998E-13)
+            Actual: 2.138400567730514E-12
+[3]: Item:  2.1724844145865063E-12
+     Error: Assert.InRange() Failure: Value not in range
+            Range:  (0 - 9.9999999999999998E-13)
+            Actual: 2.1724844145865063E-12
+[4]: Item:  1.9966250874858815E-12
+     Error: Assert.InRange() Failure: Value not in range
+            Range:  (0 - 9.9999999999999998E-13)
+            Actual: 1.9966250874858815E-12
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower() in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialPolarDetectorTests.cs:line 122
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  标准输出消息:
+ {"file":"control-0.zmx","position":1.7763568394002505E-15,"direction":0,"path":0,"power":7.83484388477973E-13}
+ {"file":"control-1.zmx","position":2.275280134513746E-15,"direction":6.004449063730082E-16,"path":1.7763568394002505E-15,"power":6.582512313002553E-13}
+ {"file":"control-2.zmx","position":5.043883840194739E-15,"direction":4.577566798522237E-16,"path":1.7763568394002505E-15,"power":2.138400567730514E-12}
+ {"file":"control-3.zmx","position":2.1413206232596582E-15,"direction":1.1102230246251565E-16,"path":1.7763568394002505E-15,"power":2.1724844145865063E-12}
+ {"file":"control-4.zmx","position":1.4043333874306805E-15,"direction":2.0206364052201326E-16,"path":8.881784197001252E-16,"power":1.9966250874858815E-12}
+
+
+  失败 OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True) [183 ms]
+  错误消息:
+   Assert.All() Failure: 8 out of 20 items in the collection did not pass.
+[4]:  Item:  Tuple (2, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+[5]:  Item:  Tuple (2, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+[8]:  Item:  Tuple (4, 0, 1.9138024498488448E-12, 1.9138024498488448E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.9138024498488448E-12
+[9]:  Item:  Tuple (4, 3, 1.9138024498488448E-12, 4.7845061246221121E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.9138024498488448E-12
+[12]: Item:  Tuple (6, 0, 1.2501111257279263E-12, 1.2501111257279263E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2501111257279263E-12
+[13]: Item:  Tuple (6, 3, 1.2501111257279263E-12, 3.1252778143198157E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2501111257279263E-12
+[16]: Item:  Tuple (8, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+[17]: Item:  Tuple (8, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)
+      Error: Assert.InRange() Failure: Value not in range
+             Range:  (0 - 9.9999999999999998E-13)
+             Actual: 1.2264633753034104E-12
+  堆栈跟踪:
+     at OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(Boolean polarized) in D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\NonSequentialInactiveDetectorTests.cs:line 74
+--- End of stack trace from previous location ---
+结果文件: D:\Projects\opticalsystem\validation\rechecks\2026-12-13\focus30.trx
+
+失败!  - 失败:     2，通过:     3，已跳过:     0，总计:     5，持续时间: 889 ms - OpticalSystemDesign.Tests.dll (net10.0)

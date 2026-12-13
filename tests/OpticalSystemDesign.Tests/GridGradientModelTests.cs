@@ -17,6 +17,24 @@ public sealed class GridGradientModelTests
     private static JsonDocument Fixture() => JsonDocument.Parse(EvidenceFiles.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "grid-gradient-native-v1.json")));
 
     [Fact]
+    public void ConcurrentPropagationPreservesFullSplineDerivativesAcrossWavelengthEvictions()
+    {
+        using var fixture = Fixture();
+        var bytes = Convert.FromBase64String(fixture.RootElement.GetProperty("dispersion").GetProperty("ggdBytes").GetString()!);
+        var grid = GridGradientCatalog.Read(bytes, "dispersion-grid.ggd", 1);
+        var reference = GridGradientCatalog.Read(bytes, "dispersion-grid.ggd", 1);
+        var probes = Enumerable.Range(0, 160).Select(i =>
+        {
+            var p = new Vector3D((i % 7 - 3) * .017, (i % 11 - 5) * .011, .12 + i % 13 * .05);
+            var wave = 520d + i % 8 * 20;
+            return (p, wave, expected: new SpatialIndexSample(reference.InterfaceRefractiveIndex(p, wave),
+                reference.Evaluate(p, wave).Gradient));
+        }).ToArray();
+        Parallel.ForEach(probes, probe =>
+            Assert.Equal(probe.expected, grid.PropagationSample(probe.p, probe.wave)));
+    }
+
+    [Fact]
     public async Task SampleFocalScalarsMatchTheConvergedGridGradientReference()
     {
         var source = SequentialExampleCatalog.Examples.Single(example => example.RelativePath == "GRINs/Grid GRIN.ZMX");

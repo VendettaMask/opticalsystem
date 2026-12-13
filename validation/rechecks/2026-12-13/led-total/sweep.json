@@ -1,0 +1,120 @@
+{
+  "version": [
+    26,
+    1
+  ],
+  "sha": "4bd31577ec3ffd4def9fd8f1f87158cee3b1d930ecb8decbdad8ded55ef3ace1",
+  "cases": {
+    "dist6": {
+      "distance": 1e-06,
+      "properties": {
+        "GlueDistanceInLensUnits": 1e-06,
+        "MaximumIntersectionsPerRay": 100,
+        "MaximumNestedTouchingObjects": 10,
+        "MaximumSegmentsPerRay": 5000,
+        "MaximumSourceFileRaysInMemory": 1000000,
+        "MinimumAbsoluteRayIntensity": 0.0,
+        "MinimumRelativeRayIntensity": 1e-06,
+        "MissedRayDrawDistanceInLensUnits": 0.0,
+        "RetraceSourceRaysUponFileOpen": true,
+        "SimpleRaySplitting": false
+      },
+      "inputHash": "4bd31577ec3ffd4def9fd8f1f87158cee3b1d930ecb8decbdad8ded55ef3ace1",
+      "measurement": {
+        "key": "dist6",
+        "count": 1000000,
+        "errorPower": 0.006828723247037191,
+        "threshold": 6.186068157941833e-06,
+        "progress": 100,
+        "sourcePower": 10.0,
+        "ignoreErrors": true,
+        "saveRays": true,
+        "filter": "",
+        "success": true,
+        "error": "None",
+        "seconds": 9.792228500002238,
+        "size": 4458210648,
+        "head": [
+          2005,
+          5000,
+          25
+        ],
+        "detectorPower": 9.55623169411595
+      }
+    },
+    "dist8": {
+      "distance": 1e-08,
+      "properties": {
+        "GlueDistanceInLensUnits": 1e-08,
+        "MaximumIntersectionsPerRay": 100,
+        "MaximumNestedTouchingObjects": 10,
+        "MaximumSegmentsPerRay": 5000,
+        "MaximumSourceFileRaysInMemory": 1000000,
+        "MinimumAbsoluteRayIntensity": 0.0,
+        "MinimumRelativeRayIntensity": 1e-06,
+        "MissedRayDrawDistanceInLensUnits": 0.0,
+        "RetraceSourceRaysUponFileOpen": true,
+        "SimpleRaySplitting": false
+      },
+      "inputHash": "608f677a199a16920ee4c86afe490031cb2141103ff88c77699ac4d5bb836623",
+      "measurement": {
+        "key": "dist8",
+        "count": 1000000,
+        "errorPower": 0.0005907477862538969,
+        "threshold": 6.2064139468178094e-06,
+        "progress": 100,
+        "sourcePower": 10.0,
+        "ignoreErrors": true,
+        "saveRays": true,
+        "filter": "",
+        "success": true,
+        "error": "None",
+        "seconds": 17.841815400002815,
+        "size": 4467168648,
+        "head": [
+          2005,
+          5000,
+          26
+        ],
+        "detectorPower": 9.561051164348727
+      }
+    },
+    "dist10": {
+      "distance": 1e-10,
+      "properties": {
+        "GlueDistanceInLensUnits": 1e-10,
+        "MaximumIntersectionsPerRay": 100,
+        "MaximumNestedTouchingObjects": 10,
+        "MaximumSegmentsPerRay": 5000,
+        "MaximumSourceFileRaysInMemory": 1000000,
+        "MinimumAbsoluteRayIntensity": 0.0,
+        "MinimumRelativeRayIntensity": 1e-06,
+        "MissedRayDrawDistanceInLensUnits": 0.0,
+        "RetraceSourceRaysUponFileOpen": true,
+        "SimpleRaySplitting": false
+      },
+      "inputHash": "fedb656729c5b71253beffed7e8e803cb6085e895db423552516c8ae07ad72c1",
+      "measurement": {
+        "key": "dist10",
+        "count": 1000000,
+        "errorPower": 7.245247433109625e-05,
+        "threshold": 6.186278737563914e-06,
+        "progress": 100,
+        "sourcePower": 10.0,
+        "ignoreErrors": true,
+        "saveRays": true,
+        "filter": "",
+        "success": true,
+        "error": "None",
+        "seconds": 11.182787699999608,
+        "size": 4460298168,
+        "head": [
+          2005,
+          5000,
+          15
+        ],
+        "detectorPower": 9.56309845484883
+      }
+    }
+  }
+}

@@ -170,14 +170,15 @@ public sealed class NonSequentialLensletImportTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void OriginalProjectorPreservesHiddenDrawingAndInactiveDetectorFlagsInATraceableScene()
+    public void OriginalProjectorPreservesHiddenDrawingAndActiveDetectorFlagsInATraceableScene()
     {
         var import=ZemaxNonSequentialReader.Read(OriginalPath);Assert.True(import.CanApply,string.Join("\n",import.Diagnostics));
         Assert.Equal(File.ReadAllBytes(OriginalPath),import.OriginalBytes());Assert.Equal(8,import.Objects.Count(o=>o.MappedObject is not null));
         Assert.DoesNotContain(import.Diagnostics,d=>d.Blocking);
         var doc=import.OpenDocument();Assert.Equal(8,doc.Objects.Count);doc.RequireTraceableScene();
         Assert.False(doc.Objects[3].Visible);Assert.True(doc.Objects[3].Enabled);
-        Assert.False(doc.TraceSettings.UsePolarization);
+        Assert.True(doc.TraceSettings.UsePolarization);
+        Assert.Equal(NonSequentialDetectorMirroring.XYConservePower,((DetectorRectangleParameters)doc.Objects[6].Parameters).Mirroring);
         Assert.Equal(1,Assert.IsType<DetectorRectangleParameters>(doc.Objects[6].Parameters).PolarizationComponent);
     }
 
@@ -187,7 +188,7 @@ public sealed class NonSequentialLensletImportTests(ITestOutputHelper output)
         Assert.Equal(1,original.Split(unknown).Length-1);
         var control=original.Replace(unknown,"NSCS 4 0 0 0 2 0 0 0 1 0 0",StringComparison.Ordinal);
         // The original also requests a polarized detector component with mirroring.
-        // Declare total intensity explicitly in this scalar geometry control; never alter the packaged source.
+        // Select total intensity in this geometry control. Keep the packaged source unchanged.
         const string component="NSOD 16 1.000000000000E+00";Assert.Equal(1,control.Split(component).Length-1);
         return control.Replace(component,"NSOD 16 0.000000000000E+00",StringComparison.Ordinal);
     }
@@ -195,7 +196,7 @@ public sealed class NonSequentialLensletImportTests(ITestOutputHelper output)
     [Fact]
     public async Task DeclaredProjectorGeometryControlCompletesEverySavedRayWithNativeReopen()
     {
-        // This is explicitly a modified control, not acceptance of the still-blocked original file.
+        // This modified control is separate from the original polarized projector test.
         var text=DeclaredControlText();
         var import=ZemaxNonSequentialReader.Parse(text);Assert.True(import.CanApply,string.Join('\n',import.Diagnostics));var doc=import.Document!;
         Assert.Equal(2,doc.Objects.Count(o=>o.Parameters is RectangularLensletArrayParameters));
@@ -206,7 +207,7 @@ public sealed class NonSequentialLensletImportTests(ITestOutputHelper output)
         using var files=new CameraSensorFileTests.TemporaryFiles();var path=files.Path("projector.staropt");
         await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()],0,NonSequentialDocument:doc),path);var reopened=(await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;
         Assert.Null(reopened.ZemaxSource);Assert.Equal(1_000_000,NonSequentialDocumentTracer.SourceRayCount(reopened));
-        var receipt=JsonSerializer.Serialize(new{Scope="Modified geometry control; original detector property and polarized-component mirroring remain unsupported",OriginalSourceSha256=ZemaxNonSequentialReader.Read(OriginalPath).SourceSha256,
+        var receipt=JsonSerializer.Serialize(new{Scope="Modified geometry control with visible first detector and total-intensity second detector",OriginalSourceSha256=ZemaxNonSequentialReader.Read(OriginalPath).SourceSha256,
             ControlSourceSha256=import.SourceSha256,DeclaredSourceRays=1_000_000,progress.Last.LaunchedRays,trace.TotalBranchCount,trace.TotalSegmentCount,trace.EnergyBalance,
             Detectors=trace.Detectors.Select(d=>new{d.DetectorName,d.TotalPowerWatts})});output.WriteLine(receipt);
         if(Environment.GetEnvironmentVariable("OPTICAL_NSC_LENSLET_EVIDENCE") is {} directory){Directory.CreateDirectory(directory);File.WriteAllText(Path.Combine(directory,"projector-control.json"),receipt);}

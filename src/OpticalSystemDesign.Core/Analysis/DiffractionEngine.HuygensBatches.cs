@@ -11,7 +11,7 @@ public static partial class DiffractionEngine
         Wavelength wavelength, int pupilSampling, int imageSize, double pitch)
     {
         if (pupilSampling < 2048 || !double.IsFinite(pitch) || pitch <= 0) return null;
-        var distance = Math.Abs(optic.Paraxial.EstimateExitPupilLocation());
+        var distance = Math.Abs(FinitePencilPupil.Distance(optic));
         return distance > 0 && double.IsFinite(distance)
             && !UsesSphericalFocusedHuygens(optic, wavelength, distance, imageSize, pitch, null)
             ? HuygensFourierSum.CreateBatchedPlan(pupilSampling, imageSize, field != (0d, 0d)) : null;
@@ -32,14 +32,17 @@ public static partial class DiffractionEngine
         var firstDirection = Vector3D.Zero;
         var allParallel = true;
         var emitted = 0;
+        var directions = new HuygensDirectionSupport();
         var result = HuygensFourierSum.EvaluateBatched(Emitters(), pupilSampling, imageSize, plan);
         if (!double.IsFinite(idealAmplitude) || idealAmplitude <= 0)
             throw new AnalysisDataUnavailableException("Huygens PSF", "no positive ideal pupil amplitude");
 
-        var pupilDistance = Math.Abs(optic.Paraxial.EstimateExitPupilLocation());
-        var pupilDiameter = Math.Abs(optic.Paraxial.EstimateExitPupilDiameter());
+        var measuredPupil = FinitePencilPupil.Measure(optic);
+        var pupilDistance = Math.Abs(measuredPupil?.Z ?? optic.Paraxial.EstimateExitPupilLocation());
+        var pupilDiameter = measuredPupil?.Diameter ?? Math.Abs(optic.Paraxial.EstimateExitPupilDiameter());
         var halfExtent = emitted > 1 && allParallel ? double.PositiveInfinity
-            : FocusedHuygensHalfExtent(pupilSampling, wavelengthMillimeters, pupilDistance, pupilDiameter, imageIndex);
+            : FocusedHuygensHalfExtent(pupilSampling, wavelengthMillimeters, pupilDistance, pupilDiameter, directions, imageIndex,
+                optic.SurfaceGroup.Items[0].MaterialAfter.RefractiveIndex(wavelength.Nanometers));
         var values = new double[imageSize, imageSize];
         for (var row = 0; row < imageSize; row++)
         {
@@ -71,7 +74,8 @@ public static partial class DiffractionEngine
             foreach (var batch in HuygensPupilNodes(pupilSampling).Chunk(HuygensFourierSum.PupilBatchSize))
             {
                 ComputationCancellation.ThrowIfCancellationRequested();
-                var wavefront = WavefrontEngine.GenerateChiefRayBatch(optic, sourceField, wavelength, batch, aimAtStop);
+                var wavefront = WavefrontEngine.GenerateChiefRayBatch(optic, sourceField, wavelength, batch,
+                    aimAtStop, keepGeometricSupport: true);
                 if (wavefront.ImageRefractiveIndex != imageIndex || (referenceRadius.HasValue && referenceRadius != wavefront.Radius))
                     throw new AnalysisDataUnavailableException("Huygens PSF", "pupil batches did not share a phase reference");
                 referenceRadius = wavefront.Radius;
@@ -93,10 +97,14 @@ public static partial class DiffractionEngine
             {
                 var amplitude = Amplitude(sample);
                 if (!separateNormalizer) idealAmplitude += amplitude;
-                if (amplitude <= 0 || sample.ImageDirection is not { Length: > 0 } direction) continue;
+                if (sample.ImageDirection is not { Length: > 0 } direction) continue;
+                if (amplitude > 0 || sample.LaunchIntensity == 0)
+                    directions.Add(Dot(frame.TangentX, direction), Dot(frame.TangentY, direction));
+                if (amplitude <= 0) continue;
                 if (emitted == 0) firstDirection = direction;
                 else if (allParallel) allParallel = (direction - firstDirection).Length <= 1e-12;
                 emitted++;
+
                 var pupil = new Vector3D(sample.PupilX, sample.PupilY, sample.PupilZ);
                 var phasePath = -sample.OpdWaves * wavelengthMillimeters
                     + imageIndex * (Dot(frame.Center - pupil, direction) - radius);

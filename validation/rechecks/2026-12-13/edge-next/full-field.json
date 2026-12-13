@@ -1,0 +1,348 @@
+[
+  {
+    "name": "Binocular_System",
+    "hashBefore": "d068c9cf093fd9d38a816b8fc385dfe02b17c7342b4950c9c686e72cb6d7a89e",
+    "hashAfter": "97396cfb92ac683ecee6a706462cc93d010b5b908724f9a1f83dc108c5ae2fa9",
+    "native": "d83f61553ac14b5afa957675cce2342756365eb3fae865ad1a06f0bbbbfe59e1",
+    "maxFloatReplayDiff": [
+      8.410827589955261e-12,
+      5.8621996146257516e-12,
+      6.575490152371799e-12
+    ],
+    "replayMismatchedBytes": 0,
+    "channelsCompared": 921600,
+    "closer": 52,
+    "farther": 48,
+    "before": {
+      "full": {
+        "pixels": 307200,
+        "mae": 0.7831293402777778,
+        "max": 97,
+        "rms": 1.3819741063260034,
+        "rgbAbsoluteSum": [
+          177115,
+          318274,
+          226343
+        ],
+        "peaks": 1,
+        "firstAt": [
+          638,
+          217,
+          "B"
+        ],
+        "actual": 83,
+        "native": 180
+      },
+      "inside": {
+        "pixels": 272384,
+        "mae": 0.7444490131578947,
+        "max": 42,
+        "rms": 1.097426019138057,
+        "rgbAbsoluteSum": [
+          148888,
+          270690,
+          188750
+        ],
+        "peaks": 1,
+        "firstAt": [
+          478,
+          339,
+          "G"
+        ],
+        "actual": 177,
+        "native": 219
+      },
+      "border": {
+        "pixels": 34816,
+        "mae": 1.0857460171568627,
+        "max": 97,
+        "rms": 2.725696135672428,
+        "rgbAbsoluteSum": [
+          28227,
+          47584,
+          37593
+        ],
+        "peaks": 1,
+        "firstAt": [
+          638,
+          217,
+          "B"
+        ],
+        "actual": 83,
+        "native": 180
+      },
+      "right": {
+        "pixels": 7680,
+        "mae": 1.0734809027777779,
+        "max": 97,
+        "rms": 3.0690618476987397,
+        "rgbAbsoluteSum": [
+          6128,
+          9839,
+          8766
+        ],
+        "peaks": 1,
+        "firstAt": [
+          638,
+          217,
+          "B"
+        ],
+        "actual": 83,
+        "native": 180
+      },
+      "pixelsAtLeast64": 9
+    },
+    "after": {
+      "full": {
+        "pixels": 307200,
+        "mae": 0.7830815972222223,
+        "max": 90,
+        "rms": 1.3798690620751746,
+        "rgbAbsoluteSum": [
+          177105,
+          318262,
+          226321
+        ],
+        "peaks": 1,
+        "firstAt": [
+          638,
+          217,
+          "B"
+        ],
+        "actual": 90,
+        "native": 180
+      },
+      "inside": {
+        "pixels": 272384,
+        "mae": 0.7444490131578947,
+        "max": 42,
+        "rms": 1.097426019138057,
+        "rgbAbsoluteSum": [
+          148888,
+          270690,
+          188750
+        ],
+        "peaks": 1,
+        "firstAt": [
+          478,
+          339,
+          "G"
+        ],
+        "actual": 177,
+        "native": 219
+      },
+      "border": {
+        "pixels": 34816,
+        "mae": 1.0853247549019607,
+        "max": 90,
+        "rms": 2.7162697160523543,
+        "rgbAbsoluteSum": [
+          28217,
+          47572,
+          37571
+        ],
+        "peaks": 1,
+        "firstAt": [
+          638,
+          217,
+          "B"
+        ],
+        "actual": 90,
+        "native": 180
+      },
+      "right": {
+        "pixels": 7680,
+        "mae": 1.0718315972222223,
+        "max": 90,
+        "rms": 3.033629507060991,
+        "rgbAbsoluteSum": [
+          6119,
+          9829,
+          8747
+        ],
+        "peaks": 1,
+        "firstAt": [
+          638,
+          217,
+          "B"
+        ],
+        "actual": 90,
+        "native": 180
+      },
+      "pixelsAtLeast64": 8
+    }
+  },
+  {
+    "name": "Beam Expander",
+    "hashBefore": "5337b7f76dff6749a28ce6ae8d341c14cc6bfdb77fee27cc496d20ca2c6155cc",
+    "hashAfter": "f2729183ba91919f5bc034989260902032832deee0746ec01abf219ec1b87b08",
+    "native": "5a0b249ae4a919fb5277b57cf0b82c3e289b45972ddc12e3b2ba70cba112a8dd",
+    "maxFloatReplayDiff": [
+      1.709743457922741e-14,
+      3.913536161803677e-14,
+      2.3281376826389533e-13
+    ],
+    "replayMismatchedBytes": 0,
+    "channelsCompared": 921600,
+    "closer": 925,
+    "farther": 103,
+    "before": {
+      "full": {
+        "pixels": 307200,
+        "mae": 0.38400282118055556,
+        "max": 76,
+        "rms": 1.4082759326320093,
+        "rgbAbsoluteSum": [
+          105106,
+          151085,
+          97706
+        ],
+        "peaks": 2,
+        "firstAt": [
+          639,
+          422,
+          "R"
+        ],
+        "actual": 50,
+        "native": 126
+      },
+      "inside": {
+        "pixels": 272384,
+        "mae": 0.34422359609962405,
+        "max": 12,
+        "rms": 0.5975354612304987,
+        "rgbAbsoluteSum": [
+          77394,
+          127085,
+          76804
+        ],
+        "peaks": 3,
+        "firstAt": [
+          623,
+          271,
+          "B"
+        ],
+        "actual": 77,
+        "native": 65
+      },
+      "border": {
+        "pixels": 34816,
+        "mae": 0.6952167585784313,
+        "max": 76,
+        "rms": 3.8348149577005564,
+        "rgbAbsoluteSum": [
+          27712,
+          24000,
+          20902
+        ],
+        "peaks": 2,
+        "firstAt": [
+          639,
+          422,
+          "R"
+        ],
+        "actual": 50,
+        "native": 126
+      },
+      "right": {
+        "pixels": 7680,
+        "mae": 1.977734375,
+        "max": 76,
+        "rms": 7.9521545604180615,
+        "rgbAbsoluteSum": [
+          19304,
+          17429,
+          8834
+        ],
+        "peaks": 2,
+        "firstAt": [
+          639,
+          422,
+          "R"
+        ],
+        "actual": 50,
+        "native": 126
+      },
+      "pixelsAtLeast64": 56
+    },
+    "after": {
+      "full": {
+        "pixels": 307200,
+        "mae": 0.3765733506944444,
+        "max": 76,
+        "rms": 1.3649490604048196,
+        "rgbAbsoluteSum": [
+          105106,
+          151085,
+          90859
+        ],
+        "peaks": 2,
+        "firstAt": [
+          639,
+          422,
+          "R"
+        ],
+        "actual": 50,
+        "native": 126
+      },
+      "inside": {
+        "pixels": 272384,
+        "mae": 0.34377080396303256,
+        "max": 8,
+        "rms": 0.5956113236995859,
+        "rgbAbsoluteSum": [
+          77394,
+          127085,
+          76434
+        ],
+        "peaks": 1,
+        "firstAt": [
+          612,
+          463,
+          "B"
+        ],
+        "actual": 124,
+        "native": 116
+      },
+      "border": {
+        "pixels": 34816,
+        "mae": 0.6332050398284313,
+        "max": 76,
+        "rms": 3.6964272235159723,
+        "rgbAbsoluteSum": [
+          27712,
+          24000,
+          14425
+        ],
+        "peaks": 2,
+        "firstAt": [
+          639,
+          422,
+          "R"
+        ],
+        "actual": 50,
+        "native": 126
+      },
+      "right": {
+        "pixels": 7680,
+        "mae": 1.6975694444444445,
+        "max": 76,
+        "rms": 7.649584683715406,
+        "rgbAbsoluteSum": [
+          19304,
+          17429,
+          2379
+        ],
+        "peaks": 2,
+        "firstAt": [
+          639,
+          422,
+          "R"
+        ],
+        "actual": 50,
+        "native": 126
+      },
+      "pixelsAtLeast64": 56
+    }
+  }
+]

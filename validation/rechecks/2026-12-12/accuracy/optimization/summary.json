@@ -1,0 +1,99 @@
+{
+  "wfno": [
+    {
+      "file": "paraxial-0.zmx",
+      "before": 0.06440968472627917,
+      "after": 9.725553695716371e-14
+    },
+    {
+      "file": "paraxial-1.zmx",
+      "before": 0.8803867039541657,
+      "after": 1.1546319456101628e-14
+    },
+    {
+      "file": "paraxial-2.zmx",
+      "before": 2.0880508925261774,
+      "after": 6.519229600598919e-13
+    },
+    {
+      "file": "paraxial-3.zmx",
+      "before": 1.5125308680383873,
+      "after": 5.417888360170764e-14
+    },
+    {
+      "file": "paraxial-4.zmx",
+      "before": 0.5608667547118027,
+      "after": 1.1546319456101628e-14
+    }
+  ],
+  "merit": {
+    "WFNO": 6.519229600598919e-13,
+    "TFNO": 6.519229600598919e-13,
+    "SFNO": 6.519229600598919e-13,
+    "EPDI": 2.842170943040401e-14,
+    "ISNA": 7.840950111415168e-16,
+    "ISFN": 6.661338147750939e-16
+  },
+  "geometry": {
+    "y": 5.684341886080802e-14,
+    "z": 1.2878587085651816e-13,
+    "b": 9.159339953157541e-16,
+    "c": 3.3306690738754696e-16,
+    "opticalPath": 1.4210854715202004e-13,
+    "segment12": 2.5579538487363607e-13,
+    "segment23": 5.684341886080802e-14
+  },
+  "transmission": {
+    "N-BK7": {
+      "before": {
+        "count": 14,
+        "maximum": 1.0047391885148471e-07,
+        "over1eMinus10": 14
+      },
+      "after": {
+        "count": 14,
+        "maximum": 4.37600833347318e-09,
+        "over1eMinus10": 14
+      }
+    },
+    "F2": {
+      "before": {
+        "count": 14,
+        "maximum": 1.7169798816052406e-07,
+        "over1eMinus10": 14
+      },
+      "after": {
+        "count": 14,
+        "maximum": 5.1606516837665595e-09,
+        "over1eMinus10": 14
+      }
+    },
+    "N-SF6": {
+      "before": {
+        "count": 14,
+        "maximum": 0.00011507977452762663,
+        "over1eMinus10": 13
+      },
+      "after": {
+        "count": 14,
+        "maximum": 1.0705642594643905e-08,
+        "over1eMinus10": 13
+      }
+    }
+  },
+  "rawPowerBefore": {
+    "count": 42,
+    "maximum": 0.00011507977452762663,
+    "over1eMinus10": 41
+  },
+  "rawPowerAfter": {
+    "count": 42,
+    "maximum": 1.0705642594643905e-08,
+    "over1eMinus10": 41
+  },
+  "signedPowerAfter": {
+    "count": 6,
+    "maximum": 7.552578784597586e-09,
+    "over1eMinus10": 6
+  }
+}

@@ -1,0 +1,100 @@
+System.Runtime.Remoting.RemotingException: ���ӵ� IPC �˿�ʧ��: �ܾ����ʡ�
+
+ 
+
+
+
+Server stack trace: 
+
+   �� System.Runtime.Remoting.Channels.Ipc.IpcPort.Connect(String portName, Boolean secure, TokenImpersonationLevel impersonationLevel, Int32 timeout)
+
+   �� System.Runtime.Remoting.Channels.Ipc.ConnectionCache.GetConnection(String portName, Boolean secure, TokenImpersonationLevel level, Int32 timeout)
+
+   �� System.Runtime.Remoting.Channels.Ipc.IpcClientTransportSink.ProcessMessage(IMessage msg, ITransportHeaders requestHeaders, Stream requestStream, ITransportHeaders& responseHeaders, Stream& responseStream)
+
+   �� System.Runtime.Remoting.Channels.BinaryClientFormatterSink.SyncProcessMessage(IMessage msg)
+
+
+
+Exception rethrown at [0]: 
+
+   �� System.Runtime.Remoting.Proxies.RealProxy.HandleReturnMessage(IMessage reqMsg, IMessage retMsg)
+
+   �� System.Runtime.Remoting.Proxies.RealProxy.PrivateInvoke(MessageData& msgData, Int32 type)
+
+   �� System.Runtime.Remoting.Activation.IActivator.Activate(IConstructionCallMessage msg)
+
+   �� System.Runtime.Remoting.Messaging.ClientContextTerminatorSink.SyncProcessMessage(IMessage reqMsg)
+
+   �� System.Runtime.Remoting.Activation.ActivationServices.Activate(RemotingProxy remProxy, IConstructionCallMessage ctorMsg)
+
+   �� System.Runtime.Remoting.Proxies.RemotingProxy.InternalActivate(IConstructionCallMessage ctorMsg)
+
+   �� System.Runtime.Remoting.Proxies.RealProxy.PrivateInvoke(MessageData& msgData, Int32 type)
+
+   �� ZemaxUI.Common.ViewModels.ZOSAPI_Application..ctor()
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-13\voxel\native.py", line 31, in <module>
+    if __name__=='__main__':run(probe)
+  File "D:\Projects\opticalsystem\validation\rechecks\2026-12-13\led-total\capture.py", line 95, in run
+    app=api.ZOSAPI_Connection().CreateNewApplication()
+System.Reflection.TargetInvocationException: ���õ�Ŀ�귢�����쳣�� ---> System.Runtime.Remoting.RemotingException: ���ӵ� IPC �˿�ʧ��: �ܾ����ʡ�
+
+ 
+
+
+
+Server stack trace: 
+
+   �� System.Runtime.Remoting.Channels.Ipc.IpcPort.Connect(String portName, Boolean secure, TokenImpersonationLevel impersonationLevel, Int32 timeout)
+
+   �� System.Runtime.Remoting.Channels.Ipc.ConnectionCache.GetConnection(String portName, Boolean secure, TokenImpersonationLevel level, Int32 timeout)
+
+   �� System.Runtime.Remoting.Channels.Ipc.IpcClientTransportSink.ProcessMessage(IMessage msg, ITransportHeaders requestHeaders, Stream requestStream, ITransportHeaders& responseHeaders, Stream& responseStream)
+
+   �� System.Runtime.Remoting.Channels.BinaryClientFormatterSink.SyncProcessMessage(IMessage msg)
+
+
+
+Exception rethrown at [0]: 
+
+   �� System.Runtime.Remoting.Proxies.RealProxy.HandleReturnMessage(IMessage reqMsg, IMessage retMsg)
+
+   �� System.Runtime.Remoting.Proxies.RealProxy.PrivateInvoke(MessageData& msgData, Int32 type)
+
+   �� System.Runtime.Remoting.Activation.IActivator.Activate(IConstructionCallMessage msg)
+
+   �� System.Runtime.Remoting.Messaging.ClientContextTerminatorSink.SyncProcessMessage(IMessage reqMsg)
+
+   �� System.Runtime.Remoting.Activation.ActivationServices.Activate(RemotingProxy remProxy, IConstructionCallMessage ctorMsg)
+
+   �� System.Runtime.Remoting.Proxies.RemotingProxy.InternalActivate(IConstructionCallMessage ctorMsg)
+
+   �� System.Runtime.Remoting.Proxies.RealProxy.PrivateInvoke(MessageData& msgData, Int32 type)
+
+   �� ZemaxUI.Common.ViewModels.ZOSAPI_Application..ctor()
+
+   --- �ڲ��쳣��ջ���ٵĽ�β ---
+
+   �� System.RuntimeTypeHandle.CreateInstance(RuntimeType type, Boolean publicOnly, Boolean noCheck, Boolean& canBeCached, RuntimeMethodHandleInternal& ctor, Boolean& bNeedSecurityCheck)
+
+   �� System.RuntimeType.CreateInstanceSlow(Boolean publicOnly, Boolean skipCheckThis, Boolean fillCache, StackCrawlMark& stackMark)
+
+   �� System.Activator.CreateInstance(Type type, Boolean nonPublic)
+
+   �� System.RuntimeType.CreateInstanceImpl(BindingFlags bindingAttr, Binder binder, Object[] args, CultureInfo culture, Object[] activationAttributes, StackCrawlMark& stackMark)
+
+   �� System.Activator.CreateInstance(Type type, BindingFlags bindingAttr, Binder binder, Object[] args, CultureInfo culture, Object[] activationAttributes)
+
+   �� System.Activator.CreateInstance(Type type, Object[] args, Object[] activationAttributes)
+
+   �� ZOSAPI.ZOSAPI_Connection.CreateApp(ZOSAPI_Connection connection, Int32 processId, Boolean wrap, Object[] args)
+
+   �� ZOSAPI.ZOSAPI_Connection.ConnectToAppByProcess(Int32 processId, Boolean wrap)
+
+   �� ZOSAPI.ZOSAPI_Connection.CreateConnection(String exeName, Boolean wrap, String applicationName)
+
+   �� ZOSAPI.ZOSAPI_Connection.CreateNewApplication()

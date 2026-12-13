@@ -138,7 +138,7 @@ internal static class NonSequentialDetectorDisplay
         ? (AnalysisAxisQuantity.Unspecified, AnalysisAxisUnit.Dimensionless)
         : dataType switch
         {
-            NonSequentialDetectorDataType.PixelPower =>
+            NonSequentialDetectorDataType.PixelPower or NonSequentialDetectorDataType.VolumeAbsorption =>
                 (AnalysisAxisQuantity.Power, AnalysisAxisUnit.Watt),
             NonSequentialDetectorDataType.IncoherentIrradiance =>
                 (AnalysisAxisQuantity.Irradiance, AnalysisAxisUnit.WattsPerSquareMillimeter),
@@ -173,6 +173,7 @@ internal static class NonSequentialDetectorDisplay
         NonSequentialDetectorDataType.StokesU => "Stokes U",
         NonSequentialDetectorDataType.StokesV => "Stokes V",
         NonSequentialDetectorDataType.LongitudinalPower => "纵向功率",
+        NonSequentialDetectorDataType.VolumeAbsorption => "体素吸收功率",
         NonSequentialDetectorDataType.FieldReal => "复场实部",
         NonSequentialDetectorDataType.FieldImaginary => "复场虚部",
         NonSequentialDetectorDataType.FieldMagnitude => "复场幅值",

@@ -616,6 +616,8 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         SelectedItem = NonSequentialDetectorDataType.IncoherentIrradiance
     };
     private readonly ComboBox _wavelength = new();
+    private readonly TextBlock _sliceLabel = Label("Z 层（0 为全部）");
+    private readonly NumericUpDown _slice = new() { Minimum = 0, Increment = 1, Value = 0, FormatString = "0", Width = 100 };
     private readonly ComboBox _coherenceGroup = new();
     private readonly ComboBox _coherentMode = new() { ItemsSource = new[] { "模态 1", "模态 2" }, SelectedIndex = 0 };
     private readonly ComboBox _fieldComponent = new()
@@ -686,6 +688,7 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         _dataType.SelectionChanged += (_, _) => InvalidateSelection();
         _detector.SelectionChanged += (_, _) => { UpdateDetectorSpace(); InvalidateSelection(); };
         _wavelength.SelectionChanged += (_, _) => InvalidateSelection();
+        _slice.ValueChanged += (_, _) => InvalidateSelection();
         _coherenceGroup.SelectionChanged += (_, _) => InvalidateSelection();
         _coherentMode.SelectionChanged += (_, _) => InvalidateSelection();
         _fieldComponent.SelectionChanged += (_, _) => InvalidateSelection();
@@ -707,6 +710,7 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
                 Label("空间"), _space,
                 Label("数据"), _dataType,
                 Label("波长"), _wavelength,
+                _sliceLabel, _slice,
                 Label("相干组"), _coherenceGroup,
                 Label("偏振模态"), _coherentMode,
                 Label("复场分量"), _fieldComponent,
@@ -812,7 +816,7 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
             var selectedWavelength = (_wavelength.SelectedItem as WavelengthChoice)?.Number ?? 0;
             var document = _documentService.GetDocument();
             var detectors = document.Objects
-                .Where(item => item.Enabled && item.Kind == NonSequentialObjectKind.DetectorRectangle)
+                .Where(item => item.Enabled && item.Kind is NonSequentialObjectKind.DetectorRectangle or NonSequentialObjectKind.DetectorVolume)
                 .Select(item => new DetectorChoice(item.Id, $"{item.ObjectNumber} - {item.Name}"))
                 .ToArray();
             _detector.ItemsSource = detectors;
@@ -838,13 +842,18 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
 
     private void UpdateDetectorSpace()
     {
-        var polar = _detector.SelectedItem is DetectorChoice choice
-            && _documentService.GetDocument().Objects.SingleOrDefault(o => o.Id == choice.Id)?.Parameters is DetectorRectangleParameters { Polar: not null };
+        var selectedObject = _detector.SelectedItem is DetectorChoice choice
+            ? _documentService.GetDocument().Objects.SingleOrDefault(o => o.Id == choice.Id)?.Parameters : null;
+        var polar = selectedObject is DetectorRectangleParameters { Polar: not null };
+        var volume = selectedObject as Application.Contracts.DetectorVolumeParameters;
         var old = _reloadingChoices; _reloadingChoices = true;
         try
         {
             var previous = _space.SelectedItem;
-            var choices = polar ? new[] { NonSequentialDetectorSpace.Angle }
+            _sliceLabel.IsVisible = _slice.IsVisible = volume is not null;
+            _slice.Maximum = volume?.Volume.PixelsZ ?? 0;
+            var choices = volume is not null ? new[] { NonSequentialDetectorSpace.Position }
+                : polar ? new[] { NonSequentialDetectorSpace.Angle }
                 : new[] { NonSequentialDetectorSpace.Position, NonSequentialDetectorSpace.Angle };
             _space.ItemsSource = choices;
             _space.SelectedItem = previous is NonSequentialDetectorSpace selected && choices.Contains(selected) ? selected : choices[0];
@@ -902,7 +911,8 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
     {
         var selected = _dataType.SelectedItem is NonSequentialDetectorDataType value ? value : (NonSequentialDetectorDataType?)null;
         var angle = _space.SelectedItem is NonSequentialDetectorSpace.Angle;
-        var choices = angle
+        var choices = _slice.IsVisible ? new[] { NonSequentialDetectorDataType.PixelPower, NonSequentialDetectorDataType.VolumeAbsorption, NonSequentialDetectorDataType.HitCount }
+            : angle
             ? new[]
             {
                 NonSequentialDetectorDataType.PixelPower,
@@ -927,7 +937,7 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         _dataType.ItemsSource = choices;
         _dataType.SelectedItem = selected is { } current && choices.Contains(current)
             ? current
-            : angle
+            : _slice.IsVisible ? NonSequentialDetectorDataType.PixelPower : angle
                 ? NonSequentialDetectorDataType.RadiantIntensity
                 : NonSequentialDetectorDataType.IncoherentIrradiance;
     }
@@ -958,7 +968,8 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
                 string.IsNullOrWhiteSpace(_filter.Text) ? null : _filter.Text,
                 CoherenceGroup: (_coherenceGroup.SelectedItem as CoherenceChoice)?.Id,
                 CoherentMode: _coherentMode.SelectedIndex,
-                FieldComponent: (Core.NonSequential.NonSequentialFieldComponent)(_fieldComponent.SelectedItem ?? Core.NonSequential.NonSequentialFieldComponent.X));
+                FieldComponent: (Core.NonSequential.NonSequentialFieldComponent)(_fieldComponent.SelectedItem ?? Core.NonSequential.NonSequentialFieldComponent.X))
+                { VolumeSlice = _slice.IsVisible ? (int)(_slice.Value ?? 0) : 0 };
             var view = await Task.Run(
                 () => _service.GetDetectorView(request, cancellationToken),
                 cancellationToken);
@@ -1251,6 +1262,8 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         AutomationProperties.SetName(_detector, "探测器");
         AutomationProperties.SetName(_space, "探测器坐标空间");
         AutomationProperties.SetName(_dataType, "探测器数据类型");
+        AutomationProperties.SetName(_slice, "Z 层（0 为全部）");
+        AutomationProperties.SetAutomationId(_slice, "nsc-detector-volume-layer");
         AutomationProperties.SetName(_wavelength, "探测器波长");
         AutomationProperties.SetName(_coherenceGroup, "探测器相干组");
         AutomationProperties.SetName(_coherentMode, "探测器偏振模态");

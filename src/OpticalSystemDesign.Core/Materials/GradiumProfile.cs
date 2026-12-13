@@ -86,6 +86,9 @@ public sealed class GradiumProfile : ISpatialRefractiveIndex
             ?? throw new InvalidDataException("缺少 GRADIUM 坯料库。");
         return JsonSerializer.Deserialize<Catalog>(stream) ?? throw new InvalidDataException("GRADIUM 坯料库为空。");
     });
+    // The embedded table retains the source PROFILE.GRD ordering used by NSOG.
+    internal static string? StockAt(int number) => number > 0 && number <= Library.Value.Profiles.Count
+        ? Library.Value.Profiles.Keys.ElementAt(number - 1) : null;
     internal static bool HasStock(string name) => Library.Value.Profiles.ContainsKey(name.ToUpperInvariant());
     internal static GradiumProfile FromStock(string name,double offset,double cap)
     {

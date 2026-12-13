@@ -9,7 +9,7 @@ public struct GpuPsfInputs
 {
     public ArrayView<double> Source, Kernels, Coefficients, GridMasses;
     public int Width, Height, KernelWidth, KernelHeight, AnchorX, Components, FirstPixel;
-    public int GridRows, GridColumns, Padding;
+    public int GridRows, GridColumns, Padding, FieldsAtEdges;
 
     public double Reconstruct(int pixel, int tap)
     {
@@ -25,10 +25,8 @@ public struct GpuPsfInputs
     {
         var activeWidth = Width - 2 * Padding;
         var activeHeight = Height - 2 * Padding;
-        var u = activeWidth == 1 ? 0 : Math.Max(0, Math.Min(GridColumns - 1,
-            (pixel % Width - Padding) * (GridColumns - 1d) / (activeWidth - 1)));
-        var v = activeHeight == 1 ? 0 : Math.Max(0, Math.Min(GridRows - 1,
-            (pixel / Width - Padding) * (GridRows - 1d) / (activeHeight - 1)));
+        var u = ImageSimulationEngine.SampledFieldPosition(pixel % Width - Padding, activeWidth, GridColumns, FieldsAtEdges != 0);
+        var v = ImageSimulationEngine.SampledFieldPosition(pixel / Width - Padding, activeHeight, GridRows, FieldsAtEdges != 0);
         var left = Math.Min((int)u, Math.Max(0, GridColumns - 2));
         var top = Math.Min((int)v, Math.Max(0, GridRows - 2));
         var right = Math.Min(left + 1, GridColumns - 1);
@@ -103,7 +101,7 @@ internal sealed partial class AnalysisGpuDevice
 
     internal PsfIntensityConvolutionResult Convolve(double[,] source, IReadOnlyList<double[,]> eigen,
         double[,,] coefficients, double[,] mean, int anchorX, double[,]? sampledGrid = null,
-        double[]? gridMasses = null, int gridRows = 0, int gridColumns = 0, int padding = 0)
+        double[]? gridMasses = null, int gridRows = 0, int gridColumns = 0, int padding = 0, bool fieldsAtEdges = false)
     {
         var count = source.Length;
         using var pixels = _accelerator.Allocate1D<double>(count);
@@ -141,7 +139,8 @@ internal sealed partial class AnalysisGpuDevice
             GridMasses = massesBuffer.View,
             GridRows = gridRows,
             GridColumns = gridColumns,
-            Padding = padding
+            Padding = padding,
+            FieldsAtEdges = fieldsAtEdges ? 1 : 0
         };
         // Limit work per dispatch on display adapters and allow cancellation between tiles.
         var tile = Math.Max(1, 8_000_000 / (mean.Length * (gridRows > 0 ? 4 : 1 + eigen.Count)));
@@ -175,7 +174,7 @@ internal sealed partial class AnalysisGpuDevice
     }
 
     internal PsfIntensityConvolutionResult ConvolveSampledGrid(double[,] source, double[,] samples, double[] masses,
-        int rows, int columns, int size, int padding, int anchorX) =>
+        int rows, int columns, int size, int padding, int anchorX, bool fieldsAtEdges) =>
         Convolve(source, Array.Empty<double[,]>(), new double[0, 0, 0], new double[size, size], anchorX,
-            samples, masses, rows, columns, padding);
+            samples, masses, rows, columns, padding, fieldsAtEdges);
 }

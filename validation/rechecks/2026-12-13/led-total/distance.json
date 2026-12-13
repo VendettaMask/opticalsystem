@@ -1,0 +1,126 @@
+{
+  "version": [
+    26,
+    1
+  ],
+  "sha": "4bd31577ec3ffd4def9fd8f1f87158cee3b1d930ecb8decbdad8ded55ef3ace1",
+  "cases": {
+    "nominal": {
+      "distance": 1e-06,
+      "properties": {
+        "NonSequentialData": {
+          "GlueDistanceInLensUnits": 1e-06,
+          "MaximumIntersectionsPerRay": 100,
+          "MaximumNestedTouchingObjects": 10,
+          "MaximumSegmentsPerRay": 5000,
+          "MaximumSourceFileRaysInMemory": 1000000,
+          "MinimumAbsoluteRayIntensity": 0.0,
+          "MinimumRelativeRayIntensity": 1e-06,
+          "MissedRayDrawDistanceInLensUnits": 0.0,
+          "RetraceSourceRaysUponFileOpen": true,
+          "SimpleRaySplitting": false
+        }
+      },
+      "resaved": "NSCD 100 5000 0 9.9999999999999995e-07 10 9.9999999999999995e-07 1 1 1 1 0 1 1000000 0 2"
+    },
+    "tight8": {
+      "distance": 1e-08,
+      "properties": {
+        "NonSequentialData": {
+          "GlueDistanceInLensUnits": 1e-08,
+          "MaximumIntersectionsPerRay": 100,
+          "MaximumNestedTouchingObjects": 10,
+          "MaximumSegmentsPerRay": 5000,
+          "MaximumSourceFileRaysInMemory": 1000000,
+          "MinimumAbsoluteRayIntensity": 0.0,
+          "MinimumRelativeRayIntensity": 1e-06,
+          "MissedRayDrawDistanceInLensUnits": 0.0,
+          "RetraceSourceRaysUponFileOpen": true,
+          "SimpleRaySplitting": false
+        }
+      },
+      "resaved": "NSCD 100 5000 0 9.9999999999999995e-07 10 1e-08 1 1 1 1 0 1 1000000 0 2",
+      "measurement": {
+        "key": "tight8",
+        "count": 1000000,
+        "errorPower": 0.0007788399004165162,
+        "threshold": 6.196180142343514e-06,
+        "progress": 100,
+        "sourcePower": 10.0,
+        "ignoreErrors": true,
+        "saveRays": false,
+        "filter": "",
+        "success": true,
+        "error": "None",
+        "seconds": 3.0446784000014304,
+        "detectorPower": 9.560590033972062
+      }
+    },
+    "tight10": {
+      "distance": 1e-10,
+      "properties": {
+        "NonSequentialData": {
+          "GlueDistanceInLensUnits": 1e-10,
+          "MaximumIntersectionsPerRay": 100,
+          "MaximumNestedTouchingObjects": 10,
+          "MaximumSegmentsPerRay": 5000,
+          "MaximumSourceFileRaysInMemory": 1000000,
+          "MinimumAbsoluteRayIntensity": 0.0,
+          "MinimumRelativeRayIntensity": 1e-06,
+          "MissedRayDrawDistanceInLensUnits": 0.0,
+          "RetraceSourceRaysUponFileOpen": true,
+          "SimpleRaySplitting": false
+        }
+      },
+      "resaved": "NSCD 100 5000 0 9.9999999999999995e-07 10 1e-10 1 1 1 1 0 1 1000000 0 2",
+      "measurement": {
+        "key": "tight10",
+        "count": 1000000,
+        "errorPower": 7.218211281711704e-05,
+        "threshold": 6.191729245560503e-06,
+        "progress": 100,
+        "sourcePower": 10.0,
+        "ignoreErrors": true,
+        "saveRays": false,
+        "filter": "",
+        "success": true,
+        "error": "None",
+        "seconds": 3.0429154000012204,
+        "detectorPower": 9.562627945254492
+      }
+    },
+    "tight12": {
+      "distance": 1e-12,
+      "properties": {
+        "NonSequentialData": {
+          "GlueDistanceInLensUnits": 1e-10,
+          "MaximumIntersectionsPerRay": 100,
+          "MaximumNestedTouchingObjects": 10,
+          "MaximumSegmentsPerRay": 5000,
+          "MaximumSourceFileRaysInMemory": 1000000,
+          "MinimumAbsoluteRayIntensity": 0.0,
+          "MinimumRelativeRayIntensity": 1e-06,
+          "MissedRayDrawDistanceInLensUnits": 0.0,
+          "RetraceSourceRaysUponFileOpen": true,
+          "SimpleRaySplitting": false
+        }
+      },
+      "resaved": "NSCD 100 5000 0 9.9999999999999995e-07 10 1e-10 1 1 1 1 0 1 1000000 0 2",
+      "measurement": {
+        "key": "tight12",
+        "count": 1000000,
+        "errorPower": 0.0001226692420842347,
+        "threshold": 6.198936704729949e-06,
+        "progress": 100,
+        "sourcePower": 10.0,
+        "ignoreErrors": true,
+        "saveRays": false,
+        "filter": "",
+        "success": true,
+        "error": "None",
+        "seconds": 3.0310097000001406,
+        "detectorPower": 9.561394762954547
+      }
+    }
+  }
+}

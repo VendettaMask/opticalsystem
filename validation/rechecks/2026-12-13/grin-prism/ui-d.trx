@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="467ad5be-7a8e-4a02-b366-14c3228a37a8" name="allen@DESKTOP-SET3SNR 2026-12-13 20:42:04" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T20:42:04.9140110+08:00" queuing="2026-12-13T20:42:04.9140113+08:00" start="2026-12-13T20:41:57.4441451+08:00" finish="2026-12-13T20:46:26.6577148+08:00" />
+  <TestSettings name="default" id="100cac17-62da-48e3-bd20-ab58727b038d">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-13_20_42_04" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ddb90d4c-9ba3-44b3-8d4b-352ed759efd2" testId="d1eef21c-a711-2a17-e7bf-bd920166ba71" testName="OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" computerName="DESKTOP-SET3SNR" duration="00:04:23.0437595" startTime="2026-12-13T20:42:03.4759249+08:00" endTime="2026-12-13T20:46:26.5138915+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ddb90d4c-9ba3-44b3-8d4b-352ed759efd2" />
+    <UnitTestResult executionId="67a12351-57d2-4bdb-a0a3-4f5d5a32de2e" testId="e6625c0e-b33e-d0d7-2a3e-84e1eedda7ac" testName="OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.SplitsInBothHemispheresBeforePropagatingAndRejectsInvalidMedia" computerName="DESKTOP-SET3SNR" duration="00:00:00.0957319" startTime="2026-12-13T20:42:03.3836988+08:00" endTime="2026-12-13T20:42:03.4683556+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="67a12351-57d2-4bdb-a0a3-4f5d5a32de2e" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="d1eef21c-a711-2a17-e7bf-bd920166ba71">
+      <Execution id="ddb90d4c-9ba3-44b3-8d4b-352ed759efd2" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGrinPrismTests" name="EditUndoRedoTraceRenderAndReopenRunThroughTheApplication" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.SplitsInBothHemispheresBeforePropagatingAndRejectsInvalidMedia" storage="d:\projects\opticalsystem\obj\grin-prism-20261213\bin\opticalsystemdesign.tests\release\opticalsystemdesign.tests.dll" id="e6625c0e-b33e-d0d7-2a3e-84e1eedda7ac">
+      <Execution id="67a12351-57d2-4bdb-a0a3-4f5d5a32de2e" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\obj\grin-prism-20261213\bin\OpticalSystemDesign.Tests\release\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.NonSequentialGrinPrismTests" name="SplitsInBothHemispheresBeforePropagatingAndRejectsInvalidMedia" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="d1eef21c-a711-2a17-e7bf-bd920166ba71" executionId="ddb90d4c-9ba3-44b3-8d4b-352ed759efd2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e6625c0e-b33e-d0d7-2a3e-84e1eedda7ac" executionId="67a12351-57d2-4bdb-a0a3-4f5d5a32de2e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.19]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.55]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:05.58]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:04:28.75]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

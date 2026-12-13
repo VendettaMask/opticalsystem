@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="Replay.cs" />
+    <Snapshot Include="../../../../src/OpticalSystemDesign.App/bin/Release/net10.0/*.dll" />
+    <Reference Include="OpticalSystemDesign.Core" HintPath="temp/assemblies/OpticalSystemDesign.Core.dll" Private="false" />
+    <Reference Include="OpticalSystemDesign.Application" HintPath="temp/assemblies/OpticalSystemDesign.Application.dll" Private="false" />
+    <Reference Include="SkiaSharp" HintPath="temp/assemblies/SkiaSharp.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="IsolateReplay" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'@(Snapshot)'==''" Text="A completed Release build is required." />
+    <Copy SourceFiles="@(Snapshot)" DestinationFolder="temp/assemblies" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
+
