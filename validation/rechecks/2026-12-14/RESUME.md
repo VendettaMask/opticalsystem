@@ -1,5 +1,7 @@
 # 2026-12-14 暂停与续接
 
+同步后的验证和修复记录见[本日续验](README.md)。
+
 本次按用户要求保存工作状态并同步远端。起点为 d74d076c7，正在使用的工作目录为 D:/Projects/opticalsystem。暂停时各组追迹和验证进程均已结束，未重启桌面应用。将后续进程的 TEMP 和 TMP 均放在 D 盘，保留 C 盘原临时库。单一入口仍为 [Run-OpticalSystemDesign.cmd](../../../Run-OpticalSystemDesign.cmd)。本机已创建 artifacts/desktop-temp/用户名 目录。
 
 ## 下次先做

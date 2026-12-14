@@ -1,4 +1,5 @@
 """Check the full CPU images, including the independent pre-integration probe."""
+import argparse
 import hashlib
 import json
 import sys
@@ -8,6 +9,15 @@ import numpy as np
 from PIL import Image
 
 folder = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--capture', type=Path, help='Current probe directory, including the application PNGs.')
+parser.add_argument('--historical-capture', type=Path, help='Pre-edge probe input for the frozen convolution comparison.')
+parser.add_argument('--output', type=Path)
+args = parser.parse_args()
+latest = args.capture or folder/'bin/latest'
+release_dir = args.capture or folder.parents[1]/'verification'
+historical = args.historical_capture
+output = args.output or ((args.capture or folder)/'results.json')
 sys.path.insert(0,str(folder.parent/'registration'))
 from projection import sim
 from reconstruct import current
@@ -25,8 +35,8 @@ def pixels(path):
         return np.asarray(image.convert('RGB'), dtype='int16')
 
 
-def plane(name, channel, stage):
-    data = np.fromfile(folder / 'bin' / stage / f'{name}-{channel}.bin', '<f8')
+def plane(name, channel, capture):
+    data = np.fromfile(capture / f'{name}-{channel}.bin', '<f8')
     n = w*h
     coords = data[:2*n].reshape(h, w, 2)
     blurred = data[2*n:-n-9].reshape(h+2, w+2)
@@ -111,15 +121,15 @@ def summary(product, native):
     return result
 
 
-report = dict(core=(folder / 'bin/latest/core.sha256').read_text().strip(), samples=[])
+report = dict(core=(latest/'core.sha256').read_text().strip(), samples=[])
 for trial in json.loads((previous/'delivery/image-comparison.json').read_bytes()):
     name = trial['Name']
     baseline = pixels(previous/'delivery'/(name+'.png'))
     native = pixels(previous/'native'/name/'source-x1.png')
     assert np.array_equal(native,pixels(rechecks/'2026-11-29/full-resolution-image/native'/name/'photo-on.png'))
-    post = [plane(name,c,'latest') for c in range(3)]
+    post = [plane(name,c,latest) for c in range(3)]
     product = np.stack([p[-1] for p in post],axis=2)
-    release = pixels(folder.parents[1] / 'verification' / (name+'.png'))
+    release = pixels(release_dir/(name+'.png'))
     assert np.array_equal(display(product),release)
     record = dict(name=name, referenceSha256=hashlib.sha256((previous/'native'/name/'source-x1.png').read_bytes()).hexdigest(),
                   unequalChannelsVsApp=int(np.count_nonzero(display(product) != release)),
@@ -129,10 +139,10 @@ for trial in json.loads((previous/'delivery/image-comparison.json').read_bytes()
         record[key]['channelMAE'] = np.mean(errors,axis=(0,1)).tolist()
         record[key]['pixelsAtLeast64'] = int(np.count_nonzero(np.max(errors,axis=2)>=64))
     assert all(a <= b for a,b in zip(record['after']['channelMAE'],record['before']['channelMAE']))
-    if (folder/'bin/data').exists():
-        pre = [plane(name,c,'data') for c in range(3)]
-        before = [plane(name,c,'before-spectrum') for c in range(3)]
-        spectral = [plane(name,c,'spectral') for c in range(3)]
+    if args.capture is None and (folder/'bin/data').exists():
+        pre = [plane(name,c,folder/'bin/data') for c in range(3)]
+        before = [plane(name,c,folder/'bin/before-spectrum') for c in range(3)]
+        spectral = [plane(name,c,folder/'bin/spectral') for c in range(3)]
         assert all(np.array_equal(a,b) for p,q in zip(pre,before) for a,b in zip(p[:-1],q[:-1]))
         assert all(np.array_equal(a,b) for p,q in zip(before[:2],post[:2]) for a,b in zip(p[:-1],q[:-1]))
         assert all(np.array_equal(a,b) for p,q in zip(spectral,post) for a,b in zip(p[:-1],q[:-1]))
@@ -146,12 +156,14 @@ for trial in json.loads((previous/'delivery/image-comparison.json').read_bytes()
         record['redGreenUpstreamIdentical'] = True
         record['correctedBlueUpstreamMatchesSpectralControl'] = True
         record['spectralControlOnly'] = summary(display(np.stack([p[-1] for p in spectral],axis=2)),native)
-    # These two checks only need the current physical fields, PSF and
-    # convolution. Require both mappings to explain the complete images.
-    edge_previous = pixels(folder.parents[1]/'edge-next/previous'/(name+'.png'))
-    predicted_prior = np.stack([current(*p[:-1],prior_edge=True) for p in post],axis=2)
-    record['priorEdgeUnequalBytes'] = int(np.count_nonzero(display(predicted_prior)!=edge_previous))
-    assert not record['priorEdgeUnequalBytes']
+    # The prior edge mapping must use the frozen inputs from before the
+    # change to PSF angles. Current convolutions have different PSF samples.
+    if historical is not None:
+        edge_previous = pixels(folder.parents[1]/'edge-next/previous'/(name+'.png'))
+        prior_inputs = [plane(name,c,historical) for c in range(3)]
+        predicted_prior = np.stack([current(*p[:-1],prior_edge=True) for p in prior_inputs],axis=2)
+        record['priorEdgeUnequalBytes'] = int(np.count_nonzero(display(predicted_prior)!=edge_previous))
+        assert not record['priorEdgeUnequalBytes']
     predicted = np.stack([current(*p[:-1]) for p in post],axis=2)
     record['independentProbeMaxFloatDifference'] = float(np.max(np.abs(predicted-product)))
     record['independentProbeUnequalBytes'] = int(np.count_nonzero(display(predicted)!=display(product)))
@@ -161,4 +173,4 @@ for trial in json.loads((previous/'delivery/image-comparison.json').read_bytes()
             assert record['after'][region][key] <= record['before'][region][key], (name,region,key)
     report['samples'].append(record)
 assert len(report['samples']) == 2
-(folder / 'results.json').write_text(json.dumps(report,indent=2)+'\n', encoding='utf8')
+output.write_text(json.dumps(report,indent=2)+'\n', encoding='utf8')

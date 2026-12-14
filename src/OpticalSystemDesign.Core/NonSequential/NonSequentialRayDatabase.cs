@@ -716,6 +716,7 @@ public static class NonSequentialSceneHasher
         }
         Add("non-sequential-scene/v3");
         if (document.Objects.Any(o => o.Parameters is DetectorVolumeParameters)) Add("volume-monitor-flight/1");
+        if (NonSequentialDocumentTracer.UsesFullConicBoundary(document)) Add("full-conic-boundary/1");
         if (document.Objects.Any(o => o.Parameters.Waveplate is { SplitEigenmodes: true })) Add("crystal-eigenmodes/1");
         if (document.Objects.Any(o => o.Parameters is OpticalAssemblyParameters { IdealCoatings: not null })) Add("assembly-ideal-coatings/1");
         if (document.Objects.Any(o => o.Parameters.Slide is not null)) Add("embedded-slide-transmission/1");

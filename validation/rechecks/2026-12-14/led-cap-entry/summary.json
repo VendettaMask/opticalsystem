@@ -1,0 +1,184 @@
+{
+  "coreSha256": "57F7DC7DB786796A964EA142CE514C7AD0A7CC5AE840CF11117B8BE9851C64D9",
+  "sourceSha256": "4BD31577EC3FFD4DEF9FD8F1F87158CEE3B1D930ECB8DECBDAD8DED55EF3ACE1",
+  "edgesBefore": {
+    "forward": {
+      "tested": 16200,
+      "failures": 0,
+      "bodyFailures": 0,
+      "occluded": 0,
+      "maxPositionErrorMm": 3.735780875400438e-15
+    },
+    "reverse": {
+      "tested": 16200,
+      "failures": 9398,
+      "bodyFailures": 9398,
+      "occluded": 0,
+      "maxPositionErrorMm": 2.600751476323521
+    }
+  },
+  "edgesAfter": {
+    "forward": {
+      "tested": 16200,
+      "failures": 0,
+      "bodyFailures": 0,
+      "occluded": 0,
+      "maxPositionErrorMm": 3.735780875400438e-15
+    },
+    "reverse": {
+      "tested": 16200,
+      "failures": 0,
+      "bodyFailures": 0,
+      "occluded": 0,
+      "maxPositionErrorMm": 3.2082612104975405e-15
+    }
+  },
+  "maximumFresnelErrorWatts": 1.1102230246251565e-15,
+  "full": {
+    "fixed": {
+      "branches": 14639215,
+      "hits": 6939402,
+      "cells": 32580,
+      "nativeW": 9.554295210980042,
+      "localW": 9.561787973111542,
+      "deltaW": 0.007492762131500342,
+      "mae": 3.406225383888276e-05,
+      "rms": 5.759535592330387e-05,
+      "peak": 0.0004577025536995731,
+      "peakRadial": 22,
+      "peakAzimuth": 123,
+      "energy": {
+        "SourcePowerWatts": 10,
+        "DetectorPowerWatts": 9.561787973111542,
+        "AbsorbedPowerWatts": 0.43820570720251173,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 6.319685949038461e-06,
+        "BelowMinimumIntensityWatts": 6.319508540227065e-06,
+        "AccountedPowerWatts": 10.000000000000004
+      }
+    },
+    "edited": {
+      "branches": 14639215,
+      "hits": 6939402,
+      "cells": 32580,
+      "nativeW": 9.555337062930434,
+      "localW": 9.561787973111542,
+      "deltaW": 0.006450910181108646,
+      "mae": 3.385614883886425e-05,
+      "rms": 5.7318895907576244e-05,
+      "peak": 0.00039895898315748363,
+      "peakRadial": 23,
+      "peakAzimuth": 122,
+      "energy": {
+        "SourcePowerWatts": 10,
+        "DetectorPowerWatts": 9.561787973111542,
+        "AbsorbedPowerWatts": 0.43820570720251173,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 6.319685949038461e-06,
+        "BelowMinimumIntensityWatts": 6.319508540227065e-06,
+        "AccountedPowerWatts": 10.000000000000004
+      }
+    },
+    "reopened": {
+      "branches": 14639215,
+      "hits": 6939402,
+      "cells": 32580,
+      "nativeW": 9.556345585789014,
+      "localW": 9.561787973111542,
+      "deltaW": 0.0054423873225287935,
+      "mae": 3.3767710084602734e-05,
+      "rms": 5.696558348963005e-05,
+      "peak": 0.0004173627690729994,
+      "peakRadial": 20,
+      "peakAzimuth": 82,
+      "energy": {
+        "SourcePowerWatts": 10,
+        "DetectorPowerWatts": 9.561787973111542,
+        "AbsorbedPowerWatts": 0.43820570720251173,
+        "EscapedPowerWatts": 0,
+        "TruncatedPowerWatts": 6.319685949038461e-06,
+        "BelowMinimumIntensityWatts": 6.319508540227065e-06,
+        "AccountedPowerWatts": 10.000000000000004
+      }
+    }
+  },
+  "paired": {
+    "core": "57F7DC7DB786796A964EA142CE514C7AD0A7CC5AE840CF11117B8BE9851C64D9",
+    "fixedAngles": 15,
+    "results": [
+      {
+        "name": "sample",
+        "launches": 512,
+        "launchHash": "9DBCBC1F97673B3D1114338E883C6B31C3A7EAE2F77D0A7F94E24B5E8BD13C9B",
+        "TotalBranchCount": 7256,
+        "TotalSegmentCount": 43084,
+        "EnergyBalance": {
+          "SourcePowerWatts": 10,
+          "DetectorPowerWatts": 9.598738104392282,
+          "AbsorbedPowerWatts": 0.40125556672723817,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 6.328880482537799e-06,
+          "BelowMinimumIntensityWatts": 6.328880482537799e-06,
+          "AccountedPowerWatts": 10.000000000000004
+        }
+      },
+      {
+        "name": "sample2",
+        "launches": 8192,
+        "launchHash": "28746CA68F58215FAC67A047F34FB270CE6255BA3EB40F863025629B4179F337",
+        "TotalBranchCount": 114922,
+        "TotalSegmentCount": 671206,
+        "EnergyBalance": {
+          "SourcePowerWatts": 10,
+          "DetectorPowerWatts": 9.566403574986943,
+          "AbsorbedPowerWatts": 0.4335902657990849,
+          "EscapedPowerWatts": 0,
+          "TruncatedPowerWatts": 6.15921397568756e-06,
+          "BelowMinimumIntensityWatts": 6.15921397568756e-06,
+          "AccountedPowerWatts": 10.000000000000004
+        }
+      }
+    ]
+  },
+  "sceneIdentityControls": {
+    "Before": {
+      "full": "300A5D0D1711FF18D7458B71135B34785A41A5B07622BA413A9827DDECF53A38",
+      "cut": "B3E6E7816F1B6B8C916B555AA4566FCF1EA3CB2AC9947827A1A561C251F562A3",
+      "disabled": "91F79244E49632E965A04FAA191373D2FEBDE50D6C0B73278349F4343008C712",
+      "array": "6FD0A46C25F454EB1F7AD1EFC52DACD18749A00A12F7EB74A36BC65A8BB17ECD"
+    },
+    "After": {
+      "full": "DD7062B9D2C23362F4FD5517CBE7C9975E05D4A3ED33620C8DFDA730560A30B7",
+      "cut": "B3E6E7816F1B6B8C916B555AA4566FCF1EA3CB2AC9947827A1A561C251F562A3",
+      "disabled": "91F79244E49632E965A04FAA191373D2FEBDE50D6C0B73278349F4343008C712",
+      "array": "29DEDE35D237D168C0C03604E04B179B9C25E04A6F6D7211991F0F9AA8553160"
+    }
+  },
+  "originalIdenticalExceptCoreHash": true,
+  "editedAndReopenedIdentical": true,
+  "regressionTests": {
+    "passed": 75,
+    "trxSha256": "d098fb2e666f3d9ccbf6b76f725719ae0687762e44ed5ca17b68992743b710fe"
+  },
+  "strictPower": {
+    "toleranceWatts": 1e-12,
+    "trxSha256": "a64d7f9827288cb75add98f905fd88dfd67ddbf5911c6cee0815eff954799349",
+    "outcomes": [
+      {
+        "name": "OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True)",
+        "outcome": "Failed",
+        "maximumErrorWatts": 1.913802449848845e-12
+      },
+      {
+        "name": "OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower",
+        "outcome": "Failed",
+        "maximumErrorWatts": 2.1724844145865063e-12
+      },
+      {
+        "name": "OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: False)",
+        "outcome": "Passed",
+        "maximumErrorWatts": null
+      }
+    ]
+  }
+}

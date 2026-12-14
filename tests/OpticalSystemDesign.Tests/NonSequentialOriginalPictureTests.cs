@@ -23,19 +23,25 @@ public sealed class NonSequentialOriginalPictureTests
         var root=Path.Combine(AppContext.BaseDirectory,"Examples","NonSequential");
         var applicable=Directory.EnumerateFiles(root,"*",SearchOption.AllDirectories).Where(p=>Path.GetExtension(p).Equals(".zmx",StringComparison.OrdinalIgnoreCase))
             .Order(StringComparer.Ordinal).Select(p=>(Path:p,Import:ZemaxNonSequentialReader.Read(p))).Where(p=>p.Import.Mode=="NSC"&&p.Import.CanApply).ToArray();
-        // The packaged catalogue has 60 self-contained scenes plus native
+        // The packaged catalogue has 59 self-contained scenes plus native
         // scatter profiles and coatings that may live in the user's external data directory.
         var zemax = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Zemax");
         var fiber = Path.Combine(root, "Fibers", "grating-grin-fiber.ZMX");
-        var hasCoatings = File.Exists(Path.Combine(Path.GetDirectoryName(fiber)!, "COATING.DAT"))
+        var waveshift = Path.Combine(root, "Phosphors and Fluorescence", "Fluorescence Example using Waveshift.ZMX");
+        bool HasCoatings(string design) => File.Exists(Path.Combine(Path.GetDirectoryName(design)!, "COATING.DAT"))
             || File.Exists(Path.Combine(zemax, "Coatings", "COATING.DAT"));
-        Assert.Equal(hasCoatings, applicable.Any(item => item.Path.Equals(fiber, StringComparison.OrdinalIgnoreCase)));
+        foreach (var design in new[] { fiber, waveshift })
+        {
+            if (HasCoatings(design))
+                Assert.True(applicable.Any(item => item.Path.Equals(design, StringComparison.OrdinalIgnoreCase)), design);
+            else
+                Assert.False(applicable.Any(item => item.Path.Equals(design, StringComparison.OrdinalIgnoreCase)), design);
+        }
         Assert.Contains(applicable, item => Path.GetFileName(item.Path).Equals("Gradium NSC.ZMX", StringComparison.OrdinalIgnoreCase));
         foreach (var name in new[] { "Example 4 An Array of White LEDs Illuminates a Wineglass.ZMX",
-            "GRIN prism.ZMX", "Freeform optimization.zmx", "Voxel detector for flash lamp pumping.ZMX",
-            "Fluorescence Example using Waveshift.ZMX", "White LED Phosphor.zmx" })
-            Assert.Contains(applicable, item => Path.GetFileName(item.Path).Equals(name, StringComparison.OrdinalIgnoreCase));
-        var expectedCount = 60 + (hasCoatings ? 1 : 0)
+            "GRIN prism.ZMX", "Freeform optimization.zmx", "Voxel detector for flash lamp pumping.ZMX", "White LED Phosphor.zmx" })
+            Assert.True(applicable.Any(item => Path.GetFileName(item.Path).Equals(name, StringComparison.OrdinalIgnoreCase)), name);
+        var expectedCount = 59 + (HasCoatings(fiber) ? 1 : 0) + (HasCoatings(waveshift) ? 1 : 0)
             + (File.Exists(Path.Combine(zemax, "ABg_Data", "ABG_DATA.DAT")) ? 1 : 0)
             + (File.Exists(Path.Combine(zemax, "ScatterData", "BrownVinyl.bsdf")) ? 2 : 0);
         Assert.Equal(expectedCount, applicable.Length);

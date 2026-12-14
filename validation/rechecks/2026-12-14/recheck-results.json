@@ -1,0 +1,79 @@
+{
+  "releaseAssemblies": {
+    "OpticalSystemDesign.Core": "05DEC2C189E9EB80DC4B907DDFFEBCAB850ABCBB4A249FAA10436C65D848FDB2",
+    "OpticalSystemDesign.Application": "06D36D1E21808336B71C26CF08F701AA4BD93775659BA9E361D2B21081FFD903",
+    "OpticalSystemDesign.App": "9534B48AF0C3630BD901C073120DBCF122016BDB499AB200540AA5278E774979"
+  },
+  "testExecutions": [
+    {
+      "run": "resume",
+      "core": "36DFBEA92CB80270DD905B4E5A6DB770DC22F8C3A774C3781AB462AAE21BBD4E",
+      "start": "2026-12-14T13:11:42.4920967+08:00",
+      "finish": "2026-12-14T13:25:35.4155197+08:00",
+      "total": 862,
+      "passed": 856,
+      "failed": 5,
+      "skipped": 1,
+      "trxSha256": "5BC35693379C8A8836BBF144A6F361C08C0D1902BD2DBC5ADD8AA4FD5611AA5D",
+      "outstanding": [
+        {
+          "name": "OpticalSystemDesign.Tests.NonSequentialSourcePreviewTests.UnsupportedDependentScenesOpenWithoutDroppingSourceRecordsOrEnablingPropagation(relative: \"Geometry Creation/Array Example 2-  an array of GR\"···, retainsArray: True)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "OpticalSystemDesign.Tests.AnalysisGuiContractTests.ConnectorExposesAndAppliesAnalysisParameters",
+          "outcome": "Failed"
+        },
+        {
+          "name": "OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower",
+          "outcome": "Failed"
+        },
+        {
+          "name": "OpticalSystemDesign.Tests.ImageSimulationFullPsfTests.CompleteGridInterpolationKeepsTheSamePowerAndEdgesOnHardware",
+          "outcome": "NotExecuted"
+        },
+        {
+          "name": "OpticalSystemDesign.Tests.NonSequentialOriginalPictureTests.EveryApplicableOriginalProducesItsOwnNativeLayoutAndRealRenderedPicture",
+          "outcome": "Failed"
+        },
+        {
+          "name": "OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True)",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    {
+      "run": "final-focus",
+      "core": "05DEC2C189E9EB80DC4B907DDFFEBCAB850ABCBB4A249FAA10436C65D848FDB2",
+      "start": "2026-12-14T13:28:49.7375532+08:00",
+      "finish": "2026-12-14T13:33:18.0490433+08:00",
+      "total": 52,
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0,
+      "trxSha256": "635FAB2AFF0E78146B0350EF6CE458103C2F1C2029288531CEC6EB9F46CAA2F7",
+      "outstanding": []
+    },
+    {
+      "run": "final-power",
+      "core": "05DEC2C189E9EB80DC4B907DDFFEBCAB850ABCBB4A249FAA10436C65D848FDB2",
+      "start": "2026-12-14T13:29:48.4851058+08:00",
+      "finish": "2026-12-14T13:29:58.1346378+08:00",
+      "total": 6,
+      "passed": 4,
+      "failed": 2,
+      "skipped": 0,
+      "trxSha256": "0812E45C3F86DDE64E2430214EB0AB5EC9551D5F9DB0A0EE4DA3301545342C0A",
+      "outstanding": [
+        {
+          "name": "OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower",
+          "outcome": "Failed"
+        }
+      ]
+    }
+  ]
+}

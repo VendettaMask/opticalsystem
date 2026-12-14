@@ -1,5 +1,7 @@
 # LED 封装边缘的交点和绝对功率
 
+反向入射的后续修复和定版结果见[12 月 14 日球冠接缝复验](../../2026-12-14/led-cap-entry/README.md)。以下保留原试验的范围和判定。
+
 2026-12-13 至 14。使用原件 `Sources/led_model.ZMX`。本轮采用已归档的 [Zemax 探测器](../crystal/native-led-original.json)、[原生配对光线](../../2026-12-08/remaining-24/native-led-paired/native-led-paired.json) 与 [ZRD](../led-total/) 作对照，没有启动用户应用或重采基线。所有长度为 mm，功率为 W。[原始统计](audit.json) · [计算脚本](audit.py) · [产品定向测试](full-cap.trx)
 
 ## 本轮修改

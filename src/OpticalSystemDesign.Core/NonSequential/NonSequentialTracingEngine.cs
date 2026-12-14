@@ -263,11 +263,7 @@ public sealed partial class NonSequentialDocumentTracer
             throw new NotSupportedException("晶体双折射需要启用偏振和全分裂追迹。");
         var scalarTracing = NonSequentialFieldBudget.HasPsf(document);
         var phaseTracing = fieldTracing || scalarTracing;
-        var hasGradients = objects.Any(o => GradientElement(document, o) is not null);
-        if (hasGradients && (scalarTracing || settings.CoherentDetection || fieldTracing && objects.Any(o =>
-            GradientElement(document, o) is { IsBox: false, Polyhedra: null }
-            && o.Parameters is not StandardLensParameters { CylinderBlockFaceNumbers: true, Gradient: not null })))
-            throw new NotSupportedException("梯度介质暂不支持相干或 PSF 相位传播，偏振仅支持矩形体、圆柱块与多面体。");
+        var hasGradients = ValidateGradientTransport(document, settings, scalarTracing);
         foreach (var item in objects)
         {
             if (settings.TraceSurfaceScattering && item.Parameters.ImportanceSampling?.Enabled == true
@@ -1791,9 +1787,9 @@ public sealed partial class NonSequentialDocumentTracer
         var frontClear = lens.FrontClearRadius ?? lens.SemiDiameterMillimeters;
         var backRadius = lens.BackMechanicalRadius ?? lens.SemiDiameterMillimeters;
         var backClear = lens.BackClearRadius ?? backRadius;
-        var frontEdge = new StandardGeometry(lens.FrontRadiusMillimeters, lens.FrontConic).Sag(frontClear, 0);
+        var frontEdge = StandardLensBoundary.SagAtRadius(lens.FrontRadiusMillimeters, lens.FrontConic, frontClear);
         var backEdge = lens.CenterThicknessMillimeters
-            + new StandardGeometry(lens.BackRadiusMillimeters, lens.BackConic).Sag(backClear, 0);
+            + StandardLensBoundary.SagAtRadius(lens.BackRadiusMillimeters, lens.BackConic, backClear);
         AddAnnulus(frontEdge, frontClear, lens.SemiDiameterMillimeters, -1, 4);
         AddAnnulus(backEdge, backClear, backRadius, 1, 5);
         var inner=lens.InnerRadiusMillimeters;
@@ -1859,6 +1855,8 @@ public sealed partial class NonSequentialDocumentTracer
             var intersection = geometry.DistanceToIntersection(shiftedOrigin, direction);
             var clear = front ? lens.FrontClearRadius ?? lens.SemiDiameterMillimeters
                 : lens.BackClearRadius ?? lens.BackMechanicalRadius ?? lens.SemiDiameterMillimeters;
+            var shape = 1 + geometry.Conic;
+            var radius = geometry.Radius;
             if (!intersection.IsHit && geometry.IsInsideClosedConic(shiftedOrigin))
             {
                 // Near the equator, recomputing sag from rounded X,Y loses precision.
@@ -1873,6 +1871,11 @@ public sealed partial class NonSequentialDocumentTracer
                 if (!double.IsFinite(scale) || !(exit.Residual <= 16 * 2.2204460492503131e-16 * scale)) return;
                 intersection = exit;
             }
+            // At a full convex cap's equator the sag check can reject an
+            // otherwise accurate entry. Recover the first crossing of the
+            // closed conic. Its far root can be on the opposite sheet.
+            if (!intersection.IsHit && (front ? radius > 0 : radius < 0)
+                && StandardLensBoundary.IsFullConicAperture(radius, shape, clear) && TryFullCapEntry()) return;
             if (!intersection.IsHit) return;
             var point = origin + direction * intersection.Distance;
             if (intersection.Distance <= OriginOffset || !WithinAperture(point))
@@ -1897,12 +1900,49 @@ public sealed partial class NonSequentialDocumentTracer
             }
             var localOnGeometry = point - new Vector3D(0, 0, vertexZ);
             var sag = geometry.Sag(localOnGeometry.X, localOnGeometry.Y);
-            if (!double.IsFinite(sag) || Math.Abs(localOnGeometry.Z - sag) > 1e-7) return;
-            var normal = intersection.Normal;
-            // The sag solver orients spherical normals by signed curvature.
-            // A solid needs its front normal facing -Z and its rear normal facing +Z.
-            if (front == (normal.Z > 0)) normal = -normal;
+            Vector3D normal;
+            if (double.IsFinite(sag) && Math.Abs(localOnGeometry.Z - sag) <= 1e-7)
+            {
+                normal = intersection.Normal;
+                // The sag solver orients normals by signed curvature.
+                // A solid needs its front normal facing -Z and its rear normal facing +Z.
+                if (front == (normal.Z > 0)) normal = -normal;
+            }
+            else
+            {
+                var radialSquared = localOnGeometry.X * localOnGeometry.X + localOnGeometry.Y * localOnGeometry.Y;
+                if (!StandardLensBoundary.IsFullConicAperture(radius, shape, clear)
+                    || !OnVerifiedCap(radialSquared, localOnGeometry.Z)) return;
+                // A verified cap crossing is not invalid merely because converting its
+                // rounded radius back to sag loses height precision near the equator.
+                normal = Normalize(new Vector3D(localOnGeometry.X, localOnGeometry.Y, shape * localOnGeometry.Z - radius));
+                if (front != (radius > 0)) normal = -normal;
+            }
             hits.Add((intersection.Distance, normal, face));
+
+            bool TryFullCapEntry()
+            {
+                var relative = shiftedOrigin - new Vector3D(0, 0, radius / shape);
+                var metricDirection = new Vector3D(direction.X, direction.Y, shape * direction.Z);
+                var metricSpeedSquared = Dot(direction, metricDirection);
+                var closestDistance = -Dot(relative, metricDirection) / metricSpeedSquared;
+                if (!(closestDistance > OriginOffset) || !double.IsFinite(closestDistance)) return false;
+                var closest = relative + closestDistance * direction;
+                var halfChordSquared = (radius * radius / shape
+                    - (closest.X * closest.X + closest.Y * closest.Y + shape * closest.Z * closest.Z)) / metricSpeedSquared;
+                if (!(halfChordSquared > 0) || !double.IsFinite(halfChordSquared)) return false;
+                var distance = closestDistance - Math.Sqrt(halfChordSquared);
+                if (distance <= OriginOffset) return false;
+                var point = origin + distance * direction;
+                var radialSquared = point.X * point.X + point.Y * point.Y;
+                var z = point.Z - vertexZ;
+                if (radialSquared < lens.InnerRadiusMillimeters * lens.InnerRadiusMillimeters
+                    || !OnVerifiedCap(radialSquared, z)) return false;
+                var outward = Normalize(new Vector3D(point.X, point.Y, shape * z - radius));
+                if (!(Dot(direction, outward) < 0)) return false;
+                hits.Add((distance, outward, face));
+                return true;
+            }
 
             bool WithinAperture(Vector3D p)
             {
@@ -1914,11 +1954,11 @@ public sealed partial class NonSequentialDocumentTracer
                 // A radial test on the rounded X,Y can reject a verified root
                 // at the equator. Require the original implicit residual and
                 // vertex sheet, and never extend a clipped clear aperture.
-                var shape = 1 + geometry.Conic;
-                var radius = geometry.Radius;
-                if (!(shape > 0) || !double.IsFinite(radius) || Math.Abs(radius) < 1e-12
-                    || clear < Math.Abs(radius) / Math.Sqrt(shape)) return false;
-                var z = p.Z - vertexZ;
+                return StandardLensBoundary.IsFullConicAperture(radius, shape, clear) && OnVerifiedCap(r2, p.Z - vertexZ);
+            }
+
+            bool OnVerifiedCap(double r2, double z)
+            {
                 var kz = shape * z;
                 if (radius > 0 ? kz > radius : kz < radius) return false;
                 var scale = r2 + Math.Abs(z) * (Math.Abs(kz) + 2 * Math.Abs(radius));
@@ -1926,6 +1966,23 @@ public sealed partial class NonSequentialDocumentTracer
                 return double.IsFinite(scale) && Math.Abs(residual) <= 16 * 2.2204460492503131e-16 * scale;
             }
         }
+    }
+
+    internal static bool UsesFullConicBoundary(NonSequentialDocument document)
+    {
+        foreach (var item in document.Objects)
+        {
+            if (!item.Enabled) continue;
+            var parameters = item.Parameters is LensArrayParameters array
+                && document.TryFindObject(array.TemplateId, out var template) ? template.Parameters : item.Parameters;
+            if (parameters is not StandardLensParameters { Fresnel: null, Toroid: null } lens) continue;
+            var frontClear = lens.FrontClearRadius ?? lens.SemiDiameterMillimeters;
+            var backClear = lens.BackClearRadius ?? lens.BackMechanicalRadius ?? lens.SemiDiameterMillimeters;
+            if (StandardLensBoundary.IsFullConicAperture(lens.FrontRadiusMillimeters, 1 + lens.FrontConic, frontClear)
+                || StandardLensBoundary.IsFullConicAperture(lens.BackRadiusMillimeters, 1 + lens.BackConic, backClear))
+                return true;
+        }
+        return false;
     }
 
     private static LocalHit? IntersectPolarDetector(Vector3D origin, Vector3D direction, NonSequentialPolarDetector polar)

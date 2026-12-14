@@ -1,7 +1,13 @@
 """Join current catalog and UI replay; links indicate available evidence, never a pass by themselves."""
 from inventory import *
 from collections import Counter
+import argparse
 import gzip
+import os
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output',type=Path,default=base)
+output=parser.parse_args().output
+def link(path):return Path(os.path.relpath(path,output)).as_posix()
 archive=base.parent
 past=json.loads((archive/'edit/results.json').read_text(encoding='utf-8-sig'))
 layouts={q['file']:q for q in past}
@@ -21,11 +27,11 @@ evidence={
  'led-input/paired/README.md':[102]
 }
 analysis=json.loads((base/'analysis.json').read_text(encoding='utf-8'))
-grids=json.loads((base/'grid-analysis.json').read_text(encoding='utf-8'))
+grids=json.loads((output/'grid-analysis.json').read_text(encoding='utf-8'))
 history={path:path.read_text(encoding='utf-8').casefold()for path in archive.parent.glob('2026-1[12]-*/nsc-*/README.md')
          if '2026-11-29'<=path.parent.parent.name<'2026-12-13' and path.parent.name!='nsc-edit-trace'}
 summary=Counter()
-with (base/'coverage.csv').open('w',encoding='utf-8-sig',newline='')as f:
+with (output/'coverage.csv').open('w',encoding='utf-8-sig',newline='')as f:
     writer=csv.writer(f)
     writer.writerow(['id','file','sha256','sourceTypes','layout','sourcePar2BeforeArrays','declaredAfterArrays','editAndLayoutRestored','thisBatch','otherEvidenceDec13','historicalFilenameMentions'])
     for i,c in cases.items():
@@ -39,8 +45,9 @@ with (base/'coverage.csv').open('w',encoding='utf-8-sig',newline='')as f:
             assert i in (12,69) and len(sources)==1
             # Independently documented in the Wineglass and White LED experiment reports.
             nominal*={12:271,69:25}[i]
-        refs=['../'+k for k,ids in evidence.items()if i in ids]
-        assert all((base/path).is_file()for path in refs)
+        paths=[archive/k for k,ids in evidence.items()if i in ids]
+        assert all(path.is_file()for path in paths)
+        refs=[link(path)for path in paths]
         if i in selected:
             assert analysis[str(i)]['stages']['original']['rays']==nominal
             status='tracked-all-three-states'
@@ -53,11 +60,11 @@ with (base/'coverage.csv').open('w',encoding='utf-8-sig',newline='')as f:
         else:status='current-full-chain-not-indexed'
         summary[status]+=1
         writer.writerow([i,c['file'],c['sha'],' '.join(types),c['layout'],'+'.join(str(int(o['par'][2]))for o in sources),nominal,
-                         'yes',status,' | '.join(refs),' | '.join('../../'+path.relative_to(archive.parent).as_posix()
+                         'yes',status,' | '.join(refs),' | '.join(link(path)
                          for path,text in history.items()if Path(c['file']).stem.casefold()in text)])
 print(summary)
 detector=[]
-with (base/'detectors.csv').open('w',encoding='utf-8-sig',newline='')as f:
+with (output/'detectors.csv').open('w',encoding='utf-8-sig',newline='')as f:
     writer=csv.writer(f)
     writer.writerow(['id','file','stage','detector','shots','hits','local_W','zos_W','diff_W','full_pixels','MAE_W','peak_W','zos_repeat_peak_W',
                      'pixels_gt_1e-12_W','max_launch_mm','max_detector_xyz_mm','max_detector_lmn','max_ray_power_W'])

@@ -5,6 +5,7 @@ using OpticalSystemDesign.Core.NonSequential;
 using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.Rays;
 using System.Numerics;
+using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text.Json;
 var dir=args[1];
@@ -48,6 +49,77 @@ foreach(var item in JsonDocument.Parse(File.ReadAllBytes(control)).RootElement.E
  }
 }
 File.WriteAllText(Path.Combine(dir,"fixed.json"),JsonSerializer.Serialize(fixedRows));
+if (args.Contains("--launches-only"))
+{
+    // Compact captures retain all launch records and their original fields.
+    // They can replay this product's complete paths without an installed native application.
+    var evidence = Path.Combine(args[0], "validation/rechecks/2026-12-13");
+    var frozen = Path.Combine(evidence, "led-physics/after");
+    if (!File.ReadAllBytes(Path.Combine(dir, "fixed.json")).AsSpan()
+        .SequenceEqual(File.ReadAllBytes(Path.Combine(frozen, "fixed.json"))))
+        throw new InvalidDataException("The fixed-angle replay changed.");
+    var results = new List<object>();
+    foreach (var name in new[] { "sample", "sample2" })
+    {
+        using var inputStream = File.OpenRead(Path.Combine(evidence, "led-total", name + "-events.bin.gz"));
+        using var compressed = new GZipStream(inputStream, CompressionMode.Decompress);
+        using var expanded = new MemoryStream();
+        compressed.CopyTo(expanded);
+        var data = expanded.ToArray();
+        var separator = Array.IndexOf(data, (byte)'\n');
+        if (separator < 0 || (data.Length - separator - 1) % 240 != 0)
+            throw new InvalidDataException("Invalid compact ZRD records.");
+        using var header = JsonDocument.Parse(data.AsMemory(0, separator));
+        var expectedCount = header.RootElement.GetProperty("rays").GetInt32();
+        var launchHash = Convert.ToHexString(SHA256.HashData(data.AsSpan(separator + 1)));
+        if (!launchHash.Equals(header.RootElement.GetProperty("eventSha256").GetString(), StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("Compact ZRD hash mismatch.");
+
+        var emitters = new List<NonSequentialObjectDefinition>(expectedCount);
+        for (var offset = separator + 1; offset < data.Length; offset += 240)
+        {
+            int Integer(int index) => BitConverter.ToInt32(data, offset + index * 4);
+            double Value(int index) => BitConverter.ToDouble(data, offset + 40 + index * 8);
+            if (Integer(1) != 0) continue;
+            var origin = new Vector3D(Value(2), Value(3), Value(4));
+            var direction = new Vector3D(Value(5), Value(6), Value(7));
+            var polarization = Polarization(direction, new(Value(15), Value(16)), new(Value(17), Value(18)), new(Value(19), Value(20)));
+            var emitter = WithSource(model, origin, direction, polarization, Integer(7), Value(12)).Objects[2];
+            emitters.Add(emitter with { Id = emitters.Count == 0 ? source.Id : Guid.NewGuid(), Name = $"root {emitters.Count}" });
+        }
+        if (emitters.Count != expectedCount) throw new InvalidDataException("Launch count mismatch.");
+        var objects = model.Objects.ToList();
+        objects[2] = emitters[0];
+        objects.AddRange(emitters.Skip(1));
+        var scene = new NonSequentialDocument(model.Name, waves, objects, model.AmbientMaterial, model.TraceSettings);
+        var capture = new Capture();
+        var report = new NonSequentialDocumentTracer().Trace(scene, materials, new(OutputMode: NonSequentialTraceOutputMode.SummaryOnly), capture);
+        if (capture.First.Count != expectedCount || capture.Count != report.TotalBranchCount)
+            throw new InvalidDataException("Incomplete replay.");
+        using var reference = new StreamReader(new GZipStream(File.OpenRead(Path.Combine(frozen, name + ".jsonl.gz")), CompressionMode.Decompress));
+        for (var i = 0; i < emitters.Count; i++)
+        {
+            using var row = JsonDocument.Parse(reference.ReadLine() ?? throw new InvalidDataException("Missing baseline launch."));
+            var expected = row.RootElement;
+            var hits = capture.Hits.GetValueOrDefault(emitters[i].Id);
+            if (expected.GetProperty("j").GetInt32() != i
+                || expected.GetProperty("localHits").GetInt32() != (hits?.Count ?? 0)
+                || expected.GetProperty("local").GetDouble() != (hits?.Sum(branch => branch.Segments[^1].Intensity) ?? 0))
+                throw new InvalidDataException($"Detector output changed for {name} launch {i}.");
+        }
+        if (reference.ReadLine() != null) throw new InvalidDataException("Unexpected trailing baseline launches.");
+        results.Add(new { name, launches = expectedCount, launchHash, report.TotalBranchCount, report.TotalSegmentCount, report.EnergyBalance });
+        Console.WriteLine($"{name}: {expectedCount} launches match the frozen detector counts and powers.");
+    }
+    var core = typeof(NonSequentialDocument).Assembly.Location;
+    File.WriteAllText(Path.Combine(dir, "launches.json"), JsonSerializer.Serialize(new
+    {
+        core = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(core))),
+        fixedAngles = fixedRows.Count,
+        results
+    },new JsonSerializerOptions { WriteIndented = true }));
+    return;
+}
 foreach(var name in new[]{"sample","sample2"}){
  var data=File.ReadAllBytes(Path.Combine(dir,"..","..","led-total",name+".zrd"));
  var roots=new List<int>();

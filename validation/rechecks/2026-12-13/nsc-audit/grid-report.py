@@ -1,13 +1,15 @@
 """Full-count, detector-only NSC comparisons. Never treat a partial run as a success."""
 from grids import *
+import argparse
 import numpy as np
 from collections import Counter
 def summary(row):
     return {k:v for k,v in row.items() if k not in ('first','detectors','events','facePower')}
 def detector(d):
     return {k:v for k,v in d.items()if k not in ('pixels','lumens')}
-def read(name,i):
-    path=base/f'{name}-{i}.json.gz'
+def read(name,i,app_dir):
+    file=f'{name}-{i}.json.gz'
+    path=app_dir/file if name=='app' and (app_dir/file).is_file() else base/file
     if not path.exists():return None
     try:return json.load(gzip.open(path))
     except EOFError:return None
@@ -30,7 +32,7 @@ def record(i,app,native,continued):
     if continued:
         assert continued['sha']==native['sha']
         assert all(continued[k]['ignoreErrors']for k in states)
-    result=dict(id=i,file=c['file'],sha=app['sha'],unit='lm'if lumens else 'W',editObjective=editobject(i),
+    result=dict(id=i,file=c['file'],sha=app['sha'],builds=app['builds'],unit='lm'if lumens else 'W',editObjective=editobject(i),
         x=c['afterX'],nominal=expected,localEditAndReopenEqual=True,hidden=hidden,missingVisibleNonNullMeshes=missing,strict={},diagnostic={})
     for group,run in [('strict',native),('diagnostic',continued)]:
         if not run:continue
@@ -49,8 +51,15 @@ def record(i,app,native,continued):
                 assert x.size==y.size==local['rows']*local['cols']==ref['rows']*ref['cols']
                 assert local['rows']==ref['rows'] and local['cols']==ref['cols']
                 assert np.isfinite(x).all()and np.isfinite(y).all()
-                delta=abs(x-y)
                 power=float(x.sum()) if lumens else local['power']
+                # The archived color query records a raw channel. The system's
+                # source unit does not establish the color detector channel's unit.
+                if lumens and c['objects'][int(j)-1]['type']=='DETC':
+                    stage['detectors'][j]=dict(hitsLocal=local['hits'],pixels=x.size,
+                        localLumens=power,localWatts=local['power'],nativeRaw=ref['power'],
+                        unavailable='Unverified unit for the archived native color channel')
+                    continue
+                delta=abs(x-y)
                 stats=dict(hitsLocal=local['hits'],local=power,zos=ref['power'],difference=power-ref['power'],
                      pixels=x.size,peak=float(delta.max()),mae=float(delta.mean()),peakCol=int(delta.argmax()%local['cols']),
                      peakRow=int(delta.argmax()//local['cols']),above1e12W=None if lumens else int((delta>1e-12).sum()))
@@ -61,9 +70,14 @@ def record(i,app,native,continued):
     return result
 
 if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--app-dir',type=Path,default=base)
+    parser.add_argument('--output',type=Path,default=base)
+    args=parser.parse_args()
+    args.output.mkdir(parents=True,exist_ok=True)
     records={};exported=[]
     for i in extra:
-        app,native,continued=[read(k,i)for k in ('app','native','continued')]
+        app,native,continued=[read(k,i,args.app_dir)for k in ('app','native','continued')]
         if not app or not native:continue
         if not continued and any(native[k]['dead']or not native[k]['success']for k in ('original','repeat','edited','reopened')):continue
         entry=record(i,app,native,continued)
@@ -71,10 +85,11 @@ if __name__=='__main__':
         a=entry['strict']['original']
         review=entry['diagnostic'].get('original',a)
         print(i,entry['unit'],a['local']['rays'],'strict dead',a['native']['dead'],'extra'if review is not a else 'strict',
-              'delta/mae/peak',[(round(d['difference'],12),round(d['mae'],13),round(d['peak'],13)) for d in review['detectors'].values()],
+              'delta/mae/peak',[d['unavailable'] if 'unavailable' in d else
+                  (round(d['difference'],12),round(d['mae'],13),round(d['peak'],13)) for d in review['detectors'].values()],
               entry['missingVisibleNonNullMeshes'])
-    (base/'grid-analysis.json').write_text(json.dumps(records,indent=2,ensure_ascii=False),encoding='utf8')
-    with (base/'grid-detectors.csv').open('w',encoding='utf-8-sig',newline='')as f:
+    (args.output/'grid-analysis.json').write_text(json.dumps(records,indent=2,ensure_ascii=False),encoding='utf8')
+    with (args.output/'grid-detectors.csv').open('w',encoding='utf-8-sig',newline='')as f:
         out=csv.writer(f)
         out.writerow(['id','file','group','phase','detector','unit','nominal','localBranches','localSegments','localHits',
                       'apiSuccess','progress','deadError','threshold','strictComplete','app','zos','delta','pixels','peak','mae','col','row','over_1e-12_W'])

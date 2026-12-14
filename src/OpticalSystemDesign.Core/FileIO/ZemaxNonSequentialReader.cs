@@ -322,6 +322,7 @@ public static partial class ZemaxNonSequentialReader
                 var original = ArchiveDesign(mode, fileName, originalBytes, records, objects, issues);
                 var candidate = new NonSequentialDocument(name, table, mapped, traceSettings: settings, meshAssets: meshAssets,
                     textConfigurations: textConfigurations, inactiveSystemWavelengths: inactive, originalDesign: original);
+                NonSequentialDocumentTracer.ValidateGradientTransport(candidate, settings, NonSequentialFieldBudget.HasPsf(candidate));
                 // Keep the actual declared AGF models. A qualified display name
                 // alone can otherwise resolve to an older auxiliary catalog.
                 var materialRegistry = new Materials.MaterialRegistry();

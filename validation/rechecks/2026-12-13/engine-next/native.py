@@ -1,12 +1,12 @@
-"""Controlled nested Freeform Z tests with the installed OpticStudio in a new headless application."""
-import json, re, sys, struct
+"""Generate the frozen Freeform Z inputs, optionally recapturing OpticStudio traces."""
+import hashlib, json, re, sys, struct
 from pathlib import Path
 here=Path(__file__).resolve().parent
-sys.path.insert(0,str(here.parent/'boolean-scatter'))
-from common import api,assets,decode,sha,System
+assets=here.parents[3]/'src/OpticalSystemDesign.App/Assets/NonSequentialExamples'
 folder=here/'bin'
 folder.mkdir(exist_ok=True)
-data=decode((assets/'Scattering/Tabular BSDF scattering surface.ZMX').read_bytes())
+raw=(assets/'Scattering/Tabular BSDF scattering surface.ZMX').read_bytes()
+data=raw.decode('utf-16' if raw.startswith(b'\xff\xfe') else 'utf-8-sig')
 header=data.split('  NSOH ')[0]
 end=data[data.rindex('  DISZ 0',0,data.index('SURF 2')):]
 header=re.sub('NSCD .*','NSCD 100 2000 0 1E-6 5 1E-6 1 0 0 0 0 1 1000000 0 2',header)
@@ -35,9 +35,16 @@ cases={
     'restore':src(-1,3)+profile(0,4,'N-BK7')+profile(0,5,'SF11')+profile(.5,1,'')+detector(6),
     'coincident':src(-1)+profile(0,4,'N-BK7')+profile(0,2,'')+detector(6),
 }
-def capture(system,key,s):
+def fixture(key,s):
     path=folder/(key+'.zmx')
     path.write_bytes((header+s+end).replace('\r\n','\n').replace('\n','\r\n').encode('utf-16'))
+    return path
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def capture(system,key,s):
+    path=fixture(key,s)
     assert system.LoadFile(str(path),False)
     tr=system.Tools.OpenNSCRayTrace()
     try:
@@ -59,6 +66,17 @@ def capture(system,key,s):
     else: print(key,result)
     return result
 if __name__=='__main__':
+    if sys.argv[1:]==['--fixtures-only']:
+        reference=json.loads((here/'native.json').read_bytes())
+        assert set(cases)==set(reference)
+        for key,scene in cases.items():
+            assert sha(fixture(key,scene)).lower()==reference[key]['sha'].lower(), key
+        print(f'{len(cases)} fixtures match the frozen OpticStudio input hashes.')
+        sys.exit()
+    if sys.argv[1:]:
+        raise SystemExit('Usage: native.py [--fixtures-only]')
+    sys.path.insert(0,str(here.parent/'boolean-scatter'))
+    from common import api,System
     app=api.ZOSAPI_Connection().CreateNewApplication()
     try:
         assert app and app.IsValidLicenseForAPI

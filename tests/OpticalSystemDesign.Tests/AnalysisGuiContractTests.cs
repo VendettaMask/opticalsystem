@@ -1631,12 +1631,13 @@ public sealed class AnalysisGuiContractTests
                 "RMS",
                 "圈入能量",
                 "偏振",
+                "激光与光纤",
                 "表面",
                 "表面镀膜",
                 "扩展图像分析"
             },
             MainWindow.AnalysisRibbonCategories);
-        Assert.Equal(96, MainWindow.AnalysisRibbonCommandsByCategory.Sum(group => group.Value.Count));
+        Assert.Equal(99, MainWindow.AnalysisRibbonCommandsByCategory.Sum(group => group.Value.Count));
         Assert.All(MainWindow.AnalysisRibbonCategories, category =>
         {
             Assert.NotEmpty(MainWindow.AnalysisRibbonCommandsByCategory[category]);
@@ -1645,7 +1646,9 @@ public sealed class AnalysisGuiContractTests
                 MainWindow.AnalysisRibbonMenusByCategory[category]);
         });
         Assert.Equal(new[] { "透射光谱", "透射率随入射角", "反射率随入射角", "相位随入射角" }, MainWindow.AnalysisRibbonCommandsByMenu["表面镀膜"]);
-        Assert.Equal(91, MainWindow.AnalysisRibbonCommandsByMenu.Sum(menu => menu.Value.Count));
+        Assert.Equal(new[] { "近轴高斯光束数据", "单模光纤耦合" }, MainWindow.AnalysisRibbonCommandsByMenu["激光与光纤"]);
+        Assert.Contains("梯度折射率分布", MainWindow.AnalysisRibbonCommandsByMenu["表面"]);
+        Assert.Equal(94, MainWindow.AnalysisRibbonCommandsByMenu.Sum(menu => menu.Value.Count));
         var commandIds = MainWindow.AnalysisRibbonCommandIdsByMenu
             .SelectMany(menu => menu.Value)
             .ToArray();

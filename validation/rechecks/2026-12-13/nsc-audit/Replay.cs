@@ -15,7 +15,7 @@ var bin = Path.GetFullPath("temp/assemblies");
 if (Environment.GetEnvironmentVariable("CHECK_CORE") is {} changedCore)
     AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(changedCore));
 AssemblyLoadContext.Default.Resolving += (_,n) => AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(bin,n.Name+".dll"));
-await Replay.Run(root,bin,args.Select(int.Parse).ToHashSet());
+return await Replay.Run(root,args.Select(int.Parse).ToHashSet());
 
 static class Replay
 {
@@ -46,7 +46,7 @@ static class Replay
             hits=d.HitCountByWavelength?.Values.Sum(bin=>bin.Sum())})};
     }
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static async Task Run(string root,string bin,HashSet<int> requested)
+    public static async Task<int> Run(string root,HashSet<int> requested)
     {
         var catalog=Path.Combine(root,"src/OpticalSystemDesign.App/Assets/NonSequentialExamples");
         using var manifest=JsonDocument.Parse(File.ReadAllText(requested.Count==0?"cases.json":"grids.json"));
@@ -54,10 +54,13 @@ static class Replay
         Directory.CreateDirectory(folder);
         var builds=new Dictionary<string,string>{{"Core",FileHash(typeof(Optic).Assembly.Location)},{"Application",FileHash(typeof(WorkbenchApplication).Assembly.Location)}};
         Directory.CreateDirectory("temp");
+        var missing = new HashSet<int>(requested);
+        var failed = new List<int>();
         foreach(var row in manifest.RootElement.EnumerateArray())
         {
             var id=row.GetProperty("id").GetInt32();
             if(requested.Count!=0&&!requested.Contains(id))continue;
+            missing.Remove(id);
             try{
             var name=row.GetProperty("file").GetString()!;
             var f=Path.Combine(catalog,name);
@@ -107,11 +110,24 @@ static class Replay
             data["reopened"]=Trace(await Load(path),target,id+"reopened",requested.Count!=0);
             data["traceEqual"]=Hash(data["edited"])==Hash(data["reopened"]);
             data["layoutEqual"]=Hash(data["editedLayout"])==Hash(data["reopenedLayout"]);
-            using var output=new GZipStream(File.Create(Path.Combine(folder,$"app-{id}.json.gz")),CompressionLevel.SmallestSize);
-            JsonSerializer.Serialize(output,data);
+            var destination = Path.Combine(folder,$"app-{id}.json.gz");
+            var temporary = destination + ".tmp";
+            using (var output = new GZipStream(File.Create(temporary), CompressionLevel.SmallestSize))
+                JsonSerializer.Serialize(output, data);
+            File.Move(temporary, destination, overwrite: true);
             Console.WriteLine($"{id} {name} traceEqual={data["traceEqual"]} layoutEqual={data["layoutEqual"]}");
-            }catch(Exception e)when(requested.Count!=0){Console.WriteLine($"App error {id} {e}");File.WriteAllText($"app-failure-{id}.txt",e.ToString());}
+            if (data["traceEqual"] is not true || data["layoutEqual"] is not true)
+                throw new InvalidDataException("Edited and reopened results differ.");
+            }catch(Exception e)when(requested.Count!=0)
+            {
+                failed.Add(id);
+                Console.WriteLine($"App error {id} {e}");
+                File.WriteAllText(Path.Combine(folder,$"app-failure-{id}.txt"),e.ToString());
+            }
         }
+        if (failed.Count == 0 && missing.Count == 0) return 0;
+        Console.Error.WriteLine($"Failed cases [{string.Join(", ", failed)}]; unknown cases [{string.Join(", ", missing.Order())}].");
+        return 1;
     }
 }
 

@@ -1,17 +1,28 @@
 """Build a local numerical report. No servers, network requests, reference edits or product dependencies."""
+import argparse
 import base64
 import csv
 import html
 import json
+import os
 import zlib
 from collections import Counter
 from xml.etree import ElementTree
 from pathlib import Path
+from urllib.parse import quote
 
 import numpy as np
 from PIL import Image
 
 root = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--capture', type=Path, help='Release PNGs to display as the current stage.')
+parser.add_argument('--verification', type=Path, help='Verification JSON generated from the same capture.')
+parser.add_argument('--output', type=Path)
+args = parser.parse_args()
+if bool(args.capture) != bool(args.verification):
+    parser.error('--capture and --verification must be provided together')
+output = args.output or ((args.capture or root)/'report.html')
 prev = root.parent/'2026-12-12'
 esc = html.escape
 
@@ -77,7 +88,7 @@ image_stages = [
     ('preSpectrum','波长校正前',root/'seq/registration/pre-spectrum'),
     ('preEdge','边缘校正前',root/'edge-next/previous'),
     ('preAngle','上轮',root/'image-refine/before'),
-    ('current','本轮',root/'verification')
+    ('current','本轮',args.capture or root/'verification')
 ]
 
 
@@ -137,7 +148,7 @@ for label, path, n in [('LED 逐段功率','comparison-led',5),('偏振分量和
 dual=read('led/csharp-dual.json')
 assert dual['comparison']['all']['nativePass']==dual['physical']['all']['analyticPass']==128
 assert dual['physical']['all']['nativePass']==60
-payload = read('verification/full-verification.json')
+payload = read((args.verification.resolve() if args.verification else root/'verification')/'full-verification.json')
 for sample in payload['samples']:
     sample['raw']=pack_image(sample)
 template=(root/'report-template.html').read_text(encoding='utf8')
@@ -154,5 +165,11 @@ doc=doc.replace('<!--POWER-->',''.join(power_rows))
 doc=doc.replace('/*IMAGE_STAGES*/[]',json.dumps([(k,label) for k,label,_ in image_stages],ensure_ascii=False))
 doc=doc.replace('/*SAMPLES*/[]',json.dumps(payload['samples'],separators=(',',':')))
 assert doc.count('<details ')==201
-(root/'report.html').write_text(doc,encoding='utf8')
+if args.capture:
+    doc=doc.replace('内部验证</small>','历史验证 / 当前 Release 图像复算</small>',1)
+    doc=doc.replace('<div class="tools">','<p>图像使用当前 Release 复算。下方原件、回归计数和分析台账来自 12 月 13 日的历史验证。</p><div class="tools">',1)
+if output.resolve().parent!=root:
+    base=quote(Path(os.path.relpath(root,output.resolve().parent)).as_posix())+'/'
+    doc=doc.replace('<title>',f'<base href="{base}">\n<title>',1)
+output.write_text(doc,encoding='utf8')
 print('report.html',len(doc),'characters, 201 files, 2 x',len(image_stages)+1,'x 921,600 colour samples')

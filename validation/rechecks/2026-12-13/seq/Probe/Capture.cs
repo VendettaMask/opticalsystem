@@ -29,14 +29,23 @@ static class Probe
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static async Task ExactPsfs(string repo,string output)
     {
-        using var captured=JsonDocument.Parse(File.ReadAllText(Path.Combine(repo,"validation/rechecks/2026-12-12/followup/delivery/image-comparison.json")));
+        var previous=Path.Combine(repo,"validation/rechecks/2026-12-12/followup");
+        using var captured=JsonDocument.Parse(File.ReadAllText(Path.Combine(previous,"delivery/image-comparison.json")));
+        using var references=JsonDocument.Parse(File.ReadAllText(Path.Combine(previous,"native/native-image-controls.json")));
+        var assets=Path.Combine(repo,"src/OpticalSystemDesign.App/Assets/SequentialExamples");
         var engine=typeof(ImageSimulationEngine);
         object Call(string name,params object[] v)=>engine.GetMethod(name,BindingFlags.Static|BindingFlags.NonPublic)!.Invoke(null,v)!;
         foreach(var row in captured.RootElement.EnumerateArray())
         {
             var name=row.GetProperty("Name").GetString()!;var settings=JsonSerializer.Deserialize<Dictionary<string,string>>(row.GetProperty("settings").GetRawText())!;
-            var file=Directory.EnumerateFiles(Path.Combine(repo,"src/OpticalSystemDesign.App/Assets/SequentialExamples"),"*",SearchOption.AllDirectories)
+            var file=Directory.EnumerateFiles(assets,"*",SearchOption.AllDirectories)
                 .Single(p=>Path.GetExtension(p).Equals(".zmx",StringComparison.OrdinalIgnoreCase)&&Path.GetFileNameWithoutExtension(p)==name);
+            var source=Path.Combine(assets,"Images",Path.GetFileName(settings["SourceFile"].Replace('\\','/')));
+            var sourceHash=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(source)));
+            var referenceInput=references.RootElement.EnumerateArray().Single(item=>item.GetProperty("file").GetString()==name);
+            if (!sourceHash.Equals(referenceInput.GetProperty("inputSha256").GetString(),StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("The source image differs from the frozen reference input.");
+            settings["SourceFile"]=source;
             var optic=await new ZemaxZmxImporter().ImportFileAsync(file);var runtime=new OpticalSystemDesign.Application.Runtime.WorkbenchRuntime(optic);
             var analysis=runtime.GetType().GetMethod("CreateAnalysis",BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(runtime,["Image Simulation",settings])!;
             var config=(ImageSimulationConfig)analysis.GetType().GetField("_config",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(analysis)!;
@@ -45,6 +54,14 @@ static class Probe
                 config.Padding != 0 || config.PsfSize != 32 || config.NumRays != 32 || config.UsePolarization ||
                 config.PsfGridRows != 3 || config.PsfGridColumns != 3 || config.DistortionGridSize != 9 ||
                 config.DistortionPolynomialDegree != 5) throw new InvalidDataException("Unexpected simulation settings");
+            if (Environment.GetEnvironmentVariable("OPTICAL_CAPTURE_RELEASE")=="1")
+            {
+                settings["OutputFile"]=Path.Combine(output,name+".png");
+                var image=runtime.BuildAnalysisData("Image Simulation",settings);
+                if (image.Outcome!=AnalysisOutcome.Success)
+                    throw new InvalidDataException(image.OutcomeReason);
+                File.WriteAllText(Path.Combine(output,name+".settings.json"),JsonSerializer.Serialize(settings));
+            }
             var working=(Optic)Call("PrepareOptic",optic,config,w,h,true);
             var center=((double X,double Y))Call("SamplingFieldCenter",working,config);
             var half=((double X,double Y))Call("ResolveNormalizedFieldExtent",working,config.FieldHeight,w,h);

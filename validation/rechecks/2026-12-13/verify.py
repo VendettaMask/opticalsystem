@@ -1,5 +1,6 @@
 """Check every raw channel against a second, independent ZOS-API capture."""
 from pathlib import Path
+import argparse
 import csv
 import hashlib
 import json
@@ -12,7 +13,12 @@ folder=here.parent/'2026-12-12/followup'
 checks = folder.parents[1]
 repo = folder.parents[3]
 earlier = folder.parent/'accuracy'
-target = here/'verification'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--capture', type=Path, help='Current Release PNGs and settings receipts from the probe.')
+parser.add_argument('--output', type=Path)
+args = parser.parse_args()
+target = args.output or (args.capture/'verification' if args.capture else here/'verification')
+target.mkdir(parents=True,exist_ok=True)
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 def pixels(path):
@@ -30,6 +36,8 @@ yy,xx = np.indices((480,640))
 regions = dict(full=xx>=0, right16=xx>=624, interior=(xx>=16)&(xx<624)&(yy>=16)&(yy<464))
 report = dict(releaseCore=sha(repo/'src/OpticalSystemDesign.App/bin/Release/net10.0/OpticalSystemDesign.Core.dll'),
               samples=[])
+if args.capture is not None:
+    assert (args.capture/'core.sha256').read_text().strip().lower()==report['releaseCore']
 edge_views = []
 for native in read(folder/'native/native-image-controls.json'):
     name = native['file']
@@ -48,10 +56,14 @@ for native in read(folder/'native/native-image-controls.json'):
                        ('initialProjection',here/'initial-projection'),
                        ('firstRelease',here/'seq/registration/previous'),('priorRim',here/'seq/registration/prior-rim'),
                        ('preSpectrum',here/'seq/registration/pre-spectrum'),('preEdge',here/'edge-next/previous'),
-                       ('preAngle',here/'image-refine/before'),('current',target)]:
-        data = next(row for row in read(path/'image-comparison.json') if row['Name']==name)
+                       ('preAngle',here/'image-refine/before'),('current',args.capture or here/'verification')]:
+        captured = stage=='current' and args.capture is not None
+        data = dict(settings=read(path/(name+'.settings.json'))) if captured else next(
+            row for row in read(path/'image-comparison.json') if row['Name']==name)
         config = {k:v for k,v in data['settings'].items() if k!='OutputFile'}
-        assert sha(Path(config['SourceFile'])) == native['inputSha256']
+        source = Path(config['SourceFile'].replace('\\','/')).name
+        assert sha(repo/'src/OpticalSystemDesign.App/Assets/SequentialExamples/Images'/source)==native['inputSha256']
+        config['SourceFile']=source
         if old is None: old = config
         assert old == config
         product = path/(name+'.png')
@@ -60,7 +72,8 @@ for native in read(folder/'native/native-image-controls.json'):
         if stage in ('priorRim','preSpectrum','preEdge','preAngle','current'):
             stage_errors[stage] = (image,delta)
         stat = {key:get_stats(delta,mask) for key,mask in regions.items()}
-        assert stat['full']['max']==data['maximum'] and stat['full']['mae']==data['mae']
+        if not captured:
+            assert stat['full']['max']==data['maximum'] and stat['full']['mae']==data['mae']
         stat['imageHash'] = sha(product)
         stat['differentSourceDensityMae'] = {key:float(abs(image-r).mean()) for key,r in controls.items()}
         result[stage] = stat

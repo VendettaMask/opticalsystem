@@ -5,6 +5,8 @@ using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.NonSequential;
 using OpticalSystemDesign.Core.Serialization;
 var app=Path.GetFullPath("../../../../src/OpticalSystemDesign.App");
+var output = Environment.GetEnvironmentVariable("OPTICAL_LED_OUTPUT") ?? "after";
+Directory.CreateDirectory(output);
 var dll=typeof(NonSequentialDocument).Assembly.Location;
 var hash=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(dll)));
 foreach(var key in new[]{"led"})
@@ -31,10 +33,10 @@ foreach(var key in new[]{"led"})
  var r=new NonSequentialDocumentTracer().Trace(run,optic.Materials,new(OutputMode:NonSequentialTraceOutputMode.SummaryOnly){Progress=work});
  if(work.LaunchedRays!=1000000)throw new Exception("ray count");
  var outdata=JsonSerializer.Serialize(new {name,hash,read.SourceSha256,run.Wavelengths,run.InactiveSystemWavelengths,geometry,work.LaunchedRays,r.TotalBranchCount,r.EnergyBalance,detectors=r.Detectors.Select(det=>new{det.PixelsX,det.PixelsY,det.TotalPowerWatts,flux=det.PowerByWavelength,hits=det.HitCountByWavelength})});
- File.WriteAllText("after/full.json",outdata);
+ File.WriteAllText(Path.Combine(output, $"full-{stage}.json"),outdata);
  Console.WriteLine($"{key} {stage} {watch.Elapsed.TotalSeconds:F2}s {r.EnergyBalance.DetectorPowerWatts:R} W {hash}");
  if(stage=="edited")edited=outdata;
- if(stage=="reopened"&&edited!=outdata)throw new Exception("reopened trace mismatch");
+ if(stage=="reopened"&&edited is not null&&edited!=outdata)throw new Exception("reopened trace mismatch");
  }
  }
  finally{if(File.Exists(file))File.Delete(file);}

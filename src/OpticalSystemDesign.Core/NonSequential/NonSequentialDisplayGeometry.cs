@@ -312,11 +312,13 @@ public static class NonSequentialDisplayGeometry
             for (var r = 0; r < values.Length; r++)
             {
                 var radius = r > radial ? edge : lens.InnerRadiusMillimeters+(clear-lens.InnerRadiusMillimeters)*r/radial;
+                var z = offset + (r < radial ? geometry.Sag(radius, 0)
+                    : StandardLensBoundary.SagAtRadius(geometry.Radius, geometry.Conic, clear));
                 values[r] = Enumerable.Range(0, angular).Select(index =>
                 {
                     var angle = 2 * Math.PI * index / angular;
                     var x = radius * Math.Cos(angle); var y = radius * Math.Sin(angle);
-                    return new Vector3D(x, y, offset + geometry.Sag(Math.Min(clear, radius), 0));
+                    return new Vector3D(x, y, z);
                 }).ToArray();
             }
             return values;

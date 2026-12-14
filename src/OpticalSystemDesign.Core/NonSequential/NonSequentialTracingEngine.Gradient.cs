@@ -33,6 +33,23 @@ public sealed partial class NonSequentialDocumentTracer
             _ => null
         };
 
+    internal static bool ValidateGradientTransport(NonSequentialDocument document, NonSequentialTraceSettings settings,
+        bool scalarTracing)
+    {
+        var hasGradients = false;
+        foreach (var item in document.Objects)
+        {
+            if (!item.Enabled || GradientElement(document, item) is not { } gradient) continue;
+            hasGradients = true;
+            if (scalarTracing || settings.CoherentDetection)
+                throw new NotSupportedException("梯度介质暂不支持相干或 PSF 相位传播。");
+            if (settings.UsePolarization && !gradient.IsBox && gradient.Polyhedra is null
+                && item.Parameters is not StandardLensParameters { CylinderBlockFaceNumbers: true, Gradient: not null })
+                throw new NotSupportedException("梯度介质仅在独立矩形体、圆柱块与多面体上支持偏振追迹。");
+        }
+        return hasGradients;
+    }
+
     internal static void ValidateGradientScene(NonSequentialDocument document)
     {
         if (!document.Objects.Any(o => o.Parameters is StandardLensParameters { Gradient: not null } or StandardLensParameters { Gradium: not null }

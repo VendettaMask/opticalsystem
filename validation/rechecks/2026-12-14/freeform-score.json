@@ -1,0 +1,511 @@
+{
+  "before": {
+    "monitor": {
+      "matched": false,
+      "detected": false,
+      "nativeObjects": [
+        3,
+        2,
+        4
+      ],
+      "productObjects": [
+        3,
+        3
+      ],
+      "detectorPlaneErrorMm": null,
+      "passed": false
+    },
+    "monitor-tilt": {
+      "matched": false,
+      "detected": false,
+      "nativeObjects": [
+        3,
+        2,
+        4
+      ],
+      "productObjects": [
+        3,
+        3
+      ],
+      "detectorPlaneErrorMm": null,
+      "passed": false
+    },
+    "last-layer": {
+      "matched": false,
+      "detected": true,
+      "nativeObjects": [
+        3,
+        2,
+        4,
+        4,
+        3,
+        5
+      ],
+      "productObjects": [
+        3,
+        3,
+        5
+      ],
+      "detectorPlaneErrorMm": 0.0,
+      "passed": false
+    },
+    "crossing": {
+      "matched": false,
+      "detected": true,
+      "nativeObjects": [
+        2,
+        3,
+        2,
+        3,
+        4
+      ],
+      "productObjects": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "detectorPlaneErrorMm": 5.551115123125783e-17,
+      "passed": false
+    },
+    "inside": {
+      "matched": false,
+      "detected": true,
+      "nativeObjects": [
+        2,
+        3,
+        4
+      ],
+      "productObjects": [
+        3,
+        4
+      ],
+      "detectorPlaneErrorMm": 0.0,
+      "passed": false
+    },
+    "declared": {
+      "matched": false,
+      "detected": true,
+      "nativeObjects": [
+        1,
+        2,
+        4
+      ],
+      "productObjects": [
+        2,
+        4
+      ],
+      "detectorPlaneErrorMm": 0.0,
+      "passed": false
+    },
+    "declared-inclined": {
+      "matched": false,
+      "detected": true,
+      "nativeObjects": [
+        1,
+        2,
+        4
+      ],
+      "productObjects": [
+        2,
+        4
+      ],
+      "detectorPlaneErrorMm": 0.08395262917470936,
+      "passed": false
+    },
+    "inside-single": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        1,
+        3
+      ],
+      "productObjects": [
+        1,
+        3
+      ],
+      "detectorPlaneErrorMm": 3.3306690738754696e-16,
+      "positionMm": 3.3306690738754696e-16,
+      "direction": 3.3422138886441676e-16,
+      "oplMm": 2.6645352591003757e-15,
+      "watts": 0.0,
+      "passed": true
+    },
+    "inside-both": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        2,
+        1,
+        4
+      ],
+      "productObjects": [
+        2,
+        1,
+        4
+      ],
+      "detectorPlaneErrorMm": 1.1102230246251565e-16,
+      "positionMm": 1.1102230246251565e-16,
+      "direction": 3.3306690738754696e-16,
+      "oplMm": 8.881784197001252e-16,
+      "watts": 0.0,
+      "passed": true
+    },
+    "inside-both-back": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        2,
+        1,
+        4
+      ],
+      "productObjects": [
+        2,
+        1,
+        4
+      ],
+      "detectorPlaneErrorMm": 1.7798229048217483e-15,
+      "positionMm": 1.7798229048217483e-15,
+      "direction": 1.1188630228279524e-15,
+      "oplMm": 1.7763568394002505e-15,
+      "watts": 0.0,
+      "passed": true
+    },
+    "back": {
+      "matched": false,
+      "detected": false,
+      "nativeObjects": [
+        3,
+        2,
+        4
+      ],
+      "productObjects": [
+        3,
+        3
+      ],
+      "detectorPlaneErrorMm": null,
+      "passed": false
+    },
+    "restore": {
+      "matched": false,
+      "detected": true,
+      "nativeObjects": [
+        3,
+        4,
+        4,
+        2,
+        3,
+        5
+      ],
+      "productObjects": [
+        3,
+        4,
+        4,
+        3,
+        5
+      ],
+      "detectorPlaneErrorMm": 0.018387851110526765,
+      "passed": false
+    },
+    "coincident": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        3,
+        3,
+        2,
+        4
+      ],
+      "productObjects": [
+        3,
+        3,
+        2,
+        4
+      ],
+      "detectorPlaneErrorMm": 0.0,
+      "positionMm": 0.0,
+      "direction": 0.0,
+      "oplMm": 1.7763568394002505e-15,
+      "watts": 0.0,
+      "passed": true
+    }
+  },
+  "after": {
+    "monitor": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        3,
+        2,
+        4
+      ],
+      "productObjects": [
+        3,
+        2,
+        4
+      ],
+      "detectorPlaneErrorMm": 0.0,
+      "positionMm": 0.0,
+      "direction": 0.0,
+      "oplMm": 0.0,
+      "watts": 0.0,
+      "passed": true
+    },
+    "monitor-tilt": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        3,
+        2,
+        4
+      ],
+      "productObjects": [
+        3,
+        2,
+        4
+      ],
+      "detectorPlaneErrorMm": 1.1102230246251565e-16,
+      "positionMm": 1.1102230246251565e-16,
+      "direction": 0.0,
+      "oplMm": 0.0,
+      "watts": 0.0,
+      "passed": true
+    },
+    "last-layer": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        3,
+        2,
+        4,
+        4,
+        3,
+        5
+      ],
+      "productObjects": [
+        3,
+        2,
+        4,
+        4,
+        3,
+        5
+      ],
+      "detectorPlaneErrorMm": 0.0,
+      "positionMm": 0.0,
+      "direction": 0.0,
+      "oplMm": 0.0,
+      "watts": 0.0,
+      "passed": true
+    },
+    "crossing": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        2,
+        3,
+        2,
+        3,
+        4
+      ],
+      "productObjects": [
+        2,
+        3,
+        2,
+        3,
+        4
+      ],
+      "detectorPlaneErrorMm": 5.551115123125783e-17,
+      "positionMm": 5.551115123125783e-17,
+      "direction": 1.3877787807814457e-17,
+      "oplMm": 1.7763568394002505e-15,
+      "watts": 0.0,
+      "passed": true
+    },
+    "inside": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        2,
+        3,
+        4
+      ],
+      "productObjects": [
+        2,
+        3,
+        4
+      ],
+      "detectorPlaneErrorMm": 0.0,
+      "positionMm": 0.0,
+      "direction": 0.0,
+      "oplMm": 0.8178467066788127,
+      "watts": 0.0,
+      "passed": false
+    },
+    "declared": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        1,
+        2,
+        4
+      ],
+      "productObjects": [
+        1,
+        2,
+        4
+      ],
+      "detectorPlaneErrorMm": 0.0,
+      "positionMm": 0.0,
+      "direction": 0.0,
+      "oplMm": 0.7911379565137304,
+      "watts": 0.0,
+      "passed": false
+    },
+    "declared-inclined": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        1,
+        2,
+        4
+      ],
+      "productObjects": [
+        1,
+        2,
+        4
+      ],
+      "detectorPlaneErrorMm": 0.059429532306657706,
+      "positionMm": 0.059429532306657706,
+      "direction": 0.0587711004373044,
+      "oplMm": 0.7871729447790781,
+      "watts": 0.0,
+      "passed": false
+    },
+    "inside-single": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        1,
+        3
+      ],
+      "productObjects": [
+        1,
+        3
+      ],
+      "detectorPlaneErrorMm": 3.3306690738754696e-16,
+      "positionMm": 3.3306690738754696e-16,
+      "direction": 3.3422138886441676e-16,
+      "oplMm": 2.6645352591003757e-15,
+      "watts": 0.0,
+      "passed": true
+    },
+    "inside-both": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        2,
+        1,
+        4
+      ],
+      "productObjects": [
+        2,
+        1,
+        4
+      ],
+      "detectorPlaneErrorMm": 1.1102230246251565e-16,
+      "positionMm": 1.1102230246251565e-16,
+      "direction": 3.3306690738754696e-16,
+      "oplMm": 8.881784197001252e-16,
+      "watts": 0.0,
+      "passed": true
+    },
+    "inside-both-back": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        2,
+        1,
+        4
+      ],
+      "productObjects": [
+        2,
+        1,
+        4
+      ],
+      "detectorPlaneErrorMm": 1.7798229048217483e-15,
+      "positionMm": 1.7798229048217483e-15,
+      "direction": 1.1188630228279524e-15,
+      "oplMm": 1.7763568394002505e-15,
+      "watts": 0.0,
+      "passed": true
+    },
+    "back": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        3,
+        2,
+        4
+      ],
+      "productObjects": [
+        3,
+        2,
+        4
+      ],
+      "detectorPlaneErrorMm": 1.609823385706477e-15,
+      "positionMm": 1.609823385706477e-15,
+      "direction": 2.949029909160572e-16,
+      "oplMm": 0.0,
+      "watts": 0.0,
+      "passed": true
+    },
+    "restore": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        3,
+        4,
+        4,
+        2,
+        3,
+        5
+      ],
+      "productObjects": [
+        3,
+        4,
+        4,
+        2,
+        3,
+        5
+      ],
+      "detectorPlaneErrorMm": 5.551115123125783e-17,
+      "positionMm": 5.551115123125783e-17,
+      "direction": 6.938893903907228e-18,
+      "oplMm": 4.440892098500626e-16,
+      "watts": 0.0,
+      "passed": true
+    },
+    "coincident": {
+      "matched": true,
+      "detected": true,
+      "nativeObjects": [
+        3,
+        3,
+        2,
+        4
+      ],
+      "productObjects": [
+        3,
+        3,
+        2,
+        4
+      ],
+      "detectorPlaneErrorMm": 0.0,
+      "positionMm": 0.0,
+      "direction": 0.0,
+      "oplMm": 1.7763568394002505e-15,
+      "watts": 0.0,
+      "passed": true
+    }
+  }
+}

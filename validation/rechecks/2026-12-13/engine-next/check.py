@@ -1,15 +1,20 @@
 """Compare every boundary, including interior crossings. Keep diagnostic failures."""
 from pathlib import Path
 from math import dist
+import argparse
 import json
 
 root = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--after', type=Path, default=root/'after.json')
+parser.add_argument('--score', type=Path, default=root/'score.json')
+args = parser.parse_args()
 def read(name): return json.loads((root/(name+'.json')).read_bytes())
 native = read('native')
 assert len(native)==13
 rows = {}
 for label in ('before','after'):
-    computed=read(label)
+    computed=read(label) if label=='before' else json.loads(args.after.read_bytes())
     assert set(computed)==set(native)
     rows[label]={}
     for name,reference in native.items():
@@ -35,7 +40,7 @@ for label in ('before','after'):
         else: stats.update(passed=False)
         rows[label][name]=stats
     print(label, {k:sum(int(v[k]) for v in rows[label].values()) for k in ('matched','detected','passed')})
-(root/'score.json').write_text(json.dumps(rows,indent=2)+'\n',encoding='utf-8')
+args.score.write_text(json.dumps(rows,indent=2)+'\n',encoding='utf-8')
 for key, row in rows['after'].items():
     print(key,*[f'{row.get(k,999):.7g}' for k in ['positionMm','direction','oplMm','watts']],row['passed'])
 assert all(v['matched'] and v['detected'] for v in rows['after'].values())
