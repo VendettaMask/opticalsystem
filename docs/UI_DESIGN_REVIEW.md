@@ -1,5 +1,13 @@
 # UI 设计走查记录
 
+## 2026-12-15 镜片承靠
+
+离屏检查[整筒剖面](../validation/rechecks/2026-12-15/diaphragm/bearings/assembly.png)、[物侧组后肩](../validation/rechecks/2026-12-15/diaphragm/bearings/front.png)和[像侧组前肩](../validation/rechecks/2026-12-15/diaphragm/bearings/rear.png)。平面接触带按实体端面起止半径画橙线，曲面接触圆在剖面标橙点。镜片支承表将前后接触范围放在装入顺序之后。
+
+## 2026-12-15 固定光阑片与支承
+
+在常规测试项目中检查了双高斯的[整筒剖面](../validation/rechecks/2026-12-15/diaphragm/central.png)、[筒肩与压圈](../validation/rechecks/2026-12-15/diaphragm/central-seat.png)和[孔缘尺寸](../validation/rechecks/2026-12-15/diaphragm/central-edge.png)。薄片按实际轮廓显示，光阑表区分专用压圈和隔圈夹持。三片式的[镜面光阑](../validation/rechecks/2026-12-15/diaphragm/surface-stop.png)保留曲面标记，夹持宽度留空。[计算及验证范围](../validation/rechecks/2026-12-15/diaphragm/README.md)
+
 ## 2026-12-15 非序列追迹的探测器输出
 
 追迹控制顶部增加“仅探测器（不保存光路）”，默认仍保存完整光路。勾选时停用文件选择和追加追迹，路径分析及相机读取说明需要完整光路。关闭选项并成功执行完整追迹后，追加和相机读取恢复。取消保留上一份结果。

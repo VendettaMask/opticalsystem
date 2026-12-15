@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-15",
+  "root": "D:\\Projects\\opticalsystem",
+  "gitHead": "a15d8c27842bc688036bef1a8dc940647131be90",
+  "distinctPassedCases": 67,
+  "runs": [
+    {
+      "file": "display-regressions.trx",
+      "total": 66,
+      "passed": 66,
+      "nativeOutput": [
+        {
+          "name": "OpticalSystemDesign.Tests.SceneMeshRenderingTests.NativeGpuDepthTransparencyAndRetainedUploads(angle: False)",
+          "output": "NVIDIA Corporation; NVIDIA GeForce RTX 4060/PCIe/SSE2; 3.2.0 NVIDIA 610.88\r\n20 camera changes reused the uploaded native buffers.\r\nNative 1024x768: 20,000 triangles + 800 lines; median=2.439 ms/frame including synchronous full-image readback; repeated uploads=0."
+        },
+        {
+          "name": "OpticalSystemDesign.Tests.SolidModelAspectTests.NativeControlsStayReadableAndExportsExcludeSettingsAndFocus",
+          "output": null
+        },
+        {
+          "name": "OpticalSystemDesign.Tests.SceneMeshRenderingTests.NativeGpuDepthTransparencyAndRetainedUploads(angle: True)",
+          "output": "Google Inc. (NVIDIA); ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1088); OpenGL ES 3.0 (ANGLE 2.1.1 git hash: 1c89805903c1)\r\n20 camera changes reused the uploaded native buffers.\r\nNative 1024x768: 20,000 triangles + 800 lines; median=2.320 ms/frame including synchronous full-image readback; repeated uploads=0."
+        },
+        {
+          "name": "OpticalSystemDesign.Tests.SolidModelOpacityTests.NativeSolidModeSelectorDefaultsToOpaqueAndRoundTripsWithoutRetracing",
+          "output": null
+        },
+        {
+          "name": "OpticalSystemDesign.Tests.SceneMeshRenderingTests.NativeLensMeshesRenderAllModesWithoutChangingSourceOrCamera",
+          "output": "Zoom lens-Solid: triangles=60480; lines=346; visible pixels=72470\r\nZoom lens-Wireframe: triangles=1984; lines=2298; visible pixels=29069\r\nZoom lens-Transparent: triangles=33215; lines=812; visible pixels=61801\r\nBinocular_System-Solid: triangles=34896; lines=730; visible pixels=21101\r\nBinocular_System-Wireframe: triangles=1984; lines=1950; visible pixels=13329\r\nBinocular_System-Transparent: triangles=8662; lines=462; visible pixels=9652"
+        }
+      ]
+    },
+    {
+      "file": "native-and-depth.trx",
+      "total": 6,
+      "passed": 6,
+      "nativeOutput": [
+        {
+          "name": "OpticalSystemDesign.Tests.SceneMeshRenderingTests.NativeGpuDepthTransparencyAndRetainedUploads(angle: True)",
+          "output": "Google Inc. (NVIDIA); ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1088); OpenGL ES 3.0 (ANGLE 2.1.1 git hash: 1c89805903c1)\r\n20 camera changes reused the uploaded native buffers.\r\nNative 1024x768: 20,000 triangles + 800 lines; median=2.443 ms/frame including synchronous full-image readback; repeated uploads=0."
+        },
+        {
+          "name": "OpticalSystemDesign.Tests.SceneMeshRenderingTests.NativeGpuDepthTransparencyAndRetainedUploads(angle: False)",
+          "output": "NVIDIA Corporation; NVIDIA GeForce RTX 4060/PCIe/SSE2; 3.2.0 NVIDIA 610.88\r\n20 camera changes reused the uploaded native buffers.\r\nNative 1024x768: 20,000 triangles + 800 lines; median=2.420 ms/frame including synchronous full-image readback; repeated uploads=0."
+        },
+        {
+          "name": "OpticalSystemDesign.Tests.SceneMeshRenderingTests.NativeLensMeshesRenderAllModesWithoutChangingSourceOrCamera",
+          "output": "Zoom lens-Solid: triangles=60480; lines=346; visible pixels=72470\r\nZoom lens-Wireframe: triangles=1984; lines=2298; visible pixels=29069\r\nZoom lens-Transparent: triangles=33215; lines=812; visible pixels=61801\r\nBinocular_System-Solid: triangles=34896; lines=730; visible pixels=21101\r\nBinocular_System-Wireframe: triangles=1984; lines=1950; visible pixels=13329\r\nBinocular_System-Transparent: triangles=8662; lines=462; visible pixels=9652"
+        }
+      ]
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "src/OpticalSystemDesign.App/Controls/OpticSceneControl.cs",
+      "sha256": "B17FA9B892D66E0B1FFA0C12C1BFB767E60FC60FB82AE0D85215286FB7FC473A"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Controls/OpticSceneControl.ObjectSelection.cs",
+      "sha256": "856D1038E3FE9006311044619BDDFD279EFB3D30BC985AFC0225D9E1E79495D8"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Controls/OpticSceneControl.Mesh.cs",
+      "sha256": "45DADAF9E2C12F97B663BA1821E4E21E62911D585F93688058F583B1C1D83FC1"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Controls/SceneMesh.cs",
+      "sha256": "03B9D9124DF6C9971D76AC5EE581F0F0ECAD0308A140F0061FBCFD6CCD7DE358"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Controls/SceneMeshDrawOperation.cs",
+      "sha256": "919DE23A7598013152427F489D0074CE1C4F9E803508E9F339055EA7D82DF33B"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/Controls/SceneMeshGpuRenderer.cs",
+      "sha256": "17B53AA07EB2E856D555D248C37CA925BC648C2A8831753692A3DF7EF8117C71"
+    },
+    {
+      "path": "src/OpticalSystemDesign.App/OpticalSystemDesign.App.csproj",
+      "sha256": "16B61435CF7E8E46F08EE406BD34476E9A01BEE8574CD6D37B099C051BF9389E"
+    },
+    {
+      "path": "tests/OpticalSystemDesign.Tests/SceneMeshRenderingTests.cs",
+      "sha256": "3C49F1204FAFE1B373730CA559B14A8C5D3A8DF358FFBA725B40D8C1551EA4D8"
+    }
+  ],
+  "baselineControlHashes": [
+    {
+      "name": "OpticSceneControl.cs",
+      "sha256": "FE86B2637A297747BBA35E8081DFDF37AB98BAA5DBC093E8E0A8DC6340FD3190"
+    },
+    {
+      "name": "OpticSceneControl.ObjectSelection.cs",
+      "sha256": "B51211971C429DECB2CDBDB92118EBF56F4C16CBA58FBF6877F7732201FA028E"
+    }
+  ],
+  "nativeImageHashes": [
+    {
+      "name": "Binocular_System-Solid.png",
+      "sha256": "E95EB927A4DA0C66B45644C264BEEFC02183473B2C34E3E0F01617DC84FAE19D"
+    },
+    {
+      "name": "Binocular_System-Transparent.png",
+      "sha256": "94342CFF2993AE424F73ECFBA92CA78ED1AA15D1ACEFD7D78AFC496247CE8729"
+    },
+    {
+      "name": "Binocular_System-Wireframe.png",
+      "sha256": "9676F3F68059473E336258E52C7A57C113D1117EFF667496194F52C1E580276E"
+    },
+    {
+      "name": "Zoom lens-Solid.png",
+      "sha256": "DF1FB003A28108F14468C688B24B0B4774B8F636A1BBC32757FFE98D25DA19E0"
+    },
+    {
+      "name": "Zoom lens-Transparent.png",
+      "sha256": "059C1A5BE65E8F3EE0552B56E071F319AA2E70DB1490954A43631808D0EB8364"
+    },
+    {
+      "name": "Zoom lens-Wireframe.png",
+      "sha256": "271729ED0AB4F9B08C26A57375DFC49E8C7A36D86E7BB27AD6FE2673224DC19E"
+    }
+  ],
+  "launchVerification": {
+    "Action": "Verify",
+    "RepositoryRoot": "D:\\Projects\\opticalsystem",
+    "Executable": "D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0\\OpticalSystemDesign.App.exe",
+    "ProductVersion": "1.0.4+a15d8c27842bc688036bef1a8dc940647131be90",
+    "BuiltUtc": "2026-12-15T14:04:50.6213502Z",
+    "Samples": 95,
+    "Windows": 464,
+    "AlreadyRunning": false,
+    "Rebuilt": false
+  }
+}

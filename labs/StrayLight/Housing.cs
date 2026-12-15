@@ -8,7 +8,7 @@ using OpticalSystemDesign.Core.Services;
 namespace OpticalSystemDesign.StrayLight;
 
 public enum Finish { Bare, Black, Matte, Mirror }
-public enum PartKind { Barrel, Spacer, Retainer, Sleeve, Hood, Baffle, RearRetainer, Diaphragm, GapBaffle }
+public enum PartKind { Barrel, Spacer, Retainer, Sleeve, Hood, Baffle, RearRetainer, Diaphragm, GapBaffle, StopRetainer }
 public enum Loading { Auto, Front, Rear, Both }
 public sealed record HousingSettings(double Wall = 2, double Clearance = .025, double Margin = .1,
     double Hood = 0, int Baffles = 2, double Reflectance = .04, Finish Finish = Finish.Matte,
@@ -185,8 +185,9 @@ public sealed class Housing
             {
                 try
                 {
-                    var design=new BarrelDesign(section,settings,field,bundle,split);
+                    var design=BarrelDesign.Build(section,settings,field,bundle,split);
                     SectionCheck.Verify(section,design.Parts);
+                    SectionCheck.VerifySeats(section,design.Parts,design.Mounts);
                     int blocked=bundle.Blocked(design.Parts,section);
                     if(best==null || blocked<best.Blocked) best=new(lens,section,design,refit,blocked);
                     if(blocked==0) break;

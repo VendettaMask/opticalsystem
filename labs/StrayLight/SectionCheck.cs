@@ -66,6 +66,42 @@ internal static class SectionCheck
         }
     }
 
+    // A collision-free barrel can still leave a lens floating. Match each
+    // axial datum against a load-bearing radial face in the emitted meridian.
+    internal static void VerifySeats(LensSection section,IReadOnlyList<HousingPart> parts,IReadOnlyList<LensMount> mounts)
+    {
+        var supports=parts.Where(p=>p.Kind is PartKind.Barrel or PartKind.Spacer or PartKind.Retainer or PartKind.RearRetainer)
+            .ToLookup(p=>p.Rank);
+        for(int k=0;k<mounts.Count;k++)
+        {
+            Check(mounts[k].Front,2*k,true);
+            Check(mounts[k].Back,2*k+2,false);
+        }
+
+        void Check(Seat seat,int rank,bool front)
+        {
+            var glass=section.Interfaces[seat.Surface-1].Profile!;
+            bool Touches(HousingPart p)
+            {
+                for(int i=1;i<p.Profile.Count;i++)
+                {
+                    var a=p.Profile[i-1];var b=p.Profile[i];
+                    if(Math.Abs(a.Z-seat.Z)>Tolerance || Math.Abs(b.Z-seat.Z)>Tolerance) continue;
+                    if((front?a.R:b.R)<=seat.Inner+Tolerance && (front?b.R:a.R)>=seat.Outer-Tolerance)
+                        return true;
+                }
+                return false;
+            }
+            if(seat.Inner>=seat.Outer || Math.Abs(glass.Z(seat.Radius)-seat.Z)>Tolerance ||
+                !supports[rank].Any(Touches))
+                throw new NotSupportedException($"S{seat.Surface} 缺少与玻璃接触的轴向承靠面。");
+            if(seat.BearingWidth<=0) return;
+            var band=glass.Bounds(seat.Inner,seat.Outer);
+            if(band.Low<seat.Z-Tolerance || band.High>seat.Z+Tolerance)
+                throw new NotSupportedException($"S{seat.Surface} 承靠带未贴合镜片平面。");
+        }
+    }
+
     private static bool Clear(RadialProfile profile,Line line,double lo,double hi,bool before,int depth,ref int budget)
     {
         if((budget&127)==0) ComputationCancellation.ThrowIfCancellationRequested();

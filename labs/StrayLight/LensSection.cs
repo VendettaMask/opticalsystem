@@ -19,6 +19,9 @@ public sealed class LensSection
         double MechanicalSemiDiameterMillimeters,bool IsStop,RadialProfile? Profile)
     {
         public double? ApertureRadius { get; init; }
+        // Innermost usable radius of an originally plano face, including
+        // the prescribed chip zone. A ground rim on a curved cap uses CapRadius.
+        internal double? PlaneLandStart { get; init; }
         public bool HasOpening=>IsStop || ApertureRadius!=null;
     }
     private readonly bool[] _air;
@@ -102,10 +105,10 @@ public sealed class LensSection
                 if(measured>0) clear=refit && s.ChipZone==0?measured+settings.Margin:Math.Max(clear,measured);
             }
             bool opening=s.IsStop || !glass && (s.PhysicalAperture!=null || s.SemiDiameterDefinesPhysicalAperture);
+            bool plane=s.Geometry is PlaneGeometry || s.Geometry is StandardGeometry g &&
+                (Math.Abs(g.Radius)<1e-12 || double.IsInfinity(g.Radius));
             if(opening && !glass && settings.Finish!=Finish.Bare &&
-                (s.PhysicalAperture is not (null or CircularAperture) ||
-                 !(s.Geometry is PlaneGeometry || s.Geometry is StandardGeometry g &&
-                    (Math.Abs(g.Radius)<1e-12 || double.IsInfinity(g.Radius)))))
+                (s.PhysicalAperture is not (null or CircularAperture) || !plane))
                 throw new NotSupportedException($"S{s.Number} 独立光阑要求平面同轴圆孔。");
             double? aperture=opening?s.PhysicalAperture switch
             {
@@ -114,7 +117,8 @@ public sealed class LensSection
             if(!glass && aperture is double stop) clear=stop;
             if((glass || opening) && !(clear>0))
                 throw new NotSupportedException($"S{s.Number} 缺少有效通光半径。");
-            faces[i]=new(i+1,z,clear,s.MechanicalSemiDiameter,s.IsStop,null){ApertureRadius=aperture};
+            faces[i]=new(i+1,z,clear,s.MechanicalSemiDiameter,s.IsStop,null)
+                {ApertureRadius=aperture,PlaneLandStart=glass && plane?clear+s.ChipZone:null};
         }
         var groups=new List<BarrelDesign.Glass>();
         for(int i=0;i<n-1;)

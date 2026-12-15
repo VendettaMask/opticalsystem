@@ -2,7 +2,11 @@ using OpticalSystemDesign.Core.Services;
 
 namespace OpticalSystemDesign.StrayLight;
 
-public sealed record Seat(int Surface, double Inner, double Outer, double Radius, double Z, double Relief);
+public sealed record Seat(int Surface, double Inner, double Outer, double Radius, double Z, double Relief)
+{
+    // For a curved face the projecting lip touches along a circle only.
+    public double BearingWidth { get; init; }
+}
 public sealed record MountGap(string Span,bool Integral,double ContactDistance,double FrontRelief,double RearRelief,
     double Web,double MinimumWeb);
 public sealed record LensMount(Seat Front, Seat Back, double OriginalRadius, double Radius,
@@ -38,7 +42,12 @@ internal sealed class BarrelDesign
             int sleeves=bores.Where((v,k)=>v>section.Interfaces[section.Groups[k].First].MechanicalSemiDiameterMillimeters+settings.Clearance+1e-8).Count();
             candidates.Add((split,sleeves+(split>0 && split<n?1:0),bores.Max()));
         }
-        return candidates.OrderBy(c=>c.Hardware).ThenBy(c=>c.Diameter).ThenByDescending(c=>c.Split).Select(c=>c.Split);
+        // For otherwise equal assemblies prefer a fixed centre datum in the
+        // stop gap. Neither stack then needs to load the thin aperture plate.
+        int stop=section.Interfaces.ToList().FindIndex(f=>f.IsStop && f.Profile==null);
+        bool AtStop(int k)=>k>0 && k<n && section.Groups[k-1].Last<stop && stop<section.Groups[k].First;
+        return candidates.OrderBy(c=>c.Hardware).ThenBy(c=>c.Diameter).ThenByDescending(c=>AtStop(c.Split))
+            .ThenByDescending(c=>c.Split).Select(c=>c.Split);
     }
     private static double[] Bores(LensSection section,double fit,int split)
     {
@@ -54,7 +63,19 @@ internal sealed class BarrelDesign
         return result;
     }
 
-    internal BarrelDesign(LensSection assembly,HousingSettings settings,double field,ImagingBundle bundle,int split)
+    private readonly (double Left,double Right)? _requiredPassage;
+
+    internal static BarrelDesign Build(LensSection assembly,HousingSettings settings,double field,ImagingBundle bundle,int split)
+    {
+        var design=new BarrelDesign(assembly,settings,field,bundle,split,null);
+        if(design._requiredPassage is not { } passage) return design;
+        // Rebuild the two shoulders with the insertion envelope, so the
+        // reported contacts and the machined profile always agree.
+        return new BarrelDesign(assembly,settings,field,bundle,split,passage);
+    }
+
+    private BarrelDesign(LensSection assembly,HousingSettings settings,double field,ImagingBundle bundle,int split,
+        (double Left,double Right)? passage)
     {
         var groups=assembly.Groups;
         var faces=assembly.Interfaces;
@@ -68,18 +89,36 @@ internal sealed class BarrelDesign
             ComputationCancellation.ThrowIfCancellationRequested();
             var g=groups[k];
             double radius=faces[g.First].MechanicalSemiDiameterMillimeters;
-            double inner=g.Clear+settings.Margin;
-            double outer=radius-Math.Min(.1,(radius-inner)/3);
+            double groupLimit=g.Clear+settings.Margin;
+            double outer=radius-Math.Min(.1,(radius-groupLimit)/3);
             double bore=bores[k];
             bool sleeve=bore>radius+fit+1e-8;
             var edge=assembly.EvaluateSurfacePoint(g.Last,1,0).Z-assembly.EvaluateSurfacePoint(g.First,1,0).Z;
             Seat Contact(int i,bool front)
             {
+                var face=faces[i];
+                var profile=face.Profile!;
+                double inner=groupLimit;
+                // The largest aperture of a cemented group sets its OD, not
+                // the inner radius of both shoulders. Use the actual ground
+                // annulus on this face, leaving the edge relief intact.
+                double land=face.PlaneLandStart??profile.CapRadius;
+                bool planar=land<=inner;
+                if(planar && bundle.Count>0 && bundle.MissingBundles==0 && bundle.Diagnostic==null)
+                {
+                    double clear=Math.Max(land,bundle.At(profile.Z(outer)))+settings.Margin;
+                    if(passage is { } required)
+                    {
+                        if(k==split-1 && !front) clear=Math.Max(clear,required.Left);
+                        if(k==split && front) clear=Math.Max(clear,required.Right);
+                    }
+                    inner=Math.Min(inner,Math.Max(outer-settings.Wall,clear));
+                }
                 // Flat lands contact a convex cap at the inside corner, a concave
                 // cap at the outside corner. Bound the full annulus for aspheres.
                 var band=assembly.RadialZBounds(i,inner,outer);
-                var z=front?band.Low:band.High;
-                var r=new[]{inner,outer}.MinBy(r=>Math.Abs(assembly.EvaluateSurfacePoint(i,r/radius,0).Z-z));
+                var z=planar?profile.Z(outer):front?band.Low:band.High;
+                var r=planar?inner:new[]{inner,outer}.MinBy(r=>Math.Abs(profile.Z(r)-z));
                 if(Math.Abs(assembly.EvaluateSurfacePoint(i,r/radius,0).Z-z)>1e-5)
                     throw new NotSupportedException($"S{i+1} 支承带内的矢高极值无法确定为边缘接触，请调整安装边。");
                 // Behind the projecting lip, clear the full rim and any taper
@@ -88,7 +127,8 @@ internal sealed class BarrelDesign
                 var start=!assembly.HasLands && neighbor>=0 && neighbor<groups.Count
                     ? Math.Min(inner,groups[neighbor].Clear+settings.Margin) : inner;
                 var rim=assembly.RadialZBounds(i,start);
-                return new(faces[i].SourceSurfaceNumber,inner,outer,r,z,front?rim.Low-NominalRelief:rim.High+NominalRelief);
+                return new(face.SourceSurfaceNumber,inner,outer,r,z,front?rim.Low-NominalRelief:rim.High+NominalRelief)
+                    {BearingWidth=planar?outer-inner:0};
             }
             mounts[k]=new(Contact(g.First,true),Contact(g.Last,false),g.OriginalRadius,radius,bore,edge,sleeve);
         }
@@ -175,16 +215,36 @@ internal sealed class BarrelDesign
             bool integral=k==split;
             bool forward=left.Bore>right.Bore;
             double offset=Math.Min(.25,length*.25);
+            double gap=Math.Min(.05,length*.1);
             double step=forward?b.Relief-offset:a.Relief+offset;
-            double cut=step+(forward?-1:1)*Math.Min(.05,length*.1);
+            double cut=step+(forward?-gap:gap);
+            double limit=Math.Min(left.Bore,right.Bore)-fit-.1;
             double atCut=r+(s-r)*(cut-a.Relief)/length;
-            bool neck=!integral && atCut>Math.Min(left.Bore,right.Bore)-fit-.1;
+            bool neck=!integral && atCut>limit;
+            double neckBore=forward?s:r;
+            if(neck && left.Bore!=right.Bore)
+            {
+                // The outside step is not at the glass contact. Size the
+                // smaller bore at its own station. Shorten its projection
+                // if necessary, retaining the axial gap and radial wall.
+                while(true)
+                {
+                    double needed=Math.Max(neckBore,bundle.At(cut)+settings.Margin);
+                    if(needed<=limit) {neckBore=needed;break;}
+                    if(offset<=MinimumRelief)
+                        throw new NotSupportedException($"S{a.Surface}–S{b.Surface} 隔圈台阶壁厚不足，请调整镜片外径。");
+                    offset=Math.Max(MinimumRelief,offset/2);
+                    step=forward?b.Relief-offset:a.Relief+offset;
+                    cut=step+(forward?-gap:gap);
+                }
+            }
             var spacer=integral?body:new List<(double Z,double R)>();
             if(integral) spacer.AddRange([(a.Relief,left.Bore),(a.Relief,a.Outer),(a.Z,a.Outer)]);
             spacer.Add((a.Z,a.Inner));
             if(neck && !forward) spacer.Add((a.Relief,r));
             builder.Channel(spacer,2*k,groups[k-1].Last+1,groups[k].First,
-                neck&&!forward?cut:a.Relief,neck&&forward?cut:b.Relief,r,s);
+                neck&&!forward?cut:a.Relief,neck&&forward?cut:b.Relief,
+                neck&&!forward?neckBore:r,neck&&forward?neckBore:s);
             if(neck && forward) spacer.Add((b.Relief,s));
             spacer.AddRange([(b.Z,b.Inner),(b.Z,b.Outer),(b.Relief,b.Outer)]);
             if(integral) {body.Add((b.Relief,right.Bore));continue;}
@@ -247,6 +307,7 @@ internal sealed class BarrelDesign
         }
         Parts=parts.AsReadOnly();
         Stops=builder.Installed;
+        _requiredPassage=builder.RequiredPassage;
         if(Stops.Count(d=>d.Surface!=null)!=faces.Count(f=>f.Profile==null && f.HasOpening))
             throw new NotSupportedException("未能为所有独立光阑确定支承位置。");
     }

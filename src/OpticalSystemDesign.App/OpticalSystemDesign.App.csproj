@@ -111,6 +111,7 @@
     <OutputType>Exe</OutputType>
     <OutputType Condition="'$(WindowsPackage)' == 'true'">WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyTitle>Optical System Design</AssemblyTitle>

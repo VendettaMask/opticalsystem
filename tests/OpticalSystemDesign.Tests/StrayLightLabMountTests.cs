@@ -10,6 +10,107 @@ namespace OpticalSystemDesign.Tests;
 
 public sealed class StrayLightLabMountTests
 {
+    [Theory]
+    [InlineData("Double Gauss 28 degree field")]
+    [InlineData("Relay lens")]
+    public async Task CentralStopCanSeparateTwoIndependentStacks(string example)
+    {
+        var reader=new WorkbenchRuntime(Optic.CreateBlank());
+        await reader.LoadAsync(SequentialExampleCatalog.Examples.Single(e=>e.Name==example && e.Category=="Objectives").FilePath);
+        var settings=new HousingSettings(Loading:Loading.Both);
+        var model=new Housing(reader.CurrentOptic,settings);
+        var d=Assert.Single(model.Diaphragms);
+        var face=model.Section.Interfaces[d.Surface!.Value-1];
+        Assert.Equal(ApertureMount.Plate,d.Mount);
+        Assert.Equal(face.VertexZMillimeters,d.Z);
+        Assert.Equal(face.ApertureRadius,d.Radius);
+        Assert.Equal(model.Gaps.Single(g=>g.Integral).Span,d.Support);
+        Assert.DoesNotContain(model.Mounts,m=>m.HasSleeve);
+        var carrier=Assert.Single(model.Parts,p=>p.Kind==PartKind.Barrel);
+        var plate=Assert.Single(model.Parts,p=>p.Kind==PartKind.Diaphragm);
+        var ring=Assert.Single(model.Parts,p=>p.Kind==PartKind.StopRetainer);
+        Assert.Equal(plate.Number,d.PartNumber);
+        Assert.Equal(ring.Number,d.RetainerNumber);
+        Assert.Equal(settings.DiaphragmThickness,plate.Z1-plate.Z0,9);
+        Assert.Equal(d.Radius!.Value,plate.MinRadius);
+        Assert.Contains((d.Z,d.Radius.Value),plate.Profile);
+        double seat=d.InstalledFrom==Loading.Front?plate.Z1:plate.Z0;
+        double entry=d.InstalledFrom==Loading.Front?plate.Z0:plate.Z1;
+        Assert.Contains((seat,d.ClampInnerRadius!.Value),carrier.Profile);
+        Assert.Contains((seat,plate.MaxRadius+settings.Clearance),carrier.Profile);
+        Assert.Contains((entry,d.ClampInnerRadius.Value),ring.Profile);
+        Assert.Contains((entry,d.ClampOuterRadius!.Value),ring.Profile);
+        Assert.Equal(settings.RingWidth,ring.Z1-ring.Z0,9);
+        Assert.True(model.BundleComplete);
+        Assert.Equal(0,model.BlockedRays);
+        SectionCheck.Verify(model.Section,model.Parts);
+        var rays=new ImagingBundle(reader.CurrentOptic);
+        foreach(var spacer in model.Parts.Where(p=>p.Kind==PartKind.Spacer))
+        foreach(var corner in spacer.Profile)
+            Assert.True(corner.R>=rays.At(corner.Z)+settings.Margin-1e-8);
+        var checks=model.ScanIssue==null?ExternalScan.CheckClearance(model,4096):[];
+        if(model.ScanIssue==null)
+        {
+            Assert.Equal(ring.Profile.Count-1,model.Surfaces.Values.Count(p=>p==ring));
+            Assert.Equal(plate.Profile.Count-1,model.Surfaces.Values.Count(p=>p==plate));
+            Assert.Equal(3,checks.Length);
+            Assert.All(checks,c=>Assert.Equal(0,c.Loss!.Value,10));
+        }
+        await SaveSection(model,checks,example+"-central");
+    }
+
+    [Theory]
+    [InlineData(1.25)]
+    [InlineData(2)]
+    public async Task ShouldersUseEachGroundAnnulusAndRejectAnAxialGap(double wall)
+    {
+        var reader=new WorkbenchRuntime(Optic.CreateBlank());
+        var path=SequentialExampleCatalog.Examples.Single(e=>e.RelativePath=="Objectives/Double Gauss 28 degree field.zmx").FilePath;
+        await reader.LoadAsync(path);
+        var lens=reader.CurrentOptic.Clone();
+        lens.Name="Untitled";
+        var model=new Housing(lens,new(Wall:wall,Loading:Loading.Both));
+        var rays=new ImagingBundle(lens);
+        var barrel=Assert.Single(model.Parts,p=>p.Kind==PartKind.Barrel);
+        var left=model.Mounts[model.FrontCount-1].Back;
+        var right=model.Mounts[model.FrontCount].Front;
+        var stop=Assert.Single(model.Diaphragms);
+        Assert.True(left.Surface<stop.Surface && right.Surface>stop.Surface);
+        Assert.True(model.BundleComplete);
+        Assert.Equal(0,model.BlockedRays);
+        foreach(var seat in new[]{left,right})
+        {
+            var glass=model.Section.Interfaces[seat.Surface-1].Profile!;
+            Assert.Equal(wall,seat.BearingWidth,9);
+            Assert.Equal(wall,seat.Outer-seat.Inner,9);
+            Assert.True(seat.Inner>=Math.Max(glass.CapRadius,rays.At(seat.Z))+model.Settings.Margin);
+            Assert.True(seat.Outer<glass.Radius);
+            for(int i=0;i<=8;i++)
+                Assert.Equal(seat.Z,glass.Z(seat.Inner+seat.BearingWidth*i/8),10);
+            Assert.Contains(barrel.Profile.Zip(barrel.Profile.Skip(1)),edge=>
+                edge.First.Z==seat.Z && edge.Second.Z==seat.Z &&
+                Math.Min(edge.First.R,edge.Second.R)==seat.Inner && Math.Max(edge.First.R,edge.Second.R)==seat.Outer);
+
+            // Retract only this shoulder. There is no interference, but
+            // the glass is no longer axially located by the barrel.
+            var recessed=barrel with {Profile=barrel.Profile.Select(p=>p.Z==seat.Z
+                ?(p.Z+Math.CopySign(.03,seat.Relief-seat.Z),p.R):p).ToArray()};
+            var parts=model.Parts.Select(p=>p==barrel?recessed:p).ToArray();
+            SectionCheck.Verify(model.Section,parts);
+            var error=Assert.Throws<NotSupportedException>(()=>SectionCheck.VerifySeats(model.Section,parts,model.Mounts));
+            Assert.Contains($"S{seat.Surface} ",error.Message);
+        }
+    }
+
+    private static async Task SaveSection(Housing model,ClearanceCheck[] checks,string name)
+    {
+        var folder=Environment.GetEnvironmentVariable("STRAY_LIGHT_CAPTURE");
+        if(string.IsNullOrWhiteSpace(folder)) return;
+        Directory.CreateDirectory(folder);
+        await File.WriteAllTextAsync(Path.Combine(folder,name+".json"),LabOutput.Calculations(model,checks));
+        await File.WriteAllBytesAsync(Path.Combine(folder,name+".stl"),LabOutput.Stl(model.Parts));
+    }
+
     [Fact]
     public void RearSeatStopsAtGlassAndEveryBlankHasTwoContactCirclesAndARadialDatum()
     {
@@ -231,7 +332,7 @@ public sealed class StrayLightLabMountTests
     {
         var reader=new WorkbenchRuntime(Optic.CreateBlank());
         await reader.LoadAsync(SequentialExampleCatalog.Examples.Single(e=>e.Category=="Objectives" && e.Name==name).FilePath);
-        var m=new Housing(reader.CurrentOptic,new());
+        var m=new Housing(reader.CurrentOptic,new(Loading:Loading.Front));
         var d=Assert.Single(m.Diaphragms);
         var face=m.Section.Interfaces[d.Surface!.Value-1];
         Assert.Equal(ApertureMount.Plate,d.Mount);
@@ -247,13 +348,50 @@ public sealed class StrayLightLabMountTests
         Assert.Equal(2,seats.Length);
         Assert.Equal(seats[0].Z1,plate.Z0,9);
         Assert.Equal(seats[1].Z0,plate.Z1,9);
+        // Compare the two actual contact faces, not just the outside diameter.
+        Assert.True(m.BundleComplete);
+        Assert.Equal(0,m.BlockedRays);
+        Assert.True(d.ClampWidth>m.Settings.MountLand);
+        foreach(var (seat,z) in new[]{(seats[0],plate.Z0),(seats[1],plate.Z1)})
+        {
+            var faceRadii=seat.Profile.Where(p=>p.Z==z).Select(p=>p.R).Distinct().Order().ToArray();
+            Assert.Equal(2,faceRadii.Length);
+            Assert.Equal(d.ClampInnerRadius!.Value,faceRadii[0],10);
+            Assert.Equal(plate.MaxRadius,faceRadii[1],10);
+            Assert.Equal(d.ClampWidth!.Value,faceRadii[1]-faceRadii[0],10);
+            Assert.True(faceRadii[0]>plate.Profile.Where(p=>p.Z==z).Min(p=>p.R));
+            Assert.Contains(seat.Profile,p=>p.R==faceRadii[0] && Math.Abs(Math.Abs(p.Z-z)-m.Settings.MinimumWeb)<1e-8);
+        }
+        var checks=m.ScanIssue==null?ExternalScan.CheckClearance(m,4096):[];
+        await SaveSection(m,checks,name+"-stack");
         Assert.Equal(m.Gaps.Single(g=>g.Span==d.Support).Web,d.FrontWeb.Value+d.RearWeb.Value+d.Thickness,9);
         if(m.ScanIssue==null)
         {
             Assert.Equal(plate.Profile.Count-1,m.Surfaces.Values.Count(p=>p==plate));
             Assert.Contains(m.Scene.Objects,o=>o.Name.StartsWith(plate.Id+" /",StringComparison.Ordinal));
-            Assert.NotEmpty(ExternalScan.CheckClearance(m,128));
+            Assert.Equal(3,checks.Length);
+            Assert.All(checks,c=>Assert.Equal(0,c.Loss!.Value,10));
         }
+    }
+
+    [Fact]
+    public async Task ShortSpacerRetainsItsBoreAndReportsOnlyTheActualOverlap()
+    {
+        var reader=new WorkbenchRuntime(Optic.CreateBlank());
+        await reader.LoadAsync(SequentialExampleCatalog.Examples.Single(e=>e.RelativePath=="Objectives/Relay lens.zmx").FilePath);
+        var ordinary=Assert.Single(new Housing(reader.CurrentOptic,new()).Diaphragms);
+        double web=Math.Min(ordinary.FrontWeb!.Value,ordinary.RearWeb!.Value);
+        var limited=new Housing(reader.CurrentOptic,new(MinimumWeb:web));
+        var d=Assert.Single(limited.Diaphragms);
+        Assert.Equal(ApertureMount.Plate,d.Mount);
+        Assert.Equal(ordinary.Z,d.Z);
+        Assert.Equal(ordinary.Radius,d.Radius);
+        Assert.Equal(0,limited.BlockedRays);
+        var seats=limited.Parts.Where(p=>p.Kind==PartKind.Spacer && p.Support==d.Support).ToArray();
+        Assert.Equal(2,seats.Length);
+        double inner=seats.Max(p=>p.Profile.Where(v=>v.Z==d.FrontZ || v.Z==d.RearZ).Min(v=>v.R));
+        Assert.Equal(d.OuterRadius!.Value-inner,d.ClampWidth!.Value,10);
+        Assert.True(d.ClampWidth>0 && d.ClampWidth<ordinary.ClampWidth);
     }
 
     [Fact]

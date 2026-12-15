@@ -117,8 +117,18 @@ public sealed class StrayLightLabWindowTests
                 Assert.True(Find<Button>("stray-save").IsEnabled);
                 Assert.Equal(2,Find<ComboBox>("stray-format").SelectedIndex);
                 Capture("double-gauss");
+                tables.SelectedIndex=0;Tick();
+                var shoulder=w.Model!.Mounts[w.Model.FrontCount-1];
+                section.Inspect(shoulder.Front,shoulder.Back);
+                Capture("front-shoulder");
+                shoulder=w.Model.Mounts[w.Model.FrontCount];
+                section.Inspect(shoulder.Front,shoulder.Back);
+                Capture("rear-shoulder");
+                section.Fit();tables.SelectedIndex=3;Tick();
                 var stop=Assert.Single(w.Model!.Diaphragms);
                 Assert.Equal(ApertureMount.Plate,stop.Mount);
+                section.Inspect(stop);
+                Capture("stop-seats");
                 section.Inspect(stop);
                 Capture("stop-edge");
                 section.Fit();tables.SelectedIndex=4;Tick();

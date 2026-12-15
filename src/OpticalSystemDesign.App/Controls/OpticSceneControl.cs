@@ -264,7 +264,18 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         };
     }
 
-    public SceneDto? Scene { get; set; }
+    private SceneDto? _scene;
+    public SceneDto? Scene
+    {
+        get => _scene;
+        set
+        {
+            if (ReferenceEquals(_scene, value)) return;
+            _scene = value;
+            ClearObjectPicking();
+            InvalidateVisual();
+        }
+    }
 
     public IReadOnlyList<OpticSceneAnnotation2D> Annotations2D { get; set; } =
         Array.Empty<OpticSceneAnnotation2D>();
@@ -627,7 +638,13 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         RenderContent(context, includeFocus: true);
     }
 
-    internal void RenderImageContent(DrawingContext context) => RenderContent(context, includeFocus: false);
+    private bool _renderSceneForExport;
+    internal void RenderImageContent(DrawingContext context)
+    {
+        _renderSceneForExport = true;
+        try { RenderContent(context, includeFocus: false); }
+        finally { _renderSceneForExport = false; }
+    }
 
     internal void Render2DImageContent(DrawingContext context, Size size)
     {
@@ -656,6 +673,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
 
         if (ViewMode == OpticSceneViewMode.ThreeDimensional)
         {
+            if (!_renderSceneForExport) _meshPickingFrames.Clear();
             if (Scene.ThreeDimensional is not null)
             {
                 if (!DrawConfigurationRows(context, Scene.ThreeDimensional)
@@ -913,20 +931,14 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         var centerX = padding + (width / 2.0) + rowOffsetX;
         var centerY = padding + (height / 2.0) + rowOffsetY;
         var includeRayFit=IncludeRayPathsInObjectFit&&ShowRays;
-        var hasObjectGeometry=scene.Surfaces.Any(s=>s.RenderRole!=SceneSurfaceRenderRole.Source&&s.Faces.Any(f=>f.Points.Count>0));
-        // Escape tails indicate an unbounded direction, not a physical trace endpoint.
-        // Fit the complete finite path with the objects; source-only views also need a visible direction span.
-        var rayFitPoints=includeRayFit?scene.Rays.SelectMany(r=>hasObjectGeometry
-            ?r.Segments.Where(s=>s.SegmentType!=SceneRaySegmentType.Unspecified).SelectMany(s=>new[]{s.Start,s.End})
-            :r.Points):[];
-        var boundsPoints = FitObjectBounds ? scene.Surfaces.SelectMany(s => s.Faces.SelectMany(f => f.Points))
-            .Concat(rayFitPoints).ToArray() : [];
-        var xCenter = boundsPoints.Length == 0 ? 0 : (boundsPoints.Min(p => p.X) + boundsPoints.Max(p => p.X)) / 2;
-        var yCenter = boundsPoints.Length == 0 ? 0 : (boundsPoints.Min(p => p.Y) + boundsPoints.Max(p => p.Y)) / 2;
-        var zMin = boundsPoints.Length == 0 ? scene.ZMin : boundsPoints.Min(p => p.Z);
-        var zMax = boundsPoints.Length == 0 ? scene.ZMax : boundsPoints.Max(p => p.Z);
-        var xExtent = boundsPoints.Length == 0 ? scene.XExtent : Math.Max(1, (boundsPoints.Max(p => p.X) - boundsPoints.Min(p => p.X)) / 2);
-        var yExtent = boundsPoints.Length == 0 ? scene.YExtent : Math.Max(1, (boundsPoints.Max(p => p.Y) - boundsPoints.Min(p => p.Y)) / 2);
+        var geometryBounds = RetainedBounds(scene, FitObjectBounds, includeRayFit);
+        var boundsPoints = geometryBounds.Points;
+        var xCenter = geometryBounds.Center.X;
+        var yCenter = geometryBounds.Center.Y;
+        var zMin = geometryBounds.ZMin;
+        var zMax = geometryBounds.ZMax;
+        var xExtent = geometryBounds.XExtent;
+        var yExtent = geometryBounds.YExtent;
         var zSpan = Math.Max(1, zMax - zMin);
         var projectedWidth = zSpan + (xExtent * 1.4);
         var projectedHeight = (yExtent * 2.0 * VerticalStretch) + (xExtent * 1.4);
@@ -956,7 +968,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
             // Keep the fitted camera scale stable while orbiting; refit is explicit.
             scale = _objectFitScale;
         }
-        else if (!FitObjectBounds && scene.Surfaces.All(surface => surface.RenderRole == SceneSurfaceRenderRole.OpticalSurface)
+        else if (!FitObjectBounds && geometryBounds.OpticalOnly
                  && SequentialFit(scene, width, height) is { } fit)
         {
             xCenter = fit.Center.X;
@@ -986,6 +998,15 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
 
         var solidModelStyle = VisualStyle == OpticSceneVisualStyle.SolidModel;
         var opaqueModel = solidModelStyle && RenderMode == OpticSceneRenderMode.Solid;
+
+        if (!_renderSceneForExport && DrawRetainedMesh(context, scene, Project, Depth))
+        {
+            if (!solidModelStyle) DrawObjectTarget(context, Project(new(0, 0, scene.ZMin)));
+            DrawLocalFrames3D(context, scene.Surfaces, Project);
+            if (drawDecorations) DrawOrientationGizmo(context);
+            if (ShowScaleBar && drawDecorations) DrawScaleBar(context, scale * _viewport.Zoom, solidModelStyle);
+            return;
+        }
 
         context.DrawLine(
             solidModelStyle ? SolidAxisPen : AxisPen,

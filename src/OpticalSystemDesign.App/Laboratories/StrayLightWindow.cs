@@ -97,9 +97,10 @@ internal sealed partial class StrayLightWindow : Window
         Column(_parts,"Z₁ (mm)","Z0");Column(_parts,"Z₂ (mm)","Z1");
         Column(_parts,"最小内径 (mm)","MinId");Column(_parts,"最大外径 (mm)","MaxOd");
         Column(_parts,"遮挡样本数","Blocked");
-        Column(_mounts,"装入顺序","Name");Column(_mounts,"原外径 (mm)","Original");
-        Column(_mounts,"副本外径 (mm)","Diameter");Column(_mounts,"边厚 (mm)","Edge");
+        Column(_mounts,"装入顺序","Name");
         Column(_mounts,"前接触 R / Z","Front");Column(_mounts,"后接触 R / Z","Back");
+        Column(_mounts,"原外径 (mm)","Original");Column(_mounts,"副本外径 (mm)","Diameter");
+        Column(_mounts,"边厚 (mm)","Edge");
         Column(_mounts,"径向定位","Support");
         Column(_mounts,"筒孔直径","Bore");
         Column(_stations,"面号","Name");Column(_stations,"光束半径","Beam");Column(_stations,"原通光半径","Original");
@@ -112,8 +113,10 @@ internal sealed partial class StrayLightWindow : Window
         Column(_apertures,"面号","Name");Column(_apertures,"类型","Role");Column(_apertures,"安装方式","Mount");
         Column(_apertures,"通光直径","Diameter");Column(_apertures,"孔缘 Z","Z");Column(_apertures,"片厚","Thickness");
         Column(_apertures,"径向余量","Margin");Column(_apertures,"定位面","Support");
+        Column(_apertures,"夹持宽度","Clamp");
         Column(_apertures,"零件","Part");Column(_apertures,"光阑片外径","Outer");
         Column(_apertures,"前隔圈厚度","Front");Column(_apertures,"后隔圈厚度","Rear");
+        Column(_apertures,"光阑压圈","Retainer");
         Column(_rows,"θ (°)","Theta");Column(_rows,"φ (°)","Phi");Column(_rows,"PST","Pst");
         Column(_rows,"杂散光 (W)","StrayWatts");Column(_rows,"峰值 (W/m²)","PeakStray");
         Column(_rows,"机械 (W)","MechanicalWatts");Column(_rows,"鬼像 (W)","GhostWatts");
@@ -340,12 +343,13 @@ internal sealed partial class StrayLightWindow : Window
     {
         PartKind.Barrel=>"镜筒与定位肩",PartKind.Retainer=>"前压圈",PartKind.Spacer=>"隔圈",PartKind.RearRetainer=>"后压圈",
         PartKind.Hood=>"遮光罩",PartKind.Baffle=>"罩内挡光环",PartKind.Diaphragm=>"固定光阑片",
-        PartKind.GapBaffle=>"组间挡光环",_=>"定位套"
+        PartKind.GapBaffle=>"组间挡光环",PartKind.StopRetainer=>"光阑压圈",_=>"定位套"
     });
     internal static string ApertureName(Diaphragm d)=>Text(d.Mount switch
     {
         ApertureMount.Surface=>"镜面光阑",ApertureMount.Reference=>"光阑参考面",
         ApertureMount.Plate when d.Role==ApertureRole.GapBaffle=>"组间挡光环",
+        ApertureMount.Plate when d.RetainerNumber!=null=>"筒肩定位光阑片",
         ApertureMount.Plate=>"固定光阑片",
         _ when d.Role==ApertureRole.GapBaffle=>"一体式挡光环",_=>"一体式光阑"
     });
@@ -354,7 +358,8 @@ internal sealed partial class StrayLightWindow : Window
         if(Model is not {} m) return;
         var direction=m.Mounts.Count==0?"裸镜组":m.FrontCount==0?"像侧装入":m.FrontCount==m.Mounts.Count?"物侧装入":"双向装入";
         var field=m.FieldResolved?m.HalfField.ToString("G5"):"—";
-        _summary.Text=$"{m.Lens.Name}   ·   {Text("有效半视场 (°)")}  {field}   ·   {Text("入口直径")}  {2*m.EntryRadius:G5} mm   ·   {Text(direction)}"+
+        var entry=m.Parts.Count>0?Text("机械入口直径"):Text("入口直径");
+        _summary.Text=$"{m.Lens.Name}   ·   {Text("有效半视场 (°)")}  {field}   ·   {entry}  {2*m.EntryRadius:G5} mm   ·   {Text(direction)}"+
             Environment.NewLine+$"{Text("顺序光线遮挡")}  {m.BlockedRays} / {m.BundleRays}     {Text("光阑外")}  {m.OutsideStop}     {Text("无有效光束的视场波长组合")}  {m.MissingBundles}"+
             (m.Refit?"   ·   "+Text("副本口径已重估"):"");
         if(_clearance.Length>0)
@@ -369,7 +374,8 @@ internal sealed partial class StrayLightWindow : Window
             Mount=ApertureName(d),Diameter=d.Radius*2,d.Z,Thickness=d.Thickness>0?(double?)d.Thickness:null,
             Margin=d.RadialMargin is double margin && Math.Abs(margin)<1e-9?0:d.RadialMargin,d.Support,
             Part=d.PartNumber is int num?$"{num}  {PartName(m.Parts[num-1].Kind)}":"—",
-            Outer=d.OuterRadius*2,Front=d.FrontWeb,Rear=d.RearWeb}).ToArray();
+            Retainer=d.RetainerNumber is int ret?$"{ret}  {Text(d.InstalledFrom==Loading.Front?"物侧":"像侧")}":"—",
+            Clamp=d.ClampWidth,Outer=d.OuterRadius*2,Front=d.FrontWeb,Rear=d.RearWeb}).ToArray();
         string Features(HousingPart p)=>string.Concat(m.Diaphragms.Where(d=>d.PartNumber==p.Number && d.Mount==ApertureMount.Integral)
             .Select(d=>" · "+ApertureName(d)+(d.Surface is int n?$" S{n}":"")));
         _parts.ItemsSource=m.Parts.Select(p=>new { Name=$"{p.Number}  {PartName(p.Kind)}"+Features(p),p.Support,p.Z0,p.Z1,
@@ -377,11 +383,14 @@ internal sealed partial class StrayLightWindow : Window
         _gaps.ItemsSource=m.Gaps.Select(g=>
         {
             var plate=m.Diaphragms.FirstOrDefault(d=>d.Mount==ApertureMount.Plate && d.Support==g.Span);
-            return new {g.Span,Part=plate==null?PartName(g.Integral?PartKind.Barrel:PartKind.Spacer):Text("隔圈夹持"),
+            return new {g.Span,Part=plate==null?PartName(g.Integral?PartKind.Barrel:PartKind.Spacer):
+                    plate.RetainerNumber!=null?ApertureName(plate):Text("隔圈夹持"),
                 Distance=g.ContactDistance,Front=g.FrontRelief,Back=g.RearRelief,g.Web,
-                Reserve=(plate==null?g.Web:Math.Min(plate.FrontWeb!.Value,plate.RearWeb!.Value))-g.MinimumWeb};
+                Reserve=plate?.RetainerNumber!=null?(double?)null:
+                    (plate==null?g.Web:Math.Min(plate.FrontWeb!.Value,plate.RearWeb!.Value))-g.MinimumWeb};
         }).ToArray();
-        static string SeatText(Seat s)=>$"{s.Radius:F3} / {s.Z:F3}";
+        static string SeatText(Seat s)=>s.BearingWidth>0
+            ?$"{s.Inner:F3}–{s.Outer:F3} / {s.Z:F3}":$"{s.Radius:F3} / {s.Z:F3}";
         _stations.ItemsSource=m.Section.Interfaces.Select(f=>new {Name=$"S{f.SourceSurfaceNumber}"+(f.IsStop?" *":""),
             Beam=m.BundleRays>0?(double?)m.RayRadii[f.SourceSurfaceNumber]:null, Original=m.OriginalRadii[f.SourceSurfaceNumber],
             Clear=f.SemiDiameterMillimeters, Cap=f.Profile?.CapRadius,Blank=f.MechanicalSemiDiameterMillimeters,

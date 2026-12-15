@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="6620c746-7ac2-4687-b015-5dfa56ed53a0" name="allen@DESKTOP-SET3SNR 2026-12-15 22:00:39" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-15T22:00:39.9599700+08:00" queuing="2026-12-15T22:00:39.9599703+08:00" start="2026-12-15T22:00:31.8057125+08:00" finish="2026-12-15T22:00:41.8398750+08:00" />
+  <TestSettings name="default" id="7503187c-81fc-404c-97d3-0d6ea5054b85">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-15_22_00_39" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d7ba99a7-286b-4bb5-92e6-59d29d2d6fc2" testId="e9868188-723e-c5a8-de85-5bb065cf5917" testName="OpticalSystemDesign.Tests.SceneMeshRenderingTests.ConcaveFaceRetainsItsNotchAndBothWindingsHaveEqualArea" computerName="DESKTOP-SET3SNR" duration="00:00:00.0018910" startTime="2026-12-15T22:00:41.6958883+08:00" endTime="2026-12-15T22:00:41.6968428+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d7ba99a7-286b-4bb5-92e6-59d29d2d6fc2" />
+    <UnitTestResult executionId="e36b942e-5edb-4af2-8614-a71e9cc51347" testId="981ba1cc-2054-ad06-3f8a-b979c8f92d86" testName="OpticalSystemDesign.Tests.SceneMeshRenderingTests.NativeGpuDepthTransparencyAndRetainedUploads(angle: True)" computerName="DESKTOP-SET3SNR" duration="00:00:00.3788087" startTime="2026-12-15T22:00:38.4330630+08:00" endTime="2026-12-15T22:00:38.7836402+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e36b942e-5edb-4af2-8614-a71e9cc51347">
+      <Output>
+        <StdOut>Google Inc. (NVIDIA); ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1088); OpenGL ES 3.0 (ANGLE 2.1.1 git hash: 1c89805903c1)&#xD;
+20 camera changes reused the uploaded native buffers.&#xD;
+Native 1024x768: 20,000 triangles + 800 lines; median=2.443 ms/frame including synchronous full-image readback; repeated uploads=0.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="28015f75-1e5e-4c36-a661-93c945e472dc" testId="e8de4a7b-40ea-19d2-7909-3e331b007cfa" testName="OpticalSystemDesign.Tests.SceneMeshRenderingTests.OrbitReusesGeometryAndPickingIsDeferredUntilRequested" computerName="DESKTOP-SET3SNR" duration="00:00:00.5785212" startTime="2026-12-15T22:00:39.0523446+08:00" endTime="2026-12-15T22:00:39.6315699+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="28015f75-1e5e-4c36-a661-93c945e472dc" />
+    <UnitTestResult executionId="07dd455c-b845-47e5-9f74-ce7feac72bf4" testId="e2c82bb7-22e2-9b46-f957-0870bacb84a9" testName="OpticalSystemDesign.Tests.SceneMeshRenderingTests.EscapeTailDoesNotConsumeTheObjectsDepthPrecision" computerName="DESKTOP-SET3SNR" duration="00:00:00.0005182" startTime="2026-12-15T22:00:41.6969591+08:00" endTime="2026-12-15T22:00:41.6973973+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="07dd455c-b845-47e5-9f74-ce7feac72bf4" />
+    <UnitTestResult executionId="dcea5c42-6ad1-4fcf-8b82-4cdd80cb11bb" testId="89eacc3c-57eb-7e9e-51f8-33e143ee9643" testName="OpticalSystemDesign.Tests.SceneMeshRenderingTests.NativeGpuDepthTransparencyAndRetainedUploads(angle: False)" computerName="DESKTOP-SET3SNR" duration="00:00:00.2674615" startTime="2026-12-15T22:00:38.7904137+08:00" endTime="2026-12-15T22:00:39.0511859+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dcea5c42-6ad1-4fcf-8b82-4cdd80cb11bb">
+      <Output>
+        <StdOut>NVIDIA Corporation; NVIDIA GeForce RTX 4060/PCIe/SSE2; 3.2.0 NVIDIA 610.88&#xD;
+20 camera changes reused the uploaded native buffers.&#xD;
+Native 1024x768: 20,000 triangles + 800 lines; median=2.420 ms/frame including synchronous full-image readback; repeated uploads=0.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="345787fb-4b9e-4578-ae7b-68e4f00314d5" testId="6e4f661f-3930-82ce-4220-3cb90b9120b1" testName="OpticalSystemDesign.Tests.SceneMeshRenderingTests.NativeLensMeshesRenderAllModesWithoutChangingSourceOrCamera" computerName="DESKTOP-SET3SNR" duration="00:00:02.0619964" startTime="2026-12-15T22:00:39.6322875+08:00" endTime="2026-12-15T22:00:41.6948624+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="345787fb-4b9e-4578-ae7b-68e4f00314d5">
+      <Output>
+        <StdOut>Zoom lens-Solid: triangles=60480; lines=346; visible pixels=72470&#xD;
+Zoom lens-Wireframe: triangles=1984; lines=2298; visible pixels=29069&#xD;
+Zoom lens-Transparent: triangles=33215; lines=812; visible pixels=61801&#xD;
+Binocular_System-Solid: triangles=34896; lines=730; visible pixels=21101&#xD;
+Binocular_System-Wireframe: triangles=1984; lines=1950; visible pixels=13329&#xD;
+Binocular_System-Transparent: triangles=8662; lines=462; visible pixels=9652</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.SceneMeshRenderingTests.EscapeTailDoesNotConsumeTheObjectsDepthPrecision" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e2c82bb7-22e2-9b46-f957-0870bacb84a9">
+      <Execution id="07dd455c-b845-47e5-9f74-ce7feac72bf4" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SceneMeshRenderingTests" name="EscapeTailDoesNotConsumeTheObjectsDepthPrecision" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SceneMeshRenderingTests.NativeLensMeshesRenderAllModesWithoutChangingSourceOrCamera" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6e4f661f-3930-82ce-4220-3cb90b9120b1">
+      <Execution id="345787fb-4b9e-4578-ae7b-68e4f00314d5" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SceneMeshRenderingTests" name="NativeLensMeshesRenderAllModesWithoutChangingSourceOrCamera" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SceneMeshRenderingTests.NativeGpuDepthTransparencyAndRetainedUploads(angle: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="981ba1cc-2054-ad06-3f8a-b979c8f92d86">
+      <Execution id="e36b942e-5edb-4af2-8614-a71e9cc51347" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SceneMeshRenderingTests" name="NativeGpuDepthTransparencyAndRetainedUploads" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SceneMeshRenderingTests.OrbitReusesGeometryAndPickingIsDeferredUntilRequested" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e8de4a7b-40ea-19d2-7909-3e331b007cfa">
+      <Execution id="28015f75-1e5e-4c36-a661-93c945e472dc" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SceneMeshRenderingTests" name="OrbitReusesGeometryAndPickingIsDeferredUntilRequested" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SceneMeshRenderingTests.ConcaveFaceRetainsItsNotchAndBothWindingsHaveEqualArea" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="e9868188-723e-c5a8-de85-5bb065cf5917">
+      <Execution id="d7ba99a7-286b-4bb5-92e6-59d29d2d6fc2" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SceneMeshRenderingTests" name="ConcaveFaceRetainsItsNotchAndBothWindingsHaveEqualArea" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.SceneMeshRenderingTests.NativeGpuDepthTransparencyAndRetainedUploads(angle: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="89eacc3c-57eb-7e9e-51f8-33e143ee9643">
+      <Execution id="dcea5c42-6ad1-4fcf-8b82-4cdd80cb11bb" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.SceneMeshRenderingTests" name="NativeGpuDepthTransparencyAndRetainedUploads" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="e9868188-723e-c5a8-de85-5bb065cf5917" executionId="d7ba99a7-286b-4bb5-92e6-59d29d2d6fc2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="981ba1cc-2054-ad06-3f8a-b979c8f92d86" executionId="e36b942e-5edb-4af2-8614-a71e9cc51347" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e8de4a7b-40ea-19d2-7909-3e331b007cfa" executionId="28015f75-1e5e-4c36-a661-93c945e472dc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2c82bb7-22e2-9b46-f957-0870bacb84a9" executionId="07dd455c-b845-47e5-9f74-ce7feac72bf4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="89eacc3c-57eb-7e9e-51f8-33e143ee9643" executionId="dcea5c42-6ad1-4fcf-8b82-4cdd80cb11bb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6e4f661f-3930-82ce-4220-3cb90b9120b1" executionId="345787fb-4b9e-4578-ae7b-68e4f00314d5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.32]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.21]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:06.24]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:09.55]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
