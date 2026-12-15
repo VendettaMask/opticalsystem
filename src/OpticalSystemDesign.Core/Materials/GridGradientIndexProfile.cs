@@ -8,6 +8,7 @@ namespace OpticalSystemDesign.Core.Materials;
 public sealed class GridGradientIndexProfile : ISpatialRefractiveIndex
 {
     private readonly object _cacheGate = new();
+    private readonly bool _wavelengthIndependent;
     // Publish complete immutable wavelength tables. Rays can share the spline
     // and its lazy derivatives without taking a monitor at every RK stage.
     private (double Wave, SplineField Field)[] _fields = [];
@@ -22,6 +23,12 @@ public sealed class GridGradientIndexProfile : ISpatialRefractiveIndex
         if (values.Where((_, i) => i % 11 >= 7).Any(v => v != 0)) throw new NotSupportedException("Schott grid coefficients beyond C6 are undefined.");
         Nx = nx; Ny = ny; Nz = nz; Origin = origin; Spacing = spacing;
         Values = Array.AsReadOnly(values.ToArray()); SourceName = sourceName; SourceSha256 = sourceSha256;
+        // n0 and C1 may vary with position. Only C2 through C6 multiply
+        // wavelength-dependent powers, and even one nonzero node matters.
+        _wavelengthIndependent = true;
+        for (var offset = 0; offset < Values.Count && _wavelengthIndependent; offset += 11)
+            for (var c = 2; c <= 6; c++)
+                if (Values[offset + c] != 0) { _wavelengthIndependent = false; break; }
     }
     public int Nx { get; }
     public int Ny { get; }
@@ -43,16 +50,25 @@ public sealed class GridGradientIndexProfile : ISpatialRefractiveIndex
             foreach (var item in _fields)
                 if (item.Wave == wavelength) return item.Field;
             var lambda2 = wavelength * wavelength * 1e-6;
-            var powers = new[] { 1d, lambda2, 1 / lambda2, 1 / (lambda2 * lambda2), 1 / Math.Pow(lambda2, 3), 1 / Math.Pow(lambda2, 4) };
-            var indices = new double[Nx * Ny * Nz];
-            for (var i = 0; i < indices.Length; i++)
+            ReadOnlySpan<double> powers = [1d, lambda2, 1 / lambda2, 1 / (lambda2 * lambda2), 1 / Math.Pow(lambda2, 3), 1 / Math.Pow(lambda2, 4)];
+            // Keep the original domain rejection even for 0 * nonfinite.
+            foreach (var power in powers)
+                if (!double.IsFinite(power)) throw new SpatialIndexDomainException("Invalid Schott grid dispersion.");
+            SplineField field;
+            if (_wavelengthIndependent && _fields.Length != 0)
+                field = _fields[0].Field;
+            else
             {
-                var square = 0d; for (var c = 0; c < 6; c++) square += Values[11 * i + c + 1] * powers[c];
-                if (!double.IsFinite(square) || square < 0) throw new SpatialIndexDomainException("Invalid Schott grid dispersion.");
-                indices[i] = Values[11 * i] + Math.Sqrt(square);
-                SpatialIndexValidation.Sample(indices[i], Vector3D.Zero);
+                var indices = new double[Nx * Ny * Nz];
+                for (var i = 0; i < indices.Length; i++)
+                {
+                    var square = 0d; for (var c = 0; c < 6; c++) square += Values[11 * i + c + 1] * powers[c];
+                    if (!double.IsFinite(square) || square < 0) throw new SpatialIndexDomainException("Invalid Schott grid dispersion.");
+                    indices[i] = Values[11 * i] + Math.Sqrt(square);
+                    SpatialIndexValidation.Sample(indices[i], Vector3D.Zero);
+                }
+                field = new SplineField(this, indices);
             }
-            var field = new SplineField(this, indices);
             var updated = new (double Wave, SplineField Field)[Math.Min(4, _fields.Length + 1)];
             updated[0] = (wavelength, field);
             Array.Copy(_fields, 0, updated, 1, updated.Length - 1);
@@ -155,12 +171,14 @@ public sealed class GridGradientIndexProfile : ISpatialRefractiveIndex
                 var count = axis == 0 ? grid.Nx : axis == 1 ? grid.Ny : grid.Nz;
                 var stride = axis == 0 ? grid.Ny * grid.Nz : axis == 1 ? grid.Nz : 1;
                 var h = axis == 0 ? grid.Spacing.X : axis == 1 ? grid.Spacing.Y : grid.Spacing.Z;
+                // The two natural endpoints stay zero. Every interior element
+                // is overwritten before use on the next line of this axis.
                 var values = new double[count];
+                var m = new double[count]; var upper = new double[count]; var rhs = new double[count];
                 for (var start = 0; start < nodes.Length; start++)
                 {
                     if (start / stride % count != 0) continue;
                     for (var i = 0; i < count; i++) values[i] = derivatives[start + i * stride][source];
-                    var m = new double[count]; var upper = new double[count]; var rhs = new double[count];
                     for (var i = 1; i < count - 1; i++)
                     {
                         var d = 4 - upper[i - 1]; upper[i] = 1 / d;
@@ -349,15 +367,22 @@ public sealed class GridGradientIndexProfile : ISpatialRefractiveIndex
             for (var a = 0; a < 4; a++, n += g.Ny * g.Nz)
             {
                 var weights = vx[a] * vy;
-                for (var b = 0; b < 4; b++)
-                {
-                    var index = n + b * g.Nz;
-                    value += weights[b] * (nodes[index][0] * z0 + nodes[index][4] * z1);
-                    value += weights[b] * (nodes[index + 1][0] * z2 + nodes[index + 1][4] * z3);
-                }
+                value = AddPair(value, nodes, n, weights[0], z0, z1, z2, z3);
+                value = AddPair(value, nodes, n + g.Nz, weights[1], z0, z1, z2, z3);
+                value = AddPair(value, nodes, n + 2 * g.Nz, weights[2], z0, z1, z2, z3);
+                value = AddPair(value, nodes, n + 3 * g.Nz, weights[3], z0, z1, z2, z3);
             }
             return value;
         }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        private static double AddPair(double value, Node[] nodes, int i, double weight, double z0, double z1, double z2, double z3)
+        {
+            value += weight * (nodes[i][0] * z0 + nodes[i][4] * z1);
+            value += weight * (nodes[i + 1][0] * z2 + nodes[i + 1][4] * z3);
+            return value;
+        }
+
         private static int QueryWindow(double position, double origin, double spacing, int count) =>
             // The signed coordinate bucket and integer origin are separate.
             // Combining them before floor changes even and shifted grids.

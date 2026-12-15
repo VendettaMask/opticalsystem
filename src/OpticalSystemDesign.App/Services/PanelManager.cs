@@ -35,6 +35,7 @@ public sealed partial class PanelManager : IDisposable
     private long _restoreGeneration;
     private bool _restoring;
     private bool _initialized;
+    private int _pendingDocumentOpens;
     private bool _disposed;
     private (string? Path, WorkspaceSession Session)? _pendingViewerSession;
 
@@ -97,6 +98,7 @@ public sealed partial class PanelManager : IDisposable
         // The sequential constructor already created the two initial documents.
         // Do not instantiate analysis/3D pages from the previous session at startup.
         if (_application.Modes.CurrentMode != OpticalWorkbenchMode.Sequential
+            || !Factory.OpenDocuments().Any(document => document.Id == WorkspaceDockFactory.LensDocumentId)
             || SequentialExampleWorkspace.ForDocument(_application.Documents.CurrentPath) is not null)
         {
             await RestoreCurrentSessionAsync(cancellationToken);
@@ -496,6 +498,18 @@ public sealed partial class PanelManager : IDisposable
     public Task RestoreCurrentSessionAsync(CancellationToken cancellationToken = default) =>
         _runWorkspaceLoad(() => RestoreCurrentSessionCoreAsync(cancellationToken));
 
+    internal async Task OpenDocumentAsync(Func<Task> open, Action selectMode)
+    {
+        // FileSwitched is raised during the read, before the UI can select the
+        // incoming mode. Restoring then could reject the new file's saved layout.
+        Interlocked.Increment(ref _pendingDocumentOpens);
+        try { await open(); }
+        finally { Interlocked.Decrement(ref _pendingDocumentOpens); }
+        if (_disposed) return;
+        selectMode();
+        if (_initialized) await RestoreCurrentSessionCoreAsync(default);
+    }
+
     private async Task RestoreCurrentSessionCoreAsync(CancellationToken cancellationToken)
     {
         var generation = Interlocked.Increment(ref _restoreGeneration);
@@ -531,7 +545,11 @@ public sealed partial class PanelManager : IDisposable
                     _sessionStore.Quarantine(path);
                 }
 
-                if (path is not null)
+                if (path is null)
+                {
+                    ResetLayout();
+                }
+                else
                 {
                     session = await _sessionStore.LoadAsync(null, cancellationToken);
                     if (_disposed || generation != Interlocked.Read(ref _restoreGeneration))
@@ -948,7 +966,7 @@ public sealed partial class PanelManager : IDisposable
 
     private void OnWorkspaceChanged(object? sender, WorkspaceChangedEventArgs args)
     {
-        if (_initialized && args.FileSwitched)
+        if (_initialized && args.FileSwitched && Volatile.Read(ref _pendingDocumentOpens) == 0)
         {
             Dispatcher.UIThread.Post(RestoreAfterFileSwitchAsync);
         }

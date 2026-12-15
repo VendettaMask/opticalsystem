@@ -1,5 +1,7 @@
 using OpticalSystemDesign.Core.Interactions;
+using OpticalSystemDesign.Core.Materials;
 using OpticalSystemDesign.Core.Raytrace;
+using OpticalSystemDesign.Core.Services;
 
 namespace OpticalSystemDesign.Core.NonSequential;
 
@@ -10,6 +12,13 @@ public sealed record NonSequentialDetectorPowerComparison(Guid DetectorId,
     double PhysicalPowerWatts, double ComparisonPowerWatts,
     IReadOnlyDictionary<int, IReadOnlyList<double>> PhysicalPixelsByWavelength,
     IReadOnlyDictionary<int, IReadOnlyList<double>> ComparisonPixelsByWavelength);
+
+public sealed record NonSequentialPixelPowerComparison(int WavelengthNumber, int PixelNumber,
+    double PhysicalPowerWatts, double ComparisonPowerWatts);
+
+public sealed record NonSequentialBranchPowerComparison(long BranchId, double WavelengthNanometers,
+    IReadOnlyList<NonSequentialSegmentPowerComparison> Segments, Guid DetectorId,
+    double PhysicalPowerWatts, double ComparisonPowerWatts, IReadOnlyList<NonSequentialPixelPowerComparison> Pixels);
 
 /// <summary>
 /// Diagnostic replay only. Physical values are the original scalar flux. Comparison values
@@ -26,19 +35,72 @@ public sealed record NonSequentialPowerComparison(
     /// ending on absorbing detectors are supported. No measured data enters this calculation.
     /// </summary>
     public static NonSequentialPowerComparison Replay(NonSequentialDocument document,
-        NonSequentialDocumentTraceResult trace)
+        NonSequentialDocumentTraceResult trace) => Replay(document, trace, null);
+
+    /// <summary>Supply the current registry when the scene uses application-specific materials.</summary>
+    public static NonSequentialPowerComparison Replay(NonSequentialDocument document,
+        NonSequentialDocumentTraceResult trace, MaterialRegistry? materials)
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(trace);
-        if (!document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection)
-            throw new NotSupportedException("功率对照需要偏振追迹和非相干探测。");
+        ValidateMode(document, trace.EffectiveSplittingMode);
         if (trace.Branches.Count == 0 || trace.Branches.Count != trace.TotalBranchCount
             || trace.MatchedBranchCount != trace.TotalBranchCount || trace.TotalSegmentCount != trace.SegmentCount)
             throw new InvalidDataException("功率对照需要完整保留每条光线与所有光段。");
+        if (trace.ReplaySceneHash is null || trace.ReplaySceneHash != NonSequentialSceneHasher.Compute(document, materials))
+            throw new InvalidOperationException("追迹结果与当前场景或材料不一致，请重新追迹后再对照。");
 
+        return Compare(document, trace.Branches, trace.Detectors, null);
+    }
+
+    private static void ValidateMode(NonSequentialDocument document, NonSequentialSplittingMode? mode)
+    {
+        if (!document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection)
+            throw new NotSupportedException("功率对照需要偏振追迹和非相干探测。");
+        if (mode is not (NonSequentialSplittingMode.None or NonSequentialSplittingMode.FullFresnel))
+            throw new NotSupportedException("功率对照不支持随机选支或未知的分光模式。");
+    }
+
+    public static NonSequentialBranchPowerComparison ReadBranch(NonSequentialDocument document,
+        MaterialRegistry materials, NonSequentialRayDatabaseReader reader, NonSequentialBranchIndex index,
+        long branchId, CancellationToken cancellationToken = default)
+    {
+        using var scope = ComputationCancellation.Push(cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
+        if (reader.IsStale(document, materials))
+            throw new InvalidOperationException("光线数据库与当前场景不一致，请重新追迹后再对照。");
+        ValidateMode(document, reader.Header.SplittingMode);
+        var branch = reader.ReadBranchById(branchId, index, cancellationToken)
+            ?? throw new KeyNotFoundException("光线数据库中没有该分支。");
+        if (branch.Segments.LastOrDefault()?.ObjectId is not { } detectorId ||
+            !document.TryFindObject(detectorId, out var detector) || !detector.Enabled ||
+            detector.Parameters is not DetectorRectangleParameters { Absorb: true, PsfWavelengthNumber: 0 })
+            throw new NotSupportedException("末段必须到达非 PSF 的吸收型探测器。");
+        var frames = NonSequentialDetectorReconstruction.Reconstruct(document, [branch],
+            cancellationToken: cancellationToken, detectorId: detectorId);
+        var report = Compare(document, [branch], frames, detectorId);
+        var frame = report.Detectors.Single();
+        var pixels = new List<NonSequentialPixelPowerComparison>();
+        foreach (var (wave, values) in frame.PhysicalPixelsByWavelength.OrderBy(p => p.Key))
+        {
+            var comparison = frame.ComparisonPixelsByWavelength[wave];
+            foreach (var i in NonSequentialSparseDetector.OccupiedIndices(values))
+            {
+                if ((i & 4095) == 0) cancellationToken.ThrowIfCancellationRequested();
+                if (values[i] != 0 || comparison[i] != 0) pixels.Add(new(wave, i + 1, values[i], comparison[i]));
+            }
+        }
+        cancellationToken.ThrowIfCancellationRequested();
+        return new(branch.Id, branch.WavelengthNanometers, report.Segments, detectorId, frame.PhysicalPowerWatts,
+            frame.ComparisonPowerWatts, pixels.AsReadOnly());
+    }
+
+    private static NonSequentialPowerComparison Compare(NonSequentialDocument document,
+        IReadOnlyList<NonSequentialRayBranch> branches, IReadOnlyList<NonSequentialDetectorFrame> physical, Guid? detectorId)
+    {
         var segments = new List<NonSequentialSegmentPowerComparison>();
-        var comparison = new NonSequentialDetectorCollector(document, collectMoments: false);
-        foreach (var branch in trace.Branches)
+        var comparison = new NonSequentialDetectorCollector(document, detectorId: detectorId, collectMoments: false);
+        foreach (var branch in branches)
         {
             if (branch.Level != 0 || branch.ParentId is not null || branch.Segments.Count == 0
                 || branch.TerminationReason != NonSequentialTerminationReason.DetectorHit)
@@ -46,6 +108,7 @@ public sealed record NonSequentialPowerComparison(
             var cumulative = 1d;
             for (var i = 0; i < branch.Segments.Count; i++)
             {
+                ComputationCancellation.ThrowIfCancellationRequested();
                 var segment = branch.Segments[i];
                 if (segment.BranchId != branch.Id || segment.ObjectId is not { } id
                     || !document.TryFindObject(id, out var item) || segment.IncidentField is not { } field
@@ -87,9 +150,9 @@ public sealed record NonSequentialPowerComparison(
             }
         }
         var frames = comparison.Snapshot().ToDictionary(f => f.DetectorId);
-        if (frames.Count != trace.Detectors.Count || trace.Detectors.Any(d => !frames.ContainsKey(d.DetectorId)))
+        if (frames.Count != physical.Count || physical.Any(d => !frames.ContainsKey(d.DetectorId)))
             throw new InvalidDataException("探测器与追迹结果不匹配。");
-        var detectors = trace.Detectors.Select(frame =>
+        var detectors = physical.Select(frame =>
         {
             var replay = frames[frame.DetectorId];
             return new NonSequentialDetectorPowerComparison(frame.DetectorId, frame.TotalPowerWatts,

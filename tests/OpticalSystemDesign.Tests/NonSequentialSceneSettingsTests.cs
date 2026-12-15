@@ -1,9 +1,12 @@
 using System.Collections;
+using System.Globalization;
 using System.Text.Json;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -111,9 +114,19 @@ public sealed class NonSequentialSceneSettingsTests
             {
                 window.Show(); window.SetRenderScaling(scale); Tick(window);
                 T Find<T>(string name) where T : Control => panel.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
-                Assert.Equal(5, app.NonSequential.GetDocument().Objects.Count);
+                var document = app.NonSequential.GetDocument();
+                Assert.Equal(5, document.Objects.Count);
+                var source = Assert.IsType<Dto.SourceEllipseParameters>(document.Objects[0].Parameters);
+                var spectrum = source.Physics!.Spectrum!;
+                Assert.Equal(20, spectrum.Count);
+                Assert.Equal(440, spectrum[0].Nanometers);
+                Assert.Equal(640, spectrum[^1].Nanometers);
+                Assert.Equal(21, document.Wavelengths.Count);
+                Assert.Equal(550, Assert.Single(document.Wavelengths, w => w.IsPrimary).Nanometers);
+                Assert.True(document.Wavelengths[0].IsPrimary);
+                Assert.Equal(spectrum.Select(b => (b.Nanometers, b.RelativePower)),
+                    document.Wavelengths.Skip(1).Select(w => (w.Nanometers, w.Weight)));
                 var grid = Find<DataGrid>("nsc-scene-wavelengths");
-                var rows = ((IEnumerable)grid.ItemsSource!).Cast<object>().ToArray(); Assert.Equal(44, rows.Length);
                 Assert.False(Find<Button>("nsc-scene-apply").IsEnabled);
                 Assert.DoesNotContain(panel.GetVisualDescendants().OfType<TextBlock>(), t => t.Text?.Contains("切换模式不会修改顺序处方") == true);
                 foreach (var name in new[] { "nsc-scene-name", "nsc-scene-ambient", "nsc-scene-wavelengths", "nsc-scene-segments", "nsc-scene-polarized" })
@@ -127,9 +140,44 @@ public sealed class NonSequentialSceneSettingsTests
                 var apply = Find<Button>("nsc-scene-apply"); var at = apply.TranslatePoint(default, window)!.Value;
                 Assert.InRange(at.Y + apply.Bounds.Height, 0, window.Bounds.Height);
                 Capture(window, theme + (width < 300 ? "-narrow" : "") + "-sidebar", scale);
-                grid.ScrollIntoView(rows[^1], null); Tick(window);
-                Assert.Contains(grid.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == "44");
+                CheckGrid(document.Wavelengths);
+                Capture(window, theme + (width < 300 ? "-narrow" : "") + "-spectrum-end", scale);
+
+                var extended = document.Wavelengths.Concat(Enumerable.Range(21, 23)
+                    .Select(i => new Dto.NonSequentialWavelengthDto(i, $"W{i + 1}", 650 + i, 1, false))).ToArray();
+                Assert.Equal(44, extended.Length);
+                app.NonSequential.UpdateWavelengths(extended); Tick(window);
+                CheckGrid(extended);
                 Capture(window, theme + (width < 300 ? "-narrow" : "") + "-wavelength-end", scale);
+
+                void CheckGrid(IReadOnlyList<Dto.NonSequentialWavelengthDto> expected)
+                {
+                    var rows = ((IEnumerable)grid.ItemsSource!).Cast<object>().ToArray();
+                    Assert.Equal(expected.Count, rows.Length);
+                    for (var i = 0; i < rows.Length; i++)
+                    {
+                        grid.ScrollIntoView(rows[i], null); Tick(window);
+                        var row = grid.GetVisualDescendants().OfType<DataGridRow>()
+                            .Single(r => r.IsEffectivelyVisible && ReferenceEquals(r.DataContext, rows[i]));
+                        Assert.Equal(expected[i].IsPrimary, Assert.IsType<RadioButton>(grid.Columns[0].GetCellContent(row)).IsChecked);
+                        Assert.Equal((i + 1).ToString(CultureInfo.InvariantCulture), Assert.IsType<TextBlock>(grid.Columns[1].GetCellContent(row)).Text);
+                        Assert.Equal(expected[i].Nanometers.ToString("G8", CultureInfo.InvariantCulture), Assert.IsType<TextBlock>(grid.Columns[2].GetCellContent(row)).Text);
+                        Assert.Equal(expected[i].Weight.ToString("G8", CultureInfo.InvariantCulture), Assert.IsType<TextBlock>(grid.Columns[3].GetCellContent(row)).Text);
+                        var horizontal = VisibleBar(Orientation.Horizontal);
+                        var bottom = horizontal?.TranslatePoint(default, grid)?.Y ?? grid.Bounds.Height;
+                        var top = row.TranslatePoint(default, grid)!.Value.Y;
+                        Assert.InRange(top, grid.ColumnHeaderHeight - 1, bottom - row.Bounds.Height + 1);
+                    }
+                    grid.ScrollIntoView(rows[^1], grid.Columns[3]); Tick(window);
+                    var weight = grid.Columns[3].GetCellContent(rows[^1])!.FindAncestorOfType<DataGridCell>()!;
+                    var right = VisibleBar(Orientation.Vertical)?.TranslatePoint(default, grid)?.X ?? grid.Bounds.Width;
+                    Assert.InRange(weight.TranslatePoint(default, grid)!.Value.X, -1, right - weight.Bounds.Width + 1);
+                    grid.ScrollIntoView(rows[^1], grid.Columns[0]); Tick(window);
+                    Assert.False(apply.IsEnabled);
+
+                    ScrollBar? VisibleBar(Orientation orientation) => grid.GetVisualDescendants().OfType<ScrollBar>()
+                        .SingleOrDefault(b => b.Orientation == orientation && b.IsEffectivelyVisible);
+                }
             }
             finally { window.Close(); factory.DisposeContent(); ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light"); UiLocalization.Apply(previous); }
         }, CancellationToken.None);

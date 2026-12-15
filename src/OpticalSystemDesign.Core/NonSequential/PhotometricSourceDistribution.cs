@@ -73,6 +73,13 @@ public sealed class PhotometricSourceDistribution
                 copies = _horizontal[0] == 0 ? 2 : 1;
             }
             var max = _values.Max();
+            var exponent = Math.ILogB(max);
+            if (exponent is > 1022 or < -1022)
+            {
+                for (int i = 0; i < _values.Length; i++)
+                    _values[i] = Math.ScaleB(_values[i], -exponent);
+                max = Math.ScaleB(max, -exponent);
+            }
             // In a measured type-A table the horizontal angle is the marginal
             // and the vertical angle its conditional. A point at a pole alone
             // has zero sampled solid angle; retain continuous cell integration
@@ -87,15 +94,17 @@ public sealed class PhotometricSourceDistribution
                     var h0 = nh == 1 ? 0 : _horizontal[h];
                     var h1 = nh == 1 ? 2 * Math.PI : _horizontal[h + 1];
                     var j = Math.Min(h + 1, nh - 1);
-                    var ceiling = Math.Max(Math.Max(Value(h, v), Value(h, v + 1)), Math.Max(Value(j, v), Value(j, v + 1))) / max;
+                    var ceiling = Math.Max(Math.Max(Value(h, v), Value(h, v + 1)), Math.Max(Value(j, v), Value(j, v + 1)));
                     if (ceiling == 0) continue;
 
                     var left = (Value(h, v) + Value(j, v)) / (2 * max);
                     var right = (Value(h, v + 1) + Value(j, v + 1)) / (2 * max);
-                    _total += copies * (h1 - h0) * Integral(_vertical[v], _vertical[v + 1], left, right);
-                    _cells.Add(new(h, v, h0, h1, ceiling * max, copies, _total));
+                    var mass = copies * (h1 - h0) * Integral(_vertical[v], _vertical[v + 1], left, right);
+                    if (mass <= 0 || _total + mass == _total) continue;
+                    _total += mass;
+                    _cells.Add(new(h, v, h0, h1, ceiling, copies, _total));
                 }
-            if (_total <= 0) throw new InvalidDataException("IES 未定义有效出射立体角。");
+            if (!double.IsFinite(_total) || _total <= 0) throw new InvalidDataException("IES 未定义有效出射立体角。");
         }
 
         private double Value(int h, int v) => _values[h * _vertical.Length + v];
@@ -134,9 +143,10 @@ public sealed class PhotometricSourceDistribution
             var right = (Value(c.H, c.V + 1) + Value(next, c.V + 1)) / (2 * c.Ceiling);
             var mass = random.NextDouble() * Integral(va, vb, left, right);
             double lower = va, upper = vb;
-            for (int iteration = 0; iteration < 54 && upper - lower > 2e-16; iteration++)
+            for (int iteration = 0; iteration < 54; iteration++)
             {
                 var middle = (lower + upper) / 2;
+                if (middle == lower || middle == upper) break;
                 var end = left + (right - left) * (middle - va) / (vb - va);
                 if (Integral(va, middle, left, end) < mass) lower = middle; else upper = middle;
             }

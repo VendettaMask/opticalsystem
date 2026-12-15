@@ -35,6 +35,25 @@ public sealed class NonSequentialWavelengthShiftTests
         return target;
     }
 
+    [Fact]
+    public void PortableCoatingCatalogIsResolvedWithoutReadingRayFilesAndLocalDataTakesPrecedence()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        var original = MakeFixture(files);
+        var directory = Directory.CreateDirectory(files.Path("Samples/Nested"));
+        var input = Path.Combine(directory.FullName, "portable.zmx");
+        File.Copy(original, input);
+        var coatings = Directory.CreateDirectory(files.Path("Coatings"));
+        var rays = Directory.CreateDirectory(files.Path("Samples/Objects/Sources/Source Files"));
+        File.WriteAllText(Path.Combine(rays.FullName, "COATING.DAT"), "COAT UNKNOWN");
+        File.WriteAllText(files.Path("COATING.DAT"), "COAT UNKNOWN");
+        File.WriteAllText(Path.Combine(coatings.FullName, "coating.dat"), Table);
+        var loaded = ZemaxNonSequentialReader.Read(input);
+        Assert.True(loaded.CanApply, string.Join('\n', loaded.Diagnostics));
+        File.WriteAllText(Path.Combine(directory.FullName, "COATING.DAT"), "COAT UNKNOWN");
+        Assert.False(ZemaxNonSequentialReader.Read(input).CanApply);
+    }
+
     [Theory]
     [InlineData(NonSequentialBulkScatterMode.Many)]
     [InlineData(NonSequentialBulkScatterMode.Once)]

@@ -15,6 +15,24 @@ public sealed partial class OpticalSurface
 {
     private static readonly PlaneGeometry GridReferencePlane = new();
 
+    internal Vector3D LocalTraceOrigin(Vector3D origin, Vector3D localDirection)
+    {
+        var point = CoordinateSystem.ToLocalPoint(origin);
+        if (Number != 0 || Geometry is not PlaneGeometry || point.Z == 0 ||
+            (CoordinateSystem.RotationXDegrees == 0 && CoordinateSystem.RotationYDegrees == 0))
+            return point;
+
+        // A point launched on a rotated object plane may round to either side
+        // when converted back to local coordinates. Bound the actual travel
+        // along the unit ray, so a grazing ray cannot skip a real segment.
+        var vertex = CoordinateSystem.Origin;
+        var scale = Math.Max(1, Math.Max(Math.Max(Math.Abs(point.X), Math.Abs(point.Y)),
+            Math.Max(Math.Abs(vertex.X), Math.Max(Math.Abs(vertex.Y), Math.Abs(vertex.Z)))));
+        var roundoff = 16 * 2.2204460492503131e-16 * scale;
+        return Math.Abs(point.Z) <= roundoff * Math.Abs(localDirection.Z)
+            ? new Vector3D(point.X, point.Y, 0) : point;
+    }
+
     // A coplanar Grid Sag display surface in unchanged air can report a
     // vertex-plane sample outside its measured patch. The sag geometry itself
     // stays bounded, including when used for a refracting or reflecting face.
@@ -124,8 +142,8 @@ public sealed partial class OpticalSurface
         else
         {
             refractiveIndexBefore = materialBefore.RefractiveIndex(ray.WavelengthNanometers);
-            var localOrigin = CoordinateSystem.ToLocalPoint(ray.Origin);
             var localDirection = CoordinateSystem.ToLocalDirection(ray.Direction);
+            var localOrigin = LocalTraceOrigin(ray.Origin, localDirection);
             var intersection = Intersect(localDirection);
             var signedDistance = intersection.Distance;
             if (!intersection.IsHit && allowVirtualIntersection)

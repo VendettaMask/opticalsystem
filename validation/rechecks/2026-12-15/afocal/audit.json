@@ -1,0 +1,562 @@
+{
+  "Binocular_System": {
+    "nativeRgbSha256": "d83f61553ac14b5afa957675cce2342756365eb3fae865ad1a06f0bbbbfe59e1",
+    "previous": {
+      "rgbSha256": "25672f9d9388c12b324f73563fa69932479b641535b9afcd3794ef952d4cd3ea",
+      "regions": {
+        "full": {
+          "count": 921600,
+          "mae": 0.7762282986111111,
+          "peak": 90,
+          "peakRGB": [
+            51,
+            63,
+            90
+          ],
+          "sumRGB": [
+            175445,
+            317222,
+            222705
+          ],
+          "where": [
+            638,
+            217,
+            "B"
+          ],
+          "observed": 90,
+          "native": 180
+        },
+        "inside": {
+          "count": 817152,
+          "mae": 0.7396481927474937,
+          "peak": 42,
+          "peakRGB": [
+            26,
+            42,
+            41
+          ],
+          "sumRGB": [
+            147640,
+            270178,
+            186587
+          ],
+          "where": [
+            478,
+            339,
+            "G"
+          ],
+          "observed": 177,
+          "native": 219
+        },
+        "border": {
+          "count": 104448,
+          "mae": 1.0624138327205883,
+          "peak": 90,
+          "peakRGB": [
+            51,
+            63,
+            90
+          ],
+          "sumRGB": [
+            27805,
+            47044,
+            36118
+          ],
+          "where": [
+            638,
+            217,
+            "B"
+          ],
+          "observed": 90,
+          "native": 180
+        },
+        "right16": {
+          "count": 23040,
+          "mae": 1.0586805555555556,
+          "peak": 90,
+          "peakRGB": [
+            36,
+            63,
+            90
+          ],
+          "sumRGB": [
+            6054,
+            9779,
+            8559
+          ],
+          "where": [
+            638,
+            217,
+            "B"
+          ],
+          "observed": 90,
+          "native": 180
+        },
+        "top": {
+          "count": 1920,
+          "mae": 2.1947916666666667,
+          "peak": 14,
+          "peakRGB": [
+            6,
+            14,
+            8
+          ],
+          "sumRGB": [
+            876,
+            2342,
+            996
+          ],
+          "where": [
+            319,
+            0,
+            "G"
+          ],
+          "observed": 14,
+          "native": 0
+        },
+        "lastColumn": {
+          "count": 1440,
+          "mae": 0.0,
+          "peak": 0,
+          "peakRGB": [
+            0,
+            0,
+            0
+          ],
+          "sumRGB": [
+            0,
+            0,
+            0
+          ],
+          "where": [
+            639,
+            0,
+            "R"
+          ],
+          "observed": 0,
+          "native": 0
+        }
+      }
+    },
+    "current": {
+      "rgbSha256": "5ea35920eb86b5c5558be0052914b9d663efe349b32d17955b46f0ef46ce4dba",
+      "regions": {
+        "full": {
+          "count": 921600,
+          "mae": 0.772333984375,
+          "peak": 90,
+          "peakRGB": [
+            51,
+            63,
+            90
+          ],
+          "sumRGB": [
+            174569,
+            314880,
+            222334
+          ],
+          "where": [
+            638,
+            217,
+            "B"
+          ],
+          "observed": 90,
+          "native": 180
+        },
+        "inside": {
+          "count": 817152,
+          "mae": 0.7396481927474937,
+          "peak": 42,
+          "peakRGB": [
+            26,
+            42,
+            41
+          ],
+          "sumRGB": [
+            147640,
+            270178,
+            186587
+          ],
+          "where": [
+            478,
+            339,
+            "G"
+          ],
+          "observed": 177,
+          "native": 219
+        },
+        "border": {
+          "count": 104448,
+          "mae": 1.0280522365196079,
+          "peak": 90,
+          "peakRGB": [
+            51,
+            63,
+            90
+          ],
+          "sumRGB": [
+            26929,
+            44702,
+            35747
+          ],
+          "where": [
+            638,
+            217,
+            "B"
+          ],
+          "observed": 90,
+          "native": 180
+        },
+        "right16": {
+          "count": 23040,
+          "mae": 1.0586805555555556,
+          "peak": 90,
+          "peakRGB": [
+            36,
+            63,
+            90
+          ],
+          "sumRGB": [
+            6054,
+            9779,
+            8559
+          ],
+          "where": [
+            638,
+            217,
+            "B"
+          ],
+          "observed": 90,
+          "native": 180
+        },
+        "top": {
+          "count": 1920,
+          "mae": 0.3255208333333333,
+          "peak": 6,
+          "peakRGB": [
+            0,
+            0,
+            6
+          ],
+          "sumRGB": [
+            0,
+            0,
+            625
+          ],
+          "where": [
+            308,
+            0,
+            "B"
+          ],
+          "observed": 6,
+          "native": 0
+        },
+        "lastColumn": {
+          "count": 1440,
+          "mae": 0.0,
+          "peak": 0,
+          "peakRGB": [
+            0,
+            0,
+            0
+          ],
+          "sumRGB": [
+            0,
+            0,
+            0
+          ],
+          "where": [
+            639,
+            0,
+            "R"
+          ],
+          "observed": 0,
+          "native": 0
+        }
+      }
+    },
+    "improved": 707,
+    "worse": 0,
+    "unchanged": 920893
+  },
+  "Beam Expander": {
+    "nativeRgbSha256": "5a0b249ae4a919fb5277b57cf0b82c3e289b45972ddc12e3b2ba70cba112a8dd",
+    "previous": {
+      "rgbSha256": "f2729183ba91919f5bc034989260902032832deee0746ec01abf219ec1b87b08",
+      "regions": {
+        "full": {
+          "count": 921600,
+          "mae": 0.3765733506944444,
+          "peak": 76,
+          "peakRGB": [
+            76,
+            46,
+            22
+          ],
+          "sumRGB": [
+            105106,
+            151085,
+            90859
+          ],
+          "where": [
+            639,
+            422,
+            "R"
+          ],
+          "observed": 50,
+          "native": 126
+        },
+        "inside": {
+          "count": 817152,
+          "mae": 0.34377080396303256,
+          "peak": 8,
+          "peakRGB": [
+            5,
+            2,
+            8
+          ],
+          "sumRGB": [
+            77394,
+            127085,
+            76434
+          ],
+          "where": [
+            612,
+            463,
+            "B"
+          ],
+          "observed": 124,
+          "native": 116
+        },
+        "border": {
+          "count": 104448,
+          "mae": 0.6332050398284313,
+          "peak": 76,
+          "peakRGB": [
+            76,
+            46,
+            22
+          ],
+          "sumRGB": [
+            27712,
+            24000,
+            14425
+          ],
+          "where": [
+            639,
+            422,
+            "R"
+          ],
+          "observed": 50,
+          "native": 126
+        },
+        "right16": {
+          "count": 23040,
+          "mae": 1.6975694444444445,
+          "peak": 76,
+          "peakRGB": [
+            76,
+            46,
+            15
+          ],
+          "sumRGB": [
+            19304,
+            17429,
+            2379
+          ],
+          "where": [
+            639,
+            422,
+            "R"
+          ],
+          "observed": 50,
+          "native": 126
+        },
+        "top": {
+          "count": 1920,
+          "mae": 0.13854166666666667,
+          "peak": 16,
+          "peakRGB": [
+            12,
+            16,
+            0
+          ],
+          "sumRGB": [
+            185,
+            81,
+            0
+          ],
+          "where": [
+            639,
+            0,
+            "G"
+          ],
+          "observed": 16,
+          "native": 0
+        },
+        "lastColumn": {
+          "count": 1440,
+          "mae": 22.434722222222224,
+          "peak": 76,
+          "peakRGB": [
+            76,
+            46,
+            0
+          ],
+          "sumRGB": [
+            17785,
+            14521,
+            0
+          ],
+          "where": [
+            639,
+            422,
+            "R"
+          ],
+          "observed": 50,
+          "native": 126
+        }
+      }
+    },
+    "current": {
+      "rgbSha256": "837cbb066cd524bca0f662e9c83aa2a677e913664ae3487271840e0467e7de6d",
+      "regions": {
+        "full": {
+          "count": 921600,
+          "mae": 0.3608170572916667,
+          "peak": 76,
+          "peakRGB": [
+            76,
+            5,
+            22
+          ],
+          "sumRGB": [
+            105106,
+            136564,
+            90859
+          ],
+          "where": [
+            639,
+            422,
+            "R"
+          ],
+          "observed": 50,
+          "native": 126
+        },
+        "inside": {
+          "count": 817152,
+          "mae": 0.34377080396303256,
+          "peak": 8,
+          "peakRGB": [
+            5,
+            2,
+            8
+          ],
+          "sumRGB": [
+            77394,
+            127085,
+            76434
+          ],
+          "where": [
+            612,
+            463,
+            "B"
+          ],
+          "observed": 124,
+          "native": 116
+        },
+        "border": {
+          "count": 104448,
+          "mae": 0.49417892156862747,
+          "peak": 76,
+          "peakRGB": [
+            76,
+            5,
+            22
+          ],
+          "sumRGB": [
+            27712,
+            9479,
+            14425
+          ],
+          "where": [
+            639,
+            422,
+            "R"
+          ],
+          "observed": 50,
+          "native": 126
+        },
+        "right16": {
+          "count": 23040,
+          "mae": 1.0673177083333334,
+          "peak": 76,
+          "peakRGB": [
+            76,
+            5,
+            15
+          ],
+          "sumRGB": [
+            19304,
+            2908,
+            2379
+          ],
+          "where": [
+            639,
+            422,
+            "R"
+          ],
+          "observed": 50,
+          "native": 126
+        },
+        "top": {
+          "count": 1920,
+          "mae": 0.13020833333333334,
+          "peak": 12,
+          "peakRGB": [
+            12,
+            1,
+            0
+          ],
+          "sumRGB": [
+            185,
+            65,
+            0
+          ],
+          "where": [
+            639,
+            0,
+            "R"
+          ],
+          "observed": 12,
+          "native": 0
+        },
+        "lastColumn": {
+          "count": 1440,
+          "mae": 12.350694444444445,
+          "peak": 76,
+          "peakRGB": [
+            76,
+            0,
+            0
+          ],
+          "sumRGB": [
+            17785,
+            0,
+            0
+          ],
+          "where": [
+            639,
+            422,
+            "R"
+          ],
+          "observed": 50,
+          "native": 126
+        }
+      }
+    },
+    "improved": 480,
+    "worse": 0,
+    "unchanged": 921120
+  }
+}

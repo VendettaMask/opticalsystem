@@ -46,7 +46,7 @@
 
 ## 桌面工作台
 
-镜头编辑器、二维和三维布局及分析页支持停靠、分栏与浮动。**实验室** 菜单提供 AI 初始结构、光学镀膜设计、相机成像仿真和光学装调。四项功能内置于主程序，共用 C#/.NET 光学计算内核，随同一个安装包交付。
+镜头编辑器、二维和三维布局及分析页支持停靠、分栏与浮动。**实验室** 菜单提供 AI 初始结构、光学镀膜设计、相机成像仿真、光学装调和[光机与杂散光](docs/USER_GUIDE.md#光机与杂散光实验室)。五项功能内置于主程序，共用 C#/.NET 光学计算内核。
 
 界面支持简体中文、英语和日语，提供普通、暗夜、光域、异世界和像素五种主题。异世界主题采用英文界面和 Almendra 字体。各主题使用项目自绘的[科学 SVG 图标](docs/LOCAL_ICONS.md)。
 
@@ -136,7 +136,7 @@
 | Windows ARM64 | `win-arm64` · EXE |
 | Mac Apple Silicon（M 系列） | `osx-arm64` · DMG |
 
-安装包内含 .NET 运行时、四个内置实验室和应用字体。版本记录随安装包发布。
+安装包内含 .NET 运行时、内置实验室和应用字体。版本记录随安装包发布。
 
 ### 使用 Windows 安装包
 
@@ -187,7 +187,7 @@ dotnet test OpticalSystemDesign.slnx -c Release --no-build --no-restore /m:1 /nr
 | `src/OpticalSystemDesign.Application` | 无 UI 的应用服务、事务、工作区与 DTO 映射 |
 | `src/OpticalSystemDesign.App` | 桌面工作台、内置模块 UI 与恢复入口 |
 | `src/OpticalSystemDesign.Modules` | 内置模块显示适配，复用共享计算与规范 DTO |
-| [`labs/`](docs/ARCHITECTURE.md#内置实验室) | 四个内置实验室的专用计算引擎 |
+| [`labs/`](docs/ARCHITECTURE.md#内置实验室) | 内置实验室的专用计算引擎 |
 | `tests/`、`tools/` | 回归测试、离线验证与维护工具 |
 | `docs/` | 当前指南、功能契约与带日期的阶段报告 |
 | `validation/`、受版本管理的 `artifacts/` | 保留文件、设置、版本及哈希身份的验证证据 |

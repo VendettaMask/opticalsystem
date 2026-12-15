@@ -27,4 +27,6 @@ public sealed record CameraNscDetectorInput(string Format, int SchemaVersion, Gu
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] NonSequentialBsdfStatistics? BsdfStatistics = null)
 {
     public const string FormatIdentifier = "OpticalSystemDesign.CameraNscDetector";
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool TracePassCountUnknown { get; init; }
 }

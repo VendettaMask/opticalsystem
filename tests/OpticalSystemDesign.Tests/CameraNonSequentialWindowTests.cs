@@ -46,6 +46,11 @@ public sealed class CameraNonSequentialWindowTests
                 Find<ComboBox>("source").SelectedIndex = (int)CameraSource.NonSequentialDetector;
                 Assert.Equal(UiLocalization.Text("读取 NSC 结果"), Find<Button>("nsc-read").Content);
                 Assert.False(Find<Button>("run").IsEnabled); Assert.True(Find<Button>("nsc-read").IsEnabled);
+                await app.NonSequentialAnalysis.TraceAsync(new(OutputMode: NonSequentialTraceOutputMode.DetectorOnly,
+                    SplittingMode: NonSequentialSplittingMode.FullFresnel));
+                await NonSequentialExecutionTests.UntilAsync(() => !Find<Button>("nsc-read").IsEnabled);
+                await app.NonSequentialAnalysis.TraceAsync(new(SplittingMode: NonSequentialSplittingMode.FullFresnel));
+                await NonSequentialExecutionTests.UntilAsync(() => Find<Button>("nsc-read").IsEnabled);
                 Assert.True(await window.CaptureNscAsync());
                 Assert.False(Find<Button>("run").IsEnabled); // An imported absolute QE is required.
                 Assert.True(await window.ImportResponseFromPathAsync(Path.Combine(CameraSensorFileTests.Examples, "example-qe.csv")));

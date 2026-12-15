@@ -171,6 +171,18 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
         });
         grid.Columns.Add(NumericColumn("nm", nameof(WaveRow.Nanometers), nameof(WaveRow.NanometersDisplay), 1.2));
         grid.Columns.Add(NumericColumn("权重", nameof(WaveRow.Weight), nameof(WaveRow.WeightDisplay), 1));
+        // The Fluent presenters span the scrollbar tracks. Reserve those tracks so the
+        // final wavelength and weight can be scrolled fully into view in a narrow dock.
+        grid.TemplateApplied += (_, e) =>
+        {
+            if (e.NameScope.Find<Control>("PART_RowsPresenter") is { } rows)
+            {
+                if (Grid.GetRowSpan(rows) == 2) Grid.SetRowSpan(rows, 1);
+                if (Grid.GetColumnSpan(rows) == 3) Grid.SetColumnSpan(rows, 2);
+            }
+            if (e.NameScope.Find<Control>("PART_ColumnHeadersPresenter") is { } headers && Grid.GetColumnSpan(headers) == 2)
+                Grid.SetColumnSpan(headers, 1);
+        };
         return grid;
     }
     private static DataGridTemplateColumn NumericColumn(string header, string rawProperty, string displayProperty, double width) => new()

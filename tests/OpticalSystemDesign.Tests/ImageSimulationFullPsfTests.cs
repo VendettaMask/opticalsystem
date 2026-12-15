@@ -55,6 +55,62 @@ public sealed class ImageSimulationFullPsfTests(ITestOutputHelper log)
     }
 
     [Theory]
+    [InlineData(3, 4, 8, true, true, 2, true)]
+    [InlineData(3, 1, 7, false, false, 0, true)]
+    [InlineData(1, 3, 6, false, true, 1, false)]
+    [InlineData(1, 1, 1, true, false, 0, false)]
+    public void SparseAndDenseRowsMatchEveryUncompressedTapBeforeAndAfterMutation(
+        int rows, int columns, int size, bool angular, bool fieldsAtEdges, int padding, bool includeHalo)
+    {
+        const int w = 13, h = 9;
+        var random = new Random(61);
+        var source = new double[h, w];
+        for (int y = 0; y < h; y++)
+        for (int x = 0; x < w; x++)
+            source[y, x] = random.NextDouble();
+        var samples = new double[rows * columns, size * size];
+        foreach (bool dense in new[] { false, true })
+        {
+            var mass = new double[rows * columns];
+            for (int f = 0; f < mass.Length; f++)
+            for (int i = 0; i < size * size; i++)
+            {
+                // Isolated taps, empty rows, disjoint runs and occupied last columns.
+                bool lit = dense || i == 0 || i == size * size - 1 ||
+                    i / size % 2 == 0 && (i % size == 2 + f % 2 || i % size >= size - 2);
+                samples[f, i] = lit ? random.NextDouble() : 0;
+                mass[f] += samples[f, i];
+            }
+            int halo = includeHalo ? 1 : 0;
+            var expected = new double[h + 2 * halo, w + 2 * halo];
+            for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                double u = ImageSimulationEngine.SampledFieldPosition(x - padding, w - 2 * padding, columns, fieldsAtEdges);
+                double v = ImageSimulationEngine.SampledFieldPosition(y - padding, h - 2 * padding, rows, fieldsAtEdges);
+                int left = Math.Min((int)u, Math.Max(0, columns - 2)), right = Math.Min(left + 1, columns - 1);
+                int top = Math.Min((int)v, Math.Max(0, rows - 2)), bottom = Math.Min(top + 1, rows - 1);
+                double fx = u - left, fy = v - top, total = 0;
+                int[] fields = [top * columns + left, top * columns + right, bottom * columns + left, bottom * columns + right];
+                double[] weights = [(1 - fx) * (1 - fy), fx * (1 - fy), (1 - fx) * fy, fx * fy];
+                for (int k = 0; k < 4; k++) total += weights[k] * mass[fields[k]];
+                for (int i = 0; i < size * size; i++)
+                {
+                    int tx = x + halo + i % size - (angular ? size / 2 : (size - 1) / 2);
+                    int ty = y + halo + i / size - (size - 1) / 2;
+                    double value = 0;
+                    for (int k = 0; k < 4; k++) value += weights[k] * samples[fields[k], i];
+                    if ((uint)tx < expected.GetLength(1) && (uint)ty < expected.GetLength(0))
+                        expected[ty, tx] += source[y, x] * (value / total);
+                }
+            }
+            var actual = ImageSimulationEngine.ConvolveSampledPsfGrid(source, samples, rows, columns, size,
+                padding, angular, fieldsAtEdges, includeHalo);
+            Assert.Equal(expected.Cast<double>().ToArray(), actual.Values.Cast<double>().ToArray());
+        }
+    }
+
+    [Theory]
     [InlineData(1, 1)] [InlineData(1, 3)] [InlineData(3, 1)]
     public void DegenerateFieldAxesRemainNormalizedAndKeepActualEdgeLoss(int rows, int columns)
     {

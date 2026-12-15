@@ -1,0 +1,40 @@
+start 14:57:40 pid=13768 cores=24 runtime=10.0.8 cpu=Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+case sink:bulk:3072:codec 14:57:41 source=3072 coherent=False polarized=False split=False
+  core+sink ms=605.52 cpu_ms=750.0 alloc_MB=255.73 gen0=13 gen2=1 end=14:57:41
+  writer_ms=301.6 collect_ms=5.66 db_MB=4.61 segments=42034 W=0.40006510416666663
+  diskFlush ms=4.96 cpu_ms=0.0 alloc_MB=0.00 gen0=0 gen2=0 end=14:57:41
+  snapshot ms=0.19 cpu_ms=0.0 alloc_MB=0.01 gen0=0 gen2=0 end=14:57:41
+  read+reconstruct ms=444.19 cpu_ms=656.2 alloc_MB=71.91 gen0=3 gen2=0 end=14:57:42
+  collectorEqualsDB=True traceEqualsDB=True frames=1
+  codec raw_MB=27.49 packed_MB=4.61 cachedRead_ms=1.45 decompress_ms=44.27 sha_ms=11.87 jsonParse_ms=89.34 jsonWrite_ms=148.50 compress_ms=51.97
+case sink:bulk:25000:codec 14:57:42 source=25000 coherent=False polarized=False split=False
+  core+sink ms=2594.30 cpu_ms=2890.6 alloc_MB=1932.73 gen0=109 gen2=9 end=14:57:45
+  writer_ms=1745.8 collect_ms=18.65 db_MB=37.59 segments=342594 W=0.39940000000000003
+  diskFlush ms=23.30 cpu_ms=0.0 alloc_MB=0.00 gen0=0 gen2=0 end=14:57:45
+  snapshot ms=0.05 cpu_ms=0.0 alloc_MB=0.01 gen0=0 gen2=0 end=14:57:45
+  read+reconstruct ms=2005.92 cpu_ms=2062.5 alloc_MB=580.24 gen0=27 gen2=7 end=14:57:47
+  collectorEqualsDB=True traceEqualsDB=True frames=1
+  codec raw_MB=218.52 packed_MB=37.59 cachedRead_ms=18.49 decompress_ms=496.89 sha_ms=97.39 jsonParse_ms=1378.62 jsonWrite_ms=1255.30 compress_ms=775.47
+case sink:bulk:25000:coherent:codec 14:57:51 source=25000 coherent=True polarized=False split=False
+  core+sink ms=6584.75 cpu_ms=6796.9 alloc_MB=2819.40 gen0=146 gen2=13 end=14:57:57
+  writer_ms=4811.1 collect_ms=39.32 db_MB=90.74 segments=342594 W=0.34840632839302205
+  diskFlush ms=58.39 cpu_ms=31.2 alloc_MB=0.00 gen0=0 gen2=0 end=14:57:57
+  snapshot ms=0.33 cpu_ms=0.0 alloc_MB=0.15 gen0=0 gen2=0 end=14:57:57
+  read+reconstruct ms=5217.16 cpu_ms=5187.5 alloc_MB=1181.37 gen0=55 gen2=13 end=14:58:03
+  collectorEqualsDB=True traceEqualsDB=False frames=1
+  coherent maxAbsDeltaCoreToDb=7.05360249E-15 maxAbsDeltaCollectorToDb=0 peak=0.00312283293
+  codec raw_MB=431.06 packed_MB=90.74 cachedRead_ms=38.27 decompress_ms=1027.69 sha_ms=194.93 jsonParse_ms=3820.75 jsonWrite_ms=2601.47 compress_ms=1786.77
+case sink:interf:5000 14:58:12 source=10000 coherent=False polarized=False split=False
+  core+sink ms=358.67 cpu_ms=421.9 alloc_MB=181.33 gen0=10 gen2=1 end=14:58:13
+  writer_ms=210.9 collect_ms=31.17 db_MB=2.56 segments=30000 W=2
+  diskFlush ms=4.09 cpu_ms=0.0 alloc_MB=0.00 gen0=0 gen2=0 end=14:58:13
+  snapshot ms=0.48 cpu_ms=0.0 alloc_MB=0.08 gen0=0 gen2=0 end=14:58:13
+  read+reconstruct ms=259.18 cpu_ms=453.1 alloc_MB=81.03 gen0=5 gen2=1 end=14:58:13
+  collectorEqualsDB=True traceEqualsDB=True frames=3
+case sink:ronchi:1500 14:58:13 source=1500 coherent=False polarized=True split=True
+  core+sink ms=2263.82 cpu_ms=2640.6 alloc_MB=543.33 gen0=24 gen2=4 end=14:58:15
+  writer_ms=1893.0 collect_ms=20.45 db_MB=12.17 segments=135240 W=0
+  diskFlush ms=2.48 cpu_ms=0.0 alloc_MB=0.00 gen0=0 gen2=0 end=14:58:15
+  snapshot ms=1.13 cpu_ms=0.0 alloc_MB=2.70 gen0=0 gen2=0 end=14:58:15
+  read+reconstruct ms=1781.82 cpu_ms=1671.9 alloc_MB=473.65 gen0=21 gen2=3 end=14:58:17
+  collectorEqualsDB=True traceEqualsDB=True frames=1

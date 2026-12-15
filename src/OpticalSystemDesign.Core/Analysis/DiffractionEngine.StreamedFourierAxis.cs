@@ -23,7 +23,8 @@ public static partial class DiffractionEngine
             throw new AnalysisDataUnavailableException(analysis, "streamed Fourier axes require a complete finite marginal cone");
 
         var source = PlanStreamedPupil(new(count, true, true, 1), maximumTraceNodes, analysis);
-        var conjugateScale = wavelength.Micrometers * (horizontal ? axes.Sagittal : axes.Tangential) * (count - 2);
+        var directions = WorkingFNumbers(optic, field, wavelength, aimAtStop: false, zemaxDirectionalAverage: true);
+        var conjugateScale = wavelength.Micrometers * (horizontal ? directions.Sagittal : directions.Tangential) * (count - 2);
         if (Math.Max(Math.Abs(coordinates[0]), Math.Abs(coordinates[^1])) >= conjugateScale / 2)
             throw new AnalysisDataUnavailableException(analysis, "the requested physical profile exceeds the sampled Fourier interval");
         var bufferLength = (int)BitOperations.RoundUpToPowerOf2((uint)(count + coordinates.Count - 1));

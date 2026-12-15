@@ -64,6 +64,7 @@ public sealed class NonSequentialInspectorLayoutTests
                 Capture(inspector, $"{theme}-{language}-{width}-{fontSize}-default", scale);
                 foreach (var section in inspector.GetVisualDescendants().OfType<Expander>()) section.IsExpanded = true;
                 Tick(window);
+                EnableHexagonalArray(inspector, window);
                 var scrollbar = scroll.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.ScrollBar>().Single(b => b.Name == "PART_VerticalScrollBar" && b.Bounds.Width > 0);
                 foreach (var editor in inspector.GetVisualDescendants().OfType<Control>().Where(c => c.Name?.StartsWith("nsc-field-") == true))
                 {
@@ -127,6 +128,27 @@ public sealed class NonSequentialInspectorLayoutTests
             }
             finally { window.Close(); UiLocalization.Apply(UiLocalization.Chinese); }
         }, CancellationToken.None);
+    }
+
+    internal static void EnableHexagonalArray(Control inspector, Window window)
+    {
+        var toggle = Find<CheckBox>(inspector, "nsc-field-hexArray");
+        var rings = Find<TextBox>(inspector, "nsc-field-hexRings");
+        var pitch = Find<TextBox>(inspector, "nsc-field-hexPitch");
+        Assert.True(toggle.IsEffectivelyVisible && toggle.IsEnabled);
+        Assert.False(toggle.IsChecked);
+        Assert.False(rings.IsEffectivelyVisible);
+        Assert.False(pitch.IsEffectivelyVisible);
+        toggle.IsChecked = true;
+        Tick(window);
+        var scroll = Find<ScrollViewer>(inspector, "nsc-inspector-scroll");
+        foreach (var field in new[] { rings, pitch })
+        {
+            Assert.True(field.IsEffectivelyVisible && field.IsEnabled, field.Name);
+            field.BringIntoView(); Tick(window);
+            Assert.InRange(Bounds(field, scroll).Top, -1, scroll.Viewport.Height);
+            Assert.InRange(Bounds(field, scroll).Bottom, 0, scroll.Viewport.Height + 1);
+        }
     }
 
     private static T Find<T>(Control panel, string name) where T : Control => panel.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);

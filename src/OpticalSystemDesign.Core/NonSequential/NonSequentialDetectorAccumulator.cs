@@ -1,4 +1,6 @@
+using System.Collections.ObjectModel;
 using OpticalSystemDesign.Core.Backend;
+using PowerSum = OpticalSystemDesign.Core.NonSequential.NonSequentialDocumentTracer.PowerSum;
 
 namespace OpticalSystemDesign.Core.NonSequential;
 
@@ -8,16 +10,15 @@ internal sealed partial class NonSequentialDetectorAccumulator
 {
     private readonly NonSequentialObjectDefinition _item;
     private readonly DetectorRectangleParameters _parameters;
-    private readonly Dictionary<int, double[]> _pixels = new();
-    private readonly Dictionary<int, long[]> _hits = new();
-    private readonly Dictionary<int, double[]> _angularPixels = new();
-    private readonly Dictionary<int, long[]> _angularHits = new();
+    private readonly Dictionary<int, PixelBand> _pixels = [];
+    private readonly Dictionary<int, PixelBand> _angularPixels = [];
+    private PowerSum _total;
     private readonly bool _collectMoments;
     private readonly Dictionary<int, NonSequentialMomentAccumulator> _moments = [];
     private readonly NonSequentialPsfWork _psfWork;
     private readonly NonSequentialStokesStorage? _stokesStorage;
     private readonly NonSequentialSparseDetector? _sparse;
-    private readonly double[]? _spectrum;
+    private readonly PowerSum[]? _spectrum;
     private double[]? _continuousTristimulus;
 
     public NonSequentialDetectorAccumulator(NonSequentialObjectDefinition item, bool collectMoments = false, NonSequentialPsfWork? psfWork = null,
@@ -25,7 +26,7 @@ internal sealed partial class NonSequentialDetectorAccumulator
     {
         _item = item;
         _parameters = (DetectorRectangleParameters)item.Parameters;
-        if (_parameters.SpectralRecording is { } recording) _spectrum = new double[recording.Bins];
+        if (_parameters.SpectralRecording is { } recording) _spectrum = new PowerSum[recording.Bins];
         _collectMoments = collectMoments;
         _psfWork = psfWork ?? new();
         _stokesStorage = stokesStorage;
@@ -104,16 +105,13 @@ internal sealed partial class NonSequentialDetectorAccumulator
         }
         if (!NonSequentialDetectorPixels.TrySpatialIndex(point.X, _parameters.WidthMillimeters, _parameters.PixelsX, out var x)
             || !NonSequentialDetectorPixels.TrySpatialIndex(point.Y, _parameters.HeightMillimeters, _parameters.PixelsY, out var y)) return;
+        _total += power;
         if (_spectrum is not null)
         {
             int bin = _parameters.SpectralRecording!.Bin(wavelengthNanometers);
             if (bin >= 0) _spectrum[bin] += power;
         }
-        if (!_pixels.TryGetValue(wavelength, out var values) && _sparse is null)
-        {
-            values = new double[_parameters.PixelsX * _parameters.PixelsY];
-            _pixels[wavelength] = values;
-        }
+        var band = _sparse is null ? Band(_pixels, wavelength) : null;
         Span<NonSequentialPixelContribution> contributions = stackalloc NonSequentialPixelContribution[4];
         var contributionCount = _parameters.UsePixelInterpolation && _parameters.PsfWavelengthNumber == 0
             ? NonSequentialDetectorPixels.Interpolate(point.X, point.Y, _parameters, contributions) : 1;
@@ -135,7 +133,7 @@ internal sealed partial class NonSequentialDetectorAccumulator
                 _continuousTristimulus[3 * index + 2] += share * response.Z;
             }
             if (_sparse is not null) _sparse.Add(wavelength, index, share, 0);
-            else values![index] += share;
+            else band!.Power[index] += share;
             if (field is not null)
                 AddField(contribution.X, contribution.Y, point, normalizedDirection, wavelength, share, field,
                     document ?? throw new ArgumentNullException(nameof(document)), wavelengthNanometers, coherent && _parameters.PsfWavelengthNumber == 0, transverseParity);
@@ -147,15 +145,10 @@ internal sealed partial class NonSequentialDetectorAccumulator
         }
         if (_parameters.PsfWavelengthNumber > 0)
             AddPsf(point, normalizedDirection, wavelength, power, geometricPhase, document, wavelengthNanometers);
-        if (!_hits.TryGetValue(wavelength, out var hitValues) && _sparse is null)
-        {
-            hitValues = new long[_parameters.PixelsX * _parameters.PixelsY];
-            _hits[wavelength] = hitValues;
-        }
         // Count the physical intersection once. Interpolated contributions are
         // power samples, not additional rays or additional angular hits.
         if (_sparse is not null) _sparse.Add(wavelength, y * _parameters.PixelsX + x, 0, 1);
-        else hitValues![y * _parameters.PixelsX + x]++;
+        else band!.CountHit(y * _parameters.PixelsX + x);
 
         if (normalizedDirection is not Vector3D normalized) return;
         var (angleX, angleY) = NonSequentialDetectorAngles.Project(normalized);
@@ -168,34 +161,22 @@ internal sealed partial class NonSequentialDetectorAccumulator
             _sparse.Add(wavelength, angularY * _parameters.PixelsX + angularX, power, 1, angular: true);
             return;
         }
-        if (!_angularPixels.TryGetValue(wavelength, out var angularValues))
-        {
-            angularValues = new double[_parameters.PixelsX * _parameters.PixelsY];
-            _angularPixels[wavelength] = angularValues;
-        }
-        angularValues[angularY * _parameters.PixelsX + angularX] += power;
-        if (!_angularHits.TryGetValue(wavelength, out var angularHitValues))
-        {
-            angularHitValues = new long[_parameters.PixelsX * _parameters.PixelsY];
-            _angularHits[wavelength] = angularHitValues;
-        }
-        angularHitValues[angularY * _parameters.PixelsX + angularX]++;
+        var angularBand = Band(_angularPixels, wavelength);
+        var angularIndex = angularY * _parameters.PixelsX + angularX;
+        angularBand.Power[angularIndex] += power;
+        angularBand.CountHit(angularIndex);
     }
 
     private void AddPolar(Vector3D direction, int wavelength, double power)
     {
         var polar = _parameters.Polar!;
         if (polar.Index(direction, _parameters.PixelsX, _parameters.PixelsY) is not { } at) return;
-        if (!_pixels.TryGetValue(wavelength, out var values))
-        {
-            _pixels.Add(wavelength, values = new double[_parameters.PixelsX * _parameters.PixelsY]);
-            _angularPixels.Add(wavelength, values);
-            _hits.Add(wavelength, new long[values.Length]);
-            _angularHits.Add(wavelength, _hits[wavelength]);
-        }
+        _total += power;
+        var band = Band(_pixels, wavelength);
+        var values = band.Power;
         var radial = at.Radial;
         var azimuth = Math.Clamp((int)Math.Ceiling(at.Azimuth - .5), 0, _parameters.PixelsY) % _parameters.PixelsY;
-        _hits[wavelength][azimuth * _parameters.PixelsX + radial]++;
+        band.CountHit(azimuth * _parameters.PixelsX + radial);
         if (radial == 0 || radial == _parameters.PixelsX - 1 && polar.MaximumAngleDegrees == 180)
         {
             for (var y = 0; y < _parameters.PixelsY; y++) values[y * _parameters.PixelsX + radial] += power / _parameters.PixelsY;
@@ -211,22 +192,21 @@ internal sealed partial class NonSequentialDetectorAccumulator
 
     public NonSequentialDetectorFrame ToFrame()
     {
-        var spatial = _sparse?.Snapshot(false);
-        var angular = _sparse?.Snapshot(true);
-        var values = spatial?.Power ?? Snapshot(_pixels);
+        var spatial = _sparse?.Snapshot(false) ?? Snapshot(_pixels);
+        var angular = _parameters.Polar is not null ? spatial : _sparse?.Snapshot(true) ?? Snapshot(_angularPixels);
         return new NonSequentialDetectorFrame(
             _item.Id,
             _item.Name,
             _parameters.PixelsX,
             _parameters.PixelsY,
-            values,
-            values.Values.Sum(pixels => pixels.Sum()),
-            spatial?.Hits ?? Snapshot(_hits),
-            angular?.Power ?? Snapshot(_angularPixels),
-            angular?.Hits ?? Snapshot(_angularHits))
+            spatial.Power,
+            _total.Value,
+            spatial.Hits,
+            angular.Power,
+            angular.Hits)
         {
             StokesByWavelength = StokesSnapshot(),
-            SpectralPowerWatts = _spectrum is null ? null : Array.AsReadOnly(_spectrum.ToArray()),
+            SpectralPowerWatts = _spectrum is null ? null : Array.AsReadOnly(Array.ConvertAll(_spectrum, sum => sum.Value)),
             ContinuousTristimulus = _continuousTristimulus is null ? null : Array.AsReadOnly(_continuousTristimulus.ToArray()),
             CoherentByWavelength = _parameters.PsfWavelengthNumber > 0 ? PsfSnapshot() : CoherentSnapshot(),
             MomentsByWavelength = _collectMoments ? new System.Collections.ObjectModel.ReadOnlyDictionary<int, NonSequentialDetectorMoments>(
@@ -234,13 +214,49 @@ internal sealed partial class NonSequentialDetectorAccumulator
         };
     }
 
-    private static IReadOnlyDictionary<int, IReadOnlyList<double>> Snapshot(Dictionary<int, double[]> source) =>
-        new System.Collections.ObjectModel.ReadOnlyDictionary<int, IReadOnlyList<double>>(
-            source.ToDictionary(item => item.Key, item => Snapshot(item.Value)));
+    private sealed class PixelBand(int count)
+    {
+        public PowerSum[] Power { get; } = new PowerSum[count];
+        private long[] _hits = new long[count];
+        private bool _shared;
 
-    private static IReadOnlyDictionary<int, IReadOnlyList<long>> Snapshot(Dictionary<int, long[]> source) =>
-        new System.Collections.ObjectModel.ReadOnlyDictionary<int, IReadOnlyList<long>>(
-            source.ToDictionary(item => item.Key, item => Snapshot(item.Value)));
+        public void CountHit(int index)
+        {
+            if (_shared)
+            {
+                _hits = (long[])_hits.Clone();
+                _shared = false;
+            }
+            _hits[index]++;
+        }
+
+        public IReadOnlyList<long> FreezeHits()
+        {
+            _shared = true;
+            return Array.AsReadOnly(_hits);
+        }
+    }
+
+    private PixelBand Band(Dictionary<int, PixelBand> bands, int wavelength)
+    {
+        if (!bands.TryGetValue(wavelength, out var band))
+            bands.Add(wavelength, band = new(_parameters.PixelsX * _parameters.PixelsY));
+        return band;
+    }
+
+    private static (IReadOnlyDictionary<int, IReadOnlyList<double>> Power, IReadOnlyDictionary<int, IReadOnlyList<long>> Hits)
+        Snapshot(Dictionary<int, PixelBand> bands) =>
+        (new ReadOnlyDictionary<int, IReadOnlyList<double>>(bands.ToDictionary(entry => entry.Key, entry => Snapshot(entry.Value.Power))),
+         new ReadOnlyDictionary<int, IReadOnlyList<long>>(bands.ToDictionary(entry => entry.Key, entry => entry.Value.FreezeHits())));
+
+    internal static double RoundedPixelPower(PowerSum power)
+    {
+        var nearest = power.Value;
+        var halfway = 2 * power.Correction == nearest - power.Sum;
+        return halfway ? power.Sum : nearest;
+    }
+
+    private static IReadOnlyList<double> Snapshot(PowerSum[] values) => Array.AsReadOnly(Array.ConvertAll(values, RoundedPixelPower));
 
     private static IReadOnlyList<double> Snapshot(double[] values) => Array.AsReadOnly(values.ToArray());
 

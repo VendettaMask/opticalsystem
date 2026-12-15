@@ -1,0 +1,273 @@
+{
+  "coreSha256": "B9DBEE86B2B97B1100BACDA66286530A5C16BD7E5DAD8DC2A99051F6C1B75927",
+  "controls": [
+    {
+      "rays": 100000,
+      "unequal": false,
+      "expected": 1,
+      "DetectorPowerWatts": 1,
+      "TotalPowerWatts": 1,
+      "spatial": 1,
+      "angular": 1,
+      "moments": 1,
+      "delta": 0
+    },
+    {
+      "rays": 100000,
+      "unequal": true,
+      "expected": 1.0000000000027756,
+      "DetectorPowerWatts": 1.0000000000027756,
+      "TotalPowerWatts": 1.0000000000027756,
+      "spatial": 1.0000000000027756,
+      "angular": 1.0000000000027756,
+      "moments": 1.0000000000027756,
+      "delta": 0
+    }
+  ],
+  "cones": [
+    {
+      "angle": 0,
+      "sobol": true,
+      "onAxis": 8,
+      "maximumCdfError": 0,
+      "hash": "70C51BF79C73B46B8D2EC650E0CE2A36E820EAB2F69615B49F4E5949BA9764CE"
+    },
+    {
+      "angle": 0,
+      "sobol": false,
+      "onAxis": 8,
+      "maximumCdfError": 0,
+      "hash": "70C51BF79C73B46B8D2EC650E0CE2A36E820EAB2F69615B49F4E5949BA9764CE"
+    },
+    {
+      "angle": 1E-07,
+      "sobol": true,
+      "onAxis": 0,
+      "maximumCdfError": 2.220446049250313E-16,
+      "hash": "C9A0C1FF177779AF504E32BE92E4E3AD9B6FBF374DB6CA9E7222F65189E4C49D"
+    },
+    {
+      "angle": 1E-07,
+      "sobol": false,
+      "onAxis": 0,
+      "maximumCdfError": 2.220446049250313E-16,
+      "hash": "92E637BE1859D4B1C211912A34F1BD926F4932DBE1779F1C52473543704D6330"
+    },
+    {
+      "angle": 0.0001,
+      "sobol": true,
+      "onAxis": 0,
+      "maximumCdfError": 2.220446049250313E-16,
+      "hash": "8A4882ABBBCC945E10AA471173C175798F08CC73C347F98CCF22A86EBC4E6760"
+    },
+    {
+      "angle": 0.0001,
+      "sobol": false,
+      "onAxis": 0,
+      "maximumCdfError": 3.3306690738754696E-16,
+      "hash": "A1337CAC6574AF50D00B9CFEDF27DAD04508CECA7A30668347F1B9F8D1ECB602"
+    },
+    {
+      "angle": 0.1,
+      "sobol": true,
+      "onAxis": 0,
+      "maximumCdfError": 5.450742635026984E-11,
+      "hash": "FEBDF599176767E570F4815A78678A569F6D9DDCE52D64C228517B872971110C"
+    },
+    {
+      "angle": 0.1,
+      "sobol": false,
+      "onAxis": 0,
+      "maximumCdfError": 4.0081243879441786E-11,
+      "hash": "68DF1EE3604CAB05CB044B3653F6F5289F539CFB17A14000BED1EF88940E1D22"
+    },
+    {
+      "angle": 10,
+      "sobol": true,
+      "onAxis": 0,
+      "maximumCdfError": 4.773959005888173E-15,
+      "hash": "1A023EF60035A6B9D3B362953B0A6D1E9FE5157B1EC838E198BC4D47BB9B0D66"
+    },
+    {
+      "angle": 10,
+      "sobol": false,
+      "onAxis": 0,
+      "maximumCdfError": 4.884981308350689E-15,
+      "hash": "004A02B8810590083FF818E28928B4CBE771B4A3FCCCFB6064851A8F580C5640"
+    },
+    {
+      "angle": 30,
+      "sobol": true,
+      "onAxis": 0,
+      "maximumCdfError": 8.881784197001252E-16,
+      "hash": "0F03BD7747A3B5D97CE1ABE9B34DF25470AB8E04A4CC4B5E773235D397816120"
+    },
+    {
+      "angle": 30,
+      "sobol": false,
+      "onAxis": 0,
+      "maximumCdfError": 9.992007221626409E-16,
+      "hash": "B61987BDC86E416F539AA7A8C0ECA8445C5E748E21676328C86E52F5EDD6672D"
+    }
+  ],
+  "runs": [
+    {
+      "number": 6,
+      "kind": "physical",
+      "id": 9,
+      "sourceHash": "E5BF738CE5C176FE3C5F965AA937F0270288FAC8D599690E0CBA710A37DE3A20",
+      "expected": 150000,
+      "TotalBranchCount": 2550000,
+      "hits": 300000,
+      "nativeWatts": 0.4068745159539436,
+      "TotalPowerWatts": 0.40687451655940776,
+      "deltaWatts": 6.05464178793369E-10,
+      "cells": 250000,
+      "mae": 2.4218514198318313E-15,
+      "peak": 1.0793380010826019E-14,
+      "aboveGate": 0,
+      "repeatMae": 1.142689797493414E-23,
+      "repeatPeak": 1.6940658945086007E-21
+    },
+    {
+      "number": 6,
+      "kind": "binary32 IT nodes, offline sensitivity only",
+      "id": 9,
+      "sourceHash": "E5BF738CE5C176FE3C5F965AA937F0270288FAC8D599690E0CBA710A37DE3A20",
+      "expected": 150000,
+      "TotalBranchCount": 2550000,
+      "hits": 300000,
+      "nativeWatts": 0.4068745159539436,
+      "TotalPowerWatts": 0.40687451600533686,
+      "deltaWatts": 5.139327852177189E-11,
+      "cells": 250000,
+      "mae": 2.0748388657216267E-16,
+      "peak": 1.6583185630356274E-15,
+      "aboveGate": 0,
+      "repeatMae": 1.142689797493414E-23,
+      "repeatPeak": 1.6940658945086007E-21
+    },
+    {
+      "number": 103,
+      "kind": "physical",
+      "id": 2,
+      "sourceHash": "9FF736F4FC3DAB15CD655CCFB49695AC31CED2875ABA77201889D8E332AB0D5C",
+      "expected": 1000000,
+      "TotalBranchCount": 1000000,
+      "hits": 998768,
+      "nativeWatts": 0.9987629999999765,
+      "TotalPowerWatts": 0.998768,
+      "deltaWatts": 5.000000023458462E-06,
+      "cells": 10000,
+      "mae": 5.110000000017521E-08,
+      "peak": 3.999999999999996E-06,
+      "aboveGate": 283,
+      "repeatMae": 8.876905287225068E-22,
+      "repeatPeak": 2.710505431213761E-20
+    },
+    {
+      "number": 106,
+      "kind": "physical",
+      "id": 2,
+      "sourceHash": "139392F5D2E2F7A89623C03D78FC5D65485B894277CBF5F7438EA680DC9A23E8",
+      "expected": 200000,
+      "TotalBranchCount": 200000,
+      "hits": 100000,
+      "nativeWatts": 1.0000000000000009,
+      "TotalPowerWatts": 1,
+      "deltaWatts": -8.881784197001252E-16,
+      "cells": 10000,
+      "mae": 3.0126000000000446E-05,
+      "peak": 0.00021,
+      "aboveGate": 6841,
+      "repeatMae": 3.049200000000042E-05,
+      "repeatPeak": 0.0002200000000000001
+    },
+    {
+      "number": 106,
+      "kind": "physical",
+      "id": 4,
+      "sourceHash": "139392F5D2E2F7A89623C03D78FC5D65485B894277CBF5F7438EA680DC9A23E8",
+      "expected": 200000,
+      "TotalBranchCount": 200000,
+      "hits": 100000,
+      "nativeWatts": 1.000000000000003,
+      "TotalPowerWatts": 1,
+      "deltaWatts": -3.1086244689504383E-15,
+      "cells": 10000,
+      "mae": 0,
+      "peak": 0,
+      "aboveGate": 0,
+      "repeatMae": 0,
+      "repeatPeak": 0
+    }
+  ],
+  "footprints": [
+    {
+      "id": 2,
+      "halfWidth": 0.6,
+      "expected": 6745.676420290286,
+      "randomStandardDeviation": 79.31352291140321,
+      "local": 6742,
+      "native": 6702,
+      "repeat": 6664
+    },
+    {
+      "id": 2,
+      "halfWidth": 1.2,
+      "expected": 25892.47960747685,
+      "randomStandardDeviation": 138.52174776994696,
+      "local": 25899,
+      "native": 25756,
+      "repeat": 25741
+    },
+    {
+      "id": 2,
+      "halfWidth": 1.8,
+      "expected": 54638.076086811925,
+      "randomStandardDeviation": 157.43215205963944,
+      "local": 54442,
+      "native": 54367,
+      "repeat": 54330
+    },
+    {
+      "id": 2,
+      "changedHitCells": 6841,
+      "nativeRepeatChangedHitCells": 6865,
+      "nativeRepeatHalfPeak": 0.00011000000000000004
+    },
+    {
+      "id": 4,
+      "halfWidth": 0.6,
+      "expected": 6745.676420290286,
+      "randomStandardDeviation": 79.31352291140321,
+      "local": 6736,
+      "native": 6736,
+      "repeat": 6736
+    },
+    {
+      "id": 4,
+      "halfWidth": 1.2,
+      "expected": 25892.47960747685,
+      "randomStandardDeviation": 138.52174776994696,
+      "local": 25893,
+      "native": 25893,
+      "repeat": 25893
+    },
+    {
+      "id": 4,
+      "halfWidth": 1.8,
+      "expected": 54638.076086811925,
+      "randomStandardDeviation": 157.43215205963944,
+      "local": 54647,
+      "native": 54647,
+      "repeat": 54647
+    },
+    {
+      "id": 4,
+      "changedHitCells": 0,
+      "nativeRepeatChangedHitCells": 0,
+      "nativeRepeatHalfPeak": 0
+    }
+  ]
+}

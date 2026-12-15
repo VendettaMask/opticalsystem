@@ -47,6 +47,11 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         _analysisService = analysisService ?? throw new ArgumentNullException(nameof(analysisService));
     }
 
+    public Core.Optic CaptureStrayLightLens()
+    {
+        lock (Gate) return Runtime.CurrentOptic.Clone();
+    }
+
     public NonSequentialDocumentDto GetDocument()
     {
         lock (Gate)
@@ -184,6 +189,19 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
 
     public void UpdateObject(NonSequentialObjectUpdateDto update) => UpdateObjects([update]);
 
+    public IReadOnlyList<int> CoincidentSphericalSheets(Guid id)
+    {
+        lock (Gate)
+        {
+            var document = Runtime.CurrentNonSequentialDocument;
+            var matches = document.CoincidentSphericalSheets(id).Select(item => item.Id).ToHashSet();
+            return document.Objects.Select((item, index) => matches.Contains(item.Id) ? index + 1 : 0)
+                .Where(number => number > 0).ToArray();
+        }
+    }
+
+    public void UpdateWithCoincidentSheets(NonSequentialObjectUpdateDto update) => UpdateObjects([update], true);
+
     public void UpdateOrganization(Core.NonSequential.NonSequentialOrganization organization) => MutateTransactional(
         WorkspaceChangeCategory.NonSequential, () =>
         {
@@ -192,7 +210,9 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             Runtime.ReplaceNonSequentialDocument(document, "已更新场景分组与选择集。");
         });
 
-    public void UpdateObjects(IReadOnlyList<NonSequentialObjectUpdateDto> updates) => MutateTransactional(
+    public void UpdateObjects(IReadOnlyList<NonSequentialObjectUpdateDto> updates) => UpdateObjects(updates, false);
+
+    private void UpdateObjects(IReadOnlyList<NonSequentialObjectUpdateDto> updates, bool moveSheets) => MutateTransactional(
         WorkspaceChangeCategory.NonSequential,
         () =>
         {
@@ -221,7 +241,8 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
                     parameters,
                     ToCore(update.SurfaceBsdf)) { DisplayOpacity = existing.DisplayOpacity, DrawLocalAxes = update.DrawLocalAxes };
             }).ToArray();
-            document.ReplaceObjects(replacements);
+            if (moveSheets) document.ReplaceWithCoincidentSheets(replacements.Single());
+            else document.ReplaceObjects(replacements);
             ValidateMaterials(document);
             Runtime.ReplaceNonSequentialDocument(document, "已更新非序列对象属性。");
         });

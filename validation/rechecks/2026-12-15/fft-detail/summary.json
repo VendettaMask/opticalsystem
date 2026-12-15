@@ -1,0 +1,1794 @@
+{
+  "decibels": {
+    "beforeCore": "a46d62f25257a050a4dea6559b068f827ddde1b0464461048135be0ecfc05fcc",
+    "afterCore": "9b77cd3f23dfc09c8c1e2b7ef38920db1367016edd815a82b3771742673a9e66",
+    "totalPoints": 2056,
+    "maxErrorBefore": 120,
+    "maxErrorAfter": 0
+  },
+  "rows": [
+    {
+      "index": 313,
+      "analysis": "FFT PSF Cross Section",
+      "policy": {
+        "absolute": 1e-05,
+        "closeNrmse": 0.01,
+        "relative": 0.002,
+        "nrmse": 0.003
+      },
+      "adaptiveSampling": 2048,
+      "stages": [
+        {
+          "sampling": 32,
+          "phaseStepWaves": 0.6490369658494708,
+          "phaseResolved": false,
+          "sampleSpacingUm": 1.3909684158921685,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.975018217834304e-06,
+          "sameIndexOnly": {
+            "count": 201,
+            "maxAbs": 5.052072344561946e-07,
+            "above": 0,
+            "nrmse": 1.87844935028525e-05
+          }
+        },
+        {
+          "sampling": 1024,
+          "phaseStepWaves": 0.10737795844527254,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.26177124731201107,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.999957475604333e-06,
+          "sameIndexOnly": {
+            "count": 4097,
+            "maxAbs": 5.548575183235427e-07,
+            "above": 0,
+            "nrmse": 1.6170286940178936e-05
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.7060559893734484e-07,
+            "above": 0,
+            "nrmse": 1.4980534198541444e-05
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 0.00010937050601012369,
+            "above": 83,
+            "nrmse": 0.002000775716478905
+          }
+        },
+        {
+          "sampling": 2048,
+          "phaseStepWaves": 0.07580497106211759,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.1852813397731365,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.999919042347756e-06,
+          "sameIndexOnly": {
+            "count": 8193,
+            "maxAbs": 5.060026813819701e-07,
+            "above": 0,
+            "nrmse": 1.5783009089869853e-05
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.565593391469636e-07,
+            "above": 0,
+            "nrmse": 1.4489330899931655e-05
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 0.00021753968575966356,
+            "above": 67,
+            "nrmse": 0.00240124924864752
+          }
+        }
+      ],
+      "disjointIntervals": 55,
+      "nativeToNative": {
+        "count": 201,
+        "maxAbs": 0.00012799999999999964,
+        "above": 95,
+        "nrmse": 0.0022583869474249165
+      }
+    },
+    {
+      "index": 559,
+      "analysis": "FFT PSF Cross Section",
+      "policy": {
+        "absolute": 1e-05,
+        "closeNrmse": 0.01,
+        "relative": 0.002,
+        "nrmse": 0.003
+      },
+      "adaptiveSampling": 512,
+      "stages": [
+        {
+          "sampling": 32,
+          "phaseStepWaves": 0.527761026132425,
+          "phaseResolved": false,
+          "sampleSpacingUm": 55.08391875000001,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 0.0006099999995967664,
+          "sameIndexOnly": {
+            "count": 201,
+            "maxAbs": 4.97822009510175e-07,
+            "above": 0,
+            "nrmse": 2.9911588323433673e-06
+          }
+        },
+        {
+          "sampling": 512,
+          "phaseStepWaves": 0.15336540831579565,
+          "phaseResolved": true,
+          "sampleSpacingUm": 14.631665917968752,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 0.0025729589824550203,
+          "sameIndexOnly": {
+            "count": 2049,
+            "maxAbs": 4.997979921814448e-07,
+            "above": 0,
+            "nrmse": 2.5842226278948316e-06
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.45791890506253e-07,
+            "above": 0,
+            "nrmse": 2.116222795527454e-06
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 0.00020851302660560012,
+            "above": 88,
+            "nrmse": 0.0004069551276904242
+          }
+        },
+        {
+          "sampling": 1024,
+          "phaseStepWaves": 0.1104723851258248,
+          "phaseResolved": true,
+          "sampleSpacingUm": 10.366436759653073,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 0.00364811525469122,
+          "sameIndexOnly": {
+            "count": 4097,
+            "maxAbs": 4.998544030046048e-07,
+            "above": 0,
+            "nrmse": 2.3982489879279522e-06
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 5.011582977013096e-07,
+            "above": 0,
+            "nrmse": 2.0956799238282146e-06
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 8.267700865316778e-05,
+            "above": 74,
+            "nrmse": 0.0002177251908608507
+          }
+        }
+      ],
+      "disjointIntervals": 70,
+      "nativeToNative": {
+        "count": 201,
+        "maxAbs": 0.00016199999999999548,
+        "above": 114,
+        "nrmse": 0.0004145118078809054
+      }
+    },
+    {
+      "index": 791,
+      "analysis": "FFT PSF Cross Section",
+      "policy": {
+        "absolute": 1e-05,
+        "closeNrmse": 0.01,
+        "relative": 0.002,
+        "nrmse": 0.003
+      },
+      "adaptiveSampling": 512,
+      "stages": [
+        {
+          "sampling": 32,
+          "phaseStepWaves": 1.7950941322317782,
+          "phaseResolved": false,
+          "sampleSpacingUm": 0.8884804791969165,
+          "unaberratedPeakRatio": 0.9240405888961726,
+          "maxCoordinateDeltaUm": 4.9866279518973045e-06,
+          "sameIndexOnly": {
+            "count": 201,
+            "maxAbs": 4.7141798493360084e-07,
+            "above": 0,
+            "nrmse": 2.8607347247367274e-06
+          }
+        },
+        {
+          "sampling": 1024,
+          "phaseStepWaves": 0.3548141213096656,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.16720627197172844,
+          "unaberratedPeakRatio": 0.9242779133368091,
+          "maxCoordinateDeltaUm": 4.9966614596996806e-06,
+          "sameIndexOnly": {
+            "count": 4097,
+            "maxAbs": 4.998036683613756e-07,
+            "above": 0,
+            "nrmse": 2.743561057357423e-06
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.6232140737988755e-07,
+            "above": 0,
+            "nrmse": 1.9324986102088258e-06
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 0.00012748491852979105,
+            "above": 52,
+            "nrmse": 0.00024643193953892547
+          }
+        },
+        {
+          "sampling": 2048,
+          "phaseStepWaves": 0.25127854837680985,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.11834837633052678,
+          "unaberratedPeakRatio": 0.9243631178944586,
+          "maxCoordinateDeltaUm": 4.997329256184457e-06,
+          "sameIndexOnly": {
+            "count": 8193,
+            "maxAbs": 4.997432951149615e-07,
+            "above": 0,
+            "nrmse": 2.350828544876341e-06
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.836995696755331e-07,
+            "above": 0,
+            "nrmse": 2.1423431646774414e-06
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 0.00010169403019259782,
+            "above": 4,
+            "nrmse": 0.00019488452157345168
+          }
+        }
+      ],
+      "disjointIntervals": 24,
+      "nativeToNative": {
+        "count": 201,
+        "maxAbs": 0.00021784374992010747,
+        "above": 56,
+        "nrmse": 0.00039861309564880683
+      }
+    },
+    {
+      "index": 835,
+      "analysis": "FFT PSF Cross Section",
+      "policy": {
+        "absolute": 1e-05,
+        "closeNrmse": 0.01,
+        "relative": 0.002,
+        "nrmse": 0.003
+      },
+      "adaptiveSampling": 1024,
+      "stages": [
+        {
+          "sampling": 32,
+          "phaseStepWaves": 0.5081991960102659,
+          "phaseResolved": false,
+          "sampleSpacingUm": 0.6264420970577323,
+          "unaberratedPeakRatio": 0.9240405888961726,
+          "maxCoordinateDeltaUm": 4.9920059375097026e-06,
+          "sameIndexOnly": {
+            "count": 201,
+            "maxAbs": 1.7523196681940023e-05,
+            "above": 0,
+            "nrmse": 1.4110574132319276e-05
+          }
+        },
+        {
+          "sampling": 512,
+          "phaseStepWaves": 0.1387566982041284,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.16639868203096014,
+          "unaberratedPeakRatio": 0.9243243219969852,
+          "maxCoordinateDeltaUm": 5.261077220097832e-06,
+          "sameIndexOnly": {
+            "count": 2049,
+            "maxAbs": 1.9531028353281243e-05,
+            "above": 0,
+            "nrmse": 7.407899194518869e-06
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 1.9531028353281243e-05,
+            "above": 0,
+            "nrmse": 1.5112054610364703e-05
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 0.0002550491133470334,
+            "above": 78,
+            "nrmse": 0.0002024557865611109
+          }
+        },
+        {
+          "sampling": 1024,
+          "phaseStepWaves": 0.09958370948546458,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.11789234553566386,
+          "unaberratedPeakRatio": 0.9242779133368091,
+          "maxCoordinateDeltaUm": 5.328175319618822e-06,
+          "sameIndexOnly": {
+            "count": 4097,
+            "maxAbs": 1.9544809028881893e-05,
+            "above": 0,
+            "nrmse": 6.293672712031554e-06
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 1.9266381706489755e-05,
+            "above": 0,
+            "nrmse": 1.5173796013415482e-05
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 1.9266381706489755e-05,
+            "above": 0,
+            "nrmse": 1.5173796013415478e-05
+          }
+        }
+      ],
+      "disjointIntervals": 34,
+      "nativeToNative": {
+        "count": 201,
+        "maxAbs": 0.0002739619329509835,
+        "above": 78,
+        "nrmse": 0.00021568354810065
+      }
+    },
+    {
+      "index": 1115,
+      "analysis": "PSF",
+      "policy": {
+        "absolute": 1e-05,
+        "relative": 0.001,
+        "nrmse": 0.01,
+        "closeNrmse": 0.03
+      },
+      "adaptiveSampling": 1024,
+      "stages": [
+        {
+          "sampling": 64,
+          "phaseStepWaves": 1.2515232877128502,
+          "phaseResolved": false,
+          "sampleSpacingUm": 0.25,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 0.0,
+          "sameIndexOnly": {
+            "count": 16384,
+            "maxAbs": 5.960650593023198e-06,
+            "above": 0,
+            "nrmse": 1.0419627445265415e-05
+          }
+        },
+        {
+          "sampling": 512,
+          "phaseStepWaves": 0.3188408233902671,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.25,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 0.0,
+          "sameIndexOnly": {
+            "count": 16384,
+            "maxAbs": 3.8725338135578435e-06,
+            "above": 0,
+            "nrmse": 4.482049790685381e-06
+          },
+          "matchedAtOriginalPositions": {
+            "count": 16384,
+            "maxAbs": 3.8725338135578435e-06,
+            "above": 0,
+            "nrmse": 4.482049790685381e-06
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 16384,
+            "maxAbs": 0.0008692562448566546,
+            "above": 12988,
+            "nrmse": 0.0016005598524042087
+          }
+        },
+        {
+          "sampling": 1024,
+          "phaseStepWaves": 0.16681786457245995,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.25,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 0.0,
+          "sameIndexOnly": {
+            "count": 16384,
+            "maxAbs": 3.829907390014153e-06,
+            "above": 0,
+            "nrmse": 4.385928863946008e-06
+          },
+          "matchedAtOriginalPositions": {
+            "count": 16384,
+            "maxAbs": 3.829907390014153e-06,
+            "above": 0,
+            "nrmse": 4.385928863946008e-06
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 16384,
+            "maxAbs": 0.0002750766795540996,
+            "above": 6990,
+            "nrmse": 0.0005767684074291326
+          }
+        }
+      ],
+      "disjointIntervals": 8699,
+      "nativeToNative": {
+        "count": 16384,
+        "maxAbs": 0.000594179565302555,
+        "above": 12468,
+        "nrmse": 0.0015881771721682307
+      }
+    },
+    {
+      "index": 1119,
+      "analysis": "FFT PSF Cross Section",
+      "policy": {
+        "absolute": 1e-05,
+        "closeNrmse": 0.01,
+        "relative": 0.002,
+        "nrmse": 0.003
+      },
+      "adaptiveSampling": 512,
+      "stages": [
+        {
+          "sampling": 32,
+          "phaseStepWaves": 0.7687925641551953,
+          "phaseResolved": false,
+          "sampleSpacingUm": 1.3210430670552977,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.960234495143823e-06,
+          "sameIndexOnly": {
+            "count": 201,
+            "maxAbs": 1.4546045951358e-06,
+            "above": 0,
+            "nrmse": 7.287821462575721e-06
+          }
+        },
+        {
+          "sampling": 1024,
+          "phaseStepWaves": 0.1677974995056335,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.24861174953001824,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.998400527256308e-06,
+          "sameIndexOnly": {
+            "count": 4097,
+            "maxAbs": 4.250961495116945e-06,
+            "above": 0,
+            "nrmse": 6.919362894372678e-06
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 3.782644269277602e-06,
+            "above": 0,
+            "nrmse": 1.1747223804826303e-05
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 0.00010110182588295808,
+            "above": 84,
+            "nrmse": 0.0005350524557504158
+          }
+        },
+        {
+          "sampling": 2048,
+          "phaseStepWaves": 0.11918203778226277,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.1759670647913502,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.998859779448139e-06,
+          "sameIndexOnly": {
+            "count": 8193,
+            "maxAbs": 4.088875514729473e-06,
+            "above": 0,
+            "nrmse": 6.189052826109223e-06
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 3.811629959403484e-06,
+            "above": 0,
+            "nrmse": 1.175208269144806e-05
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 0.00042226991981996614,
+            "above": 41,
+            "nrmse": 0.0011596104376364073
+          }
+        }
+      ],
+      "disjointIntervals": 35,
+      "nativeToNative": {
+        "count": 201,
+        "maxAbs": 0.0003561073276587626,
+        "above": 87,
+        "nrmse": 0.0011469718635085991
+      }
+    },
+    {
+      "index": 1767,
+      "analysis": "FFT PSF Cross Section",
+      "policy": {
+        "absolute": 1e-05,
+        "closeNrmse": 0.01,
+        "relative": 0.002,
+        "nrmse": 0.003
+      },
+      "adaptiveSampling": 2048,
+      "stages": [
+        {
+          "sampling": 32,
+          "phaseStepWaves": 0.9698039606511406,
+          "phaseResolved": false,
+          "sampleSpacingUm": 0.7297373544501943,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.978094694685353e-06,
+          "sameIndexOnly": {
+            "count": 201,
+            "maxAbs": 4.963728725186449e-07,
+            "above": 0,
+            "nrmse": 1.0090553898306323e-05
+          }
+        },
+        {
+          "sampling": 1024,
+          "phaseStepWaves": 0.1622306414167891,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.137331843988759,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.998792478616565e-06,
+          "sameIndexOnly": {
+            "count": 4097,
+            "maxAbs": 4.998517744262115e-07,
+            "above": 0,
+            "nrmse": 8.765663661672348e-06
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.94513341000322e-07,
+            "above": 0,
+            "nrmse": 8.490999804906085e-06
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 0.0002626698015137062,
+            "above": 79,
+            "nrmse": 0.0019156448877046964
+          }
+        },
+        {
+          "sampling": 2048,
+          "phaseStepWaves": 0.11452816919317721,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.09720329604199854,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.999598864685595e-06,
+          "sameIndexOnly": {
+            "count": 8193,
+            "maxAbs": 4.996278644260607e-07,
+            "above": 0,
+            "nrmse": 8.864990808870167e-06
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.717300935739655e-07,
+            "above": 0,
+            "nrmse": 8.359847231823952e-06
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 0.00034666980151370694,
+            "above": 63,
+            "nrmse": 0.0020636248287436085
+          }
+        }
+      ],
+      "disjointIntervals": 36,
+      "nativeToNative": {
+        "count": 201,
+        "maxAbs": 0.00011417614297686528,
+        "above": 61,
+        "nrmse": 0.001072110026674072
+      }
+    },
+    {
+      "index": 2569,
+      "analysis": "FFT PSF Cross Section",
+      "policy": {
+        "absolute": 1e-05,
+        "closeNrmse": 0.01,
+        "relative": 0.002,
+        "nrmse": 0.003
+      },
+      "adaptiveSampling": 2048,
+      "stages": [
+        {
+          "sampling": 32,
+          "phaseStepWaves": 1.1453630004047595,
+          "phaseResolved": false,
+          "sampleSpacingUm": 1.3712184242218486,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.996047596961262e-06,
+          "sameIndexOnly": {
+            "count": 201,
+            "maxAbs": 4.903525835167621e-07,
+            "above": 0,
+            "nrmse": 1.1737867781551347e-05
+          }
+        },
+        {
+          "sampling": 2048,
+          "phaseStepWaves": 0.1525589946407182,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.18265057916392594,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.999832071916899e-06,
+          "sameIndexOnly": {
+            "count": 8193,
+            "maxAbs": 4.999473143564581e-07,
+            "above": 0,
+            "nrmse": 2.1795661466066275e-05
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.5301033931802875e-07,
+            "above": 0,
+            "nrmse": 1.923867224937674e-05
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 7.211521293215561e-05,
+            "above": 71,
+            "nrmse": 0.0024186452007414747
+          }
+        },
+        {
+          "sampling": 4096,
+          "phaseStepWaves": 0.10803046535508543,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.12921658797424457,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.9998219537883415e-06,
+          "sameIndexOnly": {
+            "count": 16385,
+            "maxAbs": 4.997910841679498e-07,
+            "above": 0,
+            "nrmse": 1.6351944113203513e-05
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.492946632465161e-07,
+            "above": 0,
+            "nrmse": 1.893006637281818e-05
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 3.430049852181684e-05,
+            "above": 12,
+            "nrmse": 0.0012948389939749837
+          }
+        }
+      ],
+      "disjointIntervals": 4,
+      "nativeToNative": {
+        "count": 201,
+        "maxAbs": 5.24612228140417e-05,
+        "above": 48,
+        "nrmse": 0.0017867547826001858
+      }
+    },
+    {
+      "index": 2813,
+      "analysis": "FFT PSF Cross Section",
+      "policy": {
+        "absolute": 1e-05,
+        "closeNrmse": 0.01,
+        "relative": 0.002,
+        "nrmse": 0.003
+      },
+      "adaptiveSampling": 2048,
+      "stages": [
+        {
+          "sampling": 32,
+          "phaseStepWaves": 0.5490116429675918,
+          "phaseResolved": false,
+          "sampleSpacingUm": 1.7156676831155255,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.883905916130971e-06,
+          "sameIndexOnly": {
+            "count": 201,
+            "maxAbs": 4.994000996415651e-07,
+            "above": 0,
+            "nrmse": 1.249327459851172e-05
+          }
+        },
+        {
+          "sampling": 2048,
+          "phaseStepWaves": 0.07682186068533081,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.22853229685249776,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.9984599854724365e-06,
+          "sameIndexOnly": {
+            "count": 8193,
+            "maxAbs": 4.995979274616581e-07,
+            "above": 0,
+            "nrmse": 1.2716137794433597e-05
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.370204960944552e-07,
+            "above": 0,
+            "nrmse": 1.1140018056898674e-05
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 0.00030679590821288544,
+            "above": 103,
+            "nrmse": 0.002761976836370199
+          }
+        },
+        {
+          "sampling": 4096,
+          "phaseStepWaves": 0.05484993628421986,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.16167571861184252,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.999425982532557e-06,
+          "sameIndexOnly": {
+            "count": 16385,
+            "maxAbs": 4.999714609776668e-07,
+            "above": 0,
+            "nrmse": 1.1070750035467288e-05
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.974575070117865e-07,
+            "above": 0,
+            "nrmse": 1.1790891677062703e-05
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 0.00011879590821288477,
+            "above": 71,
+            "nrmse": 0.0012996895401712848
+          }
+        }
+      ],
+      "disjointIntervals": 43,
+      "nativeToNative": {
+        "count": 201,
+        "maxAbs": 0.00018800000000000067,
+        "above": 101,
+        "nrmse": 0.0017553976521392752
+      }
+    },
+    {
+      "index": 2835,
+      "analysis": "FFT PSF Cross Section",
+      "policy": {
+        "absolute": 1e-05,
+        "closeNrmse": 0.01,
+        "relative": 0.002,
+        "nrmse": 0.003
+      },
+      "adaptiveSampling": 2048,
+      "stages": [
+        {
+          "sampling": 32,
+          "phaseStepWaves": 0.6584419942224815,
+          "phaseResolved": false,
+          "sampleSpacingUm": 1.4201191012726662,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.984089194692842e-06,
+          "sameIndexOnly": {
+            "count": 201,
+            "maxAbs": 4.977242707249023e-07,
+            "above": 0,
+            "nrmse": 2.910396288525848e-05
+          }
+        },
+        {
+          "sampling": 2048,
+          "phaseStepWaves": 0.08707881161998632,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.18916430216171062,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.998805536615691e-06,
+          "sameIndexOnly": {
+            "count": 8193,
+            "maxAbs": 4.99728910457736e-07,
+            "above": 0,
+            "nrmse": 3.168255876014571e-05
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.859116143089356e-07,
+            "above": 0,
+            "nrmse": 2.9108903416538864e-05
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 7.445428646913298e-05,
+            "above": 81,
+            "nrmse": 0.0028611325730939184
+          }
+        },
+        {
+          "sampling": 4096,
+          "phaseStepWaves": 0.061938670279976904,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.1338247368486465,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 4.999937905036944e-06,
+          "sameIndexOnly": {
+            "count": 16385,
+            "maxAbs": 4.99984161945554e-07,
+            "above": 0,
+            "nrmse": 2.7435382047988607e-05
+          },
+          "matchedAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.85179480739454e-07,
+            "above": 0,
+            "nrmse": 2.8814752219512846e-05
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 201,
+            "maxAbs": 4.689703139453688e-05,
+            "above": 41,
+            "nrmse": 0.0018275482951460662
+          }
+        }
+      ],
+      "disjointIntervals": 8,
+      "nativeToNative": {
+        "count": 201,
+        "maxAbs": 3.66137249018586e-05,
+        "above": 47,
+        "nrmse": 0.0016360910682683227
+      }
+    },
+    {
+      "index": 2853,
+      "analysis": "PSF",
+      "policy": {
+        "absolute": 1e-05,
+        "relative": 0.001,
+        "nrmse": 0.01,
+        "closeNrmse": 0.03
+      },
+      "adaptiveSampling": 2048,
+      "stages": [
+        {
+          "sampling": 64,
+          "phaseStepWaves": 0.5654448643161396,
+          "phaseResolved": false,
+          "sampleSpacingUm": 0.25,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 0.0,
+          "sameIndexOnly": {
+            "count": 16384,
+            "maxAbs": 1.7241338912121762e-10,
+            "above": 0,
+            "nrmse": 2.1653363721855471e-10
+          }
+        },
+        {
+          "sampling": 512,
+          "phaseStepWaves": 0.12152937580884271,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.25,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 0.0,
+          "sameIndexOnly": {
+            "count": 16384,
+            "maxAbs": 4.3263392868198025e-11,
+            "above": 0,
+            "nrmse": 3.875595367542604e-11
+          },
+          "matchedAtOriginalPositions": {
+            "count": 16384,
+            "maxAbs": 4.3263392868198025e-11,
+            "above": 0,
+            "nrmse": 3.875595367542604e-11
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 16384,
+            "maxAbs": 0.0006402409561691302,
+            "above": 12228,
+            "nrmse": 0.00035803633167507185
+          }
+        },
+        {
+          "sampling": 1024,
+          "phaseStepWaves": 0.06223009760023235,
+          "phaseResolved": true,
+          "sampleSpacingUm": 0.25,
+          "unaberratedPeakRatio": 1,
+          "maxCoordinateDeltaUm": 0.0,
+          "sameIndexOnly": {
+            "count": 16384,
+            "maxAbs": 8.698627929071279e-11,
+            "above": 0,
+            "nrmse": 2.8702259962006132e-11
+          },
+          "matchedAtOriginalPositions": {
+            "count": 16384,
+            "maxAbs": 8.698627929071279e-11,
+            "above": 0,
+            "nrmse": 2.8702259962006132e-11
+          },
+          "adaptiveAtOriginalPositions": {
+            "count": 16384,
+            "maxAbs": 0.0001646257984485519,
+            "above": 7146,
+            "nrmse": 0.0001495603662682493
+          }
+        }
+      ],
+      "disjointIntervals": 9411,
+      "nativeToNative": {
+        "count": 16384,
+        "maxAbs": 0.0006762451859616825,
+        "above": 12363,
+        "nrmse": 0.00039427784439142457
+      }
+    }
+  ],
+  "crossSections": {
+    "count": 87,
+    "points": 17487,
+    "phaseRejected": 9,
+    "intensityAboveByIndex": [
+      699,
+      339
+    ],
+    "parabolaAnalyticalUm": 105.92201410053983,
+    "parabolaMeasuredUm": 105.92201410201648,
+    "selectedRows": [
+      {
+        "index": 225,
+        "phaseStepWaves": 4.192202140984591e-09,
+        "coordinateErrorUm": [
+          3.2147059741305384e-05,
+          4.981161875861062e-06
+        ],
+        "intensityAboveByIndex": [
+          0,
+          0
+        ],
+        "intensityMaxAbs": [
+          4.968644840790788e-07,
+          4.968644324790784e-07
+        ]
+      },
+      {
+        "index": 291,
+        "phaseStepWaves": 7.087663789206999e-09,
+        "coordinateErrorUm": [
+          5.230162491898227e-05,
+          4.969740977855963e-06
+        ],
+        "intensityAboveByIndex": [
+          0,
+          0
+        ],
+        "intensityMaxAbs": [
+          4.966614464236104e-07,
+          4.966614464236782e-07
+        ]
+      },
+      {
+        "index": 559,
+        "phaseStepWaves": 0.527761026132425,
+        "coordinateErrorUm": [
+          0.0006099999995967664,
+          0.0006099999995967664
+        ],
+        "intensityAboveByIndex": [
+          0,
+          0
+        ],
+        "intensityMaxAbs": [
+          4.97822009510175e-07,
+          4.97822009510175e-07
+        ]
+      },
+      {
+        "index": 739,
+        "phaseStepWaves": 0.035325855591850086,
+        "coordinateErrorUm": [
+          4.177945477579215e-06,
+          4.177945477579215e-06
+        ],
+        "intensityAboveByIndex": [
+          169,
+          169
+        ],
+        "intensityMaxAbs": [
+          0.00368456651312149,
+          0.00368456651312149
+        ]
+      },
+      {
+        "index": 1015,
+        "phaseStepWaves": 0.07372086555976659,
+        "coordinateErrorUm": [
+          0.0008590218556889795,
+          4.970491147560097e-06
+        ],
+        "intensityAboveByIndex": [
+          0,
+          0
+        ],
+        "intensityMaxAbs": [
+          6.615716804825311e-06,
+          4.964099707274001e-07
+        ]
+      },
+      {
+        "index": 1045,
+        "phaseStepWaves": 0.0737208663344639,
+        "coordinateErrorUm": [
+          0.0008590218556889795,
+          4.970491147560097e-06
+        ],
+        "intensityAboveByIndex": [
+          0,
+          0
+        ],
+        "intensityMaxAbs": [
+          6.615716686531048e-06,
+          4.964098179046587e-07
+        ]
+      },
+      {
+        "index": 1325,
+        "phaseStepWaves": 4.650825179520656e-09,
+        "coordinateErrorUm": [
+          0.11977466074379706,
+          4.960937692644052e-06
+        ],
+        "intensityAboveByIndex": [
+          0,
+          0
+        ],
+        "intensityMaxAbs": [
+          4.966618307372986e-07,
+          4.966625816140696e-07
+        ]
+      },
+      {
+        "index": 2073,
+        "phaseStepWaves": 0.034559792978102036,
+        "coordinateErrorUm": [
+          0.0012475115015107008,
+          4.971013606080987e-06
+        ],
+        "intensityAboveByIndex": [
+          0,
+          0
+        ],
+        "intensityMaxAbs": [
+          9.327356513821883e-07,
+          4.951624261418668e-07
+        ]
+      },
+      {
+        "index": 2183,
+        "phaseStepWaves": 1.337112239112188e-09,
+        "coordinateErrorUm": [
+          5.1165923018459125e-06,
+          4.976146319890518e-06
+        ],
+        "intensityAboveByIndex": [
+          164,
+          0
+        ],
+        "intensityMaxAbs": [
+          0.0040773208079920575,
+          4.987047086358817e-07
+        ]
+      },
+      {
+        "index": 2525,
+        "phaseStepWaves": 0.019313695040843654,
+        "coordinateErrorUm": [
+          2.620055580848657e-05,
+          4.96755046697217e-06
+        ],
+        "intensityAboveByIndex": [
+          0,
+          0
+        ],
+        "intensityMaxAbs": [
+          4.995311276271186e-07,
+          4.995467657396412e-07
+        ]
+      },
+      {
+        "index": 2569,
+        "phaseStepWaves": 1.1453630004047595,
+        "coordinateErrorUm": [
+          0.00220888981119316,
+          4.996047596961262e-06
+        ],
+        "intensityAboveByIndex": [
+          25,
+          0
+        ],
+        "intensityMaxAbs": [
+          5.097478517110399e-05,
+          4.903525835167621e-07
+        ]
+      },
+      {
+        "index": 2599,
+        "phaseStepWaves": 1.5916157281026244e-09,
+        "coordinateErrorUm": [
+          0.15672157213407445,
+          4.935705760544806e-06
+        ],
+        "intensityAboveByIndex": [
+          0,
+          0
+        ],
+        "intensityMaxAbs": [
+          4.982460020561087e-07,
+          4.982460020713959e-07
+        ]
+      },
+      {
+        "index": 2621,
+        "phaseStepWaves": 0.008685532861818503,
+        "coordinateErrorUm": [
+          0.0016941050413379344,
+          4.952696933457901e-06
+        ],
+        "intensityAboveByIndex": [
+          171,
+          0
+        ],
+        "intensityMaxAbs": [
+          0.0043207167407944835,
+          4.913586212844216e-07
+        ]
+      },
+      {
+        "index": 2643,
+        "phaseStepWaves": 0.03810637288381713,
+        "coordinateErrorUm": [
+          5.5804087566002636e-05,
+          4.916996971360277e-06
+        ],
+        "intensityAboveByIndex": [
+          0,
+          0
+        ],
+        "intensityMaxAbs": [
+          4.998017297308316e-07,
+          4.998598968892655e-07
+        ]
+      },
+      {
+        "index": 2725,
+        "phaseStepWaves": 6.80829130446496e-09,
+        "coordinateErrorUm": [
+          4.999838417063529e-06,
+          4.999838417063529e-06
+        ],
+        "intensityAboveByIndex": [
+          170,
+          170
+        ],
+        "intensityMaxAbs": [
+          0.0036835587927691316,
+          0.0036835587927691316
+        ]
+      }
+    ],
+    "residuals": [
+      {
+        "index": 739,
+        "indicesZeroBased": [
+          0,
+          1,
+          2,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          48,
+          49,
+          50,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          150,
+          151,
+          152,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          192
+        ],
+        "worstIndex": 96,
+        "worstPositionUm": -1.6486719926620523,
+        "maxAbs": 0.00368456651312149,
+        "nrmse": 0.0007794924028145606,
+        "centerAbs": 1.3492896355771222e-07,
+        "negative": 86,
+        "positive": 83
+      },
+      {
+        "index": 2725,
+        "indicesZeroBased": [
+          0,
+          1,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          88,
+          89,
+          90,
+          91,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          109,
+          110,
+          111,
+          112,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          178,
+          179,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          192,
+          193
+        ],
+        "worstIndex": 95,
+        "worstPositionUm": -3.1006173780389332,
+        "maxAbs": 0.0036835587927691316,
+        "nrmse": 0.0007792711229301575,
+        "centerAbs": 4.440892098500626e-16,
+        "negative": 86,
+        "positive": 84
+      }
+    ],
+    "edgeControls": {
+      "195": {
+        "aspectDifference": {
+          "raw": 0,
+          "unit": 0,
+          "local": 0,
+          "localUnit": 0
+        },
+        "trials": [
+          {
+            "xStretch": 1,
+            "yStretch": 1,
+            "nodesInside": 709,
+            "above": 0,
+            "maxAbs": 4.977170471525219e-07
+          },
+          {
+            "xStretch": 1.0000000000001,
+            "yStretch": 1,
+            "nodesInside": 699,
+            "above": 159,
+            "maxAbs": 0.008026558276538809
+          },
+          {
+            "xStretch": 1,
+            "yStretch": 1.0000000000001,
+            "nodesInside": 699,
+            "above": 170,
+            "maxAbs": 0.0036835587928358005
+          },
+          {
+            "xStretch": 1.0000000000001,
+            "yStretch": 1.0000000000001,
+            "nodesInside": 697,
+            "above": 166,
+            "maxAbs": 0.006735162592692856
+          },
+          {
+            "xStretch": 1.0000000000000002,
+            "yStretch": 1,
+            "nodesInside": 699,
+            "above": 159,
+            "maxAbs": 0.008026558276538809
+          },
+          {
+            "xStretch": 1,
+            "yStretch": 1.0000000000000002,
+            "nodesInside": 699,
+            "above": 170,
+            "maxAbs": 0.0036835587928358005
+          }
+        ]
+      },
+      "247": {
+        "aspectDifference": {
+          "raw": 0,
+          "unit": 0,
+          "local": 0,
+          "localUnit": 0
+        },
+        "trials": [
+          {
+            "xStretch": 1,
+            "yStretch": 1,
+            "nodesInside": 709,
+            "above": 0,
+            "maxAbs": 4.977170471516003e-07
+          },
+          {
+            "xStretch": 1.0000000000001,
+            "yStretch": 1,
+            "nodesInside": 699,
+            "above": 159,
+            "maxAbs": 0.008026558276910734
+          },
+          {
+            "xStretch": 1,
+            "yStretch": 1.0000000000001,
+            "nodesInside": 699,
+            "above": 170,
+            "maxAbs": 0.003683558793159042
+          },
+          {
+            "xStretch": 1.0000000000001,
+            "yStretch": 1.0000000000001,
+            "nodesInside": 697,
+            "above": 166,
+            "maxAbs": 0.006735162593065336
+          },
+          {
+            "xStretch": 1.0000000000000002,
+            "yStretch": 1,
+            "nodesInside": 699,
+            "above": 159,
+            "maxAbs": 0.008026558276910734
+          },
+          {
+            "xStretch": 1,
+            "yStretch": 1.0000000000000002,
+            "nodesInside": 699,
+            "above": 170,
+            "maxAbs": 0.003683558793159042
+          }
+        ]
+      },
+      "739": {
+        "aspectDifference": {
+          "raw": -1.1102230246251565e-14,
+          "unit": 0,
+          "local": -1.1102230246251565e-14,
+          "localUnit": 0
+        },
+        "trials": [
+          {
+            "xStretch": 1,
+            "yStretch": 1,
+            "nodesInside": 709,
+            "above": 176,
+            "maxAbs": 0.003870757648761769
+          },
+          {
+            "xStretch": 1.0000000000001,
+            "yStretch": 1,
+            "nodesInside": 699,
+            "above": 169,
+            "maxAbs": 0.003684566515800347
+          },
+          {
+            "xStretch": 1,
+            "yStretch": 1.0000000000001,
+            "nodesInside": 699,
+            "above": 0,
+            "maxAbs": 4.906790381712224e-07
+          },
+          {
+            "xStretch": 1.0000000000001,
+            "yStretch": 1.0000000000001,
+            "nodesInside": 697,
+            "above": 176,
+            "maxAbs": 0.002751806869224105
+          },
+          {
+            "xStretch": 1.0000000000000002,
+            "yStretch": 1,
+            "nodesInside": 699,
+            "above": 169,
+            "maxAbs": 0.0036845665198024236
+          },
+          {
+            "xStretch": 1,
+            "yStretch": 1.0000000000000002,
+            "nodesInside": 699,
+            "above": 0,
+            "maxAbs": 4.906788683114907e-07
+          }
+        ]
+      },
+      "2725": {
+        "aspectDifference": {
+          "raw": 4.9960036108132044e-14,
+          "unit": 0,
+          "local": 3.752553823233029e-14,
+          "localUnit": 0
+        },
+        "trials": [
+          {
+            "xStretch": 1,
+            "yStretch": 1,
+            "nodesInside": 709,
+            "above": 0,
+            "maxAbs": 4.977170471522508e-07
+          },
+          {
+            "xStretch": 1.0000000000001,
+            "yStretch": 1,
+            "nodesInside": 699,
+            "above": 159,
+            "maxAbs": 0.008026558276169715
+          },
+          {
+            "xStretch": 1,
+            "yStretch": 1.0000000000001,
+            "nodesInside": 699,
+            "above": 170,
+            "maxAbs": 0.0036835587926402347
+          },
+          {
+            "xStretch": 1.0000000000001,
+            "yStretch": 1.0000000000001,
+            "nodesInside": 697,
+            "above": 166,
+            "maxAbs": 0.006735162591901156
+          },
+          {
+            "xStretch": 1.0000000000000002,
+            "yStretch": 1,
+            "nodesInside": 699,
+            "above": 159,
+            "maxAbs": 0.008026558275748386
+          },
+          {
+            "xStretch": 1,
+            "yStretch": 1.0000000000000002,
+            "nodesInside": 699,
+            "above": 170,
+            "maxAbs": 0.0036835587923888524
+          }
+        ]
+      }
+    }
+  },
+  "matchedCore": "9b77cd3f23dfc09c8c1e2b7ef38920db1367016edd815a82b3771742673a9e66",
+  "adaptiveCore": "9b77cd3f23dfc09c8c1e2b7ef38920db1367016edd815a82b3771742673a9e66",
+  "summary": {
+    "perTier": 34577,
+    "disjoint": 18419,
+    "adaptiveAboveHigh": 14509,
+    "sameSamplingAbove": 0,
+    "originalUnresolvedAboveByIndex": 0
+  }
+}

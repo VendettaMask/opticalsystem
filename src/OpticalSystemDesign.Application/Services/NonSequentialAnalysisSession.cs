@@ -30,7 +30,8 @@ internal abstract class NonSequentialResultSession : IDisposable
         long expectedPublicationGeneration,
         Action publishFile,
         bool notifyChanged = true,
-        string? stagedPath = null)
+        string? stagedPath = null,
+        IReadOnlyList<NonSequentialDetectorFrame>? frames = null)
     {
         ArgumentNullException.ThrowIfNull(session);
         ArgumentNullException.ThrowIfNull(publishFile);
@@ -54,8 +55,9 @@ internal abstract class NonSequentialResultSession : IDisposable
                 session.FilterExpression,
                 session,
                 identityStream.Length,
+                File.GetLastWriteTimeUtc(identityStream.SafeFileHandle),
                 identityReader.Header,
-                lease);
+                lease, frames);
             publishFile();
             lease?.Register();
             previous = _selection;
@@ -68,6 +70,38 @@ internal abstract class NonSequentialResultSession : IDisposable
         }
 
         return true;
+    }
+
+    public bool TryPublishDetectors(NonSequentialTraceSessionDto session,
+        IReadOnlyList<NonSequentialDetectorFrame> frames, long expectedGeneration)
+    {
+        Selection? previous;
+        lock (_gate)
+        {
+            if (_publicationGeneration != expectedGeneration) return false;
+            previous = _selection;
+            _selection = new Selection(string.Empty, session.FilterExpression, session, 0, default, null, Frames: frames);
+        }
+        DeleteOwned(previous);
+        return true;
+    }
+
+    // Frames belong to the published snapshot, not to a path or the most recently requested filter.
+    public IReadOnlyList<NonSequentialDetectorFrame>? PublishedFrames(string path, string? filter,
+        string sceneHash, FileStream? stream, NonSequentialRayDatabaseReader? reader) =>
+        PublishedFrames(SelectionSnapshot(), path, filter, sceneHash, stream, reader);
+
+    private static IReadOnlyList<NonSequentialDetectorFrame>? PublishedFrames(Selection? selection,
+        string path, string? filter, string sceneHash, FileStream? stream, NonSequentialRayDatabaseReader? reader)
+    {
+        if (selection?.Frames is null || selection.Path != path || selection.Session.SceneHash != sceneHash
+            || (filter ?? "").Trim() != (selection.FilterExpression ?? "").Trim()) return null;
+        if (selection.Session.HasRayDatabase &&
+            (stream is null || reader is null || stream.Length != selection.FileLength
+             || File.GetLastWriteTimeUtc(stream.SafeFileHandle) != selection.ModifiedUtc
+             || reader.Header.CreatedUtc != selection.DatabaseHeader?.CreatedUtc
+             || reader.SummaryIdentity != selection.Session.DatabaseIdentity)) return null;
+        return selection.Frames;
     }
 
     internal void NotifyChanged()
@@ -102,14 +136,24 @@ internal abstract class NonSequentialResultSession : IDisposable
             : reader.Header.TraceSettings.SplitFresnelRays
                 ? OpticalSystemDesign.Application.Contracts.NonSequentialSplittingMode.FullFresnel
                 : OpticalSystemDesign.Application.Contracts.NonSequentialSplittingMode.None;
+        var summary = reader.Summary;
+        var energy = summary?.Energy;
+        var warnings = energy is null ? Array.Empty<string>() : NonSequentialAnalysisService.TraceWarnings(energy);
+        var modifiedUtc = File.GetLastWriteTimeUtc(stream.SafeFileHandle);
         var loadedSession = new NonSequentialTraceSessionDto(
-            Guid.NewGuid(), NonSequentialTraceSessionState.Completed,
+            Guid.NewGuid(), warnings.Count == 0 ? NonSequentialTraceSessionState.Completed : NonSequentialTraceSessionState.Warning,
             reader.Header.SceneHash, reader.Header.SourceRevision,
-            reader.Header.CreatedUtc, DateTimeOffset.UtcNow, 1,
-            reader.Header.RandomSeed, splitting, Array.Empty<Guid>(),
-            reader.BranchCount, 0, 0, 0, 0, 0, 0, 0, 0,
-            TimeSpan.Zero, fullPath, false, false, filterExpression,
-            Array.Empty<string>());
+            reader.Header.CreatedUtc, DateTimeOffset.UtcNow, summary?.TracePassCount ?? 0,
+            summary?.BaseRandomSeed ?? reader.Header.RandomSeed, splitting, summary?.SourceObjectIds ?? Array.Empty<Guid>(),
+            reader.BranchCount, summary?.SegmentCount ?? 0, energy?.SourcePowerWatts ?? 0, energy?.DetectorPowerWatts ?? 0,
+            energy?.AbsorbedPowerWatts ?? 0, energy?.EscapedPowerWatts ?? 0, energy?.TruncatedPowerWatts ?? 0, 0, 0,
+            summary?.Elapsed ?? TimeSpan.Zero, fullPath, false, false, filterExpression,
+            warnings, BsdfStatistics: NonSequentialAnalysisService.ToBsdfStatistics(summary?.BsdfStatistics))
+        {
+            DeclaredPowerGainWatts = energy?.DeclaredPowerGainWatts ?? 0,
+            DatabaseSummary = summary,
+            DatabaseIdentity = reader.SummaryIdentity
+        };
         Selection? previous = null;
         lock (_gate)
         {
@@ -118,12 +162,15 @@ internal abstract class NonSequentialResultSession : IDisposable
                 && fullPath.Equals(existing.Path, StringComparison.Ordinal)
                 && existing.FileLength == stream.Length
                 && existing.Session.SceneHash.Equals(reader.Header.SceneHash, StringComparison.OrdinalIgnoreCase)
-                && existing.DatabaseHeader.CreatedUtc == reader.Header.CreatedUtc
-                && existing.Session.BranchCount == reader.BranchCount)
+                && existing.DatabaseHeader?.CreatedUtc == reader.Header.CreatedUtc
+                && existing.Session.BranchCount == reader.BranchCount
+                && existing.Session.DatabaseIdentity == loadedSession.DatabaseIdentity)
             {
                 _selection = existing with
                 {
                     FilterExpression = filterExpression,
+                    Frames = null,
+                    ModifiedUtc = modifiedUtc,
                     Session = existing.Session with { FilterExpression = filterExpression }
                 };
             }
@@ -136,6 +183,7 @@ internal abstract class NonSequentialResultSession : IDisposable
                     filterExpression,
                     loadedSession,
                     stream.Length,
+                    modifiedUtc,
                     reader.Header);
             }
         }
@@ -148,8 +196,13 @@ internal abstract class NonSequentialResultSession : IDisposable
     {
         lock (_gate)
         {
-            if (_selection is null || !File.Exists(_selection.Path)) return null;
-            var stale = !_selection.Session.SceneHash.Equals(
+            if (_selection is null) return null;
+            if (!_selection.Session.HasRayDatabase)
+                return _selection.Session with { IsStale = _selection.Session.SceneHash != NonSequentialSceneHasher.Compute(document, materials) };
+            var file = new FileInfo(_selection.Path);
+            if (!file.Exists) return null;
+            var stale = file.Length != _selection.FileLength || file.LastWriteTimeUtc != _selection.ModifiedUtc
+                || !_selection.Session.SceneHash.Equals(
                 NonSequentialSceneHasher.Compute(document, materials),
                 StringComparison.OrdinalIgnoreCase);
             return _selection.Session with
@@ -162,7 +215,7 @@ internal abstract class NonSequentialResultSession : IDisposable
 
     public string? SelectedPath
     {
-        get { lock (_gate) return _selection?.Path; }
+        get { lock (_gate) return _selection?.Session.HasRayDatabase == true ? _selection.Path : null; }
     }
 
     public string? SelectedFilter
@@ -220,10 +273,20 @@ internal abstract class NonSequentialResultSession : IDisposable
         OpticalSystemDesign.Core.Materials.MaterialRegistry? materials = null)
     {
         var selection = SelectionSnapshot();
-        if (selection is null || !File.Exists(selection.Path)) return null;
+        if (selection is null) return null;
+        var sameSources = sourceObjectId is null || (selection.Session.SourceObjectIds.Count == 1
+            && selection.Session.SourceObjectIds[0] == sourceObjectId);
+        if (!selection.Session.HasRayDatabase)
+        {
+            return sameSources && selection.Session.SceneHash == NonSequentialSceneHasher.Compute(document, materials)
+                ? selection.Frames : null;
+        }
+        if (!File.Exists(selection.Path)) return null;
         using var stream = new FileStream(selection.Path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(stream);
         if (reader.IsStale(document, materials)) return null;
+        if (sameSources && PublishedFrames(selection, selection.Path, selection.FilterExpression,
+            reader.Header.SceneHash, stream, reader) is { } frames) return frames;
         var filter = NonSequentialPathFilter.Parse(selection.FilterExpression);
         return NonSequentialDetectorReconstruction.Reconstruct(
             document,
@@ -276,8 +339,10 @@ internal abstract class NonSequentialResultSession : IDisposable
         string? FilterExpression,
         NonSequentialTraceSessionDto Session,
         long FileLength,
-        NonSequentialRayDatabaseHeader DatabaseHeader,
-        NonSequentialTemporaryDatabase? Lease = null);
+        DateTime ModifiedUtc,
+        NonSequentialRayDatabaseHeader? DatabaseHeader,
+        NonSequentialTemporaryDatabase? Lease = null,
+        IReadOnlyList<NonSequentialDetectorFrame>? Frames = null);
 }
 
 internal sealed class NonSequentialAnalysisSession : NonSequentialResultSession

@@ -9,6 +9,17 @@ internal sealed partial class NonSequentialDocumentService
     public Task<ZemaxNscImportResult> InspectZemaxNscAsync(string path, CancellationToken cancellationToken = default) =>
         Task.Run(() => ZemaxNonSequentialReader.Read(path, cancellationToken), cancellationToken);
 
+    public Task<ZemaxNscMeritResult> EvaluateOriginalMeritAsync(CancellationToken cancellationToken = default)
+    {
+        lock (Gate)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var document = Runtime.CurrentNonSequentialDocument.Clone();
+            var materials = Runtime.CurrentOptic.Materials.CreateSnapshot();
+            return Task.Run(() => ZemaxNscMeritEvaluator.Evaluate(document, materials, cancellationToken), cancellationToken);
+        }
+    }
+
     public void ApplyZemaxNscImport(ZemaxNscImportResult result, string expectedSceneIdentity) =>
         ReplaceImport(result.CanApply ? result.Document! : throw new InvalidOperationException("导入包含未解决的语义或资产问题，不能应用为追迹场景。"), expectedSceneIdentity);
 

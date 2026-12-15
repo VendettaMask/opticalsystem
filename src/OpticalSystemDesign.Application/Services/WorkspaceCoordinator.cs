@@ -72,6 +72,7 @@ internal sealed class WorkspaceCoordinator : IWorkspaceEventStream, IDisposable
                 .ToArray();
             var status = missingGlasses.Length == 0 ? Runtime.Status
                 : $"找不到玻璃：{string.Join("；", missingGlasses)}。请匹配材料后再计算。 | {Runtime.Status}";
+            var scene = Runtime.CurrentNonSequentialDocument;
             return new OpticalDocumentSnapshot(
                 optic.Name,
                 CurrentPath,
@@ -88,7 +89,10 @@ internal sealed class WorkspaceCoordinator : IWorkspaceEventStream, IDisposable
                 optic.Wavelengths.Count,
                 EstimateParaxial(optic.Paraxial.EstimateEntrancePupilDiameter),
                 Revision != Interlocked.Read(ref _savedRevision), optic.LensLengthUnit,
-                optic.Aperture.Kind is Core.Apertures.ApertureKind.EntrancePupilDiameter or Core.Apertures.ApertureKind.FloatByStopSize);
+                optic.Aperture.Kind is Core.Apertures.ApertureKind.EntrancePupilDiameter or Core.Apertures.ApertureKind.FloatByStopSize)
+            {
+                NonSequential = new(scene.Name, scene.Objects.Count, scene.Wavelengths.Count, scene.ZemaxSource is not null)
+            };
 
             double EstimateParaxial(Func<double> estimate)
             {

@@ -64,15 +64,23 @@ public sealed partial class MainWindow
         var snapshot = _application.Documents.GetSnapshot();
         UpdateHistoryButtons(_undoButton, _redoButton, snapshot.CanUndo, snapshot.CanRedo);
         var dirtyMarker = snapshot.IsDirty ? " *" : string.Empty;
-        var modeName = _application.Modes.CurrentMode == OpticalWorkbenchMode.NonSequential
+        var nonSequential = _application.Modes.CurrentMode == OpticalWorkbenchMode.NonSequential;
+        var modeName = nonSequential
             ? UiLocalization.Text("非序列模式")
             : UiLocalization.Text("顺序模式");
-        Title = $"{snapshot.Name}{dirtyMarker} - {modeName} - Optical System Design";
-        _statusText.Text = $"{modeName}   |   {UiLocalization.Text(snapshot.Status)}   |   "
-            + $"{UiLocalization.Count(snapshot.SurfaceCount, "表面")}   |   "
-            + $"{UiLocalization.Count(snapshot.FieldCount, "视场")}   |   "
-            + UiLocalization.Count(snapshot.WavelengthCount, "波长");
+        var name = nonSequential ? Path.GetFileName(snapshot.Path) ?? snapshot.NonSequential.Name : snapshot.Name;
+        Title = $"{name}{dirtyMarker} - {modeName} - Optical System Design";
+        var counts = nonSequential
+            ? $"{UiLocalization.Count(snapshot.NonSequential.ObjectCount, "对象")}   |   "
+                + UiLocalization.Count(snapshot.NonSequential.WavelengthCount, "波长")
+            : $"{UiLocalization.Count(snapshot.SurfaceCount, "表面")}   |   "
+                + $"{UiLocalization.Count(snapshot.FieldCount, "视场")}   |   "
+                + UiLocalization.Count(snapshot.WavelengthCount, "波长");
+        _statusText.Text = $"{modeName}   |   {UiLocalization.Text(snapshot.Status)}   |   {counts}";
         ToolTip.SetTip(_statusText, _statusText.Text);
+        foreach (var metric in new[] { _eflText, _fNumberText, _apertureText, _trackText })
+            if (metric.Parent is Border cell) cell.IsVisible = !nonSequential;
+        if (nonSequential) return;
         string Length(double mm) => $"{FormatMetric(mm / snapshot.LensLengthUnit.Millimeters())} {snapshot.LensLengthUnit.Symbol()}";
         _eflText.Text = $"EFFL: {Length(snapshot.EffectiveFocalLength)}";
         _fNumberText.Text = $"F/#: {FormatMetric(snapshot.FNumber)}";

@@ -61,6 +61,8 @@ public sealed class NonSequentialObjectInspectorCoverageTests
                     var capture = theme == "Light" && language == "zh-CN" || obj.Kind == Dto.NonSequentialObjectKind.DetectorRectangle;
                     if (capture) { await Task.Delay(180); Tick(window); Capture(inspector, stem + "-default", scale); }
                     ExpandAll(inspector, window);
+                    if (obj.Kind == Dto.NonSequentialObjectKind.SourceEllipse)
+                        NonSequentialInspectorLayoutTests.EnableHexagonalArray(inspector, window);
                     var bar = scroll.GetVisualDescendants().OfType<ScrollBar>().FirstOrDefault(b => b.Name == "PART_VerticalScrollBar" && b.IsEffectivelyVisible && b.Bounds.Width > 0);
                     var right = bar is null ? scroll.Viewport.Width : Math.Min(scroll.Viewport.Width, Bounds(bar, scroll).Left);
                     var editors = inspector.GetVisualDescendants().OfType<Control>().Where(c => c.Name?.StartsWith("nsc-", StringComparison.Ordinal) == true && c is TextBox or ComboBox or CheckBox or Button).ToArray();
@@ -132,6 +134,22 @@ public sealed class NonSequentialObjectInspectorCoverageTests
         var app = WorkbenchApplication.Create("cooke"); app.NonSequential.ConvertFromSequential();
         var existing = app.NonSequential.GetDocument().Objects.Select(o => o.Kind).ToHashSet();
         foreach (var kind in app.NonSequential.GetObjectKinds().Where(k => !existing.Contains(k))) app.NonSequential.AddObject(kind);
+        // These objects need real, earlier geometry references and have no standalone menu default.
+        var parents = app.NonSequential.GetDocument().Objects;
+        var lens = parents.First(o => o.Kind == Dto.NonSequentialObjectKind.StandardLens);
+        var diameter = 2 * Assert.IsType<Dto.StandardLensParameters>(lens.Parameters).SemiDiameterMillimeters;
+        var sphere = parents.First(o => o.Kind == Dto.NonSequentialObjectKind.Sphere);
+        var cylinder = parents.First(o => o.Kind == Dto.NonSequentialObjectKind.Cylinder);
+        Append(Dto.NonSequentialObjectKind.LensArray, new Dto.LensArrayParameters(new(lens.Id, 2, 1, 1,
+            new(diameter + 1, 1, 1), new(1, 0, 0), new(0, 1, 0), new(0, 0, 1), default)));
+        Append(Dto.NonSequentialObjectKind.BooleanSolid, new Dto.BooleanSolidParameters(new("A&B", [sphere.Id, cylinder.Id], "BK7")));
+        Append(Dto.NonSequentialObjectKind.SweptObject, new Dto.SweptObjectParameters(new(lens.Id,
+            new(0, diameter, 0), new(0, 0, 1), new(0, 1, 0), 180, "BK7")));
+
+        void Append(Dto.NonSequentialObjectKind kind, Dto.NonSequentialObjectParameters parameters) =>
+            app.NonSequential.PasteObject(new(Guid.NewGuid(), true, true, kind, kind.ToString(), null, null,
+                0, 0, 0, 0, 0, 0, parameters), app.NonSequential.GetDocument().Objects.Count);
+
         var path = files.Path("mesh original reference data 0123456789.stl");
         File.WriteAllText(path, "solid inspector\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 1 0\nendloop\nendfacet\nendsolid inspector\n");
         await app.NonSequential.ImportStlAsync(path, new());
@@ -143,6 +161,9 @@ public sealed class NonSequentialObjectInspectorCoverageTests
         if (obj.Kind == Dto.NonSequentialObjectKind.DetectorRectangle)
         { Assert.NotNull(Find<Expander>(inspector, "nsc-section-detector-sampling")); Assert.NotNull(Find<Expander>(inspector, "nsc-section-detector-behavior")); }
         if (obj.Kind == Dto.NonSequentialObjectKind.Mesh) Assert.NotNull(Find<Expander>(inspector, "nsc-section-mesh-info"));
+        if (obj.Kind == Dto.NonSequentialObjectKind.LensArray) Assert.NotNull(Find<TextBox>(inspector, "nsc-field-arrayTemplate"));
+        if (obj.Kind == Dto.NonSequentialObjectKind.BooleanSolid) Assert.NotNull(Find<TextBox>(inspector, "nsc-field-booleanExpression"));
+        if (obj.Kind == Dto.NonSequentialObjectKind.SweptObject) Assert.NotNull(Find<TextBox>(inspector, "nsc-field-sweepAngle"));
         if (obj.Parameters is Dto.OpticalAssemblyParameters assembly)
             Assert.Equal(assembly.Assembly.Interfaces.Count, inspector.GetVisualDescendants().OfType<Expander>().Count(e => e.Name?.StartsWith("nsc-section-assembly-face-", StringComparison.Ordinal) == true));
     }

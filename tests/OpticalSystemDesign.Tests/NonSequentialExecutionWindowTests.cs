@@ -104,6 +104,23 @@ public sealed class NonSequentialExecutionWindowTests
                 Assert.False(progress.IsVisible);
                 Assert.Null(app.NonSequentialAnalysis.GetTraceProgress());
                 Assert.Equal(path, app.NonSequentialAnalysis.GetCurrentSession()!.RayDatabasePath);
+                var quick = trace.GetLogicalDescendants().OfType<CheckBox>().Single(c => c.Name == "nsc-trace-detector-only");
+                var append = trace.GetLogicalDescendants().OfType<Button>().Single(c => c.Name == "nsc-trace-append");
+                Assert.Equal(UiLocalization.Text("仅探测器（不保存光路）"), quick.Content);
+                quick.IsChecked = true;
+                Assert.False(append.IsEnabled);
+                trace.GetLogicalDescendants().OfType<TextBox>().Single(control => control.Name == "nsc-trace-count").Text = "50";
+                start.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                await NonSequentialExecutionTests.UntilAsync(() => start.IsEnabled);
+                Assert.False(app.NonSequentialAnalysis.GetCurrentSession()!.HasRayDatabase);
+                Assert.True(File.Exists(path));
+                Assert.False(append.IsEnabled);
+                quick.IsChecked = false;
+                Assert.False(append.IsEnabled);
+                start.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                await NonSequentialExecutionTests.UntilAsync(() => start.IsEnabled);
+                Assert.True(app.NonSequentialAnalysis.GetCurrentSession()!.HasRayDatabase);
+                Assert.True(append.IsEnabled);
                 return true;
             }
             finally

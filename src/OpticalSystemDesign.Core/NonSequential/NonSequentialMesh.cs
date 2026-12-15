@@ -1272,7 +1272,22 @@ internal sealed class NonSequentialTriangleBvh
     {
         var best = double.PositiveInfinity;
         NonSequentialMeshHit? hit = null;
-        foreach (var index in RayCandidates(_root, origin, direction))
+        IntersectNode(_root, origin, direction, twoSided, ref best, ref hit);
+        return hit;
+    }
+
+    // Visit in original left/right and triangle order so ties resolve to the same facet.
+    private void IntersectNode(Node node, in Vector3D origin, in Vector3D direction, bool twoSided,
+        ref double best, ref NonSequentialMeshHit? hit)
+    {
+        if (!node.Bounds.Hits(origin, direction)) return;
+        if (node.Indices is null)
+        {
+            if (node.Left is not null) IntersectNode(node.Left, origin, direction, twoSided, ref best, ref hit);
+            if (node.Right is not null) IntersectNode(node.Right, origin, direction, twoSided, ref best, ref hit);
+            return;
+        }
+        foreach (var index in node.Indices)
         {
             var triangle = _triangles[index];
             var a = _vertices[triangle.A];
@@ -1303,7 +1318,6 @@ internal sealed class NonSequentialTriangleBvh
                 triangle.FaceNumber,
                 Dot(direction, normal) < 0, triangle.Interaction);
         }
-        return hit;
     }
 
     public IEnumerable<int> Candidates(int triangleIndex)
@@ -1325,18 +1339,6 @@ internal sealed class NonSequentialTriangleBvh
         Array.Sort(indices, (left, right) => Center(Bounds(_triangles[left]), axis).CompareTo(Center(Bounds(_triangles[right]), axis)));
         var middle = indices.Length / 2;
         return new Node(bounds, Build(indices[..middle]), Build(indices[middle..]), null);
-    }
-
-    private IEnumerable<int> RayCandidates(Node node, Vector3D origin, Vector3D direction)
-    {
-        if (!node.Bounds.Hits(origin, direction)) yield break;
-        if (node.Indices is not null)
-        {
-            foreach (var index in node.Indices) yield return index;
-            yield break;
-        }
-        if (node.Left is not null) foreach (var index in RayCandidates(node.Left, origin, direction)) yield return index;
-        if (node.Right is not null) foreach (var index in RayCandidates(node.Right, origin, direction)) yield return index;
     }
 
     private IEnumerable<int> BoxCandidates(Node node, Bounds3 bounds)

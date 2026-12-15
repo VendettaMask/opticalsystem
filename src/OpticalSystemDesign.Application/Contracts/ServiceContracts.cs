@@ -20,6 +20,8 @@ public interface IWorkbenchModeService
 
 public interface INonSequentialDocumentService
 {
+    Core.Optic CaptureStrayLightLens();
+
     NonSequentialDocumentDto GetDocument();
     void SelectTextConfiguration(int index);
 
@@ -41,6 +43,10 @@ public interface INonSequentialDocumentService
     void MoveObject(Guid id, int destinationIndex);
 
     void UpdateObject(NonSequentialObjectUpdateDto update);
+
+    IReadOnlyList<int> CoincidentSphericalSheets(Guid id);
+
+    void UpdateWithCoincidentSheets(NonSequentialObjectUpdateDto update);
 
     void UpdateObjects(IReadOnlyList<NonSequentialObjectUpdateDto> updates);
 
@@ -79,6 +85,8 @@ public interface INonSequentialDocumentService
         IProgress<Core.NonSequential.NonSequentialDesignProgress>? progress = null, CancellationToken cancellationToken = default);
 
     Task<Core.FileIO.ZemaxNscImportResult> InspectZemaxNscAsync(string path, CancellationToken cancellationToken = default);
+
+    Task<Core.FileIO.ZemaxNscMeritResult> EvaluateOriginalMeritAsync(CancellationToken cancellationToken = default);
 
     void OpenZemaxNscDocument(Core.FileIO.ZemaxNscImportResult result, string expectedSceneIdentity, bool sourceEdit = false);
 
@@ -144,6 +152,11 @@ public interface INonSequentialAnalysisService
         CancellationToken cancellationToken = default);
 
     NonSequentialRayBranchDetailsDto GetRayDatabaseBranch(
+        string path,
+        long branchId,
+        CancellationToken cancellationToken = default);
+
+    NonSequentialBranchPowerDto GetRayDatabaseBranchPower(
         string path,
         long branchId,
         CancellationToken cancellationToken = default);

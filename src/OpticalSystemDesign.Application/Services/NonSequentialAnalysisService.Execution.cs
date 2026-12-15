@@ -10,15 +10,10 @@ internal sealed partial class NonSequentialAnalysisService
     private NonSequentialTraceProgressDto? _traceProgress;
     private (DatabaseCacheKey Key, NonSequentialBranchIndex Index)? _branchIndex;
 
-    public NonSequentialRayBranchDetailsDto GetRayDatabaseBranch(
-        string path, long branchId, CancellationToken cancellationToken = default)
+    private NonSequentialBranchIndex GetBranchIndex(string path, long length,
+        NonSequentialRayDatabaseReader reader, CancellationToken cancellationToken)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(path);
-        cancellationToken.ThrowIfCancellationRequested();
-        path = Path.GetFullPath(path);
-        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
-        using var reader = new NonSequentialRayDatabaseReader(stream);
-        var key = DatabaseCacheKey.Create(path, "", reader.Header.SceneHash, stream.Length,
+        var key = DatabaseCacheKey.Create(path, "", reader.Header.SceneHash, length,
             reader.Header, reader.BranchCount);
         NonSequentialBranchIndex? index;
         lock (_cacheGate) index = _branchIndex is { } cached && cached.Key == key ? cached.Index : null;
@@ -28,6 +23,45 @@ internal sealed partial class NonSequentialAnalysisService
             cancellationToken.ThrowIfCancellationRequested();
             lock (_cacheGate) _branchIndex = (key, index);
         }
+        return index;
+    }
+
+    public NonSequentialBranchPowerDto GetRayDatabaseBranchPower(
+        string path, long branchId, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        cancellationToken.ThrowIfCancellationRequested();
+        NonSequentialDocument document;
+        Core.Materials.MaterialRegistry materials;
+        long revision;
+        lock (Gate)
+        {
+            document = Runtime.CurrentNonSequentialDocument.Clone();
+            materials = Runtime.CurrentOptic.Materials.CreateSnapshot();
+            revision = Workspace.Revision;
+        }
+        using var stream = new FileStream(Path.GetFullPath(path), FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+        using var reader = new NonSequentialRayDatabaseReader(stream);
+        var index = GetBranchIndex(stream.Name, stream.Length, reader, cancellationToken);
+        var report = NonSequentialPowerComparison.ReadBranch(document, materials, reader, index, branchId, cancellationToken);
+        lock (Gate)
+        {
+            if (Workspace.Revision != revision)
+                throw new InvalidOperationException("光线数据库与当前场景不一致，请重新追迹后再对照。");
+        }
+        return new(report, document.Objects.Select((item, i) => (item.Id, Number: i + 1))
+            .ToDictionary(x => x.Id, x => x.Number));
+    }
+
+    public NonSequentialRayBranchDetailsDto GetRayDatabaseBranch(
+        string path, long branchId, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        cancellationToken.ThrowIfCancellationRequested();
+        path = Path.GetFullPath(path);
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+        using var reader = new NonSequentialRayDatabaseReader(stream);
+        var index = GetBranchIndex(path, stream.Length, reader, cancellationToken);
         var branch = reader.ReadBranchById(branchId, index, cancellationToken)
             ?? throw new KeyNotFoundException($"光线数据库没有分支 {branchId}。");
         var parent = branch.ParentId is { } id ? reader.ReadBranchById(id, index, cancellationToken) : null;

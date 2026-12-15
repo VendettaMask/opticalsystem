@@ -1,0 +1,321 @@
+{
+  "date": "2026-12-15",
+  "configuration": "Release net10.0",
+  "sha256": {
+    "OpticalSystemDesign.App.dll": "560a46709a64c930c28dda19e0515779b244db784fe35af0f1c05e18f71a1891",
+    "OpticalSystemDesign.Core.dll": "9b77cd3f23dfc09c8c1e2b7ef38920db1367016edd815a82b3771742673a9e66",
+    "OpticalSystemDesign.Application.dll": "ed5dedb792e70c75c935a71906860a5e1faa8e881139d982b8096ac00a99a25c"
+  },
+  "batches": [
+    {
+      "name": "followup-final",
+      "filters": [
+        "NonSequentialBranchPowerTests",
+        "NonSequentialPowerComparisonTests",
+        "NonSequentialPowerClosureTests",
+        "NonSequentialExecutionTests",
+        "NonSequentialExecutionWindowTests",
+        "LocalUiCatalogTests.BundledCatalogHasCompleteLanguagesAndPreservesSlotsNumbersUnitsLinksAndFormulas",
+        "FftPsfIntensityScaleTests",
+        "FourierAxisProfileTests",
+        "FourierResultValidationTests",
+        "FftSamplingReferenceRepairTests",
+        "PhotometricPrecisionTests",
+        "CatalogTransmissionPrecisionTests",
+        "PhotometricQuantileTests",
+        "CatalogTransmissionInterpolationTests",
+        "AngularSourceLatticeTests",
+        "AngularGeometricPsfTests",
+        "ImageSimulationSamplingTests",
+        "ImageSimulationRepairTests",
+        "ImageCoordinateReferenceRepairTests",
+        "ImagePsfSafetyRepairTests",
+        "NonSequentialBranchPowerWindowTests",
+        "PsfWorkingFNumberRegressionTests",
+        "GeometricPupilAndFrequencyTests",
+        "CroppedFourierTests",
+        "StreamedFourier"
+      ],
+      "outcomes": {
+        "Passed": 304
+      },
+      "powerErrors": [
+        "Detector physical 2.220446049250313E-16, comparison 3.3306690738754696E-16",
+        "LED physical 1.2212453270876722E-15, comparison 1.1102230246251565E-15"
+      ]
+    },
+    {
+      "name": "strict-recheck",
+      "filters": [
+        "NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly",
+        "NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower"
+      ],
+      "outcomes": {
+        "Failed": 2,
+        "Passed": 1
+      },
+      "failures": [
+        "OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower",
+        "OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True)"
+      ]
+    },
+    {
+      "name": "followup-integration",
+      "filters": [
+        "NonSequentialStrayLightTests",
+        "NonSequentialPolarizationTests",
+        "NonSequentialDetectorMirroringTests",
+        "NonSequentialDetectorPowerPrecisionTests",
+        "NonSequentialMeritWindowTests",
+        "NonSequentialPointConeSamplingTests",
+        "NonSequentialCommonTraceTests",
+        "NonSequentialDocumentTests",
+        "NonSequentialTemporalCoherenceTests",
+        "ImageSimulationFullPsfTests",
+        "AngularBoundaryFootprintTests",
+        "NonSequentialRayTracerTests"
+      ],
+      "outcomes": {
+        "Failed": 1,
+        "NotExecuted": 1,
+        "Passed": 224
+      },
+      "failures": [
+        "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate"
+      ]
+    },
+    {
+      "name": "followup-versions-before",
+      "filters": [
+        "NonSequentialAnnularLensTests.LiveMaterialChainsSurviveNativeSaveAndRejectDeletionCyclesAndNonRefractiveMasters",
+        "NonSequentialBooleanEditorTests.ImportedBooleanEditorAppliesLiveParentsPreservesDraftAndUndoAndReopensNativeProject",
+        "NonSequentialBooleanOpticsTests.OpticalInheritanceRoundTripsWithVersionGateAndLiveParentProperties",
+        "NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase",
+        "NonSequentialLambertianSplitTests.PhysicalFaceSettingsRoundTripWithVersion57AndDatabaseReplayAndMutationIdentity",
+        "NonSequentialLensletImportTests.NativeArrayRoundtripRetainsIdealCoatingsAndRequiresItsOwnFormatVersion",
+        "NonSequentialLensRimTests.IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen",
+        "NonSequentialNativeObjectContractTests.NativeDrawingIsPersistedAndRenderedWithoutChangingTraceOrRayIdentity",
+        "NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen",
+        "NonSequentialRaySourceCountTests.IndependentRayCountsStillRequireVersion41WithoutZemaxSourcePhase",
+        "NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate",
+        "NonSequentialTubeAndSheetEditorTests.ActualTubeAndSheetEditorsPreserveDraftsUndoSaveAndPhysicalGeometry",
+        "NonSequentialTubeAndSheetTests.NativeFeatureGatesPreserveEvenDisabledSheetsAndTubeFlags",
+        "NonSequentialTubeAndSheetTests.OriginalSourceCompletesEverySavedRayWithActualDetectorPowerAndNativeReopen"
+      ],
+      "outcomes": {
+        "Failed": 9,
+        "Passed": 11
+      },
+      "failures": [
+        "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase",
+        "OpticalSystemDesign.Tests.NonSequentialBooleanEditorTests.ImportedBooleanEditorAppliesLiveParentsPreservesDraftAndUndoAndReopensNativeProject(theme: \"Light\", language: \"ja-JP\")",
+        "OpticalSystemDesign.Tests.NonSequentialTubeAndSheetEditorTests.ActualTubeAndSheetEditorsPreserveDraftsUndoSaveAndPhysicalGeometry(theme: \"Light\", language: \"ja-JP\")",
+        "OpticalSystemDesign.Tests.NonSequentialBooleanEditorTests.ImportedBooleanEditorAppliesLiveParentsPreservesDraftAndUndoAndReopensNativeProject(theme: \"Dark\", language: \"en-US\")",
+        "OpticalSystemDesign.Tests.NonSequentialTubeAndSheetTests.OriginalSourceCompletesEverySavedRayWithActualDetectorPowerAndNativeReopen",
+        "OpticalSystemDesign.Tests.NonSequentialBooleanEditorTests.ImportedBooleanEditorAppliesLiveParentsPreservesDraftAndUndoAndReopensNativeProject(theme: \"Light\", language: \"zh-CN\")",
+        "OpticalSystemDesign.Tests.NonSequentialTubeAndSheetEditorTests.ActualTubeAndSheetEditorsPreserveDraftsUndoSaveAndPhysicalGeometry(theme: \"Dark\", language: \"en-US\")",
+        "OpticalSystemDesign.Tests.NonSequentialTubeAndSheetEditorTests.ActualTubeAndSheetEditorsPreserveDraftsUndoSaveAndPhysicalGeometry(theme: \"Light\", language: \"zh-CN\")",
+        "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate"
+      ]
+    },
+    {
+      "name": "followup-coherence",
+      "filters": [
+        "NonSequentialHuygensPsfTests",
+        "NonSequentialTemporalCoherenceTests",
+        "NonSequentialBulkAbsorptionSwitchTests",
+        "NonSequentialLensRimTests",
+        "NonSequentialBooleanOpticsTests",
+        "NonSequentialBranchPowerTests",
+        "NonSequentialBranchPowerWindowTests",
+        "NonSequentialPowerComparisonTests",
+        "NonSequentialDetectorInterpolationTests"
+      ],
+      "outcomes": {
+        "Failed": 2,
+        "Passed": 99
+      },
+      "failures": [
+        "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.PsfSwitchDoesNotEnableJonesFresnelLossesOrAlterGeometry",
+        "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf"
+      ],
+      "powerErrors": [
+        "LED physical 1.2212453270876722E-15, comparison 1.1102230246251565E-15",
+        "Detector physical 2.220446049250313E-16, comparison 3.3306690738754696E-16"
+      ]
+    },
+    {
+      "name": "followup-versions-final",
+      "filters": [
+        "NonSequentialAnnularLensTests.LiveMaterialChainsSurviveNativeSaveAndRejectDeletionCyclesAndNonRefractiveMasters",
+        "NonSequentialBooleanEditorTests.ImportedBooleanEditorAppliesLiveParentsPreservesDraftAndUndoAndReopensNativeProject",
+        "NonSequentialBooleanOpticsTests.OpticalInheritanceRoundTripsWithVersionGateAndLiveParentProperties",
+        "NonSequentialHuygensPsfTests.NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase",
+        "NonSequentialLambertianSplitTests.PhysicalFaceSettingsRoundTripWithVersion57AndDatabaseReplayAndMutationIdentity",
+        "NonSequentialLensletImportTests.NativeArrayRoundtripRetainsIdealCoatingsAndRequiresItsOwnFormatVersion",
+        "NonSequentialLensRimTests.IndependentRadiiSurviveApplicationEditsUndoAndVersionedProjectReopen",
+        "NonSequentialNativeObjectContractTests.NativeDrawingIsPersistedAndRenderedWithoutChangingTraceOrRayIdentity",
+        "NonSequentialOriginalRepair20261205Tests.IncidentPowerOrdersMatchDeterministicNativeControlAndRetainTheirDefinitionOnReopen",
+        "NonSequentialRaySourceCountTests.IndependentRayCountsStillRequireVersion41WithoutZemaxSourcePhase",
+        "NonSequentialTemporalCoherenceTests.OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate",
+        "NonSequentialTubeAndSheetEditorTests.ActualTubeAndSheetEditorsPreserveDraftsUndoSaveAndPhysicalGeometry",
+        "NonSequentialTubeAndSheetTests.NativeFeatureGatesPreserveEvenDisabledSheetsAndTubeFlags",
+        "NonSequentialTubeAndSheetTests.OriginalSourceCompletesEverySavedRayWithActualDetectorPowerAndNativeReopen",
+        "NonSequentialTemporalCoherenceTests.CoherenceLengthAloneRequiresVersion42AndSurvivesReopen",
+        "NonSequentialHuygensPsfTests.ScalarPsfWithoutImportedPhaseConventionRequiresVersion45",
+        "ImageSimulationFullPsfTests.CompleteGridInterpolationKeepsTheSamePowerAndEdgesOnHardware"
+      ],
+      "outcomes": {
+        "Passed": 26
+      },
+      "hardware": {
+        "OpticalSystemDesign.Tests.ImageSimulationFullPsfTests.CompleteGridInterpolationKeepsTheSamePowerAndEdgesOnHardware(size: 20, padding: 3, angular: True, fieldsAtEdges: True)": "NVIDIA GeForce RTX 5060 Laptop GPU (CUDA): complete PSF grid maximum absolute difference 3.3306690738754696E-16",
+        "OpticalSystemDesign.Tests.ImageSimulationFullPsfTests.CompleteGridInterpolationKeepsTheSamePowerAndEdgesOnHardware(size: 20, padding: 3, angular: True, fieldsAtEdges: False)": "NVIDIA GeForce RTX 5060 Laptop GPU (CUDA): complete PSF grid maximum absolute difference 4.4408920985006262E-16",
+        "OpticalSystemDesign.Tests.ImageSimulationFullPsfTests.CompleteGridInterpolationKeepsTheSamePowerAndEdgesOnHardware(size: 19, padding: 3, angular: False, fieldsAtEdges: False)": "NVIDIA GeForce RTX 5060 Laptop GPU (CUDA): complete PSF grid maximum absolute difference 4.4408920985006262E-16",
+        "OpticalSystemDesign.Tests.ImageSimulationFullPsfTests.CompleteGridInterpolationKeepsTheSamePowerAndEdgesOnHardware(size: 4, padding: 0, angular: False, fieldsAtEdges: False)": "NVIDIA GeForce RTX 5060 Laptop GPU (CUDA): complete PSF grid maximum absolute difference 4.4408920985006262E-16"
+      },
+      "prescriptions": {
+        "OpticalSystemDesign.Tests.NonSequentialTubeAndSheetTests.OriginalSourceCompletesEverySavedRayWithActualDetectorPowerAndNativeReopen": {
+          "FileName": "A simple brightness enhancement filter.ZMX",
+          "SourceSha256": "850C84A2FBEB601D13527CCB8F28F906192EF6F1C46DBB45D3EDB2755C3E1C6B",
+          "SavedSourceRays": 1000000,
+          "LaunchedRays": 1000000,
+          "TotalBranchCount": 1000000,
+          "TotalSegmentCount": 5487193,
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.16879974113080504,
+            "AbsorbedPowerWatts": 0.037985949586933,
+            "EscapedPowerWatts": 0.5504641611842196,
+            "TruncatedPowerWatts": 0.2427501480980434,
+            "BelowMinimumIntensityWatts": 4.3769639164600365e-07,
+            "AccountedPowerWatts": 1.0000000000000009
+          },
+          "VertexCount": 4008,
+          "TriangleCount": 8012,
+          "Detector": [
+            {
+              "DetectorName": "4 NSC_DETE",
+              "TotalPowerWatts": 0.16879974113080504
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "followup-coherence-final",
+      "filters": [
+        "NonSequentialHuygensPsfTests",
+        "NonSequentialTemporalCoherenceTests",
+        "NonSequentialBulkAbsorptionSwitchTests",
+        "NonSequentialLensRimTests",
+        "NonSequentialBooleanOpticsTests",
+        "NonSequentialBranchPowerTests",
+        "NonSequentialBranchPowerWindowTests",
+        "NonSequentialPowerComparisonTests",
+        "NonSequentialDetectorInterpolationTests",
+        "NonSequentialPolarDetectorTests.ImportedPhysicsSwitchesMatchTheIndependentlySavedNativeFields",
+        "NonSequentialTubeAndSheetEditorTests",
+        "NonSequentialBooleanEditorTests"
+      ],
+      "outcomes": {
+        "Passed": 109
+      },
+      "prescriptions": {
+        "OpticalSystemDesign.Tests.NonSequentialHuygensPsfTests.OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf": {
+          "Rays": 1000,
+          "TotalBranchCount": 1000,
+          "TotalSegmentCount": 8000,
+          "EnergyBalance": {
+            "SourcePowerWatts": 1,
+            "DetectorPowerWatts": 0.7065680262560415,
+            "AbsorbedPowerWatts": 0.00288979996391318,
+            "EscapedPowerWatts": 0,
+            "TruncatedPowerWatts": 0.2905421737800469,
+            "AccountedPowerWatts": 1.0000000000000016
+          },
+          "Detectors": [
+            {
+              "DetectorName": "INCOHERENT INTENSITY",
+              "TotalPowerWatts": 0.7065680262560415
+            },
+            {
+              "DetectorName": "COHERENT PSF",
+              "TotalPowerWatts": 0.7065680262560415
+            }
+          ],
+          "PsfTotal": 0.7065680262560462,
+          "PsfPeak": 0.0024633399156417973
+        }
+      },
+      "powerErrors": [
+        "Detector physical 2.220446049250313E-16, comparison 3.3306690738754696E-16",
+        "LED physical 1.2212453270876722E-15, comparison 1.1102230246251565E-15"
+      ]
+    }
+  ],
+  "distinctLatestByFullName": {
+    "Failed": 2,
+    "Passed": 630
+  },
+  "failed": [
+    "OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True)",
+    "OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower"
+  ],
+  "byClass": {
+    "AngularBoundaryFootprintTests": 20,
+    "AngularGeometricPsfTests": 7,
+    "AngularSourceLatticeTests": 12,
+    "CatalogTransmissionInterpolationTests": 6,
+    "CatalogTransmissionPrecisionTests": 4,
+    "CroppedFourierTests": 5,
+    "FftPsfIntensityScaleTests": 10,
+    "FftSamplingReferenceRepairTests": 14,
+    "FourierAxisProfileTests": 8,
+    "FourierResultValidationTests": 28,
+    "GeometricPupilAndFrequencyTests": 9,
+    "ImageCoordinateReferenceRepairTests": 45,
+    "ImagePsfSafetyRepairTests": 37,
+    "ImageSimulationFullPsfTests": 22,
+    "ImageSimulationRepairTests": 47,
+    "ImageSimulationSamplingTests": 12,
+    "LocalUiCatalogTests": 1,
+    "NonSequentialAnnularLensTests": 1,
+    "NonSequentialBooleanEditorTests": 3,
+    "NonSequentialBooleanOpticsTests": 23,
+    "NonSequentialBranchPowerTests": 3,
+    "NonSequentialBranchPowerWindowTests": 1,
+    "NonSequentialBulkAbsorptionSwitchTests": 2,
+    "NonSequentialCommonTraceTests": 19,
+    "NonSequentialDetectorInterpolationTests": 12,
+    "NonSequentialDetectorMirroringTests": 25,
+    "NonSequentialDetectorPowerPrecisionTests": 6,
+    "NonSequentialDocumentTests": 29,
+    "NonSequentialExecutionTests": 5,
+    "NonSequentialExecutionWindowTests": 3,
+    "NonSequentialHuygensPsfTests": 24,
+    "NonSequentialInactiveDetectorTests": 2,
+    "NonSequentialLambertianSplitTests": 1,
+    "NonSequentialLensRimTests": 17,
+    "NonSequentialLensletImportTests": 1,
+    "NonSequentialMeritWindowTests": 5,
+    "NonSequentialNativeObjectContractTests": 1,
+    "NonSequentialOriginalRepair20261205Tests": 1,
+    "NonSequentialPointConeSamplingTests": 10,
+    "NonSequentialPolarDetectorTests": 2,
+    "NonSequentialPolarizationTests": 15,
+    "NonSequentialPowerClosureTests": 9,
+    "NonSequentialPowerComparisonTests": 3,
+    "NonSequentialRaySourceCountTests": 1,
+    "NonSequentialRayTracerTests": 24,
+    "NonSequentialStrayLightTests": 38,
+    "NonSequentialTemporalCoherenceTests": 17,
+    "NonSequentialTubeAndSheetEditorTests": 3,
+    "NonSequentialTubeAndSheetTests": 4,
+    "PhotometricPrecisionTests": 8,
+    "PhotometricQuantileTests": 5,
+    "PsfWorkingFNumberRegressionTests": 16,
+    "StreamedFourierPupilTests": 6
+  },
+  "namesSha256": "c57bd2d634b05b7602c691d9b9a01960339e2893eb2e73e15c2ec3684a8a1944"
+}

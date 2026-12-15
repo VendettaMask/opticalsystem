@@ -1,5 +1,1385 @@
 [
   {
+    "Source": "镜片支承",
+    "Chinese": "镜片支承",
+    "English": "Lens seats",
+    "Japanese": "レンズ支持"
+  },
+  {
+    "Source": "逐面核算",
+    "Chinese": "逐面核算",
+    "English": "Surface data",
+    "Japanese": "面別計算"
+  },
+  {
+    "Source": "组间定位",
+    "Chinese": "组间定位",
+    "English": "Spacing",
+    "Japanese": "群間位置"
+  },
+  {
+    "Source": "机械光阑",
+    "Chinese": "机械光阑",
+    "English": "Stops",
+    "Japanese": "機械絞り"
+  },
+  {
+    "Source": "尺寸单位 mm · 双击支承或光阑行放大 · 滚轮缩放 · 拖动平移 · 双击图复位",
+    "Chinese": "尺寸单位 mm · 双击支承或光阑行放大 · 滚轮缩放 · 拖动平移 · 双击图复位",
+    "English": "Dimensions in mm · Double-click seat or stop to inspect · Wheel to zoom · Drag to pan · Double-click to reset",
+    "Japanese": "寸法単位 mm · 支持または絞り行をダブルクリックで拡大 · ホイールでズーム · ドラッグで移動 · ダブルクリックでリセット"
+  },
+  {
+    "Source": "挡光环参考直达光线",
+    "Chinese": "挡光环参考直达光线",
+    "English": "Direct rays for baffle sizing",
+    "Japanese": "遮光環設計の直達光線"
+  },
+  {
+    "Source": "挡光环仅按顺序光束定孔",
+    "Chinese": "挡光环仅按顺序光束定孔",
+    "English": "Baffles sized from sequential rays only",
+    "Japanese": "順次光線のみで遮光環の開口を計算"
+  },
+  {
+    "Source": "没有可增设挡光环的空闲组间位置。",
+    "Chinese": "没有可增设挡光环的空闲组间位置。",
+    "English": "No free gap for a baffle.",
+    "Japanese": "遮光環を追加できる群間位置がありません。"
+  },
+  {
+    "Source": "机械光阑与挡光环",
+    "Chinese": "机械光阑与挡光环",
+    "English": "Aperture stops and baffles",
+    "Japanese": "機械絞りと遮光環"
+  },
+  {
+    "Source": "光阑片厚度 (mm)",
+    "Chinese": "光阑片厚度 (mm)",
+    "English": "Stop thickness (mm)",
+    "Japanese": "絞り板厚 (mm)"
+  },
+  {
+    "Source": "在无独立光阑的组间增设挡光环",
+    "Chinese": "在无独立光阑的组间增设挡光环",
+    "English": "Add baffles in open group gaps",
+    "Japanese": "独立絞りのない群間に遮光環を追加"
+  },
+  {
+    "Source": "罩内挡光环数",
+    "Chinese": "罩内挡光环数",
+    "English": "Hood baffle count",
+    "Japanese": "フード内の遮光環数"
+  },
+  {
+    "Source": "机械光阑 (mm)",
+    "Chinese": "机械光阑 (mm)",
+    "English": "Stops (mm)",
+    "Japanese": "機械絞り (mm)"
+  },
+  {
+    "Source": "安装方式",
+    "Chinese": "安装方式",
+    "English": "Mount",
+    "Japanese": "取付方式"
+  },
+  {
+    "Source": "通光直径",
+    "Chinese": "通光直径",
+    "English": "Clear diameter",
+    "Japanese": "有効径"
+  },
+  {
+    "Source": "孔缘 Z",
+    "Chinese": "孔缘 Z",
+    "English": "Edge Z",
+    "Japanese": "開口端 Z"
+  },
+  {
+    "Source": "片厚",
+    "Chinese": "片厚",
+    "English": "Plate thickness",
+    "Japanese": "板厚"
+  },
+  {
+    "Source": "径向余量",
+    "Chinese": "径向余量",
+    "English": "Radial margin",
+    "Japanese": "半径方向の余裕"
+  },
+  {
+    "Source": "光阑片外径",
+    "Chinese": "光阑片外径",
+    "English": "Plate OD",
+    "Japanese": "絞り板外径"
+  },
+  {
+    "Source": "前隔圈厚度",
+    "Chinese": "前隔圈厚度",
+    "English": "Front spacer",
+    "Japanese": "前スペーサー厚"
+  },
+  {
+    "Source": "后隔圈厚度",
+    "Chinese": "后隔圈厚度",
+    "English": "Rear spacer",
+    "Japanese": "後スペーサー厚"
+  },
+  {
+    "Source": "双击支承或光阑行放大 · 滚轮缩放 · 拖动平移 · 双击图复位",
+    "Chinese": "双击支承或光阑行放大 · 滚轮缩放 · 拖动平移 · 双击图复位",
+    "English": "Double-click a mount or stop row to inspect · Wheel to zoom · Drag to pan · Double-click to reset",
+    "Japanese": "支持または絞りの行をダブルクリックで拡大 · ホイールでズーム · ドラッグで移動 · ダブルクリックでリセット"
+  },
+  {
+    "Source": "罩内挡光环",
+    "Chinese": "罩内挡光环",
+    "English": "Hood baffle",
+    "Japanese": "フード内の遮光環"
+  },
+  {
+    "Source": "固定光阑片",
+    "Chinese": "固定光阑片",
+    "English": "Fixed aperture plate",
+    "Japanese": "固定絞り板"
+  },
+  {
+    "Source": "组间挡光环",
+    "Chinese": "组间挡光环",
+    "English": "Intergroup baffle",
+    "Japanese": "群間遮光環"
+  },
+  {
+    "Source": "镜面光阑",
+    "Chinese": "镜面光阑",
+    "English": "Lens surface stop",
+    "Japanese": "レンズ面絞り"
+  },
+  {
+    "Source": "光阑参考面",
+    "Chinese": "光阑参考面",
+    "English": "Stop reference",
+    "Japanese": "絞り基準面"
+  },
+  {
+    "Source": "一体式挡光环",
+    "Chinese": "一体式挡光环",
+    "English": "Integral baffle",
+    "Japanese": "一体型遮光環"
+  },
+  {
+    "Source": "一体式光阑",
+    "Chinese": "一体式光阑",
+    "English": "Integral stop",
+    "Japanese": "一体型絞り"
+  },
+  {
+    "Source": "孔径光阑",
+    "Chinese": "孔径光阑",
+    "English": "Aperture stop",
+    "Japanese": "開口絞り"
+  },
+  {
+    "Source": "处方遮光孔",
+    "Chinese": "处方遮光孔",
+    "English": "Prescribed mask",
+    "Japanese": "設計遮光孔"
+  },
+  {
+    "Source": "辅助挡光",
+    "Chinese": "辅助挡光",
+    "English": "Auxiliary baffle",
+    "Japanese": "補助遮光環"
+  },
+  {
+    "Source": "隔圈夹持",
+    "Chinese": "隔圈夹持",
+    "English": "Between spacers",
+    "Japanese": "スペーサーで挟持"
+  },
+  {
+    "Source": "成像光束不完整，无法确定组间挡光环孔径。",
+    "Chinese": "成像光束不完整，无法确定组间挡光环孔径。",
+    "English": "The imaging bundle is incomplete. The baffle opening cannot be determined.",
+    "Japanese": "結像光束が不完全なため、群間遮光環の開口径を決定できません。"
+  },
+  {
+    "Source": "未能为所有独立光阑确定支承位置。",
+    "Chinese": "未能为所有独立光阑确定支承位置。",
+    "English": "Could not locate seats for all aperture plates.",
+    "Japanese": "独立絞りの支持位置を決定できません。"
+  },
+  {
+    "Source": "最小单片边厚 (mm)",
+    "Chinese": "最小单片边厚 (mm)",
+    "English": "Min. lens edge (mm)",
+    "Japanese": "最小コバ厚 (mm)"
+  },
+  {
+    "Source": "最小隔圈实体厚度 (mm)",
+    "Chinese": "最小隔圈实体厚度 (mm)",
+    "English": "Min. spacer web (mm)",
+    "Japanese": "最小スペーサー厚 (mm)"
+  },
+  {
+    "Source": "装配计算书 JSON",
+    "Chinese": "装配计算书 JSON",
+    "English": "Mount calculations JSON",
+    "Japanese": "組立計算書 JSON"
+  },
+  {
+    "Source": "组间定位 (mm)",
+    "Chinese": "组间定位 (mm)",
+    "English": "Group spacing (mm)",
+    "Japanese": "群間位置決め (mm)"
+  },
+  {
+    "Source": "遮挡样本数",
+    "Chinese": "遮挡样本数",
+    "English": "Blocked rays",
+    "Japanese": "遮光サンプル数"
+  },
+  {
+    "Source": "筒孔直径",
+    "Chinese": "筒孔直径",
+    "English": "Bore diameter",
+    "Japanese": "鏡筒内径"
+  },
+  {
+    "Source": "后续玻璃边厚",
+    "Chinese": "后续玻璃边厚",
+    "English": "Glass edge after face",
+    "Japanese": "面の後のコバ厚"
+  },
+  {
+    "Source": "接触面间距",
+    "Chinese": "接触面间距",
+    "English": "Seat spacing",
+    "Japanese": "接触面間隔"
+  },
+  {
+    "Source": "物侧退让",
+    "Chinese": "物侧退让",
+    "English": "Front relief",
+    "Japanese": "物体側の逃げ"
+  },
+  {
+    "Source": "像侧退让",
+    "Chinese": "像侧退让",
+    "English": "Rear relief",
+    "Japanese": "像側の逃げ"
+  },
+  {
+    "Source": "实体厚度",
+    "Chinese": "实体厚度",
+    "English": "Web thickness",
+    "Japanese": "実体厚"
+  },
+  {
+    "Source": "厚度余量",
+    "Chinese": "厚度余量",
+    "English": "Web margin",
+    "Japanese": "厚み余裕"
+  },
+  {
+    "Source": "成像光束不完整，无法确认全视场通光。",
+    "Chinese": "成像光束不完整，无法确认全视场通光。",
+    "English": "Missing imaging rays. Full field clearance is unverified.",
+    "Japanese": "結像光束が不足しており、全視野の通過を確認できません。"
+  },
+  {
+    "Source": "没有可追迹的正权重波长。",
+    "Chinese": "没有可追迹的正权重波长。",
+    "English": "No wavelength has positive weight.",
+    "Japanese": "正の重みを持つ波長がありません。"
+  },
+  {
+    "Source": "重估无光阑面的口径（仅副本）",
+    "Chinese": "重估无光阑面的口径（仅副本）",
+    "English": "Refit unmasked radii on copy",
+    "Japanese": "開口制限のない面を再計算（複製）"
+  },
+  {
+    "Source": "自动选择装入方向",
+    "Chinese": "自动选择装入方向",
+    "English": "Automatic loading direction",
+    "Japanese": "挿入方向を自動選択"
+  },
+  {
+    "Source": "物侧装入",
+    "Chinese": "物侧装入",
+    "English": "Load from object side",
+    "Japanese": "物体側から挿入"
+  },
+  {
+    "Source": "像侧装入",
+    "Chinese": "像侧装入",
+    "English": "Load from image side",
+    "Japanese": "像側から挿入"
+  },
+  {
+    "Source": "双向装入",
+    "Chinese": "双向装入",
+    "English": "Load from both ends",
+    "Japanese": "両側から挿入"
+  },
+  {
+    "Source": "面号",
+    "Chinese": "面号",
+    "English": "Surface",
+    "Japanese": "面番号"
+  },
+  {
+    "Source": "光束半径",
+    "Chinese": "光束半径",
+    "English": "Beam radius",
+    "Japanese": "光束半径"
+  },
+  {
+    "Source": "原通光半径",
+    "Chinese": "原通光半径",
+    "English": "Original clear R",
+    "Japanese": "元の有効半径"
+  },
+  {
+    "Source": "副本通光半径",
+    "Chinese": "副本通光半径",
+    "English": "Copy clear R",
+    "Japanese": "複製の有効半径"
+  },
+  {
+    "Source": "曲面截止半径",
+    "Chinese": "曲面截止半径",
+    "English": "Cap radius",
+    "Japanese": "曲面の終端半径"
+  },
+  {
+    "Source": "机械半径",
+    "Chinese": "机械半径",
+    "English": "Blank radius",
+    "Japanese": "機械半径"
+  },
+  {
+    "Source": "轴上位置",
+    "Chinese": "轴上位置",
+    "English": "Vertex Z",
+    "Japanese": "頂点 Z"
+  },
+  {
+    "Source": "逐面核算 (mm)",
+    "Chinese": "逐面核算 (mm)",
+    "English": "Surface data (mm)",
+    "Japanese": "面別計算 (mm)"
+  },
+  {
+    "Source": "追迹未完成，保留剖面。",
+    "Chinese": "追迹未完成，保留剖面。",
+    "English": "Trace unavailable. Section retained.",
+    "Japanese": "追跡未完了。断面は保持されます。"
+  },
+  {
+    "Source": "检测到遮挡，请检查支承和通光余量。",
+    "Chinese": "检测到遮挡，请检查支承和通光余量。",
+    "English": "Clipping detected. Check seats and radial margin.",
+    "Japanese": "遮光を検出しました。支持位置と光束余裕を確認してください。"
+  },
+  {
+    "Source": "镜筒与定位肩",
+    "Chinese": "镜筒与定位肩",
+    "English": "Barrel and seat",
+    "Japanese": "鏡筒と位置決め肩"
+  },
+  {
+    "Source": "顺序光线遮挡",
+    "Chinese": "顺序光线遮挡",
+    "English": "Sequential rays clipped",
+    "Japanese": "遮られた順次光線"
+  },
+  {
+    "Source": "光阑外",
+    "Chinese": "光阑外",
+    "English": "Outside stop",
+    "Japanese": "絞り外"
+  },
+  {
+    "Source": "无有效光束的视场波长组合",
+    "Chinese": "无有效光束的视场波长组合",
+    "English": "Field/wavelength pairs without rays",
+    "Japanese": "光線のない画角と波長の組"
+  },
+  {
+    "Source": "副本口径已重估",
+    "Chinese": "副本口径已重估",
+    "English": "Copy apertures refit",
+    "Japanese": "複製の口径を再計算済み"
+  },
+  {
+    "Source": "物侧",
+    "Chinese": "物侧",
+    "English": "Object side",
+    "Japanese": "物体側"
+  },
+  {
+    "Source": "像侧",
+    "Chinese": "像侧",
+    "English": "Image side",
+    "Japanese": "像側"
+  },
+  {
+    "Source": "自动镜筒要求有像面的纯折射镜头。",
+    "Chinese": "自动镜筒要求有像面的纯折射镜头。",
+    "English": "A refractive imaging lens is required.",
+    "Japanese": "屈折結像レンズが必要です。"
+  },
+  {
+    "Source": "镜组前后外部介质不一致，无法确定独立镜片。",
+    "Chinese": "镜组前后外部介质不一致，无法确定独立镜片。",
+    "English": "Front and rear media differ. Lens groups are ambiguous.",
+    "Japanese": "前後の媒質が異なり、レンズ群を特定できません。"
+  },
+  {
+    "Source": "计算遮光罩前请指定有效半视场。",
+    "Chinese": "计算遮光罩前请指定有效半视场。",
+    "English": "Specify a half field to size the hood.",
+    "Japanese": "フード計算には半画角が必要です。"
+  },
+  {
+    "Source": "无法确定外光扫描角域，请输入有效半视场。",
+    "Chinese": "无法确定外光扫描角域，请输入有效半视场。",
+    "English": "Enter a valid half field before scanning.",
+    "Japanese": "走査の前に有効な半画角を入力してください。"
+  },
+  {
+    "Source": "镜片使用平面安装边，当前非序列模型无法表达该边缘。",
+    "Chinese": "镜片使用平面安装边，当前非序列模型无法表达该边缘。",
+    "English": "Flat mounting lands are not supported by the current non-sequential model.",
+    "Japanese": "現在の非順次モデルは平坦な取付しろに対応していません。"
+  },
+  {
+    "Source": "双向装入至少需要两组镜片。",
+    "Chinese": "双向装入至少需要两组镜片。",
+    "English": "Loading from both ends requires at least two groups.",
+    "Japanese": "両側からの挿入には 2 群以上が必要です。"
+  },
+  {
+    "Source": "双击支承行放大 · 滚轮缩放 · 拖动平移 · 双击图复位",
+    "Chinese": "双击支承行放大 · 滚轮缩放 · 拖动平移 · 双击图复位",
+    "English": "Double-click a seat to inspect · Scroll to zoom · Drag to pan · Double-click plot to fit",
+    "Japanese": "支持行をダブルクリックで拡大 · ホイールでズーム · ドラッグで移動 · 図をダブルクリックでリセット"
+  },
+  {
+    "Source": "抽样直达光损失（每角 512 条）",
+    "Chinese": "抽样直达光损失（每角 512 条）",
+    "English": "Sampled direct loss (512 rays per angle)",
+    "Japanese": "直達光損失の推定（各角度 512 本）"
+  },
+  {
+    "Source": "无参考光",
+    "Chinese": "无参考光",
+    "English": "No reference",
+    "Japanese": "基準光なし"
+  },
+  {
+    "Source": "显示像面与完整光路",
+    "Chinese": "显示像面与完整光路",
+    "English": "Show detector and full ray paths",
+    "Japanese": "像面と光路全体を表示"
+  },
+  {
+    "Source": "基准壁厚 (mm)",
+    "Chinese": "基准壁厚 (mm)",
+    "English": "Barrel wall (mm)",
+    "Japanese": "鏡筒肉厚 (mm)"
+  },
+  {
+    "Source": "单边配合间隙 (mm)",
+    "Chinese": "单边配合间隙 (mm)",
+    "English": "Radial fit clearance (mm)",
+    "Japanese": "片側すきま (mm)"
+  },
+  {
+    "Source": "副本安装边 (mm)",
+    "Chinese": "副本安装边 (mm)",
+    "English": "Mounting land on copy (mm)",
+    "Japanese": "複製の取付しろ (mm)"
+  },
+  {
+    "Source": "压圈最小厚度 (mm)",
+    "Chinese": "压圈最小厚度 (mm)",
+    "English": "Min. retainer thickness (mm)",
+    "Japanese": "押さえ環の最小厚さ (mm)"
+  },
+  {
+    "Source": "定位面",
+    "Chinese": "定位面",
+    "English": "Seat",
+    "Japanese": "位置決め面"
+  },
+  {
+    "Source": "最小内径 (mm)",
+    "Chinese": "最小内径 (mm)",
+    "English": "Min. ID (mm)",
+    "Japanese": "最小内径 (mm)"
+  },
+  {
+    "Source": "最大外径 (mm)",
+    "Chinese": "最大外径 (mm)",
+    "English": "Max. OD (mm)",
+    "Japanese": "最大外径 (mm)"
+  },
+  {
+    "Source": "装入顺序",
+    "Chinese": "装入顺序",
+    "English": "Insertion order",
+    "Japanese": "挿入順序"
+  },
+  {
+    "Source": "原外径 (mm)",
+    "Chinese": "原外径 (mm)",
+    "English": "Original OD (mm)",
+    "Japanese": "元の外径 (mm)"
+  },
+  {
+    "Source": "副本外径 (mm)",
+    "Chinese": "副本外径 (mm)",
+    "English": "Copy OD (mm)",
+    "Japanese": "複製の外径 (mm)"
+  },
+  {
+    "Source": "边厚 (mm)",
+    "Chinese": "边厚 (mm)",
+    "English": "Edge (mm)",
+    "Japanese": "コバ厚 (mm)"
+  },
+  {
+    "Source": "前接触 R / Z",
+    "Chinese": "前接触 R / Z",
+    "English": "Front R / Z",
+    "Japanese": "前面接触 R / Z"
+  },
+  {
+    "Source": "后接触 R / Z",
+    "Chinese": "后接触 R / Z",
+    "English": "Rear R / Z",
+    "Japanese": "後面接触 R / Z"
+  },
+  {
+    "Source": "径向定位",
+    "Chinese": "径向定位",
+    "English": "Centering",
+    "Japanese": "径方向の位置決め"
+  },
+  {
+    "Source": "镜片支承 (mm)",
+    "Chinese": "镜片支承 (mm)",
+    "English": "Lens seats (mm)",
+    "Japanese": "レンズ支持 (mm)"
+  },
+  {
+    "Source": "机械零件",
+    "Chinese": "机械零件",
+    "English": "Mechanical parts",
+    "Japanese": "機械部品"
+  },
+  {
+    "Source": "镜筒与后肩",
+    "Chinese": "镜筒与后肩",
+    "English": "Barrel + seat",
+    "Japanese": "鏡筒と後肩"
+  },
+  {
+    "Source": "定位套",
+    "Chinese": "定位套",
+    "English": "Sleeve",
+    "Japanese": "位置決めスリーブ"
+  },
+  {
+    "Source": "筒孔",
+    "Chinese": "筒孔",
+    "English": "Bore",
+    "Japanese": "鏡筒内径"
+  },
+  {
+    "Source": "从物侧装入，后肩定位，前压圈锁紧。橙点为名义接触位置，安装边仅影响副本。",
+    "Chinese": "从物侧装入，后肩定位，前压圈锁紧。橙点为名义接触位置，安装边仅影响副本。",
+    "English": "Load from the front against the rear shoulder and secure with the front ring. Orange dots mark nominal contacts. Land is added on the copy only.",
+    "Japanese": "物体側から挿入し後肩に当て、前の押さえ環で固定します。橙色の点は公称接触位置です。取付しろは複製のみに適用します。"
+  },
+  {
+    "Source": "镜筒后肩与像面冲突，请检查后工作距和压圈厚度。",
+    "Chinese": "镜筒后肩与像面冲突，请检查后工作距和压圈厚度。",
+    "English": "The rear shoulder reaches the detector. Check the back clearance and ring thickness.",
+    "Japanese": "後肩が像面に達します。後方のすきまと押さえ環の厚さを確認してください。"
+  },
+  {
+    "Source": "未找到可支承的实体镜片。",
+    "Chinese": "未找到可支承的实体镜片。",
+    "English": "No solid lens was found for mounting.",
+    "Japanese": "支持できるレンズがありません。"
+  },
+  {
+    "Source": "遮光罩法兰没有安装空间，请增加镜筒壁厚或减小半视场。",
+    "Chinese": "遮光罩法兰没有安装空间，请增加镜筒壁厚或减小半视场。",
+    "English": "No room for the hood flange. Increase wall thickness or reduce the half field.",
+    "Japanese": "フードのフランジに取り付けしろがありません。肉厚を増やすか半画角を小さくしてください。"
+  },
+  {
+    "Source": "光机与杂散光",
+    "Chinese": "光机与杂散光",
+    "English": "Optomechanics & stray light",
+    "Japanese": "光機構と迷光"
+  },
+  {
+    "Source": "光机与杂散光（实验室）",
+    "Chinese": "光机与杂散光（实验室）",
+    "English": "Optomechanics & stray light (Lab)",
+    "Japanese": "光機構と迷光（ラボ）"
+  },
+  {
+    "Source": "白点 (W/m²)",
+    "Chinese": "白点 (W/m²)",
+    "English": "White level (W/m²)",
+    "Japanese": "白レベル (W/m²)"
+  },
+  {
+    "Source": "白点须为正数。",
+    "Chinese": "白点须为正数。",
+    "English": "Enter a positive white level.",
+    "Japanese": "白レベルには正の値を入力してください。"
+  },
+  {
+    "Source": "壁厚 (mm)",
+    "Chinese": "壁厚 (mm)",
+    "English": "Wall thickness (mm)",
+    "Japanese": "肉厚 (mm)"
+  },
+  {
+    "Source": "步长 θ (°)",
+    "Chinese": "步长 θ (°)",
+    "English": "Step θ (°)",
+    "Japanese": "刻み θ (°)"
+  },
+  {
+    "Source": "参考图按 sRGB 解码并映射到整个探测面。辐照度按白点线性叠加，结果仅作曝光预览。",
+    "Chinese": "参考图按 sRGB 解码并映射到整个探测面。辐照度按白点线性叠加，结果仅作曝光预览。",
+    "English": "The sRGB reference fills the detector. Irradiance is added in linear light relative to white for an exposure preview.",
+    "Japanese": "sRGB 参照画像を検出面全体に割り当て、白レベルを基準に線形加算して露出をプレビューします。"
+  },
+  {
+    "Source": "参考图超过 2000 万像素。",
+    "Chinese": "参考图超过 2000 万像素。",
+    "English": "The image exceeds 2000 × 10⁴ pixels.",
+    "Japanese": "画像が 2000 万画素を超えています。"
+  },
+  {
+    "Source": "参考像面",
+    "Chinese": "参考像面",
+    "English": "Reference image",
+    "Japanese": "参照像面"
+  },
+  {
+    "Source": "参数或工程已更改，请重新生成或扫描。",
+    "Chinese": "参数或工程已更改，请重新生成或扫描。",
+    "English": "Inputs changed. Rebuild or scan again.",
+    "Japanese": "入力が変更されました。再生成または再走査してください。"
+  },
+  {
+    "Source": "当前顺序镜头",
+    "Chinese": "当前顺序镜头",
+    "English": "Current sequential lens",
+    "Japanese": "現在の順次レンズ"
+  },
+  {
+    "Source": "挡光环",
+    "Chinese": "挡光环",
+    "English": "Baffle",
+    "Japanese": "遮光環"
+  },
+  {
+    "Source": "挡光环数",
+    "Chinese": "挡光环数",
+    "English": "Baffle count",
+    "Japanese": "遮光環の数"
+  },
+  {
+    "Source": "导入像面参考图",
+    "Chinese": "导入像面参考图",
+    "English": "Load reference image",
+    "Japanese": "参照画像を読み込む"
+  },
+  {
+    "Source": "等分方位数",
+    "Chinese": "等分方位数",
+    "English": "Azimuth divisions",
+    "Japanese": "方位分割数"
+  },
+  {
+    "Source": "叠加全部外界光",
+    "Chinese": "叠加全部外界光",
+    "English": "Add all external light",
+    "Japanese": "外光全体を加算"
+  },
+  {
+    "Source": "对数色阶范围",
+    "Chinese": "对数色阶范围",
+    "English": "Log scale",
+    "Japanese": "対数表示範囲"
+  },
+  {
+    "Source": "法向辐照度 (W/m²)",
+    "Chinese": "法向辐照度 (W/m²)",
+    "English": "Normal irradiance (W/m²)",
+    "Japanese": "法線放射照度 (W/m²)"
+  },
+  {
+    "Source": "非序列工程 STAROPT",
+    "Chinese": "非序列工程 STAROPT",
+    "English": "Non-sequential STAROPT",
+    "Japanese": "非順次プロジェクト STAROPT"
+  },
+  {
+    "Source": "峰值 (W/m²)",
+    "Chinese": "峰值 (W/m²)",
+    "English": "Peak (W/m²)",
+    "Japanese": "ピーク (W/m²)"
+  },
+  {
+    "Source": "峰值附近加密扫描",
+    "Chinese": "峰值附近加密扫描",
+    "English": "Refine around peak",
+    "Japanese": "ピーク周辺を細かく走査"
+  },
+  {
+    "Source": "隔圈",
+    "Chinese": "隔圈",
+    "English": "Spacer",
+    "Japanese": "スペーサー"
+  },
+  {
+    "Source": "光机结构已生成，可调整参数或开始扫描。",
+    "Chinese": "光机结构已生成，可调整参数或开始扫描。",
+    "English": "Housing ready. Adjust settings or start a scan.",
+    "Japanese": "鏡筒を生成しました。設定を変更するか走査を開始してください。"
+  },
+  {
+    "Source": "光机剖面",
+    "Chinese": "光机剖面",
+    "English": "Assembly section",
+    "Japanese": "光機構断面"
+  },
+  {
+    "Source": "鬼像 (W)",
+    "Chinese": "鬼像 (W)",
+    "English": "Ghosts (W)",
+    "Japanese": "ゴースト (W)"
+  },
+  {
+    "Source": "后压圈",
+    "Chinese": "后压圈",
+    "English": "Rear retainer",
+    "Japanese": "後部押さえ環"
+  },
+  {
+    "Source": "机械 (W)",
+    "Chinese": "机械 (W)",
+    "English": "Mechanical (W)",
+    "Japanese": "機構由来 (W)"
+  },
+  {
+    "Source": "机械结构 STL",
+    "Chinese": "机械结构 STL",
+    "English": "Housing STL",
+    "Japanese": "鏡筒 STL"
+  },
+  {
+    "Source": "截断 (W)",
+    "Chinese": "截断 (W)",
+    "English": "Truncated (W)",
+    "Japanese": "打ち切り (W)"
+  },
+  {
+    "Source": "径向余量 (mm)",
+    "Chinese": "径向余量 (mm)",
+    "English": "Radial allowance (mm)",
+    "Japanese": "半径方向の余裕 (mm)"
+  },
+  {
+    "Source": "镜筒",
+    "Chinese": "镜筒",
+    "English": "Barrel",
+    "Japanese": "鏡筒"
+  },
+  {
+    "Source": "开始扫描",
+    "Chinese": "开始扫描",
+    "English": "Start scan",
+    "Japanese": "走査開始"
+  },
+  {
+    "Source": "朗伯散射",
+    "Chinese": "朗伯散射",
+    "English": "Lambertian scatter",
+    "Japanese": "ランバート散乱"
+  },
+  {
+    "Source": "离轴角须在 0° 至 90° 之间（不含 90°），请检查方位角、辐照度和光线数。",
+    "Chinese": "离轴角须在 0° 至 90° 之间（不含 90°），请检查方位角、辐照度和光线数。",
+    "English": "Off-axis angles start at 0° and stop before 90° (90° excluded). Check azimuth, irradiance and rays.",
+    "Japanese": "軸外角は 0° から 90° まで（90° を除く）です。方位、放射照度、光線数を確認してください。"
+  },
+  {
+    "Source": "理想镜面",
+    "Chinese": "理想镜面",
+    "English": "Perfect mirror",
+    "Japanese": "完全鏡面"
+  },
+  {
+    "Source": "联合成像",
+    "Chinese": "联合成像",
+    "English": "Composite",
+    "Japanese": "合成像"
+  },
+  {
+    "Source": "联合图像 PNG",
+    "Chinese": "联合图像 PNG",
+    "English": "Composite PNG",
+    "Japanese": "合成画像 PNG"
+  },
+  {
+    "Source": "零件",
+    "Chinese": "零件",
+    "English": "Part",
+    "Japanese": "部品"
+  },
+  {
+    "Source": "路径功率与探测器收支不符。",
+    "Chinese": "路径功率与探测器收支不符。",
+    "English": "Path power does not balance with detector power.",
+    "Japanese": "光路パワーと検出器の収支が一致しません。"
+  },
+  {
+    "Source": "裸镜组",
+    "Chinese": "裸镜组",
+    "English": "Lens only",
+    "Japanese": "レンズのみ"
+  },
+  {
+    "Source": "裸镜组没有可导出的机械结构。",
+    "Chinese": "裸镜组没有可导出的机械结构。",
+    "English": "Lens-only mode has no housing to export.",
+    "Japanese": "レンズのみのため出力する鏡筒がありません。"
+  },
+  {
+    "Source": "漫反射率 (0–1)",
+    "Chinese": "漫反射率 (0–1)",
+    "English": "Diffuse reflectance (0–1)",
+    "Japanese": "拡散反射率 (0–1)"
+  },
+  {
+    "Source": "每边像素数",
+    "Chinese": "每边像素数",
+    "English": "Pixels per side",
+    "Japanese": "一辺の画素数"
+  },
+  {
+    "Source": "每方向光线数",
+    "Chinese": "每方向光线数",
+    "English": "Rays per direction",
+    "Japanese": "方向ごとの光線数"
+  },
+  {
+    "Source": "内径₁ (mm)",
+    "Chinese": "内径₁ (mm)",
+    "English": "Bore ₁ (mm)",
+    "Japanese": "内径₁ (mm)"
+  },
+  {
+    "Source": "内径₂ (mm)",
+    "Chinese": "内径₂ (mm)",
+    "English": "Bore ₂ (mm)",
+    "Japanese": "内径₂ (mm)"
+  },
+  {
+    "Source": "起始 θ (°)",
+    "Chinese": "起始 θ (°)",
+    "English": "Start θ (°)",
+    "Japanese": "開始 θ (°)"
+  },
+  {
+    "Source": "起始 φ (°)",
+    "Chinese": "起始 φ (°)",
+    "English": "Start φ (°)",
+    "Japanese": "開始 φ (°)"
+  },
+  {
+    "Source": "前压圈",
+    "Chinese": "前压圈",
+    "English": "Front retainer",
+    "Japanese": "前部押さえ環"
+  },
+  {
+    "Source": "青色为机械附件与正常光路，橙色为探测器与杂散光。光路为选中方位的投影。",
+    "Chinese": "青色为机械附件与正常光路，橙色为探测器与杂散光。光路为选中方位的投影。",
+    "English": "Teal shows fittings and primary paths. Orange shows the detector and stray paths. Rays are projected onto the selected meridian.",
+    "Japanese": "青緑は付属部品と正規光路、橙は検出器と迷光です。選択した方位に光路を投影します。"
+  },
+  {
+    "Source": "请检查白点。",
+    "Chinese": "请检查白点。",
+    "English": "Check the white level.",
+    "Japanese": "白レベルを確認してください。"
+  },
+  {
+    "Source": "请检查机械尺寸、半视场、反射率和像素数。",
+    "Chinese": "请检查机械尺寸、半视场、反射率和像素数。",
+    "English": "Check dimensions, half field, reflectance and pixels.",
+    "Japanese": "寸法、半画角、反射率、画素数を確認してください。"
+  },
+  {
+    "Source": "请检查角度范围、方位数量、光线数、入射辐照度和截断阈值。",
+    "Chinese": "请检查角度范围、方位数量、光线数、入射辐照度和截断阈值。",
+    "English": "Check the angle range, azimuth count, ray count, irradiance and cutoff.",
+    "Japanese": "角度範囲、方位数、光線数、入射放射照度、打ち切り値を確認してください。"
+  },
+  {
+    "Source": "请为非角度视场输入有效半视场。",
+    "Chinese": "请为非角度视场输入有效半视场。",
+    "English": "Enter a half field angle for non-angular fields.",
+    "Japanese": "角度以外の視野指定では半画角を入力してください。"
+  },
+  {
+    "Source": "请先完成扫描。",
+    "Chinese": "请先完成扫描。",
+    "English": "Complete a scan first.",
+    "Japanese": "先に走査を完了してください。"
+  },
+  {
+    "Source": "入口直径",
+    "Chinese": "入口直径",
+    "English": "Entrance diameter",
+    "Japanese": "入射口径"
+  },
+  {
+    "Source": "三片式示例",
+    "Chinese": "三片式示例",
+    "English": "Triplet example",
+    "Japanese": "三枚玉の例"
+  },
+  {
+    "Source": "扫描超过 4096 个方向，请增大步长。",
+    "Chinese": "扫描超过 4096 个方向，请增大步长。",
+    "English": "More than 4096 directions. Increase the step.",
+    "Japanese": "4096 方向を超えています。刻みを大きくしてください。"
+  },
+  {
+    "Source": "扫描数据 CSV",
+    "Chinese": "扫描数据 CSV",
+    "English": "Scan CSV",
+    "Japanese": "走査データ CSV"
+  },
+  {
+    "Source": "扫描图像超过内存预算，请减小像素数或方向数。",
+    "Chinese": "扫描图像超过内存预算，请减小像素数或方向数。",
+    "English": "Scan images exceed the memory budget. Reduce pixels or directions.",
+    "Japanese": "走査画像がメモリ上限を超えます。画素数または方向数を減らしてください。"
+  },
+  {
+    "Source": "扫描完成，已选中采样点中 PST 最大的位置。",
+    "Chinese": "扫描完成，已选中采样点中 PST 最大的位置。",
+    "English": "Scan complete. The highest sampled PST is selected.",
+    "Japanese": "走査が完了しました。測定点のうち PST が最大の位置を選択しました。"
+  },
+  {
+    "Source": "生成光机结构",
+    "Chinese": "生成光机结构",
+    "English": "Build housing",
+    "Japanese": "鏡筒を生成"
+  },
+  {
+    "Source": "使用测试图",
+    "Chinese": "使用测试图",
+    "English": "Use test pattern",
+    "Japanese": "テスト画像を使用"
+  },
+  {
+    "Source": "视场外或旁路 (W)",
+    "Chinese": "视场外或旁路 (W)",
+    "English": "Outside field or bypass (W)",
+    "Japanese": "視野外・迂回 (W)"
+  },
+  {
+    "Source": "首个机械命中或光路类型",
+    "Chinese": "首个机械命中或光路类型",
+    "English": "First part hit or path type",
+    "Japanese": "最初の機構部品または光路種別"
+  },
+  {
+    "Source": "数量与种子必须是整数。",
+    "Chinese": "数量与种子必须是整数。",
+    "English": "Counts and seed must be integers.",
+    "Japanese": "個数とシードは整数で指定してください。"
+  },
+  {
+    "Source": "探测器命中坐标超出像面。",
+    "Chinese": "探测器命中坐标超出像面。",
+    "English": "Detector hit outside the image plane.",
+    "Japanese": "検出位置が像面の範囲外です。"
+  },
+  {
+    "Source": "通光余量 (mm)",
+    "Chinese": "通光余量 (mm)",
+    "English": "Clear margin (mm)",
+    "Japanese": "有効径の余裕 (mm)"
+  },
+  {
+    "Source": "图片无法解码。",
+    "Chinese": "图片无法解码。",
+    "English": "Cannot decode the image.",
+    "Japanese": "画像をデコードできません。"
+  },
+  {
+    "Source": "外部平行光扫描",
+    "Chinese": "外部平行光扫描",
+    "English": "Collimated beam scan",
+    "Japanese": "外部平行光走査"
+  },
+  {
+    "Source": "外界光分布（对数）",
+    "Chinese": "外界光分布（对数）",
+    "English": "External light (log)",
+    "Japanese": "外光分布（対数）"
+  },
+  {
+    "Source": "外径₁ (mm)",
+    "Chinese": "外径₁ (mm)",
+    "English": "Outer Ø₁ (mm)",
+    "Japanese": "外径₁ (mm)"
+  },
+  {
+    "Source": "外径₂ (mm)",
+    "Chinese": "外径₂ (mm)",
+    "English": "Outer Ø₂ (mm)",
+    "Japanese": "外径₂ (mm)"
+  },
+  {
+    "Source": "完全吸收",
+    "Chinese": "完全吸收",
+    "English": "Perfect absorber",
+    "Japanese": "完全吸収"
+  },
+  {
+    "Source": "未采到杂散光，请增加光线数并检查截断功率。",
+    "Chinese": "未采到杂散光，请增加光线数并检查截断功率。",
+    "English": "No stray hits sampled. Increase rays and check truncated power.",
+    "Japanese": "迷光の検出なし。光線数を増やし、打ち切りパワーを確認してください。"
+  },
+  {
+    "Source": "无隔圈空间，已跳过的间隔起始面",
+    "Chinese": "无隔圈空间，已跳过的间隔起始面",
+    "English": "No spacer clearance after",
+    "Japanese": "スペーサーを配置できない面"
+  },
+  {
+    "Source": "无膜对照（仅本次副本）",
+    "Chinese": "无膜对照（仅本次副本）",
+    "English": "Uncoated copy for comparison",
+    "Japanese": "無膜で比較（複製のみ）"
+  },
+  {
+    "Source": "相对截断阈值",
+    "Chinese": "相对截断阈值",
+    "English": "Relative cutoff",
+    "Japanese": "相対打ち切り値"
+  },
+  {
+    "Source": "像面数据 CSV",
+    "Chinese": "像面数据 CSV",
+    "English": "Detector CSV",
+    "Japanese": "像面データ CSV"
+  },
+  {
+    "Source": "像面与镜组机械包络重叠。",
+    "Chinese": "像面与镜组机械包络重叠。",
+    "English": "The sensor overlaps the assembly envelope.",
+    "Japanese": "像面とレンズの機械包絡が重なっています。"
+  },
+  {
+    "Source": "像面与联合成像",
+    "Chinese": "像面与联合成像",
+    "English": "Detector & composite",
+    "Japanese": "像面と合成像"
+  },
+  {
+    "Source": "压圈宽度 (mm)",
+    "Chinese": "压圈宽度 (mm)",
+    "English": "Retainer width (mm)",
+    "Japanese": "押さえ環幅 (mm)"
+  },
+  {
+    "Source": "已扫描方向",
+    "Chinese": "已扫描方向",
+    "English": "Directions scanned",
+    "Japanese": "走査済み方向"
+  },
+  {
+    "Source": "有效半视场 (°)",
+    "Chinese": "有效半视场 (°)",
+    "English": "Half field (°)",
+    "Japanese": "有効半画角 (°)"
+  },
+  {
+    "Source": "预览满码像素",
+    "Chinese": "预览满码像素",
+    "English": "Clipped preview pixels",
+    "Japanese": "プレビュー飽和画素"
+  },
+  {
+    "Source": "杂散光 (W)",
+    "Chinese": "杂散光 (W)",
+    "English": "Stray power (W)",
+    "Japanese": "迷光 (W)"
+  },
+  {
+    "Source": "杂散命中数",
+    "Chinese": "杂散命中数",
+    "English": "Stray hits",
+    "Japanese": "迷光検出数"
+  },
+  {
+    "Source": "遮光罩",
+    "Chinese": "遮光罩",
+    "English": "Hood",
+    "Japanese": "フード"
+  },
+  {
+    "Source": "遮光罩长 (mm)",
+    "Chinese": "遮光罩长 (mm)",
+    "English": "Hood length (mm)",
+    "Japanese": "フード長 (mm)"
+  },
+  {
+    "Source": "正常光路 (W)",
+    "Chinese": "正常光路 (W)",
+    "English": "Primary (W)",
+    "Japanese": "正規光路 (W)"
+  },
+  {
+    "Source": "正在构建独立光机场景…",
+    "Chinese": "正在构建独立光机场景…",
+    "English": "Building a separate assembly…",
+    "Japanese": "独立した光機構を構築中…"
+  },
+  {
+    "Source": "终止 θ (°)",
+    "Chinese": "终止 θ (°)",
+    "English": "End θ (°)",
+    "Japanese": "終了 θ (°)"
+  },
+  {
+    "Source": "自动镜筒要求镜片和像面共轴。",
+    "Chinese": "自动镜筒要求镜片和像面共轴。",
+    "English": "Automatic housing requires coaxial lenses and sensor.",
+    "Japanese": "自動鏡筒はレンズと像面が同軸の場合に対応します。"
+  },
+  {
+    "Source": "自动镜筒与遮光罩",
+    "Chinese": "自动镜筒与遮光罩",
+    "English": "Barrel and hood",
+    "Japanese": "鏡筒とフード"
+  },
+  {
+    "Source": "PST 与光路贡献",
+    "Chinese": "PST 与光路贡献",
+    "English": "PST & contributions",
+    "Japanese": "PST と光路寄与"
+  },
+  {
+    "Source": "θ 相对光轴，φ 从 +X 向 +Y。起止角相同可计算单个位置。",
+    "Chinese": "θ 相对光轴，φ 从 +X 向 +Y。起止角相同可计算单个位置。",
+    "English": "θ from the axis, φ from +X toward +Y. Set equal start and end angles for a single position.",
+    "Japanese": "θ は光軸から、φ は +X から +Y 方向。単一位置では開始角と終了角を同じにします。"
+  },
+  {
+    "Source": "追迹结果与当前场景或材料不一致，请重新追迹后再对照。",
+    "Chinese": "追迹结果与当前场景或材料不一致，请重新追迹后再对照。",
+    "English": "The trace does not match the current scene or materials. Trace again before comparing power.",
+    "Japanese": "追跡結果が現在のシーンまたは材料と一致しません。再追跡してからパワーを比較してください。"
+  },
+  {
+    "Source": "同一光线数据库不能混用不同的分光模式。",
+    "Chinese": "同一光线数据库不能混用不同的分光模式。",
+    "English": "A ray database cannot contain different splitting modes.",
+    "Japanese": "同じ光線データベース内で異なる分岐モードを混在させることはできません。"
+  },
+  {
+    "Source": "数据库已过期",
+    "Chinese": "数据库已过期",
+    "English": "Database out of date",
+    "Japanese": "データベースは最新ではありません"
+  },
+  {
+    "Source": "与当前场景一致",
+    "Chinese": "与当前场景一致",
+    "English": "Matches the current scene",
+    "Japanese": "現在のシーンと一致"
+  },
+  {
+    "Source": "{0} · 分支数 {1} · {2} · {3}",
+    "Chinese": "{0} · 分支数 {1} · {2} · {3}",
+    "English": "{0} · Branches {1} · {2} · {3}",
+    "Japanese": "{0} · 分岐数 {1} · {2} · {3}"
+  },
+  {
+    "Source": "筛选应用于分析会话的探测器和路径统计。三维布局和按编号读取的分支不受影响。",
+    "Chinese": "筛选应用于分析会话的探测器和路径统计。三维布局和按编号读取的分支不受影响。",
+    "English": "Filters apply to detector results and path statistics. Layout rays and branches opened by ID are unaffected.",
+    "Japanese": "フィルターは解析セッションの検出器と経路統計に適用されます。レイアウトと ID で読み出す分岐には影響しません。"
+  },
+  {
+    "Source": "功率对照",
+    "Chinese": "功率对照",
+    "English": "Power comparison",
+    "Japanese": "パワー比較"
+  },
+  {
+    "Source": "读数位置",
+    "Chinese": "读数位置",
+    "English": "Reading",
+    "Japanese": "読取位置"
+  },
+  {
+    "Source": "对象编号",
+    "Chinese": "对象编号",
+    "English": "Object number",
+    "Japanese": "オブジェクト番号"
+  },
+  {
+    "Source": "物理功率 (W)",
+    "Chinese": "物理功率 (W)",
+    "English": "Physical power (W)",
+    "Japanese": "物理パワー (W)"
+  },
+  {
+    "Source": "相位对照读数 (W)",
+    "Chinese": "相位对照读数 (W)",
+    "English": "Phase-based reading (W)",
+    "Japanese": "位相比較値 (W)"
+  },
+  {
+    "Source": "对照减物理 (W)",
+    "Chinese": "对照减物理 (W)",
+    "English": "Reading minus physical (W)",
+    "Japanese": "比較値と物理値の差 (W)"
+  },
+  {
+    "Source": "读取分支功率",
+    "Chinese": "读取分支功率",
+    "English": "Read branch power",
+    "Japanese": "分岐パワーを読み取る"
+  },
+  {
+    "Source": "仅显示该分支的入射功率、探测贡献及非零像元。相位对照读数用于复核舍入差异，不计入能量收支或优化。",
+    "Chinese": "仅显示该分支的入射功率、探测贡献及非零像元。相位对照读数用于复核舍入差异，不计入能量收支或优化。",
+    "English": "Only this branch’s incident power, detector contribution and nonzero pixels are shown. Phase-based readings help check rounding differences and are excluded from energy accounting and optimization.",
+    "Japanese": "この分岐の入射パワー、検出器への寄与、ゼロ以外の画素だけを表示します。位相比較値は丸め誤差の確認用で、エネルギー収支や最適化には使用しません。"
+  },
+  {
+    "Source": "正在读取分支功率…",
+    "Chinese": "正在读取分支功率…",
+    "English": "Reading branch power…",
+    "Japanese": "分岐パワーを読み取り中…"
+  },
+  {
+    "Source": "选择光线或输入分支 ID，读取确定性、无分裂的非相干偏振光路。",
+    "Chinese": "选择光线或输入分支 ID，读取确定性、无分裂的非相干偏振光路。",
+    "English": "Select a ray or enter a branch ID for a deterministic, unsplit, incoherent polarized path.",
+    "Japanese": "光線を選択するか分岐 ID を入力します。分割のない決定論的な非コヒーレント偏光経路が対象です。"
+  },
+  {
+    "Source": "光段 {0}",
+    "Chinese": "光段 {0}",
+    "English": "Segment {0}",
+    "Japanese": "光線区間 {0}"
+  },
+  {
+    "Source": "探测贡献",
+    "Chinese": "探测贡献",
+    "English": "Detector contribution",
+    "Japanese": "検出器への寄与"
+  },
+  {
+    "Source": "波长 {0} · 像元 {1}",
+    "Chinese": "波长 {0} · 像元 {1}",
+    "English": "Wavelength {0} · Pixel {1}",
+    "Japanese": "波長 {0} · 画素 {1}"
+  },
+  {
+    "Source": "分支 {0} · {1} nm · 光段数 {2}",
+    "Chinese": "分支 {0} · {1} nm · 光段数 {2}",
+    "English": "Branch {0} · {1} nm · Segments {2}",
+    "Japanese": "分岐 {0} · {1} nm · 光線区間数 {2}"
+  },
+  {
+    "Source": "功率对照需要偏振追迹和非相干探测。",
+    "Chinese": "功率对照需要偏振追迹和非相干探测。",
+    "English": "Power comparison requires polarized tracing and incoherent detection.",
+    "Japanese": "パワー比較には偏光追跡と非コヒーレント検出が必要です。"
+  },
+  {
+    "Source": "功率对照不支持随机选支或未知的分光模式。",
+    "Chinese": "功率对照不支持随机选支或未知的分光模式。",
+    "English": "Power comparison is unavailable for stochastic or unknown splitting modes.",
+    "Japanese": "確率的な分岐または不明な分割モードではパワー比較を使用できません。"
+  },
+  {
+    "Source": "光线数据库与当前场景不一致，请重新追迹后再对照。",
+    "Chinese": "光线数据库与当前场景不一致，请重新追迹后再对照。",
+    "English": "The ray database does not match the current scene. Trace again before comparing.",
+    "Japanese": "光線データベースが現在のシーンと一致しません。再追跡してから比較してください。"
+  },
+  {
+    "Source": "光线数据库中没有该分支。",
+    "Chinese": "光线数据库中没有该分支。",
+    "English": "This branch is absent from the ray database.",
+    "Japanese": "光線データベースにこの分岐はありません。"
+  },
+  {
+    "Source": "末段必须到达非 PSF 的吸收型探测器。",
+    "Chinese": "末段必须到达非 PSF 的吸收型探测器。",
+    "English": "The last segment must reach an absorbing detector without PSF recording.",
+    "Japanese": "最終区間は PSF 記録のない吸収型検出器に到達する必要があります。"
+  },
+  {
+    "Source": "仅支持无分裂且到达吸收型探测器的完整路径。",
+    "Chinese": "仅支持无分裂且到达吸收型探测器的完整路径。",
+    "English": "Only complete, unsplit paths ending at an absorbing detector are supported.",
+    "Japanese": "吸収型検出器に到達する分割のない完全な経路のみ対応しています。"
+  },
+  {
+    "Source": "光段缺少有效的入射场、物距、波长或功率。",
+    "Chinese": "光段缺少有效的入射场、物距、波长或功率。",
+    "English": "A segment has invalid incident field, distance, wavelength or power data.",
+    "Japanese": "光線区間の入射場、距離、波長またはパワーが無効です。"
+  },
+  {
+    "Source": "传播相位无效。",
+    "Chinese": "传播相位无效。",
+    "English": "The propagation phase is invalid.",
+    "Japanese": "伝搬位相が無効です。"
+  },
+  {
+    "Source": "功率对照仅支持普通折射与镜面反射，不支持散射、分光元件或复合界面。",
+    "Chinese": "功率对照仅支持普通折射与镜面反射，不支持散射、分光元件或复合界面。",
+    "English": "Power comparison supports ordinary refraction and specular reflection only. Scattering, beam splitters and compound interfaces are unsupported.",
+    "Japanese": "パワー比較は通常の屈折と鏡面反射のみに対応しています。散乱、ビームスプリッター、複合界面は対象外です。"
+  },
+  {
+    "Source": "探测器与追迹结果不匹配。",
+    "Chinese": "探测器与追迹结果不匹配。",
+    "English": "The detector does not match the trace results.",
+    "Japanese": "検出器と追跡結果が一致しません。"
+  },
+  {
     "Source": "\nA/B 尺寸不同，不计算逐像素差。",
     "Chinese": "\nA/B 尺寸不同，不计算逐像素差。",
     "English": "\nA/B dimensions differ; pixel differences are unavailable.",
@@ -3552,6 +4932,12 @@
     "Japanese": "{0} 分岐 · {1} セグメント · {2}"
   },
   {
+    "Source": "{0} 条分支 · 未保存追迹统计 · {1}",
+    "Chinese": "{0} 条分支 · 未保存追迹统计 · {1}",
+    "English": "{0} branches · Trace statistics not saved · {1}",
+    "Japanese": "{0} 分岐 · 追跡統計は未保存 · {1}"
+  },
+  {
     "Source": "{0} 片",
     "Chinese": "{0} 片",
     "English": "{0} elements",
@@ -4800,10 +6186,58 @@
     "Japanese": "この 2D ビューのみ切り替え、アクティブ構成は変更しません。"
   },
   {
+    "Source": "同步平移重合球面",
+    "Chinese": "同步平移重合球面",
+    "English": "Move coincident spherical surfaces",
+    "Japanese": "一致する球面も平行移動"
+  },
+  {
+    "Source": "单独移动球体可能使开口错位。勾选后，重合球面仅随本次平移。",
+    "Chinese": "单独移动球体可能使开口错位。勾选后，重合球面仅随本次平移。",
+    "English": "Moving the sphere alone can misalign its ports. Select to move matching surfaces with it for this edit only.",
+    "Japanese": "球だけを動かすと開口がずれる場合があります。選択すると今回の移動に限り、一致する球面も移動します。"
+  },
+  {
+    "Source": "随球体平移的对象编号为 {0}",
+    "Chinese": "随球体平移的对象编号为 {0}",
+    "English": "Objects that will move with the sphere are {0}",
+    "Japanese": "球とともに移動するオブジェクト番号は {0} です"
+  },
+  {
+    "Source": "联动平移时请保持球体半径和参考对象不变。",
+    "Chinese": "联动平移时请保持球体半径和参考对象不变。",
+    "English": "Keep the radius and reference object unchanged when moving surfaces together.",
+    "Japanese": "一緒に平行移動するときは球の半径と参照オブジェクトを変更しないでください。"
+  },
+  {
+    "Source": "没有可联动的重合球面。",
+    "Chinese": "没有可联动的重合球面。",
+    "English": "There are no coincident spherical surfaces to move.",
+    "Japanese": "一緒に移動できる一致した球面がありません。"
+  },
+  {
     "Source": "仅应用已修改的字段。位置使用各对象的局部坐标。",
     "Chinese": "仅应用已修改的字段。位置使用各对象的局部坐标。",
     "English": "Apply only edited fields. Positions use each object's local coordinates.",
     "Japanese": "変更した項目のみ適用します。位置は各オブジェクトのローカル座標です。"
+  },
+  {
+    "Source": "仅探测器可直接查看和导出结果。追加追迹、路径分析和相机分析需要完整数据库，保存路径可留空。",
+    "Chinese": "仅探测器可直接查看和导出结果。追加追迹、路径分析和相机分析需要完整数据库，保存路径可留空。",
+    "English": "View or export detector results directly. Accumulation, path and camera analysis require a full database. The file path is optional.",
+    "Japanese": "検出器の結果を直接表示・出力できます。追加追跡、光路解析、カメラ解析には完全なデータベースが必要です。保存先は省略できます。"
+  },
+  {
+    "Source": "仅探测器结果可用，未保存光路。",
+    "Chinese": "仅探测器结果可用，未保存光路。",
+    "English": "Detector results are ready. No ray paths were saved.",
+    "Japanese": "検出器の結果を表示できます。光路は保存されていません。"
+  },
+  {
+    "Source": "仅探测器（不保存光路）",
+    "Chinese": "仅探测器（不保存光路）",
+    "English": "Detector only (no ray paths)",
+    "Japanese": "検出器のみ（光路を保存しない）"
   },
   {
     "Source": "仅接收正面",
@@ -4822,6 +6256,258 @@
     "Chinese": "仅显示最严重的 N 项（0=全部）",
     "English": "Show Worst N Only (0=all)",
     "Japanese": "最悪のN項目のみ表示（0=すべて）"
+  },
+  {
+    "Source": "原始评价函数",
+    "Chinese": "原始评价函数",
+    "English": "Original merit function",
+    "Japanese": "元の評価関数"
+  },
+  {
+    "Source": "原始评价函数（只读）",
+    "Chinese": "原始评价函数（只读）",
+    "English": "Original merit function (read-only)",
+    "Japanese": "元の評価関数（読み取り専用）"
+  },
+  {
+    "Source": "用当前场景计算原件中的评价行。仅查看结果，不执行优化或 LightningTrace。",
+    "Chinese": "用当前场景计算原件中的评价行。仅查看结果，不执行优化或 LightningTrace。",
+    "English": "Evaluate the original operands against the current scene. This read-only view does not run optimization or LightningTrace.",
+    "Japanese": "現在のシーンで元の評価行を計算します。結果の表示専用で、最適化や LightningTrace は実行しません。"
+  },
+  {
+    "Source": "评价行号",
+    "Chinese": "评价行号",
+    "English": "Row",
+    "Japanese": "評価行"
+  },
+  {
+    "Source": "目标值",
+    "Chinese": "目标值",
+    "English": "Target",
+    "Japanese": "目標値"
+  },
+  {
+    "Source": "评价操作数",
+    "Chinese": "评价操作数",
+    "English": "Operand",
+    "Japanese": "評価オペランド"
+  },
+  {
+    "Source": "场景已改变。请重新打开原始评价函数。",
+    "Chinese": "场景已改变。请重新打开原始评价函数。",
+    "English": "The scene has changed. Reopen the original merit function.",
+    "Japanese": "シーンが変更されました。元の評価関数を開き直してください。"
+  },
+  {
+    "Source": "正在计算原始评价函数…",
+    "Chinese": "正在计算原始评价函数…",
+    "English": "Evaluating the original merit function…",
+    "Japanese": "元の評価関数を計算中…"
+  },
+  {
+    "Source": "评价计算失败",
+    "Chinese": "评价计算失败",
+    "English": "Evaluation failed",
+    "Japanese": "評価の計算に失敗しました"
+  },
+  {
+    "Source": "共 {0} 行 · 追迹 {1} 次 · 未支持 {2} 行 · 已阻断 {3} 行",
+    "Chinese": "共 {0} 行 · 追迹 {1} 次 · 未支持 {2} 行 · 已阻断 {3} 行",
+    "English": "Rows {0} · Traces {1} · Unsupported {2} · Blocked {3}",
+    "Japanese": "全 {0} 行 · 追跡 {1} 回 · 未対応 {2} 行 · 前提未達 {3} 行"
+  },
+  {
+    "Source": "部分评价行未计算",
+    "Chinese": "部分评价行未计算",
+    "English": "Some operands could not be evaluated",
+    "Japanese": "未計算の評価行があります"
+  },
+  {
+    "Source": "已求值",
+    "Chinese": "已求值",
+    "English": "Evaluated",
+    "Japanese": "計算済み"
+  },
+  {
+    "Source": "未支持",
+    "Chinese": "未支持",
+    "English": "Unsupported",
+    "Japanese": "未対応"
+  },
+  {
+    "Source": "已阻断",
+    "Chinese": "已阻断",
+    "English": "Blocked",
+    "Japanese": "前提未達"
+  },
+  {
+    "Source": "默认评价函数标记",
+    "Chinese": "默认评价函数标记",
+    "English": "Default merit function marker",
+    "Japanese": "既定の評価関数マーカー"
+  },
+  {
+    "Source": "尚未实现 LightningTrace，后续探测器读数不可用。",
+    "Chinese": "尚未实现 LightningTrace，后续探测器读数不可用。",
+    "English": "LightningTrace is not supported. Subsequent detector readings are unavailable.",
+    "Japanese": "LightningTrace は未対応のため、以降の検出器の値は取得できません。"
+  },
+  {
+    "Source": "该行参数不在支持的整数范围内。",
+    "Chinese": "该行参数不在支持的整数范围内。",
+    "English": "The row parameters are outside the supported integer range.",
+    "Japanese": "この行のパラメーターは対応する整数範囲外です。"
+  },
+  {
+    "Source": "清空本次评价的全部探测器。",
+    "Chinese": "清空本次评价的全部探测器。",
+    "English": "All detectors were cleared for this evaluation.",
+    "Japanese": "今回の評価用にすべての検出器をクリアしました。"
+  },
+  {
+    "Source": "须先以 NSDD 清空全部探测器，暂不支持多次追迹累加。",
+    "Chinese": "须先以 NSDD 清空全部探测器，暂不支持多次追迹累加。",
+    "English": "Clear all detectors with NSDD first. Accumulation across traces is unavailable.",
+    "Japanese": "先に NSDD ですべての検出器をクリアしてください。複数回の追跡の累積には対応していません。"
+  },
+  {
+    "Source": "目前支持单组、关闭分束、散射和偏振的普通追迹。",
+    "Chinese": "目前支持单组、关闭分束、散射和偏振的普通追迹。",
+    "English": "Only standard tracing of one group is supported, with splitting, scattering and polarization disabled.",
+    "Japanese": "単一グループで分岐、散乱、偏光を無効にした通常追跡に対応しています。"
+  },
+  {
+    "Source": "当前对象 {0} 不是启用的光源。",
+    "Chinese": "当前对象 {0} 不是启用的光源。",
+    "English": "Object {0} is not an enabled source.",
+    "Japanese": "オブジェクト {0} は有効な光源ではありません。"
+  },
+  {
+    "Source": "没有可发射的分析光线。",
+    "Chinese": "没有可发射的分析光线。",
+    "English": "No analysis rays are available for emission.",
+    "Japanese": "放射可能な解析光線がありません。"
+  },
+  {
+    "Source": "光源 全部，{0} 条分析光线。IgEr={1}，追迹失败时停止求值。",
+    "Chinese": "光源 全部，{0} 条分析光线。IgEr={1}，追迹失败时停止求值。",
+    "English": "All sources, {0} analysis rays. IgEr={1}. Evaluation stops if tracing fails.",
+    "Japanese": "全光源、解析光線 {0} 本。IgEr={1}。追跡が失敗すると評価を停止します。"
+  },
+  {
+    "Source": "光源 {0}，{1} 条分析光线。IgEr={2}，追迹失败时停止求值。",
+    "Chinese": "光源 {0}，{1} 条分析光线。IgEr={2}，追迹失败时停止求值。",
+    "English": "Source {0}, {1} analysis rays. IgEr={2}. Evaluation stops if tracing fails.",
+    "Japanese": "光源 {0}、解析光線 {1} 本。IgEr={2}。追跡が失敗すると評価を停止します。"
+  },
+  {
+    "Source": "支持全部清空、位置或角度总通量，以及矩形探测器像元的 RMS 半径。",
+    "Chinese": "支持全部清空、位置或角度总通量，以及矩形探测器像元的 RMS 半径。",
+    "English": "Supported operations include clearing all detectors, spatial or angular total flux, and RMS radius from rectangular detector pixels.",
+    "Japanese": "全検出器のクリア、位置または角度の全光束、矩形検出器の画素から求めた RMS 半径に対応しています。"
+  },
+  {
+    "Source": "此前没有成功的探测器追迹。",
+    "Chinese": "此前没有成功的探测器追迹。",
+    "English": "No prior detector trace succeeded.",
+    "Japanese": "有効な検出器の追跡結果がありません。"
+  },
+  {
+    "Source": "当前对象 {0} 没有可用的矩形探测器结果。",
+    "Chinese": "当前对象 {0} 没有可用的矩形探测器结果。",
+    "English": "Object {0} has no available rectangular detector result.",
+    "Japanese": "オブジェクト {0} に使用可能な矩形検出器の結果がありません。"
+  },
+  {
+    "Source": "依赖的第 {0} 行没有可用数值。",
+    "Chinese": "依赖的第 {0} 行没有可用数值。",
+    "English": "Required row {0} has no available value.",
+    "Japanese": "参照先の {0} 行目に使用可能な値がありません。"
+  },
+  {
+    "Source": "第 {0} 行下限约束。",
+    "Chinese": "第 {0} 行下限约束。",
+    "English": "Lower bound for row {0}.",
+    "Japanese": "{0} 行目の下限制約です。"
+  },
+  {
+    "Source": "第 {0} 行无有限倒数。",
+    "Chinese": "第 {0} 行无有限倒数。",
+    "English": "Row {0} has no finite reciprocal.",
+    "Japanese": "{0} 行目の逆数は有限値ではありません。"
+  },
+  {
+    "Source": "第 {0} 行的倒数。",
+    "Chinese": "第 {0} 行的倒数。",
+    "English": "Reciprocal of row {0}.",
+    "Japanese": "{0} 行目の逆数です。"
+  },
+  {
+    "Source": "当前对象 {0} 不是旋转自由曲面。",
+    "Chinese": "当前对象 {0} 不是旋转自由曲面。",
+    "English": "Object {0} is not a rotational freeform surface.",
+    "Japanese": "オブジェクト {0} は回転自由曲面ではありません。"
+  },
+  {
+    "Source": "对象 {0}，约束前 {1}，模式 {2}。",
+    "Chinese": "对象 {0}，约束前 {1}，模式 {2}。",
+    "English": "Object {0}, unconstrained value {1}, mode {2}.",
+    "Japanese": "オブジェクト {0}、制約前の値 {1}、モード {2}。"
+  },
+  {
+    "Source": "尚未实现该操作数或参数组合。",
+    "Chinese": "尚未实现该操作数或参数组合。",
+    "English": "This operand or parameter combination is not supported.",
+    "Japanese": "このオペランドまたはパラメーターの組み合わせには対応していません。"
+  },
+  {
+    "Source": "探测器没有角度数据。",
+    "Chinese": "探测器没有角度数据。",
+    "English": "No angular data is available for this detector.",
+    "Japanese": "検出器に角度データがありません。"
+  },
+  {
+    "Source": "探测器缺少该波段的光度换算信息。",
+    "Chinese": "探测器缺少该波段的光度换算信息。",
+    "English": "The detector lacks photometric conversion data for this band.",
+    "Japanese": "検出器にこの波長帯の測光量への変換情報がありません。"
+  },
+  {
+    "Source": "有光通量的像元缺少有效立体角。",
+    "Chinese": "有光通量的像元缺少有效立体角。",
+    "English": "A pixel receiving flux has no valid solid angle.",
+    "Japanese": "光束を受けた画素の立体角が無効です。"
+  },
+  {
+    "Source": "角度域总通量。",
+    "Chinese": "角度域总通量。",
+    "English": "Total angular flux.",
+    "Japanese": "角度領域の全光束です。"
+  },
+  {
+    "Source": "位置域总通量。",
+    "Chinese": "位置域总通量。",
+    "English": "Total spatial flux.",
+    "Japanese": "位置領域の全光束です。"
+  },
+  {
+    "Source": "无有效入射通量，无法计算质心和半径。",
+    "Chinese": "无有效入射通量，无法计算质心和半径。",
+    "English": "The centroid and radius require valid incident flux.",
+    "Japanese": "有効な入射光束がないため、重心と半径を計算できません。"
+  },
+  {
+    "Source": "按单位立体角通量加权的像元角度 RMS 半径。",
+    "Chinese": "按单位立体角通量加权的像元角度 RMS 半径。",
+    "English": "Angular RMS radius weighted by flux per unit solid angle.",
+    "Japanese": "単位立体角当たりの光束で重み付けした画素の角度 RMS 半径です。"
+  },
+  {
+    "Source": "按像元通量加权的位置 RMS 半径。",
+    "Chinese": "按像元通量加权的位置 RMS 半径。",
+    "English": "Spatial RMS radius weighted by pixel flux.",
+    "Japanese": "画素の光束で重み付けした位置 RMS 半径です。"
   },
   {
     "Source": "仅普通追迹 · 导出原件",

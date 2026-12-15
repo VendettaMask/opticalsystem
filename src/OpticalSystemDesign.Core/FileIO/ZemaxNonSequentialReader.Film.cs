@@ -5,7 +5,6 @@ namespace OpticalSystemDesign.Core.FileIO;
 
 public static partial class ZemaxNonSequentialReader
 {
-    // Resolve data only. Never search outside a local prescription folder or the configured data tree.
     private static string[][]? ReadCoatingCatalog(List<ZemaxNscRecord> records, string directory)
     {
         var catalog = records.LastOrDefault(r => r.Keyword == "COFN")?.Values;
@@ -14,11 +13,11 @@ public static partial class ZemaxNonSequentialReader
             || !refName.EndsWith(".DAT", StringComparison.OrdinalIgnoreCase)
             || refName.Any(c => c < 32 || "/\\:<>\"|?*".Contains(c))) return null;
         var docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-        var path = Path.Combine(directory, refName);
-        if (!File.Exists(path) && docs.Length > 0) path = Path.Combine(docs, "Zemax", "Coatings", refName);
         string[][] lines;
         try
         {
+            var path = FindAsset(directory, refName, catalogFolder: "Coatings");
+            if (path is null && docs.Length > 0) path = Path.Combine(docs, "Zemax", "Coatings", refName);
             if (!File.Exists(path) || new FileInfo(path).Length > 4_194_304) return null;
             lines = File.ReadLines(path).Select(s => s.Split('!')[0].Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
                 .Where(line => line.Length > 0).ToArray();

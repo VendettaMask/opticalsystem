@@ -26,6 +26,7 @@ internal sealed partial class NonSequentialStepReader
         if (!asset.IsClosed || !asset.IsConnected || !asset.IsManifold || !asset.IsOrientable ||
             asset.HasSelfIntersections || asset.SignedVolumeCubicMillimeters <= 0 ||
             asset.TriangleCount != triangles.Count || asset.VertexCount != vertices.Count) throw Invalid();
+        if (!ExactPolyhedron) ExactCylinder = ProveCylinder(faces);
         return asset;
     }
 

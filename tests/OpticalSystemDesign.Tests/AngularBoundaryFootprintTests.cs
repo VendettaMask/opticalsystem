@@ -172,6 +172,44 @@ public sealed class AngularBoundaryFootprintTests
         Assert.Equal(1, result[n-1,15], 12);
     }
 
+    [Theory]
+    [InlineData(false, -.125, 1)]
+    [InlineData(false, -.03125, .75)]
+    [InlineData(false,  .078125, .015625)]
+    [InlineData(false,  .125, 0)]
+    [InlineData(true,  -.078125, .984375)]
+    [InlineData(true,   .03125, .25)]
+    [InlineData(true,   .125, 0)]
+    public void TerminalAcceptanceClipsOnlyTheResidualOfAnIntegratedCell(
+        bool vertical, double excess, double area)
+    {
+        const int w = 53, h = 31;
+        const double scale = 1.125, shear = .0625;
+        int row = vertical ? 0 : h / 2, col = vertical ? w / 2 : w - 1;
+        double u = (col + 1d) / (2 * w - 1), v = (row - h) / (2d * h - 1);
+        var grid = new (double X, double Y)[h, w];
+        var source = new double[h + 2, w + 2];
+        for (int r = 0; r < h + 2; r++)
+        for (int c = 0; c < w + 2; c++)
+            source[r, c] = (vertical ? r == h : c == 1) ? 1000 : 1;
+        for (int r = 0; r < h; r++)
+        for (int c = 0; c < w; c++)
+        {
+            var x = vertical ? c : w - .5 + excess + scale * (c - col - u) + shear * (r - row - v);
+            var y = vertical ? -.5 - excess + scale * (r - row - v) + shear * (c - col - u) : r + .25;
+            grid[r, c] = (2 * x / (w - 1) - 1, 2 * y / (h - 1) - 1);
+        }
+        // Projected widths 1/8 and 1/16 have a uniform central plateau
+        // and two triangular ends. At excess 5/64 the remaining triangle
+        // has area (1/64)^2 / (2 * 1/8 * 1/16) = 1/64.
+        double Read(double concentration) => ImageSimulationEngine.WarpImage(source, grid, true, 8, true,
+            new double[,] { { concentration } })[row, col];
+        Assert.Equal(area, Read(.25), 10);
+        double continuous = .5 - excess;
+        Assert.Equal(continuous, Read(1), 10);
+        Assert.Equal(continuous + .5625 * (area - continuous), Read(.64), 10);
+    }
+
     [Fact]
     public void FullyContainedConvolutionDoesNotBlurTheEdgeTwice()
     {

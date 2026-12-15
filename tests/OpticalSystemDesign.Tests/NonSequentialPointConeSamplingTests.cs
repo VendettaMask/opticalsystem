@@ -59,4 +59,52 @@ public sealed class NonSequentialPointConeSamplingTests
         Assert.Equal(radius * Math.Cos(phi), hit.End.X, 12);
         Assert.Equal(radius * Math.Sin(phi), hit.End.Y, 12);
     }
+
+    [Theory]
+    [InlineData(1e-7, true)]
+    [InlineData(1e-7, false)]
+    [InlineData(.0001, true)]
+    [InlineData(.0001, false)]
+    public void NarrowConesRetainTheirSolidAngleQuantilesAndAzimuths(double degrees, bool sobol)
+    {
+        var trace = Trace(1, degrees, sobol);
+        var random = new Random(1);
+        (double Radial, double Phase)[] coordinates =
+        [
+            (.5, .5), (.25, .75), (.75, .25), (.375, .625),
+            (.875, .125), (.125, .375), (.625, .875), (.3125, .3125)
+        ];
+        Assert.Equal(coordinates.Length, trace.TotalBranchCount);
+        Assert.Equal(1, Assert.Single(trace.Detectors).TotalPowerWatts);
+        for (var index = 0; index < coordinates.Length; index++)
+        {
+            var hit = Assert.Single(trace.Branches[index].Segments);
+            var (radial, phase) = sobol ? coordinates[index] : (random.NextDouble(), random.NextDouble());
+            var radius = Math.Sqrt(hit.End.X * hit.End.X + hit.End.Y * hit.End.Y);
+            Assert.True(radius > 0);
+            var angle = Math.Atan2(radius, 5);
+            var ratio = Math.Sin(angle / 2) / Math.Sin(degrees * Math.PI / 360);
+            Assert.InRange(Math.Abs(ratio * ratio - radial), 0, 2e-15);
+            Assert.InRange(Math.Abs(hit.End.X / radius - Math.Cos(2 * Math.PI * phase)), 0, 2e-15);
+            Assert.InRange(Math.Abs(hit.End.Y / radius - Math.Sin(2 * Math.PI * phase)), 0, 2e-15);
+        }
+    }
+
+    [Fact]
+    public void NarrowConeIdentityOnlyAppliesToUniformConeEmitters()
+    {
+        const double angle = .0001;
+        Assert.True(NonSequentialConeSampling.RequiresHalfAngle(new SourcePointParameters(ConeHalfAngleDegrees: angle)));
+        Assert.True(NonSequentialConeSampling.RequiresHalfAngle(new SourceRectangleParameters(AngularHalfAngleDegrees: angle)));
+        Assert.True(NonSequentialConeSampling.RequiresHalfAngle(new SourceEllipseParameters(AngularHalfAngleDegrees: angle)));
+        Assert.True(NonSequentialConeSampling.RequiresHalfAngle(new SourceVolumeRectangleParameters(AngularHalfAngleDegrees: angle)));
+        Assert.True(NonSequentialConeSampling.RequiresHalfAngle(new SourceVolumeEllipseParameters(AngularHalfAngleDegrees: angle)));
+        Assert.True(NonSequentialConeSampling.RequiresHalfAngle(new SourceVolumeCylinderParameters(AngularHalfAngleDegrees: angle)));
+        Assert.False(NonSequentialConeSampling.RequiresHalfAngle(new SourcePointParameters(ConeHalfAngleDegrees: 0)));
+        Assert.False(NonSequentialConeSampling.RequiresHalfAngle(new SourcePointParameters(ConeHalfAngleDegrees: .1)));
+        Assert.False(NonSequentialConeSampling.RequiresHalfAngle(new SourceRectangleParameters(AngularHalfAngleDegrees: angle,
+            AngularDistribution: NonSequentialSurfaceSourceAngularDistribution.Cosine)));
+        Assert.False(NonSequentialConeSampling.RequiresHalfAngle(new SourceVolumeCylinderParameters(AngularHalfAngleDegrees: angle,
+            AngularDistribution: NonSequentialVolumeSourceAngularDistribution.UniformSphere)));
+    }
 }

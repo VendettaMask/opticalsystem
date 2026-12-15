@@ -1,0 +1,166 @@
+{
+  "coreSha256": "73B0BB12416B2FD39595F13441FDB22C4746CBCAAE1EBFFAE40A8ECD031E8CF5",
+  "azimuth": [
+    {
+      "reversed": false,
+      "count": 8192,
+      "below": 33,
+      "fractionBelowHorizon": 0.0040364880757099465,
+      "expectedBelow": 33
+    },
+    {
+      "reversed": true,
+      "count": 8192,
+      "below": 33,
+      "fractionBelowHorizon": 0.004036488303107705,
+      "expectedBelow": 33
+    }
+  ],
+  "solidAngle": [
+    {
+      "alpha": 180,
+      "intensity": 1,
+      "maximumError": 3.3306690738754696E-16
+    },
+    {
+      "alpha": 180,
+      "intensity": 1E+308,
+      "maximumError": 3.3306690738754696E-16
+    },
+    {
+      "alpha": 180,
+      "intensity": 1E-318,
+      "maximumError": 3.3306690738754696E-16
+    },
+    {
+      "alpha": 1E-07,
+      "intensity": 1,
+      "maximumError": 4.440892098500626E-16
+    },
+    {
+      "alpha": 1E-07,
+      "intensity": 1E+308,
+      "maximumError": 4.440892098500626E-16
+    },
+    {
+      "alpha": 1E-07,
+      "intensity": 1E-318,
+      "maximumError": 4.440892098500626E-16
+    },
+    {
+      "alpha": 1E-14,
+      "intensity": 1,
+      "maximumError": 5.551115123125783E-16
+    },
+    {
+      "alpha": 1E-14,
+      "intensity": 1E+308,
+      "maximumError": 5.551115123125783E-16
+    },
+    {
+      "alpha": 1E-14,
+      "intensity": 1E-318,
+      "maximumError": 5.551115123125783E-16
+    }
+  ],
+  "transmission": [
+    {
+      "a": 1,
+      "b": 0.9999999999999999,
+      "wavelength": 600,
+      "expected": 5.551115123125783E-17,
+      "alpha": 5.551115123125783E-17,
+      "relativeError": 0
+    },
+    {
+      "a": 1,
+      "b": 1E-18,
+      "wavelength": 799.9999999999999,
+      "expected": 35.79328104919644,
+      "alpha": 35.79328104919643,
+      "relativeError": 2.220446049250313E-16
+    }
+  ],
+  "material": {
+    "hash": "E5BF738CE5C176FE3C5F965AA937F0270288FAC8D599690E0CBA710A37DE3A20",
+    "rows": [
+      {
+        "name": "SCHOTT:N-BK7",
+        "wave": 550,
+        "Formula": "zemax formula 2",
+        "Coefficients": [
+          1.03961212,
+          0.00600069867,
+          0.231792344,
+          0.0200179144,
+          1.01046945,
+          103.560653,
+          0,
+          0
+        ],
+        "below": {
+          "WavelengthMicrometers": 0.546,
+          "Transmission": 0.996,
+          "ThicknessMillimeters": 25
+        },
+        "above": {
+          "WavelengthMicrometers": 0.58,
+          "Transmission": 0.995,
+          "ThicknessMillimeters": 25
+        },
+        "n": 1.5185223876207927,
+        "k": 7.223665195904786E-09
+      }
+    ]
+  },
+  "fresnelInputs": [
+    {
+      "name": "N-BK7",
+      "Formula": "formula 2",
+      "Coefficients": [
+        0,
+        1.03961212,
+        0.00600069867,
+        0.231792344,
+        0.0200179144,
+        1.01046945,
+        103.560653
+      ]
+    },
+    {
+      "name": "F2",
+      "Formula": "formula 2",
+      "Coefficients": [
+        0,
+        1.34533359,
+        0.00997743871,
+        0.209073176,
+        0.0470450767,
+        0.937357162,
+        111.886764
+      ]
+    },
+    {
+      "name": "N-SF6",
+      "Formula": "formula 2",
+      "Coefficients": [
+        0,
+        1.77931763,
+        0.0133714182,
+        0.338149866,
+        0.0617533621,
+        2.08734474,
+        174.01759
+      ]
+    }
+  ],
+  "photometry": {
+    "hash": "E1EBA63D9A9601834DABBD96CD4B57B5D98DC13BBFCF43F027582BAB5B08910A",
+    "nv": 181,
+    "nh": 181,
+    "darkIntervals": 150,
+    "rays": 1000000,
+    "emittedInDarkBands": 0,
+    "outOfRange": 0
+  }
+}

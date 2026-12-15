@@ -157,7 +157,7 @@ MainWindow
 
 ## 内置实验室
 
-「实验室」菜单下的四项功能在主程序进程内运行，随同一个安装包交付。各实验室的专用计算引擎位于 `labs/<模块>/src`。
+「实验室」菜单下的五项功能在主程序进程内运行。各实验室的专用计算代码位于 `labs/<模块>`。
 
 | 实验室 | 目录 | 专用计算 |
 | --- | --- | --- |
@@ -165,6 +165,7 @@ MainWindow
 | 光学镀膜设计 | [`labs/CoatingDesign`](../labs/CoatingDesign) | 膜系设计、优化与目标判定 |
 | 相机成像仿真 | [`labs/CameraImaging`](../labs/CameraImaging) | 相机场景渲染、传感器响应与标定、RAW/ISP、斜边 SFR |
 | 光学装调 | [`labs/OpticalAssembly`](../labs/OpticalAssembly) | 装调共轭、找像与叉丝回程仿真 |
+| 光机与杂散光 | [`labs/StrayLight`](../labs/StrayLight) | Application 编译的光机副本、旋转结构生成、外部平行光扫描和杂散光统计 |
 
 共享的曲面求交、光线追迹、材料、薄膜物理和衍射计算由 `src/OpticalSystemDesign.Core` 提供。Application 与 Modules 负责工作区快照、应用服务和显示数据映射。实验室窗口位于 `src/OpticalSystemDesign.App/Laboratories`。跨层集成测试在主测试工程运行，初始结构和镀膜另有各自的领域测试项目。
 

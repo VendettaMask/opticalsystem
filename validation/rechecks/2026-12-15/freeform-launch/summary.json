@@ -1,0 +1,48 @@
+{
+  "baseCommit": "dff2e66196c54567967dbbcba17c5cffc633b93e",
+  "configuration": "Release",
+  "sha256": {
+    "appTestAndProbeCore": "6843470C23610F865F7A38B6C632211A30DBA1778F3DF879E4430EDEF8AC7274",
+    "application": "28175741F88703B91B52CF77A9B651D3A89D41964D04A1CD8D5C7D41F3014339",
+    "app": "C68D14C50F0A73218B17794ED599D326AD1F38AAFA737AD24DE4C40FF50D4D46",
+    "tests": "5CE585426C6743B4522B8AA2316413DD9C61FFD1EB273992BB6C57C00D28FEA4",
+    "native.json": "6FDC3249E05DAB04BCAA55C9AC575A5EBB1DEA96BA41F39F96C22512442ED10D",
+    "launch-final.json": "2D04B9FCCD63AE0622B981999702159DE09E0D41CC4C7E1D9C8144B0ED6673B0",
+    "launch-final-score.json": "B7485A72683D4202CDBF6585C936E721DCE1F30CA3FC2201AF5D455B276A1370",
+    "final.trx": "819E2D9E82BAE1F77F62A70D91029939CD5C256BCBC84BF2178548F231FFE35F"
+  },
+  "previousScore": "../../2026-12-14/freeform-score.json",
+  "reference": "../../2026-12-13/engine-next/native.json",
+  "verifiedInputs": 13,
+  "matchedSegments": 47,
+  "detected": 13,
+  "identicalOnReopen": 13,
+  "passedBefore": 10,
+  "passedAfter": 13,
+  "unchangedScores": 10,
+  "changedCases": ["inside", "declared", "declared-inclined"],
+  "maxAbsoluteError": {
+    "positionMm": 1.7798229048217483e-15,
+    "direction": 1.1188630228279524e-15,
+    "oplMm": 2.6645352591003757e-15,
+    "watts": 0.0
+  },
+  "passedByClass": {
+    "NonSequentialFreeformZTests": 25,
+    "NonSequentialFreeformZEditorTests": 1,
+    "NonSequentialLambertianSplitTests": 27,
+    "NonSequentialRayTracerTests": 24,
+    "NonSequentialBooleanOpticsTests": 23,
+    "NonSequentialPolarizationTests": 15,
+    "NonSequentialVolumeDetectorTests": 9,
+    "NonSequentialBulkScatterTests": 8,
+    "NonSequentialCrystalTests": 8,
+    "NonSequentialBsdfTests": 7,
+    "NonSequentialConicRimTests": 4,
+    "NonSequentialSharedRingTests": 4,
+    "NonSequentialTemporaryDatabaseTests": 3
+  },
+  "passed": 158,
+  "failed": 0,
+  "skipped": 0
+}

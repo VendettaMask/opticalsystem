@@ -60,18 +60,24 @@ public sealed partial class MainWindow
         }
     }
 
-    private Task OpenWorkbenchFileAsync(string path) => WindowLoadingOperations.RunAsync(this, UiLocalization.Text("正在打开文件…"), async () =>
+    private Task OpenWorkbenchFileAsync(string path) =>
+        OpenWorkbenchDocumentAsync("正在打开文件…", () => _application.Documents.OpenAsync(path));
+
+    private Task OpenWorkbenchDocumentAsync(string message, Func<Task> open) =>
+        WindowLoadingOperations.RunAsync(this, UiLocalization.Text(message),
+            () => _panels.OpenDocumentAsync(open, SelectOpenedDocumentMode));
+
+    private void SelectOpenedDocumentMode()
     {
-        await _application.Documents.OpenAsync(path);
-        var scene = _application.NonSequential.GetDocument();
-        if (_application.Modes.CurrentMode == OpticalWorkbenchMode.Sequential &&
-            (scene.ZemaxSource is not null || path.EndsWith(".zmx", StringComparison.OrdinalIgnoreCase) && scene.Objects.Count > 0))
-        {
-            _application.Modes.SwitchTo(OpticalWorkbenchMode.NonSequential);
-            await _panels.RestoreCurrentSessionAsync();
-            RefreshModeChrome();
-        }
-    });
+        // Native projects carry an empty scene even for purely sequential lenses.
+        // A populated scene does not require an import record or a particular extension.
+        var mode = _application.Documents.GetSnapshot().NonSequential.HasScene
+            ? OpticalWorkbenchMode.NonSequential
+            : OpticalWorkbenchMode.Sequential;
+        if (_application.Modes.CurrentMode == mode) return;
+        _application.Modes.SwitchTo(mode);
+        RefreshModeChrome();
+    }
 
     private async Task<bool> TrySaveAsAsync(Window? owner = null)
     {
@@ -150,7 +156,7 @@ public sealed partial class MainWindow
         }
 
         await _panels.SaveCurrentSessionAsync();
-        await WindowLoadingOperations.RunAsync(this, UiLocalization.Text("正在载入镜头…"), open);
+        await OpenWorkbenchDocumentAsync("正在载入镜头…", open);
 
         return true;
     }

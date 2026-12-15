@@ -166,6 +166,7 @@ public sealed partial class MainWindow
             OpenGlassReplacementTemplate);
         _actions.Register("open-optical-assembly-lab", "光学装调（实验室）", "实验室", ShowOpticalAssembly);
         _actions.Register("open-camera-imaging-lab", "相机成像仿真（实验室）", "实验室", ShowCameraImaging);
+        _actions.Register("open-stray-light-lab", "光机与杂散光（实验室）", "实验室", ShowStrayLight);
         _actions.Register("launch-initial-structure-lab", "AI 初始结构（实验室）", "实验室", () =>
         {
             Laboratories.OpenInitialStructure();

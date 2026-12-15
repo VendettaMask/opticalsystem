@@ -5,11 +5,11 @@ namespace OpticalSystemDesign.Core.FileIO;
 
 public static partial class ZemaxNonSequentialReader
 {
-    private static string? FindAsset(string? directory, string reference, bool abgCatalog = false)
+    private static string? FindAsset(string? directory, string reference, string? catalogFolder = null)
     {
         if (directory is null || string.IsNullOrWhiteSpace(reference) || Path.GetFileName(reference) != reference
             || reference.Any(c => c < 32 || "/\\:<>\"|?*".Contains(c))) return null;
-        var relativeFolders = abgCatalog ? new[] { "ABg_Data" } : Path.GetExtension(reference).ToLowerInvariant() switch
+        var relativeFolders = catalogFolder is not null ? new[] { catalogFolder } : Path.GetExtension(reference).ToLowerInvariant() switch
         {
             ".tob" => new[] { "Objects/Tabulated Objects" },
             ".bsdf" => new[] { "ScatterData" },
@@ -24,7 +24,10 @@ public static partial class ZemaxNonSequentialReader
         };
         var current = new DirectoryInfo(directory);
         for (var depth = 0; current is not null && depth < 8; depth++, current = current.Parent)
-            foreach (var folder in relativeFolders.Select(folder => Path.Combine(current.FullName, folder)).Prepend(current.FullName).Distinct())
+        {
+            var folders = relativeFolders.Select(folder => Path.Combine(current.FullName, folder));
+            if (depth == 0 || catalogFolder != "Coatings") folders = folders.Prepend(current.FullName);
+            foreach (var folder in folders)
             {
                 var path = Path.Combine(folder, reference);
                 if (OperatingSystem.IsWindows() && File.Exists(path)) return path;
@@ -37,6 +40,7 @@ public static partial class ZemaxNonSequentialReader
                     if (matches.Length == 1) return matches[0];
                 }
             }
+        }
         if (Path.GetExtension(reference).ToLowerInvariant() is ".zas" or ".zes" or ".zqe")
         {
             var documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);

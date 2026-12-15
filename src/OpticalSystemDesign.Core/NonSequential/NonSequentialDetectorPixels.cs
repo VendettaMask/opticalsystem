@@ -2,15 +2,16 @@ namespace OpticalSystemDesign.Core.NonSequential;
 
 internal readonly record struct NonSequentialPixelContribution(int X, int Y, double Weight);
 
-internal static class NonSequentialDetectorPixels
+public static class NonSequentialDetectorPixels
 {
     internal static bool RequiresSpatialIdentity(NonSequentialDocument document) => document.Objects.Any(o =>
         o.Parameters is DetectorRectangleParameters d && (d.UsePixelInterpolation || d.PixelsX > 1 || d.PixelsY > 1));
 
-    internal static bool TrySpatialIndex(double coordinate, double extent, int count, out int index)
+    public static bool TrySpatialIndex(double coordinate, double extent, int count, out int index)
     {
         index = -1;
-        if (!double.IsFinite(coordinate) || coordinate < -extent / 2 || coordinate > extent / 2) return false;
+        if (!(extent > 0) || !double.IsFinite(extent) || count < 1 ||
+            !double.IsFinite(coordinate) || coordinate < -extent / 2 || coordinate > extent / 2) return false;
         // A hit exactly on an internal spatial boundary belongs to the lower
         // pixel. Do not introduce an epsilon that moves nearby physical hits.
         index = Math.Clamp((int)Math.Ceiling((coordinate / extent + .5) * count) - 1, 0, count - 1);

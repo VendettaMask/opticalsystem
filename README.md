@@ -46,7 +46,7 @@
 
 ## Desktop workbench
 
-Dock, split, or float the lens editor, 2D and 3D layouts, and analysis views. The **Laboratory** menu includes AI Initial Structure, Optical Coating Design, Camera Imaging Simulation, and Optical Assembly. All four are built into the desktop application, share its C#/.NET optical core, and ship in the same installer.
+Dock, split, or float the lens editor, 2D and 3D layouts, and analysis views. The **Laboratory** menu includes AI Initial Structure, Optical Coating Design, Camera Imaging Simulation, Optical Assembly, and [Optomechanics & stray light](docs/USER_GUIDE.md#光机与杂散光实验室). All five run in the desktop application and share its C#/.NET optical core.
 
 The interface supports Simplified Chinese, English, and Japanese. Choose from Light, Dark, Lumen, Isekai, and Pixel themes. Isekai uses an English interface and the Almendra typeface. All themes use the project's [custom scientific SVG icons](docs/LOCAL_ICONS.md).
 
@@ -136,7 +136,7 @@ Open [GitHub Releases](https://github.com/VendettaMask/opticalsystem/releases) a
 | Windows ARM64 | `win-arm64` · EXE |
 | Mac Apple Silicon (M-series) | `osx-arm64` · DMG |
 
-Each package includes the .NET runtime, all four built-in laboratories, and the application fonts. Release notes are published with the installers.
+Each package includes the .NET runtime, the built-in laboratories, and the application fonts. Release notes are published with the installers.
 
 ### Windows installer
 
@@ -187,7 +187,7 @@ See the [build guide](docs/BUILD_AND_RELEASE.md) for packaging tools and command
 | `src/OpticalSystemDesign.Application` | UI-independent application services, transactions, workspace, and DTO mapping |
 | `src/OpticalSystemDesign.App` | Desktop workbench, built-in module UI, and recovery entry points |
 | `src/OpticalSystemDesign.Modules` | Display adapters for built-in modules, reusing shared computation and canonical DTOs |
-| [`labs/`](docs/ARCHITECTURE.md#内置实验室) | Dedicated computation engines for the four built-in laboratories |
+| [`labs/`](docs/ARCHITECTURE.md#内置实验室) | Dedicated computation engines for the built-in laboratories |
 | `tests/`, `tools/` | Regression tests, offline validation, and maintenance tools |
 | `docs/` | Current guides, feature contracts, and dated stage reports |
 | `validation/`, version-controlled `artifacts/` | Validation evidence retaining file, setting, version, and hash identity |

@@ -4,6 +4,11 @@ internal static partial class UiLocalization
 {
     private static void AddCameraNonSequentialTexts(Action<string, string, string> add)
     {
+        add("仅探测器（不保存光路）", "Detector only (no ray paths)", "検出器のみ（光路を保存しない）");
+        add("仅探测器可直接查看和导出结果。追加追迹、路径分析和相机分析需要完整数据库，保存路径可留空。",
+            "View or export detector results directly. Accumulation, path and camera analysis require a full database. The file path is optional.",
+            "検出器の結果を直接表示・出力できます。追加追跡、光路解析、カメラ解析には完全なデータベースが必要です。保存先は省略できます。");
+        add("仅探测器结果可用，未保存光路。", "Detector results are ready. No ray paths were saved.", "検出器の結果を表示できます。光路は保存されていません。");
         add("非序列探测器", "Non-sequential detector", "非順序検出器");
         add("Lambertian 方向散射", "Lambertian directional scattering", "Lambertian方向散乱");
         add("导入实测 BSDF CSV", "Import measured BSDF CSV", "測定BSDF CSVを読み込む");

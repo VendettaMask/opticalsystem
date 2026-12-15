@@ -99,26 +99,36 @@ public sealed class NonSequentialSourceDocumentTests(ITestOutputHelper output)
     }
 
     [Theory]
-    [InlineData("Birefringence/Color Fringes.ZMX", true)]
-    [InlineData("Birefringence/Extraordinary dispersion.ZMX", false)]
-    public async Task GeneralDocumentOpenRoutesByModeAndBlocksIncompleteTracing(string relativePath, bool traceable)
+    [InlineData("Birefringence/Color Fringes.ZMX", 5)]
+    [InlineData("Birefringence/Extraordinary dispersion.ZMX", 4)]
+    public async Task GeneralDocumentOpenRoutesByModeAndBlocksIncompleteTracing(string relativePath, int objectCount)
     {
         using var app = WorkbenchApplication.Create();
         var example = NonSequentialExampleCatalog.Examples.Single(e => e.RelativePath == relativePath);
         await app.Documents.OpenAsync(example.FilePath);
         Assert.Equal(example.FilePath, app.Documents.CurrentPath);
         var document = app.NonSequential.GetDocument();
-        if (traceable)
-        {
-            Assert.Equal(5, document.Objects.Count);
-            var layout = await app.NonSequentialAnalysis.PrepareLayoutSessionAsync();
-            Assert.True(layout.BranchCount > 0);
-        }
-        else
-        {
-            Assert.Equal(4, document.ZemaxSource!.Design.Objects.Count);
-            await Assert.ThrowsAsync<NotSupportedException>(() => app.NonSequentialAnalysis.PrepareLayoutSessionAsync());
-            Assert.Null(app.NonSequentialAnalysis.GetCurrentLayoutSession());
-        }
+        Assert.Null(document.ZemaxSource);
+        Assert.Equal(objectCount, document.Objects.Count);
+        var layout = await app.NonSequentialAnalysis.PrepareLayoutSessionAsync();
+        Assert.True(layout.BranchCount > 0);
+    }
+
+    internal const string UnsupportedSource =
+        "MODE NSC\nUNIT MM\nWAVM 1 0.55 1\nSURF 1\nTYPE NONSEQCO\nNSOH NSC_NEWTYPE 0 0 object\nNSOP 1 2 3 4 5 6\n";
+
+    [Fact]
+    public async Task UnknownObjectOpensAsSourceAndBlocksIncompleteTracing()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        using var app = WorkbenchApplication.Create();
+        var path = files.Path("unknown.zmx");
+        await File.WriteAllTextAsync(path, UnsupportedSource);
+        await app.Documents.OpenAsync(path);
+        var source = Assert.IsType<ZemaxNscSource>(app.NonSequential.GetDocument().ZemaxSource);
+        Assert.Single(source.Design.Objects);
+        Assert.NotEmpty(source.Blockers);
+        await Assert.ThrowsAsync<NotSupportedException>(() => app.NonSequentialAnalysis.PrepareLayoutSessionAsync());
+        Assert.Null(app.NonSequentialAnalysis.GetCurrentLayoutSession());
     }
 }

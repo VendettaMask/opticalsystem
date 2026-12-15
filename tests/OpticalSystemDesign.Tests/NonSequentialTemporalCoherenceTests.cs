@@ -6,6 +6,7 @@ using OpticalSystemDesign.Core;
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.NonSequential;
+using OpticalSystemDesign.Core.Serialization;
 using Dto = OpticalSystemDesign.Application.Contracts;
 
 namespace OpticalSystemDesign.Tests;
@@ -232,6 +233,19 @@ public sealed class NonSequentialTemporalCoherenceTests(Xunit.Abstractions.ITest
     }
 
     [Fact]
+    public async Task CoherenceLengthAloneRequiresVersion42AndSurvivesReopen()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        var path = files.Path("coherence-only.staropt");
+        await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()], 0, NonSequentialDocument: Scene(80)), path);
+        NonSequentialGaussianScatteringTests.RejectDowngrade(path, 42);
+        var scene = (await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;
+        var source = Assert.IsType<SourceRayParameters>(scene.Objects[0].Parameters);
+        Assert.Equal(80, source.Physics!.CoherenceLengthMillimeters);
+        Assert.False(source.Physics.PositiveTimePhaseConvention);
+    }
+
+    [Fact]
     public async Task OriginalExampleOpensTracesEditsAndReopensWithTheCoherenceVersionGate()
     {
         var imported = ZemaxNonSequentialReader.Read(Example);
@@ -247,7 +261,11 @@ public sealed class NonSequentialTemporalCoherenceTests(Xunit.Abstractions.ITest
         { Parameters = p with { Physics = p.Physics! with { CoherenceLengthMillimeters = 80 } } });
         Assert.True(app.Documents.Undo()); Assert.True(app.Documents.Redo());
         var path = files.Path("coherence.staropt"); await app.Documents.SaveAsync(path);
-        NonSequentialGaussianScatteringTests.RejectDowngrade(path, 42);
+        // The imported source also persists its positive-time phase convention.
+        Assert.True(((SourceParameters)imported.Document.Objects[1].Parameters).Physics!.PositiveTimePhaseConvention);
+        NonSequentialGaussianScatteringTests.RejectDowngrade(path, 62);
+        var saved = (await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;
+        Assert.True(((SourceParameters)saved.Objects[1].Parameters).Physics!.PositiveTimePhaseConvention);
         await app.Documents.OpenAsync(path);
         Assert.Equal(80, ((Dto.SourceParameters)app.NonSequential.GetDocument().Objects[1].Parameters).Physics!.CoherenceLengthMillimeters);
         var current = app.NonSequential.GetDocument();

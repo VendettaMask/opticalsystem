@@ -14,6 +14,36 @@ namespace OpticalSystemDesign.Tests;
 
 public sealed class ImageSimulationSamplingTests
 {
+    [Theory]
+    [InlineData(1, 640, 480)]
+    [InlineData(2, 320, 240)]
+    [InlineData(4, 160, 120)]
+    [InlineData(8, 80, 60)]
+    public async Task GridFollowsTheExternalBitmapAndItsPreview(int reduction, int width, int height)
+    {
+        var folder = Path.Combine(ProductDependencyArchitectureTests.RepositoryRoot(),
+            "src/OpticalSystemDesign.App/Assets/SequentialExamples");
+        var optic = await new ZemaxZmxImporter().ImportFileAsync(Path.Combine(folder, "Afocal/Binocular_System.ZMX"));
+        var runtime = new WorkbenchRuntime(optic);
+        var factory = typeof(WorkbenchRuntime).GetMethod("CreateAnalysis", BindingFlags.NonPublic | BindingFlags.Instance)!;
+        foreach (var display in new[] { "源位图", "PSF 网格", "仿真图" })
+        {
+            var settings = runtime.MergeAnalysisSettings("Image Simulation", new Dictionary<string, string>
+            {
+                ["SourceMode"] = "外部位图", ["SourceFile"] = Path.Combine(folder, "Images/Demo picture -  640 x 480.bmp"),
+                ["PreviewReduction"] = reduction.ToString(), ["ImageWidth"] = "64", ["ImageHeight"] = "48",
+                ["FieldHeight"] = "2.1213203", ["DisplayAs"] = display, ["AberrationMode"] = "无",
+                ["RelativeIllumination"] = "false"
+            });
+            var analysis = Assert.IsType<ImageSimulationAnalysis>(factory.Invoke(runtime, ["Image Simulation", settings]));
+            var data = analysis.GenerateData();
+            var pane = Assert.Single(data.PlotPanes!);
+            Assert.Equal(width * height, Assert.Single(pane.Series).Points.Count);
+            Assert.Equal(reduction, data.Values["PreviewReduction"]);
+            Assert.Equal($"(1, 3, {height}, {width})", data.Values["OutputShape"]);
+        }
+    }
+
     [Fact]
     public async Task AfocalPsfGridUsesTheCapturedPixelOriginInEveryRgbBand()
     {

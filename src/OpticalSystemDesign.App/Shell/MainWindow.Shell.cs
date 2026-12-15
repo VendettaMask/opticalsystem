@@ -291,7 +291,8 @@ public sealed partial class MainWindow
         RibbonGroup("装调计算",
             RibbonButton("open-optical-assembly-lab", "optical-alignment", "光学装调")),
         RibbonGroup("成像系统",
-            RibbonButton("open-camera-imaging-lab", "camera-imaging", "相机成像仿真"))));
+            RibbonButton("open-camera-imaging-lab", "camera-imaging", "相机成像仿真"),
+            RibbonButton("open-stray-light-lab", "ray-path-analysis", "光机与杂散光"))));
 
     private static TabItem RibbonTab(string title, Control content)
     {

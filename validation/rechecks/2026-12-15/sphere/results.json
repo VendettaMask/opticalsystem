@@ -1,0 +1,180 @@
+{
+  "input": "C3A317FD450664D05C259A661ACD439A1A757537FE5BC4294C1F4B7EFB3A6797",
+  "core": "AED0D81360013185A57690FAE77EB88E5323DC61D8CB8EBA041C3687DF73EC6A",
+  "original": {
+    "x": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "LaunchedRays": 1000000,
+    "TotalSegmentCount": 12870556,
+    "TotalBranchCount": 1000000,
+    "Totals": {
+      "DetectorHit": 892992,
+      "Escaped": 106841,
+      "MaximumSegments": 167
+    },
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 0.892992,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0.10684099999999999,
+      "TruncatedPowerWatts": 0.000167,
+      "AccountedPowerWatts": 1
+    },
+    "detectors": [
+      {
+        "PixelsX": 101,
+        "PixelsY": 101,
+        "TotalPowerWatts": 0.44579199999999997,
+        "hits": 445792,
+        "gridSha256": "315B3CE8967D1A261F6A493C23609006CD7F09095AD5966CFEA1B68A93A6B81C",
+        "hitSha256": "7144DC98DBFD50489773989F6916D1DD8AE6D69782100FEBF3FB15CC8518AF14"
+      },
+      {
+        "PixelsX": 101,
+        "PixelsY": 101,
+        "TotalPowerWatts": 0.4472,
+        "hits": 447200,
+        "gridSha256": "CF37210A4A5EC1EC1929147EA157FC955E87658971FEB5BC5A0B50677C3C91B7",
+        "hitSha256": "FBE9917D6550227C62EE6174B2082DA82E5DD1091A1C9496D566A2029D9AF4FA"
+      }
+    ]
+  },
+  "translated": {
+    "x": [
+      0,
+      0.01,
+      0.01,
+      0.01,
+      0,
+      0
+    ],
+    "LaunchedRays": 1000000,
+    "TotalSegmentCount": 12870136,
+    "TotalBranchCount": 1000000,
+    "Totals": {
+      "DetectorHit": 892977,
+      "Escaped": 106853,
+      "MaximumSegments": 170
+    },
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 0.8929769999999999,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0.10685299999999999,
+      "TruncatedPowerWatts": 0.00016999999999999999,
+      "AccountedPowerWatts": 0.9999999999999999
+    },
+    "detectors": [
+      {
+        "PixelsX": 101,
+        "PixelsY": 101,
+        "TotalPowerWatts": 0.44581099999999996,
+        "hits": 445811,
+        "gridSha256": "F9ACC8886E544BA12801296DB3FFD108DE0AB04364502C5709D2EC7F5325DDC2",
+        "hitSha256": "A476E90723017983A631FB676DB0E9962C96C9BDF7FF00AF8ADD8B1A378035E8"
+      },
+      {
+        "PixelsX": 101,
+        "PixelsY": 101,
+        "TotalPowerWatts": 0.44716599999999995,
+        "hits": 447166,
+        "gridSha256": "6982A373EA7C2C869CF231BC15C79687AF3CC32DE2B9DDABB9E3EB97361845BD",
+        "hitSha256": "EFA4F9C7DBDF4427657259B2BC02A8B72969865BED3619D9D34CCC5EDB388AE5"
+      }
+    ]
+  },
+  "reopened": {
+    "x": [
+      0,
+      0.01,
+      0.01,
+      0.01,
+      0,
+      0
+    ],
+    "LaunchedRays": 1000000,
+    "TotalSegmentCount": 12870136,
+    "TotalBranchCount": 1000000,
+    "Totals": {
+      "DetectorHit": 892977,
+      "Escaped": 106853,
+      "MaximumSegments": 170
+    },
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 0.8929769999999999,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 0.10685299999999999,
+      "TruncatedPowerWatts": 0.00016999999999999999,
+      "AccountedPowerWatts": 0.9999999999999999
+    },
+    "detectors": [
+      {
+        "PixelsX": 101,
+        "PixelsY": 101,
+        "TotalPowerWatts": 0.44581099999999996,
+        "hits": 445811,
+        "gridSha256": "F9ACC8886E544BA12801296DB3FFD108DE0AB04364502C5709D2EC7F5325DDC2",
+        "hitSha256": "A476E90723017983A631FB676DB0E9962C96C9BDF7FF00AF8ADD8B1A378035E8"
+      },
+      {
+        "PixelsX": 101,
+        "PixelsY": 101,
+        "TotalPowerWatts": 0.44716599999999995,
+        "hits": 447166,
+        "gridSha256": "6982A373EA7C2C869CF231BC15C79687AF3CC32DE2B9DDABB9E3EB97361845BD",
+        "hitSha256": "EFA4F9C7DBDF4427657259B2BC02A8B72969865BED3619D9D34CCC5EDB388AE5"
+      }
+    ]
+  },
+  "separate": {
+    "x": [
+      0,
+      0.01,
+      0,
+      0,
+      0,
+      0
+    ],
+    "LaunchedRays": 1000000,
+    "TotalSegmentCount": 99993442,
+    "TotalBranchCount": 1000000,
+    "Totals": {
+      "MaximumSegments": 999869,
+      "DetectorHit": 124,
+      "Escaped": 7
+    },
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 0.000124,
+      "AbsorbedPowerWatts": 0,
+      "EscapedPowerWatts": 7E-06,
+      "TruncatedPowerWatts": 0.999869,
+      "AccountedPowerWatts": 1
+    },
+    "detectors": [
+      {
+        "PixelsX": 101,
+        "PixelsY": 101,
+        "TotalPowerWatts": 5.4E-05,
+        "hits": 54,
+        "gridSha256": "B0DF0EA3870B5C0118B1D493F237474F37BF39C209AC04DDF199544765309C0E",
+        "hitSha256": "AD82E3421B5F72F1C7DDB5323196757A5825F077B19EE934F015D82CB252A709"
+      },
+      {
+        "PixelsX": 101,
+        "PixelsY": 101,
+        "TotalPowerWatts": 7E-05,
+        "hits": 70,
+        "gridSha256": "4D3DFB48A4E8D58814CCD0A40EC6FB204C7C5B8F6EF8729C8C72BFA53F10FE10",
+        "hitSha256": "56841B8145D9EF7EB096C14002701FE16F89F64C0968EE5A9A5B16F988611CEF"
+      }
+    ]
+  }
+}

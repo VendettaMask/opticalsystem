@@ -232,21 +232,36 @@ public sealed class NonSequentialHuygensPsfTests(Xunit.Abstractions.ITestOutputH
         output.WriteLine(JsonSerializer.Serialize(new {AirySources=pupil.Length,Pixels=129,MaximumProfileError=errors.Max()}));
     }
 
-    [Fact]
-    public void PsfSwitchDoesNotEnableJonesFresnelLossesOrAlterGeometry()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void PsfSwitchDoesNotEnableJonesFresnelLossesOrAlterGeometry(bool polarized)
     {
-        var imported=ZemaxNonSequentialReader.Read(Example); var on=imported.Document!; var off=on.Clone();
+        var imported=ZemaxNonSequentialReader.Read(Example);
+        var on=imported.Document!;
+        Assert.True(on.TraceSettings.UsePolarization);
+        if (!polarized) on.TraceSettings = on.TraceSettings with { UsePolarization = false };
+        var off=on.Clone();
         var detector=off.Objects.Last(); off.Replace(detector.Id,detector with
             { Parameters=((DetectorRectangleParameters)detector.Parameters) with { PsfWavelengthNumber=0 } });
         var tracer=new NonSequentialDocumentTracer();var materials=Optic.CreateBlank().Materials;
         var a=tracer.Trace(on,materials,new(RayCountOverride:64));var b=tracer.Trace(off,materials,new(RayCountOverride:64));
         Assert.Equal(a.TotalBranchCount,b.TotalBranchCount);
-        foreach(var (x,y) in a.Branches.Zip(b.Branches)) foreach(var (p,q) in x.Segments.Zip(y.Segments))
+        Assert.NotEmpty(a.Branches);
+        Assert.Equal(a.Branches.Count, b.Branches.Count);
+        foreach(var (x,y) in a.Branches.Zip(b.Branches))
         {
-            Assert.Equal(p.End,q.End); Assert.Equal(p.OutgoingDirection,q.OutgoingDirection);
-            Assert.InRange(Math.Abs(p.Intensity-q.Intensity),0,1e-9); Assert.Null(p.IncidentField);
+            Assert.Equal(x.Segments.Count, y.Segments.Count);
+            foreach(var (p,q) in x.Segments.Zip(y.Segments))
+            {
+                Assert.Equal(p.End,q.End); Assert.Equal(p.OutgoingDirection,q.OutgoingDirection);
+                Assert.InRange(Math.Abs(p.Intensity-q.Intensity),0,1e-9);
+                Assert.Equal(polarized, p.IncidentField is not null);
+                Assert.Equal(p.IncidentField, q.IncidentField);
+            }
         }
-        Assert.False(on.TraceSettings.UsePolarization); Assert.False(on.TraceSettings.CoherentDetection);
+        Assert.Equal(polarized, on.TraceSettings.UsePolarization);
+        Assert.False(on.TraceSettings.CoherentDetection);
     }
 
     [Fact]
@@ -287,7 +302,10 @@ public sealed class NonSequentialHuygensPsfTests(Xunit.Abstractions.ITestOutputH
     public void OriginalSavedRayCountProducesGeometricDataAndAnAllPixelPsf()
     {
         var imported=ZemaxNonSequentialReader.Read(Example); Assert.True(imported.CanApply,string.Join("\n",imported.Diagnostics));
-        var doc=imported.Document!; Assert.False(doc.TraceSettings.UsePolarization); Assert.False(doc.TraceSettings.CoherentDetection);
+        var doc=imported.Document!;
+        Assert.Equal("1", imported.Records.Single(r => r.Keyword == "NSCD").Values[9]);
+        Assert.True(doc.TraceSettings.UsePolarization);
+        Assert.False(doc.TraceSettings.CoherentDetection);
         Assert.Equal(1000,NonSequentialDocumentTracer.SourceRayCount(doc));
         var trace=new NonSequentialDocumentTracer().Trace(doc,Optic.CreateBlank().Materials,new(OutputMode:NonSequentialTraceOutputMode.SummaryOnly));
         Assert.Equal(2,trace.Detectors.Count);
@@ -300,12 +318,27 @@ public sealed class NonSequentialHuygensPsfTests(Xunit.Abstractions.ITestOutputH
     }
 
     [Fact]
+    public async Task ScalarPsfWithoutImportedPhaseConventionRequiresVersion45()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        var path = files.Path("plane-waves.staropt");
+        await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()], 0, NonSequentialDocument: PlaneWaves()), path);
+        NonSequentialGaussianScatteringTests.RejectDowngrade(path, 45);
+        var saved = (await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;
+        Assert.Equal(1, Assert.IsType<DetectorRectangleParameters>(saved.Objects.Last().Parameters).PsfWavelengthNumber);
+        Assert.DoesNotContain(saved.Objects, o => o.Parameters is SourceParameters { Physics.PositiveTimePhaseConvention: true });
+    }
+
+    [Fact]
     public async Task NativeWorkspaceSavesReopensAndViewsScalarPsfPowerAndPhase()
     {
         using var files=new CameraSensorFileTests.TemporaryFiles(); using var app=WorkbenchApplication.Create();
         app.Modes.SwitchTo(Dto.OpticalWorkbenchMode.NonSequential); await app.Documents.OpenAsync(Example);
         var detector=app.NonSequential.GetDocument().Objects.Last(); Assert.Equal(1,((Dto.DetectorRectangleParameters)detector.Parameters).PsfWavelengthNumber);
-        var path=files.Path("psf.staropt"); await app.Documents.SaveAsync(path); NonSequentialGaussianScatteringTests.RejectDowngrade(path,45);
+        var path=files.Path("psf.staropt"); await app.Documents.SaveAsync(path);
+        NonSequentialGaussianScatteringTests.RejectDowngrade(path, 62);
+        var saved = (await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;
+        Assert.Contains(saved.Objects, o => o.Parameters is SourceParameters { Physics.PositiveTimePhaseConvention: true });
         await app.Documents.OpenAsync(path);
         var trace=await app.NonSequentialAnalysis.TraceAsync(new(Dto.NonSequentialTraceOutputMode.RayDatabase,RayDatabasePath:files.Path("psf.starrdb")));
         Assert.True(trace.DetectorPowerWatts>0);

@@ -1,0 +1,13 @@
+start 14:51:41 pid=40780 cores=24 runtime=10.0.8 cpu=Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+case app:bulk:3000 14:51:42 source=3000 coherent=False polarized=False split=False
+  trace+db ms=753.49 cpu_ms=1031.2 alloc_MB=252.05 gen0=13 gen2=1 end=14:51:43
+  db_MB=4.510 segments=41085 branches=3000 W=0.39966666666666667 reported_ms=646.6
+  first ms=227.29 cpu_ms=234.4 alloc_MB=70.59 gen0=3 gen2=0 end=14:51:43
+  pixels=625 hash=713C55ED4D0AD927 hit=1199 W=0.39966666666666745
+  repeat ms=2.11 cpu_ms=0.0 alloc_MB=0.30 gen0=0 gen2=0 end=14:51:43
+case app:bulk:0 14:51:43 source=1000000 coherent=False polarized=False split=False
+  trace+db ms=113195.28 cpu_ms=112406.2 alloc_MB=76821.80 gen0=4614 gen2=612 end=14:53:36
+  db_MB=1496.837 segments=13638541 branches=1000000 W=0.398652 reported_ms=113104.6
+  first ms=49870.88 cpu_ms=52140.6 alloc_MB=23124.36 gen0=1338 gen2=514 end=14:54:26
+  pixels=625 hash=92D6D7F3EDF68F79 hit=398652 W=0.3986519999999996
+  repeat ms=1.94 cpu_ms=0.0 alloc_MB=0.34 gen0=0 gen2=0 end=14:54:26

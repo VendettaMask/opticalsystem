@@ -529,8 +529,7 @@ public partial class WorkbenchRuntime
         var imageSimulationSourceFile = Text("SourceMode", "内置图像") == "外部位图"
             ? Text("SourceFile", string.Empty)
             : null;
-        var previewReduction = imageSimulationSourceFile is not null && Text("DisplayAs", "仿真图") != "PSF 网格"
-            ? Int("PreviewReduction", 1) : 1;
+        var previewReduction = imageSimulationSourceFile is not null ? Int("PreviewReduction", 1) : 1;
         if (previewReduction is not (1 or 2 or 4 or 8)) throw new ArgumentOutOfRangeException(nameof(previewReduction));
         var axis = Text("Axis", "Y").Equals("X", StringComparison.OrdinalIgnoreCase) ? 0 : 1;
         return name switch
@@ -1276,7 +1275,7 @@ public partial class WorkbenchRuntime
                 },
                 MatchSourcePeakForDisplay = true,
                 SourceFile = imageSimulationSourceFile ?? string.Empty,
-                SourceImage = imageSimulationSourceFile is null || Text("DisplayAs", "仿真图") == "PSF 网格"
+                SourceImage = imageSimulationSourceFile is null
                     ? null
                     : LoadImageSimulationSource(imageSimulationSourceFile, previewReduction),
                 PreviewReduction = previewReduction,

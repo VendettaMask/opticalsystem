@@ -557,7 +557,9 @@ public sealed partial class RayGenerator
             pupilX * apertureRadius,
             pupilY * apertureRadius,
             0);
-        var direction = PupilLaunchDirection(entrancePupil - origin);
+        var direction = aimAtStop
+            ? AimedPupilDirection(origin, entrancePupil)
+            : PupilLaunchDirection(entrancePupil - origin);
         if (ObjectConjugate.IsInfinite(_optic.SurfaceGroup.Items.FirstOrDefault())
             && (_optic.FieldDefinition == FieldDefinitionKind.Angle
                 || _optic.FieldDefinition == FieldDefinitionKind.RealImageHeight))
@@ -838,13 +840,37 @@ public sealed partial class RayGenerator
         return prepared;
     }
 
+    private Vector3D AimedPupilDirection(Vector3D origin, Vector3D pupil)
+    {
+        // For a rotated finite object the paraxial B/A distance and the
+        // transverse pupil offsets are expressed in the launch frame. A
+        // world-Z seed can miss the first lens or converge to a remote root.
+        if (_optic.FieldDefinition == FieldDefinitionKind.ObjectHeight &&
+            _optic.SurfaceGroup.Items.FirstOrDefault() is { } source && !ObjectConjugate.IsInfinite(source))
+        {
+            var frame = source.CoordinateSystem;
+            if (frame.RotationXDegrees != 0 || frame.RotationYDegrees != 0)
+                pupil = frame.ToGlobalPoint(pupil - frame.Origin);
+        }
+        return PupilLaunchDirection(pupil - origin);
+    }
+
     private FiniteChiefSolution SolveFiniteChief(Vector3D origin, Vector3D pupilCenter, double wavelength,
         int stop, SequentialRayTracer.SurfaceProbe? probe)
     {
-        var central = PupilLaunchDirection(pupilCenter - origin);
+        var central = AimedPupilDirection(origin, pupilCenter);
         var success = TryAimFiniteTarget(origin, wavelength, stop, 0, 0,
             central.X / Math.Max(1e-30, central.Z), central.Y / Math.Max(1e-30, central.Z),
             out var direction, out var residual, probe);
+        // Keep the original seed available for systems with a separately
+        // tilted object and a global-axis lens train.
+        if (!success && _optic.FieldDefinition == FieldDefinitionKind.ObjectHeight)
+        {
+            var initial = PupilLaunchDirection(pupilCenter - origin);
+            if (initial != central && initial.Z > 1e-12)
+                success = TryAimFiniteTarget(origin, wavelength, stop, 0, 0,
+                    initial.X / initial.Z, initial.Y / initial.Z, out direction, out residual, probe);
+        }
         return new(success, direction, residual);
     }
 

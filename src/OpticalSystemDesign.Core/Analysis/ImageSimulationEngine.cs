@@ -449,11 +449,20 @@ public static partial class ImageSimulationEngine
             } : null) { DetectorPixelPitch = detectorPitch };
     }
 
+    // The original strokes and bar periods were designed for at least 16
+    // pixels on each axis. Reduce the markings, never the requested field.
+    // A crosshair narrower than a pixel is omitted on the smallest charts.
+    private static (double Scale, int Crosshair) ChartFeatures(int width, int height)
+    {
+        double scale = Math.Min(1, Math.Min(width, height) / 16d);
+        return (scale, (int)Math.Floor(1.5 * scale - .5));
+    }
+
     public static RgbImage CreateTestChart(int width = 96, int height = 64)
     {
-        width = Math.Max(16, width);
-        height = Math.Max(16, height);
         AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Test chart");
+        var (scale, crosshair) = ChartFeatures(width, height);
+        var period = Math.Max(1, (int)Math.Round(4 * scale));
         var values = new double[3, height, width];
         var patches = new[]
         {
@@ -464,7 +473,7 @@ public static partial class ImageSimulationEngine
         {
             for (var column = 0; column < width; column++)
             {
-                var checker = ((row / 4) + (column / 4)) % 2 == 0 ? 0.08 : 0.92;
+                var checker = ((row / period) + (column / period)) % 2 == 0 ? 0.08 : 0.92;
                 var color = row < height / 2
                     ? patches[Math.Min(patches.Length - 1, column * patches.Length / width)]
                     : (checker, checker, checker);
@@ -482,7 +491,8 @@ public static partial class ImageSimulationEngine
             for (var column = 0; column < width; column++)
             {
                 var distance = Math.Sqrt(((column - centerX) * (column - centerX)) + ((row - centerY) * (row - centerY)));
-                if (Math.Abs(distance - radius) <= 1.2 || Math.Abs(column - centerX) <= 1 || Math.Abs(row - centerY) <= 1)
+                if (Math.Abs(distance - radius) <= 1.2 * scale
+                    || Math.Abs(column - centerX) <= crosshair || Math.Abs(row - centerY) <= crosshair)
                 {
                     values[0, row, column] = 1;
                     values[1, row, column] = 1;
@@ -496,22 +506,24 @@ public static partial class ImageSimulationEngine
 
     public static RgbImage CreateResolutionTarget(int width = 96, int height = 64)
     {
-        width = Math.Max(16, width);
-        height = Math.Max(16, height);
         AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Resolution target");
+        var (scale, crosshair) = ChartFeatures(width, height);
+        Span<int> periods = stackalloc int[4];
+        for (var band = 0; band < periods.Length; band++)
+            periods[band] = Math.Max(1, (int)Math.Round((8 - band * 2) * scale));
         var values = new double[3, height, width];
         for (var row = 0; row < height; row++)
         {
             for (var column = 0; column < width; column++)
             {
                 var band = Math.Min(3, column * 4 / width);
-                var period = Math.Max(2, 8 - (band * 2));
+                var period = periods[band];
                 var verticalBars = ((column / period) % 2) == 0;
                 var horizontalBars = ((row / period) % 2) == 0;
                 var value = row < height / 2
                     ? verticalBars ? 0.06 : 0.94
                     : horizontalBars ? 0.06 : 0.94;
-                if (Math.Abs(column - (width / 2)) <= 1 || Math.Abs(row - (height / 2)) <= 1)
+                if (Math.Abs(column - (width / 2)) <= crosshair || Math.Abs(row - (height / 2)) <= crosshair)
                 {
                     value = 0.5;
                 }
@@ -525,18 +537,18 @@ public static partial class ImageSimulationEngine
 
     public static RgbImage CreateDistortionGrid(int width = 96, int height = 64)
     {
-        width = Math.Max(16, width);
-        height = Math.Max(16, height);
         AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Distortion grid");
+        var (scale, crosshair) = ChartFeatures(width, height);
         var values = new double[3, height, width];
-        var spacing = Math.Max(4, Math.Min(width, height) / 8);
+        var spacing = Math.Max(Math.Max(2, (int)Math.Round(4 * scale)), Math.Min(width, height) / 8);
+        var thickness = Math.Max(1, (int)Math.Round(2 * scale));
         for (var row = 0; row < height; row++)
         {
             for (var column = 0; column < width; column++)
             {
-                var onGrid = row % spacing <= 1 || column % spacing <= 1;
+                var onGrid = row % spacing < thickness || column % spacing < thickness;
                 var value = onGrid ? 0.05 : 0.96;
-                var centerLine = Math.Abs(column - (width / 2)) <= 1 || Math.Abs(row - (height / 2)) <= 1;
+                var centerLine = Math.Abs(column - (width / 2)) <= crosshair || Math.Abs(row - (height / 2)) <= crosshair;
                 SetRgb(
                     values,
                     row,
@@ -552,14 +564,13 @@ public static partial class ImageSimulationEngine
 
     public static RgbImage CreateSiemensStar(int width = 96, int height = 64)
     {
-        width = Math.Max(16, width);
-        height = Math.Max(16, height);
         AnalysisResourceLimits.ValidateSimulationDimensions(width, height, "Siemens star");
+        var (scale, _) = ChartFeatures(width, height);
         var values = new double[3, height, width];
         var centerX = (width - 1) / 2.0;
         var centerY = (height - 1) / 2.0;
         var radius = Math.Min(width, height) * 0.44;
-        const int sectorPairs = 18;
+        var sectorPairs = Math.Max(1, (int)Math.Round(18 * scale));
         for (var row = 0; row < height; row++)
         {
             for (var column = 0; column < width; column++)
@@ -571,7 +582,7 @@ public static partial class ImageSimulationEngine
                 var value = distance <= radius
                     ? Math.Sin(angle * sectorPairs) >= 0 ? 0.04 : 0.96
                     : 0.82;
-                if (Math.Abs(distance - radius) <= 1)
+                if (Math.Abs(distance - radius) <= scale)
                 {
                     value = 0.35;
                 }
@@ -595,18 +606,15 @@ public static partial class ImageSimulationEngine
         ComputationCancellation.ThrowIfCancellationRequested();
         AnalysisResourceLimits.ValidatePsfConfiguration(config);
         if (optic.ImageSpaceAfocal) AnalysisResourceLimits.ValidateAngularPupilWork(config, 1);
-        AnalysisResourceLimits.ValidateSimulationDimensions(
-            Math.Max(1, config.ImageWidth),
-            Math.Max(1, config.ImageHeight),
-            "PSF basis image field");
+        int sourceWidth = config.SourceImage?.Width ?? Math.Max(1, config.ImageWidth);
+        int sourceHeight = config.SourceImage?.Height ?? Math.Max(1, config.ImageHeight);
+        var dimensions = AnalysisResourceLimits.ResolveImageSimulationDimensions(sourceWidth, sourceHeight, config);
+        int activeWidth = dimensions.PreparedWidth - 2 * config.Padding;
+        int activeHeight = dimensions.PreparedHeight - 2 * config.Padding;
         var configuredPitch = ConfiguredPitch(optic, config);
-        optic = PrepareOptic(optic, config, Math.Max(1, config.ImageWidth), Math.Max(1, config.ImageHeight), convertRealImageFields: false);
+        optic = PrepareOptic(optic, config, sourceWidth, sourceHeight, convertRealImageFields: false);
         var fieldCenter = SamplingFieldCenter(optic, config);
-        var (halfFieldX, halfFieldY) = ResolveNormalizedFieldExtent(
-            optic,
-            config.FieldHeight,
-            Math.Max(1, config.ImageWidth),
-            Math.Max(1, config.ImageHeight));
+        var (halfFieldX, halfFieldY) = ResolveNormalizedFieldExtent(optic, config.FieldHeight, activeWidth, activeHeight);
         var pixelPitch = configuredPitch > 0
             ? configuredPitch
             : EstimateDetectorPixelPitch(
@@ -614,8 +622,8 @@ public static partial class ImageSimulationEngine
                 wavelength,
                 halfFieldX,
                 halfFieldY,
-                Math.Max(1, config.ImageWidth),
-                Math.Max(1, config.ImageHeight),
+                activeWidth,
+                activeHeight,
                 fieldCenter.X,
                 fieldCenter.Y);
         return GenerateBasis(optic, wavelength, config, halfFieldX, halfFieldY, pixelPitch);
@@ -1179,15 +1187,22 @@ public static partial class ImageSimulationEngine
         {
             var dx = halfFieldX / width;
             var dy = halfFieldY / height;
-            var lo = TraceGeometricImageSample(optic, Math.Max(-1, fieldCenterX - dx), Math.Max(-1, fieldCenterY - dy), wavelength.Micrometers);
-            var hi = TraceGeometricImageSample(optic, Math.Min(1, fieldCenterX + dx), Math.Min(1, fieldCenterY + dy), wavelength.Micrometers);
-            if (lo is not null && hi is not null)
+            var frame = optic.SurfaceGroup.Items[^1].CoordinateSystem;
+            // Both diagonals span the same central source cell. For mapped
+            // pitch vectors a,b their squared lengths sum to 2(|a|²+|b|²).
+            // A single diagonal would fold the sign of local shear into pitch.
+            double SquaredDiagonal(double offsetY)
             {
-                var frame = optic.SurfaceGroup.Items[^1].CoordinateSystem;
+                var lo = TraceGeometricImageSample(optic, Math.Max(-1, fieldCenterX - dx),
+                    Math.Clamp(fieldCenterY - offsetY, -1, 1), wavelength.Micrometers);
+                var hi = TraceGeometricImageSample(optic, Math.Min(1, fieldCenterX + dx),
+                    Math.Clamp(fieldCenterY + offsetY, -1, 1), wavelength.Micrometers);
+                if (lo is null || hi is null) return double.NaN;
                 var delta = frame.ToLocalDirection(hi.Direction - lo.Direction);
-                var pitch = Math.Sqrt((delta.X * delta.X + delta.Y * delta.Y) / 2);
-                if (double.IsFinite(pitch) && pitch > 0) return pitch;
+                return delta.X * delta.X + delta.Y * delta.Y;
             }
+            var pitch = Math.Sqrt((SquaredDiagonal(dy) + SquaredDiagonal(-dy)) / 4);
+            if (double.IsFinite(pitch) && pitch > 0) return pitch;
             throw new AnalysisDataUnavailableException("Image Simulation", "Could not resolve the central pixel in output direction cosines.");
         }
         try
@@ -1680,25 +1695,25 @@ public static partial class ImageSimulationEngine
                 double sy = u * yx + v * yy;
                 if (!double.IsFinite(sx) || !double.IsFinite(sy))
                     return SampleAngularIrradiance(source, halo + x, halo + y);
-                // At the end of the detector the bin has only one neighbour.
-                // Account for partial coverage without wrapping across scan lines.
-                if (SpansField)
-                {
-                    var edgeWeight = multipleBins * concentration;
-                    coverage *= RegisteredCoverage(x + sx, w, dx, c == w - 1, edgeWeight);
-                    coverage *= RegisteredCoverage(y + sy, h, dy, r == 0 || MirrorRows && r == h - 1, edgeWeight);
-                }
                 // The geometric convolution already integrates a unit cell.
                 // Project the remaining displacement (J - I) of that square
                 // onto each axis. A wider footprint cannot be handled by a
                 // two-cell overlap, so keep the continuous reconstruction.
                 var widthX = Math.Abs(xx - 1) + Math.Abs(xy);
                 var widthY = Math.Abs(yy - 1) + Math.Abs(yx);
+                bool projectable = halo > 0 && multipleBins > 0 && widthX < 1 && widthY < 1;
+                if (SpansField)
+                {
+                    var edgeWeight = multipleBins * concentration;
+                    var integrated = projectable ? multipleBins : 0;
+                    coverage *= RegisteredCoverage(x + sx, w, dx, c == w - 1, edgeWeight, integrated, xx - 1, xy);
+                    coverage *= RegisteredCoverage(y + sy, h, dy, r == 0 || MirrorRows && r == h - 1,
+                        edgeWeight, integrated, yy - 1, yx);
+                }
                 // With a real convolution halo, an in-bounds integrated cell
                 // does not need a second reconstruction at the detector rim.
                 // Project the footprint before testing its outer half pitch.
-                if (halo > 0 && multipleBins > 0 && widthX < 1 && widthY < 1
-                    && dx >= -.5 * (1 + widthX) && dy >= -.5 * (1 + widthY))
+                if (projectable && dx >= -.5 * (1 + widthX) && dy >= -.5 * (1 + widthY))
                 {
                     if (!SpansField && multipleBins == 1)
                         return Project(source, halo, x, y, xx, xy, yx, yy);
@@ -1733,8 +1748,7 @@ public static partial class ImageSimulationEngine
                         if (rimWeight == 1) return rimValue;
                     }
                 }
-                if (halo > 0 && multipleBins > 0 && widthX < 1 && widthY < 1 && SpansField
-                    && (c == 0 || c == w - 1) != (r == 0 || r == h - 1))
+                if (projectable && SpansField && (c == 0 || c == w - 1) != (r == 0 || r == h - 1))
                 {
                     // On a single terminal edge the registration may move
                     // the intercept back into the active cell. Only the
@@ -1941,10 +1955,18 @@ public static partial class ImageSimulationEngine
         private static double Coverage(double t, int count) => Math.Clamp(Math.Min(t + 1, count - t), 0, 1);
 
         private static double RegisteredCoverage(double coordinate, int count, double distance,
-            bool terminal, double weight)
+            bool terminal, double weight, double integrated, double axial, double shear)
         {
             var covered = Coverage(coordinate, count);
-            if (terminal) return covered;
+            if (terminal)
+            {
+                // The detector clips the registered footprint. Using a full
+                // pitch here would integrate an already binned PSF twice.
+                // Only the continuous part retains the unit-width response.
+                if (integrated == 0 || covered is 0 or 1) return covered;
+                var area = Coverage(RegisteredOverlap(coordinate, axial, shear), count);
+                return covered + integrated * (area - covered);
+            }
             // Distortion can place an interior detector bin across the final
             // source centre. Only the straddling half-cell shares this loss.
             var overlap = Math.Max(0, 1 - 2 * Math.Abs(distance));

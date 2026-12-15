@@ -22,7 +22,10 @@ internal sealed partial class CameraImagingService
             || input.Wavelengths is null || input.Wavelengths.Count is < 1 or > 1024 || input.Bands is null
             || input.Bands.Count > input.Wavelengths.Count || input.Warnings is null || input.Warnings.Count > 1024
             || input.Wavelengths.Any(w => w is null) || input.Bands.Any(b => b is null)
-            || input.TraceSettings is null || input.TracePassCount < 1 || input.SourceObjectIds is null || input.SourceObjectIds.Count > 100000)
+            || input.TraceSettings is null || input.SourceObjectIds is null || input.SourceObjectIds.Count > 100000
+            || (input.TracePassCountUnknown
+                ? input.TracePassCount != 0 || input.TraceConfigurationFingerprint is not null || input.SourceObjectIds.Count != 0
+                : input.TracePassCount < 1))
             throw new InvalidDataException("非序列探测器输入的身份、格式或数量无效。");
         Label(d.Name, 2048, "Detector name"); Label(input.PathFilter, 4096, "Path filter");
         if (input.SavedPathFilter is not null) Label(input.SavedPathFilter, 4096, "Saved path filter");

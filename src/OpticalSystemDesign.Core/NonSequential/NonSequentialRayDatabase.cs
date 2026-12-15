@@ -65,7 +65,7 @@ public sealed record NonSequentialRayDatabaseHeader(
 
 public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, IDisposable
 {
-    public const int CurrentVersion = 5;
+    public const int CurrentVersion = 6;
     public const int MaximumHeaderUncompressedBytes = 64 * 1024 * 1024;
     public const int MaximumChunkUncompressedBytes = 256 * 1024 * 1024;
     public static readonly int MaximumHeaderCompressedBytes = BrotliEncoder.GetMaxCompressedLength(MaximumHeaderUncompressedBytes);
@@ -89,8 +89,16 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
     private readonly bool _fieldsExpected;
     private readonly bool _geometricPhaseExpected;
     private readonly bool _leaveOpen;
+    private NonSequentialRayDatabaseHeader? _pendingHeader;
+    private NonSequentialSplittingMode? _writtenMode;
+    private string? _writtenSceneHash;
     private readonly List<NonSequentialRayBranch> _pending = new(BranchesPerChunk);
     private readonly List<ChunkIndex> _index = new();
+    // Only the producer writes the file. Jobs own complete branch batches, never the stream.
+    private readonly Queue<Task<EncodedChunk>> _encoding = new();
+    private readonly int _parallelism = Math.Clamp(Environment.ProcessorCount / 2, 1, 4);
+    private readonly bool _bulkExpected;
+    private readonly IncrementalHash _contentHash;
     private int _pendingSegmentCount;
     private bool _completed;
     private bool _disposed;
@@ -109,21 +117,49 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
         if (header.FormatVersion is < 1 or > CurrentVersion
             || header.FormatVersion == 1 && (header.TraceSettings.UsePolarization || header.TraceSettings.CoherentDetection)
             || header.FormatVersion < 4 && header.HasGeometricPhase || header.FormatVersion == 4 && !header.HasGeometricPhase
-            || header.HasBulkEvents != (header.FormatVersion == 5))
+            || header.FormatVersion < 6 && header.HasBulkEvents != (header.FormatVersion == 5))
         {
             throw new ArgumentOutOfRangeException(nameof(header), "光线数据库文件头版本无效。");
         }
 
         _version = header.FormatVersion;
+        _bulkExpected = header.HasBulkEvents;
         _fieldsExpected = header.TraceSettings.UsePolarization || header.TraceSettings.CoherentDetection;
         _geometricPhaseExpected = header.HasGeometricPhase;
         _stream = stream;
         _leaveOpen = leaveOpen;
-        WriteHeader(header);
+        _pendingHeader = header;
+        _contentHash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
     }
 
     public long BranchCount { get; private set; }
     public long SegmentCount { get; private set; }
+    public string? ContentIdentity { get; private set; }
+
+    // The document holds defaults. The trace request may override them after the writer was created.
+    internal void BindSplittingMode(NonSequentialSplittingMode? actual, string? sourceSceneHash = null)
+    {
+        if (sourceSceneHash is not null &&
+            !string.Equals(sourceSceneHash, _pendingHeader?.SceneHash ?? _writtenSceneHash, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("光线分支与目标数据库的场景或材料不一致。");
+        if (_pendingHeader is { } header)
+        {
+            if (actual is { } mode)
+                header = header with
+                {
+                    SplittingMode = mode,
+                    TraceSettings = header.TraceSettings with { SplitFresnelRays = mode == NonSequentialSplittingMode.FullFresnel }
+                };
+            else if (sourceSceneHash is not null)
+                header = header with { SplittingMode = null };
+            WriteHeader(header);
+            _writtenMode = header.SplittingMode;
+            _writtenSceneHash = sourceSceneHash ?? header.SceneHash;
+            _pendingHeader = null;
+        }
+        else if ((actual is not null || sourceSceneHash is not null) && actual != _writtenMode)
+            throw new InvalidOperationException("同一光线数据库不能混用不同的分光模式。");
+    }
 
     public void OnBranch(NonSequentialRayBranch branch)
     {
@@ -135,7 +171,7 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
         foreach (var segment in branch.Segments)
         {
             if (segment is null) throw new InvalidDataException("光线分支包含空分段。");
-            if (segment.InteractionKind == Interactions.RayInteractionKind.VolumeScattered && (_version < 5 || segment.FaceNumber != 0))
+            if (segment.InteractionKind == Interactions.RayInteractionKind.VolumeScattered && (!_bulkExpected || segment.FaceNumber != 0))
                 throw new InvalidDataException("体散射事件需要 STARRDB 5 和体内事件面号 0。");
             if (_fieldsExpected != (segment.IncidentField is not null) || _version == 1 && segment.IncidentField is not null)
                 throw new InvalidDataException("偏振光线不能写入不匹配的数据库协议。");
@@ -146,11 +182,7 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
             if (_version < 3 && segment.IncidentField?.State.PhaseWavelengthNanometers is not null)
                 throw new InvalidDataException("Phase-only wavelengths require STARRDB version 3.");
         }
-        if (branch.Segments.Count > NonSequentialDocument.MaximumSegmentsPerRay)
-        {
-            throw new InvalidDataException(
-                $"单个光线分支不能包含超过 {NonSequentialDocument.MaximumSegmentsPerRay:N0} 个分段。");
-        }
+        BindSplittingMode(branch.EffectiveSplittingMode, branch.SourceSceneHash);
         if (_pending.Count > 0
             && (_pending.Count >= BranchesPerChunk
                 || checked(_pendingSegmentCount + branch.Segments.Count) > MaximumSegmentsPerChunk))
@@ -167,11 +199,24 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
         }
     }
 
-    public void Complete()
+    public void Complete() => Complete(null);
+
+    /// <summary>Drain pending compression before the caller records trace elapsed time.</summary>
+    public void FinishChunks()
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        FlushChunk();
+        while (_encoding.Count > 0) CommitNext();
+    }
+
+    public void Complete(NonSequentialRayDatabaseSummary? summary)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
         if (_completed) return;
-        FlushChunk();
+        BindSplittingMode(null);
+        FinishChunks();
+        var dataIdentity = Convert.ToHexString(_contentHash.GetCurrentHash());
+        var contentIdentity = summary?.Write(_stream, SegmentCount, dataIdentity) ?? dataIdentity;
         var indexOffset = _stream.Position;
         _stream.Write(IndexMagic);
         Span<byte> count = stackalloc byte[4];
@@ -195,6 +240,7 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
         BinaryPrimitives.WriteInt64LittleEndian(trailer.Slice(12, 8), BranchCount);
         _stream.Write(trailer);
         _stream.Flush();
+        ContentIdentity = contentIdentity;
         _completed = true;
     }
 
@@ -202,6 +248,13 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
     {
         if (_disposed) return;
         _disposed = true;
+        // Cancellation can leave uncommitted jobs. Observe failures without masking the original exception.
+        while (_encoding.TryDequeue(out var job))
+        {
+            try { job.GetAwaiter().GetResult(); }
+            catch (Exception error) { System.Diagnostics.Trace.TraceError(error.ToString()); }
+        }
+        _contentHash.Dispose();
         if (!_leaveOpen) _stream.Dispose();
     }
 
@@ -220,6 +273,7 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
         BinaryPrimitives.WriteInt32LittleEndian(fixedHeader.AsSpan(12, 4), json.Length);
         BinaryPrimitives.WriteInt32LittleEndian(fixedHeader.AsSpan(16, 4), compressed.Length);
         SHA256.HashData(json).CopyTo(fixedHeader, 20);
+        _contentHash.AppendData(fixedHeader);
         _stream.Write(fixedHeader);
         _stream.Write(compressed);
     }
@@ -227,32 +281,55 @@ public sealed class NonSequentialRayDatabaseWriter : INonSequentialTraceSink, ID
     private void FlushChunk()
     {
         if (_pending.Count == 0) return;
-        if (_index.Count >= MaximumIndexEntryCount)
+        if (_index.Count + _encoding.Count >= MaximumIndexEntryCount)
         {
             throw new InvalidDataException("光线数据库分块索引数量超过读取器支持的上限。");
         }
-        var json = JsonSerializer.SerializeToUtf8Bytes(_pending, JsonOptions);
-        if (json.Length > MaximumChunkUncompressedBytes)
+        int segments = _pendingSegmentCount;
+        if (_version == 6)
+        {
+            // Bound transient storage even for paths close to the per-ray limit.
+            int limit = segments > 16384 ? 1 : _parallelism;
+            while (_encoding.Count >= limit) CommitNext();
+            var batch = _pending.ToArray();
+            _encoding.Enqueue(Task.Run(() => Encode(batch, NonSequentialBranchBinary.Encode(batch, segments))));
+            if (limit == 1) CommitNext();
+        }
+        else Commit(Encode(_pending, JsonSerializer.SerializeToUtf8Bytes(_pending, JsonOptions)));
+        _pending.Clear();
+        _pendingSegmentCount = 0;
+    }
+
+    private void CommitNext() => Commit(_encoding.Dequeue().GetAwaiter().GetResult());
+    private sealed record EncodedChunk(int Count, int Length, byte[] Compressed, byte[] Digest);
+
+    private static EncodedChunk Encode(IReadOnlyList<NonSequentialRayBranch> branches, ArraySegment<byte> raw)
+    {
+        if (raw.Count > MaximumChunkUncompressedBytes)
         {
             throw new InvalidDataException("光线数据库分块超过读取器支持的大小。");
         }
         // Long split paths share their entire launch prefix. Brotli quality 1
         // misses distant repetitions of polarized segments. Quality 2 retains
         // the same window, decoded bytes, digest, chunk layout and limits.
-        var sharedPaths = _pending.Any(b => b.ParentId.HasValue && b.Segments.Count > 1);
-        var compressed = Compress(json, sharedPaths);
+        var sharedPaths = branches.Any(b => b.ParentId.HasValue && b.Segments.Count > 1);
+        return new(branches.Count, raw.Count, Compress(raw.AsSpan(), sharedPaths), SHA256.HashData(raw.AsSpan()));
+    }
+
+    private void Commit(EncodedChunk chunk)
+    {
+        var compressed = chunk.Compressed;
         var offset = _stream.Position;
         var header = new byte[ChunkHeaderLength];
         ChunkMagic.CopyTo(header, 0);
-        BinaryPrimitives.WriteInt32LittleEndian(header.AsSpan(4, 4), _pending.Count);
-        BinaryPrimitives.WriteInt32LittleEndian(header.AsSpan(8, 4), json.Length);
+        BinaryPrimitives.WriteInt32LittleEndian(header.AsSpan(4, 4), chunk.Count);
+        BinaryPrimitives.WriteInt32LittleEndian(header.AsSpan(8, 4), chunk.Length);
         BinaryPrimitives.WriteInt32LittleEndian(header.AsSpan(12, 4), compressed.Length);
-        SHA256.HashData(json).CopyTo(header, 16);
+        chunk.Digest.CopyTo(header, 16);
+        _contentHash.AppendData(header);
         _stream.Write(header);
         _stream.Write(compressed);
-        _index.Add(new ChunkIndex(offset, _pending.Count, json.Length, compressed.Length));
-        _pending.Clear();
-        _pendingSegmentCount = 0;
+        _index.Add(new ChunkIndex(offset, chunk.Count, chunk.Length, compressed.Length));
     }
 
     private static byte[] Compress(ReadOnlySpan<byte> data, bool sharedPaths = false)
@@ -284,7 +361,8 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
     private readonly IReadOnlyList<ChunkIndex> _index;
     private readonly object _streamGate = new();
     private readonly HashSet<Guid> _objectIds;
-    private readonly Lazy<string> _branchIndexIdentity;
+    private string? _branchIndexIdentity;
+    private string? _expectedDataIdentity;
 
     public NonSequentialRayDatabaseReader(Stream stream, bool leaveOpen = false)
     {
@@ -297,11 +375,13 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
         _leaveOpen = leaveOpen;
         (Header, _index, BranchCount) = ReadStructure();
         _objectIds = Header.Objects.Select(item => item.Id).ToHashSet();
-        _branchIndexIdentity = new(ComputeBranchIndexIdentity);
     }
 
     public NonSequentialRayDatabaseHeader Header { get; }
     public long BranchCount { get; }
+    public NonSequentialRayDatabaseSummary? Summary { get; private set; }
+    /// <summary>Checksum of the stored summary. Verify the actual chunks before reusing a trace.</summary>
+    public string? SummaryIdentity { get; private set; }
 
     public bool IsStale(NonSequentialDocument document, MaterialRegistry? materials = null) =>
         !Header.SceneHash.Equals(NonSequentialSceneHasher.Compute(document, materials), StringComparison.OrdinalIgnoreCase);
@@ -516,6 +596,10 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
             indexedBranches += entries[index].BranchCount;
         }
         if (indexedBranches != branchCount) throw new InvalidDataException("光线数据库分支总数与索引不一致。");
+        var dataEnd = entries.Length == 0 ? FileHeaderLength + compressedLength
+            : entries[^1].Offset + ChunkHeaderLength + entries[^1].CompressedLength;
+        (Summary, _expectedDataIdentity, SummaryIdentity) =
+            NonSequentialRayDatabaseSummary.Read(_stream, dataEnd, indexOffset, header, branchCount);
         return (header, entries, branchCount);
     }
 
@@ -538,17 +622,20 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
         }
         var compressed = new byte[entry.CompressedLength];
         ReadExactly(compressed);
-        var json = Decompress(compressed, entry.UncompressedLength);
-        if (!CryptographicOperations.FixedTimeEquals(header.Slice(16, SHA256.HashSizeInBytes), SHA256.HashData(json)))
+        var raw = Decompress(compressed, entry.UncompressedLength);
+        if (!CryptographicOperations.FixedTimeEquals(header.Slice(16, SHA256.HashSizeInBytes), SHA256.HashData(raw)))
         {
             throw new InvalidDataException("光线数据库分块校验失败。");
         }
-        var branches = JsonSerializer.Deserialize<List<NonSequentialRayBranch>>(json, JsonOptions)
+        var branches = Header.FormatVersion == 6 ? NonSequentialBranchBinary.Decode(raw, entry.BranchCount)
+            : JsonSerializer.Deserialize<List<NonSequentialRayBranch>>(raw, JsonOptions)
             ?? throw new InvalidDataException("光线数据库分块为空。");
         if (branches.Count != entry.BranchCount) throw new InvalidDataException("光线数据库分块数量不一致。");
         foreach (var branch in branches)
         {
             ValidateBranch(branch, _objectIds, Header.SurfaceBsdfProtocol, Header.HasBulkEvents);
+            branch.EffectiveSplittingMode = Header.SplittingMode;
+            branch.SourceSceneHash = Header.SceneHash;
             foreach (var segment in branch.Segments)
             {
                 var expected = Header.TraceSettings.UsePolarization || Header.TraceSettings.CoherentDetection;
@@ -567,11 +654,12 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
     private static void ValidateHeader(NonSequentialRayDatabaseHeader header)
     {
         if (header.FormatVersion is < 1 or > NonSequentialRayDatabaseWriter.CurrentVersion
+            || header.TraceSettings is null
             || header.FormatVersion == 1 && (header.TraceSettings.UsePolarization || header.TraceSettings.CoherentDetection)
             || header.FormatVersion < 4 && header.HasGeometricPhase || header.FormatVersion == 4 && !header.HasGeometricPhase
-            || header.HasBulkEvents != (header.FormatVersion == 5)
+            || header.FormatVersion < 6 && header.HasBulkEvents != (header.FormatVersion == 5)
             || header.SceneHash is not { Length: 64 } || !header.SceneHash.All(Uri.IsHexDigit)
-            || header.SourceRevision < 0 || header.LengthUnit != "mm" || header.TraceSettings is null
+            || header.SourceRevision < 0 || header.LengthUnit != "mm"
             || header.Wavelengths is null || header.Wavelengths.Any(w => w is null)
             || header.Objects is null || header.Objects.Count > NonSequentialDocument.MaximumObjectCount
             || header.Objects.Any(o => o is null || o.Id == Guid.Empty || o.Name is null || !Enum.IsDefined(o.Kind))
@@ -717,6 +805,7 @@ public static class NonSequentialSceneHasher
         Add("non-sequential-scene/v3");
         if (document.Objects.Any(o => o.Parameters is DetectorVolumeParameters)) Add("volume-monitor-flight/1");
         if (NonSequentialDocumentTracer.UsesFullConicBoundary(document)) Add("full-conic-boundary/1");
+        if (NonSequentialDocumentTracer.UsesProfileLaunchChain(document)) Add("freeform-source-containment/1");
         if (document.Objects.Any(o => o.Parameters.Waveplate is { SplitEigenmodes: true })) Add("crystal-eigenmodes/1");
         if (document.Objects.Any(o => o.Parameters is OpticalAssemblyParameters { IdealCoatings: not null })) Add("assembly-ideal-coatings/1");
         if (document.Objects.Any(o => o.Parameters.Slide is not null)) Add("embedded-slide-transmission/1");
@@ -727,8 +816,12 @@ public static class NonSequentialSceneHasher
         if (document.Objects.Any(o => NonSequentialSobolSource.UsesRectangleTransform(o.Parameters))) Add("sobol-rectangle/1");
         if (document.Objects.Any(o => o.Parameters is SourcePointParameters { Photometry: null, Physics.UseSobolSampling: true }))
             Add("sobol-point-cone/1");
+        if (document.Objects.Any(item => item.Enabled && NonSequentialConeSampling.RequiresHalfAngle(item.Parameters)))
+            Add("narrow-cone-half-angle/1");
         if (document.Objects.Any(o => o.Parameters is SourcePointParameters { Photometry: not null, Physics.UseSobolSampling: true }))
             Add("sobol-photometric-quantiles/1");
+        if (document.Objects.Any(o => o.Enabled && o.Parameters is SourcePointParameters { Photometry: not null }))
+            Add("stable-ies-solid-angle/1");
         if (document.Objects.Any(o => o.SurfaceBsdf is { MirrorScatterRays: > 0 })) Add("tabular-mirror-projected-flux/1");
         if (NonSequentialLambertianSettings.RequiresPolarizedTransport65(document)) Add("polarized-lambertian-projection/1");
         if (NonSequentialFieldBudget.RequiresPolarizedMirroring66(document)) Add("detector-local-polarized-mirroring/1");
@@ -737,6 +830,7 @@ public static class NonSequentialSceneHasher
         if (document.Objects.Any(o => o.Parameters is SourceParameters { Physics.ZeroJonesDefaultsToY: true })) Add("native-zero-jones-y/1");
         if (BooleanSolidParameters.RequiresAnalyticArray58(document)) Add("analytic-boolean-array/1");
         if (NonSequentialDetectorPixels.RequiresSpatialIdentity(document)) Add("spatial-pixels/2");
+        if (document.Objects.Any(item => item.Enabled && item.Parameters is DetectorRectangleParameters)) Add("compensated-detector-flux/1");
         Add("complete-offset-path/1");
         if (!document.TraceSettings.UsePolarization && document.Objects.Any(o =>
             o.Parameters is DetectorRectangleParameters { PolarizationComponent: not 0 }))
@@ -745,6 +839,11 @@ public static class NonSequentialSceneHasher
         if (NonSequentialRuledGrating.HasIncidentEfficiencies(document)) Add("incident-power-grating/1");
         if (document.MaterialSnapshots.Count > 0 || document.Objects.Any(o => o.Parameters is OpticalAssemblyParameters))
             Add("agf-per-mm-transmission/1");
+        static bool InterpolatesTransmission(IMaterial material) =>
+            material is CatalogGlassMaterial { HasInterpolatedTransmission: true };
+        if (document.Objects.Any(o => o.Enabled && o.Parameters is OpticalAssemblyParameters assembly &&
+            assembly.Interfaces.Any(face => InterpolatesTransmission(face.Before) || InterpolatesTransmission(face.After))))
+            Add("stable-agf-interpolation/1");
         Add(document.Name);
         if (document.ZemaxSource is { } source) { Add("zemax-nsc-source"); Add(source.Sha256); }
         Add(document.AmbientMaterial);
@@ -757,6 +856,7 @@ public static class NonSequentialSceneHasher
             if (!materials.TryResolve(name, null, out var material)) { Add("unresolved"); continue; }
             var model = ComponentSnapshotFactory.FromMaterial(material);
             if (material is CatalogGlassMaterial { ZemaxData.InternalTransmissions.Count: > 0 }) Add("agf-per-mm-transmission/1");
+            if (InterpolatesTransmission(material)) Add("stable-agf-interpolation/1");
             if (model.Kind == "catalog")
                 throw new NotSupportedException($"Material '{name}' has no serializable optical model identity.");
             Add(JsonSerializer.Serialize(model));

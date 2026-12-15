@@ -63,6 +63,75 @@ public sealed class NonSequentialStepOpticsTests
         new NonSequentialDocumentTracer().Trace(document,Optic.CreateBlank().Materials);
 
     [Theory]
+    [InlineData(1)]
+    [InlineData(.23)]
+    [InlineData(1.71)]
+    public void CylinderWallAndNearRimRaysUseAnalyticSurfaceAndTrueBounds(double scale)
+    {
+        var doc = Read(Design("Cylinder", scale: scale));
+        var part = doc.Objects[1];
+        var scene = NonSequentialDocumentTracer.CompileIntersections(doc);
+        for (int i = 0; i < 720; i++)
+        {
+            double angle = (i + .23) * Math.Tau / 720;
+            double x = Math.Cos(angle), y = Math.Sin(angle);
+            var side = scene.Intersect(new(new(0, 0, 2 * scale), new(x, y, 0), 550));
+            Assert.NotNull(side);
+            Assert.Equal(part.Id, side.ObjectId);
+            Assert.False(side.Entering);
+            Assert.Equal(scale * 2, side.DistanceMillimeters, 11);
+            Assert.Equal(x, side.Normal.X, 11);
+            Assert.Equal(y, side.Normal.Y, 11);
+            Assert.Equal(y > 0 ? 3 : 4, side.FaceNumber);
+            double r = scale * (2 - 1e-9);
+            var edge = scene.Intersect(new(new(r * x, r * y, -1), new(0, 0, 1), 550));
+            Assert.NotNull(edge);
+            Assert.Equal(part.Id, edge.ObjectId);
+            Assert.Equal(1, edge.DistanceMillimeters, 11);
+            Assert.True(edge.Entering);
+            Assert.Equal(1, edge.FaceNumber);
+            r = scale * (2 + 1e-9);
+            Assert.Null(scene.Intersect(new(new(r * x, r * y, -1), new(0, 0, 1), 550), 2));
+        }
+    }
+
+    [Fact]
+    public async Task CylinderUsesOriginalFaceMapAndSourceOnReopen()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        File.Copy(Path.Combine(Root, "Cylinder.step"), files.Path("part.step"));
+        File.WriteAllText(files.Path("part.step.ZMN"), "1 4 0 9 1 12 2 15 3 17");
+        var imported = ZemaxNonSequentialReader.Parse(Design("part", medium: "N-BK7", tilt: 3),
+            assetDirectory: Path.GetDirectoryName(files.Path("part.step")));
+        Assert.True(imported.CanApply, string.Join('\n', imported.Diagnostics));
+        var doc = imported.OpenDocument();
+        var ray = Assert.Single(Trace(doc).Branches);
+        Assert.Equal(new[] { 9, 12, 0 }, ray.Segments.Select(s => s.FaceNumber));
+        Assert.Equal(4, ray.Segments[1].End.Z, 12);
+        Assert.Equal(Math.Sin(3 * Math.PI / 180), ray.Segments[1].OutgoingDirection.X, 12);
+        var path = files.Path("cylinder.staropt");
+        await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()], 0, NonSequentialDocument: doc), path);
+        NonSequentialGaussianScatteringTests.RejectDowngrade(path, 86);
+        var reopened = (await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;
+        Assert.Equal(ray.Segments, Assert.Single(Trace(reopened).Branches).Segments);
+    }
+
+    [Fact]
+    public void CylinderWithSubToleranceRadiusErrorCannotBePromotedToOptics()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        var file = files.Path("approx.step");
+        File.WriteAllText(file, File.ReadAllText(Path.Combine(Root, "Cylinder.step"))
+            .Replace("CYLINDRICAL_SURFACE('',#5,2.)", "CYLINDRICAL_SURFACE('',#5,2.000000001)"));
+        var folder = Path.GetDirectoryName(file);
+        var preview = ZemaxNonSequentialReader.Parse(Design("approx", medium: "", ignore: true), assetDirectory: folder);
+        Assert.True(preview.CanApply, string.Join('\n', preview.Diagnostics));
+        var mesh = Assert.IsType<MeshObjectParameters>(preview.Document!.Objects[1].Parameters);
+        Assert.False(mesh.StepDisplay!.CanTrace);
+        Assert.False(ZemaxNonSequentialReader.Parse(Design("approx"), assetDirectory: folder).CanApply);
+    }
+
+    [Theory]
     [InlineData("Box",1.25,1,false,false,32)]
     [InlineData("Box",2.7,1,false,true,32)]
     [InlineData("Box",2.7,1.5,false,false,32)]

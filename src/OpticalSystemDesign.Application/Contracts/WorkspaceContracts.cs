@@ -506,7 +506,8 @@ public enum NonSequentialTraceOutputMode
     LayoutSample,
     InMemory,
     RayDatabase,
-    SummaryOnly
+    SummaryOnly,
+    DetectorOnly
 }
 
 public enum NonSequentialTraceCommand
@@ -626,6 +627,11 @@ public sealed record NonSequentialTraceSessionDto(
     NonSequentialBsdfStatistics? BsdfStatistics = null)
 {
     public double DeclaredPowerGainWatts { get; init; }
+    /// <summary>False for legacy databases without whole-trace counters and power totals.</summary>
+    public bool HasTraceSummary => DatabaseSummary is not null;
+    public bool HasRayDatabase => !string.IsNullOrEmpty(RayDatabasePath);
+    internal Core.NonSequential.NonSequentialRayDatabaseSummary? DatabaseSummary { get; init; }
+    internal string? DatabaseIdentity { get; init; }
 }
 
 public enum NonSequentialDetectorSpace
@@ -710,6 +716,10 @@ public sealed record NonSequentialDetectorViewDto(
     public IReadOnlyList<double>? Rgb { get; init; }
 }
 
+public sealed record NonSequentialBranchPowerDto(
+    Core.NonSequential.NonSequentialBranchPowerComparison Readings,
+    IReadOnlyDictionary<Guid, int> ObjectNumbers);
+
 public sealed record NonSequentialRaySegmentDto(
     long BranchId,
     Guid? ObjectId,
@@ -793,6 +803,12 @@ public sealed record WorkspaceChangedEventArgs(
     string Message,
     bool FileSwitched = false);
 
+public readonly record struct NonSequentialSceneSummary(
+    string Name, int ObjectCount, int WavelengthCount, bool HasImportSource)
+{
+    public bool HasScene => ObjectCount > 0 || HasImportSource;
+}
+
 public sealed record OpticalDocumentSnapshot(
     string Name,
     string? Path,
@@ -809,7 +825,10 @@ public sealed record OpticalDocumentSnapshot(
     int WavelengthCount,
     double EntrancePupilDiameter = 0,
     bool IsDirty = false, LensLengthUnit LensLengthUnit = LensLengthUnit.Millimeter,
-    bool ApertureIsLength = true);
+    bool ApertureIsLength = true)
+{
+    public NonSequentialSceneSummary NonSequential { get; init; }
+}
 
 public sealed record MaterialCatalogDto(
     string Manufacturer,

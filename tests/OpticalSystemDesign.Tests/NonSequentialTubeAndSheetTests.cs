@@ -116,7 +116,9 @@ public sealed class NonSequentialTubeAndSheetTests(ITestOutputHelper output)
         using var files=new CameraSensorFileTests.TemporaryFiles();var path=files.Path("original.staropt");await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()],0,NonSequentialDocument:doc),path);
         var reopened=(await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!;Assert.Equal(mesh.Sha256,reopened.MeshAssets.Single().Sha256);
         Assert.Null(doc.ZemaxSource);Assert.Null(reopened.ZemaxSource);Assert.Equal(expected,NonSequentialDocumentTracer.SourceRayCount(reopened));
-        NonSequentialGaussianScatteringTests.RejectDowngrade(path,53);
+        Assert.True(source.Physics!.PositiveTimePhaseConvention);
+        Assert.True(Assert.IsType<SourceVolumeCylinderParameters>(reopened.Objects[0].Parameters).Physics!.PositiveTimePhaseConvention);
+        NonSequentialGaussianScatteringTests.RejectDowngrade(path, 62);
         output.WriteLine(JsonSerializer.Serialize(new{import.FileName,import.SourceSha256,SavedSourceRays=expected,LaunchedRays=progress.Last.LaunchedRays,
             trace.TotalBranchCount,trace.TotalSegmentCount,trace.EnergyBalance,mesh.VertexCount,mesh.TriangleCount,
             Detector=trace.Detectors.Select(d=>new{d.DetectorName,d.TotalPowerWatts})}));

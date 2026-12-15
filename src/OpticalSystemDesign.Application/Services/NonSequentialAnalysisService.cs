@@ -156,8 +156,9 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
-        if (request.OutputMode != OpticalSystemDesign.Application.Contracts.NonSequentialTraceOutputMode.RayDatabase)
-            throw new NotSupportedException("工作台追迹会话仅支持光线数据库输出；内存、布局采样与摘要输出请使用 Core 追迹接口。");
+        var detectorOnly = request.OutputMode == Contracts.NonSequentialTraceOutputMode.DetectorOnly;
+        if (!detectorOnly && request.OutputMode != Contracts.NonSequentialTraceOutputMode.RayDatabase)
+            throw new NotSupportedException("工作台支持完整数据库或仅探测器输出。");
         if (request.Command == NonSequentialTraceCommand.ClearOnly)
         {
             targetSession.Clear();
@@ -167,6 +168,8 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                 TracePassCount: 0);
         }
 
+        if (detectorOnly && (request.Command == NonSequentialTraceCommand.TraceOnly || !string.IsNullOrWhiteSpace(request.RayDatabasePath)))
+            throw new InvalidOperationException("仅探测器模式不能追加或保存光路，请使用清空并追迹。");
         NonSequentialDocument document;
         OpticalSystemDesign.Core.Materials.MaterialRegistry materials;
         long revision;
@@ -197,7 +200,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             request, document, sourceIds, splitting, baseRandomSeed);
         if (request.Command == NonSequentialTraceCommand.TraceOnly)
         {
-            if (previous is null || previous.IsStale || !previous.SceneHash.Equals(sceneHash, StringComparison.OrdinalIgnoreCase))
+            if (previous is null || !previous.HasRayDatabase || previous.IsStale || !previous.SceneHash.Equals(sceneHash, StringComparison.OrdinalIgnoreCase))
             {
                 throw new InvalidOperationException("仅追迹只能累加到与当前场景一致的有效结果；请先执行“清空并追迹”。");
             }
@@ -219,10 +222,10 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         var requestedPath = string.IsNullOrWhiteSpace(request.RayDatabasePath)
             ? null
             : Path.GetFullPath(request.RayDatabasePath);
-        var targetPath = requestedPath ?? CreateManagedDatabasePath();
+        var targetPath = detectorOnly ? string.Empty : requestedPath ?? CreateManagedDatabasePath();
         if (File.Exists(targetPath))
             throw new IOException("光线数据库目标已存在，请选择新的文件名；现有文件不会被覆盖。");
-        var ownsDatabase = requestedPath is null;
+        var ownsDatabase = !detectorOnly && requestedPath is null;
         var passCount = request.Command == NonSequentialTraceCommand.TraceOnly
             ? (previous?.TracePassCount ?? 0) + 1
             : 1;
@@ -231,10 +234,14 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         return await Task.Run(() =>
         {
             var timer = Stopwatch.StartNew();
-            var directory = Path.GetDirectoryName(targetPath)
-                ?? throw new InvalidOperationException("光线数据库路径没有父目录。");
-            Directory.CreateDirectory(directory);
-            var temporaryPath = Path.Combine(directory, $".{Path.GetFileName(targetPath)}.{Guid.NewGuid():N}.tmp");
+            var temporaryPath = string.Empty;
+            if (!detectorOnly)
+            {
+                var directory = Path.GetDirectoryName(targetPath)
+                    ?? throw new InvalidOperationException("光线数据库路径没有父目录。");
+                Directory.CreateDirectory(directory);
+                temporaryPath = Path.Combine(directory, $".{Path.GetFileName(targetPath)}.{Guid.NewGuid():N}.tmp");
+            }
             var control = new NonSequentialTraceControl();
             var reportExecution = ReferenceEquals(targetSession, _analysisSession);
             IProgress<NonSequentialTraceProgress>? progress = null;
@@ -258,11 +265,13 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                 NonSequentialTraceSessionDto session;
                 NonSequentialTraceRunResultDto response;
                 long branchIdOffset = 0;
-                using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-                using (var writer = new NonSequentialRayDatabaseWriter(
+                IReadOnlyList<NonSequentialDetectorFrame>? frames = null;
+                using (var stream = detectorOnly ? null : new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                using (var writer = stream is null ? null : new NonSequentialRayDatabaseWriter(
                     stream,
                     NonSequentialRayDatabaseHeader.Create(document, revision, request.PathFilterExpression, materials) with
                     {
+                        FormatVersion = NonSequentialRayDatabaseWriter.CurrentVersion,
                         RandomSeed = randomSeed,
                         SplittingMode = (CoreSplittingMode)(int)splitting,
                         TraceSettings = document.TraceSettings with
@@ -276,18 +285,20 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                     },
                     leaveOpen: true))
                 {
+                    using var cancellationScope = OpticalSystemDesign.Core.Services.ComputationCancellation.Push(linkedCancellation.Token);
+                    var collector = reportExecution ? new NonSequentialDetectorCollector(document, collectMoments: false) : null;
+                    var output = new SessionSink(writer, collector);
                     if (request.Command == NonSequentialTraceCommand.TraceOnly && previous is not null)
                     {
                         branchIdOffset = CopyExistingBranches(
-                            previous.RayDatabasePath,
-                            writer,
+                            previous,
+                            output,
                             linkedCancellation.Token);
                     }
 
-                    using var cancellationScope = OpticalSystemDesign.Core.Services.ComputationCancellation.Push(linkedCancellation.Token);
                     INonSequentialTraceSink sink = branchIdOffset > 0
-                        ? new OffsetTraceSink(writer, branchIdOffset)
-                        : writer;
+                        ? new OffsetTraceSink(output, branchIdOffset)
+                        : output;
                     result = new NonSequentialDocumentTracer().Trace(
                         document,
                         materials,
@@ -295,7 +306,8 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                             request.AnalysisRays ? NonSequentialTracePurpose.Analysis : NonSequentialTracePurpose.Layout,
                             request.SourceObjectId,
                             SplitFresnelRays: request.SplitFresnelRays,
-                            OutputMode: OpticalSystemDesign.Core.NonSequential.NonSequentialTraceOutputMode.RayDatabase,
+                            OutputMode: detectorOnly ? Core.NonSequential.NonSequentialTraceOutputMode.SummaryOnly
+                                : Core.NonSequential.NonSequentialTraceOutputMode.RayDatabase,
                             MaximumRetainedBranches: request.MaximumRetainedBranches,
                             PathFilterExpression: request.PathFilterExpression,
                             SplittingMode: (CoreSplittingMode)(int)splitting,
@@ -311,22 +323,27 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                         },
                         sink);
                     linkedCancellation.Token.ThrowIfCancellationRequested();
-                    writer.Complete();
-
+                    frames = collector?.Snapshot();
+                    writer?.FinishChunks();
                     timer.Stop();
-                    var priorSource = previous?.SourcePowerWatts ?? 0;
-                    var priorDetector = previous?.DetectorPowerWatts ?? 0;
-                    var priorAbsorbed = previous?.AbsorbedPowerWatts ?? 0;
-                    var priorEscaped = previous?.EscapedPowerWatts ?? 0;
-                    var priorTruncated = previous?.TruncatedPowerWatts ?? 0;
+                    var prior = previous?.DatabaseSummary;
                     var energy = result.EnergyBalance;
-                    var warnings = new List<string>();
-                    if (energy.DeclaredPowerGainWatts > 0)
-                        warnings.Add($"衍射效率表额外指定 {energy.DeclaredPowerGainWatts:G6} W 功率；这不是被动系统。");
-                    if (energy.TruncatedPowerWatts > Math.Max(1e-15, energy.SourcePowerWatts * 1e-9))
+                    var total = prior is null ? energy : new NonSequentialEnergyBalance(
+                        prior.Energy.SourcePowerWatts + energy.SourcePowerWatts,
+                        prior.Energy.DetectorPowerWatts + energy.DetectorPowerWatts,
+                        prior.Energy.AbsorbedPowerWatts + energy.AbsorbedPowerWatts,
+                        prior.Energy.EscapedPowerWatts + energy.EscapedPowerWatts,
+                        prior.Energy.TruncatedPowerWatts + energy.TruncatedPowerWatts)
                     {
-                        warnings.Add($"有 {energy.TruncatedPowerWatts:G6} W 因能量、段数或分支上限被截断。");
-                    }
+                        DeclaredPowerGainWatts = prior.Energy.DeclaredPowerGainWatts + energy.DeclaredPowerGainWatts,
+                        BelowMinimumIntensityWatts = prior.Energy.BelowMinimumIntensityWatts + energy.BelowMinimumIntensityWatts
+                    };
+                    var summary = new NonSequentialRayDatabaseSummary(passCount, output.SegmentCount, baseRandomSeed,
+                        (prior?.Elapsed ?? TimeSpan.Zero) + timer.Elapsed, Array.AsReadOnly(sourceIds.ToArray()), total,
+                        prior is not null && prior.BsdfStatistics is null ? null
+                            : MergeBsdfStatistics(prior?.BsdfStatistics, result.BsdfStatistics));
+                    writer?.Complete(summary);
+                    var warnings = TraceWarnings(total);
                     var state = warnings.Count == 0
                         ? NonSequentialTraceSessionState.Completed
                         : NonSequentialTraceSessionState.Warning;
@@ -340,26 +357,29 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                         passCount,
                         baseRandomSeed,
                         splitting,
-                        sourceIds,
-                        writer.BranchCount,
-                        writer.SegmentCount,
-                        priorSource + energy.SourcePowerWatts,
-                        priorDetector + energy.DetectorPowerWatts,
-                        priorAbsorbed + energy.AbsorbedPowerWatts,
-                        priorEscaped + energy.EscapedPowerWatts,
-                        priorTruncated + energy.TruncatedPowerWatts,
+                        summary.SourceObjectIds,
+                        output.BranchCount,
+                        output.SegmentCount,
+                        total.SourcePowerWatts,
+                        total.DetectorPowerWatts,
+                        total.AbsorbedPowerWatts,
+                        total.EscapedPowerWatts,
+                        total.TruncatedPowerWatts,
                         0,
                         0,
-                        (previous?.Elapsed ?? TimeSpan.Zero) + timer.Elapsed,
+                        summary.Elapsed,
                         targetPath,
                         ownsDatabase,
                         false,
                         request.PathFilterExpression,
                         warnings,
                         traceConfigurationFingerprint,
-                        previous is not null && previous.BsdfStatistics is null ? null
-                            : MergeBsdfStatistics(previous?.BsdfStatistics, ToBsdfStatistics(result.BsdfStatistics)))
-                        { DeclaredPowerGainWatts = (previous?.DeclaredPowerGainWatts ?? 0) + energy.DeclaredPowerGainWatts };
+                        ToBsdfStatistics(summary.BsdfStatistics))
+                    {
+                        DeclaredPowerGainWatts = total.DeclaredPowerGainWatts,
+                        DatabaseIdentity = writer?.ContentIdentity,
+                        DatabaseSummary = summary
+                    };
 
                     response = new NonSequentialTraceRunResultDto(
                         result.TotalBranchCount,
@@ -371,7 +391,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                         energy.AbsorbedPowerWatts,
                         energy.EscapedPowerWatts,
                         energy.TruncatedPowerWatts,
-                        targetPath,
+                        detectorOnly ? null : targetPath,
                         0,
                         session.Id,
                         state,
@@ -380,7 +400,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                         false,
                         warnings,
                         ToBsdfStatistics(result.BsdfStatistics)) { DeclaredPowerGainWatts = energy.DeclaredPowerGainWatts };
-                    stream.Flush(true);
+                    stream?.Flush(true);
                 }
                 var published = false;
                 lock (Gate)
@@ -390,7 +410,8 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                     {
                         throw new OperationCanceledException("文档已切换，旧非序列追迹结果不会发布。", linkedCancellation.Token);
                     }
-                    published = targetSession.TryPublish(
+                    published = detectorOnly ? targetSession.TryPublishDetectors(session, frames!, publicationGeneration)
+                        : targetSession.TryPublish(
                         session,
                         ownsDatabase,
                         publicationGeneration,
@@ -399,14 +420,14 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                             linkedCancellation.Token.ThrowIfCancellationRequested();
                             PublishFile(temporaryPath, targetPath);
                         },
-                        notifyChanged: false, stagedPath: temporaryPath);
+                        notifyChanged: false, stagedPath: temporaryPath, frames: frames);
                 }
                 if (!published)
                 {
                     throw new OperationCanceledException("非序列结果会话已更新，旧追迹结果不会发布。", linkedCancellation.Token);
                 }
                 targetSession.NotifyChanged();
-                response = response with { RayDatabaseBytes = new FileInfo(targetPath).Length };
+                if (!detectorOnly) response = response with { RayDatabaseBytes = new FileInfo(targetPath).Length };
                 return response;
             }
             finally
@@ -446,6 +467,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         }
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(stream);
+        if (reader.Summary is not null) _ = reader.GetContentIdentity(cancellationToken);
         long cacheGeneration;
         lock (_cacheGate) cacheGeneration = _cacheGeneration;
         var filter = NonSequentialPathFilter.Parse(pathFilterExpression);
@@ -615,10 +637,11 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             revision = Workspace.Revision;
             materials = Runtime.CurrentOptic.Materials.CreateSnapshot();
         }
+        var selectedSession = _analysisSession.Snapshot(document, revision, materials);
         var path = string.IsNullOrWhiteSpace(request.RayDatabasePath)
-            ? _analysisSession.SelectedPath
+            ? selectedSession?.RayDatabasePath
             : Path.GetFullPath(request.RayDatabasePath);
-        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+        if (path is null || path.Length != 0 && !File.Exists(path))
         {
             throw new InvalidOperationException("没有可用的非序列追迹结果。请先运行追迹控制。");
         }
@@ -643,43 +666,9 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             throw new ArgumentException("位置空间不能显示辐射强度；请选择像素功率、辐照度或命中数。", nameof(request));
         if (request.Space == NonSequentialDetectorSpace.Angle && request.DataType == NonSequentialDetectorDataType.IncoherentIrradiance)
             throw new ArgumentException("角度空间不能显示辐照度；请选择像素功率、辐射强度或命中数。", nameof(request));
-        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
-        using var reader = new NonSequentialRayDatabaseReader(stream);
-        cancellationToken.ThrowIfCancellationRequested();
-        if (reader.IsStale(document, materials))
-            throw new InvalidOperationException("光线数据库与当前场景或材料不一致，请重新追迹后查看探测器结果。");
-        long cacheGeneration;
-        lock (_cacheGate) cacheGeneration = _cacheGeneration;
-        var filter = NonSequentialPathFilter.Parse(request.PathFilterExpression ?? _analysisSession.SelectedFilter);
-        var detectorCacheKey = DatabaseCacheKey.Create(
-            path,
-            request.PathFilterExpression ?? _analysisSession.SelectedFilter,
-            NonSequentialSceneHasher.Compute(document, materials),
-            stream.Length,
-            reader.Header,
-            reader.BranchCount);
-        IReadOnlyList<NonSequentialDetectorFrame>? cachedFrames;
-        lock (_cacheGate)
-        {
-            cachedFrames = _detectorFrameCache is { } cached && cached.Key == detectorCacheKey
-                ? cached.Frames
-                : null;
-        }
-        var frames = cachedFrames ?? NonSequentialDetectorReconstruction.Reconstruct(
-            document,
-            reader.ReadBranches(filter),
-            cancellationToken: cancellationToken);
-        cancellationToken.ThrowIfCancellationRequested();
-        if (cachedFrames is null)
-        {
-            lock (_cacheGate)
-            {
-                if (_cacheGeneration == cacheGeneration)
-                {
-                    _detectorFrameCache = new DetectorFrameCacheEntry(detectorCacheKey, frames);
-                }
-            }
-        }
+        var sceneHash = NonSequentialSceneHasher.Compute(document, materials);
+        var filterText = request.PathFilterExpression ?? selectedSession?.FilterExpression;
+        var frames = ReadDetectorFrames(document, path, sceneHash, filterText, cancellationToken);
         var frame = frames
             .Single(item => item.DetectorId == request.DetectorId);
         if (volume is not null)
@@ -749,9 +738,8 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             >= NonSequentialDetectorDataType.CoherentPower => "W",
             _ => "W/sr"
         });
-        var selectedSession = _analysisSession.Snapshot(document, revision, materials);
         var selectedSessionIsStale = selectedSession is not null
-            && Path.GetFullPath(path).Equals(selectedSession.RayDatabasePath, StringComparison.OrdinalIgnoreCase)
+            && path.Equals(selectedSession.RayDatabasePath, StringComparison.OrdinalIgnoreCase)
             && selectedSession.IsStale;
         return new NonSequentialDetectorViewDto(
             frame.DetectorId, frame.DetectorName, frame.PixelsX, frame.PixelsY,
@@ -759,8 +747,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             request.Space == NonSequentialDetectorSpace.Position ? "mm" : "deg",
             request.Space == NonSequentialDetectorSpace.Position ? "mm" : "deg",
             valueUnit, values, xProfile, yProfile, statistics,
-            reader.IsStale(document, materials) || selectedSessionIsStale,
-            Path.GetFullPath(path))
+            selectedSessionIsStale, path)
         {
             DataType = displayType,
             PolarGrid = detector.Polar is not null,
@@ -817,14 +804,58 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         return available;
     }
 
+    internal static IReadOnlyList<string> TraceWarnings(NonSequentialEnergyBalance energy)
+    {
+        var warnings = new List<string>();
+        if (energy.DeclaredPowerGainWatts > 0)
+            warnings.Add($"衍射效率表额外指定 {energy.DeclaredPowerGainWatts:G6} W 功率；这不是被动系统。");
+        if (energy.TruncatedPowerWatts > Math.Max(1e-15, energy.SourcePowerWatts * 1e-9))
+            warnings.Add($"有 {energy.TruncatedPowerWatts:G6} W 因能量、段数或分支上限被截断。");
+        return warnings.AsReadOnly();
+    }
+
+    private IReadOnlyList<NonSequentialDetectorFrame> ReadDetectorFrames(NonSequentialDocument document,
+        string path, string sceneHash, string? filterText, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (path.Length == 0)
+            return _analysisSession.PublishedFrames(path, filterText, sceneHash, null, null)
+                ?? throw new InvalidOperationException("仅探测器结果已过期或路径筛选已改变，请清空并重新追迹。");
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+        using var reader = new NonSequentialRayDatabaseReader(stream);
+        if (!reader.Header.SceneHash.Equals(sceneHash, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("光线数据库与当前场景或材料不一致，请重新追迹后查看探测器结果。");
+        var key = DatabaseCacheKey.Create(path, filterText, sceneHash, stream.Length, reader.Header, reader.BranchCount)
+            with { ModifiedUtcTicks = File.GetLastWriteTimeUtc(stream.SafeFileHandle).Ticks, SummaryIdentity = reader.SummaryIdentity };
+        long generation;
+        lock (_cacheGate)
+        {
+            generation = _cacheGeneration;
+            if (_detectorFrameCache is { } cached && cached.Key == key) return cached.Frames;
+        }
+        var frames = _analysisSession.PublishedFrames(path, filterText, sceneHash, stream, reader)
+            ?? NonSequentialDetectorReconstruction.Reconstruct(document,
+                reader.ReadBranches(NonSequentialPathFilter.Parse(filterText)), cancellationToken: cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
+        lock (_cacheGate)
+            if (_cacheGeneration == generation) _detectorFrameCache = new DetectorFrameCacheEntry(key, frames);
+        return frames;
+    }
+
     private static long CopyExistingBranches(
-        string path,
-        NonSequentialRayDatabaseWriter writer,
+        NonSequentialTraceSessionDto previous,
+        INonSequentialTraceSink writer,
         CancellationToken cancellationToken)
     {
         long maximumBranchId = 0;
-        using var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+        using var input = new FileStream(previous.RayDatabasePath, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(input);
+        // Verify the opened snapshot, including chunk digests. The path may
+        // have been replaced since publication, even by a trace of the same scene.
+        cancellationToken.ThrowIfCancellationRequested();
+        if (previous.DatabaseSummary is null || reader.Header.SceneHash != previous.SceneHash
+            || reader.BranchCount != previous.BranchCount || reader.GetContentIdentity(cancellationToken) != previous.DatabaseIdentity)
+            throw new InvalidOperationException("上次追迹的光线数据库已被替换或改变，请执行“清空并追迹”。");
         foreach (var branch in reader.ReadBranches())
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -1063,6 +1094,21 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             uniformity);
     }
 
+    // Consume exactly the same filtered, offset branches as offline detector replay.
+    private sealed class SessionSink(NonSequentialRayDatabaseWriter? writer, NonSequentialDetectorCollector? collector)
+        : INonSequentialTraceSink
+    {
+        public long BranchCount { get; private set; }
+        public long SegmentCount { get; private set; }
+        public void OnBranch(NonSequentialRayBranch branch)
+        {
+            writer?.OnBranch(branch);
+            collector?.OnBranch(branch);
+            BranchCount++;
+            SegmentCount += branch.Segments.Count;
+        }
+    }
+
     private sealed class OffsetTraceSink : INonSequentialTraceSink
     {
         private readonly INonSequentialTraceSink _inner;
@@ -1105,6 +1151,9 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         string Filter,
         string SceneHash)
     {
+        public long ModifiedUtcTicks { get; init; }
+        public string? SummaryIdentity { get; init; }
+
         public static DatabaseCacheKey Create(
             string path,
             string? filter,

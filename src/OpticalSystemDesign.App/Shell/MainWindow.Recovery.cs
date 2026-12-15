@@ -81,7 +81,7 @@ public sealed partial class MainWindow
         Grid.SetRow(buttons, 2); content.Children.Add(buttons); dialog.Content = content;
         var chosen = await dialog.ShowDialog<DocumentRecoveryCandidate?>(this);
         if (chosen is null || !await ConfirmUnsavedChangesAsync("恢复未保存工程")) return;
-        await _recovery.RestoreAsync(chosen);
+        await OpenWorkbenchDocumentAsync("正在打开文件…", () => _recovery.RestoreAsync(chosen));
         _statusText.Text = "工程已恢复；请另存为 STAROPT 工程。原文件未被覆盖。";
     }
 }

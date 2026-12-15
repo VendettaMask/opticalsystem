@@ -1,0 +1,31 @@
+start 15:40:36 pid=54540 cores=24 runtime=10.0.8 cpu=Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+case app:ronchi:1000 15:40:36 source=1000 coherent=False polarized=True split=True
+  trace+db ms=636.27 cpu_ms=890.6 alloc_MB=212.02 gen0=10 gen2=1 end=15:40:37
+  db_MB=4.758 segments=90117 branches=18830 W=0 reported_ms=521.0
+  first ms=21.55 cpu_ms=15.6 alloc_MB=0.56 gen0=0 gen2=0 end=15:40:37
+  pixels=40000 hash=3F45D4C583025320 hit=3000 W=0.9876453552478062
+  repeat ms=3.63 cpu_ms=0.0 alloc_MB=0.50 gen0=0 gen2=0 end=15:40:37
+case app:ronchi:25000:replay 15:40:37 source=25000 coherent=False polarized=True split=True
+  trace+db ms=2892.50 cpu_ms=6468.8 alloc_MB=4752.35 gen0=311 gen2=108 end=15:40:40
+  db_MB=119.201 segments=2252944 branches=470744 W=0 reported_ms=2847.2
+  first ms=5.89 cpu_ms=15.6 alloc_MB=0.52 gen0=0 gen2=0 end=15:40:40
+  pixels=40000 hash=2A9AE1608F4D17D2 hit=75000 W=0.9876456381072383
+  repeat ms=2.42 cpu_ms=0.0 alloc_MB=0.52 gen0=0 gen2=0 end=15:40:40
+  independentReplay ms=2492.88 cpu_ms=2937.5 alloc_MB=2389.80 gen0=157 gen2=61 end=15:40:42
+  replay identical: 2A9AE1608F4D17D2
+case app:ronchi:25000:fast 15:40:42 source=25000 coherent=False polarized=True split=True
+  trace+db ms=1546.75 cpu_ms=1953.1 alloc_MB=3089.49 gen0=197 gen2=1 end=15:40:44
+  db_MB=0.000 segments=2252944 branches=470744 W=0 reported_ms=1545.5
+  first ms=1.28 cpu_ms=0.0 alloc_MB=0.48 gen0=0 gen2=0 end=15:40:44
+  pixels=40000 hash=2A9AE1608F4D17D2 hit=75000 W=0.9876456381072383
+  repeat ms=1.22 cpu_ms=0.0 alloc_MB=0.48 gen0=0 gen2=0 end=15:40:44
+case app:bulk:25000:extra 15:40:44 source=25000 coherent=False polarized=False split=False
+  trace+db ms=774.66 cpu_ms=1343.8 alloc_MB=653.63 gen0=42 gen2=8 end=15:40:45
+  db_MB=24.737 segments=342594 branches=25000 W=0.39940000000000003 reported_ms=729.9
+  first ms=1.93 cpu_ms=0.0 alloc_MB=0.17 gen0=0 gen2=0 end=15:40:45
+  pixels=625 hash=B2608F2245C21AB8 hit=9985 W=0.39940000000000037
+  repeat ms=0.91 cpu_ms=0.0 alloc_MB=0.16 gen0=0 gen2=0 end=15:40:45
+  inspect ms=348.26 cpu_ms=421.9 alloc_MB=242.88 gen0=16 gen2=6 end=15:40:45
+  page1 ms=7.19 cpu_ms=15.6 alloc_MB=4.05 gen0=0 gen2=0 end=15:40:45
+  accumulate ms=708.78 cpu_ms=1203.1 alloc_MB=1069.13 gen0=62 gen2=17 end=15:40:46
+  accum_first ms=1.09 cpu_ms=0.0 alloc_MB=0.17 gen0=0 gen2=0 end=15:40:46

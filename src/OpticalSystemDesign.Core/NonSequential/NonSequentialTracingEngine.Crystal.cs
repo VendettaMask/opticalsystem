@@ -10,10 +10,10 @@ public sealed partial class NonSequentialDocumentTracer
         HashSet<Guid> Inside, CrystalVolume? Crystal, bool Reflected, bool Suppressed);
 
     private static IEnumerable<CrystalChild> CrystalBoundary(NonSequentialDocument document, BvhNode? bvh,
-        BranchState state, SceneHit hit, MaterialRegistry materials, IMaterial incidentMaterial)
+        BranchState state, SceneHit hit, MaterialRegistry materials, IMaterial incidentMaterial, HashSet<Guid>? trackedInside)
     {
         var wavelength = state.Ray.WavelengthNanometers;
-        var next = hit.Entering ? hit.Item : SolidBeyond(document, bvh, state.Ray, hit);
+        var next = hit.Entering ? hit.Item : SolidBeyond(document, bvh, state.Ray, hit, trackedInside);
         var name = next is null ? OutsideMaterial(document, hit.Item) : SolidMaterial(next, document);
         var destination = materials.Resolve(name);
         var from = state.Crystal?.Medium ?? CrystalMedium.Isotropic(incidentMaterial.RefractiveIndex(wavelength));

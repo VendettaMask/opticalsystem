@@ -2,8 +2,10 @@ using OpticalSystemDesign.Core;
 using OpticalSystemDesign.Core.Analysis;
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Capabilities;
+using OpticalSystemDesign.Core.Coordinates;
 using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.Geometries;
+using OpticalSystemDesign.Core.Rays;
 
 namespace OpticalSystemDesign.Tests;
 
@@ -121,6 +123,52 @@ public sealed class TiltedSurfaceTests
         var surface = optic.SurfaceGroup.Items[0];
         var point = surface.CoordinateSystem.ToLocalPoint(bundle.Rays[0].Origin);
         Assert.False(surface.Geometry.DistanceToIntersection(point + new Vector3D(0, 0, 1e-8), new(0, 0, 1)).IsHit);
+    }
+
+    [Theory]
+    [InlineData(-24)]
+    [InlineData(24)]
+    public void TiltedFiniteTrainAimsThroughStopWhenGlobalZMissesTheFirstSphere(double tilt)
+    {
+        var optic = Import("""
+            MODE SEQ
+            UNIT MM
+            ENPD 2
+            FTYP 1 0 1 1 0 0 1
+            YFLN 1
+            SURF 0
+             DISZ 65
+            SURF 1
+             CURV 0.08
+             DIAM 5
+             GLAS N-BK7
+             DISZ 3
+            SURF 2
+             DISZ 5
+             DIAM 5
+            SURF 3
+             STOP
+             DIAM 4
+             DISZ 10
+            SURF 4
+            """);
+        var surfaces = optic.SurfaceGroup.Items;
+        surfaces[0].Placement = new SequentialSurfacePlacement(0, 12, 0, tilt, 0, 0, 65);
+        foreach (var surface in surfaces.Skip(1))
+            surface.Placement = new SequentialSurfacePlacement(0, 0, 0, 0, 0, 0);
+        optic.SurfaceGroup.Renumber();
+        var generator = optic.SequentialRayTracer.RayGenerator;
+        var chief = generator.GenerateGeneric(0, 0, 0, 0, .55, aimAtStop: true);
+        var axis = surfaces[0].CoordinateSystem.ToGlobalDirection(new(0, 0, 1));
+        Assert.InRange((chief.Rays.Single().Direction - axis).Length, 0, 1e-10);
+        var offAxis = generator.GenerateGeneric(0, 1, 0, 0, .55, aimAtStop: true);
+        var stopHit = optic.SequentialRayTracer.Trace(offAxis).RayHistories.Single().Single(p => p.SurfaceNumber == 3);
+        Assert.False(stopHit.Vignetted);
+        Assert.InRange((stopHit.Position - surfaces[3].CoordinateSystem.Origin).Length, 0, 1e-7);
+        var ray = offAxis.Rays.Single();
+        var behind = new RealRayBundle(new[] { ray with { Origin = ray.Origin + axis * 1e-8 } });
+        var rejected = optic.SequentialRayTracer.Trace(behind).RayHistories.Single();
+        Assert.DoesNotContain(rejected, point => point.SurfaceNumber > 0);
     }
 
     private static Optic Import(string source) => OpticalFormatCatalog.Import(source, ".zmx");

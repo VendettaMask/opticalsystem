@@ -42,7 +42,7 @@ public sealed partial class NonSequentialRayDatabaseReader
             }
             ranges[chunk] = new(minimum, maximum, minimumParent, maximumParent);
         }
-        return new(_branchIndexIdentity.Value, BranchCount, ranges);
+        return new(GetContentIdentity(cancellationToken), BranchCount, ranges);
     }
 
     public NonSequentialRayBranch? ReadBranchById(
@@ -99,14 +99,17 @@ public sealed partial class NonSequentialRayDatabaseReader
     public bool IsBranchIndexCompatible(NonSequentialBranchIndex index)
     {
         ArgumentNullException.ThrowIfNull(index);
-        return index.Identity == _branchIndexIdentity.Value && index.BranchCount == BranchCount
+        return index.Identity == GetContentIdentity() && index.BranchCount == BranchCount
             && index.Ranges.Length == _index.Count;
     }
 
-    private string ComputeBranchIndexIdentity()
+    /// <summary>Check the fixed header and all ordered chunk digests on the same open stream.</summary>
+    public string GetContentIdentity(CancellationToken cancellationToken = default)
     {
         lock (_streamGate)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (_branchIndexIdentity is not null) return _branchIndexIdentity;
             using var identity = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
             Span<byte> fileHeader = stackalloc byte[FileHeaderLength];
             _stream.Position = 0;
@@ -115,11 +118,15 @@ public sealed partial class NonSequentialRayDatabaseReader
             Span<byte> chunkHeader = stackalloc byte[ChunkHeaderLength];
             foreach (var entry in _index)
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 _stream.Position = entry.Offset;
                 ReadExactly(chunkHeader);
                 identity.AppendData(chunkHeader);
             }
-            return Convert.ToHexString(identity.GetHashAndReset());
+            var actual = Convert.ToHexString(identity.GetHashAndReset());
+            if (_expectedDataIdentity is not null && actual != _expectedDataIdentity)
+                throw new InvalidDataException("光线数据库摘要与实际文件头或分块不一致。");
+            return _branchIndexIdentity = SummaryIdentity ?? actual;
         }
     }
 }

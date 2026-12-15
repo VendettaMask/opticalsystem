@@ -106,10 +106,13 @@ public sealed partial class CameraImagingWindow
                 finally { _applyingSensor = applying; }
             }
         }
-        var ready = _application.Modes.CurrentMode == OpticalWorkbenchMode.NonSequential
-            && _application.NonSequentialAnalysis.GetCurrentSession() is { IsStale: false, State: NonSequentialTraceSessionState.Completed or NonSequentialTraceSessionState.Warning };
+        var session = _application.Modes.CurrentMode == OpticalWorkbenchMode.NonSequential
+            ? _application.NonSequentialAnalysis.GetCurrentSession() : null;
+        var ready = session is { HasRayDatabase: true, IsStale: false, State: NonSequentialTraceSessionState.Completed or NonSequentialTraceSessionState.Warning };
         ControlAvailability.Set(_nscRead, !_busy && !SceneImagingBusy && !UsingExperimentInputs && ready && _nscChoices.Length > 0,
-            UsingExperimentInputs ? "取消使用实验输入后，可读取当前 NSC 结果。" : "请先完成当前场景的非序列分析追迹。");
+            UsingExperimentInputs ? "取消使用实验输入后，可读取当前 NSC 结果。"
+            : session is { HasRayDatabase: false } ? UiLocalization.Text("仅探测器可直接查看和导出结果。追加追迹、路径分析和相机分析需要完整数据库，保存路径可留空。")
+            : "请先完成当前场景的非序列分析追迹。");
         ControlAvailability.Set(_nscDetector, !_busy && !UsingExperimentInputs, "取消使用实验输入后，可选择当前探测器。");
         ControlAvailability.Set(_nscFilter, !_busy && !UsingExperimentInputs, "取消使用实验输入后，可选择当前路径。");
         ControlAvailability.Set(_size, !IsNsc, "尺寸由冻结的 NSC 探测器决定。");

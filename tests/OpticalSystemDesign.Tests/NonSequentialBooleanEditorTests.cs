@@ -45,7 +45,11 @@ public sealed class NonSequentialBooleanEditorTests
                 Assert.True(app.Documents.Undo());Assert.Equal("A-B-C-D",Value());
                 Assert.True(app.Documents.Redo());Assert.Equal("A-B-C",Value());
                 var project=files.Path("boolean.staropt");await app.Documents.SaveAsync(project);
-                NonSequentialGaussianScatteringTests.RejectDowngrade(project,51);await app.Documents.OpenAsync(project);Tick();
+                // The imported mount disables bulk absorption, which is independent of the v51 geometry.
+                Assert.False(app.NonSequential.GetDocument().TraceSettings.ApplyBulkAbsorption);
+                NonSequentialGaussianScatteringTests.RejectDowngrade(project, 62);
+                await app.Documents.OpenAsync(project);Tick();
+                Assert.False(app.NonSequential.GetDocument().TraceSettings.ApplyBulkAbsorption);
                 Assert.Equal("A-B-C",Value());editor.SelectObjects([item.Id]);Tick();
                 var scene=await app.Visualization.BuildSceneAsync(Dto.SceneDimension.ThreeDimensional);
                 var surface=scene.ThreeDimensional!.Surfaces.Single(s=>s.SurfaceNumber==item.ObjectNumber);

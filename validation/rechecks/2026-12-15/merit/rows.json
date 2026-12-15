@@ -1,0 +1,292 @@
+{
+  "coreSha256": "A46D62F25257A050A4DEA6559B068F827DDDE1B0464461048135BE0ECFC05FCC",
+  "cases": {
+    "Miscellaneous/Freeform optimization.zmx": {
+      "sourceSha256": "145650FFA8C0178892F8E7097E3C74C9656150B7387FD4EFBAB7F05829025ACF",
+      "exportIdentical": true,
+      "result": {
+        "Rows": [
+          {
+            "Number": 1,
+            "Line": 797,
+            "Keyword": "BLNK",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Comment",
+            "Detail": "clear the detector"
+          },
+          {
+            "Number": 2,
+            "Line": 798,
+            "Keyword": "NSDD",
+            "Value": 0.0,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Evaluated",
+            "Detail": "清空本次评价的全部探测器。"
+          },
+          {
+            "Number": 3,
+            "Line": 799,
+            "Keyword": "BLNK",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Comment",
+            "Detail": "trace the rays"
+          },
+          {
+            "Number": 4,
+            "Line": 800,
+            "Keyword": "NSTR",
+            "Value": 0.0,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Evaluated",
+            "Detail": "光源 2，100000 条分析光线。IgEr=1，追迹失败时停止求值。"
+          },
+          {
+            "Number": 5,
+            "Line": 801,
+            "Keyword": "BLNK",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Comment",
+            "Detail": "DESIRED OPTICAL PERFORMANCE:"
+          },
+          {
+            "Number": 6,
+            "Line": 802,
+            "Keyword": "BLNK",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Comment",
+            "Detail": "get minimum RMS angular radius (best collimation)"
+          },
+          {
+            "Number": 7,
+            "Line": 803,
+            "Keyword": "NSDD",
+            "Value": 48.617437337251545,
+            "Target": 0.0,
+            "Weight": 1.0,
+            "Unit": "°",
+            "Status": "Evaluated",
+            "Detail": "按单位立体角通量加权的像元角度 RMS 半径。"
+          },
+          {
+            "Number": 8,
+            "Line": 804,
+            "Keyword": "BLNK",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Comment",
+            "Detail": "get maximum power on the detector"
+          },
+          {
+            "Number": 9,
+            "Line": 805,
+            "Keyword": "NSDD",
+            "Value": 0.9906103973708158,
+            "Target": 1.0,
+            "Weight": 0.0,
+            "Unit": "lm",
+            "Status": "Evaluated",
+            "Detail": "位置域总通量。"
+          },
+          {
+            "Number": 10,
+            "Line": 806,
+            "Keyword": "RECI",
+            "Value": 1.009478602944311,
+            "Target": 0.0,
+            "Weight": 10.0,
+            "Unit": "1/lm",
+            "Status": "Evaluated",
+            "Detail": "第 9 行的倒数。"
+          },
+          {
+            "Number": 11,
+            "Line": 807,
+            "Keyword": "BLNK",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Comment",
+            "Detail": "CONSTRAINTS:"
+          },
+          {
+            "Number": 12,
+            "Line": 808,
+            "Keyword": "BLNK",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Comment",
+            "Detail": "Maximum z-length of lightpipe <50 mm"
+          },
+          {
+            "Number": 13,
+            "Line": 809,
+            "Keyword": "FREZ",
+            "Value": 50.0,
+            "Target": 50.0,
+            "Weight": 1.0,
+            "Unit": "mm",
+            "Status": "Evaluated",
+            "Detail": "对象 3，约束前 40，模式 3。"
+          },
+          {
+            "Number": 14,
+            "Line": 810,
+            "Keyword": "BLNK",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Comment",
+            "Detail": "Maximum y-height <20 mm"
+          },
+          {
+            "Number": 15,
+            "Line": 811,
+            "Keyword": "FREZ",
+            "Value": 20.0,
+            "Target": 20.0,
+            "Weight": 1.0,
+            "Unit": "mm",
+            "Status": "Evaluated",
+            "Detail": "对象 3，约束前 2，模式 3。"
+          },
+          {
+            "Number": 16,
+            "Line": 812,
+            "Keyword": "BLNK",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Comment",
+            "Detail": "Minimum y-height >2 mm"
+          },
+          {
+            "Number": 17,
+            "Line": 813,
+            "Keyword": "FREZ",
+            "Value": 2.0,
+            "Target": 2.0,
+            "Weight": 1.0,
+            "Unit": "mm",
+            "Status": "Evaluated",
+            "Detail": "对象 3，约束前 2，模式 2。"
+          }
+        ],
+        "TraceCount": 1,
+        "Complete": true
+      },
+      "sourceRays": 100000,
+      "segments": 829694,
+      "powerWatts": 0.019626268677961314
+    },
+    "LightningTrace/Lightning Trace Optimization Demonstration.ZMX": {
+      "sourceSha256": "A6E1E21C226625C859F11F5C34C4E3934C55799F6981E675D87926035AAF8839",
+      "exportIdentical": true,
+      "result": {
+        "Rows": [
+          {
+            "Number": 1,
+            "Line": 526,
+            "Keyword": "DMFS",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Comment",
+            "Detail": "默认评价函数标记"
+          },
+          {
+            "Number": 2,
+            "Line": 527,
+            "Keyword": "BLNK",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Comment",
+            "Detail": "Non-sequential merit function: Spot Radius"
+          },
+          {
+            "Number": 3,
+            "Line": 528,
+            "Keyword": "NSDD",
+            "Value": 0.0,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Evaluated",
+            "Detail": "清空本次评价的全部探测器。"
+          },
+          {
+            "Number": 4,
+            "Line": 529,
+            "Keyword": "NSLT",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Unsupported",
+            "Detail": "尚未实现 LightningTrace，后续探测器读数不可用。"
+          },
+          {
+            "Number": 5,
+            "Line": 530,
+            "Keyword": "NSDD",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 0.0,
+            "Unit": "",
+            "Status": "Blocked",
+            "Detail": "此前没有成功的探测器追迹。"
+          },
+          {
+            "Number": 6,
+            "Line": 531,
+            "Keyword": "OPGT",
+            "Value": null,
+            "Target": 1000.0,
+            "Weight": 1.0,
+            "Unit": "",
+            "Status": "Blocked",
+            "Detail": "依赖的第 5 行没有可用数值。"
+          },
+          {
+            "Number": 7,
+            "Line": 532,
+            "Keyword": "NSDD",
+            "Value": null,
+            "Target": 0.0,
+            "Weight": 1.0,
+            "Unit": "",
+            "Status": "Blocked",
+            "Detail": "此前没有成功的探测器追迹。"
+          }
+        ],
+        "TraceCount": 0,
+        "Complete": false
+      }
+    }
+  }
+}

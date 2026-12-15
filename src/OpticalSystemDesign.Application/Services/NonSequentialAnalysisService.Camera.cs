@@ -9,13 +9,13 @@ namespace OpticalSystemDesign.Application.Services;
 
 internal sealed partial class NonSequentialAnalysisService
 {
-    private static Contracts.NonSequentialBsdfStatistics? ToBsdfStatistics(Core.NonSequential.NonSequentialBsdfStatistics? s) =>
+    internal static Contracts.NonSequentialBsdfStatistics? ToBsdfStatistics(Core.NonSequential.NonSequentialBsdfStatistics? s) =>
         s is null ? null : new(s.SampleCount, s.IncomingPowerWatts, s.ReflectedPowerWatts, s.AbsorbedPowerWatts,
             s.CosineSum, s.CosineSquaredSum, s.MinimumPdf, s.MaximumPdf, s.TransmittedPowerWatts, s.ReflectionSampleCount, s.TransmissionSampleCount,
             s.MaterialAxisSampleCount, s.MaterialDirectionXSum, s.MaterialDirectionYSum);
 
-    private static Contracts.NonSequentialBsdfStatistics? MergeBsdfStatistics(Contracts.NonSequentialBsdfStatistics? a,
-        Contracts.NonSequentialBsdfStatistics? b) => a is null ? b : b is null ? a : new(
+    private static Core.NonSequential.NonSequentialBsdfStatistics? MergeBsdfStatistics(Core.NonSequential.NonSequentialBsdfStatistics? a,
+        Core.NonSequential.NonSequentialBsdfStatistics? b) => a is null ? b : b is null ? a : new(
             checked(a.SampleCount + b.SampleCount), a.IncomingPowerWatts + b.IncomingPowerWatts,
             a.ReflectedPowerWatts + b.ReflectedPowerWatts, a.AbsorbedPowerWatts + b.AbsorbedPowerWatts,
             a.CosineSum + b.CosineSum, a.CosineSquaredSum + b.CosineSquaredSum,
@@ -32,6 +32,7 @@ internal sealed partial class NonSequentialAnalysisService
         lock (Gate)
         {
             session = GetCurrentSession() ?? throw new InvalidOperationException("请先完成非序列分析追迹，再读取探测器。");
+            if (!session.HasRayDatabase) throw new InvalidOperationException("相机分析需要完整光路，请关闭“仅探测器”后清空并追迹。");
             if (session.IsStale || session.State is not (NonSequentialTraceSessionState.Completed or NonSequentialTraceSessionState.Warning))
                 throw new InvalidOperationException("非序列分析结果已过期或未完成，请重新追迹。");
             document = Runtime.CurrentNonSequentialDocument.Clone();
@@ -47,7 +48,8 @@ internal sealed partial class NonSequentialAnalysisService
                 using var reader = new NonSequentialRayDatabaseReader(stream);
                 if (reader.Header.SceneHash != session.SceneHash || reader.Header.SourceRevision != session.SourceRevision
                     || reader.Header.CreatedUtc != expectedHeader.CreatedUtc || reader.Header.RandomSeed != expectedHeader.RandomSeed
-                    || reader.Header.SplittingMode != expectedHeader.SplittingMode || reader.BranchCount != session.BranchCount)
+                    || reader.Header.SplittingMode != expectedHeader.SplittingMode || reader.BranchCount != session.BranchCount
+                    || session.DatabaseIdentity is not null && reader.GetContentIdentity(linked.Token) != session.DatabaseIdentity)
                     throw new InvalidDataException("非序列数据库与已选分析会话身份不一致。");
                 var item = document.Objects.SingleOrDefault(o => o.Id == detectorId && o.Enabled && o.Kind == CoreKind.DetectorRectangle)
                     ?? throw new InvalidOperationException("请选择已启用的矩形探测器。");
@@ -79,7 +81,8 @@ internal sealed partial class NonSequentialAnalysisService
                     document.Objects.Any(o => o.Enabled && o.SurfaceBsdf is not null)
                         ? Array.AsReadOnly(document.Objects.Select((o, i) => (o, i)).Where(t => t.o.Enabled && t.o.SurfaceBsdf is not null)
                             .Select(t => CaptureBsdf(document, t.o, t.i + 1)).ToArray()) : null,
-                    reader.Header.SurfaceBsdfProtocol, session.BsdfStatistics);
+                    reader.Header.SurfaceBsdfProtocol, session.BsdfStatistics)
+                    { TracePassCountUnknown = !session.HasTraceSummary };
                 linked.Token.ThrowIfCancellationRequested();
                 lock (Gate)
                 {

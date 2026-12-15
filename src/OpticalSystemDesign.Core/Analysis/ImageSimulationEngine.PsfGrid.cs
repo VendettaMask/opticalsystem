@@ -6,7 +6,7 @@ public static partial class ImageSimulationEngine
 {
     internal static RgbImage RenderPsfGrid(Optic optic, ImageSimulationConfig config)
     {
-        var configuredPitch = ConfiguredPitch(optic, config);
+        _ = ConfiguredPitch(optic, config);
         var sourceWidth = config.SourceImage?.Width ?? config.ImageWidth;
         var sourceHeight = config.SourceImage?.Height ?? config.ImageHeight;
         var dimensions = AnalysisResourceLimits.ResolveImageSimulationDimensions(sourceWidth, sourceHeight, config);
@@ -22,9 +22,8 @@ public static partial class ImageSimulationEngine
         var (halfX, halfY) = ResolveNormalizedFieldExtent(working, config.FieldHeight, activeWidth, activeHeight);
         // PSFs live on the modified source lattice; detector pitch belongs to
         // the subsequent resampling, not this convolution diagnostic.
-        var pitch = optic.ImageSpaceAfocal && configuredPitch > 0 ? configuredPitch :
-            EstimateDetectorPixelPitch(working, ResolveReferenceWavelength(working, config), halfX, halfY,
-                activeWidth, activeHeight, fieldCenter.X, fieldCenter.Y);
+        var pitch = EstimateDetectorPixelPitch(working, ResolveReferenceWavelength(working, config), halfX, halfY,
+            activeWidth, activeHeight, fieldCenter.X, fieldCenter.Y);
         var rows = config.PsfGridRows;
         var cols = config.PsfGridColumns;
         // Place kernels on the same pixel pitch as the image. The field cells are
@@ -32,8 +31,6 @@ public static partial class ImageSimulationEngine
         var width = dimensions.PreparedWidth;
         var height = dimensions.PreparedHeight;
         var raster = new double[config.WavelengthsMicrometers.Count, height, width];
-        var cellWidth = activeWidth / cols;
-        var cellHeight = activeHeight / rows;
         var localPeak = optic.ImageSpaceAfocal && NormalizeAberrationMode(config.AberrationMode) == "Geometric";
         double peak = 0;
         for (var channel = 0; channel < raster.GetLength(0); channel++)
@@ -59,9 +56,9 @@ public static partial class ImageSimulationEngine
                         kernelPeak = Math.Max(kernelPeak, samples[field, bin]);
                 if (kernelPeak <= 0) continue;
                 var power = (weights?[field / cols, field % cols] ?? 1) / kernelPeak;
-                var startX = config.Padding + (2 * (field % cols) + 1) * cellWidth / 2
+                var startX = config.Padding + PsfFieldCenter(field % cols, cols, activeWidth)
                     - PsfCenterColumn(config.PsfSize, optic.ImageSpaceAfocal);
-                var startY = height - config.Padding - (2 * (rows - 1 - field / cols) + 1) * cellHeight / 2
+                var startY = config.Padding + PsfFieldCenter(field / cols, rows, activeHeight, fromBottom: true)
                     - (config.PsfSize - 1) / 2;
                 for (var y = Math.Max(0, -startY); y < Math.Min(config.PsfSize, height - startY); y++)
                     for (var x = Math.Max(0, -startX); x < Math.Min(config.PsfSize, width - startX); x++)
@@ -73,12 +70,57 @@ public static partial class ImageSimulationEngine
                     }
             }
         }
+        if (width != dimensions.OutputWidth || height != dimensions.OutputHeight)
+            raster = ResamplePsfDisplay(raster, dimensions.OutputHeight, dimensions.OutputWidth, out peak);
         if (peak > 0)
             for (var c = 0; c < raster.GetLength(0); c++)
                 for (var y = 0; y < raster.GetLength(1); y++)
                     for (var x = 0; x < raster.GetLength(2); x++)
                         raster[c, y, x] /= peak;
-        return new RgbImage(width == dimensions.OutputWidth && height == dimensions.OutputHeight
-            ? raster : ResizeRgb(raster, dimensions.OutputHeight, dimensions.OutputWidth));
+        return new RgbImage(raster);
+    }
+
+    private static int PsfFieldCenter(int index, int count, int length, bool fromBottom = false)
+    {
+        // Keep the whole-cell origin and the subpixel-grid fallback. For a
+        // fractional pitch, anchor the centre field on the lower detector
+        // pixel (bitmap rows run downwards) and round each offset independently.
+        if (length <= count || length % count == 0) return (2 * index + 1) * length / (2 * count);
+        int centre = fromBottom ? length / 2 : (length - 1) / 2;
+        double offset = (2 * index + 1 - count) * (double)length / (2 * count);
+        return centre + (int)Math.Round(offset, MidpointRounding.AwayFromZero);
+    }
+
+    // A point-like PSF can fall between all nearest-neighbour samples on a
+    // coarser display. Integrate overlapping cells of the diagnostic only,
+    // using integer endpoints in a unit common to the two pixel grids.
+    internal static double[,,] ResamplePsfDisplay(double[,,] source, int height, int width, out double peak)
+    {
+        int h = source.GetLength(1), w = source.GetLength(2);
+        var output = new double[source.GetLength(0), height, width];
+        peak = 0;
+        for (int c = 0; c < source.GetLength(0); c++)
+        for (int row = 0; row < height; row++)
+        {
+            ComputationCancellation.ThrowIfCancellationRequested();
+            int top = row * h, bottom = top + h;
+            for (int col = 0; col < width; col++)
+            {
+                int left = col * w, right = left + w;
+                double sum = 0;
+                for (int y = top / height; y * height < bottom; y++)
+                {
+                    int dy = Math.Min(bottom, (y + 1) * height) - Math.Max(top, y * height);
+                    for (int x = left / width; x * width < right; x++)
+                    {
+                        int dx = Math.Min(right, (x + 1) * width) - Math.Max(left, x * width);
+                        sum += source[c, y, x] * dx * dy;
+                    }
+                }
+                output[c, row, col] = sum / (w * h);
+                peak = Math.Max(peak, output[c, row, col]);
+            }
+        }
+        return output;
     }
 }

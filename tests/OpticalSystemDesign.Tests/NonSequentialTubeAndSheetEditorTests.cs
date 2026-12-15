@@ -42,7 +42,8 @@ public sealed class NonSequentialTubeAndSheetEditorTests
                 Assert.True(app.Documents.Redo());Select(source.Id);Capture("tube");
                 Select(sheet.Id);Assert.Equal("5",Field("radius").Text);Assert.Equal("-1",Field("conic").Text);
                 Field("radius").Text="8";Apply();Assert.Equal(8,((Dto.CylindricalSurfaceParameters)app.NonSequential.GetDocument().Objects[1].Parameters).Surface.Radius);
-                var path=files.Path("controls.staropt");await app.Documents.SaveAsync(path);NonSequentialGaussianScatteringTests.RejectDowngrade(path,53);
+                var path=files.Path("controls.staropt");await app.Documents.SaveAsync(path);
+                NonSequentialGaussianScatteringTests.RejectDowngrade(path, 62);
                 await app.Documents.OpenAsync(path);Tick();Select(sheet.Id);Assert.Equal("8",Field("radius").Text);Capture("sheet");
                 var scene=await app.Visualization.BuildSceneAsync(Dto.SceneDimension.ThreeDimensional);Assert.NotNull(scene.ThreeDimensional);
                 Assert.Contains(scene.ThreeDimensional!.Surfaces,s=>s.SurfaceNumber==2);

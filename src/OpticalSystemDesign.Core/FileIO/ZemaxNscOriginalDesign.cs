@@ -12,6 +12,8 @@ public sealed class ZemaxNscOriginalDesign
     public string Sha256 { get; }
     [JsonIgnore] public bool HasDormantCoatings { get; }
     [JsonIgnore] public IReadOnlyList<ZemaxNscRecord> MeritFunction { get; }
+    internal string LensUnit { get; }
+    internal string SourceUnit { get; }
 
     public Task ExportOriginalAsync(string path, CancellationToken cancellationToken = default) =>
         BoundedFile.WriteAllBytesAtomicAsync(path, Convert.FromBase64String(OriginalFileBase64),
@@ -32,6 +34,9 @@ public sealed class ZemaxNscOriginalDesign
             default, recordsOnly: true);
         if (records.Mode != "NSC") throw new InvalidDataException("设计快照不是纯非序列文件。");
         MeritFunction = Array.AsReadOnly(ZemaxNonSequentialReader.MeritRows(records.Records));
+        var units = records.Records.FirstOrDefault(r => r.Keyword == "UNIT")?.Values;
+        LensUnit = units?.FirstOrDefault()?.ToUpperInvariant() ?? "MM";
+        SourceUnit = units?.ElementAtOrDefault(2)?.ToUpperInvariant() ?? "W";
         // Derive this guard from the actual source, never from a user-editable cached Boolean.
         HasDormantCoatings = records.Records.Any(r => r.Keyword == "NSCS" && r.Values is ["1", _, "AR"]);
     }

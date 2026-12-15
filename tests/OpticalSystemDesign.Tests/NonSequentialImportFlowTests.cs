@@ -19,6 +19,7 @@ public sealed class NonSequentialImportFlowTests
 {
     [Theory]
     [InlineData("autoOpen", false)]
+    [InlineData("openUnsupported", false)]
     [InlineData("editor", false)]
     [InlineData("editor", true)]
     [InlineData("ImportZemaxAsync", false)]
@@ -32,7 +33,7 @@ public sealed class NonSequentialImportFlowTests
         {
             using var files = new CameraSensorFileTests.TemporaryFiles();
             using var app = WorkbenchApplication.Create();
-            var autoOpen = entry == "autoOpen";
+            var autoOpen = entry is "autoOpen" or "openUnsupported";
             if (!autoOpen)
             {
                 app.Modes.SwitchTo(OpticalWorkbenchMode.NonSequential);
@@ -52,6 +53,11 @@ public sealed class NonSequentialImportFlowTests
                 var file = DispatchProxy.Create<IStorageFile, AnalysisImageExportTests.StorageProxy>();
                 var source = autoOpen ? NonSequentialExampleCatalog.Examples.Single(e => e.Name == "Extraordinary dispersion").FilePath
                     : NonSequentialColorFringesTests.Source;
+                if (entry == "openUnsupported")
+                {
+                    source = files.Path("unknown.zmx");
+                    await File.WriteAllTextAsync(source, NonSequentialSourceDocumentTests.UnsupportedSource);
+                }
                 ((AnalysisImageExportTests.StorageProxy)(object)file).Handler = method => method.Name == "get_Path" ? new Uri(source) : null;
                 var provider = DispatchProxy.Create<IStorageProvider, AnalysisImageExportTests.StorageProxy>();
                 var pickerCalls = 0;
@@ -77,10 +83,22 @@ public sealed class NonSequentialImportFlowTests
                 if (autoOpen)
                 {
                     Assert.Equal(OpticalWorkbenchMode.NonSequential, app.Modes.CurrentMode);
-                    Assert.Equal(4, app.NonSequential.GetDocument().ZemaxSource!.Design.Objects.Count);
-                    for (var i = 0; i < 100 && !owner.GetVisualDescendants().OfType<DataGrid>().Any(g => g.Name == "nsc-source-objects"); i++)
+                    var document = app.NonSequential.GetDocument();
+                    var sourceOnly = entry == "openUnsupported";
+                    if (sourceOnly)
+                        Assert.Single(Assert.IsType<ZemaxNscSource>(document.ZemaxSource).Design.Objects);
+                    else
+                    {
+                        Assert.Null(document.ZemaxSource);
+                        Assert.Equal(4, document.Objects.Count);
+                        Assert.Contains(document.Objects, o => o.Parameters.Waveplate is { SplitEigenmodes: true });
+                    }
+                    bool PanelReady() => sourceOnly
+                        ? owner.GetVisualDescendants().OfType<DataGrid>().Any(g => g.Name == "nsc-source-objects")
+                        : owner.GetVisualDescendants().OfType<NonSequentialObjectEditorPanel>().Any();
+                    for (var i = 0; i < 100 && !PanelReady(); i++)
                     { await Task.Delay(10); Dispatcher.UIThread.RunJobs(); owner.UpdateLayout(); }
-                    Assert.Contains(owner.GetVisualDescendants().OfType<DataGrid>(), grid => grid.Name == "nsc-source-objects");
+                    Assert.True(PanelReady());
                 }
                 else Assert.Equal(cancel ? 1 : 5, app.NonSequential.GetDocument().Objects.Count);
                 if (cancel) Assert.Equal(original, app.Documents.GetRecoveryState());

@@ -52,7 +52,10 @@ public static partial class ImageSimulationEngine
             throw new ArgumentException("The sampled PSF grid, source and guard band must have valid dimensions.");
         AnalysisResourceLimits.ValidateSampledPsfWork(width, height, size, rows, columns);
         var masses = new double[samples.GetLength(0)];
-        var taps = new List<int>();
+        // Half-open runs of nonzero taps, in the original row-major order.
+        // A gap is skipped only when it is dark at every sampled field.
+        var runs = new List<(int Row, int First, int End)>();
+        int occupiedCount = 0, first = -1;
         for (var tap = 0; tap < samples.GetLength(1); tap++)
         {
             ComputationCancellation.ThrowIfCancellationRequested();
@@ -64,7 +67,17 @@ public static partial class ImageSimulationEngine
                 masses[field] += value;
                 occupied |= value > 0;
             }
-            if (occupied) taps.Add(tap);
+            int column = tap % size;
+            if (occupied)
+            {
+                occupiedCount++;
+                if (first < 0) first = column;
+            }
+            if (first >= 0 && (!occupied || column == size - 1))
+            {
+                runs.Add((tap / size, first, occupied ? size : column));
+                first = -1;
+            }
         }
         if (masses.Any(m => !double.IsFinite(m) || m <= 0)) throw InvalidIntensityPsf();
         var anchorX = PsfCenterColumn(size, angularRaster);
@@ -74,7 +87,7 @@ public static partial class ImageSimulationEngine
         int resultWidth = width + 2 * halo, resultHeight = height + 2 * halo;
         using var progress = ComputationProgress.BeginPhase(ComputationStage.Convolution, height);
         if (AnalysisGpuSession.Current is { } gpu && size * size <= 4096
-            && taps.Count * 4 >= size * size && HasDenseConvolutionWork(source, taps.Count * 4))
+            && occupiedCount * 4 >= size * size && HasDenseConvolutionWork(source, occupiedCount * 4))
         {
             var bytes = sizeof(double) * (4L * resultWidth * resultHeight + samples.LongLength + masses.Length);
             PsfIntensityConvolutionResult? accelerated = null;
@@ -89,8 +102,6 @@ public static partial class ImageSimulationEngine
         var result = new double[resultHeight, resultWidth];
         var activeWidth = width - 2 * padding;
         var activeHeight = height - 2 * padding;
-        var fieldIndices = new int[4];
-        var weights = new double[4];
         for (var y = 0; y < height; y++)
         {
             ComputationCancellation.ThrowIfCancellationRequested();
@@ -109,23 +120,27 @@ public static partial class ImageSimulationEngine
                 var left = Math.Min((int)u, Math.Max(0, columns - 2));
                 var right = Math.Min(left + 1, columns - 1);
                 var fx = u - left;
-                fieldIndices[0] = top * columns + left; fieldIndices[1] = top * columns + right;
-                fieldIndices[2] = bottom * columns + left; fieldIndices[3] = bottom * columns + right;
-                weights[0] = (1 - fx) * (1 - fy); weights[1] = fx * (1 - fy);
-                weights[2] = (1 - fx) * fy; weights[3] = fx * fy;
+                int a = top * columns + left, b = top * columns + right;
+                int c = bottom * columns + left, d = bottom * columns + right;
+                double wa = (1 - fx) * (1 - fy), wb = fx * (1 - fy);
+                double wc = (1 - fx) * fy, wd = fx * fy;
                 // Normalize the complete physical kernel before finite-window
                 // losses. Interpolation is linear, so its mass needs four values,
                 // not an additional reconstruction of every kernel tap.
-                double mass = 0;
-                for (var k = 0; k < 4; k++) mass += weights[k] * masses[fieldIndices[k]];
-                foreach (var tap in taps)
+                double mass = wa * masses[a] + wb * masses[b] + wc * masses[c] + wd * masses[d];
+                int originX = x + halo - anchorX, originY = y + halo - (size - 1) / 2;
+                foreach (var run in runs)
                 {
-                    double value = 0;
-                    for (var k = 0; k < 4; k++) value += weights[k] * samples[fieldIndices[k], tap];
-                    var targetX = x + halo + tap % size - anchorX;
-                    var targetY = y + halo + tap / size - (size - 1) / 2;
-                    if ((uint)targetX < (uint)resultWidth && (uint)targetY < (uint)resultHeight)
-                        result[targetY, targetX] += power * (value / mass);
+                    int targetY = originY + run.Row;
+                    if ((uint)targetY >= (uint)resultHeight) continue;
+                    int end = Math.Min(run.End, resultWidth - originX);
+                    for (int dx = Math.Max(run.First, -originX); dx < end; dx++)
+                    {
+                        int tap = run.Row * size + dx;
+                        double value = wa * samples[a, tap] + wb * samples[b, tap]
+                            + wc * samples[c, tap] + wd * samples[d, tap];
+                        result[targetY, originX + dx] += power * (value / mass);
+                    }
                 }
             }
             progress.CompleteOne();

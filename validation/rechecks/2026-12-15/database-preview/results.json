@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-15",
+  "configuration": "Release net10.0",
+  "sha256": {
+    "OpticalSystemDesign.Core.dll": "de64407aa8f3cdf22163af9d552a18ed2c0532a2411304bed0543f84cac86157",
+    "OpticalSystemDesign.Application.dll": "f785d4469dfaab4b5163a5875e7f6d3e71434e575bda62ecb4b4dd75e02a7b1a",
+    "OpticalSystemDesign.App.dll": "e9ff61542ed80b59fca912098954e103191a99ed901af9c27a93e77327ff4094",
+    "OpticalSystemDesign.Tests.dll": "02740b24abc55de9eabd14dbbbd2c1b0a9b134e7133557f9d96bb5d4c6ecf18d"
+  },
+  "samples": 95,
+  "windows": 464,
+  "launcher": "Run-OpticalSystemDesign.cmd --check",
+  "runs": [
+    {
+      "name": "review-release-data",
+      "filters": [
+        "NonSequentialBranchPowerTests",
+        "NonSequentialBranchPowerWindowTests",
+        "NonSequentialStrayLightTests",
+        "NonSequentialPolarizationTests",
+        "NonSequentialTemporalCoherenceTests",
+        "NonSequentialHuygensPsfTests",
+        "PriorityDataSafetyTests",
+        "CameraBsdfChainTests",
+        "CameraNonSequentialServiceTests",
+        "FullReliabilityServiceTests",
+        "NonSequentialDatabaseIntegrityTests",
+        "BuiltInImageSimulationTests",
+        "ImageFileRepairTests",
+        "ImageSimulationSamplingTests",
+        "ImageSimulationOffersMultipleSelectableSourceImages",
+        "ImageSimulationSourcePatternsProduceValidRgbImages",
+        "FormalImageDoesNotDependOnTheRetainedEigenDiagnosticRank",
+        "ImageSimulationFullPsfTests",
+        "NonSequentialPowerComparisonTests",
+        "NonSequentialFreeformZEditorTests",
+        "NonSequentialBooleanEditorTests",
+        "NonSequentialRingArrayEditorTests",
+        "NonSequentialColorFringesTests.OriginalColorFringesMapsFullObjectsPickupsCrystalDispersionAndExplicitSpectrum"
+      ],
+      "environment": "OPTICAL_SYSTEM_DESIGN_GPU_VALIDATION=1",
+      "passed": 258,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "review-release-ui",
+      "filters": [
+        "NonSequentialInspectorLayoutTests",
+        "NonSequentialObjectInspectorCoverageTests",
+        "NonSequentialSceneSettingsTests",
+        "NonSequentialSceneSettingsServiceTests"
+      ],
+      "environment": "",
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "review-release-workspace",
+      "filters": [
+        "ImageCosineIlluminationTests",
+        "WorkspaceSessionTests",
+        "NonSequentialSceneWorkspaceTests",
+        "NonSequentialSceneSettingsDockTests",
+        "NonSequentialImportRepairTests",
+        "NonSequentialImportFlowTests",
+        "NonSequentialImportAssetSpectrumTests",
+        "NonSequentialHuygensPsfEditorTests",
+        "NonSequentialTemporalCoherenceEditorTests",
+        "NonSequentialCompletePictureEditorTests",
+        "NonSequentialCrystalEditorTests",
+        "NonSequentialLensletImportTests"
+      ],
+      "environment": "",
+      "passed": 111,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "review-release-imaging",
+      "filters": [
+        "LocalUiCatalogTests.BundledCatalogHasCompleteLanguagesAndPreservesSlotsNumbersUnitsLinksAndFormulas",
+        "NonSequentialExecutionTests",
+        "NonSequentialExecutionWindowTests",
+        "AngularSourceLatticeTests",
+        "SequentialExampleWorkspaceTests.PsfGridUsesTheSampledKernelsWithoutAnInputBitmap",
+        "ImageCoordinateReferenceRepairTests",
+        "ImagePsfSafetyRepairTests",
+        "ImageSimulationRepairTests",
+        "AngularBoundaryFootprintTests",
+        "AngularGeometricPsfTests"
+      ],
+      "environment": "",
+      "passed": 179,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "review-release-viewer",
+      "filters": [
+        "ViewerImageExportTests"
+      ],
+      "environment": "OPTICAL_SYSTEM_DESIGN_VIEWER_EXPORT_CAPTURE_DIR=<temporary viewer capture directory>",
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "review-release-plot",
+      "filters": [
+        "AnalysisImageExportTests"
+      ],
+      "environment": "OPTICAL_SYSTEM_DESIGN_ANALYSIS_EXPORT_CAPTURE_DIR=<temporary plot capture directory>",
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "review-release-strict",
+      "filters": [
+        "NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly",
+        "NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower"
+      ],
+      "environment": "",
+      "passed": 1,
+      "failed": 2,
+      "skipped": 0
+    }
+  ],
+  "total": 639,
+  "uniqueResults": {
+    "Passed": 637,
+    "Failed": 2,
+    "Skipped": 0
+  },
+  "earlierReview": {
+    "cases": 250,
+    "repeatedAndPassed": 250,
+    "previouslyFailed": 19,
+    "nowPassed": 19
+  },
+  "failed": [
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True)",
+      "firstLine": "Assert.All() Failure: 8 out of 20 items in the collection did not pass.",
+      "differences": [
+        "[4]:  Item:  Tuple (2, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)",
+        "[5]:  Item:  Tuple (2, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)",
+        "[8]:  Item:  Tuple (4, 0, 1.9138024498488448E-12, 1.9138024498488448E-12)",
+        "[9]:  Item:  Tuple (4, 3, 1.9138024498488448E-12, 4.7845061246221121E-13)",
+        "[12]: Item:  Tuple (6, 0, 1.2501111257279263E-12, 1.2501111257279263E-12)",
+        "[13]: Item:  Tuple (6, 3, 1.2501111257279263E-12, 3.1252778143198157E-13)",
+        "[16]: Item:  Tuple (8, 0, 1.2264633753034104E-12, 1.2264633753034104E-12)",
+        "[17]: Item:  Tuple (8, 3, 1.2264633753034104E-12, 3.0661584382585261E-13)"
+      ]
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower",
+      "firstLine": "Assert.All() Failure: 3 out of 5 items in the collection did not pass.",
+      "differences": [
+        "[2]: Item:  2.138400567730514E-12",
+        "[3]: Item:  2.1724844145865063E-12",
+        "[4]: Item:  1.9966250874858815E-12"
+      ]
+    }
+  ],
+  "byClass": {
+    "AnalysisGuiContractTests": 1,
+    "AnalysisImageExportTests": 25,
+    "AngularBoundaryFootprintTests": 20,
+    "AngularGeometricPsfTests": 7,
+    "AngularSourceLatticeTests": 13,
+    "BuiltInImageSimulationTests": 12,
+    "CameraBsdfChainTests": 3,
+    "CameraNonSequentialServiceTests": 7,
+    "FrozenAnalysisRegressionTests": 4,
+    "FullReliabilityServiceTests": 15,
+    "ImageCoordinateReferenceRepairTests": 45,
+    "ImageCosineIlluminationTests": 23,
+    "ImageFileRepairTests": 33,
+    "ImagePsfSafetyRepairTests": 37,
+    "ImageSimulationFullPsfTests": 22,
+    "ImageSimulationRepairTests": 47,
+    "ImageSimulationSamplingTests": 16,
+    "LocalUiCatalogTests": 1,
+    "NonSequentialBooleanEditorTests": 3,
+    "NonSequentialBranchPowerTests": 19,
+    "NonSequentialBranchPowerWindowTests": 1,
+    "NonSequentialColorFringesTests": 1,
+    "NonSequentialCompletePictureEditorTests": 3,
+    "NonSequentialCrystalEditorTests": 3,
+    "NonSequentialDatabaseIntegrityTests": 7,
+    "NonSequentialExecutionTests": 5,
+    "NonSequentialExecutionWindowTests": 3,
+    "NonSequentialFreeformZEditorTests": 1,
+    "NonSequentialHuygensPsfEditorTests": 3,
+    "NonSequentialHuygensPsfTests": 24,
+    "NonSequentialImportAssetSpectrumTests": 14,
+    "NonSequentialImportFlowTests": 12,
+    "NonSequentialImportRepairTests": 11,
+    "NonSequentialInactiveDetectorTests": 2,
+    "NonSequentialInspectorLayoutTests": 7,
+    "NonSequentialLensletImportTests": 17,
+    "NonSequentialObjectInspectorCoverageTests": 8,
+    "NonSequentialPolarDetectorTests": 1,
+    "NonSequentialPolarizationTests": 15,
+    "NonSequentialPowerComparisonTests": 3,
+    "NonSequentialRingArrayEditorTests": 3,
+    "NonSequentialSceneSettingsDockTests": 8,
+    "NonSequentialSceneSettingsServiceTests": 2,
+    "NonSequentialSceneSettingsTests": 8,
+    "NonSequentialSceneWorkspaceTests": 7,
+    "NonSequentialStrayLightTests": 38,
+    "NonSequentialTemporalCoherenceEditorTests": 3,
+    "NonSequentialTemporalCoherenceTests": 17,
+    "PriorityDataSafetyTests": 13,
+    "SequentialExampleWorkspaceTests": 1,
+    "ViewerImageExportTests": 38,
+    "WorkspaceSessionTests": 7
+  }
+}

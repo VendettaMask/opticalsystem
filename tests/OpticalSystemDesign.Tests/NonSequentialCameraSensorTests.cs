@@ -63,8 +63,11 @@ public sealed class NonSequentialCameraSensorTests
         var power = NonSequentialCameraSensor.Capture(frame, detector, document.Wavelengths);
         var response = new SensorSpectralResponse([new(400, .2, .5, .8), new(700, .2, .5, .8)]);
         var result = SpectralDetectorSensor.Simulate(power, response, Clean, new());
-        // The even grid's local (0,0) falls in NSC row 2, col 2. Camera top-first raster maps it to row 1 (green).
-        Assert.Equal(1e-13 * .01 * 550e-9 / Hc * .5, result.PhotoElectrons[1 * 4 + 2], 9);
+        // Both exact internal boundaries select the lower NSC pixel (1,1).
+        // The camera reverses local Y only, so the same green pixel is at row 2, column 1.
+        Assert.Equal(1e-13, frame.PowerByWavelength[1][1 * 4 + 1]);
+        const int cameraPixel = 2 * 4 + 1;
+        Assert.Equal(1e-13 * .01 * 550e-9 / Hc * .5, result.PhotoElectrons[cameraPixel], 9);
         Assert.Equal(1, result.PhotoElectrons.Count(v => v > 0));
         Assert.Equal(frame.TotalPowerWatts, power.TotalPowerWatts);
         Assert.InRange(Math.Abs(trace.EnergyBalance.AccountedPowerWatts / 1e-13 - 1), 0, 1e-12);
@@ -73,7 +76,7 @@ public sealed class NonSequentialCameraSensorTests
         {
             power.TotalPowerWatts,
             ExpectedElectrons = 1e-13 * .01 * 550e-9 / Hc * .5,
-            ActualElectrons = result.PhotoElectrons[6],
+            ActualElectrons = result.PhotoElectrons[cameraPixel],
             trace.EnergyBalance,
             Scope = "Shared Core NSC ray -> raw W/pixel -> camera electrons/RAW/ISP; no 3D-scene or scatter certification"
         });

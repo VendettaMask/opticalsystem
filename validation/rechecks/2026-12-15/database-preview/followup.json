@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-15",
+  "configuration": "Release net10.0",
+  "sha256": {
+    "OpticalSystemDesign.Core.dll": "ed4eb6bad585b388085dc46dccc8a78a0a514bc4c5880de0fd2f29401a16e915",
+    "OpticalSystemDesign.Application.dll": "f785d4469dfaab4b5163a5875e7f6d3e71434e575bda62ecb4b4dd75e02a7b1a",
+    "OpticalSystemDesign.App.dll": "d865670386d02e12b0e2c152d03b77c2500abf4541bea9705d183316ebfe7aa6",
+    "OpticalSystemDesign.Tests.dll": "02740b24abc55de9eabd14dbbbd2c1b0a9b134e7133557f9d96bb5d4c6ecf18d"
+  },
+  "launcher": "Run-OpticalSystemDesign.cmd --check",
+  "samples": 95,
+  "windows": 464,
+  "name": "review-final-focus",
+  "filters": [
+    "NonSequentialDatabaseIntegrityTests",
+    "NonSequentialBranchPowerTests",
+    "NonSequentialPowerComparisonTests",
+    "NonSequentialStrayLightTests",
+    "BuiltInImageSimulationTests",
+    "NonSequentialSceneSettingsTests",
+    "NonSequentialSceneSettingsServiceTests",
+    "NonSequentialInspectorLayoutTests",
+    "LocalUiCatalogTests.BundledCatalogHasCompleteLanguagesAndPreservesSlotsNumbersUnitsLinksAndFormulas",
+    "CameraNonSequentialServiceTests",
+    "NonSequentialExecutionTests",
+    "NonSequentialBranchPowerWindowTests",
+    "ImageSimulationFullPsfTests.CompleteGridInterpolationKeepsTheSamePowerAndEdgesOnHardware"
+  ],
+  "environment": "OPTICAL_SYSTEM_DESIGN_GPU_VALIDATION=1",
+  "passed": 114,
+  "failed": 0,
+  "skipped": 0,
+  "byClass": {
+    "BuiltInImageSimulationTests": 12,
+    "CameraNonSequentialServiceTests": 7,
+    "ImageSimulationFullPsfTests": 4,
+    "LocalUiCatalogTests": 1,
+    "NonSequentialBranchPowerTests": 19,
+    "NonSequentialBranchPowerWindowTests": 1,
+    "NonSequentialDatabaseIntegrityTests": 7,
+    "NonSequentialExecutionTests": 5,
+    "NonSequentialInspectorLayoutTests": 7,
+    "NonSequentialPowerComparisonTests": 3,
+    "NonSequentialSceneSettingsServiceTests": 2,
+    "NonSequentialSceneSettingsTests": 8,
+    "NonSequentialStrayLightTests": 38
+  }
+}

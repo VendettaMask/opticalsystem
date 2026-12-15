@@ -1,0 +1,266 @@
+{
+  "runs": [
+    {
+      "run": "optics",
+      "passed": 398,
+      "failed": 2,
+      "notExecuted": 1
+    },
+    {
+      "run": "cuda",
+      "passed": 4,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    {
+      "run": "final",
+      "passed": 60,
+      "failed": 2,
+      "notExecuted": 0
+    },
+    {
+      "run": "ui",
+      "passed": 6,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    {
+      "run": "abg",
+      "passed": 6,
+      "failed": 0,
+      "notExecuted": 0
+    }
+  ],
+  "uniqueExecuted": 420,
+  "passed": 418,
+  "failed": [
+    "OpticalSystemDesign.Tests.NonSequentialInactiveDetectorTests.EveryActiveAndInactiveComponentAndMirrorControlMatchesNativeAndReopensExactly(polarized: True)",
+    "OpticalSystemDesign.Tests.NonSequentialPolarDetectorTests.CompleteLedOpticsMatchTheSameNativeIncidentRaysInDirectionOpticalPathAndPower"
+  ],
+  "classes": [
+    {
+      "type": "AngularBinOverlapTests",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "type": "AngularBoundaryFootprintTests",
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "type": "AngularGeometricPsfTests",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "type": "AngularImageSamplingTests",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "type": "AngularRegistrationBoundaryTests",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "type": "FourierResultValidationTests",
+      "passed": 28,
+      "failed": 0
+    },
+    {
+      "type": "GradientIndexIntegrationTests",
+      "passed": 36,
+      "failed": 0
+    },
+    {
+      "type": "GridGradientIntegrationTests",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "type": "GridGradientModelTests",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "type": "GridGradientPhaseTests",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "type": "ImageSimulationFullPsfTests",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "type": "ImageSimulationRepairTests",
+      "passed": 47,
+      "failed": 0
+    },
+    {
+      "type": "ImageSimulationSamplingTests",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "type": "LocalUiCatalogTests",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialAbgScatteringTests",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialAbgScatteringTestsUi",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialCommonTraceTests",
+      "passed": 19,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialDetectorMirroringTests",
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialDetectorPowerPrecisionTests",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialFiberGrinTests",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialFreeformZEditorTests",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialFreeformZTests",
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialInactiveDetectorTests",
+      "passed": 3,
+      "failed": 1
+    },
+    {
+      "type": "NonSequentialMeritWindowTests",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialOriginalDesignTests",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialOriginalPictureTests",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialPhotoluminescenceTests",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialPointConeSamplingTests",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialPolarDetectorTests",
+      "passed": 6,
+      "failed": 1
+    },
+    {
+      "type": "NonSequentialPowerClosureTests",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialPowerComparisonTests",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialSpherePortTests",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialStepDisplayTests",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialStepOpticsTests",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialTemporaryDatabaseTests",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "type": "NonSequentialWavelengthShiftTests",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "type": "PhotometricQuantileTests",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "type": "StreamedEnergyReuseTests",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "type": "ZemaxNscMeritTests",
+      "passed": 6,
+      "failed": 0
+    }
+  ],
+  "abg": {
+    "SourceSha256": "080E62169310B46927D7BD66B3186E4D979647D5546AD764823783B338460BC3",
+    "count": 1000000,
+    "TotalBranchCount": 7000000,
+    "TotalSegmentCount": 11752910,
+    "EnergyBalance": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 0.9098482638333621,
+      "AbsorbedPowerWatts": 0.05668403897396557,
+      "EscapedPowerWatts": 0.03346769719267231,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    },
+    "ReopenedEnergy": {
+      "SourcePowerWatts": 1,
+      "DetectorPowerWatts": 0.9098482638333621,
+      "AbsorbedPowerWatts": 0.05668403897396557,
+      "EscapedPowerWatts": 0.03346769719267231,
+      "TruncatedPowerWatts": 0,
+      "AccountedPowerWatts": 1
+    },
+    "OriginalCatalogSha256": "66F2AE9EC6CDBD5631A5405B8038B21D29C71761C14D4821C3629DD6ECE7F2A1",
+    "DetectorArraySha256": "262F4EF95C352528A94258CC433A5AE74B8AB7C76CED53660037D27095DB039C"
+  },
+  "finalRelease": {
+    "App": "ADF2BEB7AF59201501CE91A61FB56286200187BB1E48B21CB6217C5CCA37710C",
+    "Application": "9481746539CB7DC089ADDE7E9450F8683BA3A31BB6E80B5CB79E3EB4AFF29689",
+    "Core": "A46D62F25257A050A4DEA6559B068F827DDDE1B0464461048135BE0ECFC05FCC"
+  }
+}

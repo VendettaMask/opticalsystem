@@ -1,0 +1,116 @@
+{
+  "before": {
+    "pitchDifferenceBetweenReflections": 8.636145421482598e-06,
+    "pitchErrors": [
+      4.327653275831801e-06,
+      4.308492031821604e-06
+    ],
+    "missingPointKernels": 3
+  },
+  "after": {
+    "pitchDifferenceBetweenReflections": 1.1384122811097797e-13,
+    "pitchErrors": [
+      6.830473686658678e-18,
+      5.204170427930421e-18
+    ],
+    "missingPointKernels": 0
+  },
+  "capturedImages": {
+    "Binocular_System": {
+      "channels": 921600,
+      "changedRgbBytesVsBothBuilds": 0,
+      "earlierReleaseRawDifferences": {
+        ".grid": {
+          "peak": 5.551115123125783e-16,
+          "different": 337,
+          "changedBytes": 0
+        },
+        "-0.psf": {
+          "peak": 5.551115123125783e-16,
+          "different": 138,
+          "changedBytes": 0
+        },
+        "-1.psf": {
+          "peak": 3.3306690738754696e-16,
+          "different": 112,
+          "changedBytes": 0
+        },
+        "-2.psf": {
+          "peak": 1.1102230246251565e-16,
+          "different": 33,
+          "changedBytes": 0
+        }
+      },
+      "rgbSha256": "5ea35920eb86b5c5558be0052914b9d663efe349b32d17955b46f0ef46ce4dba",
+      "isolatedChange": {
+        "psfGridIdentical": true,
+        "psfSamplesIdentical": true,
+        "differences": [
+          {
+            "mappingPeakPixels": 1.6405010683229193e-10,
+            "convolutionPeak": 0.0,
+            "detectorIntensityPeak": 1.179927699990202e-08
+          },
+          {
+            "mappingPeakPixels": 1.6405010683229193e-10,
+            "convolutionPeak": 0.0,
+            "detectorIntensityPeak": 1.4238920598153015e-08
+          },
+          {
+            "mappingPeakPixels": 1.6439116734545678e-10,
+            "convolutionPeak": 0.0,
+            "detectorIntensityPeak": 1.2304070984292537e-08
+          }
+        ]
+      }
+    },
+    "Beam Expander": {
+      "channels": 921600,
+      "changedRgbBytesVsBothBuilds": 0,
+      "earlierReleaseRawDifferences": {
+        ".grid": {
+          "peak": 5.551115123125783e-16,
+          "different": 5424,
+          "changedBytes": 0
+        },
+        "-0.psf": {
+          "peak": 5.551115123125783e-17,
+          "different": 620,
+          "changedBytes": 0
+        },
+        "-1.psf": {
+          "peak": 5.551115123125783e-17,
+          "different": 2567,
+          "changedBytes": 0
+        },
+        "-2.psf": {
+          "peak": 5.551115123125783e-17,
+          "different": 146,
+          "changedBytes": 0
+        }
+      },
+      "rgbSha256": "837cbb066cd524bca0f662e9c83aa2a677e913664ae3487271840e0467e7de6d",
+      "isolatedChange": {
+        "psfGridIdentical": true,
+        "psfSamplesIdentical": true,
+        "differences": [
+          {
+            "mappingPeakPixels": 0.0,
+            "convolutionPeak": 0.0,
+            "detectorIntensityPeak": 0.0
+          },
+          {
+            "mappingPeakPixels": 0.0,
+            "convolutionPeak": 0.0,
+            "detectorIntensityPeak": 0.0
+          },
+          {
+            "mappingPeakPixels": 0.0,
+            "convolutionPeak": 0.0,
+            "detectorIntensityPeak": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

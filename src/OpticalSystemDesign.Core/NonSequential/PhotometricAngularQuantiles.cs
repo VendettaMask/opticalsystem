@@ -35,15 +35,20 @@ internal sealed class PhotometricAngularQuantiles
         // first variate, preserving a full conditional variate on either side.
         var mirror = _horizontal[0] == 0;
         var (h, azimuth) = Quantile(_horizontal, _marginal, _marginal, 0, mirror ? Math.Abs(2 * u - 1) : u);
-        var fraction = (azimuth - _horizontal[h]) / (_horizontal[h + 1] - _horizontal[h]);
+        var left = azimuth - _horizontal[h];
+        var right = _horizontal[h + 1] - azimuth;
+        var near = _conditional[left <= right ? h : h + 1];
+        var far = _conditional[left <= right ? h + 1 : h];
+        var fraction = Math.Min(left, right) / (_horizontal[h + 1] - _horizontal[h]);
         // Interpolate unnormalized cumulative intensities. Normalizing each
         // column before mixing would overweight the dimmer meridian.
-        var blend = .5 * (1 - Math.Cos(Math.PI * fraction));
+        var sine = Math.Sin(.5 * Math.PI * fraction);
+        var blend = left == right ? .5 : sine * sine;
         // At an exactly dark endpoint take the one-sided limit: only
         // the opposite nonzero meridian defines the conditional law.
-        if (_conditional[h].Mass[^1] == 0) blend = 1;
-        if (_conditional[h + 1].Mass[^1] == 0) blend = 0;
-        var (_, elevation) = Quantile(_vertical, _conditional[h], _conditional[h + 1], blend, v);
+        if (near.Mass[^1] == 0) blend = 1;
+        if (far.Mass[^1] == 0) blend = 0;
+        var (_, elevation) = Quantile(_vertical, near, far, blend, v);
         if (mirror && u < .5) azimuth = -azimuth;
         var (sv, cv) = Math.SinCos(elevation);
         var (sh, ch) = Math.SinCos(azimuth);

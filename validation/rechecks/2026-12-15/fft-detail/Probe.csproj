@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>OpticalSystemDesign.Tests</AssemblyName>
+    <ReleaseFolder>../../../../src/OpticalSystemDesign.App/bin/Release/net10.0</ReleaseFolder>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="OpticalSystemDesign.Core" HintPath="$(ReleaseFolder)/OpticalSystemDesign.Core.dll" />
+    <Reference Include="ILGPU" HintPath="$(ReleaseFolder)/ILGPU.dll" />
+    <Reference Include="ILGPU.Algorithms" HintPath="$(ReleaseFolder)/ILGPU.Algorithms.dll" />
+  </ItemGroup>
+</Project>

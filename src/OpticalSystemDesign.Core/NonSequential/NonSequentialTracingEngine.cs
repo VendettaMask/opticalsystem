@@ -56,6 +56,8 @@ public sealed record NonSequentialDocumentTraceRequest(
     public NonSequentialTraceControl? Control { get; init; }
     [System.Text.Json.Serialization.JsonIgnore]
     public IProgress<NonSequentialTraceProgress>? Progress { get; init; }
+    /// <summary>Upper bound for independent launch geometry. Set to one for sequential execution.</summary>
+    public int MaximumLaunchWorkers { get; init; } = Math.Min(Environment.ProcessorCount, 8);
 }
 internal sealed class NonSequentialTraceWork
 {
@@ -106,7 +108,12 @@ public sealed record NonSequentialRayBranch(
     double FinalIntensity,
     double WavelengthNanometers = 0,
     Vector3D? FinalOrigin = null,
-    Vector3D? FinalDirection = null);
+    Vector3D? FinalDirection = null)
+{
+    // Carried through collectors and manual copies. On disk this belongs to the file header.
+    internal NonSequentialSplittingMode? EffectiveSplittingMode { get; set; }
+    internal string? SourceSceneHash { get; set; }
+}
 
 public sealed record NonSequentialDetectorFrame(
     Guid DetectorId,
@@ -166,6 +173,8 @@ public sealed record NonSequentialDocumentTraceResult(
     NonSequentialBsdfStatistics? BsdfStatistics = null)
 {
     public int SegmentCount => Branches.Sum(branch => branch.Segments.Count);
+    internal NonSequentialSplittingMode? EffectiveSplittingMode { get; init; }
+    internal string? ReplaySceneHash { get; init; }
 }
 
 public sealed partial class NonSequentialDocumentTracer
@@ -174,7 +183,7 @@ public sealed partial class NonSequentialDocumentTracer
 
     // Independent compensated ledgers retain small branch contributions even
     // when millions of launches have already accumulated in the same total.
-    private readonly record struct PowerSum(double Sum, double Correction)
+    internal readonly record struct PowerSum(double Sum, double Correction)
     {
         public double Value => Sum + Correction;
         public static PowerSum operator +(PowerSum balance, double power)
@@ -233,7 +242,18 @@ public sealed partial class NonSequentialDocumentTracer
             ?? ((request.SplitFresnelRays ?? settings.SplitFresnelRays)
                 ? NonSequentialSplittingMode.FullFresnel
                 : NonSequentialSplittingMode.None);
+        if (!Enum.IsDefined(splittingMode)) throw new ArgumentOutOfRangeException(nameof(request.SplittingMode));
         document.OriginalDesign?.ValidateTransport(settings, splittingMode);
+        string? replaySceneHash = null;
+        if (sink is NonSequentialRayDatabaseWriter
+            || request.OutputMode == NonSequentialTraceOutputMode.InMemory && settings.UsePolarization
+                && !settings.CoherentDetection && splittingMode != NonSequentialSplittingMode.SimpleStochastic)
+        {
+            // A custom, non-serializable material may be traced but cannot be verified for replay.
+            try { replaySceneHash = NonSequentialSceneHasher.Compute(document, materials); }
+            catch (NotSupportedException) { }
+        }
+        if (sink is NonSequentialRayDatabaseWriter writer) writer.BindSplittingMode(splittingMode, replaySceneHash);
         var objects = document.Objects.Where(item => item.Enabled && !IsSource(item.Kind) && item.Kind != NonSequentialObjectKind.Null).ToArray();
         var hasWaveplates = objects.Any(item => item.Parameters.Waveplate is not null);
         var splitCrystals = objects.Any(item => item.Parameters.Waveplate is { SplitEigenmodes: true });
@@ -243,6 +263,7 @@ public sealed partial class NonSequentialDocumentTracer
             .ToDictionary(item => item.Id, item => item.SurfaceBsdf!.Create());
         var opticalAssemblies = objects.Where(o => o.Parameters is OpticalAssemblyParameters).ToArray();
         var hasOpticalAssemblies = opticalAssemblies.Length > 0;
+        var hasBulk = settings.TraceSurfaceScattering && objects.Any(item => item.Parameters.BulkScatter is not null);
         var hasRefractiveSolids = objects.Any(item => Behavior(item) == NonSequentialSurfaceBehavior.Refractive
             && item.Kind is NonSequentialObjectKind.Sphere or NonSequentialObjectKind.Cylinder or NonSequentialObjectKind.Box
                 or NonSequentialObjectKind.StandardLens or NonSequentialObjectKind.Mesh or NonSequentialObjectKind.LensArray
@@ -302,7 +323,12 @@ public sealed partial class NonSequentialDocumentTracer
         long nextBranchId = 1;
         var random = new Random(settings.RandomSeed);
         Dictionary<int, NonSequentialSobolSource>? gratingStreams = null;
-        using var sourceEnumerator = GenerateSourceRays(document, request, settings, random).GetEnumerator();
+        if (request.MaximumLaunchWorkers < 1) throw new ArgumentOutOfRangeException(nameof(request.MaximumLaunchWorkers));
+        var launches = GenerateSourceRays(document, request, settings, random);
+        if (request.MaximumLaunchWorkers > 1 && sourceCount >= 2048 && hasRefractiveSolids
+            && !hasGradients && !hasWaveplates && CanBatchLaunches(document, objects, request, settings, splittingMode))
+            launches = PrepareLaunches(launches, document, bvh, request.MaximumLaunchWorkers);
+        using var sourceEnumerator = launches.GetEnumerator();
         var hasSource = sourceEnumerator.MoveNext();
         var sourcePower = new PowerSum();
         var detectorPower = new PowerSum();
@@ -320,26 +346,29 @@ public sealed partial class NonSequentialDocumentTracer
         var lastProgress = TimeSpan.FromMilliseconds(-100);
         long launchedRays = 0;
         int launchSegments = 0;
+        bool trackProfileCrossings = false;
         while (queue.Count > 0 || hasSource)
         {
             Checkpoint();
             ComputationCancellation.ThrowIfCancellationRequested();
+            GeneratedRay? prepared = null;
             if (queue.Count == 0)
             {
                 launchSegments = 0;
                 var source = sourceEnumerator.Current;
-                var initialInside = !hasRefractiveSolids ? Array.Empty<SceneHit?>() : (bvh?.Candidates(source.Ray) ?? Array.Empty<BoundedObject>())
-                    .Where(item => Behavior(item.Item) == NonSequentialSurfaceBehavior.Refractive)
-                    .Select(item => Intersect(document, item.Item, source.Ray))
-                    .Where(hit => hit is { IsSolid: true, Entering: false })
-                    .OrderBy(hit => hit!.Distance).ToArray();
-                var assemblyMedium = opticalAssemblies.Select(o => ((OpticalAssemblyParameters)o.Parameters).MediumAt(document.ToLocalPoint(o.Id, source.Ray.Origin))).FirstOrDefault(m => m is not null);
+                if (source.InitialInside is not null) prepared = source;
+                var initialInside = source.InitialInside ?? (!hasRefractiveSolids
+                    ? Array.Empty<SceneHit?>() : InitialIntersections(document, bvh, source.Ray));
+                var assemblyMedium = !hasOpticalAssemblies ? null : opticalAssemblies.Select(o =>
+                    ((OpticalAssemblyParameters)o.Parameters).MediumAt(document.ToLocalPoint(o.Id, source.Ray.Origin))).FirstOrDefault(m => m is not null);
                 if (initialInside.Length == 0 && assemblyMedium is null && opticalAssemblies.Length > 0) assemblyMedium = ((OpticalAssemblyParameters)opticalAssemblies[0].Parameters).Ambient;
                 sourcePower += source.Ray.Intensity;
                 launchedRays++;
                 if (request.Work is { } launchedWork) launchedWork.LaunchedRays++;
                 NonSequentialFieldState? inputField = null;
                 var sourceObject = source.SourceObjectId is { } sourceId && document.TryFindObject(sourceId, out var foundSource) ? foundSource : null;
+                var declaredProfiles = DeclaredProfileMembers(document, sourceObject, initialInside);
+                trackProfileCrossings = declaredProfiles is not null;
                 var sourcePhysics = (sourceObject?.Parameters as SourceParameters)?.Physics;
                 if (fieldTracing)
                 {
@@ -354,8 +383,9 @@ public sealed partial class NonSequentialDocumentTracer
                     0,
                     source.SourceObjectId,
                     source.Ray.Normalize(),
-                    initialInside.Length > 0 ? SolidMaterial(ContainingMedium(document, initialInside)!.Item,document) : source.InitialMaterial,
-                    initialInside.Select(hit => hit!.Item.Id).ToHashSet(),
+                    !trackProfileCrossings && initialInside.Length > 0
+                        ? SolidMaterial(ContainingMedium(document, initialInside)!, document) : source.InitialMaterial,
+                    declaredProfiles ?? (initialInside.Length == 0 ? new HashSet<Guid>() : initialInside.Select(hit => hit!.Item.Id).ToHashSet()),
                     new List<NonSequentialRaySegment>(),
                     0,
                     0,
@@ -369,10 +399,10 @@ public sealed partial class NonSequentialDocumentTracer
             }
 
             var state = queue.Dequeue();
-            var bulkMode = settings.TraceSurfaceScattering && state.SourceObjectId is Guid emitterId
+            var bulkMode = hasBulk && state.SourceObjectId is Guid emitterId
                 && document.TryFindObject(emitterId, out var emitterObject) && emitterObject.Parameters is SourceParameters emitter
                 ? emitter.Physics?.BulkScatterMode ?? NonSequentialBulkScatterMode.Many : NonSequentialBulkScatterMode.Many;
-            var allowBulk = settings.TraceSurfaceScattering && bulkMode != NonSequentialBulkScatterMode.Never
+            var allowBulk = hasBulk && bulkMode != NonSequentialBulkScatterMode.Never
                 && (bulkMode != NonSequentialBulkScatterMode.Once ||
                     !state.Segments.Any(s => s.InteractionKind == RayInteractionKind.VolumeScattered));
             var termination = NonSequentialTerminationReason.MaximumSegments;
@@ -399,20 +429,30 @@ public sealed partial class NonSequentialDocumentTracer
                     break;
                 }
 
+                var trackedInside = trackProfileCrossings ? state.InsideObjects : null;
                 if (hasWaveplates && state.OpticalMedium is null)
                 {
                     var containing = (bvh?.Candidates(state.Ray) ?? []).Where(o => Behavior(o.Item) == NonSequentialSurfaceBehavior.Refractive)
                         .Select(o => Intersect(document, o.Item, state.Ray)).Where(h => h is { IsSolid: true, Entering: false }).OrderBy(h => h!.Distance).ToArray();
+                    var medium = ContainingMedium(document, containing, trackedInside);
+                    var members = new HashSet<Guid>();
+                    foreach (var contact in containing)
+                        if (trackedInside is null || !IsRefractiveProfile(contact!.Item)) members.Add(contact!.Item.Id);
+                    if (trackedInside is not null)
+                        members.UnionWith(trackedInside.Where(id => IsRefractiveProfile(document.FindObject(id))));
                     state = state with
                     {
-                        InsideObjects = containing.Select(h => h!.Item.Id).ToHashSet(),
-                        MaterialName = containing.Length > 0 ? SolidMaterial(ContainingMedium(document, containing)!.Item,document) : document.AmbientMaterial
+                        InsideObjects = members,
+                        MaterialName = medium is not null ? SolidMaterial(medium, document) : document.AmbientMaterial
                     };
+                    if (trackProfileCrossings) trackedInside = members;
                 }
                 var gradientObject = hasGradients && state.InsideObjects.Count == 1
                     ? document.FindObject(state.InsideObjects.First()) : null;
                 var gradient = gradientObject is null ? null : GradientElement(document, gradientObject);
-                var hit = gradient is null ? FindNearestHit(document, bvh, state.Ray)
+                var hit = segmentIndex == 0 && prepared is not null ? prepared.FirstHit
+                    : gradient is null ? FindNearestHit(document, bvh, state.Ray, trackedInside,
+                    hasOpticalAssemblies && state.Segments.Count > 0 ? state.Segments[^1] : null)
                     : PropagateGradient(document, gradientObject!, gradient, ref state,
                         settings.MaximumSegmentsPerRay, ref launchSegments, Checkpoint);
                 if (hasGradients && (gradient is not null && hit is null
@@ -433,10 +473,15 @@ public sealed partial class NonSequentialDocumentTracer
 
                 var volumeScatter = false;
                 NonSequentialBulkScatter? bulkModel = null;
-                if (allowBulk)
+                if (allowBulk && state.InsideObjects.Count != 0)
                 {
-                    var bulkObject = state.InsideObjects.Select(id => document.TryFindObject(id, out var item) ? item : null)
-                        .Where(o => o is not null && SolidMaterial(o,document) == state.MaterialName).MaxBy(o => OpticalOrder(document,o!));
+                    // A later non-scattering solid still takes precedence over an enclosing scattering one.
+                    NonSequentialObjectDefinition? bulkObject = null;
+                    foreach (var id in state.InsideObjects)
+                        if (document.TryFindObject(id, out var member) && member is not null
+                            && SolidMaterial(member, document) == state.MaterialName
+                            && (bulkObject is null || OpticalOrder(document, member) > OpticalOrder(document, bulkObject)))
+                            bulkObject = member;
                     bulkModel = bulkObject?.Parameters.BulkScatter;
                     if (bulkModel is not null)
                     {
@@ -657,12 +702,7 @@ public sealed partial class NonSequentialDocumentTracer
                     // Track the crossed volume, without changing the medium
                     // or sharing mutable membership between split branches.
                     if (hit.Item.Parameters is FreeformZParameters)
-                    {
-                        var members = new HashSet<Guid>(state.InsideObjects);
-                        if (hit.Entering) members.Add(hit.Item.Id);
-                        else members.Remove(hit.Item.Id);
-                        state = state with { InsideObjects = members };
-                    }
+                        state = state with { InsideObjects = TransmittedMembers(state, hit) };
                     state.Segments.Add(Segment(state, hit, path, opticalPath, state.Ray.Direction, RayInteractionKind.Transmitted));
                     state = state with
                     {
@@ -759,8 +799,7 @@ public sealed partial class NonSequentialDocumentTracer
                     double bsdfN1 = 1, bsdfN2 = 1;
                     if (hit.Item.SurfaceBsdf?.MeasuredData?.ZemaxDefinition?.Transmission == true || hit.Item.SurfaceBsdf?.MeasuredData?.SpeosPeak is not null && hit.Item.SurfaceBsdf.MeasuredData.HasTransmission)
                     {
-                        var destination = hit.IsSolid ? hit.Entering ? SolidMaterial(hit.Item,document) : ExitMaterial(document, state, hit.Item)
-                            : SheetDestination(hit.Item.Parameters, hit.LocalDirection, state.MaterialName);
+                        var destination = TransmissionMaterial(document, bvh, state, hit, trackedInside, probeBeyond: false);
                         bsdfN1 = incidentMaterial.RefractiveIndex(state.Ray.WavelengthNanometers);
                         bsdfN2 = materials.Resolve(destination).RefractiveIndex(state.Ray.WavelengthNanometers);
                     }
@@ -797,11 +836,9 @@ public sealed partial class NonSequentialDocumentTracer
                     var scatteredMaterial = state.MaterialName; var scatteredInside = state.InsideObjects;
                     if (transmitted)
                     {
-                        scatteredMaterial = hit.IsSolid ? hit.Entering ? SolidMaterial(hit.Item,document) : ExitMaterial(document, state, hit.Item)
-                            : SheetDestination(hit.Item.Parameters, hit.LocalDirection, state.MaterialName);
+                        scatteredMaterial = TransmissionMaterial(document, bvh, state, hit, trackedInside, probeBeyond: false);
                         _ = materials.Resolve(scatteredMaterial);
-                        scatteredInside = new HashSet<Guid>(state.InsideObjects);
-                        if (hit.IsSolid) { if (hit.Entering) scatteredInside.Add(hit.Item.Id); else scatteredInside.Remove(hit.Item.Id); }
+                        scatteredInside = TransmittedMembers(state, hit);
                     }
                     state.Segments.Add(Segment(state, hit, path, opticalPath, sample.Direction, transmitted ? RayInteractionKind.DiffuseTransmission : RayInteractionKind.DiffuseReflection)
                         with
@@ -890,7 +927,7 @@ public sealed partial class NonSequentialDocumentTracer
                     if (!hit.IsSolid || behavior != NonSequentialSurfaceBehavior.Refractive || grating is not null
                         || lambertian is not null || abg is not null || tabularMirror is not null)
                         throw new NotSupportedException("分离双折射模式要求闭合、无散射的折射界面。");
-                    var children = CrystalBoundary(document, bvh, state, hit, materials, incidentMaterial);
+                    var children = CrystalBoundary(document, bvh, state, hit, materials, incidentMaterial, trackedInside);
                     var prefix = state.Segments.ToArray();
                     state.Segments.Add(Segment(state, hit, path, opticalPath, state.Ray.Direction, null));
                     termination = NonSequentialTerminationReason.Split;
@@ -913,12 +950,8 @@ public sealed partial class NonSequentialDocumentTracer
                     completed = true;
                     break;
                 }
-                var nextMaterialName = behavior == NonSequentialSurfaceBehavior.Reflective ? state.MaterialName : hit.IsSolid
-                    ? hit.Entering
-                        ? SolidMaterial(hit.Item,document)
-                        : hasWaveplates || hit.Item.Parameters is FreeformZParameters
-                            ? MaterialBeyond(document, bvh, state.Ray, hit) : ExitMaterial(document, state, hit.Item)
-                    : SheetDestination(hit.Item.Parameters, hit.LocalDirection, state.MaterialName);
+                var nextMaterialName = behavior == NonSequentialSurfaceBehavior.Reflective ? state.MaterialName
+                    : TransmissionMaterial(document, bvh, state, hit, trackedInside, hasWaveplates || hit.Item.Parameters is FreeformZParameters);
                 var nextMaterial = materials.Resolve(nextMaterialName);
                 var n1 = incidentMaterial.RefractiveIndex(state.Ray.WavelengthNanometers);
                 var n2 = nextMaterial.RefractiveIndex(state.Ray.WavelengthNanometers);
@@ -1028,9 +1061,7 @@ public sealed partial class NonSequentialDocumentTracer
                         if (power <= 0) continue;
                         if (DiscardChild(power, state.InitialIntensity)) continue;
                         var childId = nextBranchId++;
-                        var inside = new HashSet<Guid>(state.InsideObjects);
-                        if (!scattered.Reflected && hit.IsSolid)
-                        { if (hit.Entering) inside.Add(hit.Item.Id); else inside.Remove(hit.Item.Id); }
+                        var inside = scattered.Reflected ? new HashSet<Guid>(state.InsideObjects) : TransmittedMembers(state, hit);
                         var interaction = scattered.Diffuse
                             ? scattered.Reflected ? RayInteractionKind.DiffuseReflection : RayInteractionKind.DiffuseTransmission
                             : scattered.Reflected ? optical.TotalInternalReflection ? RayInteractionKind.TotalInternalReflection : RayInteractionKind.Reflected
@@ -1070,9 +1101,7 @@ public sealed partial class NonSequentialDocumentTracer
                         if (power <= 0) continue;
                         if (DiscardChild(power, state.InitialIntensity)) continue;
                         var childId = nextBranchId++;
-                        var inside = new HashSet<Guid>(state.InsideObjects);
-                        if (!diffracted.Reflected && hit.IsSolid)
-                        { if (hit.Entering) inside.Add(hit.Item.Id); else inside.Remove(hit.Item.Id); }
+                        var inside = diffracted.Reflected ? new HashSet<Guid>(state.InsideObjects) : TransmittedMembers(state, hit);
                         // Keep geometric OPL separate from the phase jump. A grating
                         // can add negative phase without creating negative travel.
                         var opd = opticalPath;
@@ -1132,17 +1161,8 @@ public sealed partial class NonSequentialDocumentTracer
                     var reflect = random.NextDouble() < (state.Field is null ? optical.Reflectance : optical.Reflectance / survivingFraction);
                     var direction = reflect ? optical.Reflected : optical.Transmitted;
                     var interaction = reflect ? RayInteractionKind.Reflected : RayInteractionKind.Transmitted;
-                    var simpleInside = new HashSet<Guid>(state.InsideObjects);
-                    var simpleMaterial = state.MaterialName;
-                    if (!reflect)
-                    {
-                        simpleMaterial = nextMaterialName;
-                        if (hit.IsSolid)
-                        {
-                            if (hit.Entering) simpleInside.Add(hit.Item.Id);
-                            else simpleInside.Remove(hit.Item.Id);
-                        }
-                    }
+                    var simpleInside = reflect ? state.InsideObjects : TransmittedMembers(state, hit);
+                    var simpleMaterial = reflect ? state.MaterialName : nextMaterialName;
                     state.Segments.Add(Segment(state, hit, path, opticalPath, direction, interaction));
                     state = state with
                     {
@@ -1173,12 +1193,7 @@ public sealed partial class NonSequentialDocumentTracer
                     var reflectedPower = incomingIntensity * optical.Reflectance;
                     var transmittedPower = state.Field is null ? incomingIntensity - reflectedPower : incomingIntensity * transmissionFraction;
                     TryEnqueueChild(optical.Reflected, reflectedPower, state.MaterialName, state.InsideObjects, RayInteractionKind.Reflected);
-                    var transmittedInside = new HashSet<Guid>(state.InsideObjects);
-                    if (hit.IsSolid)
-                    {
-                        if (hit.Entering) transmittedInside.Add(hit.Item.Id);
-                        else transmittedInside.Remove(hit.Item.Id);
-                    }
+                    var transmittedInside = TransmittedMembers(state, hit);
                     TryEnqueueChild(optical.Transmitted, transmittedPower, nextMaterialName, transmittedInside, RayInteractionKind.Transmitted);
                     completed = true;
                     break;
@@ -1256,12 +1271,7 @@ public sealed partial class NonSequentialDocumentTracer
                 var lostReflection = incomingIntensity * optical.Reflectance;
                 truncatedPower += lostReflection;
                 var transmittedIntensity = state.Field is null ? incomingIntensity - lostReflection : incomingIntensity * transmissionFraction;
-                var insideObjects = new HashSet<Guid>(state.InsideObjects);
-                if (hit.IsSolid)
-                {
-                    if (hit.Entering) insideObjects.Add(hit.Item.Id);
-                    else insideObjects.Remove(hit.Item.Id);
-                }
+                var insideObjects = TransmittedMembers(state, hit);
                 state.Segments.Add(Segment(state, hit, path, opticalPath, optical.Transmitted, RayInteractionKind.Transmitted));
                 state = state with
                 {
@@ -1304,7 +1314,8 @@ public sealed partial class NonSequentialDocumentTracer
             totalSegmentCount,
             bsdfSamples == 0 ? null : new(bsdfSamples, bsdfIncoming, bsdfReflected, bsdfAbsorbed,
                 cosineSum, cosineSquaredSum, minimumPdf, maximumPdf, bsdfTransmitted, reflectedSamples, transmittedSamples,
-                materialSamples, materialXSum, materialYSum));
+                materialSamples, materialXSum, materialYSum))
+            { EffectiveSplittingMode = splittingMode, ReplaySceneHash = replaySceneHash };
 
         bool DiscardChild(double intensity, double initial)
         {
@@ -1340,6 +1351,8 @@ public sealed partial class NonSequentialDocumentTracer
             if (request.Work is { } emittedWork) { emittedWork.Branches++; emittedWork.Segments += branch.Segments.Count; }
             if (!matchesPath(branch)) return;
             matchedBranchCount++;
+            branch.EffectiveSplittingMode = splittingMode;
+            branch.SourceSceneHash = replaySceneHash;
             sink?.OnBranch(branch);
             displaySample?.Add(branch);
             var retain = request.OutputMode switch
@@ -1374,6 +1387,59 @@ public sealed partial class NonSequentialDocumentTracer
             if (count > int.MaxValue) throw new InvalidOperationException("非序列源射线总数超过支持范围。");
         }
         return (int)count;
+    }
+
+    private static SceneHit?[] InitialIntersections(NonSequentialDocument document, BvhNode? bvh, RealRay ray)
+    {
+        if (bvh is null) return [];
+        List<SceneHit?>? hits = null;
+        foreach (var candidate in bvh.Candidates(ray))
+        {
+            if (Behavior(candidate.Item) != NonSequentialSurfaceBehavior.Refractive) continue;
+            if (Intersect(document, candidate.Item, ray) is { IsSolid: true, Entering: false } hit)
+                (hits ??= []).Add(hit);
+        }
+        return hits is null ? [] : hits.Count == 1 ? [hits[0]] : hits.OrderBy(hit => hit!.Distance).ToArray();
+    }
+
+    // The launch enumerator normally shares its PRNG with scattering and branch selection.
+    // Only read ahead if emission has independent streams or transport consumes no draws.
+    private static bool CanBatchLaunches(NonSequentialDocument document, NonSequentialObjectDefinition[] objects,
+        NonSequentialDocumentTraceRequest request, NonSequentialTraceSettings settings, NonSequentialSplittingMode splitting)
+    {
+        if (!objects.All(o => o.Parameters is PlaneRectangleParameters or BoxParameters or SphereParameters
+            or CylinderParameters or MeshObjectParameters { StepDisplay: null } or DetectorRectangleParameters { Polar: null }
+            or StandardLensParameters { Fresnel: null, Toroid: null })) return false;
+        if (document.Objects.Where(o => o.Enabled && IsSource(o.Kind) && IncludesSource(request, o.Id))
+            .All(o => o.Parameters is SourceParameters { Physics.UseSobolSampling: true })) return true;
+        return splitting != NonSequentialSplittingMode.SimpleStochastic && objects.All(o =>
+            o.Parameters.Grating is null && (!settings.TraceSurfaceScattering ||
+                o.SurfaceBsdf is null && o.Parameters is { BulkScatter: null, GaussianScattering: null,
+                    LambertianSettings: null, AbgScattering: null, ImportanceSampling: null }));
+    }
+
+    private static IEnumerable<GeneratedRay> PrepareLaunches(IEnumerable<GeneratedRay> source,
+        NonSequentialDocument document, BvhNode? bvh, int workers)
+    {
+        var batch = new GeneratedRay[512];
+        var options = new ParallelOptions { MaxDegreeOfParallelism = workers, CancellationToken = ComputationCancellation.Current };
+        using var rays = source.GetEnumerator();
+        while (true)
+        {
+            var count = 0;
+            while (count < batch.Length && rays.MoveNext()) batch[count++] = rays.Current;
+            if (count == 0) yield break;
+            Parallel.For(0, count, options, i =>
+            {
+                var launch = batch[i];
+                var ray = launch.Ray.Normalize();
+                if (!ray.CanTrace) return;
+                launch.InitialInside = InitialIntersections(document, bvh, launch.Ray);
+                launch.FirstHit = FindNearestHit(document, bvh, ray);
+            });
+            // All power, phase, branch IDs, roulette and detector updates stay in source order.
+            for (var i = 0; i < count; i++) yield return batch[i];
+        }
     }
 
     private static IEnumerable<GeneratedRay> GenerateSourceRays(
@@ -1514,17 +1580,24 @@ public sealed partial class NonSequentialDocumentTracer
         return request.SourceObjectId is not Guid selected || selected == sourceId;
     }
 
-    private static SceneHit? FindNearestHit(NonSequentialDocument document, BvhNode? bvh, RealRay ray)
+    private static double ContactTolerance(double distance) => 64 * (Math.BitIncrement(distance) - distance);
+
+    private static SceneHit? FindNearestHit(NonSequentialDocument document, BvhNode? bvh, RealRay ray,
+        HashSet<Guid>? trackedInside = null, NonSequentialRaySegment? previous = null)
     {
         SceneHit? nearest = null;
         SceneHit? activeProfile = null;
+        List<SceneHit>? profiles = null;
         foreach (var bounded in bvh?.Candidates(ray) ?? Array.Empty<BoundedObject>())
         {
-            var hit = Intersect(document, bounded.Item, ray);
+            var hit = Intersect(document, bounded.Item, ray, previous?.ObjectId == bounded.Item.Id ? previous : null);
             if (hit is null || hit.Distance <= (hit.Item.Parameters is OpticalAssemblyParameters ? 0 : OriginOffset)) continue;
-            if (hit is { Entering:false, Item.Parameters:FreeformZParameters { Solid:true, Behavior:NonSequentialSurfaceBehavior.Refractive } }
-                && (activeProfile is null || OpticalOrder(document,hit.Item) > OpticalOrder(document,activeProfile.Item)))
-                activeProfile = hit;
+            if (IsRefractiveProfile(hit.Item))
+            {
+                if (trackedInside is not null) (profiles ??= []).Add(hit);
+                else if (!hit.Entering && (activeProfile is null || OpticalOrder(document,hit.Item) > OpticalOrder(document,activeProfile.Item)))
+                    activeProfile = hit;
+            }
             if (nearest is null) { nearest = hit; continue; }
             if (nearest.Item.Parameters is DetectorVolumeParameters && SharesMonitorPlane(document,nearest,hit))
             {
@@ -1533,7 +1606,7 @@ public sealed partial class NonSequentialDocumentTracer
             }
             if (hit.Item.Parameters is DetectorVolumeParameters && SharesMonitorPlane(document,hit,nearest)) continue;
             // Coincident boundaries use editor order. Only absorb floating-point intersection roundoff here.
-            var tolerance = 64 * (Math.BitIncrement(nearest.Distance) - nearest.Distance);
+            var tolerance = ContactTolerance(nearest.Distance);
             if (hit.Distance < nearest.Distance - tolerance ||
                 Math.Abs(hit.Distance - nearest.Distance) <= tolerance && OpticalOrder(document,hit.Item) > OpticalOrder(document,nearest.Item))
                 nearest = hit;
@@ -1541,13 +1614,16 @@ public sealed partial class NonSequentialDocumentTracer
         // A lower-priority interface inside a later medium is a real geometric
         // crossing, but does not refract. Jumping to the active profile's exit
         // would also skip any intervening detector or higher-priority boundary.
-        if (nearest?.Item.Parameters is FreeformZParameters { Solid: true, Behavior: NonSequentialSurfaceBehavior.Refractive }
-            && activeProfile is not null && OpticalOrder(document, activeProfile.Item) > OpticalOrder(document, nearest.Item))
-            return nearest with { SharedMediumInterior = true };
+        if (nearest is not null && IsRefractiveProfile(nearest.Item))
+        {
+            if (trackedInside is not null) return CrossProfiles(document, trackedInside, nearest, profiles!);
+            if (activeProfile is not null && OpticalOrder(document, activeProfile.Item) > OpticalOrder(document, nearest.Item))
+                return nearest with { SharedMediumInterior = true };
+        }
         return nearest;
     }
 
-    private static SceneHit? Intersect(NonSequentialDocument document, NonSequentialObjectDefinition item, RealRay ray)
+    private static SceneHit? Intersect(NonSequentialDocument document, NonSequentialObjectDefinition item, RealRay ray, NonSequentialRaySegment? previous = null)
     {
         var origin = document.ToLocalPoint(item.Id, ray.Origin);
         var direction = Normalize(document.ToLocalDirection(item.Id, ray.Direction));
@@ -1575,7 +1651,8 @@ public sealed partial class NonSequentialDocumentTracer
             StandardLensParameters { Fresnel: { } profile } => IntersectFresnel(origin, direction, profile),
             StandardLensParameters { Toroid: not null } lens => IntersectToroidalLens(origin, direction, lens),
             StandardLensParameters lens => IntersectLens(origin, direction, lens),
-            OpticalAssemblyParameters group => IntersectOpticalAssembly(origin, direction, group),
+            OpticalAssemblyParameters group => IntersectOpticalAssembly(origin, direction, group,
+                previous?.FaceNumber ?? 0, previous is null ? 0 : (ray.Origin-previous.End).Length),
             MeshObjectParameters mesh => IntersectMesh(document.FindMeshAsset(mesh.MeshAssetId), origin, direction, mesh),
             _ => null
         };
@@ -1997,6 +2074,19 @@ public sealed partial class NonSequentialDocumentTracer
         Vector3D direction,
         MeshObjectParameters parameters)
     {
+        if (parameters.StepDisplay is { AnalyticCylinder: { } cylinder } cad)
+        {
+            var center = cad.Scale * cylinder.Center;
+            var local = IntersectCylinder(cylinder.Local(origin - center), cylinder.Local(direction),
+                new CylinderParameters(cad.Scale * cylinder.Radius, cad.Scale * cylinder.Length));
+            if (local is null) return null;
+            return local with
+            {
+                Point = center + cylinder.World(local.Point),
+                Normal = cylinder.World(local.Normal),
+                FaceNumber = local.FaceNumber switch { 2 => cylinder.Front, 3 => cylinder.Back, _ => cylinder.WallAt(local.Point) }
+            };
+        }
         var hit = parameters.StepDisplay is {} step ? step.OpticalGeometry().Intersect(origin,direction,true)
             : parameters.Gradient is null ? asset.GetGeometry().Intersect(origin, direction, parameters.TwoSided)
             : NonSequentialGradientPolyhedra.Get(asset).Intersect(origin, direction, fromInside: false);
@@ -2061,43 +2151,56 @@ public sealed partial class NonSequentialDocumentTracer
     // Overlapping revolved volumes are ordered by the editor, independently
     // of which one ends first along the current direction. Keep ordinary
     // enclosing solids on their existing nearest-exit convention.
-    private static SceneHit? ContainingMedium(NonSequentialDocument document, IEnumerable<SceneHit?> hits)
+    private static NonSequentialObjectDefinition? ContainingMedium(NonSequentialDocument document, IEnumerable<SceneHit?> hits,
+        HashSet<Guid>? trackedInside = null)
     {
-        SceneHit? profile = null, other = null;
+        var profile = trackedInside is null ? null : ActiveProfile(document, trackedInside);
+        var profileDistance = double.PositiveInfinity;
+        SceneHit? other = null;
         foreach (var hit in hits)
         {
             if (hit is null) continue;
-            if (hit.Item.Parameters is FreeformZParameters { Solid: true, Behavior: NonSequentialSurfaceBehavior.Refractive })
+            if (IsRefractiveProfile(hit.Item))
             {
-                if (profile is null || OpticalOrder(document, hit.Item) > OpticalOrder(document, profile.Item))
-                    profile = hit;
+                if (trackedInside is null && (profile is null || OpticalOrder(document, hit.Item) > OpticalOrder(document, profile)))
+                    profile = hit.Item;
+                if (hit.Item.Id == profile?.Id) profileDistance = hit.Distance;
             }
             else if (other is null || hit.Distance < other.Distance)
                 other = hit;
         }
-        return profile is null || other is not null && other.Distance < profile.Distance ? other : profile;
+        return profile is null || other is not null && other.Distance < profileDistance ? other?.Item : profile;
     }
 
-    private static string ExitMaterial(NonSequentialDocument document, BranchState state, NonSequentialObjectDefinition exiting)
+    private static HashSet<Guid> TransmittedMembers(BranchState state, SceneHit hit)
     {
-        var remaining = ContainingMedium(document, state.InsideObjects.Where(id => id != exiting.Id)
-            .Select(id => document.TryFindObject(id, out var item) ? Intersect(document, item, state.Ray) : null));
-        return remaining is not null ? SolidMaterial(remaining.Item,document) : OutsideMaterial(document, exiting);
+        if (hit.ProfileTransition is { } transition) return new(transition.Members);
+        var members = new HashSet<Guid>(state.InsideObjects);
+        if (!hit.IsSolid) return members;
+        if (hit.Entering) members.Add(hit.Item.Id);
+        else members.Remove(hit.Item.Id);
+        return members;
     }
 
-    private static string MaterialBeyond(NonSequentialDocument document, BvhNode? bvh, RealRay ray, SceneHit boundary)
+    private static string TransmissionMaterial(NonSequentialDocument document, BvhNode? bvh, BranchState state,
+        SceneHit hit, HashSet<Guid>? trackedInside, bool probeBeyond)
     {
-        var next = SolidBeyond(document, bvh, ray, boundary);
-        return next is null ? OutsideMaterial(document, boundary.Item) : SolidMaterial(next,document);
+        if (hit.ProfileTransition is { } transition) return transition.Material;
+        if (!hit.IsSolid) return SheetDestination(hit.Item.Parameters, hit.LocalDirection, state.MaterialName);
+        if (hit.Entering) return SolidMaterial(hit.Item, document);
+        var next = probeBeyond ? SolidBeyond(document, bvh, state.Ray, hit, trackedInside)
+            : ContainingMedium(document, state.InsideObjects.Where(id => id != hit.Item.Id)
+                .Select(id => Intersect(document, document.FindObject(id), state.Ray)), trackedInside);
+        return next is null ? OutsideMaterial(document, hit.Item) : SolidMaterial(next, document);
     }
 
-    private static NonSequentialObjectDefinition? SolidBeyond(NonSequentialDocument document, BvhNode? bvh, RealRay ray, SceneHit boundary)
+    private static NonSequentialObjectDefinition? SolidBeyond(NonSequentialDocument document, BvhNode? bvh, RealRay ray,
+        SceneHit boundary, HashSet<Guid>? trackedInside)
     {
         var probe = ray with { Origin = boundary.WorldPoint + ray.Direction * (2 * OriginOffset) };
-        var next = ContainingMedium(document, (bvh?.Candidates(probe) ?? [])
+        return ContainingMedium(document, (bvh?.Candidates(probe) ?? [])
             .Where(o => o.Item.Id != boundary.Item.Id && Behavior(o.Item) == NonSequentialSurfaceBehavior.Refractive)
-            .Select(o => Intersect(document, o.Item, probe)).Where(h => h is { IsSolid: true, Entering: false }));
-        return next?.Item;
+            .Select(o => Intersect(document, o.Item, probe)).Where(h => h is { IsSolid: true, Entering: false }), trackedInside);
     }
 
     private static string SheetDestination(NonSequentialObjectParameters parameters, Vector3D direction, string incidentMaterial) =>
@@ -2324,8 +2427,19 @@ public sealed partial class NonSequentialDocumentTracer
     private static Vector3D ConeDirection(Random random, double halfAngleDegrees, (double U, double V)? pointSample = null)
     {
         var max = halfAngleDegrees * Math.PI / 180;
-        var cosTheta = 1 - (pointSample?.U ?? random.NextDouble()) * (1 - Math.Cos(max));
-        var sinTheta = Math.Sqrt(Math.Max(0, 1 - cosTheta * cosTheta));
+        var uniform = pointSample?.U ?? random.NextDouble();
+        double cosTheta, sinTheta;
+        if (NonSequentialConeSampling.RequiresHalfAngle(max))
+        {
+            var halfSine = Math.Sqrt(uniform) * Math.Sin(max / 2);
+            cosTheta = 1 - 2 * halfSine * halfSine;
+            sinTheta = 2 * halfSine * Math.Sqrt(1 - halfSine * halfSine);
+        }
+        else
+        {
+            cosTheta = 1 - uniform * (1 - Math.Cos(max));
+            sinTheta = Math.Sqrt(Math.Max(0, 1 - cosTheta * cosTheta));
+        }
         var phi = (pointSample?.V ?? random.NextDouble()) * Math.PI * 2;
         return new Vector3D(sinTheta * Math.Cos(phi), sinTheta * Math.Sin(phi), cosTheta);
     }
@@ -2531,7 +2645,11 @@ public sealed partial class NonSequentialDocumentTracer
     }
 
     private sealed record GeneratedRay(Guid? SourceObjectId, RealRay Ray, string InitialMaterial,
-        double? PhaseWavelengthNanometers = null, int SobolIndex = -1);
+        double? PhaseWavelengthNanometers = null, int SobolIndex = -1)
+    {
+        public SceneHit?[]? InitialInside { get; set; }
+        public SceneHit? FirstHit { get; set; }
+    }
     private sealed record LocalHit(Vector3D Point, Vector3D Normal, int FaceNumber, bool Entering, bool IsSolid,
         MeshFacetInteraction MeshInteraction = MeshFacetInteraction.Inherit, bool UndefinedNormal = false, bool SharedMediumInterior = false);
     private sealed record SceneHit(
@@ -2545,9 +2663,9 @@ public sealed partial class NonSequentialDocumentTracer
         bool Entering,
         bool IsSolid,
         MeshFacetInteraction MeshInteraction, bool UndefinedNormal = false, Guid? ReportObjectId = null, bool SharedMediumInterior = false,
-        int? ReportFaceNumber = null, double? VolumeEntryPowerWatts = null);
+        int? ReportFaceNumber = null, double? VolumeEntryPowerWatts = null, ProfileCrossing? ProfileTransition = null);
     private sealed record OpticalResult(Vector3D Reflected, Vector3D Transmitted, double Reflectance, bool TotalInternalReflection);
-    private sealed record BranchState(
+    private readonly record struct BranchState(
         long Id,
         long? ParentId,
         int Level,
@@ -2630,6 +2748,9 @@ public sealed partial class NonSequentialDocumentTracer
             {
                 var asset = document.FindMeshAsset(mesh.MeshAssetId);
                 var scale = mesh.StepDisplay?.Scale ?? 1;
+                if (mesh.StepDisplay?.AnalyticCylinder is { } cylinder)
+                    return FromLocalBounds(document, item, scale * (cylinder.Center - cylinder.Extent),
+                        scale * (cylinder.Center + cylinder.Extent));
                 return FromLocalBounds(document, item, scale*asset.BoundsMinimum, scale*asset.BoundsMaximum);
             }
 

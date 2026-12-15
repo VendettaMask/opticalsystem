@@ -92,7 +92,7 @@ public sealed class NonSequentialPowerComparisonTests
         Assert.Throws<NotSupportedException>(() => NonSequentialPowerComparison.Replay(doc, trace));
     }
 
-    private static NonSequentialDocument ComponentScene(int flag, int mirror)
+    internal static NonSequentialDocument ComponentScene(int flag, int mirror)
     {
         var k = new Vector3D(.12, .06, 1);
         k /= k.Length;

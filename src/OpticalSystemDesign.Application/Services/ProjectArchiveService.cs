@@ -77,7 +77,7 @@ internal sealed class ProjectArchiveService : WorkbenchServiceBase, IProjectArch
                 files.AddRange(extraFiles);
             }
             var database = _analysis.GetCurrentSession();
-            if (database is not null)
+            if (database is { HasRayDatabase: true })
             {
                 files.RemoveAll(file => file.RelativePath == "results/rays.starrdb");
                 files.Add(new("results/rays.starrdb", "ray-database", database.RayDatabasePath,

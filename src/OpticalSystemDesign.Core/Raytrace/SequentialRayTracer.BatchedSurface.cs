@@ -84,8 +84,8 @@ public sealed partial class SequentialRayTracer
                 }
 
                 var state = states[rayIndex];
-                var localOrigin = surface.CoordinateSystem.ToLocalPoint(state.Origin);
                 var localDirection = surface.CoordinateSystem.ToLocalDirection(state.Direction);
+                var localOrigin = surface.LocalTraceOrigin(state.Origin, localDirection);
                 workspace.OriginX[localIndex] = localOrigin.X;
                 workspace.OriginY[localIndex] = localOrigin.Y;
                 workspace.OriginZ[localIndex] = localOrigin.Z;

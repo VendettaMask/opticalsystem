@@ -4,6 +4,50 @@ namespace OpticalSystemDesign.Core.NonSequential;
 
 public sealed partial class NonSequentialDocumentTracer
 {
+    internal static bool UsesProfileLaunchChain(NonSequentialDocument document) =>
+        document.Objects.Any(item => item.Enabled && IsSource(item.Kind)) &&
+        document.Objects.Count(item => item.Enabled && IsRefractiveProfile(item)) > 1;
+
+    private static bool IsRefractiveProfile(NonSequentialObjectDefinition item) =>
+        item.Parameters is FreeformZParameters { Solid: true, Behavior: NonSequentialSurfaceBehavior.Refractive };
+
+    private static HashSet<Guid>? DeclaredProfileMembers(NonSequentialDocument document,
+        NonSequentialObjectDefinition? source, SceneHit?[] containing)
+    {
+        if (source is null || containing.Length < 2 || !containing.All(hit => IsRefractiveProfile(hit!.Item)))
+            return null;
+
+        var declared = new HashSet<Guid>();
+        while (source.ContainingObjectId is Guid parent)
+        {
+            source = document.FindObject(parent);
+            if (!source.Enabled || !IsRefractiveProfile(source)) return null;
+            declared.Add(parent);
+        }
+        return declared.Count < containing.Length && containing.Count(hit => declared.Contains(hit!.Item.Id)) == declared.Count
+            ? declared : null;
+    }
+
+    private static NonSequentialObjectDefinition? ActiveProfile(NonSequentialDocument document, HashSet<Guid> members) =>
+        members.Select(document.FindObject).Where(IsRefractiveProfile).MaxBy(item => document.IndexOf(item.Id));
+
+    private sealed record ProfileCrossing(HashSet<Guid> Members, string Material);
+
+    private static SceneHit CrossProfiles(NonSequentialDocument document, HashSet<Guid> inside,
+        SceneHit boundary, List<SceneHit> profiles)
+    {
+        var members = new HashSet<Guid>(inside);
+        foreach (var contact in profiles)
+        {
+            if (Math.Abs(contact.Distance - boundary.Distance) > ContactTolerance(boundary.Distance)) continue;
+            if (!members.Remove(contact.Item.Id)) members.Add(contact.Item.Id);
+        }
+        var active = ActiveProfile(document, members);
+        var covered = active is not null && document.IndexOf(active.Id) > document.IndexOf(boundary.Item.Id);
+        var material = active is not null ? SolidMaterial(active, document) : document.AmbientMaterial;
+        return boundary with { SharedMediumInterior = covered, ProfileTransition = new(members, material) };
+    }
+
     // Each meridional interval reduces to x²+y²-r(z)² = 0, of degree at most six.
     // Split at derivative roots so both crossings of a thin annular wall survive.
     private static LocalHit? IntersectFreeformZ(Vector3D o, Vector3D d, FreeformZParameters p)

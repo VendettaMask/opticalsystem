@@ -18,15 +18,22 @@ public sealed class ImageSimulationAnalysis : BaseAnalysis
 
     public override AnalysisData GenerateData()
     {
-        if (_config.SourceImage is { } bitmap && _config.DisplayAs is ("Source" or "源位图"))
+        RgbImage ResolveSource() => _config.SourceImage ?? ImageSimulationEngine.CreateSourceImage(
+            _config.SourcePattern, _config.ImageWidth, _config.ImageHeight);
+
+        if (_config.DisplayAs is "Source" or "源位图")
         {
-            var dimensions = AnalysisResourceLimits.ResolveImageSimulationDimensions(bitmap.Width, bitmap.Height, _config);
+            // The source preview uses only the configured raster operations.
+            // Validate their sizes before allocating a built-in chart.
+            var dimensions = AnalysisResourceLimits.ResolveImageSimulationDimensions(
+                _config.SourceImage?.Width ?? _config.ImageWidth, _config.SourceImage?.Height ?? _config.ImageHeight, _config);
+            var bitmap = ResolveSource();
             var oriented = ImageSimulationEngine.TransformImage(bitmap.Values, _config.SourceFlip, _config.SourceRotationDegrees);
             var padded = ImageSimulationEngine.ZeroPad(ImageSimulationEngine.NearestNeighborOversample(oriented, _config.Oversampling), _config.Padding);
             var image = new RgbImage(ImageSimulationEngine.ResizeRgb(padded, dimensions.OutputHeight, dimensions.OutputWidth));
             var sourceSeries = RasterSeries(image);
             var title = _config.PreviewReduction > 1 ? $"Source Bitmap (1/{_config.PreviewReduction})" : "Source Bitmap";
-            return new AnalysisData(Name, new Dictionary<string, object>
+            var sourceValues = new Dictionary<string, object>
             {
                 ["SourceMode"] = _config.SourceMode,
                 ["SourceFile"] = _config.SourceFile,
@@ -37,7 +44,15 @@ public sealed class ImageSimulationAnalysis : BaseAnalysis
                 ["Oversampling"] = _config.Oversampling,
                 ["GuardBand"] = _config.Padding,
                 ["OutputShape"] = $"(1, {image.Channels}, {image.Height}, {image.Width})"
-            }, sourceSeries, [sourceSeries], PlotPanes: [RasterPane(title, sourceSeries, image)], PlotPaneColumns: 1);
+            };
+            if (_config.SourceImage is null)
+            {
+                sourceValues["SourcePattern"] = _config.SourcePattern.ToString();
+                sourceValues["AberrationMode"] = _config.AberrationMode;
+                sourceValues["RequestedAberrationMode"] = _config.AberrationMode;
+            }
+            return new AnalysisData(Name, sourceValues, sourceSeries, [sourceSeries],
+                PlotPanes: [RasterPane(title, sourceSeries, image)], PlotPaneColumns: 1);
         }
         if (_config.DisplayAs is "PSF Grid" or "PSF 网格")
         {
@@ -48,16 +63,16 @@ public sealed class ImageSimulationAnalysis : BaseAnalysis
                 return new AnalysisData(Name, new Dictionary<string, object>
                 {
                     ["PsfGridShape"] = $"({_config.PsfGridRows}, {_config.PsfGridColumns})",
+                    ["PreviewReduction"] = _config.PreviewReduction,
+                    ["OutputShape"] = $"(1, {grid.Channels}, {grid.Height}, {grid.Width})",
                     ["PsfSize"] = _config.PsfSize
-                }, series, [series], PlotPanes: [RasterPane("PSF Grid", series, grid)], PlotPaneColumns: 1);
+                }, series, [series], PlotPanes: [RasterPane(_config.PreviewReduction > 1
+                    ? $"PSF Grid (1/{_config.PreviewReduction})" : "PSF Grid", series, grid)], PlotPaneColumns: 1);
             }
             catch (AnalysisDataUnavailableException exception) { return UnavailableSimulation(Name, exception); }
         }
         var oversampling = Math.Clamp(_config.Oversampling, 1, 16);
-        var source = _config.SourceImage ?? ImageSimulationEngine.CreateSourceImage(
-            _config.SourcePattern,
-            Math.Max(16, _config.ImageWidth),
-            Math.Max(16, _config.ImageHeight));
+        var source = ResolveSource();
         ImageSimulationResult result;
         try { result = ImageSimulationEngine.Simulate(Optic, source, _config); }
         catch (AnalysisDataUnavailableException exception)
@@ -70,10 +85,6 @@ public sealed class ImageSimulationAnalysis : BaseAnalysis
         var preview = _config.PreviewReduction > 1 ? $" (1/{_config.PreviewReduction})" : string.Empty;
         var panes = _config.DisplayAs switch
         {
-            "Source" or "源位图" => new[]
-            {
-                MakePane("Source Bitmap" + preview, result.Source)
-            },
             "Simulated" or "仿真图" or "模拟图" => new[]
             {
                 MakePane("Simulated Image" + preview, result.Simulated)

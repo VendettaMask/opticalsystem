@@ -62,7 +62,9 @@ public static partial class DiffractionEngine
         var source = explicitGrid ?? new PupilGridSpecification(pupilSampling, true, true, stretch);
         var spacingFNumber = fNumber;
         if (explicitGrid is null && !optic.ImageSpaceAfocal)
-            (source, spacingFNumber) = FiniteScalarFourierGrid(source, axes, fNumber, imageDelta);
+            (source, spacingFNumber) = FiniteScalarFourierGrid(source,
+                WorkingFNumbers(optic, field, wave, aiming, WorkingApertureReduction.PsfFourierExtent, strictFullPupil: false),
+                fNumber, imageDelta);
         if (explicitGrid is null && optic.ImageSpaceAfocal)
         {
             var aspect = ImageSpaceAnalysisSupport.AfocalFftPupilAspectStretch(optic, field, wave, aiming);

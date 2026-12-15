@@ -766,6 +766,39 @@ public sealed class NonSequentialDocument
         }
     }
 
+    public IEnumerable<NonSequentialObjectDefinition> CoincidentSphericalSheets(Guid id)
+    {
+        var body = FindObject(id);
+        if (body.Parameters is not SphereParameters sphere) yield break;
+        var center = body.LocalCoordinateSystem.Origin;
+        var tolerance = 64 * Math.ScaleB(1d, -52) * sphere.RadiusMillimeters;
+        foreach (var item in _objects)
+        {
+            if (item.ReferenceObjectId != body.ReferenceObjectId ||
+                item.Parameters is not ConicSurfaceParameters { Conic: 0 } sheet ||
+                Math.Abs(sheet.Radius) != sphere.RadiusMillimeters) continue;
+            var sheetCenter = item.LocalCoordinateSystem.ToGlobalPoint(new(0, 0, sheet.Radius));
+            if ((sheetCenter - center).Length <= tolerance) yield return item;
+        }
+    }
+
+    public void ReplaceWithCoincidentSheets(NonSequentialObjectDefinition replacement)
+    {
+        var original = FindObject(replacement.Id);
+        if (original.Parameters is not SphereParameters sphere || replacement.Parameters is not SphereParameters updated ||
+            sphere.RadiusMillimeters != updated.RadiusMillimeters || original.ReferenceObjectId != replacement.ReferenceObjectId)
+            throw new InvalidDataException("联动平移时请保持球体半径和参考对象不变。");
+        var offset = replacement.LocalCoordinateSystem.Origin - original.LocalCoordinateSystem.Origin;
+        var changes = new List<NonSequentialObjectDefinition> { replacement };
+        foreach (var sheet in CoincidentSphericalSheets(original.Id))
+        {
+            var frame = sheet.LocalCoordinateSystem;
+            changes.Add(sheet with { LocalCoordinateSystem = frame with { Origin = frame.Origin + offset } });
+        }
+        if (changes.Count == 1) throw new InvalidDataException("没有可联动的重合球面。");
+        ReplaceObjects(changes);
+    }
+
     public void Replace(Guid id, NonSequentialObjectDefinition replacement)
     {
         ArgumentNullException.ThrowIfNull(replacement);
@@ -869,15 +902,38 @@ public sealed class NonSequentialDocument
         }
     }
 
-    public Vector3D ToWorldPoint(Guid objectId, Vector3D localPoint) =>
-        ToWorldPoint(Find(objectId), localPoint, new HashSet<Guid>());
+    public Vector3D ToWorldPoint(Guid objectId, Vector3D localPoint)
+    {
+        var item = Find(objectId);
+        for (var depth = 0; depth < _objects.Count; depth++)
+        {
+            localPoint = item.LocalCoordinateSystem.ToGlobalPoint(localPoint);
+            if (item.ReferenceObjectId is not Guid parent) return localPoint;
+            item = Find(parent);
+        }
+        throw new InvalidDataException("非序列对象参考关系形成循环。");
+    }
 
-    public Vector3D ToWorldDirection(Guid objectId, Vector3D localDirection) =>
-        ToWorldDirection(Find(objectId), localDirection, new HashSet<Guid>());
+    public Vector3D ToWorldDirection(Guid objectId, Vector3D localDirection)
+    {
+        var item = Find(objectId);
+        for (var depth = 0; depth < _objects.Count; depth++)
+        {
+            localDirection = item.LocalCoordinateSystem.ToGlobalDirection(localDirection);
+            if (item.ReferenceObjectId is not Guid parent) return localDirection;
+            item = Find(parent);
+        }
+        throw new InvalidDataException("非序列对象参考关系形成循环。");
+    }
 
     public Vector3D ToLocalPoint(Guid objectId, Vector3D worldPoint)
     {
-        var chain = ReferenceChain(Find(objectId));
+        var item = Find(objectId);
+        if (item.ReferenceObjectId is not Guid reference) return item.LocalCoordinateSystem.ToLocalPoint(worldPoint);
+        var parent = Find(reference);
+        if (parent.ReferenceObjectId is null)
+            return item.LocalCoordinateSystem.ToLocalPoint(parent.LocalCoordinateSystem.ToLocalPoint(worldPoint));
+        var chain = ReferenceChain(item);
         var point = worldPoint;
         for (var index = chain.Count - 1; index >= 0; index--)
         {
@@ -889,7 +945,12 @@ public sealed class NonSequentialDocument
 
     public Vector3D ToLocalDirection(Guid objectId, Vector3D worldDirection)
     {
-        var chain = ReferenceChain(Find(objectId));
+        var item = Find(objectId);
+        if (item.ReferenceObjectId is not Guid reference) return item.LocalCoordinateSystem.ToLocalDirection(worldDirection);
+        var parent = Find(reference);
+        if (parent.ReferenceObjectId is null)
+            return item.LocalCoordinateSystem.ToLocalDirection(parent.LocalCoordinateSystem.ToLocalDirection(worldDirection));
+        var chain = ReferenceChain(item);
         var direction = worldDirection;
         for (var index = chain.Count - 1; index >= 0; index--)
         {
@@ -1659,22 +1720,6 @@ public sealed class NonSequentialDocument
         }
 
         return chain;
-    }
-
-    private Vector3D ToWorldPoint(NonSequentialObjectDefinition item, Vector3D localPoint, HashSet<Guid> visited)
-    {
-        if (!visited.Add(item.Id)) throw new InvalidDataException("非序列对象参考关系形成循环。");
-        var parentPoint = item.LocalCoordinateSystem.ToGlobalPoint(localPoint);
-        return item.ReferenceObjectId is Guid parentId ? ToWorldPoint(Find(parentId), parentPoint, visited) : parentPoint;
-    }
-
-    private Vector3D ToWorldDirection(NonSequentialObjectDefinition item, Vector3D localDirection, HashSet<Guid> visited)
-    {
-        if (!visited.Add(item.Id)) throw new InvalidDataException("非序列对象参考关系形成循环。");
-        var parentDirection = item.LocalCoordinateSystem.ToGlobalDirection(localDirection);
-        return item.ReferenceObjectId is Guid parentId
-            ? ToWorldDirection(Find(parentId), parentDirection, visited)
-            : parentDirection;
     }
 
     private static void RequireFinite(params double[] values)

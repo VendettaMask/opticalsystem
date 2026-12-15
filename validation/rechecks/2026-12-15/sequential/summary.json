@@ -1,0 +1,728 @@
+{
+  "historicalCounts": {
+    "Incomparable": 427,
+    "Pass": 2528,
+    "Close": 20,
+    "Difference": 41,
+    "Error": 8
+  },
+  "historicalDifferenceEvidence": {
+    "independentAcceptance": [
+      125,
+      369,
+      444,
+      446,
+      448,
+      451,
+      489,
+      490,
+      493,
+      494,
+      496,
+      500,
+      501,
+      503,
+      506,
+      507,
+      510,
+      511,
+      514,
+      515,
+      518,
+      608,
+      698,
+      847,
+      950,
+      2158,
+      2162,
+      2165,
+      2216,
+      2220,
+      2278
+    ],
+    "verified": {
+      "reportFilesVerified": 9,
+      "formalOutputsVerified": 31,
+      "nativeExtraEndpoint": [
+        448,
+        500,
+        2162
+      ],
+      "receiptRows": {
+        "dense-diffraction-verification.json": 9,
+        "equivalent-definitions-verification.json": 7,
+        "grid-grin-verification.json": 15
+      }
+    },
+    "contracts": {
+      "NativeRefinedGridIntegration": 11,
+      "NativeRefinedRaysAndIndependentArc": 4,
+      "IndependentEquivalentDefinition": 6,
+      "CheckedRadialHuygensAndIndependentNativeIntegral": 1,
+      "ConvergedPupilSampling": 9
+    },
+    "convergedFft": [
+      313,
+      559,
+      791,
+      1115,
+      1119,
+      1767,
+      2569,
+      2813,
+      2835
+    ],
+    "incidence": [
+      984
+    ],
+    "incidenceMaxAbsDegrees": 4.710560830289978e-10
+  },
+  "mtf": {
+    "coreSha256": "d7b373621a498ff8ec7552598026b3defcc8f320ffd98f41db80f7131193044a",
+    "applicationSha256": "e4d6c234a0ec17e9e9f906c9cc3d9969fe5c805baff6e9994c797bb984120c26",
+    "policy": {
+      "absolute": 0.001,
+      "relative": 0.001,
+      "nrmse": 0.01,
+      "closeNrmse": 0.03
+    },
+    "pointsPerComparison": 4800,
+    "rows": [
+      {
+        "index": 789,
+        "selectedStep": 0.9636503126488893,
+        "returned": 1024,
+        "sourceBinding": "SameSourceBytes",
+        "nativeGrids": [
+          512,
+          1024
+        ],
+        "nativeToNative": {
+          "nrmseTS": [
+            0.00024364831918609672,
+            0.00024364831918609672
+          ],
+          "maxAbs": 0.0015405555490710654,
+          "individualValuesAboveTolerance": 0
+        },
+        "productToLow": {
+          "nrmseTS": [
+            0.00024298470982329955,
+            0.00024298470982329955
+          ],
+          "maxAbs": 0.001540616003272044,
+          "individualValuesAboveTolerance": 0
+        },
+        "productToHigh": {
+          "nrmseTS": [
+            9.064133352560197e-07,
+            9.064133352560197e-07
+          ],
+          "maxAbs": 1.10081136850404e-06,
+          "individualValuesAboveTolerance": 0
+        },
+        "outputSha256": "1304bef1570818c0902d0c7901c2cfdde438173880115b65ba185abacd490d1e"
+      },
+      {
+        "index": 969,
+        "selectedStep": 0.8343789595631854,
+        "returned": 1024,
+        "sourceBinding": "SameSourceBytes",
+        "nativeGrids": [
+          512,
+          1024
+        ],
+        "nativeToNative": {
+          "nrmseTS": [
+            0.000569570259579675,
+            0.0005695702596187493
+          ],
+          "maxAbs": 0.003471055897181441,
+          "individualValuesAboveTolerance": 8
+        },
+        "productToLow": {
+          "nrmseTS": [
+            0.000594602584785865,
+            0.0005479096141751337
+          ],
+          "maxAbs": 0.0034731095767963627,
+          "individualValuesAboveTolerance": 8
+        },
+        "productToHigh": {
+          "nrmseTS": [
+            6.114141761111035e-05,
+            6.113720891538725e-05
+          ],
+          "maxAbs": 0.00024352602476651716,
+          "individualValuesAboveTolerance": 0
+        },
+        "outputSha256": "540e8e335a86f892d68a5e604eac5359eee3da9d6df7a4d9fdb03e026b44bdc5"
+      },
+      {
+        "index": 991,
+        "selectedStep": 1.3013980833808212,
+        "returned": 1024,
+        "sourceBinding": "SameSourceBytes",
+        "nativeGrids": [
+          512,
+          1024
+        ],
+        "nativeToNative": {
+          "nrmseTS": [
+            0.0009894489164250654,
+            0.0009894489163249586
+          ],
+          "maxAbs": 0.008873946804101585,
+          "individualValuesAboveTolerance": 14
+        },
+        "productToLow": {
+          "nrmseTS": [
+            0.0009983024538132927,
+            0.0009832570359487492
+          ],
+          "maxAbs": 0.008879603742388054,
+          "individualValuesAboveTolerance": 14
+        },
+        "productToHigh": {
+          "nrmseTS": [
+            4.771859375053393e-05,
+            4.9542934191709485e-05
+          ],
+          "maxAbs": 0.000309507032917558,
+          "individualValuesAboveTolerance": 0
+        },
+        "outputSha256": "1c0c9bd2cbdd4f31d424d546ec54b79e40b8ea1ada8bffbabdd154fd51da5826"
+      },
+      {
+        "index": 1989,
+        "selectedStep": 0.6356899444891182,
+        "returned": 1024,
+        "sourceBinding": "LegacyFrozenSourcePathInSealedReadback",
+        "nativeGrids": [
+          1024,
+          2048
+        ],
+        "nativeToNative": {
+          "nrmseTS": [
+            0.00033230339090590383,
+            0.00033230339090590383
+          ],
+          "maxAbs": 0.0005580095822870848,
+          "individualValuesAboveTolerance": 0
+        },
+        "productToLow": {
+          "nrmseTS": [
+            4.353303015158737e-05,
+            4.353303015199466e-05
+          ],
+          "maxAbs": 8.411738757319043e-05,
+          "individualValuesAboveTolerance": 0
+        },
+        "productToHigh": {
+          "nrmseTS": [
+            0.0003597965938959575,
+            0.0003597965938956184
+          ],
+          "maxAbs": 0.0005158997043017699,
+          "individualValuesAboveTolerance": 0
+        },
+        "outputSha256": "f89df0547e2bbb88f57269804d998168d207cc6964defa2376eae9041460483e"
+      },
+      {
+        "index": 2229,
+        "selectedStep": 0.8955304639955077,
+        "returned": 1024,
+        "sourceBinding": "SameSourceBytes",
+        "nativeGrids": [
+          512,
+          1024
+        ],
+        "nativeToNative": {
+          "nrmseTS": [
+            0.0006589874664753965,
+            0.0006589874664753965
+          ],
+          "maxAbs": 0.005723379854562172,
+          "individualValuesAboveTolerance": 12
+        },
+        "productToLow": {
+          "nrmseTS": [
+            0.0006590710363286019,
+            0.0006590710363285357
+          ],
+          "maxAbs": 0.00572337051179328,
+          "individualValuesAboveTolerance": 12
+        },
+        "productToHigh": {
+          "nrmseTS": [
+            1.6246687131918218e-05,
+            1.62466871320182e-05
+          ],
+          "maxAbs": 0.00018859883568461515,
+          "individualValuesAboveTolerance": 0
+        },
+        "outputSha256": "81ec28318f48bdfc73accbed765003b1bb1f0ee8fb0d3b961de3fec3e99b45c6"
+      },
+      {
+        "index": 2567,
+        "selectedStep": 0.593241105000863,
+        "returned": 512,
+        "sourceBinding": "SameSourceBytes",
+        "nativeGrids": [
+          512,
+          1024
+        ],
+        "nativeToNative": {
+          "nrmseTS": [
+            0.0002821853798265295,
+            0.0002993481728590621
+          ],
+          "maxAbs": 0.0018796282400611597,
+          "individualValuesAboveTolerance": 0
+        },
+        "productToLow": {
+          "nrmseTS": [
+            3.076761959889999e-05,
+            1.65419217175748e-05
+          ],
+          "maxAbs": 0.00018473621674678682,
+          "individualValuesAboveTolerance": 0
+        },
+        "productToHigh": {
+          "nrmseTS": [
+            0.0003123331533344488,
+            0.00030712651876636923
+          ],
+          "maxAbs": 0.0018802807213805783,
+          "individualValuesAboveTolerance": 0
+        },
+        "outputSha256": "7c4b3dcb1170cf44ac72c7071426817527b28dddb5d59a07b330f41f67e99dbe"
+      },
+      {
+        "index": 2679,
+        "selectedStep": 0.9582056803739398,
+        "returned": 1024,
+        "sourceBinding": "LegacyFrozenSourcePathInSealedReadback",
+        "nativeGrids": [
+          1024,
+          2048
+        ],
+        "nativeToNative": {
+          "nrmseTS": [
+            0.00028978315659224503,
+            0.00028978315646763095
+          ],
+          "maxAbs": 0.001478977479212884,
+          "individualValuesAboveTolerance": 0
+        },
+        "productToLow": {
+          "nrmseTS": [
+            6.60129968635532e-05,
+            6.083041074646873e-05
+          ],
+          "maxAbs": 0.00026349081945929633,
+          "individualValuesAboveTolerance": 0
+        },
+        "productToHigh": {
+          "nrmseTS": [
+            0.0002754669014732596,
+            0.0003175225477214824
+          ],
+          "maxAbs": 0.0014810139238188302,
+          "individualValuesAboveTolerance": 0
+        },
+        "outputSha256": "c6e42cb8a4cd1816263ecb131cf391a332ca44e647ac43de9e9b30ff8e75f72a"
+      },
+      {
+        "index": 2877,
+        "selectedStep": 0.796180478682178,
+        "returned": 1024,
+        "sourceBinding": "SameSourceBytes",
+        "nativeGrids": [
+          512,
+          1024
+        ],
+        "nativeToNative": {
+          "nrmseTS": [
+            0.0005201909847913466,
+            0.0005201909848336892
+          ],
+          "maxAbs": 0.0038577893526003937,
+          "individualValuesAboveTolerance": 6
+        },
+        "productToLow": {
+          "nrmseTS": [
+            0.0005106428553015441,
+            0.0005106428554398783
+          ],
+          "maxAbs": 0.0038579255168161852,
+          "individualValuesAboveTolerance": 6
+        },
+        "productToHigh": {
+          "nrmseTS": [
+            3.997771103083434e-05,
+            3.997771105129613e-05
+          ],
+          "maxAbs": 0.0006733941852307838,
+          "individualValuesAboveTolerance": 0
+        },
+        "outputSha256": "2236ebafa7fcb3b0b649edfc77b9b4c1cb7ad883886881afec80c37a72ba1694"
+      }
+    ]
+  },
+  "grid": {
+    "before": {
+      "coreSha256": "c846940fdcb9c990f44d86a452772d00002a3b56090f04ea4dc7317c6308b131",
+      "waves1": {
+        "rays": 484,
+        "evaluations": 976153,
+        "paths": "945cf4fef0d4ba2f5938f7da2463d856ba91d5c62af7cf4bc44fea21da26161b",
+        "medianMs": 104.5972,
+        "medianAllocatedBytes": 240104
+      },
+      "waves8": {
+        "rays": 64,
+        "evaluations": 129529,
+        "paths": "96ffe840d50530c57dd707956ba02dc99569e9c9d6faa982f381e02484bfd139",
+        "medianMs": 81.4298,
+        "medianAllocatedBytes": 156616664
+      }
+    },
+    "after": {
+      "coreSha256": "d7b373621a498ff8ec7552598026b3defcc8f320ffd98f41db80f7131193044a",
+      "waves1": {
+        "rays": 484,
+        "evaluations": 976153,
+        "paths": "945cf4fef0d4ba2f5938f7da2463d856ba91d5c62af7cf4bc44fea21da26161b",
+        "medianMs": 106.1904,
+        "medianAllocatedBytes": 240104
+      },
+      "waves8": {
+        "rays": 64,
+        "evaluations": 129529,
+        "paths": "96ffe840d50530c57dd707956ba02dc99569e9c9d6faa982f381e02484bfd139",
+        "medianMs": 13.9226,
+        "medianAllocatedBytes": 37416
+      }
+    },
+    "scalar": {
+      "coreSha256": "d7b373621a498ff8ec7552598026b3defcc8f320ffd98f41db80f7131193044a",
+      "waves1": {
+        "rays": 484,
+        "evaluations": 976153,
+        "paths": "945cf4fef0d4ba2f5938f7da2463d856ba91d5c62af7cf4bc44fea21da26161b",
+        "medianMs": 178.0612,
+        "medianAllocatedBytes": 240104
+      },
+      "waves8": {
+        "rays": 64,
+        "evaluations": 129529,
+        "paths": "96ffe840d50530c57dd707956ba02dc99569e9c9d6faa982f381e02484bfd139",
+        "medianMs": 23.3772,
+        "medianAllocatedBytes": 37416
+      }
+    }
+  },
+  "psf": {
+    "pointsPerComparison": 34577,
+    "rows": [
+      {
+        "index": 313,
+        "direct": "Difference",
+        "samples": 201,
+        "returned": 2048,
+        "nativeGrids": [
+          1024,
+          2048
+        ],
+        "nrmseLimit": 0.003,
+        "nativeToNative": {
+          "nrmse": 0.0022583869474249165,
+          "maxAbs": 0.00012799999999999964,
+          "individualValuesAboveTolerance": 95
+        },
+        "productToLow": {
+          "nrmse": 0.002000775716478905,
+          "maxAbs": 0.00010937050601012369,
+          "individualValuesAboveTolerance": 83
+        },
+        "productToHigh": {
+          "nrmse": 0.00240124924864752,
+          "maxAbs": 0.00021753968575966356,
+          "individualValuesAboveTolerance": 67
+        },
+        "outputSha256": "4a6e04822b3a7e8a1f00c870403f2612d2b7b39b0bc1ce4cbcac80c5cfa40443"
+      },
+      {
+        "index": 559,
+        "direct": "Difference",
+        "samples": 201,
+        "returned": 512,
+        "nativeGrids": [
+          512,
+          1024
+        ],
+        "nrmseLimit": 0.003,
+        "nativeToNative": {
+          "nrmse": 0.0004145118078809054,
+          "maxAbs": 0.00016199999999999548,
+          "individualValuesAboveTolerance": 114
+        },
+        "productToLow": {
+          "nrmse": 0.0004069551276904242,
+          "maxAbs": 0.00020851302660560012,
+          "individualValuesAboveTolerance": 88
+        },
+        "productToHigh": {
+          "nrmse": 0.00021772519086085072,
+          "maxAbs": 8.267700865316778e-05,
+          "individualValuesAboveTolerance": 74
+        },
+        "outputSha256": "a7506b70291f33ba53072602293b907039e944088df52d5fea4f07b47058aea1"
+      },
+      {
+        "index": 791,
+        "direct": "Difference",
+        "samples": 201,
+        "returned": 512,
+        "nativeGrids": [
+          1024,
+          2048
+        ],
+        "nrmseLimit": 0.003,
+        "nativeToNative": {
+          "nrmse": 0.00039861309564880683,
+          "maxAbs": 0.00021784374992010747,
+          "individualValuesAboveTolerance": 56
+        },
+        "productToLow": {
+          "nrmse": 0.00024643193953892547,
+          "maxAbs": 0.00012748491852979105,
+          "individualValuesAboveTolerance": 52
+        },
+        "productToHigh": {
+          "nrmse": 0.00019488452157345168,
+          "maxAbs": 0.00010169403019259782,
+          "individualValuesAboveTolerance": 4
+        },
+        "outputSha256": "be688bb4ff2f0a886f238f391f95e68cc94974a618f8d6640fc4bf16d7392966"
+      },
+      {
+        "index": 835,
+        "direct": "Close",
+        "samples": 201,
+        "returned": 1024,
+        "nativeGrids": [
+          512,
+          1024
+        ],
+        "nrmseLimit": 0.003,
+        "nativeToNative": {
+          "nrmse": 0.00021568354810065003,
+          "maxAbs": 0.0002739619329509835,
+          "individualValuesAboveTolerance": 78
+        },
+        "productToLow": {
+          "nrmse": 0.0002024557865611109,
+          "maxAbs": 0.0002550491133470334,
+          "individualValuesAboveTolerance": 78
+        },
+        "productToHigh": {
+          "nrmse": 1.5173796013415478e-05,
+          "maxAbs": 1.9266381706489755e-05,
+          "individualValuesAboveTolerance": 0
+        },
+        "outputSha256": "756ea0079c418a689c638283712aa28495f275102ae6dca0805f65236f63cea6"
+      },
+      {
+        "index": 1115,
+        "direct": "Difference",
+        "samples": 16384,
+        "returned": 1024,
+        "nativeGrids": [
+          512,
+          1024
+        ],
+        "nrmseLimit": 0.01,
+        "nativeToNative": {
+          "nrmse": 0.0015881771721682307,
+          "maxAbs": 0.000594179565302555,
+          "individualValuesAboveTolerance": 12468
+        },
+        "productToLow": {
+          "nrmse": 0.0016005598524042087,
+          "maxAbs": 0.0008692562448566546,
+          "individualValuesAboveTolerance": 12988
+        },
+        "productToHigh": {
+          "nrmse": 0.0005767684074291326,
+          "maxAbs": 0.0002750766795540996,
+          "individualValuesAboveTolerance": 6990
+        },
+        "outputSha256": "a9e725ce1eff7cb08f209ee7a851d17456a34993ae441f95d4e051aa5f40bd38"
+      },
+      {
+        "index": 1119,
+        "direct": "Difference",
+        "samples": 201,
+        "returned": 512,
+        "nativeGrids": [
+          1024,
+          2048
+        ],
+        "nrmseLimit": 0.003,
+        "nativeToNative": {
+          "nrmse": 0.0011469718635085991,
+          "maxAbs": 0.0003561073276587626,
+          "individualValuesAboveTolerance": 87
+        },
+        "productToLow": {
+          "nrmse": 0.0005350524557504158,
+          "maxAbs": 0.00010110182588295808,
+          "individualValuesAboveTolerance": 84
+        },
+        "productToHigh": {
+          "nrmse": 0.0011596104376364073,
+          "maxAbs": 0.00042226991981996614,
+          "individualValuesAboveTolerance": 41
+        },
+        "outputSha256": "35cb6f0beaf6eeedd1fc9ca7ad4c40edab08b823c7a3460bdd8c07f5989204aa"
+      },
+      {
+        "index": 1767,
+        "direct": "Difference",
+        "samples": 201,
+        "returned": 2048,
+        "nativeGrids": [
+          1024,
+          2048
+        ],
+        "nrmseLimit": 0.003,
+        "nativeToNative": {
+          "nrmse": 0.001072110026674072,
+          "maxAbs": 0.00011417614297686528,
+          "individualValuesAboveTolerance": 61
+        },
+        "productToLow": {
+          "nrmse": 0.001915644887704696,
+          "maxAbs": 0.0002626698015137062,
+          "individualValuesAboveTolerance": 79
+        },
+        "productToHigh": {
+          "nrmse": 0.0020636248287436085,
+          "maxAbs": 0.00034666980151370694,
+          "individualValuesAboveTolerance": 63
+        },
+        "outputSha256": "3a5c1c3895855b3b74ab6f239f23cd44521c2163eea6557435f0bd0bf6139683"
+      },
+      {
+        "index": 2569,
+        "direct": "Difference",
+        "samples": 201,
+        "returned": 2048,
+        "nativeGrids": [
+          2048,
+          4096
+        ],
+        "nrmseLimit": 0.003,
+        "nativeToNative": {
+          "nrmse": 0.0017865833346967276,
+          "maxAbs": 5.246134909049627e-05,
+          "individualValuesAboveTolerance": 48
+        },
+        "productToLow": {
+          "nrmse": 0.0024430215004499624,
+          "maxAbs": 7.336150530330189e-05,
+          "individualValuesAboveTolerance": 75
+        },
+        "productToHigh": {
+          "nrmse": 0.0012979251359509347,
+          "maxAbs": 3.5844345348307396e-05,
+          "individualValuesAboveTolerance": 13
+        },
+        "outputSha256": "f72f54fc1ac21e8147b3cb3198e4469913e7b5baab4b13aa38a55f3b46bd0a86"
+      },
+      {
+        "index": 2813,
+        "direct": "Difference",
+        "samples": 201,
+        "returned": 2048,
+        "nativeGrids": [
+          2048,
+          4096
+        ],
+        "nrmseLimit": 0.003,
+        "nativeToNative": {
+          "nrmse": 0.0017553976521392752,
+          "maxAbs": 0.00018800000000000067,
+          "individualValuesAboveTolerance": 101
+        },
+        "productToLow": {
+          "nrmse": 0.002761976836370199,
+          "maxAbs": 0.00030679590821288544,
+          "individualValuesAboveTolerance": 103
+        },
+        "productToHigh": {
+          "nrmse": 0.0012996895401712848,
+          "maxAbs": 0.00011879590821288477,
+          "individualValuesAboveTolerance": 71
+        },
+        "outputSha256": "92b68c75bfc6770865047063917cb6954f24390d0de878dca78a074747b9b695"
+      },
+      {
+        "index": 2835,
+        "direct": "Difference",
+        "samples": 201,
+        "returned": 2048,
+        "nativeGrids": [
+          2048,
+          4096
+        ],
+        "nrmseLimit": 0.003,
+        "nativeToNative": {
+          "nrmse": 0.0016360910682683227,
+          "maxAbs": 3.66137249018586e-05,
+          "individualValuesAboveTolerance": 47
+        },
+        "productToLow": {
+          "nrmse": 0.002861132573093918,
+          "maxAbs": 7.445428646913298e-05,
+          "individualValuesAboveTolerance": 81
+        },
+        "productToHigh": {
+          "nrmse": 0.0018275482951460662,
+          "maxAbs": 4.689703139453688e-05,
+          "individualValuesAboveTolerance": 41
+        },
+        "outputSha256": "94f474c6fe3ae2383a5ffbc6bd4fac24f9c2475352f3dc3dfce6da27ccab4d76"
+      },
+      {
+        "index": 2853,
+        "direct": "Close",
+        "samples": 16384,
+        "returned": 2048,
+        "nativeGrids": [
+          512,
+          1024
+        ],
+        "nrmseLimit": 0.01,
+        "nativeToNative": {
+          "nrmse": 0.00039427784439142457,
+          "maxAbs": 0.0006762451859616825,
+          "individualValuesAboveTolerance": 12363
+        },
+        "productToLow": {
+          "nrmse": 0.00035803633167507185,
+          "maxAbs": 0.0006402409561691302,
+          "individualValuesAboveTolerance": 12228
+        },
+        "productToHigh": {
+          "nrmse": 0.0001495603662682493,
+          "maxAbs": 0.0001646257984485519,
+          "individualValuesAboveTolerance": 7146
+        },
+        "outputSha256": "69c3ddb6dcbfa146e3c84fa3e0f78bda30dff344b6e9e89ce9249bae6a225dbb"
+      }
+    ]
+  }
+}

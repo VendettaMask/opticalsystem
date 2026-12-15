@@ -114,7 +114,9 @@ public sealed class FftPsfCrossSectionAnalysis : BaseAnalysis
             _wavelengthNumber,
             _fieldNumber,
             imageDeltaMicrometers: 0,
-            type: _type,
+            // The profile owns the dB conversion. Preserve linear irradiance
+            // through center extraction, ideal-peak scaling and interpolation.
+            type: "linear",
             displayAs: "截面",
             usePolarization: _usePolarization,
             normalize: _normalize, zemaxCompatible: true).GenerateIntermediateGrid();
@@ -474,6 +476,7 @@ internal static class PsfProfilePresentation
         values["GraphScaleMicrometers"] = unit == AnalysisAxisUnit.Milliradian ? 0 : graphScaleMicrometers;
         values["GraphScaleMilliradians"] = unit == AnalysisAxisUnit.Milliradian ? graphScaleMicrometers : 0;
         values["ProfileType"] = profileType;
+        if (interpolateFftProfile && values.ContainsKey("Type")) values["Type"] = profileType;
         double? xMinimum = graphScaleMicrometers > 0 ? -graphScaleMicrometers : null;
         double? xMaximum = graphScaleMicrometers > 0 ? graphScaleMicrometers : null;
         return new AnalysisData(

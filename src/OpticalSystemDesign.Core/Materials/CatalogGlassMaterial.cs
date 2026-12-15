@@ -13,6 +13,7 @@ public sealed class CatalogGlassMaterial : IMaterial
     private readonly PchipInterpolation? _pchipN, _pchipK;
     private readonly double[] _transmissionWavelengths = [], _absorptionPerMillimeter = [];
     private readonly OpticalGlassTransmission[] _transmissionSamples = [];
+    internal bool HasInterpolatedTransmission => _transmissionSamples.Length > 1;
     public CatalogGlassMaterial(
         string name,
         string manufacturer,
@@ -151,16 +152,22 @@ public sealed class CatalogGlassMaterial : IMaterial
         var lower = upper - 1;
         var a = _transmissionSamples[lower];
         var b = _transmissionSamples[upper];
-        var fraction = (wavelength - _transmissionWavelengths[lower])
-            / (_transmissionWavelengths[upper] - _transmissionWavelengths[lower]);
+        var left = wavelength - _transmissionWavelengths[lower];
+        var right = _transmissionWavelengths[upper] - wavelength;
+        var width = _transmissionWavelengths[upper] - _transmissionWavelengths[lower];
+        double Interpolate(double first, double last) => left <= right
+            ? first + (left / width) * (last - first)
+            : last + (right / width) * (first - last);
         if (a.ThicknessMillimeters == b.ThicknessMillimeters
             && a.Transmission is > 0 and <= 1 && b.Transmission is > 0 and <= 1)
         {
-            var transmission = a.Transmission + fraction * (b.Transmission - a.Transmission);
-            return -Math.Log(transmission) / a.ThicknessMillimeters;
+            var transmission = Interpolate(a.Transmission, b.Transmission);
+            if (transmission <= .5) return -Math.Log(transmission) / a.ThicknessMillimeters;
+            var loss = Interpolate(1 - a.Transmission, 1 - b.Transmission);
+            var opticalDepth = transmission == 1 ? loss : -Math.Log(transmission) * (loss / (1 - transmission));
+            return opticalDepth / a.ThicknessMillimeters;
         }
-        return _absorptionPerMillimeter[lower]
-            + fraction * (_absorptionPerMillimeter[upper] - _absorptionPerMillimeter[lower]);
+        return Interpolate(_absorptionPerMillimeter[lower], _absorptionPerMillimeter[upper]);
     }
 
     public IMaterial Clone() => this;

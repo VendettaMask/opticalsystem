@@ -4,6 +4,15 @@ namespace OpticalSystemDesign.App;
 
 public sealed partial class MainWindow
 {
+    private StrayLightWindow? _strayLightWindow;
+    private void ShowStrayLight()
+    {
+        if (_strayLightWindow is { } existing) { existing.Activate(); return; }
+        _strayLightWindow = new StrayLightWindow(_application);
+        _strayLightWindow.Closed += (_, _) => _strayLightWindow = null;
+        _strayLightWindow.Show(this);
+    }
+
     private CameraImagingWindow? _cameraImagingWindow;
     private void ShowCameraImaging()
     {

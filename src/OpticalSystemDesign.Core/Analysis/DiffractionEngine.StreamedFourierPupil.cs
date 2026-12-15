@@ -36,7 +36,8 @@ public static partial class DiffractionEngine
         var logicalSize = 2 * count;
         var stretch = physicalWindow ? 1 : FftPupilStretch(optic, wavelength, count, logicalSize, true, fNumber, pitch);
         var baseGrid = new PupilGridSpecification(count, true, true, stretch);
-        var grid = physicalWindow ? baseGrid : FiniteScalarFourierGrid(baseGrid, workingAxes, fNumber, pitch).Grid;
+        var directions = WorkingFNumbers(optic, field, wavelength, aimAtStop: false, zemaxDirectionalAverage: true);
+        var grid = physicalWindow ? baseGrid : FiniteScalarFourierGrid(baseGrid, directions, fNumber, pitch).Grid;
         if (grid.Coordinate(0) > -1 || grid.YCoordinate(0) > -1
             || grid.Coordinate(count - 1) < 1 || grid.YCoordinate(count - 1) < 1)
             throw new AnalysisDataUnavailableException(analysis, "streamed Fourier source does not cover the full physical pupil");
@@ -45,8 +46,8 @@ public static partial class DiffractionEngine
         var plan = physicalWindow ? null : new StreamedFftWindowPlan(logicalSize, -center, displaySize);
         var step = pitch / (wavelength.Micrometers * (count - 2));
         var bufferLength = plan?.BufferLength ?? (int)BitOperations.RoundUpToPowerOf2((uint)(count + displaySize - 1));
-        var xPlan = physicalWindow ? PhysicalInterval(workingAxes.Sagittal) : null;
-        var yPlan = physicalWindow ? PhysicalInterval(workingAxes.Tangential) : null;
+        var xPlan = physicalWindow ? PhysicalInterval(directions.Sagittal) : null;
+        var yPlan = physicalWindow ? PhysicalInterval(directions.Tangential) : null;
         var butterflies = physicalWindow
             ? (source.ActiveRows + (long)displaySize + 1) * bufferLength * BitOperations.Log2((uint)bufferLength)
             : (source.ActiveRows + (long)displaySize) * logicalSize * BitOperations.Log2((uint)bufferLength) / 2;
@@ -83,7 +84,6 @@ public static partial class DiffractionEngine
             for (var row = 0; row < displaySize; row++)
                 values[row, column] = 100 * output[row].Magnitude * output[row].Magnitude / normalization;
         });
-        var directions = WorkingFNumbers(optic, field, wavelength, aimAtStop: false, zemaxDirectionalAverage: true);
         var psf = new PsfResult(values, count, displaySize, fNumber, pitch,
             directions.Tangential, directions.Sagittal, count)
         {

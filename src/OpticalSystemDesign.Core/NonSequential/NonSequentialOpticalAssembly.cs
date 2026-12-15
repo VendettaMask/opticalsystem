@@ -160,6 +160,18 @@ public sealed record OpticalAssemblyParameters : NonSequentialObjectParameters
         if (HasExtendedSurfaces) BoundaryModel = new(Interfaces);
     }
     public bool IsAmbientRegion(int regionIndex) => _ambientRegions[regionIndex];
+    public (double Low, double High) RadialZBounds(int faceIndex, double fromRadius, double? toRadius = null)
+    {
+        var face = Interfaces[faceIndex];
+        var radius = face.MechanicalSemiDiameterMillimeters;
+        if (!double.IsFinite(fromRadius) || fromRadius < 0 || fromRadius > radius)
+            throw new ArgumentOutOfRangeException(nameof(fromRadius));
+        double end = toRadius ?? radius;
+        if (!double.IsFinite(end) || end < fromRadius || end > radius)
+            throw new ArgumentOutOfRangeException(nameof(toRadius));
+        var sag = new RotationalSurfaceDomain(face.Geometry, radius).Bound(fromRadius, end);
+        return (face.VertexZMillimeters + sag.Low, face.VertexZMillimeters + sag.High);
+    }
     public Vector3D EvaluateSurfacePoint(int faceIndex, double radiusFraction, double azimuthRadians)
     {
         if (!double.IsFinite(radiusFraction) || radiusFraction < 0 || radiusFraction > 1 || !double.IsFinite(azimuthRadians)) throw new ArgumentOutOfRangeException(nameof(radiusFraction));

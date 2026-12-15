@@ -25,6 +25,7 @@ public sealed partial class MainWindow
     }
     internal async Task OpenProjectArchiveAsync(string path)
     {
+        var previousMode = _application.Modes.CurrentMode;
         var window = new ProjectArchiveWindow(_application.ProjectArchives, archive: path,
             confirm: async () =>
             {
@@ -32,6 +33,16 @@ public sealed partial class MainWindow
                 await _panels.SaveCurrentSessionAsync(); return true;
             }, open: OpenArchivedResourceAsync);
         await window.ShowDialog(this);
+        // Archives explicitly store their mode. The archive service selects it
+        // after loading the document, which may race the file-switch layout.
+        var mode = _application.Modes.CurrentMode;
+        if (_closed || mode == previousMode) return;
+        RefreshModeChrome();
+        var primary = mode == OpticalWorkbenchMode.NonSequential
+            ? WorkspaceDockFactory.NonSequentialObjectDocumentId
+            : WorkspaceDockFactory.LensDocumentId;
+        if (!_panels.Factory.OpenDocuments().Any(document => document.Id == primary))
+            await _panels.RestoreCurrentSessionAsync();
     }
     private async Task<IReadOnlyList<ProjectArchiveFileDto>> CollectArchiveFilesAsync(string directory, CancellationToken token)
     {

@@ -1,0 +1,51 @@
+start 15:24:15 pid=35648 cores=24 runtime=10.0.8 cpu=Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+case app:bulk:3500 15:24:16 source=3500 coherent=False polarized=False split=False
+  trace+db ms=439.19 cpu_ms=500.0 alloc_MB=95.50 gen0=6 gen2=1 end=15:24:16
+  db_MB=3.454 segments=47692 branches=3500 W=0.4 reported_ms=368.4
+  first ms=7.35 cpu_ms=0.0 alloc_MB=0.17 gen0=0 gen2=0 end=15:24:16
+  pixels=625 hash=F390331CD4FB641D hit=1400 W=0.3999999999999988
+  repeat ms=1.78 cpu_ms=0.0 alloc_MB=0.16 gen0=0 gen2=0 end=15:24:16
+case app:bulk:25000:replay 15:24:16 source=25000 coherent=False polarized=False split=False
+  trace+db ms=1146.23 cpu_ms=2093.8 alloc_MB=661.44 gen0=34 gen2=1 end=15:24:17
+  db_MB=24.737 segments=342594 branches=25000 W=0.39940000000000003 reported_ms=1123.8
+  first ms=1.45 cpu_ms=0.0 alloc_MB=0.17 gen0=0 gen2=0 end=15:24:17
+  pixels=625 hash=B2608F2245C21AB8 hit=9985 W=0.39940000000000037
+  repeat ms=1.16 cpu_ms=0.0 alloc_MB=0.17 gen0=0 gen2=0 end=15:24:17
+  independentReplay ms=345.35 cpu_ms=515.6 alloc_MB=182.41 gen0=12 gen2=5 end=15:24:18
+  replay identical: B2608F2245C21AB8
+case app:bulk:25000:fast 15:24:18 source=25000 coherent=False polarized=False split=False
+  trace+db ms=606.23 cpu_ms=953.1 alloc_MB=521.00 gen0=33 gen2=0 end=15:24:18
+  db_MB=0.000 segments=342594 branches=25000 W=0.39940000000000003 reported_ms=604.7
+  first ms=0.87 cpu_ms=0.0 alloc_MB=0.15 gen0=0 gen2=0 end=15:24:18
+  pixels=625 hash=B2608F2245C21AB8 hit=9985 W=0.39940000000000037
+  repeat ms=0.74 cpu_ms=0.0 alloc_MB=0.15 gen0=0 gen2=0 end=15:24:18
+case app:bulk:25000:coherent:replay 15:24:18 source=25000 coherent=True polarized=False split=False
+  trace+db ms=2510.65 cpu_ms=4125.0 alloc_MB=1280.27 gen0=78 gen2=24 end=15:24:21
+  db_MB=54.315 segments=342594 branches=25000 W=0.34840632839302205 reported_ms=2477.4
+  first ms=1.47 cpu_ms=0.0 alloc_MB=0.17 gen0=0 gen2=0 end=15:24:21
+  pixels=625 hash=8673CDC07EEFAC55 hit=9985 W=0.34840632839302205
+  repeat ms=1.34 cpu_ms=0.0 alloc_MB=0.17 gen0=0 gen2=0 end=15:24:21
+  coherent ms=1.66 cpu_ms=0.0 alloc_MB=0.17 gen0=0 gen2=0 end=15:24:21
+  independentReplay ms=863.58 cpu_ms=1125.0 alloc_MB=373.93 gen0=21 gen2=8 end=15:24:22
+  replay identical: 1A1A09C255316563
+case app:bulk:25000:coherent:fast 15:24:22 source=25000 coherent=True polarized=False split=False
+  trace+db ms=1147.27 cpu_ms=1265.6 alloc_MB=808.69 gen0=52 gen2=0 end=15:24:23
+  db_MB=0.000 segments=342594 branches=25000 W=0.34840632839302205 reported_ms=1146.3
+  first ms=6.71 cpu_ms=0.0 alloc_MB=0.15 gen0=0 gen2=0 end=15:24:23
+  pixels=625 hash=8673CDC07EEFAC55 hit=9985 W=0.34840632839302205
+  repeat ms=0.68 cpu_ms=0.0 alloc_MB=0.15 gen0=0 gen2=0 end=15:24:23
+  coherent ms=0.53 cpu_ms=0.0 alloc_MB=0.15 gen0=0 gen2=0 end=15:24:23
+case app:bulk:0:fast 15:24:23 source=1000000 coherent=False polarized=False split=False
+  trace+db ms=13144.26 cpu_ms=13250.0 alloc_MB=20748.27 gen0=1323 gen2=0 end=15:24:36
+  db_MB=0.000 segments=13638541 branches=1000000 W=0.398652 reported_ms=13143.5
+  first ms=0.39 cpu_ms=0.0 alloc_MB=0.15 gen0=0 gen2=0 end=15:24:36
+  pixels=625 hash=92D6D7F3EDF68F79 hit=398652 W=0.3986519999999996
+  repeat ms=0.42 cpu_ms=0.0 alloc_MB=0.15 gen0=0 gen2=0 end=15:24:36
+case app:bulk:0:replay 15:24:36 source=1000000 coherent=False polarized=False split=False
+  trace+db ms=18375.64 cpu_ms=27812.5 alloc_MB=26299.87 gen0=1661 gen2=323 end=15:24:54
+  db_MB=983.898 segments=13638541 branches=1000000 W=0.398652 reported_ms=18179.8
+  first ms=0.86 cpu_ms=0.0 alloc_MB=0.34 gen0=0 gen2=0 end=15:24:54
+  pixels=625 hash=92D6D7F3EDF68F79 hit=398652 W=0.3986519999999996
+  repeat ms=0.75 cpu_ms=0.0 alloc_MB=0.21 gen0=0 gen2=0 end=15:24:54
+  independentReplay ms=10617.18 cpu_ms=11218.8 alloc_MB=7254.43 gen0=442 gen2=195 end=15:25:05
+  replay identical: 92D6D7F3EDF68F79

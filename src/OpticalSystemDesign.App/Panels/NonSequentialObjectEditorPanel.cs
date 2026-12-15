@@ -20,6 +20,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
     private readonly DataGrid _grid;
     private readonly TextBlock _summary = new() { TextWrapping = TextWrapping.Wrap, MaxWidth = 520 };
     private readonly Button _exportOriginal;
+    private readonly Button _evaluateOriginal;
+    private NonSequentialMeritWindow? _meritWindow;
     private readonly ComboBox _addKind = new() { MinWidth = 145 };
     private readonly ComboBox _configuration = new() { Name = "nsc-text-configuration", IsVisible = false, MinWidth = 100 };
     private readonly ComboBox _kind = new() { Name = "nsc-object-kind" };
@@ -87,9 +89,11 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         _exportOriginal.Name = "nsc-export-original-design";
         UiLocalization.BindLanguage(_exportOriginal, () => ToolTip.SetTip(_exportOriginal,
             UiLocalization.Text("原生优化和 LightningTrace 不执行。导出原始 ZMX，保留原有约束，不包含后续编辑。")));
+        _evaluateOriginal = CreateMeritCommand();
+        var originalActions = new WrapPanel { Children = { _evaluateOriginal, _exportOriginal } };
         var footer = new DockPanel();
-        DockPanel.SetDock(_exportOriginal, Avalonia.Controls.Dock.Right);
-        footer.Children.Add(_exportOriginal);
+        DockPanel.SetDock(originalActions, Avalonia.Controls.Dock.Right);
+        footer.Children.Add(originalActions);
         footer.Children.Add(_summary);
         var status = new Border { Padding = new Avalonia.Thickness(12, 4), Child = footer };
         DockPanel.SetDock(status, Avalonia.Controls.Dock.Bottom);
@@ -123,6 +127,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         _disposed = true;
         _events.Changed -= OnWorkspaceChanged;
         _sceneCancellation?.Cancel();
+        _meritWindow?.Close();
         if (_analysis is not null)
         {
             _analysis.SessionChanged -= AnalysisChanged;
@@ -370,6 +375,13 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             Field("objectX", "X (mm)", row.X); Field("objectY", "Y (mm)", row.Y); Field("objectZ", "Z (mm)", row.Z);
             Field("objectTiltX", "倾斜 X", row.TiltX); Field("objectTiltY", "倾斜 Y", row.TiltY); Field("objectTiltZ", "倾斜 Z", row.TiltZ);
             GroupPlacementFields();
+            if (row.Parameters is SphereParameters && _service.CoincidentSphericalSheets(row.Id) is { Count: > 0 } sheets)
+            {
+                Field("moveCoincidentSheets", "同步平移重合球面", false, "单独移动球体可能使开口错位。勾选后，重合球面仅随本次平移。");
+                var move = _fields["moveCoincidentSheets"];
+                UiLocalization.BindLanguage(move, () => ToolTip.SetTip(move,
+                    UiLocalization.Format("随球体平移的对象编号为 {0}", string.Join(", ", sheets))));
+            }
             var rows = (_grid.ItemsSource as IEnumerable<ObjectRow> ?? Array.Empty<ObjectRow>()).ToArray();
             var choices = new[] { new ObjectChoice(null, "全局") }
                 .Concat(rows.Where(item => item.Id != row.Id).Select(item => new ObjectChoice(item.Id, $"{item.Number}: {item.Name}")))
@@ -987,7 +999,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                     }
                 };
             }
-            _service.UpdateObject(row.ToUpdate() with
+            var update = row.ToUpdate() with
             {
                 Kind = kind,
                 Name = S("objectName"),
@@ -1010,7 +1022,10 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                         MaterialAxis = row.SurfaceBsdf.MeasuredData?.Coordinates == 1 ? new(D("bsdf-axis-x"), D("bsdf-axis-y"), D("bsdf-axis-z")) : null,
                         MirrorScatterRays = row.SurfaceBsdf.MirrorScatterRays > 0 ? I("tableScatterRays") : 0
                     } : null
-            });
+            };
+            if (_fields.ContainsKey("moveCoincidentSheets") && B("moveCoincidentSheets"))
+                _service.UpdateWithCoincidentSheets(update);
+            else _service.UpdateObject(update);
             _summary.Text = $"对象 {row.Number} 的属性已更新。";
         }
         catch (Exception exception) when (
@@ -1149,6 +1164,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             }
             _sourcePanel = null;
             _exportOriginal.IsVisible = document.OriginalDesign is not null;
+            _evaluateOriginal.IsVisible = document.OriginalDesign?.MeritFunction.Count > 0;
             Content = _nativeWorkspace;
             _configuration.IsVisible = document.TextConfigurationCount > 1;
             if (_configuration.IsVisible)
@@ -1170,7 +1186,11 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
     private void OnWorkspaceChanged(object? sender, WorkspaceChangedEventArgs args)
     {
         _sceneCancellation?.Cancel();
-        Dispatcher.UIThread.Post(() => Refresh(!args.FileSwitched));
+        Dispatcher.UIThread.Post(() =>
+        {
+            _meritWindow?.InvalidateSnapshot();
+            Refresh(!args.FileSwitched);
+        });
     }
 
     private async Task ExportOriginalDesignAsync()

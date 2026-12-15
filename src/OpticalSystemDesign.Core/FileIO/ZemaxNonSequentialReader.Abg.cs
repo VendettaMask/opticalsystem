@@ -17,7 +17,7 @@ public static partial class ZemaxNonSequentialReader
             throw new InvalidDataException("ABg 散射需要唯一有效的 COFN 数据目录文件名。");
         try
         {
-            var path = FindAsset(assetDirectory, name, abgCatalog: true);
+            var path = FindAsset(assetDirectory, name, catalogFolder: "ABg_Data");
             var documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             if (path is null && assetDirectory is not null && !string.IsNullOrWhiteSpace(documents))
             {

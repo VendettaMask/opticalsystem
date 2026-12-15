@@ -4,7 +4,6 @@ using System.Text.Json.Serialization;
 
 namespace OpticalSystemDesign.Core.NonSequential;
 
-/// <summary>Only exact, source-verified planar subdivisions may be used for optics.</summary>
 public sealed record NonSequentialStepDisplay
 {
     public const string Format = "STEP Display";
@@ -25,7 +24,7 @@ public sealed record NonSequentialStepDisplay
 
     // A serialized flag, mesh metadata or user-edited hash is not proof. Re-read and
     // validate the original shell after deserialization, once per immutable source.
-    private sealed record Proof(NonSequentialMeshAsset? Asset, int Faces);
+    private sealed record Proof(NonSequentialMeshAsset? Asset, int Faces, NonSequentialStepReader.Cylinder? Cylinder);
     private static readonly ConditionalWeakTable<string, Proof> CheckedSources = new();
     private static readonly ConditionalWeakTable<NonSequentialStepDisplay, NonSequentialMeshGeometry> Scaled = new();
     private static readonly ConditionalWeakTable<NonSequentialStepDisplay, int[]> FaceMaps = new();
@@ -67,10 +66,15 @@ public sealed record NonSequentialStepDisplay
     {
         var reader = new NonSequentialStepReader(Convert.FromBase64String(source));
         var asset = reader.Build("original.step");
-        return reader.ExactPolyhedron && !reader.HasBoundaryDeviation
-            ? new(asset, asset.GetGeometry().Triangles.Select(t=>t.FaceNumber).Distinct().Count())
-            : new(null,0);
+        return ProofFor(reader, asset);
     }
+
+    private static Proof ProofFor(NonSequentialStepReader reader, NonSequentialMeshAsset asset) =>
+        (reader.ExactPolyhedron || reader.ExactCylinder is not null) && !reader.HasBoundaryDeviation
+            ? new(asset, asset.GetGeometry().Triangles.Select(t=>t.FaceNumber).Distinct().Count(), reader.ExactCylinder)
+            : new(null, 0, null);
+
+    internal NonSequentialStepReader.Cylinder? AnalyticCylinder => CheckedSources.GetValue(SourceBase64, Verify).Cylinder;
 
     [JsonIgnore]
     public bool CanTrace => !BoundaryDeviation && CheckedSources.GetValue(SourceBase64,Verify) is {Asset: { } a} proof
@@ -120,7 +124,7 @@ public sealed record NonSequentialStepDisplay
         var asset=reader.Build(name);
         var mapHash=sidecar is null ? null : Convert.ToHexString(SHA256.HashData(Convert.FromBase64String(sidecar)));
         int faces=asset.GetGeometry().Triangles.Select(t=>t.FaceNumber).Distinct().Count();
-        CheckedSources.GetValue(source,_=>new(reader.ExactPolyhedron && !reader.HasBoundaryDeviation ? asset : null,faces));
+        CheckedSources.GetValue(source, _ => ProofFor(reader, asset));
         return (asset,new(source,Convert.ToHexString(SHA256.HashData(bytes)),sidecar,mapHash,
             asset.Sha256,faces,reader.HasBoundaryDeviation,scale,x,y,z));
     }

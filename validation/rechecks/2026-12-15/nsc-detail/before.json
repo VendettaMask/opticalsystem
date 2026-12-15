@@ -1,0 +1,84 @@
+{
+  "coreSha256": "A46D62F25257A050A4DEA6559B068F827DDDE1B0464461048135BE0ECFC05FCC",
+  "azimuth": [
+    {
+      "reversed": false,
+      "count": 8192,
+      "below": 8192,
+      "fractionBelowHorizon": 0.0040364880757099465,
+      "expectedBelow": 33
+    },
+    {
+      "reversed": true,
+      "count": 8192,
+      "below": 8192,
+      "fractionBelowHorizon": 0.004036488303107705,
+      "expectedBelow": 33
+    }
+  ],
+  "solidAngle": [
+    {
+      "alpha": 180,
+      "intensity": 1,
+      "maximumError": 3.3306690738754696E-16
+    },
+    {
+      "alpha": 180,
+      "intensity": 1E+308,
+      "maximumError": 0.99951171875
+    },
+    {
+      "alpha": 180,
+      "intensity": 1E-318,
+      "maximumError": 3.3306690738754696E-16
+    },
+    {
+      "alpha": 1E-07,
+      "intensity": 1,
+      "maximumError": 5.876368303070478E-08
+    },
+    {
+      "alpha": 1E-07,
+      "intensity": 1E+308,
+      "maximumError": 0.9995117187499991
+    },
+    {
+      "alpha": 1E-07,
+      "intensity": 1E-318,
+      "maximumError": 5.876368303070478E-08
+    },
+    {
+      "alpha": 1E-14,
+      "intensity": 1,
+      "maximumError": 0.74951171875
+    },
+    {
+      "alpha": 1E-14,
+      "intensity": 1E+308,
+      "maximumError": 0.74951171875
+    },
+    {
+      "alpha": 1E-14,
+      "intensity": 1E-318,
+      "maximumError": 0.74951171875
+    }
+  ],
+  "transmission": [
+    {
+      "a": 1,
+      "b": 0.9999999999999999,
+      "wavelength": 600,
+      "expected": 5.551115123125783E-17,
+      "alpha": -0,
+      "relativeError": 1
+    },
+    {
+      "a": 1,
+      "b": 1E-18,
+      "wavelength": 799.9999999999999,
+      "expected": 35.79328104919644,
+      "alpha": 35.63818828100899,
+      "relativeError": 0.004333013449487222
+    }
+  ]
+}

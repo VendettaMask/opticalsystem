@@ -105,6 +105,49 @@ public sealed class GridGradientIntegrationTests
     }
 
     [Fact]
+    public void WavelengthReuseKeepsConstantSchottTermsAndDomainChecks()
+    {
+        var coefficients = Grid(uniform: true).Values.ToArray();
+        for (var i = 0; i < coefficients.Length; i += 11)
+            coefficients[i + 1] = .01 + .00001 * i;
+        var grid = new GridGradientIndexProfile(6, 6, 6, new(-.5, -.5, 0), new(.2, .2, .2), coefficients);
+        var point = new Vector3D(.137, -.08, .33);
+        var expected = grid.PropagationSample(point, 550);
+        Assert.NotEqual(Vector3D.Zero, expected.Gradient);
+        Parallel.For(0, 128, i =>
+            Assert.Equal(expected, grid.PropagationSample(point, 410 + 35 * (i % 9))));
+        Assert.Throws<SpatialIndexDomainException>(() => grid.PropagationSample(point, double.Epsilon));
+        Assert.Throws<SpatialIndexDomainException>(() => grid.InterfaceRefractiveIndex(point, double.MaxValue));
+        Assert.Throws<ArgumentOutOfRangeException>(() => grid.Evaluate(point, double.NaN));
+        Assert.Equal(expected, grid.PropagationSample(point, 550));
+    }
+
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    [InlineData(5)]
+    [InlineData(6)]
+    public void SingleDispersiveNodePreventsCrossWavelengthReuse(int coefficient)
+    {
+        var coefficients = Grid(uniform: true).Values.ToArray();
+        coefficients[coefficients.Length - 11 + coefficient] = .001;
+        var origin = new Vector3D(-.5, -.5, 0);
+        var spacing = new Vector3D(.2, .2, .2);
+        var grid = new GridGradientIndexProfile(6, 6, 6, origin, spacing, coefficients);
+        var point = new Vector3D(.5, .5, 1);
+        var waves = Enumerable.Range(0, 9).Select(i => 410d + 35 * i).ToArray();
+        var expected = waves.Select(w => new GridGradientIndexProfile(6, 6, 6, origin, spacing, coefficients)
+            .PropagationSample(point, w)).ToArray();
+        Assert.Equal(waves.Length, expected.Select(sample => sample.Index).Distinct().Count());
+        Parallel.For(0, 72, i =>
+        {
+            var j = i % waves.Length;
+            Assert.Equal(expected[j], grid.PropagationSample(point, waves[j]));
+        });
+    }
+
+    [Fact]
     public void AcceptedStepsShareOnlyTheCommonEndpointDerivative()
     {
         var grid = Grid(uniform: true);

@@ -294,6 +294,14 @@ public static partial class DiffractionEngine
         }
 
         var fNumber = optic.ImageSpaceAfocal ? double.PositiveInfinity : CombineWorkingFNumbers(workingAxes, optic.UseExitPupilFNumber);
+        var scalarPsfWindow = !optic.ImageSpaceAfocal && zemaxFftSampling && cellCenteredPupil && !usePolarization
+            && imageDelta >= 0 && ignoreScalarTransmission && interpolateScalarPupilAmplitude
+            && preparedWavefront is null && preparedPolarization is null && explicitPupilGrid is null;
+        var directionalAxes = cellCenteredPupil && !optic.ImageSpaceAfocal
+            ? WorkingFNumbers(optic, field, wavelength, pupilAimAtStop,
+                scalarPsfWindow ? WorkingApertureReduction.PsfFourierExtent : WorkingApertureReduction.Arithmetic,
+                strictFullPupil: false)
+            : (Tangential: fNumber, Sagittal: fNumber);
         if (!double.IsFinite(imageDelta) || (!zemaxFftSampling && imageDelta < 0))
         {
             throw new ArgumentOutOfRangeException(nameof(imageDelta));
@@ -311,7 +319,8 @@ public static partial class DiffractionEngine
         var spacingFNumber = fNumber;
         if (!optic.ImageSpaceAfocal && zemaxFftSampling && imageDelta >= 0 && !usePolarization
             && explicitPupilGrid is null && preparedWavefront is null && preparedPolarization is null)
-            (grid, spacingFNumber) = FiniteScalarFourierGrid(grid, workingAxes, fNumber, imageDelta);
+            (grid, spacingFNumber) = FiniteScalarFourierGrid(grid, scalarPsfWindow ? directionalAxes : workingAxes,
+                fNumber, imageDelta, scalarPsfWindow);
         if (optic.ImageSpaceAfocal && zemaxFftSampling && imageDelta >= 0 && !usePolarization && explicitPupilGrid is null
             && preparedWavefront is null && preparedPolarization is null)
         {
@@ -406,14 +415,7 @@ public static partial class DiffractionEngine
                     pupilGridStretch: pupilGridStretch,
                     zemaxCentered: zemaxFftSampling)
             : null;
-        var (tangentialFNumber, sagittalFNumber) = cellCenteredPupil && !optic.ImageSpaceAfocal
-            ? WorkingFNumbers(
-                optic,
-                field,
-                wavelength,
-                aimAtStop: pupilAimAtStop,
-                zemaxDirectionalAverage: true)
-            : (fNumber, fNumber);
+        var (tangentialFNumber, sagittalFNumber) = directionalAxes;
         var pupil = BuildComplexPupilCore(
             wavefront,
             polarization,
@@ -554,9 +556,14 @@ public static partial class DiffractionEngine
     internal const string InsufficientFftPupilNodesKey = "Diffraction.InsufficientFftPupilNodes";
 
     private static (PupilGridSpecification Grid, double SpacingFNumber) FiniteScalarFourierGrid(
-        PupilGridSpecification grid, (double Tangential, double Sagittal) axes, double rmsFNumber, double imageDelta)
+        PupilGridSpecification grid, (double Tangential, double Sagittal) axes, double rmsFNumber, double imageDelta,
+        bool scalarPsfWindow = true)
     {
-        if (Math.Abs(axes.Tangential - axes.Sagittal) <= 1e-14 * rmsFNumber)
+        // The conjugate pupil extent uses the mean of the two opposing
+        // marginal NAs in each axis. This differs from the reported RMS
+        // working F-number whenever the chief ray splits the cone unequally.
+        if (Math.Abs(axes.Tangential - axes.Sagittal) <= 1e-14 * rmsFNumber
+            && (!scalarPsfWindow || Math.Abs(axes.Tangential - rmsFNumber) <= 1e-14 * rmsFNumber))
             return (grid, rmsFNumber);
         // A square physical image grid is conjugate to two different pupil
         // intervals when the actual marginal cones differ. The automatic pitch
@@ -2109,7 +2116,7 @@ public static partial class DiffractionEngine
         return inverseSquared <= 0 ? 10000 : Math.Min(10000, 1 / Math.Sqrt(inverseSquared));
     }
 
-    private enum WorkingApertureReduction { RootMeanSquare, Arithmetic, NonparallelArithmetic }
+    private enum WorkingApertureReduction { RootMeanSquare, Arithmetic, NonparallelArithmetic, PsfFourierExtent }
 
     public static (double Tangential, double Sagittal) WorkingFNumbers(
         Optic optic,
@@ -2185,12 +2192,18 @@ public static partial class DiffractionEngine
             axes = (value, value);
             return true;
         }
-        if (!TryWorkingPupilDirections(optic, field, wavelength, aimAtStop, pupilZone, out var directions)) return false;
+        // A finite surface can reject just one side of a full-zone PSF scale
+        // probe. Use the available marginal on that axis before shrinking the
+        // zone. Never fill the missing pupil node or modify the ray acceptance.
+        var allowMissingEdge = reduction == WorkingApertureReduction.PsfFourierExtent && pupilZone == 1;
+        if (!TryWorkingPupilDirections(optic, field, wavelength, aimAtStop, pupilZone, out var directions, allowMissingEdge))
+            return false;
         var chief = directions[0];
         var imageIndex = optic.SurfaceGroup.Items[^1].MaterialAfter.RefractiveIndex(wavelength.Nanometers);
         var directional = reduction == WorkingApertureReduction.NonparallelArithmetic;
         double DirectionalFNumber(IEnumerable<Vector3D> marginalDirections)
         {
+            if (allowMissingEdge) marginalDirections = marginalDirections.Where(d => d != Vector3D.Zero);
             var numericalApertures = marginalDirections.Select(direction =>
             {
                 if (strict || directional)
@@ -2210,7 +2223,7 @@ public static partial class DiffractionEngine
             var equivalentNumericalAperture = reduction switch
             {
                 WorkingApertureReduction.NonparallelArithmetic => numericalApertures.Where(value => value != 0).DefaultIfEmpty().Average(),
-                WorkingApertureReduction.Arithmetic => numericalApertures.Average(),
+                WorkingApertureReduction.Arithmetic or WorkingApertureReduction.PsfFourierExtent => numericalApertures.Average(),
                 _ => Math.Sqrt(numericalApertures.Average(value => value * value))
             };
             if (strict)
@@ -2233,7 +2246,7 @@ public static partial class DiffractionEngine
     }
 
     private static bool TryWorkingPupilDirections(Optic optic, (double Hx, double Hy) field,
-        Wavelength wavelength, bool aimAtStop, double pupilZone, out Vector3D[] directions)
+        Wavelength wavelength, bool aimAtStop, double pupilZone, out Vector3D[] directions, bool allowMissingEdge = false)
     {
         var pupil = new[]
         {
@@ -2261,12 +2274,14 @@ public static partial class DiffractionEngine
                 optic.SurfaceGroup.Items.Count - 1);
             if (sample is null || sample.Vignetted || sample.Intensity <= 0)
             {
+                if (allowMissingEdge && index != 0) continue;
                 return false;
             }
 
             directions[index] = sample.Direction;
         }
-        return true;
+        return !allowMissingEdge || ((directions[1] != Vector3D.Zero || directions[2] != Vector3D.Zero)
+            && (directions[3] != Vector3D.Zero || directions[4] != Vector3D.Zero));
     }
 
     /// <summary>Shared unshifted DFT; inverse includes the 1/N² normalization.</summary>
