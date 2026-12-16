@@ -46,13 +46,18 @@ public sealed partial class PanelManager : IDisposable
         Func<string, Task<bool>>? openProjectAsync = null,
         Func<IReadOnlyList<AppAction>>? userGuideActions = null,
         Func<string, Task<bool>>? openStockLensAsync = null,
-        Func<Func<Task>, Task>? runWorkspaceLoad = null)
+        Func<Func<Task>, Task>? runWorkspaceLoad = null,
+        Action? openFolderLocations = null)
     {
         _application = application;
         _settings = settings;
         _sessionStore = sessionStore ?? new WorkspaceSessionStore();
         _runWorkspaceLoad = runWorkspaceLoad ?? (operation => operation());
-        Factory = new WorkspaceDockFactory(application, settings, openProjectAsync, userGuideActions, openStockLensAsync);
+        Factory = new WorkspaceDockFactory(application, settings, openProjectAsync, userGuideActions, openStockLensAsync)
+        {
+            OpenDetectorViewer = ShowNonSequentialDetectorViewer,
+            OpenFolderLocations = openFolderLocations
+        };
         Layout = Factory.CreateLayout();
         Factory.InitLayout(Layout);
         WorkspaceControl = new DockControl
@@ -72,6 +77,7 @@ public sealed partial class PanelManager : IDisposable
     }
 
     public WorkspaceDockFactory Factory { get; }
+    internal string LayoutFilePath => _sessionStore.DefaultLayoutPath;
 
     public event EventHandler<WorkspacePersistenceFailedEventArgs>? PersistenceFailed;
 

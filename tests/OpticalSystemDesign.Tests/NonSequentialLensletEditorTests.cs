@@ -43,13 +43,13 @@ public sealed class NonSequentialLensletEditorTests
                 Assert.Contains(scene.ThreeDimensional!.Surfaces,s=>s.SurfaceNumber==3);
                 if(Environment.GetEnvironmentVariable("OPTICAL_NSC_LENSLET_EVIDENCE") is {} folder)
                 {
-                    Directory.CreateDirectory(folder);var panel=editor.GetVisualDescendants().OfType<Border>().Single(c=>c.Name=="nsc-object-inspector");
+                    Directory.CreateDirectory(folder);var panel=editor.OpenPropertyControls().OfType<Border>().Single(c=>c.Name=="nsc-object-inspector");
                     using var bitmap=new RenderTargetBitmap(new PixelSize((int)Math.Ceiling(panel.Bounds.Width),(int)Math.Ceiling(panel.Bounds.Height)),new Vector(96,96));
                     bitmap.Render(panel);bitmap.Save(Path.Combine(folder,theme+"-"+language+"-lenslets.png"),PngBitmapEncoderOptions.Default);
                 }
-                void Select(Guid id){editor.SelectObjects([id]);Tick();foreach(var e in editor.GetVisualDescendants().OfType<Expander>())e.IsExpanded=e.Name is "nsc-section-geometry" or "nsc-section-material";Tick();}
-                TextBox Field(string key)=>editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+key);
-                void Apply(){editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick();}
+                void Select(Guid id){editor.SelectObjects([id]);Tick();foreach(var e in editor.OpenPropertyControls().OfType<Expander>())e.IsExpanded=e.Name is "nsc-section-geometry" or "nsc-section-material";Tick();}
+                TextBox Field(string key)=>editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+key);
+                void Apply(){editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick();}
                 void Tick(){Dispatcher.UIThread.RunJobs();window.UpdateLayout();AvaloniaHeadlessPlatform.ForceRenderTimerTick();}
             }
             finally{window.Close();UiLocalization.Apply(previous);}

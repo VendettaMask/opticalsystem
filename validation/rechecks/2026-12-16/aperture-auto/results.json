@@ -1,0 +1,78 @@
+[
+  {
+    "suite": "union-regression",
+    "total": 40,
+    "passed": 40,
+    "failed": 0,
+    "tests": [
+      "OpticalSystemDesign.Tests.StrayLightLabTests.GridContainsEndpointAndOnlyOneAxisAndHonorsCancellation",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.ShouldersUseEachGroundAnnulusAndRejectAnAxialGap(wall: 2)",
+      "OpticalSystemDesign.Tests.StrayLightLabTests.ObliqueRayUsesSecondPhysicalIntersectionWhenFirstRootMissesTheBlank",
+      "OpticalSystemDesign.Tests.UiLocalizationTests.LanguageChangeUpdatesLoadedDynamicAndLaterControlsWithoutChangingUserInput",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.PrescriptionDeterminesTheSectionAndCalculationsIndependentOfTitle(example: \"Double Gauss 28 degree field\", flat: True)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.UnseatableLensAndInsufficientAirGapFailInsteadOfFloatingAPart",
+      "OpticalSystemDesign.Tests.StrayLightLabCatalogTests.MountingAndClearanceDependOnGeometryAcrossTheCatalog",
+      "OpticalSystemDesign.Tests.StrayLightLabTests.ShellGeometryAndStrayPowerRespondToIlluminationWithoutMutatingLens",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.PlateThroatIsFixedAndBothSidesAreSeated(name: \"Relay lens\")",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.FlatLandsPreserveTheSpecifiedCurvedChipZone",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.RefitIsOptInAndCannotOverrideAStopOrAnExplicitMask",
+      "OpticalSystemDesign.Tests.UiLocalizationTests.SettingsDefaultToChineseAndNormalizeUnsupportedLanguages",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.InteriorAsphericOverlapIsDetectedEvenWhenCenterAndRimClear",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.SurfaceStopsStayOnGlassAndRejectAnIrisWithoutASpace",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.FlaredStopsKeepDatumAndSizeTheSeatsAtFullOpening(example: \"Double Gauss 28 degree field\", loading: Front)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.DirectPowerIsComparedToTheSameBeamWithTheCellRemoved",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.AThinCementedElementCannotHideBehindTotalGroupThickness",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.MeridiansDoNotOverlapEachOtherOrGlass(hood: 20, loading: Both)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.RearSeatStopsAtGlassAndEveryBlankHasTwoContactCirclesAndARadialDatum",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.MeridiansDoNotOverlapEachOtherOrGlass(hood: 0, loading: Rear)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.CentralStopCanSeparateTwoIndependentStacks(example: \"Relay lens\")",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.PrescriptionDeterminesTheSectionAndCalculationsIndependentOfTitle(example: \"Cooke 40 degree field\", flat: False)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.ShouldersUseEachGroundAnnulusAndRejectAnAxialGap(wall: 1.25)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.CentralStopCanSeparateTwoIndependentStacks(example: \"Double Gauss 28 degree field\")",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.DirectBeamRelievesFixedStopWithoutMovingTheThroat(suffix: \"US02827835-1\", samples: 8192)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.ShortSpacerRetainsItsBoreAndReportsOnlyTheActualOverlap",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.FlaredStopsKeepDatumAndSizeTheSeatsAtFullOpening(example: \"Relay lens\", loading: Both)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.PlateThroatIsFixedAndBothSidesAreSeated(name: \"Double Gauss 28 degree field\")",
+      "OpticalSystemDesign.Tests.StrayLightLabTests.PlanePlateHasIndependentFresnelAndProjectedAreaControls",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.FlaredStopsKeepDatumAndSizeTheSeatsAtFullOpening(example: \"Relay lens\", loading: Front)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.IntermediatePupilSamplesSizeTheSameHousingAtEveryOpening",
+      "OpticalSystemDesign.Tests.StrayLightLabWindowTests.ExportedSceneReopensWithMechanicalFacesAndReplayableLight",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.PrescriptionDeterminesTheSectionAndCalculationsIndependentOfTitle(example: \"Even Asphere\", flat: True)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.DirectBeamRelievesFixedStopWithoutMovingTheThroat(suffix: \"Note31-Fig1\", samples: 2048)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.MeridiansDoNotOverlapEachOtherOrGlass(hood: 0, loading: Auto)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.MeridiansDoNotOverlapEachOtherOrGlass(hood: 20, loading: Front)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.PrescriptionDeterminesTheSectionAndCalculationsIndependentOfTitle(example: \"Tessar lens using vignetting factors\", flat: True)",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.FlaredStopsKeepDatumAndSizeTheSeatsAtFullOpening(example: \"Double Gauss 28 degree field\", loading: Both)",
+      "OpticalSystemDesign.Tests.StrayLightLabWindowTests.OwnedLaboratoryRunsAndInvalidatesWithoutChangingScene",
+      "OpticalSystemDesign.Tests.StrayLightLabMountTests.ACurvedSurfaceStopIsLocatedBySagAndGapBafflesUseRealRays"
+    ]
+  },
+  {
+    "suite": "union-batch",
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "tests": [
+      "OpticalSystemDesign.Tests.ApertureSurvey.CompareCatalog"
+    ]
+  },
+  {
+    "suite": "union-direct",
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "tests": [
+      "OpticalSystemDesign.Tests.ApertureExamples.DirectChecks"
+    ]
+  },
+  {
+    "suite": "union-dense",
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "tests": [
+      "OpticalSystemDesign.Tests.ApertureExamples.RefinePower",
+      "OpticalSystemDesign.Tests.ApertureExamples.Panels"
+    ]
+  }
+]

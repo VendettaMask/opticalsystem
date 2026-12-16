@@ -31,11 +31,11 @@ public sealed class NonSequentialTemporalCoherenceEditorTests
             try
             {
                 window.Show(); Tick(); panel.SelectObjects([id]); Tick();
-                foreach (var section in panel.GetVisualDescendants().OfType<Expander>().ToArray()) section.IsExpanded = true;
+                foreach (var section in panel.OpenPropertyControls().OfType<Expander>().ToArray()) section.IsExpanded = true;
                 Tick();
-                var field = panel.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-field-coherenceLength");
+                var field = panel.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-coherenceLength");
                 Assert.True(field.IsEffectivelyVisible); field.Text = "160";
-                panel.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "nsc-apply")
+                panel.OpenPropertyControls().OfType<Button>().Single(b => b.Name == "nsc-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick();
                 var p = Assert.IsType<Dto.SourceRayParameters>(app.NonSequential.GetDocument().Objects.Single(o => o.Id == id).Parameters);
                 Assert.Equal(160, p.Physics!.CoherenceLengthMillimeters);

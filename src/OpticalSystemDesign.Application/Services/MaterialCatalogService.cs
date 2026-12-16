@@ -27,6 +27,7 @@ internal sealed partial class MaterialCatalogService : IMaterialCatalogService
 {
     private readonly WorkspaceCoordinator _workspace;
     private readonly string? _userCatalogDirectory;
+    public string? UserCatalogDirectory => _userCatalogDirectory;
 
     public MaterialCatalogService(
         WorkspaceCoordinator workspace,

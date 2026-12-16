@@ -35,7 +35,7 @@ public sealed class NonSequentialFilamentEditorTests
                 Text("nsc-field-length").Text = "7.5";
                 Text("nsc-field-radius").Text = "3";
                 Text("nsc-field-turns").Text = "-2.5";
-                panel.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "nsc-apply")
+                panel.OpenPropertyControls().OfType<Button>().Single(b => b.Name == "nsc-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Tick(window);
                 var edited = app.NonSequential.GetDocument().Objects.Single(o => o.Id == id);
@@ -45,7 +45,7 @@ public sealed class NonSequentialFilamentEditorTests
                 Assert.Equal(-2.5, parameters.Turns); Assert.Equal(1, parameters.PowerWatts);
                 Assert.True(app.Documents.Undo());
                 Assert.Equal(8, ((Dto.SourceFilamentParameters)app.NonSequential.GetDocument().Objects.Single(o => o.Id == id).Parameters).Turns);
-                TextBox Text(string name) => panel.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == name);
+                TextBox Text(string name) => panel.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == name);
             }
             finally { window.Close(); UiLocalization.Apply(previous); }
         }, CancellationToken.None);

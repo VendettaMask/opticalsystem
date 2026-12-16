@@ -66,7 +66,14 @@ internal sealed partial class NonSequentialAnalysisService
             ?? throw new KeyNotFoundException($"光线数据库没有分支 {branchId}。");
         var parent = branch.ParentId is { } id ? reader.ReadBranchById(id, index, cancellationToken) : null;
         var children = reader.ReadChildBranches(branchId, index, count: 1000, cancellationToken: cancellationToken);
-        var objects = reader.Header.Objects.ToDictionary(item => item.Id);
+        Dictionary<Guid, NonSequentialRayDatabaseObject> objects;
+        lock (Gate)
+        {
+            var current = Runtime.CurrentNonSequentialDocument;
+            var renamed = reader.Header.Objects.Any(o => current.TryFindObject(o.Id, out var item) && item.Name != o.Name);
+            objects = DatabaseObjects(reader.Header,
+                renamed && !reader.IsStale(current, Runtime.CurrentOptic.Materials) ? current : null);
+        }
         return new(MapBranch(branch, objects), parent is null ? null : MapBranch(parent, objects),
             children.Branches.Select(child => MapBranch(child, objects)).ToArray(), children.Total);
     }

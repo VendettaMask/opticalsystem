@@ -1094,12 +1094,15 @@ XYZ 颜色已按非负光谱拟合导入，光谱权重随工程保存。	XYZ co
 工程根目录	Project root	プロジェクトルート
 已隔离 {0} 个对象	Isolated {0} objects	{0} オブジェクトを分離表示
 所选对象当前不可见。	The selected objects are not currently visible.	選択したオブジェクトは現在非表示です。
-搜索名称、材料或编号…	Search name, material or number…	名前、材料、番号を検索…
+搜索名称、材料或编号…	Name, material or number…	名前、材料、番号を検索…
 整机 · {0} 个对象	Full scene · {0} objects	全体 · {0} オブジェクト
 整理	Organize	整理
 新建分组	New folder	新規グループ
 新建子分组	New subfolder	新規サブグループ
 显示整机	Show full scene	全体を表示
+平移	Pan	平行移動
+开启后左键拖动平移，关闭后左键拖动旋转。也可按住中键、右键或 Shift 加左键拖动平移。	Drag with the left button to pan when enabled or rotate when disabled. You can always pan by dragging with the middle or right button, or by holding Shift while dragging with the left button.	オンのときは左ドラッグで平行移動し、オフのときは回転します。中ボタン、右ボタン、または Shift キーと左ボタンのドラッグでも平行移動できます。
+恢复等轴测视图并居中适应窗口（Home）	Restore the isometric view and fit the model to the window (Home)	等角投影に戻し、モデルをウィンドウの中央に合わせます（Home）
 更多	More	その他
 移到分组	Move to folder	グループへ移動
 结果可用	Results available	結果あり
@@ -1688,6 +1691,9 @@ Tangential E, exp(+iωt)	Tangential E, exp(+iωt)	接線電場、exp(+iωt)	切�
 矩形微透镜阵列	Rectangular lenslet array	矩形マイクロレンズアレイ
 
 光路显示上限	Displayed path limit	光路表示上限
+光源类型	Source type	光源タイプ
+场景中还没有对象	This scene has no objects	シーンにオブジェクトがありません
+选择对象以编辑属性。	Select an object to edit its properties.	オブジェクトを選択すると、プロパティを編集できます。
 
 只调整画面中的代表光路数量，完整追迹与探测器结果保持不变。	Changes only the representative paths shown; complete tracing and detector results remain unchanged.	表示する代表光路の数のみを変更します。全追跡と検出器結果は変わりません。
 

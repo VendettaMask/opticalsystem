@@ -1,0 +1,200 @@
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using OpticalSystemDesign.App.Controls;
+using OpticalSystemDesign.App.Panels;
+using OpticalSystemDesign.App.Services;
+using OpticalSystemDesign.App.Theming;
+using OpticalSystemDesign.Application.Services;
+using Dto = OpticalSystemDesign.Application.Contracts;
+
+namespace OpticalSystemDesign.Tests;
+
+[Collection(HeadlessAvaloniaCollection.Name)]
+public sealed class NonSequentialWorkspacePresentationTests
+{
+    [Fact]
+    public async Task PaneHeadersStatusAndDraftActionsFollowTheActiveSelection()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(NonSequentialSceneWorkspaceTests));
+        await session.Dispatch(async () =>
+        {
+            var previous = UiLocalization.CurrentLanguage;
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+            UiLocalization.Apply(UiLocalization.Chinese);
+            using var app = WorkbenchApplication.Create("blank");
+            app.Modes.SwitchTo(Dto.OpticalWorkbenchMode.NonSequential);
+            using var panel = new NonSequentialObjectEditorPanel(app.NonSequential, app.Events, app.Visualization,
+                app.NonSequentialAnalysis, app.Documents, openSceneSettings: () => { });
+            var window = new Window { Width = 1480, Height = 860, Content = panel };
+            T Field<T>(string name) where T : Control => panel.GetVisualDescendants()
+                .Concat(window.OwnedWindows.SelectMany(w => w.GetVisualDescendants())).OfType<T>()
+                .Single(control => control.Name == "nsc-" + name);
+            void Tick()
+            {
+                Dispatcher.UIThread.RunJobs(); window.UpdateLayout();
+                foreach (var owned in window.OwnedWindows) owned.UpdateLayout();
+                AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            }
+            void Click(string name) { Field<Button>(name).RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(); }
+            Rect Bounds(Control control) => new(control.TranslatePoint(default, TopLevel.GetTopLevel(control)!)!.Value, control.Bounds.Size);
+            void RightClick(Control control, Point point)
+            {
+                var p = control.TranslatePoint(point, window)!.Value;
+                window.MouseMove(p); window.MouseDown(p, MouseButton.Right); window.MouseUp(p, MouseButton.Right); Tick();
+            }
+            Window Inspect(ContextMenu menu)
+            {
+                Assert.True(menu.IsOpen);
+                var edit = menu.Items.OfType<MenuItem>().Single(i => i.Name == "nsc-edit-properties");
+                edit.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent)); menu.Close(); Tick();
+                return Assert.Single(window.OwnedWindows);
+            }
+            try
+            {
+                window.Show(); Tick(); await panel.SceneRefresh; Tick();
+                Assert.Empty(window.OwnedWindows);
+                Assert.Null(panel.OpenObjectProperties());
+                Assert.False(Field<Button>("delete").IsEnabled);
+                Assert.False(Field<Button>("paste").IsEnabled);
+                Assert.True(Field<Border>("empty-scene").IsVisible);
+                var first = Field<Button>("add-first");
+                Assert.Same(Field<Button>("add-menu").Flyout, first.Flyout);
+                Capture(panel, "empty");
+                first.Flyout!.ShowAt(first); Tick();
+                Assert.True(first.Flyout.IsOpen);
+                first.Flyout.Hide(); Tick();
+                panel.ShowObjectTable(true); Tick();
+                Assert.False(Field<Border>("empty-scene").IsVisible);
+                panel.ShowObjectTable(false); Tick();
+                var file = app.NonSequential.AddObject(Dto.NonSequentialObjectKind.SourceFile);
+                var lens = app.NonSequential.AddObject(Dto.NonSequentialObjectKind.StandardLens);
+                app.NonSequential.AddObject(Dto.NonSequentialObjectKind.Box);
+                app.NonSequential.AddObject(Dto.NonSequentialObjectKind.DetectorRectangle);
+                Tick(); await panel.SceneRefresh; Tick();
+                panel.SelectObjects([file]); Tick();
+                Assert.False(Field<Border>("empty-scene").IsVisible);
+                var revision = app.Events.Revision;
+                Assert.Empty(window.OwnedWindows);
+                Assert.DoesNotContain(panel.GetVisualDescendants().OfType<Control>(), c => c.Name == "nsc-object-inspector");
+                var icons = Field<TreeView>("tree").GetVisualDescendants().OfType<LocalIcon>().Where(i => i.Name == "nsc-category-icon").ToArray();
+                Assert.Equal(4, icons.Select(i => i.IconName).Distinct().Count());
+                Assert.Equal(4, icons.Select(i => Assert.IsAssignableFrom<ISolidColorBrush>(i.Stroke).Color).Distinct().Count());
+                Capture(panel, "categories");
+                ThemeApplicationService.Apply(Avalonia.Application.Current!, "Dark"); Tick();
+                Assert.Equal(4, icons.Select(i => Assert.IsAssignableFrom<ISolidColorBrush>(i.Stroke).Color).Distinct().Count());
+                Capture(panel, "categories-dark");
+                ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light"); Tick();
+                var header = Bounds(Field<Border>("navigation-header"));
+                var other = Bounds(Field<Border>("view-header"));
+                Assert.Equal(header.Top, other.Top, 1);
+                Assert.Equal(header.Bottom, other.Bottom, 1);
+                var model = Bounds(Field<OpticSceneControl>("model"));
+                Assert.Equal(header.Bottom, model.Top, 1);
+                Assert.InRange(Bounds(Field<Grid>("status")).Top - model.Bottom, 0, 1);
+                Assert.Equal(panel.Bounds.Width, model.Right, 1);
+                var fileItem = Field<TreeView>("tree").GetVisualDescendants().OfType<TreeViewItem>()
+                    .Single(i => AutomationProperties.GetAutomationId(i) == "nsc-node-object-" + file);
+                Assert.True(fileItem.Focus()); Tick();
+                window.KeyPress(Key.Enter, RawInputModifiers.Alt, PhysicalKey.Enter, null);
+                window.KeyRelease(Key.Enter, RawInputModifiers.Alt, PhysicalKey.Enter, null); Tick();
+                var fromKeyboard = Assert.Single(window.OwnedWindows);
+                Assert.True(Field<TextBox>("field-objectName").Focus()); Tick();
+                fromKeyboard.KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null); Tick();
+                Assert.Empty(window.OwnedWindows);
+                panel.SelectObjects([lens]); Tick();
+                RightClick(fileItem, new Point(120, 12));
+                Assert.Empty(window.OwnedWindows);
+                var floating = Inspect(fileItem.ContextMenu!);
+                Assert.Equal(file, Assert.Single(panel.SelectedObjectIds));
+                Assert.True(floating.CanResize && window.IsEnabled);
+                Assert.Equal(model, Bounds(Field<OpticSceneControl>("model")));
+                Assert.Same(floating, panel.OpenObjectProperties());
+                var original = Field<TextBox>("field-objectName").Text;
+                Capture(floating, "properties");
+                Click("copy"); Assert.True(Field<Button>("paste").IsEnabled);
+                Field<TextBox>("field-objectName").Text = "draft";
+                Field<TextBox>("search").Text = "no match"; Tick();
+                Assert.Empty(Field<TreeView>("tree").Items);
+                Field<TextBox>("search").Text = ""; Tick();
+                Assert.Equal("draft", Field<TextBox>("field-objectName").Text);
+                panel.ShowObjectTable(true); Tick();
+                Assert.Equal("draft", Field<TextBox>("field-objectName").Text);
+                panel.ShowObjectTable(false);
+                panel.SelectObjects([lens]); Tick();
+                Assert.Equal(lens, Assert.Single(panel.SelectedObjectIds));
+                panel.SelectObjects([file]); Tick();
+                Field<TextBox>("field-objectName").Text = "another draft";
+                Click("revert"); Assert.Equal(original, Field<TextBox>("field-objectName").Text);
+                panel.SelectObjects([file, lens]); Tick();
+                var selectedItem = Field<TreeView>("tree").GetVisualDescendants().OfType<TreeViewItem>()
+                    .Single(i => AutomationProperties.GetAutomationId(i) == "nsc-node-object-" + file);
+                RightClick(selectedItem, new Point(120, 12));
+                Assert.Same(floating, Inspect(selectedItem.ContextMenu!));
+                Assert.Equal(2, panel.SelectedObjectIds.Count);
+                Assert.False(Field<Button>("copy").IsEnabled);
+                Field<TextBox>("batch-y").Text = "32";
+                Click("revert"); Assert.Equal("0", Field<TextBox>("batch-y").Text);
+                Assert.Equal(revision, app.Events.Revision);
+                panel.SelectObjects([lens]); Tick();
+                var workspace = Field<Grid>("workspace");
+                Assert.Equal(3, workspace.ColumnDefinitions.Count);
+                floating.Width = 740;
+                window.Width = 940; window.Height = 650; Tick();
+                Assert.True(Bounds(Field<OpticSceneControl>("model")).Height > 400);
+                Assert.True(Bounds(Field<Expander>("section-placement")).Left > Bounds(Field<StackPanel>("common-fields")).Right);
+                Capture(panel, "compact");
+                Field<TextBox>("field-objectName").Text = "unsaved";
+                floating.Width = 400; window.Width = 1480; window.Height = 860; Tick();
+                Assert.Equal("unsaved", Field<TextBox>("field-objectName").Text);
+                Assert.True(Bounds(Field<Expander>("section-placement")).Top > Bounds(Field<StackPanel>("common-fields")).Bottom);
+                floating.Close(); Tick();
+                Assert.Empty(window.OwnedWindows);
+                panel.ShowObjectTable(true); Tick();
+                var grid = panel.GetVisualDescendants().OfType<DataGrid>().Single();
+                var cell = grid.Columns[3].GetCellContent(grid.SelectedItem!)!;
+                RightClick(cell, new Point(8, 8));
+                floating = Inspect(panel.ObjectMenu);
+                Assert.NotEqual("unsaved", Field<TextBox>("field-objectName").Text);
+                Assert.Equal(revision, app.Events.Revision);
+
+                const string fullValue = "17.699314890123";
+                Field<TextBox>("field-objectX").Text = fullValue;
+                Click("apply");
+                panel.ShowObjectTable(true); Tick();
+                var table = panel.GetVisualDescendants().OfType<DataGrid>().Single();
+                var x = table.Columns[5];
+                var selected = Assert.Single(table.SelectedItems.Cast<object>());
+                Assert.Equal("17.699315", Assert.IsType<TextBlock>(x.GetCellContent(selected)).Text);
+                table.CurrentColumn = x; table.Focus(); Tick();
+                Assert.True(table.BeginEdit()); Tick();
+                Assert.Equal(fullValue, Assert.IsType<TextBox>(x.GetCellContent(selected)).Text);
+                table.CancelEdit(); Tick();
+                Assert.Equal(17.699314890123, app.NonSequential.GetDocument().Objects.Single(o => o.Id == lens).X);
+                panel.ShowObjectTable(false); Tick();
+                app.Documents.NewBlank(); Tick(); await panel.SceneRefresh; Tick();
+                Assert.Empty(window.OwnedWindows);
+                Assert.Empty(panel.SelectedObjectIds);
+                Assert.Empty(Field<OpticSceneControl>("model").Scene!.ThreeDimensional!.Surfaces);
+                Assert.True(Field<Border>("empty-scene").IsEffectivelyVisible);
+            }
+            finally { window.Close(); UiLocalization.Apply(previous); }
+        }, CancellationToken.None);
+    }
+
+    private static void Capture(Control panel, string name)
+    {
+        if (Environment.GetEnvironmentVariable("OPTICAL_NSC_PICTURE_EVIDENCE") is not { } folder) return;
+        Directory.CreateDirectory(folder);
+        using var bitmap = new RenderTargetBitmap(new PixelSize((int)panel.Bounds.Width, (int)panel.Bounds.Height), new Vector(96, 96));
+        bitmap.Render(panel);
+        bitmap.Save(Path.Combine(folder, name + ".png"), PngBitmapEncoderOptions.Default);
+    }
+}

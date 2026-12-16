@@ -47,7 +47,7 @@ public sealed record NonSequentialPowerComparison(
         if (trace.Branches.Count == 0 || trace.Branches.Count != trace.TotalBranchCount
             || trace.MatchedBranchCount != trace.TotalBranchCount || trace.TotalSegmentCount != trace.SegmentCount)
             throw new InvalidDataException("功率对照需要完整保留每条光线与所有光段。");
-        if (trace.ReplaySceneHash is null || trace.ReplaySceneHash != NonSequentialSceneHasher.Compute(document, materials))
+        if (trace.ReplaySceneHash is null || trace.ReplaySceneHash != NonSequentialSceneHasher.ComputeTrace(document, materials))
             throw new InvalidOperationException("追迹结果与当前场景或材料不一致，请重新追迹后再对照。");
 
         return Compare(document, trace.Branches, trace.Detectors, null);

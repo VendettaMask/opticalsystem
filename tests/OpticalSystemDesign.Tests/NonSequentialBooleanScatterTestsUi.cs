@@ -60,7 +60,7 @@ public sealed class NonSequentialBooleanScatterTestsUi
                 Assert.Null(app.NonSequential.GetDocument().Objects[3].Parameters.LambertianSettings);
                 if (Environment.GetEnvironmentVariable("OPTICAL_BOOLEAN_SCATTER_EVIDENCE") is { Length: > 0 } folder)
                 {
-                    var panel = editor.GetVisualDescendants().OfType<Border>().Single(c => c.Name == "nsc-object-inspector");
+                    var panel = editor.OpenPropertyControls().OfType<Border>().Single(c => c.Name == "nsc-object-inspector");
                     using var image = new RenderTargetBitmap(new PixelSize((int)Math.Ceiling(panel.Bounds.Width),
                         (int)Math.Ceiling(panel.Bounds.Height)), new Vector(96, 96));
                     image.Render(panel);
@@ -74,7 +74,7 @@ public sealed class NonSequentialBooleanScatterTestsUi
                 }
                 void Apply()
                 {
-                    editor.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "nsc-apply")
+                    editor.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply")
                         .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Tick();
                 }
@@ -82,11 +82,11 @@ public sealed class NonSequentialBooleanScatterTestsUi
                 {
                     editor.SelectObjects([app.NonSequential.GetDocument().Objects[1].Id]);
                     Tick();
-                    foreach (var section in editor.GetVisualDescendants().OfType<Expander>())
+                    foreach (var section in editor.OpenPropertyControls().OfType<Expander>())
                         section.IsExpanded = section.Name == "nsc-section-diffraction";
                     Tick();
                 }
-                TextBox Field() => editor.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-field-gratingOrderScatter1");
+                TextBox Field() => editor.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-gratingOrderScatter1");
             }
             finally { window.Close(); UiLocalization.Apply(previous); }
         }, CancellationToken.None);

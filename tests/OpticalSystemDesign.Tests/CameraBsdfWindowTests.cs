@@ -33,7 +33,7 @@ public sealed class CameraBsdfWindowTests
                 var grid = editor.GetVisualDescendants().OfType<DataGrid>().Single();
                 grid.SelectedItem = ((IEnumerable)grid.ItemsSource!).Cast<object>().Single(r => (Guid)r.GetType().GetProperty("Id")!.GetValue(r)! == surface.Id);
                 editor.UpdateLayout();
-                T Find<T>(string name) where T : Control => editor.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
+                T Find<T>(string name) where T : Control => panel.OpenPropertyControls().OfType<T>().Single(c => c.Name == name);
                 Assert.True(Find<CheckBox>("nsc-lambertian").IsChecked);
                 Find<TextBox>("nsc-diffuse-reflectance").Text = "1.2";
                 Find<Button>("nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));

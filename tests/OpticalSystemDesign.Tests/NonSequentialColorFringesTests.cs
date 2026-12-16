@@ -268,13 +268,21 @@ public sealed class NonSequentialColorFringesViewerTests
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
         await session.Dispatch(async () =>
         {
+            var previous = UiLocalization.CurrentLanguage;
             ThemeApplicationService.Apply(Avalonia.Application.Current!, theme);
             DisplayTypography.Configure(new() { Theme = theme, Language = language }); UiLocalization.Apply(language);
             using var app = WorkbenchApplication.Create(); app.NonSequential.ApplyZemaxNscImport(NonSequentialColorFringesTests.Import(), app.NonSequential.GetDesignSceneIdentity());
             using (var editor = new NonSequentialObjectEditorPanel(app.NonSequential, app.Events))
             {
                 // The real property editor must retain the imported spectrum when it edits Jones settings.
-                typeof(NonSequentialObjectEditorPanel).GetMethod("ApplyProperties", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(editor, null);
+                var owner = new Window { Content = editor, Width = 1200, Height = 800 };
+                try
+                {
+                    owner.Show();
+                    editor.OpenPropertyControls().OfType<Button>().Single(b => b.Name == "nsc-apply")
+                        .RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                }
+                finally { owner.Close(); }
                 Assert.Equal(20, ((Dto.SourceParameters)app.NonSequential.GetDocument().Objects[0].Parameters).Physics!.Spectrum!.Count);
             }
             await app.NonSequentialAnalysis.TraceAsync(new(RayCountOverride: 200));
@@ -284,6 +292,7 @@ public sealed class NonSequentialColorFringesViewerTests
             {
                 window.Show(); window.SetRenderScaling(scaling); UiLocalization.Attach(window); DisplayTypography.Apply(window);
                 await panel.RefreshViewAsync(); Dispatcher.UIThread.RunJobs(); window.UpdateLayout();
+                panel.OpenDetectorSettings();
                 var toggle = panel.GetVisualDescendants().OfType<CheckBox>().Single(c => AutomationProperties.GetAutomationId(c) == "nsc-detector-true-color");
                 Assert.True(toggle.IsVisible); Assert.True(toggle.IsChecked);
                 Assert.Equal(language == "en-US" ? "True color" : language == "ja-JP" ? "トゥルーカラー" : "真彩色", toggle.Content);
@@ -321,7 +330,7 @@ public sealed class NonSequentialColorFringesViewerTests
                     }
                 }
             }
-            finally { window.Close(); }
+            finally { window.Close(); UiLocalization.Apply(previous); }
         }, CancellationToken.None);
     }
 

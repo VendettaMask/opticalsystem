@@ -5,11 +5,18 @@ namespace OpticalSystemDesign.App.Controls;
 public sealed class SceneViewport
 {
     private const double MinimumZoom = 0.2;
-    private const double MaximumZoom = 12;
+    internal const double DefaultMaximumZoom = 12;
+    private double _maximumZoom = DefaultMaximumZoom;
 
     public double Zoom { get; private set; } = 1;
 
     public Vector Pan { get; private set; }
+
+    internal void SetMaximumZoom(double maximumZoom)
+    {
+        _maximumZoom = maximumZoom;
+        if (Zoom > maximumZoom) Reset();
+    }
 
     public Point Apply(Point point, Size viewportSize)
     {
@@ -31,7 +38,7 @@ public sealed class SceneViewport
             return;
         }
 
-        var targetZoom = Math.Clamp(Zoom * factor, MinimumZoom, MaximumZoom);
+        var targetZoom = Math.Clamp(Zoom * factor, MinimumZoom, _maximumZoom);
         var ratio = targetZoom / Zoom;
         if (Math.Abs(ratio - 1) <= 1e-12)
         {

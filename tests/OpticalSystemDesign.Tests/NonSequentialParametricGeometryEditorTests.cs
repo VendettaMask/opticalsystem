@@ -40,17 +40,17 @@ public sealed class NonSequentialParametricGeometryEditorTests
                         ?"Geometry Creation/Array Example 1-  a three-dimensional array of lenses.ZMX":"Miscellaneous/MEMS device.zmx"));Tick(window);
                     var item=app.NonSequential.GetDocument().Objects.Single(o=>array?o.Parameters is Dto.LensArrayParameters:o.Parameters is Dto.MemsMirrorParameters);
                     editor.SelectObjects([item.Id]);Tick(window);
-                    foreach(var section in editor.GetVisualDescendants().OfType<Expander>())section.IsExpanded=section.Name=="nsc-section-geometry";
+                    foreach(var section in editor.OpenPropertyControls().OfType<Expander>())section.IsExpanded=section.Name=="nsc-section-geometry";
                     Tick(window);
-                    var field=editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+(array?"arrayCountX":"memsStates"));
-                    string? Angle(string key)=>editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-mems"+key).Text;
+                    var field=editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+(array?"arrayCountX":"memsStates"));
+                    string? Angle(string key)=>editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-mems"+key).Text;
                     if(!array) Assert.Equal(("-10","0","10","0"),(Angle("Angle0"),Angle("Angle1"),Angle("Angle2"),Angle("Axis")));
                     var original=field.Text;var revision=app.Events.Revision;field.Text=array?"0":"14348907";
-                    editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick(window);
+                    editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick(window);
                     Assert.Equal(revision,app.Events.Revision);Assert.Equal(array?"0":"14348907",field.Text);
                     field.Text=array?"4":"0";
-                    Capture(editor.GetVisualDescendants().OfType<Border>().Single(c=>c.Name=="nsc-object-inspector"),theme+"-"+language+(array?"-array":"-mems"));
-                    editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick(window);
+                    Capture(editor.OpenPropertyControls().OfType<Border>().Single(c=>c.Name=="nsc-object-inspector"),theme+"-"+language+(array?"-array":"-mems"));
+                    editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick(window);
                     int Value()=>app.NonSequential.GetDocument().Objects.Single(o=>o.Id==item.Id).Parameters switch
                         {Dto.LensArrayParameters p=>p.Array.CountX,Dto.MemsMirrorParameters p=>p.Mirrors.PackedStates.Single(),_=>-1};
                     Assert.Equal(array?4:0,Value());Assert.True(app.Documents.Undo());Assert.Equal(array?3:13245761,Value());

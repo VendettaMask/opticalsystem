@@ -17,14 +17,15 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
     private readonly IWorkspaceEventStream _events;
     private readonly AppSettings? _appSettings;
     private readonly Action? _openSceneSettings;
+    private readonly Action? _openDetectorViewer;
     private readonly DataGrid _grid;
-    private readonly TextBlock _summary = new() { TextWrapping = TextWrapping.Wrap, MaxWidth = 520 };
+    private readonly TextBlock _summary = new() { Name = "nsc-selection-summary" };
     private readonly Button _exportOriginal;
     private readonly Button _evaluateOriginal;
     private NonSequentialMeritWindow? _meritWindow;
     private readonly ComboBox _addKind = new() { MinWidth = 145 };
     private readonly ComboBox _configuration = new() { Name = "nsc-text-configuration", IsVisible = false, MinWidth = 100 };
-    private readonly ComboBox _kind = new() { Name = "nsc-object-kind" };
+    private ComboBox _kind = null!;
     private readonly ComboBox _reference = new() { Name = "nsc-object-reference" };
     private readonly ComboBox _container = new() { Name = "nsc-object-container" };
     private readonly CheckBox _visible = new() { Name = "nsc-object-visible", Content = "可见" };
@@ -57,28 +58,28 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         INonSequentialAnalysisService? analysis = null,
         IOpticalDocumentService? documents = null,
         AppSettings? appSettings = null,
-        Action? openSceneSettings = null)
+        Action? openSceneSettings = null,
+        Action? openDetectorViewer = null)
     {
         _service = service;
         _events = events;
         _appSettings = appSettings;
         _openSceneSettings = openSceneSettings;
+        _openDetectorViewer = openDetectorViewer;
         _visualization = visualization;
         _analysis = analysis;
         _documents = documents;
-        _addKind.ItemsSource = service.GetObjectKinds();
+        _addKind.ItemsSource = service.GetObjectKinds().OrderByDescending(kind => kind.IsSource()).ToArray();
         _addKind.SelectedIndex = 0;
-        _kind.ItemsSource = service.GetObjectKinds();
-        foreach (var picker in new[] { _kind, _addKind })
-            picker.ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<NonSequentialObjectKind>((item, _) =>
-            {
-                var label = new TextBlock { TextWrapping = TextWrapping.Wrap };
-                UiLocalization.BindLanguage(label, () => label.Text = KindLabel(item));
-                return label;
-            });
+        _addKind.ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<NonSequentialObjectKind>((item, _) =>
+        {
+            var label = UiLocalization.Preserve(new TextBlock { TextWrapping = TextWrapping.Wrap });
+            UiLocalization.BindLanguage(label, () => label.Text = UiLocalization.Text(KindLabel(item)));
+            return label;
+        });
         _grid = CreateGrid();
 
-        var body = BuildWorkspace(BuildProperties());
+        var body = BuildWorkspace();
 
         var root = new DockPanel();
         root.BindThemeResource(Panel.BackgroundProperty, ThemeResourceBindings.Workspace);
@@ -90,12 +91,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         UiLocalization.BindLanguage(_exportOriginal, () => ToolTip.SetTip(_exportOriginal,
             UiLocalization.Text("原生优化和 LightningTrace 不执行。导出原始 ZMX，保留原有约束，不包含后续编辑。")));
         _evaluateOriginal = CreateMeritCommand();
-        var originalActions = new WrapPanel { Children = { _evaluateOriginal, _exportOriginal } };
-        var footer = new DockPanel();
-        DockPanel.SetDock(originalActions, Avalonia.Controls.Dock.Right);
-        footer.Children.Add(originalActions);
-        footer.Children.Add(_summary);
-        var status = new Border { Padding = new Avalonia.Thickness(12, 4), Child = footer };
+        var status = BuildWorkspaceStatus();
         DockPanel.SetDock(status, Avalonia.Controls.Dock.Bottom);
         root.Children.Add(status);
         root.Children.Add(body);
@@ -126,6 +122,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         if (_disposed) return;
         _disposed = true;
         _events.Changed -= OnWorkspaceChanged;
+        CloseObjectProperties();
         _sceneCancellation?.Cancel();
         _meritWindow?.Close();
         if (_analysis is not null)
@@ -152,6 +149,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         };
         var import = CommandButton("导入 STL");
         var zemax = CommandButton("导入 Zemax NSC");
+        zemax.ContentTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>((text, _) =>
+            new LocalIconLabel("file-import", text ?? "", 18));
         zemax.Click += async (_, _) =>
         {
             if (TopLevel.GetTopLevel(this) is Window owner)
@@ -178,15 +177,15 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 SelectAfter(() => _service.AddObject(kind, selected?.Number));
             }
         };
-        var remove = CommandButton("删除");
+        var remove = _deleteCommand;
         remove.Click += (_, _) =>
         {
             try { if (_selectedIds.Count > 0) _service.DeleteObjects(_selectedIds.ToArray()); }
             catch (Exception error) { _summary.Text = error.Message; }
         };
-        var copy = CommandButton("复制");
-        copy.Click += (_, _) => WithSelection(row => _clipboard = row.ToUpdate());
-        var paste = CommandButton("粘贴");
+        var copy = _copyCommand;
+        copy.Click += (_, _) => WithSelection(row => { _clipboard = row.ToUpdate(); _pasteCommand.IsEnabled = true; });
+        var paste = _pasteCommand;
         paste.Click += (_, _) =>
         {
             if (_clipboard is null) return;
@@ -208,13 +207,11 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             catch (Exception error) when (error is InvalidOperationException or InvalidDataException or ArgumentException or NotSupportedException)
             { _summary.Text = error.Message; }
         };
-        var addMenu = new Button { Content = new LocalIconLabel("action-add", "添加对象"), Name = "nsc-add-menu" };
-        addMenu.Flyout = new Flyout
-        {
-            Content = new StackPanel { Spacing = 8, Children = { _addKind, add } }
-        };
-        add.Click += (_, _) => addMenu.Flyout?.Hide();
-        var more = new Button { Content = new LocalIconLabel("action-more", "更多"), Name = "nsc-more-menu" };
+        var addMenu = new Button { Content = MenuLabel("action-add", "添加对象"), Name = "nsc-add-menu" };
+        _addObjectFlyout.Content = new StackPanel { Spacing = 8, Children = { _addKind, add } };
+        addMenu.Flyout = _addObjectFlyout;
+        add.Click += (_, _) => _addObjectFlyout.Hide();
+        var more = new Button { Content = MenuLabel("action-more", "更多"), Name = "nsc-more-menu" };
         more.Flyout = new Flyout
         {
             Content = new StackPanel { Spacing = 6, Children = { import, design, up, down, convert } }
@@ -224,26 +221,38 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         sceneSettings.IsEnabled = _openSceneSettings is not null;
         var editCommands = new WrapPanel
         {
-            Orientation = Orientation.Horizontal,
+            Orientation = Orientation.Horizontal, ItemSpacing = 2, LineSpacing = 4,
             Children =
-        { _configuration, sceneSettings, addMenu, zemax, ToolbarDivider(), QuietIcon(copy, "clipboard-copy-text", "复制"), paste,
-            QuietIcon(remove, "action-delete", "删除"), WorkspaceIcon("action-undo", "撤销", () => _documents?.Undo()), more }
+            {
+                _configuration, addMenu, zemax, ToolbarDivider(), sceneSettings, ToolbarDivider(),
+                QuietIcon(copy, "copy", "复制"), QuietIcon(paste, "clipboard-paste", "粘贴"),
+                QuietIcon(remove, "action-delete", "删除"), WorkspaceIcon("action-undo", "撤销", () => _documents?.Undo()),
+                ToolbarDivider(), more
+            }
         };
-        QuietCommand(addMenu); QuietCommand(zemax); QuietCommand(more); QuietCommand(paste);
+        QuietCommand(zemax); QuietCommand(more);
+        addMenu.MinHeight = UiDensity.StandardControlHeight;
+        addMenu.Padding = new Avalonia.Thickness(10, 4);
         var trace = WorkspaceCommand("action-run", "光线追迹", OpenTrace); trace.Name = "nsc-primary-trace";
+        trace.Padding = new Avalonia.Thickness(14, 4);
         trace.Classes.Add("accent");
         var actions = new WrapPanel
         {
-            Orientation = Orientation.Horizontal,
-            Children =
-        { WorkspaceCommand("detector-view", "探测器", OpenDetectors), trace }
+            Orientation = Orientation.Horizontal, ItemSpacing = 6,
+            Children = { WorkspaceCommand("detector-view", "探测器", OpenDetectors), trace }
         };
-        var content = new DockPanel { Margin = new Avalonia.Thickness(8, 6), LastChildFill = true };
+        var content = new DockPanel { Margin = new Avalonia.Thickness(12, 7), LastChildFill = true };
         DockPanel.SetDock(actions, Avalonia.Controls.Dock.Right); content.Children.Add(actions); content.Children.Add(editCommands);
-        var border = new Border { BorderThickness = new Avalonia.Thickness(0, 0, 0, 1), Child = content };
+        var border = new Border { Name = "nsc-command-bar", BorderThickness = new Avalonia.Thickness(0, 0, 0, 1), Child = content };
         border.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
         border.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
         return border;
+    }
+
+    internal async Task ShowPrismDesignerAsync(Window owner)
+    {
+        var dialog = new NonSequentialPrismWindow(_service, CurrentSelectionRow()?.Number);
+        if (await dialog.ShowDialog<Guid?>(owner) is { } id && !_disposed) Refresh(select: id);
     }
 
     private DataGrid CreateGrid()
@@ -270,15 +279,15 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             Binding = TwoWay(nameof(ObjectRow.Enabled)),
             Width = new DataGridLength(56)
         });
-        grid.Columns.Add(TextColumn("类型", nameof(ObjectRow.Kind), 128, true));
-        grid.Columns.Add(TextColumn("名称", nameof(ObjectRow.Name), 145));
-        grid.Columns.Add(TextColumn("角色", nameof(ObjectRow.Role), 72, true));
-        grid.Columns.Add(TextColumn("X (mm)", nameof(ObjectRow.X), 82));
-        grid.Columns.Add(TextColumn("Y (mm)", nameof(ObjectRow.Y), 82));
-        grid.Columns.Add(TextColumn("Z (mm)", nameof(ObjectRow.Z), 82));
-        grid.Columns.Add(TextColumn("倾斜 X", nameof(ObjectRow.TiltX), 82));
-        grid.Columns.Add(TextColumn("倾斜 Y", nameof(ObjectRow.TiltY), 82));
-        grid.Columns.Add(TextColumn("倾斜 Z", nameof(ObjectRow.TiltZ), 82));
+        grid.Columns.Add(TextColumn("类型", nameof(ObjectRow.KindName), 128, true));
+        grid.Columns.Add(TextColumn("名称", nameof(ObjectRow.Name), 196));
+        grid.Columns.Add(TextColumn("角色", nameof(ObjectRow.Role), 92, true));
+        grid.Columns.Add(MeasurementColumn("X (mm)", nameof(ObjectRow.X)));
+        grid.Columns.Add(MeasurementColumn("Y (mm)", nameof(ObjectRow.Y)));
+        grid.Columns.Add(MeasurementColumn("Z (mm)", nameof(ObjectRow.Z)));
+        grid.Columns.Add(MeasurementColumn("倾斜 X", nameof(ObjectRow.TiltX)));
+        grid.Columns.Add(MeasurementColumn("倾斜 Y", nameof(ObjectRow.TiltY)));
+        grid.Columns.Add(MeasurementColumn("倾斜 Z", nameof(ObjectRow.TiltZ)));
         grid.Columns.Add(TextColumn("材料", nameof(ObjectRow.Material), 110, true));
         grid.Columns.Add(TextColumn("类型参数", nameof(ObjectRow.Summary), 250, true));
         grid.BeginningEdit += (_, args) =>
@@ -303,70 +312,114 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             Spacing = 6,
             Children =
             {
-                InspectorLine("类型", _kind), InspectorLine("参考", _reference), InspectorLine("包含于", _container)
+                InspectorLine("参考", _reference, compactLabel: true), InspectorLine("包含于", _container, compactLabel: true)
             }
         };
-        var apply = CommandButton("应用");
+        var apply = _apply;
         UiLocalization.BindLanguage(apply, () =>
         {
             ToolTip.SetTip(apply, UiLocalization.Text("应用对象属性"));
             Avalonia.Automation.AutomationProperties.SetName(apply, UiLocalization.Text("应用对象属性"));
         });
         apply.Name = "nsc-apply";
-        apply.HorizontalAlignment = HorizontalAlignment.Stretch;
+        apply.Classes.Add("accent");
+        apply.Content = new LocalIconLabel("action-accept", "应用");
+        apply.MinWidth = 92;
+        apply.MinHeight = UiDensity.StandardControlHeight;
         apply.HorizontalContentAlignment = HorizontalAlignment.Center;
         apply.Click += (_, _) => ApplyProperties();
+        _revert.Name = "nsc-revert";
+        _revert.MinHeight = UiDensity.StandardControlHeight;
+        _revert.MinWidth = 72;
+        _revert.HorizontalContentAlignment = HorizontalAlignment.Center;
+        _revert.Click += (_, _) => LoadSelection();
         var panel = new Grid
         {
-            Margin = new Avalonia.Thickness(12, 10),
             RowDefinitions = new RowDefinitions("Auto,*,Auto"),
-            Children =
-            {
-                _propertyTitle
-            }
+            Children = { BuildInspectorHeader() }
         };
-        var fields = new StackPanel { Margin = new Avalonia.Thickness(0, 8, 6, 12), Children = { _parameters } };
+        _inspectorFields.Children.Add(_commonFields);
+        _inspectorFields.Children.Add(_parameters);
+        _inspectorFields.SizeChanged += (_, _) => ArrangeInspectorFields();
         var scroll = new ScrollViewer
         {
             Name = "nsc-inspector-scroll",
             ClipToBounds = true,
             // Keep the scrollbar beside the editors rather than painted over their right edge.
             AllowAutoHide = false,
-            Content = fields,
+            Content = _inspectorFields,
             VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
         };
+        StyleInspector(scroll);
         Grid.SetRow(scroll, 1); panel.Children.Add(scroll);
-        var footer = new Border { Name = "nsc-inspector-footer", Padding = new Avalonia.Thickness(0, 8, 0, 0), BorderThickness = new Avalonia.Thickness(0, 1, 0, 0), Child = apply };
+        var footer = new Border
+        {
+            Name = "nsc-inspector-footer", Padding = new Avalonia.Thickness(8, 7),
+            BorderThickness = new Avalonia.Thickness(0, 1, 0, 0),
+            Child = new WrapPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,
+                ItemSpacing = 4, Children = { _revert, apply } }
+        };
+        footer.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
         footer.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
         Grid.SetRow(footer, 2); panel.Children.Add(footer);
-        var border = new Border { Name = "nsc-object-inspector", BorderThickness = new Avalonia.Thickness(1, 0, 0, 0), Child = panel };
-        border.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.SubtleSurface);
+        var border = new Border { Name = "nsc-object-inspector", Child = panel };
+        border.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Workspace);
         border.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
         return border;
     }
 
-    private void RefreshSelectionSummary()
+    private ObjectRow? RefreshSelectionSummary()
     {
-        if (CurrentSelectionRow() is ObjectRow row)
+        var row = _selectedIds.Count == 1 ? CurrentSelectionRow() : null;
+        UpdateSelectionCommands(row);
+        if (_selectedIds.Count > 1)
+            _summary.Text = UiLocalization.Format("公共属性 · {0} 个对象", _selectedIds.Count);
+        else if (row is not null)
             _summary.Text = UiLocalization.Format("对象 {0} · {1} · {2}", row.Number,
-                UiLocalization.Text(row.Role), UiLocalization.Text(row.Summary));
+                UiLocalization.Text(row.KindName), UiLocalization.Text(row.Summary));
+        else _summary.Text = _document?.Name ?? "";
+        return row;
     }
 
     private void LoadSelection()
     {
         if (_synchronizingSelection) return;
+        var row = RefreshSelectionSummary();
+        if (_selectedIds.Count == 0) CloseObjectProperties();
+        if (_propertiesWindow is null) return;
         _loading = true;
         try
         {
             _fields.Clear();
             _parameters.Children.Clear();
-            _singleCommon.IsVisible = _selectedIds.Count <= 1;
-            _propertyTitle.Text = UiLocalization.Text("对象属性");
+            _commonFields.Children.Clear();
+            _propertyTitle.Text = row is null ? UiLocalization.Text("对象属性") : UiLocalization.Text(row.KindName);
+            _commonFields.IsVisible = _singleCommon.IsVisible = row is not null;
+            ArrangeInspectorFields();
             if (_selectedIds.Count > 1) { BuildBatchProperties(); return; }
-            if (CurrentSelectionRow() is not ObjectRow row) return;
+            if (row is null)
+            {
+                var hint = new TextBlock { TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, Margin = new Avalonia.Thickness(0, 12) };
+                hint.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextMuted);
+                UiLocalization.BindLanguage(hint, () => hint.Text = UiLocalization.Text("选择对象以编辑属性。"));
+                _parameters.Children.Add(hint);
+                return;
+            }
             Field("objectName", "名称", row.Name);
-            _parameters.Children.Add(_singleCommon);
+            var isSource = row.Parameters is SourceParameters;
+            _kind = new ComboBox
+            {
+                Name = "nsc-object-kind",
+                ItemTemplate = _addKind.ItemTemplate,
+                ItemsSource = _service.GetObjectKinds().Where(kind => !isSource || kind.IsSource()).Append(row.Kind).Distinct().ToArray(),
+                SelectedItem = row.Kind
+            };
+            if (row.Parameters is MeshObjectParameters { Prism: not null })
+                _kind.ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<NonSequentialObjectKind>((_, _) =>
+                    new TextBlock { Text = UiLocalization.Text("棱镜") });
+            _commonFields.Children.Add(InspectorLine(isSource ? "光源类型" : "类型", _kind, compactLabel: true));
+            _commonFields.Children.Add(_singleCommon);
             Field("objectEnabled", "参与追迹", row.Enabled);
             bool stepDisplay = row.Parameters is MeshObjectParameters { StepDisplay: not null };
             ControlAvailability.Set(_fields["objectEnabled"], row.Parameters is not MeshObjectParameters { StepDisplay.CanTrace: false },
@@ -390,10 +443,9 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             _container.ItemsSource = choices;
             _reference.SelectedItem = choices.FirstOrDefault(item => item.Id == row.ReferenceId) ?? choices[0];
             _container.SelectedItem = choices.FirstOrDefault(item => item.Id == row.ContainerId) ?? choices[0];
-            _kind.ItemsSource = _service.GetObjectKinds().Append(row.Kind).Distinct().ToArray();
-            _kind.SelectedItem = row.Kind;
             ControlAvailability.Set(_kind, row.Kind is not (NonSequentialObjectKind.Mesh or NonSequentialObjectKind.OpticalAssembly
-                or NonSequentialObjectKind.LensArray or NonSequentialObjectKind.BooleanSolid or NonSequentialObjectKind.SweptObject), "导入或转换对象保留其几何类型；可修改位置与显示设置。");
+                or NonSequentialObjectKind.LensArray or NonSequentialObjectKind.BooleanSolid or NonSequentialObjectKind.SweptObject),
+                row.Parameters is MeshObjectParameters { Prism: not null } ? "在几何参数中修改棱镜截面。" : "导入或转换对象保留其几何类型；可修改位置与显示设置。");
             _visible.IsChecked = row.Visible;
             var geometryStart = _parameters.Children.Count;
             if (row.Parameters.MirrorSubstrate is { } mirror)
@@ -438,7 +490,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 var calibration = InspectorButton("选择 XYZ 校准文件"); calibration.Tag = "bsdf-calibration";
                 calibration.Click += async (_, _) =>
                 {
-                    if (TopLevel.GetTopLevel(this)?.StorageProvider is not { } storage) return;
+                    if (_propertiesWindow?.StorageProvider is not { } storage) return;
                     var selected = await storage.OpenFilePickerAsync(new() { Title = "XYZ 辐射度校准", AllowMultiple = false, FileTypeFilter = [new FilePickerFileType("JSON") { Patterns = ["*.json"] }] });
                     if (selected.Count > 0 && _fields.GetValueOrDefault("bsdf-zemax-xyz") is TextBox text) text.Text = _bsdfImportText["bsdf-zemax-xyz"] = selected[0].Path.LocalPath;
                 };
@@ -470,7 +522,6 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 }
                 GroupScatteringFields(scatteringStart, row.SurfaceBsdf?.MeasuredData is not null);
             }
-            RefreshSelectionSummary();
         }
         finally
         {
@@ -539,10 +590,26 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 var countBox = (TextBox)_fields["rayCount"];
                 nameBox.IsReadOnly = countBox.IsReadOnly = true;
                 nameBox.Tag = p.Data;
+                void SetRayFile(Core.NonSequential.RayFileData data)
+                {
+                    if (_fields.GetValueOrDefault("rayFile") != nameBox) return;
+                    nameBox.Tag = data;
+                    nameBox.Text = data.FileName;
+                    countBox.Text = data.Count.ToString(CultureInfo.InvariantCulture);
+                }
+                var chooseRays = InspectorButton("从光源库选择");
+                chooseRays.Name = "nsc-source-library-pick";
+                chooseRays.Click += async (_, _) =>
+                {
+                    if (_propertiesWindow is not { } owner) return;
+                    var browser = new NonSequentialRayLibraryWindow(Application.Services.NonSequentialSourceLibrary.Default(), picking: true);
+                    if (await browser.ShowDialog<Core.NonSequential.RayFileData?>(owner) is { } data) SetRayFile(data);
+                };
+                _parameters.Children.Add(chooseRays);
                 var loadRays = InspectorButton("导入光线文件");
                 loadRays.Click += async (_, _) =>
                 {
-                    if (TopLevel.GetTopLevel(this)?.StorageProvider is not { } storage) return;
+                    if (_propertiesWindow?.StorageProvider is not { } storage) return;
                     try
                     {
                         var picked = await storage.OpenFilePickerAsync(new() { Title = "导入光线文件",
@@ -553,10 +620,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                             throw new InvalidDataException("光线文件超过读取限额。");
                         var bytes = new byte[(int)input.Length];
                         await input.ReadExactlyAsync(bytes);
-                        var data = new Core.NonSequential.RayFileData(picked[0].Name,Convert.ToBase64String(bytes));
-                        nameBox.Tag = data;
-                        nameBox.Text = data.FileName;
-                        countBox.Text = data.Count.ToString(CultureInfo.InvariantCulture);
+                        SetRayFile(new Core.NonSequential.RayFileData(picked[0].Name,Convert.ToBase64String(bytes)));
                     }
                     catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or NotSupportedException)
                     {
@@ -745,6 +809,12 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                     Text = $"SHA-256 {step.Sha256}", TextWrapping = TextWrapping.Wrap });
                 break;
             case MeshObjectParameters p:
+                if (p.Prism is { } prism)
+                {
+                    var editor = new NonSequentialPrismEditor(prism);
+                    _fields["prism"] = editor;
+                    _parameters.Children.Add(editor);
+                }
                 GradientFields(p.Gradient);
                 Field("behavior", "交互", p.Behavior); Field("material", "材料", p.Material); Field("twoSided", "双面相交", p.TwoSided);
                 _parameters.Children.Add(new TextBlock
@@ -986,18 +1056,21 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             if (parameters is SourceParameters source && kind == row.Kind)
             {
                 var group = S("coherenceGroup").Trim();
-                parameters = source with
+                var initial = source.Physics ?? new();
+                var polarization = new Core.Rays.SystemPolarization(B("unpolarized"), D("jx"), D("jy"), D("px"), D("py"),
+                    E<Core.Rays.PolarizationReferenceAxis>("polAxis"));
+                // Empty source settings are displayed using defaults. Applying an unrelated
+                // edit must not turn those defaults into a new optical prescription.
+                var physics = initial with
                 {
-                    Physics = (source.Physics ?? new()) with
-                    {
-                        BulkScatterMode = E<Core.NonSequential.NonSequentialBulkScatterMode>("bulkMode"),
-                        Polarization = new OpticalSystemDesign.Core.Rays.SystemPolarization(B("unpolarized"), D("jx"), D("jy"), D("px"), D("py"),
-                        E<OpticalSystemDesign.Core.Rays.PolarizationReferenceAxis>("polAxis")),
-                        CoherenceGroup = group.Length == 0 ? null : group,
-                        PhaseDegrees = D("sourcePhase"),
-                        CoherenceLengthMillimeters = D("coherenceLength")
-                    }
+                    BulkScatterMode = E<Core.NonSequential.NonSequentialBulkScatterMode>("bulkMode"),
+                    Polarization = polarization == (initial.Polarization ?? new()) ? initial.Polarization : polarization,
+                    CoherenceGroup = group == (initial.CoherenceGroup ?? "").Trim() ? initial.CoherenceGroup
+                        : group.Length == 0 ? null : group,
+                    PhaseDegrees = D("sourcePhase"),
+                    CoherenceLengthMillimeters = D("coherenceLength")
                 };
+                parameters = source with { Physics = physics == initial ? source.Physics : physics };
             }
             var update = row.ToUpdate() with
             {
@@ -1128,6 +1201,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             Behavior = step.CanTrace ? E<NonSequentialSurfaceBehavior>("behavior") : p.Behavior,
             Material = step.CanTrace ? S("material") : p.Material },
         MeshObjectParameters p => p with { Behavior = E<NonSequentialSurfaceBehavior>("behavior"), Material = S("material"), TwoSided = B("twoSided"),
+            Prism = p.Prism is null ? null : ((NonSequentialPrismEditor)_fields["prism"]).Read(),
             Gradient = p.Gradient is null ? null : new(D("grinStep"), D("grinN0"), D("grinA"), D("grinB"), D("grinX"), D("grinY")) },
         DetectorRectangleParameters { Polar: not null } p => p with
         {
@@ -1155,6 +1229,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             var document = _service.GetDocument();
             if (document.ZemaxSource is { } source)
             {
+                CloseObjectProperties();
                 _document = document;
                 _sceneCancellation?.Cancel();
                 if (!ReferenceEquals(_sourcePanel?.Source, source))
@@ -1188,6 +1263,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         _sceneCancellation?.Cancel();
         Dispatcher.UIThread.Post(() =>
         {
+            if (args.FileSwitched) CloseObjectProperties();
             _meritWindow?.InvalidateSnapshot();
             Refresh(!args.FileSwitched);
         });
@@ -1302,14 +1378,19 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             }
         }
         editor.Name = "nsc-field-" + key;
-        if (key == "objectName") UiLocalization.Preserve(editor);
+        if (key == "objectName" && editor is TextBox name)
+        {
+            UiLocalization.Preserve(name);
+            name.TextWrapping = TextWrapping.Wrap;
+            name.MaxHeight = 80;
+        }
         if (editor is TextBox && value is double or int) editor.Classes.Add("numeric-text");
         if (key == "lambertian") editor.Name = "nsc-lambertian";
         if (key == "diffuseReflectance") editor.Name = "nsc-diffuse-reflectance";
         if (key.StartsWith("bsdf-", StringComparison.Ordinal)) editor.Name = "nsc-" + key;
         _fields[key] = editor;
         editor.MinWidth = 0;
-        var row = InspectorLine(label, editor);
+        var row = InspectorLine(label, editor, compactLabel: key == "objectName");
         row.Tag = key;
         if (hint is not null)
         {
@@ -1319,12 +1400,12 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             UiLocalization.BindLanguage(help, () => help.Text = UiLocalization.Text(hint));
             Grid.SetRow(help, 1); Grid.SetColumnSpan(help, 2); row.Children.Add(help);
         }
-        _parameters.Children.Add(row);
+        (key == "objectName" ? _commonFields : _parameters).Children.Add(row);
     }
 
     private async Task PickMeasuredBsdfAsync()
     {
-        if (TopLevel.GetTopLevel(this) is not Window owner) return;
+        if (_propertiesWindow is not { } owner) return;
         var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = "导入 BSDF 文件",
@@ -1394,7 +1475,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
     private static DataGridTextColumn TextColumn(string header, string property, double width, bool readOnly = false) => new()
     {
         Header = header,
-        Binding = property is nameof(ObjectRow.Role) or nameof(ObjectRow.Summary)
+        Binding = property is nameof(ObjectRow.KindName) or nameof(ObjectRow.Role) or nameof(ObjectRow.Summary)
             ? UiLocalization.TranslateBinding(new Binding(property))
             : new Binding(property) { Mode = readOnly ? BindingMode.OneWay : BindingMode.TwoWay },
         IsReadOnly = readOnly,
@@ -1418,6 +1499,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         public bool Enabled { get; set; }
         public bool Visible { get; set; }
         public NonSequentialObjectKind Kind { get; set; }
+        public string KindName => Parameters is MeshObjectParameters { Prism: not null } ? "棱镜" : KindLabel(Kind);
         public string Name { get; set; }
         public string Role { get; }
         public Guid? ReferenceId { get; set; }

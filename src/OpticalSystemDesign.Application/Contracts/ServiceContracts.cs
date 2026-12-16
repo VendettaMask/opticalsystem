@@ -33,6 +33,8 @@ public interface INonSequentialDocumentService
 
     Guid AddObject(NonSequentialObjectKind kind, int? insertionIndex = null);
 
+    Guid AddPrism(Core.NonSequential.NonSequentialPrism design, string material, double z = 0, int? insertionIndex = null);
+
     Guid DuplicateObject(Guid id);
 
     Guid PasteObject(NonSequentialObjectUpdateDto template, int insertionIndex);
@@ -391,6 +393,8 @@ public interface IMultiConfigurationService
 
 public interface IMaterialCatalogService
 {
+    string? UserCatalogDirectory => null;
+
     IReadOnlyList<MaterialCatalogDto> GetCatalogs();
 
     IReadOnlyList<string> GetCatalogNames();
@@ -414,6 +418,7 @@ public interface IMaterialCatalogService
 public interface ILensLibraryService
 {
     string LibraryDirectory { get; }
+    string? LocalStockModelDirectory => null;
 
     IReadOnlyList<LensLibraryEntryDto> GetLenses();
 

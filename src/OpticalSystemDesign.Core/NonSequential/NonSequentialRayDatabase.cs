@@ -34,6 +34,14 @@ public sealed record NonSequentialRayDatabaseHeader(
     public bool HasGeometricPhase { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool HasBulkEvents { get; init; }
+    // Headers written before the trace/design split carry the full v3 scene hash.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool UsesTraceHash { get; init; }
+
+    public string ComputeCurrentHash(NonSequentialDocument document, MaterialRegistry? materials = null) =>
+        UsesTraceHash ? NonSequentialSceneHasher.ComputeTrace(document, materials)
+            : NonSequentialSceneHasher.ArchiveIdentity(document, materials, SceneHash);
+
     public static NonSequentialRayDatabaseHeader Create(
         NonSequentialDocument document,
         long sourceRevision = 0,
@@ -41,7 +49,7 @@ public sealed record NonSequentialRayDatabaseHeader(
         MaterialRegistry? materials = null) => new(
             HasBulk(document) ? 5 : NonSequentialFieldBudget.HasPsf(document) ? 4 : document.TraceSettings.UsePolarization || document.TraceSettings.CoherentDetection
                 ? document.Objects.Any(o => o.Enabled && o.Parameters is SourceParameters { Physics.CoherenceLengthMillimeters: > 0 }) ? 3 : 2 : 1,
-            NonSequentialSceneHasher.Compute(document, materials),
+            NonSequentialSceneHasher.ComputeTrace(document, materials),
             sourceRevision,
             DateTimeOffset.UtcNow,
             "mm",
@@ -57,7 +65,12 @@ public sealed record NonSequentialRayDatabaseHeader(
             document.TraceSettings.SplitFresnelRays
                 ? NonSequentialSplittingMode.FullFresnel
                 : NonSequentialSplittingMode.None,
-            NonSequentialSurfaceBsdf.Protocol(document)) { HasGeometricPhase = NonSequentialFieldBudget.HasPsf(document), HasBulkEvents = HasBulk(document) };
+            NonSequentialSurfaceBsdf.Protocol(document))
+        {
+            UsesTraceHash = true,
+            HasGeometricPhase = NonSequentialFieldBudget.HasPsf(document),
+            HasBulkEvents = HasBulk(document)
+        };
 
     private static bool HasBulk(NonSequentialDocument document) => document.TraceSettings.TraceSurfaceScattering
         && document.Objects.Any(o => o.Enabled && o.Parameters.BulkScatter is not null);
@@ -384,7 +397,7 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
     public string? SummaryIdentity { get; private set; }
 
     public bool IsStale(NonSequentialDocument document, MaterialRegistry? materials = null) =>
-        !Header.SceneHash.Equals(NonSequentialSceneHasher.Compute(document, materials), StringComparison.OrdinalIgnoreCase);
+        !Header.SceneHash.Equals(Header.ComputeCurrentHash(document, materials), StringComparison.OrdinalIgnoreCase);
 
     public IReadOnlyList<NonSequentialRayBranch> ReadAllBranches(NonSequentialPathFilter? filter = null)
     {
@@ -767,7 +780,7 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
     }
 }
 
-public static class NonSequentialSceneHasher
+public static partial class NonSequentialSceneHasher
 {
     private static readonly Lazy<MaterialRegistry> DefaultMaterials = new(() => new MaterialRegistry());
 
@@ -790,7 +803,16 @@ public static class NonSequentialSceneHasher
         }).Concat(document.Objects.Where(o => o.Parameters.Waveplate is not null).Select(o => o.Parameters.Waveplate!.ExtraordinaryMaterial))
         .Append(document.AmbientMaterial).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToArray());
 
-    public static string Compute(NonSequentialDocument document, MaterialRegistry? materials = null)
+    public static string Compute(NonSequentialDocument document, MaterialRegistry? materials = null) =>
+        ComputeCore(document, materials, includePresentation: true, includeTransport: false);
+
+    // Keep the design identity stable for archives and editor concurrency checks.
+    // Trace results depend on object IDs, order and participation, not the display layer.
+    public static string ComputeTrace(NonSequentialDocument document, MaterialRegistry? materials = null) =>
+        ComputeCore(document, materials, includePresentation: false, includeTransport: true);
+
+    private static string ComputeCore(NonSequentialDocument document, MaterialRegistry? materials,
+        bool includePresentation, bool includeTransport)
     {
         ArgumentNullException.ThrowIfNull(document);
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
@@ -802,7 +824,64 @@ public static class NonSequentialSceneHasher
             hash.AppendData(length);
             hash.AppendData(bytes);
         }
-        Add("non-sequential-scene/v3");
+        Add(includePresentation ? "non-sequential-scene/v3" : "non-sequential-trace/v1");
+        if (includeTransport) AddTransportIdentity(document, Add);
+        Add(document.Name);
+        if (document.ZemaxSource is { } source) { Add("zemax-nsc-source"); Add(source.Sha256); }
+        Add(document.AmbientMaterial);
+        materials ??= DefaultMaterials.Value;
+        materials = document.ResolveMaterials(materials);
+        var materialNames = ReferencedMaterialNames(document);
+        foreach (var name in materialNames)
+        {
+            Add(name);
+            if (!materials.TryResolve(name, null, out var material)) { Add("unresolved"); continue; }
+            var model = ComponentSnapshotFactory.FromMaterial(material);
+            if (includeTransport && material is CatalogGlassMaterial { ZemaxData.InternalTransmissions.Count: > 0 }) Add("agf-per-mm-transmission/1");
+            if (includeTransport && InterpolatesTransmission(material)) Add("stable-agf-interpolation/1");
+            if (model.Kind == "catalog")
+                throw new NotSupportedException($"Material '{name}' has no serializable optical model identity.");
+            Add(JsonSerializer.Serialize(model));
+        }
+        var options = includeTransport ? null : DesignJson;
+        Add(JsonSerializer.Serialize(document.TraceSettings, options));
+        Add(JsonSerializer.Serialize(document.Wavelengths.Count));
+        foreach (var wavelength in document.Wavelengths) Add(JsonSerializer.Serialize(wavelength));
+        Add(JsonSerializer.Serialize(document.Objects.Count));
+        foreach (var item in document.Objects)
+        {
+            Add(item.Id.ToString("N"));
+            if (includePresentation) Add(item.Name);
+            Add(item.Kind.ToString());
+            Add(item.Enabled.ToString());
+            if (includePresentation)
+            {
+                Add(item.Visible.ToString());
+                if (item.DisplayOpacity is double opacity) { Add("opacity"); Add(JsonSerializer.Serialize(opacity)); }
+            }
+            Add(JsonSerializer.Serialize(item.LocalCoordinateSystem));
+            Add(item.ReferenceObjectId?.ToString("N") ?? string.Empty);
+            Add(item.ContainingObjectId?.ToString("N") ?? string.Empty);
+            Add(JsonSerializer.Serialize(item.Parameters, item.Parameters.GetType(), options));
+            // Preserve every old scene hash when no formal BSDF is declared.
+            if (item.SurfaceBsdf is { } bsdf) { Add("surface-bsdf/1"); Add(JsonSerializer.Serialize(bsdf)); }
+        }
+        Add(JsonSerializer.Serialize(document.MeshAssets.Count));
+        foreach (var asset in document.MeshAssets.OrderBy(item => item.Id))
+        {
+            Add(asset.Id.ToString("N"));
+            // Metadata (including unit scale and closed-volume identity) changes
+            // scene interpretation even when the mesh byte hash is unchanged.
+            Add(JsonSerializer.Serialize(asset));
+        }
+        return Convert.ToHexString(hash.GetHashAndReset());
+    }
+
+    private static bool InterpolatesTransmission(IMaterial material) =>
+        material is CatalogGlassMaterial { HasInterpolatedTransmission: true };
+
+    private static void AddTransportIdentity(NonSequentialDocument document, Action<string> Add)
+    {
         if (document.Objects.Any(o => o.Parameters is DetectorVolumeParameters)) Add("volume-monitor-flight/1");
         if (NonSequentialDocumentTracer.UsesFullConicBoundary(document)) Add("full-conic-boundary/1");
         if (NonSequentialDocumentTracer.UsesProfileLaunchChain(document)) Add("freeform-source-containment/1");
@@ -839,55 +918,8 @@ public static class NonSequentialSceneHasher
         if (NonSequentialRuledGrating.HasIncidentEfficiencies(document)) Add("incident-power-grating/1");
         if (document.MaterialSnapshots.Count > 0 || document.Objects.Any(o => o.Parameters is OpticalAssemblyParameters))
             Add("agf-per-mm-transmission/1");
-        static bool InterpolatesTransmission(IMaterial material) =>
-            material is CatalogGlassMaterial { HasInterpolatedTransmission: true };
         if (document.Objects.Any(o => o.Enabled && o.Parameters is OpticalAssemblyParameters assembly &&
             assembly.Interfaces.Any(face => InterpolatesTransmission(face.Before) || InterpolatesTransmission(face.After))))
             Add("stable-agf-interpolation/1");
-        Add(document.Name);
-        if (document.ZemaxSource is { } source) { Add("zemax-nsc-source"); Add(source.Sha256); }
-        Add(document.AmbientMaterial);
-        materials ??= DefaultMaterials.Value;
-        materials = document.ResolveMaterials(materials);
-        var materialNames = ReferencedMaterialNames(document);
-        foreach (var name in materialNames)
-        {
-            Add(name);
-            if (!materials.TryResolve(name, null, out var material)) { Add("unresolved"); continue; }
-            var model = ComponentSnapshotFactory.FromMaterial(material);
-            if (material is CatalogGlassMaterial { ZemaxData.InternalTransmissions.Count: > 0 }) Add("agf-per-mm-transmission/1");
-            if (InterpolatesTransmission(material)) Add("stable-agf-interpolation/1");
-            if (model.Kind == "catalog")
-                throw new NotSupportedException($"Material '{name}' has no serializable optical model identity.");
-            Add(JsonSerializer.Serialize(model));
-        }
-        Add(JsonSerializer.Serialize(document.TraceSettings));
-        Add(JsonSerializer.Serialize(document.Wavelengths.Count));
-        foreach (var wavelength in document.Wavelengths) Add(JsonSerializer.Serialize(wavelength));
-        Add(JsonSerializer.Serialize(document.Objects.Count));
-        foreach (var item in document.Objects)
-        {
-            Add(item.Id.ToString("N"));
-            Add(item.Name);
-            Add(item.Kind.ToString());
-            Add(item.Enabled.ToString());
-            Add(item.Visible.ToString());
-            if (item.DisplayOpacity is double opacity) { Add("opacity"); Add(JsonSerializer.Serialize(opacity)); }
-            Add(JsonSerializer.Serialize(item.LocalCoordinateSystem));
-            Add(item.ReferenceObjectId?.ToString("N") ?? string.Empty);
-            Add(item.ContainingObjectId?.ToString("N") ?? string.Empty);
-            Add(JsonSerializer.Serialize(item.Parameters, item.Parameters.GetType()));
-            // Preserve every old scene hash when no formal BSDF is declared.
-            if (item.SurfaceBsdf is { } bsdf) { Add("surface-bsdf/1"); Add(JsonSerializer.Serialize(bsdf)); }
-        }
-        Add(JsonSerializer.Serialize(document.MeshAssets.Count));
-        foreach (var asset in document.MeshAssets.OrderBy(item => item.Id))
-        {
-            Add(asset.Id.ToString("N"));
-            // Metadata (including unit scale and closed-volume identity) changes
-            // scene interpretation even when the mesh byte hash is unchanged.
-            Add(JsonSerializer.Serialize(asset));
-        }
-        return Convert.ToHexString(hash.GetHashAndReset());
     }
 }

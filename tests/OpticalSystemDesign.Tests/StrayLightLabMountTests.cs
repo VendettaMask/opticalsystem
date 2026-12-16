@@ -10,6 +10,139 @@ namespace OpticalSystemDesign.Tests;
 
 public sealed class StrayLightLabMountTests
 {
+    private static async Task<Optic> LoadPhotographicExample(string suffix)
+    {
+        var folder=Path.Combine(ProductDependencyArchitectureTests.RepositoryRoot(),"samples","lenses");
+        string file=Assert.Single(Directory.EnumerateFiles(folder,$"*-Exchange-photographic-*-{suffix}.staropt"));
+        var reader=new WorkbenchRuntime(Optic.CreateBlank());
+        await reader.LoadAsync(file);
+        return reader.CurrentOptic;
+    }
+
+    [Fact]
+    public async Task IntermediatePupilSamplesSizeTheSameHousingAtEveryOpening()
+    {
+        var input=await LoadPhotographicExample("US06239919-2");
+        var before=input.SurfaceGroup.Items.Select(s=>(s.SemiDiameter,s.MechanicalSemiDiameter,s.PhysicalAperture)).ToArray();
+        var model=new Housing(input,new(StopStyle:StopStyle.Iris,IrisPercent:75));
+        Assert.Null(model.IrisFitIssue);
+        Assert.Equal(20,model.IrisChecks.Count);
+        Assert.All(model.IrisChecks,c=>{Assert.True(c.Complete);Assert.Equal(0,c.Blocked);});
+        Assert.Equal(model.BundleRays,model.IrisChecks.Single(c=>c.DiameterPercent==75).Rays);
+        Assert.True(model.Section.Interfaces[10].SemiDiameterMillimeters>before[11].SemiDiameter);
+        var other=new Housing(input,new(StopStyle:StopStyle.Iris,IrisPercent:72.5));
+        Assert.Equal(21,other.IrisChecks.Count);
+        Assert.Equal(other.BlockedRays,other.IrisChecks.Single(c=>c.DiameterPercent==72.5).Blocked);
+        Assert.Equal(model.Mounts.ToArray(),other.Mounts.ToArray());
+        Assert.Equal(model.Parts.Where(p=>p.Kind!=PartKind.Iris).SelectMany(p=>p.Profile),
+            other.Parts.Where(p=>p.Kind!=PartKind.Iris).SelectMany(p=>p.Profile));
+        Assert.Equal(before,input.SurfaceGroup.Items.Select(s=>(s.SemiDiameter,s.MechanicalSemiDiameter,s.PhysicalAperture)).ToArray());
+        await SaveSection(model,[],"iris-sweep-131");
+    }
+
+    [Theory]
+    [InlineData("US02827835-1",8192)]
+    [InlineData("Note31-Fig1",2048)]
+    public async Task DirectBeamRelievesFixedStopWithoutMovingTheThroat(string suffix,int samples)
+    {
+        var input=await LoadPhotographicExample(suffix);
+        var nominal=new Housing(input,new());
+        var m=new Housing(input,new(StopStyle:StopStyle.FixedFlare));
+        var d=Assert.Single(m.Diaphragms,x=>x.Role==ApertureRole.SystemStop);
+        var reference=Assert.Single(nominal.Diaphragms,x=>x.Role==ApertureRole.SystemStop);
+        Assert.Equal(StopStyle.FixedFlare,d.Style);
+        Assert.Equal(reference.Z,d.Z);
+        Assert.Equal(reference.Radius,d.Radius);
+        Assert.Equal(0,m.BlockedRays);
+        Assert.Null(m.FlareIssue);
+        Assert.True(m.FlareReferenceRays>0 && m.FlareRelief>0);
+        Assert.Contains((d.Z,d.Radius!.Value),m.Parts[d.PartNumber!.Value-1].Profile);
+        var original=m.Scene.Objects.ToArray();
+        var checks=ExternalScan.CheckClearance(m,samples);
+        Assert.Equal(3,checks.Length);
+        Assert.All(checks,c=>Assert.Equal(0,c.Loss!.Value,10));
+        Assert.Equal(original,m.Scene.Objects.ToArray());
+        Assert.All(m.Scene.Objects.Where(o=>m.Surfaces.ContainsKey(o.Id)),o=>Assert.NotNull(o.SurfaceBsdf));
+        Assert.Equal(m.Parts.Sum(p=>p.Profile.Count-1),m.Surfaces.Count);
+        await SaveSection(m,checks,"flare-"+suffix);
+    }
+
+    [Fact]
+    public void SurfaceStopsStayOnGlassAndRejectAnIrisWithoutASpace()
+    {
+        var input=Optic.CreateCookeTriplet();
+        var original=new Housing(input,new());
+        var fixedStop=new Housing(input,new(StopStyle:StopStyle.FixedFlare));
+        Assert.Equal(Assert.Single(original.Diaphragms),Assert.Single(fixedStop.Diaphragms));
+        Assert.Equal(ApertureMount.Surface,fixedStop.Diaphragms[0].Mount);
+        Assert.Throws<NotSupportedException>(()=>new Housing(input,new(StopStyle:StopStyle.Iris)));
+        foreach(double percent in new[]{0,101,double.NaN})
+            Assert.Throws<ArgumentException>(()=>new Housing(input,new(StopStyle:StopStyle.Iris,IrisPercent:percent)));
+    }
+
+    [Theory]
+    [InlineData("Double Gauss 28 degree field",Loading.Both)]
+    [InlineData("Relay lens",Loading.Both)]
+    [InlineData("Double Gauss 28 degree field",Loading.Front)]
+    [InlineData("Relay lens",Loading.Front)]
+    public async Task FlaredStopsKeepDatumAndSizeTheSeatsAtFullOpening(string example,Loading loading)
+    {
+        var reader=new WorkbenchRuntime(Optic.CreateBlank());
+        await reader.LoadAsync(SequentialExampleCatalog.Examples.Single(e=>e.Name==example && e.Category=="Objectives").FilePath);
+        var input=reader.CurrentOptic;
+        var nominal=new Housing(input,new(Loading:loading));
+        var reference=Assert.Single(nominal.Diaphragms);
+        var face=input.SurfaceGroup.Items[reference.Surface!.Value];
+        var original=face.PhysicalAperture;
+        var initial=face.SemiDiameter;
+        var fixedStop=new Housing(input,new(Loading:loading,StopStyle:StopStyle.FixedFlare));
+        var d=Assert.Single(fixedStop.Diaphragms);
+        Assert.Equal(StopStyle.FixedFlare,d.Style);
+        Assert.Equal(ApertureMount.Integral,d.Mount);
+        Assert.Equal(reference.Z,d.Z);
+        Assert.Equal(reference.Radius,d.Radius);
+        var profile=fixedStop.Parts[d.PartNumber!.Value-1].Profile;
+        int i=profile.ToList().IndexOf((d.Z,d.Radius!.Value));
+        foreach(int sign in new[]{-1,1})
+        {
+            var edge=profile[i+sign];var step=profile[i+2*sign];
+            var root=profile[i+3*sign];var mouth=profile[i+4*sign];
+            Assert.True(edge.R>d.Radius && edge.Z==step.Z && step.R>edge.R);
+            Assert.Equal(step.R,root.R);
+            Assert.True(mouth.R>root.R && (mouth.Z-root.Z)*sign>0);
+        }
+        Assert.Equal(0,fixedStop.BlockedRays);
+        Assert.DoesNotContain(fixedStop.Parts,p=>p.Kind is PartKind.StopRetainer or PartKind.Diaphragm);
+        var settings=new HousingSettings(Loading:loading,StopStyle:StopStyle.Iris);
+        var full=new Housing(input,settings);
+        var closed=new Housing(input,settings with { IrisPercent=75 });
+        var iris=Assert.Single(closed.Diaphragms);
+        Assert.Equal(StopStyle.Iris,iris.Style);
+        Assert.Equal(reference.Z,iris.Z);
+        Assert.Equal(reference.Radius,iris.MaximumRadius);
+        Assert.True(closed.BundleRays<full.BundleRays);
+        Assert.Equal(.75*d.Radius.Value,iris.Radius!.Value,10);
+        Assert.Equal(iris.Radius,closed.Section.Interfaces[iris.Surface!.Value-1].ApertureRadius);
+        Assert.Equal(iris.Radius,Assert.Single(closed.Parts,p=>p.Kind==PartKind.Iris).MinRadius);
+        Assert.Equal(iris.Radius,Assert.IsType<OpticalSystemDesign.Core.Apertures.CircularAperture>(
+            closed.Lens.SurfaceGroup.Items[iris.Surface.Value].PhysicalAperture).Radius);
+        Assert.True(iris.ClampInnerRadius>iris.MaximumRadius && iris.ClampWidth>=settings.MinimumWeb);
+        foreach(var piece in full.Parts.Where(p=>p.Kind!=PartKind.Iris))
+            Assert.Equal(piece.Profile,closed.Parts[piece.Number-1].Profile);
+        Assert.True(closed.BundleComplete);
+        Assert.Equal(0,closed.BlockedRays);
+        Assert.Equal(0,full.BlockedRays);
+        Assert.Same(original,face.PhysicalAperture);
+        Assert.Equal(initial,face.SemiDiameter);
+        foreach(var (model,name) in new[]{(fixedStop,"fixed"),(closed,"iris")})
+        {
+            if(example=="Relay lens") Assert.Null(model.ScanIssue);
+            var checks=model.ScanIssue==null?ExternalScan.CheckClearance(model,2048):[];
+            await SaveSection(model,checks,example+"-"+loading+"-"+name);
+            Assert.All(checks,c=>Assert.Equal(0,c.Loss!.Value,10));
+        }
+    }
+
     [Theory]
     [InlineData("Double Gauss 28 degree field")]
     [InlineData("Relay lens")]
@@ -283,8 +416,15 @@ public sealed class StrayLightLabMountTests
         Assert.Equal(model.Section.Interfaces.Count,report.RootElement.GetProperty("Faces").GetArrayLength());
         if(flat)
         {
-            Assert.NotNull(model.ScanIssue);
-            Assert.Throws<NotSupportedException>(()=>model.Scene);
+            Assert.True(model.ScanIssue==null,model.ScanIssue);
+            Assert.True(model.Assembly.HasFlatLands);
+            foreach (var f in model.Section.Interfaces.Where(f=>f.Profile!=null))
+            {
+                int index=f.SourceSurfaceNumber-1;
+                var profile=f.Profile!;
+                foreach (double fraction in new[]{0,.5,profile.CapRadius/profile.Radius,1})
+                    Assert.Equal(profile.Z(fraction*profile.Radius),model.Assembly.EvaluateSurfacePoint(index,fraction,0).Z,9);
+            }
             Assert.All(model.Mounts.SelectMany(m=>new[]{m.Front,m.Back}),seat=>
             {
                 var p=model.Section.Interfaces[seat.Surface-1].Profile!;

@@ -126,9 +126,9 @@ public sealed class NonSequentialPhotoluminescenceTests
             finally { window.Close(); }
             double Density()=>app.NonSequential.GetDocument().Objects[2].Parameters.BulkScatter!.Photoluminescence!.DensityPerCubicCentimeter;
             void Tick(){Dispatcher.UIThread.RunJobs();window.UpdateLayout();AvaloniaHeadlessPlatform.ForceRenderTimerTick();}
-            void Select(Guid id){editor.SelectObjects([id]);Tick();foreach(var e in editor.GetVisualDescendants().OfType<Expander>())e.IsExpanded=true;Tick();}
-            TextBox Field(string key)=>editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+key);
-            void Apply(){editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick();}
+            void Select(Guid id){editor.SelectObjects([id]);Tick();foreach(var e in editor.OpenPropertyControls().OfType<Expander>())e.IsExpanded=true;Tick();}
+            TextBox Field(string key)=>editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+key);
+            void Apply(){editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick();}
         },CancellationToken.None);
     }
 }

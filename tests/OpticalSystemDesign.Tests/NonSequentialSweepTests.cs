@@ -192,12 +192,12 @@ public sealed class NonSequentialSweepTests
                 window.Show(); await app.Documents.OpenAsync(Example); Tick();
                 var id = app.NonSequential.GetDocument().Objects[1].Id;
                 panel.SelectObjects([id]); Tick();
-                foreach (var section in panel.GetVisualDescendants().OfType<Expander>())
+                foreach (var section in panel.OpenPropertyControls().OfType<Expander>())
                     section.IsExpanded = section.Name == "nsc-section-geometry";
                 Tick();
                 Field("sweepAngle").Text = "-120";
                 Field("sweepCenterY").Text = "22";
-                panel.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "nsc-apply")
+                panel.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick();
                 Assert.Equal(-120, Current().AngleDegrees); Assert.Equal(22, Current().Center.Y);
                 Assert.True(app.Documents.Undo()); Tick(); Assert.Equal(180, Current().AngleDegrees);
@@ -219,7 +219,7 @@ public sealed class NonSequentialSweepTests
                 }
             }
             finally { window.Close(); }
-            TextBox Field(string key) => panel.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-field-" + key);
+            TextBox Field(string key) => panel.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-" + key);
             SweptObjectParameters Current() => ((Dto.SweptObjectParameters)app.NonSequential.GetDocument().Objects[1].Parameters).Sweep;
             void Tick() { Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
         }, CancellationToken.None);

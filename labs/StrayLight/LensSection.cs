@@ -25,7 +25,19 @@ public sealed class LensSection
         public bool HasOpening=>IsStop || ApertureRadius!=null;
     }
     private readonly bool[] _air;
-    public IReadOnlyList<Face> Interfaces { get; }
+    public IReadOnlyList<Face> Interfaces { get; private set; }
+    internal static void SetOpening(Optic lens,int surface,double radius)
+    {
+        var face=lens.SurfaceGroup.Items[surface];
+        face.SemiDiameter=radius;
+        face.PhysicalAperture=new CircularAperture(radius);
+    }
+    internal void SetIris(Optic lens,int surface,double radius)
+    {
+        SetOpening(lens,surface,radius);
+        Interfaces=Array.AsReadOnly(Interfaces.Select(f=>f.SourceSurfaceNumber==surface
+            ?f with {SemiDiameterMillimeters=radius,ApertureRadius=radius}:f).ToArray());
+    }
     public bool IsAmbientRegion(int index)=>_air[index];
     public double MinimumZ { get; }
     public double MaximumZ { get; }

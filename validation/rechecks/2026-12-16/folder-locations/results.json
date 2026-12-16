@@ -1,0 +1,170 @@
+{
+  "configuration": "Windows Release, headless Avalonia / Skia",
+  "checked": "2026-12-16",
+  "testsPassed": 32,
+  "scope": "The three interface languages, both workbench modes, configurable data paths, optional locations, filtering, headless clipboard, refresh, project changes, examples and runtime logs. Desktop file manager was replaced by a recording callback. Captured example and test-profile paths belong to the isolated test process.",
+  "build": "local-desktop.ps1 Prepare and Verify passed with 95 samples and 464 windows.",
+  "localization": "32 folder labels checked in the embedded catalog. Global check reports stale catalog with 85 other untranslated strings.",
+  "tests": [
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Dark\", language: \"en-US\", width: 1200, height: 620, font: 13, scale: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:03.7052628"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Pixel\", language: \"zh-CN\", width: 360, height: 950, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:05.2925839"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.RuntimeFileLogTests.ConcurrentEntriesAreCompleteAndRotationPreservesPreviousRecords",
+      "outcome": "Passed",
+      "duration": "00:00:00.0501680"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.EditingIsAtomicKeepsInvalidInputsAndReloadsOnFileSwitch",
+      "outcome": "Passed",
+      "duration": "00:00:06.6184405"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Isekai\", language: \"en-US\", width: 1200, height: 620, font: 13, scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:08.3864131"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.RuntimeFileLogTests.ActualDocumentAndAnalysisOperationsReachTheLog",
+      "outcome": "Passed",
+      "duration": "00:00:00.6669649"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Dark\", language: \"ja-JP\", width: 360, height: 950, scale: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:08.5510854"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.WorkspaceCommandOpensEditableDockedSettingsWithoutAModalWindow",
+      "outcome": "Passed",
+      "duration": "00:00:06.3308445"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.SettingsSplitSurvivesNativeLayoutSerializationAndFloatingIsNonModal",
+      "outcome": "Passed",
+      "duration": "00:00:04.6384359"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Light\", language: \"zh-CN\", width: 1100, height: 560, font: 13, scale: 1.75)",
+      "outcome": "Passed",
+      "duration": "00:00:11.6751779"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSourceLibraryTests.SourceLibraryLabelsComeFromTheEmbeddedCatalog",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002392"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.FolderLocationsTests.LocationsFollowActiveServicesAndDoNotCreateAbsentFolders",
+      "outcome": "Passed",
+      "duration": "00:00:00.5176096"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.FolderLocationsTests.CanFilterCopyAndOpenAndRefreshWithoutWritingDirectories",
+      "outcome": "Passed",
+      "duration": "00:00:00.4332820"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Lumen\", language: \"zh-CN\", width: 1100, height: 620, font: 13, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:05.9864645"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSourceLibraryTests.SpcdHasAnExplicitMicrometerAxisAndPreservesTheCsvNanometerConvention",
+      "outcome": "Passed",
+      "duration": "00:00:00.0074710"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.PolarizationSettingsPanelTests.PolarizationControlsCommitTogetherValidateAndFitCompactSidebar(theme: \"Dark\", width: 280)",
+      "outcome": "Passed",
+      "duration": "00:00:02.9137374"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSourceLibraryTests.BrowserFiltersPreviewsRestoresAndReturnsOnlyTheChosenRays",
+      "outcome": "Passed",
+      "duration": "00:00:02.2257948"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Light\", language: \"ja-JP\", width: 1000, height: 540, font: 18, scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:08.3338038"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Pixel\", language: \"ja-JP\", width: 1100, height: 620, font: 13, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:01.6934130"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Light\", language: \"zh-CN\", width: 360, height: 1080, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:03.7651330"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Light\", language: \"zh-CN\", width: 256, height: 1080, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:05.8288577"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Light\", language: \"zh-CN\", width: 1500, height: 760, font: 13, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:04.8184161"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenOneReadOnlyWindow(theme: \"Light\", language: \"zh-CN\", mode: NonSequential)",
+      "outcome": "Passed",
+      "duration": "00:00:05.1279676"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSourceLibraryTests.ImportsPersistWithoutOverwritingAndRevisionMismatchesNeverAssignAnotherSpectrum",
+      "outcome": "Passed",
+      "duration": "00:00:00.0225722"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Isekai\", language: \"en-US\", width: 340, height: 1080, scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:04.7621230"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenOneReadOnlyWindow(theme: \"Dark\", language: \"en-US\", mode: Sequential)",
+      "outcome": "Passed",
+      "duration": "00:00:03.4818832"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenOneReadOnlyWindow(theme: \"Pixel\", language: \"ja-JP\", mode: NonSequential)",
+      "outcome": "Passed",
+      "duration": "00:00:00.9688022"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsTests.ExistingSidebarNowShowsRealSceneSettingsAndAll44Wavelengths(theme: \"Lumen\", language: \"en-US\", width: 360, height: 950, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:03.6701559"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.PolarizationSettingsPanelTests.PolarizationControlsCommitTogetherValidateAndFitCompactSidebar(theme: \"Light\", width: 240)",
+      "outcome": "Passed",
+      "duration": "00:00:04.4645664"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.RuntimeFileLogTests.UnavailableDirectoryAndLockedFileDoNotBreakCommands",
+      "outcome": "Passed",
+      "duration": "00:00:00.0271357"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.SequentialExampleTests.CatalogContainsEveryCategoryAndByteExactPackagedSource",
+      "outcome": "Passed",
+      "duration": "00:00:03.2125924"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialExampleTests.PackagedCatalogIncludesAllSourceCategoriesWithOriginalBytesAndUniqueActions",
+      "outcome": "Passed",
+      "duration": "00:00:00.0600547"
+    }
+  ]
+}

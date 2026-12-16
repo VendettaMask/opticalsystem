@@ -250,7 +250,7 @@ public sealed partial class NonSequentialDocumentTracer
                 && !settings.CoherentDetection && splittingMode != NonSequentialSplittingMode.SimpleStochastic)
         {
             // A custom, non-serializable material may be traced but cannot be verified for replay.
-            try { replaySceneHash = NonSequentialSceneHasher.Compute(document, materials); }
+            try { replaySceneHash = NonSequentialSceneHasher.ComputeTrace(document, materials); }
             catch (NotSupportedException) { }
         }
         if (sink is NonSequentialRayDatabaseWriter writer) writer.BindSplittingMode(splittingMode, replaySceneHash);

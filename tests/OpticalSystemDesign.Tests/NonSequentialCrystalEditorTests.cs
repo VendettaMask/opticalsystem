@@ -38,11 +38,11 @@ public sealed class NonSequentialCrystalEditorTests
                 var item = app.NonSequential.GetDocument().Objects[1];
                 editor.SelectObjects([item.Id]);
                 Tick();
-                foreach (var section in editor.GetVisualDescendants().OfType<Expander>())
+                foreach (var section in editor.OpenPropertyControls().OfType<Expander>())
                     section.IsExpanded = section.Name == "nsc-section-crystal";
                 Tick();
                 Assert.Equal(label, UiLocalization.Text("局部晶轴 X"));
-                var controls = editor.GetVisualDescendants().OfType<Control>().ToArray();
+                var controls = editor.OpenPropertyControls().OfType<Control>().ToArray();
                 var axis = controls.OfType<TextBox>().Single(c => c.Name == "nsc-field-crystalAxisX");
                 Assert.Equal("0", axis.Text);
                 Assert.True(controls.OfType<CheckBox>().Single(c => c.Name == "nsc-field-crystalSplit").IsChecked);

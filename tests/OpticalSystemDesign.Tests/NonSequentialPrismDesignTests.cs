@@ -1,0 +1,243 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using OpticalSystemDesign.App.Controls;
+using OpticalSystemDesign.App.Panels;
+using OpticalSystemDesign.App.Services;
+using OpticalSystemDesign.App.Theming;
+using OpticalSystemDesign.Application.Services;
+using OpticalSystemDesign.Core;
+using OpticalSystemDesign.Core.Coordinates;
+using OpticalSystemDesign.Core.NonSequential;
+using OpticalSystemDesign.Core.Raytrace;
+using Dto = OpticalSystemDesign.Application.Contracts;
+
+namespace OpticalSystemDesign.Tests;
+
+[Collection(HeadlessAvaloniaCollection.Name)]
+public sealed class NonSequentialPrismDesignTests
+{
+    [Theory]
+    [InlineData(90, 45, 0, 20)]
+    [InlineData(90, 30, 0, 11.547005383792515)]
+    [InlineData(60, 60, 0, 17.32050807568877)]
+    [InlineData(45, 45, 10, 5)]
+    [InlineData(120, 30, 0, 17.32050807568877)]
+    public void ProfileCreatesClosedGlassWithPhysicalFaces(double left, double right, double top, double height)
+    {
+        var design = new NonSequentialPrism(20, 12, left, right, top);
+        var asset = design.BuildAsset();
+        Assert.True(asset.IsClosed && asset.IsManifold && asset.IsConnected && asset.IsOrientable && !asset.HasSelfIntersections);
+        Assert.Equal((20 + top) * height * 6, asset.SignedVolumeCubicMillimeters, 9);
+        Assert.Equal(design, NonSequentialPrism.FromAsset(asset));
+        Assert.Equal(top == 0 ? 8 : 12, asset.TriangleCount);
+        Assert.Equal(Enumerable.Range(1, top == 0 ? 5 : 6), asset.GetGeometry().Triangles.Select(t => t.FaceNumber).Distinct().Order());
+    }
+
+    [Theory]
+    [InlineData(90, 45, -1)]
+    [InlineData(45, 90, 1)]
+    public void RightAnglePrismTurnsRayByInternalReflection(double left, double right, int direction)
+    {
+        var asset = new NonSequentialPrism(LeftAngle: left, RightAngle: right).BuildAsset();
+        var item = new NonSequentialObjectDefinition(Guid.NewGuid(), "Prism", NonSequentialObjectKind.Mesh, true, true,
+            CoordinateSystem.Global, null, null, new MeshObjectParameters(asset.Id, NonSequentialSurfaceBehavior.Refractive, "N-BK7"));
+        var doc = new NonSequentialDocument("test", [new("green", 550, 1, true)], [item], meshAssets: [asset]);
+        var trace = new NonSequentialDocumentTracer().Trace(doc, Optic.CreateBlank().Materials, new(
+            DirectRay: new(new(0, 1, -10), new(0, 0, 1), 550), SplittingMode: NonSequentialSplittingMode.None));
+        var branch = Assert.Single(trace.Branches);
+        Assert.Equal(NonSequentialTerminationReason.Escaped, branch.TerminationReason);
+        var hits = branch.Segments.Where(s => s.ObjectId == item.Id).ToArray();
+        Assert.Equal(direction < 0 ? new[] { 1, 2, 3 } : new[] { 1, 3, 2 }, hits.Select(h => h.FaceNumber));
+        Assert.Equal(10, hits[1].End.Z, 9);
+        Assert.Equal(10 * direction, hits[2].End.X, 9);
+        Assert.Equal(direction, hits[2].OutgoingDirection.X, 10);
+        Assert.Equal(0, hits[2].OutgoingDirection.Z, 10);
+    }
+
+    [Fact]
+    public async Task EditUndoAndReopenDoNotChangeADuplicateOrAcceptBadDimensions()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        using var app = WorkbenchApplication.Create("blank");
+        app.Modes.SwitchTo(Dto.OpticalWorkbenchMode.NonSequential);
+        var service = app.NonSequential;
+        var id = service.AddPrism(new(), "N-BK7", 14);
+        var copy = service.DuplicateObject(id);
+        Dto.NonSequentialObjectRowDto Row(Guid key) => service.GetDocument().Objects.Single(r => r.Id == key);
+        Dto.MeshObjectParameters Glass(Guid key) => Assert.IsType<Dto.MeshObjectParameters>(Row(key).Parameters);
+        var shape = new NonSequentialPrism(28, 9, 45, 45, 8);
+        var update = NonSequentialOrganizationTests.Update(Row(id));
+        void Edit(NonSequentialPrism design) =>
+            service.UpdateObject(update with { Parameters = Glass(id) with { Prism = design } });
+        var revision = app.Events.Revision;
+        foreach (var invalid in new[] { shape with { BaseWidth = -1 }, shape with { Depth = 0 },
+            shape with { TopWidth = 28 }, shape with { LeftAngle = 135 }, shape with { RightAngle = double.NaN } })
+            Assert.Throws<InvalidDataException>(() => Edit(invalid));
+        Assert.Equal(revision, app.Events.Revision);
+        Assert.Equal(Glass(id).MeshAssetId, Glass(copy).MeshAssetId);
+        Edit(shape);
+        Assert.NotEqual(Glass(id).MeshAssetId, Glass(copy).MeshAssetId);
+        Assert.Equal(shape, Glass(id).Prism);
+        Assert.True(app.Documents.Undo());
+        Assert.Equal(Glass(id).MeshAssetId, Glass(copy).MeshAssetId);
+        Assert.True(app.Documents.Redo());
+        var file = files.Path("prism.staropt");
+        await app.Documents.SaveAsync(file);
+        await app.Documents.OpenAsync(file);
+        Assert.Equal(shape, Glass(id).Prism);
+        Assert.Equal(14, Row(id).Z);
+        Assert.Equal(new NonSequentialPrism(), Glass(copy).Prism);
+        var scene = (await app.Visualization.BuildSceneAsync(Dto.SceneDimension.ThreeDimensional)).ThreeDimensional!;
+        var faces = scene.Surfaces.Single(s => s.SurfaceNumber == Row(id).ObjectNumber).Faces;
+        Assert.Equal(6, faces.Count);
+        Assert.All(faces, f => Assert.Equal(4, f.Points.Count));
+        Edit(shape with { Depth = 15 });
+        Assert.Equal(15, Glass(id).Prism!.Depth);
+    }
+
+    [Fact]
+    public async Task ReopenedPrismDeliversPowerToTheSideDetectorAndDrawsTheFoldedPath()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
+        await session.Dispatch(async () =>
+        {
+            var previous = UiLocalization.CurrentLanguage;
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+            UiLocalization.Apply("zh-CN");
+            using var files = new CameraSensorFileTests.TemporaryFiles();
+            using var app = WorkbenchApplication.Create("blank");
+            app.Modes.SwitchTo(Dto.OpticalWorkbenchMode.NonSequential);
+            var service = app.NonSequential;
+            service.AddObject(Dto.NonSequentialObjectKind.SourceRay);
+            var id = service.AddPrism(new(), "N-BK7", 10);
+            var detector = service.AddObject(Dto.NonSequentialObjectKind.DetectorRectangle);
+            var row = service.GetDocument().Objects.Single(r => r.Id == detector);
+            service.UpdateObject(NonSequentialOrganizationTests.Update(row) with
+            {
+                X = -22, Z = 20, TiltYDegrees = -90,
+                Parameters = new Dto.DetectorRectangleParameters(12, 12, 20, 20, false, true)
+            });
+            var path = files.Path("turn.staropt");
+            await app.Documents.SaveAsync(path);
+            await app.Documents.OpenAsync(path);
+            var trace = await app.NonSequentialAnalysis.TraceAsync(new(RayDatabasePath: files.Path("turn.starrdb")));
+            Assert.InRange(trace.DetectorPowerWatts / trace.SourcePowerWatts, .9, 1);
+            using var panel = new NonSequentialObjectEditorPanel(service, app.Events, app.Visualization, app.NonSequentialAnalysis, app.Documents);
+            var window = new Window { Width = 1200, Height = 800, Content = panel };
+            try
+            {
+                window.Show(); Dispatcher.UIThread.RunJobs();
+                await panel.SceneRefresh;
+                panel.SelectObjects([id]);
+                var model = window.GetVisualDescendants().OfType<OpticSceneControl>().Single();
+                model.ResetView();
+                Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                var scene = model.Scene!.ThreeDimensional!;
+                var faces = scene.Surfaces.Single(s => s.SurfaceNumber == 2).Faces;
+                Assert.Equal(5, faces.Count);
+                Assert.Equal(2, faces.Count(f => f.Points.Count == 3));
+                Assert.Equal(3, faces.Count(f => f.Points.Count == 4));
+                Assert.Contains(scene.Rays.SelectMany(r => r.Segments), segment => segment.TargetSurfaceNumber == 3);
+                if (Environment.GetEnvironmentVariable("OPTICAL_PRISM_CAPTURE") is { } directory)
+                {
+                    using var bitmap = new RenderTargetBitmap(new PixelSize(1200, 800), new Vector(96, 96));
+                    bitmap.Render(window);
+                    bitmap.Save(Path.Combine(directory, "Light-scene.png"), PngBitmapEncoderOptions.Default);
+                }
+            }
+            finally { window.Close(); UiLocalization.Apply(previous); }
+        }, CancellationToken.None);
+    }
+
+    [Theory]
+    [InlineData("Light", "zh-CN")]
+    [InlineData("Dark", "en-US")]
+    [InlineData("Pixel", "zh-CN")]
+    [InlineData("Isekai", "en-US")]
+    [InlineData("Lumen", "ja-JP")]
+    public async Task DesignerAndPropertiesUseTheSameEditableProfile(string theme, string language)
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
+        await session.Dispatch(() =>
+        {
+            var previous = UiLocalization.CurrentLanguage;
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, theme);
+            UiLocalization.Apply(language);
+            using var app = WorkbenchApplication.Create("blank");
+            app.Modes.SwitchTo(Dto.OpticalWorkbenchMode.NonSequential);
+            using var panel = new NonSequentialObjectEditorPanel(app.NonSequential, app.Events);
+            var window = new Window { Content = panel, Width = 1240, Height = 850 };
+            static void Tick(Window w) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+            static T Field<T>(Window w, string name) where T : Control =>
+                w.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
+            static void Click(Window w, string name) => Field<Button>(w, name).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            void Capture(Window w, string name)
+            {
+                if (Environment.GetEnvironmentVariable("OPTICAL_PRISM_CAPTURE") is not { } path) return;
+                using var bitmap = new RenderTargetBitmap(new PixelSize((int)w.Bounds.Width, (int)w.Bounds.Height), new Vector(96, 96));
+                bitmap.Render(w);
+                bitmap.Save(Path.Combine(path, $"{theme}-{name}.png"), PngBitmapEncoderOptions.Default);
+            }
+            try
+            {
+                window.Show(); Tick(window);
+                var before = app.Events.Revision;
+                _ = panel.ShowPrismDesignerAsync(window); Tick(window);
+                var dialog = Assert.Single(window.OwnedWindows.OfType<NonSequentialPrismWindow>());
+                Tick(dialog);
+                Click(dialog, "nsc-prism-cancel"); Tick(window);
+                Assert.Equal(before, app.Events.Revision);
+                _ = panel.ShowPrismDesignerAsync(window); Tick(window);
+                dialog = Assert.Single(window.OwnedWindows.OfType<NonSequentialPrismWindow>());
+                Tick(dialog);
+                Assert.Equal("N-BK7", Field<ComboBox>(dialog, "nsc-prism-material").SelectedItem);
+                Assert.True(Field<Button>(dialog, "nsc-prism-create").IsEnabled);
+                Capture(dialog, "right");
+                Click(dialog, "nsc-prism-flip"); Tick(dialog);
+                Assert.Equal("45", Field<TextBox>(dialog, "nsc-prism-left").Text);
+                Assert.Equal("90", Field<TextBox>(dialog, "nsc-prism-right").Text);
+                Assert.Equal(0, Field<ComboBox>(dialog, "nsc-prism-preset").SelectedIndex);
+                Field<ComboBox>(dialog, "nsc-prism-preset").SelectedIndex = 2; Tick(dialog);
+                Assert.False(Field<Button>(dialog, "nsc-prism-flip").IsEnabled);
+                Assert.Equal("60", Field<TextBox>(dialog, "nsc-prism-left").Text);
+                Field<TextBox>(dialog, "nsc-prism-right").Text = "53.5"; Tick(dialog);
+                Assert.Equal(4, Field<ComboBox>(dialog, "nsc-prism-preset").SelectedIndex);
+                Field<ComboBox>(dialog, "nsc-prism-preset").SelectedIndex = 3;
+                Tick(dialog);
+                Assert.Equal("10", Field<TextBox>(dialog, "nsc-prism-top").Text);
+                Field<TextBox>(dialog, "nsc-prism-top").Text = "20"; Tick(dialog);
+                Assert.False(Field<Button>(dialog, "nsc-prism-create").IsEnabled);
+                Assert.True(Field<TextBlock>(dialog, "nsc-prism-validation").IsEffectivelyVisible);
+                Field<TextBox>(dialog, "nsc-prism-top").Text = "8"; Tick(dialog);
+                Assert.True(Field<Button>(dialog, "nsc-prism-create").IsEnabled);
+                Capture(dialog, "dove");
+                dialog.Width = 388; dialog.Height = 700; Tick(dialog);
+                Assert.True(Field<Control>(dialog, "nsc-prism-profile").Bounds.Width > 190);
+                Capture(dialog, "narrow");
+                Click(dialog, "nsc-prism-create"); Tick(window);
+                var row = Assert.Single(app.NonSequential.GetDocument().Objects);
+                Assert.Equal(10, row.Z);
+                Assert.Equal(8, Assert.IsType<Dto.MeshObjectParameters>(row.Parameters).Prism!.TopWidth);
+                var properties = Assert.IsAssignableFrom<Window>(panel.OpenObjectProperties());
+                Tick(properties);
+                Field<TextBox>(properties, "nsc-prism-depth").Text = "12";
+                Click(properties, "nsc-apply"); Tick(properties);
+                var changed = Assert.Single(app.NonSequential.GetDocument().Objects);
+                Assert.Equal(12, Assert.IsType<Dto.MeshObjectParameters>(changed.Parameters).Prism!.Depth);
+                Assert.Equal(row.Id, changed.Id);
+                Capture(properties, "properties");
+            }
+            finally
+            {
+                window.Close();
+                ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+                UiLocalization.Apply(previous);
+            }
+        }, CancellationToken.None);
+    }
+}

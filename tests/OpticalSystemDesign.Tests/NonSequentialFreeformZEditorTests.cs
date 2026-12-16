@@ -39,10 +39,10 @@ public sealed class NonSequentialFreeformZEditorTests(ITestOutputHelper output)
                 Dto.NonSequentialObjectRowDto Row(int number) => app.NonSequential.GetDocument().Objects[number - 1];
                 void Select(int number) { editor.SelectObjects([Row(number).Id]); Tick(); }
                 T Field<T>(string name) where T : Control =>
-                    editor.GetVisualDescendants().OfType<T>().Single(c => c.Name == "nsc-field-" + name);
+                    editor.OpenPropertyControls().OfType<T>().Single(c => c.Name == "nsc-field-" + name);
                 void Apply()
                 {
-                    editor.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "nsc-apply")
+                    editor.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply")
                         .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Tick();
                 }
@@ -116,7 +116,9 @@ public sealed class NonSequentialFreeformZEditorTests(ITestOutputHelper output)
                 Field<TextBox>("freeformZ2").Text = "0";
                 Apply();
                 Assert.Equal(outer.Points, Curve(2).Points);
-                Select(2);
+                editor.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-revert")
+                    .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Tick();
                 Field<TextBox>("freeformRadius2").Text = "4.65";
                 Apply();
                 var expected = outer.Points.ToArray();

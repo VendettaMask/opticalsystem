@@ -1,0 +1,1880 @@
+{
+  "Name": "Imported Zemax ZMX",
+  "Unit": "mm",
+  "Origin": "S1",
+  "Settings": {
+    "Wall": 2,
+    "Clearance": 0.025,
+    "Margin": 0.1,
+    "Hood": 0,
+    "Baffles": 2,
+    "Reflectance": 0.04,
+    "Finish": "Matte",
+    "FieldDegrees": null,
+    "Pixels": 96,
+    "RingWidth": 1.5,
+    "MountLand": 0.35,
+    "Loading": "Auto",
+    "FitUnmasked": false,
+    "MinimumEdge": 0.2,
+    "MinimumWeb": 0.2,
+    "DiaphragmThickness": 0.2,
+    "GapBaffles": false,
+    "StopStyle": "Iris",
+    "IrisPercent": 75
+  },
+  "Refit": false,
+  "HalfFieldDegrees": 1.5790151717814591,
+  "EntryZ": -1.6200000000000143,
+  "EntryRadius": 115.14465690837392,
+  "SensorZ": 518.030505311294,
+  "FrontCount": 7,
+  "Bundle": {
+    "BundleRays": 377,
+    "OutsideStop": 0,
+    "MissingBundles": 0,
+    "BundleComplete": true,
+    "BundleIssue": null,
+    "BlockedRays": 0,
+    "Obstructions": {}
+  },
+  "Faces": [
+    {
+      "SourceSurfaceNumber": 1,
+      "IsStop": false,
+      "VertexZMillimeters": 0,
+      "OriginalRadius": 115,
+      "RayRadius": 111.93627435321613,
+      "ClearRadius": 115,
+      "CapRadius": 115,
+      "BlankRadius": 115.35,
+      "GlassEdge": 10
+    },
+    {
+      "SourceSurfaceNumber": 2,
+      "IsStop": false,
+      "VertexZMillimeters": 10,
+      "OriginalRadius": 115,
+      "RayRadius": 111.81130924629724,
+      "ClearRadius": 115,
+      "CapRadius": 115,
+      "BlankRadius": 115.35,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 3,
+      "IsStop": false,
+      "VertexZMillimeters": 15,
+      "OriginalRadius": 112,
+      "RayRadius": 111.56328711475041,
+      "ClearRadius": 112,
+      "CapRadius": 112,
+      "BlankRadius": 112.35,
+      "GlassEdge": 3.1706974112191375
+    },
+    {
+      "SourceSurfaceNumber": 4,
+      "IsStop": false,
+      "VertexZMillimeters": 31,
+      "OriginalRadius": 112,
+      "RayRadius": 111.36324645110174,
+      "ClearRadius": 112,
+      "CapRadius": 112,
+      "BlankRadius": 112.35,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 5,
+      "IsStop": false,
+      "VertexZMillimeters": 32,
+      "OriginalRadius": 108,
+      "RayRadius": 108.84517036504168,
+      "ClearRadius": 108.84517036504168,
+      "CapRadius": 108.84517036504168,
+      "BlankRadius": 109.19517036504168,
+      "GlassEdge": 0.2604164567133367
+    },
+    {
+      "SourceSurfaceNumber": 6,
+      "IsStop": false,
+      "VertexZMillimeters": 56,
+      "OriginalRadius": 108,
+      "RayRadius": 108.80081192660245,
+      "ClearRadius": 108.80081192660245,
+      "CapRadius": 108.80081192660245,
+      "BlankRadius": 109.19517036504168,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 7,
+      "IsStop": false,
+      "VertexZMillimeters": 59,
+      "OriginalRadius": 107,
+      "RayRadius": 107.61499637431764,
+      "ClearRadius": 107.61499637431764,
+      "CapRadius": 107.61499637431764,
+      "BlankRadius": 107.96499637431764,
+      "GlassEdge": 26.483970935863297
+    },
+    {
+      "SourceSurfaceNumber": 8,
+      "IsStop": false,
+      "VertexZMillimeters": 69,
+      "OriginalRadius": 105,
+      "RayRadius": 104.77594663134013,
+      "ClearRadius": 105,
+      "CapRadius": 105,
+      "BlankRadius": 107.96499637431764,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 9,
+      "IsStop": false,
+      "VertexZMillimeters": 70,
+      "OriginalRadius": 103,
+      "RayRadius": 102.92736712365203,
+      "ClearRadius": 103,
+      "CapRadius": 103,
+      "BlankRadius": 103.35,
+      "GlassEdge": 5.572219032046874
+    },
+    {
+      "SourceSurfaceNumber": 10,
+      "IsStop": false,
+      "VertexZMillimeters": 91,
+      "OriginalRadius": 103,
+      "RayRadius": 101.73362813675213,
+      "ClearRadius": 103,
+      "CapRadius": 103,
+      "BlankRadius": 103.35,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 11,
+      "IsStop": false,
+      "VertexZMillimeters": 234.2,
+      "OriginalRadius": 62,
+      "RayRadius": 63.05973070810788,
+      "ClearRadius": 64.04074839215176,
+      "CapRadius": 64.04074839215176,
+      "BlankRadius": 64.39074839215175,
+      "GlassEdge": 13.053047814636614
+    },
+    {
+      "SourceSurfaceNumber": 12,
+      "IsStop": false,
+      "VertexZMillimeters": 241,
+      "OriginalRadius": 57,
+      "RayRadius": 58.393948968751396,
+      "ClearRadius": 59.32197613967032,
+      "CapRadius": 59.32197613967032,
+      "BlankRadius": 64.39074839215175,
+      "GlassEdge": 3.9703802691122974
+    },
+    {
+      "SourceSurfaceNumber": 13,
+      "IsStop": false,
+      "VertexZMillimeters": 265,
+      "OriginalRadius": 56,
+      "RayRadius": 57.058158134488366,
+      "ClearRadius": 58.21960090580187,
+      "CapRadius": 58.21960090580187,
+      "BlankRadius": 64.39074839215175,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 14,
+      "IsStop": false,
+      "VertexZMillimeters": 373.24,
+      "OriginalRadius": 21,
+      "RayRadius": 15.141551308912558,
+      "ClearRadius": 21,
+      "CapRadius": 21,
+      "BlankRadius": 21.35,
+      "GlassEdge": 5.510497874159171
+    },
+    {
+      "SourceSurfaceNumber": 15,
+      "IsStop": false,
+      "VertexZMillimeters": 375.74,
+      "OriginalRadius": 20,
+      "RayRadius": 14.558161176508202,
+      "ClearRadius": 20,
+      "CapRadius": 20,
+      "BlankRadius": 21.35,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 16,
+      "IsStop": false,
+      "VertexZMillimeters": 380.19,
+      "OriginalRadius": 20,
+      "RayRadius": 14.432472708674803,
+      "ClearRadius": 20,
+      "CapRadius": 20,
+      "BlankRadius": 20.35,
+      "GlassEdge": 3.54640625406779
+    },
+    {
+      "SourceSurfaceNumber": 17,
+      "IsStop": false,
+      "VertexZMillimeters": 386.89,
+      "OriginalRadius": 20,
+      "RayRadius": 14.401151329932887,
+      "ClearRadius": 20,
+      "CapRadius": 20,
+      "BlankRadius": 20.35,
+      "GlassEdge": 7.659263387074702
+    },
+    {
+      "SourceSurfaceNumber": 18,
+      "IsStop": false,
+      "VertexZMillimeters": 389.19,
+      "OriginalRadius": 20,
+      "RayRadius": 14.253732112115557,
+      "ClearRadius": 20,
+      "CapRadius": 20,
+      "BlankRadius": 20.35,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 19,
+      "IsStop": true,
+      "VertexZMillimeters": 394.613,
+      "OriginalRadius": 19.2,
+      "RayRadius": 14.398645480465717,
+      "ClearRadius": 14.4,
+      "CapRadius": null,
+      "BlankRadius": 19.2,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 20,
+      "IsStop": false,
+      "VertexZMillimeters": 396.313,
+      "OriginalRadius": 20,
+      "RayRadius": 14.654361319475221,
+      "ClearRadius": 20,
+      "CapRadius": 20,
+      "BlankRadius": 21.35,
+      "GlassEdge": 2.5353374156430277
+    },
+    {
+      "SourceSurfaceNumber": 21,
+      "IsStop": false,
+      "VertexZMillimeters": 403.313,
+      "OriginalRadius": 21,
+      "RayRadius": 15.122808861116335,
+      "ClearRadius": 21,
+      "CapRadius": 21,
+      "BlankRadius": 21.35,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 22,
+      "IsStop": false,
+      "VertexZMillimeters": 405.71299999999997,
+      "OriginalRadius": 20,
+      "RayRadius": 15.210252517117333,
+      "ClearRadius": 20,
+      "CapRadius": 20,
+      "BlankRadius": 21.35,
+      "GlassEdge": 5.249834009087522
+    },
+    {
+      "SourceSurfaceNumber": 23,
+      "IsStop": false,
+      "VertexZMillimeters": 408.61299999999994,
+      "OriginalRadius": 21,
+      "RayRadius": 15.74631025910252,
+      "ClearRadius": 21,
+      "CapRadius": 21,
+      "BlankRadius": 21.35,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 24,
+      "IsStop": false,
+      "VertexZMillimeters": 409.21299999999997,
+      "OriginalRadius": 22,
+      "RayRadius": 16.14224182579726,
+      "ClearRadius": 22,
+      "CapRadius": 22,
+      "BlankRadius": 22.35,
+      "GlassEdge": 1.4565408371375952
+    },
+    {
+      "SourceSurfaceNumber": 25,
+      "IsStop": false,
+      "VertexZMillimeters": 414.71299999999997,
+      "OriginalRadius": 22,
+      "RayRadius": 16.38708906938776,
+      "ClearRadius": 22,
+      "CapRadius": 22,
+      "BlankRadius": 22.35,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 26,
+      "IsStop": false,
+      "VertexZMillimeters": 426.71299999999997,
+      "OriginalRadius": 21.5,
+      "RayRadius": 16.970266004517498,
+      "ClearRadius": 21.5,
+      "CapRadius": null,
+      "BlankRadius": 21.5,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 27,
+      "IsStop": false,
+      "VertexZMillimeters": 441.71299999999997,
+      "OriginalRadius": 22,
+      "RayRadius": 17.638538766360725,
+      "ClearRadius": 22,
+      "CapRadius": 22,
+      "BlankRadius": 22.35,
+      "GlassEdge": 2
+    },
+    {
+      "SourceSurfaceNumber": 28,
+      "IsStop": false,
+      "VertexZMillimeters": 443.71299999999997,
+      "OriginalRadius": 22,
+      "RayRadius": 17.697034398819312,
+      "ClearRadius": 22,
+      "CapRadius": 22,
+      "BlankRadius": 22.35,
+      "GlassEdge": null
+    }
+  ],
+  "InsertionOrder": [
+    {
+      "From": "Front",
+      "Group": {
+        "Front": {
+          "Surface": 14,
+          "Inner": 21.1,
+          "Outer": 21.26666666666667,
+          "Radius": 21.1,
+          "Z": 373.6660324706613,
+          "Relief": 373.54603247066126,
+          "BearingWidth": 0.16666666666666785
+        },
+        "Back": {
+          "Surface": 15,
+          "Inner": 20.1,
+          "Outer": 21.26666666666667,
+          "Radius": 20.1,
+          "Z": 379.1765303448205,
+          "Relief": 379.2546688871935,
+          "BearingWidth": 1.1666666666666679
+        },
+        "OriginalRadius": 21,
+        "Radius": 21.35,
+        "Bore": 21.375,
+        "EdgeThickness": 5.510497874159171,
+        "HasSleeve": false,
+        "Span": "S14\u2013S15"
+      }
+    },
+    {
+      "From": "Front",
+      "Group": {
+        "Front": {
+          "Surface": 11,
+          "Inner": 64.14074839215175,
+          "Outer": 64.30741505881842,
+          "Radius": 64.14074839215175,
+          "Z": 249.97178952616275,
+          "Relief": 249.85178952616252,
+          "BearingWidth": 0.1666666666666714
+        },
+        "Back": {
+          "Surface": 13,
+          "Inner": 62.30741505881842,
+          "Outer": 64.30741505881842,
+          "Radius": 62.30741505881842,
+          "Z": 266.99521760991166,
+          "Relief": 267.11521760991167,
+          "BearingWidth": 2
+        },
+        "OriginalRadius": 62,
+        "Radius": 64.39074839215175,
+        "Bore": 64.41574839215176,
+        "EdgeThickness": 17.02342808374891,
+        "HasSleeve": false,
+        "Span": "S11\u2013S13"
+      }
+    },
+    {
+      "From": "Front",
+      "Group": {
+        "Front": {
+          "Surface": 9,
+          "Inner": 103.1,
+          "Outer": 103.26666666666667,
+          "Radius": 103.1,
+          "Z": 93.17468953696817,
+          "Relief": 93.05468953696784,
+          "BearingWidth": 0.1666666666666714
+        },
+        "Back": {
+          "Surface": 10,
+          "Inner": 103.1,
+          "Outer": 103.26666666666667,
+          "Radius": 103.1,
+          "Z": 98.74690856901505,
+          "Relief": 98.86690856901517,
+          "BearingWidth": 0.1666666666666714
+        },
+        "OriginalRadius": 103,
+        "Radius": 103.35,
+        "Bore": 103.375,
+        "EdgeThickness": 5.572219032046874,
+        "HasSleeve": false,
+        "Span": "S9\u2013S10"
+      }
+    },
+    {
+      "From": "Front",
+      "Group": {
+        "Front": {
+          "Surface": 7,
+          "Inner": 107.71499637431764,
+          "Outer": 107.88166304098431,
+          "Radius": 107.71499637431764,
+          "Z": 48.50229099838319,
+          "Relief": 48.38229099838304,
+          "BearingWidth": 0.1666666666666714
+        },
+        "Back": {
+          "Surface": 8,
+          "Inner": 105.88166304098431,
+          "Outer": 107.88166304098431,
+          "Radius": 105.88166304098431,
+          "Z": 74.98626193424649,
+          "Relief": 75.10626193424658,
+          "BearingWidth": 2
+        },
+        "OriginalRadius": 107,
+        "Radius": 107.96499637431764,
+        "Bore": 107.98999637431764,
+        "EdgeThickness": 26.483970935863297,
+        "HasSleeve": false,
+        "Span": "S7\u2013S8"
+      }
+    },
+    {
+      "From": "Front",
+      "Group": {
+        "Front": {
+          "Surface": 5,
+          "Inner": 108.94517036504168,
+          "Outer": 109.11183703170835,
+          "Radius": 108.94517036504168,
+          "Z": 45.14484096547244,
+          "Relief": 45.02484096547226,
+          "BearingWidth": 0.1666666666666714
+        },
+        "Back": {
+          "Surface": 6,
+          "Inner": 108.90081192660244,
+          "Outer": 109.11183703170835,
+          "Radius": 108.90081192660244,
+          "Z": 45.40525742218578,
+          "Relief": 45.52525742218592,
+          "BearingWidth": 0.21102510510590378
+        },
+        "OriginalRadius": 108,
+        "Radius": 109.19517036504168,
+        "Bore": 109.22017036504168,
+        "EdgeThickness": 0.2604164567133367,
+        "HasSleeve": false,
+        "Span": "S5\u2013S6"
+      }
+    },
+    {
+      "From": "Front",
+      "Group": {
+        "Front": {
+          "Surface": 3,
+          "Inner": 112.1,
+          "Outer": 112.26666666666667,
+          "Radius": 112.1,
+          "Z": 23.110445046009957,
+          "Relief": 22.99044504600984,
+          "BearingWidth": 0.1666666666666714
+        },
+        "Back": {
+          "Surface": 4,
+          "Inner": 112.1,
+          "Outer": 112.26666666666667,
+          "Radius": 112.1,
+          "Z": 26.281142457229095,
+          "Relief": 26.401142457229163,
+          "BearingWidth": 0.1666666666666714
+        },
+        "OriginalRadius": 112,
+        "Radius": 112.35,
+        "Bore": 112.375,
+        "EdgeThickness": 3.1706974112191375,
+        "HasSleeve": false,
+        "Span": "S3\u2013S4"
+      }
+    },
+    {
+      "From": "Front",
+      "Group": {
+        "Front": {
+          "Surface": 1,
+          "Inner": 115.1,
+          "Outer": 115.26666666666667,
+          "Radius": 115.1,
+          "Z": 0,
+          "Relief": -0.1200000000000142,
+          "BearingWidth": 0.1666666666666714
+        },
+        "Back": {
+          "Surface": 2,
+          "Inner": 115.1,
+          "Outer": 115.26666666666667,
+          "Radius": 115.1,
+          "Z": 10,
+          "Relief": 10.120000000000013,
+          "BearingWidth": 0.1666666666666714
+        },
+        "OriginalRadius": 115,
+        "Radius": 115.35,
+        "Bore": 115.375,
+        "EdgeThickness": 10,
+        "HasSleeve": false,
+        "Span": "S1\u2013S2"
+      }
+    },
+    {
+      "From": "Rear",
+      "Group": {
+        "Front": {
+          "Surface": 16,
+          "Inner": 20.1,
+          "Outer": 20.26666666666667,
+          "Radius": 20.1,
+          "Z": 379.53280742956645,
+          "Relief": 379.4546688871935,
+          "BearingWidth": 0.16666666666666785
+        },
+        "Back": {
+          "Surface": 18,
+          "Inner": 20.1,
+          "Outer": 20.26666666666667,
+          "Radius": 20.1,
+          "Z": 390.73847707070894,
+          "Relief": 390.858477070709,
+          "BearingWidth": 0.16666666666666785
+        },
+        "OriginalRadius": 20,
+        "Radius": 20.35,
+        "Bore": 20.375,
+        "EdgeThickness": 11.205669641142492,
+        "HasSleeve": false,
+        "Span": "S16\u2013S18"
+      }
+    },
+    {
+      "From": "Rear",
+      "Group": {
+        "Front": {
+          "Surface": 20,
+          "Inner": 20.1,
+          "Outer": 21.26666666666667,
+          "Radius": 20.1,
+          "Z": 397.49558028593174,
+          "Relief": 397.37558028593173,
+          "BearingWidth": 1.1666666666666679
+        },
+        "Back": {
+          "Surface": 21,
+          "Inner": 21.1,
+          "Outer": 21.26666666666667,
+          "Radius": 21.1,
+          "Z": 400.03091770157477,
+          "Relief": 400.1509177015748,
+          "BearingWidth": 0.16666666666666785
+        },
+        "OriginalRadius": 21,
+        "Radius": 21.35,
+        "Bore": 21.375,
+        "EdgeThickness": 2.5353374156430277,
+        "HasSleeve": false,
+        "Span": "S20\u2013S21"
+      }
+    },
+    {
+      "From": "Rear",
+      "Group": {
+        "Front": {
+          "Surface": 22,
+          "Inner": 20.1,
+          "Outer": 21.26666666666667,
+          "Radius": 20.1,
+          "Z": 402.6084524796462,
+          "Relief": 402.4884524796461,
+          "BearingWidth": 1.1666666666666679
+        },
+        "Back": {
+          "Surface": 23,
+          "Inner": 21.1,
+          "Outer": 21.26666666666667,
+          "Radius": 21.1,
+          "Z": 407.8582864887337,
+          "Relief": 407.9782864887337,
+          "BearingWidth": 0.16666666666666785
+        },
+        "OriginalRadius": 21,
+        "Radius": 21.35,
+        "Bore": 21.375,
+        "EdgeThickness": 5.249834009087522,
+        "HasSleeve": false,
+        "Span": "S22\u2013S23"
+      }
+    },
+    {
+      "From": "Rear",
+      "Group": {
+        "Front": {
+          "Surface": 24,
+          "Inner": 22.1,
+          "Outer": 22.26666666666667,
+          "Radius": 22.1,
+          "Z": 411.28492960119894,
+          "Relief": 411.16492960119893,
+          "BearingWidth": 0.16666666666666785
+        },
+        "Back": {
+          "Surface": 25,
+          "Inner": 22.1,
+          "Outer": 22.26666666666667,
+          "Radius": 22.1,
+          "Z": 412.74147043833653,
+          "Relief": 412.8614704383366,
+          "BearingWidth": 0.16666666666666785
+        },
+        "OriginalRadius": 22,
+        "Radius": 22.35,
+        "Bore": 22.375,
+        "EdgeThickness": 1.4565408371375952,
+        "HasSleeve": false,
+        "Span": "S24\u2013S25"
+      }
+    },
+    {
+      "From": "Rear",
+      "Group": {
+        "Front": {
+          "Surface": 27,
+          "Inner": 22.1,
+          "Outer": 22.26666666666667,
+          "Radius": 22.1,
+          "Z": 441.71299999999997,
+          "Relief": 441.59299999999996,
+          "BearingWidth": 0.16666666666666785
+        },
+        "Back": {
+          "Surface": 28,
+          "Inner": 22.1,
+          "Outer": 22.26666666666667,
+          "Radius": 22.1,
+          "Z": 443.71299999999997,
+          "Relief": 443.83299999999997,
+          "BearingWidth": 0.16666666666666785
+        },
+        "OriginalRadius": 22,
+        "Radius": 22.35,
+        "Bore": 22.375,
+        "EdgeThickness": 2,
+        "HasSleeve": false,
+        "Span": "S27\u2013S28"
+      }
+    }
+  ],
+  "Gaps": [
+    {
+      "Span": "S2 / S3",
+      "Integral": false,
+      "ContactDistance": 13.110445046009957,
+      "FrontRelief": 0.12000000000001343,
+      "RearRelief": 0.12000000000011823,
+      "Web": 12.870445046009825,
+      "MinimumWeb": 0.2
+    },
+    {
+      "Span": "S4 / S5",
+      "Integral": false,
+      "ContactDistance": 18.863698508243345,
+      "FrontRelief": 0.1200000000000685,
+      "RearRelief": 0.12000000000018218,
+      "Web": 18.623698508243095,
+      "MinimumWeb": 0.2
+    },
+    {
+      "Span": "S6 / S7",
+      "Integral": false,
+      "ContactDistance": 3.0970335761974113,
+      "FrontRelief": 0.12000000000014666,
+      "RearRelief": 0.12000000000014666,
+      "Web": 2.857033576197118,
+      "MinimumWeb": 0.2
+    },
+    {
+      "Span": "S8 / S9",
+      "Integral": false,
+      "ContactDistance": 18.18842760272169,
+      "FrontRelief": 0.12000000000008981,
+      "RearRelief": 0.1200000000003314,
+      "Web": 17.948427602721267,
+      "MinimumWeb": 0.2
+    },
+    {
+      "Span": "S10 / S11",
+      "Integral": false,
+      "ContactDistance": 151.22488095714772,
+      "FrontRelief": 0.12000000000011823,
+      "RearRelief": 0.12000000000023192,
+      "Web": 150.98488095714737,
+      "MinimumWeb": 0.2
+    },
+    {
+      "Span": "S13 / S14",
+      "Integral": false,
+      "ContactDistance": 106.67081486074966,
+      "FrontRelief": 0.12000000000000455,
+      "RearRelief": 0.12000000000006139,
+      "Web": 106.43081486074959,
+      "MinimumWeb": 0.2
+    },
+    {
+      "Span": "S15 / S16",
+      "Integral": true,
+      "ContactDistance": 0.35627708474595465,
+      "FrontRelief": 0.07813854237298301,
+      "RearRelief": 0.07813854237292617,
+      "Web": 0.20000000000004547,
+      "MinimumWeb": 0.2
+    },
+    {
+      "Span": "S18 / S20",
+      "Integral": false,
+      "ContactDistance": 6.7571032152227986,
+      "FrontRelief": 0.12000000000006139,
+      "RearRelief": 0.12000000000000455,
+      "Web": 6.517103215222733,
+      "MinimumWeb": 0.2
+    },
+    {
+      "Span": "S21 / S22",
+      "Integral": false,
+      "ContactDistance": 2.577534778071424,
+      "FrontRelief": 0.12000000000006139,
+      "RearRelief": 0.12000000000006139,
+      "Web": 2.3375347780713014,
+      "MinimumWeb": 0.2
+    },
+    {
+      "Span": "S23 / S24",
+      "Integral": false,
+      "ContactDistance": 3.4266431124652286,
+      "FrontRelief": 0.12000000000000455,
+      "RearRelief": 0.12000000000000455,
+      "Web": 3.1866431124652195,
+      "MinimumWeb": 0.2
+    },
+    {
+      "Span": "S25 / S27",
+      "Integral": false,
+      "ContactDistance": 28.97152956166343,
+      "FrontRelief": 0.12000000000006139,
+      "RearRelief": 0.12000000000000455,
+      "Web": 28.731529561663365,
+      "MinimumWeb": 0.2
+    }
+  ],
+  "Diaphragms": [
+    {
+      "Surface": 19,
+      "Role": "SystemStop",
+      "Mount": "Plate",
+      "Z": 394.613,
+      "Radius": 14.4,
+      "Thickness": 0.2,
+      "BeamRadius": 14.398645480465717,
+      "PartNumber": 9,
+      "Support": "S18 / S20",
+      "OuterRadius": 21.35,
+      "FrontWeb": 3.6545229292909767,
+      "RearWeb": 2.6625802859317673,
+      "FrontZ": 394.513,
+      "RearZ": 394.71299999999997,
+      "RadialMargin": 0.0013545195342832272,
+      "ClampInnerRadius": 20.375000000000014,
+      "ClampOuterRadius": null,
+      "ClampWidth": 0.9749999999999872,
+      "RetainerNumber": null,
+      "InstalledFrom": null,
+      "Style": "Iris",
+      "MaximumRadius": 19.2,
+      "MouthFrontZ": 390.858477070709,
+      "MouthRearZ": 397.37558028593173,
+      "MouthRadius": 20.220000000000006
+    }
+  ],
+  "BaffleReferenceRays": 0,
+  "IrisChecks": [
+    {
+      "DiameterPercent": 100,
+      "Rays": 336,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 95,
+      "Rays": 348,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 90,
+      "Rays": 357,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 85,
+      "Rays": 363,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 80,
+      "Rays": 369,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 75,
+      "Rays": 377,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 70,
+      "Rays": 377,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 65,
+      "Rays": 383,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 60,
+      "Rays": 389,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 55,
+      "Rays": 387,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 50,
+      "Rays": 378,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 45,
+      "Rays": 360,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 40,
+      "Rays": 360,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 35,
+      "Rays": 371,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 30,
+      "Rays": 357,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 25,
+      "Rays": 357,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 20,
+      "Rays": 357,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 15,
+      "Rays": 379,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 10,
+      "Rays": 408,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    },
+    {
+      "DiameterPercent": 5,
+      "Rays": 419,
+      "Blocked": 0,
+      "MissingBundles": 0,
+      "Issue": null,
+      "Complete": true
+    }
+  ],
+  "IrisFitIssue": null,
+  "FlareReferenceRays": 0,
+  "FlareRelief": 0,
+  "FlareIssue": null,
+  "Parts": [
+    {
+      "Id": "Barrel 1",
+      "Support": "S15 / S16",
+      "Meridian": [
+        {
+          "Z": -1.6200000000000143,
+          "R": 116.075
+        },
+        {
+          "Z": -0.0700000000000142,
+          "R": 116.075
+        },
+        {
+          "Z": -0.0700000000000142,
+          "R": 115.375
+        },
+        {
+          "Z": 22.74044504600984,
+          "R": 115.375
+        },
+        {
+          "Z": 22.74044504600984,
+          "R": 112.375
+        },
+        {
+          "Z": 44.77484096547226,
+          "R": 112.375
+        },
+        {
+          "Z": 44.77484096547226,
+          "R": 109.22017036504168
+        },
+        {
+          "Z": 48.25729099838304,
+          "R": 109.22017036504168
+        },
+        {
+          "Z": 48.25729099838304,
+          "R": 107.98999637431764
+        },
+        {
+          "Z": 92.80468953696784,
+          "R": 107.98999637431764
+        },
+        {
+          "Z": 92.80468953696784,
+          "R": 103.375
+        },
+        {
+          "Z": 249.60178952616252,
+          "R": 103.375
+        },
+        {
+          "Z": 249.60178952616252,
+          "R": 64.41574839215176
+        },
+        {
+          "Z": 373.29603247066126,
+          "R": 64.41574839215176
+        },
+        {
+          "Z": 373.29603247066126,
+          "R": 21.375
+        },
+        {
+          "Z": 379.2546688871935,
+          "R": 21.375
+        },
+        {
+          "Z": 379.2546688871935,
+          "R": 21.26666666666667
+        },
+        {
+          "Z": 379.1765303448205,
+          "R": 21.26666666666667
+        },
+        {
+          "Z": 379.1765303448205,
+          "R": 20.1
+        },
+        {
+          "Z": 379.2546688871935,
+          "R": 20.178138542372984
+        },
+        {
+          "Z": 379.4546688871935,
+          "R": 20.178138542372928
+        },
+        {
+          "Z": 379.53280742956645,
+          "R": 20.1
+        },
+        {
+          "Z": 379.53280742956645,
+          "R": 20.26666666666667
+        },
+        {
+          "Z": 379.4546688871935,
+          "R": 20.26666666666667
+        },
+        {
+          "Z": 379.4546688871935,
+          "R": 20.375
+        },
+        {
+          "Z": 391.108477070709,
+          "R": 20.375
+        },
+        {
+          "Z": 391.108477070709,
+          "R": 21.375
+        },
+        {
+          "Z": 408.2282864887337,
+          "R": 21.375
+        },
+        {
+          "Z": 408.2282864887337,
+          "R": 22.375
+        },
+        {
+          "Z": 443.78299999999996,
+          "R": 22.375
+        },
+        {
+          "Z": 443.78299999999996,
+          "R": 23.075
+        },
+        {
+          "Z": 445.33299999999997,
+          "R": 23.075
+        },
+        {
+          "Z": 445.33299999999997,
+          "R": 117.375
+        },
+        {
+          "Z": -1.6200000000000143,
+          "R": 117.375
+        },
+        {
+          "Z": -1.6200000000000143,
+          "R": 116.075
+        }
+      ]
+    },
+    {
+      "Id": "Spacer 2",
+      "Support": "S13 / S14",
+      "Meridian": [
+        {
+          "Z": 266.99521760991166,
+          "R": 62.30741505881842
+        },
+        {
+          "Z": 267.11521760991167,
+          "R": 62.427415058818426
+        },
+        {
+          "Z": 373.24603247066125,
+          "R": 21.19166666666667
+        },
+        {
+          "Z": 373.54603247066126,
+          "R": 21.19166666666667
+        },
+        {
+          "Z": 373.6660324706613,
+          "R": 21.1
+        },
+        {
+          "Z": 373.6660324706613,
+          "R": 21.26666666666667
+        },
+        {
+          "Z": 373.54603247066126,
+          "R": 21.26666666666667
+        },
+        {
+          "Z": 373.54603247066126,
+          "R": 21.35
+        },
+        {
+          "Z": 373.24603247066125,
+          "R": 21.35
+        },
+        {
+          "Z": 373.24603247066125,
+          "R": 64.39074839215175
+        },
+        {
+          "Z": 267.11521760991167,
+          "R": 64.39074839215175
+        },
+        {
+          "Z": 267.11521760991167,
+          "R": 64.30741505881842
+        },
+        {
+          "Z": 266.99521760991166,
+          "R": 64.30741505881842
+        },
+        {
+          "Z": 266.99521760991166,
+          "R": 62.30741505881842
+        }
+      ]
+    },
+    {
+      "Id": "Spacer 3",
+      "Support": "S10 / S11",
+      "Meridian": [
+        {
+          "Z": 98.74690856901505,
+          "R": 103.1
+        },
+        {
+          "Z": 98.86690856901517,
+          "R": 103.19166666666666
+        },
+        {
+          "Z": 249.5517895261625,
+          "R": 64.24252038291462
+        },
+        {
+          "Z": 249.85178952616252,
+          "R": 64.23241505881842
+        },
+        {
+          "Z": 249.97178952616275,
+          "R": 64.14074839215175
+        },
+        {
+          "Z": 249.97178952616275,
+          "R": 64.30741505881842
+        },
+        {
+          "Z": 249.85178952616252,
+          "R": 64.30741505881842
+        },
+        {
+          "Z": 249.85178952616252,
+          "R": 64.39074839215175
+        },
+        {
+          "Z": 249.5517895261625,
+          "R": 64.39074839215175
+        },
+        {
+          "Z": 249.5517895261625,
+          "R": 103.35
+        },
+        {
+          "Z": 98.86690856901517,
+          "R": 103.35
+        },
+        {
+          "Z": 98.86690856901517,
+          "R": 103.26666666666667
+        },
+        {
+          "Z": 98.74690856901505,
+          "R": 103.26666666666667
+        },
+        {
+          "Z": 98.74690856901505,
+          "R": 103.1
+        }
+      ]
+    },
+    {
+      "Id": "Spacer 4",
+      "Support": "S8 / S9",
+      "Meridian": [
+        {
+          "Z": 74.98626193424649,
+          "R": 105.88166304098431
+        },
+        {
+          "Z": 75.10626193424658,
+          "R": 106.0016630409844
+        },
+        {
+          "Z": 93.05468953696784,
+          "R": 103.19166666666666
+        },
+        {
+          "Z": 93.17468953696817,
+          "R": 103.1
+        },
+        {
+          "Z": 93.17468953696817,
+          "R": 103.26666666666667
+        },
+        {
+          "Z": 93.05468953696784,
+          "R": 103.26666666666667
+        },
+        {
+          "Z": 93.05468953696784,
+          "R": 103.35
+        },
+        {
+          "Z": 92.75468953696785,
+          "R": 103.35
+        },
+        {
+          "Z": 92.75468953696785,
+          "R": 107.96499637431764
+        },
+        {
+          "Z": 75.10626193424658,
+          "R": 107.96499637431764
+        },
+        {
+          "Z": 75.10626193424658,
+          "R": 107.88166304098431
+        },
+        {
+          "Z": 74.98626193424649,
+          "R": 107.88166304098431
+        },
+        {
+          "Z": 74.98626193424649,
+          "R": 105.88166304098431
+        }
+      ]
+    },
+    {
+      "Id": "Spacer 5",
+      "Support": "S6 / S7",
+      "Meridian": [
+        {
+          "Z": 45.40525742218578,
+          "R": 108.90081192660244
+        },
+        {
+          "Z": 45.52525742218592,
+          "R": 109.01687573441069
+        },
+        {
+          "Z": 48.207290998383044,
+          "R": 107.82794725534671
+        },
+        {
+          "Z": 48.38229099838304,
+          "R": 107.8066630409843
+        },
+        {
+          "Z": 48.50229099838319,
+          "R": 107.71499637431764
+        },
+        {
+          "Z": 48.50229099838319,
+          "R": 107.88166304098431
+        },
+        {
+          "Z": 48.38229099838304,
+          "R": 107.88166304098431
+        },
+        {
+          "Z": 48.38229099838304,
+          "R": 107.96499637431764
+        },
+        {
+          "Z": 48.207290998383044,
+          "R": 107.96499637431764
+        },
+        {
+          "Z": 48.207290998383044,
+          "R": 109.19517036504168
+        },
+        {
+          "Z": 45.52525742218592,
+          "R": 109.19517036504168
+        },
+        {
+          "Z": 45.52525742218592,
+          "R": 109.11183703170835
+        },
+        {
+          "Z": 45.40525742218578,
+          "R": 109.11183703170835
+        },
+        {
+          "Z": 45.40525742218578,
+          "R": 108.90081192660244
+        }
+      ]
+    },
+    {
+      "Id": "Spacer 6",
+      "Support": "S4 / S5",
+      "Meridian": [
+        {
+          "Z": 26.281142457229095,
+          "R": 112.1
+        },
+        {
+          "Z": 26.401142457229163,
+          "R": 112.19166666666666
+        },
+        {
+          "Z": 45.02484096547226,
+          "R": 109.03683703170834
+        },
+        {
+          "Z": 45.14484096547244,
+          "R": 108.94517036504168
+        },
+        {
+          "Z": 45.14484096547244,
+          "R": 109.11183703170835
+        },
+        {
+          "Z": 45.02484096547226,
+          "R": 109.11183703170835
+        },
+        {
+          "Z": 45.02484096547226,
+          "R": 109.19517036504168
+        },
+        {
+          "Z": 44.72484096547226,
+          "R": 109.19517036504168
+        },
+        {
+          "Z": 44.72484096547226,
+          "R": 112.35
+        },
+        {
+          "Z": 26.401142457229163,
+          "R": 112.35
+        },
+        {
+          "Z": 26.401142457229163,
+          "R": 112.26666666666667
+        },
+        {
+          "Z": 26.281142457229095,
+          "R": 112.26666666666667
+        },
+        {
+          "Z": 26.281142457229095,
+          "R": 112.1
+        }
+      ]
+    },
+    {
+      "Id": "Spacer 7",
+      "Support": "S2 / S3",
+      "Meridian": [
+        {
+          "Z": 10,
+          "R": 115.1
+        },
+        {
+          "Z": 10.120000000000013,
+          "R": 115.19166666666666
+        },
+        {
+          "Z": 22.690445046009838,
+          "R": 112.19166666666666
+        },
+        {
+          "Z": 22.99044504600984,
+          "R": 112.19166666666666
+        },
+        {
+          "Z": 23.110445046009957,
+          "R": 112.1
+        },
+        {
+          "Z": 23.110445046009957,
+          "R": 112.26666666666667
+        },
+        {
+          "Z": 22.99044504600984,
+          "R": 112.26666666666667
+        },
+        {
+          "Z": 22.99044504600984,
+          "R": 112.35
+        },
+        {
+          "Z": 22.690445046009838,
+          "R": 112.35
+        },
+        {
+          "Z": 22.690445046009838,
+          "R": 115.35
+        },
+        {
+          "Z": 10.120000000000013,
+          "R": 115.35
+        },
+        {
+          "Z": 10.120000000000013,
+          "R": 115.26666666666667
+        },
+        {
+          "Z": 10,
+          "R": 115.26666666666667
+        },
+        {
+          "Z": 10,
+          "R": 115.1
+        }
+      ]
+    },
+    {
+      "Id": "Spacer 8",
+      "Support": "S18 / S20",
+      "Meridian": [
+        {
+          "Z": 390.73847707070894,
+          "R": 20.1
+        },
+        {
+          "Z": 390.858477070709,
+          "R": 20.19166666666667
+        },
+        {
+          "Z": 394.488,
+          "R": 19.400000000000023
+        },
+        {
+          "Z": 394.488,
+          "R": 20.375000000000014
+        },
+        {
+          "Z": 394.513,
+          "R": 20.375000000000014
+        },
+        {
+          "Z": 394.513,
+          "R": 21.35
+        },
+        {
+          "Z": 391.158477070709,
+          "R": 21.35
+        },
+        {
+          "Z": 391.158477070709,
+          "R": 20.35
+        },
+        {
+          "Z": 390.858477070709,
+          "R": 20.35
+        },
+        {
+          "Z": 390.858477070709,
+          "R": 20.26666666666667
+        },
+        {
+          "Z": 390.73847707070894,
+          "R": 20.26666666666667
+        },
+        {
+          "Z": 390.73847707070894,
+          "R": 20.1
+        }
+      ]
+    },
+    {
+      "Id": "Iris 9",
+      "Support": "S19",
+      "Meridian": [
+        {
+          "Z": 394.513,
+          "R": 14.500000000000023
+        },
+        {
+          "Z": 394.613,
+          "R": 14.4
+        },
+        {
+          "Z": 394.71299999999997,
+          "R": 14.499999999999966
+        },
+        {
+          "Z": 394.71299999999997,
+          "R": 21.35
+        },
+        {
+          "Z": 394.513,
+          "R": 21.35
+        },
+        {
+          "Z": 394.513,
+          "R": 14.500000000000023
+        }
+      ]
+    },
+    {
+      "Id": "Spacer 10",
+      "Support": "S18 / S20",
+      "Meridian": [
+        {
+          "Z": 394.71299999999997,
+          "R": 20.375000000000014
+        },
+        {
+          "Z": 394.73799999999994,
+          "R": 20.375000000000014
+        },
+        {
+          "Z": 394.73799999999994,
+          "R": 19.400000000000023
+        },
+        {
+          "Z": 397.37558028593173,
+          "R": 20.220000000000006
+        },
+        {
+          "Z": 397.49558028593174,
+          "R": 20.1
+        },
+        {
+          "Z": 397.49558028593174,
+          "R": 21.26666666666667
+        },
+        {
+          "Z": 397.37558028593173,
+          "R": 21.26666666666667
+        },
+        {
+          "Z": 397.37558028593173,
+          "R": 21.35
+        },
+        {
+          "Z": 394.71299999999997,
+          "R": 21.35
+        },
+        {
+          "Z": 394.71299999999997,
+          "R": 20.375000000000014
+        }
+      ]
+    },
+    {
+      "Id": "Spacer 11",
+      "Support": "S21 / S22",
+      "Meridian": [
+        {
+          "Z": 400.03091770157477,
+          "R": 21.1
+        },
+        {
+          "Z": 400.1509177015748,
+          "R": 21.19166666666667
+        },
+        {
+          "Z": 402.4884524796461,
+          "R": 20.220000000000063
+        },
+        {
+          "Z": 402.6084524796462,
+          "R": 20.1
+        },
+        {
+          "Z": 402.6084524796462,
+          "R": 21.26666666666667
+        },
+        {
+          "Z": 402.4884524796461,
+          "R": 21.26666666666667
+        },
+        {
+          "Z": 402.4884524796461,
+          "R": 21.35
+        },
+        {
+          "Z": 400.1509177015748,
+          "R": 21.35
+        },
+        {
+          "Z": 400.1509177015748,
+          "R": 21.26666666666667
+        },
+        {
+          "Z": 400.03091770157477,
+          "R": 21.26666666666667
+        },
+        {
+          "Z": 400.03091770157477,
+          "R": 21.1
+        }
+      ]
+    },
+    {
+      "Id": "Spacer 12",
+      "Support": "S23 / S24",
+      "Meridian": [
+        {
+          "Z": 407.8582864887337,
+          "R": 21.1
+        },
+        {
+          "Z": 407.9782864887337,
+          "R": 21.19166666666667
+        },
+        {
+          "Z": 408.2782864887337,
+          "R": 21.19166666666667
+        },
+        {
+          "Z": 411.16492960119893,
+          "R": 22.19166666666667
+        },
+        {
+          "Z": 411.28492960119894,
+          "R": 22.1
+        },
+        {
+          "Z": 411.28492960119894,
+          "R": 22.26666666666667
+        },
+        {
+          "Z": 411.16492960119893,
+          "R": 22.26666666666667
+        },
+        {
+          "Z": 411.16492960119893,
+          "R": 22.35
+        },
+        {
+          "Z": 408.2782864887337,
+          "R": 22.35
+        },
+        {
+          "Z": 408.2782864887337,
+          "R": 21.35
+        },
+        {
+          "Z": 407.9782864887337,
+          "R": 21.35
+        },
+        {
+          "Z": 407.9782864887337,
+          "R": 21.26666666666667
+        },
+        {
+          "Z": 407.8582864887337,
+          "R": 21.26666666666667
+        },
+        {
+          "Z": 407.8582864887337,
+          "R": 21.1
+        }
+      ]
+    },
+    {
+      "Id": "Spacer 13",
+      "Support": "S25 / S27",
+      "Meridian": [
+        {
+          "Z": 412.74147043833653,
+          "R": 22.1
+        },
+        {
+          "Z": 412.8614704383366,
+          "R": 22.19166666666667
+        },
+        {
+          "Z": 441.59299999999996,
+          "R": 22.19166666666667
+        },
+        {
+          "Z": 441.71299999999997,
+          "R": 22.1
+        },
+        {
+          "Z": 441.71299999999997,
+          "R": 22.26666666666667
+        },
+        {
+          "Z": 441.59299999999996,
+          "R": 22.26666666666667
+        },
+        {
+          "Z": 441.59299999999996,
+          "R": 22.35
+        },
+        {
+          "Z": 412.8614704383366,
+          "R": 22.35
+        },
+        {
+          "Z": 412.8614704383366,
+          "R": 22.26666666666667
+        },
+        {
+          "Z": 412.74147043833653,
+          "R": 22.26666666666667
+        },
+        {
+          "Z": 412.74147043833653,
+          "R": 22.1
+        }
+      ]
+    },
+    {
+      "Id": "Retainer 14",
+      "Support": "S1",
+      "Meridian": [
+        {
+          "Z": -1.6200000000000143,
+          "R": 115.14465690837392
+        },
+        {
+          "Z": -0.1200000000000142,
+          "R": 115.1
+        },
+        {
+          "Z": 0,
+          "R": 115.1
+        },
+        {
+          "Z": 0,
+          "R": 115.26666666666667
+        },
+        {
+          "Z": -0.1200000000000142,
+          "R": 115.26666666666667
+        },
+        {
+          "Z": -0.1200000000000142,
+          "R": 116.075
+        },
+        {
+          "Z": -1.6200000000000143,
+          "R": 116.075
+        },
+        {
+          "Z": -1.6200000000000143,
+          "R": 115.14465690837392
+        }
+      ]
+    },
+    {
+      "Id": "RearRetainer 15",
+      "Support": "S28",
+      "Meridian": [
+        {
+          "Z": 443.83299999999997,
+          "R": 23.075
+        },
+        {
+          "Z": 443.83299999999997,
+          "R": 22.26666666666667
+        },
+        {
+          "Z": 443.71299999999997,
+          "R": 22.26666666666667
+        },
+        {
+          "Z": 443.71299999999997,
+          "R": 22.1
+        },
+        {
+          "Z": 443.83299999999997,
+          "R": 22.1
+        },
+        {
+          "Z": 445.33299999999997,
+          "R": 22.14134898923511
+        },
+        {
+          "Z": 445.33299999999997,
+          "R": 23.075
+        },
+        {
+          "Z": 443.83299999999997,
+          "R": 23.075
+        }
+      ]
+    }
+  ],
+  "ScanIssue": "\u955C\u7247\u4F7F\u7528\u5E73\u9762\u5B89\u88C5\u8FB9\uFF0C\u5F53\u524D\u975E\u5E8F\u5217\u6A21\u578B\u65E0\u6CD5\u8868\u8FBE\u8BE5\u8FB9\u7F18\u3002",
+  "DirectChecks": []
+}

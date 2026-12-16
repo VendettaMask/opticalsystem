@@ -199,6 +199,9 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
         IProgress<AnalysisProgressDto>? progress = null)
     {
         EnsureAvailable(request.AnalysisKey);
+        // Pre-cancelled requests never reach the worker's completion logger.
+        if (cancellationToken.IsCancellationRequested)
+            System.Diagnostics.Trace.TraceInformation($"Analysis {request.AnalysisKey} instance={request.InstanceId:N} run={request.Generation} cancelled.");
         cancellationToken.ThrowIfCancellationRequested();
         progress?.Report(new(AnalysisComputationStage.Preparing));
         Optic snapshot;

@@ -36,7 +36,7 @@ public sealed class NonSequentialBooleanEditorTests
                 window.Show();await app.Documents.OpenAsync(Path.Combine(AppContext.BaseDirectory,"Examples","NonSequential","Geometry Creation","Boolean Example 4-  a lens mount.ZMX"));Tick();
                 var item=app.NonSequential.GetDocument().Objects.Single(o=>o.Parameters is Dto.BooleanSolidParameters);
                 editor.SelectObjects([item.Id]);Tick();
-                foreach(var section in editor.GetVisualDescendants().OfType<Expander>())section.IsExpanded=section.Name=="nsc-section-geometry";
+                foreach(var section in editor.OpenPropertyControls().OfType<Expander>())section.IsExpanded=section.Name=="nsc-section-geometry";
                 Tick();var expression=Field("booleanExpression");Assert.Equal("A-B-C-D",expression.Text);
                 Assert.Equal("1; 2; 3; 4",Field("booleanParents").Text);
                 var revision=app.Events.Revision;expression.Text="A-K";Apply();
@@ -57,14 +57,14 @@ public sealed class NonSequentialBooleanEditorTests
                 if(Environment.GetEnvironmentVariable("OPTICAL_NSC_BOOLEAN_EVIDENCE") is {} folder)
                 {
                     Directory.CreateDirectory(folder);
-                    var panel=editor.GetVisualDescendants().OfType<Border>().Single(c=>c.Name=="nsc-object-inspector");
+                    var panel=editor.OpenPropertyControls().OfType<Border>().Single(c=>c.Name=="nsc-object-inspector");
                     using var bitmap=new RenderTargetBitmap(new PixelSize((int)Math.Ceiling(panel.Bounds.Width),(int)Math.Ceiling(panel.Bounds.Height)),new Vector(96,96));
                     bitmap.Render(panel);bitmap.Save(Path.Combine(folder,theme+"-"+language+"-boolean.png"),PngBitmapEncoderOptions.Default);
                 }
 
-                TextBox Field(string key)=>editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+key);
+                TextBox Field(string key)=>editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+key);
                 string Value()=>((Dto.BooleanSolidParameters)app.NonSequential.GetDocument().Objects.Single(o=>o.Id==item.Id).Parameters).Solid.Expression;
-                void Apply(){editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick();}
+                void Apply(){editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick();}
                 void Tick(){Dispatcher.UIThread.RunJobs();window.UpdateLayout();AvaloniaHeadlessPlatform.ForceRenderTimerTick();}
             }
             finally{window.Close();UiLocalization.Apply(previous);}

@@ -496,7 +496,7 @@ public sealed record NonSequentialObjectDefinition(
         NonSequentialObjectKind.Box => new BoxParameters(),
         NonSequentialObjectKind.Null => new NullObjectParameters(),
         NonSequentialObjectKind.StandardLens => new StandardLensParameters(),
-        NonSequentialObjectKind.Mesh => throw new InvalidOperationException("网格对象必须通过 STL 导入创建，不能使用空资产。"),
+        NonSequentialObjectKind.Mesh => throw new InvalidOperationException("网格对象需要几何资产，请使用棱镜设计或导入 STL。"),
         NonSequentialObjectKind.DetectorRectangle => new DetectorRectangleParameters(),
         NonSequentialObjectKind.DetectorVolume => new DetectorVolumeParameters(),
         _ => throw new ArgumentOutOfRangeException(nameof(kind))
@@ -1482,7 +1482,7 @@ public sealed class NonSequentialDocument
                         .SelectMany(s => NonSequentialFieldBudget.SourceWavelengths(this, s)).Any(w => w != target))
                         throw new NotSupportedException("PSF 模式目前需要所有活动光源发射选定的同一中心波长。");
                 }
-                if (detector.IncidentSurface is { } port && (port.Frame is not null || port.SurfaceGeometry is not null || port.RadiusMillimeters != 0 || port.Film is not Coatings.NoneCoatingModel
+                if (detector.IncidentSurface is { } port && (port.Frame is not null || port.SurfaceGeometry is not null || port.FlatLandStartMillimeters is not null || port.RadiusMillimeters != 0 || port.Film is not Coatings.NoneCoatingModel
                     || NonSequentialOpticalInterface.Identity(port.MaterialBefore) != NonSequentialOpticalInterface.Identity(port.MaterialAfter)))
                     throw new InvalidDataException("入射像面探测端口只接受无独立光学作用的平面；镀膜或介质界面须显式建模。");
                 if (detector.PixelsX <= 0 || detector.PixelsX > MaximumDetectorDimension

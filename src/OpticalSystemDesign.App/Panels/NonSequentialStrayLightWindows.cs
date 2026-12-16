@@ -642,7 +642,7 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
     }
 }
 
-internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposable
+internal sealed partial class NonSequentialDetectorViewerPanel : UserControl, IDisposable
 {
     private readonly INonSequentialDocumentService _documentService;
     private readonly INonSequentialAnalysisService _service;
@@ -705,9 +705,10 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
     private readonly NumericUpDown _profileIndex = new() { Minimum = 0, Maximum = 0, Value = 0, Width = 82 };
     private readonly NumericUpDown _cursorX = new() { Minimum = 0, Maximum = 0, Value = 0, Width = 82 };
     private readonly NumericUpDown _cursorY = new() { Minimum = 0, Maximum = 0, Value = 0, Width = 82 };
-    private readonly TextBlock _cursorValue = new() { VerticalAlignment = VerticalAlignment.Center };
-    private readonly TextBlock _statistics = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap };
-    private readonly AnalysisPlotControl _plot = new();
+    private string _cursorValue = "";
+    private string _statistics = "";
+    private string _documentName = "";
+    private readonly AnalysisPlotControl _plot = new() { SampledHeatmap = true };
     private readonly AnalysisPlotControl _profilePlot = new();
     private readonly CheckBox _trueColor = new() { Content = "真彩色", IsChecked = true, IsVisible = false };
     private DetectorDisplayFrame? _displayFrame;
@@ -719,10 +720,12 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
 
     public NonSequentialDetectorViewerPanel(
         INonSequentialDocumentService documentService,
-        INonSequentialAnalysisService service)
+        INonSequentialAnalysisService service,
+        IOpticalDocumentService? documents = null)
     {
         _documentService = documentService;
         _service = service;
+        _documents = documents;
         SetAutomationNames();
         ReloadChoices();
         UpdateDetectorSpace();
@@ -734,72 +737,10 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         _coherenceGroup.SelectionChanged += (_, _) => InvalidateSelection();
         _coherentMode.SelectionChanged += (_, _) => InvalidateSelection();
         _fieldComponent.SelectionChanged += (_, _) => InvalidateSelection();
-        _filter.TextChanged += (_, _) => InvalidateSelection();
+        _filter.TextChanging += (_, _) => InvalidateSelection();
         UpdateFieldControls();
-        var refresh = new Button { Content = "刷新结果", MinWidth = 90 };
-        refresh.Click += async (_, _) => await RefreshViewAsync();
-        var export = new Button { Content = "导出 CSV", MinWidth = 90 };
-        export.Click += async (_, _) => await ExportCsvAsync();
-        var exportPng = new Button { Content = "导出 PNG", MinWidth = 90 };
-        exportPng.Click += async (_, _) => await ExportPngAsync();
-        var controls = new WrapPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Margin = new Avalonia.Thickness(0, 0, 0, 8),
-            Children =
-            {
-                Label("探测器"), _detector,
-                Label("空间"), _space,
-                Label("数据"), _dataType,
-                Label("波长"), _wavelength,
-                _sliceLabel, _slice,
-                Label("相干组"), _coherenceGroup,
-                Label("偏振模态"), _coherentMode,
-                Label("复场分量"), _fieldComponent,
-                _trueColor, Label("色表"), _colorMap,
-                Label("归一化"), _normalization,
-                Label("平滑半径"), _smoothing,
-                _logarithmic, _autoRange,
-                Label("最小"), _rangeMinimum,
-                Label("最大"), _rangeMaximum,
-                refresh, export, exportPng
-            }
-        };
-        var inspectionControls = new WrapPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Margin = new Avalonia.Thickness(0, 0, 0, 8),
-            Children =
-            {
-                Label("剖面方向"), _profileAxis,
-                Label("行/列"), _profileIndex,
-                Label("像素 X"), _cursorX,
-                Label("像素 Y"), _cursorY,
-                _cursorValue
-            }
-        };
-        var heatmapFrame = new AnalysisImageFrame { Child = _plot };
-        var profileFrame = new AnalysisImageFrame { Child = _profilePlot };
-        var plots = new Grid
-        {
-            RowDefinitions = new RowDefinitions("3*,8,*"),
-            Children = { heatmapFrame, profileFrame }
-        };
-        Grid.SetRow(profileFrame, 2);
-        var topControls = new StackPanel
-        {
-            Children = { controls, inspectionControls, _filter }
-        };
-        Content = new DockPanel
-        {
-            Margin = new Avalonia.Thickness(12),
-            Children =
-            {
-                Dock(topControls, Avalonia.Controls.Dock.Top),
-                Dock(_statistics, Avalonia.Controls.Dock.Bottom),
-                plots
-            }
-        };
+        Content = BuildViewer();
+        _defaults = _applied = ReadSettings();
         _colorMap.SelectionChanged += (_, _) => RenderLastView();
         _trueColor.IsCheckedChanged += (_, _) => RenderLastView();
         _normalization.SelectionChanged += (_, _) => RenderLastView();
@@ -819,8 +760,8 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
             RenderLastView();
         };
         _profileIndex.ValueChanged += (_, _) => RenderLastView();
-        _cursorX.ValueChanged += (_, _) => UpdateCursorValue();
-        _cursorY.ValueChanged += (_, _) => UpdateCursorValue();
+        _cursorX.ValueChanged += (_, _) => InspectPixel();
+        _cursorY.ValueChanged += (_, _) => InspectPixel();
         _service.SessionChanged += OnSessionChanged;
         _ = RefreshViewAsync();
     }
@@ -833,6 +774,7 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         }
 
         _disposed = true;
+        _applyTimer.Stop();
         _refreshCancellation?.Cancel();
         _refreshCancellation?.Dispose();
         _service.SessionChanged -= OnSessionChanged;
@@ -844,7 +786,12 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         {
             if (!_disposed)
             {
-                _ = RefreshViewAsync();
+                if (EditingManually && ReadSettings() != _applied)
+                {
+                    _refreshCancellation?.Cancel();
+                    ClearResult(UiLocalization.Text("选择已改变，请刷新结果。"));
+                }
+                else _ = RefreshViewAsync();
             }
         });
     }
@@ -857,6 +804,7 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
             var selectedDetector = (_detector.SelectedItem as DetectorChoice)?.Id;
             var selectedWavelength = (_wavelength.SelectedItem as WavelengthChoice)?.Number ?? 0;
             var document = _documentService.GetDocument();
+            _documentName = document.Name;
             var detectors = document.Objects
                 .Where(item => item.Enabled && item.Kind is NonSequentialObjectKind.DetectorRectangle or NonSequentialObjectKind.DetectorVolume)
                 .Select(item => new DetectorChoice(item.Id, $"{item.ObjectNumber} - {item.Name}"))
@@ -907,13 +855,17 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
     private void InvalidateSelection()
     {
         if (_reloadingChoices || _disposed) return;
-        _selectionVersion++; _refreshCancellation?.Cancel();
-        _lastView = null; _displayFrame = null;
-        _trueColor.IsVisible = false;
-        _plot.Series = Array.Empty<AnalysisSeriesDto>(); _profilePlot.Series = Array.Empty<AnalysisSeriesDto>();
-        _statistics.Text = "选择已改变，请刷新结果。";
-        UpdateFieldControls();
+        _reloadingChoices = true;
+        try { UpdateFieldControls(); }
+        finally { _reloadingChoices = false; }
+        if (EditingManually) return;
+        _selectionVersion++;
+        _refreshCancellation?.Cancel();
+        ClearResult(UiLocalization.Text("正在重建探测器结果…"), loading: true);
+        _applyTimer.Stop();
+        _applyTimer.Start();
     }
+
     private void UpdateFieldControls()
     {
         var psf = _detector.SelectedItem is DetectorChoice selectedDetector
@@ -986,28 +938,35 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
 
     internal async Task RefreshViewAsync()
     {
+        if (_disposed) return;
+        _applyTimer.Stop();
+        _refreshCancellation?.Cancel();
+        _refreshCancellation?.Dispose();
+        _refreshCancellation = new CancellationTokenSource();
+        var cancellationToken = _refreshCancellation.Token;
+        var selectionVersion = ++_selectionVersion;
         try
         {
             ReloadChoices();
+            UpdateDetectorSpace();
+            _reloadingChoices = true;
+            try { UpdateFieldControls(); }
+            finally { _reloadingChoices = false; }
+            UpdateDatabase();
+            _applied = ReadSettings();
             if (_detector.SelectedItem is not DetectorChoice detector)
             {
-                _statistics.Text = "场景没有启用的矩形探测器。";
-                _plot.Series = Array.Empty<AnalysisSeriesDto>();
+                ClearResult(UiLocalization.Text("没有可用的探测器。"));
                 return;
             }
-            _refreshCancellation?.Cancel();
-            _refreshCancellation?.Dispose();
-            _refreshCancellation = new CancellationTokenSource();
-            var cancellationToken = _refreshCancellation.Token;
-            var selectionVersion = _selectionVersion;
-            _lastView = null; _displayFrame = null;
-            _statistics.Text = "正在重建探测器结果…";
+            ClearResult(UiLocalization.Text("正在重建探测器结果…"), loading: true);
             var request = new NonSequentialDetectorViewRequestDto(
                 detector.Id,
                 (NonSequentialDetectorSpace)(_space.SelectedItem ?? NonSequentialDetectorSpace.Position),
                 (NonSequentialDetectorDataType)(_dataType.SelectedItem ?? NonSequentialDetectorDataType.IncoherentIrradiance),
                 (_wavelength.SelectedItem as WavelengthChoice)?.Number ?? 0,
                 string.IsNullOrWhiteSpace(_filter.Text) ? null : _filter.Text,
+                RayDatabasePath: SelectedDatabase,
                 CoherenceGroup: (_coherenceGroup.SelectedItem as CoherenceChoice)?.Id,
                 CoherentMode: _coherentMode.SelectedIndex,
                 FieldComponent: (Core.NonSequential.NonSequentialFieldComponent)(_fieldComponent.SelectedItem ?? Core.NonSequential.NonSequentialFieldComponent.X))
@@ -1016,6 +975,11 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
                 () => _service.GetDetectorView(request, cancellationToken),
                 cancellationToken);
             if (_disposed || cancellationToken.IsCancellationRequested || selectionVersion != _selectionVersion) return;
+            if (EditingManually && ReadSettings() != _applied)
+            {
+                ClearResult(UiLocalization.Text("选择已改变，请刷新结果。"));
+                return;
+            }
             _lastView = view;
             UpdateInspectionBounds();
             RenderView(view);
@@ -1025,17 +989,16 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         }
         catch (Exception exception)
         {
-            _statistics.Text = $"探测器结果不可用：{exception.Message}";
-            _lastView = null; _displayFrame = null;
-            _trueColor.IsVisible = false;
-            _plot.Series = Array.Empty<AnalysisSeriesDto>();
-            _profilePlot.Series = Array.Empty<AnalysisSeriesDto>();
+            if (_disposed || cancellationToken.IsCancellationRequested || selectionVersion != _selectionVersion) return;
+            ClearResult(_session is null && SelectedDatabase is null
+                ? UiLocalization.Text("请先运行光线追迹，再查看探测器结果。")
+                : UiLocalization.Format("探测器结果不可用：{0}", UiLocalization.Text(exception.Message)));
         }
     }
 
     private void RenderLastView()
     {
-        if (_lastView is null || _disposed)
+        if (_lastView is null || _disposed || _reloadingChoices || EditingManually)
         {
             return;
         }
@@ -1046,7 +1009,7 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         }
         catch (Exception exception) when (exception is ArgumentException or OverflowException)
         {
-            _statistics.Text = $"探测器显示设置无效：{exception.Message}";
+            ShowNotice(UiLocalization.Format("探测器显示设置无效：{0}", UiLocalization.Text(exception.Message)));
         }
     }
 
@@ -1142,7 +1105,7 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
             XMaximum: view.XMaximum,
             YMinimum: view.YMinimum,
             YMaximum: view.YMaximum,
-            DefaultSquareViewport: true);
+            DefaultSquareViewport: true, GridOpacity: 0, ShowHorizontalZeroLine: false, ShowVerticalZeroLine: false);
         _plot.Series = new[] { series };
 
         var profileAxis = _profileAxis.SelectedItem is DetectorProfileAxis selectedAxis
@@ -1189,13 +1152,14 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         var statisticsLabel = view.Mirroring != Core.NonSequential.NonSequentialDetectorMirroring.None
             ? UiLocalization.Format("镜像探测器统计（{0}）：", UiLocalization.Text(NonSequentialDetectorDisplay.MirroringLabel(view.Mirroring)))
             : UiLocalization.Text(fieldNote.Length > 0 ? "\n全部匹配路径的非相干统计：" : "原始物理统计：");
-        _statistics.Text = UiLocalization.Format("{0}{1}{2}{3}总功率 {4} W · 命中 {5} · {6} · 质心 ({7}, {8}) {9} · RMS ({10}, {11}) {12} · 均匀度 {13}{14}",
+        _statistics = UiLocalization.Format("{0}{1}{2}{3}总功率 {4} W · 命中 {5} · {6} · 质心 ({7}, {8}) {9} · RMS ({10}, {11}) {12} · 均匀度 {13}{14}",
             fieldNote, fieldLabel, validLabel, statisticsLabel,
             stats.TotalPowerWatts.ToString("G6"), stats.TotalHits.ToString("N0"), peak,
             stats.CentroidX.ToString("G5"), stats.CentroidY.ToString("G5"), view.XUnit,
             stats.RmsX.ToString("G5"), stats.RmsY.ToString("G5"), view.XUnit, stats.Uniformity.ToString("P2"),
             view.IsStale ? UiLocalization.Text(" · 结果已过期") : string.Empty);
         UpdateCursorValue();
+        Present(view);
     }
 
     private void UpdateInspectionBounds()
@@ -1216,7 +1180,7 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
     {
         if (_lastView is null || _displayFrame is null)
         {
-            _cursorValue.Text = string.Empty;
+            _cursorValue = string.Empty;
             return;
         }
 
@@ -1229,16 +1193,17 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
             0,
             _lastView.PixelsY - 1);
         var value = _displayFrame.Values[(y * _lastView.PixelsX) + x];
-        _cursorValue.Text = $"像素 ({x}, {y}) = {(double.IsFinite(value) ? value.ToString("G7", CultureInfo.InvariantCulture) : "无数据")} {_displayFrame.ValueUnit}";
+        _cursorValue = UiLocalization.Format("像素 ({0}, {1}) = {2} {3}", x, y,
+            double.IsFinite(value) ? value.ToString("G7", CultureInfo.InvariantCulture) : "—", _displayFrame.ValueUnit);
     }
 
     private async Task ExportCsvAsync()
     {
-        if (_lastView is null) return;
+        if (_lastView is not { } view) return;
         var storageProvider = TopLevel.GetTopLevel(this)?.StorageProvider;
         if (storageProvider is null)
         {
-            _statistics.Text = "当前工作区无法访问文件保存功能。";
+            ShowNotice("当前工作区无法访问文件保存功能。");
             return;
         }
 
@@ -1252,29 +1217,30 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
         if (file is null) return;
         await BoundedApplicationFile.WriteAllTextAtomicAsync(
             file.Path.LocalPath,
-            NonSequentialDetectorDisplay.ExportCsv(_lastView),
+            NonSequentialDetectorDisplay.ExportCsv(view),
             BoundedApplicationFile.MaximumExportBytes,
             "Non-sequential ray database export");
     }
 
     private async Task ExportPngAsync()
     {
-        if (_lastView is null || _plot.Bounds.Width <= 0 || _plot.Bounds.Height <= 0)
+        if (_lastView is null || CurrentSheet is not { } sheet || sheet.Bounds.Width <= 0 || sheet.Bounds.Height <= 0)
         {
-            _statistics.Text = "当前没有可导出的探测器图像。";
+            ShowNotice("当前没有可导出的探测器图像。");
             return;
         }
 
         var storageProvider = TopLevel.GetTopLevel(this)?.StorageProvider;
         if (storageProvider is null)
         {
-            _statistics.Text = "当前工作区无法访问文件保存功能。";
+            ShowNotice("当前工作区无法访问文件保存功能。");
             return;
         }
 
         try
         {
-            using var bitmap = ExportImageFrame.CaptureConfigured(_plot, this);
+            sheet.ValidateForExport();
+            using var bitmap = ExportImageFrame.CaptureConfigured(sheet, this);
             var file = await storageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
             {
                 Title = "导出探测器图像",
@@ -1284,11 +1250,11 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
             });
             if (file is null) return;
             AnalysisPanel.SavePlotImage(bitmap, file.Path.LocalPath);
-            _statistics.Text = $"探测器 PNG 已导出：{file.Path.LocalPath}";
+            ShowNotice($"探测器 PNG 已导出：{file.Path.LocalPath}");
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException or NotSupportedException)
         {
-            _statistics.Text = "探测器图片导出失败：" + error.Message;
+            ShowNotice("探测器图片导出失败：" + error.Message);
         }
     }
 
@@ -1329,12 +1295,6 @@ internal sealed class NonSequentialDetectorViewerPanel : UserControl, IDisposabl
     }
     private sealed record CoherenceChoice(string? Id, string Label) { public override string ToString() => Label; }
 
-    private static Control Dock(Control control, Avalonia.Controls.Dock side)
-    {
-        control.Margin = new Avalonia.Thickness(0, 0, 0, 8);
-        DockPanel.SetDock(control, side);
-        return control;
-    }
 
     private sealed record DetectorChoice(Guid Id, string Label)
     {

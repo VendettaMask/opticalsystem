@@ -1,0 +1,438 @@
+{
+  "Name": "1:1 Relay",
+  "Unit": "mm",
+  "Origin": "S1",
+  "Settings": {
+    "Wall": 2,
+    "Clearance": 0.025,
+    "Margin": 0.1,
+    "Hood": 0,
+    "Baffles": 2,
+    "Reflectance": 0.04,
+    "Finish": "Matte",
+    "FieldDegrees": null,
+    "Pixels": 96,
+    "RingWidth": 1.5,
+    "MountLand": 0.35,
+    "Loading": "Both",
+    "FitUnmasked": false,
+    "MinimumEdge": 0.2,
+    "MinimumWeb": 0.2,
+    "DiaphragmThickness": 0.2,
+    "GapBaffles": false,
+    "StopStyle": "FixedFlare",
+    "IrisPercent": 100
+  },
+  "Refit": false,
+  "HalfFieldDegrees": 2,
+  "EntryZ": -1.24513480487105,
+  "EntryRadius": 15.156571646576632,
+  "SensorZ": 320,
+  "FrontCount": 1,
+  "Bundle": {
+    "BundleRays": 255,
+    "OutsideStop": 111,
+    "MissingBundles": 0,
+    "BundleComplete": true,
+    "BundleIssue": null,
+    "BlockedRays": 0,
+    "Obstructions": {}
+  },
+  "Faces": [
+    {
+      "SourceSurfaceNumber": 1,
+      "IsStop": false,
+      "VertexZMillimeters": 0,
+      "OriginalRadius": 15,
+      "RayRadius": 12.190668248522577,
+      "ClearRadius": 15,
+      "CapRadius": 15.35,
+      "BlankRadius": 15.35,
+      "GlassEdge": 5.181428591165172
+    },
+    {
+      "SourceSurfaceNumber": 2,
+      "IsStop": false,
+      "VertexZMillimeters": 7,
+      "OriginalRadius": 15,
+      "RayRadius": 12.139972946502796,
+      "ClearRadius": 15,
+      "CapRadius": 15.35,
+      "BlankRadius": 15.35,
+      "GlassEdge": 3.840052538715603
+    },
+    {
+      "SourceSurfaceNumber": 3,
+      "IsStop": false,
+      "VertexZMillimeters": 10,
+      "OriginalRadius": 15,
+      "RayRadius": 12.144159512136303,
+      "ClearRadius": 15,
+      "CapRadius": 15.35,
+      "BlankRadius": 15.35,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 4,
+      "IsStop": true,
+      "VertexZMillimeters": 35,
+      "OriginalRadius": 11.153414102059143,
+      "RayRadius": 11.153340672297329,
+      "ClearRadius": 11.153414102059143,
+      "CapRadius": null,
+      "BlankRadius": 11.153414102059143,
+      "GlassEdge": null
+    },
+    {
+      "SourceSurfaceNumber": 5,
+      "IsStop": false,
+      "VertexZMillimeters": 60,
+      "OriginalRadius": 15,
+      "RayRadius": 12.140138149813849,
+      "ClearRadius": 15,
+      "CapRadius": 15.35,
+      "BlankRadius": 15.35,
+      "GlassEdge": 3.8400525387156037
+    },
+    {
+      "SourceSurfaceNumber": 6,
+      "IsStop": false,
+      "VertexZMillimeters": 63,
+      "OriginalRadius": 15,
+      "RayRadius": 12.136356474767544,
+      "ClearRadius": 15,
+      "CapRadius": 15.35,
+      "BlankRadius": 15.35,
+      "GlassEdge": 5.181428591165172
+    },
+    {
+      "SourceSurfaceNumber": 7,
+      "IsStop": false,
+      "VertexZMillimeters": 70,
+      "OriginalRadius": 15,
+      "RayRadius": 12.186723008313063,
+      "ClearRadius": 15,
+      "CapRadius": 15.35,
+      "BlankRadius": 15.35,
+      "GlassEdge": null
+    }
+  ],
+  "InsertionOrder": [
+    {
+      "From": "Front",
+      "Group": {
+        "Front": {
+          "Surface": 1,
+          "Inner": 15.1,
+          "Outer": 15.266666666666666,
+          "Radius": 15.1,
+          "Z": 0.3748651951289499,
+          "Relief": 0.2548651951289499,
+          "BearingWidth": 0
+        },
+        "Back": {
+          "Surface": 3,
+          "Inner": 15.1,
+          "Outer": 15.266666666666666,
+          "Radius": 15.1,
+          "Z": 9.427995511728007,
+          "Relief": 9.547995511728006,
+          "BearingWidth": 0
+        },
+        "OriginalRadius": 15,
+        "Radius": 15.35,
+        "Bore": 15.375,
+        "EdgeThickness": 9.021481129880776,
+        "HasSleeve": false,
+        "Span": "S1\u2013S3"
+      }
+    },
+    {
+      "From": "Rear",
+      "Group": {
+        "Front": {
+          "Surface": 5,
+          "Inner": 15.1,
+          "Outer": 15.266666666666666,
+          "Radius": 15.1,
+          "Z": 60.57200448827199,
+          "Relief": 60.452004488271996,
+          "BearingWidth": 0
+        },
+        "Back": {
+          "Surface": 7,
+          "Inner": 15.1,
+          "Outer": 15.266666666666666,
+          "Radius": 15.1,
+          "Z": 69.62513480487105,
+          "Relief": 69.74513480487106,
+          "BearingWidth": 0
+        },
+        "OriginalRadius": 15,
+        "Radius": 15.35,
+        "Bore": 15.375,
+        "EdgeThickness": 9.021481129880776,
+        "HasSleeve": false,
+        "Span": "S5\u2013S7"
+      }
+    }
+  ],
+  "Gaps": [
+    {
+      "Span": "S3 / S5",
+      "Integral": true,
+      "ContactDistance": 51.14400897654399,
+      "FrontRelief": 0.11999999999999922,
+      "RearRelief": 0.11999999999999744,
+      "Web": 50.90400897654399,
+      "MinimumWeb": 0.2
+    }
+  ],
+  "Diaphragms": [
+    {
+      "Surface": 4,
+      "Role": "SystemStop",
+      "Mount": "Integral",
+      "Z": 35,
+      "Radius": 11.153414102059143,
+      "Thickness": 0,
+      "BeamRadius": 11.153340672297329,
+      "PartNumber": 1,
+      "Support": "S3 / S5",
+      "OuterRadius": null,
+      "FrontWeb": null,
+      "RearWeb": null,
+      "FrontZ": null,
+      "RearZ": null,
+      "RadialMargin": 7.342976181412553E-05,
+      "ClampInnerRadius": null,
+      "ClampOuterRadius": null,
+      "ClampWidth": null,
+      "RetainerNumber": null,
+      "InstalledFrom": null,
+      "Style": "FixedFlare",
+      "MaximumRadius": null,
+      "MouthFrontZ": 9.698126931487913,
+      "MouthRearZ": 60.30187306851209,
+      "MouthRadius": 15.191666666666666
+    }
+  ],
+  "BaffleReferenceRays": 0,
+  "Parts": [
+    {
+      "Id": "Barrel 1",
+      "Support": "S3 / S5",
+      "Meridian": [
+        {
+          "Z": -1.24513480487105,
+          "R": 16.075
+        },
+        {
+          "Z": 0.3048651951289499,
+          "R": 16.075
+        },
+        {
+          "Z": 0.3048651951289499,
+          "R": 15.375
+        },
+        {
+          "Z": 9.547995511728006,
+          "R": 15.375
+        },
+        {
+          "Z": 9.547995511728006,
+          "R": 15.266666666666666
+        },
+        {
+          "Z": 9.427995511728007,
+          "R": 15.266666666666666
+        },
+        {
+          "Z": 9.427995511728007,
+          "R": 15.1
+        },
+        {
+          "Z": 9.547995511728006,
+          "R": 15.191666666666666
+        },
+        {
+          "Z": 9.698126931487913,
+          "R": 15.191666666666666
+        },
+        {
+          "Z": 33,
+          "R": 11.791882911659402
+        },
+        {
+          "Z": 34,
+          "R": 11.791882911659402
+        },
+        {
+          "Z": 34,
+          "R": 11.291882911659402
+        },
+        {
+          "Z": 35,
+          "R": 11.153414102059143
+        },
+        {
+          "Z": 36,
+          "R": 11.291707098995191
+        },
+        {
+          "Z": 36,
+          "R": 11.791707098995191
+        },
+        {
+          "Z": 37,
+          "R": 11.791707098995191
+        },
+        {
+          "Z": 60.30187306851209,
+          "R": 15.191666666666666
+        },
+        {
+          "Z": 60.452004488271996,
+          "R": 15.191666666666666
+        },
+        {
+          "Z": 60.57200448827199,
+          "R": 15.1
+        },
+        {
+          "Z": 60.57200448827199,
+          "R": 15.266666666666666
+        },
+        {
+          "Z": 60.452004488271996,
+          "R": 15.266666666666666
+        },
+        {
+          "Z": 60.452004488271996,
+          "R": 15.375
+        },
+        {
+          "Z": 69.69513480487106,
+          "R": 15.375
+        },
+        {
+          "Z": 69.69513480487106,
+          "R": 16.075
+        },
+        {
+          "Z": 71.24513480487106,
+          "R": 16.075
+        },
+        {
+          "Z": 71.24513480487106,
+          "R": 17.375
+        },
+        {
+          "Z": -1.24513480487105,
+          "R": 17.375
+        },
+        {
+          "Z": -1.24513480487105,
+          "R": 16.075
+        }
+      ]
+    },
+    {
+      "Id": "Retainer 2",
+      "Support": "S1",
+      "Meridian": [
+        {
+          "Z": -1.24513480487105,
+          "R": 15.156571646576632
+        },
+        {
+          "Z": 0.2548651951289499,
+          "R": 15.1
+        },
+        {
+          "Z": 0.3748651951289499,
+          "R": 15.1
+        },
+        {
+          "Z": 0.3748651951289499,
+          "R": 15.266666666666666
+        },
+        {
+          "Z": 0.2548651951289499,
+          "R": 15.266666666666666
+        },
+        {
+          "Z": 0.2548651951289499,
+          "R": 16.075
+        },
+        {
+          "Z": -1.24513480487105,
+          "R": 16.075
+        },
+        {
+          "Z": -1.24513480487105,
+          "R": 15.156571646576632
+        }
+      ]
+    },
+    {
+      "Id": "RearRetainer 3",
+      "Support": "S7",
+      "Meridian": [
+        {
+          "Z": 69.74513480487106,
+          "R": 16.075
+        },
+        {
+          "Z": 69.74513480487106,
+          "R": 15.266666666666666
+        },
+        {
+          "Z": 69.62513480487105,
+          "R": 15.266666666666666
+        },
+        {
+          "Z": 69.62513480487105,
+          "R": 15.1
+        },
+        {
+          "Z": 69.74513480487106,
+          "R": 15.1
+        },
+        {
+          "Z": 71.24513480487106,
+          "R": 15.152381154237622
+        },
+        {
+          "Z": 71.24513480487106,
+          "R": 16.075
+        },
+        {
+          "Z": 69.74513480487106,
+          "R": 16.075
+        }
+      ]
+    }
+  ],
+  "ScanIssue": null,
+  "DirectChecks": [
+    {
+      "Angle": 0,
+      "ReferenceWatts": 0.00030565073782804094,
+      "MountedWatts": 0.00030565073782804094,
+      "Loss": 0
+    },
+    {
+      "Angle": 1.4,
+      "ReferenceWatts": 0.0002216045160703441,
+      "MountedWatts": 0.0002216045160703441,
+      "Loss": 0
+    },
+    {
+      "Angle": 2,
+      "ReferenceWatts": 0.00017342544332160637,
+      "MountedWatts": 0.00017342544332160637,
+      "Loss": 0
+    }
+  ]
+}

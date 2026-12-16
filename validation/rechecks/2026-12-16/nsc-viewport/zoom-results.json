@@ -1,0 +1,468 @@
+{
+  "configuration": "Release",
+  "platform": "Windows, Avalonia Headless, Skia",
+  "finished": "2026-12-16T13:01:05.6173291+08:00",
+  "testCount": 92,
+  "tests": [
+    {
+      "test": "OpticalSystemDesign.Tests.DiagramViewportFitTests.AnalysisFitsAcrossResizeAndRefreshWithoutModeControlOrExportChanges",
+      "outcome": "Passed",
+      "duration": "00:00:02.7179647"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.DiagramViewportFitTests.BlueNotchUsesTheWholePaneWithoutChangingPrintAspectSceneOrUserView(theme: \"Dark\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.0670383"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.DiagramViewportFitTests.BlueNotchUsesTheWholePaneWithoutChangingPrintAspectSceneOrUserView(theme: \"Isekai\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.4348169"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.DiagramViewportFitTests.BlueNotchUsesTheWholePaneWithoutChangingPrintAspectSceneOrUserView(theme: \"Light\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.0416641"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.DiagramViewportFitTests.BlueNotchUsesTheWholePaneWithoutChangingPrintAspectSceneOrUserView(theme: \"Lumen\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.1122093"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.DiagramViewportFitTests.BlueNotchUsesTheWholePaneWithoutChangingPrintAspectSceneOrUserView(theme: \"Pixel\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.6872109"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.DiagramViewportFitTests.LayoutUsesTheSameFitHostAndKeepsCameraAndExportAcrossResize(dimension: ThreeDimensional)",
+      "outcome": "Passed",
+      "duration": "00:00:00.8887374"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.DiagramViewportFitTests.LayoutUsesTheSameFitHostAndKeepsCameraAndExportAcrossResize(dimension: TwoDimensional)",
+      "outcome": "Passed",
+      "duration": "00:00:01.0053498"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.DiagramViewportFitTests.RestoredEyepieceShowsAllFieldsAndEndsAtTheStop",
+      "outcome": "Passed",
+      "duration": "00:00:00.9892232"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.DiagramViewportFitTests.Spectrometer3DCommandsStayAboveTheDrawingWhenDocked",
+      "outcome": "Passed",
+      "duration": "00:00:00.6637024"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ChangedSceneCancelsPendingPreviewAndPublishesReplacement(import: False)",
+      "outcome": "Passed",
+      "duration": "00:00:01.0743172"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ChangedSceneCancelsPendingPreviewAndPublishesReplacement(import: True)",
+      "outcome": "Passed",
+      "duration": "00:00:01.5613880"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.DisposingEditorCancelsPendingPreview",
+      "outcome": "Passed",
+      "duration": "00:00:00.1126303"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis(colorFringes: False, layoutRayCount: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:01.1326641"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis(colorFringes: True, layoutRayCount: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:01.4569103"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis(colorFringes: True, layoutRayCount: 250)",
+      "outcome": "Passed",
+      "duration": "00:00:01.3030634"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ReturningToModelAndShowingRaysRefreshesChangedSource",
+      "outcome": "Passed",
+      "duration": "00:00:01.4505997"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Dark\", language: \"ja-JP\", width: 1090, scale: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:04.1168081"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Isekai\", language: \"en-US\", width: 860, scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:04.8435438"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Light\", language: \"zh-CN\", width: 1540, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:02.8250094"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Lumen\", language: \"en-US\", width: 1350, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:01.8622249"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Pixel\", language: \"zh-CN\", width: 1140, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:04.6945090"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SolidModelAspectTests.NativeControlsStayReadableAndExportsExcludeSettingsAndFocus",
+      "outcome": "Passed",
+      "duration": "00:00:01.6936837"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SolidModelAspectTests.SolidModelRetainsThemeMaterialAndCoversOuterViewportGaps(theme: \"Dark\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.7417801"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SolidModelAspectTests.SolidModelRetainsThemeMaterialAndCoversOuterViewportGaps(theme: \"Isekai\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.8227196"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SolidModelAspectTests.SolidModelRetainsThemeMaterialAndCoversOuterViewportGaps(theme: \"Light\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.5539485"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SolidModelAspectTests.SolidModelRetainsThemeMaterialAndCoversOuterViewportGaps(theme: \"Lumen\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.6394920"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SolidModelAspectTests.SolidModelRetainsThemeMaterialAndCoversOuterViewportGaps(theme: \"Pixel\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.0688714"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SolidModelAspectTests.ViewportExpandsAcrossPageWhileKeepingGeometryCameraAndExportPixels(theme: \"Isekai\", renderMode: Solid, cutaway: False, raysVisible: True)",
+      "outcome": "Passed",
+      "duration": "00:00:05.6788191"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SolidModelAspectTests.ViewportExpandsAcrossPageWhileKeepingGeometryCameraAndExportPixels(theme: \"Isekai\", renderMode: Transparent, cutaway: True, raysVisible: True)",
+      "outcome": "Passed",
+      "duration": "00:00:05.7649895"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SolidModelAspectTests.ViewportExpandsAcrossPageWhileKeepingGeometryCameraAndExportPixels(theme: \"Light\", renderMode: Solid, cutaway: False, raysVisible: True)",
+      "outcome": "Passed",
+      "duration": "00:00:03.9434211"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SolidModelAspectTests.ViewportExpandsAcrossPageWhileKeepingGeometryCameraAndExportPixels(theme: \"Light\", renderMode: Solid, cutaway: True, raysVisible: False)",
+      "outcome": "Passed",
+      "duration": "00:00:03.2876368"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SolidModelAspectTests.ViewportExpandsAcrossPageWhileKeepingGeometryCameraAndExportPixels(theme: \"Light\", renderMode: Transparent, cutaway: False, raysVisible: True)",
+      "outcome": "Passed",
+      "duration": "00:00:03.8395013"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SolidModelAspectTests.ViewportExpandsAcrossPageWhileKeepingGeometryCameraAndExportPixels(theme: \"Lumen\", renderMode: Solid, cutaway: False, raysVisible: True)",
+      "outcome": "Passed",
+      "duration": "00:00:04.0074854"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SolidModelAspectTests.ViewportExpandsAcrossPageWhileKeepingGeometryCameraAndExportPixels(theme: \"Lumen\", renderMode: Wireframe, cutaway: False, raysVisible: True)",
+      "outcome": "Passed",
+      "duration": "00:00:02.4768721"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.AxesTrackPresetsMouseAndKeyboardButIgnorePanZoomAndStretch(style: OpticalLayout, theme: \"Dark\", fontSize: 18)",
+      "outcome": "Passed",
+      "duration": "00:00:00.4188870"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.AxesTrackPresetsMouseAndKeyboardButIgnorePanZoomAndStretch(style: OpticalLayout, theme: \"Light\", fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:00.4343181"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.AxesTrackPresetsMouseAndKeyboardButIgnorePanZoomAndStretch(style: SolidModel, theme: \"Dark\", fontSize: 18)",
+      "outcome": "Passed",
+      "duration": "00:00:01.4323400"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.AxesTrackPresetsMouseAndKeyboardButIgnorePanZoomAndStretch(style: SolidModel, theme: \"Light\", fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:01.4455797"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.BothViewersKeepOnlyTheLowerLeftLabelledTriad(theme: \"Dark\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.1700820"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.BothViewersKeepOnlyTheLowerLeftLabelledTriad(theme: \"Light\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1322038"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.CutawayCapsComeFromTheActualMeshPlaneIntersection(centerX: -10, intersects: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001763"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.CutawayCapsComeFromTheActualMeshPlaneIntersection(centerX: 0.5, intersects: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0041182"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.CutawayCapsComeFromTheActualMeshPlaneIntersection(centerX: 10, intersects: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0008227"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.GlassColorsFollowMaterialIdentityAndClearOnSceneOrStyleChanges",
+      "outcome": "Passed",
+      "duration": "00:00:00.1332793"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.ImageSurfaceMetadataPreservesActualTiltSagAndSelectedSurfaceRange",
+      "outcome": "Passed",
+      "duration": "00:00:00.1515385"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.LayoutIsWireframeAndShadingControlsBelongToSolidModel(mode: OpticalLayout, theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.5888837"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.LayoutIsWireframeAndShadingControlsBelongToSolidModel(mode: OpticalLayout, theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.7340501"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.LayoutIsWireframeAndShadingControlsBelongToSolidModel(mode: SolidModel, theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.0219180"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.LayoutIsWireframeAndShadingControlsBelongToSolidModel(mode: SolidModel, theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.2834195"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.MechanicalShouldersStayFlatInTheirOwnFrameAndAreIncludedInBounds",
+      "outcome": "Passed",
+      "duration": "00:00:00.0102025"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.MeshAndSurfacePrimitivesFollowTheSameRigidTransform(x: 0, y: -5, z: 0, rx: 0, ry: 0, rz: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0490439"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.MeshAndSurfacePrimitivesFollowTheSameRigidTransform(x: 10, y: -3, z: 7, rx: 20, ry: -30, rz: 15)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0216547"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.MeshAndSurfacePrimitivesFollowTheSameRigidTransform(x: 10, y: 0, z: 0, rx: 0, ry: 0, rz: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0300976"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.NonRotationalSurfaceUsesItsFullLocalSagAfterTiltAndDecenter",
+      "outcome": "Passed",
+      "duration": "00:00:00.0156224"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.SideViewConnectsTheActualMechanicalRims(preset: Back, edgeMode: DirectToNext)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1339623"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.SideViewConnectsTheActualMechanicalRims(preset: Back, edgeMode: SquareToNext)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1645646"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.SideViewConnectsTheActualMechanicalRims(preset: Front, edgeMode: DirectToNext)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1434820"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.SideViewConnectsTheActualMechanicalRims(preset: Front, edgeMode: SquareToNext)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1229768"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.TiltedLensCapsRemainOnTheGlobalCutPlane(rx: -20, ry: -30, rz: 25)",
+      "outcome": "Passed",
+      "duration": "00:00:00.2773828"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.TiltedLensCapsRemainOnTheGlobalCutPlane(rx: 0, ry: 0, rz: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0261209"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.TiltedLensCapsRemainOnTheGlobalCutPlane(rx: 15, ry: 25, rz: 10)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0418772"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.UnselectedImageSurfaceIsVisibleWithoutRaysAndStaysWholeInCutaway(mode: Solid, cutaway: False, theme: \"Light\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.7135145"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.UnselectedImageSurfaceIsVisibleWithoutRaysAndStaysWholeInCutaway(mode: Solid, cutaway: True, theme: \"Dark\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.2458473"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.UnselectedImageSurfaceIsVisibleWithoutRaysAndStaysWholeInCutaway(mode: Transparent, cutaway: False, theme: \"Light\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.2234397"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.UnselectedImageSurfaceIsVisibleWithoutRaysAndStaysWholeInCutaway(mode: Transparent, cutaway: True, theme: \"Dark\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.7272084"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.UnselectedImageSurfaceIsVisibleWithoutRaysAndStaysWholeInCutaway(mode: Wireframe, cutaway: False, theme: \"Light\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.8492428"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.UnselectedImageSurfaceIsVisibleWithoutRaysAndStaysWholeInCutaway(mode: Wireframe, cutaway: True, theme: \"Dark\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.3882359"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.ViewDropdownShowsDirectionsAndTracksTheActualCamera(mode: OpticalLayout, theme: \"Dark\", language: \"en-US\", width: 400, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:01.6350834"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.ViewDropdownShowsDirectionsAndTracksTheActualCamera(mode: OpticalLayout, theme: \"Isekai\", language: \"en-US\", width: 778, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:05.0269233"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.ViewDropdownShowsDirectionsAndTracksTheActualCamera(mode: OpticalLayout, theme: \"Light\", language: \"ja-JP\", width: 400, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:03.3922102"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.ViewDropdownShowsDirectionsAndTracksTheActualCamera(mode: OpticalLayout, theme: \"Light\", language: \"ja-JP\", width: 400, fontSize: 18)",
+      "outcome": "Passed",
+      "duration": "00:00:03.0854563"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.ViewDropdownShowsDirectionsAndTracksTheActualCamera(mode: OpticalLayout, theme: \"Light\", language: \"zh-CN\", width: 1100, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:02.2761712"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.ViewDropdownShowsDirectionsAndTracksTheActualCamera(mode: OpticalLayout, theme: \"Lumen\", language: \"en-US\", width: 778, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:02.0218892"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.ViewDropdownShowsDirectionsAndTracksTheActualCamera(mode: OpticalLayout, theme: \"Pixel\", language: \"zh-CN\", width: 778, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:04.4741930"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.ViewDropdownShowsDirectionsAndTracksTheActualCamera(mode: SolidModel, theme: \"Dark\", language: \"en-US\", width: 400, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:03.2006529"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.ViewDropdownShowsDirectionsAndTracksTheActualCamera(mode: SolidModel, theme: \"Light\", language: \"ja-JP\", width: 400, fontSize: 18)",
+      "outcome": "Passed",
+      "duration": "00:00:04.3137130"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.Viewer3DGeometryTests.ViewDropdownShowsDirectionsAndTracksTheActualCamera(mode: SolidModel, theme: \"Light\", language: \"zh-CN\", width: 1100, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:04.7215225"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.AnnotationLabelsUseAdditionalLanesOnlyWhenTheyOverlap",
+      "outcome": "Passed",
+      "duration": "00:00:00.0064025"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.AnnotationPaddingRemainsBoundedInShortViews",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001990"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.ContourBuilderInterpolatesLevelAcrossGridCells",
+      "outcome": "Passed",
+      "duration": "00:00:00.0109441"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.CrowdedCardinalAnnotationsReserveIndependentTopAndBottomBands",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002062"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.CutawayClipsEveryRaySegmentToTheRetainedHalfSpace",
+      "outcome": "Passed",
+      "duration": "00:00:00.0050405"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.DeepZoomPreservesTheAnchorAndTheDrawingPreviewKeepsItsOwnLimit",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004667"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.DrawingPreviewZoomButtonsAndResetUpdateZoom",
+      "outcome": "Passed",
+      "duration": "00:00:00.0039233"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.GaussianRayBrightnessUsesRelativeIntensity",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001057"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.PsfSurfaceViewRotatesZoomsPansAndResets",
+      "outcome": "Passed",
+      "duration": "00:00:00.0281524"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.SceneViewportMovesAxisAndContentTogether",
+      "outcome": "Passed",
+      "duration": "00:00:00.0031118"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.SceneViewportZoomKeepsPointerAnchorStable",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007639"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.SolidRenderingKeepsCurvedSurfaceTessellation",
+      "outcome": "Passed",
+      "duration": "00:00:00.0035734"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.SplitBranchLayoutRemainsLegibleWithoutChangingSequentialBrightness",
+      "outcome": "Passed",
+      "duration": "00:00:00.0065077"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.WavefrontSurfaceAcceptsCircularPupilGridWithMissingCorners",
+      "outcome": "Passed",
+      "duration": "00:00:00.1767465"
+    }
+  ]
+}

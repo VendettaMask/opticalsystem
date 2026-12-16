@@ -1,5 +1,179 @@
 [
   {
+    "Source": "镜头与装配",
+    "Chinese": "镜头与装配",
+    "English": "Lens and assembly",
+    "Japanese": "レンズと組み立て"
+  },
+  {
+    "Source": "镜筒尺寸与配合",
+    "Chinese": "镜筒尺寸与配合",
+    "English": "Barrel dimensions and fit",
+    "Japanese": "鏡筒寸法とはめあい"
+  },
+  {
+    "Source": "遮光罩与表面",
+    "Chinese": "遮光罩与表面",
+    "English": "Hood and surface finish",
+    "Japanese": "フードと表面処理"
+  },
+  {
+    "Source": "通光核对",
+    "Chinese": "通光核对",
+    "English": "Clearance checks",
+    "Japanese": "通光確認"
+  },
+  {
+    "Source": "核对说明",
+    "Chinese": "核对说明",
+    "English": "Check details",
+    "Japanese": "確認内容"
+  },
+  {
+    "Source": "放大光阑",
+    "Chinese": "放大光阑",
+    "English": "Inspect stop",
+    "Japanese": "絞りを拡大"
+  },
+  {
+    "Source": "平移",
+    "Chinese": "平移",
+    "English": "Pan",
+    "Japanese": "平行移動"
+  },
+  {
+    "Source": "开启后左键拖动平移，关闭后左键拖动旋转。也可按住中键、右键或 Shift 加左键拖动平移。",
+    "Chinese": "开启后左键拖动平移，关闭后左键拖动旋转。也可按住中键、右键或 Shift 加左键拖动平移。",
+    "English": "Drag with the left button to pan when enabled or rotate when disabled. You can always pan by dragging with the middle or right button, or by holding Shift while dragging with the left button.",
+    "Japanese": "オンのときは左ドラッグで平行移動し、オフのときは回転します。中ボタン、右ボタン、または Shift キーと左ボタンのドラッグでも平行移動できます。"
+  },
+  {
+    "Source": "恢复等轴测视图并居中适应窗口（Home）",
+    "Chinese": "恢复等轴测视图并居中适应窗口（Home）",
+    "English": "Restore the isometric view and fit the model to the window (Home)",
+    "Japanese": "等角投影に戻し、モデルをウィンドウの中央に合わせます（Home）"
+  },
+  {
+    "Source": "开度抽检（通过 / 总数）",
+    "Chinese": "开度抽检（通过 / 总数）",
+    "English": "Iris samples (passed / total)",
+    "Japanese": "絞り径の検査（合格数 / 総数）"
+  },
+  {
+    "Source": "有遮挡的开度",
+    "Chinese": "有遮挡的开度",
+    "English": "Openings with clipping",
+    "Japanese": "遮光がある開口径"
+  },
+  {
+    "Source": "未完成核对的开度数",
+    "Chinese": "未完成核对的开度数",
+    "English": "Unverified openings",
+    "Japanese": "未確認の開口径数"
+  },
+  {
+    "Source": "多开度装配受限，保留全开结构。",
+    "Chinese": "多开度装配受限，保留全开结构。",
+    "English": "Could not fit all openings. Retained the full-open geometry.",
+    "Japanese": "全開口径に対応できないため、開放時の構造を維持しました。"
+  },
+  {
+    "Source": "扩口校核未完成。",
+    "Chinese": "扩口校核未完成。",
+    "English": "Flare check incomplete.",
+    "Japanese": "テーパーの検査が完了していません。"
+  },
+  {
+    "Source": "扩口参考直达光线",
+    "Chinese": "扩口参考直达光线",
+    "English": "Direct rays for flare sizing",
+    "Japanese": "テーパー設計用の直達光線数"
+  },
+  {
+    "Source": "最大径向退让增量",
+    "Chinese": "最大径向退让增量",
+    "English": "Maximum radial relief added",
+    "Japanese": "半径方向の最大追加逃げ量"
+  },
+  {
+    "Source": "无法定位光阑两侧的退让台阶。",
+    "Chinese": "无法定位光阑两侧的退让台阶。",
+    "English": "Could not locate the relief steps around the aperture.",
+    "Japanese": "絞り両側の逃げ段を特定できません。"
+  },
+  {
+    "Source": "未采到可用于扩口校核的直达光线。",
+    "Chinese": "未采到可用于扩口校核的直达光线。",
+    "English": "No direct rays were available to check the flare.",
+    "Japanese": "テーパーの検査に使用できる直達光線がありません。"
+  },
+  {
+    "Source": "直达光束所需的扩口余量超过镜座空间。",
+    "Chinese": "直达光束所需的扩口余量超过镜座空间。",
+    "English": "The seat lacks room for the required flare clearance.",
+    "Japanese": "直達光束に必要なテーパーの余裕がレンズ座にありません。"
+  },
+  {
+    "Source": "扩口试算未通过直达光校核，已保留原剖面。",
+    "Chinese": "扩口试算未通过直达光校核，已保留原剖面。",
+    "English": "The trial flare failed the direct-light check. Retained the original section.",
+    "Japanese": "試行したテーパーが直達光検査に通らなかったため、元の断面を維持しました。"
+  },
+  {
+    "Source": "开口直径占全开的比例必须大于 0 且不超过 100%。",
+    "Chinese": "开口直径占全开的比例必须大于 0 且不超过 100%。",
+    "English": "Opening diameter must be greater than 0% and no more than 100% of full opening.",
+    "Japanese": "開口径は開放径の 0% より大きく 100% 以下にしてください。"
+  },
+  {
+    "Source": "光圈通光直径不能小于 0.002 mm。",
+    "Chinese": "光圈通光直径不能小于 0.002 mm。",
+    "English": "The iris diameter must be at least 0.002 mm.",
+    "Japanese": "絞りの有効径は 0.002 mm 以上にしてください。"
+  },
+  {
+    "Source": "原有结构",
+    "Chinese": "原有结构",
+    "English": "Original geometry",
+    "Japanese": "従来の構造"
+  },
+  {
+    "Source": "定光圈 · 双喇叭口",
+    "Chinese": "定光圈 · 双喇叭口",
+    "English": "Fixed · double flare",
+    "Japanese": "固定絞り · 両側テーパー"
+  },
+  {
+    "Source": "可变光圈 · 等效叶片",
+    "Chinese": "可变光圈 · 等效叶片",
+    "English": "Iris · equivalent blades",
+    "Japanese": "可変絞り · 等価羽根"
+  },
+  {
+    "Source": "开口直径占全开 (%)",
+    "Chinese": "开口直径占全开 (%)",
+    "English": "Diameter / full opening (%)",
+    "Japanese": "開放径に対する比率 (%)"
+  },
+  {
+    "Source": "等效光圈叶片",
+    "Chinese": "等效光圈叶片",
+    "English": "Equivalent iris blades",
+    "Japanese": "等価絞り羽根"
+  },
+  {
+    "Source": "当前光阑不适合双喇叭口，已保留原有结构。",
+    "Chinese": "当前光阑不适合双喇叭口，已保留原有结构。",
+    "English": "This stop cannot accommodate a double flare. The original geometry was retained.",
+    "Japanese": "両側テーパーを設けられないため、従来の構造を維持しました。"
+  },
+  {
+    "Source": "可变光圈需要有足够安装空间的组间独立光阑。",
+    "Chinese": "可变光圈需要有足够安装空间的组间独立光阑。",
+    "English": "An iris requires a separate stop between groups with enough mounting space.",
+    "Japanese": "可変絞りにはレンズ群間の独立した絞りと十分な取り付けスペースが必要です。"
+  },
+  {
     "Source": "光阑压圈",
     "Chinese": "光阑压圈",
     "English": "Aperture retainer",
@@ -474,10 +648,10 @@
     "Japanese": "走査の前に有効な半画角を入力してください。"
   },
   {
-    "Source": "镜片使用平面安装边，当前非序列模型无法表达该边缘。",
-    "Chinese": "镜片使用平面安装边，当前非序列模型无法表达该边缘。",
-    "English": "Flat mounting lands are not supported by the current non-sequential model.",
-    "Japanese": "現在の非順次モデルは平坦な取付しろに対応していません。"
+    "Source": "平面安装边按完全吸收处理。",
+    "Chinese": "平面安装边按完全吸收处理。",
+    "English": "Flat mounting lands are fully absorbing.",
+    "Japanese": "平坦な取付しろは完全吸収として扱います。"
   },
   {
     "Source": "双向装入至少需要两组镜片。",
@@ -1030,6 +1204,78 @@
     "Chinese": "视场外或旁路 (W)",
     "English": "Outside field or bypass (W)",
     "Japanese": "視野外・迂回 (W)"
+  },
+  {
+    "Source": "杂散光来源 CSV",
+    "Chinese": "杂散光来源 CSV",
+    "English": "Stray light sources CSV",
+    "Japanese": "迷光の発生源 CSV"
+  },
+  {
+    "Source": "杂散光溯源",
+    "Chinese": "杂散光溯源",
+    "English": "Stray light sources",
+    "Japanese": "迷光の発生源"
+  },
+  {
+    "Source": "查看来源光路",
+    "Chinese": "查看来源光路",
+    "English": "Inspect paths",
+    "Japanese": "光路を確認"
+  },
+  {
+    "Source": "主要来源",
+    "Chinese": "主要来源",
+    "English": "Leading source",
+    "Japanese": "主な発生源"
+  },
+  {
+    "Source": "其他机械件",
+    "Chinese": "其他机械件",
+    "English": "Other components",
+    "Japanese": "その他の機構部品"
+  },
+  {
+    "Source": "其他鬼像光路",
+    "Chinese": "其他鬼像光路",
+    "English": "Other ghost paths",
+    "Japanese": "その他のゴースト光路"
+  },
+  {
+    "Source": "视场外直达光",
+    "Chinese": "视场外直达光",
+    "English": "Direct light outside the field",
+    "Japanese": "視野外の直達光"
+  },
+  {
+    "Source": "旁路光",
+    "Chinese": "旁路光",
+    "English": "Bypass light",
+    "Japanese": "迂回光"
+  },
+  {
+    "Source": "光路来源",
+    "Chinese": "光路来源",
+    "English": "Path origin",
+    "Japanese": "光路の起点"
+  },
+  {
+    "Source": "杂散功率占比",
+    "Chinese": "杂散功率占比",
+    "English": "Share of stray power",
+    "Japanese": "迷光パワー比率"
+  },
+  {
+    "Source": "代表光线 (W)",
+    "Chinese": "代表光线 (W)",
+    "English": "Sample ray (W)",
+    "Japanese": "代表光線 (W)"
+  },
+  {
+    "Source": "显示该组功率最大的到达光线",
+    "Chinese": "显示该组功率最大的到达光线",
+    "English": "Showing the strongest ray in this group at the sensor",
+    "Japanese": "このグループで受光パワーが最大の光線を表示"
   },
   {
     "Source": "首个机械命中或光路类型",
@@ -9010,6 +9256,24 @@
     "Chinese": "光源筛选",
     "English": "Source Filter",
     "Japanese": "光源フィルター"
+  },
+  {
+    "Source": "光源类型",
+    "Chinese": "光源类型",
+    "English": "Source type",
+    "Japanese": "光源タイプ"
+  },
+  {
+    "Source": "场景中还没有对象",
+    "Chinese": "场景中还没有对象",
+    "English": "This scene has no objects",
+    "Japanese": "シーンにオブジェクトがありません"
+  },
+  {
+    "Source": "选择对象以编辑属性。",
+    "Chinese": "选择对象以编辑属性。",
+    "English": "Select an object to edit its properties.",
+    "Japanese": "オブジェクトを選択すると、プロパティを編集できます。"
   },
   {
     "Source": "光源采样",
@@ -18984,6 +19248,84 @@
     "Japanese": "検出器表示設定が無効：{0}"
   },
   {
+    "Source": "像素功率",
+    "Chinese": "像素功率",
+    "English": "Pixel power",
+    "Japanese": "ピクセルパワー"
+  },
+  {
+    "Source": "非相干辐照度",
+    "Chinese": "非相干辐照度",
+    "English": "Incoherent irradiance",
+    "Japanese": "非干渉放射照度"
+  },
+  {
+    "Source": "命中次数",
+    "Chinese": "命中次数",
+    "English": "Hit count",
+    "Japanese": "ヒット数"
+  },
+  {
+    "Source": "位置",
+    "Chinese": "位置",
+    "English": "Position",
+    "Japanese": "位置"
+  },
+  {
+    "Source": "原始值",
+    "Chinese": "原始值",
+    "English": "Raw value",
+    "Japanese": "元の値"
+  },
+  {
+    "Source": "显示值",
+    "Chinese": "显示值",
+    "English": "Displayed value",
+    "Japanese": "表示値"
+  },
+  {
+    "Source": "峰值归一化",
+    "Chinese": "峰值归一化",
+    "English": "Normalize to peak",
+    "Japanese": "ピークで正規化"
+  },
+  {
+    "Source": "总和归一化",
+    "Chinese": "总和归一化",
+    "English": "Normalize to sum",
+    "Japanese": "合計で正規化"
+  },
+  {
+    "Source": "反向灰度",
+    "Chinese": "反向灰度",
+    "English": "Inverse grayscale",
+    "Japanese": "反転グレースケール"
+  },
+  {
+    "Source": "暂无追迹结果",
+    "Chinese": "暂无追迹结果",
+    "English": "No trace results",
+    "Japanese": "追跡結果なし"
+  },
+  {
+    "Source": "当前追迹结果",
+    "Chinese": "当前追迹结果",
+    "English": "Current trace results",
+    "Japanese": "現在の追跡結果"
+  },
+  {
+    "Source": "没有可用的探测器。",
+    "Chinese": "没有可用的探测器。",
+    "English": "No enabled detector is available.",
+    "Japanese": "有効な検出器がありません。"
+  },
+  {
+    "Source": "请先运行光线追迹，再查看探测器结果。",
+    "Chinese": "请先运行光线追迹，再查看探测器结果。",
+    "English": "Run a ray trace to view detector results.",
+    "Japanese": "光線追跡を実行すると検出器の結果が表示されます。"
+  },
+  {
     "Source": "探测器查看器",
     "Chinese": "探测器查看器",
     "English": "Detector Viewer",
@@ -19178,7 +19520,7 @@
   {
     "Source": "搜索名称、材料或编号…",
     "Chinese": "搜索名称、材料或编号…",
-    "English": "Search name, material or number…",
+    "English": "Name, material or number…",
     "Japanese": "名前、材料、番号を検索…"
   },
   {
@@ -22798,6 +23140,690 @@
     "Chinese": "棋盘行数",
     "English": "Checkerboard rows",
     "Japanese": "チェッカーボードの行数"
+  },
+  {
+    "Source": "网格对象需要几何资产，请使用棱镜设计或导入 STL。",
+    "Chinese": "网格对象需要几何资产，请使用棱镜设计或导入 STL。",
+    "English": "Create a prism or import an STL file to supply mesh geometry.",
+    "Japanese": "プリズム設計または STL のインポートでメッシュ形状を作成してください。"
+  },
+  {
+    "Source": "零件设计",
+    "Chinese": "零件设计",
+    "English": "Part Design",
+    "Japanese": "部品設計"
+  },
+  {
+    "Source": "零件设计(_P)",
+    "Chinese": "零件设计(_P)",
+    "English": "Part Design(_P)",
+    "Japanese": "部品設計(_P)"
+  },
+  {
+    "Source": "打开光线文件",
+    "Chinese": "打开光线文件",
+    "English": "Open ray file",
+    "Japanese": "光線ファイルを開く"
+  },
+  {
+    "Source": "载入光谱",
+    "Chinese": "载入光谱",
+    "English": "Load spectrum",
+    "Japanese": "スペクトル読込"
+  },
+  {
+    "Source": "文件夹位置",
+    "Chinese": "文件夹位置",
+    "English": "Folder locations",
+    "Japanese": "フォルダーの場所"
+  },
+  {
+    "Source": "搜索文件夹名称或路径…",
+    "Chinese": "搜索文件夹名称或路径…",
+    "English": "Find a folder by name or path…",
+    "Japanese": "フォルダー名またはパスで検索…"
+  },
+  {
+    "Source": "没有匹配的文件夹。",
+    "Chinese": "没有匹配的文件夹。",
+    "English": "No matching folders.",
+    "Japanese": "一致するフォルダーはありません。"
+  },
+  {
+    "Source": "共 {0} 个文件夹",
+    "Chinese": "共 {0} 个文件夹",
+    "English": "Folders: {0}",
+    "Japanese": "フォルダー数 {0}"
+  },
+  {
+    "Source": "复制路径",
+    "Chinese": "复制路径",
+    "English": "Copy path",
+    "Japanese": "パスをコピー"
+  },
+  {
+    "Source": "打开文件夹",
+    "Chinese": "打开文件夹",
+    "English": "Open folder",
+    "Japanese": "フォルダーを開く"
+  },
+  {
+    "Source": "无法复制路径。",
+    "Chinese": "无法复制路径。",
+    "English": "Could not copy the path.",
+    "Japanese": "パスをコピーできません。"
+  },
+  {
+    "Source": "已复制“{0}”的路径。",
+    "Chinese": "已复制“{0}”的路径。",
+    "English": "Copied the path for “{0}”.",
+    "Japanese": "「{0}」のパスをコピーしました。"
+  },
+  {
+    "Source": "无法打开“{0}”所在的文件夹。",
+    "Chinese": "无法打开“{0}”所在的文件夹。",
+    "English": "Could not open the folder for “{0}”.",
+    "Japanese": "「{0}」のフォルダーを開けません。"
+  },
+  {
+    "Source": "工程与光学资源",
+    "Chinese": "工程与光学资源",
+    "English": "Projects and optical resources",
+    "Japanese": "プロジェクトと光学データ"
+  },
+  {
+    "Source": "示例工程",
+    "Chinese": "示例工程",
+    "English": "Examples",
+    "Japanese": "サンプルプロジェクト"
+  },
+  {
+    "Source": "程序与用户数据",
+    "Chinese": "程序与用户数据",
+    "English": "Application and user data",
+    "Japanese": "アプリとユーザーデータ"
+  },
+  {
+    "Source": "当前工程",
+    "Chinese": "当前工程",
+    "English": "Current project",
+    "Japanese": "現在のプロジェクト"
+  },
+  {
+    "Source": "库存镜头目录",
+    "Chinese": "库存镜头目录",
+    "English": "Stock lens catalogs",
+    "Japanese": "市販レンズカタログ"
+  },
+  {
+    "Source": "本地镜头模型",
+    "Chinese": "本地镜头模型",
+    "English": "Local lens models",
+    "Japanese": "ローカルレンズモデル"
+  },
+  {
+    "Source": "用户玻璃库",
+    "Chinese": "用户玻璃库",
+    "English": "User glass catalogs",
+    "Japanese": "ユーザーガラスカタログ"
+  },
+  {
+    "Source": "光源库根目录",
+    "Chinese": "光源库根目录",
+    "English": "Source library root",
+    "Japanese": "光源ライブラリのルート"
+  },
+  {
+    "Source": "顺序示例",
+    "Chinese": "顺序示例",
+    "English": "Sequential examples",
+    "Japanese": "順次系のサンプル"
+  },
+  {
+    "Source": "非序列示例",
+    "Chinese": "非序列示例",
+    "English": "Non-sequential examples",
+    "Japanese": "非順次系のサンプル"
+  },
+  {
+    "Source": "相机成像示例",
+    "Chinese": "相机成像示例",
+    "English": "Camera examples",
+    "Japanese": "カメラ結像のサンプル"
+  },
+  {
+    "Source": "初始结构设计",
+    "Chinese": "初始结构设计",
+    "English": "Initial design",
+    "Japanese": "初期構成設計"
+  },
+  {
+    "Source": "平面起始设计记录",
+    "Chinese": "平面起始设计记录",
+    "English": "Flat-start runs",
+    "Japanese": "平面初期設計の記録"
+  },
+  {
+    "Source": "自主设计记录",
+    "Chinese": "自主设计记录",
+    "English": "Autonomous design runs",
+    "Japanese": "自動設計の記録"
+  },
+  {
+    "Source": "程序目录",
+    "Chinese": "程序目录",
+    "English": "Application folder",
+    "Japanese": "プログラムフォルダー"
+  },
+  {
+    "Source": "设置与工作区布局",
+    "Chinese": "设置与工作区布局",
+    "English": "Settings and layouts",
+    "Japanese": "設定とレイアウト"
+  },
+  {
+    "Source": "用户设置",
+    "Chinese": "用户设置",
+    "English": "User settings",
+    "Japanese": "ユーザー設定"
+  },
+  {
+    "Source": "工作区布局",
+    "Chinese": "工作区布局",
+    "English": "Workspace layouts",
+    "Japanese": "作業領域のレイアウト"
+  },
+  {
+    "Source": "工程自动恢复",
+    "Chinese": "工程自动恢复",
+    "English": "Project recovery",
+    "Japanese": "プロジェクトの自動復元"
+  },
+  {
+    "Source": "运行日志",
+    "Chinese": "运行日志",
+    "English": "Runtime logs",
+    "Japanese": "実行ログ"
+  },
+  {
+    "Source": "更新缓存",
+    "Chinese": "更新缓存",
+    "English": "Update cache",
+    "Japanese": "更新キャッシュ"
+  },
+  {
+    "Source": "光源库",
+    "Chinese": "光源库",
+    "English": "Source library",
+    "Japanese": "光源ライブラリ"
+  },
+  {
+    "Source": "从光源库选择",
+    "Chinese": "从光源库选择",
+    "English": "Choose from source library",
+    "Japanese": "光源ライブラリから選択"
+  },
+  {
+    "Source": "使用光线文件",
+    "Chinese": "使用光线文件",
+    "English": "Use ray file",
+    "Japanese": "光線ファイルを使用"
+  },
+  {
+    "Source": "仅使用光线文件。光谱供预览，追迹仍按工程波长设置。",
+    "Chinese": "仅使用光线文件。光谱供预览，追迹仍按工程波长设置。",
+    "English": "Use rays only. The spectrum is a preview. Tracing keeps the project wavelength settings.",
+    "Japanese": "光線のみ使用します。スペクトルはプレビュー用で、追跡にはプロジェクトの波長設定を使います。"
+  },
+  {
+    "Source": "导入到库",
+    "Chinese": "导入到库",
+    "English": "Import to library",
+    "Japanese": "ライブラリに追加"
+  },
+  {
+    "Source": "打开库目录",
+    "Chinese": "打开库目录",
+    "English": "Open library folder",
+    "Japanese": "保存フォルダーを開く"
+  },
+  {
+    "Source": "全部文件",
+    "Chinese": "全部文件",
+    "English": "All files",
+    "Japanese": "すべてのファイル"
+  },
+  {
+    "Source": "光谱文件",
+    "Chinese": "光谱文件",
+    "English": "Spectrum file",
+    "Japanese": "スペクトルファイル"
+  },
+  {
+    "Source": "IES 配光",
+    "Chinese": "IES 配光",
+    "English": "IES photometry",
+    "Japanese": "IES 配光"
+  },
+  {
+    "Source": "IES 配光 · 文件预览（前 8192 个字符）",
+    "Chinese": "IES 配光 · 文件预览（前 8192 个字符）",
+    "English": "IES photometry · First 8192 characters",
+    "Japanese": "IES 配光 · 先頭 8192 文字"
+  },
+  {
+    "Source": "搜索型号或文件名…",
+    "Chinese": "搜索型号或文件名…",
+    "English": "Find model or file…",
+    "Japanese": "型番・ファイル名で検索…"
+  },
+  {
+    "Source": "光源库为空。请导入光线、光谱或 IES 文件。",
+    "Chinese": "光源库为空。请导入光线、光谱或 IES 文件。",
+    "English": "Import ray, spectrum or IES files to start your library.",
+    "Japanese": "光線、スペクトル、IES ファイルを追加してください。"
+  },
+  {
+    "Source": "没有匹配的文件。",
+    "Chinese": "没有匹配的文件。",
+    "English": "No matching files.",
+    "Japanese": "一致するファイルがありません。"
+  },
+  {
+    "Source": "正在读取光源文件…",
+    "Chinese": "正在读取光源文件…",
+    "English": "Reading source file…",
+    "Japanese": "光源ファイルを読み込んでいます…"
+  },
+  {
+    "Source": "含配套光谱",
+    "Chinese": "含配套光谱",
+    "English": "Paired spectrum",
+    "Japanese": "スペクトル付き"
+  },
+  {
+    "Source": "配套光谱 · {0}",
+    "Chinese": "配套光谱 · {0}",
+    "English": "Paired spectrum · {0}",
+    "Japanese": "対応スペクトル · {0}"
+  },
+  {
+    "Source": "{0} 个光谱采样点",
+    "Chinese": "{0} 个光谱采样点",
+    "English": "{0} spectral samples",
+    "Japanese": "スペクトル {0} 点"
+  },
+  {
+    "Source": "无法打开光源库目录。",
+    "Chinese": "无法打开光源库目录。",
+    "English": "Could not open the source library folder.",
+    "Japanese": "光源フォルダーを開けません。"
+  },
+  {
+    "Source": "光源文件名或格式无效。",
+    "Chinese": "光源文件名或格式无效。",
+    "English": "Invalid source file name or format.",
+    "Japanese": "光源ファイル名または形式が無効です。"
+  },
+  {
+    "Source": "库中已有同名文件，请重命名后再导入。",
+    "Chinese": "库中已有同名文件，请重命名后再导入。",
+    "English": "This name is in use. Rename the file before importing.",
+    "Japanese": "同名のファイルがあります。名前を変更してください。"
+  },
+  {
+    "Source": "SPCD 应包含 3 到 200 行递增波长 (μm) 和非负相对功率。",
+    "Chinese": "SPCD 应包含 3 到 200 行递增波长 (μm) 和非负相对功率。",
+    "English": "SPCD requires 3–200 increasing wavelengths (μm) with non-negative relative powers.",
+    "Japanese": "SPCD には昇順の波長 (μm) と非負の相対パワーを 3～200 行入力してください。"
+  },
+  {
+    "Source": "还原光谱",
+    "Chinese": "还原光谱",
+    "English": "Restore spectrum",
+    "Japanese": "スペクトルを復元"
+  },
+  {
+    "Source": "光谱图",
+    "Chinese": "光谱图",
+    "English": "Spectrum",
+    "Japanese": "スペクトル"
+  },
+  {
+    "Source": "色坐标 · CIE 1931 2°",
+    "Chinese": "色坐标 · CIE 1931 2°",
+    "English": "Chromaticity · CIE 1931 2°",
+    "Japanese": "色度座標 · CIE 1931 2°"
+  },
+  {
+    "Source": "光谱与色坐标",
+    "Chinese": "光谱与色坐标",
+    "English": "Spectrum and chromaticity",
+    "Japanese": "スペクトルと色度"
+  },
+  {
+    "Source": "光线记录",
+    "Chinese": "光线记录",
+    "English": "Ray records",
+    "Japanese": "光線レコード"
+  },
+  {
+    "Source": "光谱数据",
+    "Chinese": "光谱数据",
+    "English": "Spectral data",
+    "Japanese": "スペクトルデータ"
+  },
+  {
+    "Source": "相对功率 (%)",
+    "Chinese": "相对功率 (%)",
+    "English": "Relative power (%)",
+    "Japanese": "相対パワー (%)"
+  },
+  {
+    "Source": "文件通量",
+    "Chinese": "文件通量",
+    "English": "File flux",
+    "Japanese": "ファイル光束"
+  },
+  {
+    "Source": "外部文件",
+    "Chinese": "外部文件",
+    "English": "External file",
+    "Japanese": "外部ファイル"
+  },
+  {
+    "Source": "无波长信息",
+    "Chinese": "无波长信息",
+    "English": "No wavelength information",
+    "Japanese": "波長情報なし"
+  },
+  {
+    "Source": "文件头标称波长",
+    "Chinese": "文件头标称波长",
+    "English": "Nominal wavelength from the file header",
+    "Japanese": "ファイルヘッダーの公称波長"
+  },
+  {
+    "Source": "工程指定波长",
+    "Chinese": "工程指定波长",
+    "English": "Wavelength assigned in the project",
+    "Japanese": "プロジェクトの指定波長"
+  },
+  {
+    "Source": "光源光谱",
+    "Chinese": "光源光谱",
+    "English": "Source spectrum",
+    "Japanese": "光源スペクトル"
+  },
+  {
+    "Source": "场景波长与权重",
+    "Chinese": "场景波长与权重",
+    "English": "Scene wavelengths and weights",
+    "Japanese": "シーンの波長と重み"
+  },
+  {
+    "Source": "文件光源合计",
+    "Chinese": "文件光源合计",
+    "English": "Combined file sources",
+    "Japanese": "ファイル光源の合計"
+  },
+  {
+    "Source": "按启用光源的阵列总功率加权",
+    "Chinese": "按启用光源的阵列总功率加权",
+    "English": "Weighted by total array power of enabled sources",
+    "Japanese": "有効な光源の配列全体のパワーで重み付け"
+  },
+  {
+    "Source": "未提供光谱",
+    "Chinese": "未提供光谱",
+    "English": "No spectrum provided",
+    "Japanese": "スペクトルなし"
+  },
+  {
+    "Source": "无可见光响应",
+    "Chinese": "无可见光响应",
+    "English": "No visible response",
+    "Japanese": "可視域に応答なし"
+  },
+  {
+    "Source": "工程中没有文件光源。打开 DAT 文件即可查看光线记录。",
+    "Chinese": "工程中没有文件光源。打开 DAT 文件即可查看光线记录。",
+    "English": "No file sources in this project. Open a DAT file to inspect its rays.",
+    "Japanese": "このプロジェクトにはファイル光源がありません。DAT ファイルを開くと光線を確認できます。"
+  },
+  {
+    "Source": "光谱文件应包含波长 (nm) 和非负相对功率两列，最多 4096 行。",
+    "Chinese": "光谱文件应包含波长 (nm) 和非负相对功率两列，最多 4096 行。",
+    "English": "Use two columns of wavelength (nm) and nonnegative relative power, up to 4096 rows.",
+    "Japanese": "波長 (nm) と非負の相対パワーを 2 列で最大 4096 行まで指定してください。"
+  },
+  {
+    "Source": "光谱中至少需要一个正功率。",
+    "Chinese": "光谱中至少需要一个正功率。",
+    "English": "At least one spectral weight must be positive.",
+    "Japanese": "少なくとも 1 つの正の重みが必要です。"
+  },
+  {
+    "Source": "{0} 条光线",
+    "Chinese": "{0} 条光线",
+    "English": "{0} rays",
+    "Japanese": "光線数 {0}"
+  },
+  {
+    "Source": "光谱预览 · {0}（未修改工程）",
+    "Chinese": "光谱预览 · {0}（未修改工程）",
+    "English": "Spectrum preview · {0} (project unchanged)",
+    "Japanese": "スペクトルプレビュー · {0}（プロジェクトは未変更）"
+  },
+  {
+    "Source": "可载入两列光谱文件（nm、相对功率）。",
+    "Chinese": "可载入两列光谱文件（nm、相对功率）。",
+    "English": "Load a two-column spectrum (nm, relative power).",
+    "Japanese": "2 列のスペクトル (nm、相対パワー) を読み込めます。"
+  },
+  {
+    "Source": "峰值波长 {0} nm",
+    "Chinese": "峰值波长 {0} nm",
+    "English": "Peak wavelength {0} nm",
+    "Japanese": "ピーク波長 {0} nm"
+  },
+  {
+    "Source": "文件为空或超出读取限额。",
+    "Chinese": "文件为空或超出读取限额。",
+    "English": "The file is empty or exceeds the size limit.",
+    "Japanese": "ファイルが空か、読み取り上限を超えています。"
+  },
+  {
+    "Source": "关闭光线文件",
+    "Chinese": "关闭光线文件",
+    "English": "Close ray file",
+    "Japanese": "光線ファイルを閉じる"
+  },
+  {
+    "Source": "{0} 个等高峰值",
+    "Chinese": "{0} 个等高峰值",
+    "English": "{0} equal peaks",
+    "Japanese": "同じピーク値が {0} 個"
+  },
+  {
+    "Source": "左右翻转",
+    "Chinese": "左右翻转",
+    "English": "Flip horizontally",
+    "Japanese": "左右反転"
+  },
+  {
+    "Source": "棱镜设计",
+    "Chinese": "棱镜设计",
+    "English": "Prism design",
+    "Japanese": "プリズム設計"
+  },
+  {
+    "Source": "添加棱镜",
+    "Chinese": "添加棱镜",
+    "English": "Add prism",
+    "Japanese": "プリズムを追加"
+  },
+  {
+    "Source": "已添加棱镜。",
+    "Chinese": "已添加棱镜。",
+    "English": "Prism added.",
+    "Japanese": "プリズムを追加しました。"
+  },
+  {
+    "Source": "棱镜类型",
+    "Chinese": "棱镜类型",
+    "English": "Prism type",
+    "Japanese": "プリズムの種類"
+  },
+  {
+    "Source": "直角棱镜 · 45°",
+    "Chinese": "直角棱镜 · 45°",
+    "English": "Right angle · 45°",
+    "Japanese": "直角プリズム · 45°"
+  },
+  {
+    "Source": "直角棱镜 · 30°",
+    "Chinese": "直角棱镜 · 30°",
+    "English": "Right angle · 30°",
+    "Japanese": "直角プリズム · 30°"
+  },
+  {
+    "Source": "等边棱镜 · 60°",
+    "Chinese": "等边棱镜 · 60°",
+    "English": "Equilateral · 60°",
+    "Japanese": "正三角プリズム · 60°"
+  },
+  {
+    "Source": "道威棱镜",
+    "Chinese": "道威棱镜",
+    "English": "Dove prism",
+    "Japanese": "ダブプリズム"
+  },
+  {
+    "Source": "自定义截面",
+    "Chinese": "自定义截面",
+    "English": "Custom profile",
+    "Japanese": "カスタム断面"
+  },
+  {
+    "Source": "底边 X (mm)",
+    "Chinese": "底边 X (mm)",
+    "English": "Base X (mm)",
+    "Japanese": "底辺 X (mm)"
+  },
+  {
+    "Source": "棱长 Y (mm)",
+    "Chinese": "棱长 Y (mm)",
+    "English": "Depth Y (mm)",
+    "Japanese": "奥行 Y (mm)"
+  },
+  {
+    "Source": "左底角 (°)",
+    "Chinese": "左底角 (°)",
+    "English": "Left angle (°)",
+    "Japanese": "左底角 (°)"
+  },
+  {
+    "Source": "右底角 (°)",
+    "Chinese": "右底角 (°)",
+    "English": "Right angle (°)",
+    "Japanese": "右底角 (°)"
+  },
+  {
+    "Source": "顶边 (mm)",
+    "Chinese": "顶边 (mm)",
+    "English": "Top edge (mm)",
+    "Japanese": "上辺 (mm)"
+  },
+  {
+    "Source": "底面 Z (mm)",
+    "Chinese": "底面 Z (mm)",
+    "English": "Base Z (mm)",
+    "Japanese": "底面 Z (mm)"
+  },
+  {
+    "Source": "截面预览 · XZ",
+    "Chinese": "截面预览 · XZ",
+    "English": "Section preview · XZ",
+    "Japanese": "断面プレビュー · XZ"
+  },
+  {
+    "Source": "原点在底面中心，沿 Y 轴对称拉伸。",
+    "Chinese": "原点在底面中心，沿 Y 轴对称拉伸。",
+    "English": "The origin is at the base centre. Extrusion is symmetric along Y.",
+    "Japanese": "底面中心を原点として Y 軸方向に対称に押し出します。"
+  },
+  {
+    "Source": "顶边为 0 时生成三角形截面。",
+    "Chinese": "顶边为 0 时生成三角形截面。",
+    "English": "Set the top edge to 0 for a triangular section.",
+    "Japanese": "上辺を 0 にすると三角形の断面になります。"
+  },
+  {
+    "Source": "高度 {0} mm",
+    "Chinese": "高度 {0} mm",
+    "English": "Height {0} mm",
+    "Japanese": "高さ {0} mm"
+  },
+  {
+    "Source": "顶角 {0}°",
+    "Chinese": "顶角 {0}°",
+    "English": "Apex {0}°",
+    "Japanese": "頂角 {0}°"
+  },
+  {
+    "Source": "请输入有效的底面位置。",
+    "Chinese": "请输入有效的底面位置。",
+    "English": "Enter a valid base position.",
+    "Japanese": "有効な底面位置を入力してください。"
+  },
+  {
+    "Source": "请选择材料。",
+    "Chinese": "请选择材料。",
+    "English": "Select a material.",
+    "Japanese": "材料を選択してください。"
+  },
+  {
+    "Source": "请输入有效的棱镜尺寸和角度。",
+    "Chinese": "请输入有效的棱镜尺寸和角度。",
+    "English": "Enter valid prism dimensions and angles.",
+    "Japanese": "有効な寸法と角度を入力してください。"
+  },
+  {
+    "Source": "底边和棱长必须大于零。",
+    "Chinese": "底边和棱长必须大于零。",
+    "English": "Base and depth must be positive.",
+    "Japanese": "底辺と奥行には正の値を入力してください。"
+  },
+  {
+    "Source": "顶边须为零或小于底边的正数。",
+    "Chinese": "顶边须为零或小于底边的正数。",
+    "English": "The top edge must be zero or positive and shorter than the base.",
+    "Japanese": "上辺は 0 以上、底辺未満にしてください。"
+  },
+  {
+    "Source": "两底角须大于零，且角度之和小于 180°。",
+    "Chinese": "两底角须大于零，且角度之和小于 180°。",
+    "English": "Both angles must be positive and sum to less than 180°.",
+    "Japanese": "両底角を正の値にし、合計を 180° 未満にしてください。"
+  },
+  {
+    "Source": "棱镜尺寸超出可建模范围。",
+    "Chinese": "棱镜尺寸超出可建模范围。",
+    "English": "Prism dimensions exceed the supported geometry range.",
+    "Japanese": "プリズムの寸法がモデリング範囲外です。"
+  },
+  {
+    "Source": "棱镜几何已更改，请重新打开对象属性。",
+    "Chinese": "棱镜几何已更改，请重新打开对象属性。",
+    "English": "The prism has changed. Reopen object properties.",
+    "Japanese": "プリズムが変更されました。オブジェクトのプロパティを開き直してください。"
+  },
+  {
+    "Source": "在几何参数中修改棱镜截面。",
+    "Chinese": "在几何参数中修改棱镜截面。",
+    "English": "Edit the prism profile in the geometry section.",
+    "Japanese": "形状パラメータでプリズムの断面を変更できます。"
   },
   {
     "Source": "棱镜",

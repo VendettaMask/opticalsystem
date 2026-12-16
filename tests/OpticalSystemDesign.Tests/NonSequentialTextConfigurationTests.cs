@@ -83,8 +83,8 @@ public sealed class NonSequentialTextConfigurationTests
                 Assert.True(app.Documents.Undo()); Tick(); Assert.Equal("A+B", Current());
                 Assert.True(app.Documents.Redo()); Tick(); Assert.Equal(3, picker.SelectedIndex);
                 panel.SelectObjects([app.NonSequential.GetDocument().Objects[2].Id]); Tick();
-                panel.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-field-booleanExpression").Text = "B-A";
-                panel.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "nsc-apply")
+                panel.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-booleanExpression").Text = "B-A";
+                panel.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick();
                 Assert.Equal("B-A", Current());
                 Assert.True(app.Documents.Undo()); Tick(); Assert.Equal("A^B", Current());

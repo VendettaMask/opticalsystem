@@ -11,13 +11,15 @@ namespace OpticalSystemDesign.Core.NonSequential;
 public sealed class RayFileData
 {
     public const int MaximumBytes = 16 * 1024 * 1024;
-    internal readonly record struct Entry(Vector3D Position, Vector3D Direction, double Flux);
+    public readonly record struct Entry(Vector3D Position, Vector3D Direction, double Flux);
     private readonly Entry[] _rows;
     public string FileName { get; }
     public string ContentBase64 { get; }
     [JsonIgnore] public int Count => _rows.Length;
     [JsonIgnore] public double MeanFlux { get; }
-    internal Entry this[int index] => _rows[index];
+    public Entry this[int index] => _rows[index];
+    // Descriptive DAT wavelength (µm). Scene tracing always uses the configured source spectrum.
+    [JsonIgnore] public double? HeaderWavelengthNanometers { get; }
 
     [JsonConstructor]
     public RayFileData(string fileName, string contentBase64)
@@ -31,7 +33,13 @@ public sealed class RayFileData
         try { bytes = Convert.FromBase64String(contentBase64); }
         catch (FormatException e) { throw new InvalidDataException("光线文件编码无效。", e); }
         if (bytes.Length > MaximumBytes) throw new InvalidDataException("光线文件超过读取限额。");
-        _rows = bytes.AsSpan().Contains((byte)0) ? Binary(bytes) : Text(bytes);
+        if (bytes.AsSpan().Contains((byte)0))
+        {
+            _rows = Binary(bytes);
+            var wave = BinaryPrimitives.ReadSingleLittleEndian(bytes.AsSpan(116));
+            if (float.IsFinite(wave) && wave > 0) HeaderWavelengthNanometers = wave * 1000d;
+        }
+        else _rows = Text(bytes);
         MeanFlux = _rows.Sum(r => r.Flux) / _rows.Length;
         if (!(MeanFlux > 0) || !double.IsFinite(MeanFlux)) throw new InvalidDataException("光线文件总通量无效。");
     }

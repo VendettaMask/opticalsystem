@@ -29,11 +29,11 @@ public sealed class NonSequentialSlideEditorTests
             try
             {
                 window.Show();editor.SelectObjects([mask.Id]);Dispatcher.UIThread.RunJobs();window.UpdateLayout();
-                foreach(var expander in editor.GetVisualDescendants().OfType<Expander>())expander.IsExpanded=true;
+                foreach(var expander in editor.OpenPropertyControls().OfType<Expander>())expander.IsExpanded=true;
                 window.UpdateLayout();
-                editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-width").Text="12.2";
-                editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-scatterSigmaP1").Text="0.19";
-                editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-width").Text="12.2";
+                editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-scatterSigmaP1").Text="0.19";
+                editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Dto.NonSequentialObjectRowDto Current()=>app.NonSequential.GetDocument().Objects.Single(o=>o.Id==mask.Id);
                 Assert.Equal(12.2,Assert.IsType<Dto.PlaneRectangleParameters>(Current().Parameters).WidthMillimeters);
                 Assert.Equal(.19,Current().Parameters.GaussianScattering!.Faces.Single().SigmaP);

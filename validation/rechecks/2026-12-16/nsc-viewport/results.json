@@ -1,0 +1,134 @@
+{
+  "configuration": "Release",
+  "platform": "Windows, Avalonia Headless, Skia",
+  "finished": "2026-12-16T10:16:23.4572921+08:00",
+  "testCount": 25,
+  "tests": [
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ChangedSceneCancelsPendingPreviewAndPublishesReplacement(import: False)",
+      "outcome": "Passed",
+      "duration": "00:00:02.3168698"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ChangedSceneCancelsPendingPreviewAndPublishesReplacement(import: True)",
+      "outcome": "Passed",
+      "duration": "00:00:02.2015227"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.DisposingEditorCancelsPendingPreview",
+      "outcome": "Passed",
+      "duration": "00:00:00.1614813"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis(colorFringes: False, layoutRayCount: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:02.6659654"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis(colorFringes: True, layoutRayCount: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:03.2646759"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis(colorFringes: True, layoutRayCount: 250)",
+      "outcome": "Passed",
+      "duration": "00:00:03.2901237"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ReturningToModelAndShowingRaysRefreshesChangedSource",
+      "outcome": "Passed",
+      "duration": "00:00:03.4212557"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Dark\", language: \"ja-JP\", width: 1090, scale: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:10.2539523"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Isekai\", language: \"en-US\", width: 860, scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:13.6204539"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Light\", language: \"zh-CN\", width: 1540, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:05.2064484"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Lumen\", language: \"en-US\", width: 1350, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:04.4496443"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Pixel\", language: \"zh-CN\", width: 1140, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:24.2878675"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.AnnotationLabelsUseAdditionalLanesOnlyWhenTheyOverlap",
+      "outcome": "Passed",
+      "duration": "00:00:00.0117901"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.AnnotationPaddingRemainsBoundedInShortViews",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003124"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.ContourBuilderInterpolatesLevelAcrossGridCells",
+      "outcome": "Passed",
+      "duration": "00:00:00.0274829"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.CrowdedCardinalAnnotationsReserveIndependentTopAndBottomBands",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001265"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.CutawayClipsEveryRaySegmentToTheRetainedHalfSpace",
+      "outcome": "Passed",
+      "duration": "00:00:00.0105544"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.DrawingPreviewZoomButtonsAndResetUpdateZoom",
+      "outcome": "Passed",
+      "duration": "00:00:00.0064241"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.GaussianRayBrightnessUsesRelativeIntensity",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001707"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.PsfSurfaceViewRotatesZoomsPansAndResets",
+      "outcome": "Passed",
+      "duration": "00:00:00.0421360"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.SceneViewportMovesAxisAndContentTogether",
+      "outcome": "Passed",
+      "duration": "00:00:00.0068696"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.SceneViewportZoomKeepsPointerAnchorStable",
+      "outcome": "Passed",
+      "duration": "00:00:00.0024741"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.SolidRenderingKeepsCurvedSurfaceTessellation",
+      "outcome": "Passed",
+      "duration": "00:00:00.0074549"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.SplitBranchLayoutRemainsLegibleWithoutChangingSequentialBrightness",
+      "outcome": "Passed",
+      "duration": "00:00:00.0108192"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ViewerInteractionTests.WavefrontSurfaceAcceptsCircularPupilGridWithMissingCorners",
+      "outcome": "Passed",
+      "duration": "00:00:00.3595072"
+    }
+  ],
+  "lightImageSHA256": "FC6143C1BF5A83A09F71B1617078C3365BC63FEC74409510DDC1E5E5E0B24855"
+}

@@ -25,6 +25,7 @@ public static class LabOutput
             }),
             InsertionOrder=m.InsertionOrder.Select(k=>new { From=k<m.FrontCount?Loading.Front:Loading.Rear,Group=m.Mounts[k] }),
             m.Gaps,m.Diaphragms,m.BaffleReferenceRays,
+            m.IrisChecks,m.IrisFitIssue,m.FlareReferenceRays,m.FlareRelief,m.FlareIssue,
             Parts=m.Parts.Select(p=>new {p.Id,p.Support,Meridian=p.Profile.Select(v=>new {v.Z,v.R})}),
             m.ScanIssue,DirectChecks=checks
         },options);

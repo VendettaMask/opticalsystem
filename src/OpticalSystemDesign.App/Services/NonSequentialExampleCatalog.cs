@@ -7,7 +7,7 @@ internal sealed record NonSequentialExample(string RelativePath, string Sha256)
     public string Category => RelativePath[..RelativePath.IndexOf('/')];
     public string Name => Path.GetFileNameWithoutExtension(RelativePath);
     public string ActionId => "example-nsc-" + RelativePath;
-    public string FilePath => Path.Combine(AppContext.BaseDirectory, "Examples", "NonSequential",
+    public string FilePath => Path.Combine(ExampleDirectories.NonSequential,
         RelativePath.Replace('/', Path.DirectorySeparatorChar));
 }
 

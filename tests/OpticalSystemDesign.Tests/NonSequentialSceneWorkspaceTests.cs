@@ -171,13 +171,19 @@ public sealed class NonSequentialSceneWorkspaceTests
                 Assert.True(Math.Max(fitted.Width / model.Bounds.Width, fitted.Height / model.Bounds.Height) > .65,
                     "The fitted model should occupy the viewport rather than remain a small thumbnail.");
                 Assert.Single(panel.GetVisualDescendants().OfType<Button>(), b => b.Name == "nsc-primary-trace");
-                foreach (var editor in panel.GetVisualDescendants().OfType<TextBox>().Where(t => t.Name?.StartsWith("nsc-field-") == true))
+                Assert.DoesNotContain(panel.GetVisualDescendants().OfType<Control>(), c => c.Name == "nsc-object-inspector");
+                var properties = Assert.IsAssignableFrom<Window>(panel.OpenObjectProperties()); Tick(properties);
+                var editors = properties.GetVisualDescendants().OfType<TextBox>().Where(t => t.Name?.StartsWith("nsc-field-") == true).ToArray();
+                Assert.NotEmpty(editors);
+                foreach (var editor in editors)
                 {
-                    var origin = editor.TranslatePoint(default, panel)!.Value;
-                    Assert.InRange(origin.X, 0, panel.Bounds.Width);
-                    Assert.InRange(origin.X + editor.Bounds.Width, 0, panel.Bounds.Width);
+                    var origin = editor.TranslatePoint(default, properties)!.Value;
+                    Assert.InRange(origin.X, 0, properties.Bounds.Width);
+                    Assert.InRange(origin.X + editor.Bounds.Width, 0, properties.Bounds.Width);
                     Assert.True(editor.Bounds.Width >= 36, "Property editors must retain a usable width.");
                 }
+                Capture(properties, theme + "-properties", scale);
+                properties.Close(); Tick(window);
                 Capture(window, theme + "-workspace", scale);
                 var settings = panel.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "nsc-view-settings");
                 var settingsFlyout = Assert.IsType<Flyout>(settings.Flyout); settingsFlyout.ShowAt(settings); Tick(window);
@@ -213,9 +219,14 @@ public sealed class NonSequentialSceneWorkspaceTests
                     Tick(window); Assert.Equal(433, app.NonSequential.GetDocument().Objects.Count);
                     Assert.True(app.Documents.Undo()); Tick(window); Assert.Equal(original, app.NonSequential.GetDesignSceneIdentity());
                 }
-                // A file switch clears old selection, isolation and old geometry before the new scene publishes.
-                app.Documents.NewBlank(); Tick(window); await panel.SceneRefresh; Tick(window);
-                Assert.Empty(panel.SelectedObjectIds); Assert.Empty(model.Scene!.ThreeDimensional!.Surfaces);
+                // Restoring a workspace can retire the old dock and its controls. Check the live editor.
+                app.Documents.NewBlank(); Tick(window);
+                var blank = window.GetVisualDescendants().OfType<NonSequentialObjectEditorPanel>().Single();
+                await blank.SceneRefresh; Tick(window);
+                var blankModel = blank.GetVisualDescendants().OfType<OpticSceneControl>().Single();
+                Assert.Empty(blank.SelectedObjectIds);
+                Assert.Empty(blankModel.Scene!.ThreeDimensional!.Surfaces);
+                Assert.True(blank.GetVisualDescendants().OfType<Border>().Single(b => b.Name == "nsc-empty-scene").IsEffectivelyVisible);
             }
             finally { window.Close(); ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light"); UiLocalization.Apply(previous); }
         }, CancellationToken.None);
@@ -236,7 +247,7 @@ public sealed class NonSequentialSceneWorkspaceTests
             try
             {
                 window.Show(); await panel.SceneRefresh; Tick(window); panel.SelectObjects([a, b]); Tick(window);
-                T Find<T>(string name) where T : Control => panel.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
+                T Find<T>(string name) where T : Control => panel.OpenPropertyControls().OfType<T>().Single(c => c.Name == name);
                 var x = Find<TextBox>("nsc-batch-x"); Assert.Equal("", x.Text); Assert.Equal(UiLocalization.Text("多个值"), x.PlaceholderText);
                 Find<TextBox>("nsc-batch-y").Text = "7"; Tick(window);
                 Find<Button>("nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(window);
@@ -252,7 +263,7 @@ public sealed class NonSequentialSceneWorkspaceTests
                 panel.SelectObjects([a, b]); var folder = panel.AddFolder("User optics"); panel.MoveToFolder([a, b], folder);
                 panel.SaveSelection("Pair"); Tick(window);
                 Assert.Equal(identity, app.NonSequential.GetDesignSceneIdentity()); Assert.Equal(2, app.NonSequential.GetDocument().Organization!.SelectionSets.Single().ObjectIds.Count);
-                var tree = Find<TreeView>("nsc-tree");
+                var tree = panel.GetVisualDescendants().OfType<TreeView>().Single(t => t.Name == "nsc-tree");
                 tree.SelectedItem = tree.GetVisualDescendants().OfType<TreeViewItem>().Single(i => AutomationProperties.GetAutomationId(i) == "nsc-node-folder-" + folder);
                 Tick(window); Assert.Equal(2, panel.SelectedObjectIds.Count);
                 var set = app.NonSequential.GetDocument().Organization!.SelectionSets.Single();

@@ -8,13 +8,15 @@ using OpticalSystemDesign.Core.Services;
 namespace OpticalSystemDesign.StrayLight;
 
 public enum Finish { Bare, Black, Matte, Mirror }
-public enum PartKind { Barrel, Spacer, Retainer, Sleeve, Hood, Baffle, RearRetainer, Diaphragm, GapBaffle, StopRetainer }
+public enum PartKind { Barrel, Spacer, Retainer, Sleeve, Hood, Baffle, RearRetainer, Diaphragm, GapBaffle, StopRetainer, Iris }
 public enum Loading { Auto, Front, Rear, Both }
+public enum StopStyle { Original, FixedFlare, Iris }
 public sealed record HousingSettings(double Wall = 2, double Clearance = .025, double Margin = .1,
     double Hood = 0, int Baffles = 2, double Reflectance = .04, Finish Finish = Finish.Matte,
     double? FieldDegrees = null, int Pixels = 96, double RingWidth = 1.5, double MountLand = .35,
     Loading Loading = Loading.Auto, bool FitUnmasked = false,
-    double MinimumEdge = .2, double MinimumWeb = .2, double DiaphragmThickness = .2, bool GapBaffles = false);
+    double MinimumEdge = .2, double MinimumWeb = .2, double DiaphragmThickness = .2, bool GapBaffles = false,
+    StopStyle StopStyle = StopStyle.Original, double IrisPercent = 100);
 
 /// <summary>Closed counterclockwise meridian of a solid of revolution in lens coordinates.</summary>
 public sealed record HousingPart(PartKind Kind, int Number, IReadOnlyList<(double Z, double R)> Profile,
@@ -42,6 +44,11 @@ public sealed class Housing
     public int FrontCount { get; }
     public int BundleRays { get; }
     public int BaffleReferenceRays { get; }
+    public IReadOnlyList<IrisCheck> IrisChecks { get; }=[];
+    public string? IrisFitIssue { get; }
+    public int FlareReferenceRays { get; }
+    public double FlareRelief { get; }
+    public string? FlareIssue { get; }
     public int OutsideStop { get; }
     public int MissingBundles { get; }
     public bool BundleComplete=>BundleRays>0 && MissingBundles==0 && BundleIssue==null;
@@ -73,11 +80,14 @@ public sealed class Housing
     private Housing(Optic lens,HousingSettings settings,ImagingBundle? existingBundle)
     {
         Settings=settings;
+        if(settings.StopStyle==StopStyle.Iris && settings.IrisPercent is not (>0 and <=100))
+            throw new ArgumentException("开口直径占全开的比例必须大于 0 且不超过 100%。");
         if (!(settings.Wall is >= .3 and <= 1000 && settings.Clearance is > 0 and <= 100
             && settings.Margin is >= 0 and <= 100 && settings.Hood is >= 0 and <= 10000
             && settings.MountLand is >= 0 and <= 100 && settings.Baffles is >= 0 and <= 32
             && settings.MinimumEdge is >0 and <=100 && settings.MinimumWeb is >0 and <=100
             && settings.DiaphragmThickness is >=.01 and <=100
+            && Enum.IsDefined(settings.StopStyle)
             && settings.Reflectance is >= 0 and <= 1 && settings.RingWidth is >= .1 and <= 100
             && settings.Pixels is >= 8 and <= 512 && Enum.IsDefined(settings.Finish) && Enum.IsDefined(settings.Loading)
             && (settings.FieldDegrees==null || settings.FieldDegrees is >=0 and <89)))
@@ -88,8 +98,6 @@ public sealed class Housing
         if(input.Apodization is Core.Apodization.ZemaxApodization {Type:Core.Apodization.ZemaxApodizationType.Uniform})
             input.Apodization=new Core.Apodization.UniformApodization();
         var bundle=existingBundle??new ImagingBundle(input);
-        BundleRays=bundle.Count;OutsideStop=bundle.OutsideStop;MissingBundles=bundle.MissingBundles;BundleIssue=bundle.Diagnostic;
-        RayRadii=Array.AsReadOnly(bundle.SurfaceRadii);
         var field=settings.FieldDegrees ?? (input.FieldDefinition==FieldDefinitionKind.Angle
             ? input.Fields.Select(f=>Math.Max(Math.Abs(f.X),Math.Abs(f.Y))>=89 ? double.NaN :
                 Math.Atan(Math.Sqrt(Math.Pow(Math.Tan(f.X*Math.PI/180),2)+Math.Pow(Math.Tan(f.Y*Math.PI/180),2)))*180/Math.PI)
@@ -100,22 +108,65 @@ public sealed class Housing
         HalfField=FieldResolved?field:double.NaN;
         double slopeField=FieldResolved?field:0;
         var bare=settings.Finish==Finish.Bare;
-        if(settings.GapBaffles && !bare && BundleComplete)
+        if(settings.GapBaffles && !bare && bundle.Count>0 && bundle.MissingBundles==0 && bundle.Diagnostic==null)
         {
-            var baseline=new Housing(lens,settings with {GapBaffles=false},bundle);
+            var baseline=new Housing(lens,settings with {GapBaffles=false,IrisPercent=100},bundle);
             if(baseline.ScanIssue==null && baseline.Mounts.Count>1)
                 ExternalScan.SampleMountedRays(baseline,bundle);
             BaffleReferenceRays=bundle.MountedCount;
         }
         var candidate=Fit(input,settings,bundle,slopeField);
+        if(existingBundle==null && candidate.Design?.Stops.SingleOrDefault(d=>d.Style==StopStyle.Iris) is {} open)
+        {
+            var sweep=new IrisSweep(input,open,bundle,settings.IrisPercent);
+            try
+            {
+                var common=Fit(input,settings,sweep.Envelope,slopeField);
+                var checks=sweep.Check(common.Section,common.Design!);
+                // Never trade a previously clear opening for a smaller total
+                // count at another one. Keep the best feasible full-open fit
+                // and report any remaining conflicts when the union won't fit.
+                if(checks.Any(c=>c.Blocked!=0 || !c.Complete))
+                {
+                    var prior=sweep.Check(candidate.Section,candidate.Design);
+                    if(checks.Zip(prior).Any(p=>p.First.DiameterPercent%5==0 &&
+                        (p.First.Blocked>p.Second.Blocked || !p.First.Complete && p.Second.Complete)))
+                    {
+                        common=candidate;
+                        checks=prior;
+                    }
+                }
+                candidate=common;
+                IrisChecks=Array.AsReadOnly(checks);
+            }
+            catch(Exception ex) when(IsDesignConstraint(ex))
+            {
+                IrisFitIssue=ex.Message;
+                IrisChecks=Array.AsReadOnly(sweep.Check(candidate.Section,candidate.Design!));
+            }
+            bundle=sweep.Active;
+        }
         Lens=candidate.Lens; Section=candidate.Section; Refit=candidate.Refit;
         SensorZ=Section.SensorZ;SensorWidth=2*Lens.SurfaceGroup.Items[^1].SemiDiameter;
         Parts=candidate.Design?.Parts??[]; Mounts=candidate.Design?.Mounts??[];
-        Diaphragms=Diaphragm.Collect(Section,candidate.Design?.Stops??[],bundle);
+        BlockedRays=IrisChecks.FirstOrDefault(c=>c.DiameterPercent==settings.IrisPercent)?.Blocked??candidate.Blocked;
+        var stops=candidate.Design?.Stops??[];
+        // Closing the iris moves only the inner edge of the equivalent leaf pack.
+        if(stops.SingleOrDefault(d=>d.Style==StopStyle.Iris) is {} iris && settings.IrisPercent<100)
+        {
+            int index=iris.Surface!.Value;
+            double maximum=iris.Radius!.Value, radius=maximum*settings.IrisPercent/100;
+            Section.SetIris(Lens,index,radius);
+            Parts=IrisSweep.At(Parts,iris,settings.IrisPercent);
+            stops=stops.Select(d=>d==iris?d with {Radius=radius}:d).ToArray();
+            SectionCheck.Verify(Section,Parts);
+        }
+        BundleRays=bundle.Count;OutsideStop=bundle.OutsideStop;MissingBundles=bundle.MissingBundles;BundleIssue=bundle.Diagnostic;
+        RayRadii=Array.AsReadOnly(bundle.SurfaceRadii);
+        Diaphragms=Diaphragm.Collect(Section,stops,bundle);
         if(settings.GapBaffles && !bare && Diaphragms.All(d=>d.Role!=ApertureRole.GapBaffle))
             throw new NotSupportedException("没有可增设挡光环的空闲组间位置。");
         FrontCount=candidate.Design?.FrontCount??0;
-        BlockedRays=candidate.Blocked;
         var causes=new Dictionary<string,int>();
         if(BlockedRays>0) bundle.Blocked(Parts,Section,causes);
         Obstructions=causes;
@@ -127,40 +178,85 @@ public sealed class Housing
         try
         {
             if(!FieldResolved) throw new NotSupportedException("无法确定外光扫描角域，请输入有效半视场。");
-            if(Section.HasLands) throw new NotSupportedException("镜片使用平面安装边，当前非序列模型无法表达该边缘。");
-            var original=SequentialOpticalAssemblyConverter.Convert(Lens);
+            var original=Section.HasLands
+                ? SequentialOpticalAssemblyConverter.ConvertMounted(Lens,Section.Interfaces
+                    .Where(f=>f.Profile is {} p && p.CapRadius<p.Radius)
+                    .ToDictionary(f=>f.SourceSurfaceNumber,f=>f.Profile!.CapRadius))
+                : SequentialOpticalAssemblyConverter.Convert(Lens);
             var optical=original.Objects[0];
             var detector=original.Objects[1];
             var port=(DetectorRectangleParameters)detector.Parameters;
             detector=detector with {Parameters=port with { PixelsX=settings.Pixels, PixelsY=settings.Pixels }};
             var frame=optical.LocalCoordinateSystem;
-            var objects=new List<NonSequentialObjectDefinition>{optical,detector};
-            foreach (var piece in Parts)
+            NonSequentialDocument Assemble(IReadOnlyList<HousingPart> pieces)
             {
-                ComputationCancellation.ThrowIfCancellationRequested();
-                var profile=piece.Profile;
-                for (int j=0;j<profile.Count-1;j++)
+                surfaces.Clear();
+                var objects=new List<NonSequentialObjectDefinition>{optical,detector};
+                foreach (var piece in pieces)
                 {
-                    var p=profile[j]; var q=profile[j+1];
-                    var shape = new ConeShellParameters(p.Z,p.R,q.Z,q.R,settings.Finish == Finish.Mirror
-                        ? NonSequentialSurfaceBehavior.Reflective : NonSequentialSurfaceBehavior.Absorbing);
-                    var id=Guid.NewGuid();
-                    objects.Add(new(id, $"{piece.Id} / {j+1}", NonSequentialObjectKind.ConeShell, true,true,
-                        frame,null,null,shape, settings.Finish == Finish.Matte && settings.Reflectance > 0
-                            ? new NonSequentialSurfaceBsdf(NonSequentialBsdfKind.LambertianReflection,settings.Reflectance) : null));
-                    surfaces.Add(id,piece);
+                    ComputationCancellation.ThrowIfCancellationRequested();
+                    var profile=piece.Profile;
+                    for (int j=0;j<profile.Count-1;j++)
+                    {
+                        var p=profile[j]; var q=profile[j+1];
+                        var shape = new ConeShellParameters(p.Z,p.R,q.Z,q.R,settings.Finish == Finish.Mirror
+                            ? NonSequentialSurfaceBehavior.Reflective : NonSequentialSurfaceBehavior.Absorbing);
+                        var id=Guid.NewGuid();
+                        objects.Add(new(id, $"{piece.Id} / {j+1}", NonSequentialObjectKind.ConeShell, true,true,
+                            frame,null,null,shape, settings.Finish == Finish.Matte && settings.Reflectance > 0
+                                ? new NonSequentialSurfaceBsdf(NonSequentialBsdfKind.LambertianReflection,settings.Reflectance) : null));
+                        surfaces.Add(id,piece);
+                    }
                 }
+                return new(original.Name,original.Wavelengths,objects,original.AmbientMaterial,original.TraceSettings);
             }
-            _scene=new(original.Name,original.Wavelengths,objects,original.AmbientMaterial,original.TraceSettings);
+
+            if(existingBundle==null && stops.SingleOrDefault(d=>d.Style==StopStyle.FixedFlare) is {} flare)
+            {
+                // Measure the direct bundle with the entire barrel removed.
+                // Reject a relief that cannot pass the same mounted-power check.
+                _scene=Assemble([]);
+                try
+                {
+                    foreach(var option in StopBuilder.ReliefOptions(this,flare))
+                    {
+                        FlareReferenceRays=option.Rays;
+                        if(option.Relief==0) break;
+                        try
+                        {
+                            SectionCheck.Verify(Section,option.Parts);
+                            SectionCheck.VerifySeats(Section,option.Parts,Mounts);
+                            _scene=Assemble(option.Parts);
+                            var checks=ExternalScan.CheckClearance(this,2048);
+                            if(checks.Any(c=>c.Loss is null or >1e-8))
+                            {
+                                FlareIssue="扩口试算未通过直达光校核，已保留原剖面。";
+                                continue;
+                            }
+                            Parts=option.Parts;
+                            FlareRelief=option.Relief;
+                            FlareIssue=null;
+                            causes.Clear();
+                            BlockedRays=bundle.Blocked(Parts,Section,causes);
+                            break;
+                        }
+                        catch(Exception ex) when(IsProbeFailure(ex)) {FlareIssue=ex.Message;}
+                    }
+                }
+                catch(Exception ex) when(IsProbeFailure(ex)) {FlareIssue=ex.Message;}
+            }
+            if(FlareRelief==0) _scene=Assemble(Parts);
         }
         catch(Exception ex) when(!bare && IsDesignConstraint(ex))
         {
+            _scene=null;
             surfaces.Clear();
             ScanIssue=ex.Message;
         }
     }
 
     private static bool IsDesignConstraint(Exception ex)=>ex is NotSupportedException or InvalidDataException or ArgumentException;
+    private static bool IsProbeFailure(Exception ex)=>IsDesignConstraint(ex) || ex is InvalidOperationException or ArithmeticException;
     private sealed record Candidate(Optic Lens,LensSection Section,BarrelDesign? Design,bool Refit,int Blocked);
 
     private static Candidate Fit(Optic input,HousingSettings settings,ImagingBundle bundle,double field)
@@ -180,12 +276,16 @@ public sealed class Housing
             try{section=new(lens,settings,bundle,flat,refit);}
             catch(Exception ex) when(IsDesignConstraint(ex)){firstError??=ex;lastError=ex;continue;}
             if(bare) return new(lens,section,null,false,0);
+            if(settings.StopStyle==StopStyle.Iris && !section.Interfaces.Any(f=>f.IsStop && f.Profile==null))
+                throw new NotSupportedException("可变光圈需要有足够安装空间的组间独立光阑。");
             Candidate? best=null;
             foreach(int split in BarrelDesign.Orders(section,settings))
             {
                 try
                 {
                     var design=BarrelDesign.Build(section,settings,field,bundle,split);
+                    if(settings.StopStyle==StopStyle.Iris && design.Stops.All(d=>d.Style!=StopStyle.Iris))
+                        throw new NotSupportedException("可变光圈需要有足够安装空间的组间独立光阑。");
                     SectionCheck.Verify(section,design.Parts);
                     SectionCheck.VerifySeats(section,design.Parts,design.Mounts);
                     int blocked=bundle.Blocked(design.Parts,section);

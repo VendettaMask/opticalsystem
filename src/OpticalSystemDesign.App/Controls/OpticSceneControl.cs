@@ -186,6 +186,9 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         return _glassColors.TryGetValue(material.Trim(), out var color) ? color : null;
     }
 
+    // Allow close inspection of small parts in a large assembly. The mesh projection
+    // and picking matrices use single precision, so keep a finite upper bound.
+    private const double Maximum3DZoom = 10_000;
     private readonly SceneViewport _viewport = new();
     private OpticSceneViewMode _viewMode;
     private OpticSceneRenderMode _renderMode = OpticSceneRenderMode.Wireframe;
@@ -193,6 +196,9 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
     private double _pitch = 0.38;
     private bool _dragging;
     private bool _rotating;
+    private MouseButton _dragButton;
+    internal bool AllowAlternatePan { get; init; }
+    internal bool PanWithLeftButton { get; set; }
     private Point _lastPointer;
     private bool _showRays = true;
     private bool _cutawayEnabled;
@@ -301,6 +307,8 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
             if (_viewMode != value)
             {
                 _viewMode = value;
+                _viewport.SetMaximumZoom(value == OpticSceneViewMode.ThreeDimensional
+                    ? Maximum3DZoom : SceneViewport.DefaultMaximumZoom);
                 InvalidateVisual();
             }
         }
@@ -565,15 +573,21 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
+        if (_dragging) return;
         var point = e.GetCurrentPoint(this);
-        if (!point.Properties.IsLeftButtonPressed)
+        _dragButton = point.Properties.PointerUpdateKind switch
         {
-            return;
-        }
+            PointerUpdateKind.LeftButtonPressed => MouseButton.Left,
+            PointerUpdateKind.MiddleButtonPressed when AllowAlternatePan => MouseButton.Middle,
+            PointerUpdateKind.RightButtonPressed when AllowAlternatePan => MouseButton.Right,
+            _ => MouseButton.None
+        };
+        if (_dragButton == MouseButton.None) return;
 
         Focus();
         _dragging = true;
-        _rotating = ViewMode == OpticSceneViewMode.ThreeDimensional
+        _rotating = ViewMode == OpticSceneViewMode.ThreeDimensional && _dragButton == MouseButton.Left
+            && !PanWithLeftButton
             && !e.KeyModifiers.HasFlag(KeyModifiers.Shift);
         _lastPointer = point.Position;
         _objectPress = point.Position;
@@ -612,16 +626,25 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
-        if (!_dragging)
+        if (!_dragging || e.InitialPressMouseButton != _dragButton)
         {
             return;
         }
 
         _dragging = false;
-        if (!_objectDrag && ViewMode == OpticSceneViewMode.ThreeDimensional)
+        if (_dragButton == MouseButton.Left && !_objectDrag && ViewMode == OpticSceneViewMode.ThreeDimensional)
             PickObjectAt(e.GetPosition(this), e.KeyModifiers.HasFlag(KeyModifiers.Control));
+        var contextTarget = _dragButton == MouseButton.Right && !_objectDrag && ObjectContextRequested is not null
+            ? ObjectNumberAt(e.GetPosition(this)) : null;
         e.Pointer.Capture(null);
         e.Handled = true;
+        if (contextTarget is { } number) ObjectContextRequested?.Invoke(number);
+    }
+
+    protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
+    {
+        _dragging = false;
+        base.OnPointerCaptureLost(e);
     }
 
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)

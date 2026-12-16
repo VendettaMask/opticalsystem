@@ -43,6 +43,18 @@ public sealed class NonSequentialDesignArchiveTests
             using var input = zip.GetEntry("result.json")!.Open(); using var json = await JsonDocument.ParseAsync(input);
             Assert.DoesNotContain("Candidate", json.RootElement.GetRawText()); // Scene and assets have one authoritative copy.
         }
+        var legacy = files.Path("combined-identity.zip");
+        var combined = NonSequentialSceneHasher.CombinedIdentity(doc, optic.Materials);
+        Assert.NotEqual(plan.SourceSceneSha256, combined);
+        await NonSequentialDesignArchiveStore.SaveAsync(legacy, new([optic], 0, NonSequentialDocument: doc), optic.Materials,
+            plan with { SourceSceneSha256 = combined },
+            tolerancing ? NonSequentialDesignRunKind.Tolerance : NonSequentialDesignRunKind.Optimization,
+            optimization is null ? null : optimization with { SourceSceneSha256 = combined },
+            tolerance is null ? null : tolerance with { SourceSceneSha256 = combined });
+        var previous = await NonSequentialDesignArchiveStore.ReplayAsync(legacy);
+        Assert.True(previous.MatchesRecorded);
+        Assert.Equal(combined, previous.Archive.Manifest.SourceSceneSha256);
+        Assert.Equal(plan.SourceSceneSha256, previous.Optimization?.SourceSceneSha256 ?? previous.Tolerance?.SourceSceneSha256);
         optic.Materials.Register(new ConstantIndexMaterial("Independent medium", 2)); optic.Materials.Register("custom alias", new ConstantIndexMaterial("wrong", 3));
         doc.Replace(source.Id, source with { LocalCoordinateSystem = new(new(.8, 0, 0)) });
         var replay = await NonSequentialDesignArchiveStore.ReplayAsync(path);

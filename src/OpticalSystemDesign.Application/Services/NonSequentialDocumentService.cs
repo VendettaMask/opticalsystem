@@ -11,6 +11,7 @@ using CoreMeshUnit = OpticalSystemDesign.Core.NonSequential.NonSequentialMeshUni
 using CoreObjectDefinition = OpticalSystemDesign.Core.NonSequential.NonSequentialObjectDefinition;
 using CoreObjectKind = OpticalSystemDesign.Core.NonSequential.NonSequentialObjectKind;
 using CoreObjectParameters = OpticalSystemDesign.Core.NonSequential.NonSequentialObjectParameters;
+using CorePrism = OpticalSystemDesign.Core.NonSequential.NonSequentialPrism;
 using CorePlaneRectangleParameters = OpticalSystemDesign.Core.NonSequential.PlaneRectangleParameters;
 using CoreSourceEllipseParameters = OpticalSystemDesign.Core.NonSequential.SourceEllipseParameters;
 using CoreSourceGaussianParameters = OpticalSystemDesign.Core.NonSequential.SourceGaussianParameters;
@@ -112,6 +113,20 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             document.Insert(insertionIndex ?? document.Objects.Count, item);
             ValidateMaterials(document);
             Runtime.ReplaceNonSequentialDocument(document, $"已添加非序列对象“{item.Name}”。");
+            return item.Id;
+        });
+
+    public Guid AddPrism(CorePrism design, string material, double z = 0, int? insertionIndex = null) =>
+        MutateTransactional(WorkspaceChangeCategory.NonSequential, () =>
+        {
+            var document = Runtime.CurrentNonSequentialDocument.Clone();
+            var assetId = document.AddMeshAsset(design.BuildAsset());
+            var item = new CoreObjectDefinition(Guid.NewGuid(), "棱镜", CoreObjectKind.Mesh, true, true,
+                new CoordinateSystem(new(0, 0, z), 0, 0, 0), null, null,
+                new CoreMeshObjectParameters(assetId, CoreSurfaceBehavior.Refractive, material));
+            document.Insert(insertionIndex ?? document.Objects.Count, item);
+            ValidateMaterials(document);
+            Runtime.ReplaceNonSequentialDocument(document, "已添加棱镜。");
             return item.Id;
         });
 
@@ -222,9 +237,20 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             {
                 var existing = document.FindObject(update.Id);
                 var coreKind = ToCore(update.Kind);
-                var parameters = existing.Kind == coreKind
-                    ? ToCore(update.Parameters)
-                    : CoreObjectDefinition.DefaultParameters(coreKind);
+                // The editor shows effective origin and direction for rays with implicit
+                // defaults. Preserve the original representation on display-only edits.
+                var parameters = existing.Kind != coreKind ? CoreObjectDefinition.DefaultParameters(coreKind)
+                    : existing.Parameters is CoreSourceRayParameters && update.Parameters == ToDto(existing.Parameters)
+                        ? existing.Parameters
+                        : ToCore(update.Parameters);
+                if (parameters is CoreMeshObjectParameters mesh && update.Parameters is MeshObjectParameters { Prism: { } prism })
+                {
+                    if (existing.Parameters is not CoreMeshObjectParameters original || original.MeshAssetId != mesh.MeshAssetId ||
+                        CorePrism.FromAsset(document.FindMeshAsset(mesh.MeshAssetId)) is not { } current)
+                        throw new InvalidOperationException("棱镜几何已更改，请重新打开对象属性。");
+                    if (current != prism)
+                        parameters = mesh with { MeshAssetId = document.AddMeshAsset(prism.BuildAsset()) };
+                }
                 return new CoreObjectDefinition(
                     existing.Id,
                     update.Name,
@@ -407,7 +433,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             : item.Parameters is CoreStandardLensParameters lens ? document.ResolveLensMaterial(lens)
             : MaterialNames(item).FirstOrDefault() ?? string.Empty,
         ToDto(item.Parameters, document),
-        Summary(item.Parameters) + (item.SurfaceBsdf is { } bsdf ? bsdf.MeasuredData is { } d ? $" · BSDF {d.Name}" : $" · Lambertian ρ={bsdf.Reflectance:G5}" : ""),
+        Summary(item.Parameters, document) + (item.SurfaceBsdf is { } bsdf ? bsdf.MeasuredData is { } d ? $" · BSDF {d.Name}" : $" · Lambertian ρ={bsdf.Reflectance:G5}" : ""),
         NonSequentialBsdfMapper.ToDto(item.SurfaceBsdf), item.DisplayOpacity, item.LocalCoordinateSystem.IntrinsicXyz, item.DrawLocalAxes);
 
     private static OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBsdf? ToCore(NonSequentialSurfaceBsdf? bsdf) =>
@@ -415,17 +441,13 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
 
     private static string Role(CoreObjectKind kind) => kind switch
     {
-        CoreObjectKind.SourceRay or CoreObjectKind.SourcePoint or CoreObjectKind.SourceFile
-            or CoreObjectKind.SourceRectangle or CoreObjectKind.SourceGaussian
-            or CoreObjectKind.SourceDiode or CoreObjectKind.SourceFilament or CoreObjectKind.SourceEllipse or CoreObjectKind.SourceTwoAngle or CoreObjectKind.SourceRadial
-            or CoreObjectKind.SourceVolumeRectangle or CoreObjectKind.SourceVolumeEllipse
-            or CoreObjectKind.SourceVolumeCylinder => "光源",
+        _ when ToDto(kind).IsSource() => "光源",
         CoreObjectKind.DetectorRectangle or CoreObjectKind.DetectorVolume => "探测器",
         CoreObjectKind.Null => "坐标参考",
         _ => "几何对象"
     };
 
-    private static string Summary(CoreObjectParameters parameters) => parameters switch
+    private static string Summary(CoreObjectParameters parameters, CoreDocument document) => parameters switch
     {
         Core.NonSequential.DetectorVolumeParameters volume => $"{volume.PixelsX} × {volume.PixelsY} × {volume.PixelsZ}",
         Core.NonSequential.FreeformZParameters profile => $"Z 0–{profile.Points[^1].Z:G6} mm · {profile.Points.Count} × (Z, R)",
@@ -445,6 +467,9 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         Core.NonSequential.OpticalAssemblyParameters group => $"{group.Interfaces.Count} 个原始界面 · 独立口径/介质/镀膜" + (group.HasExtendedSurfaces ? " · 非球面/独立坐标" : ""),
         CoreStandardLensParameters lens => $"CT {lens.CenterThicknessMillimeters:0.###}，SD {lens.SemiDiameterMillimeters:0.###} mm",
         CoreMeshObjectParameters { StepDisplay: { } step } => $"STEP × {step.Scale:G8}",
+        CoreMeshObjectParameters mesh when CorePrism.FromAsset(document.FindMeshAsset(mesh.MeshAssetId)) is { } prism =>
+            $"{prism.BaseWidth:G6} × {prism.Depth:G6} mm · {prism.LeftAngle:G6}° / {prism.RightAngle:G6}°" +
+            (prism.TopWidth > 0 ? $" · {prism.TopWidth:G6} mm" : ""),
         CoreMeshObjectParameters mesh => $"STL 资产 {mesh.MeshAssetId:N}，{mesh.Behavior}",
         CoreDetectorRectangleParameters { Polar: { } polar } detector => $"R {polar.RadiusMillimeters:0.###} mm，0–{polar.MaximumAngleDegrees:0.###}°，{detector.PixelsX} × {detector.PixelsY}",
         CoreDetectorRectangleParameters detector => $"{detector.WidthMillimeters:0.###} × {detector.HeightMillimeters:0.###} mm，{detector.PixelsX} × {detector.PixelsY}",
@@ -704,7 +729,11 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             asset.VertexCount,
             asset.TriangleCount,
             asset.IsClosed,
-            asset.Warnings ?? Array.Empty<string>()) { IdealCoatings = parameters.IdealCoatings, Gradient = parameters.Gradient, StepDisplay = parameters.StepDisplay };
+            asset.Warnings ?? Array.Empty<string>())
+        {
+            IdealCoatings = parameters.IdealCoatings, Gradient = parameters.Gradient, StepDisplay = parameters.StepDisplay,
+            Prism = CorePrism.FromAsset(asset)
+        };
 
     private sealed class CancellationTraceSink(
         OpticalSystemDesign.Core.NonSequential.INonSequentialTraceSink inner,

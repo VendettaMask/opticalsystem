@@ -38,6 +38,7 @@ internal sealed record ThemeDefinition(
         Chrome.AddResources(resources);
         AccentApplicator(resources);
         OperandRowColors.AddResources(resources, Palette.Surface);
+        SceneObjectColors.AddResources(resources, IsDarkLike);
 
         return resources;
     }

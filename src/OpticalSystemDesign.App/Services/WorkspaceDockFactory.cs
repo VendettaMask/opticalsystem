@@ -19,6 +19,8 @@ namespace OpticalSystemDesign.App.Services;
 
 public sealed partial class WorkspaceDockFactory : Factory
 {
+    internal Action? OpenDetectorViewer { get; init; }
+    internal Action? OpenFolderLocations { get; init; }
     public const string RootId = "workspace:root";
     public const string MainLayoutId = "workspace:main";
     public const string ToolDockId = "workspace:tools";
@@ -756,8 +758,8 @@ public sealed partial class WorkspaceDockFactory : Factory
             WorkspaceDocumentTypes.NonSequentialObjectEditor => new NonSequentialObjectEditorPanel(
                 _application.NonSequential,
                 _application.Events, _application.Visualization, _application.NonSequentialAnalysis, _application.Documents, _settings,
-                OpenNonSequentialSceneSettings),
-            WorkspaceDocumentTypes.NonSequentialSceneSettings => new NonSequentialModePanel(_application.NonSequential, _application.Events, _settings),
+                OpenNonSequentialSceneSettings, OpenDetectorViewer),
+            WorkspaceDocumentTypes.NonSequentialSceneSettings => new NonSequentialModePanel(_application.NonSequential, _application.Events, _settings, OpenFolderLocations),
             WorkspaceDocumentTypes.Viewer2D => new ViewerPanel(
                 _application.Visualization,
                 _application.Events,
@@ -775,7 +777,7 @@ public sealed partial class WorkspaceDockFactory : Factory
                 layoutSettings: ViewerSettings(descriptor)),
             WorkspaceDocumentTypes.NonSequentialDetectorViewer => new NonSequentialDetectorViewerPanel(
                 _application.NonSequential,
-                _application.NonSequentialAnalysis),
+                _application.NonSequentialAnalysis, _application.Documents),
             WorkspaceDocumentTypes.SolidModel => new ViewerPanel(
                 _application.Visualization,
                 _application.Events,
@@ -955,7 +957,7 @@ public sealed partial class WorkspaceDockFactory : Factory
             var nonSequentialPanel = new NonSequentialModePanel(
                 _application.NonSequential,
                 _application.Events,
-                _settings);
+                _settings, OpenFolderLocations);
             DisplayTypography.Apply(nonSequentialPanel);
             return nonSequentialPanel;
         }
@@ -964,7 +966,7 @@ public sealed partial class WorkspaceDockFactory : Factory
             _application.Prescription,
             _application.Materials,
             _application.Events,
-            _settings);
+            _settings, OpenFolderLocations);
         DisplayTypography.Apply(panel);
         return panel;
     }

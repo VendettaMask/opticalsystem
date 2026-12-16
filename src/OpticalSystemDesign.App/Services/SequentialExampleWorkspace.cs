@@ -5,7 +5,7 @@ namespace OpticalSystemDesign.App.Services;
 
 internal sealed record SequentialExampleWorkspace(string SourceSha256, ExampleWorkspacePane Layout)
 {
-    private static readonly string DirectoryPath = Path.Combine(AppContext.BaseDirectory, "Examples", "Sequential");
+    private static readonly string DirectoryPath = ExampleDirectories.Sequential;
     private static readonly Lazy<Dictionary<string, SequentialExampleWorkspace>> Catalog = new(Load);
 
     internal static SequentialExampleWorkspace? ForDocument(string? path)
@@ -56,9 +56,9 @@ internal sealed record ExampleWorkspaceWindow(string Kind, Guid? Id = null, stri
         if (Kind == "material-internal-transmission") settings["MaterialAnalysisKind"] = "InternalTransmission";
         if (Kind == "optical-drawing") settings["standard"] = "Iso10110";
         if (settings.TryGetValue("CoatingFile", out var coating))
-            settings["CoatingFile"] = Path.Combine(AppContext.BaseDirectory, "Examples", "Sequential", "Coatings", Path.GetFileName(coating));
+            settings["CoatingFile"] = Path.Combine(ExampleDirectories.Sequential, "Coatings", Path.GetFileName(coating));
         if (settings.TryGetValue("SourceFile", out var source))
-            settings["SourceFile"] = Path.Combine(AppContext.BaseDirectory, "Examples", "Sequential", "Images", Path.GetFileName(source));
+            settings["SourceFile"] = Path.Combine(ExampleDirectories.Sequential, "Images", Path.GetFileName(source));
         return new(key, type, Suffix is null ? caption : $"{caption} {Suffix}",
             type == WorkspaceDocumentTypes.Analysis ? Kind : null, Id, settings, IsExampleWindow: true);
     }

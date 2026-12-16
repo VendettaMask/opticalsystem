@@ -6,6 +6,8 @@ namespace OpticalSystemDesign.Core.NonSequential;
 /// <summary>Bounded, deterministic display selection. Never changes propagated rays, powers or the sink.</summary>
 public sealed class NonSequentialBranchDisplaySample
 {
+    public const int MaximumCapacity = 1_000_000;
+
     private readonly int _capacity;
     private readonly Dictionary<Guid,int> _sourceOrder;
     private readonly Dictionary<Key,Group> _groups=[];
@@ -18,7 +20,7 @@ public sealed class NonSequentialBranchDisplaySample
 
     public NonSequentialBranchDisplaySample(int capacity,IEnumerable<Guid> sourceOrder)
     {
-        if(capacity is <1 or >1_000_000)throw new ArgumentOutOfRangeException(nameof(capacity));
+        if(capacity is <1 or >MaximumCapacity)throw new ArgumentOutOfRangeException(nameof(capacity));
         ArgumentNullException.ThrowIfNull(sourceOrder);
         _capacity=capacity;_sourceOrder=sourceOrder.Distinct().Select((id,i)=>(id,i)).ToDictionary(p=>p.id,p=>p.i);
     }

@@ -110,6 +110,18 @@ public static class NonSequentialDesignArchiveStore
                 s.Trace ?? p.Settings, p.Compensators, s.CompensationTraceEvaluations, progress, cancellationToken);
         }
         var record = new NonSequentialDesignRecordedRun(optimization is null ? null : NonSequentialOptimizationRecord.From(optimization), tolerance);
+        // Load verified the archived digest against this scene, manifest and
+        // result. Compare using that same digest generation without changing
+        // the live result, numerical outputs, cost or optimizer diagnostics.
+        var replayIdentity = optimization?.SourceSceneSha256 ?? tolerance?.SourceSceneSha256;
+        if (info.Recorded != null && replayIdentity != p.SourceSceneSha256
+            && replayIdentity == NonSequentialSceneHasher.Compute(doc, loaded.Materials)
+            && p.SourceSceneSha256 == NonSequentialSceneHasher.CombinedIdentity(doc, loaded.Materials))
+        {
+            record = new(
+                record.Optimization is {} opt ? opt with { SourceSceneSha256 = p.SourceSceneSha256 } : null,
+                record.Tolerance is {} tol ? tol with { SourceSceneSha256 = p.SourceSceneSha256 } : null);
+        }
         var matches = info.Recorded is null ? (bool?)null : Encode(record).AsSpan().SequenceEqual(Encode(info.Recorded));
         return new(info, optimization, tolerance, matches);
     }
@@ -176,7 +188,7 @@ public static class NonSequentialDesignArchiveStore
     {
         if (p.FormatVersion != 1 || p.Settings is null || p.Targets is null || p.Variables is null
             || p.Variables.Count > 64 || p.Compensators?.Count > 64 || !Enum.IsDefined(kind)
-            || p.SourceSceneSha256 != NonSequentialSceneHasher.Compute(doc, materials)) throw new InvalidDataException("实验方案或源场景/材料身份无效。");
+            || p.SourceSceneSha256 != NonSequentialSceneHasher.ArchiveIdentity(doc, materials, p.SourceSceneSha256)) throw new InvalidDataException("实验方案或源场景/材料身份无效。");
         var trace = kind == NonSequentialDesignRunKind.Tolerance ? p.ToleranceSettings?.Trace ?? p.Settings : p.Settings;
         NonSequentialDesignEngine.Validate(doc, p.Targets, trace);
         if (kind == NonSequentialDesignRunKind.Optimization) NonSequentialDesignParameters.Validate(doc, p.Variables);

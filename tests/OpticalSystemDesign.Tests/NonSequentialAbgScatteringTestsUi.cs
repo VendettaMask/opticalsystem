@@ -58,7 +58,7 @@ public sealed class NonSequentialAbgScatteringTestsUi
                 SelectMirror();
                 Assert.Equal("7", Field("abgCount").Text);
                 Assert.Equal(.008, app.NonSequential.GetDocument().Objects[1].Parameters.AbgScattering!.Rows[1].A);
-                Capture(editor.GetVisualDescendants().OfType<Border>().Single(b => b.Name == "nsc-object-inspector"), "editor.png");
+                Capture(editor.OpenPropertyControls().OfType<Border>().Single(b => b.Name == "nsc-object-inspector"), "editor.png");
                 var session = await app.NonSequentialAnalysis.PrepareLayoutSessionAsync();
                 Assert.Equal(9, session.BranchCount);
                 var scene = await app.Visualization.BuildSceneAsync(Dto.SceneDimension.ThreeDimensional);
@@ -89,14 +89,14 @@ public sealed class NonSequentialAbgScatteringTestsUi
                 {
                     editor.SelectObjects([mirrorId]);
                     Tick();
-                    foreach (var expander in editor.GetVisualDescendants().OfType<Expander>())
+                    foreach (var expander in editor.OpenPropertyControls().OfType<Expander>())
                         expander.IsExpanded = expander.Name == "nsc-section-abg";
                     Tick();
                 }
-                TextBox Field(string key) => editor.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-field-" + key);
+                TextBox Field(string key) => editor.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-" + key);
                 void Apply()
                 {
-                    editor.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "nsc-apply")
+                    editor.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply")
                         .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Tick();
                 }

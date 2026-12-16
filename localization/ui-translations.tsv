@@ -1,4 +1,10 @@
 # Source<TAB>English<TAB>Japanese[<TAB>Chinese for English source keys]. Literal \n is a line break.
+镜头与装配	Lens and assembly	レンズと組み立て
+镜筒尺寸与配合	Barrel dimensions and fit	鏡筒寸法とはめあい
+遮光罩与表面	Hood and surface finish	フードと表面処理
+通光核对	Clearance checks	通光確認
+核对说明	Check details	確認内容
+放大光阑	Inspect stop	絞りを拡大
 \nA/B 尺寸不同，不计算逐像素差。	\nA/B dimensions differ; pixel differences are unavailable.	\nA/Bの寸法が異なるため、画素差は計算できません。
 \n当前预算或结构数量不足以覆盖全部初始家族。	\nThe current budget or structure count cannot cover all starting families.	\n現在の予算または構成数では、すべての初期構成群を網羅できません。
 \n有失败或中断批次，其已预留额度仍计入预算；详情见运行记录。	\nReserved work for failed or interrupted batches still counts toward the budget; see the run log.	\n失敗・中断したバッチの予約済み処理量も予算に含まれます。実行記録を確認してください。
@@ -1754,5 +1760,25 @@ SHA-256 {0}	SHA-256 {0}	SHA-256 {0}
 该 STEP 的曲面或边界不支持光学追迹，仅用于显示。	This STEP part is for display only. Its surfaces or boundaries are unsupported for optical tracing.	この STEP 部品の曲面または境界は光線追跡に対応していないため、表示専用です。
 机械入口直径	Mechanical entrance diameter	機械的な入口径
 夹持宽度	Clamping width	挟み幅
+开度抽检（通过 / 总数）	Iris samples (passed / total)	絞り径の検査（合格数 / 総数）
+有遮挡的开度	Openings with clipping	遮光がある開口径
+未完成核对的开度数	Unverified openings	未確認の開口径数
+多开度装配受限，保留全开结构。	Could not fit all openings. Retained the full-open geometry.	全開口径に対応できないため、開放時の構造を維持しました。
+扩口校核未完成。	Flare check incomplete.	テーパーの検査が完了していません。
+扩口参考直达光线	Direct rays for flare sizing	テーパー設計用の直達光線数
+最大径向退让增量	Maximum radial relief added	半径方向の最大追加逃げ量
+无法定位光阑两侧的退让台阶。	Could not locate the relief steps around the aperture.	絞り両側の逃げ段を特定できません。
+未采到可用于扩口校核的直达光线。	No direct rays were available to check the flare.	テーパーの検査に使用できる直達光線がありません。
+直达光束所需的扩口余量超过镜座空间。	The seat lacks room for the required flare clearance.	直達光束に必要なテーパーの余裕がレンズ座にありません。
+扩口试算未通过直达光校核，已保留原剖面。	The trial flare failed the direct-light check. Retained the original section.	試行したテーパーが直達光検査に通らなかったため、元の断面を維持しました。
+开口直径占全开的比例必须大于 0 且不超过 100%。	Opening diameter must be greater than 0% and no more than 100% of full opening.	開口径は開放径の 0% より大きく 100% 以下にしてください。
+光圈通光直径不能小于 0.002 mm。	The iris diameter must be at least 0.002 mm.	絞りの有効径は 0.002 mm 以上にしてください。
+原有结构	Original geometry	従来の構造
+定光圈 · 双喇叭口	Fixed · double flare	固定絞り · 両側テーパー
+可变光圈 · 等效叶片	Iris · equivalent blades	可変絞り · 等価羽根
+开口直径占全开 (%)	Diameter / full opening (%)	開放径に対する比率 (%)
+等效光圈叶片	Equivalent iris blades	等価絞り羽根
+当前光阑不适合双喇叭口，已保留原有结构。	This stop cannot accommodate a double flare. The original geometry was retained.	両側テーパーを設けられないため、従来の構造を維持しました。
+可变光圈需要有足够安装空间的组间独立光阑。	An iris requires a separate stop between groups with enough mounting space.	可変絞りにはレンズ群間の独立した絞りと十分な取り付けスペースが必要です。
 光阑压圈	Aperture retainer	絞り押さえ環
 筒肩定位光阑片	Shoulder-mounted aperture plate	鏡筒段部固定絞り板

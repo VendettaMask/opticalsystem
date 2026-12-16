@@ -1,0 +1,193 @@
+{
+  "configuration": "Release",
+  "platform": "Windows, Avalonia Headless, Skia",
+  "finished": "2026-12-16T14:14:12.7215278+08:00",
+  "testCount": 37,
+  "tests": [
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialColorFringesViewerTests.ActualViewerShowsPhysicalRgbAndKeepsItsScalarControlsAndPngConsistent(theme: \"Dark\", language: \"ja-JP\", scaling: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:06.5233834"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialColorFringesViewerTests.ActualViewerShowsPhysicalRgbAndKeepsItsScalarControlsAndPngConsistent(theme: \"Isekai\", language: \"en-US\", scaling: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:01.4830178"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialColorFringesViewerTests.ActualViewerShowsPhysicalRgbAndKeepsItsScalarControlsAndPngConsistent(theme: \"Light\", language: \"zh-CN\", scaling: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:05.3705089"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.5836881"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Light\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:21.1898630"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:09.5589768"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorViewerLayoutTests.DetectorSheetAndSettingsShareTheAnalysisWorkspace(theme: \"Dark\", language: \"en-US\", width: 920, height: 700)",
+      "outcome": "Passed",
+      "duration": "00:00:02.6561426"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorViewerLayoutTests.DetectorSheetAndSettingsShareTheAnalysisWorkspace(theme: \"Isekai\", language: \"en-US\", width: 1200, height: 810)",
+      "outcome": "Passed",
+      "duration": "00:00:14.7304348"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorViewerLayoutTests.DetectorSheetAndSettingsShareTheAnalysisWorkspace(theme: \"Light\", language: \"zh-CN\", width: 1160, height: 800)",
+      "outcome": "Passed",
+      "duration": "00:00:07.3299020"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorViewerLayoutTests.DetectorSheetAndSettingsShareTheAnalysisWorkspace(theme: \"Lumen\", language: \"ja-JP\", width: 1020, height: 740)",
+      "outcome": "Passed",
+      "duration": "00:00:10.6398205"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorViewerLayoutTests.DetectorSheetAndSettingsShareTheAnalysisWorkspace(theme: \"Pixel\", language: \"zh-CN\", width: 580, height: 610)",
+      "outcome": "Passed",
+      "duration": "00:00:01.9555793"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Dark\")",
+      "outcome": "Passed",
+      "duration": "00:00:12.5507297"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFieldViewerWindowTests.ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(theme: \"Light\")",
+      "outcome": "Passed",
+      "duration": "00:00:09.9191339"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.ExactCancellationAndInvalidSelectionsHaveNoFabricatedPhase",
+      "outcome": "Passed",
+      "duration": "00:00:00.0427944"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: -179)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0011438"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 179)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003838"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseAndComplexComponentsComeFromOneFrozenFieldWithoutSummingModes(phase: 30)",
+      "outcome": "Passed",
+      "duration": "00:00:01.1307920"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFieldViewTests.PhaseDisplayKeepsWrappedAnglesHolesAndRawCsvMetadata",
+      "outcome": "Passed",
+      "duration": "00:00:00.2243276"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:05.9335113"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:24.3593602"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:15.2020097"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialPolarDetectorEditorTests.LedEditorKeepsTheFullCapGeometryAllObjectsAndActualEditsAfterReopen",
+      "outcome": "Passed",
+      "duration": "00:00:15.6350775"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStrayLightTests.AnalysisSessionAccumulatesTraceOnlyAndDrivesDetectorAndDatabaseViews",
+      "outcome": "Passed",
+      "duration": "00:00:00.5615667"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStrayLightTests.DetectorDisplayBoxSmoothingUsesOnlyAvailableEdgePixels",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006084"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStrayLightTests.DetectorDisplayPeakNormalizationDoesNotMutatePhysicalValues",
+      "outcome": "Passed",
+      "duration": "00:00:00.1523310"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStrayLightTests.DetectorDisplayProfilesUsePixelCenterPhysicalCoordinates",
+      "outcome": "Passed",
+      "duration": "00:00:00.0175547"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStrayLightTests.DetectorDisplayPublishesTypedPhysicalValueAxes(dataType: HitCount, expectedQuantity: Count, expectedUnit: Dimensionless)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002245"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStrayLightTests.DetectorDisplayPublishesTypedPhysicalValueAxes(dataType: IncoherentIrradiance, expectedQuantity: Irradiance, expectedUnit: WattsPerSquareMillimeter)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0033113"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStrayLightTests.DetectorDisplayPublishesTypedPhysicalValueAxes(dataType: PixelPower, expectedQuantity: Power, expectedUnit: Watt)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000044"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStrayLightTests.DetectorDisplayPublishesTypedPhysicalValueAxes(dataType: RadiantIntensity, expectedQuantity: Intensity, expectedUnit: WattsPerSteradian)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000106"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStrayLightTests.DetectorDisplayRejectsIncompleteOrReversedManualRange",
+      "outcome": "Passed",
+      "duration": "00:00:00.0009397"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStrayLightTests.DetectorViewerSourceSelectionFiltersDatabasePower",
+      "outcome": "Passed",
+      "duration": "00:00:01.9755462"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStrayLightTests.DetectorViewRejectsDimensionallyInvalidSpaceAndQuantityPairs",
+      "outcome": "Passed",
+      "duration": "00:00:02.0145315"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialVolumeDetectorEditorTests.DetectorServiceReplaysAbsorptionAndArrivalPowerIndependentlyByLayer",
+      "outcome": "Passed",
+      "duration": "00:00:00.1140873"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialVolumeDetectorEditorTests.FlashLampVolumeAndShellAreEditableAndKeepTheFullSceneOnReopen",
+      "outcome": "Passed",
+      "duration": "00:00:11.4940007"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialWorkspacePresentationTests.PaneHeadersStatusAndDraftActionsFollowTheActiveSelection",
+      "outcome": "Passed",
+      "duration": "00:00:32.1381320"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WorkspaceDockModelTests.NonSequentialAnalysisViewersOpenIndependentWorkspaceDocuments",
+      "outcome": "Passed",
+      "duration": "00:00:07.1623067"
+    }
+  ]
+}

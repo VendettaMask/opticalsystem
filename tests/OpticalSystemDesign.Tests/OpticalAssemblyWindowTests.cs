@@ -32,16 +32,17 @@ public sealed class OpticalAssemblyWindowTests
             {
                 window.Show(); window.UpdateLayout();
                 var grid = window.GetVisualDescendants().OfType<DataGrid>().Single();
-                var face = window.GetVisualDescendants().OfType<TextBlock>().Single(c => c.Name == "nsc-interface-2");
+                NonSequentialObjectInspectorCoverageTests.ExpandAll(panel, window);
+                var face = panel.OpenPropertyControls().OfType<TextBlock>().Single(c => c.Name == "nsc-interface-2");
                 Assert.Contains("Glass 0 → Glass 1", face.Text); Assert.Contains(posed ? "机械半径=4" : "机械半径=12", face.Text);
-                if (posed) Assert.Contains("even_asphere", window.GetVisualDescendants().OfType<TextBlock>().Single(c => c.Name == "nsc-frame-2").Text);
+                if (posed) Assert.Contains("even_asphere", panel.OpenPropertyControls().OfType<TextBlock>().Single(c => c.Name == "nsc-frame-2").Text);
                 var evidence = Environment.GetEnvironmentVariable(posed ? "OPTICAL_POSED_ASSEMBLY_EVIDENCE_DIR" : "OPTICAL_ASSEMBLY_EVIDENCE_DIR");
                 if (!string.IsNullOrWhiteSpace(evidence))
                 {
                     Directory.CreateDirectory(evidence); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); using var image = window.CaptureRenderedFrame();
                     Assert.NotNull(image); image.Save(Path.Combine(evidence, posed ? "posed-assembly-editor-offscreen.png" : "assembly-editor-offscreen.png"), PngBitmapEncoderOptions.Default);
                 }
-                var apply = window.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "nsc-apply");
+                var apply = panel.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply");
                 apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Dispatcher.UIThread.RunJobs();
                 Assert.Equal(3, ((OpticalAssemblyParameters)app.NonSequential.GetDocument().Objects[0].Parameters).Assembly.Interfaces.Count);
                 var detector = app.NonSequential.GetDocument().Objects.Single(o => o.Kind == NonSequentialObjectKind.DetectorRectangle);

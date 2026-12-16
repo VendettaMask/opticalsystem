@@ -183,7 +183,7 @@ public sealed partial class AnalysisPanel
         Margin = new Thickness(10, 0, 4, 0)
     };
 
-    private static Button IconButton(string iconName, string tooltip)
+    internal static Button IconButton(string iconName, string tooltip)
     {
         var button = new Button
         {

@@ -189,7 +189,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             linkedCancellation = Workspace.LinkDocumentToken(cancellationToken);
         }
         using var linkedCancellationScope = linkedCancellation;
-        var sceneHash = NonSequentialSceneHasher.Compute(document, materials);
+        var sceneHash = NonSequentialSceneHasher.ComputeTrace(document, materials);
         var splitting = request.SplittingMode
             ?? ((request.SplitFresnelRays ?? document.TraceSettings.SplitFresnelRays)
                 ? OpticalSystemDesign.Application.Contracts.NonSequentialSplittingMode.FullFresnel
@@ -502,7 +502,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         var cacheKey = DatabaseCacheKey.Create(
             path,
             pathFilterExpression,
-            NonSequentialSceneHasher.Compute(document, materials),
+            reader.Header.ComputeCurrentHash(document, materials),
             stream.Length,
             reader.Header,
             reader.BranchCount);
@@ -546,7 +546,9 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         using var reader = new NonSequentialRayDatabaseReader(stream);
         cancellationToken.ThrowIfCancellationRequested();
         var filter = NonSequentialPathFilter.Parse(pathFilterExpression ?? _analysisSession.SelectedFilter);
-        var objectMap = reader.Header.Objects.ToDictionary(item => item.Id);
+        var sceneHash = reader.Header.ComputeCurrentHash(document, materials);
+        var stale = !reader.Header.SceneHash.Equals(sceneHash, StringComparison.OrdinalIgnoreCase);
+        var objectMap = DatabaseObjects(reader.Header, stale ? null : document);
         var offset = checked((long)pageIndex * pageSize);
         var selectedFilter = pathFilterExpression ?? _analysisSession.SelectedFilter;
         IReadOnlyList<NonSequentialRayBranch> storedBranches;
@@ -559,7 +561,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             var cacheKey = DatabaseCacheKey.Create(
                 path,
                 selectedFilter,
-                NonSequentialSceneHasher.Compute(document, materials),
+                sceneHash,
                 stream.Length,
                 reader.Header,
                 reader.BranchCount);
@@ -592,7 +594,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             .Select(branch => MapBranch(branch, objectMap))
             .ToArray();
         return new NonSequentialRayDatabasePageDto(
-            path, reader.BranchCount, pageIndex, pageSize, reader.IsStale(document, materials), branches);
+            path, reader.BranchCount, pageIndex, pageSize, stale, branches);
 
         static IEnumerable<NonSequentialRayBranch> WithCancellation(
             IEnumerable<NonSequentialRayBranch> branches,
@@ -666,9 +668,8 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             throw new ArgumentException("位置空间不能显示辐射强度；请选择像素功率、辐照度或命中数。", nameof(request));
         if (request.Space == NonSequentialDetectorSpace.Angle && request.DataType == NonSequentialDetectorDataType.IncoherentIrradiance)
             throw new ArgumentException("角度空间不能显示辐照度；请选择像素功率、辐射强度或命中数。", nameof(request));
-        var sceneHash = NonSequentialSceneHasher.Compute(document, materials);
         var filterText = request.PathFilterExpression ?? selectedSession?.FilterExpression;
-        var frames = ReadDetectorFrames(document, path, sceneHash, filterText, cancellationToken);
+        var frames = ReadDetectorFrames(document, path, materials, filterText, cancellationToken);
         var frame = frames
             .Single(item => item.DetectorId == request.DetectorId);
         if (volume is not null)
@@ -742,7 +743,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             && path.Equals(selectedSession.RayDatabasePath, StringComparison.OrdinalIgnoreCase)
             && selectedSession.IsStale;
         return new NonSequentialDetectorViewDto(
-            frame.DetectorId, frame.DetectorName, frame.PixelsX, frame.PixelsY,
+            frame.DetectorId, detectorObject.Name, frame.PixelsX, frame.PixelsY,
             xMin, xMax, yMin, yMax,
             request.Space == NonSequentialDetectorSpace.Position ? "mm" : "deg",
             request.Space == NonSequentialDetectorSpace.Position ? "mm" : "deg",
@@ -815,14 +816,15 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
     }
 
     private IReadOnlyList<NonSequentialDetectorFrame> ReadDetectorFrames(NonSequentialDocument document,
-        string path, string sceneHash, string? filterText, CancellationToken cancellationToken)
+        string path, Core.Materials.MaterialRegistry materials, string? filterText, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (path.Length == 0)
-            return _analysisSession.PublishedFrames(path, filterText, sceneHash, null, null)
+            return _analysisSession.PublishedFrames(path, filterText, NonSequentialSceneHasher.ComputeTrace(document, materials), null, null)
                 ?? throw new InvalidOperationException("仅探测器结果已过期或路径筛选已改变，请清空并重新追迹。");
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(stream);
+        var sceneHash = reader.Header.ComputeCurrentHash(document, materials);
         if (!reader.Header.SceneHash.Equals(sceneHash, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("光线数据库与当前场景或材料不一致，请重新追迹后查看探测器结果。");
         var key = DatabaseCacheKey.Create(path, filterText, sceneHash, stream.Length, reader.Header, reader.BranchCount)
@@ -914,6 +916,18 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                 Trace.TraceError($"Non-sequential {eventName} observer failed: {exception}");
             }
         }
+    }
+
+    private static Dictionary<Guid, NonSequentialRayDatabaseObject> DatabaseObjects(
+        NonSequentialRayDatabaseHeader header, NonSequentialDocument? current)
+    {
+        // Stale databases keep their original labels. Matching ones follow editor renames by ID.
+        var objects = header.Objects.ToDictionary(item => item.Id);
+        if (current is not null)
+            foreach (var item in current.Objects)
+                if (objects.TryGetValue(item.Id, out var stored) && stored.Name != item.Name)
+                    objects[item.Id] = stored with { Name = item.Name };
+        return objects;
     }
 
     private static NonSequentialRayBranchDto MapBranch(

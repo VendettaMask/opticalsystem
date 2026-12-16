@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-16",
+  "configuration": "Release",
+  "filter": "FullyQualifiedName~StrayLightLab|FullyQualifiedName~UiLocalizationTests",
+  "passed": 37,
+  "failed": 0,
+  "total": 37,
+  "testNames": [
+    "OpticalSystemDesign.Tests.StrayLightLabCatalogTests.MountingAndClearanceDependOnGeometryAcrossTheCatalog",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.ACurvedSurfaceStopIsLocatedBySagAndGapBafflesUseRealRays",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.AThinCementedElementCannotHideBehindTotalGroupThickness",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.CentralStopCanSeparateTwoIndependentStacks(example: \"Double Gauss 28 degree field\")",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.CentralStopCanSeparateTwoIndependentStacks(example: \"Relay lens\")",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.DirectPowerIsComparedToTheSameBeamWithTheCellRemoved",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.FlaredStopsKeepDatumAndSizeTheSeatsAtFullOpening(example: \"Double Gauss 28 degree field\", loading: Both)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.FlaredStopsKeepDatumAndSizeTheSeatsAtFullOpening(example: \"Double Gauss 28 degree field\", loading: Front)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.FlaredStopsKeepDatumAndSizeTheSeatsAtFullOpening(example: \"Relay lens\", loading: Both)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.FlaredStopsKeepDatumAndSizeTheSeatsAtFullOpening(example: \"Relay lens\", loading: Front)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.FlatLandsPreserveTheSpecifiedCurvedChipZone",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.InteriorAsphericOverlapIsDetectedEvenWhenCenterAndRimClear",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.MeridiansDoNotOverlapEachOtherOrGlass(hood: 0, loading: Auto)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.MeridiansDoNotOverlapEachOtherOrGlass(hood: 0, loading: Rear)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.MeridiansDoNotOverlapEachOtherOrGlass(hood: 20, loading: Both)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.MeridiansDoNotOverlapEachOtherOrGlass(hood: 20, loading: Front)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.PlateThroatIsFixedAndBothSidesAreSeated(name: \"Double Gauss 28 degree field\")",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.PlateThroatIsFixedAndBothSidesAreSeated(name: \"Relay lens\")",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.PrescriptionDeterminesTheSectionAndCalculationsIndependentOfTitle(example: \"Cooke 40 degree field\", flat: False)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.PrescriptionDeterminesTheSectionAndCalculationsIndependentOfTitle(example: \"Double Gauss 28 degree field\", flat: True)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.PrescriptionDeterminesTheSectionAndCalculationsIndependentOfTitle(example: \"Even Asphere\", flat: True)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.PrescriptionDeterminesTheSectionAndCalculationsIndependentOfTitle(example: \"Tessar lens using vignetting factors\", flat: True)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.RearSeatStopsAtGlassAndEveryBlankHasTwoContactCirclesAndARadialDatum",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.RefitIsOptInAndCannotOverrideAStopOrAnExplicitMask",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.ShortSpacerRetainsItsBoreAndReportsOnlyTheActualOverlap",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.ShouldersUseEachGroundAnnulusAndRejectAnAxialGap(wall: 1.25)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.ShouldersUseEachGroundAnnulusAndRejectAnAxialGap(wall: 2)",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.SurfaceStopsStayOnGlassAndRejectAnIrisWithoutASpace",
+    "OpticalSystemDesign.Tests.StrayLightLabMountTests.UnseatableLensAndInsufficientAirGapFailInsteadOfFloatingAPart",
+    "OpticalSystemDesign.Tests.StrayLightLabTests.GridContainsEndpointAndOnlyOneAxisAndHonorsCancellation",
+    "OpticalSystemDesign.Tests.StrayLightLabTests.ObliqueRayUsesSecondPhysicalIntersectionWhenFirstRootMissesTheBlank",
+    "OpticalSystemDesign.Tests.StrayLightLabTests.PlanePlateHasIndependentFresnelAndProjectedAreaControls",
+    "OpticalSystemDesign.Tests.StrayLightLabTests.ShellGeometryAndStrayPowerRespondToIlluminationWithoutMutatingLens",
+    "OpticalSystemDesign.Tests.StrayLightLabWindowTests.ExportedSceneReopensWithMechanicalFacesAndReplayableLight",
+    "OpticalSystemDesign.Tests.StrayLightLabWindowTests.OwnedLaboratoryRunsAndInvalidatesWithoutChangingScene",
+    "OpticalSystemDesign.Tests.UiLocalizationTests.LanguageChangeUpdatesLoadedDynamicAndLaterControlsWithoutChangingUserInput",
+    "OpticalSystemDesign.Tests.UiLocalizationTests.SettingsDefaultToChineseAndNormalizeUnsupportedLanguages"
+  ],
+  "raysPerDirectPowerCheck": 2048,
+  "cases": [
+    {
+      "lens": "Double Gauss 28 degree field",
+      "loading": "Both",
+      "style": "FixedFlare",
+      "surface": 6,
+      "zMm": 41.276683039999995,
+      "diameterMm": 20.457670381999673,
+      "irisPercent": 100,
+      "imagingRays": 549,
+      "blockedRays": 0,
+      "missingBundles": 0,
+      "directPowerChecks": [],
+      "scanIssue": "镜片使用平面安装边，当前非序列模型无法表达该边缘。"
+    },
+    {
+      "lens": "Double Gauss 28 degree field",
+      "loading": "Both",
+      "style": "Iris",
+      "surface": 6,
+      "zMm": 41.276683039999995,
+      "diameterMm": 15.343252786499754,
+      "irisPercent": 75,
+      "imagingRays": 321,
+      "blockedRays": 0,
+      "missingBundles": 0,
+      "directPowerChecks": [],
+      "scanIssue": "镜片使用平面安装边，当前非序列模型无法表达该边缘。"
+    },
+    {
+      "lens": "Double Gauss 28 degree field",
+      "loading": "Front",
+      "style": "FixedFlare",
+      "surface": 6,
+      "zMm": 41.276683039999995,
+      "diameterMm": 20.457670381999673,
+      "irisPercent": 100,
+      "imagingRays": 549,
+      "blockedRays": 0,
+      "missingBundles": 0,
+      "directPowerChecks": [],
+      "scanIssue": "镜片使用平面安装边，当前非序列模型无法表达该边缘。"
+    },
+    {
+      "lens": "Double Gauss 28 degree field",
+      "loading": "Front",
+      "style": "Iris",
+      "surface": 6,
+      "zMm": 41.276683039999995,
+      "diameterMm": 15.343252786499754,
+      "irisPercent": 75,
+      "imagingRays": 321,
+      "blockedRays": 0,
+      "missingBundles": 0,
+      "directPowerChecks": [],
+      "scanIssue": "镜片使用平面安装边，当前非序列模型无法表达该边缘。"
+    },
+    {
+      "lens": "Relay lens",
+      "loading": "Both",
+      "style": "FixedFlare",
+      "surface": 4,
+      "zMm": 35,
+      "diameterMm": 22.306828204118286,
+      "irisPercent": 100,
+      "imagingRays": 255,
+      "blockedRays": 0,
+      "missingBundles": 0,
+      "directPowerChecks": [
+        {
+          "Angle": 0,
+          "ReferenceWatts": 0.00030565073782804094,
+          "MountedWatts": 0.00030565073782804094,
+          "Loss": 0
+        },
+        {
+          "Angle": 1.4,
+          "ReferenceWatts": 0.0002216045160703441,
+          "MountedWatts": 0.0002216045160703441,
+          "Loss": 0
+        },
+        {
+          "Angle": 2,
+          "ReferenceWatts": 0.00017342544332160637,
+          "MountedWatts": 0.00017342544332160637,
+          "Loss": 0
+        }
+      ],
+      "scanIssue": null
+    },
+    {
+      "lens": "Relay lens",
+      "loading": "Both",
+      "style": "Iris",
+      "surface": 4,
+      "zMm": 35,
+      "diameterMm": 16.730121153088714,
+      "irisPercent": 75,
+      "imagingRays": 156,
+      "blockedRays": 0,
+      "missingBundles": 0,
+      "directPowerChecks": [
+        {
+          "Angle": 0,
+          "ReferenceWatts": 0.00021851762013440137,
+          "MountedWatts": 0.00021851762013440137,
+          "Loss": 0
+        },
+        {
+          "Angle": 1.4,
+          "ReferenceWatts": 0.00015327470286470408,
+          "MountedWatts": 0.00015327470286470408,
+          "Loss": 0
+        },
+        {
+          "Angle": 2,
+          "ReferenceWatts": 0.00010986426722670618,
+          "MountedWatts": 0.00010986426722670618,
+          "Loss": 0
+        }
+      ],
+      "scanIssue": null
+    },
+    {
+      "lens": "Relay lens",
+      "loading": "Front",
+      "style": "FixedFlare",
+      "surface": 4,
+      "zMm": 35,
+      "diameterMm": 22.306828204118286,
+      "irisPercent": 100,
+      "imagingRays": 255,
+      "blockedRays": 0,
+      "missingBundles": 0,
+      "directPowerChecks": [
+        {
+          "Angle": 0,
+          "ReferenceWatts": 0.00030565073782804094,
+          "MountedWatts": 0.00030565073782804094,
+          "Loss": 0
+        },
+        {
+          "Angle": 1.4,
+          "ReferenceWatts": 0.0002216045160703441,
+          "MountedWatts": 0.0002216045160703441,
+          "Loss": 0
+        },
+        {
+          "Angle": 2,
+          "ReferenceWatts": 0.00017342544332160637,
+          "MountedWatts": 0.00017342544332160637,
+          "Loss": 0
+        }
+      ],
+      "scanIssue": null
+    },
+    {
+      "lens": "Relay lens",
+      "loading": "Front",
+      "style": "Iris",
+      "surface": 4,
+      "zMm": 35,
+      "diameterMm": 16.730121153088714,
+      "irisPercent": 75,
+      "imagingRays": 156,
+      "blockedRays": 0,
+      "missingBundles": 0,
+      "directPowerChecks": [
+        {
+          "Angle": 0,
+          "ReferenceWatts": 0.00021851762013440137,
+          "MountedWatts": 0.00021851762013440137,
+          "Loss": 0
+        },
+        {
+          "Angle": 1.4,
+          "ReferenceWatts": 0.00015327470286470408,
+          "MountedWatts": 0.00015327470286470408,
+          "Loss": 0
+        },
+        {
+          "Angle": 2,
+          "ReferenceWatts": 0.00010986426722670618,
+          "MountedWatts": 0.00010986426722670618,
+          "Loss": 0
+        }
+      ],
+      "scanIssue": null
+    }
+  ]
+}

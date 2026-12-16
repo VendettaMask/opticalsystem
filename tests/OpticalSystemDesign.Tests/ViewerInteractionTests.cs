@@ -100,6 +100,29 @@ public sealed class ViewerInteractionTests
     }
 
     [Fact]
+    public void DeepZoomPreservesTheAnchorAndTheDrawingPreviewKeepsItsOwnLimit()
+    {
+        var viewport = new SceneViewport();
+        var size = new Size(800, 500);
+        var scenePoint = new Point(612.3, 156.7);
+        viewport.PanBy(new Vector(31, -17));
+        var anchor = viewport.Apply(scenePoint, size);
+        viewport.SetMaximumZoom(10_000);
+        viewport.ZoomAt(1e6, anchor, size);
+        Assert.Equal(10_000, viewport.Zoom);
+        Assert.Equal(anchor.X, viewport.Apply(scenePoint, size).X, 7);
+        Assert.Equal(anchor.Y, viewport.Apply(scenePoint, size).Y, 7);
+        viewport.ZoomAt(0.0001, anchor, size);
+        Assert.Equal(1, viewport.Zoom);
+        Assert.Equal(anchor.X, viewport.Apply(scenePoint, size).X, 7);
+        Assert.Equal(anchor.Y, viewport.Apply(scenePoint, size).Y, 7);
+
+        var preview = new DrawingPreviewControl();
+        for (var i = 0; i < 30; i++) preview.ZoomIn();
+        Assert.Equal(12, preview.Zoom);
+    }
+
+    [Fact]
     public void DrawingPreviewZoomButtonsAndResetUpdateZoom()
     {
         var preview = new DrawingPreviewControl

@@ -11,6 +11,13 @@ namespace OpticalSystemDesign.Core.NonSequential;
 public static class SequentialOpticalAssemblyConverter
 {
     public static NonSequentialDocument Convert(Optic optic, NonSequentialTraceSettings? settings = null)
+        => ConvertCore(optic, settings, null);
+
+    public static NonSequentialDocument ConvertMounted(Optic optic, IReadOnlyDictionary<int,double> flatLandStarts)
+        => ConvertCore(optic, null, flatLandStarts);
+
+    private static NonSequentialDocument ConvertCore(Optic optic, NonSequentialTraceSettings? settings,
+        IReadOnlyDictionary<int,double>? flatLandStarts)
     {
         ArgumentNullException.ThrowIfNull(optic);
         if (optic.Aperture.Kind == ApertureKind.ObjectConeAngle)
@@ -49,8 +56,11 @@ public static class SequentialOpticalAssemblyConverter
                 ComponentSnapshotFactory.FromMaterial(incident), ComponentSnapshotFactory.FromMaterial(s.MaterialAfter),
                 ComponentSnapshotFactory.FromCoating(s.CoatingModel), ComponentSnapshotFactory.FromAperture(s.PhysicalAperture), s.IsStop, roll, s.Label,
                 extended ? OpticalAssemblySurfaceGeometry.FromGeometry(s.Geometry, s.Radius) : null,
-                extended ? OpticalAssemblySurfaceFrame.RelativeTo(origin, s.CoordinateSystem) : null));
+                extended ? OpticalAssemblySurfaceFrame.RelativeTo(origin, s.CoordinateSystem) : null,
+                flatLandStarts != null && flatLandStarts.TryGetValue(s.Number, out var land) ? land : null));
         }
+        if (flatLandStarts != null && flatLandStarts.Count != faces.Count(f => f.FlatLandStartMillimeters.HasValue))
+            throw new ArgumentException("安装边面号与原处方不一致。", nameof(flatLandStarts));
         var group = new OpticalAssemblyParameters(faces);
         foreach (var f in faces) foreach (var wavelength in optic.Wavelengths)
         {

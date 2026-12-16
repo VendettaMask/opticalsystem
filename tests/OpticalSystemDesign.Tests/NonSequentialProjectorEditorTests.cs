@@ -37,11 +37,11 @@ public sealed class NonSequentialProjectorEditorTests
             try
             {
                 window.Show();editor.SelectObjects([detector.Id]);Dispatcher.UIThread.RunJobs();window.UpdateLayout();
-                foreach(var expander in editor.GetVisualDescendants().OfType<Expander>())expander.IsExpanded=true;
+                foreach(var expander in editor.OpenPropertyControls().OfType<Expander>())expander.IsExpanded=true;
                 window.UpdateLayout();
-                editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-polarizationComponent").Text="2";
-                editor.GetVisualDescendants().OfType<CheckBox>().Single(c=>c.Name=="nsc-object-visible").IsChecked=true;
-                editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-polarizationComponent").Text="2";
+                editor.OpenPropertyControls().OfType<CheckBox>().Single(c=>c.Name=="nsc-object-visible").IsChecked=true;
+                editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Dto.NonSequentialObjectRowDto Current()=>app.NonSequential.GetDocument().Objects.Single(o=>o.Id==detector.Id);
                 Assert.True(Current().Visible);Assert.Equal(2,Assert.IsType<Dto.DetectorRectangleParameters>(Current().Parameters).PolarizationComponent);
                 Assert.True(app.Documents.Undo());Assert.False(Current().Visible);
@@ -52,12 +52,12 @@ public sealed class NonSequentialProjectorEditorTests
                 Dispatcher.UIThread.RunJobs();window.UpdateLayout();AvaloniaHeadlessPlatform.ForceRenderTimerTick();
                 var lens=app.NonSequential.GetDocument().Objects[2];Assert.NotNull(lens.Parameters.IdealCoatings);
                 editor.SelectObjects([lens.Id]);Dispatcher.UIThread.RunJobs();window.UpdateLayout();
-                foreach(var expander in editor.GetVisualDescendants().OfType<Expander>())expander.IsExpanded=true;
+                foreach(var expander in editor.OpenPropertyControls().OfType<Expander>())expander.IsExpanded=true;
                 window.UpdateLayout();AvaloniaHeadlessPlatform.ForceRenderTimerTick();Dispatcher.UIThread.RunJobs();window.UpdateLayout();
-                var fields=editor.GetVisualDescendants().OfType<TextBox>().ToArray();
+                var fields=editor.OpenPropertyControls().OfType<TextBox>().ToArray();
                 Assert.Contains("nsc-field-idealT1",fields.Select(c=>c.Name));
                 fields.Single(c=>c.Name=="nsc-field-idealT1").Text="0.98";
-                editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Assert.True(app.NonSequential.GetDocument().Objects[2].Parameters.IdealCoatings!.RequiresPolarizedTracing);
                 Assert.Equal(.98,app.NonSequential.GetDocument().Objects[2].Parameters.IdealCoatings!.Faces.Single(f=>f.FaceNumber==1).Transmittance,12);
                 await app.Documents.SaveAsync(file);await app.Documents.OpenAsync(file);

@@ -23,7 +23,9 @@ public static class StarOptProjectStore
 {
     public const string Extension = ".staropt";
     public const ushort ContainerVersion = 2;
-    public const int ProjectFormatVersion = 86;
+    public const int ProjectFormatVersion = 87;
+    private static bool RequiresFlatLands87(NonSequentialDocument? document) =>
+        document?.Objects.Any(o => o.Parameters is OpticalAssemblyParameters { HasFlatLands: true }) == true;
     private static bool RequiresStepOptics86(NonSequentialDocument? document) =>
         document?.Objects.Any(o => o.Parameters is MeshObjectParameters { StepDisplay: not null } m &&
             (o.Enabled || m.Behavior != NonSequentialSurfaceBehavior.Absorbing || m.Material != "Air")) == true;
@@ -90,7 +92,8 @@ public static class StarOptProjectStore
         }
 
         var project = new StarOptProjectSnapshot(
-            RequiresStepOptics86(document.NonSequentialDocument) ? 86
+            RequiresFlatLands87(document.NonSequentialDocument) ? 87
+            : RequiresStepOptics86(document.NonSequentialDocument) ? 86
             : RequiresPhotoluminescence85(document.NonSequentialDocument) ? 85
             : RequiresStepDisplay84(document.NonSequentialDocument) ? 84
             : RequiresWavelengthShift83(document.NonSequentialDocument) ? 83
@@ -362,6 +365,8 @@ public static class StarOptProjectStore
         var configurations = project.Configurations
             .Select(Optic.FromSnapshot)
             .ToArray();
+        if (project.FormatVersion < 87 && RequiresFlatLands87(project.NonSequentialDocument))
+            throw new InvalidDataException("Optical assemblies with flat lands require STAROPT project version 87.");
         if (project.FormatVersion < 86 && RequiresStepOptics86(project.NonSequentialDocument))
             throw new InvalidDataException("Optical STEP solids require STAROPT project version 86.");
         if (project.FormatVersion < 85 && RequiresPhotoluminescence85(project.NonSequentialDocument))

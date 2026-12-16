@@ -1,7 +1,7 @@
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
-using Avalonia.LogicalTree;
+using Avalonia.VisualTree;
 using Avalonia.Media.Imaging;
 using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Panels;
@@ -21,7 +21,7 @@ public sealed class NonSequentialFieldViewerWindowTests
     [InlineData("Dark")]
     public async Task ActualFieldAndStokesMapsRenderWithTypedUnitsMasksAndSafeSelectionChanges(string theme)
     {
-        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(HeadlessTestApplication));
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
         await session.Dispatch<bool>(async () =>
         {
             ThemeApplicationService.Apply(Avalonia.Application.Current!, theme);
@@ -39,7 +39,8 @@ public sealed class NonSequentialFieldViewerWindowTests
             try
             {
                 window.Show(); window.UpdateLayout();
-                T Find<T>(string name) where T : Control => panel.GetLogicalDescendants().OfType<T>().Single(c =>
+                panel.OpenDetectorSettings();
+                T Find<T>(string name) where T : Control => panel.GetVisualDescendants().OfType<T>().Single(c =>
                     AutomationProperties.GetName(c) == name || AutomationProperties.GetName(c) == UiLocalization.Text(name));
                 var data = Find<ComboBox>("探测器数据类型"); var plot = Find<AnalysisPlotControl>("非序列探测器热图");
                 foreach (var type in new[] { NonSequentialDetectorDataType.StokesQ, NonSequentialDetectorDataType.CoherentPower,

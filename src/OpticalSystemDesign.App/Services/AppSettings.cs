@@ -242,7 +242,7 @@ public sealed class AppSettings
             "Application settings");
     }
 
-    private static string SettingsPath
+    internal static string SettingsPath
     {
         get
         {

@@ -83,7 +83,8 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
         IPrescriptionService prescription,
         IMaterialCatalogService materials,
         IWorkspaceEventStream events,
-        AppSettings? settings = null)
+        AppSettings? settings = null,
+        Action? openFolderLocations = null)
     {
         _prescription = prescription;
         _materials = materials;
@@ -111,7 +112,7 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
                 Section("偏振", "polarization-settings", BuildPolarizationSection()),
                 Section("材料库", "materials-library", BuildMaterialLibrarySection()),
                 Section("环境", "environment-settings", BuildEnvironmentSection()),
-                Section("高级", "settings-general", BuildAdvancedSection(settings ?? AppSettings.Load(), _backendPicker))
+                Section("高级", "settings-general", BuildAdvancedSection(settings ?? AppSettings.Load(), _backendPicker, openFolderLocations))
             }
         };
         sections.Classes.Add("system-property-sections");
@@ -474,7 +475,7 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
             && selectedIndex < current.Count - 1;
     }
 
-    internal static Control BuildAdvancedSection(AppSettings settings, ComboBox? backendPicker = null)
+    internal static Control BuildAdvancedSection(AppSettings settings, ComboBox? backendPicker = null, Action? openFolderLocations = null)
     {
         var toggle = new CheckBox
         {
@@ -488,6 +489,14 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
         var form = Form(("硬件加速", toggle), ("计算设备", device), ("", error));
         if (backendPicker is not null)
             form.Children.Insert(0, LabeledRow("计算后端", backendPicker));
+        if (openFolderLocations is not null)
+        {
+            var folders = CommandButton("file-open", "文件夹位置", 0);
+            folders.Name = "settings-folder-locations";
+            folders.HorizontalAlignment = HorizontalAlignment.Stretch;
+            folders.Click += (_, _) => openFolderLocations();
+            form.Children.Add(folders);
+        }
 
         async void RefreshGpuSettings(object? sender, EventArgs args)
         {

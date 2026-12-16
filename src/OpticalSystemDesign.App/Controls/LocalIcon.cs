@@ -11,6 +11,7 @@ namespace OpticalSystemDesign.App.Controls;
 
 public sealed class LocalIcon : Control
 {
+    internal bool UseStrokePalette { get; init; }
     private TemplatedControl? _colourHost;
     public static readonly StyledProperty<string> IconNameProperty =
         AvaloniaProperty.Register<LocalIcon, string>(nameof(IconName), "circle-question-mark");
@@ -117,7 +118,7 @@ public sealed class LocalIcon : Control
                     palette = ScientificIconPalette.Monochrome(!IsEffectivelyEnabled && DisabledColor is { } disabledColour
                         ? disabledColour : colours.TextDisabled);
                 else if (Stroke is ISolidColorBrush foreground &&
-                    (foreground.Color == Colors.White || foreground.Color == colours.TextOnAccent ||
+                    (UseStrokePalette || foreground.Color == Colors.White || foreground.Color == colours.TextOnAccent ||
                      foreground.Color == colours.TextError || foreground.Color == colours.TextWarning || foreground.Color == colours.TextSuccess))
                     palette = ScientificIconPalette.Monochrome(foreground.Color);
             }

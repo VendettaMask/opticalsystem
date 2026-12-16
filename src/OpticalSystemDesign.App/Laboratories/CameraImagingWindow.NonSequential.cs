@@ -15,7 +15,7 @@ public sealed partial class CameraImagingWindow
     private readonly ComboBox _nscDetector = Choice("camera-nsc-detector");
     private readonly TextBox _nscFilter = new() { Name = "camera-nsc-filter", PlaceholderText = "留空读取全部已保存路径" };
     private readonly Button _nscRead = new() { Name = "camera-nsc-read", Content = "读取 NSC 结果" };
-    private readonly TextBlock _nscInfo = new() { Name = "camera-nsc-info", TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _nscInfo = UiLocalization.Preserve(new TextBlock { Name = "camera-nsc-info", TextWrapping = TextWrapping.Wrap });
     private NonSequentialObjectRowDto[] _nscChoices = [];
     private bool IsNsc => _source.SelectedIndex == (int)CameraSource.NonSequentialDetector;
 
@@ -121,16 +121,18 @@ public sealed partial class CameraImagingWindow
         {
             ControlAvailability.Set(_numbers["fill-factor"], false, "NSC 功率已包含整个像元的积分。");
             ControlAvailability.Set(_qeArea, false, "NSC 使用整像元绝对 QE。");
-            _nscInfo.Text = _nscInput is { } n ? $"{n.Detector.Name} · {n.Detector.PixelsX} × {n.Detector.PixelsY} · {n.Bands.Count} 波段\n"
-                + $"{n.Bands.Sum(b => b.PixelPowerWatts.Sum()):G6} W · scene {n.SceneHash[..12]} · revision {n.SourceRevision}\n"
-                + $"筛选：{(n.PathFilter.Length == 0 ? "全部已保存路径" : n.PathFilter)}\n"
-                + (n.BsdfStatistics is { } stats ? $"{(n.SurfaceBsdfProtocol is "MeasuredBsdfGrid/1" or "MeasuredBsdfGrid/2" or "MeasuredBsdfGrid/3" or "MeasuredBsdfGrid/4" or "MeasuredBsdfGrid/5" or "MeasuredBsdfGrid/6" or "MeasuredBsdfGrid/7" or "MeasuredBsdfGrid/8" or "MeasuredBsdfGrid/9" or "MeasuredBsdfGrid/10" or "MeasuredBsdfGrid/11" ? "Measured BSDF" : "Lambertian")} · N={stats.SampleCount:N0} · ⟨|cosθ|⟩={stats.MeanCosine:G5}\n"
+            _nscInfo.Text = _nscInput is { } n ? UiLocalization.Format(
+                "{0} · {1} × {2} · {3} 波段\n{4} W · scene {5} · revision {6}\n筛选：{7}\n{8}{9}\n{10}",
+                n.Detector.Name, n.Detector.PixelsX, n.Detector.PixelsY, n.Bands.Count,
+                n.Bands.Sum(b => b.PixelPowerWatts.Sum()).ToString("G6", System.Globalization.CultureInfo.InvariantCulture),
+                n.SceneHash[..12], n.SourceRevision, n.PathFilter.Length == 0 ? UiLocalization.Text("全部已保存路径") : n.PathFilter,
+                n.BsdfStatistics is { } stats ? $"{(n.SurfaceBsdfProtocol is "MeasuredBsdfGrid/1" or "MeasuredBsdfGrid/2" or "MeasuredBsdfGrid/3" or "MeasuredBsdfGrid/4" or "MeasuredBsdfGrid/5" or "MeasuredBsdfGrid/6" or "MeasuredBsdfGrid/7" or "MeasuredBsdfGrid/8" or "MeasuredBsdfGrid/9" or "MeasuredBsdfGrid/10" or "MeasuredBsdfGrid/11" ? "Measured BSDF" : "Lambertian")} · N={stats.SampleCount:N0} · ⟨|cosθ|⟩={stats.MeanCosine:G5}\n"
                     + $"R={stats.ReflectionSampleCount:N0} · T={stats.TransmissionSampleCount:N0}\n"
                     + (stats.MaterialAxisSampleCount > 0 ? $"⟨material X,Y⟩={stats.MaterialDirectionXSum / stats.MaterialAxisSampleCount:G5}, {stats.MaterialDirectionYSum / stats.MaterialAxisSampleCount:G5}\n" : string.Empty)
-                    + UiLocalization.Text("散射统计为筛选前全部交互，含重复反弹。") + "\n" : string.Empty)
-                + string.Join("\n", n.SurfaceBsdfs?.Where(s => s.Model.MeasuredData is not null).Select(s => $"{s.Model.MeasuredData!.SourceFileName} · SHA-256 {s.Model.MeasuredData.SourceSha256[..12]}") ?? []) + "\n"
-                + string.Join("\n", n.Warnings)
-                : "请先完成当前场景的非序列分析追迹。";
+                    + UiLocalization.Text("散射统计为筛选前全部交互，含重复反弹。") + "\n" : string.Empty,
+                string.Join("\n", n.SurfaceBsdfs?.Where(s => s.Model.MeasuredData is not null).Select(s => $"{s.Model.MeasuredData!.SourceFileName} · SHA-256 {s.Model.MeasuredData.SourceSha256[..12]}") ?? []),
+                string.Join("\n", n.Warnings))
+                : UiLocalization.Text("请先完成当前场景的非序列分析追迹。");
         }
     }
 

@@ -127,11 +127,11 @@ public sealed class NonSequentialFiberGrinTests
                 await Check("original");
                 var id = app.NonSequential.GetDocument().Objects[5].Id;
                 panel.SelectObjects([id]); Tick();
-                foreach (var section in panel.GetVisualDescendants().OfType<Expander>())
+                foreach (var section in panel.OpenPropertyControls().OfType<Expander>())
                     section.IsExpanded = section.Name == "nsc-section-geometry";
                 Tick();
-                panel.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-field-grinA").Text = "-0.0008";
-                panel.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "nsc-apply")
+                panel.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-grinA").Text = "-0.0008";
+                panel.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick();
                 Assert.Equal(-.0008, Current().Quadratic);
                 Assert.True(app.Documents.Undo()); Tick(); Assert.Equal(-.001, Current().Quadratic);

@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -78,8 +79,48 @@ public sealed class NonSequentialCompletePictureEditorTests
                 Assert.Contains(UiLocalization.Format("显示 {0}/{1} 条光路",800,1350),Scope().Text);
                 Capture("800");var settings=panel.GetVisualDescendants().OfType<Button>().Single(b=>b.Name=="nsc-view-settings");
                 var flyout=Assert.IsType<Flyout>(settings.Flyout);flyout.ShowAt(settings);Tick();
-                var limit=Assert.IsAssignableFrom<Control>(flyout.Content).GetVisualDescendants().OfType<ComboBox>().Single(c=>c.Name=="nsc-display-branches");
-                model.SetViewPreset(OpticSceneViewPreset.Front);limit.SelectedItem=2000;await panel.SceneRefresh;Tick();flyout.Hide();Tick();
+                var content = Assert.IsAssignableFrom<Control>(flyout.Content);
+                var limit = content.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-display-branches");
+                Assert.Equal("800", limit.Text);
+                var caption = content.GetVisualDescendants().OfType<TextBlock>().Single(c => c.Text == UiLocalization.Text("光路显示上限"));
+                Assert.True(caption.Bounds.Right < limit.Bounds.Left);
+                Assert.All(content.GetVisualDescendants().OfType<ComboBox>(), picker => Assert.Equal(limit.Bounds.Left, picker.Bounds.Left));
+                model.SetViewPreset(OpticSceneViewPreset.Front);
+                void Enter(string value)
+                {
+                    limit.Text = value;
+                    limit.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.Enter });
+                }
+                Enter("137"); await panel.SceneRefresh; Tick();
+                Assert.Equal(137, model.Scene!.ThreeDimensional!.Rays.Count); CheckSources();
+                Assert.Contains(UiLocalization.Format("显示 {0}/{1} 条光路", 137, 1350), Scope().Text);
+                if (Environment.GetEnvironmentVariable("OPTICAL_NSC_PICTURE_EVIDENCE") is { } folder)
+                {
+                    using var bitmap = new RenderTargetBitmap(new PixelSize((int)Math.Ceiling(content.Bounds.Width * 2),
+                        (int)Math.Ceiling(content.Bounds.Height * 2)), new Vector(192, 192));
+                    bitmap.Render(content);
+                    bitmap.Save(Path.Combine(folder, $"{theme}-{language}-limit.png"), PngBitmapEncoderOptions.Default);
+                }
+                var previousRefresh = panel.SceneRefresh;
+                foreach (var invalid in new[] { "", "0", "-1", "3.5", "abc", "1000001", "999999999999" })
+                {
+                    Enter(invalid);
+                    Assert.True(DataValidationErrors.GetHasErrors(limit));
+                    Assert.Same(previousRefresh, panel.SceneRefresh);
+                }
+                flyout.Hide(); Tick();
+                Assert.Equal("137", limit.Text);
+                Assert.False(DataValidationErrors.GetHasErrors(limit));
+                flyout.ShowAt(settings); Tick();
+                Enter("1"); await panel.SceneRefresh; Tick();
+                Assert.Single(model.Scene!.ThreeDimensional!.Rays);
+                Assert.True(limit.Focus());
+                limit.Text = "1000000";
+                Assert.True(content.GetVisualDescendants().OfType<CheckBox>().Single().Focus());
+                await panel.SceneRefresh; Tick();
+                Assert.Equal(1350, model.Scene!.ThreeDimensional!.Rays.Count);
+                limit.Text = "2000"; flyout.Hide(); Tick(); await panel.SceneRefresh; Tick();
+                Assert.Equal("2000", limit.Text);
                 Assert.Equal(1350,model.Scene!.ThreeDimensional!.Rays.Count);CheckSources();Assert.Equal(OpticSceneViewPreset.Front,model.ActiveViewPreset);
                 Assert.Equal(initial.Id,app.NonSequentialAnalysis.GetCurrentLayoutSession()!.Id);Assert.Equal(revision,app.Events.Revision);Assert.Null(app.NonSequentialAnalysis.GetCurrentSession());
                 Assert.Contains(UiLocalization.Format("显示 {0}/{1} 条光路",1350,1350),Scope().Text);Capture("2000");

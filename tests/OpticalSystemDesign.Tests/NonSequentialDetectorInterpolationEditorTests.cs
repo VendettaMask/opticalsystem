@@ -41,7 +41,7 @@ public sealed class NonSequentialDetectorInterpolationEditorTests
             try
             {
                 window.Show(); Tick(window); editor.SelectObjects([id]); Tick(window);
-                var toggle = editor.GetVisualDescendants().OfType<CheckBox>().Single(c => c.Name == "nsc-field-pixelInterpolation");
+                var toggle = editor.OpenPropertyControls().OfType<CheckBox>().Single(c => c.Name == "nsc-field-pixelInterpolation");
                 Assert.Equal(UiLocalization.Text("使用像素插值"), AutomationProperties.GetName(toggle));
                 Assert.False(toggle.IsChecked); toggle.IsChecked = true;
                 toggle.BringIntoView(); Tick(window);
@@ -51,7 +51,7 @@ public sealed class NonSequentialDetectorInterpolationEditorTests
                     using var bitmap = new RenderTargetBitmap(new PixelSize(1300, 900), new Vector(96, 96));
                     bitmap.Render(window); bitmap.Save(Path.Combine(directory, theme + "-" + language + ".png"), PngBitmapEncoderOptions.Default);
                 }
-                editor.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "nsc-apply")
+                editor.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(window);
                 bool Value() => ((Dto.DetectorRectangleParameters)app.NonSequential.GetDocument().Objects.Last().Parameters).UsePixelInterpolation;
                 Assert.True(Value()); Assert.True(app.Documents.Undo()); Assert.False(Value());

@@ -31,13 +31,14 @@ public sealed class MeasuredBsdfWindowTests
                 editor.Show(); editor.UpdateLayout(); var grid = editor.GetVisualDescendants().OfType<DataGrid>().Single();
                 void SelectPlane() => grid.SelectedItem = ((IEnumerable)grid.ItemsSource!).Cast<object>()
                     .Single(r => (Guid)r.GetType().GetProperty("Id")!.GetValue(r)! == setup.Plane);
-                SelectPlane(); editor.UpdateLayout(); Assert.True(await panel.ImportMeasuredBsdfFromPathAsync(setup.Path));
+                SelectPlane(); editor.UpdateLayout(); Assert.NotNull(panel.OpenObjectProperties());
+                Assert.True(await panel.ImportMeasuredBsdfFromPathAsync(setup.Path));
                 Dispatcher.UIThread.RunJobs(); editor.UpdateLayout();
                 Assert.Equal(setup.Plane, panel.SelectedObjectIds.Single());
                 T Find<T>(string name) where T : Control
                 {
                     NonSequentialObjectInspectorCoverageTests.ExpandAll(panel, editor);
-                    var found = editor.GetVisualDescendants().OfType<T>().SingleOrDefault(c => c.Name == name);
+                    var found = panel.OpenPropertyControls().OfType<T>().SingleOrDefault(c => c.Name == name);
                     Assert.True(found is not null, $"Missing {name}; selected={string.Join(',', panel.SelectedObjectIds)}; "
                         + $"logical={string.Join(',', editor.GetLogicalDescendants().OfType<Control>().Where(c => c.Name == name).Select(c => c.GetType().Name))}; "
                         + $"data={string.Join(';', app.NonSequential.GetDocument().Objects.Select(o => o.Id + ":" + o.Name + ':' + o.SurfaceBsdf?.Kind))}");

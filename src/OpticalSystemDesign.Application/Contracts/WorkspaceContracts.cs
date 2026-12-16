@@ -44,6 +44,17 @@ public enum NonSequentialObjectKind
     SourceFile = 32
 }
 
+public static class NonSequentialObjectKindExtensions
+{
+    public static bool IsSource(this NonSequentialObjectKind kind) => kind is
+        NonSequentialObjectKind.SourceRay or NonSequentialObjectKind.SourcePoint or NonSequentialObjectKind.SourceFile
+        or NonSequentialObjectKind.SourceRectangle or NonSequentialObjectKind.SourceGaussian
+        or NonSequentialObjectKind.SourceDiode or NonSequentialObjectKind.SourceFilament or NonSequentialObjectKind.SourceEllipse
+        or NonSequentialObjectKind.SourceTwoAngle or NonSequentialObjectKind.SourceRadial
+        or NonSequentialObjectKind.SourceVolumeRectangle or NonSequentialObjectKind.SourceVolumeEllipse
+        or NonSequentialObjectKind.SourceVolumeCylinder;
+}
+
 public enum NonSequentialSourceApertureShape
 {
     Rectangle,
@@ -342,6 +353,7 @@ public sealed record MeshObjectParameters(
 {
     public Core.NonSequential.NonSequentialRadialGradient? Gradient { get; init; }
     public Core.NonSequential.NonSequentialStepDisplay? StepDisplay { get; init; }
+    public Core.NonSequential.NonSequentialPrism? Prism { get; init; }
 }
 
 public sealed record DetectorRectangleParameters(

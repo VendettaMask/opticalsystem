@@ -40,17 +40,17 @@ public sealed class NonSequentialCommonTraceEditorTests
                         bulk?"Scattering/Bulk scatter.ZMX":"Ray splitting/Ronchi test.zmx"));Tick(window);
                     var item=app.NonSequential.GetDocument().Objects.Single(o=>bulk?o.Parameters.BulkScatter is not null:o.Parameters.Grating is not null);
                     editor.SelectObjects([item.Id]);Tick(window);
-                    foreach(var section in editor.GetVisualDescendants().OfType<Expander>())
+                    foreach(var section in editor.OpenPropertyControls().OfType<Expander>())
                         section.IsExpanded=section.Name==(bulk?"nsc-section-bulk":"nsc-section-diffraction");
                     Tick(window);
                     var key=bulk?"bulkMeanPath":"gratingFrequency";
-                    var field=editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+key);
+                    var field=editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+key);
                     var revision=app.Events.Revision;field.Text=bulk?"0":"NaN";
-                    editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick(window);
+                    editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick(window);
                     Assert.Equal(revision,app.Events.Revision);Assert.Equal(bulk?"0":"NaN",field.Text);
                     field.Text=bulk?"6":"0.275";field.BringIntoView();Tick(window);
-                    Capture(editor.GetVisualDescendants().OfType<Border>().Single(c=>c.Name=="nsc-object-inspector"),theme+"-"+language+(bulk?"-bulk":"-grating"));
-                    editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick(window);
+                    Capture(editor.OpenPropertyControls().OfType<Border>().Single(c=>c.Name=="nsc-object-inspector"),theme+"-"+language+(bulk?"-bulk":"-grating"));
+                    editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick(window);
                     double Value()=>app.NonSequential.GetDocument().Objects.Single(o=>o.Id==item.Id).Parameters is {} p
                         ?bulk?p.BulkScatter!.MeanFreePathMillimeters:p.Grating!.LinesPerMicrometer:double.NaN;
                     Assert.Equal(bulk?6:.275,Value(),12);Assert.True(app.Documents.Undo());Assert.Equal(bulk?5:.27,Value(),12);

@@ -44,15 +44,15 @@ public sealed class NonSequentialDetectorMirroringEditorTests
             try
             {
                 window.Show(); Tick(window); editor.SelectObjects([id]); Tick(window);
-                var choice = editor.GetVisualDescendants().OfType<ComboBox>().Single(c => c.Name == "nsc-field-mirroring");
+                var choice = editor.OpenPropertyControls().OfType<ComboBox>().Single(c => c.Name == "nsc-field-mirroring");
                 Assert.Equal(7, choice.Items.Count);
                 Assert.Equal(UiLocalization.Text("镜像对称"), AutomationProperties.GetName(choice));
                 choice.SelectedItem = NonSequentialDetectorMirroring.XYCopyPower;
                 choice.BringIntoView(); Tick(window);
                 choice.GetVisualAncestors().OfType<ScrollViewer>().First().ScrollToEnd(); Tick(window);
                 Assert.Contains(choice.GetVisualDescendants().OfType<TextBlock>(), c => c.Text == UiLocalization.Text("双向对称（复制功率）"));
-                Capture(editor.GetVisualDescendants().OfType<Border>().Single(c => c.Name == "nsc-object-inspector"), theme + "-" + language + "-inspector");
-                editor.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "nsc-apply")
+                Capture(editor.OpenPropertyControls().OfType<Border>().Single(c => c.Name == "nsc-object-inspector"), theme + "-" + language + "-inspector");
+                editor.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(window);
                 NonSequentialDetectorMirroring Mode() => ((Dto.DetectorRectangleParameters)app.NonSequential.GetDocument().Objects.Last().Parameters).Mirroring;
                 Assert.Equal(NonSequentialDetectorMirroring.XYCopyPower, Mode());
@@ -64,6 +64,7 @@ public sealed class NonSequentialDetectorMirroringEditorTests
                 Assert.Equal(4, data.Values.Count(v => v > 0)); Assert.Equal(4, data.Values.Sum(), 12);
                 using var viewer = new NonSequentialDetectorViewerPanel(app.NonSequential, app.NonSequentialAnalysis);
                 window.Content = viewer; Tick(window);
+                viewer.OpenDetectorSettings();
                 T Find<T>(string name) where T : Control => viewer.GetVisualDescendants().OfType<T>().Single(c =>
                     AutomationProperties.GetName(c) == name || AutomationProperties.GetName(c) == UiLocalization.Text(name));
                 Find<ComboBox>("探测器数据类型").SelectedItem = Dto.NonSequentialDetectorDataType.PixelPower;

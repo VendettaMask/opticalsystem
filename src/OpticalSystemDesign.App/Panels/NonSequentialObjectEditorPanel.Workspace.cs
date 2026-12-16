@@ -40,6 +40,7 @@ public sealed partial class NonSequentialObjectEditorPanel
         ViewMode = OpticSceneViewMode.ThreeDimensional,
         RenderMode = OpticSceneRenderMode.Transparent,
         FitObjectBounds = true,
+        AllowAlternatePan = true,
         IncludeRayPathsInObjectFit=true,
         RayColorMode=OpticSceneRayColorMode.Wavelength,
         ShowRays = true
@@ -52,8 +53,6 @@ public sealed partial class NonSequentialObjectEditorPanel
     private readonly HashSet<string> _batchDirty = [];
     private StackPanel _singleCommon = null!;
     private readonly Dictionary<string, bool> _propertySectionExpansion = [];
-    private Grid _workspace = null!, _center = null!;
-    private Control _inspector = null!;
     private ToggleButton _modelTab = null!, _tableTab = null!;
     private NonSequentialDocumentDto? _document;
     private NavigationNode? _navigationRoot;
@@ -61,51 +60,24 @@ public sealed partial class NonSequentialObjectEditorPanel
     private HashSet<Guid>? _isolatedIds;
     private CancellationTokenSource? _sceneCancellation;
     private int _preparingLayoutSessions;
-    private int _displayBranchLimit=800;
+    private int _displayBranchLimit = 800;
     private string _navigation = "structure";
     private bool _synchronizingSelection;
-    private bool? _narrowWorkspace;
-    private Guid[]? _tableActivationSelection;
+    private bool _tableSelectionPending;
     internal Task SceneRefresh { get; private set; } = Task.CompletedTask;
     internal IReadOnlySet<Guid> SelectedObjectIds => _selectedIds;
     internal int MaterializedNodeCount => _treeItems.Count;
 
-    private Control BuildWorkspace(Control inspector)
+    private Control BuildWorkspace()
     {
-        _inspector = inspector;
-        _workspace = new Grid { Name = "nsc-workspace", ColumnDefinitions = new ColumnDefinitions("272,5,*,5,320"), RowDefinitions = new RowDefinitions("*,0,0") };
-        _workspace.ColumnDefinitions[0].MinWidth = 180;
-        _workspace.ColumnDefinitions[2].MinWidth = 220;
-        _workspace.ColumnDefinitions[4].MinWidth = 240;
-        _workspace.Children.Add(BuildNavigator());
-        var split = new GridSplitter { Width = 6, HorizontalAlignment = HorizontalAlignment.Stretch };
-        Grid.SetColumn(split, 1); _workspace.Children.Add(split);
-        _center = BuildModelArea(); Grid.SetColumn(_center, 2); _workspace.Children.Add(_center);
-        var split2 = new GridSplitter { Width = 6, HorizontalAlignment = HorizontalAlignment.Stretch };
-        Grid.SetColumn(split2, 3); _workspace.Children.Add(split2);
-        Grid.SetColumn(inspector, 4); _workspace.Children.Add(inspector);
-        var rowSplit = new GridSplitter
-        {
-            Height = 6,
-            HorizontalAlignment = HorizontalAlignment.Stretch,
-            ResizeDirection = GridResizeDirection.Rows,
-            IsVisible = false
-        };
-        Grid.SetRow(rowSplit, 1); Grid.SetColumnSpan(rowSplit, 5); _workspace.Children.Add(rowSplit);
-        SizeChanged += (_, _) =>
-        {
-            var narrow = Bounds.Width < 1080;
-            if (_narrowWorkspace == narrow) return;
-            _narrowWorkspace = narrow;
-            _workspace.ColumnDefinitions[4].Width = narrow ? new GridLength(0) : new GridLength(320);
-            _workspace.ColumnDefinitions[4].MinWidth = narrow ? 0 : 240;
-            _workspace.ColumnDefinitions[3].Width = narrow ? new GridLength(0) : new GridLength(6);
-            split2.IsVisible = !narrow;
-            rowSplit.IsVisible = narrow; _workspace.RowDefinitions[1].Height = new GridLength(narrow ? 6 : 0);
-            _workspace.RowDefinitions[2].Height = narrow ? new GridLength(280) : new GridLength(0);
-            Grid.SetColumn(inspector, narrow ? 0 : 4); Grid.SetColumnSpan(inspector, narrow ? 5 : 1);
-            Grid.SetRow(inspector, narrow ? 2 : 0);
-        };
+        var workspace = new Grid { Name = "nsc-workspace", ColumnDefinitions = new ColumnDefinitions("300,5,*") };
+        workspace.ColumnDefinitions[0].MinWidth = 180;
+        workspace.ColumnDefinitions[2].MinWidth = 220;
+        workspace.Children.Add(BuildNavigator());
+        var split = new GridSplitter { Width = 5, HorizontalAlignment = HorizontalAlignment.Stretch };
+        Grid.SetColumn(split, 1); workspace.Children.Add(split);
+        var center = BuildModelArea(); Grid.SetColumn(center, 2); workspace.Children.Add(center);
+        ConfigurePropertyCommands();
         _model.ObjectPicked += (_, e) =>
         {
             if (_document?.Objects.FirstOrDefault(o => o.ObjectNumber == e.Number) is not { } row) return;
@@ -113,58 +85,68 @@ public sealed partial class NonSequentialObjectEditorPanel
             if (!ids.Add(row.Id)) ids.Remove(row.Id);
             SelectObjects(ids);
         };
-        return _workspace;
+        return workspace;
     }
 
     private Control BuildNavigator()
     {
-        var root = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,Auto,*,Auto"), Margin = new Thickness(12, 10) };
-        var tabs = new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 4 };
+        var root = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,Auto,*") };
+        var tabs = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*,*"), Margin = new Thickness(6, 0) };
         foreach (var (key, label) in new[] { ("structure", "场景结构"), ("optical", "光学"), ("simulation", "仿真") })
         {
             var button = UiLocalization.Preserve(new ToggleButton
             {
                 Name = "nsc-nav-" + key,
                 IsChecked = key == _navigation,
-                Padding = new Thickness(8, 5),
-                FontSize = DisplayTypography.BodySmall
+                FontSize = DisplayTypography.Body
             });
-            button.BorderThickness = new Thickness(0); button.Margin = new Thickness(1, 0);
             UiLocalization.BindLanguage(button, () => button.Content = UiLocalization.Text(label));
-            button.Click += (_, _) => SetNavigation(key); _navigationButtons[key] = button; tabs.Children.Add(button);
+            button.Click += (_, _) => SetNavigation(key); _navigationButtons[key] = button;
+            var tab = WorkspaceTab(button);
+            button.Padding = new Thickness(3, 4);
+            button.ContentTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>((text, _) =>
+                new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center });
+            Grid.SetColumn(tab, tabs.Children.Count); tabs.Children.Add(tab);
         }
-        root.Children.Add(tabs);
-        _search.Margin = new Thickness(0, 10, 0, 6); Grid.SetRow(_search, 1); root.Children.Add(_search);
+        root.Children.Add(PaneHeader("nsc-navigation-header", tabs));
+        var magnifier = Glyph("action-search", 16);
+        magnifier.Margin = new Thickness(9, 0, 0, 0);
+        _search.InnerLeftContent = magnifier;
+        _search.Classes.Add("clearButton");
+        _search.Margin = new Thickness(10, 10, 10, 2); Grid.SetRow(_search, 1); root.Children.Add(_search);
         _search.TextChanged += (_, _) => RebuildNavigation();
         _treeStatus.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextMuted);
-        _treeStatus.FontSize = DisplayTypography.BodySmall; _treeStatus.Margin = new Thickness(2, 2, 2, 6);
-        Grid.SetRow(_treeStatus, 2); root.Children.Add(_treeStatus);
+        _treeStatus.FontSize = DisplayTypography.BodySmall; _treeStatus.VerticalAlignment = VerticalAlignment.Center;
+        _tree.Margin = new Thickness(4, 0);
+        ScrollViewer.SetHorizontalScrollBarVisibility(_tree, ScrollBarVisibility.Disabled);
         Grid.SetRow(_tree, 3); root.Children.Add(_tree);
         _tree.SelectionChanged += (_, _) =>
         {
             if (_synchronizingSelection) return;
             var nodes = _tree.SelectedItems?.OfType<TreeViewItem>().Select(i => i.Tag).OfType<NavigationNode>().ToArray() ?? [];
-            var ids = nodes.SelectMany(n => n.ObjectIds()).Distinct().ToArray();
+            var ids = nodes.SelectMany(n => n.SelectionTargets()).Distinct().ToArray();
             if (ids.Length > 0) SelectObjects(ids, false);
-            else if (nodes.FirstOrDefault()?.Command is { } command) ShowTaskProperties(command);
             else SelectObjects([], false);
         };
-        var organize = new Button { Content = new LocalIconLabel("layers", "整理"), HorizontalAlignment = HorizontalAlignment.Left };
+        var organize = new Button { Content = MenuLabel("layers", "整理"), HorizontalAlignment = HorizontalAlignment.Right };
         QuietCommand(organize);
         var group = WorkspaceCommand("layers", "新建分组", async () => await CreateFolderAsync());
         var save = WorkspaceCommand("copy", "保存选择集", async () => await SaveSelectionAsync());
         organize.Flyout = new Flyout { Content = new StackPanel { Spacing = 6, Children = { group, save } } };
-        Grid.SetRow(organize, 4); root.Children.Add(organize);
+        var overview = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(12, 0, 5, 2) };
+        Grid.SetColumn(organize, 1); overview.Children.Add(_treeStatus); overview.Children.Add(organize);
+        Grid.SetRow(overview, 2); root.Children.Add(overview);
         return WorkspaceSurface(root);
     }
 
     private Grid BuildModelArea()
     {
-        var root = new Grid { RowDefinitions = new RowDefinitions("Auto,*,Auto") };
+        var root = new Grid { RowDefinitions = new RowDefinitions("Auto,*") };
         _modelTab = new ToggleButton { Name = "nsc-model-tab", Content = "三维模型", IsChecked = _visualization is not null };
         _tableTab = new ToggleButton { Name = "nsc-table-tab", Content = "对象表", IsChecked = _visualization is null };
         _modelTab.IsEnabled = _visualization is not null;
-        foreach (var tab in new[] { _modelTab, _tableTab }) { tab.BorderThickness = new Thickness(0); tab.Padding = new Thickness(12, 5); }
+        _modelTab.ContentTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>((text, _) => new LocalIconLabel("layout-3d", text ?? "", 18));
+        _tableTab.ContentTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>((text, _) => new LocalIconLabel("nonsequential-objects", text ?? "", 18));
         _modelTab.Click += (_, _) => ShowObjectTable(false); _tableTab.Click += (_, _) => ShowObjectTable(true);
         var rays = new CheckBox { Name = "nsc-show-layout-rays", Content = "显示光线", IsChecked = _model.ShowRays };
         rays.IsCheckedChanged += (_, _) =>
@@ -181,70 +163,72 @@ public sealed partial class NonSequentialObjectEditorPanel
         var presets = new[] { new WorkspaceChoice<OpticSceneViewPreset>(OpticSceneViewPreset.Isometric, "等轴测视图"),
             new(OpticSceneViewPreset.Front, "前视图"), new(OpticSceneViewPreset.Back, "后视图"), new(OpticSceneViewPreset.Left, "左视图"),
             new(OpticSceneViewPreset.Right, "右视图"), new(OpticSceneViewPreset.Top, "俯视图"), new(OpticSceneViewPreset.Bottom, "仰视图") };
-        var view = new ComboBox { ItemsSource = presets, SelectedItem = presets[0], MinWidth = 100 };
-        view.SelectionChanged += (_, _) => { if (view.SelectedItem is WorkspaceChoice<OpticSceneViewPreset> selected) _model.SetViewPreset(selected.Value); };
+        var view = new ComboBox { Name = "nsc-view-preset", ItemsSource = presets, SelectedItem = presets[0], MinWidth = 100 };
+        view.SelectionChanged += (_, _) =>
+        {
+            if (view.SelectedItem is WorkspaceChoice<OpticSceneViewPreset> selected && selected.Value != _model.ActiveViewPreset)
+                _model.SetViewPreset(selected.Value);
+        };
+        _model.ViewOrientationChanged += (_, _) =>
+        {
+            var preset = _model.ActiveViewPreset;
+            view.SelectedItem = presets.FirstOrDefault(item => item.Value == preset);
+        };
         var settings = WorkspaceCommand("system-settings", "视图设置", () => { }); settings.Name = "nsc-view-settings";
-        var displayLimit=new ComboBox{Name="nsc-display-branches",ItemsSource=new[]{200,800,2000,10000},SelectedItem=_displayBranchLimit,MinWidth=100};
-        UiLocalization.BindLanguage(displayLimit,()=>
-        {
-            AutomationProperties.SetName(displayLimit,UiLocalization.Text("光路显示上限"));
-            ToolTip.SetTip(displayLimit,UiLocalization.Text("只调整画面中的代表光路数量，完整追迹与探测器结果保持不变。"));
-        });
-        displayLimit.SelectionChanged+=(_,_)=>
-        {
-            if(displayLimit.SelectedItem is not int count||count==_displayBranchLimit)return;
-            _displayBranchLimit=count;
-            if(!_disposed&&_model.IsVisible)SceneRefresh=RefreshModelAsync(prepareLayout:false);
-        };
         QuietCommand(settings);
-        settings.Flyout = new Flyout
+        var viewSettings = new Flyout();
+        var content = new Grid
         {
-            Content = new StackPanel
-            {
-                Spacing = 10,
-                Children =
-        { PropertyLine("显示方式", mode), PropertyLine("视角", view), rays,PropertyLine("光路显示上限",displayLimit),
-            WorkspaceCommand("layout-3d", "准备布局光线", async () => await PrepareLayoutAsync()) }
-            }
+            ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 10,
+            RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto"), RowSpacing = 10
         };
-        var tools = new DockPanel { Margin = new Thickness(10, 6), LastChildFill = true };
+        AddViewSetting(content, 0, "显示方式", mode);
+        AddViewSetting(content, 1, "视角", view);
+        Grid.SetRow(rays, 2); Grid.SetColumnSpan(rays, 2); content.Children.Add(rays);
+        AddViewSetting(content, 3, "光路显示上限", DisplayLimitEditor(viewSettings));
+        var prepare = WorkspaceCommand("layout-3d", "准备布局光线", async () => await PrepareLayoutAsync());
+        Grid.SetRow(prepare, 4); Grid.SetColumnSpan(prepare, 2); content.Children.Add(prepare);
+        viewSettings.Content = content;
+        settings.Flyout = viewSettings;
+        var pan = new ToggleButton
+        {
+            Name = "nsc-pan-view", Content = new LocalIconLabel("move", "平移"),
+            BorderThickness = new Thickness(0), Padding = new Thickness(8, 5), Margin = new Thickness(2, 0)
+        };
+        pan.IsCheckedChanged += (_, _) => _model.PanWithLeftButton = pan.IsChecked == true;
+        var reset = WorkspaceCommand("action-reset-view", "重置视图", _model.ResetView);
+        reset.Name = "nsc-reset-view";
+        QuietCommand(reset);
+        pan.Bind(IsEnabledProperty, _model.GetObservable(IsVisibleProperty));
+        reset.Bind(IsEnabledProperty, _model.GetObservable(IsVisibleProperty));
+        UiLocalization.BindLanguage(pan, () =>
+        {
+            AutomationProperties.SetName(pan, UiLocalization.Text("平移"));
+            var help = UiLocalization.Text("开启后左键拖动平移，关闭后左键拖动旋转。也可按住中键、右键或 Shift 加左键拖动平移。");
+            AutomationProperties.SetHelpText(pan, help);
+            ToolTip.SetTip(pan, help);
+        });
+        UiLocalization.BindLanguage(reset, () => ToolTip.SetTip(reset, UiLocalization.Text("恢复等轴测视图并居中适应窗口（Home）")));
+        var tools = new DockPanel { Margin = new Thickness(6, 0) };
+        var tabs = new WrapPanel { Orientation = Orientation.Horizontal, Children = { WorkspaceTab(_modelTab), WorkspaceTab(_tableTab) } };
+        tools.Children.Add(tabs);
+        tools.SizeChanged += (_, e) => DockPanel.SetDock(tabs, e.NewSize.Width < 610 ? Avalonia.Controls.Dock.Top : Avalonia.Controls.Dock.Left);
         var viewCommands = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
+            HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
             Children =
-        { WorkspaceIcon("action-search", "定位", FocusSelection), WorkspaceIcon("layers", "隔离所选", IsolateSelection),
-            WorkspaceIcon("action-reset-view", "显示整机", ShowAllObjects), settings }
-        };
-        DockPanel.SetDock(viewCommands, Avalonia.Controls.Dock.Right); tools.Children.Add(viewCommands);
-        tools.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2, Children = { _modelTab, _tableTab } });
-        root.Children.Add(WorkspaceSurface(tools));
-        var views = new Grid(); views.Children.Add(_model); views.Children.Add(_grid);
-        _grid.IsVisible = _visualization is null; _model.IsVisible = _visualization is not null;
-        Grid.SetRow(views, 1); root.Children.Add(views);
-        var taskMenu = WorkspaceCommand("ray-path-analysis", "任务", () => { }); QuietCommand(taskMenu);
-        taskMenu.Flyout = new Flyout
-        {
-            Content = new StackPanel
             {
-                Spacing = 6,
-                Children =
-        { WorkspaceCommand("layout-3d", "准备布局光线", async () => await PrepareLayoutAsync()),
-            WorkspaceCommand("system-settings", "追迹设置", OpenTrace),
-            WorkspaceCommand("ray-path-analysis", "光线路径", OpenPaths) }
+                WorkspaceIcon("action-search", "定位", FocusSelection), WorkspaceIcon("layers", "隔离所选", IsolateSelection),
+                WorkspaceIcon("action-fit-view", "显示整机", ShowAllObjects), ToolbarDivider(), pan, reset, settings
             }
         };
-        var status = new DockPanel { Margin = new Thickness(12, 3), LastChildFill = true };
-        DockPanel.SetDock(taskMenu, Avalonia.Controls.Dock.Right); status.Children.Add(taskMenu);
-        _taskStatus.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextMuted);
-        _scope.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
-        foreach (var text in new[] { _scope, _taskStatus }) { text.FontSize = DisplayTypography.BodySmall; text.VerticalAlignment = VerticalAlignment.Center; }
-        status.Children.Add(new WrapPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Children = { _scope,
-            new TextBlock { Text = " · ", VerticalAlignment = VerticalAlignment.Center }, _taskStatus }
-        });
-        var taskSurface = WorkspaceSurface(status); Grid.SetRow(taskSurface, 2); root.Children.Add(taskSurface);
+        viewCommands.Bind(IsVisibleProperty, _model.GetObservable(IsVisibleProperty));
+        tools.Children.Add(viewCommands);
+        root.Children.Add(PaneHeader("nsc-view-header", tools));
+        var views = new Grid { Children = { _model, _grid, BuildEmptyScene() } };
+        _grid.IsVisible = _visualization is null; _model.IsVisible = _visualization is not null;
+        Grid.SetRow(views, 1); root.Children.Add(views);
         return root;
     }
     private static void PaginateNavigation(NavigationNode root)
@@ -264,14 +248,14 @@ public sealed partial class NonSequentialObjectEditorPanel
 
     private static Border WorkspaceSurface(Control content)
     {
-        var border = new Border { Child = content, BorderThickness = new Thickness(0, 0, 1, 1) };
+        var border = new Border { Child = content, BorderThickness = new Thickness(0, 0, 1, 0) };
         border.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
         border.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
         return border;
     }
     private Button WorkspaceCommand(string icon, string text, Action action)
     {
-        var button = new Button { Content = new LocalIconLabel(icon, text), Margin = new Thickness(2), Padding = new Thickness(8, 4) };
+        var button = new Button { Content = new LocalIconLabel(icon, text, 18), MinHeight = UiDensity.StandardControlHeight, Padding = new Thickness(9, 4) };
         UiLocalization.BindLanguage(button, () => AutomationProperties.SetName(button, UiLocalization.Text(text)));
         button.Click += (_, _) => { try { action(); } catch (Exception e) { _summary.Text = e.Message; } };
         return button;
@@ -291,11 +275,13 @@ public sealed partial class NonSequentialObjectEditorPanel
     private static void QuietCommand(Button button)
     {
         button.Background = Brushes.Transparent; button.BorderThickness = new Thickness(0);
-        button.Padding = new Thickness(8, 5); button.Margin = new Thickness(2, 0);
+        button.Padding = new Thickness(8, 4); button.Margin = new Thickness(0);
+        button.MinHeight = UiDensity.StandardControlHeight;
     }
     private static Button QuietIcon(Button button, string icon, string text)
     {
-        QuietCommand(button); button.Content = new LocalIcon { IconName = icon, Width = 18, Height = 18 };
+        QuietCommand(button); button.Content = Glyph(icon);
+        button.Padding = new Thickness(6, 4);
         button.MinWidth = 32;
         UiLocalization.BindLanguage(button, () =>
         { ToolTip.SetTip(button, UiLocalization.Text(text)); AutomationProperties.SetName(button, UiLocalization.Text(text)); });
@@ -307,19 +293,65 @@ public sealed partial class NonSequentialObjectEditorPanel
         var divider = new Border { Width = 1, Height = 20, Margin = new Thickness(6, 3) };
         divider.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Border); return divider;
     }
-    private static Grid PropertyLine(string label, Control editor)
+    private TextBox DisplayLimitEditor(Flyout flyout)
     {
-        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("74,*"), ColumnSpacing = 6 };
-        var caption = new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center };
-        caption.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
-        row.Children.Add(caption); Grid.SetColumn(editor, 1); row.Children.Add(editor); return row;
+        const int maximum = NonSequentialBranchDisplaySample.MaximumCapacity;
+        var editor = new TextBox
+        {
+            Name = "nsc-display-branches", MinWidth = 110, Classes = { ProductFonts.NumericClass },
+            Text = _displayBranchLimit.ToString(CultureInfo.InvariantCulture)
+        };
+        UiLocalization.BindLanguage(editor, () =>
+        {
+            AutomationProperties.SetName(editor, UiLocalization.Text("光路显示上限"));
+            var help = $"1–{maximum} · " + UiLocalization.Text("只调整画面中的代表光路数量，完整追迹与探测器结果保持不变。");
+            AutomationProperties.SetHelpText(editor, help);
+            ToolTip.SetTip(editor, help);
+        });
+
+        void Commit(bool closing = false)
+        {
+            if (!int.TryParse(editor.Text?.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var count)
+                || count is < 1 or > maximum)
+            {
+                if (!closing)
+                {
+                    DataValidationErrors.SetErrors(editor, new[] { UiLocalization.Text("请输入有效整数。") + $" (1–{maximum})" });
+                    return;
+                }
+                count = _displayBranchLimit;
+            }
+            DataValidationErrors.SetErrors(editor, null);
+            editor.Text = count.ToString(CultureInfo.InvariantCulture);
+            if (count == _displayBranchLimit || _disposed) return;
+            _displayBranchLimit = count;
+            SceneRefresh = RefreshModelAsync(prepareLayout: false);
+        }
+        editor.KeyDown += (_, e) =>
+        {
+            if (e.Key != Key.Enter) return;
+            e.Handled = true;
+            Commit();
+        };
+        editor.LostFocus += (_, _) => Commit();
+        flyout.Closed += (_, _) => Commit(closing: true);
+        return editor;
     }
-    private static Grid InspectorLine(string label, Control editor)
+
+    private static void AddViewSetting(Grid grid, int row, string label, Control editor)
+    {
+        var caption = new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
+        caption.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
+        Grid.SetRow(caption, row); grid.Children.Add(caption);
+        editor.HorizontalAlignment = HorizontalAlignment.Stretch;
+        Grid.SetRow(editor, row); Grid.SetColumn(editor, 1); grid.Children.Add(editor);
+    }
+    private static Grid InspectorLine(string label, Control editor, bool compactLabel = false)
     {
         editor.MinWidth = 0;
         editor.HorizontalAlignment = HorizontalAlignment.Stretch;
         var row = new Grid { ColumnSpacing = 8 };
-        row.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(.42, GridUnitType.Star)) { MaxWidth = 112 });
+        row.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(.42, GridUnitType.Star)) { MaxWidth = compactLabel ? 82 : 112 });
         row.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(.58, GridUnitType.Star)));
         UiLocalization.BindLanguage(editor, () => AutomationProperties.SetName(editor, UiLocalization.Text(label)));
         if (editor is CheckBox check)
@@ -363,7 +395,7 @@ public sealed partial class NonSequentialObjectEditorPanel
         ((CheckBox)enabled).Content = UiLocalization.Text("参与追迹");
         _visible.Content = UiLocalization.Text("显示");
         if (_visible.Parent is Panel oldParent) oldParent.Children.Remove(_visible);
-        _parameters.Children.Add(new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 14, Children = { _visible, enabled } });
+        _commonFields.Children.Add(new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 14, Children = { _visible, enabled } });
         var pose = new Grid { ColumnDefinitions = new ColumnDefinitions("16,*,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto"), ColumnSpacing = 8, RowSpacing = 4 };
         foreach (var (column, label) in new[] { (1, "位置 (mm)"), (2, "倾斜 (°)") })
         {
@@ -414,7 +446,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     }
     private void TableSelectionChanged()
     {
-        if (_loading || _synchronizingSelection || !_grid.IsVisible || _tableActivationSelection is not null) return;
+        if (_loading || _synchronizingSelection || !_grid.IsVisible || _tableSelectionPending) return;
         SelectObjects(_grid.SelectedItems.OfType<ObjectRow>().Select(o => o.Id).ToArray());
     }
     private ObjectRow? CurrentSelectionRow() => (_grid.ItemsSource as IEnumerable<ObjectRow> ?? [])
@@ -424,13 +456,12 @@ public sealed partial class NonSequentialObjectEditorPanel
         if (_document is null || _synchronizingSelection) return;
         var valid = _document.Objects.Select(o => o.Id).ToHashSet();
         var requested = ids.Where(valid.Contains).ToArray();
+        var selectionChanged = !_selectedIds.SetEquals(requested);
         _synchronizingSelection = true;
         try
         {
             _selectedIds.Clear(); _selectedIds.UnionWith(requested);
-            _grid.SelectedItems.Clear();
-            foreach (var row in (_grid.ItemsSource as IEnumerable<ObjectRow> ?? []).Where(o => _selectedIds.Contains(o.Id))) _grid.SelectedItems.Add(row);
-            if (_grid.SelectedItems.Count > 0) _grid.ScrollIntoView(_grid.SelectedItems[0], null);
+            SyncTableSelection();
             if (updateTree)
             {
                 _tree.SelectedItems?.Clear();
@@ -444,24 +475,36 @@ public sealed partial class NonSequentialObjectEditorPanel
             _model.InvalidateVisual();
         }
         finally { _synchronizingSelection = false; }
-        LoadSelection();
+        // Filtering or rebuilding the tree must not discard edits to the same selection.
+        // Refresh() reloads the inspector separately when the document changes.
+        if (selectionChanged || requested.Length == 0) LoadSelection();
     }
     internal void ShowObjectTable(bool visible)
     {
-        var ids = _selectedIds.ToArray();
-        RestoreTableSelectionAfterLayout(ids);
+        RestoreTableSelectionAfterLayout();
         _grid.IsVisible = visible; _model.IsVisible = !visible; _modelTab.IsChecked = !visible; _tableTab.IsChecked = visible;
+        _emptyScene.IsVisible = !visible && _document?.Objects.Count == 0;
         if (!visible && _model.ShowRays && _analysis is not null && _analysis.GetCurrentLayoutSession() is not
             { IsStale: false, State: NonSequentialTraceSessionState.Completed or NonSequentialTraceSessionState.Warning })
             SceneRefresh = RefreshModelAsync();
     }
-    private void RestoreTableSelectionAfterLayout(Guid[] ids)
+    private void SyncTableSelection()
     {
-        _tableActivationSelection = ids;
+        _grid.SelectedItems.Clear();
+        foreach (var row in (_grid.ItemsSource as IEnumerable<ObjectRow> ?? []).Where(o => _selectedIds.Contains(o.Id))) _grid.SelectedItems.Add(row);
+        if (_grid.SelectedItems.Count > 0) _grid.ScrollIntoView(_grid.SelectedItems[0], null);
+    }
+    private void RestoreTableSelectionAfterLayout()
+    {
+        if (_tableSelectionPending) return;
+        _tableSelectionPending = true;
         Dispatcher.UIThread.Post(() =>
         {
-            if (_disposed || !ReferenceEquals(_tableActivationSelection, ids)) return;
-            _tableActivationSelection = null; SelectObjects(ids);
+            if (_disposed) return;
+            // The grid can select its first row during layout. Restore the latest selection
+            // without rebuilding the inspector or overwriting a newer pick and its draft.
+            try { SyncTableSelection(); }
+            finally { _tableSelectionPending = false; }
         }, DispatcherPriority.Background);
     }
     internal void SetNavigation(string key)
@@ -474,11 +517,8 @@ public sealed partial class NonSequentialObjectEditorPanel
     private NavigationNode ObjectNode(NonSequentialObjectRowDto row) => ObjectNode(row, "");
     private NavigationNode ObjectNode(NonSequentialObjectRowDto row, string prefix)
     {
-        var icon = row.Parameters is SourceParameters ? "source-analysis"
-            : row.Kind == NonSequentialObjectKind.Null ? "move"
-            : row.Kind is NonSequentialObjectKind.DetectorRectangle or NonSequentialObjectKind.DetectorVolume ? "detector-view" : "solid-model";
         var state = !row.Enabled ? " · " + UiLocalization.Text("不参与追迹") : !row.Visible ? " · " + UiLocalization.Text("隐藏") : "";
-        var node = new NavigationNode(prefix + "object-" + row.Id, $"{row.ObjectNumber}  {row.Name}{state}", icon, row.Id);
+        var node = new NavigationNode(prefix + "object-" + row.Id, $"{row.ObjectNumber}  {row.Name}{state}", ObjectStyle(row.Kind, row.Parameters).Icon, row.Id) { Row = row };
         if (row.Parameters is StandardLensParameters)
         {
             node.Children.Add(new(node.Key + "-front", UiLocalization.Text("前表面"), "report-surface-data", row.Id));
@@ -492,7 +532,7 @@ public sealed partial class NonSequentialObjectEditorPanel
         var root = new NavigationNode(_navigation, doc.Name, "nonsequential-mode");
         if (_navigation == "structure")
         {
-            var folders = organization.Folders.ToDictionary(f => f.Id, f => new NavigationNode("folder-" + f.Id, f.Name, "layers") { FolderId = f.Id });
+            var folders = organization.Folders.ToDictionary(f => f.Id, f => new NavigationNode("folder-" + f.Id, f.Name, "folder") { FolderId = f.Id });
             foreach (var f in organization.Folders) (f.ParentId is { } parent ? folders[parent] : root).Children.Add(folders[f.Id]);
             var objects = doc.Objects.ToDictionary(o => o.Id, ObjectNode);
             var assigned = organization.Folders.SelectMany(f => f.ObjectIds.Select(id => (id, f.Id))).ToDictionary(p => p.id, p => p.Id);
@@ -510,7 +550,7 @@ public sealed partial class NonSequentialObjectEditorPanel
                 var group = new NavigationNode(key, UiLocalization.Text(label), icon);
                 group.Children.AddRange(rows.Select(ObjectNode)); if (group.Children.Count > 0) root.Children.Add(group);
             }
-            Group("sources", "光源", "source-analysis", doc.Objects.Where(o => o.Parameters is SourceParameters));
+            Group("sources", "光源", "sun", doc.Objects.Where(o => o.Parameters is SourceParameters));
             var materials = new NavigationNode("materials", UiLocalization.Text("材料"), "materials-library");
             foreach (var g in doc.Objects.Where(o => o.Parameters is not SourceParameters && o.Kind is not (NonSequentialObjectKind.Null or NonSequentialObjectKind.DetectorRectangle or NonSequentialObjectKind.DetectorVolume))
                 .GroupBy(o => o.Material).OrderBy(g => g.Key, StringComparer.OrdinalIgnoreCase))
@@ -563,19 +603,12 @@ public sealed partial class NonSequentialObjectEditorPanel
     }
     private TreeViewItem CreateTreeItem(NavigationNode node)
     {
-        var header = new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Spacing = 6,
-            Children =
-        { new LocalIcon { IconName = node.Icon, Width = 16, Height = 16 }, UiLocalization.Preserve(new TextBlock { Text = node.Label, VerticalAlignment = VerticalAlignment.Center }) }
-        };
         var item = new TreeViewItem
         {
             Tag = node,
-            Header = header,
+            Header = TreeHeader(node),
             IsExpanded = _expandedNodes.Contains(node.Key) || !node.IsPage && !string.IsNullOrWhiteSpace(_search.Text),
-            Padding = new Thickness(2, 4)
+            Padding = new Thickness(0, 3, 6, 3)
         };
         AutomationProperties.SetAutomationId(item, "nsc-node-" + node.Key);
         AutomationProperties.SetName(item, node.Label);
@@ -618,7 +651,12 @@ public sealed partial class NonSequentialObjectEditorPanel
             if (!available) ControlAvailability.Set(item,false,Core.NonSequential.NonSequentialStepDisplay.DisplayOnly);
         }
         if (node.Command is { } task) { Command("打开", () => RunTask(task)); return menu; }
-        Guid[] Targets() => node.ObjectId is { } id && _selectedIds.Contains(id) ? _selectedIds.ToArray() : node.ObjectIds().Distinct().ToArray();
+        Guid[] Targets() => node.ObjectId is { } id && _selectedIds.Contains(id) ? _selectedIds.ToArray() : node.SelectionTargets().Distinct().ToArray();
+        if (node.ObjectId is not null || node.FolderId is not null || node.SelectionSetId is not null)
+        {
+            menu.Items.Add(PropertiesMenuItem(Targets));
+            menu.Items.Add(new Separator());
+        }
         Command("定位", () => { SelectObjects(Targets()); FocusSelection(); });
         Command("隔离所选", () => { SelectObjects(Targets()); IsolateSelection(); });
         Command("显示", () => SetFlags(Targets(), visible: true)); Command("隐藏", () => SetFlags(Targets(), visible: false));
@@ -711,7 +749,8 @@ public sealed partial class NonSequentialObjectEditorPanel
         var ids = select is { } id ? new[] { id } : preserve && _selectedIds.Count > 0 ? _selectedIds.ToArray()
             : document.Objects.Take(1).Select(o => o.Id).ToArray();
         _document = document;
-        if (TopLevel.GetTopLevel(this) is not null) RestoreTableSelectionAfterLayout(ids);
+        _emptyScene.IsVisible = _model.IsVisible && document.Objects.Count == 0;
+        if (TopLevel.GetTopLevel(this) is not null) RestoreTableSelectionAfterLayout();
         if (!preserve) { _isolatedIds = null; _model.ResetView(); _search.Text = ""; }
         if (_isolatedIds is not null) { _isolatedIds.IntersectWith(document.Objects.Select(o => o.Id)); if (_isolatedIds.Count == 0) _isolatedIds = null; }
         _selectedIds.Clear(); _selectedIds.UnionWith(ids); RebuildNavigation();
@@ -817,14 +856,6 @@ public sealed partial class NonSequentialObjectEditorPanel
             : UiLocalization.Format("{0} 条分支 · {1} 段 · {2}", session.BranchCount, session.SegmentCount,
                 UiLocalization.Text(session.IsStale ? "结果需更新" : "结果可用"));
     }
-    private void ShowTaskProperties(string command)
-    {
-        SelectObjects([], false);
-        _propertyTitle.Text = UiLocalization.Text("仿真");
-        _singleCommon.IsVisible = false; _parameters.Children.Clear(); _fields.Clear();
-        _parameters.Children.Add(WorkspaceCommand("action-run", "打开", () => RunTask(command)));
-        _parameters.Children.Add(new TextBlock { Text = _taskStatus.Text, TextWrapping = TextWrapping.Wrap });
-    }
     private void RunTask(string key)
     {
         switch (key)
@@ -850,9 +881,10 @@ public sealed partial class NonSequentialObjectEditorPanel
     }
     private void OpenDetectors()
     {
+        if (_openDetectorViewer is not null) { _openDetectorViewer(); return; }
         if (_analysis is null || TopLevel.GetTopLevel(this) is not Window owner) return;
-        var panel = new NonSequentialDetectorViewerPanel(_service, _analysis);
-        var window = new Window { Title = "探测器", Width = 1100, Height = 760, Content = panel };
+        var panel = new NonSequentialDetectorViewerPanel(_service, _analysis, _documents);
+        var window = new Window { Title = UiLocalization.Text("探测器查看器"), Width = 1100, Height = 760, Content = panel };
         window.Closed += (_, _) => panel.Dispose(); ThemeChrome.ApplyDialogDecoration(window); window.Show(owner);
     }
     private void OpenPaths()
@@ -941,11 +973,14 @@ public sealed partial class NonSequentialObjectEditorPanel
     }
     private sealed record NavigationNode(string Key, string Label, string Icon, Guid? ObjectId = null)
     {
+        public NonSequentialObjectRowDto? Row { get; init; }
         public List<NavigationNode> Children { get; init; } = [];
         public Guid? FolderId { get; init; }
         public Guid? SelectionSetId { get; init; }
         public string? Command { get; init; }
         public bool IsPage { get; init; }
+        // A reference object can own children in the tree. Only folders and sets select a whole branch.
+        public IEnumerable<Guid> SelectionTargets() => ObjectId is { } id ? [id] : ObjectIds();
         public IEnumerable<Guid> ObjectIds()
         {
             var pending = new Stack<NavigationNode>(); pending.Push(this);
@@ -958,7 +993,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     }
     private sealed record WorkspaceChoice<T>(T Value, string Label)
     { public override string ToString() => UiLocalization.Text(Label); }
-    private static string KindLabel(NonSequentialObjectKind kind) => UiLocalization.Text(kind switch
+    private static string KindLabel(NonSequentialObjectKind kind) => kind switch
     {
         NonSequentialObjectKind.SourceRay => "单光线光源",
         NonSequentialObjectKind.SourcePoint => "点光源",
@@ -994,5 +1029,5 @@ public sealed partial class NonSequentialObjectEditorPanel
         NonSequentialObjectKind.FreeformZ => "旋转自由曲面",
         NonSequentialObjectKind.RectangularLensletArray => "矩形微透镜阵列",
         _ => kind.ToString()
-    });
+    };
 }

@@ -20,8 +20,28 @@ public sealed partial class NonSequentialDocumentTracer
         {
             if ((i & 31) == 0) Services.ComputationCancellation.ThrowIfCancellationRequested();
             var f = faces[i]; var localOrigin = origin - new Vector3D(0, 0, f.VertexZMillimeters);
+            var capRadius = f.CapRadius;
+            if (f.FlatLandStartMillimeters.HasValue && direction.Z != 0)
+            {
+                // The ground annulus is a real, opaque boundary on either side.
+                // Compare both roots: an oblique ray can cross the cap as well.
+                var t = (f.EdgeZ - origin.Z) / direction.Z;
+                if (t > 0 && t < best)
+                {
+                    var p = origin + direction * t;
+                    var r2 = p.X * p.X + p.Y * p.Y;
+                    if (r2 > capRadius * capRadius && r2 <= f.MechanicalSemiDiameterMillimeters * f.MechanicalSemiDiameterMillimeters)
+                    {
+                        var n = new Vector3D(0, 0, i == 0 ? -1 : 1);
+                        best = t;
+                        result = new(p, n, i + 1, Dot(direction, n) < 0, true);
+                    }
+                }
+            }
             Geometries.IntersectionResult hit;
-            if (departedFace == i + 1)
+            if (group.Mounted is {} mounted && f.Geometry is Geometries.EvenAsphereGeometry or Geometries.OddAsphereGeometry)
+                hit = mounted.Profiles[i].Domain.Intersect(localOrigin, direction);
+            else if (departedFace == i + 1)
             {
                 // The preceding endpoint is a known root on this exact conic.
                 // Factor it out before subtracting the launch offset. A second
@@ -41,7 +61,7 @@ public sealed partial class NonSequentialDocumentTracer
             // root may be on the continuation outside the finite glass, or
             // be the launch point rounded to zero after a reflection.
             if (departedFace != i+1 && hit.IsHit && (hit.Distance <= 0 || hit.Point.X * hit.Point.X + hit.Point.Y * hit.Point.Y >
-                f.MechanicalSemiDiameterMillimeters * f.MechanicalSemiDiameterMillimeters)
+                capRadius * capRadius)
                 && f.Geometry is Geometries.StandardGeometry g && double.IsFinite(g.Radius) && Math.Abs(g.Radius) >= 1e-12)
             {
                 var k = 1 + g.Conic;
@@ -60,7 +80,7 @@ public sealed partial class NonSequentialDocumentTracer
             }
             if (!hit.IsHit || hit.Distance <= 0 || hit.Distance >= best) continue;
             var point = origin + direction * hit.Distance;
-            if (point.X * point.X + point.Y * point.Y > f.MechanicalSemiDiameterMillimeters * f.MechanicalSemiDiameterMillimeters) continue;
+            if (point.X * point.X + point.Y * point.Y > capRadius * capRadius) continue;
             best = hit.Distance; var oriented = hit.Normal.Z < 0 ? -hit.Normal : hit.Normal; var normal = i == 0 ? -oriented : oriented;
             result = new(point, normal, i + 1, Dot(direction, normal) < 0, true);
         }
@@ -92,11 +112,14 @@ public sealed partial class NonSequentialDocumentTracer
         if (index < group.Interfaces.Count)
         {
             var face = group.Interfaces[index]; var p = face.Frame?.ToSurfacePoint(hit.LocalPoint) ?? hit.LocalPoint - new Vector3D(0, 0, face.VertexZMillimeters);
-            var oriented = face.Geometry.SurfaceNormal(p); if (oriented.Z < 0) oriented = -oriented;
+            bool land = face.FlatLandStartMillimeters is double cap &&
+                hit.LocalPoint.X * hit.LocalPoint.X + hit.LocalPoint.Y * hit.LocalPoint.Y > cap * cap;
+            var oriented = land ? new Vector3D(0, 0, 1) : face.Geometry.SurfaceNormal(p);
+            if (oriented.Z < 0) oriented = -oriented;
             var direction = face.Frame?.ToSurfaceDirection(hit.LocalDirection) ?? hit.LocalDirection;
             var forward = Dot(direction, oriented) > 0;
             return new(forward ? face.Before : face.After, forward ? face.After : face.Before, face.Film, !forward,
-                !face.PassesAperture(p));
+                land || !face.PassesAperture(p));
         }
         var material = group.Interfaces[index - group.Interfaces.Count].After;
         return hit.Entering ? new(group.Ambient, material, new NoneCoatingModel(), false, false) : new(material, group.Ambient, new NoneCoatingModel(), false, false);

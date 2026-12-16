@@ -1,0 +1,893 @@
+{
+  "configuration": "Release",
+  "platform": "Windows, Avalonia Headless, Skia",
+  "finished": "2026-12-16T11:36:48.5035763+08:00",
+  "testCount": 177,
+  "tests": [
+    {
+      "test": "OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen(zemax: False)",
+      "outcome": "Passed",
+      "duration": "00:00:03.9880669"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.BinaryZemaxBsdfWindowTests.BinaryAndZemaxImportsReachTheCameraWithExplicitUnitsOffscreen(zemax: True)",
+      "outcome": "Passed",
+      "duration": "00:00:04.6120757"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CameraBsdfWindowTests.ObjectEditorRejectsInvalidAlbedoAndPublishesScatteringToCameraOffscreen",
+      "outcome": "Passed",
+      "duration": "00:00:03.3422567"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CommercialBsdfWindowTests.CommercialSideDeclarationMaterialAxisAndCameraChainWorkOffscreen",
+      "outcome": "Passed",
+      "duration": "00:00:04.3714272"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MeasuredBsdfWindowTests.ImportEditAndClearMeasuredDataAndRunBtdfRawIspOffscreen",
+      "outcome": "Passed",
+      "duration": "00:00:04.1675964"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialAbgScatteringTestsUi.RealInspectorRejectsInvalidPowerAndAppliesEditsToRenderedScatterPaths",
+      "outcome": "Passed",
+      "duration": "00:00:02.0587394"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.6988958"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen(theme: \"Light\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.9086830"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialAnnularLensEditorTests.RealRingEditorPreservesLiveMaterialDraftUndoAndVersionedReopen(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.5770061"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialBooleanEditorTests.ImportedBooleanEditorAppliesLiveParentsPreservesDraftAndUndoAndReopensNativeProject(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.1184882"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialBooleanEditorTests.ImportedBooleanEditorAppliesLiveParentsPreservesDraftAndUndoAndReopensNativeProject(theme: \"Light\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.3600127"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialBooleanEditorTests.ImportedBooleanEditorAppliesLiveParentsPreservesDraftAndUndoAndReopensNativeProject(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.0353702"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialBooleanScatterTestsUi.EditableProbabilityLivesOnTheParentGrating(locale: \"en-US\", label: \"Face 1 Lambertian scattering probability per refle\"···)",
+      "outcome": "Passed",
+      "duration": "00:00:00.8895829"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialBooleanScatterTestsUi.EditableProbabilityLivesOnTheParentGrating(locale: \"ja-JP\", label: \"面 1 の反射次数ごとのランバート散乱確率\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.6223598"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialBooleanScatterTestsUi.EditableProbabilityLivesOnTheParentGrating(locale: \"zh-CN\", label: \"面 1 各反射级次的朗伯散射概率\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.2032095"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialColorFringesViewerTests.ActualViewerShowsPhysicalRgbAndKeepsItsScalarControlsAndPngConsistent(theme: \"Dark\", language: \"ja-JP\", scaling: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:05.1574831"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialColorFringesViewerTests.ActualViewerShowsPhysicalRgbAndKeepsItsScalarControlsAndPngConsistent(theme: \"Isekai\", language: \"en-US\", scaling: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:00.8284840"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialColorFringesViewerTests.ActualViewerShowsPhysicalRgbAndKeepsItsScalarControlsAndPngConsistent(theme: \"Light\", language: \"zh-CN\", scaling: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:02.4284790"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.5759219"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: \"Light\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:03.3234927"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialCommonTraceEditorTests.NativeGratingAndBulkEditorsApplyUndoAndReopenTheirActualTraceSettings(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.8954900"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialCompletePictureEditorTests.ActualModelShowsAllSourcesAndTheDisplayLimitChangesWithoutRetracing(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.2083370"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialCompletePictureEditorTests.ActualModelShowsAllSourcesAndTheDisplayLimitChangesWithoutRetracing(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.3937451"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialCompletePictureEditorTests.EscapedPathsFitInTheViewportAndRayVisibilityInvalidatesOnlyTheFit",
+      "outcome": "Passed",
+      "duration": "00:00:00.8485710"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialCrystalEditorTests.InspectorAppliesCrystalAxisAndReflectionInEachLanguage(language: \"en-US\", label: \"Local crystal axis X\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.5833081"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialCrystalEditorTests.InspectorAppliesCrystalAxisAndReflectionInEachLanguage(language: \"ja-JP\", label: \"局所結晶軸 X\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.1111142"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialCrystalEditorTests.InspectorAppliesCrystalAxisAndReflectionInEachLanguage(language: \"zh-CN\", label: \"局部晶轴 X\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.7499950"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.5750007"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: \"Light\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.9500647"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorInterpolationEditorTests.EditorApplyUndoReplayAndSaveReopenRetainActualInterpolation(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.6229131"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.0236878"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Light\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.7775887"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDetectorMirroringEditorTests.EditorAndViewerUseTypedMirroringThroughApplyUndoAndDatabaseReplay(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.2389439"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFiberGrinTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication",
+      "outcome": "Passed",
+      "duration": "00:00:03.9874450"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFiberGrinTests.MeasuredInputPolarizationsMatchNativeBranchesBeforeAndAfterGradientEdit",
+      "outcome": "Passed",
+      "duration": "00:00:00.0198703"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFiberGrinTests.PreservesFilmsBulkModelAndBlocksUnsupportedTransport",
+      "outcome": "Passed",
+      "duration": "00:00:00.0233208"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFilamentEditorTests.FilamentFieldsApplyFractionalNegativeTurnsAndUndoWithoutChangingTheSourceIdentity(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.4267901"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFilamentEditorTests.FilamentFieldsApplyFractionalNegativeTurnsAndUndoWithoutChangingTheSourceIdentity(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.4123585"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFilamentEditorTests.FilamentFieldsApplyFractionalNegativeTurnsAndUndoWithoutChangingTheSourceIdentity(theme: \"Lumen\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.7106054"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialFreeformZEditorTests.WineglassKeepsBothCurvesArrayAndLayoutAcrossEditUndoAndReopen",
+      "outcome": "Passed",
+      "duration": "00:00:03.0265773"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialGradiumTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication",
+      "outcome": "Passed",
+      "duration": "00:00:11.5982347"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialGradiumTests.NativeAxialMomentumAndIndexMatchTheFullDataTrajectory",
+      "outcome": "Passed",
+      "duration": "00:00:00.0020726"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication",
+      "outcome": "Passed",
+      "duration": "00:00:13.9765229"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.SplitsInBothHemispheresBeforePropagatingAndRejectsInvalidMedia",
+      "outcome": "Passed",
+      "duration": "00:00:00.0117813"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialGrinTests.CylinderSideNumberIsReportedOnlyForNativeBlocksAndTheirInstances",
+      "outcome": "Passed",
+      "duration": "00:00:00.0269385"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialGrinTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication",
+      "outcome": "Passed",
+      "duration": "00:00:02.5270948"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialGrinTests.FullNativeArrayMatchesBothRaysAndUsesLocalCellCoordinates",
+      "outcome": "Passed",
+      "duration": "00:00:00.0061763"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialGrinTests.ReverseAxialSideAndInteriorRaysRespectTheAnalyticBoundaryAndBudgets",
+      "outcome": "Passed",
+      "duration": "00:00:00.0042300"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialGrinTests.UnsupportedNativeLawsInvalidProfilesAndIncompatibleExecutionRemainBlocked",
+      "outcome": "Passed",
+      "duration": "00:00:00.0077181"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.5236445"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:03.9876121"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialHuygensPsfEditorTests.NativeEditorAndViewerRetainPsfIdentityAndSeparateScalarPhaseFromJonesAxes(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:03.4867317"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.ClosingTheOwnerDuringReadingCancelsWithoutApplyingOrOpeningADialog",
+      "outcome": "Passed",
+      "duration": "00:00:00.0962618"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"autoOpen\", cancel: False)",
+      "outcome": "Passed",
+      "duration": "00:00:01.7179394"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"editor\", cancel: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.9656193"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"editor\", cancel: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.7924554"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"ImportZemaxAsync\", cancel: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.7028122"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"ImportZemaxAsync\", cancel: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.6401829"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"OpenAsync\", cancel: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.6712084"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"OpenAsync\", cancel: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.6694288"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.FilePickerEntryPointsImportDirectlyAndCancellationLeavesTheProjectUnchanged(entry: \"openUnsupported\", cancel: False)",
+      "outcome": "Passed",
+      "duration": "00:00:01.5147466"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.MalformedOrMissingFileOnlyShowsTheShortFailureMessageAndPreservesTheScene(missing: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1825847"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.MalformedOrMissingFileOnlyShowsTheShortFailureMessageAndPreservesTheScene(missing: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.2016808"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialImportFlowTests.SupportedSceneImportsAllObjectsWithoutAnInspectionWindowAndCanBeUndone",
+      "outcome": "Passed",
+      "duration": "00:00:00.0900016"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: \"Dark\", language: \"ja-JP\", width: 240, fontSize: 13, scale: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:02.6812442"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: \"Isekai\", language: \"en-US\", width: 320, fontSize: 13, scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:00.7984841"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: \"Light\", language: \"ja-JP\", width: 240, fontSize: 18, scale: 1.75)",
+      "outcome": "Passed",
+      "duration": "00:00:03.0409880"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: \"Light\", language: \"zh-CN\", width: 320, fontSize: 13, scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:02.5781287"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: \"Lumen\", language: \"en-US\", width: 360, fontSize: 15, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.7456748"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.InspectorFitsEditorsAndKeepsFooterOutsideScrollableParameters(theme: \"Pixel\", language: \"zh-CN\", width: 280, fontSize: 13, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.6960858"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialInspectorLayoutTests.RegroupedSourceRetainsDraftsExpansionPhysicsAndAtomicUndo",
+      "outcome": "Passed",
+      "duration": "00:00:02.9328129"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ChangedSceneCancelsPendingPreviewAndPublishesReplacement(import: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.8705135"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ChangedSceneCancelsPendingPreviewAndPublishesReplacement(import: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.8376856"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.DisposingEditorCancelsPendingPreview",
+      "outcome": "Passed",
+      "duration": "00:00:00.0857637"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis(colorFringes: False, layoutRayCount: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.9855950"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis(colorFringes: True, layoutRayCount: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:01.2171433"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ObjectEditorShowsActualLayoutRaysWithoutRunningDetectorAnalysis(colorFringes: True, layoutRayCount: 250)",
+      "outcome": "Passed",
+      "duration": "00:00:01.1839990"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLayoutPreviewTests.ReturningToModelAndShowingRaysRefreshesChangedSource",
+      "outcome": "Passed",
+      "duration": "00:00:01.3544920"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLensletEditorTests.ImportedArrayIsEditableUndoableAndRenderedThroughTheNormalWorkspace(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.4751690"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLensletEditorTests.ImportedArrayIsEditableUndoableAndRenderedThroughTheNormalWorkspace(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.5666587"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLensRimEditorTests.FourRadiiAreLocalizedEditableAndUndoTogether(theme: \"Dark\", language: \"en-US\", caption: \"Front mechanical radius (mm)\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.4873555"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLensRimEditorTests.FourRadiiAreLocalizedEditableAndUndoTogether(theme: \"Light\", language: \"ja-JP\", caption: \"前面機械半径 (mm)\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.7921127"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialLensRimEditorTests.FourRadiiAreLocalizedEditableAndUndoTogether(theme: \"Light\", language: \"zh-CN\", caption: \"前机械半径 (mm)\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.7008161"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Dark\", language: \"ja-JP\", width: 240, fontSize: 13, scale: 1.5, stacked: False)",
+      "outcome": "Passed",
+      "duration": "00:00:23.3088628"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Isekai\", language: \"en-US\", width: 320, fontSize: 13, scale: 2, stacked: False)",
+      "outcome": "Passed",
+      "duration": "00:00:17.4729757"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Light\", language: \"en-US\", width: 320, fontSize: 13, scale: 1, stacked: True)",
+      "outcome": "Passed",
+      "duration": "00:00:11.2486517"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Light\", language: \"ja-JP\", width: 240, fontSize: 18, scale: 1.75, stacked: False)",
+      "outcome": "Passed",
+      "duration": "00:00:19.0780577"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Light\", language: \"zh-CN\", width: 320, fontSize: 13, scale: 2, stacked: False)",
+      "outcome": "Passed",
+      "duration": "00:00:26.7808917"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Lumen\", language: \"en-US\", width: 360, fontSize: 15, scale: 1, stacked: False)",
+      "outcome": "Passed",
+      "duration": "00:00:15.5441540"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.EverySupportedObjectHasReachableGroupsAndUncoveredEditors(theme: \"Pixel\", language: \"zh-CN\", width: 280, fontSize: 13, scale: 1, stacked: False)",
+      "outcome": "Passed",
+      "duration": "00:00:15.1001472"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialObjectInspectorCoverageTests.NonSourceObjectsKeepParametersAndOneStepUndoWhenCommonFieldsChange",
+      "outcome": "Passed",
+      "duration": "00:00:20.6024559"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialOrganizationTests.BatchEditsAndDeletesAreAtomicAndUndoInOneStep",
+      "outcome": "Passed",
+      "duration": "00:00:00.0128892"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialOrganizationTests.InvalidOrganizationCannotPublishCyclesUnknownMembersOrDuplicateAssignments",
+      "outcome": "Passed",
+      "duration": "00:00:00.0039471"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialOrganizationTests.NestedFoldersAndStableSelectionsRoundTripWithoutChangingPhysicalIdentity",
+      "outcome": "Passed",
+      "duration": "00:00:00.3433523"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.8541211"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: \"Light\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:03.4429437"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialParametricGeometryEditorTests.ActualMemsAndArrayEditorsPreserveDraftUndoFormatGateAndReopen(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:03.2419362"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialPhotoluminescenceTests.DensityAndSpectralRangeCanBeEditedUndoneAndReopened",
+      "outcome": "Passed",
+      "duration": "00:00:03.0589681"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialPhotoluminescenceTests.ExtinctionAndQuantumYieldAreIndependentPhysicalInputs",
+      "outcome": "Passed",
+      "duration": "00:00:00.0027591"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialPhotoluminescenceTests.OriginalSceneIncludesImportedCadLambertianFaceAndMeasuredSpectralBands",
+      "outcome": "Passed",
+      "duration": "00:00:00.1647779"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialPhotoluminescenceTests.UnsupportedSpectralSettingsRemainBlocking(before: \"_sample_3.ZES\", after: \"missing-spectral-file.ZES\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1456195"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialPhotoluminescenceTests.UnsupportedSpectralSettingsRemainBlocking(before: \"0 0 1 1.000000000000E+05\", after: \"0 1 1 1.000000000000E+05\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1558740"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialPhotoluminescenceTests.UnsupportedSpectralSettingsRemainBlocking(before: \"40 1 10 0.4500 0.6500 0 0\", after: \"40 1 10 0.4500 0.6500 1 0\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1493728"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialPolarDetectorEditorTests.LedEditorKeepsTheFullCapGeometryAllObjectsAndActualEditsAfterReopen",
+      "outcome": "Passed",
+      "duration": "00:00:03.2991992"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndActiveComponentEditUndoAndReopenWithCompleteGeometry(language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.1918299"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndActiveComponentEditUndoAndReopenWithCompleteGeometry(language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:03.8655213"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialProjectorEditorTests.ImportedHiddenDetectorAndActiveComponentEditUndoAndReopenWithCompleteGeometry(language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.8259546"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialRayFileEditorTests.FileSourceEditsPowerArrayAndPrepropagationWithoutLosingEmbeddedData",
+      "outcome": "Passed",
+      "duration": "00:00:01.3175266"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialRayFileEditorTests.InspectorShowsOnlySourceKindsAndResetsTheSelectionWhenSwitchingObjects",
+      "outcome": "Passed",
+      "duration": "00:00:03.3881213"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialRaySourceEditorTests.RaySourceCountFieldsApplyAndUndoInTheNativeEditor(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.5008402"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialRaySourceEditorTests.RaySourceCountFieldsApplyAndUndoInTheNativeEditor(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.3885619"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialRaySourceEditorTests.RenamingAndHidingASourcePreservesImplicitPhysicsAndDetectorPixels(sourceKind: SourceFile)",
+      "outcome": "Passed",
+      "duration": "00:00:01.7398315"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialRaySourceEditorTests.RenamingAndHidingASourcePreservesImplicitPhysicsAndDetectorPixels(sourceKind: SourceRay)",
+      "outcome": "Passed",
+      "duration": "00:00:01.7563206"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.9484171"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.6521598"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialRingArrayEditorTests.LiveRingParametersAndLocalAxesApplyUndoAndReopenInTheNativeEditor(language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.3192242"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Dark\", language: \"en-US\", width: 1200, height: 620, font: 13, scale: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:01.2535251"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Isekai\", language: \"en-US\", width: 1200, height: 620, font: 13, scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:02.2983876"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Light\", language: \"ja-JP\", width: 1000, height: 540, font: 18, scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:02.9917717"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Light\", language: \"zh-CN\", width: 1100, height: 560, font: 13, scale: 1.75)",
+      "outcome": "Passed",
+      "duration": "00:00:02.7489845"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Light\", language: \"zh-CN\", width: 1500, height: 760, font: 13, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:01.7634995"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Lumen\", language: \"zh-CN\", width: 1100, height: 620, font: 13, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:02.1258534"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.NativeSettingsPaneKeepsActionsVisibleAndDraftsAcrossActivationCloseAndReopen(theme: \"Pixel\", language: \"ja-JP\", width: 1100, height: 620, font: 13, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.5871724"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneSettingsDockTests.SettingsSplitSurvivesNativeLayoutSerializationAndFloatingIsNonModal",
+      "outcome": "Passed",
+      "duration": "00:00:02.1371494"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualInspectorAppliesMixedValuesOnceAndOrganizationPersistsThroughUndo",
+      "outcome": "Passed",
+      "duration": "00:00:01.7615997"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: \"Dark\", language: \"ja-JP\", width: 1200, height: 950, scale: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:08.0207913"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: \"Isekai\", language: \"en-US\", width: 950, height: 1100, scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:08.0638474"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: \"Light\", language: \"zh-CN\", width: 1760, height: 1040, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:06.9928304"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: \"Lumen\", language: \"en-US\", width: 1540, height: 1000, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:04.7653182"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.ActualMainWorkspaceNavigates432ObjectsAndKeepsSearchIsolationAndTableSelectionLinked(theme: \"Pixel\", language: \"zh-CN\", width: 1540, height: 1000, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:04.2204572"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSceneWorkspaceTests.FlatLargeScenesCreateOnlyTheOpenedNavigationPage",
+      "outcome": "Passed",
+      "duration": "00:00:00.1898050"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSlideEditorTests.OriginalSlideEditorDrawsAllObjectsAndKeepsMaskAndScatterEditsOnReopen",
+      "outcome": "Passed",
+      "duration": "00:00:02.6774676"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSpherePortTests.EditorOptInMovesBothPortsAsOneUndoAndPreservesOpticsOnReopen",
+      "outcome": "Passed",
+      "duration": "00:00:01.9143090"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSpherePortTests.IndependentTranslationLeavesTheMirrorInFrontOfThePortAndJointTranslationRestoresIt",
+      "outcome": "Passed",
+      "duration": "00:00:00.0037622"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSpherePortTests.OnlyUnchangedSpheresAndCoincidentSphericalSheetsInTheSameFrameCanMoveTogether",
+      "outcome": "Passed",
+      "duration": "00:00:00.0027912"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStepDisplayTests.CadScaleChangesDrawingWithoutActivatingItAndSurvivesUndoSaveAndReopen",
+      "outcome": "Passed",
+      "duration": "00:00:02.5861232"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStepDisplayTests.NeitherActivationNorRemovingSourceMetadataCanTurnADrawingIntoOpticalFacets",
+      "outcome": "Passed",
+      "duration": "00:00:00.1508640"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStepDisplayTests.VerifiedPlanarSolidCanBeActivatedEditedAndRestoredFromEmbeddedSource",
+      "outcome": "Passed",
+      "duration": "00:00:01.5483251"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStepDisplayTests.VisibleIgnoredCadIsClosedAndContainsEveryNativeFace(group: \"Miscellaneous\", name: \"Freeform optimization.zmx\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1815916"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialStepDisplayTests.VisibleIgnoredCadIsClosedAndContainsEveryNativeFace(group: \"Phosphors and Fluorescence\", name: \"White LED Phosphor.zmx\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1585511"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSweepTests.AllSixFacesArePhysicalAndSignedArcEditsKeepTheirParentLive",
+      "outcome": "Passed",
+      "duration": "00:00:00.0059558"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSweepTests.ClosedMeshHasTwoOppositeIncidencesPerEdgeAndDoesNotSetTraceAccuracy",
+      "outcome": "Passed",
+      "duration": "00:00:00.0427581"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSweepTests.ConicAndFlatSheetsShareExactWorldTransformsAndLiveOffsets",
+      "outcome": "Passed",
+      "duration": "00:00:00.0057142"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSweepTests.EditUndoRedoAndReopenPreserveLiveSolidAndFullScene",
+      "outcome": "Passed",
+      "duration": "00:00:01.7686988"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSweepTests.RealSourceRunsInTheAppAndReopensWithBothIntersections",
+      "outcome": "Passed",
+      "duration": "00:00:00.1703605"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialSweepTests.UnknownCadFlagsUnsupportedSectionsAndInvalidEditsCannotBeApplied",
+      "outcome": "Passed",
+      "duration": "00:00:00.0023198"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.5518450"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.5902350"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialTemporalCoherenceEditorTests.CoherenceLengthHasAnEditableLocalizedFieldAndOneStepUndo(theme: \"Lumen\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.0063808"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialTextConfigurationTests.DropdownAndPerColumnEditsSurviveUndoRedoAndReopen",
+      "outcome": "Passed",
+      "duration": "00:00:02.3885459"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialTextConfigurationTests.EveryColumnControlsAnalyticHitsAndKeepsTheParentsShared",
+      "outcome": "Passed",
+      "duration": "00:00:00.1067574"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialTextConfigurationTests.InvalidInactiveColumnsAndUnsupportedTargetsStillBlock",
+      "outcome": "Passed",
+      "duration": "00:00:00.0065043"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialTubeAndSheetEditorTests.ActualTubeAndSheetEditorsPreserveDraftsUndoSaveAndPhysicalGeometry(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.7093607"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialTubeAndSheetEditorTests.ActualTubeAndSheetEditorsPreserveDraftsUndoSaveAndPhysicalGeometry(theme: \"Light\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:04.4080420"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialTubeAndSheetEditorTests.ActualTubeAndSheetEditorsPreserveDraftsUndoSaveAndPhysicalGeometry(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:04.0135154"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Dark\", language: \"ja-JP\", width: 1090, scale: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:03.8719827"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Isekai\", language: \"en-US\", width: 860, scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:03.7187370"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Light\", language: \"zh-CN\", width: 1540, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:02.6461175"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Lumen\", language: \"en-US\", width: 1350, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:01.6810135"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Pixel\", language: \"zh-CN\", width: 1140, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:01.9810477"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialVolumeDetectorEditorTests.DetectorServiceReplaysAbsorptionAndArrivalPowerIndependentlyByLayer",
+      "outcome": "Passed",
+      "duration": "00:00:00.0721471"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialVolumeDetectorEditorTests.FlashLampVolumeAndShellAreEditableAndKeepTheFullSceneOnReopen",
+      "outcome": "Passed",
+      "duration": "00:00:02.4900296"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.EditorRoundTripPreservesSourceModeShiftFaceAndGeometry",
+      "outcome": "Passed",
+      "duration": "00:00:03.2920020"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.NativeModeControlsFreeFlightAndEachConversionConservesPhotons(mode: Many)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1105633"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.NativeModeControlsFreeFlightAndEachConversionConservesPhotons(mode: Never)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0977362"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.NativeModeControlsFreeFlightAndEachConversionConservesPhotons(mode: Once)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0789724"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.PortableCoatingCatalogIsResolvedWithoutReadingRayFilesAndLocalDataTakesPrecedence",
+      "outcome": "Passed",
+      "duration": "00:00:00.0183679"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.UnverifiedCoatingNeverBecomesBareGlass(from: \"0.65\", to: \"0.64\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0134461"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.UnverifiedCoatingNeverBecomesBareGlass(from: \"1 1 0 0\", to: \"1 0 0 0\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0122920"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.UnverifiedCoatingNeverBecomesBareGlass(from: \"1 1 0 0\", to: \"1 1 1 1\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0343160"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialWavelengthShiftTests.UnverifiedCoatingNeverBecomesBareGlass(from: \"ANGL 0\", to: \"ANGL 60\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0132434"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialWorkspacePresentationTests.PaneHeadersStatusAndDraftActionsFollowTheActiveSelection",
+      "outcome": "Passed",
+      "duration": "00:00:06.9329860"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OpticalAssemblyWindowTests.ConvertedGroupAndDetectorPropertiesRemainCompleteThroughTheOffscreenEditor(posed: False)",
+      "outcome": "Passed",
+      "duration": "00:00:02.3065409"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OpticalAssemblyWindowTests.ConvertedGroupAndDetectorPropertiesRemainCompleteThroughTheOffscreenEditor(posed: True)",
+      "outcome": "Passed",
+      "duration": "00:00:02.2211523"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(zemax: False, manual: False)",
+      "outcome": "Passed",
+      "duration": "00:00:06.6732528"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(zemax: False, manual: True)",
+      "outcome": "Passed",
+      "duration": "00:00:04.9373669"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SpeosV11WindowTests.V11AndXyzImportsReachTheCameraWithFrozenPhysicalInputsOffscreen(zemax: True, manual: False)",
+      "outcome": "Passed",
+      "duration": "00:00:05.5361133"
+    }
+  ]
+}

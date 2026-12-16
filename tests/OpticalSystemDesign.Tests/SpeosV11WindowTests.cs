@@ -35,7 +35,7 @@ public sealed class SpeosV11WindowTests
                 T Find<T>(string name) where T : Control
                 {
                     NonSequentialObjectInspectorCoverageTests.ExpandAll(panel, editor);
-                    return editor.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
+                    return panel.OpenPropertyControls().OfType<T>().Single(c => c.Name == name);
                 }
                 Find<ComboBox>("nsc-bsdf-import-side").SelectedIndex = 2;
                 if (!zemax) Find<TextBox>("nsc-bsdf-zemax-wave").Text = "unused declaration";

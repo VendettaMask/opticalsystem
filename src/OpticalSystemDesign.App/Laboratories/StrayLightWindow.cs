@@ -22,6 +22,7 @@ internal sealed partial class StrayLightWindow : Window
     private readonly ComboBox _source=new(){Name="stray-source",SelectedIndex=-1};
     private readonly ComboBox _finish=new(){Name="stray-finish"};
     private readonly ComboBox _loading=new(){Name="stray-loading"};
+    private readonly ComboBox _stopStyle=new(){Name="stray-stop-style"};
     private readonly CheckBox _fitRays=new(){Name="stray-refit",Content="重估无光阑面的口径（仅副本）"};
     private readonly DataGrid _stations=Table("stray-stations");
     private readonly DataGrid _gaps=Table("stray-gaps");
@@ -33,14 +34,14 @@ internal sealed partial class StrayLightWindow : Window
     private readonly TextBlock _status=Info("stray-status");
     private readonly TextBlock _summary=Info("stray-summary");
     private readonly TextBlock _details=Info("stray-details");
-    private readonly Button _generate=new(){Name="stray-build",Content="生成光机结构"};
-    private readonly Button _run=new(){Name="stray-run",Content="开始扫描",Classes={"accent"}};
+    private readonly Button _generate=new(){Name="stray-build",Content="生成光机结构",Classes={"accent"}};
+    private readonly Button _run=new(){Name="stray-run",Content="开始扫描"};
     private readonly Button _stop=new(){Name="stray-stop",Content="取消",IsEnabled=false};
     private readonly Button _save=new(){Name="stray-save",Content="导出",IsEnabled=false};
     private readonly ComboBox _format=new(){Name="stray-format"};
     private readonly TabControl _tabs=new(){Name="stray-tabs"};
     private readonly ProgressBar _progress=new(){Height=4,Minimum=0,Maximum=1,IsVisible=false};
-    private readonly StackPanel _inputs=new(){Spacing=7,Margin=new Thickness(10,10,25,10)};
+    private readonly StackPanel _inputs=new();
     private readonly StrayLightPlot _section=new(false){Name="stray-section",MinHeight=145};
     private readonly StrayLightPlot _curve;
     private readonly DataGrid _parts=Table("stray-parts"),_mounts=Table("stray-mounts"),_rows=Table("stray-results");
@@ -51,49 +52,25 @@ internal sealed partial class StrayLightWindow : Window
     private long _revision;
     internal Housing? Model {get;private set;}
     internal IReadOnlyList<DirectionResult> Results {get;private set;}=[];
-    private DirectionResult? Selected=>_rows.SelectedItem as DirectionResult;
+    private DirectionResult? Selected {get;set;}
 
     internal StrayLightWindow(IWorkbenchApplication app)
     {
         _app=app;
         _curve=new(true){Name="stray-curve",MinHeight=145,Pick=r=>{_rows.SelectedItem=r;_rows.ScrollIntoView(r,null);}};
         Title="光机与杂散光（实验室）";
-        Width=1190;Height=810;MinWidth=740;MinHeight=550;
+        Width=1280;Height=850;MinWidth=740;MinHeight=550;
         WindowStartupLocation=WindowStartupLocation.CenterOwner;
-        this.BindThemeResource(BackgroundProperty,ThemeResourceBindings.Workspace);
         _section.BindThemeResource(ForegroundProperty,ThemeResourceBindings.TextPrimary);
+        _section.BindThemeResource(BackgroundProperty,ThemeResourceBindings.Surface);
         _curve.BindThemeResource(ForegroundProperty,ThemeResourceBindings.TextPrimary);
         Choices(_source,0,"当前顺序镜头","三片式示例");
         Choices(_finish,2,"裸镜组","完全吸收","朗伯散射","理想镜面");
-        Choices(_format,0,"扫描数据 CSV","非序列工程 STAROPT","机械结构 STL","联合图像 PNG","像面数据 CSV","装配计算书 JSON");
-        _inputs.Children.Add(_source);
-        _inputs.Children.Add(_bareGlass);
-        Heading("自动镜筒与遮光罩");
+        Choices(_format,0,"扫描数据 CSV","非序列工程 STAROPT","机械结构 STL","联合图像 PNG","像面数据 CSV","装配计算书 JSON","杂散光来源 CSV");
         Choices(_loading,0,"自动选择装入方向","物侧装入","像侧装入","双向装入");
-        _inputs.Children.Add(_loading);
-        _inputs.Children.Add(_fitRays);
-        Field("wall","基准壁厚 (mm)","2"); Field("gap","单边配合间隙 (mm)","0.025");
-        Field("land","副本安装边 (mm)","0.35");
-        Field("edge","最小单片边厚 (mm)","0.2");
-        Field("web","最小隔圈实体厚度 (mm)","0.2");
-        Field("margin","通光余量 (mm)","0.1");Field("ring","压圈最小厚度 (mm)","1.5");
-        Heading("机械光阑与挡光环");
-        Field("diaphragm","光阑片厚度 (mm)","0.2");
-        _inputs.Children.Add(_gapBaffles);
-        Field("hood","遮光罩长 (mm)","0"); Field("baffles","罩内挡光环数","2");
-        _inputs.Children.Add(_finish);
-        Field("rho","漫反射率 (0–1)","0.04");
-        Heading("外部平行光扫描");
-        Field("fov","有效半视场 (°)","");
-        _values["fov"].PlaceholderText="自动";
-        Field("start","起始 θ (°)","0"); Field("end","终止 θ (°)","30"); Field("step","步长 θ (°)","5");
-        Field("phi","起始 φ (°)","0"); Field("az","等分方位数","1");
-        Field("e","法向辐照度 (W/m²)","1"); Field("rays","每方向光线数","512");
-        Field("pixels","每边像素数","96"); Field("cut","相对截断阈值","1e-5");
-        Field("seed","随机种子","1");
-        _inputs.Children.Add(_refine);
-        _inputs.Children.Add(new TextBlock{Text="θ 相对光轴，φ 从 +X 向 +Y。起止角相同可计算单个位置。",TextWrapping=TextWrapping.Wrap});
-        Column(_parts,"零件","Name"); Column(_parts,"定位面","Support");
+        Choices(_stopStyle,0,"原有结构","定光圈 · 双喇叭口","可变光圈 · 等效叶片");
+        BuildSettings();
+        AddPartColumn(); Column(_parts,"定位面","Support");
         Column(_parts,"Z₁ (mm)","Z0");Column(_parts,"Z₂ (mm)","Z1");
         Column(_parts,"最小内径 (mm)","MinId");Column(_parts,"最大外径 (mm)","MaxOd");
         Column(_parts,"遮挡样本数","Blocked");
@@ -122,7 +99,19 @@ internal sealed partial class StrayLightWindow : Window
         Column(_rows,"机械 (W)","MechanicalWatts");Column(_rows,"鬼像 (W)","GhostWatts");
         Column(_rows,"视场外或旁路 (W)","BypassWatts");Column(_rows,"正常光路 (W)","DirectWatts");
         Column(_rows,"杂散命中数","StrayHits");Column(_rows,"截断 (W)","Truncated");
-        _rows.SelectionChanged+=(_,_)=>ShowSelected();
+        _rows.SelectionChanged+=(_,_)=>
+        {
+            if(!_rows.IsLoaded || _tabs.SelectedIndex!=1 || _rows.SelectedItem is not DirectionResult row ||
+                ReferenceEquals(Selected,row)) return;
+            Selected=row;
+            ShowSelected();
+        };
+        _rows.Loaded+=(_,_)=>
+        {
+            if(Selected is not {} row) return;
+            _rows.SelectedItem=row;
+            _rows.ScrollIntoView(row,null);
+        };
         var tables=new TabControl{Name="stray-tables",Items={
             new TabItem{Header="镜片支承",Content=_mounts},
             new TabItem{Header="逐面核算",Content=_stations},
@@ -144,20 +133,11 @@ internal sealed partial class StrayLightWindow : Window
                 _section.Inspect(mount.Front,mount.Back);
             }
         };
-        var navigation=new WrapPanel{Children={_full,new TextBlock{Text="尺寸单位 mm · 双击支承或光阑行放大 · 滚轮缩放 · 拖动平移 · 双击图复位",
-            Margin=new Thickness(18,0,0,0),VerticalAlignment=VerticalAlignment.Center}}};
-        _tabs.Items.Add(new TabItem{Header="光机剖面",Content=Stack(new StackPanel{Children={_summary,navigation}},_section,tables,true)});
-        _tabs.Items.Add(new TabItem{Header="PST 与光路贡献",Content=Stack(_details,_curve,_rows)});
+        _tabs.Items.Add(new TabItem{Header="光机剖面",Content=BuildSection(tables)});
+        _tabs.Items.Add(new TabItem{Header="PST 与光路贡献",Content=BuildScanView()});
+        _tabs.Items.Add(new TabItem{Header="杂散光溯源",Content=BuildOrigins()});
         _tabs.Items.Add(new TabItem{Header="像面与联合成像",Content=BuildImages()});
-        var tools=new WrapPanel{Children={_generate,_run,_stop,_format,_save}};
-        foreach(Control c in tools.Children) c.Margin=new Thickness(0,0,7,5);
-        var settings=new Border{Child=new ScrollViewer{Content=_inputs,HorizontalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled},CornerRadius=new CornerRadius(4)};
-        settings.BindThemeResource(Border.BackgroundProperty,ThemeResourceBindings.Surface);
-        var main=new Grid{ColumnDefinitions=new("300,*"),ColumnSpacing=10,Children={settings,_tabs}};
-        Grid.SetColumn(_tabs,1);
-        var footer=new StackPanel{Spacing=4,Children={_progress,_status}};
-        DockPanel.SetDock(tools,Avalonia.Controls.Dock.Top);DockPanel.SetDock(footer,Avalonia.Controls.Dock.Bottom);
-        Content=MainWindowTitleBar.Wrap(this,new DockPanel{Margin=new Thickness(12),LastChildFill=true,Children={tools,footer,main}});
+        Content=MainWindowTitleBar.Wrap(this,BuildWorkspace());
         _generate.Click+=async (_,_)=>await Compute(false);
         _run.Click+=async (_,_)=>await Compute(true);
         _stop.Click+=(_,_)=>_cancel?.Cancel();
@@ -166,7 +146,13 @@ internal sealed partial class StrayLightWindow : Window
         _finish.SelectionChanged+=(_,_)=>
         {
             _values["rho"].IsEnabled=_finish.SelectedIndex==2;
-            _gapBaffles.IsEnabled=_values["diaphragm"].IsEnabled=_finish.SelectedIndex!=0;
+            _stopStyle.IsEnabled=_gapBaffles.IsEnabled=_values["diaphragm"].IsEnabled=_finish.SelectedIndex!=0;
+            _values["iris"].IsEnabled=_stopStyle.IsEnabled && _stopStyle.SelectedIndex==(int)StopStyle.Iris;
+            InvalidateResult();
+        };
+        _stopStyle.SelectionChanged+=(_,_)=>
+        {
+            _values["iris"].IsEnabled=_stopStyle.IsEnabled && _stopStyle.SelectedIndex==(int)StopStyle.Iris;
             InvalidateResult();
         };
         _bareGlass.IsCheckedChanged+=(_,_)=>InvalidateResult();
@@ -176,10 +162,9 @@ internal sealed partial class StrayLightWindow : Window
         _refine.IsCheckedChanged+=(_,_)=>InvalidateResult();
         foreach(var input in _values.Values)
             input.PropertyChanged+=(_,e)=>{if(e.Property==TextBox.TextProperty) InvalidateResult();};
-        BindLanguage(this,()=>{RefreshParts();ShowSelected();});
+        BindLanguage(this,()=>{RefreshParts();ShowSelected();RefreshStatus();});
         ThemeChrome.ApplyDialogDecoration(this);
-        DisplayTypography.Apply(this);
-        Attach(this);
+        LaboratoryPresentation.Apply(this);
         Opened+=async (_,_)=>{_app.Events.Changed+=Changed;_ready=true;await Compute(false);};
         Closed+=(_,_)=>{_closed=true;_app.Events.Changed-=Changed;_cancel?.Cancel();ReleaseImages();};
     }
@@ -196,7 +181,7 @@ internal sealed partial class StrayLightWindow : Window
         var table=new DataGrid{Name=name,AutoGenerateColumns=false,CanUserSortColumns=false,
             CanUserResizeColumns=true,SelectionMode=DataGridSelectionMode.Single,IsReadOnly=true,
             HeadersVisibility=DataGridHeadersVisibility.Column,FrozenColumnCount=1,
-            GridLinesVisibility=DataGridGridLinesVisibility.All,RowHeight=UiDensity.CompactTableRowHeight,
+            GridLinesVisibility=DataGridGridLinesVisibility.Horizontal,RowHeight=UiDensity.CompactTableRowHeight,
             ColumnHeaderHeight=UiDensity.TableHeaderHeight};
         table.BindThemeResource(DataGrid.RowBackgroundProperty,ThemeResourceBindings.Surface);
         table.BindThemeResource(DataGrid.BorderBrushProperty,ThemeResourceBindings.Border);
@@ -211,24 +196,23 @@ internal sealed partial class StrayLightWindow : Window
         grid.Columns.Add(column);
     }
 
-    private static Grid Stack(Control label,Control graph,Control table,bool section=false)
+    private static Grid Stack(Control label,Control graph,Control table)
     {
-        var grid=new Grid{RowDefinitions=new(section?"Auto,1.7*,*":"Auto,*,*"),RowSpacing=8,Margin=new Thickness(8)};
+        var grid=new Grid{RowDefinitions=new("Auto,*,*"),RowSpacing=8,Margin=new Thickness(8)};
         Grid.SetRow(graph,1);Grid.SetRow(table,2);
         grid.Children.Add(new ScrollViewer{Content=label,MaxHeight=94});grid.Children.Add(graph);grid.Children.Add(table);
         return grid;
     }
 
     private static TextBlock Info(string name)=>Preserve(new TextBlock{Name=name,TextWrapping=TextWrapping.Wrap});
-    private void Heading(string text)=>_inputs.Children.Add(new TextBlock{Text=text,FontWeight=FontWeight.SemiBold,Margin=new Thickness(0,7,0,2)});
-    private void Field(string key,string caption,string value)
+    private Grid Field(string key,string caption,string value)
     {
         var box=new TextBox{Name="stray-"+key,Text=value,MinWidth=0,HorizontalContentAlignment=HorizontalAlignment.Right};
         _values.Add(key,box);
         var label=new TextBlock{Text=caption,VerticalAlignment=VerticalAlignment.Center,TextWrapping=TextWrapping.Wrap};
         Avalonia.Automation.AutomationProperties.SetName(box,caption);
         Grid.SetColumn(box,1);
-        _inputs.Children.Add(new Grid{ColumnDefinitions=new("*,92"),ColumnSpacing=6,Children={label,box}});
+        return new Grid{ColumnDefinitions=new("*,88"),ColumnSpacing=8,Children={label,box}};
     }
 
     private void Changed(object? sender,WorkspaceChangedEventArgs e)
@@ -240,11 +224,11 @@ internal sealed partial class StrayLightWindow : Window
     {
         if(!_ready || _closed) return;
         _cancel?.Cancel();_save.IsEnabled=false;
-        Results=[];Model=null;_plan=null;_parts.ItemsSource=null;_mounts.ItemsSource=null;_stations.ItemsSource=null;_rows.ItemsSource=null;
+        Selected=null;Results=[];Model=null;_plan=null;_parts.ItemsSource=null;_mounts.ItemsSource=null;_stations.ItemsSource=null;_rows.ItemsSource=null;
         _gaps.ItemsSource=null;_apertures.ItemsSource=null;_clearance=[];
         _run.IsEnabled=_cancel==null;
-        _summary.Text=_details.Text="";ShowSelected();
-        _status.Text=Text("参数或工程已更改，请重新生成或扫描。");
+        ClearSection();_details.Text="";ShowSelected();
+        SetStatus("参数或工程已更改，请重新生成或扫描。");
     }
 
     private double Number(string key)
@@ -266,7 +250,7 @@ internal sealed partial class StrayLightWindow : Window
         _cancel=cancel; _revision=_app.Events.Revision;
         _inputs.IsEnabled=_run.IsEnabled=_generate.IsEnabled=_save.IsEnabled=false;
         _progress.IsVisible=_stop.IsEnabled=true;_progress.IsIndeterminate=true;
-        _status.Text=Text("正在构建独立光机场景…");
+        SetStatus("正在构建独立光机场景…");
         try
         {
             var lens=_source.SelectedIndex==1?Optic.CreateCookeTriplet():_app.NonSequential.CaptureStrayLightLens();
@@ -276,14 +260,16 @@ internal sealed partial class StrayLightWindow : Window
                 Integer("baffles"),_finish.SelectedIndex==2?Number("rho"):0,(Finish)_finish.SelectedIndex,
                 string.IsNullOrWhiteSpace(_values["fov"].Text)?null:Number("fov"),Integer("pixels"),Number("ring"),Number("land"),
                 (Loading)_loading.SelectedIndex,_fitRays.IsChecked==true,Number("edge"),Number("web"),
-                Number("diaphragm"),_gapBaffles.IsEnabled && _gapBaffles.IsChecked==true);
+                Number("diaphragm"),_gapBaffles.IsEnabled && _gapBaffles.IsChecked==true,
+                _stopStyle.IsEnabled?(StopStyle)_stopStyle.SelectedIndex:StopStyle.Original,
+                _values["iris"].IsEnabled?Number("iris"):100);
             var plan=scan?new ScanPlan(Number("start"),Number("end"),Number("step"),Number("phi"),Integer("az"),
                 Number("e"),Integer("rays"),Number("cut"),Integer("seed"),_refine.IsChecked==true):null;
             var progress=new Progress<(int Done,int Total)>(p=>
             {
                 if(_closed || _cancel!=cancel || cancel.IsCancellationRequested)return;
                 _progress.IsIndeterminate=false; _progress.Value=(double)p.Done/p.Total;
-                _status.Text=Text("已扫描方向")+"  "+p.Done+" / "+p.Total;
+                SetStatus("已扫描方向",suffix:$"  {p.Done} / {p.Total}");
             });
             var (model,checks,rows,issue)=await Task.Run(()=>
             {
@@ -309,23 +295,24 @@ internal sealed partial class StrayLightWindow : Window
             Model=model;Results=rows;_plan=plan;_clearance=checks;
             RefreshParts();
             _rows.ItemsSource=Results;
-            _rows.SelectedItem=Results.MaxBy(r=>r.Pst);
+            Selected=Results.MaxBy(r=>r.Pst);
+            _rows.SelectedItem=Selected;
             _tabs.SelectedIndex=Results.Count>0?1:0;
             ShowSelected();
-            _status.Text=lens.Name+"  ·  "+(scan?Text("扫描完成，已选中采样点中 PST 最大的位置。"):Text("光机结构已生成，可调整参数或开始扫描。"));
-            if(scan && Results.All(r=>r.StrayHits==0)) _status.Text=Text("未采到杂散光，请增加光线数并检查截断功率。");
+            SetStatus(scan?"扫描完成，已选中采样点中 PST 最大的位置。":"光机结构已生成，可调整参数或开始扫描。");
+            if(scan && Results.All(r=>r.StrayHits==0)) SetStatus("未采到杂散光，请增加光线数并检查截断功率。");
             if(issue!=null)
             {
-                _status.Text=Text("追迹未完成，保留剖面。")+" "+Text(issue);
+                SetStatus("追迹未完成，保留剖面。",issue);
                 if(model.Parts.Count>0) _format.SelectedIndex=2;
             }
-            else if(!scan && (model.BlockedRays>0 || checks.Any(c=>c.Loss>1e-8)))
-                _status.Text=Text("检测到遮挡，请检查支承和通光余量。");
+            else if(!scan && (model.BlockedRays>0 || model.IrisChecks.Any(c=>c.Blocked>0) || checks.Any(c=>c.Loss>1e-8)))
+                SetStatus("检测到遮挡，请检查支承和通光余量。");
             else if(!model.BundleComplete && !scan)
-                _status.Text=Text("成像光束不完整，无法确认全视场通光。")+" "+model.BundleIssue;
+                SetStatus("成像光束不完整，无法确认全视场通光。",model.BundleIssue);
         }
-        catch(OperationCanceledException) { if(!_closed) _status.Text=Text("计算已取消"); }
-        catch(Exception ex) { if(!_closed) _status.Text=Text(ex.Message); }
+        catch(OperationCanceledException) { if(!_closed) SetStatus("计算已取消"); }
+        catch(Exception ex) { if(!_closed) SetStatus(ex.Message); }
         finally
         {
             _cancel=null;
@@ -343,10 +330,12 @@ internal sealed partial class StrayLightWindow : Window
     {
         PartKind.Barrel=>"镜筒与定位肩",PartKind.Retainer=>"前压圈",PartKind.Spacer=>"隔圈",PartKind.RearRetainer=>"后压圈",
         PartKind.Hood=>"遮光罩",PartKind.Baffle=>"罩内挡光环",PartKind.Diaphragm=>"固定光阑片",
-        PartKind.GapBaffle=>"组间挡光环",PartKind.StopRetainer=>"光阑压圈",_=>"定位套"
+        PartKind.GapBaffle=>"组间挡光环",PartKind.StopRetainer=>"光阑压圈",PartKind.Iris=>"等效光圈叶片",_=>"定位套"
     });
     internal static string ApertureName(Diaphragm d)=>Text(d.Mount switch
     {
+        _ when d.Style==StopStyle.FixedFlare=>"定光圈 · 双喇叭口",
+        _ when d.Style==StopStyle.Iris=>"可变光圈 · 等效叶片",
         ApertureMount.Surface=>"镜面光阑",ApertureMount.Reference=>"光阑参考面",
         ApertureMount.Plate when d.Role==ApertureRole.GapBaffle=>"组间挡光环",
         ApertureMount.Plate when d.RetainerNumber!=null=>"筒肩定位光阑片",
@@ -359,14 +348,32 @@ internal sealed partial class StrayLightWindow : Window
         var direction=m.Mounts.Count==0?"裸镜组":m.FrontCount==0?"像侧装入":m.FrontCount==m.Mounts.Count?"物侧装入":"双向装入";
         var field=m.FieldResolved?m.HalfField.ToString("G5"):"—";
         var entry=m.Parts.Count>0?Text("机械入口直径"):Text("入口直径");
-        _summary.Text=$"{m.Lens.Name}   ·   {Text("有效半视场 (°)")}  {field}   ·   {entry}  {2*m.EntryRadius:G5} mm   ·   {Text(direction)}"+
+        UpdateSection(m,direction,field,entry);
+        _verification.Text=$"{m.Lens.Name}   ·   {Text("有效半视场 (°)")}  {field}   ·   {entry}  {2*m.EntryRadius:G5} mm   ·   {Text(direction)}"+
             Environment.NewLine+$"{Text("顺序光线遮挡")}  {m.BlockedRays} / {m.BundleRays}     {Text("光阑外")}  {m.OutsideStop}     {Text("无有效光束的视场波长组合")}  {m.MissingBundles}"+
             (m.Refit?"   ·   "+Text("副本口径已重估"):"");
+        if(m.Section.HasLands && m.ScanIssue==null)
+            _verification.Text+=Environment.NewLine+Text("平面安装边按完全吸收处理。");
         if(_clearance.Length>0)
-            _summary.Text+=Environment.NewLine+Text("抽样直达光损失（每角 512 条）")+"    "+
+            _verification.Text+=Environment.NewLine+Text("抽样直达光损失（每角 512 条）")+"    "+
                 string.Join("      ",_clearance.Select(c=>$"{c.Angle:G4}°  "+(c.Loss is double v?v.ToString("P2"):Text("无参考光"))));
-        if(!m.BundleComplete) _summary.Text+=Environment.NewLine+Text("成像光束不完整，无法确认全视场通光。");
-        if(m.Settings.GapBaffles) _summary.Text+="   ·   "+(m.BaffleReferenceRays==0?Text("挡光环仅按顺序光束定孔"):
+        if(!m.BundleComplete) _verification.Text+=Environment.NewLine+Text("成像光束不完整，无法确认全视场通光。");
+        if(m.Settings.StopStyle==StopStyle.FixedFlare && m.Diaphragms.All(d=>d.Style!=StopStyle.FixedFlare))
+            _verification.Text+=Environment.NewLine+Text("当前光阑不适合双喇叭口，已保留原有结构。");
+        if(m.IrisChecks.Count>0)
+        {
+            var blocked=m.IrisChecks.Where(c=>c.Blocked>0).Select(c=>$"{c.DiameterPercent:G5}%").ToArray();
+            int incomplete=m.IrisChecks.Count(c=>!c.Complete);
+            _verification.Text+=Environment.NewLine+Text("开度抽检（通过 / 总数）")+
+                $"  {m.IrisChecks.Count(c=>c.Complete && c.Blocked==0)} / {m.IrisChecks.Count}";
+            if(blocked.Length>0) _verification.Text+="   ·   "+Text("有遮挡的开度")+"  "+string.Join(", ",blocked);
+            if(incomplete>0) _verification.Text+="   ·   "+Text("未完成核对的开度数")+"  "+incomplete;
+            if(m.IrisFitIssue!=null) _verification.Text+=Environment.NewLine+Text("多开度装配受限，保留全开结构。")+" "+Text(m.IrisFitIssue);
+        }
+        if(m.FlareIssue!=null) _verification.Text+=Environment.NewLine+Text("扩口校核未完成。")+" "+Text(m.FlareIssue);
+        else if(m.FlareReferenceRays>0) _verification.Text+=Environment.NewLine+Text("扩口参考直达光线")+
+            $"  {m.FlareReferenceRays}   ·   "+Text("最大径向退让增量")+$"  {m.FlareRelief:G5} mm";
+        if(m.Settings.GapBaffles) _verification.Text+="   ·   "+(m.BaffleReferenceRays==0?Text("挡光环仅按顺序光束定孔"):
             Text("挡光环参考直达光线")+" "+m.BaffleReferenceRays);
         _apertures.ItemsSource=m.Diaphragms.Select(d=>new {
             Name=d.Surface is int n?$"S{n}":"—",
@@ -378,8 +385,9 @@ internal sealed partial class StrayLightWindow : Window
             Clamp=d.ClampWidth,Outer=d.OuterRadius*2,Front=d.FrontWeb,Rear=d.RearWeb}).ToArray();
         string Features(HousingPart p)=>string.Concat(m.Diaphragms.Where(d=>d.PartNumber==p.Number && d.Mount==ApertureMount.Integral)
             .Select(d=>" · "+ApertureName(d)+(d.Surface is int n?$" S{n}":"")));
-        _parts.ItemsSource=m.Parts.Select(p=>new { Name=$"{p.Number}  {PartName(p.Kind)}"+Features(p),p.Support,p.Z0,p.Z1,
-            MinId=p.MinRadius*2,MaxOd=p.MaxRadius*2,Blocked=m.Obstructions.GetValueOrDefault(p.Id) }).ToArray();
+        var colors=SectionPartColors.Assign(m.Parts);
+        _parts.ItemsSource=m.Parts.Select(p=>new PartRow($"{p.Number}  {PartName(p.Kind)}"+Features(p),colors[p.Number],
+            p.Support,p.Z0,p.Z1,p.MinRadius*2,p.MaxRadius*2,m.Obstructions.GetValueOrDefault(p.Id))).ToArray();
         _gaps.ItemsSource=m.Gaps.Select(g=>
         {
             var plate=m.Diaphragms.FirstOrDefault(d=>d.Mount==ApertureMount.Plate && d.Support==g.Span);
@@ -405,9 +413,9 @@ internal sealed partial class StrayLightWindow : Window
     {
         var r=Selected;
         _section.Update(Model,Results,r);_curve.Update(Model,Results,r);
+        RefreshOrigins(r);
         _details.Text=r==null?"":$"θ {r.Theta:G6}°   φ {r.Phi:G6}°     PST {r.Pst:G6}     {Text("峰值 (W/m²)")}  {r.PeakStray:G6}     {Text("截断 (W)")}  {r.Truncated:G5}"+
-            Environment.NewLine+Text("首个机械命中或光路类型")+"  "+string.Join("    ",r.Contributions.OrderByDescending(x=>x.Value)
-                .Take(5).Select(x=>$"{x.Key}  {x.Value:G4} W"))+
+            (r.Sources.FirstOrDefault() is {} top ? Environment.NewLine+Text("主要来源")+"  "+SourceName(top)+$"   {top.Fraction:P2}" : "")+
             (r.StrayHits==0?Environment.NewLine+Text("未采到杂散光，请增加光线数并检查截断功率。"):"");
         PresentImages();
     }

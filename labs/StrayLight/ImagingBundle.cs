@@ -9,7 +9,7 @@ namespace OpticalSystemDesign.StrayLight;
 /// an external-light scan is intentionally independent of the imaging bundle.</summary>
 internal sealed class ImagingBundle
 {
-    private sealed record Path(Vector3D First,Vector3D Incident,Vector3D[] Points)
+    internal sealed record Path(Vector3D First,Vector3D Incident,Vector3D[] Points)
     {
         public double RadiusAt(double z)
         {
@@ -49,6 +49,24 @@ internal sealed class ImagingBundle
     public string? Diagnostic { get; private set; }
 
     private static double Radial(Vector3D v)=>Math.Sqrt(v.X*v.X+v.Y*v.Y);
+    // Share immutable paths while sizing the common hardware. Per-opening
+    // statistics and the original bundle's station cache stay independent.
+    internal ImagingBundle(IReadOnlyList<ImagingBundle> samples)
+    {
+        var full=samples[0];
+        SurfaceRadii=(double[])full.SurfaceRadii.Clone();
+        ChiefAngle=full.ChiefAngle;
+        Diagnostic=full.Diagnostic;
+        MissingBundles=full.MissingBundles;
+        _mounted.AddRange(full._mounted);
+        foreach(var sample in samples)
+        {
+            _paths.AddRange(sample._paths);
+            for(int i=0;i<SurfaceRadii.Length;i++)
+                SurfaceRadii[i]=Math.Max(SurfaceRadii[i],sample.SurfaceRadii[i]);
+        }
+    }
+
     internal ImagingBundle(Optic lens)
     {
         var surfaces=lens.SurfaceGroup.Items;

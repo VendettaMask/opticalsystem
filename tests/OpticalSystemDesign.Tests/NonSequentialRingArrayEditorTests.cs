@@ -32,13 +32,13 @@ public sealed class NonSequentialRingArrayEditorTests
             {
                 window.Show();var item=app.NonSequential.GetDocument().Objects.Single(o=>o.Parameters is Dto.LensArrayParameters);
                 editor.SelectObjects([item.Id]);Dispatcher.UIThread.RunJobs();window.UpdateLayout();
-                foreach(var expander in editor.GetVisualDescendants().OfType<Expander>())expander.IsExpanded=true;
+                foreach(var expander in editor.OpenPropertyControls().OfType<Expander>())expander.IsExpanded=true;
                 window.UpdateLayout();
-                var radius=editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-ringRadius");
+                var radius=editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-ringRadius");
                 radius.Text="2.1";
-                var axis=editor.GetVisualDescendants().OfType<CheckBox>().Single(c=>c.Name=="nsc-field-drawLocalAxes");
+                var axis=editor.OpenPropertyControls().OfType<CheckBox>().Single(c=>c.Name=="nsc-field-drawLocalAxes");
                 axis.IsChecked=true;
-                editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Dto.NonSequentialObjectRowDto Current()=>app.NonSequential.GetDocument().Objects.Single(o=>o.Id==item.Id);
                 Assert.Equal(2.1,Assert.IsType<Dto.LensArrayParameters>(Current().Parameters).Array.Ring!.Radius,12);
                 Assert.True(Current().DrawLocalAxes);Assert.True(app.Documents.Undo());
@@ -54,10 +54,10 @@ public sealed class NonSequentialRingArrayEditorTests
                 Dispatcher.UIThread.RunJobs();window.UpdateLayout();
                 var mirror=app.NonSequential.GetDocument().Objects.First(o=>o.Parameters.MirrorSubstrate is not null);
                 editor.SelectObjects([mirror.Id]);Dispatcher.UIThread.RunJobs();window.UpdateLayout();
-                foreach(var expander in editor.GetVisualDescendants().OfType<Expander>())expander.IsExpanded=true;
+                foreach(var expander in editor.OpenPropertyControls().OfType<Expander>())expander.IsExpanded=true;
                 window.UpdateLayout();
-                editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-mirrorN").Text="0.71";
-                editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-mirrorN").Text="0.71";
+                editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Dto.NonSequentialObjectRowDto Mirror()=>app.NonSequential.GetDocument().Objects.Single(o=>o.Id==mirror.Id);
                 Assert.Equal(.71,Mirror().Parameters.MirrorSubstrate!.RefractiveIndex,12);
                 Assert.True(app.Documents.Undo());Assert.Equal(.7,Mirror().Parameters.MirrorSubstrate!.RefractiveIndex,12);

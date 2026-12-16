@@ -149,14 +149,14 @@ public sealed class NonSequentialWavelengthShiftTests
             }
             finally { window.Close(); }
             void Tick(){Dispatcher.UIThread.RunJobs();window.UpdateLayout();AvaloniaHeadlessPlatform.ForceRenderTimerTick();}
-            void Select(Guid id){editor.SelectObjects([id]);Tick();foreach(var e in editor.GetVisualDescendants().OfType<Expander>())e.IsExpanded=true;Tick();}
+            void Select(Guid id){editor.SelectObjects([id]);Tick();foreach(var e in editor.OpenPropertyControls().OfType<Expander>())e.IsExpanded=true;Tick();}
             TextBox Field(string key)
             {
-                var fields = editor.GetVisualDescendants().OfType<TextBox>().ToArray();
+                var fields = editor.OpenPropertyControls().OfType<TextBox>().ToArray();
                 Assert.True(fields.Any(c=>c.Name=="nsc-field-"+key), key + " missing from " + string.Join(", ",fields.Select(c=>c.Name)));
                 return fields.Single(c=>c.Name=="nsc-field-"+key);
             }
-            void Apply(){editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick();}
+            void Apply(){editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick();}
         },CancellationToken.None);
     }
 }

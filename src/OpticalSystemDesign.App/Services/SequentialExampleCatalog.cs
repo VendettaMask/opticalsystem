@@ -7,7 +7,7 @@ internal sealed record SequentialExample(string RelativePath, string Sha256)
     public string Category => RelativePath[..RelativePath.IndexOf('/')];
     public string Name => Path.GetFileNameWithoutExtension(RelativePath);
     public string ActionId => "example-" + RelativePath;
-    public string FilePath => Path.Combine(AppContext.BaseDirectory, "Examples", "Sequential",
+    public string FilePath => Path.Combine(ExampleDirectories.Sequential,
         RelativePath.Replace('/', Path.DirectorySeparatorChar));
 }
 

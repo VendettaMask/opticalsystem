@@ -38,7 +38,7 @@ public sealed class NonSequentialLensRimEditorTests
             {
                 window.Show(); Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); panel.SelectObjects([id]);
                 Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick();
-                TextBox Text(string name) => panel.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-field-" + name);
+                TextBox Text(string name) => panel.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-" + name);
                 Assert.Equal(caption, AutomationProperties.GetName(Text("semiDiameter")));
                 foreach (var key in new[] { "semiDiameter", "backMechanical", "frontClear", "backClear" })
                 {
@@ -48,12 +48,12 @@ public sealed class NonSequentialLensRimEditorTests
                 {
                     Directory.CreateDirectory(directory); Text("backClear").BringIntoView();
                     Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick();
-                    var inspector = panel.GetVisualDescendants().OfType<Border>().Single(c => c.Name == "nsc-object-inspector");
+                    var inspector = panel.OpenPropertyControls().OfType<Border>().Single(c => c.Name == "nsc-object-inspector");
                     using var bitmap = new RenderTargetBitmap(new PixelSize((int)Math.Ceiling(inspector.Bounds.Width), (int)Math.Ceiling(inspector.Bounds.Height)), new Vector(96, 96));
                     bitmap.Render(inspector); bitmap.Save(Path.Combine(directory, theme + "-" + language + ".png"), PngBitmapEncoderOptions.Default);
                 }
                 Text("backMechanical").Text="7"; Text("frontClear").Text="4.25"; Text("backClear").Text="3.25";
-                panel.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "nsc-apply")
+                panel.OpenPropertyControls().OfType<Button>().Single(b => b.Name == "nsc-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Dispatcher.UIThread.RunJobs();
                 var p = Assert.IsType<Dto.StandardLensParameters>(app.NonSequential.GetDocument().Objects.Single(o => o.Id == id).Parameters);

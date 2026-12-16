@@ -35,7 +35,7 @@ public sealed partial class CameraImagingWindow
             });
             if (!_closed && files.Count > 0) await ImportMaterialSceneFromPathAsync(files[0].Path.LocalPath);
         };
-        example.Click += async (_, _) => await ImportMaterialSceneFromPathAsync(Path.Combine(AppContext.BaseDirectory, "Examples", "CameraImaging", "three-materials.camera-scene.json"));
+        example.Click += async (_, _) => await ImportMaterialSceneFromPathAsync(Path.Combine(Services.ExampleDirectories.CameraImaging, "three-materials.camera-scene.json"));
         _replaceMaterial.Click += async (_, _) =>
         {
             var scene = _materialScene; var id = SelectedMaterialId;

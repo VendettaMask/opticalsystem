@@ -44,7 +44,8 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
     private long _baselineRevision;
     private bool _loading, _dirty, _disposed;
 
-    public NonSequentialModePanel(INonSequentialDocumentService service, IWorkspaceEventStream events, AppSettings? settings = null)
+    public NonSequentialModePanel(INonSequentialDocumentService service, IWorkspaceEventStream events, AppSettings? settings = null,
+        Action? openFolderLocations = null)
     {
         _service = service; _events = events;
         Name = "nsc-scene-settings";
@@ -104,7 +105,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
         }
         };
         if (settings is not null)
-            body.Children.Add(SystemPropertiesPanel.Section("高级", "settings-general", SystemPropertiesPanel.BuildAdvancedSection(settings)));
+            body.Children.Add(SystemPropertiesPanel.Section("高级", "settings-general", SystemPropertiesPanel.BuildAdvancedSection(settings, openFolderLocations: openFolderLocations)));
         foreach (var text in new[] { _counts, _waveSummary })
         { text.FontSize = DisplayTypography.BodySmall; text.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary); }
         var footer = new StackPanel { Name = "nsc-scene-footer", Margin = new Thickness(10, 5), Spacing = 5, Children = { _status } };

@@ -340,9 +340,13 @@ public static class NonSequentialDisplayGeometry
         const int angular = 24, radial = 4; var result = new List<Vector3D[]>(); var rims = new List<Vector3D[]>();
         for (int faceIndex = 0; faceIndex < assembly.Interfaces.Count; faceIndex++)
         {
-            var rings = Enumerable.Range(0, radial + 1).Select(i => Enumerable.Range(0, angular).Select(j =>
-                assembly.EvaluateSurfacePoint(faceIndex, (double)i / radial, 2 * Math.PI * j / angular)).ToArray()).ToArray();
-            for (int i = 0; i < radial; i++) for (int j = 0; j < angular; j++) result.Add([rings[i][j], rings[i][(j + 1) % angular], rings[i + 1][(j + 1) % angular], rings[i + 1][j]]);
+            var face = assembly.Interfaces[faceIndex];
+            var fractions = Enumerable.Range(0, radial + 1).Select(i => (double)i / radial);
+            if (face.FlatLandStartMillimeters is double cap)
+                fractions = fractions.Append(cap / face.MechanicalSemiDiameterMillimeters).Distinct().Order();
+            var rings = fractions.Select(fraction => Enumerable.Range(0, angular).Select(j =>
+                assembly.EvaluateSurfacePoint(faceIndex, fraction, 2 * Math.PI * j / angular)).ToArray()).ToArray();
+            for (int i = 0; i < rings.Length - 1; i++) for (int j = 0; j < angular; j++) result.Add([rings[i][j], rings[i][(j + 1) % angular], rings[i + 1][(j + 1) % angular], rings[i + 1][j]]);
             rims.Add(rings[^1]);
         }
         for (int i = 0; i < rims.Count - 1; i++)
@@ -354,6 +358,8 @@ public static class NonSequentialDisplayGeometry
     private static Vector3D[][] Mesh(NonSequentialMeshAsset asset, double scale = 1)
     {
         var geometry = asset.GetGeometry();
+        if (asset.SourceFormat == NonSequentialPrism.Format && NonSequentialPrism.DisplayFaces(geometry) is { } faces)
+            return faces;
         return geometry.Triangles
             .Select(triangle => new[]
             {

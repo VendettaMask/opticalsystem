@@ -1,0 +1,26 @@
+{
+  "configuration": "Release",
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "tests": [
+    "OpticalSystemDesign.Tests.NonSequentialDatabaseIntegrityTests.ExternalSceneReplacementCannotBeRepublishedUnderTheOriginalScene",
+    "OpticalSystemDesign.Tests.NonSequentialDatabaseIntegrityTests.LegacyCameraCaptureKeepsUnknownPassCountAndUnchangedPixelPower",
+    "OpticalSystemDesign.Tests.NonSequentialDatabaseIntegrityTests.LegacyFileKeepsReadablePathsWithoutInventingTraceCounters",
+    "OpticalSystemDesign.Tests.NonSequentialDatabaseIntegrityTests.PresentationEditsKeepTraceAndLayoutButPhysicalChangesInvalidateBoth(mode: DetectorOnly)",
+    "OpticalSystemDesign.Tests.NonSequentialDatabaseIntegrityTests.PresentationEditsKeepTraceAndLayoutButPhysicalChangesInvalidateBoth(mode: RayDatabase)",
+    "OpticalSystemDesign.Tests.NonSequentialDatabaseIntegrityTests.ReopenRestoresWholeTraceTotalsEvenWhenAllStoredPathsWereFilteredOut(filter: \"E\", stored: 0)",
+    "OpticalSystemDesign.Tests.NonSequentialDatabaseIntegrityTests.ReopenRestoresWholeTraceTotalsEvenWhenAllStoredPathsWereFilteredOut(filter: null, stored: 2)",
+    "OpticalSystemDesign.Tests.NonSequentialDatabaseIntegrityTests.SameLengthAndTimestampCannotHideAChangedDatabaseDuringAppend",
+    "OpticalSystemDesign.Tests.NonSequentialDatabaseIntegrityTests.SummaryFromAnotherRunCannotBeAttachedToAValidSetOfPaths",
+    "OpticalSystemDesign.Tests.NonSequentialDatabaseIntegrityTests.TraceHashSkipsOnlyPresentationAndOldHeadersStillCheckTheOriginalIdentity",
+    "OpticalSystemDesign.Tests.NonSequentialDesignArchiveTests.CompleteArchiveReplaysOptimizationOrManufacturingWithoutOriginalCatalogues(tolerancing: False)",
+    "OpticalSystemDesign.Tests.NonSequentialDesignArchiveTests.CompleteArchiveReplaysOptimizationOrManufacturingWithoutOriginalCatalogues(tolerancing: True)",
+    "OpticalSystemDesign.Tests.NonSequentialDesignArchiveTests.EmbeddedMeshStillBlocksLightAfterTheOriginalStlIsRemoved",
+    "OpticalSystemDesign.Tests.NonSequentialDesignArchiveTests.TamperedOrTruncatedArchivesAndCanceledSaveNeverReplaceValidOutput",
+    "OpticalSystemDesign.Tests.NonSequentialSceneIdentityTests.OriginalAndCombinedIdentitiesCheckAllNondefaultSettings(name: \"air\", combinedHash: \"B42FCF5D3711F62D6EE178B79F474E8E604082E811A00625EC\"···)",
+    "OpticalSystemDesign.Tests.NonSequentialSceneIdentityTests.OriginalAndCombinedIdentitiesCheckAllNondefaultSettings(name: \"immersion\", combinedHash: \"9FA179E1FD25DB9FB921A5A7BF85B525B366F3CB6CA5760ED6\"···)",
+    "OpticalSystemDesign.Tests.PosedOpticalAssemblyTests.ExistingV20AssemblyScenesKeepTheirFrozenHashAndCanBeTraced(name: \"air\")",
+    "OpticalSystemDesign.Tests.PosedOpticalAssemblyTests.ExistingV20AssemblyScenesKeepTheirFrozenHashAndCanBeTraced(name: \"immersion\")"
+  ]
+}

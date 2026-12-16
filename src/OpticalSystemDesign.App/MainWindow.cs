@@ -164,6 +164,7 @@ public sealed partial class MainWindow : Window
             openProjectAsync: OpenLensLibraryProjectAsync,
             userGuideActions: () => _actions.Actions,
             openStockLensAsync: OpenStockLensAsync,
+            openFolderLocations: ShowFolderLocations,
             runWorkspaceLoad: operation => WindowLoadingOperations.RunAsync(this, UiLocalization.Text("正在恢复工作区…"), operation));
         RegisterActions();
         _commandSearch = new CommandSearchControl(_actions);

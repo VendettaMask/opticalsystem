@@ -23,15 +23,20 @@ internal sealed class RuntimeFileLog : TraceListener
         _writeLock = new Mutex(false, "OpticalSystemDesign.RuntimeLog." + hash);
     }
 
+    internal static string DefaultDirectory
+    {
+        get
+        {
+            var profile = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_SETTINGS_DIRECTORY");
+            return string.IsNullOrWhiteSpace(profile) ? Path.GetDirectoryName(App.StartupDiagnosticsLogPath())! : Path.Combine(profile, "Logs");
+        }
+    }
+
     internal static RuntimeFileLog? Start(string? directory = null, long maxBytes = 5 * 1024 * 1024)
     {
         try
         {
-            if (directory is null)
-            {
-                var profile = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_SETTINGS_DIRECTORY");
-                directory = string.IsNullOrWhiteSpace(profile) ? Path.GetDirectoryName(App.StartupDiagnosticsLogPath())! : Path.Combine(profile, "Logs");
-            }
+            directory ??= DefaultDirectory;
             Directory.CreateDirectory(directory);
             var log = new RuntimeFileLog(directory, maxBytes);
             Trace.Listeners.Add(log);

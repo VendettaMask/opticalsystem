@@ -74,6 +74,7 @@ public sealed partial class MainWindow
                         RibbonButton("enter-non-sequential-mode", "nonsequential-mode", "非序列模式")),
                     RibbonGroup("系统",
                         RibbonButton("show-system", "system-settings", "系统选项"),
+                        RibbonButton("folder-locations", "file-open", "文件夹位置"),
                         RibbonButton("show-lens-editor", "lens-prescription", "镜头数据"),
                         RibbonButton("show-multiconfig", "configuration-matrix", "多重结构")),
                     RibbonGroup("镜头工具", RibbonButton("scale-lens", "scaling", "镜头缩放")),
@@ -186,13 +187,21 @@ public sealed partial class MainWindow
                         RibbonButton("enter-sequential-mode", "sequential-mode", "顺序模式")),
                     RibbonGroup("对象",
                         RibbonButton("show-non-sequential-objects", "nonsequential-objects", "对象数据")))),
+                RibbonTab("零件设计", BuildRibbonPage(
+                    RibbonGroup("光学元件",
+                        RibbonButton("nsc-design-prism", "optical-system", "棱镜设计")))),
                 RibbonTab("设置", BuildRibbonPage(
+                    RibbonGroup("系统", RibbonButton("folder-locations", "file-open", "文件夹位置")),
                     RibbonGroup("语言", RibbonLanguageMenuButton()))),
                 RibbonTab("视图", BuildRibbonPage(
                     RibbonGroup("非序列布局",
                         RibbonButton("show-viewer-3d", "layout-3d", "3D视图"),
                         RibbonButton("show-solid-model", "solid-model", "实体模型")))),
                 RibbonTab("分析", BuildRibbonPage(analysisGroups)),
+                RibbonTab("数据库", BuildRibbonPage(
+                    RibbonGroup("文件光源",
+                        RibbonButton("nsc-source-library", "source-analysis", "光源库"),
+                        RibbonButton("nsc-ray-library", "ray-database", "光线数据库")))),
                 BuildLaboratoryRibbonTab(),
                 RibbonTab("窗口", BuildRibbonPage(
                     RibbonGroup("页面窗口布局",
@@ -301,6 +310,7 @@ public sealed partial class MainWindow
             Text = title switch
             {
                 "文件" => "文件(_F)",
+                "零件设计" => "零件设计(_P)",
                 "设置" => "设置(_S)",
                 "视图" => "视图(_V)",
                 "分析" => "分析(_A)",

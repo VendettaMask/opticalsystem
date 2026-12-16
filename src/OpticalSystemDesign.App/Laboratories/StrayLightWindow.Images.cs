@@ -65,7 +65,7 @@ internal sealed partial class StrayLightWindow
             var bitmap=SKBitmap.Decode(codec)??throw new InvalidDataException(Text("图片无法解码。"));
             _reference?.Dispose();_reference=bitmap;_referenceName=files[0].Name;PresentImages();
         }
-        catch(Exception ex){_status.Text=Text(ex.Message);}
+        catch(Exception ex){SetStatus(ex.Message);}
     }
 
     private void ClearFrames()
@@ -140,6 +140,7 @@ internal sealed partial class StrayLightWindow
                     break;
                 case 2:await File.WriteAllBytesAsync(path,LabOutput.Stl(model.Parts));break;
                 case 5:await File.WriteAllTextAsync(path,LabOutput.Calculations(model,_clearance));break;
+                case 6:await File.WriteAllTextAsync(path,ExternalScan.SourcesCsv(rows));break;
                 case 3:
                     if(_images[2].Source is not Bitmap image)throw new InvalidOperationException(Text("请检查白点。"));
                     image.Save(path,PngBitmapEncoderOptions.Default);break;
@@ -154,8 +155,8 @@ internal sealed partial class StrayLightWindow
                     await File.WriteAllTextAsync(path,csv.ToString());break;
                 default:await File.WriteAllTextAsync(path,ExternalScan.Csv(rows));break;
             }
-            _status.Text=path;
+            SetStatus("",suffix:path);
         }
-        catch(Exception ex){_status.Text=Text(ex.Message);}
+        catch(Exception ex){SetStatus(ex.Message);}
     }
 }

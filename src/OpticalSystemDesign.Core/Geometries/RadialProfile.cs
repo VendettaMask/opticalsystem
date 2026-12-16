@@ -6,6 +6,7 @@ namespace OpticalSystemDesign.Core.Geometries;
 public sealed class RadialProfile
 {
     private readonly RotationalSurfaceDomain _domain;
+    internal RotationalSurfaceDomain Domain => _domain;
     public double Vertex { get; }
     public double CapRadius => _domain.ApertureRadius;
     public double Radius { get; }

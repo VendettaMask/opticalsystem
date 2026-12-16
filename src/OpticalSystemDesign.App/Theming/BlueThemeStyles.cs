@@ -64,19 +64,24 @@ internal sealed class BlueThemeStyles : Styles
 
     private void Inputs()
     {
-        // Softer idle outlines inside the reference-style system sidebar only.
+        // Softer idle outlines inside property editors.
         // Native focus, hover, invalid and disabled states keep their stronger cues.
-        Rule(s => Light<SystemPropertiesPanel>(s).Descendant().OfType<TextBox>()
+        PropertyEditors<SystemPropertiesPanel>();
+        PropertyEditors<NonSequentialPropertiesWindow>();
+        void PropertyEditors<T>() where T : Control
+        {
+            Rule(s => Light<T>(s).Descendant().OfType<TextBox>()
                 .Not(s => s.Class(":focus")).Not(s => s.Class(":pointerover"))
                 .Not(s => s.Class(":error")).Not(s => s.Class(":disabled"))
                 .Template().OfType<Border>().Name("PART_BorderElement"),
-            new Setter(Border.BorderBrushProperty, B(SidebarInputBorder)));
-        Rule(s => Light<SystemPropertiesPanel>(s).Descendant().OfType<ComboBox>()
+                new Setter(Border.BorderBrushProperty, B(SidebarInputBorder)));
+            Rule(s => Light<T>(s).Descendant().OfType<ComboBox>()
                 .Not(s => s.Class(":focus-visible")).Not(s => s.Class(":dropdownopen"))
                 .Not(s => s.Class(":pointerover")).Not(s => s.Class(":pressed"))
                 .Not(s => s.Class(":error")).Not(s => s.Class(":disabled"))
                 .Template().OfType<Border>().Name("Background"),
-            new Setter(Border.BorderBrushProperty, B(SidebarInputBorder)));
+                new Setter(Border.BorderBrushProperty, B(SidebarInputBorder)));
+        }
         Rule(s => Light<TextBox>(s),
             new Setter(TextBox.SelectionBrushProperty, B(TextSelectionBackground)),
             new Setter(TextBox.SelectionForegroundBrushProperty, B(TextSelectionForeground)));

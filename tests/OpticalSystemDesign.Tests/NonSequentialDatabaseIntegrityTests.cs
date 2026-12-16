@@ -19,6 +19,92 @@ public sealed class NonSequentialDatabaseIntegrityTests
     }
 
     [Theory]
+    [InlineData(Dto.NonSequentialTraceOutputMode.DetectorOnly)]
+    [InlineData(Dto.NonSequentialTraceOutputMode.RayDatabase)]
+    public async Task PresentationEditsKeepTraceAndLayoutButPhysicalChangesInvalidateBoth(Dto.NonSequentialTraceOutputMode mode)
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        using var app = WorkbenchApplication.Create("blank");
+        var project = files.Path("presentation.staropt");
+        var database = mode == Dto.NonSequentialTraceOutputMode.RayDatabase ? files.Path("original.starrdb") : null;
+        await Open(app, project, NonSequentialPowerComparisonTests.ComponentScene(0, 0));
+        var service = app.NonSequentialAnalysis;
+        var detector = app.NonSequential.GetDocument().Objects.Single(o => o.Kind == Dto.NonSequentialObjectKind.DetectorRectangle);
+        var query = new Dto.NonSequentialDetectorViewRequestDto(detector.Id);
+        var original = NonSequentialOrganizationTests.Update(detector);
+        var design = app.NonSequential.GetDesignSceneIdentity();
+        var layout = await service.PrepareLayoutSessionAsync();
+        var run = await service.TraceAsync(new(mode, RayDatabasePath: database));
+        var before = service.GetDetectorView(query);
+        Assert.True(before.Statistics.TotalPowerWatts > 0);
+        var edited = original with { Name = "Renamed screen", Visible = !original.Visible };
+        foreach (var change in new[] { original with { Name = edited.Name }, edited })
+        {
+            app.NonSequential.UpdateObject(change);
+            Assert.NotEqual(design, app.NonSequential.GetDesignSceneIdentity());
+            Assert.True(app.Documents.GetSnapshot().IsDirty);
+            var session = Assert.IsType<Dto.NonSequentialTraceSessionDto>(service.GetCurrentSession());
+            Assert.False(session.IsStale);
+            Assert.Equal(run.SessionId, session.Id);
+            Assert.Equal(layout.Id, (await service.PrepareLayoutSessionAsync()).Id);
+            var view = service.GetDetectorView(query);
+            Assert.False(view.IsStale);
+            Assert.Equal(change.Name, view.DetectorName);
+            Assert.Equal(before.Statistics, view.Statistics);
+            Assert.Equal(before.Values.ToArray(), view.Values.ToArray());
+        }
+        if (database is not null)
+        {
+            var page = service.GetRayDatabasePage();
+            Assert.False(page.IsStale);
+            var branch = Assert.Single(page.Branches);
+            Assert.Equal(edited.Name, branch.Segments.Last().ObjectName);
+            Assert.Equal(edited.Name, service.GetRayDatabaseBranch(database, branch.Id).Branch.Segments.Last().ObjectName);
+            var appended = await service.TraceAsync(new(Command: Dto.NonSequentialTraceCommand.TraceOnly));
+            Assert.Equal(2, appended.TracePassCount);
+            Assert.Equal(2 * before.Statistics.TotalPowerWatts, service.GetDetectorView(query).Statistics.TotalPowerWatts, 12);
+            await app.Documents.SaveAsync(project);
+            using var reopened = WorkbenchApplication.Create("blank");
+            await Open(reopened, project);
+            Assert.False(reopened.NonSequentialAnalysis.OpenRayDatabase(database).IsStale);
+            var replay = reopened.NonSequentialAnalysis.GetDetectorView(query);
+            Assert.Equal(edited.Name, replay.DetectorName);
+            Assert.Equal(before.Values.ToArray(), replay.Values.ToArray());
+        }
+        foreach (var change in new[] { edited with { X = 100 }, edited with { Enabled = false } })
+        {
+            app.NonSequential.UpdateObject(change);
+            Assert.True(service.GetCurrentSession()!.IsStale);
+            Assert.True(service.GetCurrentLayoutSession()!.IsStale);
+            Assert.Throws<InvalidOperationException>(() => service.GetDetectorView(query));
+            Assert.True(app.Documents.Undo());
+            Assert.False(service.GetCurrentSession()!.IsStale);
+            Assert.False(service.GetCurrentLayoutSession()!.IsStale);
+        }
+    }
+
+    [Fact]
+    public void TraceHashSkipsOnlyPresentationAndOldHeadersStillCheckTheOriginalIdentity()
+    {
+        var scene = NonSequentialPowerComparisonTests.ComponentScene(0, 0);
+        var header = NonSequentialRayDatabaseHeader.Create(scene);
+        var legacy = header with { UsesTraceHash = false, SceneHash = NonSequentialSceneHasher.Compute(scene) };
+        using var bytes = new MemoryStream();
+        using (var writer = new NonSequentialRayDatabaseWriter(bytes, legacy, leaveOpen: true))
+            writer.Complete();
+        bytes.Position = 0;
+        using var reader = new NonSequentialRayDatabaseReader(bytes);
+        Assert.False(reader.Header.UsesTraceHash);
+        Assert.False(reader.IsStale(scene));
+        var source = scene.Objects[0];
+        scene.ReplaceObjects([source with { DisplayOpacity = .5, Visible = !source.Visible, Name = "New source" }]);
+        Assert.Equal(header.SceneHash, header.ComputeCurrentHash(scene));
+        Assert.True(reader.IsStale(scene));
+        scene.ReplaceObjects([source with { Enabled = false }]);
+        Assert.NotEqual(header.SceneHash, header.ComputeCurrentHash(scene));
+    }
+
+    [Theory]
     [InlineData(null, 2)]
     [InlineData("E", 0)]
     public async Task ReopenRestoresWholeTraceTotalsEvenWhenAllStoredPathsWereFilteredOut(string? filter, int stored)

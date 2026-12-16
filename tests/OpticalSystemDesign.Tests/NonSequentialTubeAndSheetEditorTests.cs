@@ -47,15 +47,15 @@ public sealed class NonSequentialTubeAndSheetEditorTests
                 await app.Documents.OpenAsync(path);Tick();Select(sheet.Id);Assert.Equal("8",Field("radius").Text);Capture("sheet");
                 var scene=await app.Visualization.BuildSceneAsync(Dto.SceneDimension.ThreeDimensional);Assert.NotNull(scene.ThreeDimensional);
                 Assert.Contains(scene.ThreeDimensional!.Surfaces,s=>s.SurfaceNumber==2);
-                void Select(Guid id){editor.SelectObjects([id]);Tick();foreach(var e in editor.GetVisualDescendants().OfType<Expander>())e.IsExpanded=e.Name is "nsc-section-geometry" or "nsc-section-material" or "nsc-section-source-geometry";Tick();}
-                TextBox Field(string key)=>editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+key);
-                CheckBox Check(string key)=>editor.GetVisualDescendants().OfType<CheckBox>().Single(c=>c.Name=="nsc-field-"+key);
-                void Apply(){editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick();}
+                void Select(Guid id){editor.SelectObjects([id]);Tick();foreach(var e in editor.OpenPropertyControls().OfType<Expander>())e.IsExpanded=e.Name is "nsc-section-geometry" or "nsc-section-material" or "nsc-section-source-geometry";Tick();}
+                TextBox Field(string key)=>editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+key);
+                CheckBox Check(string key)=>editor.OpenPropertyControls().OfType<CheckBox>().Single(c=>c.Name=="nsc-field-"+key);
+                void Apply(){editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick();}
                 void Tick(){Dispatcher.UIThread.RunJobs();window.UpdateLayout();AvaloniaHeadlessPlatform.ForceRenderTimerTick();}
                 void Capture(string name)
                 {
                     if(Environment.GetEnvironmentVariable("OPTICAL_NSC_SURFACE_EVIDENCE") is not {} folder)return;
-                    Directory.CreateDirectory(folder);var panel=editor.GetVisualDescendants().OfType<Border>().Single(c=>c.Name=="nsc-object-inspector");
+                    Directory.CreateDirectory(folder);var panel=editor.OpenPropertyControls().OfType<Border>().Single(c=>c.Name=="nsc-object-inspector");
                     using var bitmap=new RenderTargetBitmap(new PixelSize((int)Math.Ceiling(panel.Bounds.Width),(int)Math.Ceiling(panel.Bounds.Height)),new Vector(96,96));
                     bitmap.Render(panel);bitmap.Save(Path.Combine(folder,theme+"-"+language+"-"+name+".png"),PngBitmapEncoderOptions.Default);
                 }

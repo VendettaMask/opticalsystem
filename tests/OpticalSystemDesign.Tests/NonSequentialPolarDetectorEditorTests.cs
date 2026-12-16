@@ -29,11 +29,11 @@ public sealed class NonSequentialPolarDetectorEditorTests
             try
             {
                 window.Show();editor.SelectObjects([detector.Id]);Dispatcher.UIThread.RunJobs();window.UpdateLayout();
-                foreach(var expander in editor.GetVisualDescendants().OfType<Expander>())expander.IsExpanded=true;window.UpdateLayout();
-                editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-polarRadius").Text="11";
-                editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-polarMaximum").Text="170";
-                editor.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-field-pixelsX").Text="191";
-                editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                foreach(var expander in editor.OpenPropertyControls().OfType<Expander>())expander.IsExpanded=true;window.UpdateLayout();
+                editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-polarRadius").Text="11";
+                editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-polarMaximum").Text="170";
+                editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-pixelsX").Text="191";
+                editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Dto.DetectorRectangleParameters Current()=>Assert.IsType<Dto.DetectorRectangleParameters>(app.NonSequential.GetDocument().Objects.Single(o=>o.Id==detector.Id).Parameters);
                 Assert.Equal(11,Current().Polar!.RadiusMillimeters);Assert.Equal(170,Current().Polar!.MaximumAngleDegrees);Assert.Equal(191,Current().PixelsX);
                 Assert.True(app.Documents.Undo());Assert.Equal(10,Current().Polar!.RadiusMillimeters);Assert.True(app.Documents.Redo());
@@ -51,6 +51,7 @@ public sealed class NonSequentialPolarDetectorEditorTests
                 using(var viewer=new NonSequentialDetectorViewerPanel(app.NonSequential,app.NonSequentialAnalysis))
                 {
                     window.Content=viewer;window.UpdateLayout();Dispatcher.UIThread.RunJobs();
+                    viewer.OpenDetectorSettings();
                     Assert.DoesNotContain(viewer.GetVisualDescendants().OfType<ComboBox>().SelectMany(c=>c.Items.Cast<object>()),
                         v=>v is Dto.NonSequentialDetectorSpace.Position);
                 }

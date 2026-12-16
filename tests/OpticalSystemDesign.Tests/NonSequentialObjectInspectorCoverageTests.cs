@@ -49,13 +49,19 @@ public sealed class NonSequentialObjectInspectorCoverageTests
                 {
                     using var panel = new NonSequentialObjectEditorPanel(app.NonSequential, app.Events);
                     window.Content = panel; Tick(window); panel.SelectObjects([obj.Id]); Tick(window);
-                    if (!stacked) Find<Grid>(panel, "nsc-workspace").ColumnDefinitions[4].Width = new GridLength(width);
-                    Tick(window);
+                    var properties = Assert.IsAssignableFrom<Window>(panel.OpenObjectProperties());
+                    properties.Width = stacked ? 760 : width;
+                    Tick(properties);
                     var inspector = Find<Border>(panel, "nsc-object-inspector");
                     var scroll = Find<ScrollViewer>(panel, "nsc-inspector-scroll");
                     var footer = Find<Border>(panel, "nsc-inspector-footer");
                     Assert.True(Bounds(scroll, inspector).Bottom <= Bounds(footer, inspector).Top + .01);
                     Assert.InRange(Bounds(footer, inspector).Bottom, 0, inspector.Bounds.Height);
+                    foreach (var name in new[] { "nsc-apply", "nsc-revert" })
+                    {
+                        var button = Bounds(Find<Button>(footer, name), footer);
+                        Assert.True(button.Left >= 0 && button.Right <= footer.Bounds.Width && button.Bottom <= footer.Bounds.Height);
+                    }
                     Assert.Equal(ScrollBarVisibility.Disabled, scroll.HorizontalScrollBarVisibility);
                     var stem = $"{theme}-{language}-{width}-{fontSize}-{obj.Kind}";
                     var capture = theme == "Light" && language == "zh-CN" || obj.Kind == Dto.NonSequentialObjectKind.DetectorRectangle;
@@ -65,9 +71,9 @@ public sealed class NonSequentialObjectInspectorCoverageTests
                         NonSequentialInspectorLayoutTests.EnableHexagonalArray(inspector, window);
                     var bar = scroll.GetVisualDescendants().OfType<ScrollBar>().FirstOrDefault(b => b.Name == "PART_VerticalScrollBar" && b.IsEffectivelyVisible && b.Bounds.Width > 0);
                     var right = bar is null ? scroll.Viewport.Width : Math.Min(scroll.Viewport.Width, Bounds(bar, scroll).Left);
-                    var editors = inspector.GetVisualDescendants().OfType<Control>().Where(c => c.Name?.StartsWith("nsc-", StringComparison.Ordinal) == true && c is TextBox or ComboBox or CheckBox or Button).ToArray();
+                    var editors = scroll.GetVisualDescendants().OfType<Control>().Where(c => c.Name?.StartsWith("nsc-", StringComparison.Ordinal) == true && c is TextBox or ComboBox or CheckBox or Button).ToArray();
                     Assert.NotEmpty(editors);
-                    foreach (var editor in editors.Where(c => c.Name != "nsc-apply"))
+                    foreach (var editor in editors)
                     {
                         var bounds = Bounds(editor, scroll);
                         Assert.True(bounds.Left >= -.01 && bounds.Right <= right + .01, $"{obj.Kind}/{editor.Name}: {bounds}, right edge {right}");
@@ -169,6 +175,12 @@ public sealed class NonSequentialObjectInspectorCoverageTests
     }
     internal static void ExpandAll(Control inspector, Window window)
     {
+        if (inspector is NonSequentialObjectEditorPanel editor)
+        {
+            window = Assert.IsAssignableFrom<Window>(editor.OpenObjectProperties());
+            inspector = window;
+            Tick(window);
+        }
         for (var pass = 0; pass < 8; pass++)
         {
             var closed = inspector.GetVisualDescendants().OfType<Expander>().Where(e => !e.IsExpanded).ToArray();
@@ -177,7 +189,8 @@ public sealed class NonSequentialObjectInspectorCoverageTests
         }
         throw new InvalidOperationException("Property sections did not expand.");
     }
-    private static T Find<T>(Control panel, string name) where T : Control => panel.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
+    private static T Find<T>(Control panel, string name) where T : Control =>
+        (panel is NonSequentialObjectEditorPanel editor ? editor.OpenPropertyControls() : panel.GetVisualDescendants()).OfType<T>().Single(c => c.Name == name);
     private static Rect Bounds(Control child, Visual parent) => new(child.TranslatePoint(default, parent)!.Value, child.Bounds.Size);
     private static void Tick(Window window)
     { Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); }

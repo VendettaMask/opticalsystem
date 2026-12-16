@@ -158,11 +158,11 @@ public sealed class NonSequentialGrinTests
                 await Check("original", 6);
                 var id = app.NonSequential.GetDocument().Objects[1].Id;
                 panel.SelectObjects([id]); Tick();
-                foreach (var section in panel.GetVisualDescendants().OfType<Expander>())
+                foreach (var section in panel.OpenPropertyControls().OfType<Expander>())
                     section.IsExpanded = section.Name == "nsc-section-geometry";
                 Tick();
-                panel.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-field-grinA").Text = "-0.35";
-                panel.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "nsc-apply")
+                panel.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-grinA").Text = "-0.35";
+                panel.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick();
                 Assert.Equal(-.35, Current().Quadratic);
                 Assert.True(app.Documents.Undo()); Tick(); Assert.Equal(-.5, Current().Quadratic);

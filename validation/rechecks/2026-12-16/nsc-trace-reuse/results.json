@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-16",
+  "scope": "Non-sequential result reuse, source inspector and viewer navigation",
+  "baseRevision": "ab7e22ee7bfa0cc54f5611973273ace40e139c1e",
+  "workingTree": true,
+  "configuration": "Release",
+  "target": "net10.0",
+  "platform": "Windows, Avalonia Headless, Skia",
+  "finished": "2026-12-16T10:28:35.3924735+08:00",
+  "filter": "(AcceptanceScope!=RetiredReference)&(FullyQualifiedName~NonSequentialDatabaseIntegrityTests|FullyQualifiedName~NonSequentialMaterialCoverageTests|FullyQualifiedName~NonSequentialFastOutputTests|FullyQualifiedName~NonSequentialDocumentTests|FullyQualifiedName~NonSequentialIntegrationTests|FullyQualifiedName~NonSequentialExecutionTests|FullyQualifiedName~NonSequentialBranchPowerTests|FullyQualifiedName~NonSequentialPowerComparisonTests|FullyQualifiedName~NonSequentialDesignArchiveTests|FullyQualifiedName~NonSequentialDesignTests|FullyQualifiedName~NonSequentialTemporaryDatabaseTests|FullyQualifiedName~NonSequentialSceneSettingsTests|FullyQualifiedName~CameraNonSequentialServiceTests|FullyQualifiedName~PriorityPhysicsReliabilityTests.SceneHash|FullyQualifiedName~NonSequentialLayoutPreviewTests|FullyQualifiedName~NonSequentialDisplaySampleTests|FullyQualifiedName~NonSequentialRaySourceEditorTests|FullyQualifiedName~NonSequentialRayFileEditorTests|FullyQualifiedName~NonSequentialViewportNavigationTests|FullyQualifiedName~ViewerInteractionTests|FullyQualifiedName~NonSequentialOrbitTests|FullyQualifiedName~NonSequentialCompletePictureEditorTests|FullyQualifiedName~NonSequentialDetectorMirroringEditorTests|FullyQualifiedName~NonSequentialEditableSourceTests|FullyQualifiedName~NonSequentialBranchPowerWindowTests|FullyQualifiedName~NonSequentialInspectorLayoutTests)",
+  "receiptSha256": "0983FC8367979DA275A21C53B464866159B9AB3D395025C8781FCF79477045EA",
+  "total": 174,
+  "passed": 174,
+  "failed": 0,
+  "skipped": 0,
+  "groups": [
+    {
+      "group": "CameraNonSequentialServiceTests",
+      "passed": 7
+    },
+    {
+      "group": "NonSequentialBranchPowerTests",
+      "passed": 19
+    },
+    {
+      "group": "NonSequentialBranchPowerWindowTests",
+      "passed": 1
+    },
+    {
+      "group": "NonSequentialCompletePictureEditorTests",
+      "passed": 3
+    },
+    {
+      "group": "NonSequentialDatabaseIntegrityTests",
+      "passed": 10
+    },
+    {
+      "group": "NonSequentialDesignArchiveTests",
+      "passed": 4
+    },
+    {
+      "group": "NonSequentialDesignTests",
+      "passed": 8
+    },
+    {
+      "group": "NonSequentialDetectorMirroringEditorTests",
+      "passed": 3
+    },
+    {
+      "group": "NonSequentialDisplaySampleTests",
+      "passed": 7
+    },
+    {
+      "group": "NonSequentialDocumentTests",
+      "passed": 29
+    },
+    {
+      "group": "NonSequentialEditableSourceTests",
+      "passed": 7
+    },
+    {
+      "group": "NonSequentialExecutionTests",
+      "passed": 5
+    },
+    {
+      "group": "NonSequentialFastOutputTests",
+      "passed": 11
+    },
+    {
+      "group": "NonSequentialInspectorLayoutTests",
+      "passed": 7
+    },
+    {
+      "group": "NonSequentialIntegrationTests",
+      "passed": 4
+    },
+    {
+      "group": "NonSequentialLayoutPreviewTests",
+      "passed": 7
+    },
+    {
+      "group": "NonSequentialMaterialCoverageTests",
+      "passed": 2
+    },
+    {
+      "group": "NonSequentialOrbitTests",
+      "passed": 1
+    },
+    {
+      "group": "NonSequentialPowerComparisonTests",
+      "passed": 3
+    },
+    {
+      "group": "NonSequentialRayFileEditorTests",
+      "passed": 2
+    },
+    {
+      "group": "NonSequentialRaySourceEditorTests",
+      "passed": 4
+    },
+    {
+      "group": "NonSequentialSceneSettingsTests",
+      "passed": 8
+    },
+    {
+      "group": "NonSequentialTemporaryDatabaseTests",
+      "passed": 3
+    },
+    {
+      "group": "NonSequentialViewportNavigationTests",
+      "passed": 5
+    },
+    {
+      "group": "PriorityPhysicsReliabilityTests",
+      "passed": 1
+    },
+    {
+      "group": "ViewerInteractionTests",
+      "passed": 13
+    }
+  ],
+  "focusedResults": [
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDatabaseIntegrityTests.PresentationEditsKeepTraceAndLayoutButPhysicalChangesInvalidateBoth(mode: DetectorOnly)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDatabaseIntegrityTests.PresentationEditsKeepTraceAndLayoutButPhysicalChangesInvalidateBoth(mode: RayDatabase)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialDatabaseIntegrityTests.TraceHashSkipsOnlyPresentationAndOldHeadersStillCheckTheOriginalIdentity",
+      "outcome": "Passed"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialRaySourceEditorTests.RenamingAndHidingASourcePreservesImplicitPhysicsAndDetectorPixels(sourceKind: SourceFile)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialRaySourceEditorTests.RenamingAndHidingASourcePreservesImplicitPhysicsAndDetectorPixels(sourceKind: SourceRay)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Dark\", language: \"ja-JP\", width: 1090, scale: 1.5)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Isekai\", language: \"en-US\", width: 860, scale: 2)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Light\", language: \"zh-CN\", width: 1540, scale: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Lumen\", language: \"en-US\", width: 1350, scale: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialViewportNavigationTests.PanAndResetUseTheVisibleModelWithoutChangingTheScene(theme: \"Pixel\", language: \"zh-CN\", width: 1140, scale: 1)",
+      "outcome": "Passed"
+    }
+  ],
+  "focusedRerunAfterEditorChanges": {
+    "finished": "2026-12-16T10:35:27.1946382+08:00",
+    "total": 10,
+    "passed": 10,
+    "receiptSha256": "0774B830E9BFC59646C5662147836736069227E647C0C9F2DB43B07C14814F0F"
+  }
+}

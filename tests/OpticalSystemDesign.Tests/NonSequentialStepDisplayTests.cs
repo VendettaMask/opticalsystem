@@ -82,7 +82,7 @@ public sealed class NonSequentialStepDisplayTests
             {
                 void Tick(){ Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
                 Dto.NonSequentialObjectRowDto Row()=>app.NonSequential.GetDocument().Objects[1];
-                T Field<T>(string id) where T:Control => editor.GetVisualDescendants().OfType<T>().Single(c=>c.Name=="nsc-field-"+id);
+                T Field<T>(string id) where T:Control => editor.OpenPropertyControls().OfType<T>().Single(c=>c.Name=="nsc-field-"+id);
                 window.Show(); Tick();
                 editor.SelectObjects([Row().Id]); Tick();
                 Assert.False(Row().Enabled);
@@ -91,7 +91,7 @@ public sealed class NonSequentialStepDisplayTests
                 Assert.True(Field<ComboBox>("behavior").IsEnabled);
                 enabled.IsChecked=true;
                 Field<TextBox>("stepScale").Text="1.5";
-                editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply")
+                editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Tick();
                 Assert.True(Row().Enabled);
@@ -131,7 +131,7 @@ public sealed class NonSequentialStepDisplayTests
                 void Tick(){ Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
                 Dto.NonSequentialObjectRowDto Row()=>app.NonSequential.GetDocument().Objects[0];
                 NonSequentialStepDisplay Step()=>((Dto.MeshObjectParameters)Row().Parameters).StepDisplay!;
-                T Field<T>(string id) where T:Control => editor.GetVisualDescendants().OfType<T>().Single(c=>c.Name=="nsc-field-"+id);
+                T Field<T>(string id) where T:Control => editor.OpenPropertyControls().OfType<T>().Single(c=>c.Name=="nsc-field-"+id);
                 async Task<double> Layout(double scale)
                 {
                     var session=await app.NonSequentialAnalysis.RefreshLayoutSessionAsync();
@@ -156,7 +156,7 @@ public sealed class NonSequentialStepDisplayTests
                 Assert.True(Field<TextBox>("stepSource").IsReadOnly);
                 Assert.True(Field<TextBox>("stepSurfaces").IsReadOnly);
                 Field<TextBox>("stepScale").Text="1.05";
-                editor.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-apply")
+                editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Tick();
                 Assert.Equal(original with {Scale=1.05},Step());

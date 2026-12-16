@@ -35,6 +35,7 @@ internal sealed class LensLibraryService : ILensLibraryService
     }
 
     public string LibraryDirectory { get; }
+    public string? LocalStockModelDirectory => _localStockModelDirectory;
 
     public IReadOnlyList<LensLibraryEntryDto> GetLenses()
     {

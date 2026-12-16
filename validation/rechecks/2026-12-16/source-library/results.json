@@ -1,0 +1,318 @@
+{
+  "configuration": "Release, Windows, Avalonia Headless / Skia",
+  "finished": "2026-12-16T16:14:35.1957364+08:00",
+  "testCount": 53,
+  "scope": "Source library, ray database, file sources, spectrum, chromaticity and prism regression. OS shell and native file dialogs not exercised.",
+  "sourceCheck": "Local manufacturer archives. 100k DAT compared byte-for-byte with project inputs and user library. SPCD checked against original archives. xy from discrete radiometric samples and CIE 1931 2 deg response.",
+  "sources": [
+    {
+      "model": "LE A Q8WP",
+      "rayFile": "rayfile_LE_A_Q8WP_100k_20231127_Zemax.DAT",
+      "rayCount": 100000,
+      "raySha256": "daa76187312249277e2caebd4c764ec49231062bd8e19060ff56349e8ac9520f",
+      "spectrum": "LE_A_Q8WP_20231127_spectrum.spcd",
+      "spcdSha256": "0d032f1d9c4f896471c5054465e13cd448555afce411533e9931496fcaccde5d",
+      "bands": 101,
+      "peakNm": 624,
+      "xy": [
+        0.6840924,
+        0.3157357
+      ]
+    },
+    {
+      "model": "LE CG Q8WP",
+      "rayFile": "rayfile_LE_CG_Q8WP_100k_20231010_Zemax.DAT",
+      "rayCount": 100000,
+      "raySha256": "8ca123c7bd0aa38cd85cd1631ad7c2feb7c62f385e0be0cc87362aec6fbe8ec4",
+      "spectrum": "LE_CG_Q8WP_20231010_spectrum.spcd",
+      "spcdSha256": "295d7defc255a7f17f1e862440be81d73efcaba299dede8151adad9372effa37",
+      "bands": 156,
+      "peakNm": 518,
+      "xy": [
+        0.32869,
+        0.5669105
+      ]
+    },
+    {
+      "model": "LE B Q8WP",
+      "rayFile": "rayfile_LE_B_Q8WP_100k_20231009_Zemax.DAT",
+      "rayCount": 100000,
+      "raySha256": "af6ff12abcee1aaa96b297f5c89b492a8f275acab9d9b7f9baaaab48315765d0",
+      "spectrum": "LE_B_Q8WP_20231009_spectrum.spcd",
+      "spcdSha256": "13d75a210bca918eb7851f94dfcc82c9f2f71b14e1932e74560eedc6c58b45f9",
+      "bands": 101,
+      "peakNm": 457,
+      "xy": [
+        0.1458685,
+        0.0328676
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileEditorTests.FileSourceEditsPowerArrayAndPrepropagationWithoutLosingEmbeddedData",
+      "outcome": "Passed",
+      "duration": "00:00:03.5533742"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayLibraryTests.FileHeaderAndSpectralTableAreExplicitDataSources",
+      "outcome": "Passed",
+      "duration": "00:00:00.0018022"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileTests.MalformedOrSpectralFilesCannotBeSubstituted(input: \"1 4\\n0 0 0 0 0 1 0\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000192"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.DesignerAndPropertiesUseTheSameEditableProfile(theme: \"Lumen\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:06.2680828"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileTests.SourceFileImportResolvesAssetAppliesOnlyDeclaredArrayAndUsesActiveWavelength",
+      "outcome": "Passed",
+      "duration": "00:00:00.0293075"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.ProfileCreatesClosedGlassWithPhysicalFaces(left: 90, right: 30, top: 0, height: 11.547005383792515)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000377"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.ReopenedPrismDeliversPowerToTheSideDetectorAndDrawsTheFoldedPath",
+      "outcome": "Passed",
+      "duration": "00:00:02.0161380"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.OriginalLightingFilesRecoverTheirColorAndRejectUnknownActiveObjectSettings",
+      "outcome": "Passed",
+      "duration": "00:00:00.0311277"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayLibraryTests.RibbonOpensDesignerAndIndependentSourceBrowser(theme: \"Lumen\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:08.3874000"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InvalidTemperaturesAreRejected(temperature: NaN)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000195"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedTemperaturePreservesColorAcrossBandGridsWithoutReplacingItWithABlackbodySpectrum(temperature: 6500)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0013144"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSourceLibraryTests.ImportsPersistWithoutOverwritingAndRevisionMismatchesNeverAssignAnotherSpectrum",
+      "outcome": "Passed",
+      "duration": "00:00:00.0814629"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.ProfileCreatesClosedGlassWithPhysicalFaces(left: 45, right: 45, top: 10, height: 5)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000846"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayLibraryTests.SpectralWeightsMatchEmitterPrecedenceAndArrayPower",
+      "outcome": "Passed",
+      "duration": "00:00:00.0077007"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayLibraryTests.RibbonOpensDesignerAndIndependentSourceBrowser(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:12.0702580"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileTests.BinaryDatUsesDeclaredUnitsAndFluxWeights(unit: 0, scale: 1000)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002851"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedLumenSourceTracesAndReopensWithItsExactWeights",
+      "outcome": "Passed",
+      "duration": "00:00:00.6172716"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedTemperaturePreservesColorAcrossBandGridsWithoutReplacingItWithABlackbodySpectrum(temperature: 10000)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0306092"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileTests.MalformedOrSpectralFilesCannotBeSubstituted(input: \"1 4\\n0 0 0 0 0 1 -1\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004235"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileTests.EmbeddedFileArrayPreservesActualLaunchGeometryFluxAndOrderAcrossEdits",
+      "outcome": "Passed",
+      "duration": "00:00:00.5646565"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.ProfileCreatesClosedGlassWithPhysicalFaces(left: 90, right: 45, top: 0, height: 20)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000732"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileEditorTests.InspectorShowsOnlySourceKindsAndResetsTheSelectionWhenSwitchingObjects",
+      "outcome": "Passed",
+      "duration": "00:00:08.7226917"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayLibraryTests.RibbonOpensDesignerAndIndependentSourceBrowser(theme: \"Pixel\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:04.1538821"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.DesignerAndPropertiesUseTheSameEditableProfile(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:08.3451480"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileTests.BinaryDatUsesDeclaredUnitsAndFluxWeights(unit: 3, scale: 304.80000000000001)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0940832"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileTests.BinaryDatUsesDeclaredUnitsAndFluxWeights(unit: 4, scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007604"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.ProfileCreatesClosedGlassWithPhysicalFaces(left: 60, right: 60, top: 0, height: 17.320508075688771)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005276"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(temperature: 2000, x: 0.52667699999999995, y: 0.41329700000000003)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005483"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(temperature: 10000, x: 0.28063399999999999, y: 0.28828799999999999)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004205"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InvalidTemperaturesAreRejected(temperature: -1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0056236"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileTests.MalformedOrSpectralFilesCannotBeSubstituted(input: \"1 4\\n0 0 0 0 0 0 1\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002576"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InfeasibleBandsRemainBlockedInsteadOfSubstitutingAColor",
+      "outcome": "Passed",
+      "duration": "00:00:00.0028220"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(temperature: 2856, x: 0.44757000000000002, y: 0.40744999999999998)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001735"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSourceLibraryTests.SpcdHasAnExplicitMicrometerAxisAndPreservesTheCsvNanometerConvention",
+      "outcome": "Passed",
+      "duration": "00:00:00.0077559"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSourceLibraryTests.SourceLibraryLabelsComeFromTheEmbeddedCatalog",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003122"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.ProfileCreatesClosedGlassWithPhysicalFaces(left: 120, right: 30, top: 0, height: 17.320508075688771)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007588"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayLibraryTests.RibbonOpensDesignerAndIndependentSourceBrowser(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:04.1998198"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayLibraryTests.RibbonOpensDesignerAndIndependentSourceBrowser(theme: \"Isekai\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:05.6331779"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileTests.MalformedOrSpectralFilesCannotBeSubstituted(input: \"1 4\\n0 0 0 0 0 1 1 .55\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000124"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.EditUndoAndReopenDoNotChangeADuplicateOrAcceptBadDimensions",
+      "outcome": "Passed",
+      "duration": "00:00:00.0373050"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.RightAnglePrismTurnsRayByInternalReflection(left: 90, right: 45, direction: -1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0009059"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileTests.BinaryDatUsesDeclaredUnitsAndFluxWeights(unit: 2, scale: 10)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003961"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.DesignerAndPropertiesUseTheSameEditableProfile(theme: \"Isekai\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:03.3631516"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileTests.MalformedOrSpectralFilesCannotBeSubstituted(input: \"2 4\\n0 0 0 0 0 1 1\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000241"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.FittedTemperaturePreservesColorAcrossBandGridsWithoutReplacingItWithABlackbodySpectrum(temperature: 2000)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0019151"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.DesignerAndPropertiesUseTheSameEditableProfile(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.8750541"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.PlanckianColorsUseTheFullVisibleObserver(temperature: 6500, x: 0.313525, y: 0.32362800000000003)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001703"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InvalidTemperaturesAreRejected(temperature: ∞)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000074"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.DesignerAndPropertiesUseTheSameEditableProfile(theme: \"Pixel\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.0144705"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialColorTemperatureTests.InvalidTemperaturesAreRejected(temperature: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003342"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialSourceLibraryTests.BrowserFiltersPreviewsRestoresAndReturnsOnlyTheChosenRays",
+      "outcome": "Passed",
+      "duration": "00:00:04.7502357"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialRayFileTests.BinaryDatUsesDeclaredUnitsAndFluxWeights(unit: 1, scale: 25.399999999999999)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002942"
+    },
+    {
+      "testName": "OpticalSystemDesign.Tests.NonSequentialPrismDesignTests.RightAnglePrismTurnsRayByInternalReflection(left: 45, right: 90, direction: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0134329"
+    }
+  ]
+}

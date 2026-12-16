@@ -197,7 +197,7 @@ public sealed partial class AnalysisPanel
         return string.IsNullOrWhiteSpace(view.ReportText) ? 0 : 2;
     }
 
-    private static TabItem AnalysisResultTab(string header, Control content)
+    internal static TabItem AnalysisResultTab(string header, Control content)
     {
         return new AnalysisResultTab
         {

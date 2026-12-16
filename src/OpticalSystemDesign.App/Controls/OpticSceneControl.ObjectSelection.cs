@@ -25,6 +25,7 @@ public sealed partial class OpticSceneControl
     public bool IncludeRayPathsInObjectFit { get; set; }
     public IReadOnlySet<int> HighlightedObjectNumbers { get; set; } = new HashSet<int>();
     public event EventHandler<OpticSceneObjectPickedEventArgs>? ObjectPicked;
+    internal event Action<int>? ObjectContextRequested;
     public void ClearObjectPicking() { _objectPickFaces.Clear(); _meshPickingFrames.Clear(); }
 
     private void EnsureObjectPickFaces()
@@ -65,6 +66,13 @@ public sealed partial class OpticSceneControl
 
     internal int? PickObjectAt(Point point, bool toggle = false)
     {
+        var number = ObjectNumberAt(point);
+        if (number is { } found) ObjectPicked?.Invoke(this, new(found, toggle));
+        return number;
+    }
+
+    private int? ObjectNumberAt(Point point)
+    {
         if (_meshPickingFrames.Count > 0)
         {
             var closest = float.PositiveInfinity; int? number = null;
@@ -95,7 +103,6 @@ public sealed partial class OpticSceneControl
                         closest = t; number = face.Number;
                     }
             }
-            if (number is { } found) ObjectPicked?.Invoke(this, new(found, toggle));
             return number;
         }
         EnsureObjectPickFaces();
@@ -107,7 +114,7 @@ public sealed partial class OpticSceneControl
                     && point.X < (points[j].X - points[i].X) * (point.Y - points[i].Y) / (points[j].Y - points[i].Y) + points[i].X)
                     inside = !inside;
             if (!inside) continue;
-            ObjectPicked?.Invoke(this, new(face.Number, toggle)); return face.Number;
+            return face.Number;
         }
         return null;
     }

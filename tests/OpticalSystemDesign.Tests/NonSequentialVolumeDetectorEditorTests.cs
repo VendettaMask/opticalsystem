@@ -79,8 +79,8 @@ public sealed class NonSequentialVolumeDetectorEditorTests
                 {
                     editor.SelectObjects([app.NonSequential.GetDocument().Objects[n-1].Id]);
                     Tick();
-                    editor.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-field-" + field).Text = value;
-                    editor.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "nsc-apply")
+                    editor.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-" + field).Text = value;
+                    editor.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply")
                         .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Tick();
                 }
@@ -94,6 +94,9 @@ public sealed class NonSequentialVolumeDetectorEditorTests
                 Assert.Equal(1.2, Detector().Volume.HalfWidthX);
                 Apply(5, "pixelsZ", "0");
                 Assert.Equal(25, Detector().Volume.PixelsZ);
+                editor.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-revert")
+                    .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Tick();
                 Apply(5, "ax", "1.4");
                 Assert.Equal(1.4, Detector().Volume.HalfWidthX);
                 Apply(3, "radius", "-2.1");
@@ -115,6 +118,7 @@ public sealed class NonSequentialVolumeDetectorEditorTests
                 using var viewer = new NonSequentialDetectorViewerPanel(app.NonSequential, app.NonSequentialAnalysis);
                 window.Content = viewer;
                 Tick();
+                viewer.OpenDetectorSettings();
                 var layer = viewer.GetVisualDescendants().OfType<NumericUpDown>()
                     .Single(c => AutomationProperties.GetAutomationId(c) == "nsc-detector-volume-layer");
                 Assert.True(layer.IsVisible);

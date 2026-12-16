@@ -166,7 +166,6 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
                     return BuildSequentialScene(mixed.Configurations[selected], sourceRevision, summary, request,
                         new SceneConfigurationDto(selected + 1, mixed.Configurations.Count), false, linked.Token);
                 }
-                var currentSceneHash = NonSequentialSceneHasher.Compute(document, optic.Materials);
                 var layout = document.ZemaxSource is null ? layoutSession?.LoadLayoutBranches(
                     document,
                     request.IncludeStaleNonSequentialRays,maximumCount:request.NonSequentialDisplayBranchLimit, materials: optic.Materials) : null;
@@ -178,7 +177,7 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
                 var provenance = layout is null
                     ? new NonSequentialLayoutResultDto(
                         false,
-                        currentSceneHash,
+                        NonSequentialSceneHasher.ComputeTrace(document, optic.Materials),
                         null,
                         null,
                         false,

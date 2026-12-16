@@ -198,12 +198,12 @@ internal abstract class NonSequentialResultSession : IDisposable
         {
             if (_selection is null) return null;
             if (!_selection.Session.HasRayDatabase)
-                return _selection.Session with { IsStale = _selection.Session.SceneHash != NonSequentialSceneHasher.Compute(document, materials) };
+                return _selection.Session with { IsStale = _selection.Session.SceneHash != NonSequentialSceneHasher.ComputeTrace(document, materials) };
             var file = new FileInfo(_selection.Path);
             if (!file.Exists) return null;
             var stale = file.Length != _selection.FileLength || file.LastWriteTimeUtc != _selection.ModifiedUtc
                 || !_selection.Session.SceneHash.Equals(
-                NonSequentialSceneHasher.Compute(document, materials),
+                _selection.DatabaseHeader!.ComputeCurrentHash(document, materials),
                 StringComparison.OrdinalIgnoreCase);
             return _selection.Session with
             {
@@ -238,7 +238,7 @@ internal abstract class NonSequentialResultSession : IDisposable
         if (selection is null || !File.Exists(selection.Path)) return null;
         using var stream = new FileStream(selection.Path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(stream);
-        var currentSceneHash = NonSequentialSceneHasher.Compute(document, materials);
+        var currentSceneHash = reader.Header.ComputeCurrentHash(document, materials);
         var stale = !reader.Header.SceneHash.Equals(
             currentSceneHash,
             StringComparison.OrdinalIgnoreCase);
@@ -278,20 +278,24 @@ internal abstract class NonSequentialResultSession : IDisposable
             && selection.Session.SourceObjectIds[0] == sourceObjectId);
         if (!selection.Session.HasRayDatabase)
         {
-            return sameSources && selection.Session.SceneHash == NonSequentialSceneHasher.Compute(document, materials)
-                ? selection.Frames : null;
+            return sameSources && selection.Session.SceneHash == NonSequentialSceneHasher.ComputeTrace(document, materials)
+                ? CurrentLabels(selection.Frames) : null;
         }
         if (!File.Exists(selection.Path)) return null;
         using var stream = new FileStream(selection.Path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         using var reader = new NonSequentialRayDatabaseReader(stream);
         if (reader.IsStale(document, materials)) return null;
         if (sameSources && PublishedFrames(selection, selection.Path, selection.FilterExpression,
-            reader.Header.SceneHash, stream, reader) is { } frames) return frames;
+            reader.Header.SceneHash, stream, reader) is { } frames) return CurrentLabels(frames);
         var filter = NonSequentialPathFilter.Parse(selection.FilterExpression);
         return NonSequentialDetectorReconstruction.Reconstruct(
             document,
             reader.ReadBranches(filter),
             sourceObjectId);
+
+        IReadOnlyList<NonSequentialDetectorFrame>? CurrentLabels(IReadOnlyList<NonSequentialDetectorFrame>? cached) =>
+            cached?.Select(frame => document.TryFindObject(frame.DetectorId, out var item) && item.Name != frame.DetectorName
+                ? frame with { DetectorName = item.Name } : frame).ToArray();
     }
 
     public void Clear()

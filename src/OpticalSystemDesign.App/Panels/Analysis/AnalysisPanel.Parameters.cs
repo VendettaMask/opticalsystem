@@ -438,7 +438,7 @@ public sealed partial class AnalysisPanel
         return footer;
     }
 
-    private static Button CreateSettingsFooterButton(string text) => new()
+    internal static Button CreateSettingsFooterButton(string text) => new()
     {
         Content = text,
         MinWidth = 64,

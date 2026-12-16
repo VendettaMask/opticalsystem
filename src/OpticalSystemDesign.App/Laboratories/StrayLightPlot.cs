@@ -3,14 +3,17 @@ using Avalonia;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Media;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
+using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.StrayLight;
 
 namespace OpticalSystemDesign.App.Laboratories;
 
-internal sealed class StrayLightPlot(bool curve) : TemplatedControl
+internal sealed partial class StrayLightPlot(bool curve) : TemplatedControl
 {
     private Housing? _model;
+    private Dictionary<int,SectionPartColors.Swatch> _colors=[];
     private DirectionResult? _selected;
     private IReadOnlyList<DirectionResult> _rows=[];
     private readonly List<(Point At,DirectionResult Row)> _points=[];
@@ -19,16 +22,22 @@ internal sealed class StrayLightPlot(bool curve) : TemplatedControl
     private double _zoom=1;
     private Vector _pan;
     private Point? _drag;
+    private bool _panning;
     private double _fitScale,_centerZ;
     private Diaphragm? _inspected;
     private bool _showEdge;
+    internal double Zoom=>_zoom;
+    internal Point SectionPoint(double z,double radius)=>new(
+        Bounds.Width/2+_pan.X+(z-_centerZ)*_fitScale*_zoom,
+        Bounds.Height/2+_pan.Y-radius*_fitScale*_zoom);
 
     internal void Fit()
     {
-        _inspected=null;_zoom=1;_pan=default;InvalidateVisual();
+        _popup=null;_inspected=null;_zoom=1;_pan=default;InvalidateVisual();
     }
     internal void Inspect(Seat front,Seat back)
     {
+        _popup=null;
         if(_fitScale<=0 || _model==null) return;
         _inspected=null;
         double lo=Math.Min(front.Inner,back.Inner),hi=Math.Max(front.Outer,back.Outer);
@@ -41,11 +50,22 @@ internal sealed class StrayLightPlot(bool curve) : TemplatedControl
 
     internal void Inspect(Diaphragm aperture)
     {
+        _popup=null;
         if(_fitScale<=0 || _model==null || aperture.Radius is not double radius) return;
         // First show the entire radial section from the throat to the two
         // seats. Double-tap the same row again to inspect the bevel itself.
-        _showEdge=aperture.OuterRadius==null || (_inspected==aperture && !_showEdge);
+        _showEdge=(aperture.OuterRadius==null && aperture.Style==StopStyle.Original) || (_inspected==aperture && !_showEdge);
         _inspected=aperture;
+        if(!_showEdge && aperture.MouthFrontZ is double front && aperture.MouthRearZ is double rear &&
+            aperture.MouthRadius is double mouth)
+        {
+            double high=Math.Max(mouth,aperture.OuterRadius??0)+_model.Settings.Wall;
+            double scale=Math.Min((Bounds.Width-50)/((rear-front)*1.35),(Bounds.Height-50)/((high-radius)*1.25));
+            _zoom=Math.Clamp(scale/_fitScale,1,64);
+            _pan=new Vector(_centerZ-(front+rear)/2,(high+radius)/2)*(_fitScale*_zoom);
+            InvalidateVisual();
+            return;
+        }
         double span=_showEdge?0:aperture.OuterRadius!.Value-radius;
         if(!_showEdge && aperture.RetainerNumber is int retainer)
             span=_model.Parts[retainer-1].MaxRadius-radius;
@@ -56,7 +76,11 @@ internal sealed class StrayLightPlot(bool curve) : TemplatedControl
 
     internal void Update(Housing? model,IReadOnlyList<DirectionResult> rows, DirectionResult? selected)
     {
-        if(model!=_model) Fit();
+        if(model!=_model)
+        {
+            Fit();
+            _colors=model==null?[]:SectionPartColors.Assign(model.Parts);
+        }
         _model=model; _rows=rows; _selected=selected; InvalidateVisual();
     }
 
@@ -65,8 +89,9 @@ internal sealed class StrayLightPlot(bool curve) : TemplatedControl
         base.OnPointerPressed(e);
         if(!curve && _model!=null && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
         {
+            Focus();
             if(e.ClickCount==2) Fit();
-            else {_drag=e.GetPosition(this);e.Pointer.Capture(this);}
+            else {_drag=e.GetPosition(this);_panning=false;e.Pointer.Capture(this);}
             e.Handled=true;
         }
         if (!curve || _points.Count==0) return;
@@ -78,21 +103,58 @@ internal sealed class StrayLightPlot(bool curve) : TemplatedControl
     {
         base.OnPointerWheelChanged(e);
         if(curve || _model==null) return;
-        var next=Math.Clamp(_zoom*Math.Pow(1.2,e.Delta.Y),1,64);
-        var anchor=e.GetPosition(this)-new Rect(Bounds.Size).Center;
+        ZoomBy(Math.Pow(1.2,e.Delta.Y),e.GetPosition(this)-new Rect(Bounds.Size).Center);
+        e.Handled=true;
+    }
+
+    private void ZoomBy(double factor,Vector anchor=default)
+    {
+        _popup=null;
+        var next=Math.Clamp(_zoom*factor,1,64);
         _pan=next==1?default:anchor-(anchor-_pan)*(next/_zoom);
-        _zoom=next;InvalidateVisual();e.Handled=true;
+        _zoom=next;InvalidateVisual();
+    }
+
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if(curve || _model==null) return;
+        if(e.Key==Key.Escape && _popup!=null)
+        {
+            _popup=null;InvalidateVisual();e.Handled=true;return;
+        }
+        if(!InteractiveCanvasKeyboard.TryGetCommand(e.Key,out var command)) return;
+        _popup=null;
+        switch(command)
+        {
+            case InteractiveCanvasCommand.Reset: Fit(); break;
+            case InteractiveCanvasCommand.ZoomIn: ZoomBy(1.2); break;
+            case InteractiveCanvasCommand.ZoomOut: ZoomBy(1/1.2); break;
+            case InteractiveCanvasCommand.Left: _pan+=new Vector(-16,0); break;
+            case InteractiveCanvasCommand.Right: _pan+=new Vector(16,0); break;
+            case InteractiveCanvasCommand.Up: _pan+=new Vector(0,-16); break;
+            case InteractiveCanvasCommand.Down: _pan+=new Vector(0,16); break;
+        }
+        InvalidateVisual();
+        e.Handled=true;
     }
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
         if(_drag is not {} last) return;
         var p=e.GetPosition(this);
+        if(!_panning && ((Vector)(p-last)).Length<4) return;
+        _panning=true;_popup=null;
         _pan+=p-last;_drag=p;InvalidateVisual();e.Handled=true;
     }
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
-        if(_drag!=null) {_drag=null;e.Pointer.Capture(null);}
+        if(_drag is {} start)
+        {
+            var point=e.GetPosition(this);
+            if(!_panning && ((Vector)(point-start)).Length<4) SelectAt(point);
+            _drag=null;e.Pointer.Capture(null);e.Handled=true;
+        }
         base.OnPointerReleased(e);
     }
     protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
@@ -105,6 +167,9 @@ internal sealed class StrayLightPlot(bool curve) : TemplatedControl
         base.Render(dc);
         var w=Bounds.Width;var h=Bounds.Height;
         _points.Clear();
+        PopupTitle=null;
+        _shapes.Clear();
+        _rims.Clear();
         if (_model is not { } model || w<130 || h<60) return;
         var ink=Foreground??Brushes.Gray;
         var outline=new Pen(ink,1);
@@ -151,36 +216,17 @@ internal sealed class StrayLightPlot(bool curve) : TemplatedControl
         var extent=model.Parts.Select(p=>p.MaxRadius).DefaultIfEmpty(model.Section.Interfaces.Max(f=>f.MechanicalSemiDiameterMillimeters)).Max();
         if(Full) extent=Math.Max(extent,model.SensorWidth/2);
         dc.DrawRectangle(Brushes.Transparent,null,new Rect(Bounds.Size));
-        _fitScale=Math.Min((w-52)/(end-first),(h-54)/(2*extent));
+        var fit=Math.Min((w-32)/(end-first),(h-32)/(2*extent));
+        if(_fitScale>0 && fit>0 && fit!=_fitScale) _pan*=fit/_fitScale;
+        _fitScale=fit;
         var scale=_fitScale*_zoom;
         if(scale<=0) return;
         _centerZ=(end+first)/2;
-        Point Plot(double z,double y)=>new(w/2+_pan.X+(z-_centerZ)*scale,h/2+_pan.Y-y*scale);
-        var stopInk=new SolidColorBrush(ink is ISolidColorBrush fg && fg.Color.R>150
-            ?Color.FromRgb(255,143,201):Color.FromRgb(173,34,104));
-        var main=_inspected??model.Diaphragms.FirstOrDefault(d=>d.Role==ApertureRole.SystemStop)??model.Diaphragms.FirstOrDefault();
-        double top=0;
-        if(main!=null && Math.Abs(Plot(main.Z,0).X-w/2)<w/2)
-        {
-            var id=main.Surface is int n?$"S{n}  ":"";
-            var size=main.Radius is double radius?$"  Ø{2*radius:G6} mm":"";
-            var thickness=main.Thickness>0?$"   t {main.Thickness:G5} mm":"";
-            var width=main.ClampWidth is double band?$"   {UiLocalization.Text("夹持宽度")} {band:G5} mm":"";
-            var name=StrayLightWindow.ApertureName(main);
-            foreach(var value in new[]{id+name+size+thickness+width,id+name+size+thickness,id+name+size,id+size})
-            {
-                var caption=new FormattedText(value,CultureInfo.CurrentCulture,FlowDirection.LeftToRight,
-                    new Typeface(FontFamily),FontSize,stopInk);
-                if(caption.Width>w-4) continue;
-                double x=Plot(main.Z,0).X;
-                dc.DrawText(caption,new(Math.Clamp(x-caption.Width/2,2,w-caption.Width-2),1));
-                top=caption.Height+3;
-                break;
-            }
-        }
-        using var sectionClip=dc.PushClip(new Rect(0,top,w,Math.Max(0,h-top)));
+        Point Plot(double z,double y)=>SectionPoint(z,y);
+        bool dark=ThemeRegistry.IsDarkVisual(ActualThemeVariant);
+        var stopInk=SectionPartColors.Resolve(PartKind.Diaphragm).For(dark).Ink;
         dc.DrawLine(new Pen(ink,1,DashStyle.Dash),Plot(first,0),Plot(end,0));
-        void Polygon(List<Point> pts,IBrush fill,int hatch=0,Pen? border=null)
+        void Polygon(List<Point> pts,IBrush fill,int hatch=0,Pen? border=null,HousingPart? part=null,int? glass=null)
         {
             var g=new StreamGeometry();
             using(var c=g.Open())
@@ -189,27 +235,28 @@ internal sealed class StrayLightPlot(bool curve) : TemplatedControl
                 foreach(var p in pts.Skip(1)) c.LineTo(p);
                 c.EndFigure(true);
             }
+            _shapes.Add(new(g,part,glass));
             dc.DrawGeometry(fill,border??outline,g);
             if(hatch==0) return;
             using var inside=dc.PushGeometryClip(g);
             var bounds=g.Bounds;
-            var hatchPen=new Pen(ink,.6);
+            var hatchPen=new Pen(border?.Brush??ink,.7);
+            using var shading=dc.PushOpacity(.58);
             bounds=bounds.Intersect(new Rect(Bounds.Size));
             for(double x=bounds.Left-bounds.Height;x<bounds.Right+bounds.Height;x+=7)
                 dc.DrawLine(hatchPen,new(x,bounds.Top),new(x+hatch*bounds.Height,bounds.Bottom));
         }
-        static bool Plate(HousingPart p)=>p.Kind is PartKind.Diaphragm or PartKind.GapBaffle;
-        foreach(var piece in model.Parts.Where(p=>!Plate(p)))
-        foreach(int sign in new[]{1,-1})
-            Polygon(piece.Profile.Select(p=>Plot(p.Z,sign*p.R)).ToList(),
-                new SolidColorBrush(piece.Kind==PartKind.Barrel && ink is ISolidColorBrush color?color.Color:accent.Color,
-                    piece.Kind==PartKind.Barrel?.22:piece.Kind==PartKind.Sleeve?.69:.36),
-                piece.Kind==PartKind.Barrel?1:-1);
+        static bool Plate(HousingPart p)=>p.Kind is PartKind.Diaphragm or PartKind.GapBaffle or PartKind.Iris;
         // Draw the actual plate last so neither spacer outline hides a thin
         // section. Do not substitute a vertical stroke or an oversized dot.
-        foreach(var piece in model.Parts.Where(Plate))
-        foreach(int sign in new[]{1,-1})
-            Polygon(piece.Profile.Select(p=>Plot(p.Z,sign*p.R)).ToList(),stopInk,0,new Pen(stopInk,.65));
+        foreach(var piece in model.Parts.OrderBy(Plate))
+        {
+            var paint=_colors[piece.Number].For(dark);
+            int hatch=Plate(piece)?0:piece.Kind==PartKind.Barrel?1:-1;
+            var boundary=new Pen(paint.Ink,hatch==0?.65:1);
+            foreach(int sign in new[]{1,-1})
+                Polygon(piece.Profile.Select(p=>Plot(p.Z,sign*p.R)).ToList(),paint.Fill,hatch,boundary,piece);
+        }
         var groupModel=model.Section;
         List<Point> Surface(int index)
         {
@@ -223,24 +270,39 @@ internal sealed class StrayLightPlot(bool curve) : TemplatedControl
         for(int j=0;j<groupModel.Interfaces.Count-1;j++)
             if(!groupModel.IsAmbientRegion(j))
                 Polygon(Surface(j).Concat(Surface(j+1).AsEnumerable().Reverse()).ToList(),
-                    new SolidColorBrush(accent.Color,.16));
-        if(Full) dc.DrawLine(new Pen(warm,3),Plot(model.SensorZ,model.SensorWidth/2),Plot(model.SensorZ,-model.SensorWidth/2));
+                    new SolidColorBrush(accent.Color,.16),glass:j);
+        if(Full)
+        {
+            var a=Plot(model.SensorZ,model.SensorWidth/2);
+            var b=Plot(model.SensorZ,-model.SensorWidth/2);
+            dc.DrawLine(new Pen(warm,3),a,b);
+            _rims.Add(new(a,b,null));
+        }
         if(_selected is {} row)
         {
-            using var raysClip=dc.PushClip(new Rect(Plot(first,0).X,0,(end-first)*scale,h-24));
-            double angle=row.Phi*Math.PI/180;
+            using var raysClip=dc.PushClip(new Rect(Plot(first,0).X,0,(end-first)*scale,h));
             foreach(var ray in row.Paths)
             {
-                var pen=new Pen(ray.Stray?warm:accent,1.15);
-                Point? prev=null;
-                foreach(var point in ray.Points)
+                // Use a meridian through the attributed hit so a skew ray's
+                // first scatter or reflection lies on the displayed outline.
+                double angle=row.Phi*Math.PI/180;
+                if(ray.ProjectionEvent is int index)
                 {
+                    var hit=ray.Points[index];
+                    if(hit.X!=0 || hit.Y!=0) angle=Math.Atan2(hit.Y,hit.X);
+                }
+                var pen=new Pen(ray.Stray?warm:accent,ray.Events.Count>0?2:1.15);
+                Point? prev=null;
+                for(int i=0;i<ray.Points.Count;i++)
+                {
+                    var point=ray.Points[i];
                     var p=Plot(point.Z,point.X*Math.Cos(angle)+point.Y*Math.Sin(angle));
                     if(prev is {} q && point.Z>=first)
                     {
                         if(q.X<Plot(first,0).X && p.X>q.X) q+= (p-q)*((Plot(first,0).X-q.X)/(p.X-q.X));
                         dc.DrawLine(pen,q,p);
                     }
+                    if(ray.Events.Contains(i)) dc.DrawEllipse(warm,new Pen(Background,1),p,4,4);
                     prev=p;
                 }
             }
@@ -256,19 +318,33 @@ internal sealed class StrayLightPlot(bool curve) : TemplatedControl
         foreach(var d in model.Diaphragms)
         {
             if(d.Radius is not double radius) continue;
+            var rimInk=d.Role==ApertureRole.GapBaffle
+                ?SectionPartColors.Resolve(PartKind.GapBaffle).For(dark).Ink:stopInk;
             foreach(int sign in new[]{1,-1})
             {
                 var edge=Plot(d.Z,sign*radius);
+                _rims.Add(new(edge,edge,d));
+                void DrawRim(Pen pen,Point a,Point b)
+                {
+                    dc.DrawLine(pen,a,b);
+                    _rims.Add(new(a,b,d));
+                }
                 if(d.Mount==ApertureMount.Integral && d.PartNumber is int number)
                 {
                     var profilePoints=model.Parts[number-1].Profile;
                     for(int j=1;j<profilePoints.Count-1;j++)
                     {
                         if(profilePoints[j]!=(d.Z,radius)) continue;
+                        if(d.Style==StopStyle.FixedFlare)
+                            for(int k=Math.Max(1,j-3);k<=Math.Min(profilePoints.Count-1,j+4);k++)
+                            {
+                                var u=profilePoints[k-1];var v=profilePoints[k];
+                                _rims.Add(new(Plot(u.Z,sign*u.R),Plot(v.Z,sign*v.R),d));
+                            }
                         var a=profilePoints[j-1];var b=profilePoints[j+1];
-                        var bevelPen=new Pen(stopInk,1.25);
-                        dc.DrawLine(bevelPen,Plot(a.Z,sign*a.R),edge);
-                        dc.DrawLine(bevelPen,edge,Plot(b.Z,sign*b.R));
+                        var bevelPen=new Pen(rimInk,1.25);
+                        DrawRim(bevelPen,Plot(a.Z,sign*a.R),edge);
+                        DrawRim(bevelPen,edge,Plot(b.Z,sign*b.R));
                         break;
                     }
                 }
@@ -276,7 +352,7 @@ internal sealed class StrayLightPlot(bool curve) : TemplatedControl
                 {
                     // A witness mark locates a short curved rim or a bare
                     // reference at the correct height without implying a plate.
-                    dc.DrawLine(new Pen(stopInk,1),edge-new Vector(6,0),edge+new Vector(6,0));
+                    DrawRim(new Pen(rimInk,1),edge-new Vector(6,0),edge+new Vector(6,0));
                 }
                 if(d.Mount==ApertureMount.Surface && d.Surface is int i && model.Section.Interfaces[i-1].Profile is {} profile)
                 {
@@ -285,80 +361,12 @@ internal sealed class StrayLightPlot(bool curve) : TemplatedControl
                     {
                         double r=Math.Min(profile.Radius,radius+(profile.Radius-radius)*j/24);
                         var next=Plot(profile.Z(r),sign*r);
-                        dc.DrawLine(new Pen(stopInk,2),last,next);
+                        DrawRim(new Pen(rimInk,2),last,next);
                         last=next;
                     }
                 }
             }
         }
-        if(_selected==null && _showEdge && _inspected is {Mount:ApertureMount.Plate,
-            FrontZ:double front,RearZ:double rear,Radius:double hole} plate)
-        {
-            // Dimension the parallel faces, not the asymmetric bevel tip.
-            var a=Plot(front,hole);
-            var b=Plot(rear,hole);
-            var text=new FormattedText($"{plate.Thickness:G5} mm",CultureInfo.CurrentCulture,
-                FlowDirection.LeftToRight,new Typeface(FontFamily),FontSize,ink);
-            double y=a.Y+Math.Max(20,text.Height);
-            if(b.X-a.X>10 && a.X>15 && b.X+text.Width+24<w && a.Y>top && y+text.Height<h)
-            {
-                var pen=new Pen(ink,.9);
-                foreach(var (p,side) in new[]{(a,-1),(b,1)})
-                {
-                    dc.DrawLine(pen,new(p.X,p.Y+2),new(p.X,y+6));
-                    dc.DrawLine(pen,new(p.X,y),new(p.X+side*5,y-2));
-                    dc.DrawLine(pen,new(p.X,y),new(p.X+side*5,y+2));
-                }
-                dc.DrawLine(pen,new(a.X-12,y),new(b.X+12,y));
-                dc.DrawText(text,new(b.X+16,y-text.Height/2));
-            }
-        }
-        if(_zoom!=1 || _pan!=default) return;
-        if(!Full && model.Parts.Count>0 && h>=220 && w-(end-first)*scale>335 &&
-            model.Parts.Count(NeedsLabel)<=8)
-        {
-            var visible=model.Parts.Where(NeedsLabel).ToArray();
-            var targets=visible.Select(p=>(Part:p,At:Anchor(p))).OrderBy(t=>t.At.Z).ToArray();
-            int leftCount=targets.Length/2;
-            var items=targets.Take(leftCount).OrderByDescending(t=>t.At.R)
-                .Concat(targets.Skip(leftCount).OrderBy(t=>t.At.R)).ToArray();
-            for(int i=0;i<items.Length;i++)
-            {
-                var (part,target)=items[i];
-                bool left=i<leftCount;
-                var at=Plot(target.Z,(left?1:-1)*target.R);
-                double y=left ? 36+i*31 : h-45-(items.Length-1-i)*31;
-                var x=left?Plot(first,0).X-30:Plot(end,0).X+30;
-                var pen=new Pen(accent,1);
-                dc.DrawLine(pen,at,new(x,y));
-                dc.DrawEllipse(accent,null,at,2,2);
-                Label($"{part.Number}  {StrayLightWindow.PartName(part.Kind)}",left?x-124:x+6,y-10);
-            }
-        }
-        Label($"Z  {first:G5} mm",8,h-23);
-        Label($"Z  {end:G5} mm",w-112,h-23);
-        static bool NeedsLabel(HousingPart p)=>p.Kind is not (PartKind.Baffle or PartKind.Diaphragm or PartKind.GapBaffle);
-    }
-
-    // Use the middle of an actual solid interval. The bounding box centre
-    // of a stepped sleeve or a tapered spacer may lie entirely in air.
-    private static (double Z,double R) Anchor(HousingPart part)
-    {
-        var stations=part.Profile.Select(v=>v.Z).Distinct().Order().ToArray();
-        double largest=0;
-        var result=part.Profile[0];
-        foreach(var (lo,hi) in stations.Zip(stations.Skip(1)))
-        {
-            double z=(lo+hi)/2;
-            var hits=part.Profile.Zip(part.Profile.Skip(1)).Where(e=>(e.First.Z>z)!=(e.Second.Z>z))
-                .Select(e=>e.First.R+(e.Second.R-e.First.R)*(z-e.First.Z)/(e.Second.Z-e.First.Z)).Order().ToArray();
-            for(int i=0;i+1<hits.Length;i+=2)
-            {
-                double area=(hi-lo)*(hits[i+1]-hits[i]);
-                if(area<=largest) continue;
-                largest=area;result=(z,(hits[i]+hits[i+1])/2);
-            }
-        }
-        return result;
+        DrawPopup(dc,model,ink,dark);
     }
 }

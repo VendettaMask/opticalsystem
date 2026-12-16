@@ -19,6 +19,17 @@ namespace OpticalSystemDesign.App;
 
 public sealed partial class MainWindow
 {
+    private void ShowFolderLocations()
+    {
+        if (OwnedWindows.OfType<FolderLocationsWindow>().FirstOrDefault() is { } existing)
+        {
+            if (existing.WindowState == WindowState.Minimized) existing.WindowState = WindowState.Normal;
+            existing.Activate();
+            return;
+        }
+        new FolderLocationsWindow(() => FolderLocation.Collect(_application, _panels.LayoutFilePath)).Show(this);
+    }
+
     private void RegisterActions()
     {
         _actions.Register("new", "新建空白系统", "文件", () => SwitchDocumentAsync(_application.Documents.NewBlank));
@@ -39,6 +50,28 @@ public sealed partial class MainWindow
             "显示非序列对象数据",
             "面板",
             () => _panels.Show(WorkspacePanelId.NonSequentialObjectEditor));
+        _actions.Register("nsc-design-prism", "棱镜设计", "零件设计", async () =>
+        {
+            if (_application.Modes.CurrentMode != OpticalWorkbenchMode.NonSequential) return;
+            _panels.Show(WorkspacePanelId.NonSequentialObjectEditor);
+            var editor = _panels.Factory.DocumentContent<NonSequentialObjectEditorPanel>(WorkspaceDockFactory.NonSequentialObjectDocumentId);
+            if (editor is not null) await editor.ShowPrismDesignerAsync(TopLevel.GetTopLevel(editor) as Window ?? this);
+        });
+        _actions.Register("nsc-source-library", "光源库", "数据库", () => OpenSourceBrowser(true));
+        _actions.Register("nsc-ray-library", "光线数据库", "数据库", () => OpenSourceBrowser(false));
+        void OpenSourceBrowser(bool catalog)
+        {
+            if (_application.Modes.CurrentMode != OpticalWorkbenchMode.NonSequential) return;
+            if (OwnedWindows.OfType<NonSequentialRayLibraryWindow>().FirstOrDefault(w => w.IsCatalog == catalog) is { } open)
+            {
+                if (open.WindowState == WindowState.Minimized) open.WindowState = WindowState.Normal;
+                open.Activate();
+                return;
+            }
+            var browser = catalog ? new NonSequentialRayLibraryWindow(NonSequentialSourceLibrary.Default())
+                : new NonSequentialRayLibraryWindow(_application);
+            browser.Show(this);
+        }
         _actions.Register(
             "enter-sequential-mode",
             "进入顺序模式",
@@ -51,6 +84,7 @@ public sealed partial class MainWindow
             () => SwitchWorkbenchModeAsync(OpticalWorkbenchMode.NonSequential));
         _actions.Register("show-system", "显示系统属性", "面板", () => _panels.Show(WorkspacePanelId.SystemProperties));
         _actions.Register("display-settings", "显示格式设置", "设置", ShowDisplaySettingsAsync);
+        _actions.Register("folder-locations", "文件夹位置", "设置", ShowFolderLocations);
         _actions.Register("scale-lens", "镜头缩放", "设置", ShowLensScaleAsync);
         _actions.Register("performance-test", "性能检验", "诊断", ShowPerformanceTestAsync);
         _actions.Register("show-viewer", "显示系统视图", "面板", () => _panels.Show(WorkspacePanelId.Viewer));
@@ -311,6 +345,8 @@ public sealed partial class MainWindow
 
     private void RefreshModeChrome()
     {
+        if (_application.Modes.CurrentMode != OpticalWorkbenchMode.NonSequential)
+            foreach (var window in OwnedWindows.OfType<NonSequentialRayLibraryWindow>().ToArray()) window.Close();
         _ribbonHost.Content = BuildRibbon();
         DisplayTypography.Apply(this);
         RefreshStatus();

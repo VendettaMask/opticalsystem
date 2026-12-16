@@ -39,7 +39,8 @@ public sealed class NonSequentialInspectorLayoutTests
             try
             {
                 window.Show(); Tick(window);
-                Find<Grid>(panel, "nsc-workspace").ColumnDefinitions[4].Width = new GridLength(width); Tick(window);
+                var properties = Assert.IsAssignableFrom<Window>(panel.OpenObjectProperties());
+                properties.Width = width; Tick(properties);
                 var inspector = Find<Border>(panel, "nsc-object-inspector");
                 var scroll = Find<ScrollViewer>(panel, "nsc-inspector-scroll");
                 var footer = Find<Border>(panel, "nsc-inspector-footer");
@@ -151,7 +152,8 @@ public sealed class NonSequentialInspectorLayoutTests
         }
     }
 
-    private static T Find<T>(Control panel, string name) where T : Control => panel.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
+    private static T Find<T>(Control panel, string name) where T : Control =>
+        (panel is NonSequentialObjectEditorPanel editor ? editor.OpenPropertyControls() : panel.GetVisualDescendants()).OfType<T>().Single(c => c.Name == name);
     private static Rect Bounds(Control child, Visual parent) => new(child.TranslatePoint(default, parent)!.Value, child.Bounds.Size);
     private static void Tick(Window window)
     {

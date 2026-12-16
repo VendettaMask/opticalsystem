@@ -1,5 +1,77 @@
 # UI 设计走查记录
 
+## 2026-12-16 文件夹位置
+
+从两种工作模式的“设置”或系统、场景设置的“高级”区查找实际文件位置。路径是主要内容，按用途分组显示，复制和打开保留独立按钮。复用现有主题与图标。路径保留原文，窄窗换行，不提供未接入的修改或保存操作。
+
+检查[顶部入口](../validation/rechecks/2026-12-16/folder-locations/Light-entry.png)、[中文分组](../validation/rechecks/2026-12-16/folder-locations/Light-folders.png)、[光源库筛选](../validation/rechecks/2026-12-16/folder-locations/Light-sources.png)、[英文](../validation/rechecks/2026-12-16/folder-locations/Dark-folders.png)与[窄窗](../validation/rechecks/2026-12-16/folder-locations/Light-narrow.png)。为右侧滚动条预留操作区边距。截图来自隔离的测试进程，示例路径、设置路径、应用目录按该进程实际环境显示。
+
+## 2026-12-16 非序列光源库
+
+按 OpticStudio 的光线、光谱和 IES 分目录管理可复用的供应商文件。左栏按类型和型号定位，右侧沿用光线数据库的光谱、色度图和分页表。使用现有主题、图标与字号，配套光谱标出文件名。右键属性中选择库内光线只更新草稿，查看原厂光谱不改变追迹波长。
+
+[数据库页签](../validation/rechecks/2026-12-16/source-library/Light-nsc-source-library.png)中保留光源库和光线数据库两个独立入口。查看[转换绿的配套光谱与色坐标](../validation/rechecks/2026-12-16/source-library/Light-catalog-CG.png)、[窄窗口](../validation/rechecks/2026-12-16/source-library/Light-catalog-narrow.png)与[英文深色界面](../validation/rechecks/2026-12-16/source-library/Dark-catalog-B.png)。已核对光源名称、文件类型、配套文件名、峰值与坐标标记。窄窗保留左侧列表和下方页签，图表切换为上下滚动。
+
+## 2026-12-16 非序列顶部功能区与文件光源
+
+在真实主窗口验证[零件设计](../validation/rechecks/2026-12-16/ray-library/Light-nsc-design-prism.png)和[数据库](../validation/rechecks/2026-12-16/ray-library/Light-nsc-ray-library.png)两个页签。可添加棱镜和打开独立的光线数据库窗口。对照[合计](../validation/rechecks/2026-12-16/ray-library/Light-combined.png)、[单色](../validation/rechecks/2026-12-16/ray-library/Light-single.png)、[深色](../validation/rechecks/2026-12-16/ray-library/Dark-combined.png)与[窄窗](../validation/rechecks/2026-12-16/ray-library/Light-narrow.png)。验证光谱、色坐标、光线分页、缺失波长和临时载入光谱后还原。窗口切换不改写工程。
+
+## 2026-12-16 非序列棱镜设计
+
+从“零件设计 → 棱镜设计”新建棱镜，预览标出底面中心、边长和角度。修改底角与顶边可得到自定义截面。窗口缩窄后预览移到输入区下方，添加和取消保持可见。右键属性中沿用相同编辑器，位置、材料和应用操作保留原有分组。
+
+[新建窗口](../validation/rechecks/2026-12-16/prism-design/Light-right.png) · [窄窗](../validation/rechecks/2026-12-16/prism-design/Dark-narrow.png) · [右键属性](../validation/rechecks/2026-12-16/prism-design/Light-properties.png)
+
+## 2026-12-16 非序列探测器查看器
+
+从工作区打开查看器后，用户先看完整的探测器图和右侧色标，再按需展开左上角“设置”。沿用序列分析的工具栏、绘图边框、图签和底部页签。图签保留文件信息、时间或数据库名、探测器、像素数、功率和统计。“剖面”独立成页。无结果时在图纸中提示先追迹，清空旧数据并禁用无效导出操作。
+
+使用 25 个单光线光源照射 50 × 50 像素的矩形探测器，检查[全局配色](../validation/rechecks/2026-12-16/detector-viewer/Light-plot.png)、[局部彩虹色标](../validation/rechecks/2026-12-16/detector-viewer/Light-rainbow.png)、[参数浮层](../validation/rechecks/2026-12-16/detector-viewer/Light-settings.png)和[窄窗设置](../validation/rechecks/2026-12-16/detector-viewer/Pixel-settings.png)。核对点阵间没有绘制接缝，展开设置不改变图纸尺寸，固定按钮在窄窗内可达。五套主题覆盖中、英、日三种界面语言。
+
+## 2026-12-16 杂散光溯源
+
+双高斯采用定光圈双喇叭口。[扫描页](../validation/rechecks/2026-12-16/stray-analysis/gauss-scan.png)按 5° 步长扫描 0° 到 30°，每个方向使用 128 条入射光，像面为 96 × 96 像素。进入来源页后核对[轴上 S3 → S1 鬼像](../validation/rechecks/2026-12-16/stray-analysis/gauss-ghost.png)。选择 10° 并点选[镜筒与定位肩](../validation/rechecks/2026-12-16/stray-analysis/gauss-mechanical.png)，检查圆点位于实际孔缘。缩到[窄窗](../validation/rechecks/2026-12-16/stray-analysis/gauss-narrow.png)后切换到[联合成像](../validation/rechecks/2026-12-16/stray-analysis/gauss-image.png)，返回扫描表确认选中方向仍为 10°。
+
+## 2026-12-16 光机剖面点选
+
+双高斯[初始剖面](../validation/rechecks/2026-12-16/stray-picking/components.png)无常驻标注。鼠标悬停不弹窗，单击[镜筒](../validation/rechecks/2026-12-16/stray-picking/picked-barrel.png)、[镜片](../validation/rechecks/2026-12-16/stray-picking/picked-glass.png)或[下半部薄片](../validation/rechecks/2026-12-16/stray-picking/picked-plate.png)时仅显示所选对象的信息。单击空白处或按 Esc 收起，拖动平移不触发点选。
+
+对照 S6 的[固定扩口](../validation/rechecks/2026-12-16/stray-picking/picked-fixed.png)和[可变光圈](../validation/rechecks/2026-12-16/stray-picking/picked-iris.png)，核对孔缘位置、模式和直径。检查[浅色窄窗](../validation/rechecks/2026-12-16/stray-picking/Light-740.png)与[深色窄窗](../validation/rechecks/2026-12-16/stray-picking/Dark-850.png)。
+
+## 2026-12-16 自动镜筒与光阑工作区
+
+首要任务是生成光机结构并核对孔缘与镜座。以真实轴向剖面为主，参数按装配、光阑、尺寸、表面和扫描分组。常用视图操作靠近剖面，详细数据在下方核查。沿用各主题的实验室命令、原生控件和字体，保留原始光学轮廓、接触标记、追迹与导出数据。
+
+用[双高斯及机械零件表](../validation/rechecks/2026-12-16/stray-workspace/components.png)对照剖面填色、上下截面、引线和首列色块。另查[三片式和定位套](../validation/rechecks/2026-12-16/stray-workspace/housing.png)、[挡光环](../validation/rechecks/2026-12-16/stray-workspace/gap-baffles.png)、[固定扩口局部](../validation/rechecks/2026-12-16/stray-workspace/fixed-detail.png)、[多开度表](../validation/rechecks/2026-12-16/stray-workspace/checks.png)、[扫描](../validation/rechecks/2026-12-16/stray-workspace/scan.png)及[参数修改后](../validation/rechecks/2026-12-16/stray-workspace/pending.png)的显示状态。
+
+离屏检查覆盖[亮色中文](../validation/rechecks/2026-12-16/stray-workspace/Light-1280.png)、[740 × 550 窄窗](../validation/rechecks/2026-12-16/stray-workspace/Light-740.png)、[暗夜英文 125%](../validation/rechecks/2026-12-16/stray-workspace/Dark-850.png)、[光域日文 150%](../validation/rechecks/2026-12-16/stray-workspace/Lumen-1190.png)、[像素中文 200%](../validation/rechecks/2026-12-16/stray-workspace/Pixel-1120.png)与[异世界英文](../validation/rechecks/2026-12-16/stray-workspace/Isekai-1280.png)。检查了分隔线调整、窄窗切换核算表、Enter 定位光阑、加号缩放、Home 复位，以及语言变化后保留当前装配并刷新状态文字。
+
+## 2026-12-16 机械光阑的开度与退让摘要
+
+在[离屏窗口](../validation/rechecks/2026-12-16/aperture-auto/iris.png)中核对当前开度、顺序光线统计与开度抽检通过数。摘要按需列出遮挡开度、未完成核对的档数或固定扩口的参考光线和径向退让增量。保留现有主题、零件填充与光阑标色。[整筒剖面](../validation/rechecks/2026-12-16/aperture-auto/fixed-iris.png)和[局部放大](../validation/rechecks/2026-12-16/aperture-auto/apertures.png)并列核对了三支物镜的孔缘、座面及 75% 直径的等效叶片。
+
+## 2026-12-16 非序列场景工作区整理
+
+用户先定位对象，再按需打开属性。[432 对象主窗口](../validation/rechecks/2026-12-16/nsc-workspace/Light-workspace.png)和[940 × 650 窄窗](../validation/rechecks/2026-12-16/nsc-workspace/compact.png)均只在左侧保留导航，三维模型或对象表使用其余空间。编辑命令和视图工具分行，切换对象表时隐藏三维工具。底部集中显示范围、任务和选择摘要。[空场景](../validation/rechecks/2026-12-16/nsc-workspace/empty.png)直接提供添加入口。
+
+[亮色](../validation/rechecks/2026-12-16/nsc-workspace/categories.png)和[深色](../validation/rechecks/2026-12-16/nsc-workspace/categories-dark.png)下均检查了选中和普通行。图标和编号按对象用途着色，名称沿用主题文字色。太阳、镜片、实体和网格分别标识光源、透镜、结构件和探测器。本地 33 对象工程中核对了文件光源、集光镜、吸光筒和封装背板。吸光筒即使使用透镜几何，也能与成像透镜区分。原工程未改写。
+
+从树、三维模型或表格行右键打开[对象属性](../validation/rechecks/2026-12-16/nsc-workspace/properties.png)，浮窗沿用分类图标，由主窗口管理，允许继续操作模型。三维右键拖动仍可平移。检查单选和多选、重复打开、切换视图、调整浮窗宽度、还原草稿、关闭及换文件。沿用产品的主题、数值字体、布局光线和物理颜色。
+
+## 2026-12-16 非序列光源类型与光路显示上限
+
+文件光源和标准透镜交替选中时，属性栏重新读取当前类型。光源的“光源类型”候选与实际光源参数对应，对象表与属性栏显示同一译名。离屏检查覆盖中、英、日三语和未应用的类型切换。
+
+“视图设置”按最长标签给三行控件留出同一列，光路显示上限可直接输入。已核对输入 137 时的[浅色中文](../validation/rechecks/2026-12-16/nsc-source-view/Light-zh-CN-limit.png)和[深色英文](../validation/rechecks/2026-12-16/nsc-source-view/Dark-en-US-limit.png)离屏画面，标签显示完整。范围外输入保留原显示结果，关闭弹出框后恢复上次有效值。
+
+## 2026-12-16 非序列三维模型的平移和复位
+
+高倍缩放复查使用同一相机方向、集光镜位置和滚轮输入。修改前从第 18 格起固定为 12 倍，修改后第 30 格约 66 倍、第 45 格约 539 倍，反向滚动后回到 1 倍。检查了滚轮锚点、键盘放大、镜片点选、比例尺和重置。三维模型单独使用 10,000 倍上限，二维图纸保留原有缩放范围。
+
+检查装置细节时，操作者需要在当前朝向上平移，并能从视野外找回模型。沿用三维模型上方的原生工具区，为平移模式和重置视图保留图标和文字。定位、隔离和显示整机继续使用相邻的图标按钮。窄窗允许换行，保留五套主题的控件状态、产品字体、光线颜色和原有对象选择行为。仅改变相机时不修改处方或发起追迹。
+
+离屏验证覆盖五个主题和三种显示比例，核对了按钮布局、平移手势、旋转、缩放、点选与复位。详见[三维模型导航记录](../validation/rechecks/2026-12-16/nsc-viewport/README.md)。
+
 ## 2026-12-15 镜片承靠
 
 离屏检查[整筒剖面](../validation/rechecks/2026-12-15/diaphragm/bearings/assembly.png)、[物侧组后肩](../validation/rechecks/2026-12-15/diaphragm/bearings/front.png)和[像侧组前肩](../validation/rechecks/2026-12-15/diaphragm/bearings/rear.png)。平面接触带按实体端面起止半径画橙线，曲面接触圆在剖面标橙点。镜片支承表将前后接触范围放在装入顺序之后。
@@ -13,6 +85,10 @@
 追迹控制顶部增加“仅探测器（不保存光路）”，默认仍保存完整光路。勾选时停用文件选择和追加追迹，路径分析及相机读取说明需要完整光路。关闭选项并成功执行完整追迹后，追加和相机读取恢复。取消保留上一份结果。
 
 在 600 × 540 的离屏窗口检查了暂停、取消、切换输出和再次追迹，底部按钮在不同缩放下均可用。对照 [中文浅色 96 DPI](../validation/rechecks/2026-12-15/nsc-trace-output/trace-controls-Light.png)、[日文深色 144 DPI](../validation/rechecks/2026-12-15/nsc-trace-output/trace-controls-Dark.png) 和 [英文异世界 192 DPI](../validation/rechecks/2026-12-15/nsc-trace-output/trace-controls-Isekai.png)。
+
+## 2026-12-16 定光圈与可变光圈
+
+在同一双高斯镜头上切换[定光圈](../validation/rechecks/2026-12-16/aperture-flare/fixed.png)和[可变光圈](../validation/rechecks/2026-12-16/aperture-flare/iris.png)。离屏核对结构切换清空旧结果，相对直径仅在可变光圈下可编辑。对照[全图和局部](../validation/rechecks/2026-12-16/aperture-flare/comparison.png)，定光圈可见两段锥面与短台阶，可变光圈可见红紫色等效叶片、定位肩和压圈。两图都保留 S6 标注。
 
 ## 2026-12-15 光机与杂散光实验室
 
@@ -68,7 +144,7 @@
 
 ## 2026-12-03 非序列完整光路画面
 
-显示上限置于原视图设置原生下拉内，悬停说明其只改变画面密度；底部已选／匹配数量跟随三语，未增加常驻大工具栏。按真实波长显示各源路径，无界出射方向和真实有限路径分别参与取景；只包含光源时出射范围完整，432 对象场景的模型仍占据有效视口。真实浅色中文／深色英文窗口及 31 个原始布局均已生成图片并目视核对代表画面，五主题和 150／200% 大场景回归保持。179 项定向检查通过，正常 Release 与测试产物一致；[图片与支持边界](../validation/rechecks/2026-12-03/nsc-trace-picture/README.md)。
+显示上限置于原视图设置内，悬停说明其只改变画面密度；底部已选／匹配数量跟随三语，未增加常驻大工具栏。按真实波长显示各源路径，无界出射方向和真实有限路径分别参与取景；只包含光源时出射范围完整，432 对象场景的模型仍占据有效视口。真实浅色中文／深色英文窗口及 31 个原始布局均已生成图片并目视核对代表画面，五主题和 150／200% 大场景回归保持。179 项定向检查通过，正常 Release 与测试产物一致；[图片与支持边界](../validation/rechecks/2026-12-03/nsc-trace-picture/README.md)。
 
 ## 2026-12-03 几何图像百万像素卡顿
 

@@ -52,5 +52,6 @@ public sealed class NonSequentialMaterialCoverageTests
         var a=new MaterialRegistry();a.Register("control",new AbbeMaterial("control",1.5,60));
         var b=new MaterialRegistry();b.Register("control",new AbbeMaterial("control",1.6,60));
         Assert.NotEqual(NonSequentialSceneHasher.Compute(doc,a),NonSequentialSceneHasher.Compute(doc,b));
+        Assert.NotEqual(NonSequentialSceneHasher.ComputeTrace(doc,a),NonSequentialSceneHasher.ComputeTrace(doc,b));
     }
 }

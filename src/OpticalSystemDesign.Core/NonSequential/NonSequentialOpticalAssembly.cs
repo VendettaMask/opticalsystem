@@ -22,6 +22,9 @@ public sealed class NonSequentialOpticalInterface
     public double Conic { get; }
     public double SemiDiameterMillimeters { get; }
     public double MechanicalSemiDiameterMillimeters { get; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? FlatLandStartMillimeters { get; }
+    [JsonIgnore] internal double CapRadius => FlatLandStartMillimeters ?? MechanicalSemiDiameterMillimeters;
     public bool IsStop { get; }
     public double RollDegrees { get; }
     public string SourceLabel { get; }
@@ -39,7 +42,7 @@ public sealed class NonSequentialOpticalInterface
     [JsonIgnore] internal ICoatingModel Film { get; }
     [JsonIgnore] internal IPhysicalAperture? ClearAperture { get; }
     [JsonIgnore] internal IGeometry Geometry { get; }
-    [JsonIgnore] internal double EdgeZ => VertexZMillimeters + Geometry.Sag(MechanicalSemiDiameterMillimeters, 0);
+    [JsonIgnore] internal double EdgeZ => VertexZMillimeters + Geometry.Sag(CapRadius, 0);
     [JsonIgnore] internal int PayloadEntries { get; }
     [JsonIgnore] internal long PayloadCharacters { get; }
 
@@ -48,7 +51,8 @@ public sealed class NonSequentialOpticalInterface
         double radiusMillimeters, double conic, double semiDiameterMillimeters, double mechanicalSemiDiameterMillimeters,
         ComponentSnapshot materialBefore, ComponentSnapshot materialAfter, ComponentSnapshot coating,
         ComponentSnapshot? aperture = null, bool isStop = false, double rollDegrees = 0, string sourceLabel = "",
-        OpticalAssemblySurfaceGeometry? surfaceGeometry = null, OpticalAssemblySurfaceFrame? frame = null)
+        OpticalAssemblySurfaceGeometry? surfaceGeometry = null, OpticalAssemblySurfaceFrame? frame = null,
+        double? flatLandStartMillimeters = null)
     {
         if (sourceSurfaceNumber < 1 || !double.IsFinite(vertexZMillimeters) || double.IsNaN(radiusMillimeters)
             || !double.IsFinite(conic) || !double.IsFinite(semiDiameterMillimeters) || semiDiameterMillimeters <= 0
@@ -57,6 +61,9 @@ public sealed class NonSequentialOpticalInterface
             throw new InvalidDataException("复合镜组界面的编号、位置、曲率或独立口径无效。");
         SourceSurfaceNumber = sourceSurfaceNumber; VertexZMillimeters = vertexZMillimeters; RadiusMillimeters = radiusMillimeters;
         Conic = conic; SemiDiameterMillimeters = semiDiameterMillimeters; MechanicalSemiDiameterMillimeters = mechanicalSemiDiameterMillimeters; IsStop = isStop;
+        if (flatLandStartMillimeters is double land && !(land >= semiDiameterMillimeters && land < mechanicalSemiDiameterMillimeters))
+            throw new InvalidDataException("平面安装边起点必须位于通光半径和机械外缘之间。");
+        FlatLandStartMillimeters = flatLandStartMillimeters;
         RollDegrees = rollDegrees; SourceLabel = sourceLabel;
         if ((surfaceGeometry is null) != (frame is null) || frame is not null && Math.Abs(frame.Origin.Z - vertexZMillimeters) > 1e-10)
             throw new InvalidDataException("扩展光学界面须同时保存完整几何与一致的逐面坐标架。");
@@ -121,10 +128,12 @@ public sealed record OpticalAssemblyParameters : NonSequentialObjectParameters
     public const string Protocol = "OpticalAssembly/1";
     public IReadOnlyList<NonSequentialOpticalInterface> Interfaces { get; }
     [JsonIgnore] public bool HasExtendedSurfaces => Interfaces.Any(f => f.Frame is not null);
-    [JsonIgnore] public string GeometryProtocol => HasExtendedSurfaces ? "OpticalAssembly/2" : Protocol;
+    [JsonIgnore] internal MountedAssemblyProfiles? Mounted { get; }
+    [JsonIgnore] public bool HasFlatLands => Mounted is not null;
+    [JsonIgnore] public string GeometryProtocol => HasFlatLands ? "OpticalAssembly/3" : HasExtendedSurfaces ? "OpticalAssembly/2" : Protocol;
     [JsonIgnore] public double MaximumRadius => BoundaryModel is null ? Interfaces.Max(f => f.MechanicalSemiDiameterMillimeters) : Math.Max(BoundaryModel.Minimum.Length, BoundaryModel.Maximum.Length);
-    [JsonIgnore] public double MinimumZ => BoundaryModel?.Minimum.Z ?? Interfaces.Min(f => Math.Min(f.VertexZMillimeters, f.EdgeZ));
-    [JsonIgnore] public double MaximumZ => BoundaryModel?.Maximum.Z ?? Interfaces.Max(f => Math.Max(f.VertexZMillimeters, f.EdgeZ));
+    [JsonIgnore] public double MinimumZ => Mounted?.MinimumZ ?? BoundaryModel?.Minimum.Z ?? Interfaces.Min(f => Math.Min(f.VertexZMillimeters, f.EdgeZ));
+    [JsonIgnore] public double MaximumZ => Mounted?.MaximumZ ?? BoundaryModel?.Maximum.Z ?? Interfaces.Max(f => Math.Max(f.VertexZMillimeters, f.EdgeZ));
     [JsonIgnore] public Vector3D BoundsMinimum => BoundaryModel?.Minimum ?? new(-MaximumRadius, -MaximumRadius, MinimumZ);
     [JsonIgnore] public Vector3D BoundsMaximum => BoundaryModel?.Maximum ?? new(MaximumRadius, MaximumRadius, MaximumZ);
     [JsonIgnore] public double? GeometryCertificateMargin => BoundaryModel?.CertificateMargin;
@@ -138,10 +147,11 @@ public sealed record OpticalAssemblyParameters : NonSequentialObjectParameters
         if (Interfaces.Sum(f => (long)f.PayloadEntries) > 262144 || Interfaces.Sum(f => f.PayloadCharacters) > 16 * 1024 * 1024)
             throw new InvalidDataException("复合镜组组件载荷超出整组预算。");
         if (HasExtendedSurfaces && Interfaces.Any(f => f.Frame is null)) throw new InvalidDataException("复合组件不能混合扩展坐标架与旧式共轴界面。");
+        if (Interfaces.Any(f => f.FlatLandStartMillimeters.HasValue)) Mounted = new(Interfaces);
         for (int i = 0; i < Interfaces.Count - 1; i++)
         {
             var a = Interfaces[i]; var b = Interfaces[i + 1];
-            if (HasExtendedSurfaces)
+            if (HasExtendedSurfaces || HasFlatLands)
             {
                 if (NonSequentialOpticalInterface.Identity(a.MaterialAfter) != NonSequentialOpticalInterface.Identity(b.MaterialBefore)) throw new InvalidDataException("逐面介质声明不连续。");
                 continue;
@@ -157,7 +167,7 @@ public sealed record OpticalAssemblyParameters : NonSequentialObjectParameters
         if (NonSequentialOpticalInterface.Identity(Interfaces[0].MaterialBefore) != NonSequentialOpticalInterface.Identity(Interfaces[^1].MaterialAfter)) throw new NotSupportedException("复合镜组外部介质必须闭合；不同外部介质需要显式容器边界。");
         var exterior = NonSequentialOpticalInterface.Identity(Interfaces[0].MaterialBefore);
         _ambientRegions = Interfaces.Take(Interfaces.Count - 1).Select(f => NonSequentialOpticalInterface.Identity(f.MaterialAfter) == exterior).ToArray();
-        if (HasExtendedSurfaces) BoundaryModel = new(Interfaces);
+        if (HasExtendedSurfaces && !HasFlatLands) BoundaryModel = new(Interfaces);
     }
     public bool IsAmbientRegion(int regionIndex) => _ambientRegions[regionIndex];
     public (double Low, double High) RadialZBounds(int faceIndex, double fromRadius, double? toRadius = null)
@@ -169,6 +179,7 @@ public sealed record OpticalAssemblyParameters : NonSequentialObjectParameters
         double end = toRadius ?? radius;
         if (!double.IsFinite(end) || end < fromRadius || end > radius)
             throw new ArgumentOutOfRangeException(nameof(toRadius));
+        if (Mounted != null) return Mounted.Profiles[faceIndex].Bounds(fromRadius, end);
         var sag = new RotationalSurfaceDomain(face.Geometry, radius).Bound(fromRadius, end);
         return (face.VertexZMillimeters + sag.Low, face.VertexZMillimeters + sag.High);
     }
@@ -177,7 +188,7 @@ public sealed record OpticalAssemblyParameters : NonSequentialObjectParameters
         if (!double.IsFinite(radiusFraction) || radiusFraction < 0 || radiusFraction > 1 || !double.IsFinite(azimuthRadians)) throw new ArgumentOutOfRangeException(nameof(radiusFraction));
         if (BoundaryModel is not null) return BoundaryModel.SurfacePoint(faceIndex, radiusFraction, azimuthRadians);
         var face = Interfaces[faceIndex]; var r = face.MechanicalSemiDiameterMillimeters * radiusFraction; var x = r * Math.Cos(azimuthRadians); var y = r * Math.Sin(azimuthRadians);
-        return new(x, y, face.VertexZMillimeters + face.Geometry.Sag(x, y));
+        return new(x, y, Mounted?.Profiles[faceIndex].Z(r) ?? (face.VertexZMillimeters + face.Geometry.Sag(x, y)));
     }
     internal IMaterial? MediumAt(Vector3D p)
     {
@@ -190,6 +201,11 @@ public sealed record OpticalAssemblyParameters : NonSequentialObjectParameters
             var fraction = Math.Clamp((p.Z - lo) / (hi - lo), 0, 1);
             var rim = a.MechanicalSemiDiameterMillimeters * (1 - fraction) + b.MechanicalSemiDiameterMillimeters * fraction;
             if (r > rim) continue;
+            if (Mounted != null)
+            {
+                if (r <= a.MechanicalSemiDiameterMillimeters && p.Z > Mounted.Profiles[i].Z(r) && p.Z < Mounted.Profiles[i+1].Z(r)) return a.After;
+                continue;
+            }
             var front = r <= a.MechanicalSemiDiameterMillimeters ? a.VertexZMillimeters + a.Geometry.Sag(r, 0) : lo;
             var back = r <= b.MechanicalSemiDiameterMillimeters ? b.VertexZMillimeters + b.Geometry.Sag(r, 0) : hi;
             if (p.Z > front && p.Z < back) return a.After;
