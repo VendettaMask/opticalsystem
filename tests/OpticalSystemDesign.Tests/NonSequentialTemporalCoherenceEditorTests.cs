@@ -33,6 +33,7 @@ public sealed class NonSequentialTemporalCoherenceEditorTests
                 window.Show(); Tick(); panel.SelectObjects([id]); Tick();
                 foreach (var section in panel.OpenPropertyControls().OfType<Expander>().ToArray()) section.IsExpanded = true;
                 Tick();
+                panel.SelectPropertyTab("polarization");
                 var field = panel.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-coherenceLength");
                 Assert.True(field.IsEffectivelyVisible); field.Text = "160";
                 panel.OpenPropertyControls().OfType<Button>().Single(b => b.Name == "nsc-apply")

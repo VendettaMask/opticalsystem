@@ -202,6 +202,24 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             Runtime.ReplaceNonSequentialDocument(document, "已删除所选非序列对象。");
         });
 
+    public Core.Backend.Vector3D GetWorldOrigin(Guid id)
+    {
+        lock (Gate) return Runtime.CurrentNonSequentialDocument.ToWorldPoint(id, Core.Backend.Vector3D.Zero);
+    }
+
+    public Core.Backend.Matrix3x3 GetWorldBasis(Guid id)
+    {
+        lock (Gate) return Core.NonSequential.NonSequentialTransform.WorldBasis(Runtime.CurrentNonSequentialDocument, id);
+    }
+
+    public void TransformObjects(IReadOnlyList<Guid> ids, Core.NonSequential.NonSequentialTransform transform) =>
+        MutateTransactional(WorkspaceChangeCategory.NonSequential, () =>
+        {
+            var document = Runtime.CurrentNonSequentialDocument.Clone();
+            transform.Apply(document, ids);
+            Runtime.ReplaceNonSequentialDocument(document, "已更新非序列对象的位置与倾角。");
+        });
+
     public void UpdateObject(NonSequentialObjectUpdateDto update) => UpdateObjects([update]);
 
     public IReadOnlyList<int> CoincidentSphericalSheets(Guid id)

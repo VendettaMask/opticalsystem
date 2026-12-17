@@ -1,4 +1,6 @@
 using Avalonia;
+using Avalonia.Controls.Primitives;
+using Avalonia.Interactivity;
 using Avalonia.Controls;
 using Avalonia.VisualTree;
 using OpticalSystemDesign.App.Panels;
@@ -21,5 +23,22 @@ internal static class NonSequentialPropertiesTestExtensions
         var window = panel.PropertiesWindow ?? Assert.IsAssignableFrom<Window>(panel.OpenObjectProperties());
         window.UpdateLayout();
         return window.GetVisualDescendants();
+    }
+
+    internal static ToggleButton[] Tabs(Control parent) => parent.GetVisualDescendants().OfType<ToggleButton>()
+        .Where(t => t.Name?.StartsWith("nsc-tab-", StringComparison.Ordinal) == true).ToArray();
+
+    internal static void SelectPropertyTab(this NonSequentialObjectEditorPanel editor, string page)
+    {
+        var window = editor.PropertiesWindow ?? Assert.IsAssignableFrom<Window>(editor.OpenObjectProperties());
+        window.UpdateLayout();
+        ClickTab(window, Tabs(window).Single(t => t.Name == "nsc-tab-" + page));
+    }
+
+    internal static void ClickTab(Control parent, ToggleButton tab)
+    {
+        tab.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        TopLevel.GetTopLevel(parent)!.UpdateLayout();
+        Assert.True(tab.IsChecked);
     }
 }

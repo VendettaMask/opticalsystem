@@ -50,6 +50,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
     private NonSequentialSourcePanel? _sourcePanel;
     private bool _loading;
     private bool _disposed;
+    private long _poseEditRevision = -1;
 
     public NonSequentialObjectEditorPanel(
         INonSequentialDocumentService service,
@@ -122,6 +123,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         if (_disposed) return;
         _disposed = true;
         _events.Changed -= OnWorkspaceChanged;
+        _model.SetHandles(null);
+        _model.Scene = null;
         CloseObjectProperties();
         _sceneCancellation?.Cancel();
         _meritWindow?.Close();
@@ -184,7 +187,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             catch (Exception error) { _summary.Text = error.Message; }
         };
         var copy = _copyCommand;
-        copy.Click += (_, _) => WithSelection(row => { _clipboard = row.ToUpdate(); _pasteCommand.IsEnabled = true; });
+        copy.Click += (_, _) => CopySelection();
         var paste = _pasteCommand;
         paste.Click += (_, _) =>
         {
@@ -261,14 +264,14 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         {
             AutoGenerateColumns = false,
             IsReadOnly = false,
-            CanUserReorderColumns = true,
+            CanUserReorderColumns = false,
             CanUserResizeColumns = true,
             GridLinesVisibility = DataGridGridLinesVisibility.All,
             HeadersVisibility = DataGridHeadersVisibility.Column,
             FrozenColumnCount = 3,
             SelectionMode = DataGridSelectionMode.Extended,
             RowHeight = UiDensity.CompactTableRowHeight,
-            ColumnHeaderHeight = UiDensity.TableHeaderHeight
+            ColumnHeaderHeight = UiDensity.TableHeaderHeight + 20
         };
         grid.BindThemeResource(DataGrid.RowBackgroundProperty, ThemeResourceBindings.Surface);
         grid.BindThemeResource(DataGrid.BorderBrushProperty, ThemeResourceBindings.Border);
@@ -281,7 +284,6 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         });
         grid.Columns.Add(TextColumn("类型", nameof(ObjectRow.KindName), 128, true));
         grid.Columns.Add(TextColumn("名称", nameof(ObjectRow.Name), 196));
-        grid.Columns.Add(TextColumn("角色", nameof(ObjectRow.Role), 92, true));
         grid.Columns.Add(MeasurementColumn("X (mm)", nameof(ObjectRow.X)));
         grid.Columns.Add(MeasurementColumn("Y (mm)", nameof(ObjectRow.Y)));
         grid.Columns.Add(MeasurementColumn("Z (mm)", nameof(ObjectRow.Z)));
@@ -289,6 +291,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         grid.Columns.Add(MeasurementColumn("倾斜 Y", nameof(ObjectRow.TiltY)));
         grid.Columns.Add(MeasurementColumn("倾斜 Z", nameof(ObjectRow.TiltZ)));
         grid.Columns.Add(TextColumn("材料", nameof(ObjectRow.Material), 110, true));
+        grid.Columns.Add(TextColumn("角色", nameof(ObjectRow.Role), 92, true));
         grid.Columns.Add(TextColumn("类型参数", nameof(ObjectRow.Summary), 250, true));
         grid.BeginningEdit += (_, args) =>
         {
@@ -300,6 +303,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             if (!_loading && args.EditAction == DataGridEditAction.Commit && args.Row.DataContext is ObjectRow row)
             {
                 _service.UpdateObject(row.ToUpdate());
+                if (args.Column is MeasurementTextColumn) _poseEditRevision = _events.Revision;
             }
         };
         return grid;
@@ -315,6 +319,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 InspectorLine("参考", _reference, compactLabel: true), InspectorLine("包含于", _container, compactLabel: true)
             }
         };
+        UiLocalization.BindLanguage(_visible, () => _visible.Content = UiLocalization.Text("在三维模型中显示"));
         var apply = _apply;
         UiLocalization.BindLanguage(apply, () =>
         {
@@ -335,12 +340,13 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         _revert.Click += (_, _) => LoadSelection();
         var panel = new Grid
         {
-            RowDefinitions = new RowDefinitions("Auto,*,Auto"),
+            RowDefinitions = new RowDefinitions("Auto,Auto,*,Auto"),
             Children = { BuildInspectorHeader() }
         };
         _inspectorFields.Children.Add(_commonFields);
         _inspectorFields.Children.Add(_parameters);
-        _inspectorFields.SizeChanged += (_, _) => ArrangeInspectorFields();
+        var tabs = BuildPropertyTabs();
+        Grid.SetRow(tabs, 1); panel.Children.Add(tabs);
         var scroll = new ScrollViewer
         {
             Name = "nsc-inspector-scroll",
@@ -352,7 +358,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
         };
         StyleInspector(scroll);
-        Grid.SetRow(scroll, 1); panel.Children.Add(scroll);
+        _propertyScroll = scroll;
+        Grid.SetRow(scroll, 2); panel.Children.Add(scroll);
         var footer = new Border
         {
             Name = "nsc-inspector-footer", Padding = new Avalonia.Thickness(8, 7),
@@ -362,9 +369,9 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         };
         footer.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
         footer.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
-        Grid.SetRow(footer, 2); panel.Children.Add(footer);
+        Grid.SetRow(footer, 3); panel.Children.Add(footer);
         var border = new Border { Name = "nsc-object-inspector", Child = panel };
-        border.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Workspace);
+        border.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
         border.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
         return border;
     }
@@ -396,8 +403,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             _commonFields.Children.Clear();
             _propertyTitle.Text = row is null ? UiLocalization.Text("对象属性") : UiLocalization.Text(row.KindName);
             _commonFields.IsVisible = _singleCommon.IsVisible = row is not null;
-            ArrangeInspectorFields();
-            if (_selectedIds.Count > 1) { BuildBatchProperties(); return; }
+            _propertyName.Text = row?.Name ?? "";
+            if (_selectedIds.Count > 1) { BuildBatchProperties(); ShowPropertyTabs(null); return; }
             if (row is null)
             {
                 var hint = new TextBlock { TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, Margin = new Avalonia.Thickness(0, 12) };
@@ -425,16 +432,6 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             ControlAvailability.Set(_fields["objectEnabled"], row.Parameters is not MeshObjectParameters { StepDisplay.CanTrace: false },
                 Core.NonSequential.NonSequentialStepDisplay.DisplayOnly);
             ControlAvailability.Set(_container, !stepDisplay, Core.NonSequential.NonSequentialStepDisplay.DisplayOnly);
-            Field("objectX", "X (mm)", row.X); Field("objectY", "Y (mm)", row.Y); Field("objectZ", "Z (mm)", row.Z);
-            Field("objectTiltX", "倾斜 X", row.TiltX); Field("objectTiltY", "倾斜 Y", row.TiltY); Field("objectTiltZ", "倾斜 Z", row.TiltZ);
-            GroupPlacementFields();
-            if (row.Parameters is SphereParameters && _service.CoincidentSphericalSheets(row.Id) is { Count: > 0 } sheets)
-            {
-                Field("moveCoincidentSheets", "同步平移重合球面", false, "单独移动球体可能使开口错位。勾选后，重合球面仅随本次平移。");
-                var move = _fields["moveCoincidentSheets"];
-                UiLocalization.BindLanguage(move, () => ToolTip.SetTip(move,
-                    UiLocalization.Format("随球体平移的对象编号为 {0}", string.Join(", ", sheets))));
-            }
             var rows = (_grid.ItemsSource as IEnumerable<ObjectRow> ?? Array.Empty<ObjectRow>()).ToArray();
             var choices = new[] { new ObjectChoice(null, "全局") }
                 .Concat(rows.Where(item => item.Id != row.Id).Select(item => new ObjectChoice(item.Id, $"{item.Number}: {item.Name}")))
@@ -447,6 +444,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 or NonSequentialObjectKind.LensArray or NonSequentialObjectKind.BooleanSolid or NonSequentialObjectKind.SweptObject),
                 row.Parameters is MeshObjectParameters { Prism: not null } ? "在几何参数中修改棱镜截面。" : "导入或转换对象保留其几何类型；可修改位置与显示设置。");
             _visible.IsChecked = row.Visible;
+            Field("drawLocalAxes", "显示局部坐标轴", row.ToUpdate().DrawLocalAxes);
+            GroupDisplayFields();
             var geometryStart = _parameters.Children.Count;
             if (row.Parameters.MirrorSubstrate is { } mirror)
             {
@@ -454,7 +453,6 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Field("mirrorN", "镜面基底 n", mirror.RefractiveIndex);
                 Field("mirrorK", "镜面基底 k", mirror.ExtinctionCoefficient);
             }
-            Field("drawLocalAxes", "显示局部坐标轴", row.ToUpdate().DrawLocalAxes);
             if (row.Parameters.Slide is { } slide) Field("slideFile", "位图文件", slide.SourceFileName);
             AddParameterFields(row.Parameters);
             SharedOpticalFields(row.Parameters);
@@ -522,6 +520,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 }
                 GroupScatteringFields(scatteringStart, row.SurfaceBsdf?.MeasuredData is not null);
             }
+            ShowPropertyTabs(row);
         }
         finally
         {
@@ -589,6 +588,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 var nameBox = (TextBox)_fields["rayFile"];
                 var countBox = (TextBox)_fields["rayCount"];
                 nameBox.IsReadOnly = countBox.IsReadOnly = true;
+                nameBox.TextWrapping = TextWrapping.Wrap;
+                UiLocalization.Preserve(nameBox);
                 nameBox.Tag = p.Data;
                 void SetRayFile(Core.NonSequential.RayFileData data)
                 {
@@ -605,7 +606,6 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                     var browser = new NonSequentialRayLibraryWindow(Application.Services.NonSequentialSourceLibrary.Default(), picking: true);
                     if (await browser.ShowDialog<Core.NonSequential.RayFileData?>(owner) is { } data) SetRayFile(data);
                 };
-                _parameters.Children.Add(chooseRays);
                 var loadRays = InspectorButton("导入光线文件");
                 loadRays.Click += async (_, _) =>
                 {
@@ -627,7 +627,10 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                         _summary.Text = e.Message;
                     }
                 };
-                _parameters.Children.Add(loadRays);
+                var rayActions = new Grid { Tag = "ray-actions", ColumnDefinitions = new("*,*"), ColumnSpacing = 8 };
+                Grid.SetColumn(chooseRays, 1);
+                rayActions.Children.Add(loadRays); rayActions.Children.Add(chooseRays);
+                _parameters.Children.Add(rayActions);
                 Field("fileRandomize", "随机顺序", p.Randomize);
                 Field("prePropagation", "预传播 (mm)", p.PrePropagation);
                 Field("fileXCount", "阵列 X 数量", p.Columns);
@@ -1077,12 +1080,6 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Kind = kind,
                 Name = S("objectName"),
                 Enabled = B("objectEnabled"),
-                X = D("objectX"),
-                Y = D("objectY"),
-                Z = D("objectZ"),
-                TiltXDegrees = D("objectTiltX"),
-                TiltYDegrees = D("objectTiltY"),
-                TiltZDegrees = D("objectTiltZ"),
                 Visible = _visible.IsChecked == true,
                 DrawLocalAxes = B("drawLocalAxes"),
                 ReferenceObjectId = (_reference.SelectedItem as ObjectChoice)?.Id,
@@ -1096,9 +1093,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                         MirrorScatterRays = row.SurfaceBsdf.MirrorScatterRays > 0 ? I("tableScatterRays") : 0
                     } : null
             };
-            if (_fields.ContainsKey("moveCoincidentSheets") && B("moveCoincidentSheets"))
-                _service.UpdateWithCoincidentSheets(update);
-            else _service.UpdateObject(update);
+            _service.UpdateObject(update);
             _summary.Text = $"对象 {row.Number} 的属性已更新。";
         }
         catch (Exception exception) when (
@@ -1219,7 +1214,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         _ => throw new InvalidOperationException("未知非序列对象参数。")
     };
 
-    private void Refresh(bool preserveSelection = true, Guid? select = null)
+    private void Refresh(bool preserveSelection = true, Guid? select = null, bool keepDraft = false)
     {
         if (_disposed) return;
         _loading = true;
@@ -1255,7 +1250,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             _summary.Text = $"{document.Name} · {rows.Length} 个对象 · {document.Wavelengths.Count} 个波长";
         }
         finally { _loading = false; }
-        LoadSelection();
+        if (keepDraft && _propertiesWindow is not null && _selectedIds.Count > 0) RefreshSelectionSummary();
+        else LoadSelection();
     }
 
     private void OnWorkspaceChanged(object? sender, WorkspaceChangedEventArgs args)
@@ -1265,7 +1261,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         {
             if (args.FileSwitched) CloseObjectProperties();
             _meritWindow?.InvalidateSnapshot();
-            Refresh(!args.FileSwitched);
+            Refresh(!args.FileSwitched, keepDraft: !args.FileSwitched && args.Revision == _poseEditRevision && args.Revision == _events.Revision);
         });
     }
 
@@ -1308,6 +1304,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         }
     }
 
+    private void CopySelection() => WithSelection(row => { _clipboard = row.ToUpdate(); _pasteCommand.IsEnabled = true; });
     private void SelectAfter(Func<Guid> operation) { var id = operation(); Refresh(select: id); }
     private void WithSelection(Action<ObjectRow> action)
     {
@@ -1390,6 +1387,12 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         if (key.StartsWith("bsdf-", StringComparison.Ordinal)) editor.Name = "nsc-" + key;
         _fields[key] = editor;
         editor.MinWidth = 0;
+        if (key == "rayFile")
+        {
+            UiLocalization.BindLanguage(editor, () => Avalonia.Automation.AutomationProperties.SetName(editor, UiLocalization.Text(label)));
+            _parameters.Children.Add(new Border { Tag = key, Child = editor });
+            return;
+        }
         var row = InspectorLine(label, editor, compactLabel: key == "objectName");
         row.Tag = key;
         if (hint is not null)

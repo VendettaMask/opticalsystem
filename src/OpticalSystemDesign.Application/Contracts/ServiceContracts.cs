@@ -44,6 +44,10 @@ public interface INonSequentialDocumentService
 
     void MoveObject(Guid id, int destinationIndex);
 
+    Core.Backend.Vector3D GetWorldOrigin(Guid id);
+    Core.Backend.Matrix3x3 GetWorldBasis(Guid id);
+    void TransformObjects(IReadOnlyList<Guid> ids, Core.NonSequential.NonSequentialTransform transform);
+
     void UpdateObject(NonSequentialObjectUpdateDto update);
 
     IReadOnlyList<int> CoincidentSphericalSheets(Guid id);

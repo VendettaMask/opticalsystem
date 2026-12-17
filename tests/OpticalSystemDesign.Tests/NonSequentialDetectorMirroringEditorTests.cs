@@ -44,7 +44,9 @@ public sealed class NonSequentialDetectorMirroringEditorTests
             try
             {
                 window.Show(); Tick(window); editor.SelectObjects([id]); Tick(window);
+                editor.SelectPropertyTab("sampling"); Tick(window);
                 var choice = editor.OpenPropertyControls().OfType<ComboBox>().Single(c => c.Name == "nsc-field-mirroring");
+                Assert.True(choice.IsEffectivelyVisible);
                 Assert.Equal(7, choice.Items.Count);
                 Assert.Equal(UiLocalization.Text("镜像对称"), AutomationProperties.GetName(choice));
                 choice.SelectedItem = NonSequentialDetectorMirroring.XYCopyPower;

@@ -54,7 +54,7 @@ public sealed class NonSequentialRaySourceEditorTests
                 Assert.Equal(trace.SessionId, service.GetCurrentSession()!.Id);
                 Assert.False(service.GetCurrentSession()!.IsStale);
                 Assert.Equal(before.Values.ToArray(), service.GetDetectorView(query).Values.ToArray());
-                Find<Expander>("nsc-section-source-physics").IsExpanded = true;
+                panel.SelectPropertyTab("polarization");
                 Dispatcher.UIThread.RunJobs(); window.UpdateLayout();
                 Find<TextBox>("nsc-field-sourcePhase").Text = "45";
                 Apply();

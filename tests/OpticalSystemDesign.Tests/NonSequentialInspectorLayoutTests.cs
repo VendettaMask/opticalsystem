@@ -55,26 +55,29 @@ public sealed class NonSequentialInspectorLayoutTests
                 Assert.Equal(Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled, scroll.HorizontalScrollBarVisibility);
                 Assert.True(Bounds(scroll, inspector).Bottom <= Bounds(footer, inspector).Top + .01);
                 Assert.InRange(Bounds(footer, inspector).Bottom, 0, inspector.Bounds.Height);
-                var physics = Find<Expander>(panel, "nsc-section-source-physics");
-                var angular = Find<Expander>(panel, "nsc-section-source-angular");
-                Assert.False(physics.IsExpanded); Assert.False(angular.IsExpanded);
-                Assert.True(Find<Expander>(panel, "nsc-section-source").IsExpanded);
+                var physics = Find<StackPanel>(panel, "nsc-section-source-physics");
+                var angular = Find<StackPanel>(panel, "nsc-section-source-angular");
+                Assert.False(physics.IsEffectivelyVisible); Assert.False(angular.IsEffectivelyVisible);
+                Assert.True(Find<StackPanel>(panel, "nsc-section-source").IsEffectivelyVisible);
+                panel.SelectPropertyTab("basic"); Tick(properties);
                 var combos = new[] { Find<ComboBox>(panel, "nsc-object-kind"), Find<ComboBox>(panel, "nsc-object-reference"), Find<ComboBox>(panel, "nsc-object-container") };
                 Assert.All(combos, combo => Assert.InRange(Math.Abs(Bounds(combo, inspector).Right - Bounds(combos[0], inspector).Right), 0, .01));
                 Assert.All(combos, combo => Assert.InRange(Math.Abs(combo.Bounds.Width - combos[0].Bounds.Width), 0, .01));
                 Capture(inspector, $"{theme}-{language}-{width}-{fontSize}-default", scale);
                 foreach (var section in inspector.GetVisualDescendants().OfType<Expander>()) section.IsExpanded = true;
                 Tick(window);
-                EnableHexagonalArray(inspector, window);
-                var scrollbar = scroll.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.ScrollBar>().Single(b => b.Name == "PART_VerticalScrollBar" && b.Bounds.Width > 0);
-                foreach (var editor in inspector.GetVisualDescendants().OfType<Control>().Where(c => c.Name?.StartsWith("nsc-field-") == true))
+                panel.SelectPropertyTab("geometry"); Tick(properties);
+                EnableHexagonalArray(inspector, properties);
+                var scrollbar = scroll.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.ScrollBar>().FirstOrDefault(b => b.Name == "PART_VerticalScrollBar" && b.IsEffectivelyVisible && b.Bounds.Width > 0);
+                foreach (var editor in inspector.GetVisualDescendants().OfType<Control>().Where(c => c.IsEffectivelyVisible && c.Name?.StartsWith("nsc-field-") == true))
                 {
                     var bounds = Bounds(editor, scroll);
                     Assert.InRange(bounds.Left, 0, scroll.Bounds.Width);
                     Assert.InRange(bounds.Right, 0, scroll.Viewport.Width);
-                    Assert.True(bounds.Right <= Bounds(scrollbar, scroll).Left, $"{editor.Name} must not be covered by the scrollbar.");
+                    Assert.True(scrollbar is null || bounds.Right <= Bounds(scrollbar, scroll).Left + .01, $"{editor.Name} must not be covered by the scrollbar.");
                     Assert.True(editor.Bounds.Width >= 50, $"{editor.Name} is too narrow: {editor.Bounds.Width}");
                 }
+                panel.SelectPropertyTab("polarization"); Tick(properties);
                 var last = Find<TextBox>(panel, "nsc-field-sourcePhase"); last.BringIntoView(); Tick(window);
                 Assert.True(Bounds(last, scroll).Bottom <= scroll.Viewport.Height + 1);
                 Assert.True(Bounds(last, scroll).Top >= -1);
@@ -101,18 +104,16 @@ public sealed class NonSequentialInspectorLayoutTests
             try
             {
                 window.Show(); Tick(window);
-                Find<Expander>(panel, "nsc-section-source-physics").IsExpanded = true;
-                Find<Expander>(panel, "nsc-section-placement").IsExpanded = false;
+                panel.SelectPropertyTab("source");
                 Find<TextBox>(panel, "nsc-field-power").Text = "2.5";
                 Find<TextBox>(panel, "nsc-field-layout").Text = "37";
-                Find<TextBox>(panel, "nsc-field-objectX").Text = "3.25";
+                panel.SelectPropertyTab("polarization");
                 Find<Button>(panel, "nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(window);
                 var changedRow = app.NonSequential.GetDocument().Objects[0];
                 var changed = Assert.IsType<Dto.SourceEllipseParameters>(changedRow.Parameters);
-                Assert.Equal(2.5, changed.PowerWatts); Assert.Equal(37, changed.LayoutRayCount); Assert.Equal(3.25, changedRow.X);
+                Assert.Equal(2.5, changed.PowerWatts); Assert.Equal(37, changed.LayoutRayCount); Assert.Equal(source.X, changedRow.X);
                 Assert.Equal(System.Text.Json.JsonSerializer.Serialize(original.Physics), System.Text.Json.JsonSerializer.Serialize(changed.Physics)); Assert.Equal(original.AnalysisRayCount, changed.AnalysisRayCount);
-                Assert.True(Find<Expander>(panel, "nsc-section-source-physics").IsExpanded);
-                Assert.False(Find<Expander>(panel, "nsc-section-placement").IsExpanded);
+                Assert.True(Find<StackPanel>(panel, "nsc-section-source-physics").IsEffectivelyVisible);
                 Assert.True(app.Documents.Undo()); Tick(window);
                 Assert.Equal(System.Text.Json.JsonSerializer.Serialize(source), System.Text.Json.JsonSerializer.Serialize(app.NonSequential.GetDocument().Objects[0]));
                 var identity = app.NonSequential.GetDesignSceneIdentity();
@@ -123,7 +124,7 @@ public sealed class NonSequentialInspectorLayoutTests
                 foreach (var language in new[] { UiLocalization.English, UiLocalization.Japanese, UiLocalization.Chinese })
                 {
                     UiLocalization.Apply(language);
-                    Assert.Equal(UiLocalization.Text("偏振与相干"), Find<Expander>(panel, "nsc-section-source-physics").Header);
+                    Assert.Equal(UiLocalization.Text("偏振与相干"), Find<TextBlock>(panel, "nsc-heading-source-physics").Text);
                     Assert.Equal("NaN", Find<TextBox>(panel, "nsc-field-power").Text);
                 }
             }

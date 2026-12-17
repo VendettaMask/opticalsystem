@@ -173,7 +173,7 @@ public sealed class NonSequentialSceneWorkspaceTests
                 Assert.Single(panel.GetVisualDescendants().OfType<Button>(), b => b.Name == "nsc-primary-trace");
                 Assert.DoesNotContain(panel.GetVisualDescendants().OfType<Control>(), c => c.Name == "nsc-object-inspector");
                 var properties = Assert.IsAssignableFrom<Window>(panel.OpenObjectProperties()); Tick(properties);
-                var editors = properties.GetVisualDescendants().OfType<TextBox>().Where(t => t.Name?.StartsWith("nsc-field-") == true).ToArray();
+                var editors = properties.GetVisualDescendants().OfType<TextBox>().Where(t => t.IsEffectivelyVisible && t.Name?.StartsWith("nsc-field-") == true).ToArray();
                 Assert.NotEmpty(editors);
                 foreach (var editor in editors)
                 {
@@ -248,9 +248,9 @@ public sealed class NonSequentialSceneWorkspaceTests
             {
                 window.Show(); await panel.SceneRefresh; Tick(window); panel.SelectObjects([a, b]); Tick(window);
                 T Find<T>(string name) where T : Control => panel.OpenPropertyControls().OfType<T>().Single(c => c.Name == name);
-                var x = Find<TextBox>("nsc-batch-x"); Assert.Equal("", x.Text); Assert.Equal(UiLocalization.Text("多个值"), x.PlaceholderText);
-                Find<TextBox>("nsc-batch-y").Text = "7"; Tick(window);
-                Find<Button>("nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(window);
+                Assert.DoesNotContain(panel.OpenPropertyControls().OfType<TextBox>(), c => c.Name == "nsc-batch-x");
+                app.NonSequential.TransformObjects([a, b], new Core.NonSequential.NonSequentialTransform.Move(new(0, 7, 0)));
+                Tick(window);
                 var changed = app.NonSequential.GetDocument(); Assert.All(changed.Objects, o => Assert.Equal(7, o.Y));
                 Assert.Equal(0, changed.Objects.Single(o => o.Id == a).X); Assert.Equal(4, changed.Objects.Single(o => o.Id == b).X);
                 Assert.True(app.Documents.Undo()); Tick(window); Assert.All(app.NonSequential.GetDocument().Objects, o => Assert.Equal(0, o.Y));
@@ -272,8 +272,7 @@ public sealed class NonSequentialSceneWorkspaceTests
                 panel.SelectObjects([a, b]); Tick(window); Capture(window, "Light-batch", 1);
                 Assert.True(app.Documents.Undo()); Tick(window); Assert.Empty(app.NonSequential.GetDocument().Organization!.SelectionSets);
                 // Invalid batch input is rejected without changing either object.
-                panel.SelectObjects([a, b]); Tick(window); Find<TextBox>("nsc-batch-y").Text = "NaN"; Tick(window);
-                Find<Button>("nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(window);
+                Assert.ThrowsAny<Exception>(() => app.NonSequential.TransformObjects([a, b], new Core.NonSequential.NonSequentialTransform.Move(new(0, double.NaN, 0))));
                 Assert.Equal(identity, app.NonSequential.GetDesignSceneIdentity());
             }
             finally { window.Close(); }

@@ -66,30 +66,42 @@ public sealed class NonSequentialObjectInspectorCoverageTests
                     var stem = $"{theme}-{language}-{width}-{fontSize}-{obj.Kind}";
                     var capture = theme == "Light" && language == "zh-CN" || obj.Kind == Dto.NonSequentialObjectKind.DetectorRectangle;
                     if (capture) { await Task.Delay(180); Tick(window); Capture(inspector, stem + "-default", scale); }
-                    ExpandAll(inspector, window);
-                    if (obj.Kind == Dto.NonSequentialObjectKind.SourceEllipse)
-                        NonSequentialInspectorLayoutTests.EnableHexagonalArray(inspector, window);
-                    var bar = scroll.GetVisualDescendants().OfType<ScrollBar>().FirstOrDefault(b => b.Name == "PART_VerticalScrollBar" && b.IsEffectivelyVisible && b.Bounds.Width > 0);
-                    var right = bar is null ? scroll.Viewport.Width : Math.Min(scroll.Viewport.Width, Bounds(bar, scroll).Left);
-                    var editors = scroll.GetVisualDescendants().OfType<Control>().Where(c => c.Name?.StartsWith("nsc-", StringComparison.Ordinal) == true && c is TextBox or ComboBox or CheckBox or Button).ToArray();
+                    var tabs = NonSequentialPropertiesTestExtensions.Tabs(inspector);
+                    Assert.Contains(tabs, t => t.Name == "nsc-tab-basic");
+                    Assert.Contains(tabs, t => t.Name == "nsc-tab-display");
+                    var editors = new HashSet<Control>();
+                    foreach (var tab in tabs)
+                    {
+                        NonSequentialPropertiesTestExtensions.ClickTab(properties, tab);
+                        properties.UpdateLayout();
+                        ExpandAll(inspector, properties);
+                        if (obj.Kind == Dto.NonSequentialObjectKind.SourceEllipse && tab.Name == "nsc-tab-geometry")
+                            NonSequentialInspectorLayoutTests.EnableHexagonalArray(inspector, properties);
+                        var bar = scroll.GetVisualDescendants().OfType<ScrollBar>().FirstOrDefault(b => b.Name == "PART_VerticalScrollBar" && b.IsEffectivelyVisible && b.Bounds.Width > 0);
+                        var right = bar is null ? scroll.Viewport.Width : Math.Min(scroll.Viewport.Width, Bounds(bar, scroll).Left);
+                        var visible = scroll.GetVisualDescendants().OfType<Control>().Where(c => c.IsEffectivelyVisible &&
+                            c.Name?.StartsWith("nsc-", StringComparison.Ordinal) == true && c is TextBox or ComboBox or CheckBox or Button).ToArray();
+                        foreach (var editor in visible)
+                        {
+                            Assert.True(editors.Add(editor), $"{editor.Name} appears on multiple tabs.");
+                            var bounds = Bounds(editor, scroll);
+                            Assert.True(bounds.Left >= -.01 && bounds.Right <= right + .01, $"{obj.Kind}/{editor.Name}: {bounds}, right edge {right}");
+                            Assert.True(editor.Bounds.Width >= 40, $"{obj.Kind}/{editor.Name}: insufficient editor width {editor.Bounds.Width}");
+                        }
+                        var last = visible.LastOrDefault(c => c is TextBox or ComboBox);
+                        if (last is not null)
+                        {
+                            last.BringIntoView(); Dispatcher.UIThread.RunJobs(); properties.UpdateLayout();
+                            Assert.True(Bounds(last, scroll).Top >= -.01 && Bounds(last, scroll).Bottom <= scroll.Viewport.Height + 1,
+                                $"{obj.Kind}/{tab.Name}/{last.Name}: last editor must remain above the apply area.");
+                        }
+                    }
                     Assert.NotEmpty(editors);
-                    foreach (var editor in editors)
-                    {
-                        var bounds = Bounds(editor, scroll);
-                        Assert.True(bounds.Left >= -.01 && bounds.Right <= right + .01, $"{obj.Kind}/{editor.Name}: {bounds}, right edge {right}");
-                        Assert.True(editor.Bounds.Width >= 40, $"{obj.Kind}/{editor.Name}: insufficient editor width {editor.Bounds.Width}");
-                    }
+                    Assert.DoesNotContain(editors, e => e.Name == "nsc-field-objectX");
                     AssertTypedGroups(obj, inspector);
-                    var last = editors.LastOrDefault(c => c is TextBox or ComboBox);
-                    if (last is not null)
-                    {
-                        last.BringIntoView(); Tick(window);
-                        Assert.True(Bounds(last, scroll).Top >= -.01 && Bounds(last, scroll).Bottom <= scroll.Viewport.Height + 1,
-                            $"{obj.Kind}: last editor must remain above the apply area.");
-                    }
                     if (capture && obj.Kind is Dto.NonSequentialObjectKind.Mesh or Dto.NonSequentialObjectKind.PlaneRectangle or Dto.NonSequentialObjectKind.DetectorRectangle)
                     { await Task.Delay(180); Tick(window); Capture(inspector, stem + "-expanded-bottom", scale); }
-                    report.Add(new { Kind = obj.Kind.ToString(), Editors = editors.Length, ViewportWidth = scroll.Viewport.Width, ViewportHeight = scroll.Viewport.Height,
+                    report.Add(new { Kind = obj.Kind.ToString(), Editors = editors.Count, ViewportWidth = scroll.Viewport.Width, ViewportHeight = scroll.Viewport.Height,
                         Sections = inspector.GetVisualDescendants().OfType<Expander>().Select(e => e.Name).ToArray() });
                     Assert.Equal(identity, app.NonSequential.GetDesignSceneIdentity()); Assert.Equal(revision, app.Events.Revision);
                     window.Content = null;
@@ -117,10 +129,12 @@ public sealed class NonSequentialObjectInspectorCoverageTests
                 {
                     panel.SelectObjects([original.Id]); Tick(window);
                     var before = app.NonSequential.GetDesignSceneIdentity();
-                    Find<TextBox>(panel, "nsc-field-objectX").Text = "3.25";
+                    panel.SelectPropertyTab("basic");
+                    Find<TextBox>(panel, "nsc-field-objectName").Text = original.Name + " edited";
                     Find<Button>(panel, "nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(window);
                     var changed = app.NonSequential.GetDocument().Objects.Single(o => o.Id == original.Id);
-                    Assert.Equal(3.25, changed.X);
+                    Assert.Equal(original.Name + " edited", changed.Name);
+                    Assert.Equal(original.X, changed.X);
                     Assert.Equal(JsonSerializer.Serialize(original.Parameters, JsonOptions), JsonSerializer.Serialize(changed.Parameters, JsonOptions));
                     Assert.True(app.Documents.Undo()); Tick(window); Assert.Equal(before, app.NonSequential.GetDesignSceneIdentity());
                 }
@@ -163,9 +177,9 @@ public sealed class NonSequentialObjectInspectorCoverageTests
     }
     private static void AssertTypedGroups(Dto.NonSequentialObjectRowDto obj, Control inspector)
     {
-        if (obj.Parameters is Dto.SourceParameters) Assert.NotNull(Find<Expander>(inspector, "nsc-section-source"));
+        if (obj.Parameters is Dto.SourceParameters) Assert.NotNull(Find<StackPanel>(inspector, "nsc-section-source"));
         if (obj.Kind == Dto.NonSequentialObjectKind.DetectorRectangle)
-        { Assert.NotNull(Find<Expander>(inspector, "nsc-section-detector-sampling")); Assert.NotNull(Find<Expander>(inspector, "nsc-section-detector-behavior")); }
+        { Assert.NotNull(Find<StackPanel>(inspector, "nsc-section-detector-sampling")); Assert.NotNull(Find<StackPanel>(inspector, "nsc-section-detector-behavior")); }
         if (obj.Kind == Dto.NonSequentialObjectKind.Mesh) Assert.NotNull(Find<Expander>(inspector, "nsc-section-mesh-info"));
         if (obj.Kind == Dto.NonSequentialObjectKind.LensArray) Assert.NotNull(Find<TextBox>(inspector, "nsc-field-arrayTemplate"));
         if (obj.Kind == Dto.NonSequentialObjectKind.BooleanSolid) Assert.NotNull(Find<TextBox>(inspector, "nsc-field-booleanExpression"));

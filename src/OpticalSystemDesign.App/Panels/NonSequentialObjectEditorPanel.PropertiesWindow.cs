@@ -14,8 +14,8 @@ internal sealed class NonSequentialPropertiesWindow : Window
     public NonSequentialPropertiesWindow(Control inspector, TextBlock status, double availableHeight)
     {
         Name = "nsc-properties-window";
-        Width = 460;
-        Height = Math.Clamp(availableHeight - 48, 360, 760);
+        Width = 472;
+        Height = Math.Clamp(availableHeight - 48, 360, 656);
         MinWidth = 240;
         MinHeight = 280;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
@@ -91,6 +91,26 @@ public sealed partial class NonSequentialObjectEditorPanel
         if (ids.Length == 0) return;
         ObjectMenu.Items.Clear();
         ObjectMenu.Items.Add(PropertiesMenuItem(() => ids));
+        AddTransformCommands(ObjectMenu, () => ids, id);
+        if (target == _model)
+        {
+            ObjectMenu.Items.Add(new Separator());
+            void Command(string text, string icon, Action execute, bool enabled = true)
+            {
+                var item = new MenuItem { Icon = Glyph(icon), IsEnabled = enabled };
+                UiLocalization.BindMenuItem(item, text);
+                item.Click += (_, _) =>
+                {
+                    if (_disposed || !_selectedIds.SetEquals(ids)) return;
+                    try { execute(); } catch (Exception error) { _summary.Text = error.Message; }
+                };
+                ObjectMenu.Items.Add(item);
+            }
+            Command("定位", "action-search", FocusSelection);
+            Command("隐藏", "eye", () => SetFlags(ids, visible: false));
+            Command("复制", "copy", CopySelection, ids.Length == 1);
+            Command("删除", "action-delete", () => _service.DeleteObjects(ids));
+        }
         ObjectMenu.Open(target);
     }
 
@@ -123,6 +143,8 @@ public sealed partial class NonSequentialObjectEditorPanel
         window.Closed += (_, _) =>
         {
             _propertiesWindow = null;
+            _propertyTabs.Children.Clear();
+            _tabKey = null;
             _fields.Clear();
             _commonFields.Children.Clear();
             _parameters.Children.Clear();
@@ -130,13 +152,31 @@ public sealed partial class NonSequentialObjectEditorPanel
             _batchDirty.Clear();
         };
         LoadSelection();
+        PositionBesideSelection(owner, window);
         window.Show(owner);
         return window;
+    }
+
+    private static void PositionBesideSelection(Window owner, Window window)
+    {
+        // Use the current monitor and keep the title bar reachable at mixed display scales.
+        if (owner.Screens.ScreenFromTopLevel(owner) is not { } screen) return;
+        var area = screen.WorkingArea;
+        var scale = owner.RenderScaling;
+        int width = (int)Math.Ceiling((window.Width + 16) * scale);
+        int height = (int)Math.Ceiling((window.Height + 48) * scale);
+        var upperRight = owner.PointToScreen(new Point(owner.ClientSize.Width, 0));
+        window.WindowStartupLocation = WindowStartupLocation.Manual;
+        window.Position = new PixelPoint(
+            Math.Clamp(upperRight.X - width, area.X, Math.Max(area.X, area.Right - width)),
+            Math.Clamp(upperRight.Y + (int)(scale * Math.Max(0, (owner.ClientSize.Height - window.Height) / 2)),
+                area.Y, Math.Max(area.Y, area.Bottom - height)));
     }
 
     private void CloseObjectProperties()
     {
         ObjectMenu.Close();
+        _transformWindow?.Close();
         _propertiesWindow?.Close();
     }
 }

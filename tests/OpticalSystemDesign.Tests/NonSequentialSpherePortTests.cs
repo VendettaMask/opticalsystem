@@ -101,16 +101,23 @@ public sealed class NonSequentialSpherePortTests
                 editor.SelectObjects([id]);
                 Tick();
                 Assert.Equal(new[] { 3, 4 }, app.NonSequential.CoincidentSphericalSheets(id));
-                CheckBox Option() => editor.OpenPropertyControls().OfType<CheckBox>()
-                    .Single(c => c.Name == "nsc-field-moveCoincidentSheets");
+                Window OpenMove()
+                {
+                    editor.OpenTransform("move", [id]); Tick();
+                    return Assert.Single(window.OwnedWindows);
+                }
+                var move = OpenMove();
+                CheckBox Option() => move.GetVisualDescendants().OfType<CheckBox>().Single(c => c.Name == "nsc-field-moveCoincidentSheets");
                 Assert.False(Option().IsChecked);
-                editor.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-objectX").Text = "0.01";
+                move.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-transform-delta-x").Text = "0.01";
                 Option().IsChecked = true;
-                editor.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply")
+                move.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "nsc-transform-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Tick();
                 Verify(.01);
+                move = OpenMove();
                 Assert.False(Option().IsChecked);
+                move.Close();
                 Assert.True(app.Documents.Undo());
                 Verify(0);
                 Assert.True(app.Documents.Redo());

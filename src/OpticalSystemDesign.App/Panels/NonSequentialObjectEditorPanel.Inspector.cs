@@ -23,7 +23,26 @@ public sealed partial class NonSequentialObjectEditorPanel
     {
         var content = new StackPanel { Spacing = 6 };
         foreach (var child in children) content.Children.Add(child);
-        if (content.Children.Count > 0) _parameters.Children.Add(PropertySection(key, title, content, expanded));
+        if (content.Children.Count == 0) return;
+        if (!expanded || key.StartsWith("bsdf-", StringComparison.Ordinal))
+        {
+            _parameters.Children.Add(PropertySection(key, title, content, expanded));
+            return;
+        }
+
+        content.Name = "nsc-section-" + key;
+        content.Spacing = 8;
+        var caption = new TextBlock { Name = "nsc-heading-" + key, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap };
+        UiLocalization.BindLanguage(caption, () => caption.Text = UiLocalization.Text(title));
+        var rule = new Border { Height = 1, VerticalAlignment = VerticalAlignment.Center };
+        rule.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Border);
+        Grid.SetColumn(rule, 1);
+        content.Children.Insert(0, new Grid
+        {
+            ColumnDefinitions = new("Auto,*"), ColumnSpacing = 12,
+            Margin = new Thickness(0, 4, 0, 2), Children = { caption, rule }
+        });
+        _parameters.Children.Add(content);
     }
 
     private void GroupObjectFields(int start, NonSequentialObjectParameters parameters)
@@ -32,7 +51,7 @@ public sealed partial class NonSequentialObjectEditorPanel
         var material = new List<Control>(); var sampling = new List<Control>();
         var detection = new List<Control>(); var geometry = new List<Control>(); var info = new List<Control>();
         var diffraction = new List<Control>(); var bulk = new List<Control>(); var coatings = new List<Control>();
-        var abg = new List<Control>(); var crystal = new List<Control>();
+        var scatter = new List<Control>(); var abg = new List<Control>(); var crystal = new List<Control>();
         foreach (var child in children)
         {
             var group = (child.Tag as string) switch
@@ -43,6 +62,8 @@ public sealed partial class NonSequentialObjectEditorPanel
                 "frontOnly" or "absorb" or "normalizeCoherent" or "psfWave" or "mirroring" => detection,
                 "spectralBins" or "spectralMin" or "spectralMax" => detection,
                 "mesh-info" => info,
+                "pixelInterpolation" or "polarReflective" or "polarizationComponent" or "angleXMin" or "angleXMax" or "angleYMin" or "angleYMax" => detection,
+                string key when key.StartsWith("scatter", StringComparison.Ordinal) || key.StartsWith("importance", StringComparison.Ordinal) => scatter,
                 string key when key.StartsWith("grating", StringComparison.Ordinal) => diffraction,
                 string key when key.StartsWith("abg", StringComparison.Ordinal) => abg,
                 string key when key.StartsWith("crystal", StringComparison.Ordinal) => crystal,
@@ -53,11 +74,12 @@ public sealed partial class NonSequentialObjectEditorPanel
             };
             group.Add(child);
         }
-        AddPropertyGroup("geometry", parameters is OpticalAssemblyParameters ? "组件处方"
+        AddPropertyGroup("geometry", parameters is DetectorRectangleParameters ? "探测面" : parameters is OpticalAssemblyParameters ? "组件处方"
             : parameters is NullObjectParameters ? "坐标参考" : "几何参数", geometry);
         AddPropertyGroup("material", "材料与交互", material);
         AddPropertyGroup("crystal", "双折射", crystal);
         AddPropertyGroup("diffraction", "衍射光栅", diffraction);
+        AddPropertyGroup("scatter-model", "散射与采样", scatter);
         AddPropertyGroup("abg", "ABg 反射散射", abg);
         AddPropertyGroup("bulk", "角度体散射", bulk);
         AddPropertyGroup("ideal-coatings", "逐面理想膜", coatings);

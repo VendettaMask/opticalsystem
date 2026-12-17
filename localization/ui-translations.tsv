@@ -1782,3 +1782,358 @@ SHA-256 {0}	SHA-256 {0}	SHA-256 {0}
 可变光圈需要有足够安装空间的组间独立光阑。	An iris requires a separate stop between groups with enough mounting space.	可変絞りにはレンズ群間の独立した絞りと十分な取り付けスペースが必要です。
 光阑压圈	Aperture retainer	絞り押さえ環
 筒肩定位光阑片	Shoulder-mounted aperture plate	鏡筒段部固定絞り板
+PST 与光路贡献	PST & contributions	PST と光路寄与
+STAR 光线数据库	STAR ray database	STAR 光線データベース
+{0}    θ {1}°  φ {2}°    {3}  {4} – {5} W/m²    {6}  {7}	{0}    θ {1}°  φ {2}°    {3}  {4} – {5} W/m²    {6}  {7}	{0}    θ {1}°  φ {2}°    {3}  {4} – {5} W/m²    {6}  {7}
+{0}   ·   {1}  {2}   ·   {3}  {4} mm   ·   {5}{6}{7}  {8} / {9}     {10}  {11}     {12}  {13}{14}	{0}   ·   {1}  {2}   ·   {3}  {4} mm   ·   {5}{6}{7}  {8} / {9}     {10}  {11}     {12}  {13}{14}	{0}   ·   {1}  {2}   ·   {3}  {4} mm   ·   {5}{6}{7}  {8} / {9}     {10}  {11}     {12}  {13}{14}
+{0} · 分支数 {1} · {2} · {3}	{0} · Branches {1} · {2} · {3}	{0} · 分岐数 {1} · {2} · {3}
+{0} 条分支 · 未保存追迹统计 · {1}	{0} branches · Trace statistics not saved · {1}	{0} 分岐 · 追跡統計は未保存 · {1}
+{0}{1}  {2}   ·   {3}  {4} mm	{0}{1}  {2}   ·   {3}  {4} mm	{0}{1}  {2}   ·   {3}  {4} mm
+θ {0}°   φ {1}°     PST {2}     {3}  {4}     {5}  {6}{7}{8}	θ {0}°   φ {1}°     PST {2}     {3}  {4}     {5}  {6}{7}{8}	θ {0}°   φ {1}°     PST {2}     {3}  {4}     {5}  {6}{7}{8}
+θ 相对光轴，φ 从 +X 向 +Y。起止角相同可计算单个位置。	θ from the axis, φ from +X toward +Y. Set equal start and end angles for a single position.	θ は光軸から、φ は +X から +Y 方向。単一位置では開始角と終了角を同じにします。
+与当前场景一致	Matches the current scene	現在のシーンと一致
+中心 (mm)	Center (mm)	中心 (mm)
+仅应用已修改的字段。	Only modified fields are applied.	変更した項目のみ適用します。
+仅显示该分支的入射功率、探测贡献及非零像元。相位对照读数用于复核舍入差异，不计入能量收支或优化。	Only this branch’s incident power, detector contribution and nonzero pixels are shown. Phase-based readings help check rounding differences and are excluded from energy accounting and optimization.	この分岐の入射パワー、検出器への寄与、ゼロ以外の画素だけを表示します。位相比較値は丸め誤差の確認用で、エネルギー収支や最適化には使用しません。
+仅沿勾选轴移动，目标对象保持不动。	Move along the selected axes only. The target stays fixed.	選択した軸に沿って移動します。対象物は固定されます。
+位移量 (mm)	Displacement (mm)	移動量 (mm)
+使用测试图	Use test pattern	テスト画像を使用
+倾角 (°)	Tilt (°)	傾き (°)
+像面与联合成像	Detector & composite	像面と合成像
+光机与杂散光	Optomechanics & stray light	光機構と迷光
+光机与杂散光（实验室）	Optomechanics & stray light (Lab)	光機構と迷光（ラボ）
+光机剖面	Assembly section	光機構断面
+光段 {0}	Segment {0}	光線区間 {0}
+光谱	Spectrum	スペクトル
+光阑片厚度 (mm)	Stop thickness (mm)	絞り板厚 (mm)
+全局坐标 (mm)	Global coordinates (mm)	グローバル座標 (mm)
+全部已保存路径	All saved paths	すべての保存済み光路
+共 {0} 行 · 追迹 {1} 次 · 未支持 {2} 行 · 已阻断 {3} 行	Rows {0} · Traces {1} · Unsupported {2} · Blocked {3}	全 {0} 行 · 追跡 {1} 回 · 未対応 {2} 行 · 前提未達 {3} 行
+分支 {0} · {1} nm · 光段数 {2}	Branch {0} · {1} nm · Segments {2}	分岐 {0} · {1} nm · 光線区間数 {2}
+副本安装边 (mm)	Mounting land on copy (mm)	複製の取付しろ (mm)
+功率对照	Power comparison	パワー比較
+单边配合间隙 (mm)	Radial fit clearance (mm)	片側すきま (mm)
+压圈最小厚度 (mm)	Min. retainer thickness (mm)	押さえ環の最小厚さ (mm)
+原始评价函数	Original merit function	元の評価関数
+原始评价函数（只读）	Original merit function (read-only)	元の評価関数（読み取り専用）
+参考图按 sRGB 解码并映射到整个探测面。辐照度按白点线性叠加，结果仅作曝光预览。	The sRGB reference fills the detector. Irradiance is added in linear light relative to white for an exposure preview.	sRGB 参照画像を検出面全体に割り当て、白レベルを基準に線形加算して露出をプレビューします。
+发射参数	Emission settings	放射設定
+叠加全部外界光	Add all external light	外光全体を加算
+同步平移重合球面	Move coincident spherical surfaces	一致する球面も平行移動
+在三维模型中显示	Show in 3D model	3D モデルに表示
+在无独立光阑的组间增设挡光环	Add baffles in open group gaps	独立絞りのない群間に遮光環を追加
+场景已改变。请重新打开原始评价函数。	The scene has changed. Reopen the original merit function.	シーンが変更されました。元の評価関数を開き直してください。
+场景已更改，请重新打开操作窗口。	The scene changed. Reopen this dialog.	シーンが変更されました。このダイアログを開き直してください。
+坐标系	Coordinate system	座標系
+基准壁厚 (mm)	Barrel wall (mm)	鏡筒肉厚 (mm)
+基准对象	Anchor object	基準オブジェクト
+对照减物理 (W)	Reading minus physical (W)	比較値と物理値の差 (W)
+对象编号	Object number	オブジェクト番号
+对齐…	Align…	整列…
+对齐方式	Alignment	整列方法
+导入像面参考图	Load reference image	参照画像を読み込む
+峰值附近加密扫描	Refine around peak	ピーク周辺を細かく走査
+已求值	Evaluated	計算済み
+已选 {0} 个对象 · 基准对象 {1}	{0} objects selected · Anchor object {1}	{0} 個を選択中 · 基準オブジェクト {1}
+已阻断	Blocked	前提未達
+开始扫描	Start scan	走査開始
+探测贡献	Detector contribution	検出器への寄与
+散射与采样	Scattering and sampling	散乱とサンプリング
+数据库已过期	Database out of date	データベースは最新ではありません
+方向向量	Direction vector	方向ベクトル
+方向向量不能为零。	The direction vector must be nonzero.	方向ベクトルをゼロにすることはできません。
+旋转…	Rotate…	回転…
+旋转中心	Rotation center	回転中心
+旋转角度 (°)	Rotation angle (°)	回転角 (°)
+旋转轴	Rotation axis	回転軸
+无膜对照（仅本次副本）	Uncoated copy for comparison	無膜で比較（複製のみ）
+显示像面与完整光路	Show detector and full ray paths	像面と光路全体を表示
+最小单片边厚 (mm)	Min. lens edge (mm)	最小コバ厚 (mm)
+最小隔圈实体厚度 (mm)	Min. spacer web (mm)	最小スペーサー厚 (mm)
+有效半视场 (°)	Half field (°)	有効半画角 (°)
+未支持	Unsupported	未対応
+机械光阑	Stops	機械絞り
+机械零件	Mechanical parts	機械部品
+杂散光溯源	Stray light sources	迷光の発生源
+查看来源光路	Inspect paths	光路を確認
+步长 θ (°)	Step θ (°)	刻み θ (°)
+每方向光线数	Rays per direction	方向ごとの光線数
+每边像素数	Pixels per side	一辺の画素数
+没有可选的目标对象。	No target object is available.	選択できる対象オブジェクトがありません。
+法向辐照度 (W/m²)	Normal irradiance (W/m²)	法線放射照度 (W/m²)
+波长 {0} · 像元 {1}	Wavelength {0} · Pixel {1}	波長 {0} · 画素 {1}
+漫反射率 (0–1)	Diffuse reflectance (0–1)	拡散反射率 (0–1)
+物理功率 (W)	Physical power (W)	物理パワー (W)
+生成光机结构	Build housing	鏡筒を生成
+用当前场景计算原件中的评价行。仅查看结果，不执行优化或 LightningTrace。	Evaluate the original operands against the current scene. This read-only view does not run optimization or LightningTrace.	現在のシーンで元の評価行を計算します。結果の表示専用で、最適化や LightningTrace は実行しません。
+白点 (W/m²)	White level (W/m²)	白レベル (W/m²)
+目标位置 (mm)	Target position (mm)	目標位置 (mm)
+目标值	Target	目標値
+目标对象	Target object	対象オブジェクト
+相位对照读数 (W)	Phase-based reading (W)	位相比較値 (W)
+相对截断阈值	Relative cutoff	相対打ち切り値
+移动…	Move…	移動…
+移动方式	Move mode	移動方法
+等分方位数	Azimuth divisions	方位分割数
+筛选应用于分析会话的探测器和路径统计。三维布局和按编号读取的分支不受影响。	Filters apply to detector results and path statistics. Layout rays and branches opened by ID are unaffected.	フィルターは解析セッションの検出器と経路統計に適用されます。レイアウトと ID で読み出す分岐には影響しません。
+组间定位	Spacing	群間位置
+终止 θ (°)	End θ (°)	終了 θ (°)
+编辑位置与倾角	Edit position and tilt	位置と傾きを編集
+罩内挡光环数	Hood baffle count	フード内の遮光環数
+评价操作数	Operand	評価オペランド
+评价行号	Row	評価行
+评价计算失败	Evaluation failed	評価の計算に失敗しました
+请至少选择一个对齐轴。	Select at least one alignment axis.	整列軸を少なくとも 1 つ選択してください。
+读取分支功率	Read branch power	分岐パワーを読み取る
+读数位置	Reading	読取位置
+起始 θ (°)	Start θ (°)	開始 θ (°)
+起始 φ (°)	Start φ (°)	開始 φ (°)
+距离 (mm)	Distance (mm)	距離 (mm)
+选择对齐轴	Alignment axes	整列軸
+逐面核算	Surface data	面別計算
+通光余量 (mm)	Clear margin (mm)	有効径の余裕 (mm)
+遮光罩长 (mm)	Hood length (mm)	フード長 (mm)
+部分评价行未计算	Some operands could not be evaluated	未計算の評価行があります
+重估无光阑面的口径（仅副本）	Refit unmasked radii on copy	開口制限のない面を再計算（複製）
+镜片支承	Lens seats	レンズ支持
+阵列	Array	配列
+随球体平移的对象编号为 {0}	Objects that will move with the sphere are {0}	球とともに移動するオブジェクト番号は {0} です
+基本	General	基本
+探测面	Detector	検出面
+绘制	Drawing	描画
+移动对象	Move objects	オブジェクトの移動
+旋转对象	Rotate objects	オブジェクトの回転
+对齐对象	Align objects	オブジェクトの整列
+相对平移	Relative move	相対移動
+绝对定位	Absolute position	絶対位置
+沿向量移动	Along a vector	ベクトルに沿って移動
+全局坐标系	Global frame	グローバル座標系
+对象局部坐标系	Object frame	オブジェクト座標系
+所选对象原点	Selected object origin	選択オブジェクトの原点
+全局原点	Global origin	グローバル原点
+其他对象原点	Another object origin	他のオブジェクトの原点
+自定义坐标	Custom coordinates	座標を指定
+原点对齐	Align origins	原点を揃える
+方向对齐	Match orientation	向きを揃える
+原点与方向对齐	Align origins and orientation	原点と向きを揃える
+目标对象坐标系	Target frame	対象の座標系
+旋转轴必须是非零向量。	The rotation axis must be nonzero.	回転軸にはゼロ以外のベクトルを指定してください。
+自定义	Custom	カスタム
+对齐目标不能随所选对象移动。	The target cannot move with the selection.	選択したオブジェクトとともに移動する対象は指定できません。
+尺寸单位 mm · 双击支承或光阑行放大 · 滚轮缩放 · 拖动平移 · 双击图复位	Dimensions in mm · Double-click seat or stop to inspect · Wheel to zoom · Drag to pan · Double-click to reset	寸法単位 mm · 支持または絞り行をダブルクリックで拡大 · ホイールでズーム · ドラッグで移動 · ダブルクリックでリセット
+挡光环参考直达光线	Direct rays for baffle sizing	遮光環設計の直達光線
+挡光环仅按顺序光束定孔	Baffles sized from sequential rays only	順次光線のみで遮光環の開口を計算
+没有可增设挡光环的空闲组间位置。	No free gap for a baffle.	遮光環を追加できる群間位置がありません。
+机械光阑与挡光环	Aperture stops and baffles	機械絞りと遮光環
+机械光阑 (mm)	Stops (mm)	機械絞り (mm)
+安装方式	Mount	取付方式
+通光直径	Clear diameter	有効径
+孔缘 Z	Edge Z	開口端 Z
+片厚	Plate thickness	板厚
+径向余量	Radial margin	半径方向の余裕
+光阑片外径	Plate OD	絞り板外径
+前隔圈厚度	Front spacer	前スペーサー厚
+后隔圈厚度	Rear spacer	後スペーサー厚
+双击支承或光阑行放大 · 滚轮缩放 · 拖动平移 · 双击图复位	Double-click a mount or stop row to inspect · Wheel to zoom · Drag to pan · Double-click to reset	支持または絞りの行をダブルクリックで拡大 · ホイールでズーム · ドラッグで移動 · ダブルクリックでリセット
+罩内挡光环	Hood baffle	フード内の遮光環
+固定光阑片	Fixed aperture plate	固定絞り板
+组间挡光环	Intergroup baffle	群間遮光環
+镜面光阑	Lens surface stop	レンズ面絞り
+光阑参考面	Stop reference	絞り基準面
+一体式挡光环	Integral baffle	一体型遮光環
+一体式光阑	Integral stop	一体型絞り
+孔径光阑	Aperture stop	開口絞り
+处方遮光孔	Prescribed mask	設計遮光孔
+辅助挡光	Auxiliary baffle	補助遮光環
+隔圈夹持	Between spacers	スペーサーで挟持
+成像光束不完整，无法确定组间挡光环孔径。	The imaging bundle is incomplete. The baffle opening cannot be determined.	結像光束が不完全なため、群間遮光環の開口径を決定できません。
+未能为所有独立光阑确定支承位置。	Could not locate seats for all aperture plates.	独立絞りの支持位置を決定できません。
+装配计算书 JSON	Mount calculations JSON	組立計算書 JSON
+组间定位 (mm)	Group spacing (mm)	群間位置決め (mm)
+遮挡样本数	Blocked rays	遮光サンプル数
+筒孔直径	Bore diameter	鏡筒内径
+后续玻璃边厚	Glass edge after face	面の後のコバ厚
+接触面间距	Seat spacing	接触面間隔
+物侧退让	Front relief	物体側の逃げ
+像侧退让	Rear relief	像側の逃げ
+实体厚度	Web thickness	実体厚
+厚度余量	Web margin	厚み余裕
+成像光束不完整，无法确认全视场通光。	Missing imaging rays. Full field clearance is unverified.	結像光束が不足しており、全視野の通過を確認できません。
+没有可追迹的正权重波长。	No wavelength has positive weight.	正の重みを持つ波長がありません。
+自动选择装入方向	Automatic loading direction	挿入方向を自動選択
+物侧装入	Load from object side	物体側から挿入
+像侧装入	Load from image side	像側から挿入
+双向装入	Load from both ends	両側から挿入
+面号	Surface	面番号
+光束半径	Beam radius	光束半径
+原通光半径	Original clear R	元の有効半径
+副本通光半径	Copy clear R	複製の有効半径
+曲面截止半径	Cap radius	曲面の終端半径
+机械半径	Blank radius	機械半径
+轴上位置	Vertex Z	頂点 Z
+逐面核算 (mm)	Surface data (mm)	面別計算 (mm)
+追迹未完成，保留剖面。	Trace unavailable. Section retained.	追跡未完了。断面は保持されます。
+检测到遮挡，请检查支承和通光余量。	Clipping detected. Check seats and radial margin.	遮光を検出しました。支持位置と光束余裕を確認してください。
+镜筒与定位肩	Barrel and seat	鏡筒と位置決め肩
+顺序光线遮挡	Sequential rays clipped	遮られた順次光線
+光阑外	Outside stop	絞り外
+无有效光束的视场波长组合	Field/wavelength pairs without rays	光線のない画角と波長の組
+副本口径已重估	Copy apertures refit	複製の口径を再計算済み
+物侧	Object side	物体側
+像侧	Image side	像側
+自动镜筒要求有像面的纯折射镜头。	A refractive imaging lens is required.	屈折結像レンズが必要です。
+镜组前后外部介质不一致，无法确定独立镜片。	Front and rear media differ. Lens groups are ambiguous.	前後の媒質が異なり、レンズ群を特定できません。
+计算遮光罩前请指定有效半视场。	Specify a half field to size the hood.	フード計算には半画角が必要です。
+无法确定外光扫描角域，请输入有效半视场。	Enter a valid half field before scanning.	走査の前に有効な半画角を入力してください。
+平面安装边按完全吸收处理。	Flat mounting lands are fully absorbing.	平坦な取付しろは完全吸収として扱います。
+双向装入至少需要两组镜片。	Loading from both ends requires at least two groups.	両側からの挿入には 2 群以上が必要です。
+双击支承行放大 · 滚轮缩放 · 拖动平移 · 双击图复位	Double-click a seat to inspect · Scroll to zoom · Drag to pan · Double-click plot to fit	支持行をダブルクリックで拡大 · ホイールでズーム · ドラッグで移動 · 図をダブルクリックでリセット
+抽样直达光损失（每角 512 条）	Sampled direct loss (512 rays per angle)	直達光損失の推定（各角度 512 本）
+无参考光	No reference	基準光なし
+定位面	Seat	位置決め面
+最小内径 (mm)	Min. ID (mm)	最小内径 (mm)
+最大外径 (mm)	Max. OD (mm)	最大外径 (mm)
+装入顺序	Insertion order	挿入順序
+原外径 (mm)	Original OD (mm)	元の外径 (mm)
+副本外径 (mm)	Copy OD (mm)	複製の外径 (mm)
+边厚 (mm)	Edge (mm)	コバ厚 (mm)
+前接触 R / Z	Front R / Z	前面接触 R / Z
+后接触 R / Z	Rear R / Z	後面接触 R / Z
+径向定位	Centering	径方向の位置決め
+镜片支承 (mm)	Lens seats (mm)	レンズ支持 (mm)
+镜筒与后肩	Barrel + seat	鏡筒と後肩
+定位套	Sleeve	位置決めスリーブ
+筒孔	Bore	鏡筒内径
+从物侧装入，后肩定位，前压圈锁紧。橙点为名义接触位置，安装边仅影响副本。	Load from the front against the rear shoulder and secure with the front ring. Orange dots mark nominal contacts. Land is added on the copy only.	物体側から挿入し後肩に当て、前の押さえ環で固定します。橙色の点は公称接触位置です。取付しろは複製のみに適用します。
+镜筒后肩与像面冲突，请检查后工作距和压圈厚度。	The rear shoulder reaches the detector. Check the back clearance and ring thickness.	後肩が像面に達します。後方のすきまと押さえ環の厚さを確認してください。
+未找到可支承的实体镜片。	No solid lens was found for mounting.	支持できるレンズがありません。
+遮光罩法兰没有安装空间，请增加镜筒壁厚或减小半视场。	No room for the hood flange. Increase wall thickness or reduce the half field.	フードのフランジに取り付けしろがありません。肉厚を増やすか半画角を小さくしてください。
+白点须为正数。	Enter a positive white level.	白レベルには正の値を入力してください。
+壁厚 (mm)	Wall thickness (mm)	肉厚 (mm)
+参考图超过 2000 万像素。	The image exceeds 2000 × 10⁴ pixels.	画像が 2000 万画素を超えています。
+参考像面	Reference image	参照像面
+参数或工程已更改，请重新生成或扫描。	Inputs changed. Rebuild or scan again.	入力が変更されました。再生成または再走査してください。
+当前顺序镜头	Current sequential lens	現在の順次レンズ
+挡光环	Baffle	遮光環
+挡光环数	Baffle count	遮光環の数
+对数色阶范围	Log scale	対数表示範囲
+非序列工程 STAROPT	Non-sequential STAROPT	非順次プロジェクト STAROPT
+峰值 (W/m²)	Peak (W/m²)	ピーク (W/m²)
+隔圈	Spacer	スペーサー
+光机结构已生成，可调整参数或开始扫描。	Housing ready. Adjust settings or start a scan.	鏡筒を生成しました。設定を変更するか走査を開始してください。
+鬼像 (W)	Ghosts (W)	ゴースト (W)
+后压圈	Rear retainer	後部押さえ環
+机械 (W)	Mechanical (W)	機構由来 (W)
+机械结构 STL	Housing STL	鏡筒 STL
+截断 (W)	Truncated (W)	打ち切り (W)
+径向余量 (mm)	Radial allowance (mm)	半径方向の余裕 (mm)
+镜筒	Barrel	鏡筒
+朗伯散射	Lambertian scatter	ランバート散乱
+离轴角须在 0° 至 90° 之间（不含 90°），请检查方位角、辐照度和光线数。	Off-axis angles start at 0° and stop before 90° (90° excluded). Check azimuth, irradiance and rays.	軸外角は 0° から 90° まで（90° を除く）です。方位、放射照度、光線数を確認してください。
+理想镜面	Perfect mirror	完全鏡面
+联合成像	Composite	合成像
+联合图像 PNG	Composite PNG	合成画像 PNG
+零件	Part	部品
+路径功率与探测器收支不符。	Path power does not balance with detector power.	光路パワーと検出器の収支が一致しません。
+裸镜组	Lens only	レンズのみ
+裸镜组没有可导出的机械结构。	Lens-only mode has no housing to export.	レンズのみのため出力する鏡筒がありません。
+内径₁ (mm)	Bore ₁ (mm)	内径₁ (mm)
+内径₂ (mm)	Bore ₂ (mm)	内径₂ (mm)
+前压圈	Front retainer	前部押さえ環
+青色为机械附件与正常光路，橙色为探测器与杂散光。光路为选中方位的投影。	Teal shows fittings and primary paths. Orange shows the detector and stray paths. Rays are projected onto the selected meridian.	青緑は付属部品と正規光路、橙は検出器と迷光です。選択した方位に光路を投影します。
+请检查白点。	Check the white level.	白レベルを確認してください。
+请检查机械尺寸、半视场、反射率和像素数。	Check dimensions, half field, reflectance and pixels.	寸法、半画角、反射率、画素数を確認してください。
+请检查角度范围、方位数量、光线数、入射辐照度和截断阈值。	Check the angle range, azimuth count, ray count, irradiance and cutoff.	角度範囲、方位数、光線数、入射放射照度、打ち切り値を確認してください。
+请为非角度视场输入有效半视场。	Enter a half field angle for non-angular fields.	角度以外の視野指定では半画角を入力してください。
+请先完成扫描。	Complete a scan first.	先に走査を完了してください。
+入口直径	Entrance diameter	入射口径
+三片式示例	Triplet example	三枚玉の例
+扫描超过 4096 个方向，请增大步长。	More than 4096 directions. Increase the step.	4096 方向を超えています。刻みを大きくしてください。
+扫描数据 CSV	Scan CSV	走査データ CSV
+扫描图像超过内存预算，请减小像素数或方向数。	Scan images exceed the memory budget. Reduce pixels or directions.	走査画像がメモリ上限を超えます。画素数または方向数を減らしてください。
+扫描完成，已选中采样点中 PST 最大的位置。	Scan complete. The highest sampled PST is selected.	走査が完了しました。測定点のうち PST が最大の位置を選択しました。
+视场外或旁路 (W)	Outside field or bypass (W)	視野外・迂回 (W)
+杂散光来源 CSV	Stray light sources CSV	迷光の発生源 CSV
+主要来源	Leading source	主な発生源
+其他机械件	Other components	その他の機構部品
+其他鬼像光路	Other ghost paths	その他のゴースト光路
+视场外直达光	Direct light outside the field	視野外の直達光
+旁路光	Bypass light	迂回光
+光路来源	Path origin	光路の起点
+杂散功率占比	Share of stray power	迷光パワー比率
+代表光线 (W)	Sample ray (W)	代表光線 (W)
+显示该组功率最大的到达光线	Showing the strongest ray in this group at the sensor	このグループで受光パワーが最大の光線を表示
+首个机械命中或光路类型	First part hit or path type	最初の機構部品または光路種別
+数量与种子必须是整数。	Counts and seed must be integers.	個数とシードは整数で指定してください。
+探测器命中坐标超出像面。	Detector hit outside the image plane.	検出位置が像面の範囲外です。
+图片无法解码。	Cannot decode the image.	画像をデコードできません。
+外部平行光扫描	Collimated beam scan	外部平行光走査
+外界光分布（对数）	External light (log)	外光分布（対数）
+外径₁ (mm)	Outer Ø₁ (mm)	外径₁ (mm)
+外径₂ (mm)	Outer Ø₂ (mm)	外径₂ (mm)
+完全吸收	Perfect absorber	完全吸収
+未采到杂散光，请增加光线数并检查截断功率。	No stray hits sampled. Increase rays and check truncated power.	迷光の検出なし。光線数を増やし、打ち切りパワーを確認してください。
+无隔圈空间，已跳过的间隔起始面	No spacer clearance after	スペーサーを配置できない面
+像面数据 CSV	Detector CSV	像面データ CSV
+像面与镜组机械包络重叠。	The sensor overlaps the assembly envelope.	像面とレンズの機械包絡が重なっています。
+压圈宽度 (mm)	Retainer width (mm)	押さえ環幅 (mm)
+已扫描方向	Directions scanned	走査済み方向
+预览满码像素	Clipped preview pixels	プレビュー飽和画素
+杂散光 (W)	Stray power (W)	迷光 (W)
+杂散命中数	Stray hits	迷光検出数
+遮光罩	Hood	フード
+正常光路 (W)	Primary (W)	正規光路 (W)
+正在构建独立光机场景…	Building a separate assembly…	独立した光機構を構築中…
+自动镜筒要求镜片和像面共轴。	Automatic housing requires coaxial lenses and sensor.	自動鏡筒はレンズと像面が同軸の場合に対応します。
+自动镜筒与遮光罩	Barrel and hood	鏡筒とフード
+追迹结果与当前场景或材料不一致，请重新追迹后再对照。	The trace does not match the current scene or materials. Trace again before comparing power.	追跡結果が現在のシーンまたは材料と一致しません。再追跡してからパワーを比較してください。
+同一光线数据库不能混用不同的分光模式。	A ray database cannot contain different splitting modes.	同じ光線データベース内で異なる分岐モードを混在させることはできません。
+正在读取分支功率…	Reading branch power…	分岐パワーを読み取り中…
+选择光线或输入分支 ID，读取确定性、无分裂的非相干偏振光路。	Select a ray or enter a branch ID for a deterministic, unsplit, incoherent polarized path.	光線を選択するか分岐 ID を入力します。分割のない決定論的な非コヒーレント偏光経路が対象です。
+功率对照需要偏振追迹和非相干探测。	Power comparison requires polarized tracing and incoherent detection.	パワー比較には偏光追跡と非コヒーレント検出が必要です。
+功率对照不支持随机选支或未知的分光模式。	Power comparison is unavailable for stochastic or unknown splitting modes.	確率的な分岐または不明な分割モードではパワー比較を使用できません。
+光线数据库与当前场景不一致，请重新追迹后再对照。	The ray database does not match the current scene. Trace again before comparing.	光線データベースが現在のシーンと一致しません。再追跡してから比較してください。
+光线数据库中没有该分支。	This branch is absent from the ray database.	光線データベースにこの分岐はありません。
+末段必须到达非 PSF 的吸收型探测器。	The last segment must reach an absorbing detector without PSF recording.	最終区間は PSF 記録のない吸収型検出器に到達する必要があります。
+仅支持无分裂且到达吸收型探测器的完整路径。	Only complete, unsplit paths ending at an absorbing detector are supported.	吸収型検出器に到達する分割のない完全な経路のみ対応しています。
+光段缺少有效的入射场、物距、波长或功率。	A segment has invalid incident field, distance, wavelength or power data.	光線区間の入射場、距離、波長またはパワーが無効です。
+传播相位无效。	The propagation phase is invalid.	伝搬位相が無効です。
+功率对照仅支持普通折射与镜面反射，不支持散射、分光元件或复合界面。	Power comparison supports ordinary refraction and specular reflection only. Scattering, beam splitters and compound interfaces are unsupported.	パワー比較は通常の屈折と鏡面反射のみに対応しています。散乱、ビームスプリッター、複合界面は対象外です。
+探测器与追迹结果不匹配。	The detector does not match the trace results.	検出器と追跡結果が一致しません。
+单独移动球体可能使开口错位。勾选后，重合球面仅随本次平移。	Moving the sphere alone can misalign its ports. Select to move matching surfaces with it for this edit only.	球だけを動かすと開口がずれる場合があります。選択すると今回の移動に限り、一致する球面も移動します。
+联动平移时请保持球体半径和参考对象不变。	Keep the radius and reference object unchanged when moving surfaces together.	一緒に平行移動するときは球の半径と参照オブジェクトを変更しないでください。
+没有可联动的重合球面。	There are no coincident spherical surfaces to move.	一緒に移動できる一致した球面がありません。
+正在计算原始评价函数…	Evaluating the original merit function…	元の評価関数を計算中…
+默认评价函数标记	Default merit function marker	既定の評価関数マーカー
+尚未实现 LightningTrace，后续探测器读数不可用。	LightningTrace is not supported. Subsequent detector readings are unavailable.	LightningTrace は未対応のため、以降の検出器の値は取得できません。
+该行参数不在支持的整数范围内。	The row parameters are outside the supported integer range.	この行のパラメーターは対応する整数範囲外です。
+清空本次评价的全部探测器。	All detectors were cleared for this evaluation.	今回の評価用にすべての検出器をクリアしました。
+须先以 NSDD 清空全部探测器，暂不支持多次追迹累加。	Clear all detectors with NSDD first. Accumulation across traces is unavailable.	先に NSDD ですべての検出器をクリアしてください。複数回の追跡の累積には対応していません。
+目前支持单组、关闭分束、散射和偏振的普通追迹。	Only standard tracing of one group is supported, with splitting, scattering and polarization disabled.	単一グループで分岐、散乱、偏光を無効にした通常追跡に対応しています。
+当前对象 {0} 不是启用的光源。	Object {0} is not an enabled source.	オブジェクト {0} は有効な光源ではありません。
+没有可发射的分析光线。	No analysis rays are available for emission.	放射可能な解析光線がありません。
+光源 全部，{0} 条分析光线。IgEr={1}，追迹失败时停止求值。	All sources, {0} analysis rays. IgEr={1}. Evaluation stops if tracing fails.	全光源、解析光線 {0} 本。IgEr={1}。追跡が失敗すると評価を停止します。
+光源 {0}，{1} 条分析光线。IgEr={2}，追迹失败时停止求值。	Source {0}, {1} analysis rays. IgEr={2}. Evaluation stops if tracing fails.	光源 {0}、解析光線 {1} 本。IgEr={2}。追跡が失敗すると評価を停止します。
+支持全部清空、位置或角度总通量，以及矩形探测器像元的 RMS 半径。	Supported operations include clearing all detectors, spatial or angular total flux, and RMS radius from rectangular detector pixels.	全検出器のクリア、位置または角度の全光束、矩形検出器の画素から求めた RMS 半径に対応しています。
+此前没有成功的探测器追迹。	No prior detector trace succeeded.	有効な検出器の追跡結果がありません。
+当前对象 {0} 没有可用的矩形探测器结果。	Object {0} has no available rectangular detector result.	オブジェクト {0} に使用可能な矩形検出器の結果がありません。
+依赖的第 {0} 行没有可用数值。	Required row {0} has no available value.	参照先の {0} 行目に使用可能な値がありません。
+第 {0} 行下限约束。	Lower bound for row {0}.	{0} 行目の下限制約です。
+第 {0} 行无有限倒数。	Row {0} has no finite reciprocal.	{0} 行目の逆数は有限値ではありません。
+第 {0} 行的倒数。	Reciprocal of row {0}.	{0} 行目の逆数です。
+当前对象 {0} 不是旋转自由曲面。	Object {0} is not a rotational freeform surface.	オブジェクト {0} は回転自由曲面ではありません。
+对象 {0}，约束前 {1}，模式 {2}。	Object {0}, unconstrained value {1}, mode {2}.	オブジェクト {0}、制約前の値 {1}、モード {2}。
+尚未实现该操作数或参数组合。	This operand or parameter combination is not supported.	このオペランドまたはパラメーターの組み合わせには対応していません。
+探测器没有角度数据。	No angular data is available for this detector.	検出器に角度データがありません。
+探测器缺少该波段的光度换算信息。	The detector lacks photometric conversion data for this band.	検出器にこの波長帯の測光量への変換情報がありません。
+有光通量的像元缺少有效立体角。	A pixel receiving flux has no valid solid angle.	光束を受けた画素の立体角が無効です。
+角度域总通量。	Total angular flux.	角度領域の全光束です。
+位置域总通量。	Total spatial flux.	位置領域の全光束です。
+无有效入射通量，无法计算质心和半径。	The centroid and radius require valid incident flux.	有効な入射光束がないため、重心と半径を計算できません。
+按单位立体角通量加权的像元角度 RMS 半径。	Angular RMS radius weighted by flux per unit solid angle.	単位立体角当たりの光束で重み付けした画素の角度 RMS 半径です。
+按像元通量加权的位置 RMS 半径。	Spatial RMS radius weighted by pixel flux.	画素の光束で重み付けした位置 RMS 半径です。
+移动	Move	移動
+局部轴	Local axes	ローカル軸
+拖动箭头沿轴移动对象。正对视线的轴可上下拖动。按 Esc 取消。	Drag an arrow to move along its axis. Drag up or down for an end-on axis. Press Esc to cancel.	矢印をドラッグして軸に沿って移動します。視線に平行な軸は上下にドラッグします。Esc でキャンセルします。
+拖动圆环绕轴旋转对象。按 Esc 取消。	Drag a ring to rotate about its axis. Press Esc to cancel.	リングをドラッグして軸の周りに回転します。Esc でキャンセルします。
+使用基准对象的局部坐标轴，关闭时使用全局坐标轴。	Use the anchor object's local axes. Turn off to use global axes.	基準オブジェクトのローカル軸を使います。オフにするとグローバル軸を使います。

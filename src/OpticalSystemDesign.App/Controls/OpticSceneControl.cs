@@ -213,6 +213,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
     public OpticSceneControl()
     {
         ThemeDrawingSurface.Track(this);
+        SizeChanged += (_, _) => { if (_handles is not null || _handleCamera is not null) ResetHandleProjection(resetCamera: true); };
         Focusable = true;
         InteractiveCanvasFocus.Attach(this);
         ClipToBounds = true;
@@ -277,6 +278,9 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         set
         {
             if (ReferenceEquals(_scene, value)) return;
+            ResetHandleProjection();
+            _pendingPreview = null;
+            PendingHandleRevision = null;
             _scene = value;
             ClearObjectPicking();
             InvalidateVisual();
@@ -480,6 +484,12 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
+        if (_handleDrag is not null)
+        {
+            if (e.Key == Key.Escape) CancelHandleDrag();
+            e.Handled = true;
+            return;
+        }
         if (!InteractiveCanvasKeyboard.TryGetCommand(e.Key, out var command))
         {
             return;
@@ -543,6 +553,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
 
     public void FitView()
     {
+        ResetHandleProjection(resetCamera: true);
         _objectFitScene = null;
         _sequentialFitScene = null;
         _viewport.Reset();
@@ -551,6 +562,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
 
     public void SetViewPreset(OpticSceneViewPreset preset)
     {
+        ResetHandleProjection(resetCamera: true);
         _objectFitScene = null;
         _sequentialFitScene = null;
         (_yaw, _pitch) = PresetAngles(preset);
@@ -573,7 +585,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
-        if (_dragging) return;
+        if (_dragging || _handleDrag is not null || _pendingPreview is not null) return;
         var point = e.GetCurrentPoint(this);
         _dragButton = point.Properties.PointerUpdateKind switch
         {
@@ -585,6 +597,8 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         if (_dragButton == MouseButton.None) return;
 
         Focus();
+        if (_dragButton == MouseButton.Left && BeginHandleDrag(e, point.Position)) return;
+        SetHover(-1);
         _dragging = true;
         _rotating = ViewMode == OpticSceneViewMode.ThreeDimensional && _dragButton == MouseButton.Left
             && !PanWithLeftButton
@@ -599,8 +613,15 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
+        if (_handleDrag is { } handle)
+        {
+            if (e.Pointer == handle.Pointer) UpdateHandleDrag(handle, e.GetPosition(this));
+            e.Handled = true;
+            return;
+        }
         if (!_dragging)
         {
+            if (Handles.Count > 0) SetHover(HandleAt(e.GetPosition(this))?.Index ?? -1);
             return;
         }
 
@@ -626,6 +647,12 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
+        if (_handleDrag is { } handle && handle.Pointer == e.Pointer && e.InitialPressMouseButton == MouseButton.Left)
+        {
+            FinishHandleDrag(handle, e.GetPosition(this));
+            e.Handled = true;
+            return;
+        }
         if (!_dragging || e.InitialPressMouseButton != _dragButton)
         {
             return;
@@ -644,12 +671,14 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
     protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
     {
         _dragging = false;
+        if (_handleDrag?.Pointer == e.Pointer) CancelHandleDrag();
         base.OnPointerCaptureLost(e);
     }
 
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
     {
         base.OnPointerWheelChanged(e);
+        if (_handleDrag is not null) { e.Handled = true; return; }
         _viewport.ZoomAt(Math.Pow(1.15, e.Delta.Y), e.GetPosition(this), Bounds.Size);
         InvalidateVisual();
         e.Handled = true;
@@ -968,7 +997,11 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         var scale = 0.88 * Math.Min(width / Math.Max(1, projectedWidth), height / Math.Max(1, projectedHeight));
         var zCenter = zMin + (zSpan / 2.0);
 
-        if (sharedFit is not null)
+        if (FitObjectBounds && _handleCamera is { } saved && saved.Size == Bounds.Size)
+        {
+            (xCenter, yCenter, zCenter, scale) = (saved.X, saved.Y, saved.Z, saved.Scale);
+        }
+        else if (sharedFit is not null)
         {
             xCenter = sharedFit.Center.X;
             yCenter = sharedFit.Center.Y;
@@ -1022,12 +1055,31 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         var solidModelStyle = VisualStyle == OpticSceneVisualStyle.SolidModel;
         var opaqueModel = solidModelStyle && RenderMode == OpticSceneRenderMode.Solid;
 
+        void HandlesOverlay()
+        {
+            if (_handles is not null && !_renderSceneForExport)
+                DrawHandles(context, Project, new(xCenter, yCenter, zCenter, scale, Bounds.Size));
+        }
+
+        if (!_renderSceneForExport && (_handleDrag?.Preview ?? _pendingPreview) is { } preview)
+        {
+            Point Moving(Layout3DPoint point) => Project(preview.Transform(point));
+            DrawRetainedMesh(context, scene, Project, Depth, preview.FixedMesh);
+            DrawRetainedMesh(context, scene, Moving, p => Depth(preview.Transform(p)), preview.MovingMesh);
+            DrawLocalFrames3D(context, preview.FixedObjects, Project);
+            DrawLocalFrames3D(context, preview.MovingObjects, Moving);
+            DrawOrientationGizmo(context);
+            if (ShowScaleBar) DrawScaleBar(context, scale * _viewport.Zoom, solidModelStyle);
+            HandlesOverlay();
+            return;
+        }
         if (!_renderSceneForExport && DrawRetainedMesh(context, scene, Project, Depth))
         {
             if (!solidModelStyle) DrawObjectTarget(context, Project(new(0, 0, scene.ZMin)));
             DrawLocalFrames3D(context, scene.Surfaces, Project);
             if (drawDecorations) DrawOrientationGizmo(context);
             if (ShowScaleBar && drawDecorations) DrawScaleBar(context, scale * _viewport.Zoom, solidModelStyle);
+            HandlesOverlay();
             return;
         }
 
@@ -1142,6 +1194,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         {
             DrawScaleBar(context, scale * _viewport.Zoom, solidModelStyle);
         }
+        HandlesOverlay();
     }
 
     private void Draw3DNonSequentialObjects(

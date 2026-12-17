@@ -106,6 +106,7 @@ public sealed class NonSequentialWorkspacePresentationTests
                 window.KeyPress(Key.Enter, RawInputModifiers.Alt, PhysicalKey.Enter, null);
                 window.KeyRelease(Key.Enter, RawInputModifiers.Alt, PhysicalKey.Enter, null); Tick();
                 var fromKeyboard = Assert.Single(window.OwnedWindows);
+                panel.SelectPropertyTab("basic"); Tick();
                 Assert.True(Field<TextBox>("field-objectName").Focus()); Tick();
                 fromKeyboard.KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null); Tick();
                 Assert.Empty(window.OwnedWindows);
@@ -140,8 +141,8 @@ public sealed class NonSequentialWorkspacePresentationTests
                 Assert.Same(floating, Inspect(selectedItem.ContextMenu!));
                 Assert.Equal(2, panel.SelectedObjectIds.Count);
                 Assert.False(Field<Button>("copy").IsEnabled);
-                Field<TextBox>("batch-y").Text = "32";
-                Click("revert"); Assert.Equal("0", Field<TextBox>("batch-y").Text);
+                Field<CheckBox>("batch-visible").IsChecked = false;
+                Click("revert"); Assert.True(Field<CheckBox>("batch-visible").IsChecked);
                 Assert.Equal(revision, app.Events.Revision);
                 panel.SelectObjects([lens]); Tick();
                 var workspace = Field<Grid>("workspace");
@@ -149,12 +150,13 @@ public sealed class NonSequentialWorkspacePresentationTests
                 floating.Width = 740;
                 window.Width = 940; window.Height = 650; Tick();
                 Assert.True(Bounds(Field<OpticSceneControl>("model")).Height > 400);
-                Assert.True(Bounds(Field<Expander>("section-placement")).Left > Bounds(Field<StackPanel>("common-fields")).Right);
+                Assert.True(Field<Avalonia.Controls.Primitives.ToggleButton>("tab-geometry").IsChecked);
+                panel.SelectPropertyTab("basic"); Tick();
                 Capture(panel, "compact");
                 Field<TextBox>("field-objectName").Text = "unsaved";
                 floating.Width = 400; window.Width = 1480; window.Height = 860; Tick();
                 Assert.Equal("unsaved", Field<TextBox>("field-objectName").Text);
-                Assert.True(Bounds(Field<Expander>("section-placement")).Top > Bounds(Field<StackPanel>("common-fields")).Bottom);
+                Assert.True(Field<StackPanel>("common-fields").IsEffectivelyVisible);
                 floating.Close(); Tick();
                 Assert.Empty(window.OwnedWindows);
                 panel.ShowObjectTable(true); Tick();
@@ -166,11 +168,17 @@ public sealed class NonSequentialWorkspacePresentationTests
                 Assert.Equal(revision, app.Events.Revision);
 
                 const string fullValue = "17.699314890123";
-                Field<TextBox>("field-objectX").Text = fullValue;
-                Click("apply");
-                panel.ShowObjectTable(true); Tick();
+                Assert.DoesNotContain(floating.GetVisualDescendants().OfType<TextBox>(), t => t.Name == "nsc-field-objectX");
                 var table = panel.GetVisualDescendants().OfType<DataGrid>().Single();
-                var x = table.Columns[5];
+                var x = table.Columns[4];
+                Field<TextBox>("field-objectName").Text = "Pending name";
+                table.CurrentColumn = x; table.Focus(); Tick();
+                Assert.True(table.BeginEdit()); Tick();
+                Assert.IsType<TextBox>(x.GetCellContent(table.SelectedItem!)).Text = fullValue;
+                Assert.True(table.CommitEdit()); Tick();
+                Assert.Equal("Pending name", Field<TextBox>("field-objectName").Text);
+                Capture(panel, "object-table");
+                Capture(floating, "lens");
                 var selected = Assert.Single(table.SelectedItems.Cast<object>());
                 Assert.Equal("17.699315", Assert.IsType<TextBlock>(x.GetCellContent(selected)).Text);
                 table.CurrentColumn = x; table.Focus(); Tick();
@@ -189,7 +197,74 @@ public sealed class NonSequentialWorkspacePresentationTests
         }, CancellationToken.None);
     }
 
-    private static void Capture(Control panel, string name)
+    [Fact]
+    public async Task ObjectPagesAndTransformCommandsFollowTheOpenDocument()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
+        await session.Dispatch(async () =>
+        {
+            using var app = WorkbenchApplication.Create();
+            app.Modes.SwitchTo(Dto.OpticalWorkbenchMode.NonSequential);
+            if (Environment.GetEnvironmentVariable("OPTICAL_NSC_INSPECT_PROJECT") is { Length: > 0 } path)
+                await app.Documents.OpenAsync(path);
+            else
+            {
+                app.NonSequential.AddObject(Dto.NonSequentialObjectKind.SourceFile);
+                app.NonSequential.AddObject(Dto.NonSequentialObjectKind.StandardLens);
+                app.NonSequential.AddObject(Dto.NonSequentialObjectKind.DetectorRectangle);
+            }
+            var rows = app.NonSequential.GetDocument().Objects;
+            var identity = app.NonSequential.GetDesignSceneIdentity();
+            using var panel = new NonSequentialObjectEditorPanel(app.NonSequential, app.Events);
+            var owner = new Window { Width = 1630, Height = 860, Content = panel };
+            void Tick()
+            {
+                Dispatcher.UIThread.RunJobs(); owner.UpdateLayout();
+                foreach (var child in owner.OwnedWindows) child.UpdateLayout();
+                AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            }
+            try
+            {
+                owner.Show(); panel.ShowObjectTable(true); Tick();
+                var source = rows.Last(r => r.Kind == Dto.NonSequentialObjectKind.SourceFile);
+                var lens = rows.First(r => r.Kind == Dto.NonSequentialObjectKind.StandardLens);
+                var detector = rows.First(r => r.Kind == Dto.NonSequentialObjectKind.DetectorRectangle);
+                foreach (var (item, page) in new[] { (source, "source"), (lens, "geometry"), (detector, "detector") })
+                {
+                    panel.SelectObjects([item.Id]); Tick();
+                    var properties = panel.OpenObjectProperties()!;
+                    Tick();
+                    Capture(properties, "project-" + page);
+                    if (item == source) Capture(panel, "project-table");
+                    var tabs = NonSequentialPropertiesTestExtensions.Tabs(properties);
+                    Assert.True(tabs.Single(t => t.IsChecked == true).Name == "nsc-tab-" + (item == source ? "source" : "geometry"));
+                    Assert.DoesNotContain(properties.GetVisualDescendants().OfType<TextBox>(), box => box.Name is "nsc-field-objectX" or "nsc-field-objectTiltY");
+                    panel.SelectPropertyTab("basic");
+                    Assert.Equal(item.Name, properties.GetVisualDescendants().OfType<TextBox>().Single(t => t.Name == "nsc-field-objectName").Text);
+                    properties.Close(); Tick();
+                }
+                Assert.Equal(identity, app.NonSequential.GetDesignSceneIdentity());
+                panel.SelectObjects([source.Id, lens.Id]); Tick();
+                var before = app.NonSequential.GetWorldOrigin(source.Id);
+                var grid = panel.GetVisualDescendants().OfType<DataGrid>().Single();
+                var cell = grid.Columns[3].GetCellContent(grid.SelectedItems[0]!)!;
+                var point = cell.TranslatePoint(new Point(5, 6), owner)!.Value;
+                owner.MouseMove(point); owner.MouseDown(point, MouseButton.Right); owner.MouseUp(point, MouseButton.Right); Tick();
+                var command = panel.ObjectMenu.Items.OfType<MenuItem>().Single(m => m.Name == "nsc-move");
+                command.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent)); panel.ObjectMenu.Close(); Tick();
+                var move = Assert.Single(owner.OwnedWindows);
+                move.GetVisualDescendants().OfType<TextBox>().Single(t => t.Name == "nsc-transform-delta-x").Text = "0.125";
+                move.GetVisualDescendants().OfType<Button>().Single(t => t.Name == "nsc-transform-apply")
+                    .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick();
+                Assert.Equal(before.X + 0.125, app.NonSequential.GetWorldOrigin(source.Id).X, 10);
+                Assert.True(app.Documents.Undo()); Tick();
+                Assert.Equal(identity, app.NonSequential.GetDesignSceneIdentity());
+            }
+            finally { owner.Close(); }
+        }, CancellationToken.None);
+    }
+
+    internal static void Capture(Control panel, string name)
     {
         if (Environment.GetEnvironmentVariable("OPTICAL_NSC_PICTURE_EVIDENCE") is not { } folder) return;
         Directory.CreateDirectory(folder);

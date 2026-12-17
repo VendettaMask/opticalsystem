@@ -54,7 +54,7 @@ public sealed partial class OpticSceneControl
     }
     private Scene3Dto? _meshOwner;
 
-    private SceneMesh BuildMesh(Scene3Dto scene)
+    private SceneMesh BuildMesh(Scene3Dto scene, bool drawAxis = true)
     {
         _ = GlassMaterials;
         var origin = new ScenePoint3Dto(0, 0, (scene.ZMin + scene.ZMax) / 2);
@@ -181,7 +181,7 @@ public sealed partial class OpticSceneControl
                 if (!solid && !s.IsReferencePlane) { Path(s.MeridianY, pen, s.Opacity, clip); Path(s.MeridianX, pen, s.Opacity, clip); }
             }
         }
-        Path([new(0, 0, scene.ZMin), new(0, 0, scene.ZMax)], solid ? SolidAxisPen : AxisPen, clip: false, behindTransparent: true, unbounded: true);
+        if (drawAxis) Path([new(0, 0, scene.ZMin), new(0, 0, scene.ZMax)], solid ? SolidAxisPen : AxisPen, clip: false, behindTransparent: true, unbounded: true);
         if (ShowRays)
         {
             // Escape tails show an unbounded direction. They must not expand the
@@ -206,9 +206,9 @@ public sealed partial class OpticSceneControl
     }
 
     private bool DrawRetainedMesh(DrawingContext context, Scene3Dto scene, Func<ScenePoint3Dto, Point> project,
-        Func<ScenePoint3Dto, double> depth)
+        Func<ScenePoint3Dto, double> depth, SceneMesh? preview = null)
     {
-        var mesh = RetainedMesh(scene);
+        var mesh = preview ?? RetainedMesh(scene);
         var o = mesh.Origin; var p = project(o);
         var x = project(new(o.X + 1, o.Y, o.Z)) - p;
         var y = project(new(o.X, o.Y + 1, o.Z)) - p;
@@ -222,7 +222,7 @@ public sealed partial class OpticSceneControl
         var direction = ViewDirection(_yaw, _pitch);
         var frame = new SceneMeshFrame(matrix, new((float)direction.X, (float)direction.Y, (float)direction.Z), Bounds.Size,
             RenderMode == OpticSceneRenderMode.Transparent);
-        _meshPickingFrames.Add((mesh, frame)); _meshPickDirty = true;
+        if (preview is null) { _meshPickingFrames.Add((mesh, frame)); _meshPickDirty = true; }
         try { context.Custom(new SceneMeshDrawOperation(mesh, frame)); return true; }
         catch (NotSupportedException) { return false; } // vector-only recording/export contexts
     }

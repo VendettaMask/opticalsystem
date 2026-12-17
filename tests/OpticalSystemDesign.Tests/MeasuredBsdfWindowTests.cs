@@ -35,6 +35,7 @@ public sealed class MeasuredBsdfWindowTests
                 Assert.True(await panel.ImportMeasuredBsdfFromPathAsync(setup.Path));
                 Dispatcher.UIThread.RunJobs(); editor.UpdateLayout();
                 Assert.Equal(setup.Plane, panel.SelectedObjectIds.Single());
+                panel.SelectPropertyTab("scatter");
                 T Find<T>(string name) where T : Control
                 {
                     NonSequentialObjectInspectorCoverageTests.ExpandAll(panel, editor);

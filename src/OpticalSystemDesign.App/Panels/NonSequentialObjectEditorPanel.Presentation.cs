@@ -27,11 +27,8 @@ public sealed partial class NonSequentialObjectEditorPanel
     private readonly Flyout _addObjectFlyout = new();
     private readonly Border _emptyScene = new() { Name = "nsc-empty-scene", IsVisible = false };
     private readonly StackPanel _commonFields = new() { Name = "nsc-common-fields", Spacing = 6 };
-    private readonly Grid _inspectorFields = new()
-    {
-        Margin = new Thickness(12, 12, 8, 12), ColumnDefinitions = new ColumnDefinitions("*,0"),
-        RowDefinitions = new RowDefinitions("Auto,Auto")
-    };
+    private readonly StackPanel _inspectorFields = new() { Margin = new Thickness(12, 12, 8, 12), Spacing = 8 };
+    private readonly TextBlock _propertyName = UiLocalization.Preserve(new TextBlock { TextTrimming = TextTrimming.CharacterEllipsis });
 
     private static LocalIcon Glyph(string name, double size = 18) => new()
     {
@@ -140,17 +137,36 @@ public sealed partial class NonSequentialObjectEditorPanel
         _propertyTitle.VerticalAlignment = VerticalAlignment.Center;
         _objectNumber.FontSize = DisplayTypography.BodySmall;
         _objectNumber.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
-        Grid.SetColumn(_propertyTitle, 1);
+        _propertyName.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
+        _propertyName.FontSize = DisplayTypography.BodySmall;
+        var heading = new StackPanel { Spacing = 2, Margin = new Thickness(0, 8), Children = { _propertyTitle, _propertyName } };
+        Grid.SetColumn(heading, 1);
         Grid.SetColumn(_objectNumber, 2);
         return PaneHeader("nsc-properties-header", new Grid
         {
             ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), ColumnSpacing = 8, Margin = new Thickness(12, 0),
-            Children = { _propertyIcon, _propertyTitle, _objectNumber }
+            Children = { _propertyIcon, heading, _objectNumber }
         });
     }
 
-    private static DataGridTextColumn MeasurementColumn(string header, string property) =>
-        new MeasurementTextColumn(property) { Header = header, Binding = TwoWay(property), Width = new DataGridLength(108) };
+    private static DataGridTextColumn MeasurementColumn(string header, string property)
+    {
+        bool tilt = property.StartsWith("Tilt", StringComparison.Ordinal);
+        string axis = property[^1].ToString();
+        var group = new TextBlock { HorizontalAlignment = HorizontalAlignment.Center, FontSize = DisplayTypography.BodySmall };
+        var caption = new StackPanel
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Children = { group, new TextBlock { Text = axis, HorizontalAlignment = HorizontalAlignment.Center } }
+        };
+        UiLocalization.BindLanguage(caption, () =>
+        {
+            group.Text = axis == "Y" ? UiLocalization.Text(tilt ? "倾角 (°)" : "位置 (mm)") : " ";
+            AutomationProperties.SetName(caption, UiLocalization.Text(header));
+            ToolTip.SetTip(caption, UiLocalization.Text(header));
+        });
+        return new MeasurementTextColumn(property) { Header = caption, Binding = TwoWay(property), Width = new DataGridLength(Math.Max(tilt ? 108 : 120, DisplayTypography.Scale(tilt ? 108 : 120))) };
+    }
 
     // Only the display cell is formatted. The native editor, sorting and clipboard use the raw value.
     private sealed class MeasurementTextColumn(string property) : DataGridTextColumn
@@ -159,7 +175,7 @@ public sealed partial class NonSequentialObjectEditorPanel
         {
             var text = new TextBlock
             {
-                Margin = new Thickness(6, 0), TextAlignment = TextAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(4, 0), TextAlignment = TextAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
                 TextTrimming = TextTrimming.CharacterEllipsis, Classes = { ProductFonts.NumericClass }
             };
             text.Bind(TextBlock.TextProperty, new Binding(property) { StringFormat = "{0:G8}", Mode = BindingMode.OneWay });
@@ -189,16 +205,6 @@ public sealed partial class NonSequentialObjectEditorPanel
         return _emptyScene;
     }
 
-    private void ArrangeInspectorFields()
-    {
-        var parallel = _commonFields.IsVisible && _inspectorFields.Bounds.Width >= 620;
-        _inspectorFields.ColumnDefinitions[1].Width = parallel ? GridLength.Star : new GridLength(0);
-        _inspectorFields.ColumnSpacing = parallel ? 16 : 0;
-        _inspectorFields.RowSpacing = !parallel && _commonFields.IsVisible ? 6 : 0;
-        Grid.SetColumn(_parameters, parallel ? 1 : 0);
-        Grid.SetRow(_parameters, parallel ? 0 : 1);
-    }
-
     private void UpdateSelectionCommands(ObjectRow? row)
     {
         var count = _selectedIds.Count;
@@ -213,6 +219,7 @@ public sealed partial class NonSequentialObjectEditorPanel
                 _propertyIcon.Child = CategoryIcon(style.Icon, style.ColorKey);
             }
         }
+        _propertyName.IsVisible = row is not null && row.Name != UiLocalization.Text(row.KindName);
         _objectNumber.Text = row is null ? "" : UiLocalization.Format("对象 {0}", row.Number);
     }
 

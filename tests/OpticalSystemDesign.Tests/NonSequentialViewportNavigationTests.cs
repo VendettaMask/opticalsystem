@@ -125,6 +125,8 @@ public sealed class NonSequentialViewportNavigationTests
                 Drag(model.TranslatePoint(pick, window)!.Value, default, MouseButton.Right);
                 Assert.True(panel.ObjectMenu.IsOpen);
                 Assert.Equal(lens, Assert.Single(panel.SelectedObjectIds));
+                foreach (var command in new[] { "move", "rotate", "align", "edit-placement" })
+                    Assert.Contains(panel.ObjectMenu.Items.OfType<MenuItem>(), i => i.Name == "nsc-" + command);
                 var properties = panel.ObjectMenu.Items.OfType<MenuItem>().Single(c => c.Name == "nsc-edit-properties");
                 properties.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
                 panel.ObjectMenu.Close(); Tick();
@@ -141,6 +143,16 @@ public sealed class NonSequentialViewportNavigationTests
                     image.Render(window);
                     image.Save(Path.Combine(folder, theme + ".png"), PngBitmapEncoderOptions.Default);
                 }
+                Drag(model.TranslatePoint(pick, window)!.Value, default, MouseButton.Right);
+                Assert.True(panel.ObjectMenu.IsOpen);
+                var placement = panel.ObjectMenu.Items.OfType<MenuItem>().Single(c => c.Name == "nsc-edit-placement");
+                placement.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
+                panel.ObjectMenu.Close(); Tick();
+                var table = panel.GetVisualDescendants().OfType<DataGrid>().Single();
+                Assert.True(table.IsEffectivelyVisible);
+                Assert.Same(table.Columns[4], table.CurrentColumn);
+                Assert.Equal(lens, Assert.Single(panel.SelectedObjectIds));
+                Assert.Equal(revision, app.Events.Revision);
             }
             finally
             {

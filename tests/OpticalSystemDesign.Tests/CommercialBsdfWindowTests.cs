@@ -31,6 +31,7 @@ public sealed class CommercialBsdfWindowTests
                 editor.Show(); editor.UpdateLayout(); var grid = editor.GetVisualDescendants().OfType<DataGrid>().Single();
                 grid.SelectedItem = ((IEnumerable)grid.ItemsSource!).Cast<object>().Single(r => (Guid)r.GetType().GetProperty("Id")!.GetValue(r)! == setup.Plane);
                 editor.UpdateLayout();
+                panel.SelectPropertyTab("scatter");
                 T Find<T>(string name) where T : Control
                 {
                     NonSequentialObjectInspectorCoverageTests.ExpandAll(panel, editor);

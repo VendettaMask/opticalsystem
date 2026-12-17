@@ -58,6 +58,7 @@ public sealed class NonSequentialRayFileEditorTests
             {
                 panel.SelectObjects([id]);
                 Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                panel.SelectPropertyTab("basic");
                 var picker = panel.OpenPropertyControls().OfType<ComboBox>().Single(c => c.Name == "nsc-object-kind");
                 Assert.Equal(kind, picker.SelectedItem);
                 Assert.Contains(picker.GetVisualDescendants().OfType<TextBlock>(), text => text.Text == UiLocalization.Text(label));
