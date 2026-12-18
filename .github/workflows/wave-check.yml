@@ -1,4 +1,4 @@
-name: Oblique grating time-window controls - Meep
+name: Oblique invariant grating controls - Meep YZ
 on:
   push:
     branches: ['validation/s4-meep-20261218-01a22251']
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [long, nitride, steps]
+        group: [coarse, plane, deep]
     steps:
       - uses: actions/checkout@v4
         with:

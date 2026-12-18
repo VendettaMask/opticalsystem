@@ -41,13 +41,14 @@ run_one() {
 }
 export root work
 export -f run_one
+case $group in coarse|plane|deep) manifest=inputs/planar.txt;; *) manifest=inputs/cases.txt;; esac
 while read -r sub id; do
     if [[ "$group" == "$sub" ]]; then
         for nm in 600 450 500 550 650 700 750; do
             for pol in p s; do echo "$id $pol $nm"; done
         done
     fi
-done < inputs/cases.txt > "$work/list"
+done < "$manifest" > "$work/list"
 test -s "$work/list"
 xargs -a "$work/list" -n3 -P2 bash -eu -o pipefail -c 'run_one "$@"' _
 test "$(find results -name '*.csv' | wc -l)" = "$(wc -l < "$work/list")"
