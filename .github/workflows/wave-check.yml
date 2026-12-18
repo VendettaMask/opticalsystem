@@ -1,4 +1,4 @@
-name: Compare S4 and Meep reference spectra
+name: Oblique incidence - S4 and Meep
 on:
   push:
     branches: ['validation/s4-meep-20261218-01a22251']
@@ -12,19 +12,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [s4-strip, meep-fine]
+        group: [s4, film, ridge, rect, post, disk, square, conical, fine]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Solve S4 grating controls
-        if: matrix.group == 's4-strip'
+      - name: Solve polarized S4 spectra
+        if: matrix.group == 's4'
         run: |
           sudo apt-get update -qq
           sudo apt-get install --no-install-recommends -y g++ make liblua5.2-dev liblapack-dev libblas-dev
-          bash run-reference.sh s4-strip
+          bash run-reference.sh s4
       - name: Solve in a Debian container with the serial Meep executable
-        if: matrix.group == 'meep-fine'
+        if: matrix.group != 's4'
         run: |
           docker run --rm -v "$PWD:/case" -w /case debian:bookworm-slim bash -euc '
             apt-get -qq update
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: reference-${{ matrix.group }}
+          name: oblique-${{ matrix.group }}
           path: results/
           if-no-files-found: error
           retention-days: 14

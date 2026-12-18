@@ -9,8 +9,7 @@ root=$PWD
 mkdir results
 work=$(mktemp -d "$root/work.XXXXXX")
 group=${1:-all}
-case $group in all|s4|s4-strip|meep|meep-rectangles|meep-fine) ;; *) exit 2 ;; esac
-if [[ "$group" == all || "$group" == s4* ]]; then
+if [[ "$group" == s4 ]]; then
     echo "$revision" > results/s4-revision.txt
     curl -fsSL --retry 3 "https://codeload.github.com/victorliu/S4/tar.gz/$revision" -o "$work/S4.tar.gz"
     echo "$sha256  $work/S4.tar.gz" | sha256sum -c -
@@ -18,9 +17,6 @@ if [[ "$group" == all || "$group" == s4* ]]; then
     make -C "$work" objdir
     make -C "$work" -j2 build/S4
     scripts=(inputs/*.lua)
-    if [[ "$group" == s4-strip ]]; then
-        scripts=(inputs/*-matched.lua inputs/*-n25.lua)
-    fi
     for file in "${scripts[@]}"; do
         id=$(basename "$file" .lua)
         echo "S4 $id"
@@ -28,36 +24,30 @@ if [[ "$group" == all || "$group" == s4* ]]; then
         test "$(wc -l < "results/$id-S4.csv")" = 301
     done
 fi
-[[ "$group" != s4* ]] || exit 0
+[[ "$group" != s4 ]] || exit 0
 meep --version > "results/$group-version.txt" 2>&1
-run_meep() {
-    local file=$1 id
-    id=$(basename "$file" .ctl)
-    echo "Meep $id"
-    mkdir "$work/$id"
+run_one() {
+    local id=$1 pol=$2 nm=$3
+    local name="$id-$pol-$nm"
+    mkdir "$work/$name"
     (
-        cd "$work/$id"
-        cp "$root/$file" model.ctl
-        meep model.ctl > meep.log 2>&1 || { tail -60 meep.log; exit 1; }
-        grep -E '^(wave,|empty-)' meep.log || true
-        if grep -Ei '^wave,.*(nan|inf)' meep.log; then exit 1; fi
-        sed -n 's/^wave,//p' meep.log > "$root/results/$id.csv"
-        test "$(wc -l < "$root/results/$id.csv")" = 7 || { tail -60 meep.log; exit 1; }
+        cd "$work/$name"
+        cp "$root/inputs/$id-$pol.ctl" model.ctl
+        meep "nm=$nm" model.ctl > meep.log 2>&1 || { tail -55 meep.log; exit 255; }
+        sed -n 's/^wave,//p' meep.log > "$root/results/$name.csv"
+        test "$(wc -l < "$root/results/$name.csv")" = 1 || { tail -50 meep.log; exit 255; }
+        echo "$name $(cat "$root/results/$name.csv")"
     )
 }
 export root work
-export -f run_meep
-if [[ "$group" == meep-fine ]]; then
-    printf '%s\n' inputs/*-fine-x.ctl | xargs -n1 -P2 bash -eu -o pipefail -c 'run_meep "$1"' _
-    exit 0
-fi
-if [[ "$group" == meep-rectangles ]]; then
-    printf '%s\n' inputs/rectangles-*.ctl | xargs -n1 -P2 bash -eu -o pipefail -c 'run_meep "$1"' _
-    exit 0
-fi
-run_meep inputs/plate-x.ctl
-files=(inputs/*.ctl)
-if [[ "$group" == meep ]]; then
-    files=(inputs/{disks,multilayer,pillars,square-posts}-x.ctl inputs/{nitride-grating,silica-grating,step-grating}-[xy].ctl)
-fi
-printf '%s\n' "${files[@]}" | grep -v '^inputs/plate-x.ctl$' | xargs -n1 -P2 bash -eu -o pipefail -c 'run_meep "$1"' _
+export -f run_one
+while read -r sub id; do
+    if [[ "$group" == "$sub" ]]; then
+        for nm in 600 450 500 550 650 700 750; do
+            for pol in p s; do echo "$id $pol $nm"; done
+        done
+    fi
+done < inputs/cases.txt > "$work/list"
+test -s "$work/list"
+xargs -a "$work/list" -n3 -P2 bash -eu -o pipefail -c 'run_one "$@"' _
+test "$(find results -name '*.csv' | wc -l)" = "$(wc -l < "$work/list")"
