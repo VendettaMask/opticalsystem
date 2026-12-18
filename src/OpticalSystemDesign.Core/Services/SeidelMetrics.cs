@@ -26,7 +26,7 @@ public sealed record SeidelData(IReadOnlyList<SeidelSurfaceContribution> Surface
     double ChiefSlopeObject, double ChiefSlopeImage, double MarginalSlopeObject, double MarginalSlopeImage,
     double OpticalInvariant, double ImageRefractiveIndex, double PetzvalCurvature);
 
-/// <summary>Shared third-order spherical-surface coefficients and Petzval data.</summary>
+/// <summary>Shared third-order coefficients and Petzval data for centered refracting surfaces.</summary>
 public static class SeidelMetrics
 {
     /// <summary>Third-order distortion: surface W311 in waves, or the total at paraxial focus in mm/percent.</summary>
@@ -61,7 +61,7 @@ public static class SeidelMetrics
 
     public static SeidelData Calculate(Optic optic, double wavelengthMicrometers)
     {
-        ValidateSystem(optic, wavelengthMicrometers, sphericalOnly: true);
+        ValidateSystem(optic, wavelengthMicrometers, requireSeidel: true);
         var surfaces = optic.SurfaceGroup.Items.ToArray();
         var wavelengths = optic.Wavelengths;
         var primary = wavelengths.FirstOrDefault(w => w.IsPrimary) ?? wavelengths[0];
@@ -105,6 +105,17 @@ public static class SeidelMetrics
             // Stable at zero marginal incidence; equivalent to (abar/a)*(s3+s4).
             var s5 = -Math.Pow(abar, 3) * y * (1 / (n1 * n1) - 1 / (n0 * n0))
                 + abar * ybar * c * (1 / n1 - 1 / n0) * (h + abar * y);
+            // The quartic departure from the vertex sphere changes S1/S2/S3/S5.
+            // Use products rather than ybar/y so a pupil crossing is well defined.
+            var g = (n1 - n0) * AsphericDeparture(surface, c);
+            if (g != 0)
+            {
+                var gy = g * y;
+                s1 += gy * y * y * y;
+                s2 += gy * y * y * ybar;
+                s3 += gy * y * ybar * ybar;
+                s5 += gy * ybar * ybar * ybar;
+            }
             var dispersion = (Index(surface, shortWave) - Index(surface, longWave)) / n1
                 - (Index(previous, shortWave) - Index(previous, longWave)) / n0;
             var coefficients = new SeidelCoefficients(s1, s2, s3, s4, s5, -a * y * dispersion, -abar * y * dispersion);
@@ -119,13 +130,17 @@ public static class SeidelMetrics
         if (total.Any(v => !double.IsFinite(v))) throw new InvalidOperationException("赛德尔系数总和溢出。");
         return new(contributions.AsReadOnly(), new(total[0], total[1], total[2], total[3], total[4], total[5], total[6]),
             chief.Slopes[0][0], chief.Slopes[^1][0], marginal.Slopes[0][0], marginal.Slopes[^1][0], invariant,
-            Index(surfaces[^1], wavelengthMicrometers * 1000), PetzvalCurvature(optic, wavelengthMicrometers));
+            Index(surfaces[^1], wavelengthMicrometers * 1000), PetzvalCurvature(surfaces, wavelengthMicrometers));
     }
 
     public static double PetzvalCurvature(Optic optic, double wavelengthMicrometers)
     {
-        ValidateSystem(optic, wavelengthMicrometers, sphericalOnly: false);
-        var surfaces = optic.SurfaceGroup.Items;
+        ValidateSystem(optic, wavelengthMicrometers, requireSeidel: false);
+        return PetzvalCurvature(optic.SurfaceGroup.Items, wavelengthMicrometers);
+    }
+
+    private static double PetzvalCurvature(IReadOnlyList<OpticalSurface> surfaces, double wavelengthMicrometers)
+    {
         var wave = wavelengthMicrometers * 1000;
         var sum = 0.0;
         // Object and image radii are reference surfaces, not optical powers in this sum.
@@ -139,7 +154,7 @@ public static class SeidelMetrics
         return double.IsFinite(value) ? value : throw new InvalidOperationException("Petzval 曲率不是有限数值。");
     }
 
-    private static void ValidateSystem(Optic optic, double wavelengthMicrometers, bool sphericalOnly)
+    private static void ValidateSystem(Optic optic, double wavelengthMicrometers, bool requireSeidel)
     {
         ComputationCancellation.ThrowIfCancellationRequested();
         OpticCapabilityPreflight.EnsureSupported(optic, OpticCapabilityOperation.Analysis, "Seidel / Petzval");
@@ -153,14 +168,12 @@ public static class SeidelMetrics
             if (frame.Origin.X != 0 || frame.Origin.Y != 0 || !double.IsFinite(frame.Origin.Z)
                 || frame.RotationXDegrees != 0 || frame.RotationYDegrees != 0 || frame.RotationZDegrees != 0
                 || s.IsReflective || s.InteractionModel is not RefractiveReflectiveInteractionModel
-                || s.MaterialAfter.PropagationModel is not HomogeneousPropagationModel
-                || s.Geometry is not (PlaneGeometry or StandardGeometry))
-                throw new NotSupportedException("赛德尔/Petzval 当前支持共轴、未旋转、均匀介质的标准折射面；反射、GRIN、理想薄透镜、相位/衍射及多项式非球面尚未支持。");
+                || s.MaterialAfter.PropagationModel is not HomogeneousPropagationModel)
+                throw new NotSupportedException($"表面 {s.Number} 不符合赛德尔/Petzval 的共轴、未旋转、均匀介质折射条件。");
+            ValidateProfile(s, requireSeidel, s == surfaces[^1]);
             Index(s, wavelengthMicrometers * 1000);
-            if (sphericalOnly && s.Geometry is StandardGeometry { Conic: not 0 })
-                throw new NotSupportedException("赛德尔系数尚未实现圆锥与非球面修正，不能按球面值替代。");
         }
-        if (!sphericalOnly) return;
+        if (!requireSeidel) return;
         var image = surfaces[^1];
         if (!image.IsPlane || Index(image, wavelengthMicrometers * 1000) != Index(surfaces[^2], wavelengthMicrometers * 1000))
             throw new NotSupportedException("赛德尔系数当前需要不改变介质的平面像面。");
@@ -180,9 +193,60 @@ public static class SeidelMetrics
             throw new InvalidOperationException("有限物面与入瞳重合，不能定义近轴边缘光线。");
     }
 
+    private static void ValidateProfile(OpticalSurface surface, bool requireSeidel, bool image)
+    {
+        var geometry = surface.Geometry;
+        if (geometry is PlaneGeometry or StandardGeometry) return;
+        if (geometry is ForbesQGeometry forbes && !double.IsFinite(forbes.NormalizationRadius))
+            throw new InvalidOperationException($"表面 {surface.Number} 的非球面归一化半径必须是有限数值。");
+        var coefficients = geometry switch
+        {
+            EvenAsphereGeometry even => even.Coefficients,
+            OddAsphereGeometry odd => odd.Coefficients,
+            NormalizedPolynomialGeometry { Basis: not SagPolynomialBasis.Cartesian } radial => radial.Coefficients,
+            ForbesQGeometry q => q.QCoefficients,
+            ForbesNormalSlopeGeometry q => q.Coefficients,
+            _ => throw new NotSupportedException($"表面 {surface.Number} 的面型不支持赛德尔/Petzval 分析。请选择平面、球面、圆锥面或旋转对称非球面。")
+        };
+        var count = geometry is NormalizedPolynomialGeometry polynomial ? polynomial.TermCount : coefficients.Count;
+        for (var i = 0; i < count; i++)
+        {
+            if (!double.IsFinite(coefficients[i]))
+                throw new InvalidOperationException($"表面 {surface.Number} 的非球面系数必须是有限数值。");
+            if (requireSeidel && image && coefficients[i] != 0)
+                throw new NotSupportedException("赛德尔系数当前需要不改变介质的平面像面。");
+        }
+        if (geometry is OddAsphereGeometry or NormalizedPolynomialGeometry { Basis: SagPolynomialBasis.Radial })
+        {
+            if (count > 0 && coefficients[0] != 0)
+                throw new NotSupportedException($"表面 {surface.Number} 的径向一次项非零，顶点曲率未定义。");
+            if (requireSeidel && count > 2 && coefficients[2] != 0)
+                throw new NotSupportedException($"表面 {surface.Number} 的径向三次项非零，无法在顶点作经典赛德尔展开。");
+        }
+    }
+
+    // Eight times the r⁴ sag difference from the sphere with vertex curvature cv.
+    // z = (c/2 + A2)r² + ((1 + K)c³/8 + A4)r⁴ + ... . Factor c³ - cv³
+    // so small conic and polynomial corrections are not lost by subtraction.
+    private static double AsphericDeparture(OpticalSurface surface, double cv)
+    {
+        var c = surface.IsPlane ? 0 : 1 / surface.Radius;
+        var a4 = surface.Geometry switch
+        {
+            PlaneGeometry or StandardGeometry => 0,
+            EvenAsphereGeometry even => even.Coefficients.ElementAtOrDefault(1),
+            OddAsphereGeometry odd => odd.Coefficients.ElementAtOrDefault(3),
+            NormalizedPolynomialGeometry radial => radial.RadialQuarticSag,
+            ForbesQGeometry q => q.QuarticSag,
+            ForbesNormalSlopeGeometry q => q.QuarticSag,
+            _ => throw new NotSupportedException($"表面 {surface.Number} 缺少赛德尔非球面修正。")
+        };
+        return surface.Conic * c * c * c + 8 * a4 + (c - cv) * (c * c + c * cv + cv * cv);
+    }
+
     private static double Curvature(OpticalSurface surface)
     {
-        var value = surface.IsPlane ? 0 : 1 / surface.Radius;
+        var value = 1 / Paraxial.ParaxialRadius(surface);
         return double.IsFinite(value) ? value : throw new InvalidOperationException("表面曲率不是有限数值。");
     }
 

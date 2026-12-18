@@ -1,0 +1,20 @@
+{
+  "Model": "binary-phase-screen-v1",
+  "Design": {
+    "PeriodUm": 10,
+    "WavelengthNm": 500,
+    "IncidenceDeg": 0,
+    "InputIndex": 1,
+    "OutputIndex": 1,
+    "Reflective": false,
+    "DepthNm": 500,
+    "DutyPercent": 50,
+    "DeltaIndex": 0.5,
+    "Order": 1,
+    "OrderLimit": 3,
+    "Scan": "Depth",
+    "Start": 0,
+    "End": 1000,
+    "Samples": 101
+  }
+}

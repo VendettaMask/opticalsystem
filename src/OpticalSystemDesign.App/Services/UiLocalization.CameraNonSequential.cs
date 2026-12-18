@@ -4,7 +4,40 @@ internal static partial class UiLocalization
 {
     private static void AddCameraNonSequentialTexts(Action<string, string, string> add)
     {
-        add("仅探测器（不保存光路）", "Detector only (no ray paths)", "検出器のみ（光路を保存しない）");
+        add("完整菲涅耳分裂", "Full Fresnel splitting", "完全フレネル分岐");
+        add("简单随机分裂", "Simple stochastic splitting", "単純確率分岐");
+        add("偏振或相干设置已改变，请使用“清空并追迹”。", "Polarization or coherence changed. Use Clear and Trace.", "偏光またはコヒーレンス設定が変わりました。「クリアして追跡」を使用してください。");
+        add("完成并有警告", "Completed with warnings", "警告ありで完了");
+        add("{0} · 本次 {1:N0} 个分支 · {2}", "{0} · {1:N0} branches this run · {2}", "{0} · 今回の分岐数 {1:N0} · {2}");
+        add(" · 筛选命中 {0:N0}", " · {0:N0} filter matches", " · フィルター一致 {0:N0}");
+        add("探测 {0:G6} W · 吸收 {1:G6} W · 逃逸 {2:G6} W", "Detected {0:G6} W · Absorbed {1:G6} W · Escaped {2:G6} W", "検出 {0:G6} W · 吸収 {1:G6} W · 逸失 {2:G6} W");
+        add(" · 截断 {0:G6} W", " · Truncated {0:G6} W", " · 打ち切り {0:G6} W");
+        add("BSDF · {0:N0} 次采样 · 平均 |cosθ| {1:G5} · 反射 {2:G6} W · 透射 {3:G6} W",
+            "BSDF · {0:N0} samples · Mean |cosθ| {1:G5} · Reflected {2:G6} W · Transmitted {3:G6} W",
+            "BSDF · {0:N0} サンプル · 平均 |cosθ| {1:G5} · 反射 {2:G6} W · 透過 {3:G6} W");
+        add("默认文件夹", "Default folder", "既定のフォルダー");
+        add("打开其他文件…", "Open another file…", "別のファイルを開く…");
+        add("本次只保留了探测器结果。请勾选“保存光线数据库”后重新追迹。",
+            "This trace kept only detector results. Select Save ray database and trace again.",
+            "前回の追跡では検出器の結果のみを保持しました。「光線データベースを保存」をオンにして再度追跡してください。");
+        add("当前场景没有可用的光线数据库。请先运行追迹，或打开其他文件。",
+            "No ray database matches this scene. Run a trace or open another file.",
+            "現在のシーンに一致する光線データベースがありません。追跡を実行するか、別のファイルを開いてください。");
+        add("请选择其他光线数据库，或重新追迹。", "Open another ray database or trace again.", "別の光線データベースを開くか、再度追跡してください。");
+        add("已保存 {0}", "Saved {0}", "{0} を保存しました");
+        add("{0} · {1:N0} 字节", "{0} · {1:N0} bytes", "{0} · {1:N0} バイト");
+        add("偏振追迹", "Trace polarization", "偏光追跡");
+        add("保存光线数据库", "Save ray database", "光線データベースを保存");
+        add("自动保存到光线数据库文件夹", "Auto-save to the ray database folder", "光線データベースのフォルダーに自動保存");
+        add("追加追迹", "Append trace", "追加追跡");
+        add("高级设置", "Advanced settings", "詳細設定");
+        add("高级设置（已启用路径筛选）", "Advanced settings (filter active)", "詳細設定（経路フィルター有効）");
+        add("光线数取自各光源的分析射线数，追迹限制和随机种子取自场景设置。",
+            "The analysis ray count comes from each source. Trace limits and the random seed come from scene settings.",
+            "解析光線数は各光源の設定を使用します。追跡の上限と乱数シードはシーン設定を使用します。");
+        add("取消勾选只保留探测器结果。追加追迹、路径分析和相机分析需要光线数据库。",
+            "Clear to keep only detector results. Appending traces, path analysis and camera analysis require a ray database.",
+            "オフにすると検出器の結果のみを保持します。追加追跡、経路解析、カメラ解析には光線データベースが必要です。");
         add("仅探测器可直接查看和导出结果。追加追迹、路径分析和相机分析需要完整数据库，保存路径可留空。",
             "View or export detector results directly. Accumulation, path and camera analysis require a full database. The file path is optional.",
             "検出器の結果を直接表示・出力できます。追加追跡、光路解析、カメラ解析には完全なデータベースが必要です。保存先は省略できます。");

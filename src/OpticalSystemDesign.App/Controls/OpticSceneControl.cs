@@ -186,9 +186,9 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         return _glassColors.TryGetValue(material.Trim(), out var color) ? color : null;
     }
 
-    // Allow close inspection of small parts in a large assembly. The mesh projection
-    // and picking matrices use single precision, so keep a finite upper bound.
-    private const double Maximum3DZoom = 10_000;
+    // Both optical views need to resolve small details in a full-length system.
+    // Keep projected coordinates finite and leave drawing previews on their own scale.
+    private const double MaximumSceneZoom = 10_000;
     private readonly SceneViewport _viewport = new();
     private OpticSceneViewMode _viewMode;
     private OpticSceneRenderMode _renderMode = OpticSceneRenderMode.Wireframe;
@@ -212,6 +212,8 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
 
     public OpticSceneControl()
     {
+        // TwoDimensional is the default, so its ViewMode setter may never run.
+        _viewport.SetMaximumZoom(MaximumSceneZoom);
         ThemeDrawingSurface.Track(this);
         SizeChanged += (_, _) => { if (_handles is not null || _handleCamera is not null) ResetHandleProjection(resetCamera: true); };
         Focusable = true;
@@ -311,8 +313,6 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
             if (_viewMode != value)
             {
                 _viewMode = value;
-                _viewport.SetMaximumZoom(value == OpticSceneViewMode.ThreeDimensional
-                    ? Maximum3DZoom : SceneViewport.DefaultMaximumZoom);
                 InvalidateVisual();
             }
         }
@@ -784,10 +784,13 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
             new Point(centerX, centerY - (y * scale * VerticalStretch)),
             bounds.Size).Y;
 
-        context.DrawLine(
-            ThemePen(ThemeResourceBindings.SceneAxis, AxisPen),
-            new Point(MapZ(zMinimum), MapY(0)),
-            new Point(MapZ(zMaximum), MapY(0)));
+        // At high magnification the dashed axis can span millions of offscreen pixels.
+        var axisLeft = Math.Max(bounds.Left, MapZ(zMinimum));
+        var axisRight = Math.Min(bounds.Right, MapZ(zMaximum));
+        var axisY = MapY(0);
+        if (axisLeft < axisRight && axisY >= bounds.Top && axisY <= bounds.Bottom)
+            context.DrawLine(ThemePen(ThemeResourceBindings.SceneAxis, AxisPen),
+                new Point(axisLeft, axisY), new Point(axisRight, axisY));
 
         DrawLensElements(context, scene.LensElements, scene.Surfaces, MapZ, MapY);
         if (ShowRays)
@@ -2206,13 +2209,24 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         context.DrawLine(pen, left + new Vector(0, -5), left + new Vector(0, 5));
         context.DrawLine(pen, right + new Vector(0, -5), right + new Vector(0, 5));
         var label = new FormattedText(
-            $"{OpticalSystemDesign.Application.Formatting.NumericDisplayFormatter.Format(units)} mm",
+            ScaleBarLabel(units, ViewMode == OpticSceneViewMode.TwoDimensional),
             System.Globalization.CultureInfo.CurrentCulture,
             FlowDirection.LeftToRight,
             DisplayTypography.Typeface(),
             VisualStyle == OpticSceneVisualStyle.OpticalLayout ? DisplayTypography.CompactBody : 12,
             drawingInk ?? (darkBackground ? ThemeBrush(ThemeResourceBindings.TextOnAccent, Brushes.White) : ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black)));
         context.DrawText(label, new Point(centerX - (label.Width / 2.0), y - 21));
+    }
+
+    internal static string ScaleBarLabel(double millimeters, bool useSmallUnits)
+    {
+        var (value, unit) = (useSmallUnits, millimeters) switch
+        {
+            (true, < 0.001) => (millimeters * 1_000_000, "nm"),
+            (true, < 0.1) => (millimeters * 1_000, "µm"),
+            _ => (millimeters, "mm")
+        };
+        return $"{OpticalSystemDesign.Application.Formatting.NumericDisplayFormatter.Format(value)} {unit}";
     }
 
     private static double NiceScaleLength(double target)

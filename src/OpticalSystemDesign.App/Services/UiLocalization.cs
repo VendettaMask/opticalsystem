@@ -1050,6 +1050,8 @@ internal static partial class UiLocalization
         Add("当前没有可重做的操作", "There is nothing to redo", "やり直せる操作はありません");
         Add("非序列模式", "Non-Sequential Mode", "ノンシーケンシャルモード");
         Add("顺序模式", "Sequential Mode", "シーケンシャルモード");
+        Add("当前工作模式", "Current workbench mode", "現在の作業モード");
+        Add("仅在顺序模式下可用", "Available in sequential mode only", "シーケンシャルモードでのみ使用できます");
         Add("非序列", "Non-Sequential", "ノンシーケンシャル");
         Add("对象", "Objects", "オブジェクト");
         Add("对象数据", "Object Data", "オブジェクトデータ");
@@ -1097,6 +1099,8 @@ internal static partial class UiLocalization
         Add("库存镜头匹配", "Stock Lens Matching", "在庫レンズ照合");
         Add("AI 初始结构", "AI Initial Structure", "AI 初期構成");
         Add("光学镀膜设计", "Optical Coating Design", "光学コーティング設計");
+        Add("微纳光学设计", "Micro/Nano Optics", "マイクロ・ナノ光学設計");
+        AddMicroOpticsTexts(Add);
         Add("光学装调", "Optical Alignment", "光学組立調整");
         Add("保留分栏停靠", "Keep Split Docking", "分割ドッキングを維持");
         Add("合并单窗格", "Merge into One Pane", "単一ペインに統合");

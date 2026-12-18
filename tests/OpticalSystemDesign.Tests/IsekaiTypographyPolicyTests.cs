@@ -247,7 +247,7 @@ public sealed class IsekaiTypographyPolicyTests
             button.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
             var flyout = Assert.IsType<MenuFlyout>(button.Flyout);
             var categoryName = SequentialExampleCatalog.Groups.Single(g => g.Name == "Objectives").DisplayName;
-            var category = flyout.Items.OfType<MenuItem>().Single(i => (string?)i.Header == categoryName);
+            var category = flyout.Items.OfType<MenuItem>().Single(i => (string?)i.Header == UiLocalization.Text(categoryName));
             var example = category.Items.OfType<MenuItem>().Single(i => AutomationProperties.GetName(i) == "Double Gauss 28 degree field");
             var window = new Window { Width = 1400, Height = 1000, Content = button };
             try

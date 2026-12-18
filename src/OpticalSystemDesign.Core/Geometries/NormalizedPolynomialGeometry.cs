@@ -116,6 +116,20 @@ public sealed class NormalizedPolynomialGeometry : IGeometry
         return (value, dx, dy);
     }
 
+    internal double RadialQuarticSag
+    {
+        get
+        {
+            var index = Basis switch
+            {
+                SagPolynomialBasis.EvenRadial => 1,
+                SagPolynomialBasis.Radial => 3,
+                _ => throw new NotSupportedException("Cartesian sag has no single radial fourth-order coefficient.")
+            };
+            return TermCount > index ? Coefficients[index] / Math.Pow(NormalizationRadius, 4) : 0;
+        }
+    }
+
     internal double VertexMeridionalCurvature
     {
         get

@@ -201,6 +201,95 @@ public sealed class DiagramViewportFitTests
         }, CancellationToken.None);
     }
 
+    [Theory]
+    [InlineData("Double Gauss 28 degree field")]
+    [InlineData("Cooke 40 degree field")]
+    [InlineData("Petzval")]
+    public async Task SequentialLayoutZoomsIntoImagePlaneWithoutLosingThePointerOrRays(string objective)
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(DiagramViewportFitTests));
+        await session.Dispatch(async () =>
+        {
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+            ImageExportResolution.Configure(new());
+            using var app = WorkbenchApplication.Create();
+            var example = SequentialExampleCatalog.Examples.Single(e => e.Category == "Objectives" && e.Name == objective);
+            await app.Documents.OpenAsync(example.FilePath);
+            using var viewer = new ViewerPanel(app.Visualization, app.Events, new SurfaceSelectionService(), SceneDimension.TwoDimensional);
+            var window = new Window { Width = 1200, Height = 760, Content = viewer };
+            try
+            {
+                window.Show();
+                var scene = viewer.GetVisualDescendants().OfType<OpticSceneControl>().Single();
+                for (var i = 0; i < 400 && scene.Scene?.TwoDimensional is null; i++)
+                {
+                    await Task.Delay(10);
+                    Render(window);
+                }
+                var model = Assert.IsType<Scene2Dto>(scene.Scene?.TwoDimensional);
+                var state = app.Documents.GetRecoveryState();
+                var viewport = (SceneViewport)typeof(OpticSceneControl).GetField("_viewport", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(scene)!;
+                var size = scene.Bounds.Size;
+                var image = model.Rays.Where(r => !r.Vignetted && r.Points.Count > 0)
+                    .Select(r => r.Points[^1]).MinBy(p => Math.Abs(p.Y))!;
+                var scale = .94 * Math.Min((size.Width - 56) / ((model.ZMax - model.ZMin) * 1.12),
+                    (size.Height - 56) / (model.YExtent * 2 * scene.VerticalStretch));
+                var anchor = new Point(size.Width / 2 + (image.Z - (model.ZMin + model.ZMax) / 2) * scale,
+                    size.Height / 2 - image.Y * scale * scene.VerticalStretch);
+                var pointer = scene.TranslatePoint(anchor, window)!.Value;
+                Assert.Same(scene, window.InputHitTest(pointer));
+                void Wheel(double steps)
+                {
+                    window.MouseWheel(pointer, new Vector(0, steps));
+                    Render(window);
+                    var mapped = viewport.Apply(anchor, size);
+                    Assert.InRange(Math.Abs(mapped.X - anchor.X), 0, .01);
+                    Assert.InRange(Math.Abs(mapped.Y - anchor.Y), 0, .01);
+                }
+                var prefix = $"zoom-{objective.Split(' ')[0]}";
+                Wheel(Math.Log(12, 1.15));
+                Assert.Equal(12, viewport.Zoom, 7);
+                Capture(window, prefix + "-12x");
+                Wheel(1);
+                Assert.True(viewport.Zoom > 12);
+                Wheel(Math.Log(500 / viewport.Zoom, 1.15));
+                Assert.Equal(500, viewport.Zoom, 7);
+                Capture(window, prefix + "-500x");
+                AssertRayWidth(window, scene, .35);
+                Wheel(40);
+                Assert.Equal(10_000, viewport.Zoom);
+                Capture(window, prefix + "-10000x");
+                AssertRayWidth(window, scene, .35);
+                Wheel(-1);
+                Assert.Equal(10_000 / 1.15, viewport.Zoom, 7);
+                scene.Focus();
+                void Press(Key key)
+                {
+                    window.KeyPress(key, RawInputModifiers.None, PhysicalKey.None, null);
+                    window.KeyRelease(key, RawInputModifiers.None, PhysicalKey.None, null);
+                    Render(window);
+                }
+                Press(Key.Add);
+                Assert.Equal(10_000, viewport.Zoom);
+                Press(Key.Home);
+                Assert.Equal(1, viewport.Zoom);
+                Assert.Equal(default, viewport.Pan);
+                Assert.Same(model, scene.Scene!.TwoDimensional);
+                Assert.Equal(state, app.Documents.GetRecoveryState());
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public void DeepZoomScaleBarUsesReadablePhysicalUnits()
+    {
+        Assert.Equal("2 mm", OpticSceneControl.ScaleBarLabel(2, true));
+        Assert.Equal("5 µm", OpticSceneControl.ScaleBarLabel(.005, true));
+        Assert.Equal("500 nm", OpticSceneControl.ScaleBarLabel(.0005, true));
+        Assert.EndsWith(" mm", OpticSceneControl.ScaleBarLabel(.005, false));
+    }
+
     [Fact]
     public async Task RestoredEyepieceShowsAllFieldsAndEndsAtTheStop()
     {

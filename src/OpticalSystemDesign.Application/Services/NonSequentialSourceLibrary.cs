@@ -25,13 +25,8 @@ public sealed class NonSequentialSourceLibrary
         Root = Path.GetFullPath(root);
     }
 
-    public static NonSequentialSourceLibrary Default()
-    {
-        var documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments, Environment.SpecialFolderOption.DoNotVerify);
-        if (string.IsNullOrWhiteSpace(documents)) documents = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        ArgumentException.ThrowIfNullOrWhiteSpace(documents);
-        return new(Path.Combine(documents, "OpticalSystemDesign", "Objects", "Sources"));
-    }
+    public static NonSequentialSourceLibrary Default() =>
+        new(Path.Combine(OpticalUserDirectories.Root, "Objects", "Sources"));
 
     public string Folder(Kind type) => Path.Combine(Root, type switch
     {

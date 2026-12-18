@@ -621,6 +621,11 @@ public sealed class ForbesQGeometry : IGeometry
 
     public IReadOnlyList<double> QCoefficients { get; }
 
+    // t = (r/R)². The correction starts with (1 - t)(q0 t + q1 t² + ...).
+    internal double QuadraticSag => QCoefficients.ElementAtOrDefault(0) / NormalizationRadius / NormalizationRadius;
+    internal double QuarticSag => (QCoefficients.ElementAtOrDefault(1) - QCoefficients.ElementAtOrDefault(0))
+        / Math.Pow(NormalizationRadius, 4);
+
     public double Sag(double x, double y)
     {
         var rho = Math.Sqrt((x * x) + (y * y)) / NormalizationRadius;

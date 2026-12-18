@@ -1176,7 +1176,7 @@ public sealed partial class AnalysisPanel
             textBlock.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextPrimary);
         }
 
-        var content = new Grid
+        var content = new AdaptiveCaptionGrid
         {
             RowDefinitions = new RowDefinitions("Auto,Auto"),
             MinHeight = AnalysisFooterHeight

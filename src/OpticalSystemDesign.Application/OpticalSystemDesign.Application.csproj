@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <Compile Include="../../labs/StrayLight/*.cs" Link="StrayLight/%(Filename)%(Extension)" />
+    <Compile Include="../../labs/MicroOptics/*.cs" Link="MicroOptics/%(Filename)%(Extension)" />
     <ProjectReference Include="..\OpticalSystemDesign.Core\OpticalSystemDesign.Core.csproj" />
     <ProjectReference Include="../../labs/CoatingDesign/src/OpticalSystemDesign.CoatingDesign.Engine/OpticalSystemDesign.CoatingDesign.Engine.csproj" />
     <ProjectReference Include="../../labs/CameraImaging/src/OpticalSystemDesign.CameraImaging.Engine/OpticalSystemDesign.CameraImaging.Engine.csproj" />

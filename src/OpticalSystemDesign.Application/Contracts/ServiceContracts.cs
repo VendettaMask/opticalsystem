@@ -143,6 +143,8 @@ public interface INonSequentialAnalysisService
 
     NonSequentialRayDatabaseDto OpenRayDatabase(string path, string? pathFilterExpression = null);
 
+    NonSequentialRayDatabaseDto? InspectLatestRayDatabase(string directory, CancellationToken cancellationToken = default);
+
     NonSequentialRayDatabaseDto InspectRayDatabase(
         string path,
         string? pathFilterExpression = null,

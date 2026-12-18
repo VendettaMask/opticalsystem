@@ -1,0 +1,32 @@
+{
+  "Format": "micro-optics-scene-v1",
+  "Scene": {
+    "Structures": [
+      {
+        "Name": "\u7EB3\u7C73\u67F1\u9635\u5217",
+        "Shape": "Cylinder",
+        "Material": "Titania",
+        "Radius": 95,
+        "Width": 190,
+        "Length": 190,
+        "Height": 600,
+        "PitchX": 300,
+        "PitchY": 300,
+        "CountX": 7,
+        "CountY": 7,
+        "X": 0,
+        "Y": 0,
+        "Z": 300
+      }
+    ],
+    "BaseX": 2400,
+    "BaseY": 2400,
+    "Thickness": 300,
+    "BaseMaterial": "Silica",
+    "SourceZ": 1080,
+    "MonitorZ": 850,
+    "Margin": 120,
+    "MeshStep": 20,
+    "Wavelength": 600
+  }
+}

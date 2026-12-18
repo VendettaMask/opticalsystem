@@ -77,68 +77,98 @@ internal sealed class NonSequentialTraceControlWindow : Window
     private readonly Button _pause = new() { Content = "暂停", IsEnabled = false, Name = "nsc-trace-pause" };
     private readonly ProgressBar _progress = new() { Minimum = 0, Maximum = 100, IsVisible = false, Name = "nsc-trace-progress" };
     private readonly DispatcherTimer _progressTimer = new() { Interval = TimeSpan.FromMilliseconds(100) };
-    private readonly CheckBox _polarization = new() { Name = "nsc-trace-polarization", Content = "偏振追迹（Jones / Stokes）" };
-    private readonly CheckBox _coherent = new() { Content = "相干探测（同波长、同相干组）" };
-    private readonly ComboBox _source = new();
-    private readonly CheckBox _analysis = new() { Content = "使用分析射线数量", IsChecked = true };
-    private readonly CheckBox _detectorOnly = new() { Name = "nsc-trace-detector-only", Content = "仅探测器（不保存光路）" };
-    private readonly Button _append = new() { Content = "仅追迹", Name = "nsc-trace-append", MinWidth = 88 };
+    private readonly CheckBox _polarization = new() { Name = "nsc-trace-polarization", Content = "偏振追迹" };
+    private readonly CheckBox _coherent = new() { Name = "nsc-trace-coherent", Content = "相干探测" };
+    private readonly ComboBox _source = new() { Name = "nsc-trace-source", HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly ComboBox _splitting = new()
     {
-        ItemsSource = Enum.GetValues<NonSequentialSplittingMode>(),
-        SelectedItem = NonSequentialSplittingMode.FullFresnel
+        Name = "nsc-trace-splitting", HorizontalAlignment = HorizontalAlignment.Stretch,
+        ItemsSource = Enum.GetValues<NonSequentialSplittingMode>()
     };
-    private readonly TextBox _rayCount = new() { PlaceholderText = "留空则使用光源对象设置", Name = "nsc-trace-count" };
-    private readonly TextBox _seed = new() { Text = "1", Name = "nsc-trace-seed" };
-    private readonly TextBox _segments = new() { Text = "1000", Name = "nsc-trace-segments" };
-    private readonly TextBox _branches = new() { Text = "1000000", Name = "nsc-trace-branches" };
-    private readonly TextBox _minimumPower = new() { Text = "1e-9", Name = "nsc-trace-minimum" };
-    private readonly TextBox _retained = new() { Text = "2000" };
-    private readonly TextBox _filter = new() { PlaceholderText = "例如 SEQ(Q1,H3,R3,D8)" };
-    private readonly TextBox _path = new() { PlaceholderText = "选择 .starrdb 保存位置" };
+    private readonly CheckBox _saveDatabase = new() { Name = "nsc-trace-save-database", Content = "保存光线数据库" };
+    private readonly RayDatabaseFiles _files;
+    private readonly TextBox _path = new() { Name = "nsc-trace-path", PlaceholderText = "自动保存到光线数据库文件夹" };
+    private readonly TextBox _filter = new() { Name = "nsc-trace-filter", PlaceholderText = "例如 SEQ(Q1,H3,R3,D8)" };
     private readonly TextBlock _status = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap, Name = "nsc-trace-status" };
+    private readonly Button _clear = new() { Content = "清空", Name = "nsc-trace-clear" };
+    private readonly Button _append = new() { Content = "追加追迹", Name = "nsc-trace-append" };
+    private readonly Button _start = new() { Content = "清空并追迹", Name = "nsc-trace-start", Classes = { "accent" } };
+    private readonly Button _close = new() { Content = "关闭" };
+    private readonly Button _cancel = new() { Content = "取消", Name = "nsc-trace-cancel" };
+    private readonly StackPanel _fields = new() { Spacing = 8 };
+    private readonly Grid _pathGrid = new() { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8 };
     private CancellationTokenSource? _cancellation;
 
     public NonSequentialTraceControlWindow(
         INonSequentialDocumentService documentService,
-        INonSequentialAnalysisService service)
+        INonSequentialAnalysisService service,
+        RayDatabaseFiles? files = null)
     {
+        _files = files ?? new RayDatabaseFiles();
+        ToolTip.SetTip(_path, _files.Folder);
         _service = service;
         _documentService = documentService;
-        var physics = documentService.GetDocument().TraceSettings;
-        _seed.Text = physics.RandomSeed.ToString(CultureInfo.InvariantCulture);
-        _segments.Text = physics.MaximumSegmentsPerRay.ToString(CultureInfo.InvariantCulture);
-        _branches.Text = physics.MaximumActiveBranches.ToString(CultureInfo.InvariantCulture);
-        _minimumPower.Text = physics.MinimumRelativeIntensity.ToString("R", CultureInfo.InvariantCulture);
+        var document = documentService.GetDocument();
+        var physics = document.TraceSettings;
+        UiLocalization.BindChoices<NonSequentialSplittingMode>(_splitting, mode => mode switch
+        {
+            NonSequentialSplittingMode.None => "无",
+            NonSequentialSplittingMode.FullFresnel => "完整菲涅耳分裂",
+            NonSequentialSplittingMode.SimpleStochastic => "简单随机分裂",
+            _ => mode.ToString()
+        });
         _splitting.SelectedItem = physics.SplitFresnelRays ? NonSequentialSplittingMode.FullFresnel : NonSequentialSplittingMode.None;
-        _polarization.IsChecked = physics.UsePolarization; _coherent.IsChecked = physics.CoherentDetection;
+        _polarization.IsChecked = physics.UsePolarization;
+        _coherent.IsChecked = physics.CoherentDetection;
         Title = "非序列追迹控制";
-        Width = 600;
-        Height = 750;
+        Width = 480;
+        MinWidth = 360;
+        MinHeight = 240;
+        MaxHeight = 600;
+        SizeToContent = SizeToContent.Height;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        var sources = documentService.GetDocument().Objects
+
+        _source.ItemsSource = document.Objects
             .Where(item => item.Enabled && item.Parameters is SourceParameters)
             .Select(item => new SourceChoice(item.Id, $"{item.ObjectNumber} - {item.Name}"))
             .Prepend(new SourceChoice(null, "全部启用光源"))
             .ToArray();
-        _source.ItemsSource = sources;
         _source.SelectedIndex = 0;
+        ToolTip.SetTip(_source, "光线数取自各光源的分析射线数，追迹限制和随机种子取自场景设置。");
+        ToolTip.SetTip(_polarization, "偏振追迹（Jones / Stokes）");
+        ToolTip.SetTip(_coherent, "相干探测（同波长、同相干组）");
+        ToolTip.SetTip(_saveDatabase, "取消勾选只保留探测器结果。追加追迹、路径分析和相机分析需要光线数据库。");
         var browse = new Button { Content = "浏览…" };
         browse.Click += async (_, _) => await BrowseAsync();
-        var pathGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _path, browse } };
         Grid.SetColumn(browse, 1);
-        var clearAndTrace = new Button { Content = "清空并追迹", MinWidth = 100, Name = "nsc-trace-start" };
-        var traceOnly = _append;
-        _detectorOnly.IsChecked = _service.GetCurrentSession() is { HasRayDatabase: false };
-        _detectorOnly.IsCheckedChanged += (_, _) => RefreshOutputControls();
-        RefreshOutputControls();
-        void RefreshOutputControls()
+        _pathGrid.Children.Add(_path);
+        _pathGrid.Children.Add(browse);
+        _saveDatabase.IsChecked = _service.GetCurrentSession() is not { HasRayDatabase: false };
+        _saveDatabase.IsCheckedChanged += (_, _) => RefreshControls();
+
+        _fields.Children.Add(Row("光源", _source));
+        _fields.Children.Add(Row("分裂模式", _splitting));
+        _fields.Children.Add(new WrapPanel
         {
-            var full = _detectorOnly.IsChecked != true;
-            pathGrid.IsEnabled = full;
-            _retained.IsEnabled = full;
-            _append.IsEnabled = full && _cancellation is null && _service.GetCurrentSession() is { HasRayDatabase: true, IsStale: false };
-        }
+            ItemSpacing = 20, LineSpacing = 4,
+            Children = { _polarization, _coherent }
+        });
+        _fields.Children.Add(_saveDatabase);
+        _fields.Children.Add(_pathGrid);
+        var advanced = new Expander
+        {
+            Name = "nsc-trace-advanced", ContentTransition = null,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Stretch,
+            Padding = new Avalonia.Thickness(8),
+            Content = Row("路径筛选", _filter)
+        };
+        void UpdateHeader() => advanced.Header = UiLocalization.Text(
+            string.IsNullOrWhiteSpace(_filter.Text) ? "高级设置" : "高级设置（已启用路径筛选）");
+        UiLocalization.BindLanguage(advanced, UpdateHeader);
+        _filter.TextChanged += (_, _) => UpdateHeader();
+        _fields.Children.Add(advanced);
+
         _pause.Click += (_, _) =>
         {
             if (_service.GetTraceProgress()?.IsPaused == true) _service.ResumeTrace();
@@ -150,160 +180,152 @@ internal sealed class NonSequentialTraceControlWindow : Window
             _cancellation?.Cancel();
             _progressTimer.Stop();
         };
-        var clear = new Button { Content = "仅清空", MinWidth = 88 };
-        var traceCommands = new[] { clearAndTrace, traceOnly, clear };
-        clearAndTrace.Click += async (_, _) => await RunAsync(NonSequentialTraceCommand.ClearAndTrace, traceCommands);
-        traceOnly.Click += async (_, _) => await RunAsync(NonSequentialTraceCommand.TraceOnly, traceCommands);
-        clear.Click += async (_, _) => await RunAsync(NonSequentialTraceCommand.ClearOnly, traceCommands);
-        var cancel = new Button { Content = "取消", MinWidth = 88, Name = "nsc-trace-cancel" };
-        cancel.Click += (_, _) => _cancellation?.Cancel();
-        var close = new Button { Content = "关闭", MinWidth = 88 };
-        close.Click += (_, _) => Close();
-        var fields = new StackPanel
+        _start.Click += async (_, _) => await RunAsync(NonSequentialTraceCommand.ClearAndTrace);
+        _append.Click += async (_, _) => await RunAsync(NonSequentialTraceCommand.TraceOnly);
+        _clear.Click += async (_, _) => await RunAsync(NonSequentialTraceCommand.ClearOnly);
+        _cancel.Click += (_, _) => _cancellation?.Cancel();
+        _close.Click += (_, _) => Close();
+
+        var commands = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right, ItemSpacing = 8, LineSpacing = 6 };
+        foreach (var button in new[] { _clear, _append, _start, _close, _pause, _cancel })
         {
-            Spacing = 10,
-            Margin = new Avalonia.Thickness(0, 0, 18, 0),
-            Children =
-            {
-                _detectorOnly,
-                new TextBlock { Text = "仅探测器可直接查看和导出结果。追加追迹、路径分析和相机分析需要完整数据库，保存路径可留空。", TextWrapping = Avalonia.Media.TextWrapping.Wrap },
-                Row("光源", _source),
-                _analysis,
-                _polarization, _coherent,
-                Row("分裂模式", _splitting),
-                Row("临时覆盖射线数", _rayCount),
-                Row("随机种子", _seed),
-                Row("每条最大段数", _segments),
-                Row("最大活动分支", _branches),
-                Row("最小相对能量", _minimumPower),
-                Row("最多保留分支", _retained),
-                Row("路径筛选", _filter),
-                Row("另存数据库", pathGrid)
-            }
-        };
-        var commands = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right };
-        foreach (var button in new[] { _pause, cancel, clear, traceOnly, clearAndTrace, close })
-        {
-            button.Margin = new Avalonia.Thickness(4);
+            button.MinWidth = 74;
+            button.HorizontalContentAlignment = HorizontalAlignment.Center;
             commands.Children.Add(button);
         }
-        var footer = new StackPanel { Spacing = 8, Children = { _status, _progress, commands } };
+        var summary = new ScrollViewer
+        {
+            MaxHeight = 100, Content = _status,
+            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
+        };
+        var footer = new StackPanel
+        {
+            Spacing = 8, Margin = new Avalonia.Thickness(0, 10, 0, 0),
+            Children = { summary, _progress, commands }
+        };
         DockPanel.SetDock(footer, Avalonia.Controls.Dock.Bottom);
         Content = new DockPanel
         {
-            Margin = new Avalonia.Thickness(18),
-            Children = { footer, new ScrollViewer { Content = fields, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled } }
+            Margin = new Avalonia.Thickness(14),
+            Children = { footer, new ScrollViewer { Content = _fields, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled } }
         };
+        RefreshControls();
         ThemeChrome.ApplyDialogDecoration(this);
         ShowSession();
     }
 
-    private async Task BrowseAsync()
+    private void RefreshControls()
     {
-        var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
-        {
-            Title = "保存非序列光线数据库",
-            SuggestedFileName = "non-sequential-rays.starrdb",
-            DefaultExtension = "starrdb",
-            FileTypeChoices = new[] { new FilePickerFileType("STAR 光线数据库") { Patterns = new[] { "*.starrdb" } } }
-        });
-        if (file is not null) _path.Text = file.Path.LocalPath;
+        var idle = _cancellation is null;
+        var database = _saveDatabase.IsChecked == true;
+        _fields.IsEnabled = idle;
+        _pathGrid.IsVisible = database;
+        _clear.IsVisible = _append.IsVisible = _start.IsVisible = _close.IsVisible = idle;
+        _clear.IsEnabled = _start.IsEnabled = idle;
+        _append.IsEnabled = idle && database
+            && _service.GetCurrentSession() is { HasRayDatabase: true, IsStale: false, TraceConfigurationFingerprint: not null };
+        _pause.IsEnabled = _pause.IsVisible = _cancel.IsVisible = _progress.IsVisible = !idle;
     }
 
-    private async Task RunAsync(NonSequentialTraceCommand command, IReadOnlyList<Button> commandButtons)
+    private async Task BrowseAsync()
     {
-        if (_cancellation is not null)
-        {
-            return;
-        }
-        var detectorOnly = _detectorOnly.IsChecked == true;
-        var retained = 2_000;
-        var seed = 1;
-        var segments = 1_000;
-        var branches = 1_000_000;
-        var minimumPower = 1e-9;
-        int? rayCount = null;
-        if (command != NonSequentialTraceCommand.ClearOnly
-            && (!detectorOnly && !int.TryParse(_retained.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out retained)
-                || !int.TryParse(_seed.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out seed)
-                || !int.TryParse(_segments.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out segments)
-                || !int.TryParse(_branches.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out branches)
-                || !double.TryParse(_minimumPower.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out minimumPower)))
-        {
-            _status.Text = "射线数、随机种子、限制参数或最小能量格式无效。";
-            return;
-        }
-        if (command != NonSequentialTraceCommand.ClearOnly
-            && !string.IsNullOrWhiteSpace(_rayCount.Text))
-        {
-            if (!int.TryParse(_rayCount.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedRayCount))
-            {
-                _status.Text = "临时覆盖射线数不是有效整数。";
-                return;
-            }
-            rayCount = parsedRayCount;
-        }
-        foreach (var button in commandButtons) button.IsEnabled = false;
-        _detectorOnly.IsEnabled = false;
-        _status.Text = "正在追迹…";
+        var path = await _files.SaveAsync(StorageProvider, _documentService.GetDocument().Name);
+        if (path is not null) _path.Text = path;
+    }
+
+    private async Task RunAsync(NonSequentialTraceCommand command)
+    {
+        if (_cancellation is not null) return;
+        var saveDatabase = _saveDatabase.IsChecked == true;
         var cancellation = new CancellationTokenSource();
         _cancellation = cancellation;
-        _progress.IsVisible = command != NonSequentialTraceCommand.ClearOnly;
-        _progress.Value = 0;
-        _pause.IsEnabled = _progress.IsVisible;
-        _progressTimer.Start();
+        if (command != NonSequentialTraceCommand.ClearOnly)
+        {
+            RefreshControls();
+            _status.Text = UiLocalization.Text("正在追迹…");
+            ToolTip.SetTip(_status, null);
+            _progress.Value = 0;
+            _progressTimer.Start();
+        }
         try
         {
             if (command != NonSequentialTraceCommand.ClearOnly)
             {
                 var current = _documentService.GetDocument().TraceSettings;
-                var polarized = _polarization.IsChecked == true; var coherent = _coherent.IsChecked == true;
+                var polarized = _polarization.IsChecked == true;
+                var coherent = _coherent.IsChecked == true;
                 if (current.UsePolarization != polarized || current.CoherentDetection != coherent)
                 {
                     if (command == NonSequentialTraceCommand.TraceOnly)
-                        throw new InvalidOperationException("偏振/相干设置改变后，请使用“清空并追迹”。");
+                        throw new InvalidOperationException(UiLocalization.Text("偏振或相干设置已改变，请使用“清空并追迹”。"));
                     _documentService.UpdatePhysicsSettings(polarized, coherent);
                 }
             }
+            var outputPath = !saveDatabase || command == NonSequentialTraceCommand.ClearOnly ? null
+                : _files.ResolveOutput(_path.Text, _documentService.GetDocument().Name);
             var result = await _service.TraceAsync(new NonSequentialTraceRunRequestDto(
-                detectorOnly ? NonSequentialTraceOutputMode.DetectorOnly : NonSequentialTraceOutputMode.RayDatabase,
+                saveDatabase ? NonSequentialTraceOutputMode.RayDatabase : NonSequentialTraceOutputMode.DetectorOnly,
                 SourceObjectId: (_source.SelectedItem as SourceChoice)?.Id,
-                AnalysisRays: _analysis.IsChecked == true,
-                MaximumRetainedBranches: retained,
+                AnalysisRays: true,
                 PathFilterExpression: string.IsNullOrWhiteSpace(_filter.Text) ? null : _filter.Text,
-                RayDatabasePath: detectorOnly || string.IsNullOrWhiteSpace(_path.Text) ? null : _path.Text,
+                RayDatabasePath: outputPath,
                 Command: command,
-                SplittingMode: (NonSequentialSplittingMode)(_splitting.SelectedItem ?? NonSequentialSplittingMode.FullFresnel),
-                RandomSeed: seed,
-                MaximumSegmentsPerRay: segments,
-                MaximumActiveBranches: branches,
-                MinimumRelativeIntensity: minimumPower,
-                RayCountOverride: rayCount), cancellation.Token);
-            _status.Text = command == NonSequentialTraceCommand.ClearOnly
-                ? "探测器和当前追迹结果已清空。"
-                : $"{result.SessionState}：本次 {result.TotalBranchCount} 个分支，筛选命中 {result.MatchedBranchCount}，耗时 {result.Elapsed:g}。\n"
-                    + $"探测 {result.DetectorPowerWatts:G6} W，吸收 {result.AbsorbedPowerWatts:G6} W，逃逸 {result.EscapedPowerWatts:G6} W。"
-                    + (result.BsdfStatistics is { } stats ? $"\nBSDF：{stats.SampleCount:N0} 次采样，均值 |cosθ|={stats.MeanCosine:G5}，反射 {stats.ReflectedPowerWatts:G6} W，透射 {stats.TransmittedPowerWatts:G6} W。" : string.Empty)
-                    + (result.RayDatabasePath is null ? "\n" + UiLocalization.Text("仅探测器结果可用，未保存光路。") : $"\n数据库 {result.RayDatabaseBytes:N0} 字节：{result.RayDatabasePath}")
-                    + (result.Warnings is { Count: > 0 } ? $"\n{string.Join(" ", result.Warnings)}" : string.Empty);
+                SplittingMode: (NonSequentialSplittingMode)_splitting.SelectedItem!), cancellation.Token);
+            if (command == NonSequentialTraceCommand.ClearOnly)
+            {
+                _status.Text = UiLocalization.Text("探测器和当前追迹结果已清空。");
+                ToolTip.SetTip(_status, null);
+            }
+            else
+            {
+                ShowResult(result);
+            }
         }
-        catch (OperationCanceledException) { _status.Text = "追迹已取消，上一份有效结果保持不变。"; }
+        catch (OperationCanceledException) { _status.Text = UiLocalization.Text("追迹已取消，上一份有效结果保持不变。"); }
         catch (Exception exception)
         {
-            _status.Text = $"追迹失败：{exception.Message}";
+            _status.Text = UiLocalization.Format("追迹失败：{0}", exception.Message);
         }
         finally
         {
             _progressTimer.Stop();
-            _pause.IsEnabled = false;
             _pause.Content = UiLocalization.Text("暂停");
-            _progress.IsVisible = false;
-            if (ReferenceEquals(_cancellation, cancellation)) _cancellation = null;
+            _cancellation = null;
             cancellation.Dispose();
-            foreach (var button in commandButtons) button.IsEnabled = true;
-            _detectorOnly.IsEnabled = true;
-            _append.IsEnabled = !detectorOnly && _service.GetCurrentSession() is { HasRayDatabase: true, IsStale: false };
+            RefreshControls();
         }
+    }
+
+    private void ShowResult(NonSequentialTraceRunResultDto result)
+    {
+        var state = UiLocalization.Text(result.SessionState == NonSequentialTraceSessionState.Warning ? "完成并有警告" : "完成");
+        var elapsed = result.Elapsed.GetValueOrDefault();
+        var duration = elapsed.TotalSeconds >= 1 ? $"{elapsed.TotalSeconds:0.###} s" : $"{elapsed.TotalMilliseconds:0.###} ms";
+        var summary = UiLocalization.Format("{0} · 本次 {1:N0} 个分支 · {2}", state, result.TotalBranchCount, duration);
+        if (!string.IsNullOrWhiteSpace(_filter.Text))
+            summary += UiLocalization.Format(" · 筛选命中 {0:N0}", result.MatchedBranchCount);
+        var lines = new List<string>
+        {
+            summary,
+            UiLocalization.Format("探测 {0:G6} W · 吸收 {1:G6} W · 逃逸 {2:G6} W",
+                result.DetectorPowerWatts, result.AbsorbedPowerWatts, result.EscapedPowerWatts)
+        };
+        if (result.TruncatedPowerWatts > 0)
+            lines[^1] += UiLocalization.Format(" · 截断 {0:G6} W", result.TruncatedPowerWatts);
+        if (result.BsdfStatistics is { } stats)
+            lines.Add(UiLocalization.Format("BSDF · {0:N0} 次采样 · 平均 |cosθ| {1:G5} · 反射 {2:G6} W · 透射 {3:G6} W",
+                stats.SampleCount, stats.MeanCosine, stats.ReflectedPowerWatts, stats.TransmittedPowerWatts));
+        if (result.RayDatabasePath is { } path)
+        {
+            lines.Add(UiLocalization.Format("已保存 {0}", Path.GetFileName(path)));
+            ToolTip.SetTip(_status, UiLocalization.Format("{0} · {1:N0} 字节", path, result.RayDatabaseBytes));
+        }
+        else
+        {
+            lines.Add(UiLocalization.Text("仅探测器结果可用，未保存光路。"));
+        }
+        if (result.Warnings is { Count: > 0 }) lines.AddRange(result.Warnings);
+        _status.Text = string.Join("\n", lines);
     }
 
     private void UpdateTraceProgress()
@@ -333,7 +355,7 @@ internal sealed class NonSequentialTraceControlWindow : Window
 
     private static Control Row(string label, Control editor)
     {
-        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("120,*"), ColumnSpacing = 8 };
+        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("110,*"), ColumnSpacing = 8 };
         grid.Children.Add(new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center, TextWrapping = Avalonia.Media.TextWrapping.Wrap });
         Grid.SetColumn(editor, 1);
         grid.Children.Add(editor);
@@ -351,7 +373,11 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
     internal Task InitialLoad { get; }
 
     private readonly INonSequentialAnalysisService _service;
-    private readonly string _path;
+    private readonly RayDatabaseFiles _files;
+    private string _path = string.Empty;
+    private readonly DockPanel _results;
+    private readonly StackPanel _empty;
+    private readonly TextBlock _emptyMessage = new() { Name = "nsc-database-empty", TextWrapping = Avalonia.Media.TextWrapping.Wrap };
     private readonly TextBox _filter = new() { PlaceholderText = "Q/H/R/S/B/T/D/M/W、A/E/X、! & |、SEQ(...)" };
     private readonly TextBlock _header = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap };
     private NonSequentialRayDatabaseDto? _inspected;
@@ -368,11 +394,13 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
 
     public NonSequentialRayDatabaseWindow(
         INonSequentialAnalysisService service,
-        string path,
-        bool showPathAnalysis = false)
+        string? path = null,
+        bool showPathAnalysis = false,
+        INonSequentialDocumentService? documentService = null,
+        RayDatabaseFiles? files = null)
     {
         _service = service;
-        _path = path;
+        _files = files ?? new RayDatabaseFiles();
         UiLocalization.BindLanguage(_header, PresentDatabaseSummary);
         Title = "光线数据库与路径分析";
         Width = 1100;
@@ -389,7 +417,7 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
             if (_grid.SelectedItem is PathRow row) _filter.Text = row.Filter;
         };
         var apply = new Button { Content = "应用筛选" };
-        apply.Click += async (_, _) => await LoadAsync();
+        apply.Click += async (_, _) => await LoadAsync(_path);
         var top = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _filter, apply } };
         Grid.SetColumn(apply, 1);
         _branchGrid.Columns.Add(Column("分支", nameof(BranchRow.Id), 75));
@@ -438,10 +466,41 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
             },
             SelectedIndex = showPathAnalysis ? 1 : 0
         };
+        var open = new Button { Name = "nsc-database-open", Content = "打开其他文件…" };
+        open.Click += async (_, _) =>
+        {
+            var selected = await _files.OpenAsync(StorageProvider);
+            if (!_closed && selected is not null) await LoadAsync(selected, reset: true);
+        };
+        var toolbar = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 12 };
+        Grid.SetColumn(open, 1);
+        toolbar.Children.Add(_header);
+        toolbar.Children.Add(open);
+        _results = new DockPanel { Children = { Dock(top, Avalonia.Controls.Dock.Top), tabs }, IsVisible = false };
+        var location = UiLocalization.Preserve(new SelectableTextBlock
+        {
+            Text = _files.Folder, TextWrapping = Avalonia.Media.TextWrapping.Wrap
+        });
+        _empty = new StackPanel
+        {
+            IsVisible = false, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center,
+            MaxWidth = 520, Spacing = 12,
+            Children = { _emptyMessage, new TextBlock { Text = "默认文件夹" }, location }
+        };
+        if (documentService is not null)
+        {
+            var trace = new Button { Name = "nsc-database-trace", Content = "追迹控制", Classes = { "accent" } };
+            trace.Click += async (_, _) =>
+            {
+                await new NonSequentialTraceControlWindow(documentService, _service, _files).ShowDialog(this);
+                if (!_closed) await LoadAsync(null, reset: true);
+            };
+            _empty.Children.Add(trace);
+        }
         Content = new DockPanel
         {
             Margin = new Avalonia.Thickness(12),
-            Children = { Dock(_header, Avalonia.Controls.Dock.Top), Dock(top, Avalonia.Controls.Dock.Top), tabs }
+            Children = { Dock(toolbar, Avalonia.Controls.Dock.Top), new Grid { Children = { _results, _empty } } }
         };
         ThemeChrome.ApplyDialogDecoration(this);
         Closed += (_, _) =>
@@ -453,7 +512,7 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
             _loadCancellation?.Dispose();
             _pageCancellation?.Dispose();
         };
-        InitialLoad = LoadAsync();
+        InitialLoad = LoadAsync(path, reset: true);
     }
 
     private void PresentDatabaseSummary()
@@ -466,7 +525,7 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
         ToolTip.SetTip(_header, database.Path);
     }
 
-    private async Task LoadAsync()
+    private async Task LoadAsync(string? path, bool reset = false)
     {
         var generation = ++_loadGeneration;
         _pageGeneration++;
@@ -481,13 +540,45 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
         try
         {
             _inspected = null;
-            _header.Text = "正在读取光线数据库…";
+            _empty.IsVisible = false;
+            ToolTip.SetTip(_header, null);
+            _header.Text = UiLocalization.Text("正在读取光线数据库…");
+            var automatic = path is null;
+            var session = automatic ? _service.GetCurrentSession() : null;
+            if (reset)
+            {
+                ResetPower();
+                _results.IsVisible = false;
+                _page.Text = "1";
+                _branchId.Text = "";
+                _powerId.Text = "1";
+                _filter.Text = session is { IsStale: false, HasRayDatabase: true } ? session.FilterExpression : null;
+            }
+            if (session is { IsStale: false, HasRayDatabase: false })
+            {
+                ShowEmpty("本次只保留了探测器结果。请勾选“保存光线数据库”后重新追迹。");
+                return;
+            }
+            if (session is { IsStale: false, HasRayDatabase: true }) path = session.RayDatabasePath;
             var filter = _filter.Text;
-            var database = await Task.Run(
-                () => _service.InspectRayDatabase(_path, filter, cancellation.Token),
-                cancellation.Token);
-            if (_closed || cancellation.IsCancellationRequested || generation != _loadGeneration) return;
+            var token = cancellation.Token;
+            var database = await Task.Run(() => path is null
+                ? _service.InspectLatestRayDatabase(_files.Folder, token)
+                : _service.InspectRayDatabase(path, filter, token), token);
+            if (_closed || token.IsCancellationRequested || generation != _loadGeneration) return;
+            if (automatic && _service.GetCurrentSession()?.Id != session?.Id)
+            {
+                await LoadAsync(null, reset: true);
+                return;
+            }
+            if (database is null || (automatic && database.IsStale))
+            {
+                ShowEmpty("当前场景没有可用的光线数据库。请先运行追迹，或打开其他文件。");
+                return;
+            }
+            _path = database.Path;
             _service.SelectRayDatabase(_path, filter);
+            _results.IsVisible = true;
             _inspected = database;
             PresentDatabaseSummary();
             _grid.ItemsSource = database.Paths.Select(item => new PathRow(item)).ToArray();
@@ -499,7 +590,12 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
         catch (Exception exception)
         {
             if (_closed || generation != _loadGeneration) return;
-            _header.Text = $"数据库读取失败：{exception.Message}";
+            _header.Text = UiLocalization.Format("数据库读取失败：{0}", exception.Message);
+            if (reset)
+            {
+                _emptyMessage.Text = UiLocalization.Text("请选择其他光线数据库，或重新追迹。");
+                _empty.IsVisible = true;
+            }
             _grid.ItemsSource = Array.Empty<PathRow>();
             _branchGrid.ItemsSource = Array.Empty<BranchRow>();
         }
@@ -511,6 +607,14 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
                 _branchGrid.IsEnabled = true;
             }
         }
+    }
+
+    private void ShowEmpty(string message)
+    {
+        _header.Text = UiLocalization.Text("光线数据库");
+        _emptyMessage.Text = UiLocalization.Text(message);
+        _results.IsVisible = false;
+        _empty.IsVisible = true;
     }
 
     private void ChangePage(int delta)

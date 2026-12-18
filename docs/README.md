@@ -69,6 +69,7 @@
 
 ### 正在推进的计划
 
+- [微纳光学工作区](USER_GUIDE.md#微纳光学设计)与[一维光栅开发与验收方案](MICRO_OPTICS_GRATING_PLAN.md)分别说明当前操作、解析算例和后续全波验证。
 - [初始结构搜索阶段计划](INITIAL_STRUCTURE_SEARCH_IMPLEMENTATION_PLAN_2026-10-30.md)：按最新进度区分已交付、暂缓及仍未实现项。
 - [Ansys 场景斜边与 ROM/黑盒计划](ANSYS_SCENE_SFR_IMPLEMENTATION_PLAN_2026-11-02.md)：现有局部 PSF/SFR 不代表该物方场景工作流已经完成。
 
@@ -120,7 +121,7 @@
 - [产品能力与格式兼容矩阵](PARITY_MATRIX.md)
 - [镜头数据求解入口](RADIUS_SOLVE_EDITOR.md)
 - [大规模光线追迹性能](RAY_TRACING_PERFORMANCE.md)
-- [赛德尔系数报告（2026-09-04）](SEIDEL_COEFFICIENT_REPORT.md)
+- [赛德尔系数报告与非球面计算](SEIDEL_COEFFICIENT_REPORT.md)
 - [STAROPT 工程格式](STAROPT_FILE_FORMAT.md)
 - [表面类型与属性分类面板](SURFACE_PROPERTIES_EDITOR.md)
 - [主题包开发规范](THEME_PACKAGES.md)

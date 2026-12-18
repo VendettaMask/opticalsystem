@@ -31,6 +31,9 @@ public sealed class FolderLocationsTests
         Assert.Equal(files.Path("custom-glass"), locations["glass"]);
         Assert.Equal(files.Path("custom-lenses"), locations["lenses"]);
         Assert.Equal(files.Path("layouts"), locations["layout"]);
+        Assert.Equal(OpticalUserDirectories.RayDatabases, locations["ray-databases"]);
+        Assert.Equal(new RayDatabaseFiles().Folder, locations["ray-databases"]);
+        Assert.NotEqual(locations["rays"], locations["ray-databases"]);
         Assert.Equal(library.Root, locations["sources"]);
         Assert.Equal(library.Folder(NonSequentialSourceLibrary.Kind.Rays), locations["rays"]);
         Assert.Equal(library.Folder(NonSequentialSourceLibrary.Kind.Spectrum), locations["spectra"]);

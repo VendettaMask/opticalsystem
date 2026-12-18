@@ -32,6 +32,7 @@ internal sealed record FolderLocation(string Key, string Group, string Label, st
             Add("stock", resources, "库存镜头目录", Path.Combine(app.Lenses.LibraryDirectory, CommercialLensCatalogStore.DirectoryName), true);
         Add("models", resources, "本地镜头模型", app.Lenses.LocalStockModelDirectory, true);
         Add("glass", resources, "用户玻璃库", app.Materials.UserCatalogDirectory);
+        Add("ray-databases", resources, "光线数据库", OpticalUserDirectories.RayDatabases);
 
         var library = sourceLibrary ?? NonSequentialSourceLibrary.Default();
         Add("sources", sources, "光源库根目录", library.Root);

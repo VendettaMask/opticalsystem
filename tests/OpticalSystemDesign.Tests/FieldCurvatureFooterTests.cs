@@ -255,8 +255,12 @@ public sealed class FieldCurvatureFooterTests
     private static StackPanel Body(Grid grid, int column) => Assert.IsType<StackPanel>(
         grid.Children.OfType<Border>().Single(child => Grid.GetRow(child) == 1 && Grid.GetColumn(child) == column).Child);
 
-    private static Grid Summary(Border footer) => Assert.IsType<Grid>(
-        Assert.IsAssignableFrom<Grid>(footer.Child).Children[0]);
+    private static Grid Summary(Border footer)
+    {
+        var regions = Assert.IsType<ResponsiveAnalysisFooterGrid>(footer.Child);
+        var summaryHost = Assert.IsType<Grid>(regions.Children[0]);
+        return Assert.IsType<Grid>(summaryHost.Children[0]);
+    }
 
     private static string Text(StackPanel body, int index) => Assert.IsType<TextBlock>(body.Children[index]).Text!;
 }

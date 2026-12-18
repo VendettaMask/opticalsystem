@@ -5,7 +5,6 @@ using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using Avalonia.Platform.Storage;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using OpticalSystemDesign.App.Controls;
@@ -32,6 +31,11 @@ public sealed partial class MainWindow
 
     private void RegisterActions()
     {
+        string? RequiresSequential() => _application.Modes.CurrentMode == OpticalWorkbenchMode.Sequential
+            ? null : "仅在顺序模式下可用";
+        string? AlreadyActive(OpticalWorkbenchMode mode) => _application.Modes.CurrentMode == mode
+            ? "当前工作模式" : null;
+
         _actions.Register("new", "新建空白系统", "文件", () => SwitchDocumentAsync(_application.Documents.NewBlank));
         RegisterSequentialExamples();
         RegisterNonSequentialExamples();
@@ -44,7 +48,8 @@ public sealed partial class MainWindow
         _actions.Register("exit", "退出", "文件", Close);
         _actions.Register("undo", "撤销", "编辑", () => _application.Documents.Undo());
         _actions.Register("redo", "重做", "编辑", () => _application.Documents.Redo());
-        _actions.Register("show-lens-editor", "显示镜头编辑器", "面板", () => _panels.Show(WorkspacePanelId.LensEditor));
+        _actions.Register("show-lens-editor", "显示镜头编辑器", "面板",
+            () => _panels.Show(WorkspacePanelId.LensEditor), RequiresSequential);
         _actions.Register(
             "show-non-sequential-objects",
             "显示非序列对象数据",
@@ -76,17 +81,19 @@ public sealed partial class MainWindow
             "enter-sequential-mode",
             "进入顺序模式",
             "模式",
-            () => SwitchWorkbenchModeAsync(OpticalWorkbenchMode.Sequential));
+            () => SwitchWorkbenchModeAsync(OpticalWorkbenchMode.Sequential),
+            () => AlreadyActive(OpticalWorkbenchMode.Sequential));
         _actions.Register(
             "enter-non-sequential-mode",
             "进入非序列模式",
             "模式",
-            () => SwitchWorkbenchModeAsync(OpticalWorkbenchMode.NonSequential));
+            () => SwitchWorkbenchModeAsync(OpticalWorkbenchMode.NonSequential),
+            () => AlreadyActive(OpticalWorkbenchMode.NonSequential));
         _actions.Register("show-system", "显示系统属性", "面板", () => _panels.Show(WorkspacePanelId.SystemProperties));
         _actions.Register("display-settings", "显示格式设置", "设置", ShowDisplaySettingsAsync);
         _actions.Register("folder-locations", "文件夹位置", "设置", ShowFolderLocations);
-        _actions.Register("scale-lens", "镜头缩放", "设置", ShowLensScaleAsync);
-        _actions.Register("performance-test", "性能检验", "诊断", ShowPerformanceTestAsync);
+        _actions.Register("scale-lens", "镜头缩放", "设置", ShowLensScaleAsync, RequiresSequential);
+        _actions.Register("performance-test", "性能检验", "诊断", ShowPerformanceTestAsync, RequiresSequential);
         _actions.Register("show-viewer", "显示系统视图", "面板", () => _panels.Show(WorkspacePanelId.Viewer));
         _actions.Register("show-viewer-2d", "显示二维布局", "视图", () => _panels.ShowViewer(OpticSceneViewMode.TwoDimensional));
         _actions.Register("show-viewer-3d", "显示三维布局", "视图", () => _panels.ShowViewer(OpticSceneViewMode.ThreeDimensional));
@@ -201,6 +208,7 @@ public sealed partial class MainWindow
         _actions.Register("open-optical-assembly-lab", "光学装调（实验室）", "实验室", ShowOpticalAssembly);
         _actions.Register("open-camera-imaging-lab", "相机成像仿真（实验室）", "实验室", ShowCameraImaging);
         _actions.Register("open-stray-light-lab", "光机与杂散光（实验室）", "实验室", ShowStrayLight);
+        _actions.Register("micro-optics-lab", "微纳光学设计", "实验室", ShowMicroOptics);
         _actions.Register("launch-initial-structure-lab", "AI 初始结构（实验室）", "实验室", () =>
         {
             Laboratories.OpenInitialStructure();
@@ -218,7 +226,8 @@ public sealed partial class MainWindow
         _actions.Register("show-tolerance-report", "显示公差报告", "公差", _panels.ShowTolerancingReport);
         _actions.Register("show-tolerance-histogram", "显示公差直方图", "公差", _panels.ShowTolerancingHistogram);
         _actions.Register("show-tolerance-yield", "显示公差良率", "公差", _panels.ShowTolerancingYield);
-        _actions.Register("show-multiconfig", "显示多配置面板", "面板", () => _panels.Show(WorkspacePanelId.MultiConfiguration));
+        _actions.Register("show-multiconfig", "显示多配置面板", "面板",
+            () => _panels.Show(WorkspacePanelId.MultiConfiguration), RequiresSequential);
         _actions.Register("reset-layout", "重置为系统初始布局", "布局", ResetLayout);
         _actions.Register("save-layout-1", "保存布局到槽位 1", "布局", () => SaveLayoutSlot(1));
         _actions.Register("save-layout-2", "保存布局到槽位 2", "布局", () => SaveLayoutSlot(2));
@@ -300,27 +309,11 @@ public sealed partial class MainWindow
         _statusText.Text = "非序列探测器和当前追迹结果已清空";
     }
 
-    private async Task OpenNonSequentialDatabaseAsync(bool showPathAnalysis)
+    private Task OpenNonSequentialDatabaseAsync(bool showPathAnalysis)
     {
-        var path = _application.NonSequentialAnalysis.GetCurrentSession()?.RayDatabasePath;
-        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
-        {
-            var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-            {
-                Title = "打开非序列光线数据库",
-                AllowMultiple = false,
-                FileTypeFilter = new[]
-                {
-                    new FilePickerFileType("STAR 光线数据库") { Patterns = new[] { "*.starrdb" } }
-                }
-            });
-            if (files.Count == 0) return;
-            path = files[0].Path.LocalPath;
-        }
-        new Panels.NonSequentialRayDatabaseWindow(
-            _application.NonSequentialAnalysis,
-            path,
-            showPathAnalysis).Show(this);
+        new NonSequentialRayDatabaseWindow(_application.NonSequentialAnalysis,
+            showPathAnalysis: showPathAnalysis, documentService: _application.NonSequential).Show(this);
+        return Task.CompletedTask;
     }
 
     private async Task SwitchWorkbenchModeAsync(OpticalWorkbenchMode mode)
@@ -347,7 +340,10 @@ public sealed partial class MainWindow
     {
         if (_application.Modes.CurrentMode != OpticalWorkbenchMode.NonSequential)
             foreach (var window in OwnedWindows.OfType<NonSequentialRayLibraryWindow>().ToArray()) window.Close();
+        var keepSettingsOpen = _settingsRibbonTab?.IsSelected == true;
         _ribbonHost.Content = BuildRibbon();
+        if (keepSettingsOpen && _settingsRibbonTab is { } settingsTab)
+            settingsTab.IsSelected = true;
         DisplayTypography.Apply(this);
         RefreshStatus();
     }

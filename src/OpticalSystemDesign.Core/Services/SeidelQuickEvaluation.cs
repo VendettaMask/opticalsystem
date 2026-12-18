@@ -1,4 +1,5 @@
 using OpticalSystemDesign.Core.Domain;
+using OpticalSystemDesign.Core.Geometries;
 
 namespace OpticalSystemDesign.Core.Services;
 
@@ -17,7 +18,9 @@ public static class SeidelQuickEvaluator
         {
             var waves = SeidelMetrics.Calculate(optic, wavelengthMicrometers).Total.InWaves(wavelengthMicrometers / 1000);
             var score = waves.Max(v => Math.Abs(v));
-            return new(true, "SupportedSphericalThirdOrder", "waves", wavelengthMicrometers, waves, score);
+            var aspheric = optic.SurfaceGroup.Items.Any(s => s.Geometry is not (PlaneGeometry or StandardGeometry { Conic: 0 }));
+            return new(true, aspheric ? "SupportedAsphericThirdOrder" : "SupportedSphericalThirdOrder",
+                "waves", wavelengthMicrometers, waves, score);
         }
         catch (NotSupportedException error) { return new(false, "Unsupported:" + error.Message, "waves", wavelengthMicrometers, null, null); }
         catch (Exception error) when (error is ArithmeticException or InvalidOperationException)

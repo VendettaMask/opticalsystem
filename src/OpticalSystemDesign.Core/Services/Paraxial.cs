@@ -723,19 +723,20 @@ public sealed partial class Paraxial
             return chebyshevCurvature == 0 ? double.PositiveInfinity : 1 / chebyshevCurvature;
         }
         var radius = surface.IsPlane ? double.PositiveInfinity : surface.Radius;
-        var asphere = surface.Geometry switch
+        var a2 = surface.Geometry switch
         {
-            EvenAsphereGeometry even => even,
-            ConcentricZoneGeometry zones => zones.Inner,
-            FringeSagGeometry fringe => fringe.Base,
-            _ => null
+            EvenAsphereGeometry even => even.Coefficients.ElementAtOrDefault(0),
+            OddAsphereGeometry odd => odd.Coefficients.ElementAtOrDefault(1),
+            ForbesQGeometry forbes => forbes.QuadraticSag,
+            ForbesNormalSlopeGeometry forbes => forbes.QuadraticSag,
+            ConcentricZoneGeometry zones => zones.Inner.Coefficients.ElementAtOrDefault(0),
+            FringeSagGeometry fringe => fringe.Base.Coefficients.ElementAtOrDefault(0),
+            _ => 0
         };
-        if (asphere is null
-            || asphere.Coefficients.Count == 0 || asphere.Coefficients[0] == 0)
-            return radius;
+        if (a2 == 0) return radius;
         // z = c*r²/2 + A2*r² + O(r⁴). A plane base can still have
         // paraxial power; the higher asphere terms do not change that power.
-        var curvature = (double.IsInfinity(radius) ? 0 : 1 / radius) + 2 * asphere.Coefficients[0];
+        var curvature = (double.IsInfinity(radius) ? 0 : 1 / radius) + 2 * a2;
         return curvature == 0 ? double.PositiveInfinity : 1 / curvature;
     }
 

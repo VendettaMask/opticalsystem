@@ -242,6 +242,8 @@ public sealed class App : Avalonia.Application
         Styles.Add(new Style(selector => selector
             .Is<Button>()
             .Class("ribbon-command")
+            .Not(s => s.Class("mode-unavailable"))
+            .Not(s => s.Class(ThemeRegistry.LockedSettingClass))
             .Class(":disabled")
             .Template()
             .OfType<ContentPresenter>()
@@ -253,6 +255,17 @@ public sealed class App : Avalonia.Application
                 new Setter(ContentPresenter.BorderBrushProperty, Brushes.Transparent),
                 new Setter(ContentPresenter.OpacityProperty, 0.4)
             }
+        });
+        // The disabled palette already mutes these labels and icons. Dimming the
+        // presenter again makes them almost invisible on dark ribbon surfaces.
+        Selector Unavailable(Selector? s) => s.OfType<Button>().Class("mode-unavailable").Class(":disabled");
+        Styles.Add(new Style(s => Unavailable(s).Descendant().OfType<TextBlock>())
+        {
+            Setters = { new Setter(TextBlock.ForegroundProperty, new DynamicResourceExtension(ThemeResourceBindings.LockedSettingForeground)) }
+        });
+        Styles.Add(new Style(s => Unavailable(s).Descendant().OfType<LocalIcon>())
+        {
+            Setters = { new Setter(LocalIcon.StrokeProperty, new DynamicResourceExtension(ThemeResourceBindings.LockedSettingForeground)) }
         });
         Styles.Add(new Style(RibbonTabPointerOverSelector)
         {

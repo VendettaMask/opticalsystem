@@ -329,7 +329,10 @@ public sealed class ExplicitDistortionOperandTests(Xunit.Abstractions.ITestOutpu
         if (code == "DIST")
         {
             row.ZemaxIntegerParameters[0] = 999; Invalid(optic, row); row.ZemaxIntegerParameters[0] = 0;
-            optic.SurfaceGroup.Items[1].Geometry = new StandardGeometry(100, -1); Invalid(optic, row);
+            var spherical = Evaluate(optic, row);
+            optic.SurfaceGroup.Items[1].Geometry = new StandardGeometry(100, -1);
+            Value(optic, row, spherical); // At the stop the conic changes only spherical aberration.
+            optic.SurfaceGroup.Items[1].Geometry = new OddAsphereGeometry(100, 0, [0, 0, .001]); Invalid(optic, row);
             optic.SurfaceGroup.Items[1].Geometry = new PlaneGeometry(); Invalid(optic, row);
         }
         else

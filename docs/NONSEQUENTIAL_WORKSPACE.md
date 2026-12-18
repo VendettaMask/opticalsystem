@@ -48,7 +48,7 @@
 
 “打开光线文件”可独立查看程序支持的通量型 DAT 文件，二进制文件头提供的正波长按标称单色显示。七列文本或无波长的文件只能直接查看光线记录。可用“载入光谱”从光源库或其他目录预览 SPCD 或 UTF-8 CSV/TXT，两列离散样本的单位见上表。CSV/TXT 的同波长权重合并，至少一项应为正值。预览可还原，不修改场景、文件或合计结果。关闭外部文件只从当前窗口移除该条目。
 
-追迹后的 `.starrdb` 文件仍在“分析 → 光线数据库”中打开，可查看分支、路径和功率对照。
+追迹生成的 `.starrdb` 默认保存在用户文档的 `OpticalSystemDesign/Ray Databases` 中。“设置 → 文件夹位置 → 光线数据库”显示实际位置。“分析 → 光线数据库”及“路径分析”自动使用当前有效会话或默认目录中最近修改且与当前场景匹配的数据库。需要查看其他数据库时，点“打开其他文件…”。
 
 [顶部入口](../validation/rechecks/2026-12-16/ray-library/Light-nsc-ray-library.png) · [光源合计](../validation/rechecks/2026-12-16/ray-library/Light-combined.png) · [单一光源](../validation/rechecks/2026-12-16/ray-library/Light-single.png)
 

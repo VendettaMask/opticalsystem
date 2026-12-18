@@ -173,9 +173,145 @@ public sealed class SeidelOperandTests
     public void PetzvalZeroAndConicHaveExplicitDistinctSemantics()
     {
         var optic = Lens(); optic.SurfaceGroup.Items[1].Geometry = new StandardGeometry(100, -1);
-        Value(optic, Row("PETC", 0, 1), -.005); Invalid(optic, Row("SPHA", 0, 1));
+        Value(optic, Row("PETC", 0, 1), -.005);
+        Value(optic, Row("SPHA", 0, 1), .5 * Math.Pow(5, 4) * (1 / 2.25 - 1) / (1e6 * 8 * .0005));
         optic.SurfaceGroup.Items[1].Geometry = new PlaneGeometry();
         Value(optic, Row("PETC", 0, 1), 0); Invalid(optic, Row("PETZ", 0, 1));
+    }
+
+    [Theory]
+    [InlineData(100)]
+    [InlineData(-100)]
+    public void CollimatedBeamHasNoSphericalAberrationAtTheAplanaticConic(double radius)
+    {
+        var optic = Lens();
+        optic.SurfaceGroup.Items[1].Geometry = new StandardGeometry(radius, -1 / 2.25);
+        Value(optic, Row("SPHA", 0, 1), 0);
+        Value(optic, Row("PETC", 0, 1), -.5 / radius);
+        Assert.Equal("SupportedAsphericThirdOrder", SeidelQuickEvaluator.Evaluate(optic, .5).Outcome);
+    }
+
+    [Fact]
+    public void QuadraticSagOnPlaneMatchesParaboloidAndHighOrdersDoNotEnterThirdOrder()
+    {
+        var optic = Lens();
+        var surface = optic.SurfaceGroup.Items[1];
+        surface.Geometry = new StandardGeometry(100, -1);
+        var reference = SeidelMetrics.Calculate(optic, .5);
+        foreach (var profile in new IGeometry[]
+        {
+            new EvenAsphereGeometry(0, 0, [.005, 0, 1e-7]),
+            new OddAsphereGeometry(0, 0, [0, .005, 0, 0, -1e-6]),
+            new NormalizedPolynomialGeometry(0, 0, 10, SagPolynomialBasis.EvenRadial, 1, [.5, 99]),
+            new NormalizedPolynomialGeometry(0, 0, 10, SagPolynomialBasis.Radial, 2, [0, .5, 99, 99])
+        })
+        {
+            surface.Geometry = profile;
+            var actual = SeidelMetrics.Calculate(optic, .5);
+            Assert.Equal(reference.MarginalSlopeImage, actual.MarginalSlopeImage, 13);
+            for (var i = 0; i < 7; i++) Assert.Equal(reference.Total.ToArray()[i], actual.Total.ToArray()[i], 13);
+        }
+        surface.Geometry = new EvenAsphereGeometry(0, 0, [.005]);
+        Value(optic, Row("PETC", 0, 1), -.005);
+        Value(optic, Row("PETZ", 0, 1), -200);
+        Value(optic, Row("FCUR", 1, 1), reference.Total.PetzvalFieldCurvature / .002);
+    }
+
+    [Fact]
+    public void FourthOrderSagIsRelativeToTheVertexSphereEvenWithConicAndQuadraticPower()
+    {
+        var optic = Lens();
+        var surface = optic.SurfaceGroup.Items[1];
+        const double c = .01, k = -.6, a2 = -.001, a4 = 2e-6, cv = c + 2 * a2;
+        var expected = .5 * Math.Pow(5, 4) * ((1 + k) * Math.Pow(c, 3) + 8 * a4
+            + (1 / 2.25 - 1) * Math.Pow(cv, 3));
+        foreach (var profile in new IGeometry[]
+        {
+            new EvenAsphereGeometry(100, k, [a2, a4]),
+            new OddAsphereGeometry(100, k, [0, a2, 0, a4]),
+            new NormalizedPolynomialGeometry(100, k, 10, SagPolynomialBasis.EvenRadial, 2, [-.1, .02]),
+            new NormalizedPolynomialGeometry(100, k, 10, SagPolynomialBasis.Radial, 4, [0, -.1, 0, .02]),
+            new ForbesQGeometry(100, k, 10, [-.1, -.08, .35])
+        })
+        {
+            surface.Geometry = profile;
+            var data = SeidelMetrics.Calculate(optic, .5);
+            Assert.Equal(-.5 * cv, data.PetzvalCurvature, 13);
+            Assert.Equal(expected, data.Total.Spherical, 13);
+        }
+        surface.Geometry = new EvenAsphereGeometry(100, k, [a2, a4]);
+        Value(optic, Row("SPHA", 1, 2), expected / (8 * .0006));
+    }
+
+    [Fact]
+    public void FlatBaseWithQuarticSagContributesOffStopEvenWithZeroVertexPower()
+    {
+        var optic = Lens();
+        var face = optic.SurfaceGroup.Items[1];
+        face.IsStop = false;
+        face.Geometry = new PlaneGeometry();
+        optic.SurfaceGroup.Items.Insert(1, new OpticalSurface
+        {
+            Thickness = 8, Geometry = new PlaneGeometry(), MaterialAfter = new AirMaterial(), IsStop = true
+        });
+        optic.SurfaceGroup.Renumber();
+        var plane = SeidelMetrics.Calculate(optic, .5).Total;
+        const double a4 = -1e-5, g = 8 * .5 * a4, y = 5;
+        var chief = 8 * Math.Tan(5 * Math.PI / 180);
+        face.Geometry = new EvenAsphereGeometry(0, 0, [0, a4]);
+        Value(optic, Row("SPHA", 2, 1), g * Math.Pow(y, 4) / .004);
+        Value(optic, Row("COMA", 2, 1), (plane.Coma + g * Math.Pow(y, 3) * chief) / .001);
+        Value(optic, Row("ASTI", 2, 1), (plane.Astigmatism + g * y * y * chief * chief) / .001);
+        Value(optic, Row("DIST", 2, 1), (plane.Distortion + g * y * Math.Pow(chief, 3)) / .001);
+        Value(optic, Row("PETC", 0, 1), 0);
+    }
+
+    [Fact]
+    public void AsphereAtIntermediateFocusHasNoSingularChiefToMarginalHeightRatio()
+    {
+        var optic = Lens();
+        var surfaces = optic.SurfaceGroup.Items;
+        surfaces[1].Thickness = 300; // Focus of R = 100 mm for collimated incidence from air to n = 1.5.
+        surfaces[2].MaterialAfter = new AirMaterial();
+        surfaces.Insert(2, new OpticalSurface
+        {
+            Thickness = 5, Geometry = new PlaneGeometry(), MaterialAfter = new AirMaterial()
+        });
+        optic.SurfaceGroup.Renumber();
+        var plane = SeidelMetrics.Calculate(optic, .5);
+        surfaces[2].Geometry = new EvenAsphereGeometry(0, 0, [0, 1e-5]);
+        Assert.Equal(0, optic.Paraxial.MarginalRay(.5).Heights[2][0], 13);
+        var actual = SeidelMetrics.Calculate(optic, .5);
+        Assert.Equal(plane.Total, actual.Total);
+    }
+
+    [Fact]
+    public void NormalSlopeSeriesMatchesActualSagNearTheVertex()
+    {
+        var optic = Lens();
+        var q = new ForbesNormalSlopeGeometry(80, -.4, 10, [.02, -.01, .003, -.0001]);
+        optic.SurfaceGroup.Items[1].Geometry = q;
+        // Extract the first two Taylor terms from sag/r² by extrapolating in r².
+        double Reduced(double r) => q.Sag(r, 0) / (r * r);
+        double Quartic(double r) => (Reduced(r) - Reduced(r / 2)) / (.75 * r * r);
+        var fourth = (4 * Quartic(.05) - Quartic(.1)) / 3;
+        var cv = 2 * (Reduced(.025) - fourth * .025 * .025);
+        var data = SeidelMetrics.Calculate(optic, .5);
+        Assert.Equal(-.5 * cv, data.PetzvalCurvature, 10);
+        Assert.Equal(.5 * Math.Pow(5, 4) * (8 * fourth + (1 / 2.25 - 1) * Math.Pow(cv, 3)), data.Total.Spherical, 8);
+    }
+
+    [Fact]
+    public void NonfiniteSagAndNonplanarImageAreUnavailable()
+    {
+        var optic = Lens();
+        optic.SurfaceGroup.Items[1].Geometry = new EvenAsphereGeometry(100, 0, [0, 0, double.NaN]);
+        Invalid(optic, Row("SPHA", 0, 1));
+        Invalid(optic, Row("PETC", 0, 1));
+        optic.SurfaceGroup.Items[1].Geometry = new EvenAsphereGeometry(100, 0, [0, 1e-6]);
+        optic.SurfaceGroup.Items[2].Geometry = new EvenAsphereGeometry(0, 0, [0, 1e-6]);
+        Invalid(optic, Row("SPHA", 0, 1));
+        Value(optic, Row("PETC", 0, 1), -.005);
     }
 
     [Fact]
@@ -209,7 +345,8 @@ public sealed class SeidelOperandTests
         s.CoordinateSystem = new(new(1, 0, 0)); Invalid(optic, Row(code, 0, 1));
         s.CoordinateSystem = new(new(0, 0, 0)); s.InteractionModel = new ThinLensInteractionModel(50); Invalid(optic, Row(code, 0, 1));
         s.InteractionModel = new RefractiveReflectiveInteractionModel(); s.IsReflective = true; Invalid(optic, Row(code, 0, 1));
-        s.IsReflective = false; s.Geometry = new EvenAsphereGeometry(100, 0, [.01]); Invalid(optic, Row(code, 0, 1));
+        s.IsReflective = false; s.Geometry = new OddAsphereGeometry(100, 0, [.01]); Invalid(optic, Row(code, 0, 1));
+        s.Geometry = new BiconicGeometry(80, 100, 0, 0); Invalid(optic, Row(code, 0, 1));
     }
 
     [Theory]
@@ -237,11 +374,13 @@ public sealed class SeidelOperandTests
     [Fact]
     public void UnsupportedReportAndDiagramShowUnavailableReason()
     {
-        var optic = Lens(); optic.SurfaceGroup.Items[1].Geometry = new StandardGeometry(100, -1);
+        var optic = Lens(); optic.SurfaceGroup.Items[1].Geometry = new OddAsphereGeometry(100, -1, [0, .001, .002]);
+        Value(optic, Row("PETC", 0, 1), -.006); // A cubic radial sag still has a vertex curvature.
         foreach (var data in new[] { new SeidelCoefficientsAnalysis(optic).GenerateData(), new SeidelDiagramAnalysis(optic).GenerateData() })
         {
             Assert.Equal(AnalysisOutcome.Unavailable, data.Outcome); Assert.Null(data.Table);
-            Assert.Contains("圆锥", data.OutcomeReason);
+            Assert.Contains("表面 1", data.OutcomeReason);
+            Assert.Contains("三次项", data.OutcomeReason);
         }
     }
 

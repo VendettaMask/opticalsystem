@@ -94,12 +94,8 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         {
             var storage = TopLevel.GetTopLevel(this)?.StorageProvider;
             if (storage is null) return;
-            var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
-            {
-                Title = UiLocalization.Text("光线数据库"), AllowMultiple = false,
-                FileTypeFilter = new[] { new FilePickerFileType(UiLocalization.Text("STAR 光线数据库")) { Patterns = new[] { "*.starrdb" } } }
-            });
-            if (files.Count == 1 && !_disposed) SelectDatabaseFile(files[0].Path.LocalPath);
+            var path = await new RayDatabaseFiles().OpenAsync(storage);
+            if (path is not null && !_disposed) SelectDatabaseFile(path);
         };
         DockPanel.SetDock(open, Avalonia.Controls.Dock.Right);
         return new DockPanel { Children = { open, _database } };

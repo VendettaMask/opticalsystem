@@ -202,7 +202,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         {
             if (previous is null || !previous.HasRayDatabase || previous.IsStale || !previous.SceneHash.Equals(sceneHash, StringComparison.OrdinalIgnoreCase))
             {
-                throw new InvalidOperationException("仅追迹只能累加到与当前场景一致的有效结果；请先执行“清空并追迹”。");
+                throw new InvalidOperationException("追加追迹需要当前场景的有效光线数据库；请先执行“清空并追迹”。");
             }
             if (!string.Equals(
                     previous.TraceConfigurationFingerprint,
@@ -450,6 +450,59 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         var result = InspectRayDatabase(path, pathFilterExpression);
         SelectRayDatabase(path, pathFilterExpression);
         return result;
+    }
+
+    public NonSequentialRayDatabaseDto? InspectLatestRayDatabase(string directory, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var folder = new DirectoryInfo(directory);
+        if (!folder.Exists) return null;
+        NonSequentialDocument document;
+        OpticalSystemDesign.Core.Materials.MaterialRegistry materials;
+        long generation, revision;
+        lock (Gate)
+        {
+            document = Runtime.CurrentNonSequentialDocument.Clone();
+            materials = Runtime.CurrentOptic.Materials.CreateSnapshot();
+            generation = Workspace.DocumentGeneration;
+            revision = Workspace.Revision;
+        }
+        var hash = NonSequentialSceneHasher.ComputeTrace(document, materials);
+        var options = new EnumerationOptions
+        {
+            MatchCasing = MatchCasing.CaseInsensitive,
+            AttributesToSkip = FileAttributes.ReparsePoint,
+            IgnoreInaccessible = false
+        };
+        var candidates = folder.EnumerateFiles("*.starrdb", options)
+            .OrderByDescending(f => f.LastWriteTimeUtc).ThenBy(f => f.Name, StringComparer.Ordinal);
+        foreach (var file in candidates)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            try
+            {
+                // Inspect only the header and index until the scene and its materials match.
+                using (var stream = file.Open(FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete))
+                using (var reader = new NonSequentialRayDatabaseReader(stream))
+                {
+                    if (reader.Header.UsesTraceHash
+                        ? !reader.Header.SceneHash.Equals(hash, StringComparison.OrdinalIgnoreCase)
+                        : reader.IsStale(document, materials)) continue;
+                }
+                var result = InspectRayDatabase(file.FullName, cancellationToken: cancellationToken);
+                lock (Gate)
+                {
+                    if (generation != Workspace.DocumentGeneration || revision != Workspace.Revision) return null;
+                }
+                if (!result.IsStale) return result;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException
+                or System.Text.Json.JsonException or NotSupportedException or OverflowException)
+            {
+                // A damaged, locked or concurrently moved file must not mask an older usable trace.
+            }
+        }
+        return null;
     }
 
     public NonSequentialRayDatabaseDto InspectRayDatabase(

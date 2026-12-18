@@ -4,11 +4,13 @@ using OpticalSystemDesign.App.Services;
 
 namespace OpticalSystemDesign.App.Controls;
 
-internal sealed class ResponsiveAnalysisFooterGrid : Grid
+internal sealed class ResponsiveAnalysisFooterGrid : AdaptiveCaptionGrid
 {
     private readonly Control _summary;
     private readonly Control _document;
     private bool _stacked;
+
+    protected override Control SummaryRegion => _summary;
 
     public ResponsiveAnalysisFooterGrid(Control summary, Control document)
     {

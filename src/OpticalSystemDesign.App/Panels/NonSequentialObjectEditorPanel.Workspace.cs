@@ -846,15 +846,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     private void OpenPaths()
     {
         if (_analysis is null || TopLevel.GetTopLevel(this) is not Window owner) return;
-        var session = _analysis.GetCurrentSession();
-        if (session is { HasRayDatabase: false })
-        {
-            _summary.Text = UiLocalization.Text("仅探测器可直接查看和导出结果。追加追迹、路径分析和相机分析需要完整数据库，保存路径可留空。");
-            return;
-        }
-        var path = session?.RayDatabasePath;
-        if (string.IsNullOrWhiteSpace(path)) { _summary.Text = UiLocalization.Text("分析尚未运行"); return; }
-        new NonSequentialRayDatabaseWindow(_analysis, path, true).Show(owner);
+        new NonSequentialRayDatabaseWindow(_analysis, showPathAnalysis: true, documentService: _service).Show(owner);
     }
 
     private void BuildBatchProperties()

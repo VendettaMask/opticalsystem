@@ -31,6 +31,8 @@ DM Sans 使用上游可变字体；思源黑体 SC 包含 Medium、Bold 原文�
 
 主界面、数值角色与主要科学分析绘图控件通过`ProductFonts`、`DisplayTypography`和主题注册表管理；曲线坐标/标注、波前三维、Foucault、Seidel、二维/三维布局，以及镀膜光谱/堆栈绘图均使用共享字链。普通分析PNG和报告中的分析插图复用分析绘制，不另指定一套图中文字字体。
 
+统一图纸的摘要区由 `AdaptiveCaptionGrid` 根据共享字体设置和实际测量结果确定放大比例。标题、日期、指标和图例按同一比例放大，最多为各自基础字号的 1.5 倍。计算包括真实换行、单行宽度与省略状态，保留原始字号下的溢出检测。绘图区、公司标识和文件名采用原来的尺寸。
+
 `ProductFontRole`集中定义Interface、Numeric、Engineering、Document、Code、Math六种用途。`ProductFonts.Registry`登记字体文件、真实字形、字节/Skia字形缓存、授权和自选系统字体解析；`DisplayTypography`统一决定主题、用户选择与回退顺序。`DocumentTypography`在每次导出/工程图渲染开始时捕获策略，供后台线程使用，同一次输出不会中途读到另一主题。
 
 工程制图（元件/系统、预览/PNG/PDF）、设计报告PDF正文/表格/页眉页脚、用户指南PDF、Word正文/代码/公式和两种HTML报告均已接入。工程图和PDF的测量、换行、绘制使用同一字链，不再私自加载Noto或临时调用本机缺字匹配。普通主题文档保留Noto默认、代码保留JetBrains；异世界文档/代码/工程图的主字体受Almendra锁定。Math角色始终使用STIX Two Math，避免依赖Cambria Math或用不含公式字形的装饰字体绘制公式。字体家族管理统一，不合并原有DIP/纸面point字号、页框和几何规则。

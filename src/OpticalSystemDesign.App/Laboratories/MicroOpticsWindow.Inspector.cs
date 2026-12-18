@@ -1,0 +1,361 @@
+using System.Globalization;
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using OpticalSystemDesign.App.Controls;
+using OpticalSystemDesign.App.Services;
+using OpticalSystemDesign.App.Panels;
+using OpticalSystemDesign.MicroOptics;
+using static OpticalSystemDesign.App.Services.UiLocalization;
+
+namespace OpticalSystemDesign.App.Laboratories;
+
+internal sealed partial class MicroOpticsWindow
+{
+    private readonly StackPanel _outline = new() { Margin = new(0, 9, 0, 7) };
+    private readonly StackPanel _results = new() { Margin = new(0, 7) };
+    private readonly StackPanel _editor = new() { Margin = new(7, 12, 7, 8), Spacing = 4 };
+    private readonly Border _applyHost = new();
+    private readonly List<Grid> _propertyRows = [];
+    private bool _compactStudio;
+
+    private void FitStudioHeight(double height)
+    {
+        bool compact = height is > 0 and < 880;
+        if (_compactStudio == compact) return;
+        _compactStudio = compact;
+        _editor.Margin = compact ? new(6, 6, 6, 4) : new(7, 12, 7, 8);
+        foreach (var row in _propertyRows) row.Margin = PropertyMargin;
+        _outline.Margin = compact ? new(0, 4) : new(0, 9, 0, 7);
+        BuildTree();
+    }
+
+    private Thickness PropertyMargin => _compactStudio ? new(1, 0) : new(4, 1);
+    private readonly Dictionary<string, TextBox> _fields = [];
+    private readonly HashSet<string> _collapsed = ["materials", "sweeps"];
+    private readonly Dictionary<string, Border> _docks = [];
+    private readonly Dictionary<string, GridLength> _hidden = [];
+    private static readonly string[] Materials = ["TiO₂", "SiO₂", "Si", "Si₃N₄"];
+
+    private void SetPanel(string key, bool visible)
+    {
+        var dock = _docks[key];
+        if (dock.IsVisible == visible) return;
+        dock.IsVisible = visible;
+        if (key == "results")
+        {
+            var row = _sidebar.RowDefinitions[2];
+            if (!visible) _hidden[key] = row.Height;
+            row.Height = visible ? _hidden[key] : new GridLength(0);
+            return;
+        }
+        var col = _panes.ColumnDefinitions[key == "tree" ? 0 : 4];
+        if (!visible) _hidden[key] = col.Width;
+        col.MinWidth = visible ? key == "tree" ? 166 : 230 : 0;
+        col.Width = visible ? _hidden[key] : new GridLength(0);
+    }
+
+    private void RestorePanel(string key)
+    {
+        if (key == "results") SetPanel("tree", true);
+        SetPanel(key, true);
+    }
+
+    private static LocalIcon Symbol(string key, double size)
+    {
+        var icon = new LocalIcon
+        {
+            IconName = IconFor(key), Width = size, Height = size,
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+        };
+        icon.BindThemeResource(LocalIcon.StrokeProperty, key is "down" or "right" or "close" or "pin"
+            ? ThemeResourceBindings.TextSecondary : ThemeResourceBindings.TextAccent);
+        return icon;
+    }
+
+    private Border Dock(string caption, StackPanel body, string id)
+    {
+        var title = Caption(caption, 14, true);
+        title.Margin = new(10, 0, 0, 0);
+        var tools = new StackPanel { Orientation = Orientation.Horizontal };
+        if (id != "results")
+        {
+            var pin = Flat("pin-" + id, "固定宽度", Symbol("pin", 15), () =>
+            {
+                var col = _panes.ColumnDefinitions[id == "tree" ? 0 : 4];
+                col.Width = col.Width.IsStar ? new GridLength(col.ActualWidth) :
+                    new GridLength(id == "tree" ? 17 : 19.5, GridUnitType.Star);
+            });
+            pin.Width = 28;
+            ToolTip.SetTip(pin, Text("固定宽度"));
+            tools.Children.Add(pin);
+        }
+        var close = Flat("hide-" + id, "关闭", Symbol("close", 16),
+            () => SetPanel(id, false));
+        close.Width = 27;
+        tools.Children.Add(close);
+        var header = Frame(Pair(title, tools, "*,Auto"), new(0,0,0,1));
+        header.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.SubtleSurface);
+        var scroll = new ScrollViewer { Content = body, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        if (id != "properties") return _docks[id] = LaboratoryPresentation.Card(Rows("32,*", header, scroll));
+        DockPanel.SetDock(_applyHost, Avalonia.Controls.Dock.Bottom);
+        var editor = new DockPanel { VerticalAlignment = VerticalAlignment.Top, Children = { _applyHost, scroll } };
+        return _docks[id] = LaboratoryPresentation.Card(Rows("32,*", header, editor));
+    }
+
+    private void SelectNode(string key, int index, bool center = true)
+    {
+        _selection = key; _object = index;
+        if (key == "object" && index >= 0 && center)
+        {
+            var item = _scene.Structures[index];
+            _column = item.CountX / 2; _row = item.CountY / 2;
+        }
+        BuildTree();
+        BuildInspector();
+        foreach (var v in _views)
+            v.ShowScene(_scene, key == "object" ? index : key == "base" ? -1 : -2, _column, _row);
+    }
+
+    private void BuildTree()
+    {
+        _outline.Children.Clear();
+        _results.Children.Clear();
+        void Item(string id, string name, string icon, int level, Action choose,
+            bool selected = false, bool group = false, bool results = false, string? reason = null)
+        {
+            var icons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = _compactStudio ? 7 : 12, VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(5,0,0,0) };
+            if (group) icons.Children.Add(Symbol(_collapsed.Contains(id) ? "right" : "down", 14));
+            icons.Children.Add(Symbol(icon, 18));
+            var label = Caption(name, 13, selected);
+            if (selected) label.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.SelectionForeground);
+            var panel = Pair(icons, label, "Auto,*");
+            panel.ColumnSpacing = _compactStudio ? 7 : 12;
+            var btn = Flat("node-" + id, name, panel, choose, selected ? ThemeResourceBindings.SelectionBackground : null);
+            btn.Height = _compactStudio ? 26 : 30;
+            btn.Margin = new Thickness(level * (_compactStudio ? 23 : 30) + 3, 0, 2, 0);
+            ToolTip.SetTip(btn, Text(name));
+            if (reason != null) { ControlAvailability.Set(btn, false, Text(reason)); panel.Opacity = .62; }
+            (results ? _results : _outline).Children.Add(btn);
+        }
+        bool Group(string id, string name, string icon, int depth = 0)
+        {
+            Item(id, name, icon, depth, () =>
+            {
+                if (!_collapsed.Add(id)) _collapsed.Remove(id);
+                BuildTree();
+            }, group: true);
+            return !_collapsed.Contains(id);
+        }
+        void Leaf(string id, string name, string icon, int index = -1)
+        {
+            int n = index;
+            Item(index >= 0 ? "obj-" + index : id, name, icon, 2, () =>
+            {
+                RestorePanel("properties");
+                SelectNode(id, n >= 0 ? n : _object);
+                SelectView(0);
+            }, id == _selection && (n < 0 || n == _object));
+        }
+        if (Group("root", "超表面单元阵列", "box"))
+        {
+            if (Group("structures", "结构", "open", 1))
+            {
+                Leaf("base", _scene.BaseMaterial == NanoMaterial.Silica ? "石英基底" : "基底", "base");
+                for (int i = 0; i < _scene.Structures.Length; i++)
+                {
+                    var obj = _scene.Structures[i];
+                    Leaf("object", obj.Name, obj.Shape == NanoShape.Box ? "box" : "cylinder", i);
+                }
+            }
+            if (Group("materials", "材料", "materials", 1))
+                foreach (var material in _scene.Structures.Select(o => o.Material).Append(_scene.BaseMaterial).Distinct())
+                    Item("mat-" + (int)material, Materials[(int)material], "materials", 2, () => SelectNode("materials", _object));
+            if (Group("sources", "光源", "source", 1)) Leaf("source", "平面波", "source");
+            if (Group("domain", "仿真区域", "region", 1))
+            {
+                Leaf("region", "FDTD", "box");
+                Leaf("mesh", "局部网格", "mesh");
+            }
+            if (Group("monitors", "监视器", "monitor", 1))
+            {
+                Leaf("transmission", "透射率", "transmission");
+                Leaf("reflection", "反射率", "reflection");
+                Leaf("field", "电场", "field");
+            }
+            if (Group("sweeps", "参数扫描", "scan", 1))
+                Item("grating-sweep", "一维二元光栅", "source", 2, () => { ShowGrating(true); _gratingTabs.SelectedIndex = 1; });
+        }
+        Item("spectrum", "透射光谱", "chart", 1, () => SelectOutput(0), results: true);
+        Item("near", "近场分布", "field-map", 1, () => { }, results: true, reason: "场分布需要全波求解结果。");
+    }
+
+    private void TryChange(Action change)
+    {
+        try { change(); }
+        catch (InvalidDataException e) { Report(e.Message); }
+    }
+
+    private void BuildInspector()
+    {
+        _fields.Clear();
+        _applyHost.Child = null;
+        _editor.Children.Clear();
+        _propertyRows.Clear();
+        var m = _scene;
+        var obj = _object >= 0 && _object < m.Structures.Length ? m.Structures[_object] : null;
+        var target = _editor;
+        void Section(string name)
+        {
+            var icon = name switch
+            {
+                "几何参数" => "ruler", "阵列设置" => "grid-3x3", "位置" => "axis-3d",
+                "基底" => "layers", "材料库" => "materials-library", "平面波" => "source-analysis",
+                "局部网格" => "grid-2x2", "监视器" => "detector-view", _ => "square-dashed"
+            };
+            target = new StackPanel { Spacing = 3 };
+            _editor.Children.Add(SystemPropertiesPanel.Section(Text(name), icon, target, expanded: true));
+        }
+        void Field(string name, Control value, bool unit = false)
+        {
+            value.HorizontalAlignment = HorizontalAlignment.Stretch;
+            value.VerticalAlignment = VerticalAlignment.Center;
+            value.MinWidth = 0; value.MinHeight = 26; value.Height = 29;
+            var control = unit ? Pair(value, Caption("nm", 12), "*,32") : value;
+            var row = Pair(Caption(name), control, target == _editor ? "30*,70*" : "36*,64*");
+            _propertyRows.Add(row);
+            row.Margin = PropertyMargin;
+            target.Children.Add(row);
+        }
+        void Box(string id, string label, object value, bool unit = true)
+        {
+            var edit = new TextBox { Name = "nano-" + id, Text = Convert.ToString(value, CultureInfo.InvariantCulture),
+                FontSize = DisplayTypography.Body, Padding = new Thickness(8, 1),
+                VerticalContentAlignment = VerticalAlignment.Center };
+            AutomationProperties.SetName(edit, Text(label));
+            edit.KeyDown += (_, e) => { if (e.Key == Key.Enter) { ApplyEdits(); e.Handled = true; } };
+            _fields[id] = edit;
+            if (id is "nx" or "ny")
+            {
+                Button StepButton(int delta)
+                {
+                    var glyph = Caption(delta > 0 ? "▲" : "▼", 9);
+                    glyph.HorizontalAlignment = HorizontalAlignment.Center;
+                    return Flat(id + (delta > 0 ? "-up" : "-down"), label, glyph, () =>
+                    {
+                        if (int.TryParse(edit.Text, out int count))
+                            edit.Text = Math.Clamp((long)count + delta, 1, 100).ToString(CultureInfo.InvariantCulture);
+                    });
+                }
+                var steps = Rows("*,*", StepButton(1), StepButton(-1));
+                steps.Width = 22; steps.HorizontalAlignment = HorizontalAlignment.Right;
+                steps.Margin = new Thickness(1,2);
+                edit.Padding = new Thickness(8, 1, 24, 1);
+                Field(label, new Grid { Children = { edit, steps } });
+            }
+            else Field(label, edit, unit);
+        }
+        double Read(string key)
+        {
+            var box = _fields[key];
+            if ((!double.TryParse(box.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var number)
+                && !double.TryParse(box.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out number)) || !double.IsFinite(number))
+                throw new InvalidDataException(AutomationProperties.GetName(box) + " · " + Text("请输入有效数值。"));
+            return number;
+        }
+        int Count(string key)
+        {
+            var v = Read(key);
+            if (v < 1 || v > 100 || Math.Truncate(v) != v) throw new InvalidDataException("每个方向的数量须为 1 到 100。");
+            return (int)v;
+        }
+        var choice = new ComboBox { Name = "nano-material", ItemsSource = Materials, Padding = new Thickness(8,1),
+            VerticalContentAlignment = VerticalAlignment.Center, SelectedIndex = (int)(obj?.Material ?? m.BaseMaterial) };
+        Func<NanoScene>? editScene = null;
+        void ApplyEdits()
+        {
+            if (editScene == null) return;
+            TryChange(() =>
+            {
+                var selection = _selection;
+                var next = editScene().Validate();
+                _history.Push(m); _redo.Clear(); _scene = next;
+                SelectNode(selection, _object);
+                Report("结构已更新。光谱仍为示例数据。");
+            });
+        }
+        if (_selection == "object" && obj != null)
+        {
+            Box("name", "名称", Text(obj.Name), false);
+            Field("材料", choice);
+            Section("几何参数");
+            if (obj.Shape == NanoShape.Cylinder) Box("radius", "半径", obj.Radius);
+            else { Box("width", "X 宽度", obj.Width); Box("length", "Y 长度", obj.Length); }
+            Box("height", "高度", obj.Height);
+            Box("px", "X 周期", obj.PitchX); Box("py", "Y 周期", obj.PitchY);
+            Section("阵列设置");
+            Box("nx", "X 数量", obj.CountX, false); Box("ny", "Y 数量", obj.CountY, false);
+            Section("位置");
+            Box("x", "X", obj.X); Box("y", "Y", obj.Y); Box("z", "Z", obj.Z);
+            editScene = () => m.Replace(_object, obj with
+            {
+                Name = _fields["name"].Text == Text(obj.Name) ? obj.Name : _fields["name"].Text?.Trim() ?? "",
+                Material = (NanoMaterial)choice.SelectedIndex,
+                Radius = obj.Shape == NanoShape.Cylinder ? Read("radius") : obj.Radius,
+                Width = obj.Shape == NanoShape.Box ? Read("width") : obj.Width,
+                Length = obj.Shape == NanoShape.Box ? Read("length") : obj.Length,
+                Height = Read("height"), PitchX = Read("px"), PitchY = Read("py"),
+                CountX = Count("nx"), CountY = Count("ny"), X = Read("x"), Y = Read("y"), Z = Read("z")
+            });
+        }
+        else if (_selection == "base")
+        {
+            choice.SelectedIndex = (int)m.BaseMaterial;
+            Field("材料", choice);
+            Section("基底");
+            Box("width", "X 宽度", m.BaseX); Box("length", "Y 长度", m.BaseY); Box("thickness", "厚度", m.Thickness);
+            editScene = () => m with { BaseX = Read("width"), BaseY = Read("length"), Thickness = Read("thickness"),
+                BaseMaterial = (NanoMaterial)choice.SelectedIndex };
+        }
+        else if (_selection == "materials")
+        {
+            Section("材料库");
+            foreach (string mat in Materials) Field(mat, Caption((_scene.Structures.Count(s => Materials[(int)s.Material] == mat)
+                + (Materials[(int)m.BaseMaterial] == mat ? 1 : 0)).ToString(), 15));
+            var info = Label("右侧数字为引用该材料的结构数。选择结构可更改材料。");
+            info.Margin = new(15); target.Children.Add(info);
+        }
+        else
+        {
+            switch (_selection)
+            {
+                case "source":
+                    Section("平面波"); Box("wavelength", "波长", m.Wavelength); Box("source-z", "Z", m.SourceZ);
+                    editScene = () => m with { Wavelength = Read("wavelength"), SourceZ = Read("source-z") }; break;
+                case "mesh":
+                    Section("局部网格"); Box("step", "网格间距", m.MeshStep);
+                    editScene = () => m with { MeshStep = Read("step") }; break;
+                case "region":
+                    Section("仿真区域"); Box("margin", "边距", m.Margin);
+                    editScene = () => m with { Margin = Read("margin") }; break;
+                default:
+                    Section("监视器"); Box("monitor-z", "监视面 Z", m.MonitorZ);
+                    editScene = () => m with { MonitorZ = Read("monitor-z") }; break;
+            }
+            var note = Label("全波求解尚未接入，当前仅可设置几何与预览区域。");
+            note.Margin = new(15, 5); target.Children.Add(note);
+        }
+        if (editScene == null) return;
+        var apply = new Button { Name = "nano-apply", Content = Text("应用"), Classes = { "accent" },
+            HorizontalAlignment = HorizontalAlignment.Center, HorizontalContentAlignment = HorizontalAlignment.Center,
+            MinWidth = 108, MinHeight = 32, Margin = new(0, 12, 0, 9), FontSize = DisplayTypography.Body };
+        apply.Click += (_, _) => ApplyEdits();
+        _applyHost.Child = apply;
+    }
+}

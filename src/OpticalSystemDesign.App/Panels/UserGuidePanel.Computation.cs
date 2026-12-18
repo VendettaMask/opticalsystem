@@ -194,9 +194,9 @@ public sealed partial class UserGuidePanel
                 "光源は位置、方向、波長、パワーを定義します。BVH で候補を絞り、最も近い前方交差を採用します。内部開始の媒質は形状から判定します。分岐と上限により打ち切られたパワーは、検出や吸収と分けて集計します。") with
             { Formula = "power-accounting" },
             S("像素量与数据库", "Pixel quantities and databases", "画素量とデータベース",
-                "像素功率为进入该像素的有效射线功率和，位置空间辐照度再除以实际像素面积并换算单位；角度空间的辐射强度使用对应角度分箱定义。未知波长保持未知，双侧边缘均落入实际像素。探测器结果由光线数据库重建前先检查场景与材料身份；修改几何或材料后应重新追迹。清空并追迹从零计数，仅追迹才按兼容会话累加。",
-                "Pixel power sums accepted ray powers. Position-space irradiance divides by physical pixel area with the stated unit conversion; angle-space intensity follows its angular-bin definition. Unknown wavelengths remain unknown and physical edges map to real pixels. Database reconstruction checks scene/material identity; retrace after geometry/material changes. Clear and Trace resets totals; Trace Only accumulates compatible sessions.",
-                "画素パワーは受光光線パワーの和です。位置空間の放射照度は実画素面積で割り、角度空間の放射強度は角度ビンの定義に従います。未知波長と境界を正しく扱い、再構成前に形状・材料を検証します。変更後は再追跡し、クリア追跡はゼロから、追跡のみは互換セッションに累積します。") with
+                "像素功率为进入该像素的有效射线功率和，位置空间辐照度再除以实际像素面积并换算单位；角度空间的辐射强度使用对应角度分箱定义。未知波长保持未知，双侧边缘均落入实际像素。探测器结果由光线数据库重建前先检查场景与材料身份；修改几何或材料后应重新追迹。清空并追迹从零计数，追加追迹在兼容的会话上累加。",
+                "Pixel power sums accepted ray powers. Position-space irradiance divides by physical pixel area with the stated unit conversion; angle-space intensity follows its angular-bin definition. Unknown wavelengths remain unknown and physical edges map to real pixels. Database reconstruction checks scene/material identity; retrace after geometry/material changes. Clear and Trace resets totals; Append trace adds to a compatible session.",
+                "画素パワーは受光光線パワーの和です。位置空間の放射照度は実画素面積で割り、角度空間の放射強度は角度ビンの定義に従います。未知波長と境界を正しく扱い、再構成前に形状・材料を検証します。変更後は再追跡し、クリア追跡はゼロから、追加追跡は互換セッションに累積します。") with
             { Formula = "detector-pixel", Screenshot = "detector" });
 
         yield return Calculation("laboratories", "内置实验室怎样复用计算", "How laboratories share calculations", "ラボの共通計算",

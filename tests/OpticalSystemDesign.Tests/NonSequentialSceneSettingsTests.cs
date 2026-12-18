@@ -214,11 +214,25 @@ public sealed class NonSequentialSceneSettingsTests
                 var settings = NonSequentialSceneSettingsServiceTests.Settings(app.NonSequential.GetDocument());
                 app.NonSequential.UpdateSceneSettings(settings with { TraceSettings = settings.TraceSettings with { MaximumSegmentsPerRay = 77, RandomSeed = 73 } },
                     app.NonSequential.GetDesignSceneIdentity(), app.Events.Revision); Tick(window);
-                var trace = new NonSequentialTraceControlWindow(app.NonSequential, app.NonSequentialAnalysis);
+                using var files = new CameraSensorFileTests.TemporaryFiles();
+                var trace = new NonSequentialTraceControlWindow(app.NonSequential, app.NonSequentialAnalysis,
+                    new RayDatabaseFiles(files.Path("databases")));
                 trace.Show(); Tick(trace);
-                Assert.Equal("77", trace.GetVisualDescendants().OfType<TextBox>().Single(t => t.Name == "nsc-trace-segments").Text);
-                Assert.Equal("73", trace.GetVisualDescendants().OfType<TextBox>().Single(t => t.Name == "nsc-trace-seed").Text);
-                trace.Close();
+                try
+                {
+                    Assert.DoesNotContain(trace.GetVisualDescendants().OfType<TextBox>(),
+                        t => t.Name is "nsc-trace-segments" or "nsc-trace-seed" or "nsc-trace-count" or "nsc-trace-branches" or "nsc-trace-minimum");
+                    var start = trace.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "nsc-trace-start");
+                    start.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    await NonSequentialExecutionTests.UntilAsync(() => start.IsEnabled);
+                    var result = Assert.IsType<Dto.NonSequentialTraceSessionDto>(app.NonSequentialAnalysis.GetCurrentSession());
+                    Assert.Equal(73, result.RandomSeed);
+                    using var stream = File.OpenRead(result.RayDatabasePath);
+                    using var reader = new NonSequentialRayDatabaseReader(stream);
+                    Assert.Equal(77, reader.Header.TraceSettings.MaximumSegmentsPerRay);
+                    Assert.Equal(73, reader.Header.TraceSettings.RandomSeed);
+                }
+                finally { trace.Close(); }
                 Find<TextBox>("nsc-scene-name").Text = "Draft for the old file"; Tick(window);
                 app.Documents.NewBlank(); Tick(window);
                 Assert.Equal(app.NonSequential.GetDocument().Name, Find<TextBox>("nsc-scene-name").Text);

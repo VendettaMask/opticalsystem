@@ -26,6 +26,7 @@ public sealed partial class MainWindow
 {
     private Button? _undoButton;
     private Button? _redoButton;
+    private TabItem? _settingsRibbonTab;
     private readonly List<MenuItem> _languageMenuItems = new();
 
     private Control BuildShell()
@@ -69,20 +70,7 @@ public sealed partial class MainWindow
             ItemsSource = new object[]
             {
                 RibbonTab("文件", BuildFileRibbonPage(includeSequentialCommands: true)),
-                RibbonTab("设置", BuildRibbonPage(
-                    RibbonGroup("工作模式",
-                        RibbonButton("enter-non-sequential-mode", "nonsequential-mode", "非序列模式")),
-                    RibbonGroup("系统",
-                        RibbonButton("show-system", "system-settings", "系统选项"),
-                        RibbonButton("folder-locations", "file-open", "文件夹位置"),
-                        RibbonButton("show-lens-editor", "lens-prescription", "镜头数据"),
-                        RibbonButton("show-multiconfig", "configuration-matrix", "多重结构")),
-                    RibbonGroup("镜头工具", RibbonButton("scale-lens", "scaling", "镜头缩放")),
-                    RibbonGroup("显示",
-                        RibbonButton("display-settings", "format-font", "格式与字体")),
-                    RibbonGroup("诊断",
-                        RibbonButton("performance-test", "gauge", "性能检验")),
-                    RibbonGroup("语言", RibbonLanguageMenuButton()))),
+                BuildSettingsRibbonTab(),
                 RibbonTab("视图", BuildRibbonPage(
                     RibbonGroup("系统布局",
                         RibbonButton("show-viewer-2d", "layout-2d", "2D视图"),
@@ -182,6 +170,7 @@ public sealed partial class MainWindow
             ItemsSource = new object[]
             {
                 RibbonTab("文件", BuildFileRibbonPage(includeSequentialCommands: false)),
+                BuildSettingsRibbonTab(),
                 RibbonTab("非序列", BuildRibbonPage(
                     RibbonGroup("工作模式",
                         RibbonButton("enter-sequential-mode", "sequential-mode", "顺序模式")),
@@ -190,9 +179,6 @@ public sealed partial class MainWindow
                 RibbonTab("零件设计", BuildRibbonPage(
                     RibbonGroup("光学元件",
                         RibbonButton("nsc-design-prism", "optical-system", "棱镜设计")))),
-                RibbonTab("设置", BuildRibbonPage(
-                    RibbonGroup("系统", RibbonButton("folder-locations", "file-open", "文件夹位置")),
-                    RibbonGroup("语言", RibbonLanguageMenuButton()))),
                 RibbonTab("视图", BuildRibbonPage(
                     RibbonGroup("非序列布局",
                         RibbonButton("show-viewer-3d", "layout-3d", "3D视图"),
@@ -218,6 +204,30 @@ public sealed partial class MainWindow
             }
         };
         return BuildRibbonFrame(tabs);
+    }
+
+    private TabItem BuildSettingsRibbonTab()
+    {
+        var system = RibbonButton("show-system", "system-settings", "系统选项");
+        if (_application.Modes.CurrentMode == OpticalWorkbenchMode.NonSequential)
+            ToolTip.SetTip(system, "场景设置");
+
+        var page = BuildRibbonPage(
+            RibbonGroup("工作模式",
+                RibbonButton("enter-sequential-mode", "sequential-mode", "顺序模式"),
+                RibbonButton("enter-non-sequential-mode", "nonsequential-mode", "非序列模式")),
+            RibbonGroup("系统",
+                system,
+                RibbonButton("folder-locations", "file-open", "文件夹位置"),
+                RibbonButton("show-lens-editor", "lens-prescription", "镜头数据"),
+                RibbonButton("show-multiconfig", "configuration-matrix", "多重结构")),
+            RibbonGroup("镜头工具", RibbonButton("scale-lens", "scaling", "镜头缩放")),
+            RibbonGroup("显示", RibbonButton("display-settings", "format-font", "格式与字体")),
+            RibbonGroup("诊断", RibbonButton("performance-test", "gauge", "性能检验")),
+            RibbonGroup("语言", RibbonLanguageMenuButton()));
+        page.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
+        _settingsRibbonTab = RibbonTab("设置", page);
+        return _settingsRibbonTab;
     }
 
     internal static Border BuildRibbonFrame(TabControl tabs)
@@ -301,9 +311,10 @@ public sealed partial class MainWindow
             RibbonButton("open-optical-assembly-lab", "optical-alignment", "光学装调")),
         RibbonGroup("成像系统",
             RibbonButton("open-camera-imaging-lab", "camera-imaging", "相机成像仿真"),
-            RibbonButton("open-stray-light-lab", "ray-path-analysis", "光机与杂散光"))));
+            RibbonButton("open-stray-light-lab", "ray-path-analysis", "光机与杂散光")),
+        RibbonGroup("微纳光学设计", RibbonButton("micro-optics-lab", "analysis-wavefront", "微纳光学设计"))));
 
-    private static TabItem RibbonTab(string title, Control content)
+    internal static TabItem RibbonTab(string title, Control content)
     {
         var header = new AccessText
         {
@@ -342,7 +353,7 @@ public sealed partial class MainWindow
         return tab;
     }
 
-    private static Control BuildRibbonPage(params Control[] groups)
+    internal static ScrollViewer BuildRibbonPage(params Control[] groups)
     {
         var panel = new StackPanel
         {
@@ -368,7 +379,7 @@ public sealed partial class MainWindow
     private static Control RibbonGroup(string title, params Control[] commands) =>
         RibbonGroup(title, true, commands);
 
-    private static Control RibbonGroup(string title, bool showDivider, params Control[] commands)
+    internal static Control RibbonGroup(string title, bool showDivider, params Control[] commands)
     {
         var commandPanel = new StackPanel
         {
@@ -409,9 +420,9 @@ public sealed partial class MainWindow
         return group;
     }
 
-    private Button RibbonButton(string actionId, string iconName, string label)
+    internal static Button CreateRibbonCommand(string id, string iconName, string label, bool dropDown = false)
     {
-        var content = RibbonCommandContent(iconName, label);
+        var content = dropDown ? RibbonDropDownCommandContent(iconName, label) : RibbonCommandContent(iconName, label);
         var button = new Button
         {
             HorizontalContentAlignment = HorizontalAlignment.Center,
@@ -421,11 +432,22 @@ public sealed partial class MainWindow
         BindRibbonCommandLayout(button);
         BindRibbonCommandChrome(button);
         AutomationProperties.SetName(button, label);
-        AutomationProperties.SetAutomationId(button, $"ribbon-{actionId}");
+        AutomationProperties.SetAutomationId(button, id);
         button.Classes.Add("ribbon-command");
         AttachRibbonCommandHover(button, content);
+        return button;
+    }
+
+    private Button RibbonButton(string actionId, string iconName, string label)
+    {
+        var button = CreateRibbonCommand($"ribbon-{actionId}", iconName, label);
         var action = _actions.Find(actionId);
-        ToolTip.SetTip(button, action.Text);
+        if (action.DisabledReason is { } reason)
+        {
+            ControlAvailability.Set(button, false, reason);
+            button.Classes.Add("mode-unavailable");
+        }
+        else ToolTip.SetTip(button, action.Text);
         button.Click += async (_, _) => await _actions.ExecuteAsync(action);
         return button;
     }
@@ -556,9 +578,9 @@ public sealed partial class MainWindow
                 foreach (var arrow in content.Children.OfType<Polygon>())
                     arrow.Bind(Shape.FillProperty, new DynamicResourceExtension(locked
                         ? ThemeResourceBindings.LockedSettingForeground : ThemeResourceBindings.MutedText));
-            ToolTip.SetTip(button, locked
-                ? "Isekai uses English. Change the theme to choose another language."
-                : UiLocalization.Text("选择界面语言"));
+            ControlAvailability.Explain(button, locked
+                ? "Isekai uses English. Change the theme to choose another language." : null);
+            if (!locked) ToolTip.SetTip(button, UiLocalization.Text("选择界面语言"));
         }
         foreach (var item in _languageMenuItems)
         {
