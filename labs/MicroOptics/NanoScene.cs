@@ -37,15 +37,47 @@ public sealed record NanoStructure(string Name, NanoShape Shape, NanoMaterial Ma
 public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double BaseY, double Thickness,
     NanoMaterial BaseMaterial, double SourceZ, double MonitorZ, double Margin, double MeshStep, double Wavelength)
 {
+    public string Name { get; init; } = "超表面单元阵列";
+    public NanoSolver Solver { get; init; } = NanoSolver.Rcwa;
+    public int FourierOrder { get; init; } = NanoSpectrumSolver.DefaultOrder;
+    public bool AutoMesh { get; init; }
+    public double TimeWindowFs { get; init; } = 600;
+    public double IncidenceDegrees { get; init; }
+    public double AzimuthDegrees { get; init; }
+    public NanoDetector TransmittedDetector { get; init; } = new();
+    public NanoDetector ReflectedDetector { get; init; } = new();
+
+    [JsonIgnore] public NanoDirection Incident => NanoDirection.FromAngles(IncidenceDegrees, AzimuthDegrees);
+    internal bool UniformX => Structures.All(s => s.Shape == NanoShape.Box && s.Width == s.PitchX);
+    internal bool UniformY => Structures.All(s => s.Shape == NanoShape.Box && s.Length == s.PitchY);
+    [JsonIgnore] public int MaxFourierOrder => UniformX != UniformY ? 25 : 5;
+
+    internal void CheckOrder(int order)
+    {
+        if (order < 1 || order > MaxFourierOrder)
+            throw new InvalidDataException(MaxFourierOrder == 25
+                ? "一维光栅的 RCWA 傅里叶阶数须为 1 到 25。" : "RCWA 傅里叶阶数须为 1 到 5。");
+    }
+
     public static NanoScene Example => new([NanoStructure.Pillars], 2400, 2400, 300,
-        NanoMaterial.Silica, 1080, 850, 120, 20, 600);
+        NanoMaterial.Silica, 1080, 850, 120, 20, 600)
+    { AutoMesh = true };
 
     internal static bool Positive(params double[] numbers) =>
         numbers.All(v => double.IsFinite(v) && v is > 0 and <= 1e9);
 
     public NanoScene Validate()
     {
-        if (Structures == null || Structures.Length > 64 || !Enum.IsDefined(BaseMaterial) ||
+        if (!double.IsFinite(IncidenceDegrees) || Math.Abs(IncidenceDegrees) >= 90)
+            throw new InvalidDataException("入射角必须在 −90° 与 90° 之间。");
+        if (!double.IsFinite(AzimuthDegrees) || Math.Abs(AzimuthDegrees) > 360)
+            throw new InvalidDataException("方位角须在 −360° 到 360° 之间。");
+        if (TransmittedDetector is not { Valid: true } || ReflectedDetector is not { Valid: true })
+            throw new InvalidDataException("探测倾角和接收半角须在 0° 到 90° 之间，方位角须在 −360° 到 360° 之间。");
+        if (!double.IsFinite(TimeWindowFs) || TimeWindowFs is < 100 or > 3000)
+            throw new InvalidDataException("FDTD 采样时长须为 100 到 3000 fs。");
+        if (string.IsNullOrWhiteSpace(Name) || Name.Length > 96 || Structures == null || Structures.Length > 64 ||
+            !Enum.IsDefined(BaseMaterial) || !Enum.IsDefined(Solver) ||
             !Positive(BaseX, BaseY, Thickness, SourceZ, MonitorZ, Margin, MeshStep, Wavelength))
             throw new InvalidDataException("请检查基底、光源、监视器与仿真区域参数。");
         int cells = 0;
@@ -55,28 +87,40 @@ public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double 
             obj.Check();
             cells += obj.CountX * obj.CountY;
         }
+        CheckOrder(FourierOrder);
         if (cells > 4096) throw new InvalidDataException("当前预览最多显示 4096 个单元。");
         return this;
+    }
+
+    public NanoScene WithStructures(NanoStructure[] items)
+    {
+        var next = this with { Structures = items };
+        // A second periodic axis turns a linear harmonic list into a square basis.
+        if (FourierOrder > 5 && MaxFourierOrder == 25 && next.MaxFourierOrder == 5)
+            next = next with { FourierOrder = 5 };
+        return next.Validate();
     }
 
     public NanoScene Replace(int index, NanoStructure structure)
     {
         var items = Structures.ToArray();
         items[index] = structure;
-        return (this with { Structures = items }).Validate();
+        return WithStructures(items);
     }
 }
 
 public static class NanoSceneFile
 {
     private sealed record FileData(string Format, NanoScene Scene);
-    private const string FormatId = "micro-optics-scene-v1";
+    private const string FormatId = "micro-optics-scene-v4";
     private const int Limit = 256 * 1024;
     private static readonly JsonSerializerOptions Options = new()
     {
-        WriteIndented = true, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
+        WriteIndented = true,
+        UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
         RespectRequiredConstructorParameters = true,
         Converters = { new JsonStringEnumConverter<NanoShape>(allowIntegerValues: false),
+            new JsonStringEnumConverter<NanoSolver>(allowIntegerValues: false),
             new JsonStringEnumConverter<NanoMaterial>(allowIntegerValues: false) }
     };
 
@@ -90,8 +134,8 @@ public static class NanoSceneFile
         try
         {
             var data = JsonSerializer.Deserialize<FileData>(text, Options);
-            if (data is not { Format: FormatId, Scene: not null }) throw new JsonException();
-            return data.Scene.Validate();
+            if (data is not { Format: FormatId or "micro-optics-scene-v3" or "micro-optics-scene-v2" or "micro-optics-scene-v1", Scene: not null }) throw new JsonException();
+            return (data.Format == FormatId ? data.Scene : data.Scene with { AutoMesh = false }).Validate();
         }
         catch (JsonException e) { throw new InvalidDataException("微纳工程文件无效或版本不受支持。", e); }
     }

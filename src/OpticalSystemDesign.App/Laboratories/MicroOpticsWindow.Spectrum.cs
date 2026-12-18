@@ -1,0 +1,153 @@
+using Avalonia.Controls;
+using OpticalSystemDesign.MicroOptics;
+using static OpticalSystemDesign.App.Services.UiLocalization;
+
+namespace OpticalSystemDesign.App.Laboratories;
+
+internal sealed partial class MicroOpticsWindow
+{
+    private Func<NanoScene>? _readInspector;
+    private CancellationTokenSource? _spectrumCancellation;
+    private Button _stopSpectrum = null!;
+    private Button _fdtdButton = null!, _rcwaButton = null!;
+    private string SolverLabel
+    {
+        get
+        {
+            if (_scene.Solver == NanoSolver.Rcwa) return $"RCWA ±{_scene.FourierOrder}";
+            try
+            {
+                var mesh = NanoSpectrumSolver.PlanMesh(_scene);
+                string mode = _scene.AutoMesh ? Text("自动细化网格") : Text("网格间距");
+                return $"FDTD · {mode} Z {mesh.Step:G5} nm · {_scene.TimeWindowFs:G5} fs" +
+                    (mesh.Limited ? " · " + Text("受计算量限制，未达到目标间距。") : "");
+            }
+            catch (InvalidDataException) { return "FDTD"; } // The calculation reports the full diagnostic.
+        }
+    }
+    private string ModeLabel => SolverLabel + " · " + (_scene.IncidenceDegrees == 0
+        ? Text("XY 周期 · 正入射 · 450–750 nm")
+        : $"XY · θ {_scene.IncidenceDegrees:G6}°  φ {_scene.AzimuthDegrees:G6}° · 450–750 nm");
+    private string _spectrumStatus = "就绪";
+    internal Task SpectrumCalculation { get; private set; } = Task.CompletedTask;
+
+    private void RunSpectrum(NanoSolver? solver = null)
+    {
+        if (_inGrating) ShowGrating(false);
+        if (_resultPage != 3) SelectOutput(0);
+        ApplyEdits(solver);
+    }
+
+    private void ApplyEdits(NanoSolver? solver = null)
+    {
+        try
+        {
+            var next = (_readInspector?.Invoke() ?? _scene).Validate();
+            if (solver.HasValue) next = next with { Solver = solver.Value };
+            bool detector = _selection is "transmission" or "reflection" or "monitor";
+            if (detector) SelectOutput(3);
+            bool reuse = _spectrum.Data.Count == NanoSpectrumSolver.Count && _spectrumCancellation == null &&
+                (next with
+                {
+                    TransmittedDetector = _scene.TransmittedDetector,
+                    ReflectedDetector = _scene.ReflectedDetector,
+                    Wavelength = _scene.Wavelength
+                }) == _scene && !solver.HasValue && (detector || _selection == "source");
+            if ((next with { Structures = _scene.Structures }) != _scene ||
+                !next.Structures.SequenceEqual(_scene.Structures))
+            {
+                _history.Push(_scene);
+                _redo.Clear();
+                _scene = next;
+                SelectNode(_selection, _object);
+            }
+            if (reuse)
+                PublishSpectrum(_spectrum.Data.Select(p => p.WithDetectors(_scene)).ToArray(), _spectrumStatus,
+                    keepWavelength: detector);
+            else StartSpectrum();
+        }
+        catch (InvalidDataException e)
+        {
+            _spectrumCancellation?.Cancel();
+            _spectrumCancellation = null;
+            _stopSpectrum.IsEnabled = false;
+            PublishSpectrum([], "请检查对象属性后重新运行。");
+            Report(e.Message);
+        }
+    }
+
+    private void StartSpectrum()
+    {
+        _spectrumCancellation?.Cancel();
+        var cancellation = new CancellationTokenSource();
+        _spectrumCancellation = cancellation;
+        _stopSpectrum.IsEnabled = true;
+        _fdtdButton.Classes.Set("accent", _scene.Solver == NanoSolver.Fdtd);
+        _rcwaButton.Classes.Set("accent", _scene.Solver == NanoSolver.Rcwa);
+        if (!_inGrating) _modeInfo.Text = ModeLabel;
+        PublishSpectrum([], "正在计算光谱…");
+        SpectrumCalculation = CalculateSpectrumAsync(_scene, cancellation);
+    }
+
+    private async Task CalculateSpectrumAsync(NanoScene scene, CancellationTokenSource cancellation)
+    {
+        // An undo can restore the very same scene instance while a previous scan is finishing.
+        bool Current() => !_closed && ReferenceEquals(_spectrumCancellation, cancellation);
+        try
+        {
+            int last = 0;
+            var progress = new Progress<NanoProgress>(p =>
+            {
+                if (!Current() || _inGrating || cancellation.IsCancellationRequested) return;
+                int percent = 100 * p.Completed / p.Total;
+                if (percent <= last) return;
+                last = percent;
+                _message.Text = $"{Text("正在计算光谱…")}  {percent}%";
+            });
+            var samples = await Task.Run(() => NanoSpectrumSolver.Calculate(scene, scene.Solver, scene.FourierOrder,
+                progress, cancellation.Token), cancellation.Token);
+            cancellation.Token.ThrowIfCancellationRequested();
+            if (Current()) PublishSpectrum(samples, samples.All(s => s.Resolved)
+                ? "光谱计算完成，共 301 个波长点。" : "留空的波长未通过检查。请延长采样时间或细化网格。");
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+        {
+            if (Current()) PublishSpectrum([], "光谱计算已停止。");
+        }
+        catch (Exception e) when (e is InvalidDataException or ArgumentException or ArithmeticException or NotSupportedException)
+        {
+            if (Current())
+            {
+                PublishSpectrum([], "光谱计算失败，请查看运行日志。");
+                Report(e.Message);
+            }
+        }
+        finally
+        {
+            if (Current())
+            {
+                _spectrumCancellation = null;
+                _stopSpectrum.IsEnabled = false;
+            }
+            cancellation.Dispose();
+        }
+    }
+
+    private void PublishSpectrum(NanoSpectrumSample[] samples, string status, bool keepWavelength = false)
+    {
+        _spectrumStatus = status;
+        _spectrum.ShowSpectrum(samples, _scene.Wavelength, status);
+        _expandedSpectrum.ShowSpectrum(samples, _scene.Wavelength, status);
+        _previewTable.ItemsSource = samples.All(s => s.Resolved) ? samples : samples.Select(s => new
+        {
+            s.Wavelength,
+            Transmission = s.Resolved ? s.Transmission : (double?)null,
+            Reflection = s.Resolved ? s.Reflection : (double?)null,
+            DetectedTransmission = s.Resolved ? s.DetectedTransmission : (double?)null,
+            DetectedReflection = s.Resolved ? s.DetectedReflection : (double?)null,
+            PowerBalance = s.Resolved ? s.PowerBalance : (double?)null
+        }).ToArray();
+        UpdateAngleData(status, keepWavelength);
+        if (!_inGrating) Report(status, ModeLabel);
+    }
+}

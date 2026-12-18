@@ -834,10 +834,52 @@
     "Japanese": "F/# 許容差 / %"
   },
   {
-    "Source": "FDTD     │     {0}     │     {1}",
-    "Chinese": "FDTD     │     {0}     │     {1}",
-    "English": "FDTD     │     {0}     │     {1}",
-    "Japanese": "FDTD     │     {0}     │     {1}"
+    "Source": "FDTD 光源应在反射监视面上方，监视面应高于结构，间隔至少两个网格。",
+    "Chinese": "FDTD 光源应在反射监视面上方，监视面应高于结构，间隔至少两个网格。",
+    "English": "Place the FDTD source above the reflection monitor and the monitor above the structure, each at least two cells apart.",
+    "Japanese": "FDTD 光源、反射モニター、構造の順に上から配置し、各間隔を 2 セル以上空けてください。"
+  },
+  {
+    "Source": "FDTD 入射参考功率不足，请检查网格和监视面。",
+    "Chinese": "FDTD 入射参考功率不足，请检查网格和监视面。",
+    "English": "Insufficient FDTD reference power. Check mesh and monitor.",
+    "Japanese": "FDTD 入射基準パワーが不足しています。格子とモニターを確認してください。"
+  },
+  {
+    "Source": "FDTD 功率未收敛，请减小网格间距并检查监视面位置。",
+    "Chinese": "FDTD 功率未收敛，请减小网格间距并检查监视面位置。",
+    "English": "FDTD power did not converge. Refine the mesh and check the monitor position.",
+    "Japanese": "FDTD パワーが収束しません。格子を細かくしてモニター位置を確認してください。"
+  },
+  {
+    "Source": "FDTD 时间步数超出上限，请检查网格和结构尺寸。",
+    "Chinese": "FDTD 时间步数超出上限，请检查网格和结构尺寸。",
+    "English": "FDTD time-stepping budget exceeded. Check mesh and geometry.",
+    "Japanese": "FDTD の計算量が上限を超えました。格子と構造の寸法を確認してください。"
+  },
+  {
+    "Source": "FDTD 监视面采样量过大，请检查周期和网格间距。",
+    "Chinese": "FDTD 监视面采样量过大，请检查周期和网格间距。",
+    "English": "FDTD monitor sampling limit exceeded. Check periods and mesh spacing.",
+    "Japanese": "FDTD モニターのサンプル数が多すぎます。周期と格子間隔を確認してください。"
+  },
+  {
+    "Source": "FDTD 网格超出本机计算上限，请调整网格间距或仿真区域。",
+    "Chinese": "FDTD 网格超出本机计算上限，请调整网格间距或仿真区域。",
+    "English": "FDTD grid exceeds the local limit. Adjust mesh spacing or simulation region.",
+    "Japanese": "FDTD 格子数が上限を超えました。格子間隔または解析領域を調整してください。"
+  },
+  {
+    "Source": "FDTD 网格过粗，无法解析结构或最短波长，请减小网格间距。",
+    "Chinese": "FDTD 网格过粗，无法解析结构或最短波长，请减小网格间距。",
+    "English": "FDTD mesh too coarse for this structure or wavelength. Reduce mesh spacing.",
+    "Japanese": "構造または最短波長に対して FDTD 格子が粗すぎます。格子間隔を小さくしてください。"
+  },
+  {
+    "Source": "FDTD 采样时长须为 100 到 3000 fs。",
+    "Chinese": "FDTD 采样时长须为 100 到 3000 fs。",
+    "English": "Use an FDTD time window from 100 to 3000 fs.",
+    "Japanese": "FDTD の計算時間は 100 ～ 3000 fs にしてください。"
   },
   {
     "Source": "FFT PSF截面图",
@@ -1632,6 +1674,18 @@
     "Japanese": "PST と光路寄与"
   },
   {
+    "Source": "PST 扫描与溯源",
+    "Chinese": "PST 扫描与溯源",
+    "English": "PST Scan and Origins",
+    "Japanese": "PST スキャンと経路寄与"
+  },
+  {
+    "Source": "PST 贡献",
+    "Chinese": "PST 贡献",
+    "English": "PST contribution",
+    "Japanese": "PST 寄与"
+  },
+  {
     "Source": "PV 光程差",
     "Chinese": "PV 光程差",
     "English": "PV Optical Path Difference",
@@ -1708,6 +1762,30 @@
     "Chinese": "QUICK · 筛选后择优优化",
     "English": "QUICK · Screen then refine",
     "Japanese": "QUICK · 選別後に改良"
+  },
+  {
+    "Source": "RCWA 傅里叶阶数须为 1 到 5。",
+    "Chinese": "RCWA 傅里叶阶数须为 1 到 5。",
+    "English": "Use an RCWA Fourier order from 1 to 5.",
+    "Japanese": "RCWA のフーリエ次数は 1 ～ 5 にしてください。"
+  },
+  {
+    "Source": "RCWA 光学厚度过大，请检查波长和尺寸单位。",
+    "Chinese": "RCWA 光学厚度过大，请检查波长和尺寸单位。",
+    "English": "Optical thickness is too large for RCWA. Check wavelength and dimensions.",
+    "Japanese": "RCWA の光学厚さが大きすぎます。波長と寸法の単位を確認してください。"
+  },
+  {
+    "Source": "RCWA 功率校验未通过，请检查结构和傅里叶阶数。",
+    "Chinese": "RCWA 功率校验未通过，请检查结构和傅里叶阶数。",
+    "English": "RCWA power check failed. Check the structure and Fourier order.",
+    "Japanese": "RCWA パワー検査に失敗しました。構造とフーリエ次数を確認してください。"
+  },
+  {
+    "Source": "RCWA 矩阵接近奇异，请检查周期和傅里叶阶数。",
+    "Chinese": "RCWA 矩阵接近奇异，请检查周期和傅里叶阶数。",
+    "English": "Nearly singular RCWA matrix. Check periods and Fourier order.",
+    "Japanese": "RCWA 行列が特異に近いため、周期とフーリエ次数を確認してください。"
   },
   {
     "Source": "RMS / 最大半径上限",
@@ -2664,10 +2742,22 @@
     "Japanese": "XFIE · X 視野"
   },
   {
+    "Source": "XY 周期 · 正入射 · 450–750 nm",
+    "Chinese": "XY 周期 · 正入射 · 450–750 nm",
+    "English": "XY periodic · Normal incidence · 450–750 nm",
+    "Japanese": "XY 周期 · 垂直入射 · 450–750 nm"
+  },
+  {
     "Source": "XY 扇形",
     "Chinese": "XY 扇形",
     "English": "XY fan",
     "Japanese": "XY ファン"
+  },
+  {
+    "Source": "XY 无限周期。阵列数量和基底宽度仅影响预览。网格、边距、光源和监视面高度用于 FDTD。",
+    "Chinese": "XY 无限周期。阵列数量和基底宽度仅影响预览。网格、边距、光源和监视面高度用于 FDTD。",
+    "English": "Infinite XY array. Counts and substrate width affect only the preview. Mesh, margins and source and monitor heights apply to FDTD.",
+    "Japanese": "XY 無限周期。配列数と基板幅は表示用です。格子間隔、余白、光源とモニターの高さは FDTD で使用します。"
   },
   {
     "Source": "XYZ 辐射度校准",
@@ -3960,6 +4050,18 @@
     "Japanese": "θ {0}°   φ {1}°     PST {2}     {3}  {4}     {5}  {6}{7}{8}"
   },
   {
+    "Source": "θ 从 −Z 起算，负角指向相反方位。φ 从 +X 转向 +Y。RCWA 和 FDTD 在全波段保持入射方向。FDTD 在大角度下耗时更长。",
+    "Chinese": "θ 从 −Z 起算，负角指向相反方位。φ 从 +X 转向 +Y。RCWA 和 FDTD 在全波段保持入射方向。FDTD 在大角度下耗时更长。",
+    "English": "θ is measured from −Z. Negative angles reverse the azimuth. φ runs from +X toward +Y. RCWA and FDTD keep the same direction across the spectrum. Large angles take longer in FDTD.",
+    "Japanese": "θ は −Z を基準とし、負の角度で方位が逆転します。φ は +X から +Y に向かいます。RCWA と FDTD は全波長で入射方向を保ちます。大きな角度では FDTD の計算時間が長くなります。"
+  },
+  {
+    "Source": "θ 步长 (°)",
+    "Chinese": "θ 步长 (°)",
+    "English": "θ step (°)",
+    "Japanese": "θ 間隔 (°)"
+  },
+  {
     "Source": "θ 相对光轴，φ 从 +X 向 +Y。起止角相同可计算单个位置。",
     "Chinese": "θ 相对光轴，φ 从 +X 向 +Y。起止角相同可计算单个位置。",
     "English": "θ from the axis, φ from +X toward +Y. Set equal start and end angles for a single position.",
@@ -4038,6 +4140,12 @@
     "Japanese": "一体型遮光環"
   },
   {
+    "Source": "一次反射",
+    "Chinese": "一次反射",
+    "English": "One reflection",
+    "Japanese": "1 回反射"
+  },
+  {
     "Source": "一级目录 · 功能大类",
     "Chinese": "一级目录 · 功能大类",
     "English": "Top Level · Categories",
@@ -4048,6 +4156,18 @@
     "Chinese": "一维二元光栅",
     "English": "1D binary grating",
     "Japanese": "一次元バイナリ格子"
+  },
+  {
+    "Source": "一维光栅可选 1–25 阶。",
+    "Chinese": "一维光栅可选 1–25 阶。",
+    "English": "1D gratings support orders 1–25.",
+    "Japanese": "1 次元格子では 1 ～ 25 次が選択できます。"
+  },
+  {
+    "Source": "一维光栅的 RCWA 傅里叶阶数须为 1 到 25。",
+    "Chinese": "一维光栅的 RCWA 傅里叶阶数须为 1 到 25。",
+    "English": "Use an RCWA Fourier order from 1 to 25 for 1D gratings.",
+    "Japanese": "1 次元格子の RCWA フーリエ次数は 1 ～ 25 にしてください。"
   },
   {
     "Source": "一阶保留起点数",
@@ -4144,6 +4264,12 @@
     "Chinese": "一阶起点已保存，尚未运行完整光学搜索",
     "English": "First-Order Seeds Saved; Full Optical Search Has Not Started",
     "Japanese": "近軸初期処方を保存、完全な光学探索は未開始"
+  },
+  {
+    "Source": "三层介质膜",
+    "Chinese": "三层介质膜",
+    "English": "Three-layer dielectric film",
+    "Japanese": "誘電体三層膜"
   },
   {
     "Source": "三材质样例",
@@ -4326,6 +4452,18 @@
     "Japanese": "上側瞳"
   },
   {
+    "Source": "上层氮化硅",
+    "Chinese": "上层氮化硅",
+    "English": "Top Si₃N₄",
+    "Japanese": "上層の窒化ケイ素"
+  },
+  {
+    "Source": "上层窄栅条",
+    "Chinese": "上层窄栅条",
+    "English": "Narrow upper ridge",
+    "Japanese": "上段の狭いリッジ"
+  },
+  {
     "Source": "上插入",
     "Chinese": "上插入",
     "English": "Insert Above",
@@ -4390,6 +4528,18 @@
     "Chinese": "下光瞳",
     "English": "Lower Pupil",
     "Japanese": "下側瞳"
+  },
+  {
+    "Source": "下层宽栅条",
+    "Chinese": "下层宽栅条",
+    "English": "Wide lower ridge",
+    "Japanese": "下段の広いリッジ"
+  },
+  {
+    "Source": "下层氮化硅",
+    "Chinese": "下层氮化硅",
+    "English": "Bottom Si₃N₄",
+    "Japanese": "下層の窒化ケイ素"
   },
   {
     "Source": "下插入",
@@ -4606,6 +4756,12 @@
     "Chinese": "两面",
     "English": "Both Faces",
     "Japanese": "両面"
+  },
+  {
+    "Source": "中层二氧化硅",
+    "Chinese": "中层二氧化硅",
+    "English": "Middle SiO₂",
+    "Japanese": "中間層の二酸化ケイ素"
   },
   {
     "Source": "中心",
@@ -4908,6 +5064,12 @@
     "Japanese": "サブカテゴリ · オペランド群"
   },
   {
+    "Source": "二级衍射 · 1/3 占空比",
+    "Chinese": "二级衍射 · 1/3 占空比",
+    "English": "Second order · 1/3 duty cycle",
+    "Japanese": "二次回折 · デューティ比 1/3"
+  },
+  {
     "Source": "二维图",
     "Chinese": "二维图",
     "English": "2D View",
@@ -4930,6 +5092,12 @@
     "Chinese": "二维热力图",
     "English": "2D Heatmap",
     "Japanese": "2D ヒートマップ"
+  },
+  {
+    "Source": "二维矩形光栅 · 720 × 400 nm",
+    "Chinese": "二维矩形光栅 · 720 × 400 nm",
+    "English": "2D rectangular grating · 720 × 400 nm",
+    "Japanese": "二次元矩形格子 · 720 × 400 nm"
   },
   {
     "Source": "二维视图",
@@ -5266,6 +5434,18 @@
     "Chinese": "代表光线 (W)",
     "English": "Sample ray (W)",
     "Japanese": "代表光線 (W)"
+  },
+  {
+    "Source": "代表路径",
+    "Chinese": "代表路径",
+    "English": "Representative paths",
+    "Japanese": "代表経路"
+  },
+  {
+    "Source": "代表路径总段数",
+    "Chinese": "代表路径总段数",
+    "English": "Full path segments",
+    "Japanese": "経路全体の区間数"
   },
   {
     "Source": "以上为当前表面的实际全局坐标，只读。Zemax 倾斜/偏心的前后顺序、坐标返回与参考面编辑尚未接入，不将其作为等价控制。",
@@ -6852,6 +7032,12 @@
     "Japanese": "フーリエ焦点通過 MTF"
   },
   {
+    "Source": "傅里叶阶数",
+    "Chinese": "傅里叶阶数",
+    "English": "Fourier order",
+    "Japanese": "フーリエ次数"
+  },
+  {
     "Source": "傍轴光瞳间隔",
     "Chinese": "傍轴光瞳间隔",
     "English": "Paraxial pupil interval",
@@ -7692,6 +7878,12 @@
     "Japanese": "ビーム半径 (mm)"
   },
   {
+    "Source": "光束法向辐照度 (W/m²)",
+    "Chinese": "光束法向辐照度 (W/m²)",
+    "English": "Beam-normal irradiance (W/m²)",
+    "Japanese": "光束垂直面の放射照度 (W/m²)"
+  },
+  {
     "Source": "光栅设计与仿真",
     "Chinese": "光栅设计与仿真",
     "English": "Grating Design and Simulation",
@@ -8274,6 +8466,24 @@
     "Japanese": "スペクトルグリッド"
   },
   {
+    "Source": "光谱计算失败，请查看运行日志。",
+    "Chinese": "光谱计算失败，请查看运行日志。",
+    "English": "Calculation failed. See the run log.",
+    "Japanese": "計算に失敗しました。実行ログを確認してください。"
+  },
+  {
+    "Source": "光谱计算完成，共 301 个波长点。",
+    "Chinese": "光谱计算完成，共 301 个波长点。",
+    "English": "Spectrum calculated at 301 wavelengths.",
+    "Japanese": "301 波長のスペクトルを計算しました。"
+  },
+  {
+    "Source": "光谱计算已停止。",
+    "Chinese": "光谱计算已停止。",
+    "English": "Spectrum calculation stopped.",
+    "Japanese": "スペクトル計算を停止しました。"
+  },
+  {
     "Source": "光谱预览 · {0}（未修改工程）",
     "Chinese": "光谱预览 · {0}（未修改工程）",
     "English": "Spectrum preview · {0} (project unchanged)",
@@ -8370,10 +8580,40 @@
     "Japanese": "現在の解析ページを複製"
   },
   {
+    "Source": "入口 XY 圆半径 (mm)",
+    "Chinese": "入口 XY 圆半径 (mm)",
+    "English": "Entrance XY circle radius (mm)",
+    "Japanese": "入口 XY 円の半径 (mm)"
+  },
+  {
+    "Source": "入口全局 X (mm)",
+    "Chinese": "入口全局 X (mm)",
+    "English": "Entrance global X (mm)",
+    "Japanese": "入口のグローバル X (mm)"
+  },
+  {
+    "Source": "入口全局 Y (mm)",
+    "Chinese": "入口全局 Y (mm)",
+    "English": "Entrance global Y (mm)",
+    "Japanese": "入口のグローバル Y (mm)"
+  },
+  {
+    "Source": "入口全局 Z (mm)",
+    "Chinese": "入口全局 Z (mm)",
+    "English": "Entrance global Z (mm)",
+    "Japanese": "入口のグローバル Z (mm)"
+  },
+  {
     "Source": "入口直径",
     "Chinese": "入口直径",
     "English": "Entrance diameter",
     "Japanese": "入射口径"
+  },
+  {
+    "Source": "入口辐照度 (W/m²)",
+    "Chinese": "入口辐照度 (W/m²)",
+    "English": "Entrance irradiance (W/m²)",
+    "Japanese": "入口の放射照度 (W/m²)"
   },
   {
     "Source": "入射介质",
@@ -8440,6 +8680,12 @@
     "Chinese": "入射角 α (°)",
     "English": "Incidence α (°)",
     "Japanese": "入射角 α (°)"
+  },
+  {
+    "Source": "入射角 θ",
+    "Chinese": "入射角 θ",
+    "English": "Incidence θ",
+    "Japanese": "入射角 θ"
   },
   {
     "Source": "入射角-像高（扫描瞳孔）",
@@ -8584,12 +8830,6 @@
     "Chinese": "全息面 2",
     "English": "Hologram 2",
     "Japanese": "ホログラム面 2"
-  },
-  {
-    "Source": "全波求解尚未接入，当前仅可设置几何与预览区域。",
-    "Chinese": "全波求解尚未接入，当前仅可设置几何与预览区域。",
-    "English": "Full-wave solving is unavailable. Geometry and preview settings only.",
-    "Japanese": "全波解析は未実装です。形状とプレビュー領域のみ設定できます。"
   },
   {
     "Source": "全目标优化",
@@ -9888,6 +10128,18 @@
     "Japanese": "解像度プリセット"
   },
   {
+    "Source": "切换到 FDTD 并计算光谱。在网格中设置间距。",
+    "Chinese": "切换到 FDTD 并计算光谱。在网格中设置间距。",
+    "English": "Run FDTD. Set the grid spacing in Mesh.",
+    "Japanese": "FDTD で計算します。格子間隔はメッシュで設定します。"
+  },
+  {
+    "Source": "切换到 RCWA 并计算光谱。在仿真区域设置傅里叶阶数。",
+    "Chinese": "切换到 RCWA 并计算光谱。在仿真区域设置傅里叶阶数。",
+    "English": "Run RCWA. Set the Fourier order in Simulation region.",
+    "Japanese": "RCWA で計算します。フーリエ次数は解析領域で設定します。"
+  },
+  {
     "Source": "切换当前页面更新锁定",
     "Chinese": "切换当前页面更新锁定",
     "English": "Toggle Current Page Update Lock",
@@ -10018,6 +10270,12 @@
     "Chinese": "删除选择集",
     "English": "Delete selection set",
     "Japanese": "選択セットを削除"
+  },
+  {
+    "Source": "到达功率 (W)",
+    "Chinese": "到达功率 (W)",
+    "English": "Arriving power (W)",
+    "Japanese": "到達パワー (W)"
   },
   {
     "Source": "制图标准",
@@ -10270,6 +10528,12 @@
     "Chinese": "功率 (W)",
     "English": "Power (W)",
     "Japanese": "パワー (W)"
+  },
+  {
+    "Source": "功率占比",
+    "Chinese": "功率占比",
+    "English": "Power fraction",
+    "Japanese": "パワー比率"
   },
   {
     "Source": "功率对照",
@@ -11232,6 +11496,12 @@
     "Japanese": "相対コスト"
   },
   {
+    "Source": "参考模型",
+    "Chinese": "参考模型",
+    "English": "Reference models",
+    "Japanese": "参照モデル"
+  },
+  {
     "Source": "参考波长",
     "Chinese": "参考波长",
     "English": "Reference Wavelength",
@@ -11448,6 +11718,12 @@
     "Japanese": "両側からの挿入には 2 群以上が必要です。"
   },
   {
+    "Source": "双层阶梯光栅 · 400 nm",
+    "Chinese": "双层阶梯光栅 · 400 nm",
+    "English": "Two-tier grating · 400 nm",
+    "Japanese": "二段格子 · 400 nm"
+  },
+  {
     "Source": "双折射",
     "Chinese": "双折射",
     "English": "Birefringence",
@@ -11556,6 +11832,12 @@
     "Japanese": "反射型回折格子"
   },
   {
+    "Source": "反射光栅 · 1200 条/mm",
+    "Chinese": "反射光栅 · 1200 条/mm",
+    "English": "Reflection grating · 1200 lines/mm",
+    "Japanese": "反射型格子 · 1200 本/mm"
+  },
+  {
     "Source": "反射光栅仅计算方向，效率需用反射结构模型。",
     "Chinese": "反射光栅仅计算方向，效率需用反射结构模型。",
     "English": "Directions only. Reflection efficiency requires a reflective profile model.",
@@ -11566,6 +11848,12 @@
     "Chinese": "反射器",
     "English": "Reflectors",
     "Japanese": "反射器"
+  },
+  {
+    "Source": "反射探测器",
+    "Chinese": "反射探测器",
+    "English": "Reflection detector",
+    "Japanese": "反射検出器"
   },
   {
     "Source": "反射时出射光回到入射介质。",
@@ -11638,6 +11926,12 @@
     "Chinese": "发光面形状",
     "English": "Emitter Shape",
     "Japanese": "発光面形状"
+  },
+  {
+    "Source": "发射功率 (W)",
+    "Chinese": "发射功率 (W)",
+    "English": "Launched power (W)",
+    "Japanese": "放射パワー (W)"
   },
   {
     "Source": "发射参数",
@@ -11770,6 +12064,12 @@
     "Chinese": "取消计算",
     "English": "Cancel Calculation",
     "Japanese": "計算を中止"
+  },
+  {
+    "Source": "受计算量限制，未达到目标间距。",
+    "Chinese": "受计算量限制，未达到目标间距。",
+    "English": "The computation limit prevents refinement to the target spacing.",
+    "Japanese": "計算量の上限により目標の格子間隔に達しません。"
   },
   {
     "Source": "变换顺序",
@@ -11988,6 +12288,12 @@
     "Japanese": "任意"
   },
   {
+    "Source": "可选 1–5 阶。",
+    "Chinese": "可选 1–5 阶。",
+    "English": "Available orders are 1–5.",
+    "Japanese": "1 ～ 5 次が選択できます。"
+  },
+  {
     "Source": "可选路径筛选",
     "Chinese": "可选路径筛选",
     "English": "Optional Path Filter",
@@ -12088,6 +12394,12 @@
     "Chinese": "同一冻结镜头、场景与完整传感器，分别生成各源谱的图像。浮点数据直接保存为功率和辐照度，附带同一标尺的 16 位线性 PNG。默认采样用于流程检查；正式 MTF 与收敛另行验证。",
     "English": "Generate each source spectrum's image with the same frozen lens, scene and full sensor. Save floating-point power and irradiance with 16-bit linear PNGs on one scale. Default sampling checks the workflow; formal MTF and convergence require separate verification.",
     "Japanese": "同じ固定レンズ・シーン・全センサーで各光源スペクトルの画像を生成します。浮動小数点パワーと放射照度を、共通目盛の16ビット線形PNGと保存します。既定サンプリングは手順確認用で、正式MTFと収束は別途検証が必要です。"
+  },
+  {
+    "Source": "同一周期内的结构重叠，请检查位置、尺寸及周期边界。",
+    "Chinese": "同一周期内的结构重叠，请检查位置、尺寸及周期边界。",
+    "English": "Structures overlap within a cell. Check positions, sizes and periodic boundaries.",
+    "Japanese": "単位セル内で構造が重なっています。位置、寸法、周期境界を確認してください。"
   },
   {
     "Source": "同一平面的梯度多面体分片需要一致的面号与交互类型。",
@@ -12460,6 +12772,18 @@
     "Chinese": "周期小于介质中波长的 10 倍，仅计算方向。全波效率待开发。",
     "English": "Period below 10 wavelengths in the medium. Directions only. Full-wave efficiency is not yet available.",
     "Japanese": "周期が媒質内波長の 10 倍未満のため方向のみ計算します。全波解析は未実装です。"
+  },
+  {
+    "Source": "周期求解要求各结构使用相同的 X、Y 周期。",
+    "Chinese": "周期求解要求各结构使用相同的 X、Y 周期。",
+    "English": "All structures must share the same X and Y periods.",
+    "Japanese": "各構造の X、Y 周期を揃えてください。"
+  },
+  {
+    "Source": "命中数",
+    "Chinese": "命中数",
+    "English": "Hits",
+    "Japanese": "ヒット数"
   },
   {
     "Source": "命中次数",
@@ -12972,12 +13296,6 @@
     "Japanese": "電磁場分布"
   },
   {
-    "Source": "场分布需要全波求解结果。",
-    "Chinese": "场分布需要全波求解结果。",
-    "English": "Field plots require a full-wave solution.",
-    "Japanese": "電磁場の表示には全波解析の結果が必要です。"
-  },
-  {
     "Source": "场景",
     "Chinese": "场景",
     "English": "Scene",
@@ -13120,6 +13438,12 @@
     "Chinese": "均匀性和条纹",
     "English": "Homogeneity and Striae",
     "Japanese": "均質性と脈理"
+  },
+  {
+    "Source": "均匀方位数",
+    "Chinese": "均匀方位数",
+    "English": "Uniform azimuth count",
+    "Japanese": "等間隔の方位数"
   },
   {
     "Source": "均匀球面分布",
@@ -13422,6 +13746,12 @@
     "Japanese": "肉厚 (mm)"
   },
   {
+    "Source": "声明增益 (W)",
+    "Chinese": "声明增益 (W)",
+    "English": "Declared gain (W)",
+    "Japanese": "宣言された利得 (W)"
+  },
+  {
     "Source": "处方",
     "Chinese": "处方",
     "English": "Prescription",
@@ -13546,6 +13876,12 @@
     "Chinese": "复场分量",
     "English": "Complex Field Component",
     "Japanese": "複素電場成分"
+  },
+  {
+    "Source": "复核峰值方向采样",
+    "Chinese": "复核峰值方向采样",
+    "English": "Check peak sampling stability",
+    "Japanese": "ピーク方向の標本安定性を確認"
   },
   {
     "Source": "复算 A/B",
@@ -13678,6 +14014,12 @@
     "Chinese": "多次",
     "English": "Multiple",
     "Japanese": "複数回"
+  },
+  {
+    "Source": "多次反射",
+    "Chinese": "多次反射",
+    "English": "Multiple reflections",
+    "Japanese": "複数回反射"
   },
   {
     "Source": "多结构候选竞争与分阶段优化",
@@ -13894,6 +14236,12 @@
     "Chinese": "存在不可加工项目",
     "English": "Blocking manufacturing issues found",
     "Japanese": "加工不可の項目があります"
+  },
+  {
+    "Source": "存在未纳入的传播级次，请提高傅里叶阶数或减小周期。",
+    "Chinese": "存在未纳入的传播级次，请提高傅里叶阶数或减小周期。",
+    "English": "Missing propagating orders. Increase Fourier order or reduce the period.",
+    "Japanese": "伝搬次数が不足しています。フーリエ次数を増やすか周期を短くしてください。"
   },
   {
     "Source": "安全宽度",
@@ -14262,6 +14610,12 @@
     "Japanese": "実際の計算方式は記録された実行証拠のみで示します。選択した機器設定で代用しません。"
   },
   {
+    "Source": "实际间距",
+    "Chinese": "实际间距",
+    "English": "Actual spacing",
+    "Japanese": "実際の格子間隔"
+  },
+  {
     "Source": "实际面积光源追迹的效率、像面质心与 RMS 尺寸",
     "Chinese": "实际面积光源追迹的效率、像面质心与 RMS 尺寸",
     "English": "Efficiency, image centroid and RMS sizes from actual area-source tracing",
@@ -14522,7 +14876,7 @@
   {
     "Source": "对象",
     "Chinese": "对象",
-    "English": "Objects",
+    "English": "Object",
     "Japanese": "オブジェクト"
   },
   {
@@ -15372,6 +15726,18 @@
     "Japanese": "局所最適化手法"
   },
   {
+    "Source": "局部加密",
+    "Chinese": "局部加密",
+    "English": "Local refinement",
+    "Japanese": "局所細分化"
+  },
+  {
+    "Source": "局部加密峰值 θ/φ",
+    "Chinese": "局部加密峰值 θ/φ",
+    "English": "Refine sampled peak θ/φ",
+    "Japanese": "標本ピークの θ/φ を細分化"
+  },
+  {
     "Source": "局部晶轴 X",
     "Chinese": "局部晶轴 X",
     "English": "Local crystal axis X",
@@ -15558,10 +15924,28 @@
     "Japanese": "ピーク (W/m²)"
   },
   {
+    "Source": "峰值 θ (°)",
+    "Chinese": "峰值 θ (°)",
+    "English": "Peak θ (°)",
+    "Japanese": "ピーク θ (°)"
+  },
+  {
+    "Source": "峰值 φ (°)",
+    "Chinese": "峰值 φ (°)",
+    "English": "Peak φ (°)",
+    "Japanese": "ピーク φ (°)"
+  },
+  {
     "Source": "峰值位置容差 (nm)",
     "Chinese": "峰值位置容差 (nm)",
     "English": "Peak Position Tolerance (nm)",
     "Japanese": "ピーク位置公差 (nm)"
+  },
+  {
+    "Source": "峰值命中数",
+    "Chinese": "峰值命中数",
+    "English": "Peak hits",
+    "Japanese": "ピークのヒット数"
   },
   {
     "Source": "峰值归一化",
@@ -15840,10 +16224,10 @@
     "Japanese": "左ドラッグで回転 · 右/中ドラッグで移動 · ホイールで拡大縮小 · ダブルクリックでリセット"
   },
   {
-    "Source": "左键旋转，滚轮缩放，双击复位。选中模型后编辑并应用。光栅计算在分析页。",
-    "Chinese": "左键旋转，滚轮缩放，双击复位。选中模型后编辑并应用。光栅计算在分析页。",
-    "English": "Drag to rotate, scroll to zoom and double-click to reset. Select an object and apply edits. Find gratings under Analysis.",
-    "Japanese": "ドラッグで回転、ホイールで拡大縮小、ダブルクリックでリセットします。構造を選択し編集を適用します。回折格子は解析にあります。"
+    "Source": "左键旋转，滚轮缩放，双击复位。运行可计算光谱，光栅计算在分析页。",
+    "Chinese": "左键旋转，滚轮缩放，双击复位。运行可计算光谱，光栅计算在分析页。",
+    "English": "Drag to rotate, scroll to zoom and double-click to reset. Run calculates the spectrum. Find gratings under Analysis.",
+    "Japanese": "ドラッグで回転、ホイールで拡大縮小、ダブルクリックでリセットします。実行でスペクトルを計算します。回折格子は解析にあります。"
   },
   {
     "Source": "差分探测",
@@ -16722,6 +17106,12 @@
     "Japanese": "適用して保存"
   },
   {
+    "Source": "应用当前属性并计算透射和反射光谱",
+    "Chinese": "应用当前属性并计算透射和反射光谱",
+    "English": "Apply current properties and calculate transmittance and reflectance",
+    "Japanese": "現在のプロパティを適用して透過率と反射率のスペクトルを計算"
+  },
+  {
     "Source": "应用当前结构的坐标设置。",
     "Chinese": "应用当前结构的坐标设置。",
     "English": "Apply coordinate settings to the current configuration.",
@@ -17340,6 +17730,12 @@
     "Japanese": "現在のバージョンが無効なため比較できません。"
   },
   {
+    "Source": "当前输出光谱与角度，尚未保存场分布。",
+    "Chinese": "当前输出光谱与角度，尚未保存场分布。",
+    "English": "Spectra and angles are available. Field maps are not recorded.",
+    "Japanese": "スペクトルと角度を出力します。電磁場分布は記録されません。"
+  },
+  {
     "Source": "当前追迹结果",
     "Chinese": "当前追迹结果",
     "English": "Current trace results",
@@ -17928,6 +18324,18 @@
     "Japanese": "打ち切り (W)"
   },
   {
+    "Source": "截断功率 (W)",
+    "Chinese": "截断功率 (W)",
+    "English": "Truncated power (W)",
+    "Japanese": "打切りパワー (W)"
+  },
+  {
+    "Source": "截断功率归一值",
+    "Chinese": "截断功率归一值",
+    "English": "Normalized truncated power",
+    "Japanese": "正規化打切りパワー"
+  },
+  {
     "Source": "截断正态",
     "Chinese": "截断正态",
     "English": "Truncated normal",
@@ -17938,6 +18346,12 @@
     "Chinese": "截断正态的均值为最大值的一半，标准差为最大值的八分之一。",
     "English": "The truncated normal uses half the maximum as its mean and one eighth of the maximum as its standard deviation.",
     "Japanese": "切断正規分布の平均は最大値の半分で、標準偏差は最大値の八分の一です。"
+  },
+  {
+    "Source": "截止强度",
+    "Chinese": "截止强度",
+    "English": "Intensity cutoff",
+    "Japanese": "打切り強度"
   },
   {
     "Source": "截止波段 (nm)，例 490-510;590-610",
@@ -18564,6 +18978,12 @@
     "Japanese": "回転軸をレンズのローカル Z 軸と平行にし、断面方向にゼロ以外の XY ベクトルを指定してください。"
   },
   {
+    "Source": "扫描",
+    "Chinese": "扫描",
+    "English": "Scan",
+    "Japanese": "スキャン"
+  },
+  {
     "Source": "扫描图像超过内存预算，请减小像素数或方向数。",
     "Chinese": "扫描图像超过内存预算，请减小像素数或方向数。",
     "English": "Scan images exceed the memory budget. Reduce pixels or directions.",
@@ -18592,6 +19012,12 @@
     "Chinese": "扫描方向",
     "English": "Scan direction",
     "Japanese": "走査方向"
+  },
+  {
+    "Source": "扫描方向数",
+    "Chinese": "扫描方向数",
+    "English": "Scan directions",
+    "Japanese": "スキャン方向数"
   },
   {
     "Source": "扫描终点 (mm)",
@@ -19194,10 +19620,28 @@
     "Japanese": "検出 {0:G6} W · 吸収 {1:G6} W · 逸失 {2:G6} W"
   },
   {
+    "Source": "探测倾角",
+    "Chinese": "探测倾角",
+    "English": "Detector tilt",
+    "Japanese": "検出器傾斜角"
+  },
+  {
+    "Source": "探测倾角和接收半角须在 0° 到 90° 之间，方位角须在 −360° 到 360° 之间。",
+    "Chinese": "探测倾角和接收半角须在 0° 到 90° 之间，方位角须在 −360° 到 360° 之间。",
+    "English": "Use tilt and half-angle from 0° to 90° and azimuth from −360° to 360°.",
+    "Japanese": "検出器の傾斜角と受光半角は 0° ～ 90°、方位角は −360° ～ 360° にしてください。"
+  },
+  {
     "Source": "探测光线数（千条）",
     "Chinese": "探测光线数（千条）",
     "English": "Detector rays (thousands)",
     "Japanese": "検出光線数（千本）"
+  },
+  {
+    "Source": "探测功率 (W)",
+    "Chinese": "探测功率 (W)",
+    "English": "Detector power (W)",
+    "Japanese": "検出パワー (W)"
   },
   {
     "Source": "探测器",
@@ -19284,6 +19728,12 @@
     "Japanese": "検出器の複素電場成分"
   },
   {
+    "Source": "探测器实际对象编号",
+    "Chinese": "探测器实际对象编号",
+    "English": "Detector object number",
+    "Japanese": "検出器の実オブジェクト番号"
+  },
+  {
     "Source": "探测器宽度 (mm)",
     "Chinese": "探测器宽度 (mm)",
     "English": "Detector width (mm)",
@@ -19368,6 +19818,12 @@
     "Japanese": "検出器の選択が変更されました。NSC結果を読み込んでください。"
   },
   {
+    "Source": "探测器面积 (m²)",
+    "Chinese": "探测器面积 (m²)",
+    "English": "Detector area (m²)",
+    "Japanese": "検出器面積 (m²)"
+  },
+  {
     "Source": "探测器：{0}{1}{2}",
     "Chinese": "探测器：{0}{1}{2}",
     "English": "Detector: {0}{1}{2}",
@@ -19404,6 +19860,24 @@
     "Japanese": "検出面の実寸 · 固定ミリメートル目盛"
   },
   {
+    "Source": "接收",
+    "Chinese": "接收",
+    "English": "Accepted",
+    "Japanese": "受光"
+  },
+  {
+    "Source": "接收 R",
+    "Chinese": "接收 R",
+    "English": "Detected R",
+    "Japanese": "受光 R"
+  },
+  {
+    "Source": "接收 T",
+    "Chinese": "接收 T",
+    "English": "Detected T",
+    "Japanese": "受光 T"
+  },
+  {
     "Source": "接收中心 X (mm)",
     "Chinese": "接收中心 X (mm)",
     "English": "Receiver center X (mm)",
@@ -19432,6 +19906,12 @@
     "Chinese": "接收半径 Y (mm)",
     "English": "Receiver radius Y (mm)",
     "Japanese": "受信半径 Y (mm)"
+  },
+  {
+    "Source": "接收半角",
+    "Chinese": "接收半角",
+    "English": "Half-angle",
+    "Japanese": "受光半角"
   },
   {
     "Source": "接收效率",
@@ -20208,6 +20688,18 @@
     "Japanese": "斜体"
   },
   {
+    "Source": "斜入射 FDTD 时间步数超出上限，请减小入射角、缩短采样时长或调整网格。",
+    "Chinese": "斜入射 FDTD 时间步数超出上限，请减小入射角、缩短采样时长或调整网格。",
+    "English": "Oblique FDTD exceeds the time step budget. Reduce the angle, shorten the time window or adjust the mesh.",
+    "Japanese": "斜入射 FDTD の時間ステップ数が上限を超えました。入射角を小さくするか、計算時間を短くするか、格子を調整してください。"
+  },
+  {
+    "Source": "斜入射 · 空气到玻璃",
+    "Chinese": "斜入射 · 空气到玻璃",
+    "English": "Oblique incidence · Air to glass",
+    "Japanese": "斜入射 · 空気からガラス"
+  },
+  {
     "Source": "斜入射仅计算方向，标量效率限正入射。",
     "Chinese": "斜入射仅计算方向，标量效率限正入射。",
     "English": "Directions only. Scalar efficiency requires normal incidence.",
@@ -20374,6 +20866,18 @@
     "Chinese": "方位角 (°)",
     "English": "Azimuth angle (°)",
     "Japanese": "方位角 (°)"
+  },
+  {
+    "Source": "方位角 φ",
+    "Chinese": "方位角 φ",
+    "English": "Azimuth φ",
+    "Japanese": "方位角 φ"
+  },
+  {
+    "Source": "方位角须在 −360° 到 360° 之间。",
+    "Chinese": "方位角须在 −360° 到 360° 之间。",
+    "English": "Use an azimuth from −360° to 360°.",
+    "Japanese": "方位角は −360° ～ 360° にしてください。"
   },
   {
     "Source": "方向",
@@ -20620,6 +21124,12 @@
     "Chinese": "无参考光",
     "English": "No reference",
     "Japanese": "基準光なし"
+  },
+  {
+    "Source": "无反射或散射",
+    "Chinese": "无反射或散射",
+    "English": "No reflection or scatter",
+    "Japanese": "反射・散乱なし"
   },
   {
     "Source": "无可见光响应",
@@ -20950,6 +21460,12 @@
     "Chinese": "旧算法记录仅供查看和导出；新实验统一使用 AutoLens。",
     "English": "Legacy algorithm records are available for viewing and export; new runs use AutoLens.",
     "Japanese": "旧アルゴリズムの記録は表示と出力のみ可能です。新しい実行には AutoLens を使用します。"
+  },
+  {
+    "Source": "时长 (fs)",
+    "Chinese": "时长 (fs)",
+    "English": "Time (fs)",
+    "Japanese": "時間 (fs)"
   },
   {
     "Source": "时间上限 min",
@@ -22482,6 +22998,12 @@
     "Japanese": "未対応"
   },
   {
+    "Source": "未收敛",
+    "Chinese": "未收敛",
+    "English": "Unresolved",
+    "Japanese": "未収束"
+  },
+  {
     "Source": "未注册的老国标字段：{0}",
     "Chinese": "未注册的老国标字段：{0}",
     "English": "Unregistered legacy GB field: {0}",
@@ -23742,6 +24264,12 @@
     "Japanese": "溝深さ掃引"
   },
   {
+    "Source": "槽深扫描 · 532 nm",
+    "Chinese": "槽深扫描 · 532 nm",
+    "English": "Groove depth sweep · 532 nm",
+    "Japanese": "溝深さ掃引 · 532 nm"
+  },
+  {
     "Source": "槽角 (°)：",
     "Chinese": "槽角 (°)：",
     "English": "Groove Angle (°):",
@@ -24294,6 +24822,12 @@
     "Japanese": "偏光を計算中…"
   },
   {
+    "Source": "正在计算光谱…",
+    "Chinese": "正在计算光谱…",
+    "English": "Calculating spectrum…",
+    "Japanese": "スペクトルを計算中…"
+  },
+  {
     "Source": "正在计算原始评价函数…",
     "Chinese": "正在计算原始评价函数…",
     "English": "Evaluating the original merit function…",
@@ -24600,6 +25134,12 @@
     "Japanese": "ステップ数"
   },
   {
+    "Source": "段",
+    "Chinese": "段",
+    "English": "Segment",
+    "Japanese": "区間"
+  },
+  {
     "Source": "每个方向的数量须为 1 到 100。",
     "Chinese": "每个方向的数量须为 1 到 100。",
     "English": "Each count must be from 1 to 100.",
@@ -24658,6 +25198,12 @@
     "Chinese": "每方向光线数",
     "English": "Rays per direction",
     "Japanese": "方向ごとの光線数"
+  },
+  {
+    "Source": "每方向射线数 N",
+    "Chinese": "每方向射线数 N",
+    "English": "Rays per direction N",
+    "Japanese": "方向ごとの光線数 N"
   },
   {
     "Source": "每条光线应包含坐标、方向和通量共七项。",
@@ -24804,6 +25350,30 @@
     "Japanese": "気泡等級"
   },
   {
+    "Source": "氮化硅亚波长光栅 · 320 nm",
+    "Chinese": "氮化硅亚波长光栅 · 320 nm",
+    "English": "Si₃N₄ subwavelength grating · 320 nm",
+    "Japanese": "窒化ケイ素サブ波長格子 · 320 nm"
+  },
+  {
+    "Source": "氮化硅方柱",
+    "Chinese": "氮化硅方柱",
+    "English": "Si₃N₄ square post",
+    "Japanese": "窒化ケイ素角柱"
+  },
+  {
+    "Source": "氮化硅方柱阵列",
+    "Chinese": "氮化硅方柱阵列",
+    "English": "Si₃N₄ square post array",
+    "Japanese": "窒化ケイ素角柱配列"
+  },
+  {
+    "Source": "氮化硅栅条",
+    "Chinese": "氮化硅栅条",
+    "English": "Si₃N₄ ridge",
+    "Japanese": "窒化ケイ素リッジ"
+  },
+  {
     "Source": "水平",
     "Chinese": "水平",
     "English": "Horizontal",
@@ -24844,6 +25414,12 @@
     "Chinese": "求解类型：",
     "English": "Solve Type:",
     "Japanese": "ソルブタイプ："
+  },
+  {
+    "Source": "求解设置",
+    "Chinese": "求解设置",
+    "English": "Solver settings",
+    "Japanese": "解析設定"
   },
   {
     "Source": "没有上次实验记录。",
@@ -25774,6 +26350,12 @@
     "Chinese": "源配置",
     "English": "Source Configuration",
     "Japanese": "参照元構成"
+  },
+  {
+    "Source": "溯源",
+    "Chinese": "溯源",
+    "English": "Origins",
+    "Japanese": "経路寄与"
   },
   {
     "Source": "滑块",
@@ -26772,6 +27354,12 @@
     "Japanese": "空欄またはNoneは無膜です。名前編集はレンズデータ表に従い、None以外は実験的な透過率変動近似を使用し、完全な多層膜計算ではありません。名前が同じ場合は元の膜層モデルを保持します。"
   },
   {
+    "Source": "留空的波长未通过检查。请延长采样时间或细化网格。",
+    "Chinese": "留空的波长未通过检查。请延长采样时间或细化网格。",
+    "English": "Gaps indicate failed checks. Run longer or refine the mesh.",
+    "Japanese": "検査を通らなかった波長は空欄です。計算時間を延ばすか格子を細かくしてください。"
+  },
+  {
     "Source": "留空读取全部已保存路径",
     "Chinese": "留空读取全部已保存路径",
     "English": "Leave empty for all saved paths",
@@ -27060,6 +27648,12 @@
     "Japanese": "直達光束に必要なテーパーの余裕がレンズ座にありません。"
   },
   {
+    "Source": "相互作用",
+    "Chinese": "相互作用",
+    "English": "Interaction",
+    "Japanese": "相互作用"
+  },
+  {
     "Source": "相位",
     "Chinese": "相位",
     "English": "Phase",
@@ -27136,6 +27730,12 @@
     "Chinese": "相对平移",
     "English": "Relative move",
     "Japanese": "相対移動"
+  },
+  {
+    "Source": "相对强度截止值",
+    "Chinese": "相对强度截止值",
+    "English": "Relative intensity cutoff",
+    "Japanese": "相対強度の打切り値"
   },
   {
     "Source": "相对截断阈值",
@@ -27426,6 +28026,12 @@
     "Japanese": "直方体積光源"
   },
   {
+    "Source": "矩形单元",
+    "Chinese": "矩形单元",
+    "English": "Rectangular cell",
+    "Japanese": "矩形セル"
+  },
+  {
     "Source": "矩形平面",
     "Chinese": "矩形平面",
     "English": "Rectangular plane",
@@ -27484,6 +28090,30 @@
     "Chinese": "石英基底",
     "English": "Silica substrate",
     "Japanese": "石英基板"
+  },
+  {
+    "Source": "石英栅条",
+    "Chinese": "石英栅条",
+    "English": "Silica ridge",
+    "Japanese": "石英リッジ"
+  },
+  {
+    "Source": "石英浮雕光栅 · 800 nm",
+    "Chinese": "石英浮雕光栅 · 800 nm",
+    "English": "Silica relief grating · 800 nm",
+    "Japanese": "石英レリーフ格子 · 800 nm"
+  },
+  {
+    "Source": "硅圆盘",
+    "Chinese": "硅圆盘",
+    "English": "Silicon disk",
+    "Japanese": "シリコン円盤"
+  },
+  {
+    "Source": "硅纳米圆盘阵列",
+    "Chinese": "硅纳米圆盘阵列",
+    "English": "Silicon nanodisk array",
+    "Japanese": "シリコンナノディスク配列"
   },
   {
     "Source": "硬件加速",
@@ -28092,6 +28722,12 @@
     "Japanese": "検査通過 / 拒否"
   },
   {
+    "Source": "筛选功率 (W)",
+    "Chinese": "筛选功率 (W)",
+    "English": "Filtered power (W)",
+    "Japanese": "選択経路パワー (W)"
+  },
+  {
     "Source": "筛选应用于分析会话的探测器和路径统计。三维布局和按编号读取的分支不受影响。",
     "Chinese": "筛选应用于分析会话的探测器和路径统计。三维布局和按编号读取的分支不受影响。",
     "English": "Filters apply to detector results and path statistics. Layout rays and branches opened by ID are unaffected.",
@@ -28126,6 +28762,12 @@
     "Chinese": "米",
     "English": "Meters",
     "Japanese": "メートル"
+  },
+  {
+    "Source": "类别",
+    "Chinese": "类别",
+    "English": "Category",
+    "Japanese": "分類"
   },
   {
     "Source": "类型",
@@ -28452,6 +29094,12 @@
     "Japanese": "ワイヤーフレーム"
   },
   {
+    "Source": "组",
+    "Chinese": "组",
+    "English": "Group",
+    "Japanese": "グループ"
+  },
+  {
     "Source": "组件处方",
     "Chinese": "组件处方",
     "English": "Assembly prescription",
@@ -28560,6 +29208,12 @@
     "Japanese": "終了 θ (°)"
   },
   {
+    "Source": "终止 θ（从 +Z，°）",
+    "Chinese": "终止 θ（从 +Z，°）",
+    "English": "End θ (from +Z, °)",
+    "Japanese": "終了 θ (+Z から、°)"
+  },
+  {
     "Source": "终止入射角 (°)",
     "Chinese": "终止入射角 (°)",
     "English": "End incidence angle (°)",
@@ -28588,6 +29242,24 @@
     "Chinese": "终点 (nm)",
     "English": "End (nm)",
     "Japanese": "終点 (nm)"
+  },
+  {
+    "Source": "终点 X (mm)",
+    "Chinese": "终点 X (mm)",
+    "English": "End X (mm)",
+    "Japanese": "終点 X (mm)"
+  },
+  {
+    "Source": "终点 Y (mm)",
+    "Chinese": "终点 Y (mm)",
+    "English": "End Y (mm)",
+    "Japanese": "終点 Y (mm)"
+  },
+  {
+    "Source": "终点 Z (mm)",
+    "Chinese": "终点 Z (mm)",
+    "English": "End Z (mm)",
+    "Japanese": "終点 Z (mm)"
   },
   {
     "Source": "终验预留追迹",
@@ -28680,10 +29352,10 @@
     "Japanese": "構成試行上限に到達"
   },
   {
-    "Source": "结构已更新。光谱仍为示例数据。",
-    "Chinese": "结构已更新。光谱仍为示例数据。",
-    "English": "Geometry updated. The spectrum is still sample data.",
-    "Japanese": "形状を更新しました。スペクトルはサンプルデータです。"
+    "Source": "结构尺寸超出周期，请增大周期或减小结构尺寸。",
+    "Chinese": "结构尺寸超出周期，请增大周期或减小结构尺寸。",
+    "English": "A structure exceeds its period. Increase the period or reduce its size.",
+    "Japanese": "構造が周期を超えています。周期を大きくするか、構造を小さくしてください。"
   },
   {
     "Source": "结构排列",
@@ -29562,6 +30234,18 @@
     "Japanese": "自動表示範囲"
   },
   {
+    "Source": "自动模式将输入值作为间距上限，按材料和结构尺寸细化。关闭后按指定的 Z 间距计算，X、Y 方向适配周期。",
+    "Chinese": "自动模式将输入值作为间距上限，按材料和结构尺寸细化。关闭后按指定的 Z 间距计算，X、Y 方向适配周期。",
+    "English": "Automatic mode uses the input as a maximum and refines by material and feature size. Manual mode fixes the Z step. X and Y steps fit the periods.",
+    "Japanese": "自動モードでは入力値を上限として、材料と構造寸法に応じて格子を細分化します。手動では Z 間隔を固定し、X、Y 間隔は周期に合わせます。"
+  },
+  {
+    "Source": "自动细化网格",
+    "Chinese": "自动细化网格",
+    "English": "Auto-refine mesh",
+    "Japanese": "格子を自動細分化"
+  },
+  {
     "Source": "自动范围",
     "Chinese": "自动范围",
     "English": "Automatic Range",
@@ -29644,6 +30328,12 @@
     "Chinese": "自定义截面",
     "English": "Custom profile",
     "Japanese": "カスタム断面"
+  },
+  {
+    "Source": "自定义结构",
+    "Chinese": "自定义结构",
+    "English": "Custom structure",
+    "Japanese": "カスタム構造"
   },
   {
     "Source": "自定义行颜色",
@@ -30552,6 +31242,12 @@
     "Japanese": "裸界面のFresnel損失"
   },
   {
+    "Source": "裸石英平板 · 300 nm",
+    "Chinese": "裸石英平板 · 300 nm",
+    "English": "Bare silica slab · 300 nm",
+    "Japanese": "石英平板 · 300 nm"
+  },
+  {
     "Source": "裸背面",
     "Chinese": "裸背面",
     "English": "Bare Rear Surface",
@@ -30952,6 +31648,12 @@
     "Chinese": "角度域总通量。",
     "English": "Total angular flux.",
     "Japanese": "角度領域の全光束です。"
+  },
+  {
+    "Source": "角度探测",
+    "Chinese": "角度探测",
+    "English": "Angular detection",
+    "Japanese": "角度検出"
   },
   {
     "Source": "角色",
@@ -31450,12 +32152,6 @@
     "Chinese": "设计预览",
     "English": "Design preview",
     "Japanese": "設計プレビュー"
-  },
-  {
-    "Source": "设计预览 · 示例数据",
-    "Chinese": "设计预览 · 示例数据",
-    "English": "Design preview · Sample data",
-    "Japanese": "設計プレビュー · サンプルデータ"
   },
   {
     "Source": "证据指纹",
@@ -31986,6 +32682,12 @@
     "Japanese": "基板、光源、モニター、解析領域を確認してください。"
   },
   {
+    "Source": "请检查对象属性后重新运行。",
+    "Chinese": "请检查对象属性后重新运行。",
+    "English": "Check object properties and run again.",
+    "Japanese": "オブジェクトの設定を確認して再実行してください。"
+  },
+  {
     "Source": "请检查扫描范围、固定坐标、折射率范围和采样点数。",
     "Chinese": "请检查扫描范围、固定坐标、折射率范围和采样点数。",
     "English": "Check the scan range, fixed coordinates, index limits and sample count.",
@@ -32208,6 +32910,12 @@
     "Japanese": "屈折率分布材料の入射面を選択してください。"
   },
   {
+    "Source": "请选择波长。",
+    "Chinese": "请选择波长。",
+    "English": "Select a wavelength.",
+    "Japanese": "波長を選択してください。"
+  },
+  {
     "Source": "请选择至少一个参与公差的配置。",
     "Chinese": "请选择至少一个参与公差的配置。",
     "English": "Select at least one configuration for tolerancing.",
@@ -32370,10 +33078,22 @@
     "Japanese": "開始 θ (°)"
   },
   {
+    "Source": "起始 θ（从 +Z，°）",
+    "Chinese": "起始 θ（从 +Z，°）",
+    "English": "Start θ (from +Z, °)",
+    "Japanese": "開始 θ (+Z から、°)"
+  },
+  {
     "Source": "起始 φ (°)",
     "Chinese": "起始 φ (°)",
     "English": "Start φ (°)",
     "Japanese": "開始 φ (°)"
+  },
+  {
+    "Source": "起始 φ（+X 朝 +Y，°）",
+    "Chinese": "起始 φ（+X 朝 +Y，°）",
+    "English": "Start φ (+X toward +Y, °)",
+    "Japanese": "開始 φ (+X から +Y、°)"
   },
   {
     "Source": "起始光阑面（0 = 中间面）",
@@ -32478,16 +33198,34 @@
     "Japanese": "始点 (nm)"
   },
   {
+    "Source": "起点 X (mm)",
+    "Chinese": "起点 X (mm)",
+    "English": "Start X (mm)",
+    "Japanese": "始点 X (mm)"
+  },
+  {
     "Source": "起点 X (从 0 开始)",
     "Chinese": "起点 X (从 0 开始)",
     "English": "Origin X (0-based)",
     "Japanese": "開始X (0から)"
   },
   {
+    "Source": "起点 Y (mm)",
+    "Chinese": "起点 Y (mm)",
+    "English": "Start Y (mm)",
+    "Japanese": "始点 Y (mm)"
+  },
+  {
     "Source": "起点 Y (从 0 开始)",
     "Chinese": "起点 Y (从 0 开始)",
     "English": "Origin Y (0-based)",
     "Japanese": "開始Y (0から)"
+  },
+  {
+    "Source": "起点 Z (mm)",
+    "Chinese": "起点 Z (mm)",
+    "English": "Start Z (mm)",
+    "Japanese": "始点 Z (mm)"
   },
   {
     "Source": "起点准备（独立预算）",
@@ -32572,6 +33310,12 @@
     "Chinese": "路径筛选已改变，请读取 NSC 结果。",
     "English": "Path filter changed. Read the NSC result.",
     "Japanese": "経路フィルターが変更されました。NSC結果を読み込んでください。"
+  },
+  {
+    "Source": "路径筛选（空=全部到达功率）",
+    "Chinese": "路径筛选（空=全部到达功率）",
+    "English": "Path filter (empty = all arrivals)",
+    "Japanese": "経路フィルター (空欄＝全到達光)"
   },
   {
     "Source": "转换前波长编号",
@@ -33738,6 +34482,12 @@
     "Japanese": "設定が変更されました。シーン像を再生成してください。"
   },
   {
+    "Source": "透射从 −Z、反射从 +Z 起算。φ 从 +X 转向 +Y。仅接收半角内的传播级次。倾角 0°、半角 90° 接收整个半球。",
+    "Chinese": "透射从 −Z、反射从 +Z 起算。φ 从 +X 转向 +Y。仅接收半角内的传播级次。倾角 0°、半角 90° 接收整个半球。",
+    "English": "Tilt is measured from −Z for transmission and +Z for reflection. φ runs from +X toward +Y. Only orders within the cone are collected. Use 0° tilt and 90° half-angle for the full hemisphere.",
+    "Japanese": "透過は −Z、反射は +Z が基準です。φ は +X から +Y に向かいます。受光半角内の伝搬次数のみを検出します。傾斜角 0°、半角 90° で半球全体を受光します。"
+  },
+  {
     "Source": "透射侧折射率",
     "Chinese": "透射侧折射率",
     "English": "Exit index",
@@ -33760,6 +34510,12 @@
     "Chinese": "透射光谱",
     "English": "Transmission Spectrum",
     "Japanese": "透過スペクトル"
+  },
+  {
+    "Source": "透射探测器",
+    "Chinese": "透射探测器",
+    "English": "Transmission detector",
+    "Japanese": "透過検出器"
   },
   {
     "Source": "透射率",
@@ -34104,6 +34860,12 @@
     "Japanese": "サンプリング解像度"
   },
   {
+    "Source": "采样峰值 PST",
+    "Chinese": "采样峰值 PST",
+    "English": "Sampled peak PST",
+    "Japanese": "標本ピーク PST"
+  },
+  {
     "Source": "采样报告导出失败：{0}",
     "Chinese": "采样报告导出失败：{0}",
     "English": "Sampling report export failed: {0}",
@@ -34158,6 +34920,12 @@
     "Japanese": "標本点数"
   },
   {
+    "Source": "采样稳定性",
+    "Chinese": "采样稳定性",
+    "English": "Sampling stability",
+    "Japanese": "標本安定性"
+  },
+  {
     "Source": "采样策略",
     "Chinese": "采样策略",
     "English": "Sampling strategy",
@@ -34204,6 +34972,12 @@
     "Chinese": "重叠振幅虚部",
     "English": "Overlap amplitude imaginary part",
     "Japanese": "重なり振幅の虚部"
+  },
+  {
+    "Source": "重叠结构的填充率超过 100%，请调整位置或尺寸。",
+    "Chinese": "重叠结构的填充率超过 100%，请调整位置或尺寸。",
+    "English": "Overlapping structures exceed 100% fill. Adjust positions or dimensions.",
+    "Japanese": "重なる構造の充填率が 100% を超えています。位置または寸法を調整してください。"
   },
   {
     "Source": "重命名",
@@ -36040,6 +36814,12 @@
     "Chinese": "首个机械命中或光路类型",
     "English": "First part hit or path type",
     "Japanese": "最初の機構部品または光路種別"
+  },
+  {
+    "Source": "首个相关对象",
+    "Chinese": "首个相关对象",
+    "English": "First relevant object",
+    "Japanese": "最初の関連オブジェクト"
   },
   {
     "Source": "首版不支持折返或负厚度处方",

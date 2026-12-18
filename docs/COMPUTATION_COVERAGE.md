@@ -1,12 +1,13 @@
 # 分析入口与计算章节对应
 
-本表由当前分析目录和应用内章节映射生成，共 86 项；运行时定向检查另行核对全部描述符。它验证指南覆盖，不验证数值精度。公式见[数学附录](COMPUTATION_FORMULAS.md)，定义见[计算指南](COMPUTATION_GUIDE.md)。生成与复核方法见[文档维护](DOCUMENTATION_MAINTENANCE.md)。
+本表由当前分析目录和应用内章节映射生成，共 106 项；运行时定向检查另行核对全部描述符。它验证指南覆盖，不验证数值精度。公式见[数学附录](COMPUTATION_FORMULAS.md)，定义见[计算指南](COMPUTATION_GUIDE.md)。生成与复核方法见[文档维护](DOCUMENTATION_MAINTENANCE.md#三语应用内帮助与-pdf-同源维护)。
 
 | 分析入口 | 计算章节 |
 | --- | --- |
 | 单光线追迹 (Single Ray Trace) | 实光线如何相交、折射与反射 |
 | 非序列单光线追迹 (Non-Sequential Ray Trace) | 非序列路径、功率与探测器 |
 | 探测器查看器 (Non-Sequential Detector Viewer) | 非序列路径、功率与探测器 |
+| PST 扫描与溯源 (Non-Sequential PST Scan) | 非序列路径、功率与探测器 |
 | 系统数据摘要 (First Order) | 一阶光学与焦距如何计算 |
 | 赛德尔系数 (Seidel Coefficients) | Seidel、场曲、畸变与色差 |
 | 赛德尔图 (Seidel Diagram) | Seidel、场曲、畸变与色差 |
@@ -46,9 +47,9 @@
 | 二维惠更斯 MTF (Huygens Surface MTF) | MTF、分辨率与圈入能量 |
 | 二维视场几何 MTF (Geometric MTF Map) | MTF、分辨率与圈入能量 |
 | 入射角 vs. 像高 (Angle vs Image Height) | 扫描、参考球与多结构比较 |
+| 远心度 (Telecentricity) | 扫描、参考球与多结构比较 |
 | 入射角-像高（扫描瞳孔） (Angle vs Image Height - Through Pupil) | 扫描、参考球与多结构比较 |
 | 入射角-像高（扫描视场） (Angle vs Image Height - Through Field) | 扫描、参考球与多结构比较 |
-| 远心度 (Telecentricity) | 扫描、参考球与多结构比较 |
 | 基面数据 (Cardinal Points Data) | 一阶光学与焦距如何计算 |
 | 渐晕图 (Vignetting Diagram) | 光瞳采样、瞄准与渐晕 |
 | 相对照度 (Relative Illumination) | 相对照度与辐射度量 |
@@ -67,6 +68,7 @@
 | 对比度损失图 (Contrast Loss Map) | MTF、分辨率与圈入能量 |
 | 光程差图 (Optical Path Difference) | 波前、OPD 与 PSF |
 | 傅科分析 (Foucault Analysis) | 傅科刀口与角谱传播 |
+| 物理光学传播 (Physical Optics Propagation) | 物理光学传播与模式耦合 |
 | 波前图 (Wavefront Map) | 波前、OPD 与 PSF |
 | 干涉图 (Interferogram) | 干涉图的相位与强度 |
 | 波前 (Wavefront) | 波前、OPD 与 PSF |
@@ -81,8 +83,26 @@
 | 光源分析 (Light Source Analysis) | 几何、相干与部分相干图像 |
 | 部分相干图像分析 (Partially Coherent Image Analysis) | 几何、相干与部分相干图像 |
 | 扩展图像分析 (Extended Diffraction Image Analysis) | 几何、相干与部分相干图像 |
+| 矢高表 (Surface Sag Table) | 偏振、Fresnel 与镀膜 |
+| 梯度折射率分布 (GRIN Profile) | 面型、坐标变换与 GRIN |
+| 近轴高斯光束数据 (Paraxial Gaussian Beam Data) | 物理光学传播与模式耦合 |
+| 单模光纤耦合 (Fiber Coupling) | 物理光学传播与模式耦合 |
+| 矢高图 (Surface Sag) | 偏振、Fresnel 与镀膜 |
+| 曲率图 (Surface Curvature) | 偏振、Fresnel 与镀膜 |
+| 表面斜率 (Surface Slope) | 偏振、Fresnel 与镀膜 |
+| 矢高截面图 (Surface Sag Cross Section) | 偏振、Fresnel 与镀膜 |
+| 曲率截面图 (Surface Curvature Cross Section) | 偏振、Fresnel 与镀膜 |
+| 斜率截面 (Surface Slope Cross Section) | 偏振、Fresnel 与镀膜 |
+| 相位 (Surface Phase) | 偏振、Fresnel 与镀膜 |
+| 相位斜率 (Surface Phase Slope) | 偏振、Fresnel 与镀膜 |
+| 相位截面图 (Surface Phase Cross Section) | 偏振、Fresnel 与镀膜 |
+| 相位斜率截面图 (Surface Phase Slope Cross Section) | 偏振、Fresnel 与镀膜 |
 | Jones 瞳 (Jones Pupil) | 偏振、Fresnel 与镀膜 |
 | 偏振光线追迹 (Polarization Ray Trace) | 偏振、Fresnel 与镀膜 |
+| 透射光谱 (Transmission vs. Wavelength) | 偏振、Fresnel 与镀膜 |
+| 透射率随入射角 (Transmission vs. Angle) | 偏振、Fresnel 与镀膜 |
+| 反射率随入射角 (Reflection vs. Angle) | 偏振、Fresnel 与镀膜 |
+| 相位随入射角 (Phase vs. Angle) | 偏振、Fresnel 与镀膜 |
 | 偏振光瞳图 (Polarization Pupil Map) | 偏振、Fresnel 与镀膜 |
 | 透过率计算 (Polarization Transmission) | 偏振、Fresnel 与镀膜 |
 | 偏振相位像差 (Polarization Phase Aberration) | 偏振、Fresnel 与镀膜 |

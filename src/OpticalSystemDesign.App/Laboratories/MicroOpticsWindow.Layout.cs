@@ -15,13 +15,17 @@ internal sealed partial class MicroOpticsWindow
 {
     private static Button Command(string id, string title) => new()
     {
-        Name = "grating-" + id, Content = Text(title), VerticalAlignment = VerticalAlignment.Center,
+        Name = "grating-" + id,
+        Content = Text(title),
+        VerticalAlignment = VerticalAlignment.Center,
         HorizontalContentAlignment = HorizontalAlignment.Center
     };
 
     private static TextBlock Label(string title) => new()
     {
-        Text = Text(title), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap
+        Text = Text(title),
+        VerticalAlignment = VerticalAlignment.Center,
+        TextWrapping = TextWrapping.Wrap
     };
 
     private static ComboBox Choices(string name, params string[] captions)
@@ -95,8 +99,13 @@ internal sealed partial class MicroOpticsWindow
                 Field("target", "反算目标角 β (°)"), _solve
             }
         };
-        var scroll = new ScrollViewer { Content = form, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(12, 2, 20, 12) };
+        var scroll = new ScrollViewer
+        {
+            Content = form,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            Padding = new Thickness(12, 2, 20, 12)
+        };
         return Band(scroll, ThemeResourceBindings.Surface, new(0), new(0, 0, 1, 0));
     }
 
@@ -104,10 +113,16 @@ internal sealed partial class MicroOpticsWindow
     {
         var grid = new DataGrid
         {
-            Name = "grating-" + id, AutoGenerateColumns = false, IsReadOnly = true, CanUserSortColumns = false,
-            SelectionMode = DataGridSelectionMode.Single, HeadersVisibility = DataGridHeadersVisibility.Column,
-            GridLinesVisibility = DataGridGridLinesVisibility.Horizontal, CanUserResizeColumns = true,
-            RowHeight = UiDensity.DenseTableRowHeight, ColumnHeaderHeight = UiDensity.TableHeaderHeight,
+            Name = "grating-" + id,
+            AutoGenerateColumns = false,
+            IsReadOnly = true,
+            CanUserSortColumns = false,
+            SelectionMode = DataGridSelectionMode.Single,
+            HeadersVisibility = DataGridHeadersVisibility.Column,
+            GridLinesVisibility = DataGridGridLinesVisibility.Horizontal,
+            CanUserResizeColumns = true,
+            RowHeight = UiDensity.DenseTableRowHeight,
+            ColumnHeaderHeight = UiDensity.TableHeaderHeight,
             FrozenColumnCount = 1
         };
         grid.BindThemeResource(DataGrid.RowBackgroundProperty, ThemeResourceBindings.Surface);
@@ -116,7 +131,9 @@ internal sealed partial class MicroOpticsWindow
             var column = new DataGridTextColumn
             {
                 Binding = new Binding(key) { Mode = BindingMode.OneWay },
-                Width = new DataGridLength(min, DataGridLengthUnitType.Star), MinWidth = min, IsReadOnly = true
+                Width = new DataGridLength(min, DataGridLengthUnitType.Star),
+                MinWidth = min,
+                IsReadOnly = true
             };
             BindLanguage(column, () => column.Header = Text(title));
             grid.Columns.Add(column);
@@ -138,15 +155,17 @@ internal sealed partial class MicroOpticsWindow
         load.Click += async (_, _) => await PickFileAsync("open");
         var examples = Command("examples", "设计示例");
         var menu = new MenuFlyout();
-        void Sample(string title, MicroOptics.GratingDesign design)
+        foreach (var (name, design) in MicroOptics.MicroOpticsExamples.Gratings())
         {
-            var item = new MenuItem { Header = Text(title) };
-            item.Click += (_, _) => LoadDesign(design);
+            var item = new MenuItem { Header = Text(name) };
+            BindLanguage(item, () => item.Header = Text(name));
+            item.Click += (_, _) =>
+            {
+                LoadDesign(design);
+                _gratingTabs.SelectedIndex = design.Scan == MicroOptics.GratingScan.Depth ? 1 : 0;
+            };
             menu.Items.Add(item);
         }
-        Sample("等强二元分束器", new());
-        Sample("光谱仪 · 600 条/mm", MicroOptics.GratingDesign.Spectrometer);
-        Sample("亚波长 · 400 nm", MicroOptics.GratingDesign.Subwavelength);
         examples.Flyout = menu;
         var tools = new WrapPanel { Children = { title, examples, load, _save, _export } };
         foreach (var control in tools.Children.OfType<Button>()) control.Margin = new Thickness(3, 2);
@@ -161,8 +180,13 @@ internal sealed partial class MicroOpticsWindow
         {
             var box = Input(id, title);
             box.Width = 80;
-            var entry = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 5, Margin = new(9, 0, 0, 3),
-                Children = { Label(title), box } };
+            var entry = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 5,
+                Margin = new(9, 0, 0, 3),
+                Children = { Label(title), box }
+            };
             range.Children.Add(entry);
         }
         RangeField("start", "起点 (nm)"); RangeField("end", "终点 (nm)"); RangeField("count", "点数");
@@ -171,7 +195,8 @@ internal sealed partial class MicroOpticsWindow
             new(10, 7), new(0, 1, 0, 1));
         var tabs = _gratingTabs = new TabControl
         {
-            Name = "grating-tabs", SelectedIndex = 0,
+            Name = "grating-tabs",
+            SelectedIndex = 0,
             Items =
             {
                 new TabItem { Header = Text("结构与衍射级次"), Content = Rows("56*,44*", _section, _orders) },

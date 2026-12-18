@@ -29,7 +29,16 @@ public sealed class NanoSceneTests
         {
             Structures = [NanoStructure.Pillars, NanoStructure.Pillars with
                 { Shape = NanoShape.Box, Material = NanoMaterial.SiliconNitride, X = 1600, Name = "Box" }],
-            Thickness = 610, MeshStep = 4, MonitorZ = 1200
+            Thickness = 610,
+            MeshStep = 4,
+            MonitorZ = 1200,
+            Solver = NanoSolver.Rcwa,
+            FourierOrder = 4,
+            TimeWindowFs = 900,
+            IncidenceDegrees = 25,
+            AzimuthDegrees = 95,
+            TransmittedDetector = new(20, 30, 10),
+            ReflectedDetector = new(5, 110, 3)
         };
         await NanoSceneFile.SaveAsync(path, scene);
         var loaded = await NanoSceneFile.LoadAsync(path);
@@ -38,6 +47,34 @@ public sealed class NanoSceneTests
         Assert.DoesNotContain("Transmission", await File.ReadAllTextAsync(path));
         if (Environment.GetEnvironmentVariable("OPTICAL_LAB_CAPTURE") is { } output)
             await NanoSceneFile.SaveAsync(Path.Combine(output, "array.micro.json"), NanoScene.Example);
+        var legacy = System.Text.Json.Nodes.JsonNode.Parse(await File.ReadAllTextAsync(path))!;
+        Assert.Equal("micro-optics-scene-v4", legacy["Format"]!.GetValue<string>());
+        Assert.True(loaded.AutoMesh);
+        legacy["Format"] = "micro-optics-scene-v3";
+        legacy["Scene"]!.AsObject().Remove("AutoMesh");
+        await File.WriteAllTextAsync(path, legacy.ToJsonString());
+        var v3 = await NanoSceneFile.LoadAsync(path);
+        Assert.False(v3.AutoMesh);
+        Assert.Equal(scene.MeshStep, v3.MeshStep);
+        Assert.Equal(scene.FourierOrder, v3.FourierOrder);
+        legacy["Format"] = "micro-optics-scene-v2";
+        foreach (string key in new[] { "IncidenceDegrees", "AzimuthDegrees", "TransmittedDetector", "ReflectedDetector" })
+            legacy["Scene"]!.AsObject().Remove(key);
+        await File.WriteAllTextAsync(path, legacy.ToJsonString());
+        var v2 = await NanoSceneFile.LoadAsync(path);
+        Assert.Equal(0, v2.IncidenceDegrees);
+        Assert.Equal(new NanoDetector(), v2.TransmittedDetector);
+        Assert.Equal(new NanoDetector(), v2.ReflectedDetector);
+        legacy["Format"] = "micro-optics-scene-v1";
+        legacy["Scene"]!.AsObject().Remove("Solver");
+        legacy["Scene"]!.AsObject().Remove("FourierOrder");
+        legacy["Scene"]!.AsObject().Remove("TimeWindowFs");
+        await File.WriteAllTextAsync(path, legacy.ToJsonString());
+        var old = await NanoSceneFile.LoadAsync(path);
+        Assert.False(old.AutoMesh);
+        Assert.Equal(NanoSolver.Rcwa, old.Solver);
+        Assert.Equal(3, old.FourierOrder);
+        Assert.Equal(600, old.TimeWindowFs);
         await GratingFiles.SaveAsync(path, new());
         await Assert.ThrowsAsync<InvalidDataException>(() => NanoSceneFile.LoadAsync(path));
         await File.WriteAllTextAsync(path, """{"Format":"micro-optics-scene-v1","Scene":{}}""");

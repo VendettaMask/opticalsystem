@@ -68,9 +68,14 @@ internal sealed partial class MicroOpticsWindow : Window
         _solve.Click += (_, _) => Recalculate(inverse: true);
         _save.Click += async (_, _) => await PickFileAsync("save");
         _export.Click += async (_, _) => await PickFileAsync("export");
-        Closed += (_, _) => _closed = true;
+        Closed += (_, _) =>
+        {
+            _closed = true;
+            _spectrumCancellation?.Cancel();
+        };
         LoadDesign(new());
         BindLanguage(this, () => { Recalculate(); ShowGrating(_inGrating); });
+        StartSpectrum();
     }
 
     // Compact display never rounds the authoritative value of an untouched field.
@@ -163,7 +168,9 @@ internal sealed partial class MicroOpticsWindow : Window
 
     private static string State(OrderState state) => Text(state switch
     {
-        OrderState.Propagating => "传播", OrderState.Grazing => "掠射", _ => "倏逝（不可传播）"
+        OrderState.Propagating => "传播",
+        OrderState.Grazing => "掠射",
+        _ => "倏逝（不可传播）"
     });
 
     private static string F(double? value) => value?.ToString("0.######", CultureInfo.InvariantCulture) ?? "—";
@@ -202,7 +209,7 @@ internal sealed partial class MicroOpticsWindow : Window
             if (open)
             {
                 var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-                    { Title = Text("打开设计"), FileTypeFilter = [format], AllowMultiple = false });
+                { Title = Text("打开设计"), FileTypeFilter = [format], AllowMultiple = false });
                 if (files.Count == 0 || _closed) return;
                 var imported = await GratingFiles.LoadAsync(files[0].Path.LocalPath);
                 if (!_closed) LoadDesign(imported.Design);
@@ -211,8 +218,10 @@ internal sealed partial class MicroOpticsWindow : Window
             if (Result is not { } current) return;
             var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
             {
-                Title = Text(export ? "导出 CSV" : "保存设计"), FileTypeChoices = [format],
-                DefaultExtension = export ? "csv" : "json", SuggestedFileName = export ? "grating.csv" : "design.grating.json"
+                Title = Text(export ? "导出 CSV" : "保存设计"),
+                FileTypeChoices = [format],
+                DefaultExtension = export ? "csv" : "json",
+                SuggestedFileName = export ? "grating.csv" : "design.grating.json"
             });
             if (file is null || _closed || !ReferenceEquals(current, Result)) return;
             if (export) await GratingFiles.ExportAsync(file.Path.LocalPath, current);

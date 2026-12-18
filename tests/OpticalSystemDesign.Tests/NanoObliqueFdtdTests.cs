@@ -1,0 +1,154 @@
+using OpticalSystemDesign.MicroOptics;
+
+namespace OpticalSystemDesign.Tests;
+
+public sealed class NanoObliqueFdtdTests
+{
+    private static NanoScene Plate => NanoScene.Example with
+    {
+        Structures = [],
+        Solver = NanoSolver.Fdtd,
+        TimeWindowFs = 100,
+        MeshStep = 10
+    };
+
+    // Air / fused silica / air, independent Fresnel-Airy sum for equal
+    // incident power in p and s. Use the material table, not the ADE fit.
+    private static double Airy(NanoScene scene, double wavelength)
+    {
+        double n = Math.Sqrt(NanoOpticalConstants.Permittivity(NanoMaterial.Silica, wavelength).Real);
+        double ci = Math.Cos(scene.IncidenceDegrees * Math.PI / 180);
+        double ct = Math.Sqrt(1 - (1 - ci * ci) / (n * n));
+        double phase = 2 * Math.PI * n * ct * scene.Thickness / wavelength;
+        double T(double a, double b)
+        {
+            double r = Math.Pow((a - b) / (a + b), 2);
+            return 1 / (1 + 4 * r * Math.Pow(Math.Sin(phase) / (1 - r), 2));
+        }
+        return .5 * (T(n * ci, ct) + T(ci, n * ct));
+    }
+
+    [Theory]
+    [InlineData(45, 37)]
+    [InlineData(-30, -60)]
+    [InlineData(80, 145)]
+    public void BroadbandPulseKeepsTheSpecifiedAngleAtEveryWavelength(double theta, double phi)
+    {
+        var plate = Plate with { IncidenceDegrees = theta, AzimuthDegrees = phi };
+        var data = NanoSpectrumSolver.Calculate(plate);
+        Assert.Equal(301, data.Length);
+        Assert.All(data, sample =>
+        {
+            Assert.True(sample.Resolved);
+            var specular = Assert.Single(sample.Orders);
+            Assert.Equal(Math.Abs(theta), specular.Direction.PolarDegrees, 10);
+            Assert.Equal((phi + (theta < 0 ? 180 : 0) + 360) % 360, specular.Direction.AzimuthDegrees!.Value, 10);
+            Assert.InRange(Math.Abs(sample.Transmission - Airy(plate, sample.Wavelength)), 0, .0035);
+            Assert.InRange(Math.Abs(sample.PowerBalance), 0, .0001);
+        });
+    }
+
+    [Fact]
+    public void RefinementImprovesPhaseAndDampedPolesAbsorb()
+    {
+        var scene = Plate with { IncidenceDegrees = 45, AzimuthDegrees = 37 };
+        double Error(double step) => Math.Abs(NanoSpectrumSolver.Calculate(scene with { MeshStep = step })[150].Transmission
+            - Airy(scene, 600));
+        double fine = Error(5);
+        Assert.InRange(fine, 0, .0004);
+        Assert.True(fine < Error(20) / 8);
+        var silicon = NanoSpectrumSolver.Calculate(scene with { BaseMaterial = NanoMaterial.Silicon })[150];
+        Assert.True(silicon.Resolved);
+        Assert.InRange(silicon.PowerBalance, .05, .4);
+    }
+
+    [Fact]
+    public void SignedIncidenceChangesThePropagatingOrdersAndCollectedPower()
+    {
+        var scene = MicroOpticsExamples.Structures().Single(e => e.Id == "silica-grating").Scene with
+        {
+            Solver = NanoSolver.Fdtd,
+            IncidenceDegrees = 30,
+            AzimuthDegrees = 90,
+            TimeWindowFs = 250,
+            TransmittedDetector = new(30, 90, 0),
+            ReflectedDetector = new(14.5, 270, .1)
+        };
+        var data = NanoSpectrumSolver.Calculate(scene);
+        var sample = data[150];
+        Assert.True(sample.Resolved);
+        Assert.Contains(data[0].Orders, o => o.N == -2 && o.Transmission > .01);
+        Assert.Equal(2, sample.Orders.Count); // n = -2 is exactly grazing at 600 nm
+        var zero = Assert.Single(sample.Orders, o => o.N == 0);
+        var first = Assert.Single(sample.Orders, o => o.N == -1);
+        Assert.Equal(-.25, first.Direction.Y, 12);
+        Assert.Equal(zero.Transmission, sample.DetectedTransmission);
+        Assert.Equal(first.Reflection, sample.DetectedReflection);
+        Assert.InRange(Math.Abs(sample.PowerBalance), 0, .001);
+        var reference = new NanoRcwa(new NanoUnitCell(scene), 5).Sample(600);
+        foreach (var order in sample.Orders)
+        {
+            var expected = Assert.Single(reference.Orders, o => o.N == order.N);
+            Assert.InRange(Math.Abs(order.Transmission - expected.Transmission), 0, .015);
+            Assert.InRange(Math.Abs(order.Reflection - expected.Reflection), 0, .015);
+        }
+        var opposite = NanoSpectrumSolver.Calculate(scene with { IncidenceDegrees = -30 })[150];
+        Assert.True(opposite.Resolved);
+        Assert.Equal(0, opposite.DetectedTransmission);
+        var reversed = Assert.Single(opposite.Orders, o => o.N == 1);
+        Assert.Equal(.25, reversed.Direction.Y, 12);
+        Assert.InRange(Math.Abs(first.Transmission - reversed.Transmission), 0, .001);
+    }
+
+    [Fact]
+    public void ConicalIncidenceResolvesBothLateralAxesOfTheYeeCell()
+    {
+        var box = NanoStructure.Pillars with
+        {
+            Shape = NanoShape.Box,
+            Height = 100,
+            Z = 50,
+            PitchX = 160,
+            PitchY = 120,
+            Width = 80,
+            Length = 60,
+            Material = NanoMaterial.Silica
+        };
+        var scene = Plate with
+        {
+            Structures = [box],
+            IncidenceDegrees = 30,
+            AzimuthDegrees = 40,
+            MeshStep = 20,
+            SourceZ = 420,
+            MonitorZ = 300
+        };
+        var data = NanoSpectrumSolver.Calculate(scene);
+        var reference = new NanoRcwa(new NanoUnitCell(scene), 3);
+        foreach (int nm in new[] { 450, 550, 600, 650, 750 })
+        {
+            var sample = data[nm - 450];
+            var expected = reference.Sample(nm);
+            Assert.True(sample.Resolved);
+            Assert.InRange(Math.Abs(sample.Transmission - expected.Transmission), 0, .008);
+            Assert.InRange(Math.Abs(sample.Reflection - expected.Reflection), 0, .008);
+        }
+    }
+
+    private sealed class StopAtFirstStep(CancellationTokenSource cancellation) : IProgress<NanoProgress>
+    {
+        public void Report(NanoProgress value) => cancellation.Cancel();
+    }
+
+    [Fact]
+    public void ExpensiveOrCancelledRunsNeverReturnSubstitutedSpectra()
+    {
+        var scene = NanoScene.Example with { Solver = NanoSolver.Fdtd, IncidenceDegrees = 85 };
+        var error = Assert.Throws<InvalidDataException>(() => NanoSpectrumSolver.Calculate(scene));
+        Assert.Contains("时间步数", error.Message);
+        using var cancellation = new CancellationTokenSource();
+        Assert.ThrowsAny<OperationCanceledException>(() => NanoSpectrumSolver.Calculate(
+            scene with { IncidenceDegrees = 35 }, NanoSolver.Fdtd,
+            progress: new StopAtFirstStep(cancellation), cancellation: cancellation.Token));
+    }
+}

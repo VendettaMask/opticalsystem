@@ -72,7 +72,8 @@ public enum AnalysisAxisQuantity
     SurfaceSlope,
     SurfaceCurvature,
     SurfacePhase,
-    PhaseSlope
+    PhaseSlope,
+    IrradianceRatio
 }
 
 public enum AnalysisAxisUnit

@@ -21,15 +21,35 @@ internal sealed partial class MicroOpticsWindow
 
     private static string IconFor(string key) => key switch
     {
-        "new" => "file-new", "open" => "file-open", "save" => "file-save",
-        "undo" => "action-undo", "redo" => "action-redo", "array" => "grid-3x3",
-        "boolean" => "blend", "materials" => "materials-library", "base" => "layers",
-        "source" => "source-analysis", "region" => "square-dashed", "monitor" => "detector-view",
-        "solver" or "rcwa" => "activity", "mesh" => "grid-2x2", "run" => "action-run", "stop" => "action-stop",
-        "scan" => "sliders-horizontal", "chart" => "coating-spectrum", "field-map" => "wavefront-map",
-        "transmission" => "material-transmission", "reflection" => "chart-line", "field" => "zap",
-        "tree" => "list-tree", "properties" => "panel-right", "results" => "panel-bottom",
-        "pin" => "action-pin", "close" => "x", "right" => "chevron-right", "down" => "chevron-down",
+        "new" => "file-new",
+        "open" => "file-open",
+        "save" => "file-save",
+        "undo" => "action-undo",
+        "redo" => "action-redo",
+        "array" => "grid-3x3",
+        "boolean" => "blend",
+        "materials" => "materials-library",
+        "base" => "layers",
+        "source" => "source-analysis",
+        "region" => "square-dashed",
+        "monitor" => "detector-view",
+        "solver" or "rcwa" => "activity",
+        "mesh" => "grid-2x2",
+        "run" => "action-run",
+        "stop" => "action-stop",
+        "scan" => "sliders-horizontal",
+        "chart" => "coating-spectrum",
+        "field-map" => "wavefront-map",
+        "transmission" => "material-transmission",
+        "reflection" => "chart-line",
+        "field" => "zap",
+        "tree" => "list-tree",
+        "properties" => "panel-right",
+        "results" => "panel-bottom",
+        "pin" => "action-pin",
+        "close" => "x",
+        "right" => "chevron-right",
+        "down" => "chevron-down",
         _ => key
     };
 
@@ -68,11 +88,14 @@ internal sealed partial class MicroOpticsWindow
         {
             string glyph = label switch
             {
-                "光栅设计与仿真" => "analysis-wavefront", "结构视图" => "layout-3d",
-                "数据表" => "table", "操作说明" => "user-guide", "优化" => "optimization-adjust",
+                "光栅设计与仿真" => "analysis-wavefront",
+                "结构视图" => "layout-3d",
+                "数据表" => "table",
+                "操作说明" => "user-guide",
+                "优化" => "optimization-adjust",
                 _ => IconFor(icon)
             };
-            var button = MainWindow.CreateRibbonCommand("nano-tool-" + icon, glyph, Text(label), icon == "run");
+            var button = MainWindow.CreateRibbonCommand("nano-tool-" + icon, glyph, Text(label));
             button.Name = "nano-tool-" + icon;
             if (action == null)
             {
@@ -89,7 +112,7 @@ internal sealed partial class MicroOpticsWindow
         }
         void Files()
         {
-            Add("new", "新建", () => { ShowGrating(false); Commit(_scene with { Structures = [] }, -1); });
+            Add("new", "新建", () => { ShowGrating(false); Commit(_scene.WithStructures([]) with { Name = "自定义结构", AutoMesh = true }, -1); });
             Add("open", "打开", async () => { if (_inGrating) await PickFileAsync("open"); else await SceneFileAsync(true); });
             Add("save", "保存", async () => { if (_inGrating) await PickFileAsync("save"); else await SceneFileAsync(false); });
         }
@@ -101,28 +124,52 @@ internal sealed partial class MicroOpticsWindow
             SelectNode(which, _object);
         }
         void Grating() { ShowGrating(true); }
+        void References()
+        {
+            var button = MainWindow.CreateRibbonCommand("nano-tool-examples", "optical-examples", Text("参考模型"), true);
+            button.Name = "nano-tool-examples";
+            var menu = new MenuFlyout();
+            foreach (var model in MicroOpticsExamples.Structures())
+            {
+                if (model.Id is "pillars" or "plate") menu.Items.Add(new Separator());
+                var item = new MenuItem { Name = "nano-example-" + model.Id, Header = Text(model.Scene.Name) };
+                BindLanguage(item, () => item.Header = Text(model.Scene.Name));
+                item.Click += (_, _) =>
+                {
+                    if (_inGrating) ShowGrating(false);
+                    var scene = model.Scene;
+                    foreach (var view in _views) view.Fit();
+                    _collapsed.Remove("root");
+                    _collapsed.Remove("structures");
+                    RestorePanel("tree");
+                    RestorePanel("properties");
+                    SelectOutput(0);
+                    Commit(scene, scene.Structures.Length == 0 ? -1 : 0);
+                    SetToolPage("仿真");
+                };
+                menu.Items.Add(item);
+            }
+            button.Flyout = menu;
+            commands.Add(button);
+        }
         void Simulation()
         {
             Add("region", "仿真区域", () => Node("region"));
             Add("mesh", "网格", () => Node("mesh"));
-            Add("solver", "FDTD", null, "全波求解尚未接入，当前仅可设置几何与预览区域。");
-            Add("rcwa", "RCWA", null, "全波求解尚未接入，当前仅可设置几何与预览区域。");
+            _rcwaButton = Add("rcwa", "RCWA", () => RunSpectrum(NanoSolver.Rcwa));
+            _fdtdButton = Add("solver", "FDTD", () => RunSpectrum(NanoSolver.Fdtd));
+            ToolTip.SetTip(_rcwaButton, Text("切换到 RCWA 并计算光谱。在仿真区域设置傅里叶阶数。"));
+            ToolTip.SetTip(_fdtdButton, Text("切换到 FDTD 并计算光谱。在网格中设置间距。"));
         }
         void RunTools()
         {
-            var run = Add("run", "运行", () => { });
-            var menu = new MenuFlyout();
-            var scalar = new MenuItem { Header = Text("光栅设计与仿真") };
-            scalar.Click += (_, _) => Grating();
-            menu.Items.Add(scalar);
-            foreach (var name in new[] { "FDTD", "RCWA" })
+            var run = Add("run", "运行", () => RunSpectrum());
+            ToolTip.SetTip(run, Text("应用当前属性并计算透射和反射光谱"));
+            if (title == "仿真")
             {
-                var item = new MenuItem { Header = name };
-                ControlAvailability.Set(item, false, Text("全波求解尚未接入，当前仅可设置几何与预览区域。"));
-                menu.Items.Add(item);
+                _stopSpectrum = Add("stop", "停止", () => _spectrumCancellation?.Cancel());
+                _stopSpectrum.IsEnabled = false;
             }
-            run.Flyout = menu;
-            if (title == "仿真") Add("stop", "停止", null, "当前没有运行中的求解任务。");
         }
         void Scan()
         {
@@ -155,7 +202,7 @@ internal sealed partial class MicroOpticsWindow
                 RunTools(); Scan(); break;
             case "文件":
                 Files(); Separator();
-                Add("array", "超表面单元阵列", () => { ShowGrating(false); Commit(NanoScene.Example, 0); });
+                References();
                 Add("source", "光栅设计与仿真", Grating);
                 Separator();
                 Add("undo", "撤销", () => Step(false)); Add("redo", "重做", () => Step(true)); break;
@@ -163,16 +210,18 @@ internal sealed partial class MicroOpticsWindow
                 Add("materials", "材料库", () => Node("materials"));
                 Add("base", "基底", () => Node("base")); break;
             case "光源": Add("source", "平面波", () => Node("source")); break;
-            case "仿真": Simulation(); Separator(); RunTools(); break;
+            case "仿真": References(); Separator(); Simulation(); Separator(); RunTools(); break;
             case "监视器":
                 Add("transmission", "透射率", () => Node("transmission"));
                 Add("reflection", "反射率", () => Node("reflection"));
+                Add("monitor", "角度探测", () => Node("monitor"));
                 Add("field", "电场", () => Node("field")); break;
             case "分析":
                 Add("array", "结构视图", () => { ShowGrating(false); SelectView(0); });
                 Add("source", "光栅设计与仿真", Grating);
                 Scan();
                 Add("chart", "光谱分析", () => { ShowGrating(false); SelectOutput(0); });
+                Add("monitor", "角度探测", () => { ShowGrating(false); SelectOutput(3); });
                 Add("mesh", "数据表", () => { ShowGrating(false); SelectOutput(1); }); break;
             case "优化": Scan(); Add("solver", "优化", null); break;
             case "视图":
@@ -186,7 +235,7 @@ internal sealed partial class MicroOpticsWindow
                 Add("chart", "操作说明", () =>
                 {
                     ShowGrating(false);
-                    Report("左键旋转，滚轮缩放，双击复位。选中模型后编辑并应用。光栅计算在分析页。");
+                    Report("左键旋转，滚轮缩放，双击复位。运行可计算光谱，光栅计算在分析页。");
                     SelectOutput(2);
                 });
                 break;
@@ -212,10 +261,13 @@ internal sealed partial class MicroOpticsWindow
     {
         var obj = NanoStructure.Pillars with
         {
-            Shape = shape, Name = Text(array ? "纳米柱阵列" : shape == NanoShape.Box ? "长方体" : "圆柱") + $" {_scene.Structures.Length + 1}",
-            CountX = array ? 7 : 1, CountY = array ? 7 : 1, X = _scene.Structures.Length == 0 ? 0 : _scene.BaseX * .46
+            Shape = shape,
+            Name = Text(array ? "纳米柱阵列" : shape == NanoShape.Box ? "长方体" : "圆柱") + $" {_scene.Structures.Length + 1}",
+            CountX = array ? 7 : 1,
+            CountY = array ? 7 : 1,
+            X = _scene.Structures.Length == 0 ? 0 : _scene.BaseX * .46
         };
-        TryChange(() => Commit(_scene with { Structures = [.._scene.Structures, obj] }, _scene.Structures.Length));
+        TryChange(() => Commit(_scene.WithStructures([.. _scene.Structures, obj]), _scene.Structures.Length));
     }
 
     private void Commit(NanoScene next, int id, bool track = true)
@@ -223,9 +275,10 @@ internal sealed partial class MicroOpticsWindow
         next.Validate();
         if (track) { _history.Push(_scene); _redo.Clear(); }
         _scene = next;
+        UpdateStudioTitle();
         SelectNode(id >= 0 ? "object" : "base", id);
         SelectView(0);
-        Report("结构已更新。光谱仍为示例数据。");
+        StartSpectrum();
     }
 
     private void Step(bool redo)
@@ -256,7 +309,7 @@ internal sealed partial class MicroOpticsWindow
             if (open)
             {
                 var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-                    { Title = Text("打开设计"), AllowMultiple = false, FileTypeFilter = [type] });
+                { Title = Text("打开设计"), AllowMultiple = false, FileTypeFilter = [type] });
                 if (files.Count == 0 || _closed) return;
                 var data = await NanoSceneFile.LoadAsync(files[0].Path.LocalPath);
                 if (!_closed && ReferenceEquals(_scene, before)) Commit(data, data.Structures.Length - 1);
@@ -264,7 +317,7 @@ internal sealed partial class MicroOpticsWindow
             else
             {
                 var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
-                    { Title = Text("保存设计"), DefaultExtension = "json", FileTypeChoices = [type], SuggestedFileName = "array.micro.json" });
+                { Title = Text("保存设计"), DefaultExtension = "json", FileTypeChoices = [type], SuggestedFileName = "array.micro.json" });
                 if (file == null || _closed) return;
                 await NanoSceneFile.SaveAsync(file.Path.LocalPath, before);
                 if (!_closed) Report(Text("已保存") + "  " + file.Name);

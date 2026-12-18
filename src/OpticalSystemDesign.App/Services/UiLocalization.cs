@@ -1101,6 +1101,7 @@ internal static partial class UiLocalization
         Add("光学镀膜设计", "Optical Coating Design", "光学コーティング設計");
         Add("微纳光学设计", "Micro/Nano Optics", "マイクロ・ナノ光学設計");
         AddMicroOpticsTexts(Add);
+        AddPstTexts(Add);
         Add("光学装调", "Optical Alignment", "光学組立調整");
         Add("保留分栏停靠", "Keep Split Docking", "分割ドッキングを維持");
         Add("合并单窗格", "Merge into One Pane", "単一ペインに統合");

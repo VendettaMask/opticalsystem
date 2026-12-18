@@ -7,8 +7,8 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using OpticalSystemDesign.App.Controls;
-using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Panels;
+using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.MicroOptics;
 using static OpticalSystemDesign.App.Services.UiLocalization;
 
@@ -69,8 +69,11 @@ internal sealed partial class MicroOpticsWindow
     {
         var icon = new LocalIcon
         {
-            IconName = IconFor(key), Width = size, Height = size,
-            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+            IconName = IconFor(key),
+            Width = size,
+            Height = size,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center
         };
         icon.BindThemeResource(LocalIcon.StrokeProperty, key is "down" or "right" or "close" or "pin"
             ? ThemeResourceBindings.TextSecondary : ThemeResourceBindings.TextAccent);
@@ -98,10 +101,14 @@ internal sealed partial class MicroOpticsWindow
             () => SetPanel(id, false));
         close.Width = 27;
         tools.Children.Add(close);
-        var header = Frame(Pair(title, tools, "*,Auto"), new(0,0,0,1));
+        var header = Frame(Pair(title, tools, "*,Auto"), new(0, 0, 0, 1));
         header.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.SubtleSurface);
-        var scroll = new ScrollViewer { Content = body, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        var scroll = new ScrollViewer
+        {
+            Content = body,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto
+        };
         if (id != "properties") return _docks[id] = LaboratoryPresentation.Card(Rows("32,*", header, scroll));
         DockPanel.SetDock(_applyHost, Avalonia.Controls.Dock.Bottom);
         var editor = new DockPanel { VerticalAlignment = VerticalAlignment.Top, Children = { _applyHost, scroll } };
@@ -118,6 +125,7 @@ internal sealed partial class MicroOpticsWindow
         }
         BuildTree();
         BuildInspector();
+        if (key is "transmission" or "reflection" or "monitor" && _resultPage != 3) SelectOutput(3);
         foreach (var v in _views)
             v.ShowScene(_scene, key == "object" ? index : key == "base" ? -1 : -2, _column, _row);
     }
@@ -129,8 +137,13 @@ internal sealed partial class MicroOpticsWindow
         void Item(string id, string name, string icon, int level, Action choose,
             bool selected = false, bool group = false, bool results = false, string? reason = null)
         {
-            var icons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = _compactStudio ? 7 : 12, VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(5,0,0,0) };
+            var icons = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = _compactStudio ? 7 : 12,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(5, 0, 0, 0)
+            };
             if (group) icons.Children.Add(Symbol(_collapsed.Contains(id) ? "right" : "down", 14));
             icons.Children.Add(Symbol(icon, 18));
             var label = Caption(name, 13, selected);
@@ -163,7 +176,7 @@ internal sealed partial class MicroOpticsWindow
                 SelectView(0);
             }, id == _selection && (n < 0 || n == _object));
         }
-        if (Group("root", "超表面单元阵列", "box"))
+        if (Group("root", _scene.Name, "box"))
         {
             if (Group("structures", "结构", "open", 1))
             {
@@ -180,7 +193,7 @@ internal sealed partial class MicroOpticsWindow
             if (Group("sources", "光源", "source", 1)) Leaf("source", "平面波", "source");
             if (Group("domain", "仿真区域", "region", 1))
             {
-                Leaf("region", "FDTD", "box");
+                Leaf("region", "求解设置", "box");
                 Leaf("mesh", "局部网格", "mesh");
             }
             if (Group("monitors", "监视器", "monitor", 1))
@@ -192,8 +205,9 @@ internal sealed partial class MicroOpticsWindow
             if (Group("sweeps", "参数扫描", "scan", 1))
                 Item("grating-sweep", "一维二元光栅", "source", 2, () => { ShowGrating(true); _gratingTabs.SelectedIndex = 1; });
         }
-        Item("spectrum", "透射光谱", "chart", 1, () => SelectOutput(0), results: true);
-        Item("near", "近场分布", "field-map", 1, () => { }, results: true, reason: "场分布需要全波求解结果。");
+        Item("spectrum", "光谱分析", "chart", 1, () => SelectOutput(0), results: true);
+        Item("angles", "角度探测", "monitor", 1, () => SelectOutput(3), results: true);
+        Item("near", "近场分布", "field-map", 1, () => { }, results: true, reason: "当前输出光谱与角度，尚未保存场分布。");
     }
 
     private void TryChange(Action change)
@@ -215,29 +229,41 @@ internal sealed partial class MicroOpticsWindow
         {
             var icon = name switch
             {
-                "几何参数" => "ruler", "阵列设置" => "grid-3x3", "位置" => "axis-3d",
-                "基底" => "layers", "材料库" => "materials-library", "平面波" => "source-analysis",
-                "局部网格" => "grid-2x2", "监视器" => "detector-view", _ => "square-dashed"
+                "几何参数" => "ruler",
+                "阵列设置" => "grid-3x3",
+                "位置" => "axis-3d",
+                "基底" => "layers",
+                "材料库" => "materials-library",
+                "平面波" => "source-analysis",
+                "局部网格" => "grid-2x2",
+                "监视器" => "detector-view",
+                _ => "square-dashed"
             };
             target = new StackPanel { Spacing = 3 };
             _editor.Children.Add(SystemPropertiesPanel.Section(Text(name), icon, target, expanded: true));
         }
-        void Field(string name, Control value, bool unit = false)
+        void Field(string name, Control value, bool unit = false, string suffix = "nm")
         {
             value.HorizontalAlignment = HorizontalAlignment.Stretch;
             value.VerticalAlignment = VerticalAlignment.Center;
             value.MinWidth = 0; value.MinHeight = 26; value.Height = 29;
-            var control = unit ? Pair(value, Caption("nm", 12), "*,32") : value;
-            var row = Pair(Caption(name), control, target == _editor ? "30*,70*" : "36*,64*");
+            var control = unit ? Pair(value, Caption(suffix, 12), suffix == "°" ? "*,15" : "*,32") : value;
+            var row = Pair(Caption(name), control, target == _editor ? "30*,70*" :
+                _selection == "region" || suffix == "°" ? "48*,52*" : "36*,64*");
             _propertyRows.Add(row);
             row.Margin = PropertyMargin;
             target.Children.Add(row);
         }
-        void Box(string id, string label, object value, bool unit = true)
+        void Box(string id, string label, object value, bool unit = true, string suffix = "nm")
         {
-            var edit = new TextBox { Name = "nano-" + id, Text = Convert.ToString(value, CultureInfo.InvariantCulture),
-                FontSize = DisplayTypography.Body, Padding = new Thickness(8, 1),
-                VerticalContentAlignment = VerticalAlignment.Center };
+            var edit = new TextBox
+            {
+                Name = "nano-" + id,
+                Text = Convert.ToString(value, CultureInfo.InvariantCulture),
+                FontSize = DisplayTypography.Body,
+                Padding = new Thickness(8, 1),
+                VerticalContentAlignment = VerticalAlignment.Center
+            };
             AutomationProperties.SetName(edit, Text(label));
             edit.KeyDown += (_, e) => { if (e.Key == Key.Enter) { ApplyEdits(); e.Handled = true; } };
             _fields[id] = edit;
@@ -255,11 +281,11 @@ internal sealed partial class MicroOpticsWindow
                 }
                 var steps = Rows("*,*", StepButton(1), StepButton(-1));
                 steps.Width = 22; steps.HorizontalAlignment = HorizontalAlignment.Right;
-                steps.Margin = new Thickness(1,2);
+                steps.Margin = new Thickness(1, 2);
                 edit.Padding = new Thickness(8, 1, 24, 1);
                 Field(label, new Grid { Children = { edit, steps } });
             }
-            else Field(label, edit, unit);
+            else Field(label, edit, unit, suffix);
         }
         double Read(string key)
         {
@@ -275,21 +301,15 @@ internal sealed partial class MicroOpticsWindow
             if (v < 1 || v > 100 || Math.Truncate(v) != v) throw new InvalidDataException("每个方向的数量须为 1 到 100。");
             return (int)v;
         }
-        var choice = new ComboBox { Name = "nano-material", ItemsSource = Materials, Padding = new Thickness(8,1),
-            VerticalContentAlignment = VerticalAlignment.Center, SelectedIndex = (int)(obj?.Material ?? m.BaseMaterial) };
-        Func<NanoScene>? editScene = null;
-        void ApplyEdits()
+        var choice = new ComboBox
         {
-            if (editScene == null) return;
-            TryChange(() =>
-            {
-                var selection = _selection;
-                var next = editScene().Validate();
-                _history.Push(m); _redo.Clear(); _scene = next;
-                SelectNode(selection, _object);
-                Report("结构已更新。光谱仍为示例数据。");
-            });
-        }
+            Name = "nano-material",
+            ItemsSource = Materials,
+            Padding = new Thickness(8, 1),
+            VerticalContentAlignment = VerticalAlignment.Center,
+            SelectedIndex = (int)(obj?.Material ?? m.BaseMaterial)
+        };
+        _readInspector = null;
         if (_selection == "object" && obj != null)
         {
             Box("name", "名称", Text(obj.Name), false);
@@ -303,15 +323,21 @@ internal sealed partial class MicroOpticsWindow
             Box("nx", "X 数量", obj.CountX, false); Box("ny", "Y 数量", obj.CountY, false);
             Section("位置");
             Box("x", "X", obj.X); Box("y", "Y", obj.Y); Box("z", "Z", obj.Z);
-            editScene = () => m.Replace(_object, obj with
+            _readInspector = () => m.Replace(_object, obj with
             {
                 Name = _fields["name"].Text == Text(obj.Name) ? obj.Name : _fields["name"].Text?.Trim() ?? "",
                 Material = (NanoMaterial)choice.SelectedIndex,
                 Radius = obj.Shape == NanoShape.Cylinder ? Read("radius") : obj.Radius,
                 Width = obj.Shape == NanoShape.Box ? Read("width") : obj.Width,
                 Length = obj.Shape == NanoShape.Box ? Read("length") : obj.Length,
-                Height = Read("height"), PitchX = Read("px"), PitchY = Read("py"),
-                CountX = Count("nx"), CountY = Count("ny"), X = Read("x"), Y = Read("y"), Z = Read("z")
+                Height = Read("height"),
+                PitchX = Read("px"),
+                PitchY = Read("py"),
+                CountX = Count("nx"),
+                CountY = Count("ny"),
+                X = Read("x"),
+                Y = Read("y"),
+                Z = Read("z")
             });
         }
         else if (_selection == "base")
@@ -320,8 +346,13 @@ internal sealed partial class MicroOpticsWindow
             Field("材料", choice);
             Section("基底");
             Box("width", "X 宽度", m.BaseX); Box("length", "Y 长度", m.BaseY); Box("thickness", "厚度", m.Thickness);
-            editScene = () => m with { BaseX = Read("width"), BaseY = Read("length"), Thickness = Read("thickness"),
-                BaseMaterial = (NanoMaterial)choice.SelectedIndex };
+            _readInspector = () => m with
+            {
+                BaseX = Read("width"),
+                BaseY = Read("length"),
+                Thickness = Read("thickness"),
+                BaseMaterial = (NanoMaterial)choice.SelectedIndex
+            };
         }
         else if (_selection == "materials")
         {
@@ -333,28 +364,134 @@ internal sealed partial class MicroOpticsWindow
         }
         else
         {
+            void Detector(string id, string label, NanoDetector detector)
+            {
+                Section(label);
+                Box(id + "-tilt", "探测倾角", detector.TiltDegrees, suffix: "°");
+                Box(id + "-azimuth", "方位角 φ", detector.AzimuthDegrees, suffix: "°");
+                Box(id + "-half", "接收半角", detector.HalfAngleDegrees, suffix: "°");
+            }
+            NanoDetector ReadDetector(string id) =>
+                new(Read(id + "-tilt"), Read(id + "-azimuth"), Read(id + "-half"));
+            string help = "XY 无限周期。阵列数量和基底宽度仅影响预览。网格、边距、光源和监视面高度用于 FDTD。";
             switch (_selection)
             {
                 case "source":
                     Section("平面波"); Box("wavelength", "波长", m.Wavelength); Box("source-z", "Z", m.SourceZ);
-                    editScene = () => m with { Wavelength = Read("wavelength"), SourceZ = Read("source-z") }; break;
+                    Box("incidence", "入射角 θ", m.IncidenceDegrees, suffix: "°");
+                    Box("azimuth", "方位角 φ", m.AzimuthDegrees, suffix: "°");
+                    help = "θ 从 −Z 起算，负角指向相反方位。φ 从 +X 转向 +Y。RCWA 和 FDTD 在全波段保持入射方向。FDTD 在大角度下耗时更长。";
+                    _readInspector = () => m with
+                    {
+                        Wavelength = Read("wavelength"),
+                        SourceZ = Read("source-z"),
+                        IncidenceDegrees = Read("incidence"),
+                        AzimuthDegrees = Read("azimuth")
+                    };
+                    break;
+                case "monitor":
+                case "transmission":
+                case "reflection":
+                    bool transmit = _selection != "reflection", reflect = _selection != "transmission";
+                    if (transmit) Detector("t", "透射探测器", m.TransmittedDetector);
+                    if (reflect)
+                    {
+                        Detector("r", "反射探测器", m.ReflectedDetector);
+                        Box("monitor-z", "监视面 Z", m.MonitorZ);
+                    }
+                    help = "透射从 −Z、反射从 +Z 起算。φ 从 +X 转向 +Y。仅接收半角内的传播级次。倾角 0°、半角 90° 接收整个半球。";
+                    _readInspector = () => m with
+                    {
+                        TransmittedDetector = transmit ? ReadDetector("t") : m.TransmittedDetector,
+                        ReflectedDetector = reflect ? ReadDetector("r") : m.ReflectedDetector,
+                        MonitorZ = reflect ? Read("monitor-z") : m.MonitorZ
+                    };
+                    break;
                 case "mesh":
-                    Section("局部网格"); Box("step", "网格间距", m.MeshStep);
-                    editScene = () => m with { MeshStep = Read("step") }; break;
+                    Section("局部网格");
+                    var autoMesh = new CheckBox
+                    {
+                        Name = "nano-auto-mesh",
+                        Content = Text("自动细化网格"),
+                        Margin = PropertyMargin,
+                        IsChecked = m.AutoMesh
+                    };
+                    target.Children.Add(autoMesh);
+                    Box("step", "网格间距", m.MeshStep);
+                    var step = _fields["step"];
+                    var preview = Label("");
+                    preview.Name = "nano-mesh-preview";
+                    preview.Margin = new(15, 5);
+                    target.Children.Add(preview);
+                    NanoScene ReadMesh() => m with { MeshStep = Read("step"), AutoMesh = autoMesh.IsChecked == true };
+                    void UpdatePreview()
+                    {
+                        if (!_fields.TryGetValue("step", out var current) || current != step) return;
+                        try
+                        {
+                            var mesh = NanoSpectrumSolver.PlanMesh(ReadMesh());
+                            string spacing = $"X {mesh.Dx:G5}   Y {mesh.Dy:G5}   Z {mesh.Step:G5}";
+                            preview.Text = string.Join(Environment.NewLine, Text("实际间距") + " (nm)", spacing);
+                            if (mesh.Limited)
+                                preview.Text = string.Join(Environment.NewLine, preview.Text,
+                                    Text("受计算量限制，未达到目标间距。"), $"{mesh.Target:G4} nm");
+                        }
+                        catch (InvalidDataException e) { preview.Text = Text(e.Message); }
+                    }
+                    step.TextChanged += (_, _) => UpdatePreview();
+                    autoMesh.IsCheckedChanged += (_, _) => UpdatePreview();
+                    UpdatePreview();
+                    help = "自动模式将输入值作为间距上限，按材料和结构尺寸细化。关闭后按指定的 Z 间距计算，X、Y 方向适配周期。";
+                    _readInspector = ReadMesh;
+                    break;
                 case "region":
-                    Section("仿真区域"); Box("margin", "边距", m.Margin);
-                    editScene = () => m with { Margin = Read("margin") }; break;
+                    Section("RCWA"); Box("order", "傅里叶阶数", m.FourierOrder, false);
+                    var range = Label(m.MaxFourierOrder == 25 ? "一维光栅可选 1–25 阶。" : "可选 1–5 阶。");
+                    range.Margin = new(15, 5);
+                    target.Children.Add(range);
+                    Section("FDTD"); Box("margin", "边距", m.Margin);
+                    Box("time-fs", "时长 (fs)", m.TimeWindowFs, false);
+                    _readInspector = () =>
+                    {
+                        double order = Read("order");
+                        if (order < 1 || order > m.MaxFourierOrder || order != Math.Truncate(order))
+                            throw new InvalidDataException(m.MaxFourierOrder == 25
+                                ? "一维光栅的 RCWA 傅里叶阶数须为 1 到 25。" : "RCWA 傅里叶阶数须为 1 到 5。");
+                        return m with { FourierOrder = (int)order, Margin = Read("margin"), TimeWindowFs = Read("time-fs") };
+                    };
+                    break;
                 default:
                     Section("监视器"); Box("monitor-z", "监视面 Z", m.MonitorZ);
-                    editScene = () => m with { MonitorZ = Read("monitor-z") }; break;
+                    _readInspector = () => m with { MonitorZ = Read("monitor-z") }; break;
             }
-            var note = Label("全波求解尚未接入，当前仅可设置几何与预览区域。");
+            var note = Label(help);
             note.Margin = new(15, 5); target.Children.Add(note);
+            if (_selection is "source" or "transmission" or "reflection" or "monitor")
+            {
+                var angles = new Button
+                {
+                    Name = "nano-show-angles",
+                    Content = Text("角度探测"),
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    Margin = new(0, 5)
+                };
+                angles.Click += (_, _) => SelectOutput(3);
+                target.Children.Add(angles);
+            }
         }
-        if (editScene == null) return;
-        var apply = new Button { Name = "nano-apply", Content = Text("应用"), Classes = { "accent" },
-            HorizontalAlignment = HorizontalAlignment.Center, HorizontalContentAlignment = HorizontalAlignment.Center,
-            MinWidth = 108, MinHeight = 32, Margin = new(0, 12, 0, 9), FontSize = DisplayTypography.Body };
+        if (_readInspector == null) return;
+        var apply = new Button
+        {
+            Name = "nano-apply",
+            Content = Text("应用"),
+            Classes = { "accent" },
+            HorizontalAlignment = HorizontalAlignment.Center,
+            HorizontalContentAlignment = HorizontalAlignment.Center,
+            MinWidth = 108,
+            MinHeight = 32,
+            Margin = new(0, 12, 0, 9),
+            FontSize = DisplayTypography.Body
+        };
         apply.Click += (_, _) => ApplyEdits();
         _applyHost.Child = apply;
     }

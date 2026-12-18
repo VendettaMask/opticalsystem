@@ -178,6 +178,7 @@ public static class AnalysisAxisFormatting
         AnalysisAxisQuantity.ChromaticPower => "色光焦",
         AnalysisAxisQuantity.ThermalOpticalPower => "热光焦",
         AnalysisAxisQuantity.Transmission => "透过率",
+        AnalysisAxisQuantity.IrradianceRatio => "PST",
         AnalysisAxisQuantity.SurfaceSag => "矢高",
         AnalysisAxisQuantity.SurfaceSlope => "表面斜率",
         AnalysisAxisQuantity.SurfaceCurvature => "曲率",
@@ -193,6 +194,22 @@ public static class AnalysisCsvFormatter
     {
         ArgumentNullException.ThrowIfNull(view);
         var builder = new StringBuilder();
+        if (view.PresentationKind == AnalysisPresentationKind.NonSequentialPst && view.ReportSections is { Count: > 0 } sections)
+        {
+            // A rectangular long-form CSV preserves every cell across the different result tables.
+            AppendRow(builder, ["section", "row", "column", "value", "section_unit"]);
+            foreach (var section in sections)
+                for (int rowIndex = 0; rowIndex < section.Table.Rows.Count; rowIndex++)
+                {
+                    var row = section.Table.Rows[rowIndex];
+                    if (row.Count != section.Table.Columns.Count)
+                        throw new InvalidDataException("PST 表格列数与表头不一致，无法导出完整 CSV。");
+                    for (int column = 0; column < row.Count; column++)
+                        AppendRow(builder, [section.Title, (rowIndex + 1).ToString(CultureInfo.InvariantCulture),
+                            section.Table.Columns[column], row[column], section.Unit]);
+                }
+            return builder.ToString();
+        }
         var includeConfiguration = view.ConfigurationScope is not null;
         var singleConfiguration = view.ConfigurationScope?.ConfigurationNumbers.Count == 1
             ? view.ConfigurationScope.ConfigurationNumbers[0].ToString(CultureInfo.InvariantCulture) : string.Empty;

@@ -115,15 +115,23 @@ internal sealed class OperationStatusBar : DockPanel, IDisposable
         _overlayProgress = new ProgressBar { Name = "LoadingProgress", IsIndeterminate = true, Height = 8 };
         var card = new Border
         {
-            Name = "LoadingCard", MaxWidth = 600, Margin = new Thickness(16), Padding = new Thickness(24, 18),
-            HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Center,
+            Name = "LoadingCard",
+            MaxWidth = 600,
+            Margin = new Thickness(16),
+            Padding = new Thickness(24, 18),
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            VerticalAlignment = VerticalAlignment.Center,
             Child = new StackPanel { Spacing = 12, Children = { _overlayMessage, _overlayProgress } }
         };
         SettingsPanelChrome.ApplySurfaceCardStyle(card);
         var backdrop = new Border { Opacity = .8 };
         backdrop.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.SubtleSurface);
-        _overlay = new Border { Name = "LoadingOverlay", IsVisible = false,
-            Child = new Grid { Children = { backdrop, card } } };
+        _overlay = new Border
+        {
+            Name = "LoadingOverlay",
+            IsVisible = false,
+            Child = new Grid { Children = { backdrop, card } }
+        };
         return _overlay;
     }
 
@@ -137,20 +145,37 @@ internal sealed class OperationStatusBar : DockPanel, IDisposable
         _overlayProgress = new ProgressBar { Name = "AnalysisProgress", IsIndeterminate = true, Height = 6 };
         _elapsed = UiLocalization.Preserve(new TextBlock { Name = "AnalysisElapsed", TextWrapping = TextWrapping.Wrap });
         _elapsed.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextMuted);
-        _overlayCancel = new Button { Name = "CancelAnalysis", Content = "中止",
-            HorizontalAlignment = HorizontalAlignment.Center, MinHeight = 32 };
+        _overlayCancel = new Button
+        {
+            Name = "CancelAnalysis",
+            Content = "中止",
+            HorizontalAlignment = HorizontalAlignment.Center,
+            MinHeight = 32
+        };
         _overlayCancel.Click += (_, _) => RequestCancellation();
         var heading = new TextBlock { Text = title, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap };
         var card = new Border
         {
-            Name = "AnalysisProgressCard", MaxWidth = 400, Padding = new Thickness(20),
-            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
-            Child = new StackPanel { Spacing = 12,
-                Children = { heading, _overlayMessage, _overlayProgress, _elapsed, _overlayCancel } }
+            Name = "AnalysisProgressCard",
+            MaxWidth = 400,
+            Padding = new Thickness(20),
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            Child = new StackPanel
+            {
+                Spacing = 12,
+                Children = { heading, _overlayMessage, _overlayProgress, _elapsed, _overlayCancel }
+            }
         };
         SettingsPanelChrome.ApplySurfaceCardStyle(card);
-        _overlay = new Border { Name = "AnalysisProgressOverlay", IsVisible = false,
-            Background = Brushes.Transparent, Padding = new Thickness(12), Child = card };
+        _overlay = new Border
+        {
+            Name = "AnalysisProgressOverlay",
+            IsVisible = false,
+            Background = Brushes.Transparent,
+            Padding = new Thickness(12),
+            Child = card
+        };
         return _overlay;
     }
 

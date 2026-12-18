@@ -144,6 +144,7 @@ public partial class WorkbenchRuntime
                 BoolParameter("LayoutRays", "使用布局射线数", "false"),
                 BoolParameter("SplitFresnelRays", "Fresnel 分支", "true")
             },
+            NonSequentialPstScanAnalysis.Key => NonSequentialPstParameters(),
             "Non-Sequential Detector Viewer" => new[]
             {
                 ChoiceParameter(
@@ -1499,6 +1500,35 @@ public partial class WorkbenchRuntime
             SurfaceCoatingAnalysis.Spectrum or SurfaceCoatingAnalysis.Transmission or SurfaceCoatingAnalysis.Reflection
                 or SurfaceCoatingAnalysis.Phase => SurfaceCoatingParameters(descriptor.CanonicalKey),
             _ => Array.Empty<AnalysisParameterDescriptor>()
+        };
+    }
+
+    private IReadOnlyList<AnalysisParameterDescriptor> NonSequentialPstParameters()
+    {
+        var detectors = CurrentNonSequentialDocument.Objects.Select((o, i) => (Object: o, Number: i + 1))
+            .Where(p => NonSequentialPstScan.IsEligibleDetector(p.Object))
+            .Select(p => p.Number.ToString(CultureInfo.InvariantCulture)).ToArray();
+        return new[]
+        {
+            ChoiceParameter("DetectorNumber", "探测器实际对象编号", detectors.FirstOrDefault() ?? "0", detectors),
+            DoubleParameter("EntranceX", "入口全局 X (mm)", "0", -1e6, 1e6, 1),
+            DoubleParameter("EntranceY", "入口全局 Y (mm)", "0", -1e6, 1e6, 1),
+            DoubleParameter("EntranceZ", "入口全局 Z (mm)", "0", -1e6, 1e6, 1),
+            DoubleParameter("EntranceRadius", "入口 XY 圆半径 (mm)", "5", 0.000001, 1e6, 1),
+            DoubleParameter("ThetaStart", "起始 θ（从 +Z，°）", "0", 0, 89.999, 1),
+            DoubleParameter("ThetaEnd", "终止 θ（从 +Z，°）", "60", 0, 89.999, 1),
+            DoubleParameter("ThetaStep", "θ 步长 (°)", "10", 0.000001, 90, 1),
+            DoubleParameter("PhiStart", "起始 φ（+X 朝 +Y，°）", "0", -360, 360, 1),
+            IntParameter("AzimuthCount", "均匀方位数", "1", 1, 360),
+            DoubleParameter("Irradiance", "光束法向辐照度 (W/m²)", "1", 1e-12, 1e12, 1),
+            IntParameter("Rays", "每方向射线数 N", "10000", 1, 1000000),
+            DoubleParameter("Cutoff", "相对强度截止值", CurrentNonSequentialDocument.TraceSettings.MinimumRelativeIntensity
+                .ToString("G17", CultureInfo.InvariantCulture), 0, .999999, 1e-9),
+            IntParameter("Seed", "随机种子", CurrentNonSequentialDocument.TraceSettings.RandomSeed
+                .ToString(CultureInfo.InvariantCulture), int.MinValue, int.MaxValue),
+            BoolParameter("RefinePeak", "局部加密峰值 θ/φ", "true"),
+            BoolParameter("CheckStability", "复核峰值方向采样", "true"),
+            new AnalysisParameterDescriptor("PathFilter", "路径筛选（空=全部到达功率）", AnalysisParameterKind.Text, "")
         };
     }
 

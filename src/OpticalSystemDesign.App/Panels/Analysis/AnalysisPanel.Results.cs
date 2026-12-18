@@ -105,13 +105,22 @@ public sealed partial class AnalysisPanel
         var plotRoot = view.PlotPanes.Count > 0
             ? IsStandardSpotView(view)
                 ? BuildStandardSpotPanePlot(view.PlotPanes)
-                : view.Series.FirstOrDefault() is { Kind: AnalysisSeriesKind.Raster, ColorMap: AnalysisColorMap.Gray,
-                    ValueMaximum: not null } irradiance && irradiance.ValueLabel.StartsWith("W/", StringComparison.Ordinal)
+                : view.Series.FirstOrDefault() is
+                {
+                    Kind: AnalysisSeriesKind.Raster, ColorMap: AnalysisColorMap.Gray,
+                    ValueMaximum: not null
+                } irradiance && irradiance.ValueLabel.StartsWith("W/", StringComparison.Ordinal)
                 ? new WavefrontSurfaceControl
                 {
-                    Series = irradiance, DisplayAs = "灰度", ColorBarTitle = "辐照度", ColorBarUnit = irradiance.ValueLabel,
-                    XAxisLabel = irradiance.XAxisLabel, YAxisLabel = irradiance.YAxisLabel, ColorBarTickFormat = "0.0E+0",
-                    ValueMinimum = 0, ValueMaximum = irradiance.ValueMaximum
+                    Series = irradiance,
+                    DisplayAs = "灰度",
+                    ColorBarTitle = "辐照度",
+                    ColorBarUnit = irradiance.ValueLabel,
+                    XAxisLabel = irradiance.XAxisLabel,
+                    YAxisLabel = irradiance.YAxisLabel,
+                    ColorBarTickFormat = "0.0E+0",
+                    ValueMinimum = 0,
+                    ValueMaximum = irradiance.ValueMaximum
                 }
                 : IsThroughFocusSpotView(view)
                 ? BuildThroughFocusSpotPanePlot(view.PlotPanes, view.PlotPaneColumns)
@@ -153,7 +162,24 @@ public sealed partial class AnalysisPanel
             preservePlotGeometry: view.PlotOptions.EqualAspect || view.PlotPanes.Any(pane => pane.PlotOptions.EqualAspect),
             fitPlotToSheet: IsConfigurationMatrixSpotView(view) || IsMatrixSpotView(view));
         AnalysisArtwork.SetKind(plotPage, AnalysisArtwork.For(view));
-        var resultsGrid = BuildResultsGrid(view);
+        Control resultsGrid = BuildResultsGrid(view);
+        if (view.PresentationKind == AnalysisPresentationKind.NonSequentialPst && view.ReportSections is { Count: > 0 } sections)
+        {
+            resultsGrid = new TabControl
+            {
+                ItemsSource = sections.Select(section => AnalysisResultTab(UiLocalization.Text(section.Label),
+                    BuildResultsGrid(view with
+                    {
+                        Table = section.Table with
+                        {
+                            Columns = section.Table.Columns.Select(UiLocalization.Text).ToArray(),
+                            Rows = section.Table.Rows.Select(row => (IReadOnlyList<string>)row.Select(value =>
+                                double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var number)
+                                    ? NumericDisplayFormatter.Format(number) : UiLocalization.Text(value)).ToArray()).ToArray()
+                        }
+                    }))).ToArray()
+            };
+        }
         var resultTabs = new AnalysisResultTabs
         {
             TabStripPlacement = Avalonia.Controls.Dock.Bottom,
@@ -1229,7 +1255,7 @@ public sealed partial class AnalysisPanel
 
     private static CompactAnalysisSummary? BuildCompactAnalysisSummary(AnalysisViewDto view)
     {
-        if (view.SurfaceSummary is {} surfaceSummary)
+        if (view.SurfaceSummary is { } surfaceSummary)
             return new(view.Name, UiLocalization.Format("表面 {0}；采样 {1}；有效点 {2}", surfaceSummary.SurfaceIndex, surfaceSummary.Sampling, surfaceSummary.ValidSamples)
                 + Environment.NewLine + UiLocalization.Format("范围：{0} 至 {1}",
                     AnalysisAxisFormatting.FormatValue(surfaceSummary.Minimum, surfaceSummary.Unit), AnalysisAxisFormatting.FormatValue(surfaceSummary.Maximum, surfaceSummary.Unit)));

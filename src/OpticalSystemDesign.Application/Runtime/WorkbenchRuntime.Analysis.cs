@@ -13,6 +13,7 @@ using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.Geometries;
 using OpticalSystemDesign.Core.Interactions;
 using OpticalSystemDesign.Core.Multiconfig;
+using OpticalSystemDesign.Core.NonSequential;
 using OpticalSystemDesign.Core.Optimization;
 using OpticalSystemDesign.Core.Phase;
 using OpticalSystemDesign.Core.Serialization;
@@ -73,13 +74,13 @@ public partial class WorkbenchRuntime
             OutcomeReason: data.OutcomeReason,
             ReportSections: data.ReportSections)
         {
-            SurfaceDisplay = data.SurfaceDisplay is {} display ? (Contracts.ScalarMapDisplay)(int)display : null,
+            SurfaceDisplay = data.SurfaceDisplay is { } display ? (Contracts.ScalarMapDisplay)(int)display : null,
             SurfaceSummary = data.Outcome == AnalysisOutcome.Success && Enum.GetValues<SurfaceAnalysisKind>().Any(k => SurfaceAnalysis.Key(k) == canonicalName)
                 ? new Contracts.SurfaceAnalysisSummaryDto((int)data.Values["SurfaceIndex"], (int)data.Values["Sampling"],
                     (int)data.Values["ValidSampleCount"], (double)data.Values["Minimum"], (double)data.Values["Maximum"],
                     (Contracts.AnalysisAxisUnit)(int)(data.PlotSeries[0].Kind == AnalysisSeriesKind.Line
                         ? data.PlotSeries[0].YUnit : data.PlotSeries[0].ValueUnit)) : null,
-            PolarizationInput = data.PolarizationInput is {} input ? new Contracts.PolarizationInputDiagramDto(
+            PolarizationInput = data.PolarizationInput is { } input ? new Contracts.PolarizationInputDiagramDto(
                 input.Jx, input.Jy, input.XPhaseDegrees, input.YPhaseDegrees, input.ReferenceAxis,
                 input.Points.Select(p => new Contracts.AnalysisPointDto(p.X, p.Y)).ToArray()) : null,
             TelecentricitySummary = canonicalName == "Telecentricity" && data.Outcome == AnalysisOutcome.Success
@@ -199,7 +200,9 @@ public partial class WorkbenchRuntime
                 var reason = FormattableString.Invariant($"FFT MTF：{n}×{n} 光瞳采样的相邻节点最大相位差为 {error.Diagnostics.MaximumStepWaves:G5} 波，超过 {FftPupilSampling.MaximumAdjacentStepWaves:G2} 波。请提高采样后重新计算。");
                 return new AnalysisData(canonicalName, new Dictionary<string, object>
                 {
-                    ["PupilSampling"] = n, ["PupilPhaseSampling"] = error.Diagnostics, ["Status"] = reason
+                    ["PupilSampling"] = n,
+                    ["PupilPhaseSampling"] = error.Diagnostics,
+                    ["Status"] = reason
                 }, Outcome: AnalysisOutcome.Unavailable, OutcomeReason: reason);
             }
             data = new AnalysisData(canonicalName, new Dictionary<string, object>
@@ -567,6 +570,20 @@ public partial class WorkbenchRuntime
                 Int("DetectorNumber", 1),
                 Int("SourceNumber", 0),
                 _databaseDetectorFrames),
+            NonSequentialPstScanAnalysis.Key => new NonSequentialPstScanAnalysis(CurrentOptic,
+                CurrentNonSequentialDocument, new NonSequentialPstOptions(
+                    DetectorNumber: Int("DetectorNumber", CurrentNonSequentialDocument.Objects
+                        .Select((o, i) => (Object: o, Number: i + 1))
+                        .FirstOrDefault(p => NonSequentialPstScan.IsEligibleDetector(p.Object)).Number),
+                    EntranceX: Double("EntranceX", 0), EntranceY: Double("EntranceY", 0), EntranceZ: Double("EntranceZ", 0),
+                    EntranceRadius: Double("EntranceRadius", 5), ThetaStart: Double("ThetaStart", 0),
+                    ThetaEnd: Double("ThetaEnd", 60), ThetaStep: Double("ThetaStep", 10),
+                    PhiStart: Double("PhiStart", 0), AzimuthCount: Int("AzimuthCount", 1),
+                    Irradiance: Double("Irradiance", 1), Rays: Int("Rays", 10000),
+                    Cutoff: Double("Cutoff", CurrentNonSequentialDocument.TraceSettings.MinimumRelativeIntensity),
+                    Seed: Int("Seed", CurrentNonSequentialDocument.TraceSettings.RandomSeed),
+                    RefinePeak: Bool("RefinePeak", true), CheckStability: Bool("CheckStability", true),
+                    PathFilter: Text("PathFilter", ""))),
             "First Order" => new FirstOrderAnalysis(CurrentOptic),
             "Seidel Coefficients" => new SeidelCoefficientsAnalysis(
                 CurrentOptic,
@@ -1333,16 +1350,26 @@ public partial class WorkbenchRuntime
                                 Double("Jx", CurrentOptic.Polarization.Jx), Double("Jy", CurrentOptic.Polarization.Jy),
                                 Double("XPhase", CurrentOptic.Polarization.XPhaseDegrees), Double("YPhase", CurrentOptic.Polarization.YPhaseDegrees),
                                 CurrentOptic.Polarization.ReferenceAxis),
-                        PupilDisplay: Text("DisplayAs", "偏振椭圆") switch { "透过率" => PolarizationPupilDisplay.Transmission,
-                            "椭圆方位" => PolarizationPupilDisplay.Orientation, _ => PolarizationPupilDisplay.Ellipses })),
+                        PupilDisplay: Text("DisplayAs", "偏振椭圆") switch
+                        {
+                            "透过率" => PolarizationPupilDisplay.Transmission,
+                            "椭圆方位" => PolarizationPupilDisplay.Orientation,
+                            _ => PolarizationPupilDisplay.Ellipses
+                        })),
             _ when Enum.GetValues<SurfaceAnalysisKind>().Any(k => SurfaceAnalysis.Key(k) == name) => new SurfaceAnalysis(CurrentOptic,
                 Enum.GetValues<SurfaceAnalysisKind>().Single(k => SurfaceAnalysis.Key(k) == name),
                 new(SurfaceIndex: Int("SurfaceIndex", 1), Sampling: Int("Sampling", 33),
                     Orientation: Text("Orientation", "子午") switch { "弧矢" => 1, "X" => 2, "Y" => 3, "模值" => 4, _ => 0 },
                     AngleDegrees: Double("Angle", 0), Remove: Text("Remove", "无") == "无" ? 0 : 1,
                     WavelengthNumber: Int("WavelengthNumber", 1),
-                    Display: Text("DisplayAs", "伪彩色") switch { "灰度" => SurfaceMapDisplay.Gray, "反相灰度" => SurfaceMapDisplay.InverseGray, "等高线" => SurfaceMapDisplay.Contour,
-                        "表面" => SurfaceMapDisplay.Surface, _ => SurfaceMapDisplay.FalseColor },
+                    Display: Text("DisplayAs", "伪彩色") switch
+                    {
+                        "灰度" => SurfaceMapDisplay.Gray,
+                        "反相灰度" => SurfaceMapDisplay.InverseGray,
+                        "等高线" => SurfaceMapDisplay.Contour,
+                        "表面" => SurfaceMapDisplay.Surface,
+                        _ => SurfaceMapDisplay.FalseColor
+                    },
                     OffAxisCoordinates: Bool("OffAxisCoordinates", false))),
             "Jones Pupil" => new JonesPupilAnalysis(CurrentOptic, Int("GridSize", 65)),
             ParaxialGaussianBeamAnalysis.Key => new ParaxialGaussianBeamAnalysis(CurrentOptic, new(

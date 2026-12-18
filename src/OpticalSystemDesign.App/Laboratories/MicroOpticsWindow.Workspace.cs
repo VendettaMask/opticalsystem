@@ -19,6 +19,7 @@ internal sealed partial class MicroOpticsWindow
     internal NanoScene Scene => _scene;
     private readonly NanoViewport[] _views = [new("3D"), new("XY"), new("XZ"), new("YZ")];
     private readonly NanoSpectrum _spectrum = new() { Name = "nano-spectrum" };
+    private readonly NanoSpectrum _expandedSpectrum = new() { Name = "nano-expanded-spectrum" };
     private readonly TextBlock _message = Label("就绪");
     private readonly StackPanel _viewTabs = new() { Orientation = Orientation.Horizontal };
     private readonly StackPanel _outputTabs = new() { Orientation = Orientation.Horizontal };
@@ -38,15 +39,22 @@ internal sealed partial class MicroOpticsWindow
     private string _selection = "object";
     private readonly DataGrid _previewTable = new()
     {
-        Name = "nano-preview-table", IsReadOnly = true, AutoGenerateColumns = false,
-        HeadersVisibility = DataGridHeadersVisibility.Column, CanUserSortColumns = false,
-        RowHeight = UiDensity.DenseTableRowHeight, ColumnHeaderHeight = UiDensity.TableHeaderHeight
+        Name = "nano-preview-table",
+        IsReadOnly = true,
+        AutoGenerateColumns = false,
+        HeadersVisibility = DataGridHeadersVisibility.Column,
+        CanUserSortColumns = false,
+        RowHeight = UiDensity.DenseTableRowHeight,
+        ColumnHeaderHeight = UiDensity.TableHeaderHeight
     };
 
     private static TextBlock Caption(string text, double size = 13, bool bold = false) => new()
     {
-        Text = Text(text), FontSize = DisplayTypography.Scale(size), VerticalAlignment = VerticalAlignment.Center,
-        FontWeight = bold ? FontWeight.SemiBold : FontWeight.Normal, TextTrimming = TextTrimming.CharacterEllipsis
+        Text = Text(text),
+        FontSize = DisplayTypography.Scale(size),
+        VerticalAlignment = VerticalAlignment.Center,
+        FontWeight = bold ? FontWeight.SemiBold : FontWeight.Normal,
+        TextTrimming = TextTrimming.CharacterEllipsis
     };
     private static Border Frame(Control child, Thickness? edge = null) =>
         Band(child, ThemeResourceBindings.Surface, new(0), edge ?? new Thickness(1));
@@ -55,10 +63,17 @@ internal sealed partial class MicroOpticsWindow
     {
         var button = new Button
         {
-            Name = "nano-" + name, Content = child, HorizontalAlignment = HorizontalAlignment.Stretch,
-            VerticalAlignment = VerticalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch,
-            VerticalContentAlignment = VerticalAlignment.Stretch, Padding = new(0), MinWidth = 0,
-            MinHeight = 0, BorderThickness = new(0), Background = Brushes.Transparent
+            Name = "nano-" + name,
+            Content = child,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            VerticalAlignment = VerticalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Stretch,
+            VerticalContentAlignment = VerticalAlignment.Stretch,
+            Padding = new(0),
+            MinWidth = 0,
+            MinHeight = 0,
+            BorderThickness = new(0),
+            Background = Brushes.Transparent
         };
         if (background != null) button.BindThemeResource(Button.BackgroundProperty, background);
         AutomationProperties.SetName(button, Text(title));
@@ -71,7 +86,8 @@ internal sealed partial class MicroOpticsWindow
     {
         var scroll = new ScrollViewer
         {
-            Content = content, HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden,
+            Content = content,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden,
             VerticalScrollBarVisibility = ScrollBarVisibility.Disabled
         };
         EnableHorizontalWheel(scroll);
@@ -100,13 +116,19 @@ internal sealed partial class MicroOpticsWindow
         _four = four;
         foreach (var viewport in _views)
             viewport.Selected = (i, a, b) => { _column = a; _row = b; SelectNode("object", i, false); };
-        foreach (var (key, label) in new[] { ("Wavelength", "波长 (nm)"), ("Transmission", "透射率"), ("Reflection", "反射率") })
-            _previewTable.Columns.Add(new DataGridTextColumn { Header = Text(label), Binding = new Binding(key),
-                Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
-        _previewTable.ItemsSource = NanoSpectrum.Data;
+        BuildAnglePage();
+        foreach (var (key, label) in new[] { ("Wavelength", "波长 (nm)"), ("Transmission", "透射率"), ("Reflection", "反射率"),
+            ("PowerBalance", "1 − T − R"), ("DetectedTransmission", "接收 T"), ("DetectedReflection", "接收 R") })
+            _previewTable.Columns.Add(new DataGridTextColumn
+            {
+                Header = Text(label),
+                Binding = new Binding(key) { StringFormat = key == "Wavelength" ? "{0}" : "{0:G6}" },
+                MinWidth = 96,
+                Width = new DataGridLength(1, DataGridLengthUnitType.Star)
+            });
         var upper = Rows("Auto,*", TabsBand(_viewTabs), _canvas);
         upper.RowSpacing = 4;
-        var lower = Rows("Auto,*", TabsBand(_outputTabs), Frame(_output, new(1,0,1,1)));
+        var lower = Rows("Auto,*", TabsBand(_outputTabs), Frame(_output, new(1, 0, 1, 1)));
         Put(_center, upper, 0, 0); Put(_center, Divider(false), 0, 1); Put(_center, lower, 0, 2);
         Put(_sidebar, Dock("模型树", _outline, "tree"), 0, 0);
         Put(_sidebar, Divider(false), 0, 1);
@@ -137,9 +159,13 @@ internal sealed partial class MicroOpticsWindow
     }
     private static GridSplitter Divider(bool columns) => new()
     {
-        Background = Brushes.Transparent, ResizeDirection = columns ? GridResizeDirection.Columns : GridResizeDirection.Rows,
-        ResizeBehavior = GridResizeBehavior.PreviousAndNext, HorizontalAlignment = HorizontalAlignment.Stretch,
-        VerticalAlignment = VerticalAlignment.Stretch, MinHeight = 0, MinWidth = 0
+        Background = Brushes.Transparent,
+        ResizeDirection = columns ? GridResizeDirection.Columns : GridResizeDirection.Rows,
+        ResizeBehavior = GridResizeBehavior.PreviousAndNext,
+        HorizontalAlignment = HorizontalAlignment.Stretch,
+        VerticalAlignment = VerticalAlignment.Stretch,
+        MinHeight = 0,
+        MinWidth = 0
     };
 
     private Border TabsBand(StackPanel tabs)
@@ -164,7 +190,7 @@ internal sealed partial class MicroOpticsWindow
             var button = Flat(prefix + i, labels[i], edge, () => change(index),
                 i == selected ? ThemeResourceBindings.Surface : null);
             if (labels[i] == "场分布")
-                ControlAvailability.Set(button, false, Text("场分布需要全波求解结果。"));
+                ControlAvailability.Set(button, false, Text("当前输出光谱与角度，尚未保存场分布。"));
             host.Children.Add(button);
         }
     }
@@ -172,50 +198,53 @@ internal sealed partial class MicroOpticsWindow
     private void SelectView(int index)
     {
         _activeView = index;
-        _canvas.Content = index == 0 ? _four : new NanoSpectrum();
+        _canvas.Content = index == 0 ? _four : _expandedSpectrum;
         Tabs(_viewTabs, "view-tab-", ["结构视图", "场分布", "光谱"], index, SelectView);
     }
 
     private void SelectOutput(int index)
     {
         _resultPage = index;
-        _output.Content = index switch { 1 => _previewTable, 2 => _messages, _ => _spectrum };
-        Tabs(_outputTabs, "output-tab-", ["光谱分析", "数据表", "运行日志"], index, SelectOutput);
+        _center.RowDefinitions[2].MinHeight = index == 3 ? 162 : 111;
+        _output.Content = index switch { 1 => _previewTable, 2 => _messages, 3 => _anglePage, _ => _spectrum };
+        Tabs(_outputTabs, "output-tab-", ["光谱分析", "数据表", "运行日志", "角度探测"], index, SelectOutput);
     }
 
     private readonly TextBlock _modeInfo = Caption("", 12);
 
     private Control Footer()
     {
-        var led = new Avalonia.Controls.Shapes.Ellipse { Width = 8, Height = 8, Margin = new(12,0,1,0) };
+        var led = new Avalonia.Controls.Shapes.Ellipse { Width = 8, Height = 8, Margin = new(12, 0, 1, 0) };
         led.BindThemeResource(Avalonia.Controls.Shapes.Shape.FillProperty, ThemeResourceBindings.TextSuccess);
         _message.FontSize = DisplayTypography.BodySmall;
         _message.TextWrapping = TextWrapping.NoWrap;
         _message.TextTrimming = TextTrimming.CharacterEllipsis;
-        var foot = Frame(Pair(Pair(led, _message, "Auto,*"), _modeInfo, "*,Auto"), new(0,1,0,0));
+        var foot = Frame(Pair(Pair(led, _message, "Auto,*"), _modeInfo, "*,Auto"), new(0, 1, 0, 0));
         foot.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.StatusBarBackground);
-        _modeInfo.Margin = new(0,0,14,0);
+        _modeInfo.Margin = new(0, 0, 14, 0);
         return foot;
     }
 
-    private void Report(string message)
+    private void Report(string message, string? solver = null)
     {
         _message.Text = Text(message);
         ToolTip.SetTip(_message, _message.Text);
-        _log.Add($"{DateTime.Now:HH:mm:ss}   {_message.Text}");
+        _log.Add($"{DateTime.Now:HH:mm:ss}   {solver}   {_message.Text}");
         if (_log.Count > 150) _log.RemoveAt(0);
         _messages.Text = string.Join(Environment.NewLine, _log);
     }
+
+    private void UpdateStudioTitle() => Title = string.Format(Text("{0}   —   {1}   —   Optical System Design"),
+        Text(_inGrating ? "光栅设计与仿真" : _scene.Name), Text("微纳光学设计"));
 
     internal void ShowGrating(bool show)
     {
         _inGrating = show;
         _content.Content = show ? _gratingPage : _workspace;
-        Title = string.Format(Text("{0}   —   {1}   —   Optical System Design"),
-            Text(show ? "光栅设计与仿真" : "超表面单元阵列"), Text("微纳光学设计"));
-        _modeInfo.Text = show ? Text("一维二元光栅") :
-            string.Format(Text("FDTD     │     {0}     │     {1}"), Text("单位 nm"), Text("设计预览 · 示例数据"));
-        _message.Text = show ? Text("标量衍射") : Text("就绪");
+        UpdateStudioTitle();
+        _modeInfo.Text = show ? Text("一维二元光栅") : ModeLabel;
+        _message.Text = show ? Text("标量衍射") : Text(_spectrumStatus);
+        ToolTip.SetTip(_message, _message.Text);
         SetToolPage(show ? "分析" : "建模");
     }
 }

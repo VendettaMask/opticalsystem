@@ -16,6 +16,7 @@ public static partial class WorkbenchAnalysisCatalog
         ["Single Ray Trace"] = "单光线追迹",
         ["Non-Sequential Ray Trace"] = "非序列单光线追迹",
         ["Non-Sequential Detector Viewer"] = "探测器查看器",
+        ["Non-Sequential PST Scan"] = "PST 扫描与溯源",
         ["First Order"] = "系统数据摘要",
         ["Seidel Coefficients"] = "赛德尔系数",
         ["Seidel Diagram"] = "赛德尔图",
@@ -165,6 +166,7 @@ public static partial class WorkbenchAnalysisCatalog
     private static readonly IReadOnlyDictionary<string, AnalysisPresentationKind> PresentationKindsByKey =
         new Dictionary<string, AnalysisPresentationKind>(StringComparer.Ordinal)
         {
+            ["Non-Sequential PST Scan"] = AnalysisPresentationKind.NonSequentialPst,
             ["Surface Sag Table"] = AnalysisPresentationKind.SurfaceSagTable,
             ["Surface Sag"] = AnalysisPresentationKind.SurfaceMap,
             ["Surface Curvature"] = AnalysisPresentationKind.SurfaceMap,
@@ -282,7 +284,7 @@ public static partial class WorkbenchAnalysisCatalog
     {
         if (IsRetiredAnalysis(name)) return false;
         var canonical = CanonicalKey(name);
-        var isNonSequential = canonical is "Non-Sequential Ray Trace" or "Non-Sequential Detector Viewer";
+        var isNonSequential = canonical is "Non-Sequential Ray Trace" or "Non-Sequential Detector Viewer" or "Non-Sequential PST Scan";
         return isNonSequential
             ? mode == OpticalWorkbenchMode.NonSequential
             : mode == OpticalWorkbenchMode.Sequential;

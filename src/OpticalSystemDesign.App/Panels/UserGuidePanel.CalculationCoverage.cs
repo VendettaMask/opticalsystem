@@ -8,7 +8,9 @@ public sealed partial class UserGuidePanel
     internal static string? CalculationChapterForAnalysis(string key) => (key switch
     {
         "Single Ray Trace" => "ray-tracing",
-        "Non-Sequential Ray Trace" or "Non-Sequential Detector Viewer" => "non-sequential",
+        "GRIN Profile" => "surface-grin",
+        "Paraxial Gaussian Beam Data" or "Fiber Coupling" => "physical-optics",
+        "Non-Sequential Ray Trace" or "Non-Sequential Detector Viewer" or "Non-Sequential PST Scan" => "non-sequential",
         "First Order" or "Cardinal Points Data" or "Y-Ybar" or "System Data Report" => "paraxial",
         "Seidel Coefficients" or "Seidel Diagram" or "Grid Distortion" or "Field Curvature and Distortion" or
             "Field Curvature" or "Color Focus Shift" or "Lateral Color" or "Axial Aberration" or "Full Field Aberration" => "seidel-field",

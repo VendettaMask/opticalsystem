@@ -1,0 +1,144 @@
+{
+  "RepositoryRoot": "D:\\Projects\\opticalsystem",
+  "SourceCommit": "67e6922aebc7cefa7df7969d6263ddac3098513c",
+  "SourceIncludesUncommittedChanges": true,
+  "SourceFiles": [
+    {
+      "Path": "src/OpticalSystemDesign.Core/NonSequential/NonSequentialPstScan.cs",
+      "Sha256": "1563493e75dee4c3cbc28ce4128133a3ce26fd6b1bd99aa76c9b4c3ae2b6a2c2"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.Core/Analysis/NonSequentialPstScanAnalysis.cs",
+      "Sha256": "9f2588c98f4bbe4935e1028f3681665a13a0d67524455052b27304aecbfaf104"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.Core/Analysis/AnalysisCatalog.cs",
+      "Sha256": "86a3110115145bb6e4d0d45a89e64e53aa6b03a3e43ad0668c86d2b22dce1c37"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.Core/Analysis/AnalysisModels.cs",
+      "Sha256": "d6ef23bdd2058133d4e3dcb4b55208e471ca9d237ffd0d8a565e0cd8421fb7c0"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.Application/Runtime/WorkbenchRuntime.Analysis.cs",
+      "Sha256": "548cd35d9074b851874b70e63b4f0c090a1acdea9e3535b12dbdf091ae2d5f01"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.Application/Runtime/WorkbenchRuntime.Analysis.Parameters.cs",
+      "Sha256": "4f2369042ee0495f1020970e9a0058a7a17cb1d1db6314624c16eb75a59ef42b"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisCatalog.cs",
+      "Sha256": "87be83f66f4d1c05fb562293f601fea49abdafdbec5f9c67a266fd1bea76daf4"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs",
+      "Sha256": "bccae874b09df374590fbcd48b78dbfb8ecc9a4fa871bba64e21af76788b6e2b"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.Application/Contracts/WorkspaceContracts.cs",
+      "Sha256": "724c78f6342d2a117228cc2522b87b4034a1585a2ab39a8f44dc6df3763e8d9f"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.Application/Formatting/AnalysisAxisFormatting.cs",
+      "Sha256": "ae65d7535099033d0d6c4ba19dee528d4464ccd2c091cabc8bc983da996c92b0"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.App/Panels/Analysis/AnalysisPanel.Results.cs",
+      "Sha256": "433e03497b5a33f1d368540c79578e224306b794e5d0df1f8b1be34290115f0c"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.App/Services/UiLocalization.cs",
+      "Sha256": "32bb2f38e718290d04d30975e40e678e898a956c90972f2b93660df40a0dda26"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.App/Services/UiLocalization.Pst.cs",
+      "Sha256": "011778fa9ec60deba65e4eb070f41a91b10fb769b256a216d52a0627853b0a50"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.App/Panels/UserGuidePanel.CalculationCoverage.cs",
+      "Sha256": "c258d81ce7ae57636715136aa301646c1a08dde3c8953007e2ef6ba670aa6e70"
+    },
+    {
+      "Path": "src/OpticalSystemDesign.App/Panels/UserGuidePanel.Computation.cs",
+      "Sha256": "9c0c4a8dd510469a6b445d787abbb8ffcc19446165e75e96ea7f75312e52abc4"
+    },
+    {
+      "Path": "tests/OpticalSystemDesign.Tests/NonSequentialPstTests.cs",
+      "Sha256": "5bac8176a39a16f4fcc655c2737396b72c3c5a12f97493889c4becea188a8a86"
+    },
+    {
+      "Path": "tests/OpticalSystemDesign.Tests/NonSequentialPstPanelTests.cs",
+      "Sha256": "2d753ae90667f85f811f6677ebf729f3e422077b861bec2ef9b1f3166830670b"
+    }
+  ],
+  "TestRuns": [
+    {
+      "File": "nsc-pst-final.trx",
+      "Total": 88,
+      "Passed": 88,
+      "Failed": 0
+    },
+    {
+      "File": "nsc-pst-display.trx",
+      "Total": 11,
+      "Passed": 11,
+      "Failed": 0
+    }
+  ],
+  "LocalRelease": {
+    "Prepared": true,
+    "Verified": true,
+    "BuiltUtc": "2026-12-18T14:36:08.852369Z",
+    "Output": "D:\\Projects\\opticalsystem\\src\\OpticalSystemDesign.App\\bin\\Release\\net10.0",
+    "InputsSha256": "72720df1b00df2ea904244f911d226529d329a1f36e43aa6e2c595a63b538983",
+    "Samples": 95,
+    "Windows": 464,
+    "Launched": false
+  },
+  "Localization": {
+    "Missing": 0,
+    "Errors": 0
+  },
+  "GlobalDocumentation": {
+    "Passed": false,
+    "BrokenLinks": 1,
+    "ExistingGuideRepeatedParagraphGroups": 1
+  },
+  "GlobalEvidenceAliases": {
+    "Passed": false,
+    "BlockedAt": "validation/rechecks/2026-11-21/afocal-riflescope-remaining/geometry/rms-vs-field-data.json",
+    "ChangedByThisTask": false
+  },
+  "NewEvidenceDuplicateGroups": 0,
+  "EvidenceFiles": [
+    {
+      "Path": "dark-en-stability.png",
+      "Sha256": "864de9b0be0907b2400b99d974e82012dc992eea15dc26472ac1a7a11921f4ae"
+    },
+    {
+      "Path": "light-zh-plot.png",
+      "Sha256": "95bf6b85ea6aaa6179ef6468a598a24db90d92e665b17214ea3ea179b33a5343"
+    },
+    {
+      "Path": "nsc-pst-display.trx",
+      "Sha256": "0fc72bd3c6df0fc4d65cfe9aa9eeb39040566e165a69227e5f7b96679b85f7b9"
+    },
+    {
+      "Path": "nsc-pst-final.trx",
+      "Sha256": "df5af5e4d188222235b0452c7d2d18528ddd91cec819f6a6b8d6b940fc73847a"
+    },
+    {
+      "Path": "nsc-pst-regression.trx",
+      "Sha256": "712754850a77acbbe6fcb055fbcc88c3703b77f2258ea64772970e687fa26634"
+    },
+    {
+      "Path": "nsc-pst.trx",
+      "Sha256": "79ea92c9ec637f7e4b8455a019018a2b9ed47c5639782521a3de694e4b7878b6"
+    },
+    {
+      "Path": "pixel-ja-narrow.png",
+      "Sha256": "af6d1bf408232b5df6c081b5d0d3949db576a311f744335902625b8835a75575"
+    }
+  ]
+}

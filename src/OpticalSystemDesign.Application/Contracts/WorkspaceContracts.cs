@@ -324,10 +324,10 @@ public sealed record StandardLensParameters(
     double CenterThicknessMillimeters,
     double SemiDiameterMillimeters,
     string Material,
-    double? FrontClearRadius=null,
-    double? BackClearRadius=null,
-    Core.NonSequential.ToroidalLensFootprint? Toroid=null,
-    Core.NonSequential.FresnelLensProfile? Fresnel=null) : NonSequentialObjectParameters
+    double? FrontClearRadius = null,
+    double? BackClearRadius = null,
+    Core.NonSequential.ToroidalLensFootprint? Toroid = null,
+    Core.NonSequential.FresnelLensProfile? Fresnel = null) : NonSequentialObjectParameters
 {
     public double? BackMechanicalRadius { get; init; }
     public double InnerRadiusMillimeters { get; init; }
@@ -1288,7 +1288,8 @@ public enum AnalysisAxisQuantity
     SurfaceSlope,
     SurfaceCurvature,
     SurfacePhase,
-    PhaseSlope
+    PhaseSlope,
+    IrradianceRatio
 }
 
 public enum AnalysisAxisUnit
@@ -1460,7 +1461,8 @@ public enum AnalysisPresentationKind
     RmsFieldMap,
     SurfaceMap,
     SurfaceSagTable,
-    PolarizationPupil
+    PolarizationPupil,
+    NonSequentialPst
 }
 
 public sealed record InterferogramSummaryDto(
@@ -1796,10 +1798,10 @@ public sealed record SceneRay3Dto(
     IReadOnlyList<SceneRaySegment3Dto> Segments,
     int ConfigurationNumber = 1)
 {
-    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
-    public Guid? NonSequentialSourceObjectId{get;init;}
-    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
-    public long? NonSequentialBranchId{get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Guid? NonSequentialSourceObjectId { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public long? NonSequentialBranchId { get; init; }
 }
 
 public sealed record SceneBounds3Dto(ScenePoint3Dto Minimum, ScenePoint3Dto Maximum);
@@ -1825,10 +1827,10 @@ public sealed record NonSequentialLayoutResultDto(
     bool RaysLoaded,
     string? DatabasePath)
 {
-    public long MatchedBranchCount{get;init;}
-    public int DisplayedBranchCount{get;init;}
-    public int SourceCount{get;init;}
-    public int DisplayedSourceCount{get;init;}
+    public long MatchedBranchCount { get; init; }
+    public int DisplayedBranchCount { get; init; }
+    public int SourceCount { get; init; }
+    public int DisplayedSourceCount { get; init; }
 }
 
 public sealed record SceneConfigurationDto(int Number, int Count, bool IncludesAll = false);

@@ -17,7 +17,7 @@ internal static class NanoInk
         EndPoint = new RelativePoint(across ? 1 : 0, across ? 0 : 1, RelativeUnit.Relative),
         GradientStops = { new GradientStop(Color.Parse(a), 0), new GradientStop(Color.Parse(b), 1) }
     };
-    internal static void Poly(DrawingContext c, IBrush? fill, IPen? edge, params Point[] points)
+    internal static StreamGeometry Poly(DrawingContext c, IBrush? fill, IPen? edge, params Point[] points)
     {
         var path = new StreamGeometry();
         using (var p = path.Open())
@@ -27,6 +27,7 @@ internal static class NanoInk
             p.EndFigure(true);
         }
         c.DrawGeometry(fill, edge, path);
+        return path;
     }
 }
 
