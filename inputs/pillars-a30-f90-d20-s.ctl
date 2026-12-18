@@ -55,7 +55,7 @@
         (for-each (lambda (x) (display ",") (display x))
           (list tb rb (car input-front) (car input-back) fs ta ra (meep-time)))
         (newline)
-        (if (and (< fs 4800)
+        (if (and (< fs 19200)
              (or (< tb 0) (< rb 0) (> (+ tb rb) 1.01) (< (+ tb rb) 0.98)
                  (> (abs (- ta tb)) 0.004) (> (abs (- ra rb)) 0.004)))
             (solve-window (* 2 fs) duration))))))

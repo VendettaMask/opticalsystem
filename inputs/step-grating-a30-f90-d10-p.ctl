@@ -1,5 +1,5 @@
 (set! dimensions 2)
-(set! geometry-lattice (make lattice (size 0.4 2.08 no-size)))
+(set! geometry-lattice (make lattice (size 0.4 3.04 no-size)))
 (set! resolution 100)
 (set! Courant 0.47149516679144476)
 (define-param nm 600)
@@ -7,7 +7,7 @@
 (set! k-point (vector3 (* f0 0.49999999999999994) 0 0))
 (define (phase-at r) (exp (* 0+1i 6.283185307179586 (vector3-dot k-point r))))
 (set! eps-averaging? false)
-(set! pml-layers (list (make pml (direction Y) (thickness 0.16))))
+(set! pml-layers (list (make pml (direction Y) (thickness 0.64))))
 (set! sources (list
 
   (make source (src (make gaussian-src (frequency f0) (width 6) (cutoff 6)))
@@ -56,7 +56,7 @@
         (for-each (lambda (x) (display ",") (display x))
           (list tb rb (car input-front) (car input-back) fs ta ra (meep-time)))
         (newline)
-        (if (and (< fs 4800)
+        (if (and (< fs 19200)
              (or (< tb 0) (< rb 0) (> (+ tb rb) 1.01) (< (+ tb rb) 0.98)
                  (> (abs (- ta tb)) 0.004) (> (abs (- ra rb)) 0.004)))
             (solve-window (* 2 fs) duration))))))
