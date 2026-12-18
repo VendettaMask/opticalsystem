@@ -22,7 +22,7 @@
     (make flux-region (center 0 0 z) (size 0.02 0.02 0) (direction Z)))) wavelengths))
 (define (power f) (car (get-fluxes f)))
 (define (label nm) (string-append "air-" (number->string nm)))
-(define front-air (port 0.53))
+(define front-air (port 0.5325))
 (define back-air (port -0.7375))
 (run-until 35.2)
 (define input-front (map power front-air))
@@ -37,7 +37,7 @@
 (set! geometry (list
   (make block (material mat-Silica) (center 0 0 -0.464999999) (size infinity infinity 0.3))
 ))
-(define front-sample (port 0.53))
+(define front-sample (port 0.5325))
 (define back-sample (port -0.7375))
 (for-each (lambda (nm f) (load-minus-flux (label nm) f)) wavelengths front-sample)
 (run-until 78.5584916)
