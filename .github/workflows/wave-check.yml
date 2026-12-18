@@ -1,4 +1,4 @@
-name: Matched Yee grid - oblique Meep controls
+name: Meep adaptive settling of unresolved oblique powers
 on:
   push:
     branches: ['validation/s4-meep-20261218-01a22251']
@@ -8,11 +8,11 @@ jobs:
   reference:
     name: Reference (${{ matrix.group }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
-        group: [ridge, post, rect, square, disk, film, conical, fine, long, nitride-a, nitride-b, nitride-c, steps-a, steps-b, steps-c]
+        group: [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20, m21, m22, m23, m24, m25, m26, m27, m28]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: oblique-matched-${{ matrix.group }}
+          name: oblique-tail-${{ matrix.group }}
           path: results/
           if-no-files-found: error
           retention-days: 14
