@@ -1,0 +1,36 @@
+name: Compare S4 and Meep reference spectra
+on:
+  push:
+    branches: ['validation/s4-meep-20261218-01a22251']
+permissions:
+  contents: read
+jobs:
+  reference:
+    name: Reference (${{ matrix.group }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [s4, meep, meep-rectangles]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install reference dependencies
+        run: |
+          sudo apt-get update -qq
+          if [[ "${{ matrix.group }}" == s4 ]]; then
+            sudo apt-get install --no-install-recommends -y g++ make liblua5.2-dev liblapack-dev libblas-dev
+          else
+            sudo apt-get install --no-install-recommends -y meep
+          fi
+      - name: Solve reference models
+        run: bash run-reference.sh "${{ matrix.group }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-${{ matrix.group }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 14
