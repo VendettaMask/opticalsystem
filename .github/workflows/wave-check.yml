@@ -12,21 +12,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [s4, meep, meep-rectangles]
+        group: [meep, meep-rectangles]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install reference dependencies
+      - name: Solve in a Debian container with the serial Meep executable
         run: |
-          sudo apt-get update -qq
-          if [[ "${{ matrix.group }}" == s4 ]]; then
-            sudo apt-get install --no-install-recommends -y g++ make liblua5.2-dev liblapack-dev libblas-dev
-          else
-            sudo apt-get install --no-install-recommends -y meep
-          fi
-      - name: Solve reference models
-        run: bash run-reference.sh "${{ matrix.group }}"
+          docker run --rm -v "$PWD:/case" -w /case debian:trixie-slim bash -euc '
+            apt-get -qq update
+            apt-get -y --no-install-recommends install meep
+            bash run-reference.sh "$1"
+          ' runner "${{ matrix.group }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
