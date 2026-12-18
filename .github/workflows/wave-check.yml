@@ -12,12 +12,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [meep, meep-rectangles]
+        group: [s4-strip, meep-fine]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Solve S4 grating controls
+        if: matrix.group == 's4-strip'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y g++ make liblua5.2-dev liblapack-dev libblas-dev
+          bash run-reference.sh s4-strip
       - name: Solve in a Debian container with the serial Meep executable
+        if: matrix.group == 'meep-fine'
         run: |
           docker run --rm -v "$PWD:/case" -w /case debian:bookworm-slim bash -euc '
             apt-get -qq update

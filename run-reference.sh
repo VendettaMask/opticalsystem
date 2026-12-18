@@ -9,22 +9,26 @@ root=$PWD
 mkdir results
 work=$(mktemp -d "$root/work.XXXXXX")
 group=${1:-all}
-case $group in all|s4|meep|meep-rectangles) ;; *) exit 2 ;; esac
-if [[ "$group" == all || "$group" == s4 ]]; then
+case $group in all|s4|s4-strip|meep|meep-rectangles|meep-fine) ;; *) exit 2 ;; esac
+if [[ "$group" == all || "$group" == s4* ]]; then
     echo "$revision" > results/s4-revision.txt
     curl -fsSL --retry 3 "https://codeload.github.com/victorliu/S4/tar.gz/$revision" -o "$work/S4.tar.gz"
     echo "$sha256  $work/S4.tar.gz" | sha256sum -c -
     tar -xzf "$work/S4.tar.gz" --strip-components=1 -C "$work"
     make -C "$work" objdir
     make -C "$work" -j2 build/S4
-    for file in inputs/*.lua; do
+    scripts=(inputs/*.lua)
+    if [[ "$group" == s4-strip ]]; then
+        scripts=(inputs/*-matched.lua inputs/*-n25.lua)
+    fi
+    for file in "${scripts[@]}"; do
         id=$(basename "$file" .lua)
         echo "S4 $id"
         "$work/build/S4" "$file" > "results/$id-S4.csv"
         test "$(wc -l < "results/$id-S4.csv")" = 301
     done
 fi
-[[ "$group" != s4 ]] || exit 0
+[[ "$group" != s4* ]] || exit 0
 meep --version > "results/$group-version.txt" 2>&1
 run_meep() {
     local file=$1 id
@@ -43,6 +47,10 @@ run_meep() {
 }
 export root work
 export -f run_meep
+if [[ "$group" == meep-fine ]]; then
+    printf '%s\n' inputs/*-fine-x.ctl | xargs -n1 -P2 bash -eu -o pipefail -c 'run_meep "$1"' _
+    exit 0
+fi
 if [[ "$group" == meep-rectangles ]]; then
     printf '%s\n' inputs/rectangles-*.ctl | xargs -n1 -P2 bash -eu -o pipefail -c 'run_meep "$1"' _
     exit 0
@@ -50,6 +58,6 @@ fi
 run_meep inputs/plate-x.ctl
 files=(inputs/*.ctl)
 if [[ "$group" == meep ]]; then
-    files=(inputs/{disks,multilayer,nitride-grating,pillars,silica-grating,square-posts,step-grating}-*.ctl)
+    files=(inputs/{disks,multilayer,pillars,square-posts}-x.ctl inputs/{nitride-grating,silica-grating,step-grating}-[xy].ctl)
 fi
 printf '%s\n' "${files[@]}" | grep -v '^inputs/plate-x.ctl$' | xargs -n1 -P2 bash -eu -o pipefail -c 'run_meep "$1"' _
