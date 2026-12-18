@@ -35,7 +35,7 @@ public sealed class NonSequentialGroupGeometry : MixedGroupGeometry
     }
     public CoordinateSystem Exit { get; }
     internal bool HasUniformPlaneInterfaces => Entrance is PlaneGeometry
-        && _document.Objects is [{Parameters: StandardLensParameters { FrontRadiusMillimeters: 0, BackRadiusMillimeters: 0, Fresnel: null, Toroid: null }}]
+        && _document.Objects is [{ Parameters: StandardLensParameters { FrontRadiusMillimeters: 0, BackRadiusMillimeters: 0, Fresnel: null, Toroid: null } }]
         && FrontDiffractions.Values.All(d => d is RuledGratingInteractionModel);
     public override string Kind => "nsc_group";
     public override IReadOnlyList<IMaterial> VolumeMaterials { get; }
@@ -46,7 +46,7 @@ public sealed class NonSequentialGroupGeometry : MixedGroupGeometry
         IGeometry? entrance = null, double backPropagation = 0, double glue = 1e-6, IReadOnlyDictionary<Guid, IInteractionModel>? frontDiffractions = null, bool reverseRays = false)
     {
         if (document.Objects.Any(o => o.Parameters.IdealCoatings is not null || o.Parameters.Grating is not null || o.Parameters is MemsMirrorParameters or LensArrayParameters or BooleanSolidParameters
-            ||o.Parameters is StandardLensParameters l&&(l.InnerRadiusMillimeters>0||l.Behavior!=NonSequentialSurfaceBehavior.Refractive||l.MaterialSourceId.HasValue)))
+            || o.Parameters is StandardLensParameters l && (l.InnerRadiusMillimeters > 0 || l.Behavior != NonSequentialSurfaceBehavior.Refractive || l.MaterialSourceId.HasValue)))
             throw new NotSupportedException("逐面理想膜目前通过纯非序列追迹执行；混合端口传播尚未支持该交互。");
         FrontDiffractions = frontDiffractions?.ToDictionary(p => p.Key, p => p.Value.Clone()) ?? [];
         Entrance = entrance?.Clone() ?? new PlaneGeometry();
@@ -76,8 +76,11 @@ public sealed class NonSequentialGroupGeometry : MixedGroupGeometry
         var frame = port.CoordinateSystem;
         Vector3D World(Vector3D p) => frame.ToGlobalPoint(Exit.ToLocalPoint(p));
         Vector3D Direction(Vector3D p) => frame.ToGlobalDirection(Exit.ToLocalDirection(p));
-        var ray = input with { Origin = Exit.ToGlobalPoint(frame.ToLocalPoint(input.Origin)),
-            Direction = Exit.ToGlobalDirection(frame.ToLocalDirection(input.Direction)) };
+        var ray = input with
+        {
+            Origin = Exit.ToGlobalPoint(frame.ToLocalPoint(input.Origin)),
+            Direction = Exit.ToGlobalDirection(frame.ToLocalDirection(input.Direction))
+        };
         // The sequential gap to the entrance may be virtual (negative thickness).
         // Only propagation after crossing the entrance is a forward nearest-hit search.
         var background = port.MaterialAfter;
@@ -118,20 +121,35 @@ public sealed class NonSequentialGroupGeometry : MixedGroupGeometry
                 // OPTH references the two glue-distance search offsets on opposite
                 // sides of a reversing exit. Geometric length and intercepts stay physical.
                 var referencePath = ReverseRays ? 4 * Glue * background.RefractiveIndex(ray.WavelengthNanometers) : 0;
-                var global = end.Ray with { Origin = World(end.Ray.Origin), Direction = Direction(end.Ray.Direction),
-                    OpticalPathDifference = end.Ray.OpticalPathDifference + referencePath };
-                return end with { Ray = global, Sample = end.Sample with { SurfaceNumber = port.Number, SurfaceLabel = port.Label,
-                    Position = global.Origin, Direction = global.Direction, IncidentDirection = Direction(ray.Direction),
-                    PhaseInclusiveOpticalPathLength = global.OpticalPathDifference,
-                    CompoundInteractions = events?.AsReadOnly(), SegmentLength = end.CumulativePathLength - cumulativePath,
-                    SegmentOpticalPathLength = end.CumulativeOpticalPathLength - cumulativeOpd } };
+                var global = end.Ray with
+                {
+                    Origin = World(end.Ray.Origin),
+                    Direction = Direction(end.Ray.Direction),
+                    OpticalPathDifference = end.Ray.OpticalPathDifference + referencePath
+                };
+                return end with
+                {
+                    Ray = global,
+                    Sample = end.Sample with
+                    {
+                        SurfaceNumber = port.Number,
+                        SurfaceLabel = port.Label,
+                        Position = global.Origin,
+                        Direction = global.Direction,
+                        IncidentDirection = Direction(ray.Direction),
+                        PhaseInclusiveOpticalPathLength = global.OpticalPathDifference,
+                        CompoundInteractions = events?.AsReadOnly(),
+                        SegmentLength = end.CumulativePathLength - cumulativePath,
+                        SegmentOpticalPathLength = end.CumulativeOpticalPathLength - cumulativeOpd
+                    }
+                };
             }
             if (hit is null || i == limit) break;
             var index = _document.IndexOf(hit.ObjectId);
             var item = _document.Objects[index];
             if (hit.UndefinedNormal)
             {
-                events?.Add(new(index,World(hit.Position),Direction(ray.Direction),null));
+                events?.Add(new(index, World(hit.Position), Direction(ray.Direction), null));
                 break;
             }
             var behavior = hit.FacetInteraction switch
@@ -166,8 +184,14 @@ public sealed class NonSequentialGroupGeometry : MixedGroupGeometry
                 surface.Geometry = lens.FrontRadiusMillimeters == 0 ? new PlaneGeometry() : new StandardGeometry(lens.FrontRadiusMillimeters, lens.FrontConic);
                 surface.InteractionModel = diffraction;
                 result = surface.TraceRayState(local, medium, destination, path, opd, ignorePhysicalAperture: true, ignoreMaterialAbsorption: ignoreAbsorption);
-                result = result with { Ray = result.Ray with { Origin = _document.ToWorldPoint(item.Id, result.Ray.Origin),
-                    Direction = _document.ToWorldDirection(item.Id, result.Ray.Direction) } };
+                result = result with
+                {
+                    Ray = result.Ray with
+                    {
+                        Origin = _document.ToWorldPoint(item.Id, result.Ray.Origin),
+                        Direction = _document.ToWorldDirection(item.Id, result.Ray.Direction)
+                    }
+                };
             }
             else result = surface.TraceRayState(ray, medium, destination, path, opd, ignorePhysicalAperture: true, ignoreMaterialAbsorption: ignoreAbsorption);
             events?.Add(new(index, World(result.Ray.Origin), Direction(result.Ray.Direction), result.Sample.InteractionKind));
@@ -179,7 +203,8 @@ public sealed class NonSequentialGroupGeometry : MixedGroupGeometry
             medium = result.OutgoingMaterial;
         }
         return new(input with { Intensity = 0 }, new RayTraceSampleValue(port.Number, port.Label, input.Origin, input.Direction, 0, true,
-            CumulativePathLength: path, CumulativeOpticalPathLength: opd) { CompoundInteractions = events?.AsReadOnly() },
+            CumulativePathLength: path, CumulativeOpticalPathLength: opd)
+        { CompoundInteractions = events?.AsReadOnly() },
             ambient.RefractiveIndex(input.WavelengthNanometers), ambient, null, path, opd, true);
     }
 

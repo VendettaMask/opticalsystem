@@ -63,7 +63,8 @@ public sealed record ZemaxNscImportResult(string FileName, string SourceSha256, 
                 var parent = preview.GetValueOrDefault(o.ReferenceObject);
                 preview.Add(o.Number, mapped with
                 {
-                    Name = $"#{o.Number} {mapped.Name}", Enabled = false,
+                    Name = $"#{o.Number} {mapped.Name}",
+                    Enabled = false,
                     LocalCoordinateSystem = parent is null ? o.GroupPose : mapped.LocalCoordinateSystem,
                     ReferenceObjectId = parent?.Id,
                     ContainingObjectId = preview.GetValueOrDefault(o.InsideObject)?.Id
@@ -79,8 +80,8 @@ public sealed record ZemaxNscImportResult(string FileName, string SourceSha256, 
             {
                 // One invalid emitter or detector must not suppress valid surfaces elsewhere in the group.
                 // Retain the absolute group pose when a reference object has to be omitted.
-                var retained = new Dictionary<Guid,NonSequentialObjectDefinition>();
-                var order = new Dictionary<Guid,int>();
+                var retained = new Dictionary<Guid, NonSequentialObjectDefinition>();
+                var order = new Dictionary<Guid, int>();
                 var valid = new List<NonSequentialObjectDefinition>();
                 var meshById = MappedMeshes.ToDictionary(m => m.Id);
                 foreach (var obj in Objects)
@@ -91,16 +92,16 @@ public sealed record ZemaxNscImportResult(string FileName, string SourceSha256, 
                     {
                         // Dependent geometry cannot be certified in isolation. Keep its actual,
                         // already validated template/parent closure, in original object order.
-                        var required=new HashSet<Guid>();var pending=new Stack<Guid>(Dependencies(standalone));
-                        while(pending.TryPop(out var id))
+                        var required = new HashSet<Guid>(); var pending = new Stack<Guid>(Dependencies(standalone));
+                        while (pending.TryPop(out var id))
                         {
                             ComputationCancellation.ThrowIfCancellationRequested();
-                            if(!required.Add(id))continue;
-                            if(!retained.TryGetValue(id,out var dependency))throw new InvalidDataException("预览几何缺少已验证的依赖对象。");
-                            foreach(var dependencyId in Dependencies(dependency))pending.Push(dependencyId);
+                            if (!required.Add(id)) continue;
+                            if (!retained.TryGetValue(id, out var dependency)) throw new InvalidDataException("预览几何缺少已验证的依赖对象。");
+                            foreach (var dependencyId in Dependencies(dependency)) pending.Push(dependencyId);
                         }
-                        var inputs=required.OrderBy(id=>order[id]).Select(id=>retained[id]).Append(standalone).ToArray();
-                        var assets=inputs.Select(o=>o.Parameters).OfType<MeshObjectParameters>().Select(m=>m.MeshAssetId).Distinct().Select(id=>meshById[id]).ToArray();
+                        var inputs = required.OrderBy(id => order[id]).Select(id => retained[id]).Append(standalone).ToArray();
+                        var assets = inputs.Select(o => o.Parameters).OfType<MeshObjectParameters>().Select(m => m.MeshAssetId).Distinct().Select(id => meshById[id]).ToArray();
                         _ = new NonSequentialDocument(name, ZemaxNonSequentialReader.WithSourceSpectra(waves, inputs),
                             inputs, meshAssets: assets, zemaxSource: source);
                     }
@@ -110,7 +111,7 @@ public sealed record ZemaxNscImportResult(string FileName, string SourceSha256, 
                     if (item.ContainingObjectId is Guid medium && !retained.ContainsKey(medium))
                         item = item with { ContainingObjectId = null };
                     valid.Add(item);
-                    order.Add(item.Id,valid.Count-1);retained.Add(item.Id,item);
+                    order.Add(item.Id, valid.Count - 1); retained.Add(item.Id, item);
                 }
                 if (valid.Count > 0)
                 {
@@ -125,12 +126,12 @@ public sealed record ZemaxNscImportResult(string FileName, string SourceSha256, 
 
                 static IEnumerable<Guid> Dependencies(NonSequentialObjectDefinition item)
                 {
-                    if(item.ReferenceObjectId is {} reference)yield return reference;
-                    if(item.ContainingObjectId is {} containing)yield return containing;
-                    if(item.Parameters is LensArrayParameters array)yield return array.TemplateId;
-                    if(item.Parameters is SweptObjectParameters sweep)yield return sweep.ParentId;
-                    if(item.Parameters is BooleanSolidParameters boolean)foreach(var id in boolean.ParentIds)yield return id;
-                    if(item.Parameters is StandardLensParameters {MaterialSourceId:{} material})yield return material;
+                    if (item.ReferenceObjectId is { } reference) yield return reference;
+                    if (item.ContainingObjectId is { } containing) yield return containing;
+                    if (item.Parameters is LensArrayParameters array) yield return array.TemplateId;
+                    if (item.Parameters is SweptObjectParameters sweep) yield return sweep.ParentId;
+                    if (item.Parameters is BooleanSolidParameters boolean) foreach (var id in boolean.ParentIds) yield return id;
+                    if (item.Parameters is StandardLensParameters { MaterialSourceId: { } material }) yield return material;
                 }
             }
         }
@@ -246,12 +247,12 @@ public static partial class ZemaxNonSequentialReader
             {
                 var sidecar = reference + ".ZMN";
                 if (embeddedAssets?.TryGetValue(sidecar, out var faceMap) == true)
-                    contents.Add(sidecar,faceMap);
-                else if (embeddedAssets is null && FindAsset(assetDirectory,sidecar) is { } mapPath)
+                    contents.Add(sidecar, faceMap);
+                else if (embeddedAssets is null && FindAsset(assetDirectory, sidecar) is { } mapPath)
                 {
-                    var map=BoundedFile.ReadAllBytes(mapPath,Math.Min(remaining,98_304),"STEP surface map");
-                    contents.Add(sidecar,Convert.ToBase64String(map));
-                    remaining-=map.Length;
+                    var map = BoundedFile.ReadAllBytes(mapPath, Math.Min(remaining, 98_304), "STEP surface map");
+                    contents.Add(sidecar, Convert.ToBase64String(map));
+                    remaining -= map.Length;
                 }
             }
             if (embeddedAssets?.TryGetValue(reference, out var encoded) == true)
@@ -285,10 +286,16 @@ public static partial class ZemaxNonSequentialReader
             MapImportanceTargets(objects, records, issues);
         // Sources with no auxiliary object records also use the file's phase
         // convention, including phases subsequently edited in the workbench.
-        for (var i=0;i<objects.Count;i++)
-            if (objects[i].MappedObject is { Parameters:SourceParameters source } mappedSource)
-                objects[i]=objects[i] with { MappedObject=mappedSource with { Parameters=source with
-                    { Physics=(source.Physics??new()) with { PositiveTimePhaseConvention=true } } } };
+        for (var i = 0; i < objects.Count; i++)
+            if (objects[i].MappedObject is { Parameters: SourceParameters source } mappedSource)
+                objects[i] = objects[i] with
+                {
+                    MappedObject = mappedSource with
+                    {
+                        Parameters = source with
+                        { Physics = (source.Physics ?? new()) with { PositiveTimePhaseConvention = true } }
+                    }
+                };
         foreach (var asset in refs.Where(a => !a.Exists)) issues.Add(new(0, null, "MissingAsset", $"缺少外部资产：{asset.Reference}"));
         NonSequentialDocument? document = null;
         // Validate the complete mapped definition even when another record is unsupported.
@@ -313,7 +320,7 @@ public static partial class ZemaxNonSequentialReader
                     MaximumSegmentsPerRay: Integer(execution.Values[1]), MinimumRelativeIntensity: Number(execution.Values[3]),
                     SplitFresnelRays: execution.Values[7] == "1", UsePolarization: execution.Values[9] == "1",
                     MaximumIntersectionsPerRay: Integer(execution.Values[0]))
-                    { UseUnpolarizedFresnel = false, ApplyBulkAbsorption = execution.Values[9] == "1", TraceSurfaceScattering = execution.Values[8] == "1" };
+                { UseUnpolarizedFresnel = false, ApplyBulkAbsorption = execution.Values[9] == "1", TraceSurfaceScattering = execution.Values[8] == "1" };
                 var analysisRays = mapped.Select(o => o.Parameters).OfType<SourceParameters>()
                     .Sum(s => (long)s.AnalysisRayCount * (s is SourceFileParameters file ? checked(file.Columns * file.Rows)
                         : (s as SourceEllipseParameters)?.HexagonalArray?.Count ?? 1));
@@ -343,7 +350,8 @@ public static partial class ZemaxNonSequentialReader
             { issues.Add(new(0, null, "SceneValidation", e.Message)); }
         }
         return new(fileName, Convert.ToHexString(SHA256.HashData(originalBytes)), Convert.ToBase64String(originalBytes), mode,
-            Array.AsReadOnly(records.ToArray()), Array.AsReadOnly(objects.ToArray()), refs.AsReadOnly(), Array.AsReadOnly(issues.ToArray()), document) { MappedMeshes = meshAssets.AsReadOnly(), AssetContents = contents };
+            Array.AsReadOnly(records.ToArray()), Array.AsReadOnly(objects.ToArray()), refs.AsReadOnly(), Array.AsReadOnly(issues.ToArray()), document)
+        { MappedMeshes = meshAssets.AsReadOnly(), AssetContents = contents };
 
         void Finish()
         {
@@ -459,9 +467,15 @@ public static partial class ZemaxNonSequentialReader
                 if (material is not ("" or "ABSORB")) throw new InvalidDataException("反射式探测器材料尚未映射。");
                 if (P(17, 0) != Math.Truncate(P(17, 0))) throw new InvalidDataException("探测器镜像模式须为整数。");
                 parameters = new DetectorRectangleParameters(2 * P(1), 2 * P(2), I(3), I(4), P(10, 0) != 0, material == "ABSORB")
-                { PolarizationComponent = I(16, 0), PsfWavelengthNumber = I(11, 0), Mirroring = (NonSequentialDetectorMirroring)I(17, 0),
-                    AngularXMinDegrees = P(12, -90), AngularXMaxDegrees = P(13, 90),
-                    AngularYMinDegrees = P(14, -90), AngularYMaxDegrees = P(15, 90) };
+                {
+                    PolarizationComponent = I(16, 0),
+                    PsfWavelengthNumber = I(11, 0),
+                    Mirroring = (NonSequentialDetectorMirroring)I(17, 0),
+                    AngularXMinDegrees = P(12, -90),
+                    AngularXMaxDegrees = P(13, 90),
+                    AngularYMinDegrees = P(14, -90),
+                    AngularYMaxDegrees = P(15, 90)
+                };
                 break;
             default:
                 issues.Add(new(rows[0].Line, number, "ObjectType", $"尚未支持对象类型 {type}；保留全部记录，禁止替代几何。")); return null;

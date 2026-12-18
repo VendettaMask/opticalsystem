@@ -1,8 +1,8 @@
 using System.Text.Json;
 using OpticalSystemDesign.Application.Services;
-using OpticalSystemDesign.Core.NonSequential;
-using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core;
+using OpticalSystemDesign.Core.FileIO;
+using OpticalSystemDesign.Core.NonSequential;
 using D = OpticalSystemDesign.Application.Contracts;
 
 namespace OpticalSystemDesign.Tests;
@@ -21,16 +21,19 @@ public sealed class NonSequentialFastOutputTests
         var doc = ZemaxNonSequentialReader.Read(Example(Bulk)).OpenDocument();
         var source = doc.Objects[0];
         var point = (SourcePointParameters)source.Parameters;
-        doc.Replace(source.Id, source with { Parameters = point with
+        doc.Replace(source.Id, source with
         {
-            ConeHalfAngleDegrees = 17,
-            Physics = (point.Physics ?? new()) with { UseSobolSampling = sobol }
-        } });
+            Parameters = point with
+            {
+                ConeHalfAngleDegrees = 17,
+                Physics = (point.Physics ?? new()) with { UseSobolSampling = sobol }
+            }
+        });
         doc.TraceSettings = doc.TraceSettings with { TraceSurfaceScattering = scatter, CoherentDetection = true };
         var tracer = new NonSequentialDocumentTracer();
         var mat = Optic.CreateBlank().Materials;
         var request = new NonSequentialDocumentTraceRequest(RandomSeed: 31, RayCountOverride: 2111, MaximumRetainedBranches: 3000)
-            { MaximumLaunchWorkers = 1 };
+        { MaximumLaunchWorkers = 1 };
         var serial = tracer.Trace(doc, mat, request);
         var batched = tracer.Trace(doc, mat, request with { MaximumLaunchWorkers = 4 });
         Assert.Equal(2111, serial.Branches.Count);

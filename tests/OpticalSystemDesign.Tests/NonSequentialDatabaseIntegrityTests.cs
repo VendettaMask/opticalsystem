@@ -120,7 +120,7 @@ public sealed class NonSequentialDatabaseIntegrityTests
             var request = new Dto.NonSequentialTraceRunRequestDto(RandomSeed: 19, PathFilterExpression: filter);
             await app.NonSequentialAnalysis.TraceAsync(request);
             await app.NonSequentialAnalysis.TraceAsync(request with
-                { Command = Dto.NonSequentialTraceCommand.TraceOnly, RayDatabasePath = path });
+            { Command = Dto.NonSequentialTraceCommand.TraceOnly, RayDatabasePath = path });
             before = Assert.IsType<Dto.NonSequentialTraceSessionDto>(app.NonSequentialAnalysis.GetCurrentSession());
         }
 
@@ -159,7 +159,7 @@ public sealed class NonSequentialDatabaseIntegrityTests
         await Open(app, files.Path("base.staropt"), scene);
         var changed = scene.Clone();
         changed.Replace(source.Id, source with
-            { Parameters = ((SourceRayParameters)source.Parameters) with { PowerWatts = .25 } });
+        { Parameters = ((SourceRayParameters)source.Parameters) with { PowerWatts = .25 } });
         await Open(other, files.Path("other.staropt"), changed);
         var path = files.Path("first.starrdb");
         var replacement = files.Path("replacement.starrdb");

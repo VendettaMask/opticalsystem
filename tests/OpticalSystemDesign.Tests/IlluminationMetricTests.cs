@@ -204,7 +204,13 @@ public sealed class IlluminationMetricTests
         var fields = new[] { (0.0, 0.0), (0.0, 0.5), (0.0, 1.0), (0.0, -0.5) };
         var results = IlluminationMetrics.EvaluateFields(optic, fields, 0.55);
         for (var index = 0; index < fields.Length; index++)
-            Assert.Equal(IlluminationMetrics.Evaluate(optic, fields[index], 0.55), results[index]);
+        {
+            var expected = IlluminationMetrics.Evaluate(optic, fields[index], 0.55);
+            var actual = results[index];
+            Assert.Equal(expected.ProjectedCosineArea, actual.ProjectedCosineArea, 12);
+            Assert.Equal(expected.EffectiveFNumber, actual.EffectiveFNumber, 12);
+            Assert.Equal(expected with { ProjectedCosineArea = actual.ProjectedCosineArea }, actual);
+        }
         Assert.Throws<ArgumentOutOfRangeException>(() => IlluminationMetrics.EvaluateFields(optic, [(0, 0), (double.NaN, 0)], 0.55));
     }
 

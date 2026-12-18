@@ -13,22 +13,22 @@ public sealed class AngularRegistrationBoundaryTests
         var map = new (double X, double Y)[h, w];
         var source = new double[h + 2, w + 2];
         for (int r = 0; r < h; r++)
-        for (int c = 0; c < w; c++)
-        {
-            map[r, c] = ((1 + stretch) * (2d * c / (w - 1) - 1), (1 + stretch) * (2d * r / (h - 1) - 1));
-            source[r + 1, c + 1] = 1 + w * r + c;
-        }
+            for (int c = 0; c < w; c++)
+            {
+                map[r, c] = ((1 + stretch) * (2d * c / (w - 1) - 1), (1 + stretch) * (2d * r / (h - 1) - 1));
+                source[r + 1, c + 1] = 1 + w * r + c;
+            }
 
         var image = ImageSimulationEngine.WarpImage(source, map, true, window, true, new double[,] { { .04 } });
         int row = (int)Math.Round((h - 1) * .5 + 1.55 / stretch);
         foreach (int r in new[] { row, h - 1 - row })
-        for (int i = 13; i <= 16; i++)
-        {
-            int c = w - 1 - i;
-            int sx = c + (int)Math.Round((c - (w - 1) * .5) * stretch);
-            int sy = r + (int)Math.Round((r - (h - 1) * .5) * stretch);
-            Assert.Equal(source[1 + sy, 1 + sx], image[r, c], 9);
-        }
+            for (int i = 13; i <= 16; i++)
+            {
+                int c = w - 1 - i;
+                int sx = c + (int)Math.Round((c - (w - 1) * .5) * stretch);
+                int sy = r + (int)Math.Round((r - (h - 1) * .5) * stretch);
+                Assert.Equal(source[1 + sy, 1 + sx], image[r, c], 9);
+            }
     }
 
     [Theory]

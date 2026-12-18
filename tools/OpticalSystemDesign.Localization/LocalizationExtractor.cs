@@ -13,8 +13,18 @@ public static class LocalizationExtractor
     private static readonly HashSet<string> Properties = ["Text", "Content", "Header", "Title", "PlaceholderText", "Watermark"];
     private static readonly Dictionary<string, int[]> Calls = new(StringComparer.Ordinal)
     {
-        ["Text"] = [0], ["Format"] = [0], ["Template"] = [0], ["SetDefaultText"] = [1], ["SetTip"] = [1], ["SetName"] = [1], ["SetHelpText"] = [1],
-        ["RibbonButton"] = [2], ["RibbonTab"] = [0], ["RibbonGroup"] = [0], ["Register"] = [1, 2], ["BindMenuItem"] = [1]
+        ["Text"] = [0],
+        ["Format"] = [0],
+        ["Template"] = [0],
+        ["SetDefaultText"] = [1],
+        ["SetTip"] = [1],
+        ["SetName"] = [1],
+        ["SetHelpText"] = [1],
+        ["RibbonButton"] = [2],
+        ["RibbonTab"] = [0],
+        ["RibbonGroup"] = [0],
+        ["Register"] = [1, 2],
+        ["BindMenuItem"] = [1]
     };
 
     public static IReadOnlyList<UiOccurrence> Extract(string source, string path)

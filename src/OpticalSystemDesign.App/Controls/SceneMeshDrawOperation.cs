@@ -62,8 +62,13 @@ internal sealed class SceneMeshDrawOperation(SceneMesh mesh, SceneMeshFrame fram
         foreach (var line in mesh.Lines)
         {
             var color = ToColor(line.Color);
-            using var pen = new SKPaint { Color = new SKColor(color.R, color.G, color.B, (byte)(color.A * opacity)),
-                IsAntialias = true, Style = SKPaintStyle.Stroke, StrokeWidth = line.Width };
+            using var pen = new SKPaint
+            {
+                Color = new SKColor(color.R, color.G, color.B, (byte)(color.A * opacity)),
+                IsAntialias = true,
+                Style = SKPaintStyle.Stroke,
+                StrokeWidth = line.Width
+            };
             using var dash = line.Dashed ? SKPathEffect.CreateDash([3f, 3f], 0) : null;
             pen.PathEffect = dash;
             void Line(Point a, Point b) => canvas.DrawLine((float)a.X, (float)a.Y, (float)b.X, (float)b.Y, pen);

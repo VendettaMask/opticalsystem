@@ -60,10 +60,15 @@ public sealed class GrinProfileAnalysis(Optic optic, GrinProfileSettings? settin
                 .Where(v => v.Item1 != s.Axis).Select(v => $"{v.Item1} = {N(v.Item2)} mm"));
             var metadata = new Dictionary<string, object>
             {
-                ["SurfaceIndex"] = s.SurfaceIndex, ["WavelengthNumber"] = s.WavelengthNumber,
-                ["WavelengthNanometers"] = wave.Nanometers, ["Axis"] = s.Axis.ToString(), ["Samples"] = s.Samples,
-                ["FixedCoordinates"] = fixedCoordinates, ["Material"] = material.Name,
-                ["Minimum"] = points.Min(p => p.Y), ["Maximum"] = points.Max(p => p.Y)
+                ["SurfaceIndex"] = s.SurfaceIndex,
+                ["WavelengthNumber"] = s.WavelengthNumber,
+                ["WavelengthNanometers"] = wave.Nanometers,
+                ["Axis"] = s.Axis.ToString(),
+                ["Samples"] = s.Samples,
+                ["FixedCoordinates"] = fixedCoordinates,
+                ["Material"] = material.Name,
+                ["Minimum"] = points.Min(p => p.Y),
+                ["Maximum"] = points.Max(p => p.Y)
             };
             var series = new AnalysisSeries(s.Axis.ToString(), "折射率", points,
                 XQuantity: AnalysisAxisQuantity.Coordinate, XUnit: AnalysisAxisUnit.Millimeter,

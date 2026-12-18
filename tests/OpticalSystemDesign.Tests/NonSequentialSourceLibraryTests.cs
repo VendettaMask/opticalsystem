@@ -7,9 +7,9 @@ using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using OpticalSystemDesign.App.Panels;
-using RayFile = OpticalSystemDesign.Core.NonSequential.RayFileData;
 using Info = OpticalSystemDesign.Application.Services.NonSequentialRaySourceInfo;
 using Library = OpticalSystemDesign.Application.Services.NonSequentialSourceLibrary;
+using RayFile = OpticalSystemDesign.Core.NonSequential.RayFileData;
 
 namespace OpticalSystemDesign.Tests;
 

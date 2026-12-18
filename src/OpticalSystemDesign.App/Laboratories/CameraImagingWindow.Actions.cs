@@ -195,6 +195,8 @@ public sealed partial class CameraImagingWindow
         UpdateSceneEdgeControls();
         UpdateSceneBatchControls();
         _activity.IsVisible = _busy || _sfrBusy || SceneImagingBusy;
+        if (_activity.IsVisible && _activity.Kind != OperationStatusKind.Running) _activity.Start("", null);
+        else if (!_activity.IsVisible) _activity.MarkIdle("");
         RefreshCameraStageNames();
     }
     private double V(string key) => ValidNumber(_numbers[key], IntegerNumber(key))

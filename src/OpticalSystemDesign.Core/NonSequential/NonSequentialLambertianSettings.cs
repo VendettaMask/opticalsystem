@@ -44,7 +44,7 @@ public sealed class NonSequentialLambertianSettings
         if (!PhysicalFaceNumbers)
         {
             if (settings.TraceSurfaceScattering && Faces.Any(f => f.Fraction > 0))
-            throw new NotSupportedException("该对象的逐面朗伯散射尚未接入当前交互；关闭表面散射时可保留其设置并追迹。");
+                throw new NotSupportedException("该对象的逐面朗伯散射尚未接入当前交互；关闭表面散射时可保留其设置并追迹。");
             return;
         }
         bool ValidFace(int face) => item.Parameters switch

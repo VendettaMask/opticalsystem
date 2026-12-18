@@ -35,8 +35,12 @@ public sealed partial class NonSequentialDocumentTracer
         foreach (var mode in children)
         {
             var direction = mode.Direction;
-            var ray = state.Ray with { Origin = hit.WorldPoint + direction * OriginOffset,
-                Direction = direction, Intensity = state.Ray.Intensity * mode.Fraction };
+            var ray = state.Ray with
+            {
+                Origin = hit.WorldPoint + direction * OriginOffset,
+                Direction = direction,
+                Intensity = state.Ray.Intensity * mode.Fraction
+            };
             var inside = new HashSet<Guid>(state.InsideObjects);
             CrystalVolume? crystal = null;
             if (mode.Reflected)

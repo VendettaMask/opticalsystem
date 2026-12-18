@@ -36,9 +36,18 @@ public sealed class SeparatedConfigurationLayoutTests
             await app.Documents.OpenAsync(Path.Combine(ProductDependencyArchitectureTests.RepositoryRoot(),
                 "src/OpticalSystemDesign.App/Assets/SequentialExamples/Zoom systems/Mirror zoom.zmx"));
             var revision = app.Events.Revision;
-            var initial = new Dictionary<string, string> { ["FirstSurface"] = "2", ["LastSurface"] = "7",
-                ["RayCount"] = "13", ["FieldNumber"] = "0", ["WavelengthNumber"] = "1", ["RayPattern"] = "YFan",
-                ["ColorMode"] = "Field", ["ViewPreset"] = "Front", ["ConfigurationArrangement"] = "Rows" };
+            var initial = new Dictionary<string, string>
+            {
+                ["FirstSurface"] = "2",
+                ["LastSurface"] = "7",
+                ["RayCount"] = "13",
+                ["FieldNumber"] = "0",
+                ["WavelengthNumber"] = "1",
+                ["RayPattern"] = "YFan",
+                ["ColorMode"] = "Field",
+                ["ViewPreset"] = "Front",
+                ["ConfigurationArrangement"] = "Rows"
+            };
             using var viewer = new ViewerPanel(app.Visualization, app.Events, new SurfaceSelectionService(),
                 SceneDimension.ThreeDimensional, layoutSettings: initial);
             var window = new Window { Width = 1100, Height = 1000, Content = viewer };

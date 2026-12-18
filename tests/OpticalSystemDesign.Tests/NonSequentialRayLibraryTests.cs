@@ -13,8 +13,8 @@ using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Services;
-using RayFile = OpticalSystemDesign.Core.NonSequential.RayFileData;
 using Info = OpticalSystemDesign.Application.Services.NonSequentialRaySourceInfo;
+using RayFile = OpticalSystemDesign.Core.NonSequential.RayFileData;
 
 namespace OpticalSystemDesign.Tests;
 
@@ -43,9 +43,12 @@ public sealed class NonSequentialRayLibraryTests
         const double sum = .5120501 + 1 + .005749999;
         Assert.Equal(.5120501 / sum, xy.X, 10);
         Assert.Equal(1 / sum, xy.Y, 10);
-        var entries = Info.FromDocument(doc with { Objects = [
+        var entries = Info.FromDocument(doc with
+        {
+            Objects = [
             row with { Parameters = source }, row with { Id = Guid.NewGuid(), Parameters = source with { Columns = 1, WavelengthNumber = 2 } },
-            row with { Id = Guid.NewGuid(), Parameters = source with { PowerWatts = 99 }, Enabled = false }] });
+            row with { Id = Guid.NewGuid(), Parameters = source with { PowerWatts = 99 }, Enabled = false }]
+        });
         Assert.Equal(6, entries[0].Watts);
         Assert.Equal(2d / 3, entries[0].Bands[0].RelativePower, 10);
         Assert.Null((single with { Bands = [new(1100, 1)] }).Chromaticity());
@@ -160,8 +163,12 @@ public sealed class NonSequentialRayLibraryTests
                     service.UpdateObject(NonSequentialOrganizationTests.Update(r) with
                     {
                         Name = "LED " + wave + " nm",
-                        Parameters = p with { Data = new RayFile($"source-{wave}.dat", p.Data.ContentBase64),
-                            WavelengthNumber = i + 1, PowerWatts = 1 + i * .3 }
+                        Parameters = p with
+                        {
+                            Data = new RayFile($"source-{wave}.dat", p.Data.ContentBase64),
+                            WavelengthNumber = i + 1,
+                            PowerWatts = 1 + i * .3
+                        }
                     });
                 }
                 Tick(library);

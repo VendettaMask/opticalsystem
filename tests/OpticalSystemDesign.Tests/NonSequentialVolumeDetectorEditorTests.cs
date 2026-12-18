@@ -33,7 +33,7 @@ public sealed class NonSequentialVolumeDetectorEditorTests
             LocalCoordinateSystem = new(new(0, 0, -1)),
             Parameters = new StandardLensParameters(0, 0, 0, 0, 2, .9, "SCHOTT:BK7")
         };
-        var doc = new NonSequentialDocument("volume", [new("green",550,1,true)], [source, detector, lens],
+        var doc = new NonSequentialDocument("volume", [new("green", 550, 1, true)], [source, detector, lens],
             traceSettings: new(SplitFresnelRays: false) { UseUnpolarizedFresnel = false });
         var path = files.Path("layers.staropt");
         await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()], 0, NonSequentialDocument: doc), path);
@@ -77,7 +77,7 @@ public sealed class NonSequentialVolumeDetectorEditorTests
                 }
                 void Apply(int n, string field, string value)
                 {
-                    editor.SelectObjects([app.NonSequential.GetDocument().Objects[n-1].Id]);
+                    editor.SelectObjects([app.NonSequential.GetDocument().Objects[n - 1].Id]);
                     Tick();
                     editor.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-" + field).Text = value;
                     editor.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply")

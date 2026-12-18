@@ -47,7 +47,7 @@ internal sealed class DiodeSampler(SourceDiodeParameters source)
         x += source.Astigmatism > 0 ? source.Astigmatism * tx : _positionX.Next(random);
         if (source.Astigmatism == 0) y += _positionY.Next(random);
         var direction = new Vector3D(tx, ty, 1);
-        return (new(x,y,0), direction / direction.Length);
+        return (new(x, y, 0), direction / direction.Length);
     }
 
     // Rejection sampling with a piecewise constant envelope. Both the interval

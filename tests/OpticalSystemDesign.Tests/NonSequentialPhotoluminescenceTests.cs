@@ -22,9 +22,9 @@ public sealed class NonSequentialPhotoluminescenceTests
     public void ExtinctionAndQuantumYieldAreIndependentPhysicalInputs()
     {
         var photo = new NonSequentialPhotoluminescence(
-            [new(400,1),new(450,1),new(500,.5),new(600,0),new(650,0)],
-            [new(420,0),new(480,1),new(520,2),new(550,1),new(650,0)],
-            [new(0,.7)], 1e5, 450, 3.1e17);
+            [new(400, 1), new(450, 1), new(500, .5), new(600, 0), new(650, 0)],
+            [new(420, 0), new(480, 1), new(520, 2), new(550, 1), new(650, 0)],
+            [new(0, .7)], 1e5, 450, 3.1e17);
         Assert.Equal(.08436717746169854, photo.MeanFreePath(450), 14);
         Assert.Equal(2 * photo.MeanFreePath(450), photo.MeanFreePath(500));
         Assert.True(double.IsPositiveInfinity(photo.MeanFreePath(700)));
@@ -35,7 +35,7 @@ public sealed class NonSequentialPhotoluminescenceTests
             Assert.True(output > 500 && output <= 650);
             Assert.Equal(.7 * 500, fraction * output, 11);
         }
-        Assert.Equal((650d,0d), photo.Emit(650, random));
+        Assert.Equal((650d, 0d), photo.Emit(650, random));
         Assert.Throws<InvalidDataException>(() => photo.WithMedium(1e5, 625, 1e18));
     }
 
@@ -53,15 +53,15 @@ public sealed class NonSequentialPhotoluminescenceTests
         Assert.Equal(200, photo.Absorption.Count);
         Assert.Equal(1000, photo.Emission.Count);
         Assert.Equal(1, Assert.Single(photo.QuantumYield).Value);
-        Assert.Equal(new NonSequentialLambertianFace(1,1,1), Assert.Single(material.LambertianSettings!.Faces));
+        Assert.Equal(new NonSequentialLambertianFace(1, 1, 1), Assert.Single(material.LambertianSettings!.Faces));
         var detector = Assert.IsType<DetectorRectangleParameters>(doc.Objects[4].Parameters);
-        Assert.Equal(new NonSequentialSpectralRecording(10,450,650), detector.SpectralRecording);
+        Assert.Equal(new NonSequentialSpectralRecording(10, 450, 650), detector.SpectralRecording);
         var file = Assert.IsType<SourceFileParameters>(doc.Objects[0].Parameters);
         Assert.Equal(2500000, file.Rows * file.Columns * file.AnalysisRayCount);
         // A deterministic transport control. The full native array is run in the separate evidence probe.
         var emitter = doc.Objects[0];
         doc.Replace(emitter.Id, emitter with { Parameters = file with { Columns = 1, Rows = 1, AnalysisRayCount = 1024 } });
-        var result = new NonSequentialDocumentTracer().Trace(doc,Optic.CreateBlank().Materials,new(OutputMode:NonSequentialTraceOutputMode.SummaryOnly));
+        var result = new NonSequentialDocumentTracer().Trace(doc, Optic.CreateBlank().Materials, new(OutputMode: NonSequentialTraceOutputMode.SummaryOnly));
         var frame = Assert.Single(result.Detectors);
         Assert.True(frame.ContinuousTristimulus?.Sum() > 0);
         var rgb = NonSequentialColorimetry.DetectorRgb(frame, doc);
@@ -75,14 +75,14 @@ public sealed class NonSequentialPhotoluminescenceTests
     }
 
     [Theory]
-    [InlineData("_sample_3.ZES","missing-spectral-file.ZES")]
-    [InlineData("0 0 1 1.000000000000E+05","0 1 1 1.000000000000E+05")]
-    [InlineData("40 1 10 0.4500 0.6500 0 0","40 1 10 0.4500 0.6500 1 0")]
+    [InlineData("_sample_3.ZES", "missing-spectral-file.ZES")]
+    [InlineData("0 0 1 1.000000000000E+05", "0 1 1 1.000000000000E+05")]
+    [InlineData("40 1 10 0.4500 0.6500 0 0", "40 1 10 0.4500 0.6500 1 0")]
     public void UnsupportedSpectralSettingsRemainBlocking(string before, string after)
     {
         var text = File.ReadAllText(White);
         Assert.Contains(before, text);
-        Assert.False(ZemaxNonSequentialReader.Parse(text.Replace(before,after),assetDirectory:Root).CanApply);
+        Assert.False(ZemaxNonSequentialReader.Parse(text.Replace(before, after), assetDirectory: Root).CanApply);
     }
 
     [Fact]
@@ -94,7 +94,7 @@ public sealed class NonSequentialPhotoluminescenceTests
             using var files = new CameraSensorFileTests.TemporaryFiles();
             using var app = WorkbenchApplication.Create();
             app.Modes.SwitchTo(Dto.OpticalWorkbenchMode.NonSequential);
-            using var editor = new NonSequentialObjectEditorPanel(app.NonSequential,app.Events);
+            using var editor = new NonSequentialObjectEditorPanel(app.NonSequential, app.Events);
             var window = new Window { Width = 1400, Height = 1500, Content = editor };
             try
             {
@@ -115,7 +115,7 @@ public sealed class NonSequentialPhotoluminescenceTests
                 Apply();
                 var saved = files.Path("photons.staropt");
                 await app.Documents.SaveAsync(saved);
-                NonSequentialGaussianScatteringTests.RejectDowngrade(saved,85);
+                NonSequentialGaussianScatteringTests.RejectDowngrade(saved, 85);
                 await app.Documents.OpenAsync(saved);
                 var reopened = app.NonSequential.GetDocument().Objects;
                 Assert.Equal(1.55e17, Density());
@@ -124,11 +124,11 @@ public sealed class NonSequentialPhotoluminescenceTests
                 Assert.Equal(5, scene.ThreeDimensional!.Surfaces.Count);
             }
             finally { window.Close(); }
-            double Density()=>app.NonSequential.GetDocument().Objects[2].Parameters.BulkScatter!.Photoluminescence!.DensityPerCubicCentimeter;
-            void Tick(){Dispatcher.UIThread.RunJobs();window.UpdateLayout();AvaloniaHeadlessPlatform.ForceRenderTimerTick();}
-            void Select(Guid id){editor.SelectObjects([id]);Tick();foreach(var e in editor.OpenPropertyControls().OfType<Expander>())e.IsExpanded=true;Tick();}
-            TextBox Field(string key)=>editor.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+key);
-            void Apply(){editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick();}
-        },CancellationToken.None);
+            double Density() => app.NonSequential.GetDocument().Objects[2].Parameters.BulkScatter!.Photoluminescence!.DensityPerCubicCentimeter;
+            void Tick() { Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+            void Select(Guid id) { editor.SelectObjects([id]); Tick(); foreach (var e in editor.OpenPropertyControls().OfType<Expander>()) e.IsExpanded = true; Tick(); }
+            TextBox Field(string key) => editor.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-" + key);
+            void Apply() { editor.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(); }
+        }, CancellationToken.None);
     }
 }

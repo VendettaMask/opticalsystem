@@ -449,9 +449,12 @@ public sealed class FourierResultValidationAnalysis : BaseAnalysis
                     continue;
                 }
                 var error = previous is null ? ((double Rms, double Max)?)null : Difference(previous, projected);
-                var completedStep = new FourierValidationStep(n, resolved, error?.Rms, error?.Max) { UsesDensePhysicalPupil = densePhysicalPupil,
+                var completedStep = new FourierValidationStep(n, resolved, error?.Rms, error?.Max)
+                {
+                    UsesDensePhysicalPupil = densePhysicalPupil,
                     UsesPhysicalPsfWindow = physicalPsfWindow,
-                    MaximumPupilPhaseStepWaves = phase.Count > 0 ? phase.Max(p => p.MaximumStepWaves) : null };
+                    MaximumPupilPhaseStepWaves = phase.Count > 0 ? phase.Max(p => p.MaximumStepWaves) : null
+                };
                 steps.Add(completedStep);
                 (options.TrialCompleted ?? FourierValidationOptions.TrialObservation.Value)?.Invoke(completedStep, projected, phase.ToArray());
                 if (previousResolved && resolved && error is { } delta && Accept(delta))

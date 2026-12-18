@@ -105,8 +105,9 @@ internal sealed class HybridCandidateRefiner
         var population = new double[populationSize][];
         var scores = new double[populationSize];
         population[0] = parentVector;
-        scores[0] = CandidateObjective.Score(specification, parent.Evaluation, parent.Violations);
-        var evaluations = 0;
+        scores[0] = CandidateObjective.Evaluate(parameterization, specification, parentVector,
+            rayDensity: 4, cancellationToken);
+        var evaluations = 1;
 
         for (var index = 1; index < populationSize && CanSpendSearch(1); index++)
         {
@@ -115,7 +116,7 @@ internal sealed class HybridCandidateRefiner
                 parameterization,
                 specification,
                 population[index],
-                rayDensity: 2,
+                rayDensity: 4,
                 cancellationToken);
             evaluations++;
         }
@@ -157,7 +158,7 @@ internal sealed class HybridCandidateRefiner
                     parameterization,
                     specification,
                     trial,
-                    rayDensity: 2,
+                    rayDensity: 4,
                     cancellationToken);
                 evaluations++;
                 if (trialScore < scores[targetIndex])
@@ -202,7 +203,7 @@ internal sealed class HybridCandidateRefiner
                     parameterization,
                     specification,
                     perturbed,
-                    rayDensity: 2,
+                    rayDensity: 4,
                     cancellationToken);
                 evaluations++;
                 jacobian[parameterIndex] = actualStep == 0
@@ -225,7 +226,7 @@ internal sealed class HybridCandidateRefiner
                 parameterization,
                 specification,
                 trial,
-                rayDensity: 2,
+                rayDensity: 4,
                 cancellationToken);
             evaluations++;
             usedDampedLeastSquares = true;
@@ -270,7 +271,7 @@ internal sealed class HybridCandidateRefiner
             parent.FlatRootOptic,
             finalOptic,
             lineage,
-            "flat-to-usable-hybrid/v3",
+            "flat-to-usable-hybrid/v4",
             rayDensity: 4,
             allowLabAccepted: true);
         evaluations++;

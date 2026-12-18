@@ -72,7 +72,7 @@ public sealed class NonSequentialImportanceTests
         var config = mirror.Parameters.ImportanceSampling!;
         var edit = new NonSequentialImportanceSampling(true, config.Targets.Select(t => t with { Radius = .9 * t.Radius }).ToArray());
         app.NonSequential.UpdateObject(NonSequentialOrganizationTests.Update(mirror) with
-            { Parameters = mirror.Parameters with { ImportanceSampling = edit } });
+        { Parameters = mirror.Parameters with { ImportanceSampling = edit } });
         Assert.True(app.Documents.Undo());
         Assert.Equal(config.Targets[0], app.NonSequential.GetDocument().Objects[1].Parameters.ImportanceSampling!.Targets[0]);
         Assert.True(app.Documents.Redo());

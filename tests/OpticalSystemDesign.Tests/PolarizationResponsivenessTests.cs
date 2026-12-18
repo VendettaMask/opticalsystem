@@ -39,10 +39,18 @@ public sealed class PolarizationResponsivenessTests
             Assert.Equal(AnalysisOutcome.Success, result.View.Outcome);
             Assert.Equal(197, result.View.Table!.Rows.Count);
             Assert.Contains(progress.Updates, u => u.Value.Stage == AnalysisComputationStage.Polarization && u.Value.Completed == u.Value.Total && u.Value.Total > 0);
-            reports.Add(new { CatalogInitializationMs = catalogInitializationMs, SettingsMs = settingsMs, SubmissionMs = submissionMs, CalculationMs = calculationMs,
-                LocalizationMs = localizationMs, ReportLength = result.View.ReportText.Length,
-                TotalMs = timer.Elapsed.TotalMilliseconds, Settings = settings,
-                Progress = progress.Updates.Select(u => new { u.Milliseconds, u.Value }).ToArray() });
+            reports.Add(new
+            {
+                CatalogInitializationMs = catalogInitializationMs,
+                SettingsMs = settingsMs,
+                SubmissionMs = submissionMs,
+                CalculationMs = calculationMs,
+                LocalizationMs = localizationMs,
+                ReportLength = result.View.ReportText.Length,
+                TotalMs = timer.Elapsed.TotalMilliseconds,
+                Settings = settings,
+                Progress = progress.Updates.Select(u => new { u.Milliseconds, u.Value }).ToArray()
+            });
         }
         var directory = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_POLARIZATION_PERF_DIR");
         if (directory is not null)

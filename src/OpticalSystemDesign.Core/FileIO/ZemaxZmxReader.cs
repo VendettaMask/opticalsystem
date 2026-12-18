@@ -182,7 +182,9 @@ internal static partial class ZemaxZmxReader
         var optic = new Optic(document.ConfigurationText("LTTL", 0, configurationIndex) ?? document.Name);
         optic.LensLengthUnit = document.LengthScaleToMillimeters switch
         {
-            1000 => LensLengthUnit.Meter, 10 => LensLengthUnit.Centimeter, 25.4 => LensLengthUnit.Inch,
+            1000 => LensLengthUnit.Meter,
+            10 => LensLengthUnit.Centimeter,
+            25.4 => LensLengthUnit.Inch,
             _ => LensLengthUnit.Millimeter
         };
         optic.SystemNotes = document.Notes.ToString().TrimEnd();
@@ -1538,7 +1540,7 @@ internal static partial class ZemaxZmxReader
             // A referenced coordinate break is transparent at its transformed plane.
             var referencePlane = source.RetainReferencePlane;
             var geometry = source.NativePortScene is { } scene
-                ? new NonSequentialGroupGeometry(scene, PortFrame(source), scene.Objects.Select(o => ResolveGlass(optic,NonSequential.NonSequentialDocumentTracer.SolidMaterial(o),glassCatalogs)).ToArray(),
+                ? new NonSequentialGroupGeometry(scene, PortFrame(source), scene.Objects.Select(o => ResolveGlass(optic, NonSequential.NonSequentialDocumentTracer.SolidMaterial(o), glassCatalogs)).ToArray(),
                     double.IsFinite(source.Radius) ? new StandardGeometry(source.Radius, source.Conic) : new PlaneGeometry(),
                     source.Parameter(8) * source.LengthScaleToMillimeters, source.PortGlue, source.FrontDiffractions, source.Parameter(7) == 1)
                 : source.HasPolygonGroup
@@ -1778,7 +1780,7 @@ internal static partial class ZemaxZmxReader
             "FZERNSAG" => CreateFringeSagGeometry(surface),
             "CHEBYSHV" => CreateChebyshevSagGeometry(surface),
             "GRINSUR1" when surface.Parameter(3) == 0 => CreateGradient1Geometry(surface, radius),
-            "GRINSUR8" when SupportsGradium(surface) => radius==0 ? new PlaneGeometry() : new StandardGeometry(radius,surface.Conic),
+            "GRINSUR8" when SupportsGradium(surface) => radius == 0 ? new PlaneGeometry() : new StandardGeometry(radius, surface.Conic),
             "GRINSUR9" when IsSupportedGradient9(surface) => CreateGradient9Geometry(surface, radius),
             "USERSURF" when surface.TypeArguments.Equals("US_MEMS.DLL", StringComparison.OrdinalIgnoreCase) => CreateMirrorArrayGeometry(surface),
             _ => CreateOpaqueZemaxGeometry(surface)
@@ -1886,14 +1888,14 @@ internal static partial class ZemaxZmxReader
     }
 
     private static bool SupportsGradium(ZemaxSurface source) =>
-        GradiumProfile.HasStock(source.Material) && source.Parameter(0)>0
-        && source.Parameter(7) is 0 or 1 or 2 or 3 && source.Parameters.All(p=>p.Key is >= -1 and <= 2 or 7 || p.Value==0);
+        GradiumProfile.HasStock(source.Material) && source.Parameter(0) > 0
+        && source.Parameter(7) is 0 or 1 or 2 or 3 && source.Parameters.All(p => p.Key is >= -1 and <= 2 or 7 || p.Value == 0);
 
     private static GradientIndexMaterial CreateGradiumMaterial(ZemaxSurface source)
     {
-        var profile=GradiumProfile.FromStock(source.Material,source.Parameter(1),source.Parameter(7));
-        var options=new GradientIndexIntegrationOptions(MaximumStep:source.Parameter(0));
-        return new GradientIndexMaterial(source.Material,profile,options.MaximumStep*options.MaximumAttempts,options);
+        var profile = GradiumProfile.FromStock(source.Material, source.Parameter(1), source.Parameter(7));
+        var options = new GradientIndexIntegrationOptions(MaximumStep: source.Parameter(0));
+        return new GradientIndexMaterial(source.Material, profile, options.MaximumStep * options.MaximumAttempts, options);
     }
 
     private static GradientIndexMaterial CreateGradient1Material(ZemaxSurface surface)
@@ -2572,15 +2574,15 @@ internal static partial class ZemaxZmxReader
     }
 
     internal static double MillimetersPerUnit(string unit) => unit switch
-        {
-            "MM" or "MILLIMETER" or "MILLIMETERS" => 1.0,
-            "CM" or "CENTIMETER" or "CENTIMETERS" => 10.0,
-            "M" or "METER" or "METERS" => 1000.0,
-            "IN" or "INCH" or "INCHES" => 25.4,
-            "UM" or "MICRON" or "MICRONS" or "MICROMETER" or "MICROMETERS" => 0.001,
-            "NM" or "NANOMETER" or "NANOMETERS" => 0.000001,
-            _ => throw new InvalidDataException($"Zemax UNIT '{unit}' is not supported.")
-        };
+    {
+        "MM" or "MILLIMETER" or "MILLIMETERS" => 1.0,
+        "CM" or "CENTIMETER" or "CENTIMETERS" => 10.0,
+        "M" or "METER" or "METERS" => 1000.0,
+        "IN" or "INCH" or "INCHES" => 25.4,
+        "UM" or "MICRON" or "MICRONS" or "MICROMETER" or "MICROMETERS" => 0.001,
+        "NM" or "NANOMETER" or "NANOMETERS" => 0.000001,
+        _ => throw new InvalidDataException($"Zemax UNIT '{unit}' is not supported.")
+    };
 
     private static void ReadFNumber(ZemaxDocument document, IReadOnlyList<string> tokens)
     {
@@ -2706,7 +2708,7 @@ internal static partial class ZemaxZmxReader
         var material = NormalizeMaterial(surface.Material);
         if (surface.AirPressureAtmospheres != 1 && material.Equals("Air", StringComparison.OrdinalIgnoreCase))
             return new AirMaterial(surface.AirPressureAtmospheres);
-        return ResolveGlass(optic,material,glassCatalogs);
+        return ResolveGlass(optic, material, glassCatalogs);
     }
 
     private static IMaterial ResolveGlass(Optic optic, string material, IReadOnlyList<string> glassCatalogs)
@@ -3112,7 +3114,7 @@ internal static partial class ZemaxZmxReader
 
         public NonSequential.NonSequentialDocument? NativePortScene { get; set; }
         public Dictionary<Guid, Interactions.IInteractionModel> FrontDiffractions { get; set; } = [];
-        public Dictionary<int, Dictionary<Guid,int>> PortOrders { get; } = [];
+        public Dictionary<int, Dictionary<Guid, int>> PortOrders { get; } = [];
         public double PortGlue { get; set; } = 1e-6;
         public string? PortLimitation { get; set; }
         public List<PolygonObject> PolygonObjects { get; init; } = [];

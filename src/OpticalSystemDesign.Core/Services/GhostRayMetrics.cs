@@ -57,15 +57,24 @@ public static class GhostRayMetrics
                 : index + 1 < path.Length ? source[path[index + 1].Index].CoordinateSystem.Origin.Z - original.CoordinateSystem.Origin.Z : 0;
             copies[index] = surface;
         }
-        var ghost = new Optic("Double-reflection path") { FieldDefinition = optic.FieldDefinition,
-            RayAimingEnabled = optic.RayAimingEnabled, ObjectSpaceTelecentric = optic.ObjectSpaceTelecentric,
-            Apodization = optic.Apodization?.Clone() };
+        var ghost = new Optic("Double-reflection path")
+        {
+            FieldDefinition = optic.FieldDefinition,
+            RayAimingEnabled = optic.RayAimingEnabled,
+            ObjectSpaceTelecentric = optic.ObjectSpaceTelecentric,
+            Apodization = optic.Apodization?.Clone()
+        };
         ghost.Aperture.Value = optic.Aperture.Value;
         foreach (var field in optic.Fields) ghost.Fields.Add(new FieldPoint
         {
-            X = field.X, Y = field.Y, Weight = field.Weight, VignetteDecenterX = field.VignetteDecenterX,
-            VignetteDecenterY = field.VignetteDecenterY, VignetteFactorX = field.VignetteFactorX,
-            VignetteFactorY = field.VignetteFactorY, VignetteAngleDegrees = field.VignetteAngleDegrees
+            X = field.X,
+            Y = field.Y,
+            Weight = field.Weight,
+            VignetteDecenterX = field.VignetteDecenterX,
+            VignetteDecenterY = field.VignetteDecenterY,
+            VignetteFactorX = field.VignetteFactorX,
+            VignetteFactorY = field.VignetteFactorY,
+            VignetteAngleDegrees = field.VignetteAngleDegrees
         });
         foreach (var wave in optic.Wavelengths) ghost.Wavelengths.Add(new Wavelength
         { Nanometers = wave.Nanometers, Weight = wave.Weight, IsPrimary = wave.IsPrimary });

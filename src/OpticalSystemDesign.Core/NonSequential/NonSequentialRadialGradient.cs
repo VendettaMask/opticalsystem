@@ -8,8 +8,11 @@ public sealed record NonSequentialRadialGradient(
 {
     internal void Validate(NonSequentialObjectDefinition item, BoxParameters box)
     {
-        if (box is not { Behavior: NonSequentialSurfaceBehavior.Refractive, Grating: null, Waveplate: null,
-                Slide: null, GaussianScattering: null, AbgScattering: null, LambertianSettings: null }
+        if (box is not
+            {
+                Behavior: NonSequentialSurfaceBehavior.Refractive, Grating: null, Waveplate: null,
+                Slide: null, GaussianScattering: null, AbgScattering: null, LambertianSettings: null
+            }
             || !string.Equals(box.Material, "Air", StringComparison.OrdinalIgnoreCase)
             || box.IdealCoatings?.Faces.Any(f => f.FaceNumber is < 1 or > 3) == true
             || item.ContainingObjectId is not null || item.SurfaceBsdf is not null)
@@ -19,8 +22,11 @@ public sealed record NonSequentialRadialGradient(
 
     internal void Validate(NonSequentialObjectDefinition item, MeshObjectParameters mesh, NonSequentialMeshAsset asset)
     {
-        if (mesh is not { Behavior: NonSequentialSurfaceBehavior.Refractive, TwoSided: true, Grating: null, Waveplate: null,
-            Slide: null, BulkScatter: null, GaussianScattering: null, AbgScattering: null, LambertianSettings: null }
+        if (mesh is not
+            {
+                Behavior: NonSequentialSurfaceBehavior.Refractive, TwoSided: true, Grating: null, Waveplate: null,
+                Slide: null, BulkScatter: null, GaussianScattering: null, AbgScattering: null, LambertianSettings: null
+            }
             || !string.Equals(mesh.Material, "Air", StringComparison.OrdinalIgnoreCase)
             || item.ContainingObjectId is not null || item.SurfaceBsdf is not null)
             throw new NotSupportedException("梯度多面体需要独立的双面折射体。");
@@ -29,16 +35,19 @@ public sealed record NonSequentialRadialGradient(
             _ = NonSequentialGradientPolyhedra.Get(asset);
             // A GRIN1 POB describes phase index, including positive sub-unity
             // values at a corner. Never clamp its law or change Snell's ratio.
-            ValidateRadius(asset.GetGeometry().Vertices.Max(p => double.Hypot(p.X,p.Y)), polygon: true);
+            ValidateRadius(asset.GetGeometry().Vertices.Max(p => double.Hypot(p.X, p.Y)), polygon: true);
         }
     }
 
     internal void Validate(NonSequentialObjectDefinition item, StandardLensParameters lens)
     {
-        if (lens is not { FrontRadiusMillimeters: 0, BackRadiusMillimeters: 0, FrontConic: 0, BackConic: 0,
-            InnerRadiusMillimeters: 0, Fresnel: null, Toroid: null, MaterialSourceId: null,
-            Behavior: NonSequentialSurfaceBehavior.Refractive, Grating: null, Waveplate: null,
-            Slide: null, BulkScatter: null, AbgScattering: null, LambertianSettings: null }
+        if (lens is not
+            {
+                FrontRadiusMillimeters: 0, BackRadiusMillimeters: 0, FrontConic: 0, BackConic: 0,
+                InnerRadiusMillimeters: 0, Fresnel: null, Toroid: null, MaterialSourceId: null,
+                Behavior: NonSequentialSurfaceBehavior.Refractive, Grating: null, Waveplate: null,
+                Slide: null, BulkScatter: null, AbgScattering: null, LambertianSettings: null
+            }
             || !lens.CylinderBlockFaceNumbers && (lens.IdealCoatings is not null || lens.GaussianScattering is not null)
             || lens.IdealCoatings?.Faces.Any(f => f.FaceNumber is < 1 or > 3) == true
             || !string.Equals(lens.Material, "Air", StringComparison.OrdinalIgnoreCase)

@@ -135,6 +135,91 @@ public sealed class NanoObliqueFdtdTests
         }
     }
 
+    // Fixed-angle p/s averages from independent Meep run 50322488718.
+    // Keep the same Yee interface positions, material poles and time windows.
+    [Theory]
+    [InlineData("step-grating", 200, 450, .49769128, .50230909)]
+    [InlineData("nitride-grating", 1200, 550, .50828784, .49166484)]
+    public void PatternedLayersMatchObliqueReferencePowers(string model, int fs, int nm, double t, double r)
+    {
+        var scene = MicroOpticsExamples.Structures().Single(m => m.Id == model).Scene with
+        {
+            MeshStep = 20,
+            AutoMesh = false,
+            TimeWindowFs = fs,
+            IncidenceDegrees = 30,
+            AzimuthDegrees = 90
+        };
+        var sample = NanoSpectrumSolver.Calculate(scene, NanoSolver.Fdtd)[nm - NanoSpectrumSolver.FirstNm];
+        Assert.True(sample.Resolved);
+        Assert.InRange(Math.Abs(sample.Transmission - t), 0, .01);
+        Assert.InRange(Math.Abs(sample.Reflection - r), 0, .01);
+    }
+
+    [Fact]
+    public void ObliqueShortPulseResolvesTheCutoffWithoutOpeningAGrazingOrder()
+    {
+        var scene = MicroOpticsExamples.Structures().Single(m => m.Id == "step-grating").Scene with
+        {
+            Solver = NanoSolver.Fdtd,
+            MeshStep = 20,
+            AutoMesh = false,
+            TimeWindowFs = 200,
+            IncidenceDegrees = 30,
+            AzimuthDegrees = 90
+        };
+        var spectrum = NanoSpectrumSolver.Calculate(scene);
+        foreach (int nm in new[] { 600, 650, 700, 750 })
+        {
+            var point = spectrum[nm - NanoSpectrumSolver.FirstNm];
+            Assert.True(point.Resolved, $"{nm} nm");
+            Assert.InRange(Math.Abs(point.PowerBalance), 0, .003);
+            var order = Assert.Single(point.Orders);
+            Assert.Equal((0, 0), (order.M, order.N));
+            Assert.Equal(point.Transmission, order.Transmission, 10);
+            Assert.Equal(point.Reflection, order.Reflection, 10);
+        }
+        // Independent Meep 50329960674. Use a non-threshold wavelength
+        // for the magnitude comparison: 600 nm is very PML-sensitive.
+        var above = spectrum[650 - NanoSpectrumSolver.FirstNm];
+        Assert.InRange(Math.Abs(above.Transmission - .668184), 0, .005);
+        Assert.InRange(Math.Abs(above.Reflection - .331833), 0, .005);
+    }
+
+    [Fact]
+    public void SwappingBothLateralAxesPreservesConicalGratingPowers()
+    {
+        var scene = MicroOpticsExamples.Structures().Single(m => m.Id == "nitride-grating").Scene with
+        {
+            MeshStep = 20,
+            AutoMesh = false,
+            TimeWindowFs = 200,
+            IncidenceDegrees = 25,
+            AzimuthDegrees = 53
+        };
+        var ridge = Assert.Single(scene.Structures);
+        var swapped = scene with
+        {
+            AzimuthDegrees = 90 - scene.AzimuthDegrees,
+            Structures = [ridge with
+            {
+                PitchX = ridge.PitchY, PitchY = ridge.PitchX,
+                Width = ridge.Length, Length = ridge.Width,
+                CountX = ridge.CountY, CountY = ridge.CountX
+            }]
+        };
+        var a = NanoSpectrumSolver.Calculate(scene, NanoSolver.Fdtd);
+        var b = NanoSpectrumSolver.Calculate(swapped, NanoSolver.Fdtd);
+        Assert.True(a[50].Resolved);
+        Assert.InRange(Math.Abs(a[50].Transmission - .51122266), 0, .015);
+        foreach (var (x, y) in a.Zip(b))
+        {
+            Assert.Equal(x.Resolved, y.Resolved);
+            Assert.InRange(Math.Abs(x.Transmission - y.Transmission), 0, 1e-9);
+            Assert.InRange(Math.Abs(x.Reflection - y.Reflection), 0, 1e-9);
+        }
+    }
+
     private sealed class StopAtFirstStep(CancellationTokenSource cancellation) : IProgress<NanoProgress>
     {
         public void Report(NanoProgress value) => cancellation.Cancel();

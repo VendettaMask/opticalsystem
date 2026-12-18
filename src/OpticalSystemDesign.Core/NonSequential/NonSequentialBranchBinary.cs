@@ -141,7 +141,9 @@ internal static class NonSequentialBranchBinary
             var group = Group(reader);
             double? phaseWave = reader.ReadByte() switch
             {
-                0 => null, 1 => reader.ReadDouble(), _ => throw new InvalidDataException("无效的相位波长标记。")
+                0 => null,
+                1 => reader.ReadDouble(),
+                _ => throw new InvalidDataException("无效的相位波长标记。")
             };
             field = new(new(a, b, group) { PhaseWavelengthNanometers = phaseWave }, reader.ReadDouble(), reader.ReadDouble());
         }
@@ -151,7 +153,9 @@ internal static class NonSequentialBranchBinary
             ? new(Finite(reader), Finite(reader), Finite(reader)) : null;
         return new(id, obj, face, start, end, outgoing, normal, wave, intensity, length, path, opticalPath, interaction)
         {
-            IncidentField = field, GeometricPhase = scalar, DetectorHit = local,
+            IncidentField = field,
+            GeometricPhase = scalar,
+            DetectorHit = local,
             VolumeEntryPowerWatts = (flags & Extra.Entry) != 0 ? Finite(reader) : null,
             VolumeArrivalPowerWatts = (flags & Extra.Arrival) != 0 ? Finite(reader) : null
         };

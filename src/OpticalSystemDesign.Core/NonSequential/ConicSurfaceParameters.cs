@@ -18,15 +18,15 @@ public sealed record ConicSurfaceParameters(
         vertices is null ? null : Array.AsReadOnly(vertices.ToArray());
 
     [JsonIgnore] internal RotationalSurfaceEquation Geometry => new() { Kind = 1, Radius = Radius, Conic = Conic };
-    [JsonIgnore] internal double EdgeSag => FarRim ? 2*Radius/(1+Conic) - Geometry.Sag(OuterX,0) : Geometry.Sag(Math.Max(OuterX, OuterY), 0);
-    [JsonIgnore] internal double Equator => Math.Abs(Radius)/Math.Sqrt(1+Conic);
+    [JsonIgnore] internal double EdgeSag => FarRim ? 2 * Radius / (1 + Conic) - Geometry.Sag(OuterX, 0) : Geometry.Sag(Math.Max(OuterX, OuterY), 0);
+    [JsonIgnore] internal double Equator => Math.Abs(Radius) / Math.Sqrt(1 + Conic);
 
     internal void Validate()
     {
         if (!double.IsFinite(Radius) || !double.IsFinite(Conic) || !double.IsFinite(OuterX) || !double.IsFinite(OuterY)
             || !double.IsFinite(InnerX) || !double.IsFinite(InnerY) || OuterX <= 0 || OuterY <= 0
             || InnerX < 0 || InnerY < 0 || InnerX >= OuterX || InnerY >= OuterY || (InnerX == 0) != (InnerY == 0)
-            || FarRim && (Radius==0 || Conic<=-1 || OuterX!=OuterY || Polygon!=null || OuterX>Equator)
+            || FarRim && (Radius == 0 || Conic <= -1 || OuterX != OuterY || Polygon != null || OuterX > Equator)
             || !Enum.IsDefined(Behavior) || !double.IsFinite(EdgeSag))
             throw new InvalidDataException("曲面口径或曲率无效。");
         if (Polygon is { } p && (p.Count is < 3 or > 256 || InnerX != 0 || p.Any(v => v is null ||
@@ -38,14 +38,14 @@ public sealed record ConicSurfaceParameters(
 
     internal bool Includes(double x, double y)
     {
-        if (Ellipse(x,y,OuterX,OuterY) > 1 + 1e-12 || InnerX > 0 && Ellipse(x,y,InnerX,InnerY) < 1) return false;
+        if (Ellipse(x, y, OuterX, OuterY) > 1 + 1e-12 || InnerX > 0 && Ellipse(x, y, InnerX, InnerY) < 1) return false;
         if (Polygon is not { } p) return true;
         var inside = false;
         var previous = p[^1];
         foreach (var current in p)
         {
             if ((current.Y > y) != (previous.Y > y) &&
-                x < current.X + (y-current.Y) * (previous.X-current.X) / (previous.Y-current.Y))
+                x < current.X + (y - current.Y) * (previous.X - current.X) / (previous.Y - current.Y))
                 inside = !inside;
             previous = current;
         }

@@ -9,8 +9,11 @@ public sealed class PhysicalOpticsAnalysis(Optic optic, PhysicalOpticsSettings? 
     {
         var result = PhysicalOpticsPropagationEngine.Compute(Optic, settings ?? new());
         var points = Enumerable.Range(0, result.Sampling).SelectMany(row => Enumerable.Range(0, result.Sampling)
-            .Select(column => { var field = result.Field(row, column); return new AnalysisPoint(result.Coordinate(column),
-                result.Coordinate(row), Value: field.Magnitude * field.Magnitude); })).ToArray();
+            .Select(column =>
+            {
+                var field = result.Field(row, column); return new AnalysisPoint(result.Coordinate(column),
+                result.Coordinate(row), Value: field.Magnitude * field.Magnitude);
+            })).ToArray();
         var series = new AnalysisSeries("X (mm)", "Y (mm)", points, AnalysisSeriesKind.Heatmap,
             ValueLabel: "辐照度 (W/mm²)", ValueMinimum: 0,
             XQuantity: AnalysisAxisQuantity.Coordinate, XUnit: AnalysisAxisUnit.Millimeter,
@@ -19,10 +22,13 @@ public sealed class PhysicalOpticsAnalysis(Optic optic, PhysicalOpticsSettings? 
         var m = result.Metrics;
         var values = new Dictionary<string, object>
         {
-            ["功率 (W)"] = m.TotalPowerWatts, ["系统效率"] = result.SystemEfficiency,
+            ["功率 (W)"] = m.TotalPowerWatts,
+            ["系统效率"] = result.SystemEfficiency,
             ["峰值辐照度 (W/mm²)"] = m.PeakIrradianceWattsPerSquareMillimeter,
-            ["质心 X (mm)"] = m.CentroidXMillimeters, ["质心 Y (mm)"] = m.CentroidYMillimeters,
-            ["二阶矩半宽 X (mm)"] = m.WidthXMillimeters, ["二阶矩半宽 Y (mm)"] = m.WidthYMillimeters
+            ["质心 X (mm)"] = m.CentroidXMillimeters,
+            ["质心 Y (mm)"] = m.CentroidYMillimeters,
+            ["二阶矩半宽 X (mm)"] = m.WidthXMillimeters,
+            ["二阶矩半宽 Y (mm)"] = m.WidthYMillimeters
         };
         if (result.Settings.Receiver is not null)
         {

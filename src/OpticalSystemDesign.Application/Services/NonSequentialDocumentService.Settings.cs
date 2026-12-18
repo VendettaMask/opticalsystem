@@ -21,7 +21,7 @@ internal sealed partial class NonSequentialDocumentService
             document.TraceSettings = new CoreSettings(s.LayoutRaysPerSource, s.AnalysisRaysPerSource,
                 s.MaximumTotalSourceRays, s.MaximumSegmentsPerRay, s.MaximumActiveBranches,
                 s.MinimumRelativeIntensity, s.RandomSeed, s.SplitFresnelRays, s.UsePolarization, s.CoherentDetection, s.MaximumIntersectionsPerRay ?? document.TraceSettings.MaximumIntersectionsPerRay)
-                { ApplyBulkAbsorption = s.ApplyBulkAbsorption, UseUnpolarizedFresnel = s.UseUnpolarizedFresnel, TraceSurfaceScattering = s.TraceSurfaceScattering };
+            { ApplyBulkAbsorption = s.ApplyBulkAbsorption, UseUnpolarizedFresnel = s.UseUnpolarizedFresnel, TraceSurfaceScattering = s.TraceSurfaceScattering };
             document.ReplaceWavelengths(settings.Wavelengths.Select(w => new CoreWavelength(w.Label, w.Nanometers, w.Weight, w.IsPrimary)));
             ValidateMaterials(document);
             Runtime.ReplaceNonSequentialDocument(document, "已应用非序列场景设置。");

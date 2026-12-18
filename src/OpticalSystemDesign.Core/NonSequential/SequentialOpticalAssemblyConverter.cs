@@ -13,11 +13,11 @@ public static class SequentialOpticalAssemblyConverter
     public static NonSequentialDocument Convert(Optic optic, NonSequentialTraceSettings? settings = null)
         => ConvertCore(optic, settings, null);
 
-    public static NonSequentialDocument ConvertMounted(Optic optic, IReadOnlyDictionary<int,double> flatLandStarts)
+    public static NonSequentialDocument ConvertMounted(Optic optic, IReadOnlyDictionary<int, double> flatLandStarts)
         => ConvertCore(optic, null, flatLandStarts);
 
     private static NonSequentialDocument ConvertCore(Optic optic, NonSequentialTraceSettings? settings,
-        IReadOnlyDictionary<int,double>? flatLandStarts)
+        IReadOnlyDictionary<int, double>? flatLandStarts)
     {
         ArgumentNullException.ThrowIfNull(optic);
         if (optic.Aperture.Kind == ApertureKind.ObjectConeAngle)

@@ -49,7 +49,7 @@ public sealed class InitialSearchStrategyTests
     }
 
     [Fact]
-    public void CoreQuickUnitsMatchCoefficientConversionAndAspheresReturnNoScore()
+    public void CoreQuickUnitsMatchCoefficientConversionForSpheresAndConics()
     {
         var plan = AutonomousDesignExamples.ThreeElement();
         var topology = plan.Seeds[0]; var first = topology.Elements[0];
@@ -67,8 +67,11 @@ public sealed class InitialSearchStrategyTests
         Assert.Equal(coefficients.ToArray().Length, q.CoefficientsInWaves.Length);
         Assert.Equal(q.CoefficientsInWaves.Max(Math.Abs), q.Score);
         optic.SurfaceGroup.Items[source.Elements[0].FrontIndex].Geometry = new StandardGeometry(.02, -.5);
-        var unsupported = SeidelQuickEvaluator.Evaluate(optic, wavelength);
-        Assert.False(unsupported.Supported); Assert.Null(unsupported.Score); Assert.Null(unsupported.CoefficientsInWaves);
+        var conic = SeidelQuickEvaluator.Evaluate(optic, wavelength);
+        Assert.True(conic.Supported);
+        var conicCoefficients = SeidelMetrics.Calculate(optic, wavelength).Total;
+        Assert.Equal(conicCoefficients.Spherical / (8 * wavelength / 1000), conic.CoefficientsInWaves![0], 10);
+        Assert.Equal(conic.CoefficientsInWaves.Max(Math.Abs), conic.Score);
         Assert.Throws<ArgumentOutOfRangeException>(() => SeidelQuickEvaluator.Evaluate(optic, double.NaN));
     }
 

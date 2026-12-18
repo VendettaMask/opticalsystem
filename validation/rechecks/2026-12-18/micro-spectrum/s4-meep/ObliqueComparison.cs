@@ -3,7 +3,7 @@ using OpticalSystemDesign.MicroOptics;
 
 static partial class ObliqueCheck
 {
-    static void CompareAngles(Case[] cases, bool partialResults)
+    static void CompareAngles(Case[] cases, bool partialResults, bool matched = false)
     {
         string[] runs = ["ref-50316615879", "ref-50317167608"];
         var results = new List<string> {
@@ -20,12 +20,13 @@ static partial class ObliqueCheck
             bool longer = scene.TimeWindowFs > 200;
             bool duplicate = longer || scene.MeshStep == 10;
             var id = c.Id;
-            var root = runs[longer ? 1 : 0];
+            var root = matched ? "ref-50322488718" : runs[longer ? 1 : 0];
             if (partialResults && !File.Exists($"{root}/{id}-p-600.csv")) continue;
             string name = scene.Name.Split('·')[0].Trim();
             names.Add(id, $"{name}　θ {scene.IncidenceDegrees}° φ {scene.AzimuthDegrees}°　{scene.MeshStep} nm · {scene.TimeWindowFs} fs");
             foreach (string reference in new[] { "S4", "Meep", "Meep-YZ" })
             {
+                if (matched && reference != "Meep") continue;
                 bool s4 = reference == "S4";
                 bool planar = reference == "Meep-YZ";
                 if (planar && !(scene.MaxFourierOrder == 25 && scene.IncidenceDegrees == 30 &&
@@ -109,6 +110,7 @@ static partial class ObliqueCheck
             .Replace("Meep · 固定角度", "Meep · 三维")
             .Replace("if(groups[id][ref])s.value=ref;draw()", "if(groups[id][ref])s.value=ref;else if(groups[id]['Meep-YZ'])s.value='Meep-YZ';draw()")
             .Replace("__DATA__", JsonSerializer.Serialize(data));
+        if (matched) html = PairWithBaseline(html, results);
         File.WriteAllText($"{folder}/spectra.html", html);
         Console.WriteLine($"{summary.Count-1} comparisons, {results.Count-1} sample pairs");
     }

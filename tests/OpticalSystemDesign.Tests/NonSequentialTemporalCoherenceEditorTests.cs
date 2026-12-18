@@ -27,7 +27,7 @@ public sealed class NonSequentialTemporalCoherenceEditorTests
             ThemeApplicationService.Apply(Avalonia.Application.Current!, theme); UiLocalization.Apply(language);
             using var app = WorkbenchApplication.Create(); var id = app.NonSequential.AddObject(Dto.NonSequentialObjectKind.SourceRay);
             using var panel = new NonSequentialObjectEditorPanel(app.NonSequential, app.Events);
-            var window = new Window { Width=1400, Height=900, Content=panel };
+            var window = new Window { Width = 1400, Height = 900, Content = panel };
             try
             {
                 window.Show(); Tick(); panel.SelectObjects([id]); Tick();

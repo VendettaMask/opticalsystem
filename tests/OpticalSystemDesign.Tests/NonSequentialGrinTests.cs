@@ -9,12 +9,12 @@ using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core;
-using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.NonSequential;
 using OpticalSystemDesign.Core.Rays;
 using OpticalSystemDesign.Core.Raytrace;
 using Dto = OpticalSystemDesign.Application.Contracts;
+using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 
 namespace OpticalSystemDesign.Tests;
 
@@ -46,8 +46,8 @@ public sealed class NonSequentialGrinTests
         // records as new interfaces or new branches.
         var first = Hits(0);
         var second = Hits(3);
-        Assert.Equal([1,2,1,2], first.Select(s => s.FaceNumber).ToArray());
-        Assert.Equal([1,2], second.Select(s => s.FaceNumber).ToArray());
+        Assert.Equal([1, 2, 1, 2], first.Select(s => s.FaceNumber).ToArray());
+        Assert.Equal([1, 2], second.Select(s => s.FaceNumber).ToArray());
         Assert.Equal(.823673019291535, first[0].End.Y, 12);
         Assert.Equal(1.21654156288311, first[1].End.Y, 12);
         Assert.Equal(-.08223696229155836, first[1].OutgoingDirection.Y, 12);
@@ -69,10 +69,10 @@ public sealed class NonSequentialGrinTests
         var doc = Read();
         var tracer = new NonSequentialDocumentTracer();
         var materials = Optic.CreateBlank().Materials;
-        var reverse = Trace(new(0,1,6), new(0,0,-1));
-        Assert.Equal([2,1], reverse.Select(s => s.FaceNumber).ToArray());
+        var reverse = Trace(new(0, 1, 6), new(0, 0, -1));
+        Assert.Equal([2, 1], reverse.Select(s => s.FaceNumber).ToArray());
         Assert.Equal(8.5, reverse[1].CumulativeOpticalPathLength, 12);
-        var fromInside = Trace(new(0,1,2), new(1,0,0));
+        var fromInside = Trace(new(0, 1, 2), new(1, 0, 0));
         Assert.Equal(0, Assert.Single(fromInside).FaceNumber);
         Assert.Equal(1, fromInside[0].End.X, 12);
         Assert.Equal(2, fromInside[0].End.Z, 12);
@@ -85,7 +85,7 @@ public sealed class NonSequentialGrinTests
         });
 
         NonSequentialRaySegment[] Trace(Vector3D p, Vector3D d) => tracer.Trace(doc, materials,
-            new(DirectRay: new RealRay(p,d,550))).Branches.Single().Segments.Where(s => s.ObjectId != null).ToArray();
+            new(DirectRay: new RealRay(p, d, 550))).Branches.Single().Segments.Where(s => s.ObjectId != null).ToArray();
     }
 
     [Fact]
@@ -98,19 +98,19 @@ public sealed class NonSequentialGrinTests
         Check(0);
         // Same name, geometry, material, position and template reference. A hand-built
         // standard lens has no native cylinder provenance, including on legacy load.
-        var handmade = new StandardLensParameters(0,0,0,0,5,1,"Air");
-        doc.Replace(item.Id,item with { Parameters = handmade });
+        var handmade = new StandardLensParameters(0, 0, 0, 0, 5, 1, "Air");
+        doc.Replace(item.Id, item with { Parameters = handmade });
         Check(3);
 
         void Check(int reportFace)
         {
-            foreach (var p in new Vector3D[] { new(-2,1,2), new(-2,10,12) })
+            foreach (var p in new Vector3D[] { new(-2, 1, 2), new(-2, 10, 12) })
             {
-                var ray = new RealRay(p,new(1,0,0),550);
+                var ray = new RealRay(p, new(1, 0, 0), 550);
                 var physical = NonSequentialDocumentTracer.CompileIntersections(doc).Intersect(ray);
                 Assert.Equal(3, physical!.FaceNumber);
                 var branch = new NonSequentialDocumentTracer().Trace(doc, Optic.CreateBlank().Materials,
-                    new(DirectRay:ray)).Branches.Single();
+                    new(DirectRay: ray)).Branches.Single();
                 var contacts = branch.Segments.Where(s => s.ObjectId == item.Id).ToArray();
                 Assert.Equal(2, contacts.Length);
                 Assert.All(contacts, s => Assert.Equal(reportFace, s.FaceNumber));
@@ -125,7 +125,7 @@ public sealed class NonSequentialGrinTests
     {
         var raw = File.ReadAllText(Example);
         foreach (var replacement in new[] { "unknown.dll", "../GRIN1.DLL", "GRIN1.DLL ignored" })
-            Assert.False(ZemaxNonSequentialReader.Parse(raw.Replace("GRIN1.DLL",replacement)).CanApply);
+            Assert.False(ZemaxNonSequentialReader.Parse(raw.Replace("GRIN1.DLL", replacement)).CanApply);
         Assert.False(ZemaxNonSequentialReader.Parse(raw.Replace("NSOG 2 ", "NSOG 1 ")).CanApply);
         Assert.False(ZemaxNonSequentialReader.Parse(raw.Replace("NSOG 12 0.", "NSOG 12 1.")).CanApply);
         var doc = Read();
@@ -200,8 +200,13 @@ public sealed class NonSequentialGrinTests
                 if (Environment.GetEnvironmentVariable("OPTICAL_NSC_GRIN_EVIDENCE") is { } folder)
                 {
                     Directory.CreateDirectory(folder);
-                    var model = new OpticSceneControl { ViewMode = OpticSceneViewMode.ThreeDimensional,
-                        RenderMode = OpticSceneRenderMode.Transparent, FitObjectBounds = true, ShowRays = true };
+                    var model = new OpticSceneControl
+                    {
+                        ViewMode = OpticSceneViewMode.ThreeDimensional,
+                        RenderMode = OpticSceneRenderMode.Transparent,
+                        FitObjectBounds = true,
+                        ShowRays = true
+                    };
                     var display = new Window { Width = 1000, Height = 750, Content = model };
                     try
                     {

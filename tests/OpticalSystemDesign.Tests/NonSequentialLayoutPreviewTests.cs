@@ -1,10 +1,10 @@
+using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using System.Reflection;
 using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
@@ -188,9 +188,14 @@ public sealed class NonSequentialLayoutPreviewTests
                     File.WriteAllBytes(Path.Combine(evidence, "color-fringes-without-rays.png"), withoutRays);
                     File.WriteAllText(Path.Combine(evidence, "color-fringes-preview.json"), System.Text.Json.JsonSerializer.Serialize(new
                     {
-                        scene.SourceRevision, layout.BranchCount, layout.SegmentCount, layout.IsStale,
-                        RenderedPaths = paths.Count, DetectorAnalysisCreated = app.NonSequentialAnalysis.GetCurrentSession() is not null,
-                        source.LayoutRayCount, source.AnalysisRayCount,
+                        scene.SourceRevision,
+                        layout.BranchCount,
+                        layout.SegmentCount,
+                        layout.IsStale,
+                        RenderedPaths = paths.Count,
+                        DetectorAnalysisCreated = app.NonSequentialAnalysis.GetCurrentSession() is not null,
+                        source.LayoutRayCount,
+                        source.AnalysisRayCount,
                         SourceIdentityPreserved = identity == app.NonSequential.GetDesignSceneIdentity(),
                         AppAssembly = typeof(NonSequentialObjectEditorPanel).Assembly.Location
                     }, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));

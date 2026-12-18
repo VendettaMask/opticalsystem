@@ -1,7 +1,7 @@
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Coordinates;
-using OpticalSystemDesign.Core.Services;
 using OpticalSystemDesign.Core.Geometries;
+using OpticalSystemDesign.Core.Services;
 
 namespace OpticalSystemDesign.Core.NonSequential;
 
@@ -172,7 +172,11 @@ public sealed partial class NonSequentialDocumentTracer
                 state = state with
                 {
                     Ray = state.Ray with { Origin = global, Direction = document.ToWorldDirection(item.Id, localDirection) },
-                    PendingDistance = 0, PathLength = path, OpticalPathLength = optical, Field = field, FieldRefractiveIndex = index
+                    PendingDistance = 0,
+                    PathLength = path,
+                    OpticalPathLength = optical,
+                    Field = field,
+                    FieldRefractiveIndex = index
                 };
                 return new(item, distance, document.ToWorldPoint(item.Id, localPoint),
                     document.ToWorldDirection(item.Id, frame.ToGlobalDirection(outward)), localPoint,
@@ -221,7 +225,7 @@ public sealed partial class NonSequentialDocumentTracer
                 field = field.ProjectTransverse(nextTangent).Propagate(delta, state.Ray.WavelengthNanometers);
             state.Segments.Add(new NonSequentialRaySegment(state.Id, null, 0, global, world, nextTangent, Vector3D.Zero,
                 state.Ray.WavelengthNanometers, state.Ray.Intensity, length, path, optical, null)
-                { IncidentField = field is null ? null : new(field, state.Ray.Intensity, finalIndex) });
+            { IncidentField = field is null ? null : new(field, state.Ray.Intensity, finalIndex) });
             launchSegments++;
             global = world;
             position = next;
@@ -232,7 +236,11 @@ public sealed partial class NonSequentialDocumentTracer
         state = state with
         {
             Ray = state.Ray with { Origin = global, Direction = document.ToWorldDirection(item.Id, frame.ToGlobalDirection(direction)) },
-            PendingDistance = 0, PathLength = path, OpticalPathLength = optical, Field = field, FieldRefractiveIndex = index
+            PendingDistance = 0,
+            PathLength = path,
+            OpticalPathLength = optical,
+            Field = field,
+            FieldRefractiveIndex = index
         };
         return null;
 

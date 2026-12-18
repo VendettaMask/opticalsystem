@@ -42,9 +42,9 @@ public sealed class NonSequentialMeritWindowTests
         var archive = new ZemaxNscOriginalDesign("merit.zmx", Convert.ToBase64String(bytes),
             Convert.ToHexString(SHA256.HashData(bytes)));
         var source = NonSequentialObjectDefinition.Create(NonSequentialObjectKind.SourceRay) with
-            { Parameters = new SourceRayParameters(2, LocalOrigin: new(0, 0, -5)) };
+        { Parameters = new SourceRayParameters(2, LocalOrigin: new(0, 0, -5)) };
         var detector = NonSequentialObjectDefinition.Create(NonSequentialObjectKind.DetectorRectangle) with
-            { Parameters = new DetectorRectangleParameters(2, 2, 2, 2) };
+        { Parameters = new DetectorRectangleParameters(2, 2, 2, 2) };
         var scene = new NonSequentialDocument("merit", [new("green", 555, 1, true)], [source, detector], originalDesign: archive);
         var path = files.Path("merit.staropt");
         await StarOptProjectStore.SaveAsync(new([Optic.CreateBlank()], 0, NonSequentialDocument: scene), path);

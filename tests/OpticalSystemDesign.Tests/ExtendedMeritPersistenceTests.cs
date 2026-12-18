@@ -1,8 +1,8 @@
 using System.Text.Json;
 using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core;
-using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.Extensions;
+using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.Optimization;
 using OpticalSystemDesign.Core.Serialization;
 
@@ -11,17 +11,20 @@ namespace OpticalSystemDesign.Tests;
 public sealed class ExtendedMeritPersistenceTests
 {
     [Theory]
-    [InlineData(14,0)]
-    [InlineData(14,1)]
-    [InlineData(14,2)]
-    [InlineData(15,0)]
-    [InlineData(15,1)]
-    [InlineData(15,2)]
-    public void MalformedMacroTablesFailValidationWithoutNullOrParserExceptions(int schema,int kind)
+    [InlineData(14, 0)]
+    [InlineData(14, 1)]
+    [InlineData(14, 2)]
+    [InlineData(15, 0)]
+    [InlineData(15, 1)]
+    [InlineData(15, 2)]
+    public void MalformedMacroTablesFailValidationWithoutNullOrParserExceptions(int schema, int kind)
     {
-        var snapshot=Optic.CreateCookeTriplet().ToSnapshot() with {SchemaVersion=schema,
-            MeritAnalysisContext=new(ZplMacros:[kind==0?null!:new(0,kind==1?null!:"UNRECOGNIZED COMMAND")])};
-        Assert.Throws<InvalidDataException>(()=>Optic.FromSnapshot(snapshot));
+        var snapshot = Optic.CreateCookeTriplet().ToSnapshot() with
+        {
+            SchemaVersion = schema,
+            MeritAnalysisContext = new(ZplMacros: [kind == 0 ? null! : new(0, kind == 1 ? null! : "UNRECOGNIZED COMMAND")])
+        };
+        Assert.Throws<InvalidDataException>(() => Optic.FromSnapshot(snapshot));
     }
     [Theory]
     [InlineData("UDOC")]
@@ -31,32 +34,32 @@ public sealed class ExtendedMeritPersistenceTests
     [InlineData("LPTD")]
     public void NewlyConnectedNativeDefinitionsDoNotPromoteUnverifiedImportedColumns(string code)
     {
-        var source=OpticalFormatCatalog.Import($"MODE SEQ\nENPD 2\nWAVM 1 .55 1\nSURF 0\n DISZ INFINITY\nSURF 1\n STOP\n DISZ 20\nSURF 2\n DISZ 0\n{code} 1 1 0 0 0 0 .25 2 0 0\n", ".zmx");
-        var restored=Optic.FromSnapshot(source.ToSnapshot() with{SchemaVersion=14});
-        var row=Assert.Single(restored.MeritFunctionOperands);Assert.True(row.CompatibilityOnly);Assert.False(row.Enabled);
-        Assert.Equal(383,ZemaxOperandRegistry.Descriptors.Count);
-        Assert.Equal(7,ZemaxOperandRegistry.Descriptors.Count(d=>d.SupportLevel==ZemaxOperandSupportLevel.CompatibilityOnly));
+        var source = OpticalFormatCatalog.Import($"MODE SEQ\nENPD 2\nWAVM 1 .55 1\nSURF 0\n DISZ INFINITY\nSURF 1\n STOP\n DISZ 20\nSURF 2\n DISZ 0\n{code} 1 1 0 0 0 0 .25 2 0 0\n", ".zmx");
+        var restored = Optic.FromSnapshot(source.ToSnapshot() with { SchemaVersion = 14 });
+        var row = Assert.Single(restored.MeritFunctionOperands); Assert.True(row.CompatibilityOnly); Assert.False(row.Enabled);
+        Assert.Equal(383, ZemaxOperandRegistry.Descriptors.Count);
+        Assert.Equal(7, ZemaxOperandRegistry.Descriptors.Count(d => d.SupportLevel == ZemaxOperandSupportLevel.CompatibilityOnly));
     }
     [Theory]
     [InlineData("FICL")]
     [InlineData("OSCD")]
     public async Task NewPhysicalRowsRemainTypedAcrossNativeSaveAndForeignRowsRemainOpaque(string code)
     {
-        var optic=code=="FICL"?SingleModeFiberCouplingTests.Relay():Optic.CreateCookeTriplet();
-        var row=code=="FICL"?SingleModeFiberCouplingTests.Row(0):new MeritOperandDefinition {Type="OSCD",ZemaxIntegerParameters=[1,0],ZemaxDataParameters=[0,0,0,0]};
+        var optic = code == "FICL" ? SingleModeFiberCouplingTests.Relay() : Optic.CreateCookeTriplet();
+        var row = code == "FICL" ? SingleModeFiberCouplingTests.Row(0) : new MeritOperandDefinition { Type = "OSCD", ZemaxIntegerParameters = [1, 0], ZemaxDataParameters = [0, 0, 0, 0] };
         optic.MeritFunctionOperands.Add(row);
-        var path=Path.Combine(Path.GetTempPath(),$"physical-merit-{Guid.NewGuid():N}.staropt");
+        var path = Path.Combine(Path.GetTempPath(), $"physical-merit-{Guid.NewGuid():N}.staropt");
         try
         {
-            await StarOptProjectStore.SaveAsync(new([optic],0),path);
-            var restored=(await StarOptProjectStore.LoadAsync(path)).Configurations[0];
-            var saved=Assert.Single(restored.MeritFunctionOperands);Assert.Equal(code,saved.Type);Assert.False(saved.CompatibilityOnly);
-            Assert.Equal(row.ZemaxDataParameters,saved.ZemaxDataParameters);
-            Assert.Throws<InvalidDataException>(()=>Optic.FromSnapshot(optic.ToSnapshot() with {SchemaVersion=14}));
-            await ZplMeritOperandTests.ForgeOlderPayload(path,48,47);await Assert.ThrowsAsync<InvalidDataException>(()=>StarOptProjectStore.LoadAsync(path));
+            await StarOptProjectStore.SaveAsync(new([optic], 0), path);
+            var restored = (await StarOptProjectStore.LoadAsync(path)).Configurations[0];
+            var saved = Assert.Single(restored.MeritFunctionOperands); Assert.Equal(code, saved.Type); Assert.False(saved.CompatibilityOnly);
+            Assert.Equal(row.ZemaxDataParameters, saved.ZemaxDataParameters);
+            Assert.Throws<InvalidDataException>(() => Optic.FromSnapshot(optic.ToSnapshot() with { SchemaVersion = 14 }));
+            await ZplMeritOperandTests.ForgeOlderPayload(path, 48, 47); await Assert.ThrowsAsync<InvalidDataException>(() => StarOptProjectStore.LoadAsync(path));
         }
-        finally{File.Delete(path);}
-        var imported=OpticalFormatCatalog.Import($"MODE SEQ\nENPD 2\nWAVM 1 .55 1\nSURF 0\n DISZ INFINITY\nSURF 1\n STOP\n DISZ 20\nSURF 2\n DISZ 0\n{code} 1 1 0 0 0 0 .25 2 0 0\n", ".zmx");
+        finally { File.Delete(path); }
+        var imported = OpticalFormatCatalog.Import($"MODE SEQ\nENPD 2\nWAVM 1 .55 1\nSURF 0\n DISZ INFINITY\nSURF 1\n STOP\n DISZ 20\nSURF 2\n DISZ 0\n{code} 1 1 0 0 0 0 .25 2 0 0\n", ".zmx");
         Assert.True(Assert.Single(Optic.FromSnapshot(imported.ToSnapshot()).MeritFunctionOperands).CompatibilityOnly);
     }
     [Theory]

@@ -1,5 +1,5 @@
-using OpticalSystemDesign.Core.Backend;
 using System.Text.Json.Serialization;
+using OpticalSystemDesign.Core.Backend;
 
 namespace OpticalSystemDesign.Core.NonSequential;
 
@@ -39,29 +39,29 @@ public sealed record FreeformZParameters : NonSequentialObjectParameters
         for (int i = 0; i < n; ++i)
         {
             var p = Points[i];
-            if (!double.IsFinite(p.Z) || !double.IsFinite(p.Radius) || p.Radius < 0 || i > 0 && p.Z <= Points[i-1].Z)
+            if (!double.IsFinite(p.Z) || !double.IsFinite(p.Radius) || p.Radius < 0 || i > 0 && p.Z <= Points[i - 1].Z)
                 throw new InvalidDataException("控制点须按 Z 严格递增，半径须为非负有限值。");
             max = Math.Max(max, p.Radius);
             if (i == 0) continue;
-            dz[i-1] = p.Z - Points[i-1].Z;
-            slope[i-1] = (p.Radius - Points[i-1].Radius) / dz[i-1];
+            dz[i - 1] = p.Z - Points[i - 1].Z;
+            slope[i - 1] = (p.Radius - Points[i - 1].Radius) / dz[i - 1];
         }
         // Tridiagonal solve with zero curvature at both ends.
-        for (int i = 1; i < n-1; ++i)
+        for (int i = 1; i < n - 1; ++i)
         {
-            var diagonal = 2 * (dz[i-1] + dz[i]) - dz[i-1] * upper[i-1];
+            var diagonal = 2 * (dz[i - 1] + dz[i]) - dz[i - 1] * upper[i - 1];
             upper[i] = dz[i] / diagonal;
-            c[i] = (3 * (slope[i] - slope[i-1]) - dz[i-1] * c[i-1]) / diagonal;
+            c[i] = (3 * (slope[i] - slope[i - 1]) - dz[i - 1] * c[i - 1]) / diagonal;
         }
-        var pieces = new Piece[n-1];
-        for (int i = n-2; i >= 0; --i)
+        var pieces = new Piece[n - 1];
+        for (int i = n - 2; i >= 0; --i)
         {
-            c[i] -= upper[i] * c[i+1];
-            var piece = pieces[i] = new(Points[i].Radius, slope[i] - dz[i] * (2*c[i] + c[i+1]) / 3,
-                c[i], (c[i+1] - c[i]) / (3 * dz[i]));
+            c[i] -= upper[i] * c[i + 1];
+            var piece = pieces[i] = new(Points[i].Radius, slope[i] - dz[i] * (2 * c[i] + c[i + 1]) / 3,
+                c[i], (c[i + 1] - c[i]) / (3 * dz[i]));
             // A cubic lies in the convex hull of its Bezier controls, including any overshoot.
             max = Math.Max(max, Math.Max(Math.Abs(piece.A + dz[i] * piece.B / 3),
-                Math.Abs(Points[i+1].Radius - dz[i] * piece.Slope(dz[i]) / 3)));
+                Math.Abs(Points[i + 1].Radius - dz[i] * piece.Slope(dz[i]) / 3)));
             if (!double.IsFinite(piece.D) || !double.IsFinite(piece.C) || !double.IsFinite(piece.B))
                 throw new InvalidDataException("控制点间距无效。");
         }
@@ -82,24 +82,24 @@ public sealed record FreeformZParameters : NonSequentialObjectParameters
         const int sides = 64, slices = 16;
         var faces = new List<Vector3D[]>();
         Vector3D[] Ring(double z, double radius) => Enumerable.Range(0, sides)
-            .Select(i => new Vector3D(Math.Abs(radius)*Math.Cos(Math.Tau*i/sides),
-                Math.Abs(radius)*Math.Sin(Math.Tau*i/sides),z)).ToArray();
+            .Select(i => new Vector3D(Math.Abs(radius) * Math.Cos(Math.Tau * i / sides),
+                Math.Abs(radius) * Math.Sin(Math.Tau * i / sides), z)).ToArray();
         var ring = Ring(0, Points[0].Radius);
         if (Solid && Points[0].Radius > 0) faces.Add(ring.Reverse().ToArray());
         for (int k = 0; k < Pieces.Count; ++k)
-        for (int j = 1; j <= slices; ++j)
-        {
-            double t = (Points[k+1].Z - Points[k].Z) * j / slices;
-            var next = j == slices ? Ring(Points[k+1].Z, Points[k+1].Radius) : Ring(Points[k].Z+t, Pieces[k].At(t));
-            for (int i = 0; i < sides; ++i)
+            for (int j = 1; j <= slices; ++j)
             {
-                int a = (i+1) % sides;
-                if (ring[i] == ring[a]) faces.Add([ring[i],next[a],next[i]]);
-                else if (next[i] == next[a]) faces.Add([ring[i],ring[a],next[i]]);
-                else faces.Add([ring[i],ring[a],next[a],next[i]]);
+                double t = (Points[k + 1].Z - Points[k].Z) * j / slices;
+                var next = j == slices ? Ring(Points[k + 1].Z, Points[k + 1].Radius) : Ring(Points[k].Z + t, Pieces[k].At(t));
+                for (int i = 0; i < sides; ++i)
+                {
+                    int a = (i + 1) % sides;
+                    if (ring[i] == ring[a]) faces.Add([ring[i], next[a], next[i]]);
+                    else if (next[i] == next[a]) faces.Add([ring[i], ring[a], next[i]]);
+                    else faces.Add([ring[i], ring[a], next[a], next[i]]);
+                }
+                ring = next;
             }
-            ring = next;
-        }
         if (Solid && Points[^1].Radius > 0) faces.Add(ring);
         return faces.ToArray();
     }
@@ -117,9 +117,9 @@ public sealed record HexagonalSourceArray(int Rings, double PitchMillimeters)
 
     internal IEnumerable<Vector3D> Centers()
     {
-        int r = Rings-1;
+        int r = Rings - 1;
         for (int i = -r; i <= r; i++)
-        for (int j = Math.Max(-r,-i-r); j <= Math.Min(r,-i+r); j++)
-            yield return new Vector3D(Math.Sqrt(3)*.5*i*PitchMillimeters,(j+.5*i)*PitchMillimeters,0);
+            for (int j = Math.Max(-r, -i - r); j <= Math.Min(r, -i + r); j++)
+                yield return new Vector3D(Math.Sqrt(3) * .5 * i * PitchMillimeters, (j + .5 * i) * PitchMillimeters, 0);
     }
 }

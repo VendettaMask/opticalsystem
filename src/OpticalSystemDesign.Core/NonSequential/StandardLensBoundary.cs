@@ -49,7 +49,7 @@ internal static class StandardLensBoundary
         {
             var r2 = (lens.FrontRadiusMillimeters * lens.FrontRadiusMillimeters - lens.BackRadiusMillimeters * lens.BackRadiusMillimeters)
                 / (lens.FrontConic - lens.BackConic);
-            if (r2 > lens.InnerRadiusMillimeters*lens.InnerRadiusMillimeters && r2 < Math.Pow(Math.Min(limit, Math.Min(frontClear, backClear)), 2)) samples.Add(Math.Sqrt(r2));
+            if (r2 > lens.InnerRadiusMillimeters * lens.InnerRadiusMillimeters && r2 < Math.Pow(Math.Min(limit, Math.Min(frontClear, backClear)), 2)) samples.Add(Math.Sqrt(r2));
         }
         if (samples.Any(r => !double.IsFinite(B(r) - F(r)) || B(r) - F(r) <= 1e-9))
             throw new InvalidDataException("透镜的前后曲面或平面环带相交。");

@@ -44,24 +44,26 @@ public sealed record MemsMirrorParameters : NonSequentialObjectParameters
         var count = addressMode == 0 ? rows : addressMode == 1 ? columns : columns * rows;
         if (count % 15 != 0 && states[^1] >= Math.Pow(3, count % 15))
             throw new InvalidDataException("MEMS 状态字包含未定义元素。");
-        Columns=columns;Rows=rows;Width=width;Height=height;Angle0=angle0;Angle1=angle1;Angle2=angle2;
-        AxisRotation=axisRotation;AddressMode=addressMode;PackedStates=Array.AsReadOnly(states);
+        Columns = columns; Rows = rows; Width = width; Height = height; Angle0 = angle0; Angle1 = angle1; Angle2 = angle2;
+        AxisRotation = axisRotation; AddressMode = addressMode; PackedStates = Array.AsReadOnly(states);
     }
 
     internal (Vector3D Center, Vector3D X, Vector3D Y, Vector3D Normal) Pixel(int column, int row)
     {
-        var index=AddressMode==0?row:AddressMode==1?column:row*Columns+column;
-        var state=PackedStates[index/15]/(int)Math.Pow(3,index%15)%3;
-        var angle=(state==0?Angle0:state==1?Angle1:Angle2)*Math.PI/180;
-        var az=AxisRotation*Math.PI/180;var u=new Vector3D(Math.Cos(az),Math.Sin(az),0);
-        Vector3D Rotate(Vector3D p) => p*Math.Cos(angle)+Cross(u,p)*Math.Sin(angle)+u*Dot(u,p)*(1-Math.Cos(angle));
-        var x=Rotate(new(1,0,0));var y=Rotate(new(0,1,0));
-        return (new((column+.5)*Width/Columns-Width/2,(row+.5)*Height/Rows-Height/2,0),x,y,Cross(x,y));
+        var index = AddressMode == 0 ? row : AddressMode == 1 ? column : row * Columns + column;
+        var state = PackedStates[index / 15] / (int)Math.Pow(3, index % 15) % 3;
+        var angle = (state == 0 ? Angle0 : state == 1 ? Angle1 : Angle2) * Math.PI / 180;
+        var az = AxisRotation * Math.PI / 180; var u = new Vector3D(Math.Cos(az), Math.Sin(az), 0);
+        Vector3D Rotate(Vector3D p) => p * Math.Cos(angle) + Cross(u, p) * Math.Sin(angle) + u * Dot(u, p) * (1 - Math.Cos(angle));
+        var x = Rotate(new(1, 0, 0)); var y = Rotate(new(0, 1, 0));
+        return (new((column + .5) * Width / Columns - Width / 2, (row + .5) * Height / Rows - Height / 2, 0), x, y, Cross(x, y));
     }
-    internal Vector3D[][] Faces() => (from row in Enumerable.Range(0,Rows) from col in Enumerable.Range(0,Columns)
-        let p=Pixel(col,row) select new[] {p.Center-p.X*Width/(2*Columns)-p.Y*Height/(2*Rows),
+    internal Vector3D[][] Faces() => (from row in Enumerable.Range(0, Rows)
+                                      from col in Enumerable.Range(0, Columns)
+                                      let p = Pixel(col, row)
+                                      select new[] {p.Center-p.X*Width/(2*Columns)-p.Y*Height/(2*Rows),
             p.Center+p.X*Width/(2*Columns)-p.Y*Height/(2*Rows),p.Center+p.X*Width/(2*Columns)+p.Y*Height/(2*Rows),
             p.Center-p.X*Width/(2*Columns)+p.Y*Height/(2*Rows)}).ToArray();
-    private static double Dot(Vector3D a,Vector3D b)=>a.X*b.X+a.Y*b.Y+a.Z*b.Z;
-    private static Vector3D Cross(Vector3D a,Vector3D b)=>new(a.Y*b.Z-a.Z*b.Y,a.Z*b.X-a.X*b.Z,a.X*b.Y-a.Y*b.X);
+    private static double Dot(Vector3D a, Vector3D b) => a.X * b.X + a.Y * b.Y + a.Z * b.Z;
+    private static Vector3D Cross(Vector3D a, Vector3D b) => new(a.Y * b.Z - a.Z * b.Y, a.Z * b.X - a.X * b.Z, a.X * b.Y - a.Y * b.X);
 }

@@ -1,5 +1,5 @@
-using System.Text.Json;
 using System.IO.Compression;
+using System.Text.Json;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core;
@@ -23,9 +23,15 @@ public sealed class NonSequentialIdealCoatingImportTests(Xunit.Abstractions.ITes
         Assert.True(result.EnergyBalance.DetectorPowerWatts > 0);
         Assert.InRange(Math.Abs(result.EnergyBalance.SourcePowerWatts - result.EnergyBalance.AccountedPowerWatts), 0, 1e-8);
         Assert.Empty(result.Branches);
-        output.WriteLine(JsonSerializer.Serialize(new { File = relative, Rays = imported.Document!.Objects
+        output.WriteLine(JsonSerializer.Serialize(new
+        {
+            File = relative,
+            Rays = imported.Document!.Objects
             .Select(o => o.Parameters).OfType<SourceParameters>().Sum(o => o.AnalysisRayCount),
-            result.EnergyBalance, result.TotalBranchCount, result.TotalSegmentCount }));
+            result.EnergyBalance,
+            result.TotalBranchCount,
+            result.TotalSegmentCount
+        }));
     }
 
     [Theory]
@@ -108,8 +114,11 @@ public sealed class NonSequentialIdealCoatingImportTests(Xunit.Abstractions.ITes
             Assert.Equal(0, inactive.Detectors.Single(d => d.DetectorName == "reflected").TotalPowerWatts, 12);
             // A user-created coating, unlike an imported polarization-dependent one,
             // also splits the scalar ray. Check exactly the original fractions.
-            scene.Replace(importedMesh.Id, importedMesh with { Parameters = importedParameters with
-                { IdealCoatings = new(importedParameters.IdealCoatings.Faces) } });
+            scene.Replace(importedMesh.Id, importedMesh with
+            {
+                Parameters = importedParameters with
+                { IdealCoatings = new(importedParameters.IdealCoatings.Faces) }
+            });
         }
         var trace = tracer.Trace(scene, Optic.CreateBlank().Materials);
         Assert.Equal(transmission, trace.Detectors.Single(d => d.DetectorName == "transmitted").TotalPowerWatts, 12);
@@ -132,11 +141,17 @@ public sealed class NonSequentialIdealCoatingImportTests(Xunit.Abstractions.ITes
         Assert.Throws<InvalidDataException>(() => scene.Replace(mesh.Id, mesh with
         { Parameters = parameters with { IdealCoatings = new([new(999, .5)]) } }));
         var tirScene = scene.Clone();
-        tirScene.Replace(mesh.Id, mesh with { Parameters = parameters with
-        { Material = "N-BK7", IdealCoatings = new([new(2, transmission), new(3, transmission)]) } });
+        tirScene.Replace(mesh.Id, mesh with
+        {
+            Parameters = parameters with
+            { Material = "N-BK7", IdealCoatings = new([new(2, transmission), new(3, transmission)]) }
+        });
         var ray = tirScene.Objects.First();
-        tirScene.Replace(ray.Id, ray with { LocalCoordinateSystem = new(new(.1, .2, .05)),
-            Parameters = ((SourceRayParameters)ray.Parameters) with { LocalDirection = new(.995, 0, .1) } });
+        tirScene.Replace(ray.Id, ray with
+        {
+            LocalCoordinateSystem = new(new(.1, .2, .05)),
+            Parameters = ((SourceRayParameters)ray.Parameters) with { LocalDirection = new(.995, 0, .1) }
+        });
         var tir = tracer.Trace(tirScene, Optic.CreateBlank().Materials, new(MaximumSegmentsPerRay: 1));
         var branch = Assert.Single(tir.Branches);
         Assert.Equal(Core.Interactions.RayInteractionKind.TotalInternalReflection, Assert.Single(branch.Segments).InteractionKind);

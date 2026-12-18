@@ -255,19 +255,19 @@ public sealed class NonSequentialSceneSettingsTests
         await session.Dispatch(async () =>
         {
             using var app = WorkbenchApplication.Create(); app.Modes.SwitchTo(Dto.OpticalWorkbenchMode.NonSequential);
-            var factory = new WorkspaceDockFactory(app,new AppSettings()); var layout=factory.CreateLayout();factory.InitLayout(layout);
-            var host=new Dock.Avalonia.Controls.DockControl {Factory=factory,Layout=layout,InitializeFactory=false,InitializeLayout=false};
+            var factory = new WorkspaceDockFactory(app, new AppSettings()); var layout = factory.CreateLayout(); factory.InitLayout(layout);
+            var host = new Dock.Avalonia.Controls.DockControl { Factory = factory, Layout = layout, InitializeFactory = false, InitializeLayout = false };
             var owner = new Window { Content = host, Width = 1600, Height = 900 };
             try
             {
-                owner.Show();var editor=factory.DocumentContent<NonSequentialObjectEditorPanel>(WorkspaceDockFactory.NonSequentialObjectDocumentId)!;
-                await editor.SceneRefresh;Tick(owner);
+                owner.Show(); var editor = factory.DocumentContent<NonSequentialObjectEditorPanel>(WorkspaceDockFactory.NonSequentialObjectDocumentId)!;
+                await editor.SceneRefresh; Tick(owner);
                 editor.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "nsc-open-scene-settings")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(owner);
                 Assert.Empty(owner.OwnedWindows);
-                var pane=Assert.Single(factory.OpenDocuments(),d=>d.Id==WorkspaceDockFactory.NonSequentialSceneSettingsDocumentId);
-                var panel=Assert.IsType<NonSequentialModePanel>(factory.DocumentContent<Control>(pane.Id));
-                Assert.True(pane.CanClose);Assert.True(pane.CanDrag);Assert.True(pane.CanFloat);
+                var pane = Assert.Single(factory.OpenDocuments(), d => d.Id == WorkspaceDockFactory.NonSequentialSceneSettingsDocumentId);
+                var panel = Assert.IsType<NonSequentialModePanel>(factory.DocumentContent<Control>(pane.Id));
+                Assert.True(pane.CanClose); Assert.True(pane.CanDrag); Assert.True(pane.CanFloat);
                 Assert.InRange(panel.GetVisualDescendants().OfType<DataGrid>().Single().Bounds.Height, 70, 90);
                 panel.GetVisualDescendants().OfType<TextBox>().Single(t => t.Name == "nsc-scene-name").Text = "From workspace"; Tick(owner);
                 panel.GetVisualDescendants().OfType<Button>().Single(t => t.Name == "nsc-scene-apply")
@@ -275,7 +275,7 @@ public sealed class NonSequentialSceneSettingsTests
                 Assert.Equal("From workspace", app.NonSequential.GetDocument().Name);
                 Capture(owner, "Light-workspace-docked-settings", 1);
             }
-            finally {owner.Close();factory.DisposeContent();}
+            finally { owner.Close(); factory.DisposeContent(); }
         }, CancellationToken.None);
     }
     private static void Tick(Window window) { Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }

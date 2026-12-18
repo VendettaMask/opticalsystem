@@ -15,7 +15,8 @@ public sealed class AfocalEnergyRuntimeTests
         var settings = new Dictionary<string, string>
         {
             ["FourierSamplingMode"] = automatic ? "Automatic" : "Fixed",
-            ["FourierMaximumSampling"] = "64", ["PupilSampling"] = "64"
+            ["FourierMaximumSampling"] = "64",
+            ["PupilSampling"] = "64"
         };
         var data = new WorkbenchRuntime(optic).BuildAnalysisData("Diffraction Encircled Energy", settings);
         Assert.Equal(AnalysisOutcome.Unavailable, data.Outcome);

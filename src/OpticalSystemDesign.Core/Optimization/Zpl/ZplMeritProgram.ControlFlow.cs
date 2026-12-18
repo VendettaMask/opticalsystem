@@ -46,41 +46,41 @@ public sealed partial class ZplMeritProgram
                 switch (statement)
                 {
                     case Conditional condition:
-                    {
-                        var otherwise = 0; var end = 0;
-                        Emit(condition.Line, machine => { if (condition.Condition.Read(machine.State).Number == 0) machine.Pc = otherwise; });
-                        Lower(condition.True); Emit(condition.Line, machine => machine.Pc = end);
-                        otherwise = Position; Lower(condition.False); end = Position; break;
-                    }
+                        {
+                            var otherwise = 0; var end = 0;
+                            Emit(condition.Line, machine => { if (condition.Condition.Read(machine.State).Number == 0) machine.Pc = otherwise; });
+                            Lower(condition.True); Emit(condition.Line, machine => machine.Pc = end);
+                            otherwise = Position; Lower(condition.False); end = Position; break;
+                        }
                     case Loop loop:
-                    {
-                        var start = Position; var end = 0;
-                        Emit(loop.Line, machine =>
                         {
-                            var first = loop.Start.Read(machine.State).Number; var last = loop.Stop.Read(machine.State).Number;
-                            var step = loop.Increment.Read(machine.State).Number;
-                            if (step == 0 || first < last && step < 0 || first > last && step > 0)
-                                throw new ArgumentException("FOR requires a nonzero increment toward its stop value.");
-                            if (!machine.State.ActiveCounters.Add(loop.Counter)) throw new ArgumentException("An active FOR counter cannot be reused.");
-                            machine.Frames.Add(new(start, end, machine.Depth, loop.Counter, last, step) { Value = first });
-                            machine.State.Variables[loop.Counter] = new(first);
-                        });
-                        var test = Position;
-                        Emit(loop.Line, machine =>
-                        {
-                            var frame = machine.Frame(start);
-                            if (frame.Step > 0 ? frame.Value > frame.Stop : frame.Value < frame.Stop)
-                            { machine.Remove(frame); machine.Pc = end; }
-                        });
-                        Lower(loop.Body);
-                        Emit(loop.Line, machine =>
-                        {
-                            var frame = machine.Frame(start); var next = Finite(frame.Value + frame.Step);
-                            if (next == frame.Value) throw new ArgumentException("FOR cannot advance at this floating-point scale.");
-                            frame.Value = next; machine.State.Variables[frame.Counter] = new(next); machine.Pc = test;
-                        });
-                        end = Position; break;
-                    }
+                            var start = Position; var end = 0;
+                            Emit(loop.Line, machine =>
+                            {
+                                var first = loop.Start.Read(machine.State).Number; var last = loop.Stop.Read(machine.State).Number;
+                                var step = loop.Increment.Read(machine.State).Number;
+                                if (step == 0 || first < last && step < 0 || first > last && step > 0)
+                                    throw new ArgumentException("FOR requires a nonzero increment toward its stop value.");
+                                if (!machine.State.ActiveCounters.Add(loop.Counter)) throw new ArgumentException("An active FOR counter cannot be reused.");
+                                machine.Frames.Add(new(start, end, machine.Depth, loop.Counter, last, step) { Value = first });
+                                machine.State.Variables[loop.Counter] = new(first);
+                            });
+                            var test = Position;
+                            Emit(loop.Line, machine =>
+                            {
+                                var frame = machine.Frame(start);
+                                if (frame.Step > 0 ? frame.Value > frame.Stop : frame.Value < frame.Stop)
+                                { machine.Remove(frame); machine.Pc = end; }
+                            });
+                            Lower(loop.Body);
+                            Emit(loop.Line, machine =>
+                            {
+                                var frame = machine.Frame(start); var next = Finite(frame.Value + frame.Step);
+                                if (next == frame.Value) throw new ArgumentException("FOR cannot advance at this floating-point scale.");
+                                frame.Value = next; machine.State.Variables[frame.Counter] = new(next); machine.Pc = test;
+                            });
+                            end = Position; break;
+                        }
                     case Label label:
                         if (_labels.Count >= 300 || !_labels.TryAdd(label.Name, Position)) throw new ArgumentException("Duplicate LABEL or more than 300 labels.");
                         Emit(label.Line, _ => { }); break;

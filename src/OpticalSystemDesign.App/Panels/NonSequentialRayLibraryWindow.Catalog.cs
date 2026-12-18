@@ -23,8 +23,12 @@ internal sealed partial class NonSequentialRayLibraryWindow
     private readonly Button _choose = Command("action-accept", "使用光线文件", "source-library-choose");
     private readonly TextBox _iesText = UiLocalization.Preserve(new TextBox
     {
-        Name = "source-library-ies", IsReadOnly = true, AcceptsReturn = true, IsVisible = false,
-        TextWrapping = TextWrapping.NoWrap, VerticalContentAlignment = VerticalAlignment.Top
+        Name = "source-library-ies",
+        IsReadOnly = true,
+        AcceptsReturn = true,
+        IsVisible = false,
+        TextWrapping = TextWrapping.NoWrap,
+        VerticalContentAlignment = VerticalAlignment.Top
     });
     private IReadOnlyList<Library.Entry> _entries = [];
     private SourceInfo? _librarySource;
@@ -199,7 +203,8 @@ internal sealed partial class NonSequentialRayLibraryWindow
         {
             var picked = await StorageProvider.OpenFilePickerAsync(new()
             {
-                Title = UiLocalization.Text("导入到库"), AllowMultiple = true,
+                Title = UiLocalization.Text("导入到库"),
+                AllowMultiple = true,
                 FileTypeFilter = [new FilePickerFileType("DAT / SPCD / CSV / TXT / IES")
                     { Patterns = ["*.dat", "*.spcd", "*.csv", "*.txt", "*.ies"] }]
             });

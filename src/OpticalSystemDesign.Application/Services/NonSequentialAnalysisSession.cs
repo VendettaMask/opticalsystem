@@ -254,17 +254,21 @@ internal abstract class NonSequentialResultSession : IDisposable
         }
 
         var filter = NonSequentialPathFilter.Parse(selection.FilterExpression);
-        var sample=new NonSequentialBranchDisplaySample(maximumCount,reader.Header.Objects.OrderBy(o=>o.ObjectNumber).Select(o=>o.Id));
-        foreach(var branch in reader.ReadBranches(filter))sample.Add(branch);
-        var branches=sample.Branches();
+        var sample = new NonSequentialBranchDisplaySample(maximumCount, reader.Header.Objects.OrderBy(o => o.ObjectNumber).Select(o => o.Id));
+        foreach (var branch in reader.ReadBranches(filter)) sample.Add(branch);
+        var branches = sample.Branches();
         return new NonSequentialLayoutBranchSet(
             reader.Header.SceneHash,
             currentSceneHash,
             reader.Header.SourceRevision,
             stale,
             selection.Path,
-            branches){MatchedBranchCount=sample.MatchedBranchCount,SourceCount=sample.SourceCount,
-                DisplayedSourceCount=branches.Select(b=>b.SourceObjectId).Distinct().Count()};
+            branches)
+        {
+            MatchedBranchCount = sample.MatchedBranchCount,
+            SourceCount = sample.SourceCount,
+            DisplayedSourceCount = branches.Select(b => b.SourceObjectId).Distinct().Count()
+        };
     }
 
     public IReadOnlyList<NonSequentialDetectorFrame>? ReconstructDetectors(
@@ -373,7 +377,7 @@ internal sealed record NonSequentialLayoutBranchSet(
     string DatabasePath,
     IReadOnlyList<NonSequentialRayBranch> Branches)
 {
-    public long MatchedBranchCount{get;init;}
-    public int SourceCount{get;init;}
-    public int DisplayedSourceCount{get;init;}
+    public long MatchedBranchCount { get; init; }
+    public int SourceCount { get; init; }
+    public int DisplayedSourceCount { get; init; }
 }

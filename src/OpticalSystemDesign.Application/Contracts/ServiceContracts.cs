@@ -327,7 +327,7 @@ public interface IOptimizationService
     void SaveMeritMacro(int number, string source);
 
     void RemoveMeritMacro(int number);
-    Task<MeritMacroPreviewDto> PreviewMeritMacroAsync(string source,IReadOnlyList<double> arguments,CancellationToken cancellationToken=default)
+    Task<MeritMacroPreviewDto> PreviewMeritMacroAsync(string source, IReadOnlyList<double> arguments, CancellationToken cancellationToken = default)
         => throw new NotSupportedException();
 
     IReadOnlyList<OptimizationVariableResultDto> GetMarkedVariables();

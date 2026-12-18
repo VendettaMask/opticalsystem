@@ -2,12 +2,12 @@ using System.Globalization;
 using Avalonia;
 using Avalonia.Input;
 using Avalonia.Media;
-using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.NonSequential;
+using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 
 namespace OpticalSystemDesign.App.Controls;
 
@@ -216,7 +216,7 @@ public sealed partial class OpticSceneControl
         var scale = camera.Scale * _viewport.Zoom;
         if (!Finite(center) || !(scale > 0)) { Handles = []; return; }
         var radius = Math.Clamp(Math.Min(Bounds.Width, Bounds.Height) * 0.18, 40, 76);
-        Vector3D[] world = [target.Basis.Transform(new(1,0,0)), target.Basis.Transform(new(0,1,0)), target.Basis.Transform(new(0,0,1))];
+        Vector3D[] world = [target.Basis.Transform(new(1, 0, 0)), target.Basis.Transform(new(0, 1, 0)), target.Basis.Transform(new(0, 0, 1))];
         Vector Screen(Vector3D axis) => ProjectDirectionToView(new(axis.X, axis.Y * VerticalStretch, axis.Z));
         var screen = world.Select(Screen).ToArray();
         var axes = new AxisHandle[3];

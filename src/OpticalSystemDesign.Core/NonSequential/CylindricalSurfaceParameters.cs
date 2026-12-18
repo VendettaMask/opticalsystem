@@ -48,21 +48,21 @@ public sealed partial class NonSequentialDocumentTracer
         {
             var h = origin + t * direction;
             if (Math.Abs(h.X) > p.HalfWidthX || Math.Abs(h.Y) > p.HalfWidthY
-                || Math.Abs(h.Z - p.Sag(p.CurvedAlongX ? h.X : h.Y)) > OriginOffset * Math.Max(1,Math.Abs(h.Z))) continue;
+                || Math.Abs(h.Z - p.Sag(p.CurvedAlongX ? h.X : h.Y)) > OriginOffset * Math.Max(1, Math.Abs(h.Z))) continue;
             var normal = Normalize(new(p.CurvedAlongX ? -c * h.X : 0, p.CurvedAlongX ? 0 : -c * h.Y, 1 - k * c * h.Z));
-            return new(h, normal, 1, Dot(direction,normal) < 0, false);
+            return new(h, normal, 1, Dot(direction, normal) < 0, false);
         }
         return null;
     }
 
     private static double[] CylindricalRoots(double a, double b, double c)
     {
-        if (a == 0) return b == 0 ? [] : [-c/b];
-        var discriminant = b*b-4*a*c;
+        if (a == 0) return b == 0 ? [] : [-c / b];
+        var discriminant = b * b - 4 * a * c;
         if (discriminant < 0) return [];
-        if (discriminant == 0) return [-b/(2*a)];
+        if (discriminant == 0) return [-b / (2 * a)];
         // The near-vertex root remains accurate for nearly flat cylinders.
-        var q = -.5*(b+Math.CopySign(Math.Sqrt(discriminant),b));
-        return [q/a,c/q];
+        var q = -.5 * (b + Math.CopySign(Math.Sqrt(discriminant), b));
+        return [q / a, c / q];
     }
 }

@@ -14,9 +14,9 @@ using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
+using Library = OpticalSystemDesign.Application.Services.NonSequentialSourceLibrary;
 using RayFile = OpticalSystemDesign.Core.NonSequential.RayFileData;
 using SourceInfo = OpticalSystemDesign.Application.Services.NonSequentialRaySourceInfo;
-using Library = OpticalSystemDesign.Application.Services.NonSequentialSourceLibrary;
 
 namespace OpticalSystemDesign.App.Panels;
 
@@ -45,9 +45,13 @@ internal sealed partial class NonSequentialRayLibraryWindow : Window
     private readonly Button _closeFile = new() { Content = "关闭光线文件", Name = "ray-library-close-file" };
     private readonly TextBlock _empty = new()
     {
-        Name = "ray-library-empty", Text = "工程中没有文件光源。打开 DAT 文件即可查看光线记录。",
-        TextWrapping = TextWrapping.Wrap, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
-        Margin = new Thickness(24), FontSize = DisplayTypography.CardTitle
+        Name = "ray-library-empty",
+        Text = "工程中没有文件光源。打开 DAT 文件即可查看光线记录。",
+        TextWrapping = TextWrapping.Wrap,
+        HorizontalAlignment = HorizontalAlignment.Center,
+        VerticalAlignment = VerticalAlignment.Center,
+        Margin = new Thickness(24),
+        FontSize = DisplayTypography.CardTitle
     };
     private const int PageSize = 256;
     private int _page;
@@ -137,7 +141,9 @@ internal sealed partial class NonSequentialRayLibraryWindow : Window
         _sources.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty, ScrollBarVisibility.Disabled);
         var pageBar = new StackPanel
         {
-            Orientation = Orientation.Horizontal, Spacing = 10, Margin = new Thickness(0, 8),
+            Orientation = Orientation.Horizontal,
+            Spacing = 10,
+            Margin = new Thickness(0, 8),
             Children = { _previous, _pageLabel, _next }
         };
         DockPanel.SetDock(pageBar, Avalonia.Controls.Dock.Bottom);
@@ -178,7 +184,8 @@ internal sealed partial class NonSequentialRayLibraryWindow : Window
             DockPanel.SetDock(footer, Avalonia.Controls.Dock.Bottom);
             var border = new Border
             {
-                BorderThickness = new Thickness(1), MinHeight = 300,
+                BorderThickness = new Thickness(1),
+                MinHeight = 300,
                 Child = new DockPanel { Children = { caption, footer, chart } }
             };
             border.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
@@ -299,7 +306,8 @@ internal sealed partial class NonSequentialRayLibraryWindow : Window
             var folder = (_library ?? Library.Default()).Folder(spectrum ? Library.Kind.Spectrum : Library.Kind.Rays);
             var files = await StorageProvider.OpenFilePickerAsync(new()
             {
-                Title = UiLocalization.Text(spectrum ? "载入光谱" : "打开光线文件"), AllowMultiple = false,
+                Title = UiLocalization.Text(spectrum ? "载入光谱" : "打开光线文件"),
+                AllowMultiple = false,
                 SuggestedStartLocation = Directory.Exists(folder) ? await StorageProvider.TryGetFolderFromPathAsync(folder) : null,
                 FileTypeFilter = [spectrum ? new FilePickerFileType("SPCD / CSV / TXT") { Patterns = ["*.spcd", "*.csv", "*.txt"] }
                     : new FilePickerFileType("DAT") { Patterns = ["*.dat"] }]
@@ -348,14 +356,23 @@ internal sealed partial class NonSequentialRayLibraryWindow : Window
 
     private static TextBlock DataLabel(string name, bool strong = false) => UiLocalization.Preserve(new TextBlock
     {
-        Name = string.IsNullOrEmpty(name) ? null : name, TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis,
-        VerticalAlignment = VerticalAlignment.Center, FontWeight = strong ? FontWeight.SemiBold : FontWeight.Normal
+        Name = string.IsNullOrEmpty(name) ? null : name,
+        TextWrapping = TextWrapping.Wrap,
+        MaxLines = 2,
+        TextTrimming = TextTrimming.CharacterEllipsis,
+        VerticalAlignment = VerticalAlignment.Center,
+        FontWeight = strong ? FontWeight.SemiBold : FontWeight.Normal
     });
 
     private static DataGrid Table(string name) => new()
     {
-        Name = name, AutoGenerateColumns = false, IsReadOnly = true, HeadersVisibility = DataGridHeadersVisibility.Column,
-        CanUserResizeColumns = true, RowHeight = UiDensity.CompactTableRowHeight, ColumnHeaderHeight = UiDensity.TableHeaderHeight
+        Name = name,
+        AutoGenerateColumns = false,
+        IsReadOnly = true,
+        HeadersVisibility = DataGridHeadersVisibility.Column,
+        CanUserResizeColumns = true,
+        RowHeight = UiDensity.CompactTableRowHeight,
+        ColumnHeaderHeight = UiDensity.TableHeaderHeight
     };
 
     private static void Columns(DataGrid table, params (string Header, string Property, int Width)[] columns)

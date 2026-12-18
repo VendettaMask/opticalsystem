@@ -74,13 +74,16 @@ public sealed class DiffractionEncircledEnergyAnalysis : BaseAnalysis
         var data = fixedDomain.GenerateEnergyData((field, ideal) => DiffractionEngine.ComputeBoundedSpectralCumulativeEnergy(
             Optic, fields[field], wavelengths, _pupilSampling, _reference, _type, maximum, ideal,
             densePhysicalPupil: true), _pupilSampling);
-        return data with { Values = new Dictionary<string, object>(data.Values)
+        return data with
         {
-            ["Method"] = "Dense physical angular FFT cumulative integration",
-            ["DensePhysicalAngularPupil"] = true,
-            ["PhysicalPupilSampling"] = _pupilSampling,
-            ["PhysicalPupilSamplingConvention"] = "Fixed projected pupil support; distinct from expanded native nominal sampling"
-        } };
+            Values = new Dictionary<string, object>(data.Values)
+            {
+                ["Method"] = "Dense physical angular FFT cumulative integration",
+                ["DensePhysicalAngularPupil"] = true,
+                ["PhysicalPupilSampling"] = _pupilSampling,
+                ["PhysicalPupilSamplingConvention"] = "Fixed projected pupil support; distinct from expanded native nominal sampling"
+            }
+        };
     }
 
     internal bool SupportsStreamedPhysicalPupil => UseFftCumulativeGrid && !Optic.ImageSpaceAfocal && !Optic.RayAimingEnabled

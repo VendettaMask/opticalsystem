@@ -1,7 +1,7 @@
 using System.Globalization;
-using OpticalSystemDesign.Core.Optimization;
-using OpticalSystemDesign.Core.Analysis;
 using OpticalSystemDesign.Application.Services;
+using OpticalSystemDesign.Core.Analysis;
+using OpticalSystemDesign.Core.Optimization;
 
 namespace OpticalSystemDesign.Application.Runtime;
 
@@ -53,8 +53,10 @@ public partial class WorkbenchRuntime
         var result = new FoucaultMeritSettings(sampling, Int("WavelengthNumber", 0), Int("FieldNumber", 1),
             Text("KnifeEdge", "水平线上") switch
             {
-                "水平线上" => FoucaultKnifeEdge.HorizontalAbove, "水平线下" => FoucaultKnifeEdge.HorizontalBelow,
-                "垂直线左" => FoucaultKnifeEdge.VerticalLeft, "垂直线右" => FoucaultKnifeEdge.VerticalRight,
+                "水平线上" => FoucaultKnifeEdge.HorizontalAbove,
+                "水平线下" => FoucaultKnifeEdge.HorizontalBelow,
+                "垂直线左" => FoucaultKnifeEdge.VerticalLeft,
+                "垂直线右" => FoucaultKnifeEdge.VerticalRight,
                 _ => throw new ArgumentException("Unknown knife direction.")
             }, Double("YPositionMicrometers", 0), bool.Parse(Text("UsePolarization", "false")),
             Text("FoucaultPropagation", "焦面 FFT 再成像") switch

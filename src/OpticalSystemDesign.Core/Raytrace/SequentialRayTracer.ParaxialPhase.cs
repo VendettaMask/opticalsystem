@@ -108,7 +108,8 @@ public sealed partial class SequentialRayTracer
                         // when its rays are traced individually or reordered.
                         var seed = source with
                         {
-                            Direction = surface.CoordinateSystem.Origin - source.Origin, IsNormalized = false
+                            Direction = surface.CoordinateSystem.Origin - source.Origin,
+                            IsNormalized = false
                         };
                         try { return new Beam(owner, seed.Normalize(), false).Aim(target, 0, 0).Source; }
                         catch (ArithmeticException)

@@ -1,3 +1,6 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using OpticalSystemDesign.Core.Serialization;
 
 namespace OpticalSystemDesign.InitialStructure.Engine;
@@ -12,7 +15,27 @@ internal static class HistoricalOpticFingerprints
     internal static bool Matches(OpticSnapshot snapshot, string fingerprint)
     {
         if (fingerprint is not { Length: 64 }) return false;
-        return Variants(snapshot).Any(variant => ContentFingerprint.Compute(variant.Snapshot) == fingerprint);
+        return Fingerprints(snapshot).Any(variant => variant.Fingerprint == fingerprint);
+    }
+
+    internal static IEnumerable<(int Schema, bool RetiredCatalog, bool OmitNullNotes, string Fingerprint)> Fingerprints(OpticSnapshot snapshot)
+    {
+        var options = new JsonSerializerOptions
+        {
+            NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals,
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+        };
+        foreach (var variant in Variants(snapshot).Prepend((Schema: snapshot.SchemaVersion, RetiredCatalog: false, Snapshot: snapshot)))
+        {
+            yield return (variant.Schema, variant.RetiredCatalog, false, ContentFingerprint.Compute(variant.Snapshot));
+            // Older encodings predate the optional notes member. Only absent/null
+            // notes are equivalent; never discard actual notes or physical fields.
+            if (variant.Snapshot.SystemNotes is not null) continue;
+            var node = JsonSerializer.SerializeToNode(variant.Snapshot, options)!;
+            node.AsObject().Remove("systemNotes");
+            yield return (variant.Schema, variant.RetiredCatalog, true,
+                Convert.ToHexStringLower(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(node, options))));
+        }
     }
 
     internal static IEnumerable<(int Schema, bool RetiredCatalog, OpticSnapshot Snapshot)> Variants(OpticSnapshot snapshot)

@@ -16,7 +16,7 @@ public sealed class NonSequentialDetectorInterpolationTests
         {
             LocalCoordinateSystem = new(new(x, y, -10)),
             Parameters = new SourceRayParameters(LayoutRayCount: 1, AnalysisRayCount: 1)
-                { Physics = new(new SystemPolarization(false, 1, 0), "detector-interpolation") }
+            { Physics = new(new SystemPolarization(false, 1, 0), "detector-interpolation") }
         };
         var detector = NonSequentialObjectDefinition.Create(NonSequentialObjectKind.DetectorRectangle) with
         {

@@ -34,7 +34,8 @@ public sealed partial class NonSequentialObjectEditorPanel
             var key = field + row.ToString(CultureInfo.InvariantCulture);
             var box = new TextBox
             {
-                Name = "nsc-field-" + key, MinWidth = 0,
+                Name = "nsc-field-" + key,
+                MinWidth = 0,
                 IsReadOnly = row == 1 && column == 1,
                 Text = value.ToString("R", CultureInfo.InvariantCulture)
             };
@@ -50,8 +51,11 @@ public sealed partial class NonSequentialObjectEditorPanel
         for (int i = 0; i < profile.Points.Count; i++)
         {
             var point = profile.Points[i];
-            Cell(i + 1, 0, new TextBlock { Text = (i + 1).ToString(CultureInfo.InvariantCulture),
-                VerticalAlignment = VerticalAlignment.Center });
+            Cell(i + 1, 0, new TextBlock
+            {
+                Text = (i + 1).ToString(CultureInfo.InvariantCulture),
+                VerticalAlignment = VerticalAlignment.Center
+            });
             Coordinate(i + 1, 1, "freeformZ", "Z (mm)", point.Z);
             Coordinate(i + 1, 2, "freeformRadius", "半径 (mm)", point.Radius);
         }

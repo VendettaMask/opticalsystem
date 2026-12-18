@@ -514,7 +514,7 @@ public static class OpticSnapshotValidator
             ValidateSurfaceComponentConsistency(surface, path);
             if (ExtendedMeritFeatures.HasConstruction(surface) && (components.InteractionKind != "diffractive_phase"
                 || components.GeometryKind != "plane" && !(components.GeometryKind == "standard" && (surface.Radius == 0 || double.IsInfinity(surface.Radius)))))
-                Invalid(path,"construction holograms currently require a planar diffractive surface");
+                Invalid(path, "construction holograms currently require a planar diffractive surface");
         }
     }
 

@@ -17,17 +17,24 @@ internal sealed partial class NonSequentialRayDatabaseWindow
 {
     private readonly TextBox _powerId = new() { Name = "nsc-power-id", Width = 112, Text = "1" };
     private readonly TextBlock _powerSummary = UiLocalization.Preserve(new TextBlock
-        { Name = "nsc-power-summary", TextWrapping = TextWrapping.Wrap });
+    { Name = "nsc-power-summary", TextWrapping = TextWrapping.Wrap });
     private readonly OperationStatusBar _powerOperation = new();
     private readonly SelectableTextBlock _powerDetail = UiLocalization.Preserve(new SelectableTextBlock
-        { Name = "nsc-power-selection", TextWrapping = TextWrapping.Wrap });
+    { Name = "nsc-power-selection", TextWrapping = TextWrapping.Wrap });
     private readonly DataGrid _powerTable = new()
     {
-        Name = "nsc-power-table", AutoGenerateColumns = false, IsReadOnly = true,
-        CanUserResizeColumns = true, CanUserReorderColumns = false, CanUserSortColumns = false,
-        SelectionMode = DataGridSelectionMode.Single, HeadersVisibility = DataGridHeadersVisibility.Column,
-        RowHeight = UiDensity.CompactTableRowHeight, ColumnHeaderHeight = UiDensity.TableHeaderHeight,
-        GridLinesVisibility = DataGridGridLinesVisibility.All, FrozenColumnCount = 1
+        Name = "nsc-power-table",
+        AutoGenerateColumns = false,
+        IsReadOnly = true,
+        CanUserResizeColumns = true,
+        CanUserReorderColumns = false,
+        CanUserSortColumns = false,
+        SelectionMode = DataGridSelectionMode.Single,
+        HeadersVisibility = DataGridHeadersVisibility.Column,
+        RowHeight = UiDensity.CompactTableRowHeight,
+        ColumnHeaderHeight = UiDensity.TableHeaderHeight,
+        GridLinesVisibility = DataGridGridLinesVisibility.All,
+        FrozenColumnCount = 1
     };
     private CancellationTokenSource? _powerCancellation;
     private NonSequentialBranchPowerDto? _powerReport;
@@ -46,7 +53,8 @@ internal sealed partial class NonSequentialRayDatabaseWindow
         {
             var column = new DataGridTextColumn
             {
-                Binding = new Binding(member) { Mode = BindingMode.OneWay }, Width = DataGridLength.Auto
+                Binding = new Binding(member) { Mode = BindingMode.OneWay },
+                Width = DataGridLength.Auto
             };
             UiLocalization.BindLanguage(column, () => column.Header = UiLocalization.Text(text));
             _powerTable.Columns.Add(column);
@@ -58,8 +66,12 @@ internal sealed partial class NonSequentialRayDatabaseWindow
         Add("对照减物理 (W)", nameof(PowerRow.Difference));
         _powerTable.SelectionChanged += (_, _) => PresentPowerDetail();
         _powerTable.SizeChanged += (_, _) => PresentPowerDetail();
-        var content = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,*,Auto,Auto,Auto"), RowSpacing = 8,
-            Margin = new Thickness(4, 8, 4, 0) };
+        var content = new Grid
+        {
+            RowDefinitions = new RowDefinitions("Auto,Auto,*,Auto,Auto,Auto"),
+            RowSpacing = 8,
+            Margin = new Thickness(4, 8, 4, 0)
+        };
         foreach (Control child in new Control[] { controls, _powerSummary, _powerTable, _powerDetail, help, _powerOperation })
         {
             Grid.SetRow(child, content.Children.Count);

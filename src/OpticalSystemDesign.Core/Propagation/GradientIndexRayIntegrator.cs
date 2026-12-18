@@ -91,7 +91,8 @@ public static class GradientIndexRayIntegrator
     {
         internal State(Vector3D position, Vector3D direction, double path) : this(
             Vector256.Create(position.X, position.Y, position.Z, path),
-            Vector256.Create(direction.X, direction.Y, direction.Z, 0)) { }
+            Vector256.Create(direction.X, direction.Y, direction.Z, 0))
+        { }
         internal Vector3D Position => new(PositionAndPath[0], PositionAndPath[1], PositionAndPath[2]);
         internal Vector3D Direction => new(Momentum[0], Momentum[1], Momentum[2]);
         internal double OpticalPath => PositionAndPath[3];

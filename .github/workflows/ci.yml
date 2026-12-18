@@ -156,6 +156,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Fetch retained native ray audit
+        run: git lfs pull --include="validation/repairs/2026-10-21/sequential-corpus-full-evidence.zip"
+
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
@@ -287,6 +290,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Fetch retained review checkpoint
+        run: git lfs pull --include="validation/rechecks/2026-11-01/initial-product-m36/product-session-v2/*.autonomous.json"
 
       - uses: actions/setup-dotnet@v4
         with:

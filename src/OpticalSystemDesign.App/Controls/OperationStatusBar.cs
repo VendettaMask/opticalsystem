@@ -74,7 +74,7 @@ internal sealed class OperationStatusBar : DockPanel, IDisposable
 
     public OperationStatusBar() : this(null) { }
 
-    public OperationStatusBar(string? progressName)
+    public OperationStatusBar(string? progressName, bool indicatorOnly = false)
     {
         _progress.Name = progressName;
         LastChildFill = false;
@@ -83,6 +83,16 @@ internal sealed class OperationStatusBar : DockPanel, IDisposable
         Children.Add(_progress);
         Children.Add(_cancel);
         Children.Add(_longRunningHint);
+        if (indicatorOnly)
+        {
+            // The owning window already presents its phase text and cancellation.
+            // Keep the same delayed, measured progress implementation in compact status rows.
+            Children.Clear();
+            Children.Add(_progress);
+            LastChildFill = true;
+            _progress.Width = double.NaN;
+            _progress.Margin = default;
+        }
         _message.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextMuted);
         _longRunningHint.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextMuted);
         _cancel.Click += (_, _) => RequestCancellation();

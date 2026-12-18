@@ -1,6 +1,6 @@
 using System.Globalization;
-using Avalonia.Controls;
 using Avalonia.Automation;
+using Avalonia.Controls;
 using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.Core.Domain;
@@ -111,12 +111,17 @@ public sealed partial class ViewerPanel
             ["ConfigurationOffsetUnit"] = (_configurationOffsetUnit ?? LensLengthUnit.Millimeter).ToString(),
             ["FieldNumber"] = ((SelectedValue(_fieldPicker) ?? -1) + 1).ToString(CultureInfo.InvariantCulture),
             ["WavelengthNumber"] = ((SelectedValue(_wavelengthPicker) ?? -1) + 1).ToString(CultureInfo.InvariantCulture),
-            ["RayCount"] = Number(_rayCount.Value), ["RayPattern"] = ((OpticalSystemDesign.Core.Visualization.LayoutRayPattern)_rayPatternPicker.SelectedIndex).ToString(),
+            ["RayCount"] = Number(_rayCount.Value),
+            ["RayPattern"] = ((OpticalSystemDesign.Core.Visualization.LayoutRayPattern)_rayPatternPicker.SelectedIndex).ToString(),
             ["ColorMode"] = _colorModePicker.SelectedIndex switch { 1 => "Wavelength", 2 => "Configuration", 3 => "WaveNumber", _ => "Field" },
             ["DeleteVignetted"] = (_deleteVignetted.IsChecked == true).ToString(),
-            ["YStretch"] = Number(_yStretch.Value), ["UpperPupil"] = Number(_upperPupil.Value), ["LowerPupil"] = Number(_lowerPupil.Value),
-            ["ScaleBar"] = (_scalePicker.SelectedIndex != 1).ToString(), ["LineWidth"] = _lineWidthPicker.SelectedIndex.ToString(CultureInfo.InvariantCulture),
-            ["SuppressFrame"] = (_suppressFrame.IsChecked == true).ToString(), ["RayArrows"] = (_rayArrows.IsChecked == true).ToString(),
+            ["YStretch"] = Number(_yStretch.Value),
+            ["UpperPupil"] = Number(_upperPupil.Value),
+            ["LowerPupil"] = Number(_lowerPupil.Value),
+            ["ScaleBar"] = (_scalePicker.SelectedIndex != 1).ToString(),
+            ["LineWidth"] = _lineWidthPicker.SelectedIndex.ToString(CultureInfo.InvariantCulture),
+            ["SuppressFrame"] = (_suppressFrame.IsChecked == true).ToString(),
+            ["RayArrows"] = (_rayArrows.IsChecked == true).ToString(),
             ["MarginalAndChiefOnly"] = (_marginalAndChiefOnly.IsChecked == true).ToString()
         };
         if (SelectedValue(_startSurfacePicker) is { } first) result["FirstSurface"] = first.ToString(CultureInfo.InvariantCulture);

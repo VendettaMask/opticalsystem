@@ -27,9 +27,9 @@ public abstract record NonSequentialTransform
         var (sin, cos) = Math.SinCos((degrees % 360) * Math.PI / 180);
         var t = 1 - cos;
         return new(
-            t*x*x + cos, t*x*y - z*sin, t*x*z + y*sin,
-            t*x*y + z*sin, t*y*y + cos, t*y*z - x*sin,
-            t*x*z - y*sin, t*y*z + x*sin, t*z*z + cos);
+            t * x * x + cos, t * x * y - z * sin, t * x * z + y * sin,
+            t * x * y + z * sin, t * y * y + cos, t * y * z - x * sin,
+            t * x * z - y * sin, t * y * z + x * sin, t * z * z + cos);
     }
 
     public void Apply(NonSequentialDocument document, IReadOnlyList<Guid> selection)

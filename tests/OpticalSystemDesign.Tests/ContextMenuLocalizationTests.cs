@@ -50,8 +50,13 @@ public sealed class ContextMenuLocalizationTests
             var text = UiLocalization.Preserve(new TextBox { Text = "Copy 001 N-BK7 用户输入", Width = 300 });
             text.SelectionStart = 0; text.SelectionEnd = 8;
             var selectable = UiLocalization.Preserve(new SelectableTextBlock { Text = "Copy 001 N-BK7 用户输入" });
-            var scroll = new ScrollBar { Minimum = 0, Maximum = 100, Value = 27,
-                Orientation = resource.StartsWith("Horizontal", StringComparison.Ordinal) ? Orientation.Horizontal : Orientation.Vertical };
+            var scroll = new ScrollBar
+            {
+                Minimum = 0,
+                Maximum = 100,
+                Value = 27,
+                Orientation = resource.StartsWith("Horizontal", StringComparison.Ordinal) ? Orientation.Horizontal : Orientation.Vertical
+            };
             Control owner = resource.Contains("ScrollBar", StringComparison.Ordinal) ? scroll
                 : resource.StartsWith("Selectable", StringComparison.Ordinal) ? selectable : text;
             var window = new Window { Width = 700, Height = 500, Content = new StackPanel { Children = { text, selectable, scroll } } };

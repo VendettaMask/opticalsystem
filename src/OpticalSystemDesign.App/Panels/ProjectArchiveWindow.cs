@@ -5,6 +5,7 @@ using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
@@ -21,7 +22,7 @@ internal sealed class ProjectArchiveWindow : Window
     private readonly string _temporary = Path.Combine(Path.GetTempPath(), "starpack-ui-" + Guid.NewGuid().ToString("N"));
     private readonly ListBox _files = new() { Name = "archive-files", MinHeight = 160 };
     private readonly TextBlock _status = new() { Name = "archive-status", TextWrapping = Avalonia.Media.TextWrapping.Wrap };
-    private readonly ProgressBar _progress = new() { Minimum = 0, Maximum = 100, IsVisible = false };
+    private readonly OperationStatusBar _progress = new(null, indicatorOnly: true) { IsVisible = false };
     private readonly TextBox _target = new() { Name = "archive-target", MinWidth = 120 };
     private readonly CheckBox _layout = new() { Content = "恢复后应用窗口布局", IsChecked = false };
     private readonly ComboBox _preset = new() { Name = "archive-preset", ItemsSource = new[] { "设计归档", "完整归档" }, SelectedIndex = 0 };
@@ -88,7 +89,7 @@ internal sealed class ProjectArchiveWindow : Window
         ThemeChrome.ApplyDialogDecoration(this);
         Closed += async (_, _) =>
         {
-            _closed = true; _lifetime.Cancel();
+            _closed = true; _lifetime.Cancel(); _progress.Dispose();
             try { await _pending; } catch (Exception) { /* The operation already reports its failure. */ }
             _capture?.Dispose();
             if (Directory.Exists(_temporary) && Path.GetFileName(_temporary).StartsWith("starpack-ui-", StringComparison.Ordinal))
@@ -107,7 +108,7 @@ internal sealed class ProjectArchiveWindow : Window
     {
         if (_busy || _closed) return;
         _busy = true; foreach (var command in _commands) command.IsEnabled = false;
-        _progress.IsVisible = true; _progress.IsIndeterminate = true;
+        _progress.IsVisible = true; _progress.Start("", null);
         var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         _pending = completion.Task;
         try { await run(); }
@@ -118,7 +119,7 @@ internal sealed class ProjectArchiveWindow : Window
             _busy = false;
             if (!_closed)
             {
-                _progress.IsVisible = false;
+                _progress.MarkIdle(""); _progress.IsVisible = false;
                 foreach (var command in _commands) command.IsEnabled = !_lifetime.IsCancellationRequested;
             }
             completion.TrySetResult();
@@ -200,8 +201,7 @@ internal sealed class ProjectArchiveWindow : Window
         var progress = new Progress<ProjectArchiveProgressDto>(value =>
         {
             if (_closed || !_busy) return;
-            _progress.IsIndeterminate = false;
-            _progress.Value = value.TotalBytes == 0 ? 0 : Math.Clamp(100d * value.CompletedBytes / value.TotalBytes, 0, 100);
+            _progress.ReportProgress(value.CompletedBytes, value.TotalBytes, "");
             _status.Text = UiLocalization.Text(value.Phase switch { "collect" => "正在收集文件", "pack" => "正在创建归档", _ => "正在恢复归档" }) + " · " + value.File;
         });
         if (_archive is null)

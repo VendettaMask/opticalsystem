@@ -28,8 +28,11 @@ public sealed record NonSequentialTextConfigurations(int ActiveIndex, IReadOnlyL
             || (long)Count * Rows.Count > 200_000 || ActiveIndex < 0 || ActiveIndex >= Count
             || Rows.Any(r => r.Values.Count != Count) || Rows.Select(r => r.ObjectId).Distinct().Count() != Rows.Count)
             throw new InvalidDataException("非序列配置表缺少有效列或包含重复对象。");
-        return this with { Rows = Array.AsReadOnly(Rows.Select(row =>
-            row with { Values = Array.AsReadOnly(row.Values.ToArray()) }).ToArray()) };
+        return this with
+        {
+            Rows = Array.AsReadOnly(Rows.Select(row =>
+            row with { Values = Array.AsReadOnly(row.Values.ToArray()) }).ToArray())
+        };
     }
 
     internal void Validate(IReadOnlyDictionary<Guid, NonSequentialObjectDefinition> objects)
@@ -51,13 +54,16 @@ public sealed record NonSequentialTextConfigurations(int ActiveIndex, IReadOnlyL
     internal NonSequentialTextConfigurations Update(IReadOnlyList<NonSequentialObjectDefinition> replacements)
     {
         var changed = replacements.ToDictionary(o => o.Id);
-        return this with { Rows = Array.AsReadOnly(Rows.Select(row =>
+        return this with
+        {
+            Rows = Array.AsReadOnly(Rows.Select(row =>
         {
             if (!changed.TryGetValue(row.ObjectId, out var item)) return row;
             var values = row.Values.ToArray();
             values[ActiveIndex] = row.Read(item);
             return row with { Values = Array.AsReadOnly(values) };
-        }).ToArray()) };
+        }).ToArray())
+        };
     }
 
     internal NonSequentialTextConfigurations? Without(IReadOnlySet<Guid> removed)

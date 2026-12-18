@@ -82,7 +82,7 @@ internal sealed partial class NonSequentialAnalysisService
                         ? Array.AsReadOnly(document.Objects.Select((o, i) => (o, i)).Where(t => t.o.Enabled && t.o.SurfaceBsdf is not null)
                             .Select(t => CaptureBsdf(document, t.o, t.i + 1)).ToArray()) : null,
                     reader.Header.SurfaceBsdfProtocol, session.BsdfStatistics)
-                    { TracePassCountUnknown = !session.HasTraceSummary };
+                { TracePassCountUnknown = !session.HasTraceSummary };
                 linked.Token.ThrowIfCancellationRequested();
                 lock (Gate)
                 {

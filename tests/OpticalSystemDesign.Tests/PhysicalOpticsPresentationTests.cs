@@ -37,7 +37,8 @@ public sealed class PhysicalOpticsPresentationTests
                 ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
                 UiLocalization.InstallGlobalHooks(); UiLocalization.Apply(UiLocalization.Chinese);
                 using var panel = new AnalysisPanel(app.Analyses, app.Visualization, app.Documents, app.Events,
-                    new() { Theme = "Light" }, "Physical Optics Propagation") { IsLocked = true };
+                    new() { Theme = "Light" }, "Physical Optics Propagation")
+                { IsLocked = true };
                 var window = new Window { Width = width, Height = 850, Content = panel };
                 try
                 {

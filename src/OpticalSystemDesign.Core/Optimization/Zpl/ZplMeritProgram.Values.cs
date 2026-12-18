@@ -68,8 +68,17 @@ public sealed partial class ZplMeritProgram
     }
     private static readonly IReadOnlyDictionary<string, int> StringArities = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
     {
-        ["$QUOTE"] = 0, ["$TAB"] = 0, ["$NEWLINE"] = 0, ["$LENSNAME"] = 0, ["$GLASS"] = 1,
-        ["$UNITS"] = 0, ["$LEFTSTRING"] = 2, ["$RIGHTSTRING"] = 2, ["$GETSTRING"] = 2, ["$GETSTRINGC"] = 2, ["$STR"] = 1
+        ["$QUOTE"] = 0,
+        ["$TAB"] = 0,
+        ["$NEWLINE"] = 0,
+        ["$LENSNAME"] = 0,
+        ["$GLASS"] = 1,
+        ["$UNITS"] = 0,
+        ["$LEFTSTRING"] = 2,
+        ["$RIGHTSTRING"] = 2,
+        ["$GETSTRING"] = 2,
+        ["$GETSTRINGC"] = 2,
+        ["$STR"] = 1
     };
     private sealed record StringFunction(string Name, IReadOnlyList<Expression> Arguments) : Expression
     {
@@ -91,9 +100,15 @@ public sealed partial class ZplMeritProgram
             }
             var text = Name switch
             {
-                "$QUOTE" => "\"", "$TAB" => "\t", "$NEWLINE" => "\n", "$LENSNAME" => state.Optic.Name,
+                "$QUOTE" => "\"",
+                "$TAB" => "\t",
+                "$NEWLINE" => "\n",
+                "$LENSNAME" => state.Optic.Name,
                 "$STR" => state.Format.Render(values[0].Number),
-                "$LEFTSTRING" => Part(false), "$RIGHTSTRING" => Part(true), "$GETSTRING" => Token(false), "$GETSTRINGC" => Token(true),
+                "$LEFTSTRING" => Part(false),
+                "$RIGHTSTRING" => Part(true),
+                "$GETSTRING" => Token(false),
+                "$GETSTRINGC" => Token(true),
                 "$GLASS" => state.Optic.SurfaceGroup.Items.FirstOrDefault(surface => surface.Number == Integer(values[0].Number))?.MaterialAfter.Name
                     ?? throw new ArgumentOutOfRangeException(nameof(Arguments), "ZPL surface does not exist."),
                 "$UNITS" => state.Optic.LensLengthUnit switch { Domain.LensLengthUnit.Millimeter => "MM", Domain.LensLengthUnit.Centimeter => "CM", Domain.LensLengthUnit.Inch => "IN", Domain.LensLengthUnit.Meter => "M", _ => throw new NotSupportedException("Lens unit is not supported by $UNITS.") },

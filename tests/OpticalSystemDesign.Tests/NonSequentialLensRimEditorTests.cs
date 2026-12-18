@@ -33,7 +33,7 @@ public sealed class NonSequentialLensRimEditorTests
             using var app = WorkbenchApplication.Create(); await app.Documents.OpenAsync(path);
             var id = app.NonSequential.GetDocument().Objects[1].Id;
             using var panel = new NonSequentialObjectEditorPanel(app.NonSequential, app.Events);
-            var window = new Window { Width=1400, Height=1000, Content=panel };
+            var window = new Window { Width = 1400, Height = 1000, Content = panel };
             try
             {
                 window.Show(); Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); panel.SelectObjects([id]);
@@ -52,7 +52,7 @@ public sealed class NonSequentialLensRimEditorTests
                     using var bitmap = new RenderTargetBitmap(new PixelSize((int)Math.Ceiling(inspector.Bounds.Width), (int)Math.Ceiling(inspector.Bounds.Height)), new Vector(96, 96));
                     bitmap.Render(inspector); bitmap.Save(Path.Combine(directory, theme + "-" + language + ".png"), PngBitmapEncoderOptions.Default);
                 }
-                Text("backMechanical").Text="7"; Text("frontClear").Text="4.25"; Text("backClear").Text="3.25";
+                Text("backMechanical").Text = "7"; Text("frontClear").Text = "4.25"; Text("backClear").Text = "3.25";
                 panel.OpenPropertyControls().OfType<Button>().Single(b => b.Name == "nsc-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Dispatcher.UIThread.RunJobs();

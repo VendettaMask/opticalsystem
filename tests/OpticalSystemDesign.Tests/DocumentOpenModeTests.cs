@@ -65,7 +65,7 @@ public sealed class DocumentOpenModeTests
                 Assert.Contains(Path.GetFileName(scene), window.Title);
                 Assert.Contains("非序列模式", window.Title);
                 Assert.Contains(window.GetVisualDescendants(), node => node is Avalonia.Controls.TextBlock
-                    { Text: { } text } && text.Contains("2 个对象") && text.Contains("波长"));
+                { Text: { } text } && text.Contains("2 个对象") && text.Contains("波长"));
                 Assert.Contains(window.GetVisualDescendants(), node => node is NonSequentialObjectEditorPanel);
                 Assert.False(app.Documents.GetSnapshot().IsDirty);
 

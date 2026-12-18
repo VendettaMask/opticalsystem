@@ -92,7 +92,7 @@ public static partial class ZemaxNonSequentialReader
             if (closed || vertices.Count >= 256) throw new InvalidDataException("该自定义口径包含多个轮廓或过多顶点。");
             vertices.Add(new(x, y));
         }
-        if(vertices.Count>2&&vertices[0]==vertices[^1])vertices.RemoveAt(vertices.Count-1);
+        if (vertices.Count > 2 && vertices[0] == vertices[^1]) vertices.RemoveAt(vertices.Count - 1);
         return vertices;
     }
 

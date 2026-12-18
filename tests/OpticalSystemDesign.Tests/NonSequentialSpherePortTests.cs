@@ -54,8 +54,12 @@ public sealed class NonSequentialSpherePortTests
         doc.ReplaceObjects([bound, asphere]);
         Assert.Throws<InvalidDataException>(() => doc.ReplaceWithCoincidentSheets(move));
         Assert.Equal(sphere, doc.Objects[1]);
-        var tilted = second with { Enabled = false, LocalCoordinateSystem = second.LocalCoordinateSystem with
-            { Origin = new(10, 0, 0), RotationYDegrees = 90 } };
+        var tilted = second with
+        {
+            Enabled = false,
+            LocalCoordinateSystem = second.LocalCoordinateSystem with
+            { Origin = new(10, 0, 0), RotationYDegrees = 90 }
+        };
         doc.Replace(second.Id, tilted);
         Assert.Equal(tilted.Id, Assert.Single(doc.CoincidentSphericalSheets(sphere.Id)).Id);
         doc.ReplaceWithCoincidentSheets(move);

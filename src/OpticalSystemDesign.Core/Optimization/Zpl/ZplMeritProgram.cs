@@ -67,17 +67,34 @@ public sealed partial class ZplMeritProgram
             if (Operator.StartsWith('$'))
             {
                 var comparison = string.CompareOrdinal(left.String, right.String);
-                return new(Operator switch { "$==" => comparison == 0 ? 1 : 0, "$!=" => comparison != 0 ? 1 : 0,
-                    "$<" => comparison < 0 ? 1 : 0, "$>" => comparison > 0 ? 1 : 0,
-                    "$<=" => comparison <= 0 ? 1 : 0, "$>=" => comparison >= 0 ? 1 : 0, _ => throw new NotSupportedException(Operator) });
+                return new(Operator switch
+                {
+                    "$==" => comparison == 0 ? 1 : 0,
+                    "$!=" => comparison != 0 ? 1 : 0,
+                    "$<" => comparison < 0 ? 1 : 0,
+                    "$>" => comparison > 0 ? 1 : 0,
+                    "$<=" => comparison <= 0 ? 1 : 0,
+                    "$>=" => comparison >= 0 ? 1 : 0,
+                    _ => throw new NotSupportedException(Operator)
+                });
             }
             var a = left.Number; var b = right.Number;
             return new(Finite(Operator switch
             {
-                "+" => a + b, "-" => a - b, "*" => a * b, "/" => a / b,
-                "=" or "==" => a == b ? 1 : 0, "<>" or "!=" => a != b ? 1 : 0, "<" => a < b ? 1 : 0, ">" => a > b ? 1 : 0,
-                "&" => a != 0 && b != 0 ? 1 : 0, "|" => a != 0 || b != 0 ? 1 : 0, "^" => (a != 0) != (b != 0) ? 1 : 0,
-                "<=" => a <= b ? 1 : 0, ">=" => a >= b ? 1 : 0, _ => throw new NotSupportedException(Operator)
+                "+" => a + b,
+                "-" => a - b,
+                "*" => a * b,
+                "/" => a / b,
+                "=" or "==" => a == b ? 1 : 0,
+                "<>" or "!=" => a != b ? 1 : 0,
+                "<" => a < b ? 1 : 0,
+                ">" => a > b ? 1 : 0,
+                "&" => a != 0 && b != 0 ? 1 : 0,
+                "|" => a != 0 || b != 0 ? 1 : 0,
+                "^" => (a != 0) != (b != 0) ? 1 : 0,
+                "<=" => a <= b ? 1 : 0,
+                ">=" => a >= b ? 1 : 0,
+                _ => throw new NotSupportedException(Operator)
             }));
         }
     }
@@ -91,8 +108,12 @@ public sealed partial class ZplMeritProgram
                 var code = values[0].Operand ?? throw new NotSupportedException("OPEV/OPEW requires an OCOD value, not an unverified numeric operand ID.");
                 state.OpticalQuery();
                 var parameters = values.Skip(1).Select(value => value.Number).ToArray();
-                var row = new MeritOperandDefinition { Type = code,
-                    ZemaxIntegerParameters = [Integer(parameters[0]), Integer(parameters[1])], ZemaxDataParameters = parameters.Skip(2).ToArray() };
+                var row = new MeritOperandDefinition
+                {
+                    Type = code,
+                    ZemaxIntegerParameters = [Integer(parameters[0]), Integer(parameters[1])],
+                    ZemaxDataParameters = parameters.Skip(2).ToArray()
+                };
                 var result = MeritFunctionCatalog.Evaluate(state.Optic, row);
                 if (!string.IsNullOrEmpty(result.Error)) throw new InvalidOperationException($"ZPL {Name}({code}): {result.Error}");
                 return new(Finite(result.Value));
@@ -107,19 +128,34 @@ public sealed partial class ZplMeritProgram
                 ?? throw new ArgumentOutOfRangeException(nameof(Arguments), "ZPL surface does not exist.");
             var value = Name switch
             {
-                "ABSO" => Math.Abs(numbers[0]), "ACOS" => Math.Acos(numbers[0]), "ASIN" => Math.Asin(numbers[0]), "ATAN" => Math.Atan(numbers[0]),
-                "SINE" => Math.Sin(numbers[0]), "COSI" => Math.Cos(numbers[0]), "TANG" => Math.Tan(numbers[0]),
-                "SQRT" => Math.Sqrt(numbers[0]), "EXPE" => Math.Exp(numbers[0]), "LOGE" => Math.Log(numbers[0]), "LOGT" => Math.Log10(numbers[0]),
+                "ABSO" => Math.Abs(numbers[0]),
+                "ACOS" => Math.Acos(numbers[0]),
+                "ASIN" => Math.Asin(numbers[0]),
+                "ATAN" => Math.Atan(numbers[0]),
+                "SINE" => Math.Sin(numbers[0]),
+                "COSI" => Math.Cos(numbers[0]),
+                "TANG" => Math.Tan(numbers[0]),
+                "SQRT" => Math.Sqrt(numbers[0]),
+                "EXPE" => Math.Exp(numbers[0]),
+                "LOGE" => Math.Log(numbers[0]),
+                "LOGT" => Math.Log10(numbers[0]),
                 "POWR" => Math.Pow(numbers[0], numbers[1]),
-                "NSUR" => optic.SurfaceGroup.Items[^1].Number, "NWAV" => optic.Wavelengths.Count,
+                "NSUR" => optic.SurfaceGroup.Items[^1].Number,
+                "NWAV" => optic.Wavelengths.Count,
                 "PWAV" => Math.Max(1, optic.Wavelengths.ToList().FindIndex(wave => wave.IsPrimary) + 1),
                 "THIC" => Surface().Thickness / unit,
                 "RADI" => double.IsInfinity(Surface().Radius) ? 0 : Surface().Radius / unit,
-                "CONI" => Surface().Conic, "SDIA" => Surface().SemiDiameter / unit,
-                "GLCX" => Surface().CoordinateSystem.Origin.X / unit, "GLCY" => Surface().CoordinateSystem.Origin.Y / unit,
+                "CONI" => Surface().Conic,
+                "SDIA" => Surface().SemiDiameter / unit,
+                "GLCX" => Surface().CoordinateSystem.Origin.X / unit,
+                "GLCY" => Surface().CoordinateSystem.Origin.Y / unit,
                 "GLCZ" => Surface().CoordinateSystem.Origin.Z / unit,
-                "PVHX" => state.Arguments[0], "PVHY" => state.Arguments[1], "PVPX" => state.Arguments[2], "PVPY" => state.Arguments[3],
-                "PVEX" => state.Arguments[4], "PVEY" => state.Arguments[5],
+                "PVHX" => state.Arguments[0],
+                "PVHY" => state.Arguments[1],
+                "PVPX" => state.Arguments[2],
+                "PVPY" => state.Arguments[3],
+                "PVEX" => state.Arguments[4],
+                "PVEY" => state.Arguments[5],
                 _ => throw new NotSupportedException($"ZPL function '{Name}' is not implemented.")
             };
             return new(Finite(value));
@@ -190,15 +226,56 @@ public sealed partial class ZplMeritProgram
 
     private static readonly IReadOnlyDictionary<string, int> Arities = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
     {
-        ["ABSO"] = 1, ["ACOS"] = 1, ["ASIN"] = 1, ["ATAN"] = 1, ["SINE"] = 1, ["COSI"] = 1, ["TANG"] = 1,
-        ["SQRT"] = 1, ["EXPE"] = 1, ["LOGE"] = 1, ["LOGT"] = 1, ["POWR"] = 2,
-        ["NSUR"] = 0, ["NWAV"] = 0, ["PWAV"] = 0, ["THIC"] = 1, ["RADI"] = 1, ["CONI"] = 1, ["SDIA"] = 1,
-        ["GLCX"] = 1, ["GLCY"] = 1, ["GLCZ"] = 1,
-        ["PVHX"] = 0, ["PVHY"] = 0, ["PVPX"] = 0, ["PVPY"] = 0, ["PVEX"] = 0, ["PVEY"] = 0,
-        ["OPEV"] = 7, ["OPEW"] = 9, ["SLEN"] = 1, ["SVAL"] = 1
-        , ["RAYX"] = 1, ["RAYY"] = 1, ["RAYZ"] = 1, ["RAYL"] = 1, ["RAYM"] = 1, ["RAYN"] = 1,
-        ["RAGX"] = 1, ["RAGY"] = 1, ["RAGZ"] = 1, ["RAGL"] = 1, ["RAGM"] = 1, ["RAGN"] = 1,
-        ["RANX"] = 1, ["RANY"] = 1, ["RANZ"] = 1, ["RAYE"] = 0, ["RAYV"] = 0
+        ["ABSO"] = 1,
+        ["ACOS"] = 1,
+        ["ASIN"] = 1,
+        ["ATAN"] = 1,
+        ["SINE"] = 1,
+        ["COSI"] = 1,
+        ["TANG"] = 1,
+        ["SQRT"] = 1,
+        ["EXPE"] = 1,
+        ["LOGE"] = 1,
+        ["LOGT"] = 1,
+        ["POWR"] = 2,
+        ["NSUR"] = 0,
+        ["NWAV"] = 0,
+        ["PWAV"] = 0,
+        ["THIC"] = 1,
+        ["RADI"] = 1,
+        ["CONI"] = 1,
+        ["SDIA"] = 1,
+        ["GLCX"] = 1,
+        ["GLCY"] = 1,
+        ["GLCZ"] = 1,
+        ["PVHX"] = 0,
+        ["PVHY"] = 0,
+        ["PVPX"] = 0,
+        ["PVPY"] = 0,
+        ["PVEX"] = 0,
+        ["PVEY"] = 0,
+        ["OPEV"] = 7,
+        ["OPEW"] = 9,
+        ["SLEN"] = 1,
+        ["SVAL"] = 1
+        ,
+        ["RAYX"] = 1,
+        ["RAYY"] = 1,
+        ["RAYZ"] = 1,
+        ["RAYL"] = 1,
+        ["RAYM"] = 1,
+        ["RAYN"] = 1,
+        ["RAGX"] = 1,
+        ["RAGY"] = 1,
+        ["RAGZ"] = 1,
+        ["RAGL"] = 1,
+        ["RAGM"] = 1,
+        ["RAGN"] = 1,
+        ["RANX"] = 1,
+        ["RANY"] = 1,
+        ["RANZ"] = 1,
+        ["RAYE"] = 0,
+        ["RAYV"] = 0
     };
     private static string ValidateOperand(string code)
     {

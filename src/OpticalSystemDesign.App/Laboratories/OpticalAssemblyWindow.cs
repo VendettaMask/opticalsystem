@@ -111,6 +111,7 @@ public sealed partial class OpticalAssemblyWindow : Window
         Closed += (_, _) =>
         {
             _closed = true; CancelOperation();
+            _activity.Dispose();
             UiLocalization.LanguageChanged -= OnLanguageChanged;
             application.Events.Changed -= OnWorkspaceChanged;
             application.Modes.ModeChanged -= OnModeChanged;

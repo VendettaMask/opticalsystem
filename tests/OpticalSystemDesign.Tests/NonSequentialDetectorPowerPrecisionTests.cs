@@ -70,7 +70,9 @@ public sealed class NonSequentialDetectorPowerPrecisionTests
     {
         var detector = Detector(new(2, 2, size, size)
         {
-            UsePixelInterpolation = true, RecordColor = true, SpectralRecording = new(2, 500, 700)
+            UsePixelInterpolation = true,
+            RecordColor = true,
+            SpectralRecording = new(2, 500, 700)
         });
         var scene = new NonSequentialDocument("interpolation", [new("green", 550, 1, true), new("red", 650, 1, false)],
             [detector], traceSettings: new(UsePolarization: true));

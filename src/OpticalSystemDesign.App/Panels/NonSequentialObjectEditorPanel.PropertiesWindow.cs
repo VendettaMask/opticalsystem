@@ -24,8 +24,11 @@ internal sealed class NonSequentialPropertiesWindow : Window
         UiLocalization.BindLanguage(this, () => Title = UiLocalization.Text("对象属性"));
         var message = new TextBlock
         {
-            Margin = new Thickness(12, 6), MaxLines = 3, TextWrapping = TextWrapping.Wrap,
-            TextTrimming = TextTrimming.CharacterEllipsis, FontSize = DisplayTypography.BodySmall
+            Margin = new Thickness(12, 6),
+            MaxLines = 3,
+            TextWrapping = TextWrapping.Wrap,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+            FontSize = DisplayTypography.BodySmall
         };
         message.Bind(TextBlock.TextProperty, status.GetObservable(TextBlock.TextProperty));
         message.Bind(ToolTip.TipProperty, status.GetObservable(TextBlock.TextProperty));

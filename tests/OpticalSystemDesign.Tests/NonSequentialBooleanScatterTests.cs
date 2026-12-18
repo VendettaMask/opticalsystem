@@ -49,7 +49,7 @@ public sealed class NonSequentialBooleanScatterTests
             var rays = new NonSequentialDocumentTracer().Trace(doc, Optic.CreateBlank().Materials,
                 new(RayCountOverride: 4, RandomSeed: 1)).Branches.Where(b => b.Level == 0).ToArray();
             Assert.Equal(4, rays.Length);
-            Assert.Equal(new Vector3D(0,0,0), rays[0].Segments[0].Start);
+            Assert.Equal(new Vector3D(0, 0, 0), rays[0].Segments[0].Start);
             Assert.Equal(-2.019863766507033, rays[1].Segments[0].Start.X, 6);
             Assert.Equal(2.2869275439305037, rays[1].Segments[0].Start.Y, 6);
         }

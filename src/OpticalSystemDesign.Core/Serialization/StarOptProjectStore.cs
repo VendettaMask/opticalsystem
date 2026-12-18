@@ -130,10 +130,10 @@ public static class StarOptProjectStore
                 : BooleanSolidParameters.RequiresAnalyticArray58(document.NonSequentialDocument) ? 58
                 : NonSequentialLambertianSettings.RequiresSurfaceTransport57(document.NonSequentialDocument) ? 57
                 : BooleanSolidParameters.RequiresSurfaceTransport56(document.NonSequentialDocument) ? 56
-                : document.NonSequentialDocument?.Objects.Any(o=>o.Parameters is RectangularLensletArrayParameters)==true ? 55
+                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is RectangularLensletArrayParameters) == true ? 55
                 : document.Configurations.Any(optic => optic.MeritAnalysisContext?.GeometricImage?.TraceSettings is not null) ? 54
                 : RequiresNscSurface53(document.NonSequentialDocument) ? 53
-                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is StandardLensParameters l&&(l.InnerRadiusMillimeters>0||l.Behavior!=NonSequentialSurfaceBehavior.Refractive||l.MaterialSourceId.HasValue)) == true ? 52
+                : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is StandardLensParameters l && (l.InnerRadiusMillimeters > 0 || l.Behavior != NonSequentialSurfaceBehavior.Refractive || l.MaterialSourceId.HasValue)) == true ? 52
                 : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is BooleanSolidParameters) == true ? 51
                 : document.NonSequentialDocument?.Objects.Any(o => o.Parameters is MemsMirrorParameters or LensArrayParameters) == true ? 50
                 : document.NonSequentialDocument?.Objects.Any(o => o.Parameters.Grating is not null
@@ -440,7 +440,7 @@ public static class StarOptProjectStore
             throw new InvalidDataException("Executable physical-face Lambertian scattering requires STAROPT project version 57.");
         if (project.FormatVersion < 56 && BooleanSolidParameters.RequiresSurfaceTransport56(project.NonSequentialDocument))
             throw new InvalidDataException("Inherited Boolean surface optics and reflective gratings require STAROPT project version 56.");
-        if(project.FormatVersion<55&&project.NonSequentialDocument?.Objects.Any(o=>o.Parameters is RectangularLensletArrayParameters)==true)
+        if (project.FormatVersion < 55 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is RectangularLensletArrayParameters) == true)
             throw new InvalidDataException("Rectangular conic lenslet arrays require STAROPT project version 55.");
         if (project.FormatVersion < 54 && configurations.Any(optic => optic.MeritAnalysisContext?.GeometricImage?.TraceSettings is not null))
             throw new InvalidDataException("Saved geometric-image physical settings require STAROPT project version 54.");
@@ -448,9 +448,9 @@ public static class StarOptProjectStore
             throw new InvalidDataException("Extended native merit features require STAROPT project version 48.");
         if (project.FormatVersion < 47 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is DetectorRectangleParameters { Mirroring: not NonSequentialDetectorMirroring.None }) == true)
             throw new InvalidDataException("Detector mirroring requires STAROPT project version 47.");
-        if(project.FormatVersion<53 && RequiresNscSurface53(project.NonSequentialDocument))
+        if (project.FormatVersion < 53 && RequiresNscSurface53(project.NonSequentialDocument))
             throw new InvalidDataException("Cylindrical sheets and tube-source emission require STAROPT project version 53.");
-        if(project.FormatVersion<52&&project.NonSequentialDocument?.Objects.Any(o=>o.Parameters is StandardLensParameters l&&(l.InnerRadiusMillimeters>0||l.Behavior!=NonSequentialSurfaceBehavior.Refractive||l.MaterialSourceId.HasValue))==true)
+        if (project.FormatVersion < 52 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is StandardLensParameters l && (l.InnerRadiusMillimeters > 0 || l.Behavior != NonSequentialSurfaceBehavior.Refractive || l.MaterialSourceId.HasValue)) == true)
             throw new InvalidDataException("Annular or non-refractive lenses require STAROPT project version 52.");
         if (project.FormatVersion < 51 && project.NonSequentialDocument?.Objects.Any(o => o.Parameters is BooleanSolidParameters) == true)
             throw new InvalidDataException("Boolean solids require STAROPT project version 51.");

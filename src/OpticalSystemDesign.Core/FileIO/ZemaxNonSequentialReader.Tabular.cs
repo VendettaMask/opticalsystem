@@ -12,10 +12,10 @@ public static partial class ZemaxNonSequentialReader
     {
         if (!pure || type is not ("NSC_RECT" or "NSC_SSUR" or "NSC_ANNU" or "NSC_ELLI" or "NSC_SPHE")
             || rows.Single(r => r.Keyword == "NSOP").Values.ElementAtOrDefault(6) != "MIRROR") return (null, []);
-        var config = rows.SingleOrDefault(r => r.Keyword == "NSCS" && r.Values is ["2","0","5",_,_,_,_,_,_,_]);
+        var config = rows.SingleOrDefault(r => r.Keyword == "NSCS" && r.Values is ["2", "0", "5", _, _, _, _, _, _, _]);
         if (config is null || Number(config.Values[3]) != 1 || Number(config.Values[4]) != 0
             || config.Values.Skip(6).Any(v => Number(v) != 0)) return (null, []);
-        var file = rows.SingleOrDefault(r => r.Keyword == "NSCS" && r.Values is ["55","0",_,"_NONE_"]);
+        var file = rows.SingleOrDefault(r => r.Keyword == "NSCS" && r.Values is ["55", "0", _, "_NONE_"]);
         if (file is null || !file.Values[2].EndsWith(".bsdf", StringComparison.OrdinalIgnoreCase)) return (null, []);
         var name = file.Values[2];
         if (!contents.TryGetValue(name, out var encoded)) return (null, []);

@@ -113,17 +113,17 @@ internal sealed class SweepSection
             Services.ComputationCancellation.ThrowIfCancellationRequested();
             for (var j = 0; j < steps; j++)
             {
-                Add(Point(i,j,false), Point(i+1,j,false), Point(i+1,j+1,false), Point(i,j+1,false));
-                Add(Point(i,j,true), Point(i,j+1,true), Point(i+1,j+1,true), Point(i+1,j,true));
+                Add(Point(i, j, false), Point(i + 1, j, false), Point(i + 1, j + 1, false), Point(i, j + 1, false));
+                Add(Point(i, j, true), Point(i, j + 1, true), Point(i + 1, j + 1, true), Point(i + 1, j, true));
             }
-            Add(Point(i,0,false), Point(i,0,true), Point(i+1,0,true), Point(i+1,0,false));
-            Add(Point(i,steps,false), Point(i+1,steps,false), Point(i+1,steps,true), Point(i,steps,true));
+            Add(Point(i, 0, false), Point(i, 0, true), Point(i + 1, 0, true), Point(i + 1, 0, false));
+            Add(Point(i, steps, false), Point(i + 1, steps, false), Point(i + 1, steps, true), Point(i, steps, true));
         }
         if (!Full)
             for (var j = 0; j < steps; j++)
             {
-                Add(Point(0,j,false), Point(0,j+1,false), Point(0,j+1,true), Point(0,j,true));
-                Add(Point(slices,j,false), Point(slices,j,true), Point(slices,j+1,true), Point(slices,j+1,false));
+                Add(Point(0, j, false), Point(0, j + 1, false), Point(0, j + 1, true), Point(0, j, true));
+                Add(Point(slices, j, false), Point(slices, j, true), Point(slices, j + 1, true), Point(slices, j + 1, false));
             }
         return faces.ToArray();
     }

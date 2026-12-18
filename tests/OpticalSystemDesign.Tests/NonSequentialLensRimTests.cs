@@ -50,11 +50,11 @@ public sealed class NonSequentialLensRimTests
     [InlineData(8)]
     public void SideEntryUsesBothMechanicalRadiiForBoundsIntersectionAndNormal(double rearRadius)
     {
-        var lens = Lens with { BackMechanicalRadius=rearRadius };
+        var lens = Lens with { BackMechanicalRadius = rearRadius };
         var z1 = new StandardGeometry(50).Sag(4, 0); var z2 = 10 + new StandardGeometry(-40).Sag(3, 0);
         var z = (z1 + z2) / 2; var radius = (6 + rearRadius) / 2;
         var doc = Scene(lens); var source = doc.Objects[0];
-        doc.Replace(source.Id, source with { LocalCoordinateSystem=new(new(-20, 0, z)), Parameters=new SourceRayParameters(LocalDirection: new(1, 0, 0)) });
+        doc.Replace(source.Id, source with { LocalCoordinateSystem = new(new(-20, 0, z)), Parameters = new SourceRayParameters(LocalDirection: new(1, 0, 0)) });
         var hits = new NonSequentialDocumentTracer().Trace(doc, Optic.CreateBlank().Materials, new(SplitFresnelRays: false)).Branches.Single().Segments
             .Where(s => s.ObjectId == doc.Objects[1].Id).ToArray();
         Assert.Equal(2, hits.Length); Assert.All(hits, s => Assert.Equal(3, s.FaceNumber));
@@ -72,13 +72,13 @@ public sealed class NonSequentialLensRimTests
         var points = faces.SelectMany(f => f).ToArray();
         Assert.Contains(points, p => Math.Abs(p.X - 6) < 1e-10 && Math.Abs(p.Z - z1) < 1e-10);
         Assert.Contains(points, p => Math.Abs(p.X - 5) < 1e-10 && Math.Abs(p.Z - z2) < 1e-10);
-        Assert.All(points.Where(p => p.Z < 1 && Math.Sqrt(p.X*p.X+p.Y*p.Y) > 4.00001), p => Assert.Equal(z1, p.Z, 12));
+        Assert.All(points.Where(p => p.Z < 1 && Math.Sqrt(p.X * p.X + p.Y * p.Y) > 4.00001), p => Assert.Equal(z1, p.Z, 12));
     }
 
     [Fact]
     public void TaperIntersectionsWithTheCurvedCapAreRejectedEvenWhenTheTwoFacesDoNotOverlap()
     {
-        var lens = new StandardLensParameters(-1, 0, -1, 0, 2, 10, "Air", 9, 1) { BackMechanicalRadius=1 };
+        var lens = new StandardLensParameters(-1, 0, -1, 0, 2, 10, "Air", 9, 1) { BackMechanicalRadius = 1 };
         Assert.Contains("侧壁", Assert.Throws<InvalidDataException>(() => Scene(lens)).Message);
     }
 
@@ -86,7 +86,7 @@ public sealed class NonSequentialLensRimTests
     public void HighSagCapsRemainInsideTheAccelerationBounds()
     {
         var doc = Scene(new(0, 1, 0, -1, 100, 10, "Air")); var source = doc.Objects[0];
-        doc.Replace(source.Id, source with { LocalCoordinateSystem=new(new(-20, 0, 145)), Parameters=new SourceRayParameters(LocalDirection: new(1, 0, 0)) });
+        doc.Replace(source.Id, source with { LocalCoordinateSystem = new(new(-20, 0, 145)), Parameters = new SourceRayParameters(LocalDirection: new(1, 0, 0)) });
         var hits = new NonSequentialDocumentTracer().Trace(doc, Optic.CreateBlank().Materials, new(SplitFresnelRays: false)).Branches.Single().Segments
             .Where(s => s.ObjectId == doc.Objects[1].Id).ToArray();
         Assert.Equal(4, hits.Length); Assert.Equal(3, hits[0].FaceNumber); Assert.Equal(-10, hits[0].End.X, 10);
@@ -97,9 +97,9 @@ public sealed class NonSequentialLensRimTests
     public void MechanicalRadiusParticipatesInSceneIdentityAndNullDefaultsRemainCanonical()
     {
         var first = Scene(); var other = first.Clone(); var lens = other.Objects[1];
-        other.Replace(lens.Id, lens with { Parameters=Lens with { BackMechanicalRadius=8 } });
+        other.Replace(lens.Id, lens with { Parameters = Lens with { BackMechanicalRadius = 8 } });
         Assert.NotEqual(NonSequentialSceneHasher.Compute(first), NonSequentialSceneHasher.Compute(other));
-        var json = System.Text.Json.JsonSerializer.Serialize<NonSequentialObjectParameters>(Lens with { BackMechanicalRadius=null });
+        var json = System.Text.Json.JsonSerializer.Serialize<NonSequentialObjectParameters>(Lens with { BackMechanicalRadius = null });
         Assert.DoesNotContain("BackMechanicalRadius", json);
     }
 
@@ -151,7 +151,7 @@ public sealed class NonSequentialLensRimTests
         await app.Documents.OpenAsync(input);
         var lens = app.NonSequential.GetDocument().Objects[1]; var p = Assert.IsType<Dto.StandardLensParameters>(lens.Parameters);
         Assert.Equal(5, p.BackMechanicalRadius);
-        app.NonSequential.UpdateObject(NonSequentialOrganizationTests.Update(lens) with { Parameters=p with { BackMechanicalRadius=7 } });
+        app.NonSequential.UpdateObject(NonSequentialOrganizationTests.Update(lens) with { Parameters = p with { BackMechanicalRadius = 7 } });
         Assert.True(app.Documents.Undo()); Assert.True(app.Documents.Redo());
         var path = files.Path("rim.staropt"); await app.Documents.SaveAsync(path);
         // A standalone native rim only requires v43. The imported source also

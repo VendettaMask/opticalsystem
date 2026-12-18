@@ -22,24 +22,39 @@ internal sealed partial class NonSequentialDetectorViewerPanel
     private readonly Border _profileCaption = new();
     private readonly TextBlock _empty = UiLocalization.Preserve(new TextBlock
     {
-        Name = "DetectorEmpty", FontSize = DisplayTypography.CardTitle, MaxWidth = 710, Margin = new Thickness(28),
-        TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center,
-        HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+        Name = "DetectorEmpty",
+        FontSize = DisplayTypography.CardTitle,
+        MaxWidth = 710,
+        Margin = new Thickness(28),
+        TextWrapping = TextWrapping.Wrap,
+        TextAlignment = TextAlignment.Center,
+        HorizontalAlignment = HorizontalAlignment.Center,
+        VerticalAlignment = VerticalAlignment.Center
     });
     private readonly TextBlock _notice = UiLocalization.Preserve(new TextBlock
     {
-        VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0), MaxWidth = 480,
+        VerticalAlignment = VerticalAlignment.Center,
+        Margin = new Thickness(10, 0),
+        MaxWidth = 480,
         TextTrimming = TextTrimming.CharacterEllipsis
     });
     private readonly TextBox _report = UiLocalization.Preserve(new TextBox
     {
-        Name = "DetectorReport", IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap,
-        Padding = new Thickness(16), Classes = { ProductFonts.NumericClass }
+        Name = "DetectorReport",
+        IsReadOnly = true,
+        AcceptsReturn = true,
+        TextWrapping = TextWrapping.Wrap,
+        Padding = new Thickness(16),
+        Classes = { ProductFonts.NumericClass }
     });
     private readonly DataGrid _pixels = new()
     {
-        Name = "DetectorPixels", IsReadOnly = true, AutoGenerateColumns = false, CanUserSortColumns = false,
-        CanUserResizeColumns = true, GridLinesVisibility = DataGridGridLinesVisibility.Horizontal
+        Name = "DetectorPixels",
+        IsReadOnly = true,
+        AutoGenerateColumns = false,
+        CanUserSortColumns = false,
+        CanUserResizeColumns = true,
+        GridLinesVisibility = DataGridGridLinesVisibility.Horizontal
     };
     private readonly Button _copy = AnalysisPanel.IconButton("clipboard-copy-text", "复制文本");
     private readonly Button _csv = AnalysisPanel.IconButton("file-export-text", "导出 CSV");
@@ -164,7 +179,9 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         var summary = new StackPanel { Spacing = 3, Margin = new Thickness(16, 8), VerticalAlignment = VerticalAlignment.Center };
         var heading = UiLocalization.Preserve(new TextBlock
         {
-            Text = title, FontSize = DisplayTypography.CardTitle, FontWeight = FontWeight.SemiBold,
+            Text = title,
+            FontSize = DisplayTypography.CardTitle,
+            FontWeight = FontWeight.SemiBold,
             TextTrimming = TextTrimming.CharacterEllipsis
         });
         ToolTip.SetTip(heading, title);
@@ -173,7 +190,9 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         {
             var line = UiLocalization.Preserve(new TextBlock
             {
-                Text = detail, FontSize = DisplayTypography.Caption, TextTrimming = TextTrimming.CharacterEllipsis
+                Text = detail,
+                FontSize = DisplayTypography.Caption,
+                TextTrimming = TextTrimming.CharacterEllipsis
             });
             line.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextMuted);
             summary.Children.Add(line);
@@ -218,8 +237,11 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         {
             var text = UiLocalization.Preserve(new TextBlock
             {
-                Text = _statistics, TextWrapping = TextWrapping.Wrap, MaxLines = 3,
-                TextTrimming = TextTrimming.CharacterEllipsis, FontSize = DisplayTypography.CompactBody
+                Text = _statistics,
+                TextWrapping = TextWrapping.Wrap,
+                MaxLines = 3,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                FontSize = DisplayTypography.CompactBody
             });
             ToolTip.SetTip(text, text.Text);
             return text;
@@ -247,8 +269,10 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         {
             _pixels.Columns.Add(new DataGridTextColumn
             {
-                Header = label, Binding = new Binding(property),
-                Width = new DataGridLength(width, DataGridLengthUnitType.Star), MinWidth = width
+                Header = label,
+                Binding = new Binding(property),
+                Width = new DataGridLength(width, DataGridLengthUnitType.Star),
+                MinWidth = width
             });
         }
         Column("X", nameof(PixelRow.X), 64);
@@ -263,7 +287,9 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         AutomationProperties.SetName(_next, UiLocalization.Text("下一页"));
         var pager = new StackPanel
         {
-            Orientation = Orientation.Horizontal, Margin = new Thickness(10, 5), Spacing = 10,
+            Orientation = Orientation.Horizontal,
+            Margin = new Thickness(10, 5),
+            Spacing = 10,
             Children = { _previous, _pageLabel, _next }
         };
         DockPanel.SetDock(pager, Avalonia.Controls.Dock.Bottom);

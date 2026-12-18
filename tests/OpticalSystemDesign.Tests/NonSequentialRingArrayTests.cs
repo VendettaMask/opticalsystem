@@ -15,41 +15,41 @@ public sealed class NonSequentialRingArrayTests(ITestOutputHelper output)
     {
         var root = Path.Combine(ProductDependencyArchitectureTests.RepositoryRoot(),
             "validation/rechecks/2026-12-05/nsc-completion/ring-ray-controls-double");
-        using var references = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"native-ring-rays.json")));
+        using var references = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "native-ring-rays.json")));
         foreach (var reference in references.RootElement.EnumerateArray())
         {
             var file = reference.GetProperty("status").GetProperty("savedFile").GetString()!;
             var template = NonSequentialObjectDefinition.Create(NonSequentialObjectKind.StandardLens) with
-                { Enabled=false, Parameters=new StandardLensParameters(3,-3,0,0,1,1,"N-BK7") };
-            var layout = new RingArrayLayout(reference.GetProperty("mode").GetInt32(),reference.GetProperty("radius").GetDouble(),
-                17,reference.GetProperty("beta").GetDouble(),reference.GetProperty("gamma").GetDouble(),360,reference.GetProperty("epsilon").GetDouble());
-            var array = new NonSequentialObjectDefinition(Guid.NewGuid(),"ring",NonSequentialObjectKind.LensArray,true,true,
-                Core.Coordinates.CoordinateSystem.Global,null,null,
-                new LensArrayParameters(template.Id,1,1,1,default,new(1,0,0),new(0,1,0),new(0,0,1),default,ring:layout));
+            { Enabled = false, Parameters = new StandardLensParameters(3, -3, 0, 0, 1, 1, "N-BK7") };
+            var layout = new RingArrayLayout(reference.GetProperty("mode").GetInt32(), reference.GetProperty("radius").GetDouble(),
+                17, reference.GetProperty("beta").GetDouble(), reference.GetProperty("gamma").GetDouble(), 360, reference.GetProperty("epsilon").GetDouble());
+            var array = new NonSequentialObjectDefinition(Guid.NewGuid(), "ring", NonSequentialObjectKind.LensArray, true, true,
+                Core.Coordinates.CoordinateSystem.Global, null, null,
+                new LensArrayParameters(template.Id, 1, 1, 1, default, new(1, 0, 0), new(0, 1, 0), new(0, 0, 1), default, ring: layout));
             var detector = NonSequentialObjectDefinition.Create(NonSequentialObjectKind.DetectorRectangle) with
-                { LocalCoordinateSystem=new(new(0,0,100)),Parameters=new DetectorRectangleParameters(200,200,11,11) };
-            var doc = new NonSequentialDocument("native ray control",[new("green",550,1,true)],[template,array,detector],
-                traceSettings:new(){UseUnpolarizedFresnel=false,SplitFresnelRays=false});
-            var origin=reference.GetProperty("source").EnumerateArray().Select(v=>v.GetDouble()).ToArray();
+            { LocalCoordinateSystem = new(new(0, 0, 100)), Parameters = new DetectorRectangleParameters(200, 200, 11, 11) };
+            var doc = new NonSequentialDocument("native ray control", [new("green", 550, 1, true)], [template, array, detector],
+                traceSettings: new() { UseUnpolarizedFresnel = false, SplitFresnelRays = false });
+            var origin = reference.GetProperty("source").EnumerateArray().Select(v => v.GetDouble()).ToArray();
             var trace = new NonSequentialDocumentTracer().Trace(doc, Optic.CreateBlank().Materials,
-                new(DirectRay:new(new(origin[0],origin[1],origin[2]),new(0,0,1),550)));
+                new(DirectRay: new(new(origin[0], origin[1], origin[2]), new(0, 0, 1), 550)));
             var actual = Assert.Single(trace.Branches).Segments;
             var native = reference.GetProperty("rays")[0].GetProperty("segments").EnumerateArray().Skip(1).ToArray();
             Assert.Equal(native.Length, actual.Count);
-            double maxPosition=0,maxDirection=0,maxPath=0,path=0;
-            for (var i=0;i<native.Length;i++)
+            double maxPosition = 0, maxDirection = 0, maxPath = 0, path = 0;
+            for (var i = 0; i < native.Length; i++)
             {
-                var n=native[i];
-                Vector3D V(JsonElement row,string x,string y,string z) => new(row.GetProperty(x).GetDouble(),row.GetProperty(y).GetDouble(),row.GetProperty(z).GetDouble());
-                maxPosition=Math.Max(maxPosition,(actual[i].End-V(n,"x","y","z")).Length);
-                if(i+1<native.Length)maxDirection=Math.Max(maxDirection,(actual[i].OutgoingDirection-V(native[i+1],"l","m","n")).Length);
-                path+=n.GetProperty("pathLength").GetDouble()*n.GetProperty("index").GetDouble();
-                maxPath=Math.Max(maxPath,Math.Abs(actual[i].CumulativeOpticalPathLength-path));
+                var n = native[i];
+                Vector3D V(JsonElement row, string x, string y, string z) => new(row.GetProperty(x).GetDouble(), row.GetProperty(y).GetDouble(), row.GetProperty(z).GetDouble());
+                maxPosition = Math.Max(maxPosition, (actual[i].End - V(n, "x", "y", "z")).Length);
+                if (i + 1 < native.Length) maxDirection = Math.Max(maxDirection, (actual[i].OutgoingDirection - V(native[i + 1], "l", "m", "n")).Length);
+                path += n.GetProperty("pathLength").GetDouble() * n.GetProperty("index").GetDouble();
+                maxPath = Math.Max(maxPath, Math.Abs(actual[i].CumulativeOpticalPathLength - path));
             }
-            output.WriteLine(JsonSerializer.Serialize(new{file,maxPosition,maxDirection,maxPath}));
-            Assert.InRange(maxPosition,0,1e-10);
-            Assert.InRange(maxDirection,0,1e-12);
-            Assert.InRange(maxPath,0,1e-10);
+            output.WriteLine(JsonSerializer.Serialize(new { file, maxPosition, maxDirection, maxPath }));
+            Assert.InRange(maxPosition, 0, 1e-10);
+            Assert.InRange(maxDirection, 0, 1e-12);
+            Assert.InRange(maxPath, 0, 1e-10);
         }
     }
     [Fact]
@@ -100,11 +100,11 @@ public sealed class NonSequentialRingArrayTests(ITestOutputHelper output)
         Assert.Equal(2, frames[5].Origin.Length, 12);
         Assert.Equal(4, frames[6].Origin.Length, 12);
         var lens = NonSequentialObjectDefinition.Create(NonSequentialObjectKind.StandardLens) with
-            { Parameters = new StandardLensParameters(0, 0, 0, 0, 1, 1, "N-BK7"), Enabled = false };
+        { Parameters = new StandardLensParameters(0, 0, 0, 0, 1, 1, "N-BK7"), Enabled = false };
         var ring = new NonSequentialObjectDefinition(Guid.NewGuid(), "ring", NonSequentialObjectKind.LensArray, true, true,
             Core.Coordinates.CoordinateSystem.Global, null, null,
-            new LensArrayParameters(lens.Id, 10, 1, 1, default, new(1,0,0), new(0,1,0), new(0,0,1), default,
+            new LensArrayParameters(lens.Id, 10, 1, 1, default, new(1, 0, 0), new(0, 1, 0), new(0, 0, 1), default,
                 ring: new(0, 1, 0, 0, 0, 360, 0)));
-        Assert.Throws<NotSupportedException>(() => new NonSequentialDocument("overlap", [new("green",550,1,true)], [lens, ring]));
+        Assert.Throws<NotSupportedException>(() => new NonSequentialDocument("overlap", [new("green", 550, 1, true)], [lens, ring]));
     }
 }

@@ -86,27 +86,27 @@ public sealed partial class ZplMeritProgram
         }
         private Statement Simple(int line, string text)
         {
-            if (text.Equals("PRINT", StringComparison.OrdinalIgnoreCase) || Command(text,"PRINT"))
+            if (text.Equals("PRINT", StringComparison.OrdinalIgnoreCase) || Command(text, "PRINT"))
             {
-                Advanced=true; var tail=text[5..].Trim();var newLine=!tail.EndsWith(',');
-                if(!newLine)tail=tail[..^1];
-                return new PrintValues(line,tail.Length==0?[]:Parts(tail).Select(Expr).ToArray(),newLine);
+                Advanced = true; var tail = text[5..].Trim(); var newLine = !tail.EndsWith(',');
+                if (!newLine) tail = tail[..^1];
+                return new PrintValues(line, tail.Length == 0 ? [] : Parts(tail).Select(Expr).ToArray(), newLine);
             }
-            if(Command(text,"FORMAT")){Advanced=true;return new SetFormat(line,NumericFormat.Parse(text[6..].Trim()));}
-            if(Command(text,"RAYTRACE"))
+            if (Command(text, "FORMAT")) { Advanced = true; return new SetFormat(line, NumericFormat.Parse(text[6..].Trim())); }
+            if (Command(text, "RAYTRACE"))
             {
-                Advanced=true;var parts=Parts(text[8..]);if(parts.Count is not (4 or 5))throw Error("RAYTRACE expects hx,hy,px,py[,wave].");
-                return new TraceRay(line,parts.Select(Expr).ToArray());
+                Advanced = true; var parts = Parts(text[8..]); if (parts.Count is not (4 or 5)) throw Error("RAYTRACE expects hx,hy,px,py[,wave].");
+                return new TraceRay(line, parts.Select(Expr).ToArray());
             }
-            if(text.Equals("UPDATE",StringComparison.OrdinalIgnoreCase)){Advanced=true;MutatesOptic=true;return new UpdateOptic(line);}
-            if(Command(text,"STOPSURF")){Advanced=true;MutatesOptic=true;return new SetStop(line,Expr(text[8..]));}
-            if(Command(text,"SURP") || Command(text,"SETSURFACEPROPERTY"))
+            if (text.Equals("UPDATE", StringComparison.OrdinalIgnoreCase)) { Advanced = true; MutatesOptic = true; return new UpdateOptic(line); }
+            if (Command(text, "STOPSURF")) { Advanced = true; MutatesOptic = true; return new SetStop(line, Expr(text[8..])); }
+            if (Command(text, "SURP") || Command(text, "SETSURFACEPROPERTY"))
             {
-                Advanced=true;MutatesOptic=true;var tail=text[(Command(text,"SURP")?4:18)..].Trim();var parts=Parts(tail);
-                if(parts.Count!=3)throw Error("Supported SURP properties expect surface,code,value.");
-                var propertyName=parts[1].Trim().ToUpperInvariant();
-                var code=SurfacePropertyCodes.TryGetValue(propertyName,out var id)?new Constant(id):Expr(parts[1]);
-                return new SetSurfaceProperty(line,Expr(parts[0]),code,Expr(parts[2]));
+                Advanced = true; MutatesOptic = true; var tail = text[(Command(text, "SURP") ? 4 : 18)..].Trim(); var parts = Parts(tail);
+                if (parts.Count != 3) throw Error("Supported SURP properties expect surface,code,value.");
+                var propertyName = parts[1].Trim().ToUpperInvariant();
+                var code = SurfacePropertyCodes.TryGetValue(propertyName, out var id) ? new Constant(id) : Expr(parts[1]);
+                return new SetSurfaceProperty(line, Expr(parts[0]), code, Expr(parts[2]));
             }
             if (text.Equals("END", StringComparison.OrdinalIgnoreCase)) return new Terminate(line);
             if (text.Equals("RETURN", StringComparison.OrdinalIgnoreCase)) { Advanced = true; return new ReturnSubroutine(line); }

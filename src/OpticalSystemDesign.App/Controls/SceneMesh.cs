@@ -80,7 +80,8 @@ internal static class SceneMeshMath
             }
             if (found) continue;
             // Remove duplicate/collinear boundary points; never bridge an invalid face.
-            var collinear = remaining.FindIndex(b => {
+            var collinear = remaining.FindIndex(b =>
+            {
                 var i = remaining.IndexOf(b);
                 return Math.Abs(Cross(flat[remaining[(i + remaining.Count - 1) % remaining.Count]],
                     flat[b], flat[remaining[(i + 1) % remaining.Count]])) < 1e-15;

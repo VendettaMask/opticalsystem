@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Automation;
@@ -766,9 +766,12 @@ public sealed class Viewer3DGeometryTests
             var element = Assert.Single(source.LensElements);
             var control = new OpticSceneControl
             {
-                Scene = dto, ViewMode = OpticSceneViewMode.ThreeDimensional,
+                Scene = dto,
+                ViewMode = OpticSceneViewMode.ThreeDimensional,
                 VisualStyle = OpticSceneVisualStyle.OpticalLayout,
-                RenderMode = OpticSceneRenderMode.Wireframe, ShowRays = false, ShowScaleBar = false
+                RenderMode = OpticSceneRenderMode.Wireframe,
+                ShowRays = false,
+                ShowScaleBar = false
             };
             var window = new Window { Content = control, Width = 800, Height = 420 };
             try
@@ -784,8 +787,11 @@ public sealed class Viewer3DGeometryTests
                 }
                 var visible = RenderPixels(control);
                 Capture(window, $"mechanical-edges-{edgeMode}-{preset}.png");
-                control.Scene = dto with { ThreeDimensional = source with
-                { Surfaces = source.Surfaces.Select(s => s with { HideEdges = true }).ToArray() } };
+                control.Scene = dto with
+                {
+                    ThreeDimensional = source with
+                    { Surfaces = source.Surfaces.Select(s => s with { HideEdges = true }).ToArray() }
+                };
                 Tick(window);
                 var hidden = RenderPixels(control);
                 foreach (var upper in new[] { true, false })

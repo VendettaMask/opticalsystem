@@ -9,11 +9,11 @@ using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core;
-using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.NonSequential;
 using OpticalSystemDesign.Core.Rays;
 using Dto = OpticalSystemDesign.Application.Contracts;
+using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 
 namespace OpticalSystemDesign.Tests;
 
@@ -69,10 +69,20 @@ public sealed class NonSequentialSweepTests
         var doc = Read();
         var lens = doc.Objects[0];
         var item = doc.Objects[1];
-        doc.Replace(lens.Id, lens with { Parameters = ((StandardLensParameters)lens.Parameters) with {
-            FrontRadiusMillimeters = 4, FrontConic = -1, BackRadiusMillimeters = 0 } });
-        doc.Replace(item.Id, item with { LocalCoordinateSystem = new(new(5, 7, 13), 10, 26, -18),
-            Parameters = ((SweptObjectParameters)item.Parameters) with { Center = new(.2, 10, 3), AngleDegrees = 150 } });
+        doc.Replace(lens.Id, lens with
+        {
+            Parameters = ((StandardLensParameters)lens.Parameters) with
+            {
+                FrontRadiusMillimeters = 4,
+                FrontConic = -1,
+                BackRadiusMillimeters = 0
+            }
+        });
+        doc.Replace(item.Id, item with
+        {
+            LocalCoordinateSystem = new(new(5, 7, 13), 10, 26, -18),
+            Parameters = ((SweptObjectParameters)item.Parameters) with { Center = new(.2, 10, 3), AngleDegrees = 150 }
+        });
         var hit = Trace(doc, doc.ToWorldPoint(item.Id, new(10.7, 10, -3)), doc.ToWorldDirection(item.Id, new(0, 0, 1)));
         Assert.Equal(2, hit.Length);
         Assert.Equal((.5 * .5 + .2 * .2) / 8, doc.ToLocalPoint(item.Id, hit[0].End).Z, 12);
@@ -85,19 +95,19 @@ public sealed class NonSequentialSweepTests
         var doc = Read();
         var item = doc.Objects[1];
         var sweep = (SweptObjectParameters)item.Parameters;
-        var direction = new Vector3D(.04, -.05, Math.Sqrt(1 - .04*.04 - .05*.05));
+        var direction = new Vector3D(.04, -.05, Math.Sqrt(1 - .04 * .04 - .05 * .05));
         foreach (var angle in new[] { 180, -120, 360 })
         {
             var geometry = sweep with { AngleDegrees = angle };
             doc.Replace(item.Id, item with { Parameters = geometry });
             var mesh = NonSequentialDisplayGeometry.LocalFaces(doc, doc.Objects[1]);
-            var edges = new Dictionary<(Vector3D,Vector3D),int>();
+            var edges = new Dictionary<(Vector3D, Vector3D), int>();
             foreach (var face in mesh)
-            for (var i = 0; i < face.Length; i++)
-            {
-                var edge = (face[i], face[(i + 1) % face.Length]);
-                Assert.True(edges.TryAdd(edge, 1));
-            }
+                for (var i = 0; i < face.Length; i++)
+                {
+                    var edge = (face[i], face[(i + 1) % face.Length]);
+                    Assert.True(edges.TryAdd(edge, 1));
+                }
             Assert.All(edges.Keys, edge => Assert.True(edges.ContainsKey((edge.Item2, edge.Item1))));
             var origin = new Vector3D(Math.Sign(angle) * 20.25, 0, -3);
             var original = Trace(doc, origin, direction);
@@ -117,7 +127,7 @@ public sealed class NonSequentialSweepTests
         var doc = Read();
         var item = doc.Objects[1];
         var sweep = (SweptObjectParameters)item.Parameters;
-        Assert.Throws<NotSupportedException>(() => doc.Replace(item.Id, item with { Parameters = sweep with { Axis = new(1,0,0) } }));
+        Assert.Throws<NotSupportedException>(() => doc.Replace(item.Id, item with { Parameters = sweep with { Axis = new(1, 0, 0) } }));
         foreach (var invalid in new[] { sweep with { ParentId = item.Id }, sweep with { AngleDegrees = 0 },
             sweep with { Center = default }, sweep with { Center = new(3, 20, 0) } })
             Assert.Throws<InvalidDataException>(() => doc.Replace(item.Id, item with { Parameters = invalid }));
@@ -159,8 +169,13 @@ public sealed class NonSequentialSweepTests
                 if (pass == "reopened" && Environment.GetEnvironmentVariable("OPTICAL_NSC_SWEEP_EVIDENCE") is { } folder)
                 {
                     Directory.CreateDirectory(folder);
-                    var model = new OpticSceneControl { ViewMode = OpticSceneViewMode.ThreeDimensional,
-                        RenderMode = OpticSceneRenderMode.Transparent, FitObjectBounds = true, ShowRays = true };
+                    var model = new OpticSceneControl
+                    {
+                        ViewMode = OpticSceneViewMode.ThreeDimensional,
+                        RenderMode = OpticSceneRenderMode.Transparent,
+                        FitObjectBounds = true,
+                        ShowRays = true
+                    };
                     var window = new Window { Width = 1000, Height = 750, Content = model };
                     try
                     {

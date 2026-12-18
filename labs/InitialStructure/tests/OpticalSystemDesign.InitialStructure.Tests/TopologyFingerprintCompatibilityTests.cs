@@ -28,6 +28,8 @@ public sealed class TopologyFingerprintCompatibilityTests
         Assert.NotEqual(compiled.OpticFingerprint, candidate.Assessment.OpticFingerprint);
         Assert.True(compiled.MatchesOpticFingerprint(candidate.Assessment.OpticFingerprint));
         Assert.True(compiled.MatchesOpticFingerprint(compiled.OpticFingerprint));
+        Assert.Throws<TopologyValidationException>(() =>
+            TopologyCompiler.Update(compiled, compiled.Snapshot with { SystemNotes = "operator annotation" }));
         Assert.False(compiled.MatchesOpticFingerprint(new string('0', 64)));
         var optic = compiled.CreateOptic();
         optic.SurfaceGroup.Items[compiled.Elements[0].FrontIndex].Radius += .1;

@@ -161,9 +161,12 @@ public sealed partial class GeometricImageAnalysis
             throw new AnalysisDataUnavailableException(Name, "No rays fell inside the detector; increase detector width or use automatic sizing.");
         var values = new Dictionary<string, object>
         {
-            ["Metrics"] = metrics, ["Pipeline"] = "Direct geometric ray tracing",
-            ["DetectorPixels"] = _detectorPixels, ["DetectorWidthMm"] = width,
-            ["LaunchedRays"] = launched, ["CollectedPowerWatts"] = collected,
+            ["Metrics"] = metrics,
+            ["Pipeline"] = "Direct geometric ray tracing",
+            ["DetectorPixels"] = _detectorPixels,
+            ["DetectorWidthMm"] = width,
+            ["LaunchedRays"] = launched,
+            ["CollectedPowerWatts"] = collected,
             ["DisplayAs"] = _display.ToString()
         };
         if (scatter)

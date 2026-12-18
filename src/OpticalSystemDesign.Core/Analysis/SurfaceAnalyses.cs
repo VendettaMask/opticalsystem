@@ -81,7 +81,7 @@ public sealed class SurfaceAnalysis(Optic optic, SurfaceAnalysisKind kind, Surfa
             var halfWidth = (dataGrid.Columns - 1) * dataGrid.SpacingX / 2;
             var halfHeight = (dataGrid.Rows - 1) * dataGrid.SpacingY / 2;
             aperture = new RectangularAperture(halfWidth, halfHeight, dataGrid.DecenterX, dataGrid.DecenterY)
-                { HalfWidth = halfWidth, HalfHeight = halfHeight };
+            { HalfWidth = halfWidth, HalfHeight = halfHeight };
         }
         else throw new InvalidOperationException("表面孔径没有有限非零范围。");
         var (cx, cy, rx, ry) = SurfaceMetricSampling.Bounds(aperture);
@@ -167,21 +167,38 @@ public sealed class SurfaceAnalysis(Optic optic, SurfaceAnalysisKind kind, Surfa
         }
         var metadata = new Dictionary<string, object>
         {
-            ["SurfaceIndex"] = s.SurfaceIndex, ["Sampling"] = s.Sampling, ["ValidSampleCount"] = values.Count,
-            ["Minimum"] = values.Min(), ["Maximum"] = values.Max(), ["OffAxisCoordinates"] = s.OffAxisCoordinates,
-            ["CoordinateOriginX"] = ox, ["CoordinateOriginY"] = oy,
-            ["Remove"] = s.Remove, ["Orientation"] = s.Orientation, ["AngleDegrees"] = s.AngleDegrees
+            ["SurfaceIndex"] = s.SurfaceIndex,
+            ["Sampling"] = s.Sampling,
+            ["ValidSampleCount"] = values.Count,
+            ["Minimum"] = values.Min(),
+            ["Maximum"] = values.Max(),
+            ["OffAxisCoordinates"] = s.OffAxisCoordinates,
+            ["CoordinateOriginX"] = ox,
+            ["CoordinateOriginY"] = oy,
+            ["Remove"] = s.Remove,
+            ["Orientation"] = s.Orientation,
+            ["AngleDegrees"] = s.AngleDegrees
         };
         if (phase) metadata["WavelengthNanometers"] = wavelength;
         var series = new AnalysisSeries(section ? "截面位置" : "X", section ? label : "Y", points,
             section ? AnalysisSeriesKind.Line : AnalysisSeriesKind.Heatmap,
-            ValueLabel: label, ColorMap: s.Display switch { SurfaceMapDisplay.Gray => AnalysisColorMap.Gray,
-                SurfaceMapDisplay.InverseGray => AnalysisColorMap.InverseGray, _ => AnalysisColorMap.Viridis },
+            ValueLabel: label, ColorMap: s.Display switch
+            {
+                SurfaceMapDisplay.Gray => AnalysisColorMap.Gray,
+                SurfaceMapDisplay.InverseGray => AnalysisColorMap.InverseGray,
+                _ => AnalysisColorMap.Viridis
+            },
             XQuantity: AnalysisAxisQuantity.Coordinate, XUnit: AnalysisAxisUnit.Millimeter,
             YQuantity: section ? quantity : AnalysisAxisQuantity.Coordinate, YUnit: section ? unit : AnalysisAxisUnit.Millimeter,
             ValueQuantity: section ? AnalysisAxisQuantity.Unspecified : quantity, ValueUnit: section ? AnalysisAxisUnit.Unspecified : unit);
-        var valueHeader = label + (unit switch { AnalysisAxisUnit.Millimeter => " (mm)", AnalysisAxisUnit.InverseMillimeter => " (mm⁻¹)",
-            AnalysisAxisUnit.Wave => " (waves)", AnalysisAxisUnit.WavesPerMillimeter => " (waves/mm)", _ => "" });
+        var valueHeader = label + (unit switch
+        {
+            AnalysisAxisUnit.Millimeter => " (mm)",
+            AnalysisAxisUnit.InverseMillimeter => " (mm⁻¹)",
+            AnalysisAxisUnit.Wave => " (waves)",
+            AnalysisAxisUnit.WavesPerMillimeter => " (waves/mm)",
+            _ => ""
+        });
         return new(Name, metadata, Series: series, PlotOptions: new(Title: label, EqualAspect: !section, GridOpacity: section ? 1 : 0),
             Table: new(["X (mm)", "Y (mm)", valueHeader], rows))
         { SurfaceDisplay = section ? null : s.Display };

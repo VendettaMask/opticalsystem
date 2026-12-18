@@ -14,8 +14,12 @@ public sealed class UserOperandProgramsWindow : Window
 {
     private readonly IOptimizationService _optimization;
     private readonly AppSettings? _settings;
-    private readonly ComboBox _number = new() { Name = "UserOperandProgramNumber", MinWidth = 100,
-        ItemsSource = Enumerable.Range(0, 100).Select(number => $"UDOC{number:00}").ToArray() };
+    private readonly ComboBox _number = new()
+    {
+        Name = "UserOperandProgramNumber",
+        MinWidth = 100,
+        ItemsSource = Enumerable.Range(0, 100).Select(number => $"UDOC{number:00}").ToArray()
+    };
     private readonly TextBox _path = new() { Name = "UserOperandProgramPath", IsReadOnly = true, TextWrapping = TextWrapping.Wrap, MinHeight = 70 };
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
     private bool _closed, _binding;
@@ -30,7 +34,8 @@ public sealed class UserOperandProgramsWindow : Window
         var close = new Button { Content = "关闭" }; close.Click += (_, _) => Close();
         var body = new StackPanel
         {
-            Spacing = 12, Children =
+            Spacing = 12,
+            Children =
             {
                 new WrapPanel { Orientation = Orientation.Horizontal, Children = { new TextBlock { Text = "程序编号", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) }, _number } },
                 new TextBlock { Text = "选择使用本软件 API 编译的本地程序。", TextWrapping = TextWrapping.Wrap },
@@ -55,7 +60,8 @@ public sealed class UserOperandProgramsWindow : Window
         if (_binding || _closed) return;
         var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = UiLocalization.Text("选择程序"), AllowMultiple = false,
+            Title = UiLocalization.Text("选择程序"),
+            AllowMultiple = false,
             FileTypeFilter = [new FilePickerFileType(UiLocalization.Text("外部程序")) { Patterns = OperatingSystem.IsWindows() ? ["*.exe"] : ["*"] }]
         });
         if (files.Count == 0) return;

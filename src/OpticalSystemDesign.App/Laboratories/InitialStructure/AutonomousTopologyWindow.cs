@@ -22,6 +22,7 @@ internal sealed record AutonomousDesktopSettings
     public AutonomousSearchPlan? InitialPlan { get; init; }
     public Func<Window, string, Task<string?>>? OpenPicker { get; init; }
     public Func<Window, string, Task<string?>>? SavePicker { get; init; }
+    public Action<AutonomousSearchCheckpoint, CancellationToken>? CheckpointSaved { get; init; }
 }
 
 public sealed partial class AutonomousTopologyWindow : Window
@@ -59,7 +60,7 @@ public sealed partial class AutonomousTopologyWindow : Window
     public AutonomousTopologyWindow() : this(new AutonomousDesktopSettings()) { }
     internal AutonomousTopologyWindow(AutonomousDesktopSettings settings)
     {
-        _settings = settings; _session = new(settings.RunDirectory); _draft = settings.InitialPlan ?? AutonomousDesignExamples.ThreeElement();
+        _settings = settings; _session = new(settings.RunDirectory, settings.CheckpointSaved); _draft = settings.InitialPlan ?? AutonomousDesignExamples.ThreeElement();
         Title = "自主拓扑设计"; Width = 1240; Height = 850; MinWidth = 480; MinHeight = 620;
         Icon = BrandAssets.LoadWindowIcon();
         _candidates = Table("AutonomousCandidates", ("候选", "Id", 170), ("来源", "Parent", 125), ("验收", "Status", 115),

@@ -46,17 +46,21 @@ public sealed class RayFileData
 
     private static double Scale(int unit) => unit switch
     {
-        0 => 1000, 1 => 25.4, 2 => 10, 3 => 304.8, 4 => 1,
+        0 => 1000,
+        1 => 25.4,
+        2 => 10,
+        3 => 304.8,
+        4 => 1,
         _ => throw new InvalidDataException("不支持的光线文件长度单位。")
     };
 
-    private static Entry Create(double scale,ReadOnlySpan<double> v)
+    private static Entry Create(double scale, ReadOnlySpan<double> v)
     {
-        var p = scale * new Vector3D(v[0],v[1],v[2]);
-        var u = new Vector3D(v[3],v[4],v[5]);
+        var p = scale * new Vector3D(v[0], v[1], v[2]);
+        var u = new Vector3D(v[3], v[4], v[5]);
         if (!double.IsFinite(p.Length) || !double.IsFinite(u.Length) || u.Length == 0 || v[6] < 0 || !double.IsFinite(v[6]))
             throw new InvalidDataException("光线文件的位置、方向或通量无效。");
-        return new(p,u/u.Length,v[6]);
+        return new(p, u / u.Length, v[6]);
     }
 
     private static Entry[] Binary(byte[] bytes)
@@ -74,26 +78,26 @@ public sealed class RayFileData
         for (int i = 0; i < count; i++)
         {
             for (int j = 0; j < values.Length; j++)
-                values[j] = BinaryPrimitives.ReadSingleLittleEndian(bytes.AsSpan(header + i*stride + 4*j));
-            data[i] = Create(scale,values);
+                values[j] = BinaryPrimitives.ReadSingleLittleEndian(bytes.AsSpan(header + i * stride + 4 * j));
+            data[i] = Create(scale, values);
         }
         return data;
     }
 
     private static Entry[] Text(byte[] bytes)
     {
-        using var reader = new StreamReader(new MemoryStream(bytes),Encoding.UTF8);
+        using var reader = new StreamReader(new MemoryStream(bytes), Encoding.UTF8);
         string[]? Row()
         {
             while (reader.ReadLine() is { } line)
             {
                 if (!string.IsNullOrWhiteSpace(line) && !line.TrimStart().StartsWith('!'))
-                    return line.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
+                    return line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
             }
             return null;
         }
-        if (Row() is not [var n,var units] || !int.TryParse(n,out var count) || count < 1 || count > 1_000_000
-            || count > bytes.Length / 13 || !int.TryParse(units,out int unit))
+        if (Row() is not [var n, var units] || !int.TryParse(n, out var count) || count < 1 || count > 1_000_000
+            || count > bytes.Length / 13 || !int.TryParse(units, out int unit))
             throw new InvalidDataException("光线文件头无效。");
         var scale = Scale(unit);
         var data = new Entry[count];
@@ -102,9 +106,9 @@ public sealed class RayFileData
         {
             if (Row() is not { Length: 7 } row) throw new InvalidDataException("每条光线应包含坐标、方向和通量共七项。");
             for (int j = 0; j < values.Length; j++)
-                if (!double.TryParse(row[j],NumberStyles.Float,CultureInfo.InvariantCulture,out values[j]))
+                if (!double.TryParse(row[j], NumberStyles.Float, CultureInfo.InvariantCulture, out values[j]))
                     throw new InvalidDataException("无效的光线数值。");
-            data[i] = Create(scale,values);
+            data[i] = Create(scale, values);
         }
         if (Row() is not null) throw new InvalidDataException("光线文件记录数量超出声明。");
         return data;
@@ -116,7 +120,7 @@ public sealed record SourceFileParameters(
     RayFileData Data, bool Randomize = false, double PowerWatts = 1, int WavelengthNumber = 1,
     int LayoutRayCount = 1, int AnalysisRayCount = 1, double PrePropagation = 0,
     int Columns = 1, int Rows = 1, double PitchX = 0, double PitchY = 0)
-    : SourceParameters(PowerWatts,WavelengthNumber,LayoutRayCount,AnalysisRayCount)
+    : SourceParameters(PowerWatts, WavelengthNumber, LayoutRayCount, AnalysisRayCount)
 {
     internal static SourceFileParameters Default() => new(new RayFileData("axial.dat",
         Convert.ToBase64String("1 4\n0 0 0 0 0 1 1\n"u8)));
@@ -124,34 +128,34 @@ public sealed record SourceFileParameters(
     {
         if (Data is null || Columns <= 0 || Rows <= 0 || AnalysisRayCount <= 0 || LayoutRayCount <= 0 || !double.IsFinite(PitchX) || !double.IsFinite(PitchY)
             || !double.IsFinite(PrePropagation) || LayoutRayCount > AnalysisRayCount || AnalysisRayCount > Data.Count
-            || (long)Rows*Columns > NonSequentialDocument.MaximumAnalysisRaysPerSource / AnalysisRayCount)
+            || (long)Rows * Columns > NonSequentialDocument.MaximumAnalysisRaysPerSource / AnalysisRayCount)
             throw new InvalidDataException("文件光源的阵列、预传播、布局或分析射线数无效。");
     }
 
-    internal Vector3D Offset(int cell) => new(((cell%Columns)-(Columns-1)*.5)*PitchX, ((cell/Columns)-(Rows-1)*.5)*PitchY,0);
+    internal Vector3D Offset(int cell) => new(((cell % Columns) - (Columns - 1) * .5) * PitchX, ((cell / Columns) - (Rows - 1) * .5) * PitchY, 0);
 
-    internal int[]? Order(int count,int seed)
+    internal int[]? Order(int count, int seed)
     {
         if (count > Data.Count) throw new InvalidOperationException("请求的射线数超过光线文件的记录数量。");
         if (!Randomize) return null;
-        var order = Enumerable.Range(0,Data.Count).ToArray();
+        var order = Enumerable.Range(0, Data.Count).ToArray();
         new Random(seed).Shuffle(order);
         return order;
     }
 
     // A mathematical emitter has no refracting solid. Show its measured
     // launch envelope, including pre-propagation and the array extents.
-    internal (Vector3D Center,Vector3D Size) Envelope()
+    internal (Vector3D Center, Vector3D Size) Envelope()
     {
-        var a = new Vector3D(double.PositiveInfinity,double.PositiveInfinity,double.PositiveInfinity);
+        var a = new Vector3D(double.PositiveInfinity, double.PositiveInfinity, double.PositiveInfinity);
         var b = -a;
-        for (int i=0;i<Data.Count;i++)
+        for (int i = 0; i < Data.Count; i++)
         {
-            var r = Data[i]; var p = r.Position + PrePropagation*r.Direction;
-            a = new(Math.Min(p.X,a.X),Math.Min(p.Y,a.Y),Math.Min(p.Z,a.Z));
-            b = new(Math.Max(p.X,b.X),Math.Max(p.Y,b.Y),Math.Max(p.Z,b.Z));
+            var r = Data[i]; var p = r.Position + PrePropagation * r.Direction;
+            a = new(Math.Min(p.X, a.X), Math.Min(p.Y, a.Y), Math.Min(p.Z, a.Z));
+            b = new(Math.Max(p.X, b.X), Math.Max(p.Y, b.Y), Math.Max(p.Z, b.Z));
         }
-        var width = b-a;
-        return ((b+a)*.5,new(width.X + (Columns-1)*Math.Abs(PitchX),width.Y+(Rows-1)*Math.Abs(PitchY),width.Z));
+        var width = b - a;
+        return ((b + a) * .5, new(width.X + (Columns - 1) * Math.Abs(PitchX), width.Y + (Rows - 1) * Math.Abs(PitchY), width.Z));
     }
 }

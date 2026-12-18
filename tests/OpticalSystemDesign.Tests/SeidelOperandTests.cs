@@ -252,7 +252,10 @@ public sealed class SeidelOperandTests
         face.Geometry = new PlaneGeometry();
         optic.SurfaceGroup.Items.Insert(1, new OpticalSurface
         {
-            Thickness = 8, Geometry = new PlaneGeometry(), MaterialAfter = new AirMaterial(), IsStop = true
+            Thickness = 8,
+            Geometry = new PlaneGeometry(),
+            MaterialAfter = new AirMaterial(),
+            IsStop = true
         });
         optic.SurfaceGroup.Renumber();
         var plane = SeidelMetrics.Calculate(optic, .5).Total;
@@ -275,7 +278,9 @@ public sealed class SeidelOperandTests
         surfaces[2].MaterialAfter = new AirMaterial();
         surfaces.Insert(2, new OpticalSurface
         {
-            Thickness = 5, Geometry = new PlaneGeometry(), MaterialAfter = new AirMaterial()
+            Thickness = 5,
+            Geometry = new PlaneGeometry(),
+            MaterialAfter = new AirMaterial()
         });
         optic.SurfaceGroup.Renumber();
         var plane = SeidelMetrics.Calculate(optic, .5);

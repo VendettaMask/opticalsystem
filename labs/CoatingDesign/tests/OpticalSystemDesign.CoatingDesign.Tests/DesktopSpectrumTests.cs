@@ -8,6 +8,7 @@ using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
 using OpticalSystemDesign.App.Laboratories.CoatingDesign;
+using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.CoatingDesign.Engine;
 using OpticalSystemDesign.Core.Coatings;
 
@@ -70,15 +71,17 @@ public sealed partial class DesktopTests
                     Click(window, "光谱图设置"); Tick(window);
                     var options = Assert.IsType<Flyout>(Find<DropDownButton>(window, "光谱图设置").Flyout);
                     var content = Assert.IsType<StackPanel>(options.Content);
-                    TextBox Box(string name) => content.GetLogicalDescendants().OfType<TextBox>().Single(c => AutomationProperties.GetName(c) == name);
+                    bool Named(Control control, string name) => AutomationProperties.GetName(control) == name
+                        || AutomationProperties.GetName(control) == UiLocalization.Text(name);
+                    TextBox Box(string name) => content.GetLogicalDescendants().OfType<TextBox>().Single(c => Named(c, name));
                     Assert.Equal("400", Box("评估波长下限").Text); Assert.Equal("800", Box("评估波长上限").Text);
                     Assert.Equal("0.5", Box("评估步长").Text);
-                    var restoreDefaults = content.GetLogicalDescendants().OfType<Button>().Single(b => AutomationProperties.GetName(b) == "恢复评估默认");
+                    var restoreDefaults = content.GetLogicalDescendants().OfType<Button>().Single(b => Named(b, "恢复评估默认"));
                     Assert.False(restoreDefaults.IsEnabled);
                     Capture(window, "evaluation-settings-factory-1500");
                     Box("评估角度 1").Text = "45";
                     Tick(window); Assert.True(restoreDefaults.IsEnabled);
-                    content.GetLogicalDescendants().OfType<Button>().Single(b => AutomationProperties.GetName(b) == "另存为评估默认")
+                    content.GetLogicalDescendants().OfType<Button>().Single(b => Named(b, "另存为评估默认"))
                         .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     await plot.PendingEvaluation; Tick(window);
                     Assert.Equal(new double[] { 45 }, CoatingPlotDefaults.Load(Path.Combine(directory, "coating-plot-defaults.json")).Sampling.AnglesDegrees);
@@ -127,12 +130,12 @@ public sealed partial class DesktopTests
                     Assert.Equal("wavelength_nm", results.ColumnIds[0]); Assert.Contains(results.ColumnIds, id => id.Contains("T_average_45deg_percent"));
                     Click(window, "导出评估结果"); Tick(window);
                     var resultMenu = Assert.IsType<MenuFlyout>(Find<DropDownButton>(window, "导出评估结果").Flyout);
-                    resultMenu.Items.OfType<MenuItem>().Single(i => AutomationProperties.GetName(i) == "导出光谱 CSV")
+                    resultMenu.Items.OfType<MenuItem>().Single(i => Named(i, "导出光谱 CSV"))
                         .RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent)); resultMenu.Hide();
                     await window.PendingOperation;
                     Assert.Equal(results.Delimited(','), File.ReadAllText(Path.Combine(directory, "coating-spectrum.csv")));
                     Click(window, "导出评估结果"); Tick(window);
-                    resultMenu.Items.OfType<MenuItem>().Single(i => AutomationProperties.GetName(i) == "导出光谱 TSV")
+                    resultMenu.Items.OfType<MenuItem>().Single(i => Named(i, "导出光谱 TSV"))
                         .RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent)); resultMenu.Hide(); await window.PendingOperation;
                     Assert.Equal(results.Delimited('\t'), File.ReadAllText(Path.Combine(directory, "coating-spectrum.tsv")));
                     plot.SetUnits(CoatingWavelengthUnit.Micrometers, CoatingValueUnit.Fraction);
@@ -143,7 +146,7 @@ public sealed partial class DesktopTests
                     var expander = WindowControls(window).OfType<Expander>().Single(e => e.Content is DataGrid g && g.Name == "CoatingSpectrumResults");
                     expander.IsExpanded = true; Tick(window); Capture(window, "polarization-results-1500");
                     Click(window, "光谱图设置"); Tick(window);
-                    content.GetLogicalDescendants().OfType<Button>().Single(b => AutomationProperties.GetName(b) == "恢复评估默认")
+                    content.GetLogicalDescendants().OfType<Button>().Single(b => Named(b, "恢复评估默认"))
                         .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); await plot.PendingEvaluation; Tick(window);
                     Assert.Equal(new double[] { 0 }, plot.AnalysisOptions.AnglesDegrees); Assert.Equal(400, plot.AnalysisOptions.MinimumNm);
                     Assert.Equal(.5, CoatingPlotDefaults.Load(Path.Combine(directory, "coating-plot-defaults.json")).Sampling.StepNm);

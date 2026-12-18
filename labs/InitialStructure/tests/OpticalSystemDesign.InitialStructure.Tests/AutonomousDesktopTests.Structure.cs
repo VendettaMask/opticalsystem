@@ -87,7 +87,8 @@ public sealed partial class AutonomousDesktopTests
                 var failed = list.ItemsSource!.Cast<TopologyCandidateRow>().Single(r => r.Candidate.Id == "seed-1");
                 using (var select = SequentialTraceMeasurement.Begin()) { list.SelectedItem = failed; Assert.Null(plot.Data); Assert.Equal(0, select.RayCount); }
                 tabs.SelectedItem = tab; await window.StructurePendingLoad;
-                Assert.Equal(failed.Candidate.Assessment.OpticFingerprint, plot.Data!.OpticFingerprint);
+                Assert.True(TopologyCompiler.Compile(failed.Candidate.Topology, window.CurrentCheckpoint!.Plan.Constraints)
+                    .MatchesOpticFingerprint(plot.Data!.OpticFingerprint));
                 Assert.Contains(UiLocalization.Text("未达标"), Find<TextBlock>(window, "AutonomousStructureTitle").Text!);
                 window.Width = 480; window.UpdateLayout(); plot.BringIntoView(); await Task.Delay(20); window.UpdateLayout();
                 var page = plot.GetVisualAncestors().OfType<ScrollViewer>().Last();

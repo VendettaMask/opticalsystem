@@ -1,8 +1,8 @@
 using System.Globalization;
 using OpticalSystemDesign.Application.Contracts;
 using Colorimetry = OpticalSystemDesign.Core.NonSequential.NonSequentialColorimetry;
-using Sample = OpticalSystemDesign.Core.NonSequential.NonSequentialSpectralSample;
 using RayFile = OpticalSystemDesign.Core.NonSequential.RayFileData;
+using Sample = OpticalSystemDesign.Core.NonSequential.NonSequentialSpectralSample;
 
 namespace OpticalSystemDesign.Application.Services;
 

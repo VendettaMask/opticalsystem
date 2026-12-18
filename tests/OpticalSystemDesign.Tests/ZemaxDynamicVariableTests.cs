@@ -1,6 +1,6 @@
 using System.Globalization;
-using System.Text.Json;
 using System.Security.Cryptography;
+using System.Text.Json;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Runtime;
 using OpticalSystemDesign.Application.Services;
@@ -8,8 +8,8 @@ using OpticalSystemDesign.Core;
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.Materials;
-using OpticalSystemDesign.Core.Optimization;
 using OpticalSystemDesign.Core.Multiconfig;
+using OpticalSystemDesign.Core.Optimization;
 using OpticalSystemDesign.Core.Serialization;
 using OpticalSystemDesign.Core.Services;
 
@@ -232,8 +232,14 @@ public sealed class ZemaxDynamicVariableTests
         var snapshot = imported.ActiveOptic.ToSnapshot();
         Assert.Throws<InvalidDataException>(() => Optic.FromSnapshot(snapshot with { SchemaVersion = 10 }));
         var surfaces = snapshot.Surfaces.ToList(); var placement = surfaces[14].Placement!;
-        surfaces[14] = surfaces[14] with { Placement = placement with { Break = placement.Break! with
-        { ChiefRaySolves = [new(1, snapshot.Fields.Count + 1, 0)] } } };
+        surfaces[14] = surfaces[14] with
+        {
+            Placement = placement with
+            {
+                Break = placement.Break! with
+                { ChiefRaySolves = [new(1, snapshot.Fields.Count + 1, 0)] }
+            }
+        };
         Assert.Throws<InvalidDataException>(() => Optic.FromSnapshot(snapshot with { Surfaces = surfaces }));
         var model = ComponentSnapshotFactory.FromMaterial(new ModelGlassMaterial("Test", 1.6, 50, .01, true, true, true));
         model.Text["protocol"] = "unknown/999";

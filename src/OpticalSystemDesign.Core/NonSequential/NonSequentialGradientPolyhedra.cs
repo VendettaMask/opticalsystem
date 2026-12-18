@@ -18,8 +18,8 @@ internal sealed class NonSequentialGradientPolyhedra
         public bool Includes(Vector3D p) => Planes.All(f => f.Value(p) <= 1e-9);
         public bool Separates(Cell other) => Planes.Any(f => other.Vertices.All(p => f.Value(p) > 1e-7));
     }
-    private static double Dot(Vector3D a,Vector3D b) => a.X*b.X + a.Y*b.Y + a.Z*b.Z;
-    private static Vector3D Cross(Vector3D a,Vector3D b) => new(a.Y*b.Z-a.Z*b.Y, a.Z*b.X-a.X*b.Z, a.X*b.Y-a.Y*b.X);
+    private static double Dot(Vector3D a, Vector3D b) => a.X * b.X + a.Y * b.Y + a.Z * b.Z;
+    private static Vector3D Cross(Vector3D a, Vector3D b) => new(a.Y * b.Z - a.Z * b.Y, a.Z * b.X - a.X * b.Z, a.X * b.Y - a.Y * b.X);
 
     public static NonSequentialGradientPolyhedra Get(NonSequentialMeshAsset asset)
     {
@@ -45,8 +45,8 @@ internal sealed class NonSequentialGradientPolyhedra
         var cells = new List<Cell>();
         foreach (var group in mesh.Triangles.GroupBy(t => Root(t.A)))
         {
-            var points = group.SelectMany(t => new[] { t.A,t.B,t.C }).Distinct().Select(i => mesh.Vertices[i]).ToArray();
-            var center = points.Aggregate(Vector3D.Zero, (a,b) => a+b) / points.Length;
+            var points = group.SelectMany(t => new[] { t.A, t.B, t.C }).Distinct().Select(i => mesh.Vertices[i]).ToArray();
+            var center = points.Aggregate(Vector3D.Zero, (a, b) => a + b) / points.Length;
             var planes = new List<Plane>();
             foreach (var t in group)
             {
@@ -54,16 +54,16 @@ internal sealed class NonSequentialGradientPolyhedra
                 var normal = Cross(mesh.Vertices[t.B] - p, mesh.Vertices[t.C] - p);
                 normal /= normal.Length;
                 // Older POB files may reverse only one shell. Orient independently.
-                if (Dot(center-p,normal) > 0) normal = -normal;
+                if (Dot(center - p, normal) > 0) normal = -normal;
                 var plane = new Plane(p, normal, t.FaceNumber, t.Interaction);
                 if (!(plane.Value(center) < -1e-9) || points.Any(q => plane.Value(q) > 1e-9))
                     throw new NotSupportedException("梯度多面体要求每个独立闭合壳体均为凸体。");
-                var same = planes.Find(f => (f.Normal-normal).Length < 1e-12 && Math.Abs(f.Value(p)) < 1e-9);
+                var same = planes.Find(f => (f.Normal - normal).Length < 1e-12 && Math.Abs(f.Value(p)) < 1e-9);
                 if (same is null) planes.Add(plane);
                 else if (same.Interaction != plane.Interaction || same.Face != plane.Face)
                     throw new NotSupportedException("同一平面的梯度多面体分片需要一致的面号与交互类型。");
             }
-            var cell = new Cell(points,planes.ToArray());
+            var cell = new Cell(points, planes.ToArray());
             if (cells.Any(other => !cell.Separates(other) && !other.Separates(cell)))
                 throw new NotSupportedException("梯度多面体之间需要有明确分隔平面。");
             cells.Add(cell);
@@ -88,23 +88,23 @@ internal sealed class NonSequentialGradientPolyhedra
             Plane? enter = null, exit = null;
             foreach (var plane in cell.Planes)
             {
-                var d = Dot(v,plane.Normal);
+                var d = Dot(v, plane.Normal);
                 var residual = plane.Value(p);
                 if (Math.Abs(d) < 1e-15)
                 {
                     if (residual > 1e-9) { far = double.NegativeInfinity; break; }
                     continue;
                 }
-                var t = -residual/d;
-                if (d < 0 && t > near) { near=t;enter=plane; }
-                if (d > 0 && t < far) { far=t;exit=plane; }
+                var t = -residual / d;
+                if (d < 0 && t > near) { near = t; enter = plane; }
+                if (d > 0 && t < far) { far = t; exit = plane; }
             }
             if (far <= near || far <= 0) continue;
             var entering = !fromInside && near > 1e-8;
             var contact = entering ? enter : exit;
             var distance = entering ? near : far;
             if (contact is null || !fromInside && distance <= 1e-8 || distance >= (result?.Distance ?? double.PositiveInfinity)) continue;
-            result = new(distance,p + distance*v,contact.Normal,contact.Face,entering,contact.Interaction);
+            result = new(distance, p + distance * v, contact.Normal, contact.Face, entering, contact.Interaction);
         }
         return result;
     }

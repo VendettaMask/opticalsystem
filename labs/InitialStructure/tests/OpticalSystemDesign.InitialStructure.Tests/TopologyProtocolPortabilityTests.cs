@@ -10,6 +10,21 @@ namespace OpticalSystemDesign.InitialStructure.Tests;
 public sealed class TopologyProtocolPortabilityTests
 {
     [Fact]
+    public async Task WindowsNodeEncodingMatchesRetainedProtocolAndStillBindsEveryTarget()
+    {
+        var state = await Fixture();
+        var source = TopologyCompiler.Compile(state.Candidates[0].Topology, state.Plan.Constraints);
+        var fingerprint = HistoricalTopologyProtocols.WindowsLegacyFingerprint(source, state.Plan.Targets);
+        Assert.Contains(fingerprint, Encodings);
+        Assert.True(TopologyValidator.MatchesProtocol(source, state.Plan.Targets, fingerprint));
+        Assert.False(TopologyValidator.MatchesProtocol(source, state.Plan.Targets with
+        { MaximumSpotRadiusMillimeters = Math.BitIncrement(state.Plan.Targets.MaximumSpotRadiusMillimeters) }, fingerprint));
+        var changed = TopologyCompiler.Compile(state.Candidates[0].Topology, state.Plan.Constraints with
+        { MinimumAirGapMillimeters = Math.BitIncrement(state.Plan.Constraints.MinimumAirGapMillimeters) });
+        Assert.False(TopologyValidator.MatchesProtocol(changed, state.Plan.Targets, fingerprint));
+    }
+
+    [Fact]
     public async Task RetainedPlatformEncodingsLoadWithoutRewritingPhysicsOrSpendingRays()
     {
         using var trace = SequentialTraceMeasurement.Begin();

@@ -38,12 +38,19 @@ public sealed class ParaxialGaussianBeamAnalysis(Optic optic, ParaxialGaussianBe
             var columns = new[] { "表面", "光束半径 (mm)", "束腰半径 (mm)", "束腰到表面 (mm)", "相位曲率半径 (mm)", "半发散角 (rad)", "瑞利长度 (mm)" };
             var values = new Dictionary<string, object>
             {
-                ["WavelengthNumber"] = s.WavelengthNumber, ["WavelengthNanometers"] = wave.Nanometers,
-                ["SurfaceIndex"] = s.SelectedSurface, ["Axis"] = s.UseX ? "X" : "Y", ["M²"] = s.MSquared,
-                ["输入嵌入模束腰半径 (mm)"] = s.EmbeddedWaist, ["面 1 到束腰 (mm)"] = s.SurfaceOneToWaist,
-                ["光束半径 (mm)"] = selected!.Size, ["束腰半径 (mm)"] = selected.Waist,
-                ["束腰到表面 (mm)"] = selected.WaistToSurface, ["相位曲率半径 (mm)"] = selected.PhaseRadius,
-                ["半发散角 (rad)"] = selected.SemiDivergenceRadians, ["瑞利长度 (mm)"] = selected.RayleighRange
+                ["WavelengthNumber"] = s.WavelengthNumber,
+                ["WavelengthNanometers"] = wave.Nanometers,
+                ["SurfaceIndex"] = s.SelectedSurface,
+                ["Axis"] = s.UseX ? "X" : "Y",
+                ["M²"] = s.MSquared,
+                ["输入嵌入模束腰半径 (mm)"] = s.EmbeddedWaist,
+                ["面 1 到束腰 (mm)"] = s.SurfaceOneToWaist,
+                ["光束半径 (mm)"] = selected!.Size,
+                ["束腰半径 (mm)"] = selected.Waist,
+                ["束腰到表面 (mm)"] = selected.WaistToSurface,
+                ["相位曲率半径 (mm)"] = selected.PhaseRadius,
+                ["半发散角 (rad)"] = selected.SemiDivergenceRadians,
+                ["瑞利长度 (mm)"] = selected.RayleighRange
             };
             var table = s.MSquared == 1 ? new AnalysisTable(columns, rows) : new AnalysisTable(["光束", .. columns],
                 embeddedRows.Select(r => (IReadOnlyList<string>)["嵌入基模", .. r])
@@ -76,13 +83,20 @@ public sealed class FiberCouplingAnalysis(Optic optic, SingleModeFiberCouplingSe
             var result = SingleModeFiberCouplingEngine.Compute(Optic, s);
             var values = new Dictionary<string, object>
             {
-                ["WavelengthNumber"] = s.WavelengthNumber, ["WavelengthNanometers"] = Optic.Wavelengths[s.WavelengthNumber - 1].Nanometers,
-                ["FieldNumber"] = s.FieldNumber, ["Samples"] = s.Sampling, ["忽略源光纤"] = s.IgnoreSource,
-                ["源光纤数值孔径"] = s.SourceNumericalAperture, ["接收光纤数值孔径"] = s.ReceiverNumericalAperture,
-                ["使用惠更斯积分"] = s.Huygens, ["系统效率"] = result.SystemEfficiency,
+                ["WavelengthNumber"] = s.WavelengthNumber,
+                ["WavelengthNanometers"] = Optic.Wavelengths[s.WavelengthNumber - 1].Nanometers,
+                ["FieldNumber"] = s.FieldNumber,
+                ["Samples"] = s.Sampling,
+                ["忽略源光纤"] = s.IgnoreSource,
+                ["源光纤数值孔径"] = s.SourceNumericalAperture,
+                ["接收光纤数值孔径"] = s.ReceiverNumericalAperture,
+                ["使用惠更斯积分"] = s.Huygens,
+                ["系统效率"] = result.SystemEfficiency,
                 ["接收效率"] = result.SystemEfficiency > 0 ? result.ReceiverEfficiency : "无透射功率，接收效率未定义。",
-                ["总耦合效率"] = result.TotalCoupling, ["理论最大耦合效率"] = result.TheoreticalMaximumCoupling,
-                ["重叠振幅实部"] = result.Amplitude.Real, ["重叠振幅虚部"] = result.Amplitude.Imaginary
+                ["总耦合效率"] = result.TotalCoupling,
+                ["理论最大耦合效率"] = result.TheoreticalMaximumCoupling,
+                ["重叠振幅实部"] = result.Amplitude.Real,
+                ["重叠振幅虚部"] = result.Amplitude.Imaginary
             };
             IReadOnlyList<string>[] rows = [
                 ["系统效率", N(result.SystemEfficiency)],

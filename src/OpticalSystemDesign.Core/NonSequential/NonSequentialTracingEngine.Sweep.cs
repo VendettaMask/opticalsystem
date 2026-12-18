@@ -100,7 +100,7 @@ public sealed partial class NonSequentialDocumentTracer
             var b = 2 * (m.X * h.X + m.Y * h.Y) + w1;
             var c = h.X * h.X + h.Y * h.Y + w2;
             var fourR2 = 4 * r * r;
-            double[] polynomial = [a*a + fourR2*w0, 2*a*b + fourR2*w1, b*b + 2*a*c + fourR2*w2, 2*b*c, c*c];
+            double[] polynomial = [a * a + fourR2 * w0, 2 * a * b + fourR2 * w1, b * b + 2 * a * c + fourR2 * w2, 2 * b * c, c * c];
             var size = polynomial.Length;
             while (size > 1 && polynomial[size - 1] == 0) size--;
             if (size == 1) return;
@@ -121,7 +121,7 @@ public sealed partial class NonSequentialDocumentTracer
                         : Math.Sign(radius) * ((-u * radial) with { Z = radius - k * dz });
                     if (!plane && iteration < 4)
                     {
-                        var residual = u*u + section.Offset*section.Offset + dz * (k*dz - 2*radius);
+                        var residual = u * u + section.Offset * section.Offset + dz * (k * dz - 2 * radius);
                         var slope = -2 * Math.Sign(radius) * Dot(normal, direction);
                         var next = t - residual / slope;
                         if (slope != 0 && next != t && next >= low && next <= high)

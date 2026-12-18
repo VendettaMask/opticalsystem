@@ -41,7 +41,7 @@ public static class NonSequentialFieldViewBuilder
             cancellationToken.ThrowIfCancellationRequested();
             var vector = fields?[i].Field ?? default;
             var field = scalar ? scalarMode?.Field[i].Value ?? default : component switch
-                { NonSequentialFieldComponent.X => vector.X, NonSequentialFieldComponent.Y => vector.Y, _ => vector.Z };
+            { NonSequentialFieldComponent.X => vector.X, NonSequentialFieldComponent.Y => vector.Y, _ => vector.Z };
             var magnitude = field.Magnitude;
             if (!double.IsFinite(magnitude)) throw new InvalidDataException("复场包含非有限值。");
             // Screen the ordinary summation roundoff scale, with a guard for forming contributions.

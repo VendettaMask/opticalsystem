@@ -102,7 +102,10 @@ public sealed class SurfaceCoatingPhaseTests
         var runtime = new Application.Runtime.WorkbenchRuntime(optic);
         var settings = new Dictionary<string, string>
         {
-            ["SurfaceIndex"] = "3", ["MinimumAngle"] = "0", ["MaximumAngle"] = "90", ["Samples"] = "361",
+            ["SurfaceIndex"] = "3",
+            ["MinimumAngle"] = "0",
+            ["MaximumAngle"] = "90",
+            ["Samples"] = "361",
             ["CoatingFile"] = Path.Combine(path, "Coatings", "MIRROR.coating.json")
         };
         var data = runtime.BuildAnalysisData(SurfaceCoatingAnalysis.Phase, settings);

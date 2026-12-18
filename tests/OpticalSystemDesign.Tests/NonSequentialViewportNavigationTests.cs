@@ -56,7 +56,7 @@ public sealed class NonSequentialViewportNavigationTests
                 window.MouseUp(a + delta, button, modifiers);
                 Tick();
             }
-            void Click(Control control) => Drag(control.TranslatePoint(new Point(control.Bounds.Width/2, control.Bounds.Height/2), window)!.Value, default, MouseButton.Left);
+            void Click(Control control) => Drag(control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), window)!.Value, default, MouseButton.Left);
             try
             {
                 window.Show(); window.SetRenderScaling(scale); Tick(); await panel.SceneRefresh; Tick();

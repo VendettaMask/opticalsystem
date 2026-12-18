@@ -10,7 +10,8 @@ public sealed class NonSequentialClippedConicTests
         var item = NonSequentialObjectDefinition.Create(NonSequentialObjectKind.StandardLens) with
         {
             Parameters = new StandardLensParameters(front ? -1 : 0, front ? 0 : 1, conic, conic,
-                .5, .5, "BK7", .3, .3) { InnerRadiusMillimeters = inner }
+                .5, .5, "BK7", .3, .3)
+            { InnerRadiusMillimeters = inner }
         };
         return new("clipped conic", [new("green", 550, 1, true)], [item]);
     }

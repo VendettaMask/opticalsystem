@@ -42,11 +42,11 @@ public sealed record NonSequentialBulkScatter(double MeanFreePathMillimeters, do
     internal double FreeFlight(Random random) => -MeanFreePathMillimeters * Math.Log(1 - random.NextDouble());
     internal Vector3D Direction(Vector3D incoming, Random random)
     {
-        var cosine=1-random.NextDouble()*(1-Math.Cos(ConeHalfAngleDegrees*Math.PI/180));
-        var sine=Math.Sqrt(Math.Max(0,1-cosine*cosine));var phi=2*Math.PI*random.NextDouble();
-        var reference=Math.Abs(incoming.Z)<.9?new Vector3D(0,0,1):new(1,0,0);
-        var x=Cross(reference,incoming);x/=x.Length;var y=Cross(incoming,x);
-        return cosine*incoming+sine*(Math.Cos(phi)*x+Math.Sin(phi)*y);
+        var cosine = 1 - random.NextDouble() * (1 - Math.Cos(ConeHalfAngleDegrees * Math.PI / 180));
+        var sine = Math.Sqrt(Math.Max(0, 1 - cosine * cosine)); var phi = 2 * Math.PI * random.NextDouble();
+        var reference = Math.Abs(incoming.Z) < .9 ? new Vector3D(0, 0, 1) : new(1, 0, 0);
+        var x = Cross(reference, incoming); x /= x.Length; var y = Cross(incoming, x);
+        return cosine * incoming + sine * (Math.Cos(phi) * x + Math.Sin(phi) * y);
     }
-    private static Vector3D Cross(Vector3D a,Vector3D b)=>new(a.Y*b.Z-a.Z*b.Y,a.Z*b.X-a.X*b.Z,a.X*b.Y-a.Y*b.X);
+    private static Vector3D Cross(Vector3D a, Vector3D b) => new(a.Y * b.Z - a.Z * b.Y, a.Z * b.X - a.X * b.Z, a.X * b.Y - a.Y * b.X);
 }

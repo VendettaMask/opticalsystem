@@ -224,7 +224,9 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         sceneSettings.IsEnabled = _openSceneSettings is not null;
         var editCommands = new WrapPanel
         {
-            Orientation = Orientation.Horizontal, ItemSpacing = 2, LineSpacing = 4,
+            Orientation = Orientation.Horizontal,
+            ItemSpacing = 2,
+            LineSpacing = 4,
             Children =
             {
                 _configuration, addMenu, zemax, ToolbarDivider(), sceneSettings, ToolbarDivider(),
@@ -241,7 +243,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         trace.Classes.Add("accent");
         var actions = new WrapPanel
         {
-            Orientation = Orientation.Horizontal, ItemSpacing = 6,
+            Orientation = Orientation.Horizontal,
+            ItemSpacing = 6,
             Children = { WorkspaceCommand("detector-view", "探测器", OpenDetectors), trace }
         };
         var content = new DockPanel { Margin = new Avalonia.Thickness(12, 7), LastChildFill = true };
@@ -362,10 +365,16 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         Grid.SetRow(scroll, 2); panel.Children.Add(scroll);
         var footer = new Border
         {
-            Name = "nsc-inspector-footer", Padding = new Avalonia.Thickness(8, 7),
+            Name = "nsc-inspector-footer",
+            Padding = new Avalonia.Thickness(8, 7),
             BorderThickness = new Avalonia.Thickness(0, 1, 0, 0),
-            Child = new WrapPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,
-                ItemSpacing = 4, Children = { _revert, apply } }
+            Child = new WrapPanel
+            {
+                Orientation = Orientation.Horizontal,
+                HorizontalAlignment = HorizontalAlignment.Right,
+                ItemSpacing = 4,
+                Children = { _revert, apply }
+            }
         };
         footer.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
         footer.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
@@ -612,15 +621,19 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                     if (_propertiesWindow?.StorageProvider is not { } storage) return;
                     try
                     {
-                        var picked = await storage.OpenFilePickerAsync(new() { Title = "导入光线文件",
-                            AllowMultiple = false, FileTypeFilter = [new FilePickerFileType("DAT") { Patterns = ["*.dat"] }] });
+                        var picked = await storage.OpenFilePickerAsync(new()
+                        {
+                            Title = "导入光线文件",
+                            AllowMultiple = false,
+                            FileTypeFilter = [new FilePickerFileType("DAT") { Patterns = ["*.dat"] }]
+                        });
                         if (picked.Count == 0 || _fields.GetValueOrDefault("rayFile") != nameBox) return;
                         await using var input = await picked[0].OpenReadAsync();
                         if (input.Length is < 1 or > Core.NonSequential.RayFileData.MaximumBytes)
                             throw new InvalidDataException("光线文件超过读取限额。");
                         var bytes = new byte[(int)input.Length];
                         await input.ReadExactlyAsync(bytes);
-                        SetRayFile(new Core.NonSequential.RayFileData(picked[0].Name,Convert.ToBase64String(bytes)));
+                        SetRayFile(new Core.NonSequential.RayFileData(picked[0].Name, Convert.ToBase64String(bytes)));
                     }
                     catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or NotSupportedException)
                     {
@@ -680,11 +693,11 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Field("material", "材料", p.Sweep.Material);
                 break;
             case BooleanSolidParameters p:
-                Field("booleanExpression","布尔表达式（从左到右）",p.Solid.Expression);
-                Field("booleanParents","父对象编号（A 至 J，分号分隔）",string.Join("; ",p.Solid.ParentIds.Select(id=>_service.GetDocument().Objects.ToList().FindIndex(o=>o.Id==id)+1)));
-                Field("material","材料",p.Solid.Material);Field("behavior","交互",p.Solid.Behavior);break;
+                Field("booleanExpression", "布尔表达式（从左到右）", p.Solid.Expression);
+                Field("booleanParents", "父对象编号（A 至 J，分号分隔）", string.Join("; ", p.Solid.ParentIds.Select(id => _service.GetDocument().Objects.ToList().FindIndex(o => o.Id == id) + 1)));
+                Field("material", "材料", p.Solid.Material); Field("behavior", "交互", p.Solid.Behavior); break;
             case LensArrayParameters p:
-                Field("arrayTemplate","模板对象编号",_service.GetDocument().Objects.ToList().FindIndex(o=>o.Id==p.Array.TemplateId)+1);
+                Field("arrayTemplate", "模板对象编号", _service.GetDocument().Objects.ToList().FindIndex(o => o.Id == p.Array.TemplateId) + 1);
                 if (p.Array.Ring is { } ring)
                 {
                     Field("ringMode", "排列模式（0 平面，1 球面）", ring.Mode);
@@ -697,44 +710,44 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                     Field("ringEpsilon", "每周半径阶跃 ε (mm)", ring.Epsilon);
                     break;
                 }
-                Field("arrayCountX","X 方向个数",p.Array.CountX);Field("arrayCountY","Y 方向个数",p.Array.CountY);Field("arrayCountZ","Z 方向个数",p.Array.CountZ);
-                foreach(var (key,label,v) in new[]{("arraySpacing","阵列间距 (mm)",p.Array.Spacing),("arrayAxisX","阵列 X 轴",p.Array.AxisX),
+                Field("arrayCountX", "X 方向个数", p.Array.CountX); Field("arrayCountY", "Y 方向个数", p.Array.CountY); Field("arrayCountZ", "Z 方向个数", p.Array.CountZ);
+                foreach (var (key, label, v) in new[]{("arraySpacing","阵列间距 (mm)",p.Array.Spacing),("arrayAxisX","阵列 X 轴",p.Array.AxisX),
                     ("arrayAxisY","阵列 Y 轴",p.Array.AxisY),("arrayAxisZ","阵列 Z 轴",p.Array.AxisZ),("arrayTilt","元素倾斜 (°)",p.Array.Tilt),
                     ("arrayQuadratic","二次间距系数 (mm)",p.Array.Quadratic),("arrayCubic","三次间距系数 (mm)",p.Array.Cubic),("arrayQuartic","四次间距系数 (mm)",p.Array.Quartic)})
-                    Vector(key,label,new(v.X,v.Y,v.Z));break;
+                    Vector(key, label, new(v.X, v.Y, v.Z)); break;
             case MemsMirrorParameters p:
-                Field("memsColumns","X 像素数",p.Mirrors.Columns);Field("memsRows","Y 像素数",p.Mirrors.Rows);
-                Field("width","宽度 (mm)",p.Mirrors.Width);Field("height","高度 (mm)",p.Mirrors.Height);
-                Field("memsAngle0","状态 0 倾角 (°)",p.Mirrors.ConvertEditorAngle(p.Mirrors.Angle0));
-                Field("memsAngle1","状态 1 倾角 (°)",p.Mirrors.ConvertEditorAngle(p.Mirrors.Angle1));
-                Field("memsAngle2","状态 2 倾角 (°)",p.Mirrors.ConvertEditorAngle(p.Mirrors.Angle2));
-                Field("memsAxis","转轴方位角 (°)",p.Mirrors.ConvertEditorAngle(p.Mirrors.AxisRotation),p.Mirrors.DisplayZemaxAngles
+                Field("memsColumns", "X 像素数", p.Mirrors.Columns); Field("memsRows", "Y 像素数", p.Mirrors.Rows);
+                Field("width", "宽度 (mm)", p.Mirrors.Width); Field("height", "高度 (mm)", p.Mirrors.Height);
+                Field("memsAngle0", "状态 0 倾角 (°)", p.Mirrors.ConvertEditorAngle(p.Mirrors.Angle0));
+                Field("memsAngle1", "状态 1 倾角 (°)", p.Mirrors.ConvertEditorAngle(p.Mirrors.Angle1));
+                Field("memsAngle2", "状态 2 倾角 (°)", p.Mirrors.ConvertEditorAngle(p.Mirrors.Angle2));
+                Field("memsAxis", "转轴方位角 (°)", p.Mirrors.ConvertEditorAngle(p.Mirrors.AxisRotation), p.Mirrors.DisplayZemaxAngles
                     ? "MEMS 倾角和转轴方位角沿用 Zemax 约定，正方向与本地右手旋转相反。"
                     : "MEMS 倾角遵循右手定则，转轴方位角从 +X 向 +Y 量取。");
-                Field("memsMode","寻址（0 行／1 列／2 像素）",p.Mirrors.AddressMode);
-                Field("memsStates","状态字（每组十五位三进制）",string.Join("; ",p.Mirrors.PackedStates));break;
+                Field("memsMode", "寻址（0 行／1 列／2 像素）", p.Mirrors.AddressMode);
+                Field("memsStates", "状态字（每组十五位三进制）", string.Join("; ", p.Mirrors.PackedStates)); break;
             case ConeShellParameters p:
                 Field("z1", "前端 Z (mm)", p.Shell.Z1); Field("r1", "前端半径 (mm)", p.Shell.R1);
                 Field("z2", "后端 Z (mm)", p.Shell.Z2); Field("r2", "后端半径 (mm)", p.Shell.R2);
                 Field("behavior", "交互", p.Shell.Behavior); break;
             case DetectorVolumeParameters p:
-                Field("ax","X 半宽 (mm)",p.Volume.HalfWidthX); Field("ay","Y 半宽 (mm)",p.Volume.HalfWidthY);
-                Field("az","Z 半宽 (mm)",p.Volume.HalfWidthZ);
-                Field("pixelsX","X 像素",p.Volume.PixelsX); Field("pixelsY","Y 像素",p.Volume.PixelsY);
-                Field("pixelsZ","Z 像素数",p.Volume.PixelsZ); break;
+                Field("ax", "X 半宽 (mm)", p.Volume.HalfWidthX); Field("ay", "Y 半宽 (mm)", p.Volume.HalfWidthY);
+                Field("az", "Z 半宽 (mm)", p.Volume.HalfWidthZ);
+                Field("pixelsX", "X 像素", p.Volume.PixelsX); Field("pixelsY", "Y 像素", p.Volume.PixelsY);
+                Field("pixelsZ", "Z 像素数", p.Volume.PixelsZ); break;
             case FreeformZParameters p:
                 FreeformZFields(p.Profile); break;
             case CylindricalSurfaceParameters p:
-                Field("curvedX","沿 X 方向弯曲",p.Surface.CurvedAlongX);
+                Field("curvedX", "沿 X 方向弯曲", p.Surface.CurvedAlongX);
                 Field("radius", "曲率半径 (mm)", p.Surface.Radius); Field("conic", "圆锥系数", p.Surface.Conic);
                 Field("ax", "X 外半宽 (mm)", p.Surface.HalfWidthX); Field("ay", "Y 外半宽 (mm)", p.Surface.HalfWidthY);
                 Field("behavior", "交互", p.Surface.Behavior); break;
             case RectangularLensletArrayParameters p:
-                Field("ax","X 半宽 (mm)",p.Array.HalfWidthX);Field("ay","Y 半宽 (mm)",p.Array.HalfWidthY);
-                Field("thickness","中心厚度 (mm)",p.Array.Thickness);Field("material","材料",p.Array.Material);
-                Field("frontRadius","前半径 (mm)",p.Array.FrontRadius);Field("frontConic","前圆锥系数",p.Array.FrontConic);
-                Field("backRadius","后半径 (mm)",p.Array.BackRadius);Field("backConic","后圆锥系数",p.Array.BackConic);
-                Field("countX","X 方向个数",p.Array.CountX);Field("countY","Y 方向个数",p.Array.CountY);break;
+                Field("ax", "X 半宽 (mm)", p.Array.HalfWidthX); Field("ay", "Y 半宽 (mm)", p.Array.HalfWidthY);
+                Field("thickness", "中心厚度 (mm)", p.Array.Thickness); Field("material", "材料", p.Array.Material);
+                Field("frontRadius", "前半径 (mm)", p.Array.FrontRadius); Field("frontConic", "前圆锥系数", p.Array.FrontConic);
+                Field("backRadius", "后半径 (mm)", p.Array.BackRadius); Field("backConic", "后圆锥系数", p.Array.BackConic);
+                Field("countX", "X 方向个数", p.Array.CountX); Field("countY", "Y 方向个数", p.Array.CountY); break;
             case ConicSurfaceParameters p:
                 Field("radius", "曲率半径 (mm)", p.Surface.Radius); Field("conic", "圆锥系数", p.Surface.Conic);
                 Field("ax", "X 外半宽 (mm)", p.Surface.OuterX); Field("ay", "Y 外半宽 (mm)", p.Surface.OuterY);
@@ -773,9 +786,9 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                     Field("gradiumStock", "GRADIUM 坯料", axial.Stock);
                     Field("gradiumOffset", "GRADIUM 轴向偏移 (mm)", axial.OffsetMillimeters);
                 }
-                Field("materialSource","材料引用对象（0 为独立）",p.MaterialSourceId is {} materialId?_service.GetDocument().Objects.ToList().FindIndex(o=>o.Id==materialId)+1:0);
-                if(p.Toroid is null&&p.Fresnel is null)Field("innerRadius","内半径 (mm)",p.InnerRadiusMillimeters);
-                Field("behavior","交互",p.Behavior);
+                Field("materialSource", "材料引用对象（0 为独立）", p.MaterialSourceId is { } materialId ? _service.GetDocument().Objects.ToList().FindIndex(o => o.Id == materialId) + 1 : 0);
+                if (p.Toroid is null && p.Fresnel is null) Field("innerRadius", "内半径 (mm)", p.InnerRadiusMillimeters);
+                Field("behavior", "交互", p.Behavior);
                 Field("frontRadius", "前半径 (mm)", p.FrontRadiusMillimeters); Field("backRadius", "后半径 (mm)", p.BackRadiusMillimeters);
                 Field("frontConic", "前圆锥系数", p.FrontConic); Field("backConic", "后圆锥系数", p.BackConic);
                 Field("thickness", "中心厚度 (mm)", p.CenterThicknessMillimeters);
@@ -787,8 +800,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                     Field("backClear", "后净半径 (mm)", p.BackClearRadius ?? p.BackMechanicalRadius ?? p.SemiDiameterMillimeters);
                 }
                 Field("material", "材料", p.Material);
-                ControlAvailability.Set(_fields["material"],p.MaterialSourceId is null,"材料由引用对象驱动；设为 0 后可独立编辑。");
-                ControlAvailability.Set(_fields["behavior"],p.MaterialSourceId is null,"材料引用的透镜保持折射交互。");break;
+                ControlAvailability.Set(_fields["material"], p.MaterialSourceId is null, "材料由引用对象驱动；设为 0 后可独立编辑。");
+                ControlAvailability.Set(_fields["behavior"], p.MaterialSourceId is null, "材料引用的透镜保持折射交互。"); break;
             case MeshObjectParameters { StepDisplay: { } step } part:
                 Field("stepScale", "STEP 缩放", step.Scale);
                 Field("stepSource", "STEP 源文件", part.OriginalFileName);
@@ -808,8 +821,13 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                         (step.BoundaryDeviation ? "\n" + UiLocalization.Text(Core.NonSequential.NonSequentialStepDisplay.BoundaryWarning) : ""));
                     _parameters.Children.Add(note);
                 }
-                _parameters.Children.Add(new TextBlock { Tag = "mesh-info", Name = "nsc-mesh-info",
-                    Text = $"SHA-256 {step.Sha256}", TextWrapping = TextWrapping.Wrap });
+                _parameters.Children.Add(new TextBlock
+                {
+                    Tag = "mesh-info",
+                    Name = "nsc-mesh-info",
+                    Text = $"SHA-256 {step.Sha256}",
+                    TextWrapping = TextWrapping.Wrap
+                });
                 break;
             case MeshObjectParameters p:
                 if (p.Prism is { } prism)
@@ -822,7 +840,8 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Field("behavior", "交互", p.Behavior); Field("material", "材料", p.Material); Field("twoSided", "双面相交", p.TwoSided);
                 _parameters.Children.Add(new TextBlock
                 {
-                    Tag = "mesh-info", Name = "nsc-mesh-info",
+                    Tag = "mesh-info",
+                    Name = "nsc-mesh-info",
                     Text = $"{p.OriginalFileName}\n{p.VertexCount} 顶点 · {p.TriangleCount} 三角形 · {(p.IsClosed ? "闭合" : "开放")}\nSHA-256 {p.Sha256}",
                     TextWrapping = TextWrapping.Wrap
                 });
@@ -1010,51 +1029,87 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             if (kind == row.Kind)
             {
                 if (row.Parameters.Waveplate is { } crystal)
-                    parameters = parameters with { Waveplate = crystal with
+                    parameters = parameters with
                     {
-                        LocalAxis = CoreVector("crystalAxis"), ExtraordinaryMaterial = S("crystalMaterial"),
-                        SplitEigenmodes = B("crystalSplit"), TraceReflections = B("crystalReflect")
-                    } };
+                        Waveplate = crystal with
+                        {
+                            LocalAxis = CoreVector("crystalAxis"),
+                            ExtraordinaryMaterial = S("crystalMaterial"),
+                            SplitEigenmodes = B("crystalSplit"),
+                            TraceReflections = B("crystalReflect")
+                        }
+                    };
                 if (row.Parameters.GaussianScattering is { } gaussian)
-                    parameters = parameters with { GaussianScattering = new(gaussian.Faces.Select(f => f with
-                    { Fraction = D("scatterFraction" + f.FaceNumber), SigmaP = D("scatterSigmaP" + f.FaceNumber),
-                        SigmaQ = D((f.Model == Core.NonSequential.NonSequentialGaussianModel.Isotropic ? "scatterSigmaP" : "scatterSigmaQ") + f.FaceNumber),
-                        ScatterRayCount = I("scatterRays" + f.FaceNumber) }).ToArray()) };
+                    parameters = parameters with
+                    {
+                        GaussianScattering = new(gaussian.Faces.Select(f => f with
+                        {
+                            Fraction = D("scatterFraction" + f.FaceNumber),
+                            SigmaP = D("scatterSigmaP" + f.FaceNumber),
+                            SigmaQ = D((f.Model == Core.NonSequential.NonSequentialGaussianModel.Isotropic ? "scatterSigmaP" : "scatterSigmaQ") + f.FaceNumber),
+                            ScatterRayCount = I("scatterRays" + f.FaceNumber)
+                        }).ToArray())
+                    };
                 if (row.Parameters.ImportanceSampling is { } importance)
-                    parameters = parameters with { ImportanceSampling = new(B("importanceEnabled"),
+                    parameters = parameters with
+                    {
+                        ImportanceSampling = new(B("importanceEnabled"),
                         importance.Targets.Select((target, i) => target with
                         {
-                            Radius = D("importanceRadius" + i), LimitSteradians = D("importanceLimit" + i)
-                        }).ToArray()) };
+                            Radius = D("importanceRadius" + i),
+                            LimitSteradians = D("importanceLimit" + i)
+                        }).ToArray())
+                    };
                 if (row.Parameters.AbgScattering is { } abg)
-                    parameters = parameters with { AbgScattering = new(abg.CatalogName, abg.OriginalCatalogSha256,
+                    parameters = parameters with
+                    {
+                        AbgScattering = new(abg.CatalogName, abg.OriginalCatalogSha256,
                         abg.ProfileName, D("abgWave"), I("abgCount"), abg.Rows.Select((_, i) =>
-                            new Core.NonSequential.NonSequentialAbgRow(D("abgAngle" + i), D("abgA" + i), D("abgB" + i), D("abgG" + i))).ToArray()) };
+                            new Core.NonSequential.NonSequentialAbgRow(D("abgAngle" + i), D("abgA" + i), D("abgB" + i), D("abgG" + i))).ToArray())
+                    };
                 if (row.Parameters.Slide is { } slide)
-                    parameters = parameters with { Slide = S("slideFile") == slide.SourceFileName ? slide
-                        : Core.NonSequential.NonSequentialSlideTransmission.Load(S("slideFile")) };
+                    parameters = parameters with
+                    {
+                        Slide = S("slideFile") == slide.SourceFileName ? slide
+                        : Core.NonSequential.NonSequentialSlideTransmission.Load(S("slideFile"))
+                    };
                 if (row.Parameters.MirrorSubstrate is not null)
-                    parameters = parameters with { MirrorSubstrate = B("mirrorEnabled") &&
+                    parameters = parameters with
+                    {
+                        MirrorSubstrate = B("mirrorEnabled") &&
                         parameters is not MeshObjectParameters { StepDisplay: not null, Behavior: not NonSequentialSurfaceBehavior.Reflective }
-                        ? new(D("mirrorN"), D("mirrorK")) : null };
+                        ? new(D("mirrorN"), D("mirrorK")) : null
+                    };
                 if (row.Parameters.Grating is not null && row.Parameters.LambertianSettings is { PhysicalFaceNumbers: true } lambertian
                     && lambertian.Faces.Any(f => f.ForceReflection))
-                    parameters = parameters with { LambertianSettings = new(lambertian.Faces.Select(f => f.ForceReflection
-                        ? f with { Fraction = D("gratingOrderScatter" + f.FaceNumber) } : f).ToArray(), true) };
+                    parameters = parameters with
+                    {
+                        LambertianSettings = new(lambertian.Faces.Select(f => f.ForceReflection
+                        ? f with { Fraction = D("gratingOrderScatter" + f.FaceNumber) } : f).ToArray(), true)
+                    };
                 if (row.Parameters.Grating is { } grating)
-                    parameters = parameters with { Grating = new(D("gratingFrequency"), I("gratingPrimaryOrder"), B("gratingSplit"),
+                    parameters = parameters with
+                    {
+                        Grating = new(D("gratingFrequency"), I("gratingPrimaryOrder"), B("gratingSplit"),
                         grating.Orders.Select(o => new Core.NonSequential.NonSequentialDiffractionOrder(o.Order, D("gratingR" + o.Order), D("gratingT" + o.Order))).ToArray(),
-                        B("gratingInterfaceLoss")) };
+                        B("gratingInterfaceLoss"))
+                    };
                 if (row.Parameters.BulkScatter is { } bulk)
-                    parameters = parameters with { BulkScatter = bulk.Photoluminescence is { } pl
+                    parameters = parameters with
+                    {
+                        BulkScatter = bulk.Photoluminescence is { } pl
                         ? pl.WithMedium(D("plExtinction"), D("plWave"), D("plDensity")).AsBulk()
                         : new(D("bulkMeanPath"), D("bulkAngle"))
-                    {
-                        WavelengthShift = bulk.WavelengthShift is null ? null : new(I("shiftFrom"), I("shiftTo"), D("shiftWeight"))
-                    } };
+                        {
+                            WavelengthShift = bulk.WavelengthShift is null ? null : new(I("shiftFrom"), I("shiftTo"), D("shiftWeight"))
+                        }
+                    };
                 if (row.Parameters.IdealCoatings is { } coatings)
-                    parameters = parameters with { IdealCoatings = new(coatings.Faces.Select(c =>
-                        new Core.NonSequential.NonSequentialIdealFaceCoating(c.FaceNumber, D("idealT" + c.FaceNumber))).ToArray(), coatings.RequiresPolarizedTracing) };
+                    parameters = parameters with
+                    {
+                        IdealCoatings = new(coatings.Faces.Select(c =>
+                        new Core.NonSequential.NonSequentialIdealFaceCoating(c.FaceNumber, D("idealT" + c.FaceNumber))).ToArray(), coatings.RequiresPolarizedTracing)
+                    };
             }
             if (parameters is SourceParameters source && kind == row.Kind)
             {
@@ -1114,101 +1169,270 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         SourcePointParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), ConeHalfAngleDegrees = p.Photometry is null ? D("cone") : p.ConeHalfAngleDegrees, Photometry = p.Photometry is null ? null : new Core.NonSequential.PhotometricSourceDistribution(S("photometry")) },
         SourceRectangleParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WidthMillimeters = D("width"), HeightMillimeters = D("height"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialSurfaceSourceAngularDistribution>("angularDistribution"), SourceDistanceMillimeters = D("sourceDistance"), CosineExponent = D("cosineExponent"), GaussianX = D("gaussianX"), GaussianY = D("gaussianY"), SourceX = D("sourceX"), SourceY = D("sourceY"), MinimumXHalfWidthMillimeters = D("minimumXHalfWidth"), MinimumYHalfWidthMillimeters = D("minimumYHalfWidth") },
         SourceGaussianParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WaistXMillimeters = D("waistX"), WaistYMillimeters = D("waistY"), DivergenceHalfAngleDegrees = D("cone") },
-        SourceEllipseParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"),
-            LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WidthMillimeters = D("width"),
-            HeightMillimeters = D("height"), AngularHalfAngleDegrees = D("cone"),
+        SourceEllipseParameters p => p with
+        {
+            PowerWatts = D("power"),
+            WavelengthNumber = I("wavelength"),
+            LayoutRayCount = I("layout"),
+            AnalysisRayCount = I("analysis"),
+            WidthMillimeters = D("width"),
+            HeightMillimeters = D("height"),
+            AngularHalfAngleDegrees = D("cone"),
             AngularDistribution = E<NonSequentialSurfaceSourceAngularDistribution>("angularDistribution"),
-            SourceDistanceMillimeters = D("sourceDistance"), CosineExponent = D("cosineExponent"),
-            GaussianX = D("gaussianX"), GaussianY = D("gaussianY"), SourceX = D("sourceX"), SourceY = D("sourceY"),
-            MinimumXHalfWidthMillimeters = D("minimumXHalfWidth"), MinimumYHalfWidthMillimeters = D("minimumYHalfWidth"),
-            HexagonalArray = B("hexArray") ? new(I("hexRings"), D("hexPitch")) : null },
-        SourceDiodeParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"),
-            LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), Astigmatism = D("astigmatism"),
-            X = ReadDiodeAxis("X"), Y = ReadDiodeAxis("Y") },
-        SourceFileParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"),
-            LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), Randomize = B("fileRandomize"),
+            SourceDistanceMillimeters = D("sourceDistance"),
+            CosineExponent = D("cosineExponent"),
+            GaussianX = D("gaussianX"),
+            GaussianY = D("gaussianY"),
+            SourceX = D("sourceX"),
+            SourceY = D("sourceY"),
+            MinimumXHalfWidthMillimeters = D("minimumXHalfWidth"),
+            MinimumYHalfWidthMillimeters = D("minimumYHalfWidth"),
+            HexagonalArray = B("hexArray") ? new(I("hexRings"), D("hexPitch")) : null
+        },
+        SourceDiodeParameters p => p with
+        {
+            PowerWatts = D("power"),
+            WavelengthNumber = I("wavelength"),
+            LayoutRayCount = I("layout"),
+            AnalysisRayCount = I("analysis"),
+            Astigmatism = D("astigmatism"),
+            X = ReadDiodeAxis("X"),
+            Y = ReadDiodeAxis("Y")
+        },
+        SourceFileParameters p => p with
+        {
+            PowerWatts = D("power"),
+            WavelengthNumber = I("wavelength"),
+            LayoutRayCount = I("layout"),
+            AnalysisRayCount = I("analysis"),
+            Randomize = B("fileRandomize"),
             Data = _fields["rayFile"].Tag as Core.NonSequential.RayFileData ?? p.Data,
-            PrePropagation = D("prePropagation"), Columns = I("fileXCount"), Rows = I("fileYCount"),
-            PitchX = D("filePitchX"), PitchY = D("filePitchY") },
-        SourceFilamentParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"),
-            LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"),
-            LengthMillimeters = D("length"), RadiusMillimeters = D("radius"), Turns = D("turns") },
+            PrePropagation = D("prePropagation"),
+            Columns = I("fileXCount"),
+            Rows = I("fileYCount"),
+            PitchX = D("filePitchX"),
+            PitchY = D("filePitchY")
+        },
+        SourceFilamentParameters p => p with
+        {
+            PowerWatts = D("power"),
+            WavelengthNumber = I("wavelength"),
+            LayoutRayCount = I("layout"),
+            AnalysisRayCount = I("analysis"),
+            LengthMillimeters = D("length"),
+            RadiusMillimeters = D("radius"),
+            Turns = D("turns")
+        },
         SourceTwoAngleParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WidthMillimeters = D("width"), HeightMillimeters = D("height"), Shape = E<NonSequentialSourceApertureShape>("shape"), AngularHalfAngleXDegrees = D("angleX"), AngularHalfAngleYDegrees = D("angleY") },
         SourceRadialParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), Samples = RadialSamples("samples"), XHalfWidth = D("rx"), YHalfWidth = D("ry") },
         SourceVolumeRectangleParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), WidthMillimeters = D("width"), HeightMillimeters = D("height"), DepthMillimeters = D("depth"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialVolumeSourceAngularDistribution>("angularDistribution") },
         SourceVolumeEllipseParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), SemiAxisXMillimeters = D("semiX"), SemiAxisYMillimeters = D("semiY"), SemiAxisZMillimeters = D("semiZ"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialVolumeSourceAngularDistribution>("angularDistribution") },
         SourceVolumeCylinderParameters p => p with { PowerWatts = D("power"), WavelengthNumber = I("wavelength"), LayoutRayCount = I("layout"), AnalysisRayCount = I("analysis"), RadiusXMillimeters = D("radiusX"), RadiusYMillimeters = D("radiusY"), LengthMillimeters = D("length"), AngularHalfAngleDegrees = D("cone"), AngularDistribution = E<NonSequentialVolumeSourceAngularDistribution>("angularDistribution"), SurfaceOnly = B("surfaceOnly"), FrontOrigin = B("frontOrigin") },
-        TorusSurfaceParameters p => p with { Surface = p.Surface with { MajorRadius = D("major"), MinorRadius = D("minor"),
-            StartDegrees = D("start"), StopDegrees = D("stop"), Behavior = (Core.NonSequential.NonSequentialSurfaceBehavior)E<NonSequentialSurfaceBehavior>("behavior"), Solid = B("solid"), Material = S("material") } },
-        SweptObjectParameters p => p with { Sweep = p.Sweep with {
-            ParentId = TemplateObject("sweepParent"), Center = CoreVector("sweepCenter"),
-            Axis = CoreVector("sweepAxis"), Plane = CoreVector("sweepPlane"), AngleDegrees = D("sweepAngle"),
-            ChordTolerance = D("sweepChord"), Material = S("material"),
-            Behavior = (Core.NonSequential.NonSequentialSurfaceBehavior)E<NonSequentialSurfaceBehavior>("behavior") } },
-        BooleanSolidParameters p => p with {Solid=new Core.NonSequential.BooleanSolidParameters(S("booleanExpression"),
-            S("booleanParents").Split(';',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries).Select(s=>
+        TorusSurfaceParameters p => p with
+        {
+            Surface = p.Surface with
             {
-                var number=int.Parse(s,CultureInfo.InvariantCulture);var objects=_service.GetDocument().Objects;
-                if(number<1||number>objects.Count)throw new InvalidDataException("组合实体父对象编号无效。");
-                return objects[number-1].Id;
-            }).ToArray(),S("material"),E<Core.NonSequential.NonSequentialSurfaceBehavior>("behavior"),p.Solid.AnalyticCadReconstruction)},
-        LensArrayParameters p when p.Array.Ring is not null => p with { Array=new Core.NonSequential.LensArrayParameters(ArrayTemplate(),I("arrayCountX"),1,1,
-            default,new(1,0,0),new(0,1,0),new(0,0,1),default,ring:new Core.NonSequential.RingArrayLayout(I("ringMode"),D("ringRadius"),D("ringAlpha"),D("ringBeta"),D("ringGamma"),D("ringDelta"),D("ringEpsilon"))
-                { SharedLensMedium = p.Array.Ring.SharedLensMedium }) },
-        LensArrayParameters p => p with { Array=new Core.NonSequential.LensArrayParameters(ArrayTemplate(),I("arrayCountX"),I("arrayCountY"),I("arrayCountZ"),
-            CoreVector("arraySpacing"),CoreVector("arrayAxisX"),CoreVector("arrayAxisY"),CoreVector("arrayAxisZ"),CoreVector("arrayTilt"),
-            CoreVector("arrayQuadratic"),CoreVector("arrayCubic"),CoreVector("arrayQuartic")) },
-        MemsMirrorParameters p => p with { Mirrors=new Core.NonSequential.MemsMirrorParameters(I("memsColumns"),I("memsRows"),D("width"),D("height"),
-            p.Mirrors.ConvertEditorAngle(D("memsAngle0")),p.Mirrors.ConvertEditorAngle(D("memsAngle1")),
-            p.Mirrors.ConvertEditorAngle(D("memsAngle2")),p.Mirrors.ConvertEditorAngle(D("memsAxis")),I("memsMode"),
-            S("memsStates").Split(';',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries).Select(s=>int.Parse(s,CultureInfo.InvariantCulture)).ToArray())
-            { DisplayZemaxAngles = p.Mirrors.DisplayZemaxAngles } },
-        ConeShellParameters p => p with { Shell = p.Shell with {
-            Z1 = D("z1"), R1 = D("r1"), Z2 = D("z2"), R2 = D("r2"),
-            Behavior = E<OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBehavior>("behavior") } },
-        DetectorVolumeParameters p => p with { Volume = p.Volume with { HalfWidthX=D("ax"),HalfWidthY=D("ay"),HalfWidthZ=D("az"),
-            PixelsX=I("pixelsX"),PixelsY=I("pixelsY"),PixelsZ=I("pixelsZ") } },
+                MajorRadius = D("major"),
+                MinorRadius = D("minor"),
+                StartDegrees = D("start"),
+                StopDegrees = D("stop"),
+                Behavior = (Core.NonSequential.NonSequentialSurfaceBehavior)E<NonSequentialSurfaceBehavior>("behavior"),
+                Solid = B("solid"),
+                Material = S("material")
+            }
+        },
+        SweptObjectParameters p => p with
+        {
+            Sweep = p.Sweep with
+            {
+                ParentId = TemplateObject("sweepParent"),
+                Center = CoreVector("sweepCenter"),
+                Axis = CoreVector("sweepAxis"),
+                Plane = CoreVector("sweepPlane"),
+                AngleDegrees = D("sweepAngle"),
+                ChordTolerance = D("sweepChord"),
+                Material = S("material"),
+                Behavior = (Core.NonSequential.NonSequentialSurfaceBehavior)E<NonSequentialSurfaceBehavior>("behavior")
+            }
+        },
+        BooleanSolidParameters p => p with
+        {
+            Solid = new Core.NonSequential.BooleanSolidParameters(S("booleanExpression"),
+            S("booleanParents").Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).Select(s =>
+            {
+                var number = int.Parse(s, CultureInfo.InvariantCulture); var objects = _service.GetDocument().Objects;
+                if (number < 1 || number > objects.Count) throw new InvalidDataException("组合实体父对象编号无效。");
+                return objects[number - 1].Id;
+            }).ToArray(), S("material"), E<Core.NonSequential.NonSequentialSurfaceBehavior>("behavior"), p.Solid.AnalyticCadReconstruction)
+        },
+        LensArrayParameters p when p.Array.Ring is not null => p with
+        {
+            Array = new Core.NonSequential.LensArrayParameters(ArrayTemplate(), I("arrayCountX"), 1, 1,
+            default, new(1, 0, 0), new(0, 1, 0), new(0, 0, 1), default, ring: new Core.NonSequential.RingArrayLayout(I("ringMode"), D("ringRadius"), D("ringAlpha"), D("ringBeta"), D("ringGamma"), D("ringDelta"), D("ringEpsilon"))
+            { SharedLensMedium = p.Array.Ring.SharedLensMedium })
+        },
+        LensArrayParameters p => p with
+        {
+            Array = new Core.NonSequential.LensArrayParameters(ArrayTemplate(), I("arrayCountX"), I("arrayCountY"), I("arrayCountZ"),
+            CoreVector("arraySpacing"), CoreVector("arrayAxisX"), CoreVector("arrayAxisY"), CoreVector("arrayAxisZ"), CoreVector("arrayTilt"),
+            CoreVector("arrayQuadratic"), CoreVector("arrayCubic"), CoreVector("arrayQuartic"))
+        },
+        MemsMirrorParameters p => p with
+        {
+            Mirrors = new Core.NonSequential.MemsMirrorParameters(I("memsColumns"), I("memsRows"), D("width"), D("height"),
+            p.Mirrors.ConvertEditorAngle(D("memsAngle0")), p.Mirrors.ConvertEditorAngle(D("memsAngle1")),
+            p.Mirrors.ConvertEditorAngle(D("memsAngle2")), p.Mirrors.ConvertEditorAngle(D("memsAxis")), I("memsMode"),
+            S("memsStates").Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).Select(s => int.Parse(s, CultureInfo.InvariantCulture)).ToArray())
+            { DisplayZemaxAngles = p.Mirrors.DisplayZemaxAngles }
+        },
+        ConeShellParameters p => p with
+        {
+            Shell = p.Shell with
+            {
+                Z1 = D("z1"),
+                R1 = D("r1"),
+                Z2 = D("z2"),
+                R2 = D("r2"),
+                Behavior = E<OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBehavior>("behavior")
+            }
+        },
+        DetectorVolumeParameters p => p with
+        {
+            Volume = p.Volume with
+            {
+                HalfWidthX = D("ax"),
+                HalfWidthY = D("ay"),
+                HalfWidthZ = D("az"),
+                PixelsX = I("pixelsX"),
+                PixelsY = I("pixelsY"),
+                PixelsZ = I("pixelsZ")
+            }
+        },
         FreeformZParameters p => p with { Profile = ReadFreeformZ(p.Profile.Points.Count) },
-        CylindricalSurfaceParameters p => p with { Surface = p.Surface with { Radius = D("radius"), Conic = D("conic"), CurvedAlongX=B("curvedX"),
-            HalfWidthX = D("ax"), HalfWidthY = D("ay"), Behavior = (Core.NonSequential.NonSequentialSurfaceBehavior)E<NonSequentialSurfaceBehavior>("behavior") } },
-        RectangularLensletArrayParameters p => p with { Array=p.Array with { HalfWidthX=D("ax"),HalfWidthY=D("ay"),Thickness=D("thickness"),Material=S("material"),
-            FrontRadius=D("frontRadius"),FrontConic=D("frontConic"),BackRadius=D("backRadius"),BackConic=D("backConic"),CountX=I("countX"),CountY=I("countY") } },
-        ConicSurfaceParameters p => p with { Surface = p.Surface with { Radius = D("radius"), Conic = D("conic"),
-            OuterX = D("ax"), OuterY = D("ay"), InnerX = D("ix"), InnerY = D("iy"),
-            Behavior = E<OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBehavior>("behavior") } },
+        CylindricalSurfaceParameters p => p with
+        {
+            Surface = p.Surface with
+            {
+                Radius = D("radius"),
+                Conic = D("conic"),
+                CurvedAlongX = B("curvedX"),
+                HalfWidthX = D("ax"),
+                HalfWidthY = D("ay"),
+                Behavior = (Core.NonSequential.NonSequentialSurfaceBehavior)E<NonSequentialSurfaceBehavior>("behavior")
+            }
+        },
+        RectangularLensletArrayParameters p => p with
+        {
+            Array = p.Array with
+            {
+                HalfWidthX = D("ax"),
+                HalfWidthY = D("ay"),
+                Thickness = D("thickness"),
+                Material = S("material"),
+                FrontRadius = D("frontRadius"),
+                FrontConic = D("frontConic"),
+                BackRadius = D("backRadius"),
+                BackConic = D("backConic"),
+                CountX = I("countX"),
+                CountY = I("countY")
+            }
+        },
+        ConicSurfaceParameters p => p with
+        {
+            Surface = p.Surface with
+            {
+                Radius = D("radius"),
+                Conic = D("conic"),
+                OuterX = D("ax"),
+                OuterY = D("ay"),
+                InnerX = D("ix"),
+                InnerY = D("iy"),
+                Behavior = E<OpticalSystemDesign.Core.NonSequential.NonSequentialSurfaceBehavior>("behavior")
+            }
+        },
         PlaneRectangleParameters p => p with { WidthMillimeters = D("width"), HeightMillimeters = D("height"), Behavior = E<NonSequentialSurfaceBehavior>("behavior"), MaterialBefore = S("before"), MaterialAfter = S("after") },
         SphereParameters p => p with { RadiusMillimeters = D("radius"), Material = S("material"), Behavior = E<NonSequentialSurfaceBehavior>("behavior") },
-        CylinderParameters p => p with { RadiusMillimeters = D("radius"), LengthMillimeters = D("length"), Material = S("material"), Behavior = E<NonSequentialSurfaceBehavior>("behavior"),
-            EndPlanes = B("endPlanes") ? new(D("frontTiltX"), D("frontTiltY"), D("backTiltX"), D("backTiltY")) : null },
-        BoxParameters p => p with {
+        CylinderParameters p => p with
+        {
+            RadiusMillimeters = D("radius"),
+            LengthMillimeters = D("length"),
+            Material = S("material"),
+            Behavior = E<NonSequentialSurfaceBehavior>("behavior"),
+            EndPlanes = B("endPlanes") ? new(D("frontTiltX"), D("frontTiltY"), D("backTiltX"), D("backTiltY")) : null
+        },
+        BoxParameters p => p with
+        {
             SpectralCoating = p.SpectralCoating is { } table ? new(table.Name, I("tableFace"), table.Samples.Select((s, j) =>
                 s with { Transmittance = D("tableT" + j) }).ToArray()) : null,
             Gradient = p.Gradient is null ? null : new(D("grinStep"), D("grinN0"), D("grinA"), D("grinB"), D("grinX"), D("grinY")),
-            WidthMillimeters = D("width"), HeightMillimeters = D("height"), LengthMillimeters = D("length"), Material = S("material"), Behavior = E<NonSequentialSurfaceBehavior>("behavior") },
-        StandardLensParameters p => p with { FrontRadiusMillimeters = D("frontRadius"), BackRadiusMillimeters = D("backRadius"), FrontConic = D("frontConic"), BackConic = D("backConic"), CenterThicknessMillimeters = D("thickness"), SemiDiameterMillimeters = D("semiDiameter"), Material = S("material"),
+            WidthMillimeters = D("width"),
+            HeightMillimeters = D("height"),
+            LengthMillimeters = D("length"),
+            Material = S("material"),
+            Behavior = E<NonSequentialSurfaceBehavior>("behavior")
+        },
+        StandardLensParameters p => p with
+        {
+            FrontRadiusMillimeters = D("frontRadius"),
+            BackRadiusMillimeters = D("backRadius"),
+            FrontConic = D("frontConic"),
+            BackConic = D("backConic"),
+            CenterThicknessMillimeters = D("thickness"),
+            SemiDiameterMillimeters = D("semiDiameter"),
+            Material = S("material"),
             Gradient = p.Gradient is null ? null : new(D("grinStep"), D("grinN0"), D("grinA"), D("grinB"), D("grinX"), D("grinY")),
             Gradium = p.Gradium is null ? null : new(S("gradiumStock"), D("gradiumOffset"), D("grinStep")),
             FrontClearRadius = p.Toroid is not null || p.Fresnel is not null ? p.FrontClearRadius : D("frontClear") == D("semiDiameter") ? null : D("frontClear"),
             BackClearRadius = p.Toroid is not null || p.Fresnel is not null ? p.BackClearRadius : D("backClear") == D("backMechanical") ? null : D("backClear"),
             BackMechanicalRadius = p.Toroid is not null || p.Fresnel is not null ? p.BackMechanicalRadius : D("backMechanical") == D("semiDiameter") ? null : D("backMechanical"),
-            InnerRadiusMillimeters=p.Toroid is not null||p.Fresnel is not null?p.InnerRadiusMillimeters:D("innerRadius"),Behavior=E<NonSequentialSurfaceBehavior>("behavior"),MaterialSourceId=LensMaterialSource() },
-        MeshObjectParameters { StepDisplay: { } step } p => p with { StepDisplay = step with { Scale = D("stepScale") },
+            InnerRadiusMillimeters = p.Toroid is not null || p.Fresnel is not null ? p.InnerRadiusMillimeters : D("innerRadius"),
+            Behavior = E<NonSequentialSurfaceBehavior>("behavior"),
+            MaterialSourceId = LensMaterialSource()
+        },
+        MeshObjectParameters { StepDisplay: { } step } p => p with
+        {
+            StepDisplay = step with { Scale = D("stepScale") },
             Behavior = step.CanTrace ? E<NonSequentialSurfaceBehavior>("behavior") : p.Behavior,
-            Material = step.CanTrace ? S("material") : p.Material },
-        MeshObjectParameters p => p with { Behavior = E<NonSequentialSurfaceBehavior>("behavior"), Material = S("material"), TwoSided = B("twoSided"),
+            Material = step.CanTrace ? S("material") : p.Material
+        },
+        MeshObjectParameters p => p with
+        {
+            Behavior = E<NonSequentialSurfaceBehavior>("behavior"),
+            Material = S("material"),
+            TwoSided = B("twoSided"),
             Prism = p.Prism is null ? null : ((NonSequentialPrismEditor)_fields["prism"]).Read(),
-            Gradient = p.Gradient is null ? null : new(D("grinStep"), D("grinN0"), D("grinA"), D("grinB"), D("grinX"), D("grinY")) },
+            Gradient = p.Gradient is null ? null : new(D("grinStep"), D("grinN0"), D("grinA"), D("grinB"), D("grinX"), D("grinY"))
+        },
         DetectorRectangleParameters { Polar: not null } p => p with
         {
-            WidthMillimeters = 2 * D("polarRadius"), HeightMillimeters = 2 * D("polarRadius"),
-            PixelsX = I("pixelsX"), PixelsY = I("pixelsY"), Absorb = B("absorb"), UsePixelInterpolation = B("pixelInterpolation"),
+            WidthMillimeters = 2 * D("polarRadius"),
+            HeightMillimeters = 2 * D("polarRadius"),
+            PixelsX = I("pixelsX"),
+            PixelsY = I("pixelsY"),
+            Absorb = B("absorb"),
+            UsePixelInterpolation = B("pixelInterpolation"),
             Mirroring = E<Core.NonSequential.NonSequentialDetectorMirroring>("mirroring"),
             Polar = new(D("polarMaximum"), D("polarRadius"), B("polarReflective"))
         },
-        DetectorRectangleParameters p => p with { WidthMillimeters = D("width"), HeightMillimeters = D("height"), PixelsX = I("pixelsX"), PixelsY = I("pixelsY"), FrontOnly = B("frontOnly"), Absorb = B("absorb"), NormalizeCoherentPower = B("normalizeCoherent"), UsePixelInterpolation = B("pixelInterpolation"), PsfWavelengthNumber = I("psfWave"),
-            AngularXMinDegrees = D("angleXMin"), AngularXMaxDegrees = D("angleXMax"), AngularYMinDegrees = D("angleYMin"), AngularYMaxDegrees = D("angleYMax"),
+        DetectorRectangleParameters p => p with
+        {
+            WidthMillimeters = D("width"),
+            HeightMillimeters = D("height"),
+            PixelsX = I("pixelsX"),
+            PixelsY = I("pixelsY"),
+            FrontOnly = B("frontOnly"),
+            Absorb = B("absorb"),
+            NormalizeCoherentPower = B("normalizeCoherent"),
+            UsePixelInterpolation = B("pixelInterpolation"),
+            PsfWavelengthNumber = I("psfWave"),
+            AngularXMinDegrees = D("angleXMin"),
+            AngularXMaxDegrees = D("angleXMax"),
+            AngularYMinDegrees = D("angleYMin"),
+            AngularYMaxDegrees = D("angleYMax"),
             SpectralRecording = p.SpectralRecording is null ? null : new(I("spectralBins"), D("spectralMin"), D("spectralMax")),
-            PolarizationComponent = I("polarizationComponent"), Mirroring = E<Core.NonSequential.NonSequentialDetectorMirroring>("mirroring") },
+            PolarizationComponent = I("polarizationComponent"),
+            Mirroring = E<Core.NonSequential.NonSequentialDetectorMirroring>("mirroring")
+        },
         OpticalAssemblyParameters p => p,
         NullObjectParameters p => p,
         _ => throw new InvalidOperationException("未知非序列对象参数。")
@@ -1314,20 +1538,20 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
     }
     private Guid? LensMaterialSource()
     {
-        var number=I("materialSource");if(number==0)return null;var objects=_service.GetDocument().Objects;
-        if(number<1||number>objects.Count)throw new InvalidDataException("透镜材料引用无效。");
-        return objects[number-1].Id;
+        var number = I("materialSource"); if (number == 0) return null; var objects = _service.GetDocument().Objects;
+        if (number < 1 || number > objects.Count) throw new InvalidDataException("透镜材料引用无效。");
+        return objects[number - 1].Id;
     }
 
     private Guid ArrayTemplate() => TemplateObject("arrayTemplate");
 
     private Guid TemplateObject(string key)
     {
-        var rows=_service.GetDocument().Objects;var number=I(key);
-        if(number<1||number>rows.Count)throw new InvalidDataException("模板对象编号无效。");
-        return rows[number-1].Id;
+        var rows = _service.GetDocument().Objects; var number = I(key);
+        if (number < 1 || number > rows.Count) throw new InvalidDataException("模板对象编号无效。");
+        return rows[number - 1].Id;
     }
-    private Core.Backend.Vector3D CoreVector(string key)=>new(D(key+"X"),D(key+"Y"),D(key+"Z"));
+    private Core.Backend.Vector3D CoreVector(string key) => new(D(key + "X"), D(key + "Y"), D(key + "Z"));
     private void Vector(string key, string label, NonSequentialVector3 value) { Field(key + "X", label + " X", value.X); Field(key + "Y", label + " Y", value.Y); Field(key + "Z", label + " Z", value.Z); }
 
     private OpticalSystemDesign.Core.NonSequential.DiodeAxis ReadDiodeAxis(string axis) =>

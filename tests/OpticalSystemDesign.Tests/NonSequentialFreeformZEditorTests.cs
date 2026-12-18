@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Interactivity;
@@ -5,7 +6,6 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.Application.Services;
-using System.Text.Json;
 using Xunit.Abstractions;
 using Dto = OpticalSystemDesign.Application.Contracts;
 using Nsc = OpticalSystemDesign.Core.NonSequential;
@@ -75,9 +75,16 @@ public sealed class NonSequentialFreeformZEditorTests(ITestOutputHelper output)
                     Assert.Equal(271, scene.Surfaces.Single(s => s.SurfaceNumber == 4).Faces.Count);
                     output.WriteLine(JsonSerializer.Serialize(new
                     {
-                        stage, radius = Curve(2).Points[1].Radius, session.SourcePowerWatts, session.BranchCount,
-                        session.SegmentCount, session.DetectorPowerWatts, session.EscapedPowerWatts,
-                        session.AbsorbedPowerWatts, session.TruncatedPowerWatts, rays = scene.Rays.Count,
+                        stage,
+                        radius = Curve(2).Points[1].Radius,
+                        session.SourcePowerWatts,
+                        session.BranchCount,
+                        session.SegmentCount,
+                        session.DetectorPowerWatts,
+                        session.EscapedPowerWatts,
+                        session.AbsorbedPowerWatts,
+                        session.TruncatedPowerWatts,
+                        rays = scene.Rays.Count,
                         mesh = scene.Surfaces.Select(surface => new { surface.SurfaceNumber, faces = surface.Faces.Count })
                     }));
                     return session;

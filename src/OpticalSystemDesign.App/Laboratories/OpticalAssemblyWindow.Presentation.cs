@@ -13,7 +13,7 @@ namespace OpticalSystemDesign.App.Laboratories;
 
 public sealed partial class OpticalAssemblyWindow
 {
-    private readonly ProgressBar _activity = new() { IsIndeterminate = true, Width = 70, Height = 3, IsVisible = false };
+    private readonly OperationStatusBar _activity = new(null, indicatorOnly: true) { Width = 70, IsVisible = false };
     private Control? _emptyTable, _emptyPreview, _imageDetails;
 
     private Control BuildPresentation()
@@ -230,5 +230,7 @@ public sealed partial class OpticalAssemblyWindow
         if (_emptyPreview is not null) _emptyPreview.IsVisible = _image.Result is null;
         if (_imageDetails is not null) _imageDetails.IsVisible = _result is not null;
         _activity.IsVisible = _busy;
+        if (_busy && _activity.Kind != OperationStatusKind.Running) _activity.Start("", null);
+        else if (!_busy) _activity.MarkIdle("");
     }
 }

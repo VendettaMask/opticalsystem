@@ -46,7 +46,8 @@ public sealed class NonSequentialDetectorViewerLayoutTests
             var d = app.NonSequential.GetDocument().Objects.Single(o => o.Id == detector);
             app.NonSequential.UpdateObject(NonSequentialOrganizationTests.Update(d) with
             {
-                Z = 10, Parameters = new DetectorRectangleParameters(10, 10, 50, 50, true, true)
+                Z = 10,
+                Parameters = new DetectorRectangleParameters(10, 10, 50, 50, true, true)
             });
             using var panel = new NonSequentialDetectorViewerPanel(app.NonSequential, app.NonSequentialAnalysis, app.Documents);
             var window = new Window { Content = panel, Width = width, Height = height };

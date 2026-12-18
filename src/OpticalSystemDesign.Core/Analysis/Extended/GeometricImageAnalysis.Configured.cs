@@ -214,13 +214,22 @@ public sealed partial class GeometricImageAnalysis
         metrics = metrics with { CentroidX = metrics.CentroidX - origin.X, CentroidY = metrics.CentroidY - origin.Y };
         var values = new Dictionary<string, object>
         {
-            ["EfficiencyPercent"] = metrics.Efficiency * 100, ["LaunchedRays"] = launched,
-            ["CollectedPowerWatts"] = metrics.Efficiency * settings.TotalWatts, ["DetectorWidthMm"] = width,
-            ["Efficiency"] = metrics.Efficiency, ["Metrics"] = metrics, ["SurfaceMetrics"] = surfaceMetrics,
-            ["TotalWatts"] = settings.TotalWatts, ["DetectorPixels"] = _detectorPixels,
-            ["Pipeline"] = "Direct geometric ray tracing", ["DisplayAs"] = _display.ToString(),
-            ["Reference"] = settings.Reference.ToString(), ["ReferenceXmm"] = origin.X, ["ReferenceYmm"] = origin.Y,
-            ["UsePolarization"] = settings.UsePolarization, ["NumericalAperture"] = settings.NumericalAperture
+            ["EfficiencyPercent"] = metrics.Efficiency * 100,
+            ["LaunchedRays"] = launched,
+            ["CollectedPowerWatts"] = metrics.Efficiency * settings.TotalWatts,
+            ["DetectorWidthMm"] = width,
+            ["Efficiency"] = metrics.Efficiency,
+            ["Metrics"] = metrics,
+            ["SurfaceMetrics"] = surfaceMetrics,
+            ["TotalWatts"] = settings.TotalWatts,
+            ["DetectorPixels"] = _detectorPixels,
+            ["Pipeline"] = "Direct geometric ray tracing",
+            ["DisplayAs"] = _display.ToString(),
+            ["Reference"] = settings.Reference.ToString(),
+            ["ReferenceXmm"] = origin.X,
+            ["ReferenceYmm"] = origin.Y,
+            ["UsePolarization"] = settings.UsePolarization,
+            ["NumericalAperture"] = settings.NumericalAperture
         };
         if (scatter)
         {

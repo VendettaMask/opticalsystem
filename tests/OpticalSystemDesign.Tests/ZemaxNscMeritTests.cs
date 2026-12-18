@@ -137,7 +137,7 @@ public sealed class ZemaxNscMeritTests(ITestOutputHelper log)
             """, "CM");
         var profile = new FreeformZParameters([new(0, 2), new(1, 4), new(2, 2), new(3, 1), new(4, 2)]);
         document.Insert(document.Objects.Count, NonSequentialObjectDefinition.Create(NonSequentialObjectKind.FreeformZ) with
-            { Parameters = profile, Enabled = false });
+        { Parameters = profile, Enabled = false });
         var result = ZemaxNscMeritEvaluator.Evaluate(document, new MaterialRegistry());
         Assert.True(result.Complete);
         Assert.Equal(.4, result.Rows[2].Value);
@@ -158,7 +158,7 @@ public sealed class ZemaxNscMeritTests(ITestOutputHelper log)
                     LocalDirection: new(sign * .2, 0, 1))
             };
         var sensor = NonSequentialObjectDefinition.Create(NonSequentialObjectKind.DetectorRectangle) with
-            { Parameters = new DetectorRectangleParameters(12, 12, 6, 6, FrontOnly: false) };
+        { Parameters = new DetectorRectangleParameters(12, 12, 6, 6, FrontOnly: false) };
         return new("merit", [new("green", 555, 1, true)], [Source(-1, 1), Source(1, 3), sensor], originalDesign: archive);
     }
 }

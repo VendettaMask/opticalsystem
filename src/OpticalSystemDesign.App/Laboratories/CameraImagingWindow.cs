@@ -187,6 +187,7 @@ public sealed partial class CameraImagingWindow : Window
         Closed += (_, _) =>
         {
             _closed = true; Cancel(); application.Events.Changed -= OnWorkspaceChanged; application.Modes.ModeChanged -= OnModeChanged;
+            _activity.Dispose();
             ClearSfr(""); _sfrSource.Dispose(); _sfrImage.Dispose();
             ClearSceneEdge(""); _sceneEdgeTarget.Dispose(); _sceneEdgeImage.Dispose();
             ClearSceneBatch(""); _sceneBatchPreview.Dispose(); _sceneRoiImage.Dispose();

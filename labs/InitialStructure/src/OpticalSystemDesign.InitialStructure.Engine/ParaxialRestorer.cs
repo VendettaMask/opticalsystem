@@ -429,8 +429,8 @@ public static class ParaxialRestorer
     {
         var requests = variables.Take(65).ToImmutableArray();
         if (ProtocolFingerprint(parent.BindingFingerprint, child.BindingFingerprint, requests, targets, options) == fingerprint) return true;
-        var children = child.HistoricalBindings().ToDictionary(item => (item.Schema, item.RetiredCatalog), item => item.Binding);
-        return parent.HistoricalBindings().Any(item => children.TryGetValue((item.Schema, item.RetiredCatalog), out var binding)
+        var children = child.HistoricalBindings().ToDictionary(item => (item.Schema, item.RetiredCatalog, item.OmitNullNotes), item => item.Binding);
+        return parent.HistoricalBindings().Any(item => children.TryGetValue((item.Schema, item.RetiredCatalog, item.OmitNullNotes), out var binding)
             && ProtocolFingerprint(item.Binding, binding, requests, targets, options) == fingerprint);
     }
 

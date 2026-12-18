@@ -15,9 +15,9 @@ public sealed partial class NonSequentialDocumentTracer
             || (optical.FaceNumber == 1 ? lens.FrontRadiusMillimeters : lens.BackRadiusMillimeters) != 0
             || lens.Fresnel is not null || lens.Toroid is not null) return false;
         var volume = (DetectorVolumeParameters)monitor.Item.Parameters;
-        var point = doc.ToLocalPoint(monitor.Item.Id,doc.ToWorldPoint(optical.Item.Id,
-            new(0,0,optical.FaceNumber == 1 ? 0 : lens.CenterThicknessMillimeters)));
-        var axis = doc.ToLocalDirection(monitor.Item.Id,doc.ToWorldDirection(optical.Item.Id,new(0,0,1)));
+        var point = doc.ToLocalPoint(monitor.Item.Id, doc.ToWorldPoint(optical.Item.Id,
+            new(0, 0, optical.FaceNumber == 1 ? 0 : lens.CenterThicknessMillimeters)));
+        var axis = doc.ToLocalDirection(monitor.Item.Id, doc.ToWorldDirection(optical.Item.Id, new(0, 0, 1)));
         return monitor.FaceNumber switch
         {
             1 or 2 => axis.Y == 0 && axis.Z == 0 && point.X == (monitor.FaceNumber == 1 ? -volume.HalfWidthX : volume.HalfWidthX),
@@ -43,16 +43,16 @@ public sealed record DetectorVolumeParameters(double HalfWidthX = 5, double Half
             var size = PixelsX * PixelsY;
             var result = new T[size];
             for (var z = slice == 0 ? 0 : slice - 1; z < (slice == 0 ? PixelsZ : slice); z++)
-                for (var i=0;i<size;i++) result[i] += cells[z*size+i];
+                for (var i = 0; i < size; i++) result[i] += cells[z * size + i];
             return Array.AsReadOnly(result);
         }
-        var absorption = frame.VolumeAbsorptionByWavelength?.ToDictionary(x=>x.Key,x=>Layer(x.Value));
+        var absorption = frame.VolumeAbsorptionByWavelength?.ToDictionary(x => x.Key, x => Layer(x.Value));
         var powers = absorbedPower
             ? absorption ?? throw new InvalidDataException(nameof(frame.VolumeAbsorptionByWavelength))
-            : frame.PowerByWavelength.ToDictionary(x=>x.Key,x=>Layer(x.Value));
-        var hits = frame.HitCountByWavelength?.ToDictionary(x=>x.Key,x=>Layer(x.Value));
-        return new(frame.DetectorId,frame.DetectorName,PixelsX,PixelsY,powers,powers.Values.Sum(w=>w.Sum()),hits)
-        { VolumeAbsorptionByWavelength=absorption };
+            : frame.PowerByWavelength.ToDictionary(x => x.Key, x => Layer(x.Value));
+        var hits = frame.HitCountByWavelength?.ToDictionary(x => x.Key, x => Layer(x.Value));
+        return new(frame.DetectorId, frame.DetectorName, PixelsX, PixelsY, powers, powers.Values.Sum(w => w.Sum()), hits)
+        { VolumeAbsorptionByWavelength = absorption };
     }
     internal void Validate()
     {
@@ -75,72 +75,72 @@ internal sealed class NonSequentialVolumeAccumulator
     private readonly Dictionary<int, long[]> _hits = [];
     private NonSequentialVolumeAccumulator(NonSequentialDocument document, NonSequentialObjectDefinition item)
     {
-        _item=item;
-        _p=(DetectorVolumeParameters)item.Parameters;
-        _origin=document.ToWorldPoint(item.Id,Vector3D.Zero);
-        _x=document.ToWorldDirection(item.Id,new(1,0,0));
-        _y=document.ToWorldDirection(item.Id,new(0,1,0));
-        _z=document.ToWorldDirection(item.Id,new(0,0,1));
+        _item = item;
+        _p = (DetectorVolumeParameters)item.Parameters;
+        _origin = document.ToWorldPoint(item.Id, Vector3D.Zero);
+        _x = document.ToWorldDirection(item.Id, new(1, 0, 0));
+        _y = document.ToWorldDirection(item.Id, new(0, 1, 0));
+        _z = document.ToWorldDirection(item.Id, new(0, 0, 1));
     }
 
-    internal static NonSequentialVolumeAccumulator[] Create(NonSequentialDocument document, Guid? detectorId=null)
-        => document.Objects.Where(o=>o.Enabled && o.Parameters is DetectorVolumeParameters && (detectorId==null||o.Id==detectorId))
-            .Select(o=>new NonSequentialVolumeAccumulator(document,o)).ToArray();
+    internal static NonSequentialVolumeAccumulator[] Create(NonSequentialDocument document, Guid? detectorId = null)
+        => document.Objects.Where(o => o.Enabled && o.Parameters is DetectorVolumeParameters && (detectorId == null || o.Id == detectorId))
+            .Select(o => new NonSequentialVolumeAccumulator(document, o)).ToArray();
 
-    private static double Project(Vector3D v, Vector3D axis) => v.X*axis.X+v.Y*axis.Y+v.Z*axis.Z;
+    private static double Project(Vector3D v, Vector3D axis) => v.X * axis.X + v.Y * axis.Y + v.Z * axis.Z;
 
     private struct Axis
     {
-        internal int Cell,Step;
+        internal int Cell, Step;
         internal double Next;
-        private readonly double _first,_delta;
+        private readonly double _first, _delta;
         internal readonly bool StartsAtEdge;
         internal readonly bool InBounds;
-        internal Axis(double from,double to,double half,int count)
+        internal Axis(double from, double to, double half, int count)
         {
             // Endpoints are physical surface intersections. Snap only roundoff at the box faces.
-            const double epsilon=64*2.2204460492503131e-16;
-            var limit=half*(1+epsilon);
-            InBounds=Math.Abs(from)<=limit && Math.Abs(to)<=limit;
-            StartsAtEdge=Math.Abs(from)>=half*(1-epsilon);
-            _first=(from/half+1)*(.5*count);
-            _delta=((to-from)/half)*(.5*count);
-            Step=Math.Sign(_delta);
-            var cell=Step<0?Math.Ceiling(_first)-1:Math.Floor(_first);
-            Cell=(int)Math.Clamp(cell,0,count-1);
-            Next=Step==0?double.PositiveInfinity:((Step>0?Cell+1:Cell)-_first)/_delta;
+            const double epsilon = 64 * 2.2204460492503131e-16;
+            var limit = half * (1 + epsilon);
+            InBounds = Math.Abs(from) <= limit && Math.Abs(to) <= limit;
+            StartsAtEdge = Math.Abs(from) >= half * (1 - epsilon);
+            _first = (from / half + 1) * (.5 * count);
+            _delta = ((to - from) / half) * (.5 * count);
+            Step = Math.Sign(_delta);
+            var cell = Step < 0 ? Math.Ceiling(_first) - 1 : Math.Floor(_first);
+            Cell = (int)Math.Clamp(cell, 0, count - 1);
+            Next = Step == 0 ? double.PositiveInfinity : ((Step > 0 ? Cell + 1 : Cell) - _first) / _delta;
         }
         internal void Advance()
         {
-            Cell+=Step;
-            Next=((Step>0?Cell+1:Cell)-_first)/_delta;
+            Cell += Step;
+            Next = ((Step > 0 ? Cell + 1 : Cell) - _first) / _delta;
         }
         internal readonly bool CrossesAtStart(double incoming) =>
             _first == Math.Floor(_first) && (Step < 0 ? incoming < 0 : incoming > 0);
     }
 
-    internal void Add(Vector3D start,Vector3D end,double intensity,int wavelength,bool launch,
+    internal void Add(Vector3D start, Vector3D end, double intensity, int wavelength, bool launch,
         double? inputPower = null, Vector3D? previousStart = null)
     {
-        var a=start-_origin;var b=end-_origin;
-        var x=new Axis(Project(a,_x),Project(b,_x),_p.HalfWidthX,_p.PixelsX);
-        if(!x.InBounds)return;
-        var y=new Axis(Project(a,_y),Project(b,_y),_p.HalfWidthY,_p.PixelsY);
-        if(!y.InBounds)return;
-        var z=new Axis(Project(a,_z),Project(b,_z),_p.HalfWidthZ,_p.PixelsZ);
-        if(!z.InBounds||start==end)return;
-        if(!_watts.TryGetValue(wavelength,out var watts))
+        var a = start - _origin; var b = end - _origin;
+        var x = new Axis(Project(a, _x), Project(b, _x), _p.HalfWidthX, _p.PixelsX);
+        if (!x.InBounds) return;
+        var y = new Axis(Project(a, _y), Project(b, _y), _p.HalfWidthY, _p.PixelsY);
+        if (!y.InBounds) return;
+        var z = new Axis(Project(a, _z), Project(b, _z), _p.HalfWidthZ, _p.PixelsZ);
+        if (!z.InBounds || start == end) return;
+        if (!_watts.TryGetValue(wavelength, out var watts))
         {
-            _watts.Add(wavelength,watts=new double[_p.Count]);
-            _absorption.Add(wavelength,new double[_p.Count]);
-            _hits.Add(wavelength,new long[_p.Count]);
+            _watts.Add(wavelength, watts = new double[_p.Count]);
+            _absorption.Add(wavelength, new double[_p.Count]);
+            _hits.Add(wavelength, new long[_p.Count]);
         }
-        var hits=_hits[wavelength];
-        var absorbed=_absorption[wavelength];
-        var incident=inputPower ?? intensity;
-        var power=incident;
-        var depth=incident>intensity && intensity>0 ? Math.Log(incident/intensity) : 0;
-        var record=launch||x.StartsAtEdge||y.StartsAtEdge||z.StartsAtEdge;
+        var hits = _hits[wavelength];
+        var absorbed = _absorption[wavelength];
+        var incident = inputPower ?? intensity;
+        var power = incident;
+        var depth = incident > intensity && intensity > 0 ? Math.Log(incident / intensity) : 0;
+        var record = launch || x.StartsAtEdge || y.StartsAtEdge || z.StartsAtEdge;
         // The previous flight is half-open at its end. When a physical interface
         // lies on an internal grid plane, only a crossing enters the adjacent cell.
         if (!record && previousStart is { } previous)
@@ -149,33 +149,33 @@ internal sealed class NonSequentialVolumeAccumulator
             record = x.CrossesAtStart(Project(incoming, _x)) || y.CrossesAtStart(Project(incoming, _y))
                 || z.CrossesAtStart(Project(incoming, _z));
         }
-        while ((uint)x.Cell<(uint)_p.PixelsX && (uint)y.Cell<(uint)_p.PixelsY && (uint)z.Cell<(uint)_p.PixelsZ)
+        while ((uint)x.Cell < (uint)_p.PixelsX && (uint)y.Cell < (uint)_p.PixelsY && (uint)z.Cell < (uint)_p.PixelsZ)
         {
-            var offset=x.Cell+_p.PixelsX*(y.Cell+_p.PixelsY*z.Cell);
-            if(record)
+            var offset = x.Cell + _p.PixelsX * (y.Cell + _p.PixelsY * z.Cell);
+            if (record)
             {
-                watts[offset]+=power;
+                watts[offset] += power;
                 hits[offset]++;
             }
-            var next=Math.Min(x.Next,Math.Min(y.Next,z.Next));
-            if(incident>intensity)
+            var next = Math.Min(x.Next, Math.Min(y.Next, z.Next));
+            if (incident > intensity)
             {
-                var exit=next>=1||intensity==0?intensity:incident*Math.Exp(-depth*next);
-                absorbed[offset]+=power-exit;
-                power=exit;
+                var exit = next >= 1 || intensity == 0 ? intensity : incident * Math.Exp(-depth * next);
+                absorbed[offset] += power - exit;
+                power = exit;
             }
-            if(!(next<1))break;
-            if(x.Next==next)x.Advance();
-            if(y.Next==next)y.Advance();
-            if(z.Next==next)z.Advance();
-            record=true;
+            if (!(next < 1)) break;
+            if (x.Next == next) x.Advance();
+            if (y.Next == next) y.Advance();
+            if (z.Next == next) z.Advance();
+            record = true;
         }
     }
 
     // Frames stack the XY planes in ascending Z order. Summed crossings are a
     // readout, never an absorbed-energy term in NonSequentialEnergyBalance.
-    internal NonSequentialDetectorFrame ToFrame() => new(_item.Id,_item.Name,_p.PixelsX,_p.PixelsY*_p.PixelsZ,
-        _watts.ToDictionary(w=>w.Key,w=>(IReadOnlyList<double>)Array.AsReadOnly(w.Value)),
-        _watts.Values.Sum(v=>v.Sum()),_hits.ToDictionary(w=>w.Key,w=>(IReadOnlyList<long>)Array.AsReadOnly(w.Value)))
-        {VolumeSlices=_p.PixelsZ,VolumeAbsorptionByWavelength=_absorption.ToDictionary(w=>w.Key,w=>(IReadOnlyList<double>)Array.AsReadOnly(w.Value))};
+    internal NonSequentialDetectorFrame ToFrame() => new(_item.Id, _item.Name, _p.PixelsX, _p.PixelsY * _p.PixelsZ,
+        _watts.ToDictionary(w => w.Key, w => (IReadOnlyList<double>)Array.AsReadOnly(w.Value)),
+        _watts.Values.Sum(v => v.Sum()), _hits.ToDictionary(w => w.Key, w => (IReadOnlyList<long>)Array.AsReadOnly(w.Value)))
+    { VolumeSlices = _p.PixelsZ, VolumeAbsorptionByWavelength = _absorption.ToDictionary(w => w.Key, w => (IReadOnlyList<double>)Array.AsReadOnly(w.Value)) };
 }

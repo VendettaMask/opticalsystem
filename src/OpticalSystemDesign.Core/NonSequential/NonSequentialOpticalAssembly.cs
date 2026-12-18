@@ -203,7 +203,7 @@ public sealed record OpticalAssemblyParameters : NonSequentialObjectParameters
             if (r > rim) continue;
             if (Mounted != null)
             {
-                if (r <= a.MechanicalSemiDiameterMillimeters && p.Z > Mounted.Profiles[i].Z(r) && p.Z < Mounted.Profiles[i+1].Z(r)) return a.After;
+                if (r <= a.MechanicalSemiDiameterMillimeters && p.Z > Mounted.Profiles[i].Z(r) && p.Z < Mounted.Profiles[i + 1].Z(r)) return a.After;
                 continue;
             }
             var front = r <= a.MechanicalSemiDiameterMillimeters ? a.VertexZMillimeters + a.Geometry.Sag(r, 0) : lo;

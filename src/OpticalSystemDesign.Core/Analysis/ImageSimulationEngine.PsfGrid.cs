@@ -100,27 +100,27 @@ public static partial class ImageSimulationEngine
         var output = new double[source.GetLength(0), height, width];
         peak = 0;
         for (int c = 0; c < source.GetLength(0); c++)
-        for (int row = 0; row < height; row++)
-        {
-            ComputationCancellation.ThrowIfCancellationRequested();
-            int top = row * h, bottom = top + h;
-            for (int col = 0; col < width; col++)
+            for (int row = 0; row < height; row++)
             {
-                int left = col * w, right = left + w;
-                double sum = 0;
-                for (int y = top / height; y * height < bottom; y++)
+                ComputationCancellation.ThrowIfCancellationRequested();
+                int top = row * h, bottom = top + h;
+                for (int col = 0; col < width; col++)
                 {
-                    int dy = Math.Min(bottom, (y + 1) * height) - Math.Max(top, y * height);
-                    for (int x = left / width; x * width < right; x++)
+                    int left = col * w, right = left + w;
+                    double sum = 0;
+                    for (int y = top / height; y * height < bottom; y++)
                     {
-                        int dx = Math.Min(right, (x + 1) * width) - Math.Max(left, x * width);
-                        sum += source[c, y, x] * dx * dy;
+                        int dy = Math.Min(bottom, (y + 1) * height) - Math.Max(top, y * height);
+                        for (int x = left / width; x * width < right; x++)
+                        {
+                            int dx = Math.Min(right, (x + 1) * width) - Math.Max(left, x * width);
+                            sum += source[c, y, x] * dx * dy;
+                        }
                     }
+                    output[c, row, col] = sum / (w * h);
+                    peak = Math.Max(peak, output[c, row, col]);
                 }
-                output[c, row, col] = sum / (w * h);
-                peak = Math.Max(peak, output[c, row, col]);
             }
-        }
         return output;
     }
 }

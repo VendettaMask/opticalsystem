@@ -109,7 +109,7 @@ public sealed class ZplMeritOperandTests
         var path = Path.Combine(Path.GetTempPath(), $"zpl-multi-{Guid.NewGuid():N}.staropt");
         try
         {
-            await StarOptProjectStore.SaveAsync(new([first,second],0), path);
+            await StarOptProjectStore.SaveAsync(new([first, second], 0), path);
             using var app = WorkbenchApplication.Create("cooke"); await app.Documents.OpenAsync(path);
             app.Optimization.SaveMeritMacro(3, "OPTRETURN 0, RADI(1)"); await app.Documents.SaveAsync(path);
             var restored = await StarOptProjectStore.LoadAsync(path);
@@ -126,9 +126,9 @@ public sealed class ZplMeritOperandTests
     {
         var optic = Ready("OPTRETURN 0, 1"); var list = new List<SavedMeritMacro> { new(3, "OPTRETURN 0, 2") };
         optic.MeritAnalysisContext = new(ZplMacros: list); list.Clear(); Assert.Single(optic.MeritAnalysisContext.ZplMacros!);
-        Assert.Throws<ArgumentException>(() => optic.MeritAnalysisContext = new(ZplMacros: [new(3,"OPTRETURN 0,1"),new(3,"OPTRETURN 0,2")]));
-        Assert.Throws<ArgumentException>(() => optic.MeritAnalysisContext = new(ZplMacros: [new(100,"OPTRETURN 0,1")]));
-        Assert.Throws<ArgumentException>(() => optic.MeritAnalysisContext = new(ZplMacros: [new(3,"")]));
+        Assert.Throws<ArgumentException>(() => optic.MeritAnalysisContext = new(ZplMacros: [new(3, "OPTRETURN 0,1"), new(3, "OPTRETURN 0,2")]));
+        Assert.Throws<ArgumentException>(() => optic.MeritAnalysisContext = new(ZplMacros: [new(100, "OPTRETURN 0,1")]));
+        Assert.Throws<ArgumentException>(() => optic.MeritAnalysisContext = new(ZplMacros: [new(3, "")]));
         Assert.Single(optic.MeritAnalysisContext.ZplMacros!);
     }
 
@@ -144,13 +144,13 @@ public sealed class ZplMeritOperandTests
     internal static async Task ForgeOlderPayload(string path, int expectedVersion = 46, int olderVersion = 45)
     {
         var native = await File.ReadAllBytesAsync(path);
-        using var input = new MemoryStream(native, 52, BinaryPrimitives.ReadInt32LittleEndian(native.AsSpan(16,4)));
+        using var input = new MemoryStream(native, 52, BinaryPrimitives.ReadInt32LittleEndian(native.AsSpan(16, 4)));
         using var inflater = new BrotliStream(input, CompressionMode.Decompress); var payload = JsonNode.Parse(inflater)!;
         Assert.Equal(expectedVersion, payload["FormatVersion"]!.GetValue<int>()); payload["FormatVersion"] = olderVersion;
         var json = System.Text.Encoding.UTF8.GetBytes(payload.ToJsonString()); using var compressed = new MemoryStream();
         using (var deflater = new BrotliStream(compressed, CompressionLevel.Optimal, true)) deflater.Write(json);
-        var forged = new byte[52 + compressed.Length]; native.AsSpan(0,52).CopyTo(forged);
-        BinaryPrimitives.WriteInt32LittleEndian(forged.AsSpan(12,4), json.Length); BinaryPrimitives.WriteInt32LittleEndian(forged.AsSpan(16,4), (int)compressed.Length);
-        SHA256.HashData(json).CopyTo(forged,20); compressed.ToArray().CopyTo(forged,52); await File.WriteAllBytesAsync(path,forged);
+        var forged = new byte[52 + compressed.Length]; native.AsSpan(0, 52).CopyTo(forged);
+        BinaryPrimitives.WriteInt32LittleEndian(forged.AsSpan(12, 4), json.Length); BinaryPrimitives.WriteInt32LittleEndian(forged.AsSpan(16, 4), (int)compressed.Length);
+        SHA256.HashData(json).CopyTo(forged, 20); compressed.ToArray().CopyTo(forged, 52); await File.WriteAllBytesAsync(path, forged);
     }
 }

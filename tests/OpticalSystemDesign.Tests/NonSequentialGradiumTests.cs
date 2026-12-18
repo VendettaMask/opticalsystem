@@ -9,12 +9,12 @@ using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core;
-using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.NonSequential;
 using OpticalSystemDesign.Core.Rays;
 using OpticalSystemDesign.Core.Raytrace;
 using Dto = OpticalSystemDesign.Application.Contracts;
+using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 
 namespace OpticalSystemDesign.Tests;
 
@@ -34,7 +34,7 @@ public sealed class NonSequentialGradiumTests
         var lens = Assert.IsType<StandardLensParameters>(body.Parameters);
         Assert.Equal(new NonSequentialGradium("G41SFN", 1, .25), lens.Gradium);
         var result = new NonSequentialDocumentTracer().Trace(doc, Optic.CreateBlank().Materials, new(
-            DirectRay: new RealRay(new(-4.568811140437608, 3.5997019086490205, 0), new(0,0,1), 550)));
+            DirectRay: new RealRay(new(-4.568811140437608, 3.5997019086490205, 0), new(0, 0, 1), 550)));
         var steps = Assert.Single(result.Branches).Segments;
         Assert.Equal(26, steps.Count);
         Assert.Equal(10.480006750904344, steps[1].End.Z, 12);
@@ -87,7 +87,7 @@ public sealed class NonSequentialGradiumTests
             NonSequentialGradium Current()
             {
                 var lens = Assert.IsType<Dto.StandardLensParameters>(app.NonSequential.GetDocument().Objects[1].Parameters);
-                Assert.Equal("G41SFN",lens.Gradium!.Stock);
+                Assert.Equal("G41SFN", lens.Gradium!.Stock);
                 Assert.True(Assert.IsType<Dto.DetectorRectangleParameters>(app.NonSequential.GetDocument().Objects[2].Parameters).NativeDetectorFaceZero);
                 return lens.Gradium!;
             }
@@ -108,8 +108,13 @@ public sealed class NonSequentialGradiumTests
                 if (Environment.GetEnvironmentVariable("OPTICAL_NSC_GRADIUM_EVIDENCE") is { } folder)
                 {
                     Directory.CreateDirectory(folder);
-                    var model = new OpticSceneControl { ViewMode = OpticSceneViewMode.ThreeDimensional,
-                        RenderMode = OpticSceneRenderMode.Transparent, FitObjectBounds = true, ShowRays = true };
+                    var model = new OpticSceneControl
+                    {
+                        ViewMode = OpticSceneViewMode.ThreeDimensional,
+                        RenderMode = OpticSceneRenderMode.Transparent,
+                        FitObjectBounds = true,
+                        ShowRays = true
+                    };
                     var display = new Window { Width = 1000, Height = 750, Content = model };
                     try
                     {

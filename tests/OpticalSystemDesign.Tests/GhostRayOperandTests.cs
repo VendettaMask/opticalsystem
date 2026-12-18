@@ -1,7 +1,7 @@
 using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core;
-using OpticalSystemDesign.Core.Domain;
 using OpticalSystemDesign.Core.Coatings;
+using OpticalSystemDesign.Core.Domain;
 using OpticalSystemDesign.Core.Materials;
 using OpticalSystemDesign.Core.Optimization;
 using OpticalSystemDesign.Core.Serialization;
@@ -68,8 +68,12 @@ public sealed class GhostRayOperandTests
     [InlineData(2, 1)]
     public void PlaneGhostPupilHasTheAnalyticalVirtualPositionAndActivePupilMagnification(int mode, double expected)
     {
-        var optic = Plate(); var row = new MeritOperandDefinition { Type = "GPIM",
-            ZemaxIntegerParameters = [3, 2], ZemaxDataParameters = [mode, 0, 0, 0] };
+        var optic = Plate(); var row = new MeritOperandDefinition
+        {
+            Type = "GPIM",
+            ZemaxIntegerParameters = [3, 2],
+            ZemaxDataParameters = [mode, 0, 0, 0]
+        };
         var exact = Assert.Single(MeritFunctionCatalog.EvaluateAll(optic, [row]));
         Assert.True(string.IsNullOrEmpty(exact.Error), exact.Error); Assert.Equal(expected, exact.Value, 12);
         row.ZemaxIntegerParameters = [-1, -1];

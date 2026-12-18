@@ -57,7 +57,7 @@ public sealed class SurfaceAnalysisTests
         surface.SemiDiameter = 2;
         surface.Geometry = new PolynomialGeometry(new Dictionary<(int, int), double> { [(2, 0)] = .02, [(0, 2)] = .05 });
         surface.InteractionModel = new PhaseInteractionModel(new PolynomialPhaseProfile(new Dictionary<(int, int), double>
-            { [(0, 0)] = 10 * Math.PI, [(2, 0)] = 2 * Math.PI, [(0, 1)] = 4 * Math.PI }));
+        { [(0, 0)] = 10 * Math.PI, [(2, 0)] = 2 * Math.PI, [(0, 1)] = 4 * Math.PI }));
         return optic;
     }
 

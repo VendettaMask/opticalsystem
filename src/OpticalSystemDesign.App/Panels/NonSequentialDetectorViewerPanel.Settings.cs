@@ -21,7 +21,9 @@ internal sealed partial class NonSequentialDetectorViewerPanel
     private readonly CheckBox _automatic = new() { Content = "自动应用", Name = "DetectorAutoApply", IsChecked = true };
     private readonly ComboBox _database = new()
     {
-        Name = "DetectorDatabase", MinWidth = 0, HorizontalAlignment = HorizontalAlignment.Stretch,
+        Name = "DetectorDatabase",
+        MinWidth = 0,
+        HorizontalAlignment = HorizontalAlignment.Stretch,
         HorizontalContentAlignment = HorizontalAlignment.Stretch
     };
     private sealed record DatabaseChoice(string? Path, string Label)
@@ -114,7 +116,8 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         }));
         _colorMap.ItemTemplate = Choice<object>(v => UiLocalization.Text(v switch
         {
-            AnalysisColorMap.Gray => "灰度", AnalysisColorMap.InverseGray => "反向灰度",
+            AnalysisColorMap.Gray => "灰度",
+            AnalysisColorMap.InverseGray => "反向灰度",
             _ => v.ToString() ?? ""
         }));
         var body = new StackPanel { Spacing = 6, Margin = new Thickness(0, 0, 6, 0) };
@@ -162,7 +165,8 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         };
         var scroll = new ScrollViewer
         {
-            Content = body, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            Content = body,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto
         };
         var footer = new WrapPanel { Orientation = Orientation.Horizontal, Children = { _automatic } };
@@ -316,8 +320,10 @@ internal sealed partial class NonSequentialDetectorViewerPanel
             {
                 var file = await provider.SaveFilePickerAsync(new FilePickerSaveOptions
                 {
-                    Title = UiLocalization.Text("保存"), DefaultExtension = "json",
-                    SuggestedFileName = "detector-settings.json", FileTypeChoices = types
+                    Title = UiLocalization.Text("保存"),
+                    DefaultExtension = "json",
+                    SuggestedFileName = "detector-settings.json",
+                    FileTypeChoices = types
                 });
                 if (file is null || _disposed) return;
                 await BoundedApplicationFile.WriteAllTextAtomicAsync(file.Path.LocalPath, JsonSerializer.Serialize(ReadSettings()),
@@ -327,7 +333,9 @@ internal sealed partial class NonSequentialDetectorViewerPanel
             {
                 var files = await provider.OpenFilePickerAsync(new FilePickerOpenOptions
                 {
-                    Title = UiLocalization.Text("载入"), FileTypeFilter = types, AllowMultiple = false
+                    Title = UiLocalization.Text("载入"),
+                    FileTypeFilter = types,
+                    AllowMultiple = false
                 });
                 if (files.Count != 1 || _disposed) return;
                 var json = await BoundedApplicationFile.ReadAllTextAsync(files[0].Path.LocalPath,

@@ -446,7 +446,8 @@ public sealed class LayeringArchitectureTests
                 var relative = Path.GetRelativePath(appRoot, item.Path).Replace('\\', '/');
                 // OTA has a persistent, determinate byte-download indicator and
                 // its own cancel/retry lifecycle, verified by the OTA UI tests.
-                return relative is not "Controls/OperationStatusBar.cs" and not "SplashWindow.cs" and not "Panels/SoftwareUpdatePanel.cs";
+                return relative is not "Controls/OperationStatusBar.cs" and not "SplashWindow.cs"
+                    and not "Panels/SoftwareUpdatePanel.cs" and not "Panels/MacSoftwareUpdatePanel.cs";
             })
             .Select(item => $"{Path.GetRelativePath(appRoot, item.Path).Replace('\\', '/')}:{item.LineNumber}: {item.Line.Trim()}")
             .ToArray();

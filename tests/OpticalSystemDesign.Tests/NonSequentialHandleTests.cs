@@ -180,7 +180,7 @@ public sealed class NonSequentialHandleTests
                 var detector = service.AddObject(NonSequentialObjectKind.DetectorRectangle);
                 foreach (var item in service.GetDocument().Objects)
                     service.UpdateObject(NonSequentialOrganizationTests.Update(item) with
-                        { Z = item.Id == source ? -25 : item.Id == detector ? 35 : 0 });
+                    { Z = item.Id == source ? -25 : item.Id == detector ? 35 : 0 });
             }
             var lens = service.GetDocument().Objects.First(o => o.Kind == NonSequentialObjectKind.StandardLens).Id;
             var before = service.GetDesignSceneIdentity();

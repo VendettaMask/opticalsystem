@@ -59,11 +59,19 @@ public sealed class AfocalAnalysisAuditTests
     {
         var data = new ImageSimulationAnalysis(Optic.CreateCookeTriplet(), new ImageSimulationConfig
         {
-            ImageWidth = 16, ImageHeight = 16, PsfGridRows = 2, PsfGridColumns = 2,
-            PsfSize = 8, NumRays = 4, Components = 2, Padding = 0,
+            ImageWidth = 16,
+            ImageHeight = 16,
+            PsfGridRows = 2,
+            PsfGridColumns = 2,
+            PsfSize = 8,
+            NumRays = 4,
+            Components = 2,
+            Padding = 0,
             FieldHeight = .1,
-            DistortionGridSize = 5, DistortionPolynomialDegree = 3,
-            AberrationMode = "None", UseRelativeIllumination = false
+            DistortionGridSize = 5,
+            DistortionPolynomialDegree = 3,
+            AberrationMode = "None",
+            UseRelativeIllumination = false
         }).GenerateData();
         Assert.Equal(Outcome.Success, data.Outcome);
         Assert.NotEmpty(data.PlotSeries.Single().Points);
@@ -157,11 +165,18 @@ public sealed class AfocalAnalysisAuditTests
             try
             {
                 var runtime = new WorkbenchRuntime(afocal ? Riflescope() : Optic.CreateCookeTriplet());
-                var settings = new Dictionary<string, string> { ["PupilSampling"] = "8", ["ImageSampling"] = "16",
-                    ["WavelengthNumber"] = "1", ["FieldNumber"] = "1", ["ImageDeltaMicrometers"] = ".02" };
+                var settings = new Dictionary<string, string>
+                {
+                    ["PupilSampling"] = "8",
+                    ["ImageSampling"] = "16",
+                    ["WavelengthNumber"] = "1",
+                    ["FieldNumber"] = "1",
+                    ["ImageDeltaMicrometers"] = ".02"
+                };
                 var raw = runtime.BuildAnalysisData("Huygens PSF", settings);
                 var view = WorkbenchMapper.ToAnalysisViewDto(runtime.BuildAnalysisView("Huygens PSF", settings))
-                    with { PresentationKind = AnalysisPresentationKind.HuygensPsf };
+                    with
+                { PresentationKind = AnalysisPresentationKind.HuygensPsf };
                 var summary = Assert.IsType<PsfImageSummaryDto>(view.PsfImageSummary);
                 Assert.Equal(afocal ? ViewUnit.Milliradian : ViewUnit.Micrometer, summary.CoordinateUnit);
                 var suffix = afocal ? "Milliradians" : "Micrometers";
@@ -196,8 +211,15 @@ public sealed class AfocalAnalysisAuditTests
         {
             var runtime = new WorkbenchRuntime(afocal ? Riflescope() : Optic.CreateCookeTriplet());
             var view = WorkbenchMapper.ToAnalysisViewDto(runtime.BuildAnalysisView(analysis, new Dictionary<string, string>
-            { ["Sampling"] = "32", ["PupilSampling"] = "8", ["ImageSampling"] = "16", ["ImageDeltaMicrometers"] = ".02",
-                ["WavelengthNumber"] = "1", ["FieldNumber"] = "1", ["FourierSamplingMode"] = "Fixed" }));
+            {
+                ["Sampling"] = "32",
+                ["PupilSampling"] = "8",
+                ["ImageSampling"] = "16",
+                ["ImageDeltaMicrometers"] = ".02",
+                ["WavelengthNumber"] = "1",
+                ["FieldNumber"] = "1",
+                ["FourierSamplingMode"] = "Fixed"
+            }));
             Assert.Equal(OpticalSystemDesign.Application.Contracts.AnalysisOutcome.Success, view.Outcome);
             var plot = Assert.IsType<WavefrontSurfaceControl>(typeof(AnalysisPanel).GetMethod(builder, BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, [view]));
             Assert.Equal(view.Series.First().XAxisLabel, plot.XAxisLabel);
@@ -241,7 +263,8 @@ public sealed class AfocalAnalysisAuditTests
             { ["RayDensity"] = "2", ["FieldNumber"] = "1", ["WavelengthNumber"] = "1", ["PlotScaleMicrometers"] = ".4" };
             var raw = runtime.BuildAnalysisData("Matrix Spot Diagram", settings);
             var view = WorkbenchMapper.ToAnalysisViewDto(runtime.BuildAnalysisView("Matrix Spot Diagram", settings))
-                with { PresentationKind = AnalysisPresentationKind.MatrixSpot };
+                with
+            { PresentationKind = AnalysisPresentationKind.MatrixSpot };
             var footer = (Control)typeof(AnalysisPanel).GetMethod("BuildAnalysisTitleBlock", BindingFlags.Static | BindingFlags.NonPublic)!
                 .Invoke(null, [view, new OpticalDocumentSnapshot("test", "test.ZMX", 0, "", false, false, 0, 0, 0, 0, 17, 3, 3), DateTimeOffset.UnixEpoch])!;
             var text = string.Join("\n", footer.GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text));

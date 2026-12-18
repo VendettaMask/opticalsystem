@@ -36,8 +36,8 @@ internal sealed partial class NonSequentialDocumentService
                 ? $"已打开 {source.FileName} · {source.Design.Objects.Count} 个源文件对象"
                 : "已导入 Zemax NSC 场景。";
             if (sourceEdit && document.ZemaxSource?.Design.Mode == "SEQ" &&
-                Runtime.CurrentOptic.SurfaceGroup.Items.Any(s=>s.Geometry is Core.Geometries.MixedGroupGeometry))
-                Runtime.UpdateMixedSource(document,status);
-            else Runtime.ReplaceNonSequentialDocument(document,status);
+                Runtime.CurrentOptic.SurfaceGroup.Items.Any(s => s.Geometry is Core.Geometries.MixedGroupGeometry))
+                Runtime.UpdateMixedSource(document, status);
+            else Runtime.ReplaceNonSequentialDocument(document, status);
         });
 }

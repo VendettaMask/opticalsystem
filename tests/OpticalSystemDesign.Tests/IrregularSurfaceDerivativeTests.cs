@@ -11,8 +11,11 @@ public sealed class IrregularSurfaceDerivativeTests
     public void UntiltedIrregularSagMatchesAnIndependentlyExpandedPolynomial()
     {
         var irregular = new OpticalSurface { Geometry = new IrregularGeometry(double.PositiveInfinity, 0, 2, 0, 0, 0, 0, .2, .3, -.1, 0) };
-        var polynomial = new OpticalSurface { Geometry = new PolynomialGeometry(new Dictionary<(int, int), double>
-        { [(4, 0)] = .0125, [(2, 2)] = .025, [(0, 4)] = .0125, [(0, 2)] = .075, [(2, 1)] = -.0125, [(0, 3)] = -.0125 }) };
+        var polynomial = new OpticalSurface
+        {
+            Geometry = new PolynomialGeometry(new Dictionary<(int, int), double>
+            { [(4, 0)] = .0125, [(2, 2)] = .025, [(0, 4)] = .0125, [(0, 2)] = .075, [(2, 1)] = -.0125, [(0, 3)] = -.0125 })
+        };
         foreach (var (x, y) in new[] { (0d, 0d), (1, -2), (-.7, 1.1), (1.3, .4) })
         {
             var expected = SurfaceDifferentialMetrics.At(polynomial, x, y);

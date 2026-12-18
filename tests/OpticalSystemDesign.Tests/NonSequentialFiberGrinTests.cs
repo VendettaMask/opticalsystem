@@ -9,12 +9,12 @@ using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core;
-using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.NonSequential;
 using OpticalSystemDesign.Core.Rays;
 using OpticalSystemDesign.Core.Raytrace;
 using Dto = OpticalSystemDesign.Application.Contracts;
+using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 
 namespace OpticalSystemDesign.Tests;
 
@@ -59,7 +59,7 @@ public sealed class NonSequentialFiberGrinTests
         Assert.True(result.CanApply, string.Join(" ", result.Diagnostics));
         var doc = result.OpenDocument();
         var body = Assert.IsType<BoxParameters>(doc.Objects[5].Parameters);
-        Assert.Equal(new NonSequentialRadialGradient(1,1.5,-.001), body.Gradient);
+        Assert.Equal(new NonSequentialRadialGradient(1, 1.5, -.001), body.Gradient);
         Assert.Equal(2, body.BulkScatter!.MeanFreePathMillimeters);
         Assert.False(doc.TraceSettings.TraceSurfaceScattering);
         Assert.True(doc.TraceSettings.UsePolarization);
@@ -68,7 +68,7 @@ public sealed class NonSequentialFiberGrinTests
         Assert.Equal(3, ((StandardLensParameters)doc.Objects[3].Parameters).LayeredCoating!.Layers.Count);
         doc.TraceSettings = doc.TraceSettings with { TraceSurfaceScattering = true };
         Assert.Throws<NotSupportedException>(() => doc.Validate());
-        File.WriteAllText(files.Path("COATING.DAT"),"COAT UNKNOWN");
+        File.WriteAllText(files.Path("COATING.DAT"), "COAT UNKNOWN");
         Assert.False(ZemaxNonSequentialReader.Read(file).CanApply);
     }
 
@@ -92,10 +92,17 @@ public sealed class NonSequentialFiberGrinTests
         {
             var source = doc.Objects[0];
             var point = Assert.IsType<SourcePointParameters>(source.Parameters);
-            var jones = new SystemPolarization(false, double.Hypot(xr,xi), double.Hypot(yr,yi),
-                Math.Atan2(xi,xr) * 180 / Math.PI, Math.Atan2(yi,yr) * 180 / Math.PI);
-            doc.Replace(source.Id, source with { Parameters = point with { AnalysisRayCount = 1,
-                PowerWatts = .01, Physics = new NonSequentialSourcePhysics(jones) } });
+            var jones = new SystemPolarization(false, double.Hypot(xr, xi), double.Hypot(yr, yi),
+                Math.Atan2(xi, xr) * 180 / Math.PI, Math.Atan2(yi, yr) * 180 / Math.PI);
+            doc.Replace(source.Id, source with
+            {
+                Parameters = point with
+                {
+                    AnalysisRayCount = 1,
+                    PowerWatts = .01,
+                    Physics = new NonSequentialSourcePhysics(jones)
+                }
+            });
             var result = new NonSequentialDocumentTracer().Trace(doc, Optic.CreateBlank().Materials, new(SourceObjectId: source.Id));
             var detectors = doc.Objects.Where(o => o.Parameters is DetectorRectangleParameters).Select(o => o.Id).ToHashSet();
             var hits = result.Branches.Select(b => b.Segments.Last()).Where(s => s.ObjectId is { } id && detectors.Contains(id)).ToArray();
@@ -169,8 +176,13 @@ public sealed class NonSequentialFiberGrinTests
                 if (Environment.GetEnvironmentVariable("OPTICAL_NSC_FIBER_EVIDENCE") is { } folder)
                 {
                     Directory.CreateDirectory(folder);
-                    var model = new OpticSceneControl { ViewMode = OpticSceneViewMode.ThreeDimensional,
-                        RenderMode = OpticSceneRenderMode.Transparent, FitObjectBounds = true, ShowRays = true };
+                    var model = new OpticSceneControl
+                    {
+                        ViewMode = OpticSceneViewMode.ThreeDimensional,
+                        RenderMode = OpticSceneRenderMode.Transparent,
+                        FitObjectBounds = true,
+                        ShowRays = true
+                    };
                     var display = new Window { Width = 1000, Height = 750, Content = model };
                     try
                     {

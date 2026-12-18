@@ -12,22 +12,22 @@ public sealed partial class NonSequentialDocumentTracer
     private static (double Fraction, NonSequentialFieldState? Field) MirrorResponse(NonSequentialObjectParameters parameters,
         BranchState state, Vector3D direction, Vector3D normal, IMaterial incident, bool physicalPower)
     {
-        Complex rs=-Complex.One,rp=Complex.One;
+        Complex rs = -Complex.One, rp = Complex.One;
         if (parameters.MirrorSubstrate is { } substrate && (physicalPower || state.Field is not null))
         {
-            var f=FresnelPower.EvaluateHomogeneousPower(
-                new(incident.RefractiveIndex(state.Ray.WavelengthNanometers),incident.ExtinctionCoefficient(state.Ray.WavelengthNanometers)),
-                new(substrate.RefractiveIndex,substrate.ExtinctionCoefficient),Math.Clamp(Math.Abs(Dot(state.Ray.Direction,normal)),1e-15,1));
-            rs=f.ReflectionS;rp=f.ReflectionP;
+            var f = FresnelPower.EvaluateHomogeneousPower(
+                new(incident.RefractiveIndex(state.Ray.WavelengthNanometers), incident.ExtinctionCoefficient(state.Ray.WavelengthNanometers)),
+                new(substrate.RefractiveIndex, substrate.ExtinctionCoefficient), Math.Clamp(Math.Abs(Dot(state.Ray.Direction, normal)), 1e-15, 1));
+            rs = f.ReflectionS; rp = f.ReflectionP;
         }
-        if(state.Field is { } field)
+        if (state.Field is { } field)
         {
-            var result=field.Apply(state.Ray.Direction,direction,normal,rs,rp);
+            var result = field.Apply(state.Ray.Direction, direction, normal, rs, rp);
             // A perfect reflector is exactly unitary. Basis transport may
             // accumulate roundoff in its norm; it cannot change ray power.
-            return (parameters.MirrorSubstrate is null ? 1 : result.Fraction,result.State);
+            return (parameters.MirrorSubstrate is null ? 1 : result.Fraction, result.State);
         }
-        return ((rs.Magnitude*rs.Magnitude+rp.Magnitude*rp.Magnitude)/2,null);
+        return ((rs.Magnitude * rs.Magnitude + rp.Magnitude * rp.Magnitude) / 2, null);
     }
 
     private static (NonSequentialFieldState? R, NonSequentialFieldState? T, double Reflection, double Transmission) InterfaceFields(

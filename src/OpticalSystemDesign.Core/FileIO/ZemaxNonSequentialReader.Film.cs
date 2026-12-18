@@ -1,5 +1,5 @@
-using OpticalSystemDesign.Core.NonSequential;
 using System.Globalization;
+using OpticalSystemDesign.Core.NonSequential;
 
 namespace OpticalSystemDesign.Core.FileIO;
 

@@ -94,10 +94,10 @@ public sealed class AnalysisGpuTests(ITestOutputHelper log)
         var settings = app.Analyses.MergeSettings(analysis, analysis == "MTF"
             ? new Dictionary<string, string> { ["Sampling"] = "128" }
             : new Dictionary<string, string>
-        {
-            ["Sampling"] = "64 x 64",
-            ["Display"] = "128 x 128"
-        });
+            {
+                ["Sampling"] = "64 x 64",
+                ["Display"] = "128 x 128"
+            });
         var request = new AnalysisRequestDto(Guid.NewGuid(), 1, analysis, settings);
         var cpu = await app.Analyses.RunAsync(request);
         var gpu = await app.Analyses.RunAsync(request with { UseGpuAcceleration = true });
@@ -119,7 +119,9 @@ public sealed class AnalysisGpuTests(ITestOutputHelper log)
         using var app = WorkbenchApplication.Create("cooke");
         var settings = app.Analyses.MergeSettings("MTF", new Dictionary<string, string>
         {
-            ["Sampling"] = "64", ["WavelengthNumber"] = "1", ["FieldNumber"] = "1"
+            ["Sampling"] = "64",
+            ["WavelengthNumber"] = "1",
+            ["FieldNumber"] = "1"
         });
         var request = new AnalysisRequestDto(Guid.NewGuid(), 1, "MTF", settings);
         var cpu = await app.Analyses.RunAsync(request);

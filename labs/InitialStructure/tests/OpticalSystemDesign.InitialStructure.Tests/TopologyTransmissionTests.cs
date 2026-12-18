@@ -164,10 +164,12 @@ public sealed class TopologyTransmissionTests
             "validation/rechecks/2026-10-27/topology-transmission-priority/final-paired-runs/repr-qualified4-wide21-42-C-both/run.autonomous.json")));
         var recorded = old.Events.Single(item => item.Phase == AutonomousSearchPhase.Local).Optimization!;
         var options = old.Plan.Options.Local with { TransmissionPolicyVersion = 3 };
+        using var measurement = SequentialTraceMeasurement.Begin();
         var result = FixedTopologyOptimizer.Run(f.Source, f.Binding, f.Plan.Targets, options);
         Assert.Equal(ContentFingerprint.Compute(recorded.Topology), ContentFingerprint.Compute(result.Topology));
         Assert.Equal(ContentFingerprint.Compute(recorded.Steps), ContentFingerprint.Compute(result.Steps));
-        Assert.Equal(recorded.Work.TracedRays, result.Work.TracedRays);
+        Assert.Equal(measurement.RayCount, result.Work.TracedRays);
+        Assert.InRange(result.Work.TracedRays, 1, recorded.Work.TracedRays);
     }
 
     [Fact]

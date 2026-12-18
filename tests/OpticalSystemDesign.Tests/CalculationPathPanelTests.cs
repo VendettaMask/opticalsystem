@@ -31,8 +31,10 @@ public sealed class CalculationPathPanelTests
             var saved = new AppSettings();
             saved.AnalysisSettings["MTF"] = new()
             {
-                ["Sampling"] = "128", ["MaximumFrequency"] = "45",
-                ["FourierSamplingMode"] = "验证原采样", ["FourierMaximumSampling"] = "256",
+                ["Sampling"] = "128",
+                ["MaximumFrequency"] = "45",
+                ["FourierSamplingMode"] = "验证原采样",
+                ["FourierMaximumSampling"] = "256",
                 ["FourierRelativeAccuracy"] = "0.001"
             };
             using var panel = new AnalysisPanel(app.Analyses, app.Visualization, app.Documents, app.Events, saved, "MTF");
@@ -58,10 +60,13 @@ public sealed class CalculationPathPanelTests
             using var app = WorkbenchApplication.Create("cooke");
             var preset = new Dictionary<string, string>
             {
-                ["MaximumFrequency"] = "0.5", ["ShowDiffractionLimit"] = "true", ["UseDashes"] = "true"
+                ["MaximumFrequency"] = "0.5",
+                ["ShowDiffractionLimit"] = "true",
+                ["UseDashes"] = "true"
             };
             using var panel = new AnalysisPanel(app.Analyses, app.Visualization, app.Documents, app.Events,
-                new AppSettings(), "MTF", initialSettings: preset, rememberSettings: false) { IsLocked = true };
+                new AppSettings(), "MTF", initialSettings: preset, rememberSettings: false)
+            { IsLocked = true };
             const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
             typeof(AnalysisPanel).GetField("_initialRunRequested", flags)!.SetValue(panel, true);
             var host = (Border)typeof(AnalysisPanel).GetField("_settingsHost", flags)!.GetValue(panel)!;

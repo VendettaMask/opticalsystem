@@ -231,7 +231,8 @@ public sealed partial class OpticalSurface
                     nextCumulativePathLength,
                     nextCumulativeOpticalPathLength,
                     RefractiveIndexBefore: refractiveIndexBefore,
-                    RefractiveIndexAfter: refractiveIndexAfter) { GradientPath = gradientPath },
+                    RefractiveIndexAfter: refractiveIndexAfter)
+                { GradientPath = gradientPath },
                 refractiveIndexBefore,
                 materialBefore,
                 null,
@@ -252,7 +253,8 @@ public sealed partial class OpticalSurface
                     nextCumulativePathLength, nextCumulativeOpticalPathLength,
                     IncidentDirection: propagated.Direction,
                     PhaseInclusiveOpticalPathLength: propagated.OpticalPathDifference,
-                    RefractiveIndexBefore: refractiveIndexBefore) { GradientPath = gradientPath },
+                    RefractiveIndexBefore: refractiveIndexBefore)
+                { GradientPath = gradientPath },
                 refractiveIndexBefore, materialBefore, null,
                 nextCumulativePathLength, nextCumulativeOpticalPathLength, !propagated.CanTrace);
         }
@@ -328,7 +330,8 @@ public sealed partial class OpticalSurface
                 IncidentDirection: propagated.Direction,
                 PhaseInclusiveOpticalPathLength: traced.OpticalPathDifference,
                 RefractiveIndexBefore: refractiveIndexBefore,
-                RefractiveIndexAfter: refractiveIndexAfter) { GradientPath = gradientPath },
+                RefractiveIndexAfter: refractiveIndexAfter)
+            { GradientPath = gradientPath },
             interaction.Kind == RayInteractionKind.Transmitted ? refractiveIndexAfter : refractiveIndexBefore,
             outgoingMaterial,
             interaction.Kind,

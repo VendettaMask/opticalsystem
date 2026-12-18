@@ -1,8 +1,8 @@
 using OpticalSystemDesign.App.Services;
-using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Application.Contracts;
-using Xunit.Abstractions;
+using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core.FileIO;
+using Xunit.Abstractions;
 
 namespace OpticalSystemDesign.Tests;
 
@@ -32,7 +32,7 @@ public sealed class NonSequentialSourceDocumentTests(ITestOutputHelper output)
                 var layout = await app.NonSequentialAnalysis.PrepareLayoutSessionAsync();
                 var sourceRays = Core.NonSequential.NonSequentialDocumentTracer.SourceRayCount(result.Document!,
                     new(Purpose: Core.NonSequential.NonSequentialTracePurpose.Layout));
-                if (sourceRays == 0) Assert.Equal(0,layout.BranchCount);
+                if (sourceRays == 0) Assert.Equal(0, layout.BranchCount);
                 else Assert.True(layout.BranchCount >= sourceRays);
                 continue;
             }
@@ -49,8 +49,8 @@ public sealed class NonSequentialSourceDocumentTests(ITestOutputHelper output)
     }
 
     public static IEnumerable<object[]> MixedExamples() =>
-        NonSequentialExampleCatalog.Examples.Where(e=>ZemaxNonSequentialReader.Read(e.FilePath).Mode=="SEQ")
-            .Select(e=>new object[] {e.RelativePath});
+        NonSequentialExampleCatalog.Examples.Where(e => ZemaxNonSequentialReader.Read(e.FilePath).Mode == "SEQ")
+            .Select(e => new object[] { e.RelativePath });
 
     [Theory]
     [MemberData(nameof(MixedExamples))]
@@ -58,28 +58,28 @@ public sealed class NonSequentialSourceDocumentTests(ITestOutputHelper output)
     {
         using var files = new CameraSensorFileTests.TemporaryFiles();
         using var app = WorkbenchApplication.Create();
-        var example = NonSequentialExampleCatalog.Examples.Single(e=>e.RelativePath==name);
+        var example = NonSequentialExampleCatalog.Examples.Single(e => e.RelativePath == name);
         await app.Documents.OpenAsync(example.FilePath);
         app.Modes.SwitchTo(OpticalWorkbenchMode.NonSequential);
         var source = Assert.IsType<ZemaxNscSource>(app.NonSequential.GetDocument().ZemaxSource);
-        var (obj,cell)=source.Design.Objects.SelectMany(o=>source.NumericCells(o.Number)
-            .Where(c=>!c.Driven && c.Column is >=1 and <=3).Select(c=>(o,c))).First();
-        var edited=source.EditNumericCell(obj.Number,cell.Column,cell.Value+.125);
-        app.NonSequential.OpenZemaxNscDocument(edited,app.NonSequential.GetDesignSceneIdentity(),sourceEdit:true);
-        int config=edited.Records.FirstOrDefault(r=>r.Keyword=="MNUM") is { } mnum ? int.Parse(mnum.Values[0])-1 : 0;
-        var request=new VisualizationRequestDto(SceneDimension.ThreeDimensional, ConfigurationIndex:config, TraceMixedSystem:true, DeleteVignetted:false);
-        var scene=await app.Visualization.BuildSceneAsync(request);
-        Assert.Equal(config+1,scene.Configuration!.Number);
-        Assert.Contains(scene.ThreeDimensional!.Surfaces,s=>s.Faces.Count>0);
-        Assert.Contains(scene.ThreeDimensional.Rays,r=>r.Segments.Count>1);
-        var path=files.Path("mixed.staropt");
+        var (obj, cell) = source.Design.Objects.SelectMany(o => source.NumericCells(o.Number)
+            .Where(c => !c.Driven && c.Column is >= 1 and <= 3).Select(c => (o, c))).First();
+        var edited = source.EditNumericCell(obj.Number, cell.Column, cell.Value + .125);
+        app.NonSequential.OpenZemaxNscDocument(edited, app.NonSequential.GetDesignSceneIdentity(), sourceEdit: true);
+        int config = edited.Records.FirstOrDefault(r => r.Keyword == "MNUM") is { } mnum ? int.Parse(mnum.Values[0]) - 1 : 0;
+        var request = new VisualizationRequestDto(SceneDimension.ThreeDimensional, ConfigurationIndex: config, TraceMixedSystem: true, DeleteVignetted: false);
+        var scene = await app.Visualization.BuildSceneAsync(request);
+        Assert.Equal(config + 1, scene.Configuration!.Number);
+        Assert.Contains(scene.ThreeDimensional!.Surfaces, s => s.Faces.Count > 0);
+        Assert.Contains(scene.ThreeDimensional.Rays, r => r.Segments.Count > 1);
+        var path = files.Path("mixed.staropt");
         await app.Documents.SaveAsync(path);
         await app.Documents.OpenAsync(path);
-        var reopened=await app.Visualization.BuildSceneAsync(request);
-        Assert.Equal(scene.ThreeDimensional.Rays.SelectMany(r=>r.Points),reopened.ThreeDimensional!.Rays.SelectMany(r=>r.Points));
+        var reopened = await app.Visualization.BuildSceneAsync(request);
+        Assert.Equal(scene.ThreeDimensional.Rays.SelectMany(r => r.Points), reopened.ThreeDimensional!.Rays.SelectMany(r => r.Points));
         app.Modes.SwitchTo(OpticalWorkbenchMode.Sequential);
-        var sequential=await app.Visualization.BuildSceneAsync(request);
-        Assert.Equal(reopened.ThreeDimensional.Rays.SelectMany(r=>r.Points),sequential.ThreeDimensional!.Rays.SelectMany(r=>r.Points));
+        var sequential = await app.Visualization.BuildSceneAsync(request);
+        Assert.Equal(reopened.ThreeDimensional.Rays.SelectMany(r => r.Points), sequential.ThreeDimensional!.Rays.SelectMany(r => r.Points));
     }
 
     [Fact]

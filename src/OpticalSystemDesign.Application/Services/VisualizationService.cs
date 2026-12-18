@@ -168,7 +168,7 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
                 }
                 var layout = document.ZemaxSource is null ? layoutSession?.LoadLayoutBranches(
                     document,
-                    request.IncludeStaleNonSequentialRays,maximumCount:request.NonSequentialDisplayBranchLimit, materials: optic.Materials) : null;
+                    request.IncludeStaleNonSequentialRays, maximumCount: request.NonSequentialDisplayBranchLimit, materials: optic.Materials) : null;
                 var scene = NonSequentialVisualizationBuilder.Build(
                     optic,
                     document,
@@ -190,8 +190,13 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
                         layout.SourceRevision,
                         layout.IsStale,
                         layout.Branches.Count > 0,
-                        layout.DatabasePath){MatchedBranchCount=layout.MatchedBranchCount,DisplayedBranchCount=layout.Branches.Count,
-                            SourceCount=layout.SourceCount,DisplayedSourceCount=layout.DisplayedSourceCount};
+                        layout.DatabasePath)
+                    {
+                        MatchedBranchCount = layout.MatchedBranchCount,
+                        DisplayedBranchCount = layout.Branches.Count,
+                        SourceCount = layout.SourceCount,
+                        DisplayedSourceCount = layout.DisplayedSourceCount
+                    };
                 return new SceneDto(
                     sourceRevision,
                     SceneDimension.ThreeDimensional,
@@ -255,14 +260,14 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
         summary = summary with
         {
             Name = snapshot.Name,
-            EffectiveFocalLength = FirstOrder(()=>snapshot.Paraxial.EstimateEffectiveFocalLength()),
-            FNumber = FirstOrder(()=>snapshot.Paraxial.EstimateFNumber()),
+            EffectiveFocalLength = FirstOrder(() => snapshot.Paraxial.EstimateEffectiveFocalLength()),
+            FNumber = FirstOrder(() => snapshot.Paraxial.EstimateFNumber()),
             ApertureValue = snapshot.Aperture.Value,
             TotalTrack = snapshot.SurfaceGroup.TotalTrack,
             SurfaceCount = snapshot.SurfaceGroup.Items.Count,
             FieldCount = snapshot.Fields.Count,
             WavelengthCount = snapshot.Wavelengths.Count,
-            EntrancePupilDiameter = FirstOrder(()=>snapshot.Paraxial.EstimateEntrancePupilDiameter())
+            EntrancePupilDiameter = FirstOrder(() => snapshot.Paraxial.EstimateEntrancePupilDiameter())
         };
         var builder = new Layout2DBuilder(snapshot);
         var options = new LayoutBuildOptions(

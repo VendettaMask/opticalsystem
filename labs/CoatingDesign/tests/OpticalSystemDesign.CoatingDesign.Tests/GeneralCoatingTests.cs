@@ -102,7 +102,12 @@ public sealed class GeneralCoatingTests
         Assert.Equal(a.Layers.Select(l => l.ThicknessNm), b.Layers.Select(l => l.ThicknessNm));
         Assert.Equal(a.Result!.Spectrum, b.Result!.Spectrum);
         Assert.Equal(a.Result.Run.GeneralWork, b.Result.Run.GeneralWork);
-        Assert.All(a.Candidates!, c => Assert.False(c.Passed));
+        Assert.Equal(a.Candidates!.Select(c => c.Passed), b.Candidates!.Select(c => c.Passed));
+        foreach (var candidate in a.Candidates!.Where(c => c.Passed))
+        {
+            Assert.Contains(a.Result.Run.SearchSeedValidations!, v => v.Passed && v.Layers.SequenceEqual(candidate.Layers));
+            Assert.True(service.Evaluate(input with { Layers = candidate.Layers }).Result!.Passed);
+        }
         var path = Path.Combine(Path.GetTempPath(), "coating-general-" + Guid.NewGuid() + ".coating.json");
         try
         {

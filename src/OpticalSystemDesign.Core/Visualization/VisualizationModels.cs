@@ -470,7 +470,7 @@ public sealed partial class Layout2DBuilder
                 foreach (var volume in planarVolumes)
                     elements.Add(new(volume.Front.Number, volume.Back.Number, volume.Front.MaterialAfterName,
                         volume.Front.MaterialAfter is UnresolvedMaterial ? double.NaN
-                            : VertexIndex(volume.Front.MaterialAfter,PrimaryWavelengthNanometers()),
+                            : VertexIndex(volume.Front.MaterialAfter, PrimaryWavelengthNanometers()),
                         volume.FrontRim, volume.BackRim, volume.FrontFaces, volume.BackFaces,
                         [], // Planar sections are derived from the actual cap and side faces.
                         Math.Min(volume.Front.Drawing.Opacity, volume.Back.Drawing.Opacity)));
@@ -494,7 +494,7 @@ public sealed partial class Layout2DBuilder
                     next.Number,
                     surface.MaterialAfterName,
                     surface.MaterialAfter is UnresolvedMaterial ? double.NaN
-                        : VertexIndex(surface.MaterialAfter,PrimaryWavelengthNanometers()),
+                        : VertexIndex(surface.MaterialAfter, PrimaryWavelengthNanometers()),
                     front.Rim,
                     back.Rim,
                     front.Faces,
@@ -767,8 +767,8 @@ public sealed partial class Layout2DBuilder
         foreach (var sample in history)
         {
             if (sample.GradientPath is { } path)
-                for (int i=1;i+1<path.Count;i++)
-                    Add(path[i].Position,sample.SurfaceNumber,null,path[i].Direction,RayInteractionKind.Transmitted);
+                for (int i = 1; i + 1 < path.Count; i++)
+                    Add(path[i].Position, sample.SurfaceNumber, null, path[i].Direction, RayInteractionKind.Transmitted);
             if (sample.CompoundInteractions is { } interactions)
                 foreach (var hit in interactions)
                     Add(hit.Position, sample.SurfaceNumber, hit.FaceIndex, hit.Direction, hit.InteractionKind);
@@ -1041,13 +1041,13 @@ public sealed partial class Layout2DBuilder
         return faces;
     }
 
-    private static double VertexIndex(IMaterial material,double wavelength) => material is GradientIndexMaterial gradient
-        ? gradient.InterfaceRefractiveIndex(Vector3D.Zero,wavelength) : material.RefractiveIndex(wavelength);
+    private static double VertexIndex(IMaterial material, double wavelength) => material is GradientIndexMaterial gradient
+        ? gradient.InterfaceRefractiveIndex(Vector3D.Zero, wavelength) : material.RefractiveIndex(wavelength);
 
     private bool HasOpticalMaterialAfter(OpticalSurface surface)
     {
         return surface.MaterialAfter is UnresolvedMaterial
-            || VertexIndex(surface.MaterialAfter,PrimaryWavelengthNanometers()) > 1.0001;
+            || VertexIndex(surface.MaterialAfter, PrimaryWavelengthNanometers()) > 1.0001;
     }
 
     private bool IsStandaloneStop(OpticalSurface surface)
@@ -1064,10 +1064,10 @@ public sealed partial class Layout2DBuilder
             : surface.MaterialBefore;
         if (materialBefore is UnresolvedMaterial || surface.MaterialAfter is UnresolvedMaterial)
             return false;
-        var indexBefore = surfaceIndex>0 && materialBefore is GradientIndexMaterial gradient
-            ? gradient.InterfaceRefractiveIndex(_optic.SurfaceGroup.Items[surfaceIndex-1].CoordinateSystem.ToLocalPoint(surface.CoordinateSystem.Origin),wavelength)
-            : VertexIndex(materialBefore,wavelength);
-        var indexAfter = VertexIndex(surface.MaterialAfter,wavelength);
+        var indexBefore = surfaceIndex > 0 && materialBefore is GradientIndexMaterial gradient
+            ? gradient.InterfaceRefractiveIndex(_optic.SurfaceGroup.Items[surfaceIndex - 1].CoordinateSystem.ToLocalPoint(surface.CoordinateSystem.Origin), wavelength)
+            : VertexIndex(materialBefore, wavelength);
+        var indexAfter = VertexIndex(surface.MaterialAfter, wavelength);
         return Math.Abs(indexAfter - indexBefore) <= 1e-9;
     }
 

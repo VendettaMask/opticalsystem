@@ -1,5 +1,5 @@
-using System.Collections.ObjectModel;
 using System.Collections.Frozen;
+using System.Collections.ObjectModel;
 using System.Numerics;
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Rays;
@@ -47,7 +47,7 @@ internal sealed partial class NonSequentialDetectorAccumulator
         else
         {
             if (!_stokes.TryGetValue(wave, out var s)) _stokes.Add(wave, s = Enumerable.Range(0, 5).Select(_ => new double[count]).ToArray());
-            for (var c=0;c<5;c++) s[c][index] += cell.Component(c);
+            for (var c = 0; c < 5; c++) s[c][index] += cell.Component(c);
         }
         if (!coherent) return;
         if (direction is not { } k || !double.IsFinite(wavelength) || wavelength <= 0) throw new InvalidDataException("Coherent hit needs direction and wavelength.");
@@ -68,8 +68,8 @@ internal sealed partial class NonSequentialDetectorAccumulator
         ? new ReadOnlyDictionary<int, NonSequentialStokesFrame>(_sparseStokes.ToDictionary(p => p.Key, p =>
         {
             var cells = p.Value.ToFrozenDictionary(); var count = _parameters.PixelsX * _parameters.PixelsY;
-            IReadOnlyList<double> Plane(int c) => new NonSequentialSparseStokesPlane(count,cells,c);
-            return new NonSequentialStokesFrame(Plane(0),Plane(1),Plane(2),Plane(3),Plane(4));
+            IReadOnlyList<double> Plane(int c) => new NonSequentialSparseStokesPlane(count, cells, c);
+            return new NonSequentialStokesFrame(Plane(0), Plane(1), Plane(2), Plane(3), Plane(4));
         })) : _stokes.Count == 0 ? null : new ReadOnlyDictionary<int, NonSequentialStokesFrame>(_stokes.ToDictionary(p => p.Key,
             p => new NonSequentialStokesFrame(Snapshot(p.Value[0]), Snapshot(p.Value[1]), Snapshot(p.Value[2]),
                 Snapshot(p.Value[3]), Snapshot(p.Value[4]))));

@@ -75,30 +75,30 @@ public sealed class NonSequentialRayFileEditorTests
         {
             using var app = WorkbenchApplication.Create();
             var id = app.NonSequential.AddObject(Dto.NonSequentialObjectKind.SourceFile);
-            using var panel = new NonSequentialObjectEditorPanel(app.NonSequential,app.Events);
-            var window = new Window { Width=1400, Height=900, Content=panel };
+            using var panel = new NonSequentialObjectEditorPanel(app.NonSequential, app.Events);
+            var window = new Window { Width = 1400, Height = 900, Content = panel };
             try
             {
                 window.Show(); Tick(); panel.SelectObjects([id]); Tick();
-                TextBox Text(string name) => panel.OpenPropertyControls().OfType<TextBox>().Single(c=>c.Name=="nsc-field-"+name);
+                TextBox Text(string name) => panel.OpenPropertyControls().OfType<TextBox>().Single(c => c.Name == "nsc-field-" + name);
                 Assert.True(Text("rayFile").IsReadOnly);
                 Assert.Contains(panel.OpenPropertyControls().OfType<Button>(), b => b.Name == "nsc-source-library-pick");
                 Text("power").Text = "2";
                 Text("fileXCount").Text = "2";
                 Text("fileYCount").Text = "3";
                 Text("prePropagation").Text = "-0.2";
-                panel.OpenPropertyControls().OfType<Button>().Single(b=>b.Name=="nsc-apply")
+                panel.OpenPropertyControls().OfType<Button>().Single(b => b.Name == "nsc-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Tick();
                 Dto.SourceFileParameters Current() => Assert.IsType<Dto.SourceFileParameters>(
-                    app.NonSequential.GetDocument().Objects.Single(o=>o.Id==id).Parameters);
+                    app.NonSequential.GetDocument().Objects.Single(o => o.Id == id).Parameters);
                 var edited = Current();
-                Assert.Equal(2,edited.PowerWatts);
-                Assert.Equal(6,edited.Columns*edited.Rows);
-                Assert.Equal(-.2,edited.PrePropagation);
+                Assert.Equal(2, edited.PowerWatts);
+                Assert.Equal(6, edited.Columns * edited.Rows);
+                Assert.Equal(-.2, edited.PrePropagation);
                 Assert.True(app.Documents.Undo());
-                Assert.Equal(1,Current().PowerWatts);
-                Assert.Equal(edited.Data.ContentBase64,Current().Data.ContentBase64);
+                Assert.Equal(1, Current().PowerWatts);
+                Assert.Equal(edited.Data.ContentBase64, Current().Data.ContentBase64);
             }
             finally { window.Close(); }
             void Tick()
@@ -106,6 +106,6 @@ public sealed class NonSequentialRayFileEditorTests
                 Dispatcher.UIThread.RunJobs(); window.UpdateLayout();
                 AvaloniaHeadlessPlatform.ForceRenderTimerTick(); Dispatcher.UIThread.RunJobs(); window.UpdateLayout();
             }
-        },CancellationToken.None);
+        }, CancellationToken.None);
     }
 }

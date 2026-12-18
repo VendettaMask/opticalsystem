@@ -47,14 +47,14 @@ public sealed class CompiledTopology
     public string OpticFingerprint { get; }
     public bool MatchesOpticFingerprint(string fingerprint) => fingerprint == OpticFingerprint
         || HistoricalOpticFingerprints.Matches(_snapshot, fingerprint);
-    internal IEnumerable<(int Schema, bool RetiredCatalog, string Binding)> HistoricalBindings() =>
-        HistoricalOpticFingerprints.Variants(_snapshot).Select(variant => (variant.Schema, variant.RetiredCatalog,
+    internal IEnumerable<(int Schema, bool RetiredCatalog, bool OmitNullNotes, string Binding)> HistoricalBindings() =>
+        HistoricalOpticFingerprints.Fingerprints(_snapshot).Select(variant => (variant.Schema, variant.RetiredCatalog, variant.OmitNullNotes,
             ContentFingerprint.Compute(new
             {
                 Identity = AutonomousTopologyIdentity.Name,
                 topology = Topology,
                 constraints = Constraints,
-                OpticFingerprint = ContentFingerprint.Compute(variant.Snapshot)
+                OpticFingerprint = variant.Fingerprint
             })));
     public double GlobalToCoreZOffset => -Topology.Reference.ZMillimeters;
     public OpticSnapshot Snapshot => CreateOptic().ToSnapshot();

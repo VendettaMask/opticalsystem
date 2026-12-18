@@ -26,24 +26,24 @@ public sealed class NonSequentialFullCapTests
         var sign = front ? -1 : 1;
         var origin = new Vector3D(0, 0, z - sign * 0.7 * radius / shape);
         foreach (var h in new[] { 1e-6, 1e-7, 2e-8, 1e-8, 1e-9 })
-        foreach (var i in new[] { 0, 1, 8, 13, 31, 527, 1348 })
-        {
-            var angle = i * Math.PI / 900;
-            var r = Math.Sqrt((radius - shape * h) * (radius + shape * h) / shape);
-            var target = new Vector3D(r * Math.Cos(angle), r * Math.Sin(angle), z + sign * h);
-            var normal = new Vector3D(target.X, target.Y, sign * shape * h);
-            normal /= normal.Length;
-            var k = (target - origin) / (target - origin).Length;
-            foreach (var reverse in new[] { false, true })
+            foreach (var i in new[] { 0, 1, 8, 13, 31, 527, 1348 })
             {
-                var hit = scene.Intersect(new(reverse ? target + k * (radius / 4) : origin, reverse ? -k : k, 570));
-                Assert.NotNull(hit);
-                Assert.Equal(front ? 1 : 2, hit.FaceNumber);
-                Assert.Equal(reverse, hit.Entering);
-                Assert.InRange((hit.Position - target).Length, 0, 1e-12);
-                Assert.InRange((hit.Normal - normal).Length, 0, 1e-12);
+                var angle = i * Math.PI / 900;
+                var r = Math.Sqrt((radius - shape * h) * (radius + shape * h) / shape);
+                var target = new Vector3D(r * Math.Cos(angle), r * Math.Sin(angle), z + sign * h);
+                var normal = new Vector3D(target.X, target.Y, sign * shape * h);
+                normal /= normal.Length;
+                var k = (target - origin) / (target - origin).Length;
+                foreach (var reverse in new[] { false, true })
+                {
+                    var hit = scene.Intersect(new(reverse ? target + k * (radius / 4) : origin, reverse ? -k : k, 570));
+                    Assert.NotNull(hit);
+                    Assert.Equal(front ? 1 : 2, hit.FaceNumber);
+                    Assert.Equal(reverse, hit.Entering);
+                    Assert.InRange((hit.Position - target).Length, 0, 1e-12);
+                    Assert.InRange((hit.Normal - normal).Length, 0, 1e-12);
+                }
             }
-        }
     }
 
     [Fact]

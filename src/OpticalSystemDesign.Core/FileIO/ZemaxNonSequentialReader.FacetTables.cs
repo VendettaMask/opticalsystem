@@ -54,8 +54,8 @@ public static partial class ZemaxNonSequentialReader
             {
                 int a = Vertex(profile[zone], i, count), b = Vertex(profile[zone], i + 1, count);
                 int c = Vertex(profile[zone + 1], i + 1, count), d = Vertex(profile[zone + 1], i, count);
-                if (a != b && a != c && b != c) triangles.Add(new(a,b,c));
-                if (a != c && a != d && c != d) triangles.Add(new(a,c,d));
+                if (a != b && a != c && b != c) triangles.Add(new(a, b, c));
+                if (a != c && a != d && c != d) triangles.Add(new(a, c, d));
             }
         }
         return NonSequentialStlImporter.FromGeometry(vertices, triangles, name, "Zemax/TOB/faceted");

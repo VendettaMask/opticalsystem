@@ -32,8 +32,12 @@ public static partial class MeritFunctionCatalog
         }
         var value = data switch
         {
-            0 => metrics.Efficiency, 1 => metrics.CentroidX, 2 => metrics.CentroidY,
-            3 => metrics.RmsX, 4 => metrics.RmsY, _ => metrics.RmsRadius
+            0 => metrics.Efficiency,
+            1 => metrics.CentroidX,
+            2 => metrics.CentroidY,
+            3 => metrics.RmsX,
+            4 => metrics.RmsY,
+            _ => metrics.RmsRadius
         };
         return data == 0 ? value : value / optic.LensLengthUnit.Millimeters();
     }

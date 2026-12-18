@@ -43,16 +43,23 @@ internal sealed class NonSequentialMeritWindow : Window
 {
     private readonly OperationStatusBar _operation = new();
     private readonly TextBlock _summary = UiLocalization.Preserve(new TextBlock
-        { Name = "nsc-merit-summary", TextWrapping = TextWrapping.Wrap });
+    { Name = "nsc-merit-summary", TextWrapping = TextWrapping.Wrap });
     private readonly SelectableTextBlock _detail = UiLocalization.Preserve(new SelectableTextBlock
-        { Name = "nsc-merit-detail", TextWrapping = TextWrapping.Wrap });
+    { Name = "nsc-merit-detail", TextWrapping = TextWrapping.Wrap });
     private readonly DataGrid _grid = new()
     {
-        Name = "nsc-merit-rows", AutoGenerateColumns = false, IsReadOnly = true,
-        CanUserResizeColumns = true, CanUserSortColumns = false, CanUserReorderColumns = false,
-        SelectionMode = DataGridSelectionMode.Single, HeadersVisibility = DataGridHeadersVisibility.Column,
-        RowHeight = UiDensity.CompactTableRowHeight, ColumnHeaderHeight = UiDensity.TableHeaderHeight,
-        GridLinesVisibility = DataGridGridLinesVisibility.All, FrozenColumnCount = 1
+        Name = "nsc-merit-rows",
+        AutoGenerateColumns = false,
+        IsReadOnly = true,
+        CanUserResizeColumns = true,
+        CanUserSortColumns = false,
+        CanUserReorderColumns = false,
+        SelectionMode = DataGridSelectionMode.Single,
+        HeadersVisibility = DataGridHeadersVisibility.Column,
+        RowHeight = UiDensity.CompactTableRowHeight,
+        ColumnHeaderHeight = UiDensity.TableHeaderHeight,
+        GridLinesVisibility = DataGridGridLinesVisibility.All,
+        FrozenColumnCount = 1
     };
     private readonly IWorkspaceEventStream _events;
     private readonly long _revision;
@@ -122,7 +129,8 @@ internal sealed class NonSequentialMeritWindow : Window
     {
         var column = new DataGridTextColumn
         {
-            IsReadOnly = true, Binding = new Binding(property) { Mode = BindingMode.OneWay },
+            IsReadOnly = true,
+            Binding = new Binding(property) { Mode = BindingMode.OneWay },
             Width = width ?? DataGridLength.Auto
         };
         UiLocalization.BindLanguage(column, () => column.Header = UiLocalization.Text(title));

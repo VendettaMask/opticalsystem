@@ -9,7 +9,7 @@ public sealed class InitialStructureSearchService
 {
     private static readonly AlgorithmIdentity Algorithm = new(
         "flat-to-usable-hybrid",
-        "3",
+        "4",
         "Managed CPU",
         true);
 

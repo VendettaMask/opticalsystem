@@ -209,8 +209,10 @@ public partial class WorkbenchRuntime
             double.IsFinite(inverseTarget) ? FormatCriterion(inverseTarget) : string.Empty,
             mtfSettings, ToFieldDtos(nominalEvaluation.Fields), fieldStatistics, ToCompensatorDtos(nominalEvaluation.Compensators),
             ToStageDtos(nominalEvaluation.Stages, stageObjectives))
-        { NumericSensitivity = new(Nominal: nominal, RssEstimatedChange: rssEstimatedChange,
-            Estimated: higherIsBetter ? nominal - rssEstimatedChange : nominal + rssEstimatedChange) };
+        {
+            NumericSensitivity = new(Nominal: nominal, RssEstimatedChange: rssEstimatedChange,
+            Estimated: higherIsBetter ? nominal - rssEstimatedChange : nominal + rssEstimatedChange)
+        };
     }
 
     private static bool HasToleranceAcceptance(bool higher, double limit, ToleranceMtfSettingsDto? settings) =>

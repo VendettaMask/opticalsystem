@@ -98,11 +98,17 @@ internal sealed partial class AnalysisService : WorkbenchServiceBase, IAnalysisS
                             { ["GrayScale"] = "灰度", ["FalseColor"] = "伪彩色", ["SpotDiagram"] = "点列图" }
                         };
                     else if (parameters[index].Key == "SourceDistribution")
-                        parameters[index] = parameters[index] with { ChoiceLabels = new Dictionary<string, string>
-                        { ["Uniform"] = "均匀", ["Lambertian"] = "朗伯光源" } };
+                        parameters[index] = parameters[index] with
+                        {
+                            ChoiceLabels = new Dictionary<string, string>
+                            { ["Uniform"] = "均匀", ["Lambertian"] = "朗伯光源" }
+                        };
                     else if (parameters[index].Key == "Reference")
-                        parameters[index] = parameters[index] with { ChoiceLabels = new Dictionary<string, string>
-                        { ["ChiefRay"] = "主光线", ["SurfaceVertex"] = "表面顶点", ["PrimaryChiefRay"] = "主波长主光线", ["Centroid"] = "质心" } };
+                        parameters[index] = parameters[index] with
+                        {
+                            ChoiceLabels = new Dictionary<string, string>
+                            { ["ChiefRay"] = "主光线", ["SurfaceVertex"] = "表面顶点", ["PrimaryChiefRay"] = "主波长主光线", ["Centroid"] = "质心" }
+                        };
             if (navigation.Count == 1 && CanonicalKey(analysisName) == "Interferogram" && settings is not null)
             {
                 // An older saved selection of configuration 1 remains fixed to 1.

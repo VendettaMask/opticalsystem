@@ -230,7 +230,7 @@ public sealed class MultiConfigurationExtendedSystemTests
         var settings = app.Prescription.GetSystemSettings();
         var revision = app.Events.Revision;
         Assert.Throws<InvalidOperationException>(() => app.Prescription.UpdateSystemSettings(settings with
-            { FieldDefinition = "物高", ObjectSpaceTelecentric = true }));
+        { FieldDefinition = "物高", ObjectSpaceTelecentric = true }));
         Assert.Equal(revision, app.Events.Revision);
         Assert.Equal(settings, app.Prescription.GetSystemSettings());
     }

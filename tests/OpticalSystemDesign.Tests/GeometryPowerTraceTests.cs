@@ -50,16 +50,16 @@ public sealed class GeometryPowerTraceTests
         var geometryRays = measurement.RayCount - fullRays;
         Assert.True(fullRays > geometryRays, $"Full={fullRays}, geometry={geometryRays}");
         foreach (var surface in new[] { 1, 2, 3 })
-        for (var ray = 0; ray < bundle.Rays.Count; ray++)
-        {
-            Assert.Equal(full.TryGetSample(ray, surface, out var a), geometry.TryGetSample(ray, surface, out var b));
-            if (!full.TryGetSample(ray, surface, out a)) continue;
-            Assert.Equal(a.Position, b.Position); Assert.Equal(a.Direction, b.Direction);
-            Assert.Equal(a.IncidentDirection, b.IncidentDirection); Assert.Equal(a.Intensity, b.Intensity);
-            Assert.Equal(a.Vignetted, b.Vignetted); Assert.Equal(a.InteractionKind, b.InteractionKind);
-            Assert.Equal(a.CumulativePathLength, b.CumulativePathLength);
-            Assert.Equal(a.CumulativeOpticalPathLength, b.CumulativeOpticalPathLength);
-        }
+            for (var ray = 0; ray < bundle.Rays.Count; ray++)
+            {
+                Assert.Equal(full.TryGetSample(ray, surface, out var a), geometry.TryGetSample(ray, surface, out var b));
+                if (!full.TryGetSample(ray, surface, out a)) continue;
+                Assert.Equal(a.Position, b.Position); Assert.Equal(a.Direction, b.Direction);
+                Assert.Equal(a.IncidentDirection, b.IncidentDirection); Assert.Equal(a.Intensity, b.Intensity);
+                Assert.Equal(a.Vignetted, b.Vignetted); Assert.Equal(a.InteractionKind, b.InteractionKind);
+                Assert.Equal(a.CumulativePathLength, b.CumulativePathLength);
+                Assert.Equal(a.CumulativeOpticalPathLength, b.CumulativeOpticalPathLength);
+            }
         Assert.True(full.TryGetSample(1, 1, out var phased));
         Assert.True(geometry.TryGetSample(1, 1, out var unphased));
         Assert.NotEqual(phased.PhaseInclusiveOpticalPathLength, unphased.PhaseInclusiveOpticalPathLength);

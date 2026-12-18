@@ -160,10 +160,10 @@ public sealed class NonSequentialExampleTests
                     Assert.Equal(4, scene.ZemaxSource!.Design.Objects.Count);
                     var table = Assert.Single(window.GetVisualDescendants().OfType<DataGrid>(), g => g.Name == "nsc-source-objects");
                     Assert.Equal(4, table.ItemsSource.Cast<object>().Count());
-                    var column = window.GetVisualDescendants().OfType<ComboBox>().Single(c=>c.Name=="nsc-source-column");
+                    var column = window.GetVisualDescendants().OfType<ComboBox>().Single(c => c.Name == "nsc-source-column");
                     Assert.NotNull(column.SelectedItem);
-                    var value = window.GetVisualDescendants().OfType<TextBox>().Single(c=>c.Name=="nsc-source-value");
-                    var apply = window.GetVisualDescendants().OfType<Button>().Single(c=>c.Name=="nsc-source-apply");
+                    var value = window.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-source-value");
+                    var apply = window.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "nsc-source-apply");
                     value.Text = "0.125";
                     apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     for (var n = 0; n < 250 && ReferenceEquals(scene.ZemaxSource, application.NonSequential.GetDocument().ZemaxSource); n++)

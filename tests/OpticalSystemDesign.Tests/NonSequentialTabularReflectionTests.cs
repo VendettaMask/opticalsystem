@@ -109,7 +109,7 @@ public sealed class NonSequentialTabularReflectionTests
         Assert.Contains(scene.ThreeDimensional.Surfaces, s => s.SurfaceNumber == 2);
         var mirror = app.NonSequential.GetDocument().Objects[1];
         app.NonSequential.UpdateObject(NonSequentialOrganizationTests.Update(mirror) with
-            { SurfaceBsdf = mirror.SurfaceBsdf! with { MirrorScatterRays = 7 } });
+        { SurfaceBsdf = mirror.SurfaceBsdf! with { MirrorScatterRays = 7 } });
         Assert.True(app.Documents.Undo());
         Assert.Equal(5, app.NonSequential.GetDocument().Objects[1].SurfaceBsdf!.MirrorScatterRays);
         Assert.True(app.Documents.Redo());

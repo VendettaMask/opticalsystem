@@ -11,10 +11,10 @@ using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Services;
-using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.Materials;
 using Dto = OpticalSystemDesign.Application.Contracts;
+using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 
 namespace OpticalSystemDesign.Tests;
 
@@ -79,19 +79,19 @@ public sealed class GrinProfileExampleWindowTests
             Assert.NotEmpty(result.View.ReportText); Assert.Equal(series.Points.Count, result.View.Table!.Rows.Count);
             var material = Assert.IsType<GradientIndexMaterial>(optic.SurfaceGroup.Items[int.Parse(settings["SurfaceIndex"])].MaterialAfter);
             var wavelength = optic.Wavelengths[int.Parse(settings["WavelengthNumber"]) - 1].Nanometers;
-            Assert.Equal(Number(settings,"MinimumCoordinate"), series.Points[0].X, 13);
-            Assert.Equal(Number(settings,"MaximumCoordinate"), series.Points[^1].X, 13);
+            Assert.Equal(Number(settings, "MinimumCoordinate"), series.Points[0].X, 13);
+            Assert.Equal(Number(settings, "MaximumCoordinate"), series.Points[^1].X, 13);
             foreach (var p in series.Points)
             {
-                var position = new Vector3D(settings["Axis"] == "X" ? p.X : Number(settings,"FixedX"),
-                    settings["Axis"] == "Y" ? p.X : Number(settings,"FixedY"), settings["Axis"] == "Z" ? p.X : Number(settings,"FixedZ"));
-                var expected = material.Profile is GridGradientIndexProfile grid ? grid.InterfaceRefractiveIndex(position,wavelength)
-                    : material.RefractiveIndex(position,wavelength);
+                var position = new Vector3D(settings["Axis"] == "X" ? p.X : Number(settings, "FixedX"),
+                    settings["Axis"] == "Y" ? p.X : Number(settings, "FixedY"), settings["Axis"] == "Z" ? p.X : Number(settings, "FixedZ"));
+                var expected = material.Profile is GridGradientIndexProfile grid ? grid.InterfaceRefractiveIndex(position, wavelength)
+                    : material.RefractiveIndex(position, wavelength);
                 Assert.Equal(expected, p.Y, 12);
             }
             // The actual Z sections of the radial-only interconnect materials
             // are constant. Do not invent axial variation to make a plot curved.
-            if (settings["Axis"] != "Z") Assert.True(series.Points.Max(p => p.Y)-series.Points.Min(p => p.Y) > 1e-6);
+            if (settings["Axis"] != "Z") Assert.True(series.Points.Max(p => p.Y) - series.Points.Min(p => p.Y) > 1e-6);
         }
     }
 
@@ -105,40 +105,40 @@ public sealed class GrinProfileExampleWindowTests
         {
             var previous = UiLocalization.CurrentLanguage; ThemeApplicationService.Apply(Avalonia.Application.Current!, theme); UiLocalization.Apply(language);
             Assert.Equal(language == "en-US" ? "GRIN Profile" : "梯度折射率分布", UiLocalization.Text("梯度折射率分布"));
-            using var app = WorkbenchApplication.Create(); var window = new Window { Width=1000, Height=850 };
+            using var app = WorkbenchApplication.Create(); var window = new Window { Width = 1000, Height = 850 };
             try
             {
                 foreach (var name in new[] { "Grid GRIN", "Selfoc lens", "GRIN interconnect", "Optical interconnect" })
                 {
-                    var example=Example(name); await app.Documents.OpenAsync(example.FilePath);
+                    var example = Example(name); await app.Documents.OpenAsync(example.FilePath);
                     foreach (var saved in Windows(SequentialExampleWorkspace.ForDocument(example.FilePath)!.Layout).Where(w => w.Kind == "GRIN Profile"))
                     {
-                        using var panel=new AnalysisPanel(app.Analyses,app.Visualization,app.Documents,app.Events,new AppSettings(),saved.Kind,
-                            initialSettings:saved.Descriptor([]).Settings,rememberSettings:false);
-                        window.Content=panel; window.Show(); Tick(window);
+                        using var panel = new AnalysisPanel(app.Analyses, app.Visualization, app.Documents, app.Events, new AppSettings(), saved.Kind,
+                            initialSettings: saved.Descriptor([]).Settings, rememberSettings: false);
+                        window.Content = panel; window.Show(); Tick(window);
                         Assert.True(await panel.RunForGuiCaptureAsync()); Tick(window);
-                        var view=(Dto.AnalysisViewDto)typeof(AnalysisPanel).GetField("_view",BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(panel)!;
-                        Assert.True(view.Outcome==Dto.AnalysisOutcome.Success,view.OutcomeReason);
-                        var plot=Assert.Single(panel.GetVisualDescendants().OfType<AnalysisPlotControl>());
-                        Assert.Equal(201,Assert.Single(plot.Series).Points.Count);
-                        using var image=panel.CapturePlotImage(); Assert.NotNull(image);
-                        var output=Environment.GetEnvironmentVariable("OPTICAL_GRIN_PROFILE_CAPTURE_DIR"); var stem=theme+"-"+name+"-"+saved.Settings!["Axis"];
-                        if (!string.IsNullOrEmpty(output)) { Directory.CreateDirectory(output); image.Save(Path.Combine(output,stem+"-export.png"),PngBitmapEncoderOptions.Default); }
-                        foreach (var size in new[] { (1000,850),(460,560) })
+                        var view = (Dto.AnalysisViewDto)typeof(AnalysisPanel).GetField("_view", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(panel)!;
+                        Assert.True(view.Outcome == Dto.AnalysisOutcome.Success, view.OutcomeReason);
+                        var plot = Assert.Single(panel.GetVisualDescendants().OfType<AnalysisPlotControl>());
+                        Assert.Equal(201, Assert.Single(plot.Series).Points.Count);
+                        using var image = panel.CapturePlotImage(); Assert.NotNull(image);
+                        var output = Environment.GetEnvironmentVariable("OPTICAL_GRIN_PROFILE_CAPTURE_DIR"); var stem = theme + "-" + name + "-" + saved.Settings!["Axis"];
+                        if (!string.IsNullOrEmpty(output)) { Directory.CreateDirectory(output); image.Save(Path.Combine(output, stem + "-export.png"), PngBitmapEncoderOptions.Default); }
+                        foreach (var size in new[] { (1000, 850), (460, 560) })
                         {
-                            window.Width=size.Item1; window.Height=size.Item2; Tick(window);
+                            window.Width = size.Item1; window.Height = size.Item2; Tick(window);
                             if (!string.IsNullOrEmpty(output))
-                            { using var frame=window.CaptureRenderedFrame(); Assert.NotNull(frame); frame.Save(Path.Combine(output,stem+"-"+size.Item1+".png"),PngBitmapEncoderOptions.Default); }
+                            { using var frame = window.CaptureRenderedFrame(); Assert.NotNull(frame); frame.Save(Path.Combine(output, stem + "-" + size.Item1 + ".png"), PngBitmapEncoderOptions.Default); }
                         }
                     }
                 }
             }
             finally { window.Close(); UiLocalization.Apply(previous); }
-        },CancellationToken.None);
+        }, CancellationToken.None);
     }
 
-    private static double Number(IReadOnlyDictionary<string,string> settings,string key) => double.Parse(settings.GetValueOrDefault(key,"0"),CultureInfo.InvariantCulture);
-    private static SequentialExample Example(string name) => SequentialExampleCatalog.Examples.Single(e => Path.GetFileNameWithoutExtension(e.FilePath).Equals(name,StringComparison.OrdinalIgnoreCase));
-    private static IEnumerable<ExampleWorkspaceWindow> Windows(ExampleWorkspacePane pane) => (pane.Windows??[]).Concat((pane.Children??[]).SelectMany(Windows));
+    private static double Number(IReadOnlyDictionary<string, string> settings, string key) => double.Parse(settings.GetValueOrDefault(key, "0"), CultureInfo.InvariantCulture);
+    private static SequentialExample Example(string name) => SequentialExampleCatalog.Examples.Single(e => Path.GetFileNameWithoutExtension(e.FilePath).Equals(name, StringComparison.OrdinalIgnoreCase));
+    private static IEnumerable<ExampleWorkspaceWindow> Windows(ExampleWorkspacePane pane) => (pane.Windows ?? []).Concat((pane.Children ?? []).SelectMany(Windows));
     private static void Tick(Window window) { Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
 }

@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -10,8 +12,6 @@ using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Services;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using Dto = OpticalSystemDesign.Application.Contracts;
 
 namespace OpticalSystemDesign.Tests;
@@ -101,8 +101,14 @@ public sealed class NonSequentialObjectInspectorCoverageTests
                     AssertTypedGroups(obj, inspector);
                     if (capture && obj.Kind is Dto.NonSequentialObjectKind.Mesh or Dto.NonSequentialObjectKind.PlaneRectangle or Dto.NonSequentialObjectKind.DetectorRectangle)
                     { await Task.Delay(180); Tick(window); Capture(inspector, stem + "-expanded-bottom", scale); }
-                    report.Add(new { Kind = obj.Kind.ToString(), Editors = editors.Count, ViewportWidth = scroll.Viewport.Width, ViewportHeight = scroll.Viewport.Height,
-                        Sections = inspector.GetVisualDescendants().OfType<Expander>().Select(e => e.Name).ToArray() });
+                    report.Add(new
+                    {
+                        Kind = obj.Kind.ToString(),
+                        Editors = editors.Count,
+                        ViewportWidth = scroll.Viewport.Width,
+                        ViewportHeight = scroll.Viewport.Height,
+                        Sections = inspector.GetVisualDescendants().OfType<Expander>().Select(e => e.Name).ToArray()
+                    });
                     Assert.Equal(identity, app.NonSequential.GetDesignSceneIdentity()); Assert.Equal(revision, app.Events.Revision);
                     window.Content = null;
                 }

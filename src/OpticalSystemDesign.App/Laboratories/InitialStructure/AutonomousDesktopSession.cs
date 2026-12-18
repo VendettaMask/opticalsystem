@@ -5,7 +5,8 @@ using OpticalSystemDesign.InitialStructure.Persistence;
 namespace OpticalSystemDesign.App.Laboratories.InitialStructure;
 
 /// <summary>In-process desktop lifetime. Loading is read-only; only RunAsync dispatches optical work.</summary>
-internal sealed class AutonomousDesktopSession(string directory)
+internal sealed class AutonomousDesktopSession(string directory,
+    Action<AutonomousSearchCheckpoint, CancellationToken>? checkpointSaved = null)
 {
     private readonly AutonomousSearchCheckpointStore _store = new();
     private readonly SeedPreparationCheckpointStore _preparationStore = new();
@@ -147,6 +148,7 @@ internal sealed class AutonomousDesktopSession(string directory)
                         revision = next.Revision;
                         Volatile.Write(ref _checkpoint, next);
                         publish(next);
+                        checkpointSaved?.Invoke(next, _cancellation.Token);
                     }
                 });
             }

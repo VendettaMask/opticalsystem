@@ -1,0 +1,393 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1184" height="776" viewBox="0 0 1184 776" role="img" aria-labelledby="title desc">
+<title id="title">46 个斜入射复核点的 FDTD 功率差</title><desc id="desc">C# 与 Meep 透射率和反射率绝对差，单位为百分点。点号表示不在这次复算范围内。</desc>
+<style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums;fill:#173446;font-size:14px}.small{font-size:13px;fill:#4b6170}.bold{font-weight:600}.title{font-weight:700;font-size:26px}.white{fill:white;font-weight:600}</style>
+<rect x="0" y="0" width="1184" height="776" rx="0" fill="#ffffff"/>
+<text x="30" y="43" text-anchor="start" class="title">斜入射 FDTD  ·  46 个复核点的绝对差</text>
+<text x="30" y="74" text-anchor="start" class="small">C# 与 Meep 1.25.0  ·  单位为百分点  ·  同一网格上对 p、s 偏振取平均</text>
+<rect x="715" y="38" width="17" height="17" rx="3" fill="#e5f5f2"/>
+<text x="737" y="52" text-anchor="start" class="small">&lt; 0.1</text>
+<rect x="806" y="38" width="17" height="17" rx="3" fill="#a1dcd3"/>
+<text x="828" y="52" text-anchor="start" class="small">0.1 – 1</text>
+<rect x="897" y="38" width="17" height="17" rx="3" fill="#4f9e9a"/>
+<text x="919" y="52" text-anchor="start" class="small">1 – 3</text>
+<rect x="988" y="38" width="17" height="17" rx="3" fill="#226675"/>
+<text x="1010" y="52" text-anchor="start" class="small">3 – 10</text>
+<rect x="1079" y="38" width="17" height="17" rx="3" fill="#133c57"/>
+<text x="1101" y="52" text-anchor="start" class="small">≥ 10</text>
+<text x="30" y="123" text-anchor="start" class="bold">模型</text>
+<text x="164" y="123" text-anchor="middle" class="bold">θ / φ (°)</text>
+<text x="241" y="109" text-anchor="middle" class="bold">网格</text>
+<text x="241" y="131" text-anchor="middle" class="small">nm</text>
+<text x="306" y="109" text-anchor="middle" class="bold">设定窗</text>
+<text x="306" y="131" text-anchor="middle" class="small">fs</text>
+<text x="546" y="108" text-anchor="middle" class="bold">透射率 T  ·  波长 (nm)</text>
+<text x="375" y="137" text-anchor="middle" class="small">450</text>
+<text x="432" y="137" text-anchor="middle" class="small">500</text>
+<text x="489" y="137" text-anchor="middle" class="small">550</text>
+<text x="546" y="137" text-anchor="middle" class="small">600</text>
+<text x="603" y="137" text-anchor="middle" class="small">650</text>
+<text x="660" y="137" text-anchor="middle" class="small">700</text>
+<text x="717" y="137" text-anchor="middle" class="small">750</text>
+<text x="956" y="108" text-anchor="middle" class="bold">反射率 R  ·  波长 (nm)</text>
+<text x="785" y="137" text-anchor="middle" class="small">450</text>
+<text x="842" y="137" text-anchor="middle" class="small">500</text>
+<text x="899" y="137" text-anchor="middle" class="small">550</text>
+<text x="956" y="137" text-anchor="middle" class="small">600</text>
+<text x="1013" y="137" text-anchor="middle" class="small">650</text>
+<text x="1070" y="137" text-anchor="middle" class="small">700</text>
+<text x="1127" y="137" text-anchor="middle" class="small">750</text>
+<rect x="18" y="150" width="322" height="36" rx="4" fill="#f4f7f9"/>
+<text x="30" y="173" text-anchor="start" class="">氮化硅光栅</text>
+<text x="164" y="173" text-anchor="middle" class="">25 / 53</text>
+<text x="241" y="173" text-anchor="middle" class="">20</text>
+<text x="306" y="173" text-anchor="middle" class="">200</text>
+<text x="375" y="173" text-anchor="middle" class="small">·</text>
+<text x="785" y="173" text-anchor="middle" class="small">·</text>
+<text x="432" y="173" text-anchor="middle" class="small">·</text>
+<text x="842" y="173" text-anchor="middle" class="small">·</text>
+<rect x="462" y="151" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="489" y="173" text-anchor="middle" class="">0.37</text>
+<rect x="872" y="151" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="899" y="173" text-anchor="middle" class="">0.37</text>
+<text x="546" y="173" text-anchor="middle" class="small">·</text>
+<text x="956" y="173" text-anchor="middle" class="small">·</text>
+<text x="603" y="173" text-anchor="middle" class="small">·</text>
+<text x="1013" y="173" text-anchor="middle" class="small">·</text>
+<text x="660" y="173" text-anchor="middle" class="small">·</text>
+<text x="1070" y="173" text-anchor="middle" class="small">·</text>
+<text x="717" y="173" text-anchor="middle" class="small">·</text>
+<text x="1127" y="173" text-anchor="middle" class="small">·</text>
+<text x="30" y="212" text-anchor="start" class="">氮化硅光栅</text>
+<text x="164" y="212" text-anchor="middle" class="">30 / 90</text>
+<text x="241" y="212" text-anchor="middle" class="">10</text>
+<text x="306" y="212" text-anchor="middle" class="">200</text>
+<text x="375" y="212" text-anchor="middle" class="small">·</text>
+<text x="785" y="212" text-anchor="middle" class="small">·</text>
+<text x="432" y="212" text-anchor="middle" class="small">·</text>
+<text x="842" y="212" text-anchor="middle" class="small">·</text>
+<rect x="462" y="190" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="489" y="212" text-anchor="middle" class="">0.09</text>
+<rect x="872" y="190" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="899" y="212" text-anchor="middle" class="">0.10</text>
+<rect x="519" y="190" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="546" y="212" text-anchor="middle" class="">0.09</text>
+<rect x="929" y="190" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="956" y="212" text-anchor="middle" class="">0.06</text>
+<text x="603" y="212" text-anchor="middle" class="small">·</text>
+<text x="1013" y="212" text-anchor="middle" class="small">·</text>
+<text x="660" y="212" text-anchor="middle" class="small">·</text>
+<text x="1070" y="212" text-anchor="middle" class="small">·</text>
+<text x="717" y="212" text-anchor="middle" class="small">·</text>
+<text x="1127" y="212" text-anchor="middle" class="small">·</text>
+<rect x="18" y="228" width="322" height="36" rx="4" fill="#f4f7f9"/>
+<text x="30" y="251" text-anchor="start" class="">氮化硅光栅</text>
+<text x="164" y="251" text-anchor="middle" class="">30 / 90</text>
+<text x="241" y="251" text-anchor="middle" class="">20</text>
+<text x="306" y="251" text-anchor="middle" class="">200</text>
+<text x="375" y="251" text-anchor="middle" class="small">·</text>
+<text x="785" y="251" text-anchor="middle" class="small">·</text>
+<text x="432" y="251" text-anchor="middle" class="small">·</text>
+<text x="842" y="251" text-anchor="middle" class="small">·</text>
+<rect x="462" y="229" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="489" y="251" text-anchor="middle" class="">0.25</text>
+<rect x="872" y="229" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="899" y="251" text-anchor="middle" class="">0.26</text>
+<rect x="519" y="229" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="546" y="251" text-anchor="middle" class="">0.27</text>
+<rect x="929" y="229" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="956" y="251" text-anchor="middle" class="">0.25</text>
+<text x="603" y="251" text-anchor="middle" class="small">·</text>
+<text x="1013" y="251" text-anchor="middle" class="small">·</text>
+<text x="660" y="251" text-anchor="middle" class="small">·</text>
+<text x="1070" y="251" text-anchor="middle" class="small">·</text>
+<text x="717" y="251" text-anchor="middle" class="small">·</text>
+<text x="1127" y="251" text-anchor="middle" class="small">·</text>
+<text x="30" y="290" text-anchor="start" class="">纳米柱</text>
+<text x="164" y="290" text-anchor="middle" class="">30 / 90</text>
+<text x="241" y="290" text-anchor="middle" class="">20</text>
+<text x="306" y="290" text-anchor="middle" class="">200</text>
+<rect x="348" y="268" width="54" height="34" rx="4" fill="#133c57"/>
+<text x="375" y="290" text-anchor="middle" class="white">10.08</text>
+<rect x="758" y="268" width="54" height="34" rx="4" fill="#226675"/>
+<text x="785" y="290" text-anchor="middle" class="white">9.86</text>
+<rect x="405" y="268" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="432" y="290" text-anchor="middle" class="">0.33</text>
+<rect x="815" y="268" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="842" y="290" text-anchor="middle" class="">0.33</text>
+<rect x="462" y="268" width="54" height="34" rx="4" fill="#226675"/>
+<text x="489" y="290" text-anchor="middle" class="white">5.36</text>
+<rect x="872" y="268" width="54" height="34" rx="4" fill="#226675"/>
+<text x="899" y="290" text-anchor="middle" class="white">5.32</text>
+<rect x="519" y="268" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="546" y="290" text-anchor="middle" class="">0.10</text>
+<rect x="929" y="268" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="956" y="290" text-anchor="middle" class="">0.05</text>
+<rect x="576" y="268" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="603" y="290" text-anchor="middle" class="">0.07</text>
+<rect x="986" y="268" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="1013" y="290" text-anchor="middle" class="">0.03</text>
+<text x="660" y="290" text-anchor="middle" class="small">·</text>
+<text x="1070" y="290" text-anchor="middle" class="small">·</text>
+<text x="717" y="290" text-anchor="middle" class="small">·</text>
+<text x="1127" y="290" text-anchor="middle" class="small">·</text>
+<rect x="18" y="306" width="322" height="36" rx="4" fill="#f4f7f9"/>
+<text x="30" y="329" text-anchor="start" class="">矩形光栅</text>
+<text x="164" y="329" text-anchor="middle" class="">30 / 90</text>
+<text x="241" y="329" text-anchor="middle" class="">20</text>
+<text x="306" y="329" text-anchor="middle" class="">200</text>
+<rect x="348" y="307" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="375" y="329" text-anchor="middle" class="">0.06</text>
+<rect x="758" y="307" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="785" y="329" text-anchor="middle" class="">0.05</text>
+<text x="432" y="329" text-anchor="middle" class="small">·</text>
+<text x="842" y="329" text-anchor="middle" class="small">·</text>
+<text x="489" y="329" text-anchor="middle" class="small">·</text>
+<text x="899" y="329" text-anchor="middle" class="small">·</text>
+<rect x="519" y="307" width="54" height="34" rx="4" fill="#226675"/>
+<text x="546" y="329" text-anchor="middle" class="white">4.18</text>
+<rect x="929" y="307" width="54" height="34" rx="4" fill="#226675"/>
+<text x="956" y="329" text-anchor="middle" class="white">4.53</text>
+<rect x="576" y="307" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="603" y="329" text-anchor="middle" class="">0.31</text>
+<rect x="986" y="307" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="1013" y="329" text-anchor="middle" class="">0.30</text>
+<rect x="633" y="307" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="660" y="329" text-anchor="middle" class="">0.09</text>
+<rect x="1043" y="307" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="1070" y="329" text-anchor="middle" class="">0.09</text>
+<rect x="690" y="307" width="54" height="34" rx="4" fill="#226675"/>
+<text x="717" y="329" text-anchor="middle" class="white">3.07</text>
+<rect x="1100" y="307" width="54" height="34" rx="4" fill="#226675"/>
+<text x="1127" y="329" text-anchor="middle" class="white">3.07</text>
+<text x="30" y="368" text-anchor="start" class="">石英光栅</text>
+<text x="164" y="368" text-anchor="middle" class="">-30 / 90</text>
+<text x="241" y="368" text-anchor="middle" class="">20</text>
+<text x="306" y="368" text-anchor="middle" class="">200</text>
+<rect x="348" y="346" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="375" y="368" text-anchor="middle" class="">0.42</text>
+<rect x="758" y="346" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="785" y="368" text-anchor="middle" class="">0.42</text>
+<rect x="405" y="346" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="432" y="368" text-anchor="middle" class="">0.07</text>
+<rect x="815" y="346" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="842" y="368" text-anchor="middle" class="">0.07</text>
+<text x="489" y="368" text-anchor="middle" class="small">·</text>
+<text x="899" y="368" text-anchor="middle" class="small">·</text>
+<text x="546" y="368" text-anchor="middle" class="small">·</text>
+<text x="956" y="368" text-anchor="middle" class="small">·</text>
+<rect x="576" y="346" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="603" y="368" text-anchor="middle" class="">0.04</text>
+<rect x="986" y="346" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="1013" y="368" text-anchor="middle" class="">0.08</text>
+<text x="660" y="368" text-anchor="middle" class="small">·</text>
+<text x="1070" y="368" text-anchor="middle" class="small">·</text>
+<rect x="690" y="346" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="717" y="368" text-anchor="middle" class="">0.01</text>
+<rect x="1100" y="346" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="1127" y="368" text-anchor="middle" class="">0.02</text>
+<rect x="18" y="384" width="322" height="36" rx="4" fill="#f4f7f9"/>
+<text x="30" y="407" text-anchor="start" class="">石英光栅</text>
+<text x="164" y="407" text-anchor="middle" class="">30 / 90</text>
+<text x="241" y="407" text-anchor="middle" class="">10</text>
+<text x="306" y="407" text-anchor="middle" class="">200</text>
+<rect x="348" y="385" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="375" y="407" text-anchor="middle" class="">0.08</text>
+<rect x="758" y="385" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="785" y="407" text-anchor="middle" class="">0.09</text>
+<rect x="405" y="385" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="432" y="407" text-anchor="middle" class="">0.04</text>
+<rect x="815" y="385" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="842" y="407" text-anchor="middle" class="">0.03</text>
+<text x="489" y="407" text-anchor="middle" class="small">·</text>
+<text x="899" y="407" text-anchor="middle" class="small">·</text>
+<rect x="519" y="385" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="546" y="407" text-anchor="middle" class="">0.09</text>
+<rect x="929" y="385" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="956" y="407" text-anchor="middle" class="">0.08</text>
+<rect x="576" y="385" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="603" y="407" text-anchor="middle" class="">0.06</text>
+<rect x="986" y="385" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="1013" y="407" text-anchor="middle" class="">0.06</text>
+<rect x="633" y="385" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="660" y="407" text-anchor="middle" class="">0.02</text>
+<rect x="1043" y="385" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="1070" y="407" text-anchor="middle" class="">&lt;0.01</text>
+<rect x="690" y="385" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="717" y="407" text-anchor="middle" class="">&lt;0.01</text>
+<rect x="1100" y="385" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="1127" y="407" text-anchor="middle" class="">&lt;0.01</text>
+<text x="30" y="446" text-anchor="start" class="">石英光栅</text>
+<text x="164" y="446" text-anchor="middle" class="">30 / 90</text>
+<text x="241" y="446" text-anchor="middle" class="">20</text>
+<text x="306" y="446" text-anchor="middle" class="">200</text>
+<rect x="348" y="424" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="375" y="446" text-anchor="middle" class="">0.45</text>
+<rect x="758" y="424" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="785" y="446" text-anchor="middle" class="">0.45</text>
+<rect x="405" y="424" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="432" y="446" text-anchor="middle" class="">0.07</text>
+<rect x="815" y="424" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="842" y="446" text-anchor="middle" class="">0.07</text>
+<text x="489" y="446" text-anchor="middle" class="small">·</text>
+<text x="899" y="446" text-anchor="middle" class="small">·</text>
+<text x="546" y="446" text-anchor="middle" class="small">·</text>
+<text x="956" y="446" text-anchor="middle" class="small">·</text>
+<rect x="576" y="424" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="603" y="446" text-anchor="middle" class="">0.05</text>
+<rect x="986" y="424" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="1013" y="446" text-anchor="middle" class="">0.08</text>
+<text x="660" y="446" text-anchor="middle" class="small">·</text>
+<text x="1070" y="446" text-anchor="middle" class="small">·</text>
+<rect x="690" y="424" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="717" y="446" text-anchor="middle" class="">0.01</text>
+<rect x="1100" y="424" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="1127" y="446" text-anchor="middle" class="">0.02</text>
+<rect x="18" y="462" width="322" height="36" rx="4" fill="#f4f7f9"/>
+<text x="30" y="485" text-anchor="start" class="">方柱阵列</text>
+<text x="164" y="485" text-anchor="middle" class="">30 / 37</text>
+<text x="241" y="485" text-anchor="middle" class="">20</text>
+<text x="306" y="485" text-anchor="middle" class="">200</text>
+<rect x="348" y="463" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="375" y="485" text-anchor="middle" class="">0.23</text>
+<rect x="758" y="463" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="785" y="485" text-anchor="middle" class="">0.23</text>
+<rect x="405" y="463" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="432" y="485" text-anchor="middle" class="">0.08</text>
+<rect x="815" y="463" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="842" y="485" text-anchor="middle" class="">0.05</text>
+<rect x="462" y="463" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="489" y="485" text-anchor="middle" class="">0.10</text>
+<rect x="872" y="463" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="899" y="485" text-anchor="middle" class="">0.12</text>
+<text x="546" y="485" text-anchor="middle" class="small">·</text>
+<text x="956" y="485" text-anchor="middle" class="small">·</text>
+<text x="603" y="485" text-anchor="middle" class="small">·</text>
+<text x="1013" y="485" text-anchor="middle" class="small">·</text>
+<text x="660" y="485" text-anchor="middle" class="small">·</text>
+<text x="1070" y="485" text-anchor="middle" class="small">·</text>
+<text x="717" y="485" text-anchor="middle" class="small">·</text>
+<text x="1127" y="485" text-anchor="middle" class="small">·</text>
+<text x="30" y="524" text-anchor="start" class="">方柱阵列</text>
+<text x="164" y="524" text-anchor="middle" class="">30 / 90</text>
+<text x="241" y="524" text-anchor="middle" class="">20</text>
+<text x="306" y="524" text-anchor="middle" class="">200</text>
+<rect x="348" y="502" width="54" height="34" rx="4" fill="#4f9e9a"/>
+<text x="375" y="524" text-anchor="middle" class="">1.71</text>
+<rect x="758" y="502" width="54" height="34" rx="4" fill="#4f9e9a"/>
+<text x="785" y="524" text-anchor="middle" class="">1.71</text>
+<rect x="405" y="502" width="54" height="34" rx="4" fill="#226675"/>
+<text x="432" y="524" text-anchor="middle" class="white">4.84</text>
+<rect x="815" y="502" width="54" height="34" rx="4" fill="#226675"/>
+<text x="842" y="524" text-anchor="middle" class="white">4.84</text>
+<rect x="462" y="502" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="489" y="524" text-anchor="middle" class="">0.18</text>
+<rect x="872" y="502" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="899" y="524" text-anchor="middle" class="">0.18</text>
+<rect x="519" y="502" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="546" y="524" text-anchor="middle" class="">0.31</text>
+<rect x="929" y="502" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="956" y="524" text-anchor="middle" class="">0.06</text>
+<text x="603" y="524" text-anchor="middle" class="small">·</text>
+<text x="1013" y="524" text-anchor="middle" class="small">·</text>
+<text x="660" y="524" text-anchor="middle" class="small">·</text>
+<text x="1070" y="524" text-anchor="middle" class="small">·</text>
+<text x="717" y="524" text-anchor="middle" class="small">·</text>
+<text x="1127" y="524" text-anchor="middle" class="small">·</text>
+<rect x="18" y="540" width="322" height="36" rx="4" fill="#f4f7f9"/>
+<text x="30" y="563" text-anchor="start" class="">阶梯光栅</text>
+<text x="164" y="563" text-anchor="middle" class="">30 / 90</text>
+<text x="241" y="563" text-anchor="middle" class="">10</text>
+<text x="306" y="563" text-anchor="middle" class="">200</text>
+<text x="375" y="563" text-anchor="middle" class="small">·</text>
+<text x="785" y="563" text-anchor="middle" class="small">·</text>
+<text x="432" y="563" text-anchor="middle" class="small">·</text>
+<text x="842" y="563" text-anchor="middle" class="small">·</text>
+<text x="489" y="563" text-anchor="middle" class="small">·</text>
+<text x="899" y="563" text-anchor="middle" class="small">·</text>
+<rect x="519" y="541" width="54" height="34" rx="4" fill="#133c57"/>
+<text x="546" y="563" text-anchor="middle" class="white">17.82</text>
+<rect x="929" y="541" width="54" height="34" rx="4" fill="#133c57"/>
+<text x="956" y="563" text-anchor="middle" class="white">17.73</text>
+<rect x="576" y="541" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="603" y="563" text-anchor="middle" class="">0.01</text>
+<rect x="986" y="541" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="1013" y="563" text-anchor="middle" class="">0.02</text>
+<rect x="633" y="541" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="660" y="563" text-anchor="middle" class="">0.04</text>
+<rect x="1043" y="541" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="1070" y="563" text-anchor="middle" class="">0.04</text>
+<rect x="690" y="541" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="717" y="563" text-anchor="middle" class="">0.02</text>
+<rect x="1100" y="541" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="1127" y="563" text-anchor="middle" class="">0.02</text>
+<text x="30" y="602" text-anchor="start" class="">阶梯光栅</text>
+<text x="164" y="602" text-anchor="middle" class="">30 / 90</text>
+<text x="241" y="602" text-anchor="middle" class="">10</text>
+<text x="306" y="602" text-anchor="middle" class="">1200</text>
+<text x="375" y="602" text-anchor="middle" class="small">·</text>
+<text x="785" y="602" text-anchor="middle" class="small">·</text>
+<text x="432" y="602" text-anchor="middle" class="small">·</text>
+<text x="842" y="602" text-anchor="middle" class="small">·</text>
+<text x="489" y="602" text-anchor="middle" class="small">·</text>
+<text x="899" y="602" text-anchor="middle" class="small">·</text>
+<rect x="519" y="580" width="54" height="34" rx="4" fill="#133c57"/>
+<text x="546" y="602" text-anchor="middle" class="white">17.67</text>
+<rect x="929" y="580" width="54" height="34" rx="4" fill="#133c57"/>
+<text x="956" y="602" text-anchor="middle" class="white">17.74</text>
+<text x="603" y="602" text-anchor="middle" class="small">·</text>
+<text x="1013" y="602" text-anchor="middle" class="small">·</text>
+<text x="660" y="602" text-anchor="middle" class="small">·</text>
+<text x="1070" y="602" text-anchor="middle" class="small">·</text>
+<text x="717" y="602" text-anchor="middle" class="small">·</text>
+<text x="1127" y="602" text-anchor="middle" class="small">·</text>
+<rect x="18" y="618" width="322" height="36" rx="4" fill="#f4f7f9"/>
+<text x="30" y="641" text-anchor="start" class="">阶梯光栅</text>
+<text x="164" y="641" text-anchor="middle" class="">30 / 90</text>
+<text x="241" y="641" text-anchor="middle" class="">20</text>
+<text x="306" y="641" text-anchor="middle" class="">200</text>
+<text x="375" y="641" text-anchor="middle" class="small">·</text>
+<text x="785" y="641" text-anchor="middle" class="small">·</text>
+<text x="432" y="641" text-anchor="middle" class="small">·</text>
+<text x="842" y="641" text-anchor="middle" class="small">·</text>
+<text x="489" y="641" text-anchor="middle" class="small">·</text>
+<text x="899" y="641" text-anchor="middle" class="small">·</text>
+<rect x="519" y="619" width="54" height="34" rx="4" fill="#226675"/>
+<text x="546" y="641" text-anchor="middle" class="white">8.48</text>
+<rect x="929" y="619" width="54" height="34" rx="4" fill="#226675"/>
+<text x="956" y="641" text-anchor="middle" class="white">8.48</text>
+<rect x="576" y="619" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="603" y="641" text-anchor="middle" class="">0.10</text>
+<rect x="986" y="619" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="1013" y="641" text-anchor="middle" class="">0.10</text>
+<rect x="633" y="619" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="660" y="641" text-anchor="middle" class="">0.20</text>
+<rect x="1043" y="619" width="54" height="34" rx="4" fill="#a1dcd3"/>
+<text x="1070" y="641" text-anchor="middle" class="">0.20</text>
+<rect x="690" y="619" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="717" y="641" text-anchor="middle" class="">0.07</text>
+<rect x="1100" y="619" width="54" height="34" rx="4" fill="#e5f5f2"/>
+<text x="1127" y="641" text-anchor="middle" class="">0.07</text>
+<text x="30" y="680" text-anchor="start" class="">阶梯光栅</text>
+<text x="164" y="680" text-anchor="middle" class="">30 / 90</text>
+<text x="241" y="680" text-anchor="middle" class="">20</text>
+<text x="306" y="680" text-anchor="middle" class="">1200</text>
+<text x="375" y="680" text-anchor="middle" class="small">·</text>
+<text x="785" y="680" text-anchor="middle" class="small">·</text>
+<text x="432" y="680" text-anchor="middle" class="small">·</text>
+<text x="842" y="680" text-anchor="middle" class="small">·</text>
+<text x="489" y="680" text-anchor="middle" class="small">·</text>
+<text x="899" y="680" text-anchor="middle" class="small">·</text>
+<rect x="519" y="658" width="54" height="34" rx="4" fill="#226675"/>
+<text x="546" y="680" text-anchor="middle" class="white">8.48</text>
+<rect x="929" y="658" width="54" height="34" rx="4" fill="#226675"/>
+<text x="956" y="680" text-anchor="middle" class="white">8.48</text>
+<text x="603" y="680" text-anchor="middle" class="small">·</text>
+<text x="1013" y="680" text-anchor="middle" class="small">·</text>
+<text x="660" y="680" text-anchor="middle" class="small">·</text>
+<text x="1070" y="680" text-anchor="middle" class="small">·</text>
+<text x="717" y="680" text-anchor="middle" class="small">·</text>
+<text x="1127" y="680" text-anchor="middle" class="small">·</text>
+<rect x="29" y="711" width="1120" height="1" rx="0" fill="#d5e2e8"/>
+<text x="30" y="739" text-anchor="start" class="small">·  表示该波长不在本次 46 个复核点内。全部 168 个抽查点见 comparison.csv。</text>
+<text x="30" y="761" text-anchor="start" class="small">阶梯光栅 600 nm 对吸收层厚度敏感。主表保留原厚度的参考值，另见 cutoff.csv。</text>
+</svg>

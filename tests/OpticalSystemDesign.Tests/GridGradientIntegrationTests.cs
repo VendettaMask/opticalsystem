@@ -13,13 +13,13 @@ public sealed class GridGradientIntegrationTests
         const int n = 6;
         var coefficients = new double[n * n * n * 11];
         for (var i = 0; i < n; i++)
-        for (var j = 0; j < n; j++)
-        for (var k = 0; k < n; k++)
-        {
-            var offset = ((i * n + j) * n + k) * 11;
-            coefficients[offset] = uniform ? 1.5 : 1.4 + .001 * i * j * k - .003 * k * k;
-            if (!uniform) coefficients[offset + 2] = .002 + .001 * j;
-        }
+            for (var j = 0; j < n; j++)
+                for (var k = 0; k < n; k++)
+                {
+                    var offset = ((i * n + j) * n + k) * 11;
+                    coefficients[offset] = uniform ? 1.5 : 1.4 + .001 * i * j * k - .003 * k * k;
+                    if (!uniform) coefficients[offset + 2] = .002 + .001 * j;
+                }
         return new(n, n, n, new(-.5, -.5, 0), new(.2, .2, .2), coefficients);
     }
 
@@ -28,15 +28,15 @@ public sealed class GridGradientIntegrationTests
     {
         var grid = Grid();
         foreach (var wavelength in new[] { 450d, 625d })
-        foreach (var x in new[] { -.5, -.21, 0, .105, .5 })
-        foreach (var y in new[] { -.41, 0, .5 })
-        foreach (var z in new[] { 0d, .03, .5, 1, Math.BitIncrement(1d) })
-        {
-            var point = new Vector3D(x, y, z);
-            Assert.True(grid.TryPropagationSample(point, wavelength, out var volume));
-            Assert.Equal(grid.InterfaceRefractiveIndex(point, wavelength), volume.Index);
-            Assert.Equal(grid.Evaluate(point, wavelength).Gradient, volume.Gradient);
-        }
+            foreach (var x in new[] { -.5, -.21, 0, .105, .5 })
+                foreach (var y in new[] { -.41, 0, .5 })
+                    foreach (var z in new[] { 0d, .03, .5, 1, Math.BitIncrement(1d) })
+                    {
+                        var point = new Vector3D(x, y, z);
+                        Assert.True(grid.TryPropagationSample(point, wavelength, out var volume));
+                        Assert.Equal(grid.InterfaceRefractiveIndex(point, wavelength), volume.Index);
+                        Assert.Equal(grid.Evaluate(point, wavelength).Gradient, volume.Gradient);
+                    }
         foreach (var point in new[] { new Vector3D(-.50001, 0, 0), new(0, .50001, 0), new(0, 0, 1.00001) })
         {
             Assert.False(grid.TryPropagationSample(point, 550, out _));
@@ -54,35 +54,35 @@ public sealed class GridGradientIntegrationTests
         var spacing = new Vector3D(.19, .112, .035);
         var coefficients = new double[nx * ny * nz * 11];
         for (var i = 0; i < nx; i++)
-        for (var j = 0; j < ny; j++)
-        for (var k = 0; k < nz; k++)
-        {
-            var offset = ((i * ny + j) * nz + k) * 11;
-            coefficients[offset] = 1.25 + (i * i * j + 3 * j * k) * .00045;
-            coefficients[offset + 2] = .05 + .001 * i + .002 * j;
-        }
+            for (var j = 0; j < ny; j++)
+                for (var k = 0; k < nz; k++)
+                {
+                    var offset = ((i * ny + j) * nz + k) * 11;
+                    coefficients[offset] = 1.25 + (i * i * j + 3 * j * k) * .00045;
+                    coefficients[offset + 2] = .05 + .001 * i + .002 * j;
+                }
         var grid = new GridGradientIndexProfile(nx, ny, nz, origin, spacing, coefficients);
         foreach (var wave in new[] { 420d, 471, 535, 589, 650, 700, 420 })
-        foreach (var x in new[] { origin.X, -.372, -.12, 0, .23, .61, origin.X + spacing.X * (nx - 1) })
-        foreach (var y in new[] { origin.Y, -.227, -.01, 0, .091, origin.Y + spacing.Y * (ny - 1) })
-        {
-            // At the first axial node the cubic axial interpolant returns
-            // the actual node value. Sum the transverse basis independently.
-            var (sx, bx) = Weights(x, origin.X, spacing.X, nx);
-            var (sy, by) = Weights(y, origin.Y, spacing.Y, ny);
-            var expected = 0d;
-            for (var a = 0; a < 4; a++)
-            for (var b = 0; b < 4; b++)
-            {
-                var at = ((sx + a) * ny + sy + b) * nz * 11;
-                var value = coefficients[at] + Math.Sqrt(coefficients[at + 2] * (wave * wave * 1e-6));
-                expected += bx[a] * by[b] * value;
-            }
-            var point = new Vector3D(x, y, origin.Z);
-            var sample = grid.PropagationSample(point, wave);
-            Assert.Equal(BitConverter.DoubleToInt64Bits(expected), BitConverter.DoubleToInt64Bits(sample.Index));
-            Assert.Equal(grid.Evaluate(point, wave).Gradient, sample.Gradient);
-        }
+            foreach (var x in new[] { origin.X, -.372, -.12, 0, .23, .61, origin.X + spacing.X * (nx - 1) })
+                foreach (var y in new[] { origin.Y, -.227, -.01, 0, .091, origin.Y + spacing.Y * (ny - 1) })
+                {
+                    // At the first axial node the cubic axial interpolant returns
+                    // the actual node value. Sum the transverse basis independently.
+                    var (sx, bx) = Weights(x, origin.X, spacing.X, nx);
+                    var (sy, by) = Weights(y, origin.Y, spacing.Y, ny);
+                    var expected = 0d;
+                    for (var a = 0; a < 4; a++)
+                        for (var b = 0; b < 4; b++)
+                        {
+                            var at = ((sx + a) * ny + sy + b) * nz * 11;
+                            var value = coefficients[at] + Math.Sqrt(coefficients[at + 2] * (wave * wave * 1e-6));
+                            expected += bx[a] * by[b] * value;
+                        }
+                    var point = new Vector3D(x, y, origin.Z);
+                    var sample = grid.PropagationSample(point, wave);
+                    Assert.Equal(BitConverter.DoubleToInt64Bits(expected), BitConverter.DoubleToInt64Bits(sample.Index));
+                    Assert.Equal(grid.Evaluate(point, wave).Gradient, sample.Gradient);
+                }
 
         static (int Start, double[] Weights) Weights(double point, double origin, double step, int count)
         {

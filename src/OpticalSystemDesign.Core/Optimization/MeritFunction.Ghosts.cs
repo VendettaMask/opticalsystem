@@ -36,8 +36,10 @@ public static partial class MeritFunctionCatalog
         }
         return CanonicalType(definition.Type) switch
         {
-            "GPRT" => result.UnpolarizedTransmission, "GPRX" => result.ImageLocalPosition.X,
-            "GPRY" => result.ImageLocalPosition.Y, _ => result.IncidenceDegrees
+            "GPRT" => result.UnpolarizedTransmission,
+            "GPRX" => result.ImageLocalPosition.X,
+            "GPRY" => result.ImageLocalPosition.Y,
+            _ => result.IncidenceDegrees
         };
     }
 }

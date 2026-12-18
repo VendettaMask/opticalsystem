@@ -44,8 +44,12 @@ public sealed class CompactRibbonTests
             var items = new[] { "文件", "设置" }.Select(title =>
                 (TabItem)Invoke("RibbonTab", title, new Border())).ToArray();
             var tabs = new TabControl { ItemsSource = items, SelectedIndex = 0 };
-            var window = new Window { Width = 600, Height = 250,
-                Content = new StackPanel { Children = { MainWindow.BuildRibbonFrame(tabs), reference } } };
+            var window = new Window
+            {
+                Width = 600,
+                Height = 250,
+                Content = new StackPanel { Children = { MainWindow.BuildRibbonFrame(tabs), reference } }
+            };
             try
             {
                 window.Show();

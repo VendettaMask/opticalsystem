@@ -17,6 +17,7 @@ internal sealed partial class NanoFdtd
     private readonly Oscillator[] _poles;
     private readonly NanoDirection _incident;
     private readonly Oblique? _oblique;
+    private readonly bool _modalTransform;
     private readonly Trace[] _traces;
     private const int Stride = 3;
 
@@ -83,6 +84,7 @@ internal sealed partial class NanoFdtd
         _ny = reference ? 1 : grid.Ny;
         _nz = grid.Nz;
         _plane = _nx * _ny;
+        _modalTransform = grid.Nx * grid.Ny > 1;
         _source = grid.Source;
         _front = grid.Front;
         _back = grid.Back;
@@ -116,7 +118,7 @@ internal sealed partial class NanoFdtd
             _decayH[k] = Decay(k + .5);
         }
         _traces = BuildTraces(reference ? [(0, 0)] : grid.Orders);
-        if (s.IncidenceDegrees != 0) _oblique = new Oblique(this, s.AzimuthDegrees);
+        if (s.IncidenceDegrees != 0) _oblique = new Oblique(this, grid, s, cell.Interfaces[0]);
         var poles = new List<Oscillator>();
         if (!reference)
         {

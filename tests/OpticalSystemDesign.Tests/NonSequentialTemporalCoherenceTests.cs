@@ -51,16 +51,22 @@ public sealed class NonSequentialTemporalCoherenceTests(Xunit.Abstractions.ITest
     {
         var doc = Scene(160);
         var source = doc.Objects[0];
-        doc.Replace(source.Id, source with { LocalCoordinateSystem = new(new(0, 0, -2)),
-            Parameters = ((SourceRayParameters)source.Parameters) with { LocalDirection = new(.2, 0, 1) } });
+        doc.Replace(source.Id, source with
+        {
+            LocalCoordinateSystem = new(new(0, 0, -2)),
+            Parameters = ((SourceRayParameters)source.Parameters) with { LocalDirection = new(.2, 0, 1) }
+        });
         var boundary = NonSequentialObjectDefinition.Create(NonSequentialObjectKind.PlaneRectangle) with
         { Parameters = new PlaneRectangleParameters(100, 100, NonSequentialSurfaceBehavior.Refractive, "Air", "BK7") };
         doc.Insert(1, boundary);
         var tracer = new NonSequentialDocumentTracer(); var materials = Optic.CreateBlank().Materials;
         var finite = tracer.Trace(doc, materials, new(MaximumRetainedBranches: 20000));
         var old = doc.Clone();
-        old.Replace(source.Id, old.Objects[0] with { Parameters = ((SourceRayParameters)old.Objects[0].Parameters) with
-            { Physics = ((SourceRayParameters)old.Objects[0].Parameters).Physics! with { CoherenceLengthMillimeters = 0 } } });
+        old.Replace(source.Id, old.Objects[0] with
+        {
+            Parameters = ((SourceRayParameters)old.Objects[0].Parameters) with
+            { Physics = ((SourceRayParameters)old.Objects[0].Parameters).Physics! with { CoherenceLengthMillimeters = 0 } }
+        });
         var monochromatic = tracer.Trace(old, materials, new(MaximumRetainedBranches: 20000));
         Assert.Equal(monochromatic.TotalBranchCount, finite.TotalBranchCount);
         foreach (var (a, b) in monochromatic.Branches.Zip(finite.Branches))
@@ -88,11 +94,14 @@ public sealed class NonSequentialTemporalCoherenceTests(Xunit.Abstractions.ITest
             var doc = Scene(160, rays: 1024); var original = doc.Objects[0];
             doc.ReplaceWavelengths([new("green", 550, 1, true), new("red", 650, 2, false)]);
             var p = new SourceRectangleParameters(1, 2, 3, WavelengthNumber: 0, AnalysisRayCount: 1024)
-                { Physics = ((SourceRayParameters)original.Parameters).Physics! with { UseSobolSampling = sobol } };
-            doc.Replace(original.Id, original with { Kind=NonSequentialObjectKind.SourceRectangle, Parameters=p });
+            { Physics = ((SourceRayParameters)original.Parameters).Physics! with { UseSobolSampling = sobol } };
+            doc.Replace(original.Id, original with { Kind = NonSequentialObjectKind.SourceRectangle, Parameters = p });
             var old = doc.Clone();
-            old.Replace(original.Id, old.Objects[0] with { Parameters=p with
-                { Physics=p.Physics! with { CoherenceLengthMillimeters=0 } } });
+            old.Replace(original.Id, old.Objects[0] with
+            {
+                Parameters = p with
+                { Physics = p.Physics! with { CoherenceLengthMillimeters = 0 } }
+            });
             var tracer = new NonSequentialDocumentTracer(); var materials = Optic.CreateBlank().Materials;
             var finite = tracer.Trace(doc, materials); var central = tracer.Trace(old, materials);
             Assert.Equal(1024, finite.Branches.Count);
@@ -110,8 +119,11 @@ public sealed class NonSequentialTemporalCoherenceTests(Xunit.Abstractions.ITest
     {
         var doc = Scene(.001, 1, 1); var source = doc.Objects[0];
         var origin = new Vector3D(.123, 0, 0); var k = new Vector3D(.3, 0, 1); k /= k.Length;
-        doc.Replace(source.Id, source with { LocalCoordinateSystem = new(origin),
-            Parameters = ((SourceRayParameters)source.Parameters) with { LocalDirection = k } });
+        doc.Replace(source.Id, source with
+        {
+            LocalCoordinateSystem = new(origin),
+            Parameters = ((SourceRayParameters)source.Parameters) with { LocalDirection = k }
+        });
         var materials = Optic.CreateBlank().Materials;
         var trace = new NonSequentialDocumentTracer().Trace(doc, materials);
         var phaseWave = trace.Branches.Single().Segments.Single().IncidentField!.State.PhaseWavelengthNanometers!.Value * 1e-6;
@@ -126,7 +138,7 @@ public sealed class NonSequentialTemporalCoherenceTests(Xunit.Abstractions.ITest
     public void SelectingOneSourceRetainsItsPhaseRealizationFromTheWholeSceneTrace()
     {
         var doc = Scene(160); var first = doc.Objects[0];
-        var second = first with { Id=Guid.NewGuid(), Name="second source" }; doc.Insert(1, second);
+        var second = first with { Id = Guid.NewGuid(), Name = "second source" }; doc.Insert(1, second);
         var tracer = new NonSequentialDocumentTracer(); var materials = Optic.CreateBlank().Materials;
         var all = tracer.Trace(doc, materials, new(MaximumRetainedBranches: 8192));
         var selected = tracer.Trace(doc, materials, new(SourceObjectId: second.Id, MaximumRetainedBranches: 4096));
@@ -167,7 +179,7 @@ public sealed class NonSequentialTemporalCoherenceTests(Xunit.Abstractions.ITest
         Assert.Contains("version 3", Assert.Throws<InvalidDataException>(() => downgraded.OnBranch(branches[0])).Message);
         var incident = branches[0].Segments[0].IncidentField!;
         Assert.Throws<InvalidDataException>(() => NonSequentialFieldValidation.Validate(incident with
-            { State = incident.State with { PhaseWavelengthNanometers = 0 } }));
+        { State = incident.State with { PhaseWavelengthNanometers = 0 } }));
     }
 
     [Theory]
@@ -223,9 +235,18 @@ public sealed class NonSequentialTemporalCoherenceTests(Xunit.Abstractions.ITest
                 var doc = Scene(.0003); var source = doc.Objects[0];
                 doc.ReplaceWavelengths([new("green", 550, 1, true), new("inactive infrared", 900, 0, false)]);
                 var p = (SourceRayParameters)source.Parameters;
-                doc.Replace(source.Id, source with { Parameters = p with { WavelengthNumber=monochromatic ? 1 : 0,
-                    Physics = p.Physics! with { Spectrum = !explicitSpectrum ? null : monochromatic
-                        ? [new(900, 1)] : [new(550, 1), new(900, 0)] } } });
+                doc.Replace(source.Id, source with
+                {
+                    Parameters = p with
+                    {
+                        WavelengthNumber = monochromatic ? 1 : 0,
+                        Physics = p.Physics! with
+                        {
+                            Spectrum = !explicitSpectrum ? null : monochromatic
+                        ? [new(900, 1)] : [new(550, 1), new(900, 0)]
+                        }
+                    }
+                });
                 Assert.Equal(76, NonSequentialFieldBudget.NumericSlots(doc));
                 var trace = new NonSequentialDocumentTracer().Trace(doc, Optic.CreateBlank().Materials);
                 Assert.All(trace.Branches.SelectMany(b => b.Segments), s => Assert.Equal(550, s.WavelengthNanometers));
@@ -287,15 +308,30 @@ public sealed class NonSequentialTemporalCoherenceTests(Xunit.Abstractions.ITest
         Assert.Equal(100000, NonSequentialDocumentTracer.SourceRayCount(doc));
         Assert.Equal(3, result.Detectors.Count); Assert.All(result.Detectors, d => Assert.True(d.TotalPowerWatts > 0));
         Assert.InRange(Math.Abs(result.EnergyBalance.SourcePowerWatts - result.EnergyBalance.AccountedPowerWatts), 0, 1e-9);
-        output.WriteLine(JsonSerializer.Serialize(new { Mode="original settings", result.TotalBranchCount,
-            result.TotalSegmentCount, result.EnergyBalance, Detectors=result.Detectors.Select(d => new { d.DetectorName, d.TotalPowerWatts }) }));
+        output.WriteLine(JsonSerializer.Serialize(new
+        {
+            Mode = "original settings",
+            result.TotalBranchCount,
+            result.TotalSegmentCount,
+            result.EnergyBalance,
+            Detectors = result.Detectors.Select(d => new { d.DetectorName, d.TotalPowerWatts })
+        }));
         doc.TraceSettings = doc.TraceSettings with { CoherentDetection = true };
         var coherent = new NonSequentialDocumentTracer().Trace(doc, Optic.CreateBlank().Materials,
             new(OutputMode: NonSequentialTraceOutputMode.SummaryOnly));
         Assert.All(coherent.Detectors, d => Assert.NotNull(d.CoherentByWavelength));
-        output.WriteLine(JsonSerializer.Serialize(new { Mode="coherent detection enabled", coherent.TotalBranchCount,
-            coherent.TotalSegmentCount, coherent.EnergyBalance,
-            Detectors=coherent.Detectors.Select(d => new { d.DetectorName, d.TotalPowerWatts,
-                CoherentPower=d.CoherentByWavelength!.Values.Sum(w => w.PowerWatts.Sum()) }) }));
+        output.WriteLine(JsonSerializer.Serialize(new
+        {
+            Mode = "coherent detection enabled",
+            coherent.TotalBranchCount,
+            coherent.TotalSegmentCount,
+            coherent.EnergyBalance,
+            Detectors = coherent.Detectors.Select(d => new
+            {
+                d.DetectorName,
+                d.TotalPowerWatts,
+                CoherentPower = d.CoherentByWavelength!.Values.Sum(w => w.PowerWatts.Sum())
+            })
+        }));
     }
 }

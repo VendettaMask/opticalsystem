@@ -75,14 +75,15 @@ internal sealed class NonSequentialTraceControlWindow : Window
     private readonly INonSequentialAnalysisService _service;
     private readonly INonSequentialDocumentService _documentService;
     private readonly Button _pause = new() { Content = "暂停", IsEnabled = false, Name = "nsc-trace-pause" };
-    private readonly ProgressBar _progress = new() { Minimum = 0, Maximum = 100, IsVisible = false, Name = "nsc-trace-progress" };
+    private readonly OperationStatusBar _progress = new("nsc-trace-progress", indicatorOnly: true) { IsVisible = false };
     private readonly DispatcherTimer _progressTimer = new() { Interval = TimeSpan.FromMilliseconds(100) };
     private readonly CheckBox _polarization = new() { Name = "nsc-trace-polarization", Content = "偏振追迹" };
     private readonly CheckBox _coherent = new() { Name = "nsc-trace-coherent", Content = "相干探测" };
     private readonly ComboBox _source = new() { Name = "nsc-trace-source", HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly ComboBox _splitting = new()
     {
-        Name = "nsc-trace-splitting", HorizontalAlignment = HorizontalAlignment.Stretch,
+        Name = "nsc-trace-splitting",
+        HorizontalAlignment = HorizontalAlignment.Stretch,
         ItemsSource = Enum.GetValues<NonSequentialSplittingMode>()
     };
     private readonly CheckBox _saveDatabase = new() { Name = "nsc-trace-save-database", Content = "保存光线数据库" };
@@ -150,14 +151,16 @@ internal sealed class NonSequentialTraceControlWindow : Window
         _fields.Children.Add(Row("分裂模式", _splitting));
         _fields.Children.Add(new WrapPanel
         {
-            ItemSpacing = 20, LineSpacing = 4,
+            ItemSpacing = 20,
+            LineSpacing = 4,
             Children = { _polarization, _coherent }
         });
         _fields.Children.Add(_saveDatabase);
         _fields.Children.Add(_pathGrid);
         var advanced = new Expander
         {
-            Name = "nsc-trace-advanced", ContentTransition = null,
+            Name = "nsc-trace-advanced",
+            ContentTransition = null,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             HorizontalContentAlignment = HorizontalAlignment.Stretch,
             Padding = new Avalonia.Thickness(8),
@@ -179,6 +182,7 @@ internal sealed class NonSequentialTraceControlWindow : Window
         {
             _cancellation?.Cancel();
             _progressTimer.Stop();
+            _progress.Dispose();
         };
         _start.Click += async (_, _) => await RunAsync(NonSequentialTraceCommand.ClearAndTrace);
         _append.Click += async (_, _) => await RunAsync(NonSequentialTraceCommand.TraceOnly);
@@ -195,12 +199,14 @@ internal sealed class NonSequentialTraceControlWindow : Window
         }
         var summary = new ScrollViewer
         {
-            MaxHeight = 100, Content = _status,
+            MaxHeight = 100,
+            Content = _status,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
         };
         var footer = new StackPanel
         {
-            Spacing = 8, Margin = new Avalonia.Thickness(0, 10, 0, 0),
+            Spacing = 8,
+            Margin = new Avalonia.Thickness(0, 10, 0, 0),
             Children = { summary, _progress, commands }
         };
         DockPanel.SetDock(footer, Avalonia.Controls.Dock.Bottom);
@@ -225,6 +231,7 @@ internal sealed class NonSequentialTraceControlWindow : Window
         _append.IsEnabled = idle && database
             && _service.GetCurrentSession() is { HasRayDatabase: true, IsStale: false, TraceConfigurationFingerprint: not null };
         _pause.IsEnabled = _pause.IsVisible = _cancel.IsVisible = _progress.IsVisible = !idle;
+        if (idle) _progress.MarkIdle("");
     }
 
     private async Task BrowseAsync()
@@ -244,7 +251,7 @@ internal sealed class NonSequentialTraceControlWindow : Window
             RefreshControls();
             _status.Text = UiLocalization.Text("正在追迹…");
             ToolTip.SetTip(_status, null);
-            _progress.Value = 0;
+            _progress.Start("", null);
             _progressTimer.Start();
         }
         try
@@ -332,8 +339,7 @@ internal sealed class NonSequentialTraceControlWindow : Window
     {
         if (_service.GetTraceProgress() is not { } progress) return;
         _pause.Content = UiLocalization.Text(progress.IsPaused ? "继续" : "暂停");
-        _progress.Value = progress.TotalSourceRays == 0 ? 0
-            : 100d * progress.LaunchedRays / progress.TotalSourceRays;
+        _progress.ReportProgress(progress.LaunchedRays, progress.TotalSourceRays, "");
         _status.Text = UiLocalization.Text(progress.IsPaused ? "已暂停" : "正在追迹")
             + " · " + string.Format(CultureInfo.CurrentCulture,
                 UiLocalization.Text("射线 {0:N0}/{1:N0} · 分支 {2:N0} · {3:F1} s"),
@@ -479,12 +485,16 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
         _results = new DockPanel { Children = { Dock(top, Avalonia.Controls.Dock.Top), tabs }, IsVisible = false };
         var location = UiLocalization.Preserve(new SelectableTextBlock
         {
-            Text = _files.Folder, TextWrapping = Avalonia.Media.TextWrapping.Wrap
+            Text = _files.Folder,
+            TextWrapping = Avalonia.Media.TextWrapping.Wrap
         });
         _empty = new StackPanel
         {
-            IsVisible = false, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center,
-            MaxWidth = 520, Spacing = 12,
+            IsVisible = false,
+            VerticalAlignment = VerticalAlignment.Center,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            MaxWidth = 520,
+            Spacing = 12,
             Children = { _emptyMessage, new TextBlock { Text = "默认文件夹" }, location }
         };
         if (documentService is not null)
@@ -1074,7 +1084,7 @@ internal sealed partial class NonSequentialDetectorViewerPanel : UserControl, ID
                 CoherenceGroup: (_coherenceGroup.SelectedItem as CoherenceChoice)?.Id,
                 CoherentMode: _coherentMode.SelectedIndex,
                 FieldComponent: (Core.NonSequential.NonSequentialFieldComponent)(_fieldComponent.SelectedItem ?? Core.NonSequential.NonSequentialFieldComponent.X))
-                { VolumeSlice = _slice.IsVisible ? (int)(_slice.Value ?? 0) : 0 };
+            { VolumeSlice = _slice.IsVisible ? (int)(_slice.Value ?? 0) : 0 };
             var view = await Task.Run(
                 () => _service.GetDetectorView(request, cancellationToken),
                 cancellationToken);

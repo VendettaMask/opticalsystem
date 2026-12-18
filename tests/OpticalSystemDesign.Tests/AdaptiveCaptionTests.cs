@@ -124,7 +124,8 @@ public sealed class AdaptiveCaptionTests(Xunit.Abstractions.ITestOutputHelper ou
             ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
             var label = new TextBlock
             {
-                Text = new string('光', 50), FontSize = DisplayTypography.CardTitle,
+                Text = new string('光', 50),
+                FontSize = DisplayTypography.CardTitle,
                 TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis
             };
             var summary = new StackPanel { Margin = new Thickness(16, 8), Children = { label } };

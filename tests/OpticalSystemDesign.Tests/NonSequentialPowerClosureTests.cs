@@ -39,7 +39,7 @@ public sealed class NonSequentialPowerClosureTests
             {
                 LocalCoordinateSystem = new(new(2, -1, 3), RotationYDegrees: 17),
                 Parameters = new DetectorRectangleParameters(20, 20, 61, 72, FrontOnly: false, Absorb: absorb)
-                    { Polar = new(60, 10, reflective) }
+                { Polar = new(60, 10, reflective) }
             };
             var doc = new NonSequentialDocument("cap", [new("green", 550, 1, true)], [cap],
                 traceSettings: new() { UsePolarization = polarized });
@@ -127,7 +127,7 @@ public sealed class NonSequentialPowerClosureTests
             for (var flag = 0; flag < expected.Length; flag++)
             {
                 var detector = NonSequentialObjectDefinition.Create(NonSequentialObjectKind.DetectorRectangle) with
-                    { Parameters = new DetectorRectangleParameters(8, 6, 8, 6) { PolarizationComponent = flag } };
+                { Parameters = new DetectorRectangleParameters(8, 6, 8, 6) { PolarizationComponent = flag } };
                 var doc = new NonSequentialDocument("projection", [new("green", 550, 1, true)], [source, detector],
                     traceSettings: new() { UsePolarization = true, CoherentDetection = false });
                 var trace = new NonSequentialDocumentTracer().Trace(doc, materials);
@@ -180,8 +180,11 @@ public sealed class NonSequentialPowerClosureTests
             for (var step = 0; step < 16; step++)
             {
                 var distance = .00046 / native[0].GetProperty("index").GetDouble() * step / 16;
-                doc.Replace(source.Id, source with { LocalCoordinateSystem = source.LocalCoordinateSystem with
-                    { Origin = source.LocalCoordinateSystem.Origin + k * distance } });
+                doc.Replace(source.Id, source with
+                {
+                    LocalCoordinateSystem = source.LocalCoordinateSystem with
+                    { Origin = source.LocalCoordinateSystem.Origin + k * distance }
+                });
                 var trace = new NonSequentialDocumentTracer().Trace(doc, materials);
                 var segments = Assert.Single(trace.Branches).Segments;
                 Assert.Equal(expected.Count, segments.Count);

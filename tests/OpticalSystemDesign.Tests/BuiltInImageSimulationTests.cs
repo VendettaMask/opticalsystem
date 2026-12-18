@@ -26,12 +26,21 @@ public sealed class BuiltInImageSimulationTests
             {
                 var settings = runtime.MergeAnalysisSettings("Image Simulation", new Dictionary<string, string>
                 {
-                    ["SourceMode"] = "内置图像", ["SourceImage"] = name, ["DisplayAs"] = display,
-                    ["ImageWidth"] = width.ToString(), ["ImageHeight"] = height.ToString(),
+                    ["SourceMode"] = "内置图像",
+                    ["SourceImage"] = name,
+                    ["DisplayAs"] = display,
+                    ["ImageWidth"] = width.ToString(),
+                    ["ImageHeight"] = height.ToString(),
                     ["SourceRotation"] = rotation == 0 ? "无" : $"{rotation}°",
-                    ["FieldHeight"] = "1", ["RelativeIllumination"] = "false", ["AberrationMode"] = "无",
-                    ["PsfGridRows"] = "1", ["PsfGridColumns"] = "1", ["NumRays"] = "8 x 8", ["PsfSize"] = "8 x 8",
-                    ["DistortionGridSize"] = "5", ["DistortionPolynomialDegree"] = "1"
+                    ["FieldHeight"] = "1",
+                    ["RelativeIllumination"] = "false",
+                    ["AberrationMode"] = "无",
+                    ["PsfGridRows"] = "1",
+                    ["PsfGridColumns"] = "1",
+                    ["NumRays"] = "8 x 8",
+                    ["PsfSize"] = "8 x 8",
+                    ["DistortionGridSize"] = "5",
+                    ["DistortionPolynomialDegree"] = "1"
                 });
                 var data = runtime.BuildAnalysisData("Image Simulation", settings);
                 Assert.Equal(AnalysisOutcome.Success, data.Outcome);
@@ -71,10 +80,18 @@ public sealed class BuiltInImageSimulationTests
             var runtime = new WorkbenchRuntime(optic);
             var settings = runtime.MergeAnalysisSettings("Image Simulation", new Dictionary<string, string>
             {
-                ["SourceMode"] = "内置图像", ["SourceImage"] = "彩色测试卡", ["DisplayAs"] = "源位图",
-                ["ImageWidth"] = "8", ["ImageHeight"] = "3", ["FieldHeight"] = "10",
-                ["SourceFlip"] = "水平", ["SourceRotation"] = "90°", ["Oversampling"] = "2 x",
-                ["GuardBand"] = "4", ["AberrationMode"] = "几何的", ["RelativeIllumination"] = "true"
+                ["SourceMode"] = "内置图像",
+                ["SourceImage"] = "彩色测试卡",
+                ["DisplayAs"] = "源位图",
+                ["ImageWidth"] = "8",
+                ["ImageHeight"] = "3",
+                ["FieldHeight"] = "10",
+                ["SourceFlip"] = "水平",
+                ["SourceRotation"] = "90°",
+                ["Oversampling"] = "2 x",
+                ["GuardBand"] = "4",
+                ["AberrationMode"] = "几何的",
+                ["RelativeIllumination"] = "true"
             });
             var data = runtime.BuildAnalysisData("Image Simulation", settings);
             Assert.Equal(AnalysisOutcome.Success, data.Outcome);
@@ -103,8 +120,13 @@ public sealed class BuiltInImageSimulationTests
     {
         var analysis = new ImageSimulationAnalysis(Optic.CreateBlank(), new()
         {
-            DisplayAs = "Source", ImageWidth = width, ImageHeight = height, Padding = 0,
-            Oversampling = oversampling, OutputWidth = outputWidth, OutputHeight = outputHeight
+            DisplayAs = "Source",
+            ImageWidth = width,
+            ImageHeight = height,
+            Padding = 0,
+            Oversampling = oversampling,
+            OutputWidth = outputWidth,
+            OutputHeight = outputHeight
         });
         Assert.Throws<ArgumentOutOfRangeException>(() => analysis.GenerateData());
     }

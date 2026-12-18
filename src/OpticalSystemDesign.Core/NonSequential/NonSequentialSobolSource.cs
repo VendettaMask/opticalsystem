@@ -89,7 +89,7 @@ internal sealed class NonSequentialSobolSource : Random
     private static uint[] BuildChordDirections()
     {
         var v = new uint[32]; v[0] = 1u << 31; v[1] = 1u << 30;
-        for (var i = 2; i < v.Length; i++) v[i] = v[i-2] ^ (v[i-2] >> 2) ^ v[i-1];
+        for (var i = 2; i < v.Length; i++) v[i] = v[i - 2] ^ (v[i - 2] >> 2) ^ v[i - 1];
         return v;
     }
     private static uint[][] BuildDirections()

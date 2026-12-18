@@ -29,7 +29,8 @@ internal sealed class NonSequentialPrismWindow : Window
         var materials = service.GetMaterialNames();
         var material = UiLocalization.Preserve(new ComboBox
         {
-            Name = "nsc-prism-material", ItemsSource = materials,
+            Name = "nsc-prism-material",
+            ItemsSource = materials,
             SelectedItem = materials.FirstOrDefault(m => m.Equals("N-BK7", StringComparison.OrdinalIgnoreCase)),
             ItemTemplate = new FuncDataTemplate<string>((m, _) => UiLocalization.Preserve(new TextBlock { Text = m }))
         });
@@ -73,7 +74,8 @@ internal sealed class NonSequentialPrismWindow : Window
         DockPanel.SetDock(footer, Avalonia.Controls.Dock.Bottom);
         Content = new DockPanel
         {
-            Margin = new Thickness(18, 16), Children = { footer, new ScrollViewer { Content = editor } }
+            Margin = new Thickness(18, 16),
+            Children = { footer, new ScrollViewer { Content = editor } }
         };
     }
 
@@ -136,8 +138,12 @@ internal sealed class NonSequentialPrismEditor : UserControl
                     VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap }
             }
         };
-        var hint = new TextBlock { Text = "原点在底面中心，沿 Y 轴对称拉伸。", TextWrapping = TextWrapping.Wrap,
-            FontSize = DisplayTypography.BodySmall };
+        var hint = new TextBlock
+        {
+            Text = "原点在底面中心，沿 Y 轴对称拉伸。",
+            TextWrapping = TextWrapping.Wrap,
+            FontSize = DisplayTypography.BodySmall
+        };
         hint.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
         _warning.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextError);
         var details = new StackPanel { Spacing = 6, Children = { _measurement, _warning, hint } };
@@ -145,7 +151,8 @@ internal sealed class NonSequentialPrismEditor : UserControl
         DockPanel.SetDock(details, Avalonia.Controls.Dock.Bottom);
         var preview = new Border
         {
-            Padding = new Thickness(12), BorderThickness = new Thickness(1),
+            Padding = new Thickness(12),
+            BorderThickness = new Thickness(1),
             Child = new DockPanel { Children = { header, details, _section } }
         };
         preview.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.SubtleSurface);
@@ -217,8 +224,11 @@ internal sealed class NonSequentialPrismEditor : UserControl
             var profile = p.Profile();
             _preset.SelectedIndex = (p.LeftAngle, p.RightAngle, p.TopWidth) switch
             {
-                (90, 45, 0) or (45, 90, 0) => 0, (90, 30, 0) or (30, 90, 0) => 1,
-                (60, 60, 0) => 2, (45, 45, > 0) => 3, _ => 4
+                (90, 45, 0) or (45, 90, 0) => 0,
+                (90, 30, 0) or (30, 90, 0) => 1,
+                (60, 60, 0) => 2,
+                (45, 45, > 0) => 3,
+                _ => 4
             };
             _flip.IsEnabled = p.LeftAngle != p.RightAngle;
             _section.ShowProfile(p);

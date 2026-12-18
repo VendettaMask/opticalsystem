@@ -111,7 +111,7 @@ public sealed class ParaxialWorkingApertureTests(ITestOutputHelper output)
             // A separate check of the signed propagation law, isolating the
             // catalog coefficient with the independently measured 5 mm axis ray.
             var scaled = Math.Pow(powers.RootElement[0].GetProperty("ratio").GetDouble(), reference.SegmentLength / 5);
-            output.WriteLine(JsonSerializer.Serialize(new {py, actual, expectedRatio, scaled, nativeLength}));
+            output.WriteLine(JsonSerializer.Serialize(new { py, actual, expectedRatio, scaled, nativeLength }));
             Assert.InRange(Math.Abs(scaled - expectedRatio), 0, 1e-10);
             Assert.InRange(Math.Abs(actual - Math.Exp(-4 * Math.PI * k * nativeLength / .00055)), 0, 1e-13);
         }

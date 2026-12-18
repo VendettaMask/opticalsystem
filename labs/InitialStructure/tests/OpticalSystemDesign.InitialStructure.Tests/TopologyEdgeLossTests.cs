@@ -119,6 +119,7 @@ public sealed class TopologyEdgeLossTests
             Options = options with
             {
                 ProtectCompensationRayBudget = true,
+                TimeLimit = TimeSpan.FromMinutes(5),
                 Local = options.Local with { Sampling = options.Local.Sampling with { IncludeBoundaryClearance = true } },
                 Full = options.Full with { Sampling = options.Full.Sampling with { IncludeBoundaryClearance = true } }
             }

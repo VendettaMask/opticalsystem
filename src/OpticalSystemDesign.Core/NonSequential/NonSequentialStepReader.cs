@@ -154,43 +154,43 @@ internal sealed partial class NonSequentialStepReader
         public Vector3D Eval(double t)
         {
             int i = Math.Clamp((int)t, 0, Count - 1);
-            int k=Spans[i];
-            double u=Knots[k]+(t-i)*(Knots[k+1]-Knots[k]);
-            Span<Vector3D> p=stackalloc Vector3D[4];
-            Span<double> w=stackalloc double[4];
-            for (int j=0;j<=Degree;j++)
+            int k = Spans[i];
+            double u = Knots[k] + (t - i) * (Knots[k + 1] - Knots[k]);
+            Span<Vector3D> p = stackalloc Vector3D[4];
+            Span<double> w = stackalloc double[4];
+            for (int j = 0; j <= Degree; j++)
             {
-                int index=k-Degree+j;
-                w[j]=W[index]; p[j]=w[j]*P[index];
+                int index = k - Degree + j;
+                w[j] = W[index]; p[j] = w[j] * P[index];
             }
-            for (int r=1;r<=Degree;r++)
-            for (int j=Degree;j>=r;j--)
-            {
-                int index=k-Degree+j;
-                double a=(u-Knots[index])/(Knots[k+j-r+1]-Knots[index]);
-                p[j]=(1-a)*p[j-1]+a*p[j]; w[j]=(1-a)*w[j-1]+a*w[j];
-            }
-            return p[Degree]/w[Degree];
+            for (int r = 1; r <= Degree; r++)
+                for (int j = Degree; j >= r; j--)
+                {
+                    int index = k - Degree + j;
+                    double a = (u - Knots[index]) / (Knots[k + j - r + 1] - Knots[index]);
+                    p[j] = (1 - a) * p[j - 1] + a * p[j]; w[j] = (1 - a) * w[j - 1] + a * w[j];
+                }
+            return p[Degree] / w[Degree];
         }
     }
     private Spline ReadSpline(Node controls, double degree, Node mult, Node knots, Node? weights)
     {
         if (degree is not (2 or 3) || knots.Args.Length is < 2 or > 256 ||
             mult.Args.Length != knots.Args.Length) throw Invalid();
-        var expanded=new List<double>();
-        var spans=new List<int>();
+        var expanded = new List<double>();
+        var spans = new List<int>();
         for (int i = 0; i < knots.Args.Length; i++)
         {
-            double m=mult[i].Value;
-            if (!double.IsInteger(m) || m<1 || (i == 0 || i == knots.Args.Length - 1 ? m!=degree+1 : m>degree) ||
-                i > 0 && knots[i].Value <= knots[i-1].Value) throw Invalid();
-            if (i>0) spans.Add(expanded.Count-1);
-            expanded.AddRange(Enumerable.Repeat(knots[i].Value,(int)m));
+            double m = mult[i].Value;
+            if (!double.IsInteger(m) || m < 1 || (i == 0 || i == knots.Args.Length - 1 ? m != degree + 1 : m > degree) ||
+                i > 0 && knots[i].Value <= knots[i - 1].Value) throw Invalid();
+            if (i > 0) spans.Add(expanded.Count - 1);
+            expanded.AddRange(Enumerable.Repeat(knots[i].Value, (int)m));
         }
         if (expanded.Count != controls.Args.Length + degree + 1) throw Invalid();
         var p = controls.Args.Select(r => Point(r)).ToArray();
         var w = weights?.Args.Select(x => x.Value).ToArray() ?? Enumerable.Repeat(1d, p.Length).ToArray();
         if (w.Length != p.Length || w.Any(v => v <= 0)) throw Invalid();
-        return new(p, w, (int)degree,expanded.ToArray(),spans.ToArray());
+        return new(p, w, (int)degree, expanded.ToArray(), spans.ToArray());
     }
 }

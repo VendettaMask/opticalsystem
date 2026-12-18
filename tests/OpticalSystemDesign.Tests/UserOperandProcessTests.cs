@@ -9,16 +9,16 @@ public sealed class UserOperandProcessTests
     [Fact]
     public void MissingOrInvalidLocalProgramsBecomeMeritFailuresInsteadOfEscapingTheEvaluator()
     {
-        var path=Path.Combine(Path.GetTempPath(),$"invalid-operand-{Guid.NewGuid():N}.exe");
-        File.WriteAllText(path,"not an executable");
+        var path = Path.Combine(Path.GetTempPath(), $"invalid-operand-{Guid.NewGuid():N}.exe");
+        File.WriteAllText(path, "not an executable");
         try
         {
-            var runtime=new WorkbenchRuntime(Optic.CreateCookeTriplet());runtime.BindUserOperandProgram(UserOperandProgramBinding.Create(3,path));
-            Assert.NotEmpty(MeritFunctionCatalog.EvaluateAll(runtime.CreateMeritConfigurationContext(),[Row(0)])[0].Error);
+            var runtime = new WorkbenchRuntime(Optic.CreateCookeTriplet()); runtime.BindUserOperandProgram(UserOperandProgramBinding.Create(3, path));
+            Assert.NotEmpty(MeritFunctionCatalog.EvaluateAll(runtime.CreateMeritConfigurationContext(), [Row(0)])[0].Error);
             File.Delete(path);
-            Assert.NotEmpty(MeritFunctionCatalog.EvaluateAll(runtime.CreateMeritConfigurationContext(),[Row(0)])[0].Error);
+            Assert.NotEmpty(MeritFunctionCatalog.EvaluateAll(runtime.CreateMeritConfigurationContext(), [Row(0)])[0].Error);
         }
-        finally{File.Delete(path);}
+        finally { File.Delete(path); }
     }
     internal static UserOperandProgramBinding Program(string mode = "query")
     {

@@ -17,7 +17,7 @@ public sealed partial class CameraImagingWindow
     private readonly ToggleButton _stageOverview = new() { Name = "camera-stage-overview", Content = "阶段总览" };
     private readonly ComboBox _comparisonSelector = Choice("camera-comparison-selector", "并排对照", "固定结果 A", "当前结果 B", "显示 RGB 绝对差 ×4");
     private readonly ComboBox _viewSelector = new() { Name = "camera-view-selector", HorizontalAlignment = HorizontalAlignment.Stretch };
-    private readonly ProgressBar _activity = new() { Width = 70, Height = 3, IsIndeterminate = true };
+    private readonly OperationStatusBar _activity = new(null, indicatorOnly: true) { Width = 70, IsVisible = false };
     private Control? _fileActionsContent;
     internal Control FileActionsContent => _fileActionsContent!;
     private double _popupFontSize = DisplayTypography.Body;

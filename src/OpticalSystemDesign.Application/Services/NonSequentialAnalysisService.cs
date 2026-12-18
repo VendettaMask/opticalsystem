@@ -399,7 +399,8 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                         passCount,
                         false,
                         warnings,
-                        ToBsdfStatistics(result.BsdfStatistics)) { DeclaredPowerGainWatts = energy.DeclaredPowerGainWatts };
+                        ToBsdfStatistics(result.BsdfStatistics))
+                    { DeclaredPowerGainWatts = energy.DeclaredPowerGainWatts };
                     stream?.Flush(true);
                 }
                 var published = false;
@@ -715,7 +716,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             request.DataType is not (NonSequentialDetectorDataType.PixelPower or NonSequentialDetectorDataType.HitCount)))
             throw new ArgumentException("体素探测器仅支持位置空间的功率和命中数。");
         var detector = volume is null ? (CoreDetectorRectangleParameters)detectorObject.Parameters
-            : new CoreDetectorRectangleParameters(2*volume.HalfWidthX,2*volume.HalfWidthY,volume.PixelsX,volume.PixelsY);
+            : new CoreDetectorRectangleParameters(2 * volume.HalfWidthX, 2 * volume.HalfWidthY, volume.PixelsX, volume.PixelsY);
         if (detector.Polar is not null) request = request with { Space = NonSequentialDetectorSpace.Angle };
         if (request.Space == NonSequentialDetectorSpace.Position && request.DataType == NonSequentialDetectorDataType.RadiantIntensity)
             throw new ArgumentException("位置空间不能显示辐射强度；请选择像素功率、辐照度或命中数。", nameof(request));
@@ -731,8 +732,11 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         // rows retain their identities but use the accumulator's canonical bin.
         var dataRequest = request;
         if (detector.PsfWavelengthNumber > 0 && request.WavelengthNumber > 0 && request.WavelengthNumber <= document.Wavelengths.Count)
-            dataRequest = request with { WavelengthNumber = new NonSequentialWavelengthIndex(document.Wavelengths)
-                .FindNumber(document.Wavelengths[request.WavelengthNumber - 1].Nanometers) };
+            dataRequest = request with
+            {
+                WavelengthNumber = new NonSequentialWavelengthIndex(document.Wavelengths)
+                .FindNumber(document.Wavelengths[request.WavelengthNumber - 1].Nanometers)
+            };
         NonSequentialFieldView? fieldView = null;
         double[] values;
         if (request.DataType is NonSequentialDetectorDataType.FieldReal or NonSequentialDetectorDataType.FieldImaginary
@@ -881,7 +885,8 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         if (!reader.Header.SceneHash.Equals(sceneHash, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("光线数据库与当前场景或材料不一致，请重新追迹后查看探测器结果。");
         var key = DatabaseCacheKey.Create(path, filterText, sceneHash, stream.Length, reader.Header, reader.BranchCount)
-            with { ModifiedUtcTicks = File.GetLastWriteTimeUtc(stream.SafeFileHandle).Ticks, SummaryIdentity = reader.SummaryIdentity };
+            with
+        { ModifiedUtcTicks = File.GetLastWriteTimeUtc(stream.SafeFileHandle).Ticks, SummaryIdentity = reader.SummaryIdentity };
         long generation;
         lock (_cacheGate)
         {

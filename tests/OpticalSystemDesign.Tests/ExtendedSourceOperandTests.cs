@@ -77,8 +77,14 @@ public sealed class ExtendedSourceOperandTests
         await File.WriteAllTextAsync(ima, "2\n13\n57\n");
         try
         {
-            var settings = new Dictionary<string, string> { ["SourceFile"] = ima, ["FieldSize"] = ".1",
-                ["NumRays"] = "1000", ["SourceSampling"] = "1", ["Reference"] = "vertex" };
+            var settings = new Dictionary<string, string>
+            {
+                ["SourceFile"] = ima,
+                ["FieldSize"] = ".1",
+                ["NumRays"] = "1000",
+                ["SourceSampling"] = "1",
+                ["Reference"] = "vertex"
+            };
             app.Analyses.SaveMeritAnalysisSettings("Extended Source Encircled Energy", settings);
             Assert.False(Assert.Single(app.Optimization.GetMeritFunction()).CompatibilityOnly);
             var revision = app.Events.Revision;

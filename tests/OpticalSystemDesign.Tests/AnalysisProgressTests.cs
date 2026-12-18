@@ -7,8 +7,8 @@ using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
@@ -36,9 +36,9 @@ public sealed class AnalysisProgressTests
         if (key == "Huygens PSF") { settings["PupilSampling"] = "16 x 16"; settings["ImageSampling"] = "32 x 32"; }
         if (key == "Image Simulation")
         {
-            settings["ImageWidth"]="16"; settings["ImageHeight"]="16"; settings["NumRays"]="8 x 8";
-            settings["PsfSize"]="8 x 8"; settings["PsfGridRows"]="1"; settings["PsfGridColumns"]="1";
-            settings["EigenPsfComponents"]="1"; settings["FieldHeight"]="1"; settings["AberrationMode"]="几何的";
+            settings["ImageWidth"] = "16"; settings["ImageHeight"] = "16"; settings["NumRays"] = "8 x 8";
+            settings["PsfSize"] = "8 x 8"; settings["PsfGridRows"] = "1"; settings["PsfGridColumns"] = "1";
+            settings["EigenPsfComponents"] = "1"; settings["FieldHeight"] = "1"; settings["AberrationMode"] = "几何的";
         }
         var request = new AnalysisRequestDto(Guid.NewGuid(), 1, key, settings);
         var updates = new List<AnalysisProgressDto>();
@@ -109,21 +109,21 @@ public sealed class AnalysisProgressTests
                 Assert.False(progress.IsIndeterminate); Assert.Equal(1, progress.Value); Assert.Equal(4, progress.Maximum);
                 var message = overlay.GetVisualDescendants().OfType<TextBlock>().Single(b => b.Name == "AnalysisProgressMessage");
                 Assert.Contains("25%", message.Text);
-                foreach(var (stage,label) in new[] {
+                foreach (var (stage, label) in new[] {
                     (AnalysisComputationStage.Illumination,"正在积分照度…"),
                     (AnalysisComputationStage.PointSpreadFunctions,"正在计算点扩散函数…"),
                     (AnalysisComputationStage.Convolution,"正在合成图像…"),
                     (AnalysisComputationStage.Distortion,"正在映射探测器…") })
                 {
-                    service.Progress.Report(new(stage,2,4));
-                    await Dispatcher.UIThread.InvokeAsync(()=>{}); await Task.Delay(150); Tick(window);
-                    Assert.StartsWith(UiLocalization.Text(label),message.Text);
-                    Assert.Contains("50%",message.Text);
-                    var phaseCapture=Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_PROGRESS_CAPTURE_DIR");
-                    if(phaseCapture is not null)
+                    service.Progress.Report(new(stage, 2, 4));
+                    await Dispatcher.UIThread.InvokeAsync(() => { }); await Task.Delay(150); Tick(window);
+                    Assert.StartsWith(UiLocalization.Text(label), message.Text);
+                    Assert.Contains("50%", message.Text);
+                    var phaseCapture = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_PROGRESS_CAPTURE_DIR");
+                    if (phaseCapture is not null)
                     {
-                        Directory.CreateDirectory(phaseCapture); using var frame=window.CaptureRenderedFrame();
-                        Assert.NotNull(frame);frame.Save(Path.Combine(phaseCapture,$"{theme}-{language}-{width}-{stage}.png"),PngBitmapEncoderOptions.Default);
+                        Directory.CreateDirectory(phaseCapture); using var frame = window.CaptureRenderedFrame();
+                        Assert.NotNull(frame); frame.Save(Path.Combine(phaseCapture, $"{theme}-{language}-{width}-{stage}.png"), PngBitmapEncoderOptions.Default);
                     }
                 }
                 var cancel = overlay.GetVisualDescendants().OfType<Button>().Single();

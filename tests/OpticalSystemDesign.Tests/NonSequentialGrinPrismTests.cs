@@ -9,8 +9,8 @@ using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core;
-using OpticalSystemDesign.Core.Interactions;
 using OpticalSystemDesign.Core.FileIO;
+using OpticalSystemDesign.Core.Interactions;
 using OpticalSystemDesign.Core.NonSequential;
 using OpticalSystemDesign.Core.Rays;
 using OpticalSystemDesign.Core.Raytrace;
@@ -107,8 +107,13 @@ public sealed class NonSequentialGrinPrismTests
                 if (Environment.GetEnvironmentVariable("OPTICAL_NSC_GRIN_PRISM_EVIDENCE") is { } folder)
                 {
                     Directory.CreateDirectory(folder);
-                    var model = new OpticSceneControl { ViewMode = OpticSceneViewMode.ThreeDimensional,
-                        RenderMode = OpticSceneRenderMode.Transparent, FitObjectBounds = true, ShowRays = true };
+                    var model = new OpticSceneControl
+                    {
+                        ViewMode = OpticSceneViewMode.ThreeDimensional,
+                        RenderMode = OpticSceneRenderMode.Transparent,
+                        FitObjectBounds = true,
+                        ShowRays = true
+                    };
                     var display = new Window { Width = 1000, Height = 750, Content = model };
                     try
                     {

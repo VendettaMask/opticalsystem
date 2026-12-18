@@ -39,6 +39,7 @@ static partial class ObliqueCheck
     public static void Run(MicroOpticsExamples.Model[] models, string mode)
     {
         if (mode == "planar") { WritePlanar(Cases(models)); return; }
+        if (mode == "recheck") { CompareAngles(Cases(models).ToArray(), false, matched: true); return; }
         if (mode == "polarization") { CheckPolarizations(Cases(models).ToArray()); return; }
         if (mode is "compare" or "preview") { CompareAngles(Cases(models).ToArray(), mode == "preview"); return; }
         bool controls = mode.StartsWith("long-", StringComparison.Ordinal);

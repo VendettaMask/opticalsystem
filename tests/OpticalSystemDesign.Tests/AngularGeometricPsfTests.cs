@@ -77,42 +77,49 @@ public sealed class AngularGeometricPsfTests
             Assert.True(optic.ImageSpaceAfocal);
             var grid = ImageSimulationEngine.RenderPsfGrid(optic, new()
             {
-                ImageWidth = 640, ImageHeight = 480, Padding = 0, NumRays = sampling, PsfSize = 32,
-                FieldHeight = fullField, AberrationMode = "Geometric", UsePolarization = polarized,
-                WavelengthsMicrometers = [.55], UseRelativeIllumination = false
+                ImageWidth = 640,
+                ImageHeight = 480,
+                Padding = 0,
+                NumRays = sampling,
+                PsfSize = 32,
+                FieldHeight = fullField,
+                AberrationMode = "Geometric",
+                UsePolarization = polarized,
+                WavelengthsMicrometers = [.55],
+                UseRelativeIllumination = false
             });
             var span = fullField * Math.PI / 180;
             var tangent = Math.Tan(.5 * span / 480);
             var pitch = 2 * tangent / Math.Sqrt(1 + 2 * tangent * tangent);
             for (int row = 0; row < 3; row++)
-            for (int column = 0; column < 3; column++)
-            {
-                double fx = (column - 1) * span * 640 / 960;
-                double fy = (1 - row) * span / 2;
-                int Offset(double angle, double u) =>
-                    (int)Math.Round((Math.Atan(Math.Tan(angle) - .5 * u / focalLength) - angle) / pitch);
-                var counts = new int[32, 32];
-                int side = 2 * sampling;
-                for (int i = 0; i < side; i++)
-                for (int j = 0; j < side; j++)
+                for (int column = 0; column < 3; column++)
                 {
-                    var x = 2.0 * i / (side - 1) - 1;
-                    var y = 2.0 * j / (side - 1) - 1;
-                    if (x * x + y * y <= 1)
-                        counts[15 - Offset(fy, y), 16 + Offset(fx, x)]++;
+                    double fx = (column - 1) * span * 640 / 960;
+                    double fy = (1 - row) * span / 2;
+                    int Offset(double angle, double u) =>
+                        (int)Math.Round((Math.Atan(Math.Tan(angle) - .5 * u / focalLength) - angle) / pitch);
+                    var counts = new int[32, 32];
+                    int side = 2 * sampling;
+                    for (int i = 0; i < side; i++)
+                        for (int j = 0; j < side; j++)
+                        {
+                            var x = 2.0 * i / (side - 1) - 1;
+                            var y = 2.0 * j / (side - 1) - 1;
+                            if (x * x + y * y <= 1)
+                                counts[15 - Offset(fy, y), 16 + Offset(fx, x)]++;
+                        }
+                    double actualPeak = 0;
+                    int left = (2 * column + 1) * 213 / 2 - 16, top = 65 + 160 * row;
+                    for (int y = 0; y < 32; y++)
+                        for (int x = 0; x < 32; x++)
+                            actualPeak = Math.Max(actualPeak, grid[0, top + y, left + x]);
+                    Assert.True(actualPeak > 0);
+                    if (!polarized) Assert.Equal(1, actualPeak, 10);
+                    var maximum = counts.Cast<int>().Max();
+                    for (int y = 0; y < 32; y++)
+                        for (int x = 0; x < 32; x++)
+                            Assert.Equal((double)counts[y, x] / maximum, grid[0, top + y, left + x] / actualPeak, 10);
                 }
-                double actualPeak = 0;
-                int left = (2 * column + 1) * 213 / 2 - 16, top = 65 + 160 * row;
-                for (int y = 0; y < 32; y++)
-                for (int x = 0; x < 32; x++)
-                    actualPeak = Math.Max(actualPeak, grid[0, top + y, left + x]);
-                Assert.True(actualPeak > 0);
-                if (!polarized) Assert.Equal(1, actualPeak, 10);
-                var maximum = counts.Cast<int>().Max();
-                for (int y = 0; y < 32; y++)
-                for (int x = 0; x < 32; x++)
-                    Assert.Equal((double)counts[y, x] / maximum, grid[0, top + y, left + x] / actualPeak, 10);
-            }
         }
         finally { File.Delete(path); }
     }

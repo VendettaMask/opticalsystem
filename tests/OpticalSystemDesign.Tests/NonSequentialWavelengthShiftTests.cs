@@ -64,15 +64,18 @@ public sealed class NonSequentialWavelengthShiftTests
         var path = MakeFixture(files, Table + "\n" + Table);
         var raw = File.ReadAllText(path).Replace("0 1 1\r\n  NSCS 7 1", $"0 1 {(int)mode}\r\n  NSCS 7 1");
         var import = ZemaxNonSequentialReader.Parse(raw, assetDirectory: Path.GetDirectoryName(path));
-        Assert.True(import.CanApply, string.Join('\n',import.Diagnostics));
+        Assert.True(import.CanApply, string.Join('\n', import.Diagnostics));
         var doc = import.Document!;
         var source = doc.Objects[0];
         var parameters = Assert.IsType<SourceEllipseParameters>(source.Parameters);
         Assert.Equal(mode, parameters.Physics!.BulkScatterMode);
         doc.Replace(source.Id, source with { Parameters = parameters with { AnalysisRayCount = 512 } });
         var volume = doc.Objects[1];
-        doc.Replace(volume.Id, volume with { Parameters = volume.Parameters with
-            { BulkScatter = volume.Parameters.BulkScatter! with { MeanFreePathMillimeters = .15, ConeHalfAngleDegrees = 0 } } });
+        doc.Replace(volume.Id, volume with
+        {
+            Parameters = volume.Parameters with
+            { BulkScatter = volume.Parameters.BulkScatter! with { MeanFreePathMillimeters = .15, ConeHalfAngleDegrees = 0 } }
+        });
         var result = new NonSequentialDocumentTracer().Trace(doc, Optic.CreateBlank().Materials, new(MaximumRetainedBranches: 10000));
         var hits = result.Branches.Where(b => b.TerminationReason == NonSequentialTerminationReason.DetectorHit).ToArray();
         Assert.Equal(512, hits.Length);
@@ -100,7 +103,7 @@ public sealed class NonSequentialWavelengthShiftTests
     public void UnverifiedCoatingNeverBecomesBareGlass(string from, string to)
     {
         using var files = new CameraSensorFileTests.TemporaryFiles();
-        Assert.False(ZemaxNonSequentialReader.Read(MakeFixture(files,Table.Replace(from,to))).CanApply);
+        Assert.False(ZemaxNonSequentialReader.Read(MakeFixture(files, Table.Replace(from, to))).CanApply);
     }
 
     [Fact]
@@ -112,7 +115,7 @@ public sealed class NonSequentialWavelengthShiftTests
             using var files = new CameraSensorFileTests.TemporaryFiles();
             using var app = WorkbenchApplication.Create();
             app.Modes.SwitchTo(Dto.OpticalWorkbenchMode.NonSequential);
-            using var editor = new NonSequentialObjectEditorPanel(app.NonSequential,app.Events);
+            using var editor = new NonSequentialObjectEditorPanel(app.NonSequential, app.Events);
             var window = new Window { Width = 1400, Height = 1500, Content = editor };
             try
             {
@@ -122,41 +125,41 @@ public sealed class NonSequentialWavelengthShiftTests
                 var rows = app.NonSequential.GetDocument().Objects;
                 Assert.NotNull(rows[1].Parameters.BulkScatter?.WavelengthShift);
                 Select(rows[1].Id);
-                Assert.Equal("2",Field("shiftTo").Text);
+                Assert.Equal("2", Field("shiftTo").Text);
                 Field("bulkMeanPath").Text = "0.75";
                 Apply();
-                Assert.Equal(.75,app.NonSequential.GetDocument().Objects[1].Parameters.BulkScatter!.MeanFreePathMillimeters);
+                Assert.Equal(.75, app.NonSequential.GetDocument().Objects[1].Parameters.BulkScatter!.MeanFreePathMillimeters);
                 Assert.True(app.Documents.Undo());
-                Assert.Equal(.5,app.NonSequential.GetDocument().Objects[1].Parameters.BulkScatter!.MeanFreePathMillimeters);
+                Assert.Equal(.5, app.NonSequential.GetDocument().Objects[1].Parameters.BulkScatter!.MeanFreePathMillimeters);
                 Assert.True(app.Documents.Redo());
                 Select(rows[2].Id);
                 Field("tableT0").Text = "0.2";
                 Apply();
                 var saved = files.Path("converted.staropt");
                 await app.Documents.SaveAsync(saved);
-                NonSequentialGaussianScatteringTests.RejectDowngrade(saved,83);
+                NonSequentialGaussianScatteringTests.RejectDowngrade(saved, 83);
                 await app.Documents.OpenAsync(saved);
                 var reopened = app.NonSequential.GetDocument().Objects;
-                Assert.Equal(NonSequentialBulkScatterMode.Once,((Dto.SourceParameters)reopened[0].Parameters).Physics!.BulkScatterMode);
+                Assert.Equal(NonSequentialBulkScatterMode.Once, ((Dto.SourceParameters)reopened[0].Parameters).Physics!.BulkScatterMode);
                 var scatter = reopened[1].Parameters.BulkScatter!;
-                Assert.Equal(.75,scatter.MeanFreePathMillimeters);
-                Assert.Equal(new NonSequentialWavelengthShift(1,2,1),scatter.WavelengthShift);
+                Assert.Equal(.75, scatter.MeanFreePathMillimeters);
+                Assert.Equal(new NonSequentialWavelengthShift(1, 2, 1), scatter.WavelengthShift);
                 var coating = ((Dto.BoxParameters)reopened[2].Parameters).SpectralCoating!;
-                Assert.Equal(.2,coating.Samples[0].Transmittance);
-                Assert.Equal(1,coating.Samples[1].Transmittance);
+                Assert.Equal(.2, coating.Samples[0].Transmittance);
+                Assert.Equal(1, coating.Samples[1].Transmittance);
                 var scene = await app.Visualization.BuildSceneAsync(Dto.SceneDimension.ThreeDimensional);
-                Assert.Equal(5,scene.ThreeDimensional!.Surfaces.Count);
+                Assert.Equal(5, scene.ThreeDimensional!.Surfaces.Count);
             }
             finally { window.Close(); }
-            void Tick(){Dispatcher.UIThread.RunJobs();window.UpdateLayout();AvaloniaHeadlessPlatform.ForceRenderTimerTick();}
-            void Select(Guid id){editor.SelectObjects([id]);Tick();foreach(var e in editor.OpenPropertyControls().OfType<Expander>())e.IsExpanded=true;Tick();}
+            void Tick() { Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+            void Select(Guid id) { editor.SelectObjects([id]); Tick(); foreach (var e in editor.OpenPropertyControls().OfType<Expander>()) e.IsExpanded = true; Tick(); }
             TextBox Field(string key)
             {
                 var fields = editor.OpenPropertyControls().OfType<TextBox>().ToArray();
-                Assert.True(fields.Any(c=>c.Name=="nsc-field-"+key), key + " missing from " + string.Join(", ",fields.Select(c=>c.Name)));
-                return fields.Single(c=>c.Name=="nsc-field-"+key);
+                Assert.True(fields.Any(c => c.Name == "nsc-field-" + key), key + " missing from " + string.Join(", ", fields.Select(c => c.Name)));
+                return fields.Single(c => c.Name == "nsc-field-" + key);
             }
-            void Apply(){editor.OpenPropertyControls().OfType<Button>().Single(c=>c.Name=="nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Tick();}
-        },CancellationToken.None);
+            void Apply() { editor.OpenPropertyControls().OfType<Button>().Single(c => c.Name == "nsc-apply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(); }
+        }, CancellationToken.None);
     }
 }

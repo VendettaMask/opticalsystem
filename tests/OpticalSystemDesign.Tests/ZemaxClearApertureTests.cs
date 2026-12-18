@@ -116,7 +116,7 @@ public sealed class ZemaxClearApertureTests
     {
         var optic = (await new ZemaxZmxImporter().ImportConfigurationSetFileAsync(
             Path.Combine(AppContext.BaseDirectory, "Fixtures", "biocular", "Unobscured Gregorian.zmx"))).Configurations[0];
-        var aperture = Assert.IsType<OffsetRadialAperture>(optic.SurfaceGroup.Items[3].PhysicalAperture);
+        var aperture = Assert.IsType<OffsetRadialAperture>(optic.SurfaceGroup.Items[4].PhysicalAperture);
         Assert.Equal(55, aperture.OuterRadius); Assert.Equal(-100, aperture.OffsetY);
         var wave = optic.Wavelengths.First(w => w.IsPrimary);
         var bundle = optic.SequentialRayTracer.RayGenerator.GenerateGeneric(0, 0, 0, 0, wave.Micrometers, optic.RayAimingEnabled);

@@ -1,9 +1,9 @@
+using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core.Analysis;
 using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.Services;
-using OpticalSystemDesign.Application.Services;
-using AnalysisOutcome = OpticalSystemDesign.Application.Contracts.AnalysisOutcome;
 using Xunit.Abstractions;
+using AnalysisOutcome = OpticalSystemDesign.Application.Contracts.AnalysisOutcome;
 
 namespace OpticalSystemDesign.Tests;
 
@@ -12,11 +12,11 @@ public sealed class ImageSimulationFullPsfTests(ITestOutputHelper log)
     [Fact]
     public void ImageSettingsDoNotExposeTheRetiredLowRankApproximation()
     {
-        using var app=OpticalSystemDesign.Application.Services.WorkbenchApplication.Create("blank");
-        Assert.DoesNotContain(app.Analyses.GetParameters("Image Simulation"),p=>p.Key=="EigenPsfComponents");
+        using var app = OpticalSystemDesign.Application.Services.WorkbenchApplication.Create("blank");
+        Assert.DoesNotContain(app.Analyses.GetParameters("Image Simulation"), p => p.Key == "EigenPsfComponents");
         // A saved legacy field is accepted on intake; formal synthesis does not
         // use it to discard any of the physically sampled kernels.
-        Assert.NotNull(app.Analyses.MergeSettings("Image Simulation",new Dictionary<string,string>{{"EigenPsfComponents","3"}}));
+        Assert.NotNull(app.Analyses.MergeSettings("Image Simulation", new Dictionary<string, string> { { "EigenPsfComponents", "3" } }));
     }
 
     [Theory]
@@ -66,44 +66,44 @@ public sealed class ImageSimulationFullPsfTests(ITestOutputHelper log)
         var random = new Random(61);
         var source = new double[h, w];
         for (int y = 0; y < h; y++)
-        for (int x = 0; x < w; x++)
-            source[y, x] = random.NextDouble();
+            for (int x = 0; x < w; x++)
+                source[y, x] = random.NextDouble();
         var samples = new double[rows * columns, size * size];
         foreach (bool dense in new[] { false, true })
         {
             var mass = new double[rows * columns];
             for (int f = 0; f < mass.Length; f++)
-            for (int i = 0; i < size * size; i++)
-            {
-                // Isolated taps, empty rows, disjoint runs and occupied last columns.
-                bool lit = dense || i == 0 || i == size * size - 1 ||
-                    i / size % 2 == 0 && (i % size == 2 + f % 2 || i % size >= size - 2);
-                samples[f, i] = lit ? random.NextDouble() : 0;
-                mass[f] += samples[f, i];
-            }
+                for (int i = 0; i < size * size; i++)
+                {
+                    // Isolated taps, empty rows, disjoint runs and occupied last columns.
+                    bool lit = dense || i == 0 || i == size * size - 1 ||
+                        i / size % 2 == 0 && (i % size == 2 + f % 2 || i % size >= size - 2);
+                    samples[f, i] = lit ? random.NextDouble() : 0;
+                    mass[f] += samples[f, i];
+                }
             int halo = includeHalo ? 1 : 0;
             var expected = new double[h + 2 * halo, w + 2 * halo];
             for (int y = 0; y < h; y++)
-            for (int x = 0; x < w; x++)
-            {
-                double u = ImageSimulationEngine.SampledFieldPosition(x - padding, w - 2 * padding, columns, fieldsAtEdges);
-                double v = ImageSimulationEngine.SampledFieldPosition(y - padding, h - 2 * padding, rows, fieldsAtEdges);
-                int left = Math.Min((int)u, Math.Max(0, columns - 2)), right = Math.Min(left + 1, columns - 1);
-                int top = Math.Min((int)v, Math.Max(0, rows - 2)), bottom = Math.Min(top + 1, rows - 1);
-                double fx = u - left, fy = v - top, total = 0;
-                int[] fields = [top * columns + left, top * columns + right, bottom * columns + left, bottom * columns + right];
-                double[] weights = [(1 - fx) * (1 - fy), fx * (1 - fy), (1 - fx) * fy, fx * fy];
-                for (int k = 0; k < 4; k++) total += weights[k] * mass[fields[k]];
-                for (int i = 0; i < size * size; i++)
+                for (int x = 0; x < w; x++)
                 {
-                    int tx = x + halo + i % size - (angular ? size / 2 : (size - 1) / 2);
-                    int ty = y + halo + i / size - (size - 1) / 2;
-                    double value = 0;
-                    for (int k = 0; k < 4; k++) value += weights[k] * samples[fields[k], i];
-                    if ((uint)tx < expected.GetLength(1) && (uint)ty < expected.GetLength(0))
-                        expected[ty, tx] += source[y, x] * (value / total);
+                    double u = ImageSimulationEngine.SampledFieldPosition(x - padding, w - 2 * padding, columns, fieldsAtEdges);
+                    double v = ImageSimulationEngine.SampledFieldPosition(y - padding, h - 2 * padding, rows, fieldsAtEdges);
+                    int left = Math.Min((int)u, Math.Max(0, columns - 2)), right = Math.Min(left + 1, columns - 1);
+                    int top = Math.Min((int)v, Math.Max(0, rows - 2)), bottom = Math.Min(top + 1, rows - 1);
+                    double fx = u - left, fy = v - top, total = 0;
+                    int[] fields = [top * columns + left, top * columns + right, bottom * columns + left, bottom * columns + right];
+                    double[] weights = [(1 - fx) * (1 - fy), fx * (1 - fy), (1 - fx) * fy, fx * fy];
+                    for (int k = 0; k < 4; k++) total += weights[k] * mass[fields[k]];
+                    for (int i = 0; i < size * size; i++)
+                    {
+                        int tx = x + halo + i % size - (angular ? size / 2 : (size - 1) / 2);
+                        int ty = y + halo + i / size - (size - 1) / 2;
+                        double value = 0;
+                        for (int k = 0; k < 4; k++) value += weights[k] * samples[fields[k], i];
+                        if ((uint)tx < expected.GetLength(1) && (uint)ty < expected.GetLength(0))
+                            expected[ty, tx] += source[y, x] * (value / total);
+                    }
                 }
-            }
             var actual = ImageSimulationEngine.ConvolveSampledPsfGrid(source, samples, rows, columns, size,
                 padding, angular, fieldsAtEdges, includeHalo);
             Assert.Equal(expected.Cast<double>().ToArray(), actual.Values.Cast<double>().ToArray());
@@ -111,7 +111,9 @@ public sealed class ImageSimulationFullPsfTests(ITestOutputHelper log)
     }
 
     [Theory]
-    [InlineData(1, 1)] [InlineData(1, 3)] [InlineData(3, 1)]
+    [InlineData(1, 1)]
+    [InlineData(1, 3)]
+    [InlineData(3, 1)]
     public void DegenerateFieldAxesRemainNormalizedAndKeepActualEdgeLoss(int rows, int columns)
     {
         var samples = new double[rows * columns, 9];
@@ -148,9 +150,15 @@ public sealed class ImageSimulationFullPsfTests(ITestOutputHelper log)
         var source = ImageSimulationEngine.CreateSourceImage(ImageSimulationSourcePattern.ColorChart, 19, 13);
         ImageSimulationConfig Config(int rank) => new()
         {
-            AberrationMode = "Geometric", NumRays = 32, PsfSize = 32,
-            PsfGridRows = 3, PsfGridColumns = 3, Components = rank, Padding = 2,
-            FieldHeight = optic.ImageSpaceAfocal ? .1 : 1, UseRelativeIllumination = true
+            AberrationMode = "Geometric",
+            NumRays = 32,
+            PsfSize = 32,
+            PsfGridRows = 3,
+            PsfGridColumns = 3,
+            Components = rank,
+            Padding = 2,
+            FieldHeight = optic.ImageSpaceAfocal ? .1 : 1,
+            UseRelativeIllumination = true
         };
         var a = ImageSimulationEngine.Simulate(optic, source, Config(1));
         var b = ImageSimulationEngine.Simulate(optic, source, Config(9));
@@ -174,11 +182,22 @@ public sealed class ImageSimulationFullPsfTests(ITestOutputHelper log)
         await before.Documents.OpenAsync(original);
         var settings = before.Analyses.MergeSettings("Image Simulation", new Dictionary<string, string>
         {
-            ["SourceMode"] = "外部位图", ["SourceFile"] = Path.Combine(examples, "Images/Demo picture -  640 x 480.bmp"),
-            ["PreviewReduction"] = "1", ["ImageWidth"] = "640", ["ImageHeight"] = "480", ["FieldHeight"] = height,
-            ["Oversampling"] = "无", ["GuardBand"] = "无", ["WavelengthNumber"] = "RGB",
-            ["NumRays"] = "32 x 32", ["PsfSize"] = "32 x 32", ["PsfGridRows"] = "3", ["PsfGridColumns"] = "3",
-            ["AberrationMode"] = "几何的", ["RelativeIllumination"] = "true", ["ApplyFixedApertures"] = "true"
+            ["SourceMode"] = "外部位图",
+            ["SourceFile"] = Path.Combine(examples, "Images/Demo picture -  640 x 480.bmp"),
+            ["PreviewReduction"] = "1",
+            ["ImageWidth"] = "640",
+            ["ImageHeight"] = "480",
+            ["FieldHeight"] = height,
+            ["Oversampling"] = "无",
+            ["GuardBand"] = "无",
+            ["WavelengthNumber"] = "RGB",
+            ["NumRays"] = "32 x 32",
+            ["PsfSize"] = "32 x 32",
+            ["PsfGridRows"] = "3",
+            ["PsfGridColumns"] = "3",
+            ["AberrationMode"] = "几何的",
+            ["RelativeIllumination"] = "true",
+            ["ApplyFixedApertures"] = "true"
         });
         var a = await before.Analyses.RunAsync(new(Guid.NewGuid(), 1, "Image Simulation", settings));
         await before.Documents.SaveAsync(project);

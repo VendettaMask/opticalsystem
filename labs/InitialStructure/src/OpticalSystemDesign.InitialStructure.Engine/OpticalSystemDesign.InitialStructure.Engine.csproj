@@ -5,4 +5,7 @@
     <ProjectReference Include="../OpticalSystemDesign.InitialStructure.Contracts/OpticalSystemDesign.InitialStructure.Contracts.csproj" />
     <ProjectReference Include="../../../../src/OpticalSystemDesign.Core/OpticalSystemDesign.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets/legacy-protocol-sampling-windows.json" />
+  </ItemGroup>
 </Project>

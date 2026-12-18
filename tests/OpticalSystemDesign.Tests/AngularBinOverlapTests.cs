@@ -17,13 +17,13 @@ public sealed class AngularBinOverlapTests
         var source = new double[size, size];
         var map = new (double X, double Y)[size, size];
         for (var r = 0; r < size; r++)
-        for (var c = 0; c < size; c++)
-        {
-            // The centre's registered offset is (.75 - .125) * 9/33.
-            var x = 8.5 + offset - .625 * 9 / 33 + .75 * (c - 8) + .125 * (r - 8);
-            map[r, c] = (x / 8 - 1, 1.125 * (r - 8) / 8);
-            source[r, c] = c >= 9 ? 1 : 0;
-        }
+            for (var c = 0; c < size; c++)
+            {
+                // The centre's registered offset is (.75 - .125) * 9/33.
+                var x = 8.5 + offset - .625 * 9 / 33 + .75 * (c - 8) + .125 * (r - 8);
+                map[r, c] = (x / 8 - 1, 1.125 * (r - 8) / 8);
+                source[r, c] = c >= 9 ? 1 : 0;
+            }
         var image = ImageSimulationEngine.WarpImage(source, map, true, 4,
             concentration: new double[,] { { .25 } });
         // The projection of the residual square has widths 1/4 and
@@ -41,21 +41,21 @@ public sealed class AngularBinOverlapTests
         var source = new double[size, size];
         var map = new (double X, double Y)[size, size];
         for (var r = 0; r < size; r++)
-        for (var c = 0; c < size; c++)
-        {
-            var x = 6.4375 + .75 * (c - 6) + shear * (r - 5);
-            var y = 5 + .75 * (r - 5);
-            if (swapAxes)
+            for (var c = 0; c < size; c++)
             {
-                map[c, r] = (y / 6 - 1, x / 6 - 1);
-                source[c, r] = c >= 7 ? 1 : 0;
+                var x = 6.4375 + .75 * (c - 6) + shear * (r - 5);
+                var y = 5 + .75 * (r - 5);
+                if (swapAxes)
+                {
+                    map[c, r] = (y / 6 - 1, x / 6 - 1);
+                    source[c, r] = c >= 7 ? 1 : 0;
+                }
+                else
+                {
+                    map[r, c] = (x / 6 - 1, y / 6 - 1);
+                    source[r, c] = c >= 7 ? 1 : 0;
+                }
             }
-            else
-            {
-                map[r, c] = (x / 6 - 1, y / 6 - 1);
-                source[r, c] = c >= 7 ? 1 : 0;
-            }
-        }
         var image = ImageSimulationEngine.WarpImage(source, map, true, 4,
             concentration: new double[,] { { .25 } });
         // The cell boundary is 1/16 pitch to the right of the centre.

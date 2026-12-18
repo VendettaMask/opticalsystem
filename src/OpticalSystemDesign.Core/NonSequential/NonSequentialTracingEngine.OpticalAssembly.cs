@@ -39,28 +39,28 @@ public sealed partial class NonSequentialDocumentTracer
                 }
             }
             Geometries.IntersectionResult hit;
-            if (group.Mounted is {} mounted && f.Geometry is Geometries.EvenAsphereGeometry or Geometries.OddAsphereGeometry)
+            if (group.Mounted is { } mounted && f.Geometry is Geometries.EvenAsphereGeometry or Geometries.OddAsphereGeometry)
                 hit = mounted.Profiles[i].Domain.Intersect(localOrigin, direction);
             else if (departedFace == i + 1)
             {
                 // The preceding endpoint is a known root on this exact conic.
                 // Factor it out before subtracting the launch offset. A second
                 // physical intersection is still possible at grazing incidence.
-                if (f.Geometry is not Geometries.StandardGeometry cap || !double.IsFinite(cap.Radius) || Math.Abs(cap.Radius)<1e-12) continue;
+                if (f.Geometry is not Geometries.StandardGeometry cap || !double.IsFinite(cap.Radius) || Math.Abs(cap.Radius) < 1e-12) continue;
                 var k = 1 + cap.Conic;
-                var a = direction.X*direction.X + direction.Y*direction.Y + k*direction.Z*direction.Z;
-                var b = 2*(localOrigin.X*direction.X + localOrigin.Y*direction.Y + (k*localOrigin.Z-cap.Radius)*direction.Z);
+                var a = direction.X * direction.X + direction.Y * direction.Y + k * direction.Z * direction.Z;
+                var b = 2 * (localOrigin.X * direction.X + localOrigin.Y * direction.Y + (k * localOrigin.Z - cap.Radius) * direction.Z);
                 // b at the displaced origin differs by 2*a*launchOffset.
-                var distance = -b/a + launchOffset;
-                if (Math.Abs(a)<1e-15 || !(distance>0 && distance<best)) continue;
-                hit = Geometries.GeometryIntersectionSolver.CreateVerifiedResult(localOrigin,direction,distance,
-                    new Geometries.RotationalSurfaceEquation {Kind=1,Radius=cap.Radius,Conic=cap.Conic},0);
+                var distance = -b / a + launchOffset;
+                if (Math.Abs(a) < 1e-15 || !(distance > 0 && distance < best)) continue;
+                hit = Geometries.GeometryIntersectionSolver.CreateVerifiedResult(localOrigin, direction, distance,
+                    new Geometries.RotationalSurfaceEquation { Kind = 1, Radius = cap.Radius, Conic = cap.Conic }, 0);
             }
             else hit = f.Geometry.DistanceToIntersection(localOrigin, direction);
             // An oblique line can cross the vertex branch twice. The first
             // root may be on the continuation outside the finite glass, or
             // be the launch point rounded to zero after a reflection.
-            if (departedFace != i+1 && hit.IsHit && (hit.Distance <= 0 || hit.Point.X * hit.Point.X + hit.Point.Y * hit.Point.Y >
+            if (departedFace != i + 1 && hit.IsHit && (hit.Distance <= 0 || hit.Point.X * hit.Point.X + hit.Point.Y * hit.Point.Y >
                 capRadius * capRadius)
                 && f.Geometry is Geometries.StandardGeometry g && double.IsFinite(g.Radius) && Math.Abs(g.Radius) >= 1e-12)
             {
@@ -93,7 +93,7 @@ public sealed partial class NonSequentialDocumentTracer
             var rimA = direction.X * direction.X + direction.Y * direction.Y - slope * slope * direction.Z * direction.Z;
             var rimB = 2 * (origin.X * direction.X + origin.Y * direction.Y - radius * slope * direction.Z);
             var roots = departedFace == faces.Count + i + 1
-                ? Math.Abs(rimA)<1e-15 ? Array.Empty<double>() : new[] { -rimB/rimA + launchOffset }
+                ? Math.Abs(rimA) < 1e-15 ? Array.Empty<double>() : new[] { -rimB / rimA + launchOffset }
                 : Quadratic(rimA, rimB, origin.X * origin.X + origin.Y * origin.Y - radius * radius);
             foreach (var t in roots)
             {

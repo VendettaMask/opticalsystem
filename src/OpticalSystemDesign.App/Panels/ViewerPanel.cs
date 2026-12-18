@@ -1,4 +1,3 @@
-using OpticalSystemDesign.Core.Visualization;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -13,6 +12,7 @@ using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Formatting;
+using OpticalSystemDesign.Core.Visualization;
 
 namespace OpticalSystemDesign.App.Panels;
 
@@ -239,7 +239,10 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
                 _rayPatternPicker.SelectedIndex = (int)pattern;
             _colorModePicker.SelectedIndex = settings.GetValueOrDefault("ColorMode") switch
             {
-                "WaveNumber" => 3, "Wavelength" => 1, "Configuration" => 2, _ => 0
+                "WaveNumber" => 3,
+                "Wavelength" => 1,
+                "Configuration" => 2,
+                _ => 0
             };
             if (Enum.TryParse<OpticSceneViewPreset>(settings.GetValueOrDefault("ViewPreset"), out var view))
                 _scene.SetViewPreset(view);
@@ -830,15 +833,20 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
     private DropDownButton BuildViewMenu(string name)
     {
         var menu = new MenuFlyout();
-        var fit = new MenuItem { Name = name + "FitView", Header = "重新取景",
-            Icon = new LocalIcon { IconName = "action-fit-view", Width = 20, Height = 20 } };
+        var fit = new MenuItem
+        {
+            Name = name + "FitView",
+            Header = "重新取景",
+            Icon = new LocalIcon { IconName = "action-fit-view", Width = 20, Height = 20 }
+        };
         fit.Click += (_, _) => _scene.FitView();
         menu.Items.Add(fit);
         foreach (var (face, title, preset) in ViewPresets)
         {
             var item = UiLocalization.Preserve(new MenuItem
             {
-                Name = name + preset, ToggleType = MenuItemToggleType.Radio,
+                Name = name + preset,
+                ToggleType = MenuItemToggleType.Radio,
                 Icon = new ViewCubeIcon(face) { Width = 22, Height = 22, EmphasizeFace = true }
             });
             item.Click += (_, _) => _scene.SetViewPreset(preset);
@@ -869,7 +877,8 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
             Padding = new Thickness(8, 3),
             Content = new StackPanel
             {
-                Orientation = Orientation.Horizontal, Spacing = 6,
+                Orientation = Orientation.Horizontal,
+                Spacing = 6,
                 Children = { new ViewCubeIcon(ViewCubeFace.Isometric) { Width = 16, Height = 16,
                     VerticalAlignment = VerticalAlignment.Center },
                     new TextBlock { Text = "视图", VerticalAlignment = VerticalAlignment.Center } }

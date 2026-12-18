@@ -13,9 +13,12 @@ public static partial class MeritFunctionCatalog
         var surface = ZemaxIntegerParameter(definition, 0, 0); var wave = ZemaxIntegerParameter(definition, 1, 0);
         var field = IntegerDataParameter(definition, 0, 0); var data = IntegerDataParameter(definition, 1, 0);
         if (surface < 0 || wave < 0 || field < 0) throw new ArgumentOutOfRangeException(nameof(definition));
-        settings = settings with { EndSurfaceNumber = surface == 0 ? settings.EndSurfaceNumber : surface,
+        settings = settings with
+        {
+            EndSurfaceNumber = surface == 0 ? settings.EndSurfaceNumber : surface,
             WavelengthNumber = wave == 0 ? settings.WavelengthNumber : wave,
-            FieldNumber = field == 0 ? settings.FieldNumber : field };
+            FieldNumber = field == 0 ? settings.FieldNumber : field
+        };
         var code = CanonicalType(definition.Type);
         if (code == "FICP" && data != 0)
             throw new NotSupportedException("FICP currently supports total power coupling (Data=0); native amplitude normalization is not verified.");
@@ -36,20 +39,33 @@ public static partial class MeritFunctionCatalog
                 : throw new InvalidOperationException("Phase is undefined for a zero-amplitude component.");
             return data switch
             {
-                0 => value.Magnitude * value.Magnitude, 1 => ex.Magnitude * ex.Magnitude, 2 => ey.Magnitude * ey.Magnitude,
-                3 => ex.Real, 4 => ex.Imaginary, 5 => ey.Real, 6 => ey.Imaginary, 7 => Phase(ex), 8 => Phase(ey),
+                0 => value.Magnitude * value.Magnitude,
+                1 => ex.Magnitude * ex.Magnitude,
+                2 => ey.Magnitude * ey.Magnitude,
+                3 => ex.Real,
+                4 => ex.Imaginary,
+                5 => ey.Real,
+                6 => ey.Imaginary,
+                7 => Phase(ex),
+                8 => Phase(ey),
                 _ => throw new NotSupportedException("POPI supports Data 0..8.")
             };
         }
         var m = result.Metrics; var length = optic.LensLengthUnit.Millimeters();
         return data switch
         {
-            0 => result.TotalCoupling, 1 => result.SystemEfficiency, 2 => result.ReceiverEfficiency,
-            3 => m.TotalPowerWatts, 4 => m.PeakIrradianceWattsPerSquareMillimeter,
-            11 => result.GridOriginInEndSurface.X / length, 12 => result.GridOriginInEndSurface.Y / length,
+            0 => result.TotalCoupling,
+            1 => result.SystemEfficiency,
+            2 => result.ReceiverEfficiency,
+            3 => m.TotalPowerWatts,
+            4 => m.PeakIrradianceWattsPerSquareMillimeter,
+            11 => result.GridOriginInEndSurface.X / length,
+            12 => result.GridOriginInEndSurface.Y / length,
             13 => result.GridOriginInEndSurface.Z / length,
-            21 => m.CentroidXMillimeters / length, 22 => m.CentroidYMillimeters / length,
-            23 => m.WidthXMillimeters / length, 24 => m.WidthYMillimeters / length,
+            21 => m.CentroidXMillimeters / length,
+            22 => m.CentroidYMillimeters / length,
+            23 => m.WidthXMillimeters / length,
+            24 => m.WidthYMillimeters / length,
             _ => throw new NotSupportedException("POPD currently supports Data 0..4, 11..13 and 21..24; pilot and higher-order modes are not implemented.")
         };
     }

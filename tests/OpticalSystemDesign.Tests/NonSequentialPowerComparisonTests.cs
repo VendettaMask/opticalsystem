@@ -34,8 +34,18 @@ public sealed class NonSequentialPowerComparisonTests
             var comparisonError = MaxError(native, comparison);
             var detectorError = Math.Abs(native[^1] - detector.ComparisonPowerWatts);
             differences.Add(Math.Max(comparisonError, detectorError));
-            records.Add(new { angle = row.GetProperty("angle").GetDouble(), native, physical, comparison,
-                physicalError, comparisonError, detectorError, detector.PhysicalPowerWatts, detector.ComparisonPowerWatts });
+            records.Add(new
+            {
+                angle = row.GetProperty("angle").GetDouble(),
+                native,
+                physical,
+                comparison,
+                physicalError,
+                comparisonError,
+                detectorError,
+                detector.PhysicalPowerWatts,
+                detector.ComparisonPowerWatts
+            });
         }
         Export("comparison-led.json", records);
         Assert.Equal(5, records.Count);
@@ -69,8 +79,19 @@ public sealed class NonSequentialPowerComparisonTests
             var physicalPixelError = MaxError(pixels, frame.PhysicalPixelsByWavelength[1]);
             var comparisonPixelError = MaxError(pixels, frame.ComparisonPixelsByWavelength[1]);
             differences.Add(Math.Max(comparisonError, comparisonPixelError));
-            records.Add(new { flag, mirror, native, frame.PhysicalPowerWatts, frame.ComparisonPowerWatts,
-                physicalError, comparisonError, physicalPixelError, comparisonPixelError, pixels = pixels.Length });
+            records.Add(new
+            {
+                flag,
+                mirror,
+                native,
+                frame.PhysicalPowerWatts,
+                frame.ComparisonPowerWatts,
+                physicalError,
+                comparisonError,
+                physicalPixelError,
+                comparisonPixelError,
+                pixels = pixels.Length
+            });
         }
         Export("comparison-components.json", records);
         Assert.Equal(20, records.Count);
@@ -100,12 +121,12 @@ public sealed class NonSequentialPowerComparisonTests
         {
             LocalCoordinateSystem = new(new Vector3D(1.2, .8, 0) - 10 * k),
             Parameters = new SourceRayParameters(LocalDirection: k)
-                { Physics = new(new SystemPolarization(false, .6, .8, 0, 45)) { PositiveTimePhaseConvention = true } }
+            { Physics = new(new SystemPolarization(false, .6, .8, 0, 45)) { PositiveTimePhaseConvention = true } }
         };
         var detector = NonSequentialObjectDefinition.Create(NonSequentialObjectKind.DetectorRectangle) with
         {
             Parameters = new DetectorRectangleParameters(8, 6, 8, 6)
-                { PolarizationComponent = flag, Mirroring = (NonSequentialDetectorMirroring)mirror }
+            { PolarizationComponent = flag, Mirroring = (NonSequentialDetectorMirroring)mirror }
         };
         return new("power control", [new("green", 550, 1, true)], [source, detector],
             traceSettings: new() { UsePolarization = true, CoherentDetection = false });

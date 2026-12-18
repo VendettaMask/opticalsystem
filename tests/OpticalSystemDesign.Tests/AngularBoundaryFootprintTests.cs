@@ -30,8 +30,8 @@ public sealed class AngularBoundaryFootprintTests
             var map = new (double X, double Y)[h, w];
             double scale = 1 + 2 * stretch / (w - 1);
             for (int r = 0; r < h; r++)
-            for (int c = 0; c < w; c++)
-                map[r, c] = (scale * (2d * c / (w - 1) - 1), scale * (2d * r / (h - 1) - 1));
+                for (int c = 0; c < w; c++)
+                    map[r, c] = (scale * (2d * c / (w - 1) - 1), scale * (2d * r / (h - 1) - 1));
             var image = ImageSimulationEngine.WarpImage(src, map, true, window, true, new double[,] { { .125 } });
             return image[row, w - 2];
         }
@@ -48,23 +48,23 @@ public sealed class AngularBoundaryFootprintTests
     public void FoldedFieldKeepsTheTangentialRegistrationOnEachSideOfTheReflectedStrip(
         int w, int h, int window, double scale, bool overlaps)
     {
-        var map = new (double X, double Y)[h,w];
-        var src = new double[h+2,w+2];
+        var map = new (double X, double Y)[h, w];
+        var src = new double[h + 2, w + 2];
         int chosen = -1;
         for (int r = 0; r < h; r++)
-        for (int c = 0; c < w; c++)
-        {
-            src[r+1,c+1] = c;
-            map[r,c] = (scale * (2d * c / (w - 1) - 1), scale * (2d * r / (h - 1) - 1));
-            double coord = (c - .5 * (w-1)) * scale + .5 * (w-1);
-            if (c > w/2 && c < w-window && coord % 1 is > .34 and < .45) chosen = c;
-        }
+            for (int c = 0; c < w; c++)
+            {
+                src[r + 1, c + 1] = c;
+                map[r, c] = (scale * (2d * c / (w - 1) - 1), scale * (2d * r / (h - 1) - 1));
+                double coord = (c - .5 * (w - 1)) * scale + .5 * (w - 1);
+                if (c > w / 2 && c < w - window && coord % 1 is > .34 and < .45) chosen = c;
+            }
         Assert.True(chosen > 0);
         int i = h / 2;
-        double actual = Math.Round((chosen - .5 * (w-1)) * scale + .5 * (w-1));
-        var image = ImageSimulationEngine.WarpImage(src, map, true, window, true, new double[,] {{ .01 }});
-        foreach (int r in new[] { i-5, i+4 }) Assert.Equal(overlaps ? actual : actual + 1, image[r,chosen], 11);
-        foreach (int r in new[] { i-1, i, i+8, i-9 }) Assert.Equal(actual + 1, image[r,chosen], 11);
+        double actual = Math.Round((chosen - .5 * (w - 1)) * scale + .5 * (w - 1));
+        var image = ImageSimulationEngine.WarpImage(src, map, true, window, true, new double[,] { { .01 } });
+        foreach (int r in new[] { i - 5, i + 4 }) Assert.Equal(overlaps ? actual : actual + 1, image[r, chosen], 11);
+        foreach (int r in new[] { i - 1, i, i + 8, i - 9 }) Assert.Equal(actual + 1, image[r, chosen], 11);
     }
 
     [Theory]
@@ -108,12 +108,12 @@ public sealed class AngularBoundaryFootprintTests
         var grid = new (double X, double Y)[n, n];
         static double Offset(int c) => .969 + .008 * (c - (col - 4)) * (c - (col - 4));
         for (int r = 0; r < n; r++)
-        for (int c = 0; c < n; c++)
-            grid[r, c] = ((c + Offset(c)) / 50 - 1, (r + .6) / 50 - 1);
+            for (int c = 0; c < n; c++)
+                grid[r, c] = ((c + Offset(c)) / 50 - 1, (r + .6) / 50 - 1);
         source[row + 2, n] = 1;
         source[row + 2, n + 1] = .125;
         source[row + 1, n] = source[row + 1, n + 1] = 100;
-        var warped = ImageSimulationEngine.WarpImage(source, grid, true, radius * 2, true, new double[,] {{ .25 }});
+        var warped = ImageSimulationEngine.WarpImage(source, grid, true, radius * 2, true, new double[,] { { .25 } });
         static double Excess(int i)
         {
             int c = col - i;
@@ -159,27 +159,27 @@ public sealed class AngularBoundaryFootprintTests
     public void TerminalRowIncludesAnInwardRegisteredCellEvenWhenItsUnshiftedCenterIsOutside()
     {
         const int n = 31;
-        var grid = new (double X, double Y)[n,n];
-        var values = new double[n + 2,n + 2];
+        var grid = new (double X, double Y)[n, n];
+        var values = new double[n + 2, n + 2];
         for (var r = 0; r < n; r++)
-        for (var c = 0; c < n; c++)
-            grid[r,c] = (c / 15d - 1, (r + .501) / 15d - 1);
+            for (var c = 0; c < n; c++)
+                grid[r, c] = (c / 15d - 1, (r + .501) / 15d - 1);
         values[n, 16] = 1;
         values[1, 16] = 1000;
-        var result = ImageSimulationEngine.WarpImage(values, grid, true, 8, true, new double[,] {{ .25 }});
+        var result = ImageSimulationEngine.WarpImage(values, grid, true, 8, true, new double[,] { { .25 } });
         // The last row is displaced inward by 1/61 pitch, leaving its
         // projected cell wholly on the last active bin. No opposite-row spill.
-        Assert.Equal(1, result[n-1,15], 12);
+        Assert.Equal(1, result[n - 1, 15], 12);
     }
 
     [Theory]
     [InlineData(false, -.125, 1)]
     [InlineData(false, -.03125, .75)]
-    [InlineData(false,  .078125, .015625)]
-    [InlineData(false,  .125, 0)]
-    [InlineData(true,  -.078125, .984375)]
-    [InlineData(true,   .03125, .25)]
-    [InlineData(true,   .125, 0)]
+    [InlineData(false, .078125, .015625)]
+    [InlineData(false, .125, 0)]
+    [InlineData(true, -.078125, .984375)]
+    [InlineData(true, .03125, .25)]
+    [InlineData(true, .125, 0)]
     public void TerminalAcceptanceClipsOnlyTheResidualOfAnIntegratedCell(
         bool vertical, double excess, double area)
     {
@@ -190,15 +190,15 @@ public sealed class AngularBoundaryFootprintTests
         var grid = new (double X, double Y)[h, w];
         var source = new double[h + 2, w + 2];
         for (int r = 0; r < h + 2; r++)
-        for (int c = 0; c < w + 2; c++)
-            source[r, c] = (vertical ? r == h : c == 1) ? 1000 : 1;
+            for (int c = 0; c < w + 2; c++)
+                source[r, c] = (vertical ? r == h : c == 1) ? 1000 : 1;
         for (int r = 0; r < h; r++)
-        for (int c = 0; c < w; c++)
-        {
-            var x = vertical ? c : w - .5 + excess + scale * (c - col - u) + shear * (r - row - v);
-            var y = vertical ? -.5 - excess + scale * (r - row - v) + shear * (c - col - u) : r + .25;
-            grid[r, c] = (2 * x / (w - 1) - 1, 2 * y / (h - 1) - 1);
-        }
+            for (int c = 0; c < w; c++)
+            {
+                var x = vertical ? c : w - .5 + excess + scale * (c - col - u) + shear * (r - row - v);
+                var y = vertical ? -.5 - excess + scale * (r - row - v) + shear * (c - col - u) : r + .25;
+                grid[r, c] = (2 * x / (w - 1) - 1, 2 * y / (h - 1) - 1);
+            }
         // Projected widths 1/8 and 1/16 have a uniform central plateau
         // and two triangular ends. At excess 5/64 the remaining triangle
         // has area (1/64)^2 / (2 * 1/8 * 1/16) = 1/64.
@@ -217,16 +217,16 @@ public sealed class AngularBoundaryFootprintTests
         var source = new double[n + 2, n + 2];
         var map = new (double X, double Y)[n, n];
         for (int r = 0; r < n; r++)
-        for (int c = 0; c < n; c++)
-        {
-            source[r+1,c+1] = c % 2;
-            map[r,c] = ((c - 25) * .95 / 25, (r - 25) * .95 / 25);
-        }
+            for (int c = 0; c < n; c++)
+            {
+                source[r + 1, c + 1] = c % 2;
+                map[r, c] = ((c - 25) * .95 / 25, (r - 25) * .95 / 25);
+            }
         var projected = ImageSimulationEngine.WarpImage(source, map, true, 16, true, new double[,] { { .125 } });
         for (int r = 0; r < n; r++)
         {
             Assert.Equal(1, projected[r, 0], 13);
-            Assert.Equal(1, projected[r, n-1], 13);
+            Assert.Equal(1, projected[r, n - 1], 13);
         }
     }
 }

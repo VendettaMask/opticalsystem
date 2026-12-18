@@ -9,8 +9,8 @@ using Avalonia.Threading;
 using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
-using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 using TransformCommand = OpticalSystemDesign.Core.NonSequential.NonSequentialTransform;
+using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 
 namespace OpticalSystemDesign.App.Panels;
 
@@ -73,8 +73,13 @@ public sealed partial class NonSequentialObjectEditorPanel
             .Select(r => new ObjectChoice(r.Id, $"{r.ObjectNumber} · {r.Name}")).ToArray();
         var window = new Window
         {
-            Name = "nsc-transform", Width = 472, Height = Math.Clamp(owner.ClientSize.Height - 40, 360, mode == "move" ? 446 : 402),
-            MinWidth = 300, MinHeight = 300, ShowInTaskbar = false, WindowStartupLocation = WindowStartupLocation.CenterOwner
+            Name = "nsc-transform",
+            Width = 472,
+            Height = Math.Clamp(owner.ClientSize.Height - 40, 360, mode == "move" ? 446 : 402),
+            MinWidth = 300,
+            MinHeight = 300,
+            ShowInTaskbar = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner
         };
         ThemeChrome.ApplyDialogDecoration(window);
         window.BindThemeResource(BackgroundProperty, ThemeResourceBindings.Surface);
@@ -107,10 +112,14 @@ public sealed partial class NonSequentialObjectEditorPanel
         }
         ComboBox Objects(string label)
         {
-            var combo = new ComboBox { Name = "nsc-transform-target", ItemsSource = candidates,
+            var combo = new ComboBox
+            {
+                Name = "nsc-transform-target",
+                ItemsSource = candidates,
                 SelectedIndex = candidates.Length > 0 ? 0 : -1,
                 ItemTemplate = new FuncDataTemplate<ObjectChoice>((obj, _) =>
-                    UiLocalization.Preserve(new TextBlock { Text = obj?.Label, TextWrapping = TextWrapping.Wrap })) };
+                    UiLocalization.Preserve(new TextBlock { Text = obj?.Label, TextWrapping = TextWrapping.Wrap }))
+            };
             body.Children.Add(InspectorLine(label, combo));
             return combo;
         }
@@ -118,8 +127,10 @@ public sealed partial class NonSequentialObjectEditorPanel
             throw new InvalidOperationException(UiLocalization.Text("没有可选的目标对象。"));
         static TextBox Number(string key, double value = 0) => new()
         {
-            Name = "nsc-transform-" + key, Text = value.ToString("R", CultureInfo.InvariantCulture),
-            Classes = { ProductFonts.NumericClass }, MinWidth = 0
+            Name = "nsc-transform-" + key,
+            Text = value.ToString("R", CultureInfo.InvariantCulture),
+            Classes = { ProductFonts.NumericClass },
+            MinWidth = 0
         };
         static double Read(TextBox box)
         {
@@ -216,7 +227,10 @@ public sealed partial class NonSequentialObjectEditorPanel
             body.Children.Add(InspectorLine("中心 (mm)", readout));
             Vector3D Center() => pivot.SelectedIndex switch
             {
-                1 => default, 2 => _service.GetWorldOrigin(Target(target)), 3 => coordinates.Read(), _ => origin
+                1 => default,
+                2 => _service.GetWorldOrigin(Target(target)),
+                3 => coordinates.Read(),
+                _ => origin
             };
             void Update()
             {
@@ -283,14 +297,21 @@ public sealed partial class NonSequentialObjectEditorPanel
         Grid.SetColumn(labels, 1);
         var header = PaneHeader("nsc-transform-header", new Grid
         {
-            ColumnDefinitions = new("Auto,*"), ColumnSpacing = 10, Margin = new Thickness(16, 10),
+            ColumnDefinitions = new("Auto,*"),
+            ColumnSpacing = 10,
+            Margin = new Thickness(16, 10),
             Children = { CategoryIcon(style.Icon, style.ColorKey), labels }
         });
         var scroll = new ScrollViewer { Content = body, AllowAutoHide = false, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled };
-        var actions = new StackPanel { Margin = new Thickness(16, 8), Spacing = 8, Children =
+        var actions = new StackPanel
+        {
+            Margin = new Thickness(16, 8),
+            Spacing = 8,
+            Children =
         {
             error, new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right, ItemSpacing = 8, Children = { cancel, apply } }
-        } };
+        }
+        };
         var footer = new Border { BorderThickness = new Thickness(0, 1, 0, 0), Child = actions };
         footer.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
         footer.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Workspace);

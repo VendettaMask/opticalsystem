@@ -56,14 +56,14 @@ public sealed class NonSequentialAbgScatteringTests(Xunit.Abstractions.ITestOutp
         double power = 0, moment = 0, actual = 0;
         const int m = 1024, samples = 65536;
         for (var i = 0; i < m; i++)
-        for (var j = 0; j < m; j++)
-        {
-            var r = Math.Sqrt((i + .5) / m);
-            var x = r * Math.Cos((j + .5) * 2 * Math.PI / m);
-            var weight = .01 / (.00552 + r * r + h * h - 2 * x * h);
-            power += weight;
-            moment += weight * x;
-        }
+            for (var j = 0; j < m; j++)
+            {
+                var r = Math.Sqrt((i + .5) / m);
+                var x = r * Math.Cos((j + .5) * 2 * Math.PI / m);
+                var weight = .01 / (.00552 + r * r + h * h - 2 * x * h);
+                power += weight;
+                moment += weight * x;
+            }
         Assert.Equal(power * Math.PI / (m * m), dist.Total, 6);
         var rng = new Random(239);
         for (var i = 0; i < samples; i++)
@@ -129,7 +129,7 @@ public sealed class NonSequentialAbgScatteringTests(Xunit.Abstractions.ITestOutp
         var edit = new NonSequentialAbgScattering(profile.CatalogName, profile.OriginalCatalogSha256, profile.ProfileName,
             profile.ReferenceMicrometers, 7, profile.Rows.Select(r => r with { A = .008 }).ToArray());
         app.NonSequential.UpdateObject(NonSequentialOrganizationTests.Update(mirror) with
-            { Parameters = mirror.Parameters with { AbgScattering = edit } });
+        { Parameters = mirror.Parameters with { AbgScattering = edit } });
         Assert.True(app.Documents.Undo());
         Assert.Equal(5, app.NonSequential.GetDocument().Objects[1].Parameters.AbgScattering!.ScatterRayCount);
         Assert.True(app.Documents.Redo());
@@ -174,9 +174,17 @@ public sealed class NonSequentialAbgScatteringTests(Xunit.Abstractions.ITestOutp
         var after = Run((await StarOptProjectStore.LoadAsync(path)).NonSequentialDocument!);
         Assert.Equal(before.EnergyBalance, after.EnergyBalance);
         Assert.Equal(JsonSerializer.Serialize(before.Detectors), JsonSerializer.Serialize(after.Detectors));
-        var report = new { read.SourceSha256, count, doc.Objects[1].Parameters.AbgScattering, before.TotalBranchCount,
-            before.TotalSegmentCount, before.EnergyBalance, ReopenedEnergy = after.EnergyBalance,
-            Detectors = before.Detectors.Select(d => new { d.DetectorName, d.TotalPowerWatts, d.PixelsX, d.PixelsY, d.PowerByWavelength }) };
+        var report = new
+        {
+            read.SourceSha256,
+            count,
+            doc.Objects[1].Parameters.AbgScattering,
+            before.TotalBranchCount,
+            before.TotalSegmentCount,
+            before.EnergyBalance,
+            ReopenedEnergy = after.EnergyBalance,
+            Detectors = before.Detectors.Select(d => new { d.DetectorName, d.TotalPowerWatts, d.PixelsX, d.PixelsY, d.PowerByWavelength })
+        };
         output.WriteLine(JsonSerializer.Serialize(before.EnergyBalance));
         if (!string.IsNullOrEmpty(evidence))
             File.WriteAllText(Path.Combine(evidence, "workbench.json"), JsonSerializer.Serialize(report));

@@ -98,8 +98,11 @@ public static class ZemaxNscMeritEvaluator
                     }
                     scene.TraceSettings = scene.TraceSettings with
                     {
-                        UsePolarization = false, SplitFresnelRays = false, TraceSurfaceScattering = false,
-                        CoherentDetection = false, UseUnpolarizedFresnel = false
+                        UsePolarization = false,
+                        SplitFresnelRays = false,
+                        TraceSurfaceScattering = false,
+                        CoherentDetection = false,
+                        UseUnpolarizedFresnel = false
                     };
                     var request = new NonSequentialDocumentTraceRequest(SourceObjectId: item?.Id,
                         OutputMode: NonSequentialTraceOutputMode.SummaryOnly, SplittingMode: NonSequentialSplittingMode.None);

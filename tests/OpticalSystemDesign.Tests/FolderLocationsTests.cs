@@ -100,8 +100,14 @@ public sealed class FolderLocationsTests
         {
             using var files = new CameraSensorFileTests.TemporaryFiles();
             using var app = WorkbenchApplication.Create("blank", files.Path("glass"));
-            var main = new MainWindow(new AppSettings { Theme = theme, Language = language, WorkbenchMode = mode.ToString(),
-                WindowWidth = 1380, WindowHeight = 830 }, app, new WorkspaceSessionStore(files.Path("layouts")));
+            var main = new MainWindow(new AppSettings
+            {
+                Theme = theme,
+                Language = language,
+                WorkbenchMode = mode.ToString(),
+                WindowWidth = 1380,
+                WindowHeight = 830
+            }, app, new WorkspaceSessionStore(files.Path("layouts")));
             try
             {
                 var ready = false;

@@ -119,8 +119,8 @@ public static class NonSequentialDesignArchiveStore
             && p.SourceSceneSha256 == NonSequentialSceneHasher.CombinedIdentity(doc, loaded.Materials))
         {
             record = new(
-                record.Optimization is {} opt ? opt with { SourceSceneSha256 = p.SourceSceneSha256 } : null,
-                record.Tolerance is {} tol ? tol with { SourceSceneSha256 = p.SourceSceneSha256 } : null);
+                record.Optimization is { } opt ? opt with { SourceSceneSha256 = p.SourceSceneSha256 } : null,
+                record.Tolerance is { } tol ? tol with { SourceSceneSha256 = p.SourceSceneSha256 } : null);
         }
         var matches = info.Recorded is null ? (bool?)null : Encode(record).AsSpan().SequenceEqual(Encode(info.Recorded));
         return new(info, optimization, tolerance, matches);

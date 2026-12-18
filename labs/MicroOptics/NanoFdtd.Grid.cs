@@ -70,23 +70,28 @@ internal sealed partial class NanoFdtd
         }
     }
 
+    // Peak extra cell length for the quartic real stretch in the z absorber (nm).
+    private const double StretchLength = 960;
+
     private static Grid SizeGrid(NanoUnitCell cell, double dz, double target)
     {
         var s = cell.Scene;
         var incident = s.Incident;
         double nx = cell.UniformX ? 1 : Math.Ceiling(cell.X / dz);
         double ny = cell.UniformY ? 1 : Math.Ceiling(cell.Y / dz);
+        double dx = cell.UniformX ? dz : cell.X / nx;
+        double dy = cell.UniformY ? dz : cell.Y / ny;
+        var orders = TraceOrders((int)nx, (int)ny, dx, dy, incident);
+        bool stretch = s.IncidenceDegrees != 0 && orders.Count > 1;
         // Attenuation through a stretched z layer scales with normal
         // wavenumber. Extend the absorber at high tilt without stiffening it.
-        double pml = Math.Ceiling(Pml * Math.Max(1, .85 / incident.Normal));
+        double pml = Math.Ceiling((stretch ? 2 : 1) * Pml * Math.Max(1, .85 / incident.Normal));
         double padding = Math.Max(8, Math.Ceiling(s.Margin / dz));
         double top = Math.Ceiling(s.SourceZ / dz) + pml + padding;
         double bottom = Math.Ceiling(-cell.Interfaces[^1] / dz) + top;
         double nz = bottom + 2 * padding + pml + 2;
         if (nx * ny * nz > 800000 || nz > 10000)
             throw new InvalidDataException("FDTD 网格超出本机计算上限，请调整网格间距或仿真区域。");
-        double dx = cell.UniformX ? dz : cell.X / nx;
-        double dy = cell.UniformY ? dz : cell.Y / ny;
         int source = (int)top - (int)Math.Ceiling(s.SourceZ / dz);
         int front = (int)top - (int)Math.Ceiling(s.MonitorZ / dz);
         int back = (int)(bottom + padding);
@@ -97,7 +102,25 @@ internal sealed partial class NanoFdtd
         if (s.IncidenceDegrees != 0)
             dt = Oblique.TimeStep(incident, cell.UniformX ? 0 : 1 / dx, cell.UniformY ? 0 : 1 / dy, 1 / dz);
         // Allow propagation to the lower monitor in addition to the sampling window.
-        double duration = 299.792458 * s.TimeWindowFs + 8 * (back - source) * dz;
+        double flight = 8 * (back - source) * dz;
+        double duration = 299.792458 * s.TimeWindowFs + flight;
+        if (stretch && orders.Any(o =>
+        {
+            double x = incident.X + o.M * LastNm / (nx * dx);
+            double y = incident.Y + o.N * LastNm / (ny * dy);
+            return !NanoDirection.Propagates(x * x + y * y);
+        }))
+        {
+            // A threshold order can persist long beyond the axial flight.
+            // Use one stretched-layer transit as a settling heuristic. Integral
+            // of u^4 is 1/5; near cutoff the numerical normal velocity scales
+            // as dz/lambda. Never shorten the requested record or exceed the
+            // existing work limits to extend it. Check convergence separately.
+            double depth = pml * StretchLength / 5;
+            double settle = depth * PulseWavelength / (2 * dz);
+            double available = Math.Floor(Math.Min(240000, 12e9 / (nx * ny * nz))) * dt;
+            duration = Math.Max(duration, Math.Min(flight + settle, available));
+        }
         if (duration / dt > (s.IncidenceDegrees == 0 ? 80000 : 240000) || nx * ny * nz * duration / dt > 12e9)
         {
             if (s.IncidenceDegrees != 0)
@@ -105,26 +128,27 @@ internal sealed partial class NanoFdtd
             throw new InvalidDataException("FDTD 时间步数超出上限，请检查网格和结构尺寸。");
         }
         int steps = (int)Math.Ceiling(duration / dt);
-        var orders = TraceOrders((int)nx, (int)ny, dx, dy, steps, incident);
+        int count = (steps + Stride - 1) / Stride;
+        if ((long)orders.Count * count > 300000 || orders.Count * nx * ny * count > 150000000)
+            throw new InvalidDataException("FDTD 监视面采样量过大，请检查周期和网格间距。");
         return new(new(dz, target, dx, dy, steps), (int)nx, (int)ny, (int)nz, source, front, back,
             (int)pml, (int)top, (int)bottom, dt, orders);
     }
 
-    private static List<(int M, int N)> TraceOrders(int nx, int ny, double dx, double dy, int steps, NanoDirection incident)
+    private static List<(int M, int N)> TraceOrders(int nx, int ny, double dx, double dy, NanoDirection incident)
     {
         // Include a guard band for numerical dispersion at the shortest wavelength.
         // Evanescent harmonics have zero real normal Poynting flux in air.
         double limit = FirstNm * .96;
         int mx = nx == 1 ? 0 : (int)((1 + Math.Abs(incident.X)) * nx * dx / limit);
         int my = ny == 1 ? 0 : (int)((1 + Math.Abs(incident.Y)) * ny * dy / limit);
-        int count = (steps + Stride - 1) / Stride;
         var traces = new List<(int, int)>();
         for (int m = -mx; m <= mx; m++)
             for (int n = -my; n <= my; n++)
             {
                 double a = incident.X + limit * m / (nx * dx), b = incident.Y + limit * n / (ny * dy);
                 if (a * a + b * b > 1) continue;
-                if ((traces.Count + 1L) * count > 300000 || (traces.Count + 1L) * nx * ny * count > 150000000)
+                if (traces.Count >= 300000)
                     throw new InvalidDataException("FDTD 监视面采样量过大，请检查周期和网格间距。");
                 traces.Add((m, n));
             }

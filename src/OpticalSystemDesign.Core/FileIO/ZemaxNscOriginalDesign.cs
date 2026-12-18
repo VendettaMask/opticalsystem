@@ -59,7 +59,7 @@ public static partial class ZemaxNonSequentialReader
         var tail = records.SkipWhile(r => r.Line <= start.Line).TakeWhile(r => r.Keyword != "TOL").ToArray();
         // Explicit NSC operands may constitute a complete merit block without a default-merit header.
         // Only archive a detector analysis if both the detector query and the NSC trace are present.
-        bool detectorTrace=tail.Any(r=>r.Keyword=="NSTR") && tail.Any(r=>r.Keyword=="NSDD");
+        bool detectorTrace = tail.Any(r => r.Keyword == "NSTR") && tail.Any(r => r.Keyword == "NSDD");
         if (!tail.Any(r => r.Keyword == "DMFS") && !detectorTrace) return [];
         foreach (var r in tail)
         {

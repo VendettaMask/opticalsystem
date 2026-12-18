@@ -111,7 +111,8 @@ public sealed partial class MainWindow
         {
             var item = UiLocalization.BindMenuItem(new MenuItem
             {
-                Name = "CoatingCompute_" + action, Tag = label
+                Name = "CoatingCompute_" + action,
+                Tag = label
             }, label);
             AutomationProperties.SetName(item, label);
             item.Click += (_, _) => TrackOperation(() => RunAsync(action));

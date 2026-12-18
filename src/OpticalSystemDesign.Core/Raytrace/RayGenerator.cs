@@ -835,8 +835,11 @@ public sealed partial class RayGenerator
         var probe = _optic.SequentialRayTracer.PrepareSurfaceProbe(stop, wavelength);
         var prepared = context with { StopProbe = probe };
         if (!context.TranslateOriginWithPupil && !_optic.SurfaceGroup.Items.Any(surface => surface.ScatteringModel is not null))
-            prepared = prepared with { FiniteChief = new Lazy<FiniteChiefSolution>(() =>
-                SolveFiniteChief(context.BaseOrigin, context.EntrancePupilGlobalCenter, wavelength, stop, probe)) };
+            prepared = prepared with
+            {
+                FiniteChief = new Lazy<FiniteChiefSolution>(() =>
+                SolveFiniteChief(context.BaseOrigin, context.EntrancePupilGlobalCenter, wavelength, stop, probe))
+            };
         return prepared;
     }
 

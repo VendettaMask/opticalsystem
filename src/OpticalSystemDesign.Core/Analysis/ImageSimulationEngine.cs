@@ -1,5 +1,5 @@
-using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Apodization;
+using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Domain;
 using OpticalSystemDesign.Core.Rays;
 using OpticalSystemDesign.Core.Raytrace;
@@ -446,7 +446,8 @@ public static partial class ImageSimulationEngine
                 KernelWindows = coherentWindows.ToArray(),
                 FileSizeMillimeters = config.FileSizeMillimeters,
                 NormalizedImagePeak = config.NormalizeImagePeak
-            } : null) { DetectorPixelPitch = detectorPitch };
+            } : null)
+        { DetectorPixelPitch = detectorPitch };
     }
 
     // The original strokes and bar periods were designed for at least 16

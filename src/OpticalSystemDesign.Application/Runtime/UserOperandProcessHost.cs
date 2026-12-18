@@ -47,8 +47,13 @@ public static class UserOperandProcessHost
             PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         deadline.CancelAfter(timeoutMilliseconds);
-        var start = new ProcessStartInfo(binding.ExecutablePath) { UseShellExecute = false, CreateNoWindow = true,
-            WindowStyle = ProcessWindowStyle.Hidden, WorkingDirectory = Path.GetDirectoryName(binding.ExecutablePath)! };
+        var start = new ProcessStartInfo(binding.ExecutablePath)
+        {
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            WindowStyle = ProcessWindowStyle.Hidden,
+            WorkingDirectory = Path.GetDirectoryName(binding.ExecutablePath)!
+        };
         foreach (var argument in binding.Arguments ?? []) start.ArgumentList.Add(argument);
         start.Environment[UserOperandProtocol.PipeEnvironment] = pipeName;
         start.Environment[UserOperandProtocol.TokenEnvironment] = token;
@@ -111,35 +116,35 @@ public static class UserOperandProcessHost
                     {
                         case "system": value = working.ToSnapshot(); break;
                         case "evaluate":
-                        {
-                            if (++queries > 128) throw new InvalidOperationException("UDOC exceeded its optical-query budget.");
-                            var row = input.Deserialize<MeritOperandDefinition>(UserOperandProtocol.Json) ?? throw new InvalidDataException("Missing operand.");
-                            var code = MeritFunctionCatalog.CanonicalType(row.Type);
-                            if (code is "UDOC" or "ZPLM" or "CMFV" or "TOLR" || MeritFunctionCatalog.IsSystemStateOperand(code))
-                                throw new NotSupportedException("Recursive or ordered state-control queries are not available in this native user operand session.");
-                            var result = MeritFunctionCatalog.Evaluate(working, row);
-                            if (!string.IsNullOrEmpty(result.Error) || !double.IsFinite(result.Value)) throw new InvalidOperationException(result.Error ?? "The optical query produced a nonfinite result.");
-                            value = result.Value; break;
-                        }
+                            {
+                                if (++queries > 128) throw new InvalidOperationException("UDOC exceeded its optical-query budget.");
+                                var row = input.Deserialize<MeritOperandDefinition>(UserOperandProtocol.Json) ?? throw new InvalidDataException("Missing operand.");
+                                var code = MeritFunctionCatalog.CanonicalType(row.Type);
+                                if (code is "UDOC" or "ZPLM" or "CMFV" or "TOLR" || MeritFunctionCatalog.IsSystemStateOperand(code))
+                                    throw new NotSupportedException("Recursive or ordered state-control queries are not available in this native user operand session.");
+                                var result = MeritFunctionCatalog.Evaluate(working, row);
+                                if (!string.IsNullOrEmpty(result.Error) || !double.IsFinite(result.Value)) throw new InvalidOperationException(result.Error ?? "The optical query produced a nonfinite result.");
+                                value = result.Value; break;
+                            }
                         case "radius":
                         case "thickness":
-                        {
-                            var number = input.GetProperty("surface").GetInt32();
-                            var item = working.SurfaceGroup.Items.SingleOrDefault(surface => surface.Number == number)
-                                ?? throw new ArgumentOutOfRangeException(nameof(number));
-                            var amount = input.GetProperty("value").Deserialize<double>(UserOperandProtocol.Json);
-                            if (double.IsNaN(amount) || method == "thickness" && !double.IsFinite(amount)) throw new ArgumentException("Invalid surface value.");
-                            working.InvalidateRayTraceCache();
-                            if (method == "radius") item.Radius = amount; else item.Thickness = amount;
-                            working.SurfaceGroup.Renumber(); value = true; break;
-                        }
+                            {
+                                var number = input.GetProperty("surface").GetInt32();
+                                var item = working.SurfaceGroup.Items.SingleOrDefault(surface => surface.Number == number)
+                                    ?? throw new ArgumentOutOfRangeException(nameof(number));
+                                var amount = input.GetProperty("value").Deserialize<double>(UserOperandProtocol.Json);
+                                if (double.IsNaN(amount) || method == "thickness" && !double.IsFinite(amount)) throw new ArgumentException("Invalid surface value.");
+                                working.InvalidateRayTraceCache();
+                                if (method == "radius") item.Radius = amount; else item.Thickness = amount;
+                                working.SurfaceGroup.Renumber(); value = true; break;
+                            }
                         case "results":
-                        {
-                            var values = input.Deserialize<Dictionary<int, double>>(UserOperandProtocol.Json) ?? throw new InvalidDataException("Missing result array.");
-                            if (values.Count is < 1 or > 1001 || values.Any(pair => pair.Key is < 0 or > 1000 || !double.IsFinite(pair.Value))) throw new ArgumentException("Invalid UDOC result array.");
-                            foreach (var pair in values) published[pair.Key] = pair.Value;
-                            value = true; break;
-                        }
+                            {
+                                var values = input.Deserialize<Dictionary<int, double>>(UserOperandProtocol.Json) ?? throw new InvalidDataException("Missing result array.");
+                                if (values.Count is < 1 or > 1001 || values.Any(pair => pair.Key is < 0 or > 1000 || !double.IsFinite(pair.Value))) throw new ArgumentException("Invalid UDOC result array.");
+                                foreach (var pair in values) published[pair.Key] = pair.Value;
+                                value = true; break;
+                            }
                         default: throw new NotSupportedException("Unknown native user operand API request.");
                     }
                     await UserOperandProtocol.SendAsync(pipe, new { ok = true, value }, deadline.Token).ConfigureAwait(false);

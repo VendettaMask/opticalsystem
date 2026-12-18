@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using OpticalSystemDesign.Core.FileIO;
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Coordinates;
+using OpticalSystemDesign.Core.FileIO;
 
 namespace OpticalSystemDesign.Core.NonSequential;
 
@@ -487,7 +487,7 @@ public sealed record NonSequentialObjectDefinition(
         NonSequentialObjectKind.ConeShell => new ConeShellParameters(),
         NonSequentialObjectKind.MemsMirror => new MemsMirrorParameters(),
         NonSequentialObjectKind.ConicSurface => new ConicSurfaceParameters(),
-        NonSequentialObjectKind.FreeformZ => new FreeformZParameters([new(0,3),new(1,4),new(2,4),new(3,3),new(4,3)]),
+        NonSequentialObjectKind.FreeformZ => new FreeformZParameters([new(0, 3), new(1, 4), new(2, 4), new(3, 3), new(4, 3)]),
         NonSequentialObjectKind.CylindricalSurface => new CylindricalSurfaceParameters(),
         NonSequentialObjectKind.RectangularLensletArray => new RectangularLensletArrayParameters(),
         NonSequentialObjectKind.PlaneRectangle => new PlaneRectangleParameters(),
@@ -664,13 +664,13 @@ public sealed class NonSequentialDocument
 
     public string ResolveLensMaterial(StandardLensParameters lens)
     {
-        var steps=0;
-        while(lens.MaterialSourceId is {} id)
+        var steps = 0;
+        while (lens.MaterialSourceId is { } id)
         {
-            if((steps&31)==0)Services.ComputationCancellation.ThrowIfCancellationRequested();
-            if(++steps>MaximumObjectCount||FindObject(id).Parameters is not StandardLensParameters next)
+            if ((steps & 31) == 0) Services.ComputationCancellation.ThrowIfCancellationRequested();
+            if (++steps > MaximumObjectCount || FindObject(id).Parameters is not StandardLensParameters next)
                 throw new InvalidDataException("透镜材料引用无效。");
-            lens=next;
+            lens = next;
         }
         return lens.Material;
     }
@@ -833,7 +833,7 @@ public sealed class NonSequentialDocument
             || item.Parameters is LensArrayParameters a && a.TemplateId == id
             || item.Parameters is SweptObjectParameters sweep && sweep.ParentId == id
             || item.Parameters is BooleanSolidParameters b && b.ParentIds.Contains(id)
-            || item.Parameters is StandardLensParameters l&&l.MaterialSourceId==id);
+            || item.Parameters is StandardLensParameters l && l.MaterialSourceId == id);
         if (dependent is not null)
         {
             throw new InvalidOperationException($"对象“{dependent.Name}”仍引用或包含于待删除对象，不能删除。");
@@ -877,7 +877,7 @@ public sealed class NonSequentialDocument
                 || o.Parameters is LensArrayParameters array && ids.Contains(array.TemplateId)
                 || o.Parameters is SweptObjectParameters sweep && ids.Contains(sweep.ParentId)
                 || o.Parameters is BooleanSolidParameters solid && solid.ParentIds.Any(ids.Contains)
-                ||o.Parameters is StandardLensParameters l&&l.MaterialSourceId is {} materialId&&ids.Contains(materialId)));
+                || o.Parameters is StandardLensParameters l && l.MaterialSourceId is { } materialId && ids.Contains(materialId)));
         if (dependent is not null) throw new InvalidOperationException($"对象“{dependent.Name}”仍引用所选对象。");
         _objects.RemoveAll(o => ids.Contains(o.Id));
         TextConfigurations = TextConfigurations?.Without(ids);
@@ -892,13 +892,13 @@ public sealed class NonSequentialDocument
         var sourceIndex = IndexOf(id);
         var item = _objects[sourceIndex];
         _objects.RemoveAt(sourceIndex);
-        var targetIndex=Math.Clamp(destinationIndex,0,_objects.Count);
+        var targetIndex = Math.Clamp(destinationIndex, 0, _objects.Count);
         _objects.Insert(targetIndex, item);
         InvalidateObjectLookup();
         try { Validate(); }
         catch
         {
-            _objects.RemoveAt(targetIndex);_objects.Insert(sourceIndex,item);InvalidateObjectLookup();throw;
+            _objects.RemoveAt(targetIndex); _objects.Insert(sourceIndex, item); InvalidateObjectLookup(); throw;
         }
     }
 
@@ -986,8 +986,12 @@ public sealed class NonSequentialDocument
         {
             throw new InvalidDataException("非序列对象数量超过 100000 个上限。");
         }
-        if(_objects.Sum(o=>o.Parameters switch {MemsMirrorParameters m=>(long)m.Columns*m.Rows,
-            LensArrayParameters a=>(long)a.CountX*a.CountY*a.CountZ,_=>1L})>MaximumObjectCount)
+        if (_objects.Sum(o => o.Parameters switch
+        {
+            MemsMirrorParameters m => (long)m.Columns * m.Rows,
+            LensArrayParameters a => (long)a.CountX * a.CountY * a.CountZ,
+            _ => 1L
+        }) > MaximumObjectCount)
             throw new InvalidDataException("参数化几何的总实例数超过 100000 个上限。");
 
         var byId = new Dictionary<Guid, NonSequentialObjectDefinition>(_objects.Count);
@@ -1013,17 +1017,17 @@ public sealed class NonSequentialDocument
         // before an Insert/Replace while checking the candidate object graph.
         _objectLookup = byId;
         _meshAssetLookup = meshAssetsById;
-        var positions=_objects.Any(o=>o.Parameters is BooleanSolidParameters or StandardLensParameters {MaterialSourceId:not null})
-            ?_objects.Select((o,i)=>(o.Id,i)).ToDictionary(o=>o.Id,o=>o.i):null;
+        var positions = _objects.Any(o => o.Parameters is BooleanSolidParameters or StandardLensParameters { MaterialSourceId: not null })
+            ? _objects.Select((o, i) => (o.Id, i)).ToDictionary(o => o.Id, o => o.i) : null;
         foreach (var item in _objects)
         {
             ValidateObject(item, byId, meshAssetsById);
-            if(item.Parameters is BooleanSolidParameters boolean)boolean.Validate(item,byId,positions!,meshAssetsById);
-            if(item.Parameters is StandardLensParameters {MaterialSourceId:{} materialId} linked)
+            if (item.Parameters is BooleanSolidParameters boolean) boolean.Validate(item, byId, positions!, meshAssetsById);
+            if (item.Parameters is StandardLensParameters { MaterialSourceId: { } materialId } linked)
             {
-                if(!positions!.TryGetValue(materialId,out var sourceIndex)||sourceIndex>=positions[item.Id]
-                    ||byId[materialId].Parameters is not StandardLensParameters {Behavior:NonSequentialSurfaceBehavior.Refractive,Gradient:null}
-                    ||linked.Behavior!=NonSequentialSurfaceBehavior.Refractive)
+                if (!positions!.TryGetValue(materialId, out var sourceIndex) || sourceIndex >= positions[item.Id]
+                    || byId[materialId].Parameters is not StandardLensParameters { Behavior: NonSequentialSurfaceBehavior.Refractive, Gradient: null }
+                    || linked.Behavior != NonSequentialSurfaceBehavior.Refractive)
                     throw new InvalidDataException("材料引用需要此前定义的折射透镜，引用对象与目标均须保留折射交互。");
             }
         }
@@ -1110,18 +1114,18 @@ public sealed class NonSequentialDocument
             sweep.Validate(parent);
         }
         item.Parameters.ImportanceSampling?.Validate(item, objectsById);
-        if(item.Parameters is MemsMirrorParameters && (item.Parameters.Waveplate is not null||item.Parameters.Grating is not null
-            ||item.Parameters.GaussianScattering is not null||item.Parameters.BulkScatter is not null))
+        if (item.Parameters is MemsMirrorParameters && (item.Parameters.Waveplate is not null || item.Parameters.Grating is not null
+            || item.Parameters.GaussianScattering is not null || item.Parameters.BulkScatter is not null))
             throw new NotSupportedException("MEMS 微镜的相位、波片和散射组合尚未接通。");
         if (item.Parameters is LensArrayParameters array)
         {
-            if(objectsById.TryGetValue(array.TemplateId,out var candidate) && candidate.Parameters is BooleanSolidParameters
-                && IndexOf(candidate.Id)>=IndexOf(item.Id))
+            if (objectsById.TryGetValue(array.TemplateId, out var candidate) && candidate.Parameters is BooleanSolidParameters
+                && IndexOf(candidate.Id) >= IndexOf(item.Id))
                 throw new InvalidDataException("布尔阵列模板必须位于阵列之前。");
             array.Validate(this, objectsById);
-            if(item.Id==array.TemplateId||item.ContainingObjectId is not null||item.SurfaceBsdf is not null
-                ||item.Parameters.Waveplate is not null||item.Parameters.Grating is not null||item.Parameters.BulkScatter is not null
-                ||item.Parameters.GaussianScattering is not null||item.Parameters.LambertianSettings is not null)
+            if (item.Id == array.TemplateId || item.ContainingObjectId is not null || item.SurfaceBsdf is not null
+                || item.Parameters.Waveplate is not null || item.Parameters.Grating is not null || item.Parameters.BulkScatter is not null
+                || item.Parameters.GaussianScattering is not null || item.Parameters.LambertianSettings is not null)
                 throw new NotSupportedException("透镜阵列的对象级相位、散射或嵌套属性尚未接通。");
         }
         if (item.Parameters is StandardLensParameters { Gradium: { } axial } axialLens)
@@ -1397,13 +1401,13 @@ public sealed class NonSequentialDocument
                 RequireMaterials(name, box.Material);
                 break;
             case StandardLensParameters lens:
-                if(!Enum.IsDefined(lens.Behavior)||!double.IsFinite(lens.InnerRadiusMillimeters)||lens.InnerRadiusMillimeters<0
-                    ||lens.InnerRadiusMillimeters>=Math.Min(lens.FrontClearRadius??lens.SemiDiameterMillimeters,
-                        lens.BackClearRadius??lens.BackMechanicalRadius??lens.SemiDiameterMillimeters))
+                if (!Enum.IsDefined(lens.Behavior) || !double.IsFinite(lens.InnerRadiusMillimeters) || lens.InnerRadiusMillimeters < 0
+                    || lens.InnerRadiusMillimeters >= Math.Min(lens.FrontClearRadius ?? lens.SemiDiameterMillimeters,
+                        lens.BackClearRadius ?? lens.BackMechanicalRadius ?? lens.SemiDiameterMillimeters))
                     throw new InvalidDataException("透镜的内半径或交互类型无效。");
-                if((lens.InnerRadiusMillimeters>0||lens.Behavior!=NonSequentialSurfaceBehavior.Refractive)
-                    &&(lens.Fresnel is not null||lens.Toroid is not null||lens.Waveplate is not null||lens.IdealCoatings is not null
-                        ||lens.Grating is not null&&(lens.InnerRadiusMillimeters>0||lens.Behavior!=NonSequentialSurfaceBehavior.Reflective)))
+                if ((lens.InnerRadiusMillimeters > 0 || lens.Behavior != NonSequentialSurfaceBehavior.Refractive)
+                    && (lens.Fresnel is not null || lens.Toroid is not null || lens.Waveplate is not null || lens.IdealCoatings is not null
+                        || lens.Grating is not null && (lens.InnerRadiusMillimeters > 0 || lens.Behavior != NonSequentialSurfaceBehavior.Reflective)))
                     throw new NotSupportedException("环形或非折射透镜的复合剖面、相位与逐面膜尚未接通。");
                 RequireFinite(lens.FrontRadiusMillimeters, lens.BackRadiusMillimeters, lens.FrontConic, lens.BackConic);
                 RequirePositive(lens.CenterThicknessMillimeters, lens.SemiDiameterMillimeters);
@@ -1415,7 +1419,7 @@ public sealed class NonSequentialDocument
                         throw new InvalidDataException("环面透镜的净口径由其外轮廓定义。");
                     _ = ToroidalLensBoundary.Bounds(lens);
                 }
-                if(lens.InnerRadiusMillimeters>0)StandardLensBoundary.Validate(lens);
+                if (lens.InnerRadiusMillimeters > 0) StandardLensBoundary.Validate(lens);
                 if (lens.BackMechanicalRadius is { } rearEdge)
                 {
                     RequirePositive(rearEdge);

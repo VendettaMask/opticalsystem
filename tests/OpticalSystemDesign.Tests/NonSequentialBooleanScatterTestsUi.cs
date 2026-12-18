@@ -18,9 +18,9 @@ namespace OpticalSystemDesign.Tests;
 public sealed class NonSequentialBooleanScatterTestsUi
 {
     [Theory]
-    [InlineData("zh-CN","面 1 各反射级次的朗伯散射概率")]
-    [InlineData("en-US","Face 1 Lambertian scattering probability per reflected order")]
-    [InlineData("ja-JP","面 1 の反射次数ごとのランバート散乱確率")]
+    [InlineData("zh-CN", "面 1 各反射级次的朗伯散射概率")]
+    [InlineData("en-US", "Face 1 Lambertian scattering probability per reflected order")]
+    [InlineData("ja-JP", "面 1 の反射次数ごとのランバート散乱確率")]
     public async Task EditableProbabilityLivesOnTheParentGrating(string locale, string label)
     {
         using var ui = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));

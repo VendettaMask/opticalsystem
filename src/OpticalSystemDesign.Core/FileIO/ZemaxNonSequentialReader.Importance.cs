@@ -17,7 +17,7 @@ public static partial class ZemaxNonSequentialReader
             if (rows.Length == 0) continue;
             try
             {
-                var mode = rows.Single(r => r.Values is ["24","0","0" or "1"]);
+                var mode = rows.Single(r => r.Values is ["24", "0", "0" or "1"]);
                 var enabled = mode.Values[2] == "1";
                 var slots = new SortedDictionary<int, NonSequentialImportanceTarget?>();
                 foreach (var row in rows.Where(r => r != mode))

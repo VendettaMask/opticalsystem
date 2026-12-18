@@ -39,8 +39,10 @@ public sealed partial class NonSequentialObjectEditorPanel
         Grid.SetColumn(rule, 1);
         content.Children.Insert(0, new Grid
         {
-            ColumnDefinitions = new("Auto,*"), ColumnSpacing = 12,
-            Margin = new Thickness(0, 4, 0, 2), Children = { caption, rule }
+            ColumnDefinitions = new("Auto,*"),
+            ColumnSpacing = 12,
+            Margin = new Thickness(0, 4, 0, 2),
+            Children = { caption, rule }
         });
         _parameters.Children.Add(content);
     }

@@ -119,7 +119,9 @@ public sealed class NonSequentialPrismDesignTests
             var row = service.GetDocument().Objects.Single(r => r.Id == detector);
             service.UpdateObject(NonSequentialOrganizationTests.Update(row) with
             {
-                X = -22, Z = 20, TiltYDegrees = -90,
+                X = -22,
+                Z = 20,
+                TiltYDegrees = -90,
                 Parameters = new Dto.DetectorRectangleParameters(12, 12, 20, 20, false, true)
             });
             var path = files.Path("turn.staropt");

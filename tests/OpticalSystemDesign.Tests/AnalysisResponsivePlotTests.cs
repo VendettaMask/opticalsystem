@@ -72,7 +72,7 @@ public sealed class AnalysisResponsivePlotTests
         using var application = WorkbenchApplication.Create();
         await application.Documents.OpenAsync(Path.Combine(root.FullName, "src/OpticalSystemDesign.App/Assets/SequentialExamples/Afocal", lens + ".ZMX"));
         var key = "Configuration Matrix Spot Diagram";
-        var result = await application.Analyses.RunAsync(new(Guid.NewGuid(), 1, key, application.Analyses.MergeSettings(key, new Dictionary<string,string>())));
+        var result = await application.Analyses.RunAsync(new(Guid.NewGuid(), 1, key, application.Analyses.MergeSettings(key, new Dictionary<string, string>())));
         Assert.Equal(AnalysisOutcome.Success, result.View.Outcome);
         Assert.Equal(columns, result.View.PlotPaneColumns);
         Assert.Equal(rows * columns, result.View.PlotPanes.Count);

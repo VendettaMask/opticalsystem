@@ -5,6 +5,8 @@ namespace OpticalSystemDesign.MicroOptics;
 
 internal sealed partial class NanoFdtd
 {
+    private const double PulseWavelength = 562.5;
+
     private readonly record struct Fields(Complex Ex, Complex Ey, Complex Hx, Complex Hy)
     {
         internal double Flux => (Ex * Complex.Conjugate(Hy) - Ey * Complex.Conjugate(Hx)).Real;
@@ -75,7 +77,7 @@ internal sealed partial class NanoFdtd
                     t.Back[step / Stride] = Measure(_back, t.Weights);
                 }
             double time = step * _dt - 3000;
-            double pulse = time <= 3000 ? Math.Exp(-.5 * time * time / (500 * 500)) * Math.Cos(2 * Math.PI * time / 562.5) : 0;
+            double pulse = time <= 3000 ? Math.Exp(-.5 * time * time / (500 * 500)) * Math.Cos(2 * Math.PI * time / PulseWavelength) : 0;
             if (_oblique != null)
             {
                 _oblique.Advance(secondPolarization, pulse);
@@ -89,6 +91,7 @@ internal sealed partial class NanoFdtd
 
     private Ports[] Transform(Trace trace, CancellationToken token, bool shorter = false)
     {
+        if (_oblique != null && _modalTransform) return ModalTransform(trace, token, shorter);
         var output = new Ports[Count];
         for (int i = 0; i < Count; i++)
         {

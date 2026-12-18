@@ -21,7 +21,9 @@ internal sealed class FolderLocationsWindow : Window
     private readonly StackPanel _rows = new() { Name = "folders-list" };
     private readonly TextBlock _message = UiLocalization.Preserve(new TextBlock
     {
-        Name = "folders-status", TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center
+        Name = "folders-status",
+        TextWrapping = TextWrapping.Wrap,
+        VerticalAlignment = VerticalAlignment.Center
     });
     private readonly ScrollViewer _scroll = new() { HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
     private (FolderLocation Item, bool Available)[] _locations = [];
@@ -45,7 +47,9 @@ internal sealed class FolderLocationsWindow : Window
         _search.TextChanged += (_, _) => { _scroll.Offset = default; RenderRows(); };
         var toolbar = new Grid
         {
-            ColumnDefinitions = new("*,Auto"), ColumnSpacing = 10, Margin = new Thickness(14, 11),
+            ColumnDefinitions = new("*,Auto"),
+            ColumnSpacing = 10,
+            Margin = new Thickness(14, 11),
             Children = { _search, refresh }
         };
         Grid.SetColumn(refresh, 1);
@@ -53,7 +57,9 @@ internal sealed class FolderLocationsWindow : Window
         close.Click += (_, _) => Close();
         var footer = new Grid
         {
-            ColumnDefinitions = new("*,Auto"), ColumnSpacing = 10, Margin = new Thickness(14, 9),
+            ColumnDefinitions = new("*,Auto"),
+            ColumnSpacing = 10,
+            Margin = new Thickness(14, 9),
             Children = { _message, close }
         };
         Grid.SetColumn(close, 1);
@@ -120,7 +126,9 @@ internal sealed class FolderLocationsWindow : Window
         {
             var heading = new TextBlock
             {
-                Text = UiLocalization.Text(group.Key), FontWeight = FontWeight.SemiBold, Margin = new Thickness(16, 6),
+                Text = UiLocalization.Text(group.Key),
+                FontWeight = FontWeight.SemiBold,
+                Margin = new Thickness(16, 6),
                 FontSize = DisplayTypography.Body
             };
             heading.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextAccent);
@@ -130,8 +138,13 @@ internal sealed class FolderLocationsWindow : Window
             foreach (var (item, available) in group) _rows.Children.Add(BuildRow(item, available));
         }
         if (matches.Length == 0)
-            _rows.Children.Add(new TextBlock { Name = "folders-no-results", Text = UiLocalization.Text("没有匹配的文件夹。"),
-                HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(14, 32) });
+            _rows.Children.Add(new TextBlock
+            {
+                Name = "folders-no-results",
+                Text = UiLocalization.Text("没有匹配的文件夹。"),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Margin = new Thickness(14, 32)
+            });
         ShowCount();
     }
 
@@ -142,12 +155,16 @@ internal sealed class FolderLocationsWindow : Window
         var label = UiLocalization.Text(item.Label);
         var caption = new TextBlock
         {
-            Text = label, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap,
+            Text = label,
+            VerticalAlignment = VerticalAlignment.Center,
+            TextWrapping = TextWrapping.Wrap,
             FontWeight = FontWeight.Medium
         };
         var path = UiLocalization.Preserve(new SelectableTextBlock
         {
-            Name = "folders-path-" + item.Key, Text = item.DirectoryPath, TextWrapping = TextWrapping.Wrap,
+            Name = "folders-path-" + item.Key,
+            Text = item.DirectoryPath,
+            TextWrapping = TextWrapping.Wrap,
             VerticalAlignment = VerticalAlignment.Center
         });
         path.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
@@ -172,7 +189,8 @@ internal sealed class FolderLocationsWindow : Window
                 if (await _open(item.DirectoryPath)) return;
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception
-                or ArgumentException or NotSupportedException or InvalidOperationException) { }
+                or ArgumentException or NotSupportedException or InvalidOperationException)
+            { }
             await RefreshAsync();
             if (!_closed) Status(UiLocalization.Format("无法打开“{0}”所在的文件夹。", label), true);
         };
@@ -186,8 +204,12 @@ internal sealed class FolderLocationsWindow : Window
         actions.Children.AddRange([copy, open]);
         var row = new Grid
         {
-            Name = "folders-row-" + item.Key, ColumnDefinitions = new("156,*,Auto"), RowDefinitions = new("Auto,Auto"),
-            Margin = new Thickness(16, 3, 24, 3), ColumnSpacing = 10, Children = { caption, path, actions }
+            Name = "folders-row-" + item.Key,
+            ColumnDefinitions = new("156,*,Auto"),
+            RowDefinitions = new("Auto,Auto"),
+            Margin = new Thickness(16, 3, 24, 3),
+            ColumnSpacing = 10,
+            Children = { caption, path, actions }
         };
         Grid.SetColumn(path, 1);
         Grid.SetColumn(actions, 2);
@@ -210,9 +232,13 @@ internal sealed class FolderLocationsWindow : Window
         {
             var button = new Button
             {
-                Name = $"folders-{key}-{item.Key}", Padding = new Thickness(6, 4), MinWidth = 30, MinHeight = 28,
+                Name = $"folders-{key}-{item.Key}",
+                Padding = new Thickness(6, 4),
+                MinWidth = 30,
+                MinHeight = 28,
                 Content = new LocalIcon { IconName = icon, Width = 16, Height = 16 },
-                HorizontalContentAlignment = HorizontalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center
+                HorizontalContentAlignment = HorizontalAlignment.Center,
+                VerticalContentAlignment = VerticalAlignment.Center
             };
             var description = action + " · " + label;
             ToolTip.SetTip(button, description);

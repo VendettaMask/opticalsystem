@@ -43,6 +43,7 @@ public static class TopologyValidator
     {
         var portable = GetProtocolFingerprint(source, targets);
         return fingerprint == portable || fingerprint == GetNativeLegacyProtocolFingerprint(source, targets)
+            || fingerprint == HistoricalTopologyProtocols.WindowsLegacyFingerprint(source, targets)
             || HistoricalTopologyProtocols.Matches(portable, fingerprint);
     }
 

@@ -9,7 +9,10 @@ public sealed record DirectionalRayPower(double TangentialPerMillimeter, double 
 {
     public double Select(int direction) => direction switch
     {
-        4 => TangentialPerMillimeter, 5 => SagittalPerMillimeter, 6 => YPerMillimeter, 7 => XPerMillimeter,
+        4 => TangentialPerMillimeter,
+        5 => SagittalPerMillimeter,
+        6 => YPerMillimeter,
+        7 => XPerMillimeter,
         _ => throw new NotSupportedException("Directional real-ray power currently supports Data 4..7 and EFL 13..16.")
     };
 }

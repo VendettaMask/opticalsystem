@@ -1,7 +1,7 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
-using Avalonia.Controls;
 using Avalonia.VisualTree;
 using OpticalSystemDesign.App.Panels;
 

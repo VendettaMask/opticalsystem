@@ -31,7 +31,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     private readonly TreeView _tree = new() { Name = "nsc-tree", SelectionMode = SelectionMode.Multiple, AutoScrollToSelectedItem = true };
     private readonly TextBox _search = new() { Name = "nsc-search", PlaceholderText = "搜索名称、材料或编号…" };
     private readonly TextBlock _treeStatus = new() { TextWrapping = TextWrapping.Wrap };
-    private readonly TextBlock _scope = new() { Name="nsc-display-scope",TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _scope = new() { Name = "nsc-display-scope", TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _taskStatus = new() { Name = "nsc-task-status", TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _propertyTitle = new() { Text = "对象属性", FontSize = DisplayTypography.CardTitle, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap };
     private readonly OpticSceneControl _model = new()
@@ -41,8 +41,8 @@ public sealed partial class NonSequentialObjectEditorPanel
         RenderMode = OpticSceneRenderMode.Transparent,
         FitObjectBounds = true,
         AllowAlternatePan = true,
-        IncludeRayPathsInObjectFit=true,
-        RayColorMode=OpticSceneRayColorMode.Wavelength,
+        IncludeRayPathsInObjectFit = true,
+        RayColorMode = OpticSceneRayColorMode.Wavelength,
         ShowRays = true
     };
     private readonly HashSet<Guid> _selectedIds = [];
@@ -180,8 +180,10 @@ public sealed partial class NonSequentialObjectEditorPanel
         var viewSettings = new Flyout();
         var content = new Grid
         {
-            ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 10,
-            RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto"), RowSpacing = 10
+            ColumnDefinitions = new ColumnDefinitions("Auto,*"),
+            ColumnSpacing = 10,
+            RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto"),
+            RowSpacing = 10
         };
         AddViewSetting(content, 0, "显示方式", mode);
         AddViewSetting(content, 1, "视角", view);
@@ -193,8 +195,11 @@ public sealed partial class NonSequentialObjectEditorPanel
         settings.Flyout = viewSettings;
         var pan = new ToggleButton
         {
-            Name = "nsc-pan-view", Content = new LocalIconLabel("move", "平移"),
-            BorderThickness = new Thickness(0), Padding = new Thickness(8, 5), Margin = new Thickness(2, 0)
+            Name = "nsc-pan-view",
+            Content = new LocalIconLabel("move", "平移"),
+            BorderThickness = new Thickness(0),
+            Padding = new Thickness(8, 5),
+            Margin = new Thickness(2, 0)
         };
         ConfigureHandleTools(pan);
         var reset = WorkspaceCommand("action-reset-view", "重置视图", _model.ResetView);
@@ -217,7 +222,8 @@ public sealed partial class NonSequentialObjectEditorPanel
         var viewCommands = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
-            HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            VerticalAlignment = VerticalAlignment.Center,
             Children =
             {
                 _moveTool, _rotateTool, _localAxes, ToolbarDivider(),
@@ -300,7 +306,9 @@ public sealed partial class NonSequentialObjectEditorPanel
         const int maximum = NonSequentialBranchDisplaySample.MaximumCapacity;
         var editor = new TextBox
         {
-            Name = "nsc-display-branches", MinWidth = 110, Classes = { ProductFonts.NumericClass },
+            Name = "nsc-display-branches",
+            MinWidth = 110,
+            Classes = { ProductFonts.NumericClass },
             Text = _displayBranchLimit.ToString(CultureInfo.InvariantCulture)
         };
         UiLocalization.BindLanguage(editor, () =>
@@ -593,10 +601,10 @@ public sealed partial class NonSequentialObjectEditorPanel
     private ContextMenu BuildNodeMenu(NavigationNode node)
     {
         var menu = new ContextMenu();
-        void Command(string text, Action action, bool available=true)
+        void Command(string text, Action action, bool available = true)
         {
             var item = new MenuItem { Header = text }; item.Click += (_, _) => { try { action(); } catch (Exception e) { _summary.Text = e.Message; } }; menu.Items.Add(item);
-            if (!available) ControlAvailability.Set(item,false,Core.NonSequential.NonSequentialStepDisplay.DisplayOnly);
+            if (!available) ControlAvailability.Set(item, false, Core.NonSequential.NonSequentialStepDisplay.DisplayOnly);
         }
         if (node.Command is { } task) { Command("打开", () => RunTask(task)); return menu; }
         Guid[] Targets() => node.ObjectId is { } id && _selectedIds.Contains(id) ? _selectedIds.ToArray() : node.SelectionTargets().Distinct().ToArray();
@@ -609,9 +617,9 @@ public sealed partial class NonSequentialObjectEditorPanel
         Command("定位", () => { SelectObjects(Targets()); FocusSelection(); });
         Command("隔离所选", () => { SelectObjects(Targets()); IsolateSelection(); });
         Command("显示", () => SetFlags(Targets(), visible: true)); Command("隐藏", () => SetFlags(Targets(), visible: false));
-        var selected=Targets().ToHashSet();
+        var selected = Targets().ToHashSet();
         Command("参与追迹", () => SetFlags(Targets(), enabled: true),
-            _document?.Objects.Any(o=>selected.Contains(o.Id) && o.Parameters is MeshObjectParameters { StepDisplay.CanTrace: false })!=true);
+            _document?.Objects.Any(o => selected.Contains(o.Id) && o.Parameters is MeshObjectParameters { StepDisplay.CanTrace: false }) != true);
         Command("不参与追迹", () => SetFlags(Targets(), enabled: false));
         var move = new MenuItem { Header = "移到分组" };
         foreach (var folder in (_document?.Organization ?? NonSequentialOrganization.Empty).Folders.Prepend(new(Guid.Empty, UiLocalization.Text("工程根目录"), null, [])))
@@ -734,7 +742,7 @@ public sealed partial class NonSequentialObjectEditorPanel
             }
             cancel.Token.ThrowIfCancellationRequested();
             var scene = await _visualization.BuildSceneAsync(new VisualizationRequestDto(SceneDimension.ThreeDimensional,
-                NonSequentialDisplayBranchLimit:_displayBranchLimit), cancel.Token);
+                NonSequentialDisplayBranchLimit: _displayBranchLimit), cancel.Token);
             if (_disposed || cancel.IsCancellationRequested || scene.SourceRevision != _events.Revision) return;
             _fullScene = scene; ApplyViewFilter();
             UpdateTaskState();
@@ -770,11 +778,11 @@ public sealed partial class NonSequentialObjectEditorPanel
     }
     private void UpdateScopeText()
     {
-        if(_document is null)return;
-        _scope.Text=_isolatedIds is null?UiLocalization.Format("整机 · {0} 个对象",_document.Objects.Count)
-            :UiLocalization.Format("已隔离 {0} 个对象",_isolatedIds.Count);
-        if(_isolatedIds is null&&_fullScene?.NonSequentialLayoutResult is {HasResult:true} layout)
-            _scope.Text+=" · "+UiLocalization.Format("显示 {0}/{1} 条光路",layout.DisplayedBranchCount,layout.MatchedBranchCount);
+        if (_document is null) return;
+        _scope.Text = _isolatedIds is null ? UiLocalization.Format("整机 · {0} 个对象", _document.Objects.Count)
+            : UiLocalization.Format("已隔离 {0} 个对象", _isolatedIds.Count);
+        if (_isolatedIds is null && _fullScene?.NonSequentialLayoutResult is { HasResult: true } layout)
+            _scope.Text += " · " + UiLocalization.Format("显示 {0}/{1} 条光路", layout.DisplayedBranchCount, layout.MatchedBranchCount);
     }
     private void SetFlags(IEnumerable<Guid> ids, bool? visible = null, bool? enabled = null)
     {
@@ -866,8 +874,8 @@ public sealed partial class NonSequentialObjectEditorPanel
             check.IsCheckedChanged += (_, _) => { if (!_loading) { if (check.IsChecked != initial) _batchDirty.Add(key); else _batchDirty.Remove(key); } }; _batchFields[key] = check; flags.Children.Add(check);
         }
         Boolean("visible", "显示", o => o.Visible); Boolean("enabled", "参与追迹", o => o.Enabled);
-        if (rows.Any(o=>o.Parameters is MeshObjectParameters { StepDisplay.CanTrace: false }))
-            ControlAvailability.Set(_batchFields["enabled"],false,Core.NonSequential.NonSequentialStepDisplay.DisplayOnly);
+        if (rows.Any(o => o.Parameters is MeshObjectParameters { StepDisplay.CanTrace: false }))
+            ControlAvailability.Set(_batchFields["enabled"], false, Core.NonSequential.NonSequentialStepDisplay.DisplayOnly);
         void Text(string key, string label, IEnumerable<string> values)
         {
             var distinct = values.Distinct().ToArray(); var box = UiLocalization.Preserve(new TextBox

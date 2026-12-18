@@ -1,6 +1,6 @@
+using System.Text.Json.Serialization;
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Coordinates;
-using System.Text.Json.Serialization;
 
 namespace OpticalSystemDesign.Core.NonSequential;
 

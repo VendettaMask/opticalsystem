@@ -95,7 +95,7 @@ internal sealed partial class NonSequentialDetectorAccumulator
             }
             result.Add(wave.Key, new(Array.AsReadOnly(raw), Array.AsReadOnly(power), true,
                 "NscScalarHuygensPsf/1; all-pixel plane-wave sums; geometric phase; per-group total-power normalization")
-                { ScalarModes = Array.AsReadOnly(modes.ToArray()) });
+            { ScalarModes = Array.AsReadOnly(modes.ToArray()) });
         }
         return new ReadOnlyDictionary<int, NonSequentialCoherentFrame>(result);
     }

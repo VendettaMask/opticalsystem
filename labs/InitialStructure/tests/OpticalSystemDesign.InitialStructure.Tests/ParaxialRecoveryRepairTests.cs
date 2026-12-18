@@ -118,6 +118,7 @@ public sealed class ParaxialRecoveryRepairTests
             Options = original.Options with
             {
                 ProtectPostRecoveryRayBudget = true,
+                MaximumTracedRays = 2 * original.Options.FinalValidationRayReserve,
                 Recovery = original.Options.Recovery with { UseAutomaticMatrixDerivatives = true }
             }
         };

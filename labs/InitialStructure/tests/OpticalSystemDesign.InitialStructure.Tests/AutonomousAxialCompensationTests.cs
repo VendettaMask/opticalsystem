@@ -125,7 +125,7 @@ public sealed class AutonomousAxialCompensationTests
     private static AutonomousSearchPlan Plan(AutonomousSearchCheckpoint old)
     {
         var stage = old.Plan.Options.Full with { TransmissionFirst = true, TransmissionPolicyVersion = 3, RequireDescent = true, Sampling = old.Plan.Options.Full.Sampling with { PupilRings = 4, PupilArms = 16 }, MaximumUpdates = 99, MaximumFunctionEvaluations = 100, MaximumGradientEvaluations = 100 };
-        return old.Plan with { Options = old.Plan.Options with { FixedTopologyOnly = true, MaximumTrials = 1, AxialCompensation = new() { ElementIds = ["element-002"] }, Local = stage with { ActiveParameterLimit = 2 }, Full = stage } };
+        return old.Plan with { Options = old.Plan.Options with { TimeLimit = TimeSpan.FromMinutes(5), FixedTopologyOnly = true, MaximumTrials = 1, AxialCompensation = new() { ElementIds = ["element-002"] }, Local = stage with { ActiveParameterLimit = 2 }, Full = stage } };
     }
     private static async Task<AutonomousSearchCheckpoint> Recorded() => await new AutonomousSearchCheckpointStore().LoadAsync(EvidenceFiles.Resolve(Path.Combine(Root(), "validation/rechecks/2026-10-27/topology-transmission-priority/active-set-runs/repr-qualified4-wide21-42-C-both/run.autonomous.json")));
     private static string Root() { var directory = new DirectoryInfo(AppContext.BaseDirectory); while (directory is not null && !EvidenceFiles.Exists(Path.Combine(directory.FullName, "AGENTS.md"))) directory = directory.Parent; return directory!.FullName; }

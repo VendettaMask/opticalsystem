@@ -21,8 +21,12 @@ public sealed class AnalysisPixelImageTests
         {
             ScientificColorMaps.Configure(new());
             var source = Pixels();
-            var plot = new AnalysisPlotControl { Series = [source], PlotOptions = new(HideAxes: true,
-                XMinimum: -.5, XMaximum: 1.5, YMinimum: -.5, YMaximum: 1.5) };
+            var plot = new AnalysisPlotControl
+            {
+                Series = [source],
+                PlotOptions = new(HideAxes: true,
+                XMinimum: -.5, XMaximum: 1.5, YMinimum: -.5, YMaximum: 1.5)
+            };
             var window = new Window { Content = plot, Width = 400, Height = 400 };
             try
             {
@@ -71,8 +75,12 @@ public sealed class AnalysisPixelImageTests
         {
             var points = Pixels().Points.Select(p => p with { Red = p.X, Green = p.Y, Blue = 0 }).ToList();
             var source = Pixels() with { Kind = AnalysisSeriesKind.Raster, Points = points };
-            var plot = new AnalysisPlotControl { Series = [source], PlotOptions = new(HideAxes: true,
-                XMinimum: -.5, XMaximum: 1.5, YMinimum: -.5, YMaximum: 1.5) };
+            var plot = new AnalysisPlotControl
+            {
+                Series = [source],
+                PlotOptions = new(HideAxes: true,
+                XMinimum: -.5, XMaximum: 1.5, YMinimum: -.5, YMaximum: 1.5)
+            };
             var window = new Window { Content = plot, Width = 400, Height = 400 };
             try
             {

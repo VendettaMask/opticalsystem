@@ -35,8 +35,11 @@ internal static partial class ZemaxZmxReader
                 continue;
             }
             var ids = group.ToDictionary(o => o.Number, o => o.MappedObject!.Id);
-            var items = group.Select(o => o.MappedObject! with { ReferenceObjectId = o.ReferenceObject == 0 ? null : ids[o.ReferenceObject],
-                ContainingObjectId = o.InsideObject == 0 ? null : ids[o.InsideObject] }).ToArray();
+            var items = group.Select(o => o.MappedObject! with
+            {
+                ReferenceObjectId = o.ReferenceObject == 0 ? null : ids[o.ReferenceObject],
+                ContainingObjectId = o.InsideObject == 0 ? null : ids[o.InsideObject]
+            }).ToArray();
             if (items.Any(o => o.Parameters is not (NonSequential.NullObjectParameters or NonSequential.PlaneRectangleParameters
                     or NonSequential.TorusSurfaceParameters or NonSequential.ConeShellParameters or NonSequential.ConicSurfaceParameters or NonSequential.SphereParameters
                     or NonSequential.MeshObjectParameters or NonSequential.StandardLensParameters or NonSequential.CylinderParameters or NonSequential.BoxParameters)
@@ -51,7 +54,7 @@ internal static partial class ZemaxZmxReader
             {
                 var v = operand.Values;
                 if (v.Count < 6 || v[3] != "0" || v[5] != "11" || !int.TryParse(v[4], out var obj) || obj < 1 || obj > group.Length
-                    || group[obj-1].FrontDiffraction is not Interactions.RuledGratingInteractionModel
+                    || group[obj - 1].FrontDiffraction is not Interactions.RuledGratingInteractionModel
                     || !double.TryParse(v[2], System.Globalization.CultureInfo.InvariantCulture, out var value)
                     || !double.IsFinite(value) || value != Math.Truncate(value) || Math.Abs(value) > 1_000_000)
                 {
@@ -60,7 +63,7 @@ internal static partial class ZemaxZmxReader
                 }
                 int config = int.Parse(v[1]) - 1;
                 if (!surface.PortOrders.TryGetValue(config, out var orders)) surface.PortOrders.Add(config, orders = []);
-                orders[items[obj-1].Id] = (int)value;
+                orders[items[obj - 1].Id] = (int)value;
             }
             if (surface.PortLimitation != null) continue;
             var meshes = items.Select(o => o.Parameters).OfType<NonSequential.MeshObjectParameters>().Select(m => m.MeshAssetId).ToHashSet();
@@ -153,7 +156,7 @@ internal static partial class ZemaxZmxReader
             }
             frames.Add((objectPosition, objectRotation));
             AddPolygonFaces(item, materials.Count, faces, port, portRotation, objectPosition, objectRotation);
-            materials.Add(ResolveGlass(optic,item.Material,catalogs));
+            materials.Add(ResolveGlass(optic, item.Material, catalogs));
         }
         return new PolygonGroupGeometry(faces, materials);
     }

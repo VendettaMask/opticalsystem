@@ -65,9 +65,16 @@ public sealed class NonSequentialAbgScatteringTestsUi
                 Assert.Equal(1, scene.NonSequentialLayoutResult!.DisplayedSourceCount);
                 Assert.Equal(new[] { 1, 2, 3, 4 }, scene.ThreeDimensional!.Surfaces.Select(s => s.SurfaceNumber).Distinct().Order().ToArray());
                 Assert.NotEmpty(scene.ThreeDimensional.Rays);
-                var model = new OpticSceneControl { ViewMode = OpticSceneViewMode.ThreeDimensional,
-                    RenderMode = OpticSceneRenderMode.Transparent, FitObjectBounds = true,
-                    IncludeRayPathsInObjectFit = true, RayColorMode = OpticSceneRayColorMode.Wavelength, ShowRays = true, RayLineWidth = 2 };
+                var model = new OpticSceneControl
+                {
+                    ViewMode = OpticSceneViewMode.ThreeDimensional,
+                    RenderMode = OpticSceneRenderMode.Transparent,
+                    FitObjectBounds = true,
+                    IncludeRayPathsInObjectFit = true,
+                    RayColorMode = OpticSceneRayColorMode.Wavelength,
+                    ShowRays = true,
+                    RayLineWidth = 2
+                };
                 window.Content = model;
                 window.Width = 1100;
                 window.Height = 780;

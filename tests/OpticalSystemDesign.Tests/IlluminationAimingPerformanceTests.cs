@@ -1,7 +1,7 @@
 using OpticalSystemDesign.Core;
 using OpticalSystemDesign.Core.Backend;
-using OpticalSystemDesign.Core.Coatings;
 using OpticalSystemDesign.Core.Capabilities;
+using OpticalSystemDesign.Core.Coatings;
 using OpticalSystemDesign.Core.Coordinates;
 using OpticalSystemDesign.Core.Domain;
 using OpticalSystemDesign.Core.Geometries;

@@ -1,6 +1,6 @@
 using OpticalSystemDesign.Application.Contracts;
-using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Application.Runtime;
+using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core;
 using OpticalSystemDesign.Core.Backend;
 using OpticalSystemDesign.Core.Coordinates;
@@ -57,8 +57,11 @@ public sealed class RemainingRayOperandTests
     [InlineData(20, true)]
     public void HyperhemisphereDetectsTheOtherSphericalBranchInLocalCoordinates(double localZ, bool expected)
     {
-        var surface = new OpticalSurface { Geometry = new StandardGeometry(10),
-            CoordinateSystem = new CoordinateSystem(new(12, -8, 35), 20, -30, 15) };
+        var surface = new OpticalSurface
+        {
+            Geometry = new StandardGeometry(10),
+            CoordinateSystem = new CoordinateSystem(new(12, -8, 35), 20, -30, 15)
+        };
         var point = surface.CoordinateSystem.ToGlobalPoint(new Vector3D(0, 0, localZ));
         Assert.Equal(expected, RayIntersectionMetrics.IsHyperhemisphere(surface, point));
     }
@@ -134,8 +137,15 @@ public sealed class RemainingRayOperandTests
 
     private static MeritOperandDefinition Row(string code, int surface, double px, double py) => new()
     {
-        Type = code, Surface = surface, Wavelength = 1, Px = px, Py = py, Target = .25, Weight = 2,
-        ZemaxIntegerParameters = [surface, 1], ZemaxDataParameters = [0, 0, px, py]
+        Type = code,
+        Surface = surface,
+        Wavelength = 1,
+        Px = px,
+        Py = py,
+        Target = .25,
+        Weight = 2,
+        ZemaxIntegerParameters = [surface, 1],
+        ZemaxDataParameters = [0, 0, px, py]
     };
 
     [Fact]

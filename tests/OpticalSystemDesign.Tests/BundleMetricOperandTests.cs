@@ -270,7 +270,7 @@ public sealed class BundleMetricOperandTests
     [Theory]
     [InlineData(0)]
     [InlineData(3)]
-    public void CoordinateBreakImportRemapsCentroidSurfaceButPreservesImageAlias(int sourceSurface)
+    public void CoordinateBreakImportPreservesSurfaceNumbersAndImageAlias(int sourceSurface)
     {
         var optic = OpticalFormatCatalog.Import($"""
             MODE SEQ
@@ -290,7 +290,7 @@ public sealed class BundleMetricOperandTests
             CNPX {sourceSurface} 1 0 0 0 5 0 1 0 0
             """, ".zmx");
         var row = Assert.Single(optic.MeritFunctionOperands);
-        Assert.Equal(sourceSurface == 0 ? 0 : 2, row.ZemaxIntegerParameters[0]);
+        Assert.Equal(sourceSurface, row.ZemaxIntegerParameters[0]);
         Value(optic, row, -2);
         Value(Optic.FromSnapshot(optic.ToSnapshot()), row, -2);
     }

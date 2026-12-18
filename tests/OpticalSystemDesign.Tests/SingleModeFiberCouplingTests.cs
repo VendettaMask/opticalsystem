@@ -13,14 +13,14 @@ public sealed class SingleModeFiberCouplingTests
     [Fact]
     public void CoherentCouplingDrivesFormalDlsOnActualImageSeparation()
     {
-        var optic=Relay();var row=Row(0);row.ZemaxDataParameters[2]=.04;row.ZemaxDataParameters[3]=.04;
-        var target=MeritFunctionCatalog.Evaluate(optic,row);Assert.Empty(target.Error);row.Target=target.Value;row.Weight=1;
-        optic.SurfaceGroup.Items[1].Thickness+=.2;optic.SurfaceGroup.Items[1].ThicknessVariable=true;optic.SurfaceGroup.Renumber();
+        var optic = Relay(); var row = Row(0); row.ZemaxDataParameters[2] = .04; row.ZemaxDataParameters[3] = .04;
+        var target = MeritFunctionCatalog.Evaluate(optic, row); Assert.Empty(target.Error); row.Target = target.Value; row.Weight = 1;
+        optic.SurfaceGroup.Items[1].Thickness += .2; optic.SurfaceGroup.Items[1].ThicknessVariable = true; optic.SurfaceGroup.Renumber();
         optic.MeritFunctionOperands.Add(row);
-        var runtime=new OpticalSystemDesign.Application.Runtime.WorkbenchRuntime(optic);
-        var result=runtime.OptimizeMarkedVariables("Damped Least Squares",30);
-        Assert.True(result.FinalMerit<result.InitialMerit*.001);
-        Assert.InRange(Math.Abs(runtime.CurrentOptic.SurfaceGroup.Items[1].Thickness-100),0,.03);
+        var runtime = new OpticalSystemDesign.Application.Runtime.WorkbenchRuntime(optic);
+        var result = runtime.OptimizeMarkedVariables("Damped Least Squares", 30);
+        Assert.True(result.FinalMerit < result.InitialMerit * .001);
+        Assert.InRange(Math.Abs(runtime.CurrentOptic.SurfaceGroup.Items[1].Thickness - 100), 0, .03);
     }
     [Theory]
     [InlineData(32)]

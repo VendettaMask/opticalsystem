@@ -78,8 +78,11 @@ public sealed partial class NonSequentialDocumentTracer
                 // Groove phase is 2π m N(y), independent of the phase-only
                 // wavelength used for finite temporal coherence.
                 var phase = Complex.FromPolarCoordinates(1, 2 * Math.PI * Math.IEEERemainder(path / (state.Ray.WavelengthNanometers * 1e-6), 1));
-                field = field with { First = NonSequentialComplexVector.From(field.First.Field * phase),
-                    Second = NonSequentialComplexVector.From(field.Second.Field * phase) };
+                field = field with
+                {
+                    First = NonSequentialComplexVector.From(field.First.Field * phase),
+                    Second = NonSequentialComplexVector.From(field.Second.Field * phase)
+                };
             }
             // The order table already provides the split. Each surviving reflected
             // order chooses its own Lambertian direction without splitting a second time.

@@ -264,7 +264,7 @@ public static class ZemaxOperandRegistry
 
     private static IReadOnlyList<ZemaxOperandParameterDescriptor> ParametersFor(string code)
     {
-        if(code=="OSCD")return
+        if (code == "OSCD") return
         [
             new("Int1","Wavelength",ZemaxOperandParameterValueKind.Wavelength),
             new("Int2","Unused",ZemaxOperandParameterValueKind.Integer),

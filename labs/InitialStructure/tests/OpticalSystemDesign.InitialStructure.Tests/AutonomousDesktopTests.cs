@@ -125,6 +125,7 @@ public sealed partial class AutonomousDesktopTests
         await host.Dispatch(async () =>
         {
             string? record = null;
+            var savedBoundary = 0;
             var plan = Plan() with
             {
                 Options = Plan().Options with
@@ -137,6 +138,12 @@ public sealed partial class AutonomousDesktopTests
             {
                 RunDirectory = files.Root,
                 InitialPlan = plan,
+                CheckpointSaved = (state, token) =>
+                {
+                    if (state.Status == AutonomousSearchStatus.Running && state.Candidates.Length > 0
+                        && Interlocked.CompareExchange(ref savedBoundary, 1, 0) == 0)
+                        token.WaitHandle.WaitOne();
+                },
                 OpenPicker = (_, _) => Task.FromResult(record),
                 SavePicker = (_, kind) => Task.FromResult<string?>(files.Path(kind == "optic" ? "ui-candidate.staropt" : "copy.autonomous.json"))
             });
@@ -243,7 +250,18 @@ public sealed partial class AutonomousDesktopTests
                     Full = Plan().Options.Full with { MaximumUpdates = 100, MaximumFunctionEvaluations = 101, MaximumGradientEvaluations = 101 }
                 }
             };
-            var window = new AutonomousTopologyWindow(new() { InitialPlan = plan, RunDirectory = files.Root });
+            var savedBoundary = 0;
+            var window = new AutonomousTopologyWindow(new()
+            {
+                InitialPlan = plan,
+                RunDirectory = files.Root,
+                CheckpointSaved = (state, token) =>
+                {
+                    if (state.Pending?.Phase == AutonomousSearchPhase.Full && state.Status == AutonomousSearchStatus.Running
+                        && Interlocked.CompareExchange(ref savedBoundary, 1, 0) == 0)
+                        token.WaitHandle.WaitOne();
+                }
+            });
             window.Show(); Click(window, "AutonomousRun");
             await Until(() => window.CurrentCheckpoint?.Candidates.Length > 0);
             window.Close();
@@ -272,7 +290,18 @@ public sealed partial class AutonomousDesktopTests
                     Full = Plan().Options.Full with { MaximumUpdates = 100, MaximumFunctionEvaluations = 101, MaximumGradientEvaluations = 101 }
                 }
             };
-            var window = new AutonomousTopologyWindow(new() { InitialPlan = plan, RunDirectory = files.Root });
+            var savedBoundary = 0;
+            var window = new AutonomousTopologyWindow(new()
+            {
+                InitialPlan = plan,
+                RunDirectory = files.Root,
+                CheckpointSaved = (state, token) =>
+                {
+                    if (state.Pending?.Phase == AutonomousSearchPhase.Full && state.Status == AutonomousSearchStatus.Running
+                        && Interlocked.CompareExchange(ref savedBoundary, 1, 0) == 0)
+                        Assert.True(token.WaitHandle.WaitOne(TimeSpan.FromSeconds(20)), "UI cancellation did not reach the saved boundary.");
+                }
+            });
             try
             {
                 window.Show(); Click(window, "AutonomousRun");

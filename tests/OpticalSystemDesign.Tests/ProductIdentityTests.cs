@@ -42,7 +42,7 @@ public sealed class ProductIdentityTests
         }
         var root = ProductDependencyArchitectureTests.RepositoryRoot();
         var solution = XDocument.Load(Path.Combine(root, "OpticalSystemDesign.slnx"));
-        Assert.Equal(22, solution.Descendants("Project").Count());
+        Assert.Equal(23, solution.Descendants("Project").Count());
         Assert.All(solution.Descendants("Project"), project => Assert.True(EvidenceFiles.Exists(
             Path.Combine(root, project.Attribute("Path")!.Value))));
     }

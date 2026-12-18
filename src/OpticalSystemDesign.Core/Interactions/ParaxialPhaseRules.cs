@@ -14,8 +14,11 @@ internal static class ParaxialPhaseRules
     internal static bool IsFrontFocalPlane(OpticalSurface obj, CoordinateSystem lens, double power)
     {
         if (power <= 0 || ObjectConjugate.IsInfinite(obj)
-            || obj is not { Geometry: PlaneGeometry, InteractionModel: RefractiveReflectiveInteractionModel,
-                IsReflective: false, MaterialAfter: AirMaterial { PressureAtmospheres: 1 } })
+            || obj is not
+            {
+                Geometry: PlaneGeometry, InteractionModel: RefractiveReflectiveInteractionModel,
+                IsReflective: false, MaterialAfter: AirMaterial { PressureAtmospheres: 1 }
+            })
             return false;
         var axis = new Vector3D(0, 0, 1);
         var distance = -lens.ToLocalPoint(obj.CoordinateSystem.Origin).Z;

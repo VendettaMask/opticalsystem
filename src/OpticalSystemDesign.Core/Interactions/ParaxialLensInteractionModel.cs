@@ -59,8 +59,12 @@ public sealed class ParaxialLensInteractionModel : IInteractionModel
         if (geometry is not OpticalSystemDesign.Core.Geometries.PlaneGeometry)
             throw new NotSupportedException("近轴作用必须位于平面上。");
         if (isReflective) throw new NotSupportedException("反射近轴面的相位和方向约定尚未验证。");
-        return ray with { Direction = Outgoing(ray.Direction, ray.Origin, before, after),
-            OpticalPathDifference = ray.OpticalPathDifference + 0d, IsNormalized = true };
+        return ray with
+        {
+            Direction = Outgoing(ray.Direction, ray.Origin, before, after),
+            OpticalPathDifference = ray.OpticalPathDifference + 0d,
+            IsNormalized = true
+        };
     }
 
     public ParaxialRay Interact(ParaxialRay ray, SurfaceInteractionContext context) => ray with

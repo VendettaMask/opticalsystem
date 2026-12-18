@@ -43,7 +43,7 @@ public sealed class NonSequentialCrystalTests
         var original = item.Parameters.Waveplate!;
         var edited = original with { LocalAxis = new(1, 0, 0), TraceReflections = !original.TraceReflections };
         app.NonSequential.UpdateObject(NonSequentialOrganizationTests.Update(item) with
-            { Parameters = item.Parameters with { Waveplate = edited } });
+        { Parameters = item.Parameters with { Waveplate = edited } });
         Assert.True(app.Documents.Undo());
         Assert.Equal(original, app.NonSequential.GetDocument().Objects.Single(o => o.Id == item.Id).Parameters.Waveplate);
         Assert.True(app.Documents.Redo());

@@ -35,7 +35,7 @@ public sealed class GrinProfileAnalysisTests
         {
             var t = -.5 + .25 * i; var x = axis == GrinProfileAxis.X ? t : .2;
             var y = axis == GrinProfileAxis.Y ? t : .3; var z = axis == GrinProfileAxis.Z ? t : .4;
-            var expected = 1.5 + .01*x + .002*x*x + .03*y + .004*y*y + .05*z + .006*z*z;
+            var expected = 1.5 + .01 * x + .002 * x * x + .03 * y + .004 * y * y + .05 * z + .006 * z * z;
             Assert.Equal(t, series.Points[i].X, 14); Assert.Equal(expected, series.Points[i].Y, 14);
             var row = result.Table.Rows[i].Select(v => double.Parse(v, CultureInfo.InvariantCulture)).ToArray();
             Assert.Equal(x, row[0], 14); Assert.Equal(y, row[1], 14); Assert.Equal(z, row[2], 14); Assert.Equal(expected, row[3], 14);
@@ -72,16 +72,16 @@ public sealed class GrinProfileAnalysisTests
     [Fact]
     public void WavelengthDispersionAndLocalMillimetersArePreserved()
     {
-        var values = new double[6*6*6*11];
-        for (var i = 0; i < values.Length; i += 11) { values[i] = 1; values[i+1] = .25; values[i+2] = .1; }
-        var optic = Lens(new GridGradientIndexProfile(6,6,6, new(-.5,-.5,0), new(.2,.2,.2), values));
+        var values = new double[6 * 6 * 6 * 11];
+        for (var i = 0; i < values.Length; i += 11) { values[i] = 1; values[i + 1] = .25; values[i + 2] = .1; }
+        var optic = Lens(new GridGradientIndexProfile(6, 6, 6, new(-.5, -.5, 0), new(.2, .2, .2), values));
         optic.LensLengthUnit = LensLengthUnit.Centimeter; optic.Wavelengths.Add(new Wavelength { Nanometers = 650 });
         var first = new GrinProfileAnalysis(optic, new(Axis: GrinProfileAxis.Z)).GenerateData();
         var second = new GrinProfileAnalysis(optic, new(WavelengthNumber: 2, Axis: GrinProfileAxis.Z)).GenerateData();
         Assert.Null(first.PlotOptions!.YMinimum); Assert.Null(first.PlotOptions.YMaximum);
         Assert.Equal(1, first.PlotSeries[0].Points[^1].X);
-        Assert.All(first.PlotSeries[0].Points, p => Assert.Equal(1 + Math.Sqrt(.25 + .1*.55*.55), p.Y, 13));
-        Assert.All(second.PlotSeries[0].Points, p => Assert.Equal(1 + Math.Sqrt(.25 + .1*.65*.65), p.Y, 13));
+        Assert.All(first.PlotSeries[0].Points, p => Assert.Equal(1 + Math.Sqrt(.25 + .1 * .55 * .55), p.Y, 13));
+        Assert.All(second.PlotSeries[0].Points, p => Assert.Equal(1 + Math.Sqrt(.25 + .1 * .65 * .65), p.Y, 13));
     }
 
     [Fact]
@@ -95,8 +95,8 @@ public sealed class GrinProfileAnalysisTests
             Assert.Equal(AnalysisOutcome.Unavailable, new GrinProfileAnalysis(optic, s).GenerateData().Outcome);
         optic.SurfaceGroup.Items[1].MaterialAfter = new AirMaterial();
         Assert.Equal(AnalysisOutcome.Unavailable, new GrinProfileAnalysis(optic).GenerateData().Outcome);
-        var values = new double[6*6*6*11]; for (var i=0;i<values.Length;i+=11) values[i]=1.5;
-        optic = Lens(new GridGradientIndexProfile(6,6,6,new(-.5,-.5,0),new(.2,.2,.2),values));
+        var values = new double[6 * 6 * 6 * 11]; for (var i = 0; i < values.Length; i += 11) values[i] = 1.5;
+        optic = Lens(new GridGradientIndexProfile(6, 6, 6, new(-.5, -.5, 0), new(.2, .2, .2), values));
         Assert.Equal(AnalysisOutcome.Unavailable, new GrinProfileAnalysis(optic, new(MaximumCoordinate: 1)).GenerateData().Outcome);
         // Index exists at a radial cusp; an index-only analysis must not ask for its undefined derivative.
         var cusp = new GrinProfileAnalysis(Lens(new Gradient1IndexProfile(1.5, radialLinear: .01))).GenerateData();
@@ -113,7 +113,7 @@ public sealed class GrinProfileAnalysisTests
         updates.Clear();
         using (ComputationProgress.Push(new ImmediateProgress(updates.Add)))
             Assert.Equal(AnalysisOutcome.Success, new GrinProfileAnalysis(Lens(new Gradient1IndexProfile(1.5)), new(Samples: 5)).GenerateData().Outcome);
-        Assert.Equal(Enumerable.Range(0,6).Select(n => (long)n), updates.Select(p => p.Completed));
+        Assert.Equal(Enumerable.Range(0, 6).Select(n => (long)n), updates.Select(p => p.Completed));
     }
 
     [Fact]

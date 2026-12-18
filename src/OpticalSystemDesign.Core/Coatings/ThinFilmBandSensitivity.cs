@@ -47,17 +47,18 @@ public static partial class ThinFilmSpectrum
         }
         var leftDerivative = Edge(left); var rightDerivative = Edge(right);
         var estimate = EstimatePeak(samples, peak);
+        var (peakLeft, peakRight) = PeakGuideBracket(samples, peak);
         double[]? peakDerivative = null;
-        if (estimate is not null && sensitivities.Skip(peak - 1).Take(3).All(s => s.HasLogTransmissionDerivative))
+        if (estimate is not null && new[] { peakLeft, peak, peakRight }.All(i => sensitivities[i].HasLogTransmissionDerivative))
         {
-            var hl = wavelengths[peak] - wavelengths[peak - 1]; var hr = wavelengths[peak + 1] - wavelengths[peak];
-            var sl = (samples[peak].Power.LogTransmittance - samples[peak - 1].Power.LogTransmittance) / hl;
-            var sr = (samples[peak + 1].Power.LogTransmittance - samples[peak].Power.LogTransmittance) / hr;
+            var hl = wavelengths[peak] - wavelengths[peakLeft]; var hr = wavelengths[peakRight] - wavelengths[peak];
+            var sl = (samples[peak].Power.LogTransmittance - samples[peakLeft].Power.LogTransmittance) / hl;
+            var sr = (samples[peakRight].Power.LogTransmittance - samples[peak].Power.LogTransmittance) / hr;
             var a = (sr - sl) / (hl + hr); var b = sl + a * hl;
             peakDerivative = Enumerable.Range(0, count).Select(j =>
             {
-                var dl = (sensitivities[peak].Layers[j].LogTransmittance - sensitivities[peak - 1].Layers[j].LogTransmittance) / hl;
-                var dr = (sensitivities[peak + 1].Layers[j].LogTransmittance - sensitivities[peak].Layers[j].LogTransmittance) / hr;
+                var dl = (sensitivities[peak].Layers[j].LogTransmittance - sensitivities[peakLeft].Layers[j].LogTransmittance) / hl;
+                var dr = (sensitivities[peakRight].Layers[j].LogTransmittance - sensitivities[peak].Layers[j].LogTransmittance) / hr;
                 var da = (dr - dl) / (hl + hr); var db = dl + da * hl;
                 return -(db - b * da / a) / (2 * a);
             }).ToArray();
@@ -76,15 +77,30 @@ public static partial class ThinFilmSpectrum
 
     private static double? EstimatePeak(IReadOnlyList<ThinFilmSample> samples, int peak)
     {
-        if (peak == 0 || peak == samples.Count - 1 || !samples.Skip(peak - 1).Take(3).All(s => double.IsFinite(s.Power.LogTransmittance))) return null;
-        var hl = samples[peak].WavelengthNanometers - samples[peak - 1].WavelengthNanometers;
-        var hr = samples[peak + 1].WavelengthNanometers - samples[peak].WavelengthNanometers;
+        var (left, right) = PeakGuideBracket(samples, peak);
+        if (left < 0 || right < 0 || !new[] { left, peak, right }.All(i => double.IsFinite(samples[i].Power.LogTransmittance))) return null;
+        var hl = samples[peak].WavelengthNanometers - samples[left].WavelengthNanometers;
+        var hr = samples[right].WavelengthNanometers - samples[peak].WavelengthNanometers;
         if (hl <= 0 || hr <= 0) throw new ArgumentException("峰位估计要求递增波长。");
-        var sl = (samples[peak].Power.LogTransmittance - samples[peak - 1].Power.LogTransmittance) / hl;
-        var sr = (samples[peak + 1].Power.LogTransmittance - samples[peak].Power.LogTransmittance) / hr;
+        var sl = (samples[peak].Power.LogTransmittance - samples[left].Power.LogTransmittance) / hl;
+        var sr = (samples[right].Power.LogTransmittance - samples[peak].Power.LogTransmittance) / hr;
         var a = (sr - sl) / (hl + hr); var b = sl + a * hl;
         if (a >= 0) return null;
         var shift = -b / (2 * a);
         return shift >= -hl && shift <= hr ? samples[peak].WavelengthNanometers + shift : null;
+    }
+
+    private static (int Left, int Right) PeakGuideBracket(IReadOnlyList<ThinFilmSample> samples, int peak)
+    {
+        if (peak == 0 || peak == samples.Count - 1) return (-1, -1);
+        // Refined anchors can lie almost on a regular node. Their power difference
+        // then contains too few significant bits to form a curvature or its tangent.
+        // Use resolved neighbours for guidance only; formal sampled metrics retain every point.
+        var logPeak = samples[peak].Power.LogTransmittance;
+        var resolution = Math.Sqrt(Math.BitIncrement(1.0) - 1) * Math.Max(1, Math.Abs(logPeak));
+        var left = peak - 1; var right = peak + 1;
+        while (left > 0 && logPeak - samples[left].Power.LogTransmittance < resolution) left--;
+        while (right < samples.Count - 1 && logPeak - samples[right].Power.LogTransmittance < resolution) right++;
+        return (left, right);
     }
 }

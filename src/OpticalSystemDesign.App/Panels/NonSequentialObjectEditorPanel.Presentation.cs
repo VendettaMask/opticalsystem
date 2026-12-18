@@ -32,7 +32,10 @@ public sealed partial class NonSequentialObjectEditorPanel
 
     private static LocalIcon Glyph(string name, double size = 18) => new()
     {
-        IconName = name, Width = size, Height = size, VerticalAlignment = VerticalAlignment.Center
+        IconName = name,
+        Width = size,
+        Height = size,
+        VerticalAlignment = VerticalAlignment.Center
     };
 
     private static LocalIconLabel MenuLabel(string icon, string caption)
@@ -46,7 +49,10 @@ public sealed partial class NonSequentialObjectEditorPanel
     {
         var header = new Border
         {
-            Name = name, MinHeight = PaneHeaderHeight, Child = content, BorderThickness = new Thickness(0, 0, 0, 1)
+            Name = name,
+            MinHeight = PaneHeaderHeight,
+            Child = content,
+            BorderThickness = new Thickness(0, 0, 0, 1)
         };
         header.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.TableHeader);
         header.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
@@ -99,8 +105,11 @@ public sealed partial class NonSequentialObjectEditorPanel
         };
         var line = new Grid
         {
-            Name = "nsc-status", ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*,Auto,*,Auto"),
-            ColumnSpacing = 10, Margin = new Thickness(12, 0, 6, 0), MinHeight = 34
+            Name = "nsc-status",
+            ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*,Auto,*,Auto"),
+            ColumnSpacing = 10,
+            Margin = new Thickness(12, 0, 6, 0),
+            MinHeight = 34
         };
         Add(StatusItem("layout-3d", _scope), 0);
         Add(ToolbarDivider(), 1);
@@ -144,7 +153,9 @@ public sealed partial class NonSequentialObjectEditorPanel
         Grid.SetColumn(_objectNumber, 2);
         return PaneHeader("nsc-properties-header", new Grid
         {
-            ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), ColumnSpacing = 8, Margin = new Thickness(12, 0),
+            ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"),
+            ColumnSpacing = 8,
+            Margin = new Thickness(12, 0),
             Children = { _propertyIcon, heading, _objectNumber }
         });
     }
@@ -175,8 +186,11 @@ public sealed partial class NonSequentialObjectEditorPanel
         {
             var text = new TextBlock
             {
-                Margin = new Thickness(4, 0), TextAlignment = TextAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
-                TextTrimming = TextTrimming.CharacterEllipsis, Classes = { ProductFonts.NumericClass }
+                Margin = new Thickness(4, 0),
+                TextAlignment = TextAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Center,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                Classes = { ProductFonts.NumericClass }
             };
             text.Bind(TextBlock.TextProperty, new Binding(property) { StringFormat = "{0:G8}", Mode = BindingMode.OneWay });
             text.Bind(ToolTip.TipProperty, new Binding(property) { StringFormat = "{0:R}", Mode = BindingMode.OneWay });
@@ -186,21 +200,26 @@ public sealed partial class NonSequentialObjectEditorPanel
 
     private Control BuildEmptyScene()
     {
-        var title = new TextBlock { FontSize = 16, FontWeight = FontWeight.SemiBold, TextAlignment = TextAlignment.Center };
+        var title = new TextBlock { FontSize = DisplayTypography.SectionTitle, FontWeight = FontWeight.SemiBold, TextAlignment = TextAlignment.Center };
         UiLocalization.BindLanguage(title, () => title.Text = UiLocalization.Text("场景中还没有对象"));
         var add = new Button
         {
-            Name = "nsc-add-first", Content = MenuLabel("action-add", "添加对象"),
-            HorizontalAlignment = HorizontalAlignment.Center, Flyout = _addObjectFlyout,
-            Padding = new Thickness(14, 5), MinHeight = UiDensity.StandardControlHeight
+            Name = "nsc-add-first",
+            Content = MenuLabel("action-add", "添加对象"),
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Flyout = _addObjectFlyout,
+            Padding = new Thickness(14, 5),
+            MinHeight = UiDensity.StandardControlHeight
         };
         add.Classes.Add("accent");
         UiLocalization.BindLanguage(add, () => AutomationProperties.SetName(add, UiLocalization.Text("添加对象")));
         _emptyScene.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
         _emptyScene.Child = new StackPanel
         {
-            VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center,
-            Spacing = 12, Children = { Glyph("layout-3d", 48), title, add }
+            VerticalAlignment = VerticalAlignment.Center,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Spacing = 12,
+            Children = { Glyph("layout-3d", 48), title, add }
         };
         return _emptyScene;
     }
@@ -248,13 +267,21 @@ public sealed partial class NonSequentialObjectEditorPanel
         tint.BindThemeResource(Border.BackgroundProperty, color);
         var icon = new LocalIcon
         {
-            Name = "nsc-category-icon", IconName = iconName, Width = 20, Height = 20, StrokeWidth = 2.2,
-            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, UseStrokePalette = true
+            Name = "nsc-category-icon",
+            IconName = iconName,
+            Width = 20,
+            Height = 20,
+            StrokeWidth = 2.2,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            UseStrokePalette = true
         };
         icon.BindThemeResource(LocalIcon.StrokeProperty, color);
         return new Grid
         {
-            Width = 24, Height = 24, VerticalAlignment = VerticalAlignment.Center,
+            Width = 24,
+            Height = 24,
+            VerticalAlignment = VerticalAlignment.Center,
             Children = { tint, icon }
         };
     }
@@ -271,17 +298,23 @@ public sealed partial class NonSequentialObjectEditorPanel
             var number = new TextBlock
             {
                 Text = row.ObjectNumber.ToString(System.Globalization.CultureInfo.InvariantCulture),
-                MinWidth = 18, TextAlignment = TextAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
-                FontSize = DisplayTypography.BodySmall, Classes = { ProductFonts.NumericClass }
+                MinWidth = 18,
+                TextAlignment = TextAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Center,
+                FontSize = DisplayTypography.BodySmall,
+                Classes = { ProductFonts.NumericClass }
             };
             number.BindThemeResource(TextBlock.ForegroundProperty, style.ColorKey);
             Grid.SetColumn(number, 1); header.Children.Add(number);
         }
         var title = UiLocalization.Preserve(new TextBlock
         {
-            Text = row?.Name ?? node.Label, VerticalAlignment = VerticalAlignment.Center,
+            Text = row?.Name ?? node.Label,
+            VerticalAlignment = VerticalAlignment.Center,
             FontWeight = node.Children.Count > 0 && row is null ? FontWeight.SemiBold : FontWeight.Normal,
-            TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis
+            TextWrapping = TextWrapping.Wrap,
+            MaxLines = 2,
+            TextTrimming = TextTrimming.CharacterEllipsis
         });
         Grid.SetColumn(title, 2); header.Children.Add(title);
         if (row is { Enabled: false } or { Visible: false })

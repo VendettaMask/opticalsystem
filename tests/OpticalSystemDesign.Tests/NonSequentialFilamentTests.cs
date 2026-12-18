@@ -149,9 +149,14 @@ public sealed class NonSequentialFilamentTests(Xunit.Abstractions.ITestOutputHel
         Assert.Equal(3, result.Detectors.Count);
         Assert.All(result.Detectors, d => Assert.True(d.TotalPowerWatts > 0));
         Assert.InRange(Math.Abs(result.EnergyBalance.SourcePowerWatts - result.EnergyBalance.AccountedPowerWatts), 0, 1e-8);
-        output.WriteLine(JsonSerializer.Serialize(new { SourceRays = sourceRays, result.EnergyBalance,
-            result.TotalBranchCount, result.TotalSegmentCount,
-            Detectors = result.Detectors.Select(d => new { d.DetectorName, d.TotalPowerWatts }) }));
+        output.WriteLine(JsonSerializer.Serialize(new
+        {
+            SourceRays = sourceRays,
+            result.EnergyBalance,
+            result.TotalBranchCount,
+            result.TotalSegmentCount,
+            Detectors = result.Detectors.Select(d => new { d.DetectorName, d.TotalPowerWatts })
+        }));
     }
 
     private static void RejectDowngrade(string path)

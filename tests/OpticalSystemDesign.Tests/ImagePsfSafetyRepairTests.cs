@@ -79,10 +79,19 @@ public sealed class ImagePsfSafetyRepairTests
         {
             var config = new ImageSimulationConfig
             {
-                ImageWidth = 65, ImageHeight = 65, Padding = 0, WavelengthsMicrometers = [.55],
-                PsfGridRows = 3, PsfGridColumns = 3, PsfSize = 33, NumRays = 12,
-                Components = components, AberrationMode = "Geometric", UseRelativeIllumination = false,
-                DistortionGridSize = 5, DistortionPolynomialDegree = 1
+                ImageWidth = 65,
+                ImageHeight = 65,
+                Padding = 0,
+                WavelengthsMicrometers = [.55],
+                PsfGridRows = 3,
+                PsfGridColumns = 3,
+                PsfSize = 33,
+                NumRays = 12,
+                Components = components,
+                AberrationMode = "Geometric",
+                UseRelativeIllumination = false,
+                DistortionGridSize = 5,
+                DistortionPolynomialDegree = 1
             };
             var result = ImageSimulationEngine.Simulate(optic, new RgbImage(values), config);
             Assert.Equal(0, result.PsfIntensityCorrectionCount);

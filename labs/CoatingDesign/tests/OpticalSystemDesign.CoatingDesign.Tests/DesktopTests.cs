@@ -153,7 +153,7 @@ public sealed partial class DesktopTests
     }
 
     [Fact]
-    public async Task SaveOpenExportButtonsPreserveSnapshotAndBrokenFileClearsOldContent()
+    public async Task SaveOpenExportButtonsPreserveSnapshotAndBrokenFilePreservesCurrentDocument()
     {
         var directory = Path.Combine(Path.GetTempPath(), "coating-ui-" + Guid.NewGuid());
         Directory.CreateDirectory(directory);
@@ -181,7 +181,8 @@ public sealed partial class DesktopTests
                     Assert.NotEmpty(Directory.GetFiles(directory, "spectrum.csv", SearchOption.AllDirectories));
                     await File.WriteAllTextAsync(path, "{ damaged");
                     Click(window, "打开实验"); await window.PendingOperation;
-                    Assert.Null(window.CurrentExperiment.Result);
+                    Assert.Equal(before.Fingerprint(), window.CurrentExperiment.Fingerprint());
+                    Assert.Equal(before.Result.Spectrum, window.CurrentExperiment.Result!.Spectrum);
                     Assert.Contains(WindowControls(window).OfType<TextBlock>(), t => t.Text?.Contains("未完成", StringComparison.Ordinal) == true);
                 }
                 finally { await CloseAsync(window); }

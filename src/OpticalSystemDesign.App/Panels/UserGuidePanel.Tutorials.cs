@@ -1,4 +1,4 @@
-﻿namespace OpticalSystemDesign.App.Panels;
+namespace OpticalSystemDesign.App.Panels;
 
 public sealed partial class UserGuidePanel
 {

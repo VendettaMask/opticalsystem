@@ -6,8 +6,8 @@ using OpticalSystemDesign.Core.Domain;
 using OpticalSystemDesign.Core.Interactions;
 using OpticalSystemDesign.Core.Materials;
 using OpticalSystemDesign.Core.Optimization;
-using OpticalSystemDesign.Core.Serialization;
 using OpticalSystemDesign.Core.Rays;
+using OpticalSystemDesign.Core.Serialization;
 
 namespace OpticalSystemDesign.Tests;
 

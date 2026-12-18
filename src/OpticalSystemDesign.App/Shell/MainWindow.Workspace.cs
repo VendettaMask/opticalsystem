@@ -1,4 +1,3 @@
-using OpticalSystemDesign.Core.Domain;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -16,6 +15,7 @@ using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Formatting;
 using OpticalSystemDesign.Application.Services;
+using OpticalSystemDesign.Core.Domain;
 
 namespace OpticalSystemDesign.App;
 

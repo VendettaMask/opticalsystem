@@ -20,8 +20,11 @@ public sealed partial class NonSequentialObjectEditorPanel
     {
         var tabs = new ScrollViewer
         {
-            MaxHeight = 124, Content = _propertyTabs, AllowAutoHide = false,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Auto
+            MaxHeight = 124,
+            Content = _propertyTabs,
+            AllowAutoHide = false,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto
         };
         var border = new Border { BorderThickness = new Thickness(0, 0, 0, 1), Child = tabs };
         border.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);

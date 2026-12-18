@@ -35,7 +35,7 @@ internal readonly record struct NonSequentialStokesCell(double I, double Q, doub
 {
     internal double Component(int component) => component switch { 0 => I, 1 => Q, 2 => U, 3 => V, _ => Z };
     public static NonSequentialStokesCell operator +(NonSequentialStokesCell a, NonSequentialStokesCell b) =>
-        new(a.I+b.I,a.Q+b.Q,a.U+b.U,a.V+b.V,a.Z+b.Z);
+        new(a.I + b.I, a.Q + b.Q, a.U + b.U, a.V + b.V, a.Z + b.Z);
 }
 
 internal sealed class NonSequentialSparseStokesPlane(int count, FrozenDictionary<int, NonSequentialStokesCell> cells, int component) : IReadOnlyList<double>
@@ -43,6 +43,6 @@ internal sealed class NonSequentialSparseStokesPlane(int count, FrozenDictionary
     public int Count => count;
     public double this[int index] => index < 0 || index >= count ? throw new ArgumentOutOfRangeException(nameof(index))
         : cells.GetValueOrDefault(index).Component(component);
-    public IEnumerator<double> GetEnumerator() { for (var i=0;i<count;i++) yield return this[i]; }
+    public IEnumerator<double> GetEnumerator() { for (var i = 0; i < count; i++) yield return this[i]; }
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
