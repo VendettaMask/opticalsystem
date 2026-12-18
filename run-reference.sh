@@ -35,7 +35,8 @@ run_meep() {
         cd "$work/$id"
         cp "$root/$file" model.ctl
         meep model.ctl > meep.log 2>&1 || { tail -60 meep.log; exit 1; }
-        grep '^wave,' meep.log || true
+        grep -E '^(wave,|empty-)' meep.log || true
+        if grep -Ei '^wave,.*(nan|inf)' meep.log; then exit 1; fi
         sed -n 's/^wave,//p' meep.log > "$root/results/$id.csv"
         test "$(wc -l < "$root/results/$id.csv")" = 7 || { tail -60 meep.log; exit 1; }
     )

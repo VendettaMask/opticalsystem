@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
       - name: Solve in a Debian container with the serial Meep executable
         run: |
-          docker run --rm -v "$PWD:/case" -w /case debian:trixie-slim bash -euc '
+          docker run --rm -v "$PWD:/case" -w /case debian:bookworm-slim bash -euc '
             apt-get -qq update
             apt-get -y --no-install-recommends install meep
             bash run-reference.sh "$1"
