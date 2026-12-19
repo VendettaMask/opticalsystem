@@ -1,4 +1,4 @@
-name: Oblique pillar resonance at fixed angle - Meep and S4
+name: Pillar resonance late flux and radius controls
 on:
   push:
     branches: ['validation/s4-meep-20261218-01a22251']
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [s4, smooth10566, smooth10567, smooth10568, smooth10569, smooth10570, raw20, smooth20]
+        group: [s4, long10566, long10567, long10568, long10569, long10570, long20]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: oblique-${{ matrix.group }}
+          name: decay-${{ matrix.group }}
           path: results/
           if-no-files-found: error
           retention-days: 14
