@@ -236,12 +236,16 @@ public sealed class FixedTopologyOptimizerTests(ITestOutputHelper output)
         var source = Source(3); var binding = Bind(source, allShapes: true);
         var objective = new FixedTopologyObjective(source, binding, new(), new()
         { FieldsPerDirection = 21, PupilRings = 10, PupilArms = 32 });
-        using var cancel = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        using var cancel = new CancellationTokenSource();
         using var measurement = SequentialTraceMeasurement.Begin();
-        var evaluation = Task.Run(() => objective.Evaluate(binding.InitialCoordinates, cancellationToken: cancel.Token));
-        while (!evaluation.IsCompleted && measurement.RayCount == 0 && !cancel.IsCancellationRequested) await Task.Delay(1);
+        // Observe the first traced ray without queuing a timer continuation behind the gradient.
+        var evaluation = Task.Factory.StartNew(
+            () => objective.Evaluate(binding.InitialCoordinates, cancellationToken: cancel.Token),
+            CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+        var started = SpinWait.SpinUntil(() => measurement.RayCount > 0 || evaluation.IsCompleted, TimeSpan.FromSeconds(10));
         cancel.Cancel();
         var result = await evaluation.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.True(started);
         Assert.False(result.Available); Assert.Null(result.Objective);
         Assert.True(result.TracedRayCount > 0);
         Assert.Equal(measurement.RayCount, result.TracedRayCount);

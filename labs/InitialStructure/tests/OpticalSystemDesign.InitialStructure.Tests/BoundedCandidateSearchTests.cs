@@ -200,11 +200,15 @@ public sealed class BoundedCandidateSearchTests
     [Fact]
     public async Task ScreenReservationSurvivesStopSaveAndResumeWithOriginalRandomStateAndCharges()
     {
-        var plan = SmallPlan() with
+        var baseline = SmallPlan();
+        var plan = baseline with
         {
-            Options = SmallPlan().Options with
+            Options = baseline.Options with
             {
                 FixedTopologyOnly = true,
+                // Checkpoint I/O can consume the short smoke-test deadline on hosted runners.
+                // Both runs must make their decisions under the same finite trial and optical budgets.
+                TimeLimit = TimeSpan.FromMinutes(5),
                 PopulationExploration = new() { Geometry = new() },
                 BoundedSearch = new()
             }
@@ -222,6 +226,11 @@ public sealed class BoundedCandidateSearchTests
             var loaded = await store.LoadAsync(path); Assert.Equal(partial.RandomState, loaded.RandomState);
             var resumed = AutonomousSearchService.Run(loaded);
             var full = AutonomousSearchService.Run(AutonomousSearchService.Create("screen-control", plan));
+            Assert.True(full.Consumed.Elapsed < plan.Options.TimeLimit);
+            Assert.True(resumed.Consumed.Elapsed < plan.Options.TimeLimit);
+            Assert.Equal(full.Status, resumed.Status);
+            Assert.Equal(full.StopReason, resumed.StopReason);
+            Assert.Equal(full.TrialCursor, resumed.TrialCursor);
             Assert.Equal(full.Consumed with { Elapsed = TimeSpan.Zero }, resumed.Consumed with { Elapsed = TimeSpan.Zero });
             Assert.Equal(full.RandomState, resumed.RandomState);
             Assert.Equal(full.Candidates.Select(c => ContentFingerprint.Compute(c.Topology)), resumed.Candidates.Select(c => ContentFingerprint.Compute(c.Topology)));
