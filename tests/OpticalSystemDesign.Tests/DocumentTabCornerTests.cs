@@ -104,7 +104,10 @@ public sealed class DocumentTabCornerTests
                                     window.UpdateLayout();
                                     Assert.Equal(expected, lens.CornerRadius);
                                     Assert.Equal(expected, body.CornerRadius);
-                                    Assert.Equal(lens.Background, body.Background);
+                                    if (selection == "Isekai")
+                                        Assert.Same(IsekaiCraftsmanship.PlaqueBrush(selected ? 1 : hovered ? 3 : 0), body.Background);
+                                    else
+                                        Assert.Equal(lens.Background, body.Background);
                                     if (selection == "Light")
                                     {
                                         Assert.Equal(new Thickness(0, 0, 2, 0), body.BorderThickness);

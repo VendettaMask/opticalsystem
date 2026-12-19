@@ -26,7 +26,8 @@ public sealed class LumenThemeTests
         Assert.Equal(LumenTheme.Variant, theme.RequestedVariant);
         Assert.True(theme.IsDarkLike);
         Assert.IsType<ScientificThemeIconPack>(theme.IconPack);
-        Assert.Equal(LumenTheme.Accent, theme.IconPalette.Signal);
+        Assert.Same(ScientificIconPalette.LumenHud, theme.IconPalette);
+        Assert.Equal(Color.Parse("#78DCFF"), theme.IconPalette.Signal);
         Assert.Same(NoThemeDecorationRenderer.Instance, theme.DecorationRenderer);
         var settings = new AppSettings { Theme = "Lumen" }; settings.NormalizeDisplaySettings();
         Assert.Equal("Lumen", settings.Theme);

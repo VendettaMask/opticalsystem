@@ -8,6 +8,7 @@ using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using OpticalSystemDesign.App.Panels;
+using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Runtime;
@@ -44,6 +45,7 @@ public sealed class SeidelReportPresentationTests
         await session.Dispatch(() =>
         {
             ThemeApplicationService.Apply(global::Avalonia.Application.Current!, "Light");
+            using var language = UiLocalization.UseLanguage(UiLocalization.Chinese);
             var document = new OpticalDocumentSnapshot("Imported Zemax ZMX", "[MS-L7](10X大NA大视场).ZMX",
                 0, "", false, false, 0, 0, 0, 0, 17, 3, 3);
             var factory = typeof(AnalysisPanel).GetMethod("BuildSeidelCoefficientsReport",

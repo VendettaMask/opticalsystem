@@ -1,7 +1,7 @@
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Text.Json;
 using OpticalSystemDesign.App;
+using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Runtime;
 using OpticalSystemDesign.Application.Services;
@@ -96,6 +96,13 @@ public sealed class AuditReliabilityFixTests
     [InlineData(true)]
     public async Task ActualUiSaveAllowsContinuationOnlyWhenTheCurrentRevisionWasSaved(bool editDuringSave)
     {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
+        await session.Dispatch(() => VerifyUiSaveAsync(editDuringSave), CancellationToken.None);
+    }
+
+    private static async Task VerifyUiSaveAsync(bool editDuringSave)
+    {
+        using var directory = new ReportTestDirectory();
         using var app = WorkbenchApplication.Create("cooke");
         var workspace = (WorkspaceCoordinator)typeof(WorkbenchApplication)
             .GetField("_workspace", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(app)!;
@@ -110,25 +117,32 @@ public sealed class AuditReliabilityFixTests
         });
         typeof(WorkbenchApplication).GetField("<Documents>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)!
             .SetValue(app, documents);
-        var window = (MainWindow)RuntimeHelpers.GetUninitializedObject(typeof(MainWindow));
-        typeof(MainWindow).GetField("_application", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(window, app);
-        var surface = app.Prescription.GetSurfaces()[1];
-        app.Prescription.UpdateSurface(surface with { Radius = surface.Radius + 1 });
-        var before = app.Prescription.GetSurfaces()[1].Radius;
-        var guard = UnsavedChangesGuard.CanContinueAsync(true,
-            () => Task.FromResult(UnsavedChangesChoice.Save),
-            () => window.TrySaveProjectToPathAsync("controlled-save.staropt"));
-        await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
-        if (editDuringSave)
+        var window = new MainWindow(new AppSettings(), app, new WorkspaceSessionStore(directory.Path));
+        try
         {
-            surface = app.Prescription.GetSurfaces()[1];
-            app.Prescription.UpdateSurface(surface with { Radius = surface.Radius + 2 });
+            var surface = app.Prescription.GetSurfaces()[1];
+            app.Prescription.UpdateSurface(surface with { Radius = surface.Radius + 1 });
+            var before = app.Prescription.GetSurfaces()[1].Radius;
+            var guard = UnsavedChangesGuard.CanContinueAsync(true,
+                () => Task.FromResult(UnsavedChangesChoice.Save),
+                () => window.TrySaveProjectToPathAsync(Path.Combine(directory.Path, "controlled-save.staropt")));
+            await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            if (editDuringSave)
+            {
+                surface = app.Prescription.GetSurfaces()[1];
+                app.Prescription.UpdateSurface(surface with { Radius = surface.Radius + 2 });
+            }
+            release.SetResult();
+            Assert.Equal(!editDuringSave, await guard);
+            Assert.Equal(editDuringSave, documents.GetSnapshot().IsDirty);
+            Assert.Equal(before, writtenRadius);
+            Assert.Equal(before + (editDuringSave ? 2 : 0), app.Prescription.GetSurfaces()[1].Radius);
         }
-        release.SetResult();
-        Assert.Equal(!editDuringSave, await guard);
-        Assert.Equal(editDuringSave, documents.GetSnapshot().IsDirty);
-        Assert.Equal(before, writtenRadius);
-        Assert.Equal(before + (editDuringSave ? 2 : 0), app.Prescription.GetSurfaces()[1].Radius);
+        finally
+        {
+            release.TrySetResult();
+            window.Close();
+        }
     }
 
     [Theory]
@@ -407,14 +421,16 @@ public sealed class AuditReliabilityFixTests
     }
 
     [Fact]
-    public void DecompositionBudgetCountsEveryWavelength()
+    public void SampledPsfBudgetCountsEveryWavelength()
     {
-        var source = new RgbImage(new double[1, 16, 16]);
+        // The image simulation now interpolates four full PSF kernels per pixel
+        // plus one scatter pass. One wavelength fits the budget and two exceed it.
+        var source = new RgbImage(new double[1, 384, 384]);
         AnalysisResourceLimits.ValidateImageSimulation(source, new ImageSimulationConfig
-        { Padding = 0, PsfGridRows = 5, PsfGridColumns = 8, NumRays = 2, PsfSize = 16, WavelengthsMicrometers = [.55] });
-        Assert.Contains("decomposition", Assert.Throws<ArgumentOutOfRangeException>(() =>
+        { Padding = 0, PsfGridRows = 5, PsfGridColumns = 8, NumRays = 2, PsfSize = 80, WavelengthsMicrometers = [.55] });
+        Assert.Contains("intensity convolution", Assert.Throws<ArgumentOutOfRangeException>(() =>
             AnalysisResourceLimits.ValidateImageSimulation(source, new ImageSimulationConfig
-            { Padding = 0, PsfGridRows = 5, PsfGridColumns = 8, NumRays = 2, PsfSize = 16, WavelengthsMicrometers = [.55, .65] })).Message);
+            { Padding = 0, PsfGridRows = 5, PsfGridColumns = 8, NumRays = 2, PsfSize = 80, WavelengthsMicrometers = [.55, .65] })).Message);
     }
 
     private static string SerializeDocument(LoadedOpticalDocument document) => JsonSerializer.Serialize(new

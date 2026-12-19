@@ -73,6 +73,13 @@ public sealed class NonSequentialTeachingSampleTests
         Assert.Equal(expected.DetectorPowerWatts, trace.EnergyBalance.DetectorPowerWatts, 10);
         Assert.Equal(expected.AbsorbedPowerWatts, trace.EnergyBalance.AbsorbedPowerWatts, 10);
         Assert.Equal(trace.EnergyBalance.SourcePowerWatts, trace.EnergyBalance.AccountedPowerWatts, 8);
+        if (fileName is "01-basic-lens-detector.staropt" or "02-fresnel-main-and-ghost.staropt"
+            or "03-total-internal-reflection-light-pipe.staropt")
+        {
+            Assert.True(trace.EnergyBalance.AbsorbedPowerWatts > 0);
+            Assert.True(trace.EnergyBalance.DetectorPowerWatts + trace.EnergyBalance.AbsorbedPowerWatts
+                <= trace.EnergyBalance.SourcePowerWatts + 1e-10);
+        }
         Assert.Equal(expected.DetectorResults.Count, trace.Detectors.Count);
         Assert.Equal(
             expected.DetectorResults.Select(item => item.PowerWatts).ToArray(),

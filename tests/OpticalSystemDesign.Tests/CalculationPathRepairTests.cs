@@ -107,14 +107,23 @@ public sealed class CalculationPathRepairTests
     {
         var optic = Optic.CreateCookeTriplet(); optic.RayAimingEnabled = aiming;
         var wave = optic.Wavelengths.First(w => w.IsPrimary);
-        var pupil = WavefrontEngine.GenerateChiefRayUniform(optic, (0, 1), wave, 32, aimAtStop: aiming, zemaxCentered: true);
+        var pupil = WavefrontEngine.GenerateChiefRayUniform(optic, (0, 1), wave, 32, aimAtStop: aiming, zemaxCentered: true,
+            allowGeometricReference: !polarized, useSystemFocalReference: false);
         var jones = JonesPupilEngine.Generate(optic, (0, 1), wave, 32, aimAtStop: aiming, zemaxCentered: true);
         var automatic = DiffractionEngine.ComputeFftPsf(optic, (0, 1), wave, 32, 64,
             usePolarization: polarized, cellCenteredPupil: true, zemaxFftSampling: true);
+        // Zero pitch adapts the two scalar pupil intervals independently off axis.
+        // Compare the prepared uniform grid with the same uniform-grid request.
+        var uniform = DiffractionEngine.ComputeFftPsf(optic, (0, 1), wave, 32, 64,
+            usePolarization: polarized, cellCenteredPupil: true, zemaxFftSampling: true, imageDelta: -1);
         var prepared = DiffractionEngine.ComputeFftPsf(optic, (0, 1), wave, 32, 64,
             usePolarization: polarized, cellCenteredPupil: true, zemaxFftSampling: true,
-            preparedWavefront: pupil, preparedPolarization: jones);
-        Assert.Equal(automatic.Values.Cast<double>(), prepared.Values.Cast<double>());
+            preparedWavefront: pupil, preparedPolarization: jones, imageDelta: -1);
+        Assert.Equal(uniform.Values.Cast<double>(), prepared.Values.Cast<double>());
+        Assert.Equal(automatic.WorkingFNumber, prepared.WorkingFNumber);
+        Assert.Equal(automatic.UseRayAiming, prepared.UseRayAiming);
+        Assert.Equal(uniform.SampleSpacingMicrometers, prepared.SampleSpacingMicrometers);
+        if (polarized) Assert.Equal(automatic.Values.Cast<double>(), prepared.Values.Cast<double>());
         Assert.Equal(aiming, automatic.UseRayAiming); Assert.False(automatic.StopAimingFallbackUsed);
         Assert.Equal(DiffractionEngine.WorkingFNumber(optic, (0, 1), wave, aimAtStop: aiming), automatic.WorkingFNumber, 12);
         var wrong = WavefrontEngine.GenerateChiefRayUniform(optic, (0, 1), wave, 32, aimAtStop: !aiming, zemaxCentered: true);

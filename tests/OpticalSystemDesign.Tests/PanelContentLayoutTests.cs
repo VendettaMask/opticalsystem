@@ -34,6 +34,7 @@ public sealed class PanelContentLayoutTests
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(PanelContentLayoutTests));
         await session.Dispatch(() =>
         {
+            using var language = UiLocalization.UseLanguage(UiLocalization.Chinese);
             using var application = WorkbenchApplication.Create(cemented ? "tessar" : "cooke");
             using var panel = new OpticalDrawingPanel(application.Prescription, application.Materials,
                 application.Events, application.Visualization, standard);
@@ -142,6 +143,7 @@ public sealed class PanelContentLayoutTests
         await session.Dispatch(() =>
         {
             ThemeApplicationService.Apply(global::Avalonia.Application.Current!, "Light");
+            using var language = UiLocalization.UseLanguage(UiLocalization.Chinese);
             using var application = WorkbenchApplication.Create("tessar");
             using var panel = new StockLensMatchingPanel(application.Documents, application.Lenses, application.Events);
             var window = new Window { Width = width, Height = height, Content = panel };
@@ -182,6 +184,7 @@ public sealed class PanelContentLayoutTests
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(PanelContentLayoutTests));
         await session.Dispatch(() =>
         {
+            using var language = UiLocalization.UseLanguage(UiLocalization.Chinese);
             using var application = WorkbenchApplication.Create("tessar");
             using var manager = new PanelManager(application, new AppSettings(),
                 new WorkspaceSessionStore(Path.Combine(Path.GetTempPath(), "panel-layout", Guid.NewGuid().ToString("N"))));
@@ -222,6 +225,7 @@ public sealed class PanelContentLayoutTests
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(PanelContentLayoutTests));
         await session.Dispatch(() =>
         {
+            using var language = UiLocalization.UseLanguage(UiLocalization.Chinese);
             using var application = WorkbenchApplication.Create("tessar");
             using var panel = new OpticalDrawingPanel(application.Prescription, application.Materials,
                 application.Events, application.Visualization, standard);
@@ -297,6 +301,7 @@ public sealed class PanelContentLayoutTests
         await session.Dispatch(() =>
         {
             ThemeApplicationService.Apply(global::Avalonia.Application.Current!, theme);
+            using var language = UiLocalization.UseLanguage(UiLocalization.Chinese);
             var table = new DataGrid { AutoGenerateColumns = false, ItemsSource = new[] { new HeaderRow("完整的长表格内容", 12.3), new HeaderRow("第二项", 8.4) } };
             var shortColumn = new DataGridTextColumn { Header = "启用", Binding = new Binding(nameof(HeaderRow.Label)), Width = new DataGridLength(56) };
             var unitColumn = new DataGridTextColumn { Header = "EFL (mm)", Binding = new Binding(nameof(HeaderRow.Value)), Width = new DataGridLength(80) };

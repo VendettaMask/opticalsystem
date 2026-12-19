@@ -18,12 +18,14 @@ public static class WorkbenchExecutor
         JsonFiles.Write(Path.Combine(job.OutputDirectory, "preflight.json"), issues);
         var runtime = new WorkbenchRuntime(optic);
         var settings = ResolveWorkbenchSettings(job.Request);
-        var data = runtime.BuildAnalysisData(job.Request.CanonicalAnalysisKey, settings);
+        var runtimeKey = ResolveAnalysisKey(job.Request.CanonicalAnalysisKey);
+        var data = runtime.BuildAnalysisData(runtimeKey, settings);
         JsonFiles.Write(Path.Combine(job.OutputDirectory, "data.json"), data);
         File.WriteAllText(Path.Combine(job.OutputDirectory, "data.txt"), data.ReportText ?? data.ExportText());
         JsonFiles.Write(Path.Combine(job.OutputDirectory, "provenance.json"), new
         {
             job.Request.CanonicalAnalysisKey,
+            RuntimeAnalysisKey = runtimeKey,
             RequestFingerprint = job.Request.Fingerprint,
             SettingsTranslation = ReferenceEquals(settings, job.Request.WorkbenchSettings) ? null : settings,
             ExecutorId = "Application.WorkbenchRuntime.BuildAnalysisData/v1",
@@ -32,6 +34,10 @@ public static class WorkbenchExecutor
                 .Select(a => JsonFiles.Hash(File.ReadAllBytes(a.Location))))
         });
     }
+
+    // The archived comparison contract captures ZernikeFringeCoefficients.
+    // Keep its identity and frozen settings without restoring the old desktop command.
+    public static string ResolveAnalysisKey(string key) => key == "Zernike" ? "Zernike Fringe" : key;
 
     internal static Dictionary<string, string> ResolveWorkbenchSettings(CanonicalAnalysisRequest request)
     {

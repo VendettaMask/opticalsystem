@@ -7,6 +7,7 @@ using OpticalSystemDesign.Validation;
 using OpticalSystemDesign.ZemaxComparison;
 using OpticalSystemDesign.ZemaxComparison.Metrics;
 using OpticalSystemDesign.ZemaxComparison.Normalization;
+using OpticalSystemDesign.ZemaxComparison.Workbench;
 using Xunit.Abstractions;
 
 namespace OpticalSystemDesign.ZemaxComparison.Tests;
@@ -35,7 +36,8 @@ public sealed class AdditionalCapturedAnalysisTests(ITestOutputHelper output)
         }
         var entry = AnalysisComparisonRegistry.Get(key);
         var optic = OpticalFormatCatalog.Import(EvidenceFiles.ReadAllText(Path.Combine(Root, "source.ZMX")), ".zmx");
-        var data = new WorkbenchRuntime(optic).BuildAnalysisData(key, AnalysisComparisonRegistry.MapWorkbench(entry, request));
+        var data = new WorkbenchRuntime(optic).BuildAnalysisData(WorkbenchExecutor.ResolveAnalysisKey(key),
+            AnalysisComparisonRegistry.MapWorkbench(entry, request));
         data = JsonSerializer.Deserialize<AnalysisData>(JsonSerializer.Serialize(data, JsonFiles.Options), JsonFiles.Options)!;
         var w = ExtendedResultNormalizer.Workbench(data, request);
         var z = ExtendedResultNormalizer.Zemax(Path.Combine(native, "data.json"), request);
