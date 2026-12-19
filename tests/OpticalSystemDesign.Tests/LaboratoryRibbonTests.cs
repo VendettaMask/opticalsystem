@@ -22,6 +22,61 @@ public sealed class LaboratoryRibbonTests
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<global::OpticalSystemDesign.App.App>()
         .UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 
+    [Fact]
+    public async Task MicroOpticsMeshReviewRunsFromTheInspectorAndClearsOnSolverChange()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(LaboratoryRibbonTests));
+        await session.Dispatch(async () =>
+        {
+            var lab = new MicroOpticsWindow();
+            try
+            {
+                lab.Show();
+                await lab.SpectrumCalculation;
+                T Find<T>(string key) where T : Control => lab.GetVisualDescendants().OfType<T>()
+                    .Single(c => c.Name == "nano-" + key);
+                void Render()
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    lab.UpdateLayout();
+                    AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                }
+                void Click(string key) => Find<Button>(key).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                var tools = Assert.Single(lab.GetVisualDescendants().OfType<TabControl>(), t => t.Classes.Contains("ribbon-tabs"));
+                tools.SelectedIndex = 4;
+                Render();
+                var references = Assert.IsType<MenuFlyout>(Find<Button>("tool-examples").Flyout);
+                var plate = references.Items.OfType<MenuItem>().Single(m => m.Name == "nano-example-plate");
+                plate.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                await lab.SpectrumCalculation;
+                Render();
+                Click("tool-mesh");
+                Render();
+                Find<CheckBox>("subpixel").IsChecked = true;
+                Find<CheckBox>("check-mesh").IsChecked = true;
+                Click("tool-solver");
+                await lab.SpectrumCalculation;
+                Render();
+                Assert.True(lab.Scene.CheckMesh && lab.Scene.SubpixelInterfaces);
+                var data = Find<NanoSpectrum>("spectrum").Data;
+                Assert.Equal(301, data.Count);
+                Assert.True(data[150].MeshReview!.Consistent);
+                Click("output-tab-1");
+                Render();
+                var table = Find<DataGrid>("preview-table");
+                Assert.Equal(301, table.ItemsSource.Cast<object>().Count());
+                Assert.Contains(table.Columns, c => c.IsVisible && Equals(c.Header, UiLocalization.Text("功率差上限")));
+                Click("tool-rcwa");
+                await lab.SpectrumCalculation;
+                Render();
+                Click("output-tab-1");
+                Render();
+                Assert.DoesNotContain(table.Columns, c => c.IsVisible && Equals(c.Header, UiLocalization.Text("功率差上限")));
+            }
+            finally { lab.Close(); }
+        }, CancellationToken.None);
+    }
+
     [Theory]
     [InlineData(OpticalWorkbenchMode.Sequential, "zh-CN")]
     [InlineData(OpticalWorkbenchMode.NonSequential, "en-US")]
@@ -223,7 +278,17 @@ public sealed class LaboratoryRibbonTests
                     Render();
                     Assert.True(Studio<CheckBox>("auto-mesh").IsChecked);
                     Assert.Contains("Z 10", Studio<TextBlock>("mesh-preview").Text);
+                    var meshCheck = Studio<CheckBox>("check-mesh");
+                    var subpixel = Studio<CheckBox>("subpixel");
+                    Assert.False(meshCheck.IsChecked);
+                    Assert.False(subpixel.IsChecked);
+                    meshCheck.IsChecked = true;
+                    subpixel.IsChecked = true;
+                    Assert.Contains("20 → 10", Studio<TextBlock>("mesh-preview").Text);
                     Studio<CheckBox>("auto-mesh").IsChecked = false;
+                    Assert.Contains("20 → 10", Studio<TextBlock>("mesh-preview").Text);
+                    meshCheck.IsChecked = false;
+                    subpixel.IsChecked = false;
                     Assert.Contains("Z 20", Studio<TextBlock>("mesh-preview").Text);
                     Click("apply");
                     await lab.SpectrumCalculation;

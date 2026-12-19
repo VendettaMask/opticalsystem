@@ -6,6 +6,7 @@ namespace OpticalSystemDesign.MicroOptics;
 public readonly record struct NanoMeshPlan(double Step, double Target, double Dx, double Dy, int Steps)
 {
     public bool Limited => Step > Target;
+    public double? CoarseStep { get; internal init; }
 }
 
 internal sealed partial class NanoFdtd
@@ -13,14 +14,18 @@ internal sealed partial class NanoFdtd
     internal sealed record Grid(NanoMeshPlan Mesh, int Nx, int Ny, int Nz, int Source, int Front, int Back,
         int Pml, int Top, int Bottom, double Dt, List<(int M, int N)> Orders);
 
+    private static double OpticalStep(NanoUnitCell cell)
+    {
+        double index = cell.Objects.Select(o => o.Material).Append(cell.Scene.BaseMaterial).Distinct()
+            .Max(material => Complex.Sqrt(NanoOpticalConstants.Permittivity(material, FirstNm)).Real);
+        return FirstNm / (12 * index);
+    }
+
     // Sampling targets are heuristics, not a grid-convergence test. Halving preserves
     // z interfaces already on mesh planes and a user-specified maximum spacing.
     private static double TargetStep(NanoUnitCell cell)
     {
-        var s = cell.Scene;
-        double index = cell.Objects.Select(o => o.Material).Append(s.BaseMaterial).Distinct()
-            .Max(material => Complex.Sqrt(NanoOpticalConstants.Permittivity(material, FirstNm)).Real);
-        double target = Math.Min(FirstNm / (12 * index), s.Thickness / 4);
+        double target = Math.Min(OpticalStep(cell), cell.Scene.Thickness / 4);
         foreach (var o in cell.Objects)
         {
             target = Math.Min(target, o.Height / 4);
@@ -34,7 +39,42 @@ internal sealed partial class NanoFdtd
         return target;
     }
 
-    internal static Grid Plan(NanoUnitCell cell)
+    internal static Grid Plan(NanoUnitCell cell) => PlanPair(cell).Fine;
+
+    // Reuse the last automatic refinement when possible. Otherwise compare
+    // the requested spacing with half that spacing, with identical limits.
+    internal static (Grid Fine, Grid? Coarse) PlanPair(NanoUnitCell cell)
+    {
+        var primary = PlanSingle(cell);
+        var scene = cell.Scene;
+        if (!scene.CheckMesh) return (primary, null);
+        double step = primary.Mesh.Step;
+        Grid fine = primary, coarse = primary;
+        if (scene.AutoMesh && step * 2 <= scene.MeshStep)
+        {
+            // An earlier grid may have failed the source separation or feature checks.
+            try
+            {
+                coarse = PlanSingle(new NanoUnitCell(scene with { AutoMesh = false, MeshStep = step * 2 }));
+            }
+            catch (InvalidDataException) { /* try finer spacing below */ }
+        }
+        if (coarse == fine)
+        {
+            fine = PlanSingle(new NanoUnitCell(scene with { AutoMesh = false, MeshStep = step / 2 }));
+            fine = fine with { Mesh = fine.Mesh with { Target = primary.Mesh.Target } };
+        }
+        // Threshold settling can extend either record. Hold the sampling
+        // duration fixed across space refinements (within one time step).
+        static double Window(Grid g) => g.Mesh.Steps * g.Dt - FlightAllowance(g.Back, g.Source, g.Mesh.Step);
+        double duration = Math.Max(Window(fine), Window(coarse));
+        Grid Extend(Grid g) => duration - Window(g) <= g.Dt ? g : SizeGrid(cell, g.Mesh.Step, g.Mesh.Target, duration);
+        fine = Extend(fine);
+        coarse = Extend(coarse);
+        return (fine with { Mesh = fine.Mesh with { CoarseStep = coarse.Mesh.Step } }, coarse);
+    }
+
+    private static Grid PlanSingle(NanoUnitCell cell)
     {
         var s = cell.Scene;
         double dz = s.MeshStep;
@@ -72,8 +112,9 @@ internal sealed partial class NanoFdtd
 
     // Peak extra cell length for the quartic real stretch in the z absorber (nm).
     private const double StretchLength = 960;
+    private static double FlightAllowance(int back, int source, double dz) => 8 * (back - source) * dz;
 
-    private static Grid SizeGrid(NanoUnitCell cell, double dz, double target)
+    private static Grid SizeGrid(NanoUnitCell cell, double dz, double target, double minimumWindow = 0)
     {
         var s = cell.Scene;
         var incident = s.Incident;
@@ -102,8 +143,8 @@ internal sealed partial class NanoFdtd
         if (s.IncidenceDegrees != 0)
             dt = Oblique.TimeStep(incident, cell.UniformX ? 0 : 1 / dx, cell.UniformY ? 0 : 1 / dy, 1 / dz);
         // Allow propagation to the lower monitor in addition to the sampling window.
-        double flight = 8 * (back - source) * dz;
-        double duration = 299.792458 * s.TimeWindowFs + flight;
+        double flight = FlightAllowance(back, source, dz);
+        double duration = Math.Max(299.792458 * s.TimeWindowFs, minimumWindow) + flight;
         if (stretch && orders.Any(o =>
         {
             double x = incident.X + o.M * LastNm / (nx * dx);

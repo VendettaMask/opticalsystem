@@ -9,7 +9,9 @@ public readonly record struct NanoDirection(double X, double Y, double Normal)
     public static NanoDirection FromAngles(double tilt, double azimuth)
     {
         var (sin, cos) = Math.SinCos(tilt * (Math.PI / 180));
-        var (sy, sx) = Math.SinCos(azimuth * (Math.PI / 180));
+        // Retain exact zeros on the lattice axes. The oblique time
+        // matrix couples a whole row or column for each nonzero slope.
+        var (sy, sx) = double.SinCosPi(azimuth / 180);
         return new(sin * sx, sin * sy, cos);
     }
 
@@ -24,7 +26,8 @@ public readonly record struct NanoDirection(double X, double Y, double Normal)
         }
     }
 
-    internal static bool Propagates(double transverseSquared) => transverseSquared < 1 - 1e-13;
+    internal const double GrazingTolerance = 1e-13;
+    internal static bool Propagates(double transverseSquared) => transverseSquared < 1 - GrazingTolerance;
 }
 
 public sealed record NanoDetector(double TiltDegrees = 0, double AzimuthDegrees = 0, double HalfAngleDegrees = 90)

@@ -19,13 +19,33 @@ internal sealed class NanoRcwa
     private readonly Layer[] _layers;
     private readonly Mode[][] _bases;
     private readonly int _order;
-    private readonly bool _symmetric;
+    private readonly bool _mirrorX, _mirrorY;
     private readonly NanoUnitCell _cell;
     private readonly NanoDirection _incident;
 
-    internal NanoRcwa(NanoUnitCell cell, int order)
+    internal NanoRcwa(NanoUnitCell cell, int order) : this(cell, order, false) { }
+
+    internal static bool CanRefineCutoff(NanoUnitCell cell)
     {
-        cell.Scene.CheckOrder(order);
+        var (x, y) = Mirrors(cell);
+        return !cell.UniformX && !cell.UniformY && (x || y) && cell.Scene.SubpixelInterfaces;
+    }
+
+    // Only isolated, symmetry-reduced cutoff samples can use the larger
+    // bases. Never expose the extra cost to a 301-wavelength RCWA scan.
+    internal static NanoRcwa CutoffBasis(NanoUnitCell cell, int order) => new(cell, order, true);
+
+    private static (bool X, bool Y) Mirrors(NanoUnitCell cell)
+    {
+        bool normal = cell.Scene.IncidenceDegrees == 0;
+        double phi = Math.Abs(cell.Scene.AzimuthDegrees) % 180;
+        return ((normal || phi == 90) && cell.Objects.All(s => s.X == 0),
+            (normal || phi == 0) && cell.Objects.All(s => s.Y == 0));
+    }
+
+    private NanoRcwa(NanoUnitCell cell, int order, bool cutoff)
+    {
+        if (!(cutoff && order is >= 7 and <= 9 && CanRefineCutoff(cell))) cell.Scene.CheckOrder(order);
         _cell = cell;
         _incident = cell.Scene.Incident;
         _order = order;
@@ -33,10 +53,12 @@ internal sealed class NanoRcwa
         var xs = Indices(cell.UniformX);
         var ys = Indices(cell.UniformY);
         _waves = (from m in xs from n in ys select new Harmonic(m, n, m / cell.X, n / cell.Y)).ToArray();
-        // Mirror symmetry separates the two normal-incidence polarization sectors.
-        // A shifted or asymmetric motif always uses the full complex basis.
-        _symmetric = cell.Scene.IncidenceDegrees == 0 && cell.Objects.All(s => s.X == 0 && s.Y == 0);
-        _bases = _symmetric ? [Basis(0), Basis(1)] : [Basis(-1)];
+        // One mirror plane is sufficient to separate the incident p/s
+        // sectors. Only fold an axis with zero Bloch momentum. At normal
+        // incidence the two incident fields are X and Y, independent of phi.
+        (_mirrorX, _mirrorY) = Mirrors(cell);
+        int first = cell.Scene.IncidenceDegrees != 0 && _mirrorX ? 1 : 0;
+        _bases = _mirrorX || _mirrorY ? [Basis(first), Basis(1 - first)] : [Basis(-1)];
         var regions = cell.Objects.Select(s => new Region(s.Material, Profile(s, cell))).ToArray();
         _layers = cell.Interfaces.Zip(cell.Interfaces.Skip(1), (top, bottom) =>
         {
@@ -53,16 +75,17 @@ internal sealed class NanoRcwa
             for (int i = 0; i < _waves.Length; i++)
             {
                 var wave = _waves[i];
-                if (!_symmetric) { modes.Add(new(axis, [new Term(i, 1)])); continue; }
+                if (polarization < 0) { modes.Add(new(axis, [new Term(i, 1)])); continue; }
                 bool odd = axis != polarization;
-                if (wave.M < (odd ? 1 : 0) || wave.N < (odd ? 1 : 0)) continue;
+                if ((_mirrorX && wave.M < (odd ? 1 : 0)) || (_mirrorY && wave.N < (odd ? 1 : 0))) continue;
                 var terms = new List<Term>();
-                double norm = 1 / Math.Sqrt((wave.M == 0 ? 1 : 2) * (wave.N == 0 ? 1 : 2));
+                double norm = 1 / Math.Sqrt((_mirrorX && wave.M != 0 ? 2 : 1) * (_mirrorY && wave.N != 0 ? 2 : 1));
                 for (int j = 0; j < _waves.Length; j++)
                 {
                     var h = _waves[j];
-                    if (Math.Abs(h.M) == wave.M && Math.Abs(h.N) == wave.N)
-                        terms.Add(new Term(j, odd && h.M * h.N < 0 ? -norm : norm));
+                    if ((_mirrorX ? Math.Abs(h.M) : h.M) != wave.M || (_mirrorY ? Math.Abs(h.N) : h.N) != wave.N) continue;
+                    bool flipped = (_mirrorX && h.M < 0) ^ (_mirrorY && h.N < 0);
+                    terms.Add(new Term(j, odd && flipped ? -norm : norm));
                 }
                 modes.Add(new Mode(axis, terms.ToArray()));
             }
@@ -232,7 +255,7 @@ internal sealed class NanoRcwa
             int ix = Source(0), iy = Source(1);
             for (int pol = 0; pol < 2; pol++)
             {
-                if (_symmetric && pol != k) continue;
+                if (_bases.Length == 2 && pol != k) continue;
                 // Unit electric amplitudes: X/Y at normal incidence, p/s otherwise.
                 var (ex, ey) = _cell.Scene.IncidenceDegrees == 0
                     ? (pol == 0 ? (1d, 0d) : (0d, 1d))
@@ -293,16 +316,18 @@ internal sealed class NanoRcwa
         return g;
     }
 
-    internal NanoSpectrumSample Sample(int nm, CancellationToken token = default)
+    internal NanoSpectrumSample Sample(int nm, CancellationToken token = default) =>
+        SampleFromOrders(_cell.Scene, nm, Orders(nm, token));
+
+    internal static NanoSpectrumSample SampleFromOrders(NanoScene scene, int nm, DiffractionPower[][] powers)
     {
-        var powers = Orders(nm, token);
         var orders = powers[0].Zip(powers[1], (a, b) => new NanoDiffractionOrder(a.M, a.N, a.Direction,
             .5 * (a.Transmission + b.Transmission), .5 * (a.Reflection + b.Reflection), false, false)).ToArray();
         double t = orders.Sum(o => o.Transmission);
         double r = orders.Sum(o => o.Reflection);
         if (!double.IsFinite(t + r) || t + r > 1 + 1e-7)
             throw new ArithmeticException("RCWA 功率校验未通过，请检查结构和傅里叶阶数。");
-        return new NanoSpectrumSample(nm, t, r, 1 - t - r).WithOrders(_cell.Scene, orders);
+        return new NanoSpectrumSample(nm, t, r, 1 - t - r).WithOrders(scene, orders);
     }
 
     internal NanoSpectrumSample[] Scan(IProgress<NanoProgress>? progress, CancellationToken token)

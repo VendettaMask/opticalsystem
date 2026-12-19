@@ -79,12 +79,24 @@ public sealed partial class MainWindow
         RefreshModeChrome();
     }
 
-    private async Task<bool> TrySaveAsAsync(Window? owner = null)
+    internal async Task<bool> TrySaveProjectAsync(IStorageProvider storage, bool saveAs = false)
     {
-        var file = await (owner ?? this).StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        var currentPath = _application.Documents.CurrentPath;
+        bool native = currentPath?.EndsWith(".staropt", StringComparison.OrdinalIgnoreCase) == true;
+        if (!saveAs && native)
+            return await TrySaveProjectToPathAsync(currentPath!);
+
+        var name = Path.GetFileNameWithoutExtension(currentPath);
+        if (string.IsNullOrWhiteSpace(name)) name = "optical-system";
+        if (native) name += " - " + UiLocalization.Text("副本");
+        var directory = Path.GetDirectoryName(currentPath);
+        using var folder = Directory.Exists(directory) ? await storage.TryGetFolderFromPathAsync(directory) : null;
+        using var file = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
         {
-            Title = "保存 STAROPT 项目",
-            SuggestedFileName = "optical-system.staropt",
+            Title = saveAs ? UiLocalization.Text("另存为") : UiLocalization.Text("保存 STAROPT 项目"),
+            SuggestedStartLocation = folder,
+            SuggestedFileName = name + ".staropt",
+            ShowOverwritePrompt = true,
             DefaultExtension = "staropt",
             FileTypeChoices = new[] { NativeOpticFileType }
         });
@@ -93,24 +105,10 @@ public sealed partial class MainWindow
             return false;
         }
 
-        return await TrySaveProjectToPathAsync(file.Path.LocalPath);
-    }
-
-    private async Task SaveProjectAsync()
-    {
-        await TrySaveProjectAsync();
-    }
-
-    private async Task<bool> TrySaveProjectAsync(Window? owner = null)
-    {
-        var currentPath = _application.Documents.CurrentPath;
-        if (currentPath is not null &&
-            currentPath.EndsWith(".staropt", StringComparison.OrdinalIgnoreCase))
-        {
-            return await TrySaveProjectToPathAsync(currentPath);
-        }
-
-        return await TrySaveAsAsync(owner);
+        var path = file.Path.LocalPath;
+        if (!path.EndsWith(".staropt", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException(UiLocalization.Text("工程文件名必须以 .staropt 结尾。"));
+        return await TrySaveProjectToPathAsync(path);
     }
 
     internal async Task<bool> TrySaveProjectToPathAsync(string path)
@@ -132,7 +130,7 @@ public sealed partial class MainWindow
 
     private async Task<bool> TrySaveAllChangesAsync(Window? owner = null)
     {
-        if (_application.Documents.GetSnapshot().IsDirty && !await TrySaveProjectAsync(owner))
+        if (_application.Documents.GetSnapshot().IsDirty && !await TrySaveProjectAsync((owner ?? this).StorageProvider))
         {
             return false;
         }

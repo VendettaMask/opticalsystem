@@ -41,6 +41,10 @@ public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double 
     public NanoSolver Solver { get; init; } = NanoSolver.Rcwa;
     public int FourierOrder { get; init; } = NanoSpectrumSolver.DefaultOrder;
     public bool AutoMesh { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool SubpixelInterfaces { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool CheckMesh { get; init; }
     public double TimeWindowFs { get; init; } = 600;
     public double IncidenceDegrees { get; init; }
     public double AzimuthDegrees { get; init; }

@@ -1,5 +1,43 @@
 # 当前实现与验证状态
 
+## 2026-12-19 操作数多选与右键批量操作
+
+评价函数、公差和多配置表支持 Shift 连选、Ctrl 跳选和右键批量复制、粘贴、删除。离屏测试覆盖了选区内右键保留多选、选区外右键切换单行、按原行序粘贴、评价函数引用更新和删除保护。多配置表可将各配置值按顺序写入已有的兼容目标行，整批写入失败时回滚，成功后可一次撤销。
+
+新增的公差表清空测试发现空白区无法响应右键，见[修复前记录](../validation/rechecks/2026-12-19/operand-multiselect/before-empty-grid-fix.trx)。修复后可在[空表中粘回两行](../validation/rechecks/2026-12-19/operand-multiselect/tolerance-empty-paste.png)。[相关测试](../validation/rechecks/2026-12-19/operand-multiselect/batch.trx)共 129 项，全部通过。统一启动脚本的 Release 构建和校验均通过，测试与启动目录的 App 和 Application 程序集哈希一致。另见[多配置跳选粘贴截图](../validation/rechecks/2026-12-19/operand-multiselect/configuration-paste.png)。
+
+## 2026-12-19 操作数类型列底色和右键操作
+
+评价函数的类型下拉框和公差表的类型编辑框现在显示所在行底色。已检查五种主题下的三张表，并在[评价函数](../validation/rechecks/2026-12-19/operand-type-fill/merit-menu.png)、[公差](../validation/rechecks/2026-12-19/operand-type-fill/tolerance-menu.png)、[多配置](../validation/rechecks/2026-12-19/operand-type-fill/configuration-menu.png)的类型格直接右键。17 项离屏测试全部通过，测试与启动目录的程序文件哈希一致。见[四种类型的行色](../validation/rechecks/2026-12-19/operand-type-fill/type-colors.png)及[测试明细](../validation/rechecks/2026-12-19/operand-type-fill/type-fill.trx)。
+
+## 2026-12-19 评价函数类型列等宽
+
+类型下拉框随列宽伸展。用 EFFL、FNUM、CTVA、DIFF 检查默认宽度及列加宽 40 个逻辑像素后的对齐，另复查右键复制、粘贴和删除。两项离屏测试通过。常规测试目录正在运行微纳测试，此次由独立的 VSTest 临时目录加载已核对 SHA-256 的默认 Release 程序副本。见[界面截图](../validation/rechecks/2026-12-19/operand-type-width/type-width.png)及[测试结果](../validation/rechecks/2026-12-19/operand-type-width/type-width.trx)。
+
+## 2026-12-19 斜入射高折射率纳米柱
+
+启用亚网格材料边界的二维 FDTD 修正了斜入射交错网格间的时间导数平均和纵向电场的横向差分。30° 入射、半径 95 nm、20 nm 网格的共振谷由 567 nm 移至 568 nm。该点原始时域透射率为 34.38%，与 10 nm 平滑 Meep 相差 0.91 个百分点。半径 90 nm 在 514–574 nm 与九阶 S4 的平均差减小，但 574 nm 处与十三阶 S4 的偏差增至 29.62 个百分点。详见[斜入射复算及误差表](../validation/rechecks/2026-12-19/micro-fdtd-tilt/README.md)。
+
+## 2026-12-19 纳米柱窄共振与二维衍射截止
+
+开启亚网格材料边界后，正入射纳米柱在 494–508 nm 的 15 个波长上，20 nm 与 10 nm 网格的平均透射率差从 13.00 降至 3.13 个百分点。二维截止区单独标注通过逐级次检查的 RCWA 结果，未通过的点留空。此轮发现的斜入射 568 nm 偏差已在后续修正，见上节。具体设置、外部计算和原始 FDTD 数据见 [Meep 与 S4 复算记录](../validation/rechecks/2026-12-19/micro-fdtd-resonance/README.md)。
+
+## 2026-12-19 FDTD 网格收敛与二维结构
+
+“仿真 → 网格”增加亚网格材料边界和双网格收敛核验，可分别启用。纳米柱正入射的 248 个共同有效点中，20 nm 与 10 nm 两套网格之间的平均透射率差从 5.92 降至 1.66 个百分点。相同设置下方柱的差值从 0.23 升至 0.25 个百分点。五组非整格尺寸结构另做了 RCWA 对照。计算条件、未通过点及斜入射的跨方法分歧见[网格复核记录](../validation/rechecks/2026-12-19/micro-fdtd-mesh/README.md)。
+
+## 2026-12-19 操作数行复制、粘贴与删除
+
+评价函数和公差表可在右键行的下方粘贴副本。评价函数删除会检查其他行的直接引用，并更新保留行的编号。多配置表可以把各配置的值粘贴到兼容的目标行，保留目标绑定。见[菜单截图与验证记录](../validation/rechecks/2026-12-19/operand-row-menu/README.md)。
+
+## 2026-12-19 操作数右键插入与 ZMX 窗口标题
+
+评价函数、公差和多配置的操作数行支持右键“上插入”和“下插入”。评价函数按参数类型更新行号引用，保留表面号等其他参数。顺序模式打开或导入 ZMX 时，窗口标题显示原文件名。见[离屏操作记录与截图](../validation/rechecks/2026-12-19/title-operand-insert/README.md)。
+
+## 2026-12-19 斜入射 FDTD 与衍射截止
+
+斜入射的外部空气区现同时采用四阶横向差分和四阶交错插值。光栅在入射面垂直于栅条时，截止附近另算频域有限差分（FDFD），按偏振和级次检查两个网格。数据表保留原始 FDTD 功率和时域检查结果。阶梯光栅 598–602 nm 的 FDFD 透射率与已有 S4 记录最大相差 0.30 个百分点。600 nm 的时域解仍未通过检查，先前的 Meep 结果对吸收层敏感。此标量算法不适用于二维阵列和一维光栅的锥形入射。详见[逐点结果和适用范围](../validation/rechecks/2026-12-19/micro-fdtd-cutoff/README.md)。下方 12 月 18 日的对照数值仅描述当时的版本。
+
 ## 2026-12-19 CI 修复复核进行中
 
 已补齐非序列 PST 的对照目录登记、重复证据逻辑路径解析、初始结构搜索预算、混合场景追迹和多语言界面修复。斜入射 FDTD 的改动和已知误差见[斜入射复核](../validation/rechecks/2026-12-18/micro-fdtd-oblique-repair/README.md)。各次定向验证范围及未完成项集中维护在[CI 修复记录](../validation/rechecks/2026-12-19/ci-repair/README.md)。膜层冻结截止余量、应用边界和部分光学数值回归仍需复核，测试版打包不代表全仓通过。

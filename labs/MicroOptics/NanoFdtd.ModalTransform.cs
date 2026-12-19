@@ -85,7 +85,11 @@ internal sealed partial class NanoFdtd
                 for (int j = count - 1; j >= 0; j--) sum = sum * z + f[j];
                 return sum;
             }
-            output[i] = new(new(Dft(0), Dft(1), Dft(2), Dft(3)), new(Dft(4), Dft(5), Dft(6), Dft(7)));
+            // The Yee monitor samples H half a time step after E. Restore
+            // its phase at the physical frequency, not the baseband offset.
+            var half = _oblique == null ? Complex.FromPolarCoordinates(1, Math.PI * _dt / (FirstNm + i)) : Complex.One;
+            output[i] = new(new(Dft(0), Dft(1), Dft(2) * half, Dft(3) * half),
+                new(Dft(4), Dft(5), Dft(6) * half, Dft(7) * half));
         }
         return output;
     }

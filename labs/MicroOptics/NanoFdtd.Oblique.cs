@@ -13,14 +13,16 @@ internal sealed partial class NanoFdtd
     private sealed class Oblique
     {
         private readonly NanoFdtd _g;
-        private readonly double _cos, _sin, _a, _b, _inv;
-        private readonly double _dxRate, _dyRate, _wx, _wy, _inverseDiagonal;
+        private readonly double _cos, _sin;
+        private readonly Coupling[] _coupling;
+        private readonly double _dxRate, _dyRate;
         private readonly Vector128<double>[] _rhs, _start, _other;
         private readonly double[] _weights;
-        private readonly double[] _exterior;
+        private readonly double[] _exterior, _inPlane;
         private readonly double[][] _base, _stage, _rate;
         private readonly double[] _sigmaE, _sigmaH, _inverseStretchE, _inverseStretchH;
         private readonly List<Dispersion> _dispersion = [];
+        internal double[]? LongitudinalWeights { private get; set; }
 
         internal static double TimeStep(NanoDirection ray, double x, double y, double z)
         {
@@ -43,38 +45,60 @@ internal sealed partial class NanoFdtd
         internal Oblique(NanoFdtd g, Grid grid, NanoScene scene, double highestZ)
         {
             _g = g;
-            (_sin, _cos) = Math.SinCos(scene.AzimuthDegrees * Math.PI / 180);
+            (_sin, _cos) = double.SinCosPi(scene.AzimuthDegrees / 180);
             // Retain the same near-field discretization on both sides of
             // the interfaces. Blend across the air buffer to avoid a sharp
             // jump in numerical impedance outside a patterned layer.
             int padding = grid.Back - grid.Bottom;
             int top = grid.Top - (int)Math.Ceiling(highestZ / g._dz);
             _exterior = new double[g._nz];
-            if (g._plane > 1)
+            if (grid.Nx * grid.Ny > 1)
                 for (int k = 0; k < g._nz; k++)
                 {
                     double gap = Math.Max(top - 1 - k, k - grid.Bottom);
                     double t = Math.Clamp(gap / padding, 0, 1);
                     _exterior[k] = t * t * (3 - 2 * t);
                 }
-            // In the moving frame the two ends of a centered Yee difference
-            // are shifted in time by ±s*h/2. At the pulse carrier the spatial
-            // difference gets cos(p) and the averaged time derivative sinc(p).
-            // Keep the derivative in time for the entire band (fixed angle).
-            // Use the specimen's stencil even on the 1x1 air reference.
+            // A two-site average attenuates each lateral harmonic G by
+            // cos(G*h/2). For subpixel 2D cells integrate the cubic interpolant
+            // of the time derivative across the Yee interval instead:
+            // [-1,13,13,-1]/24. Its response matches sinc(G*h/2) through
+            // quadratic order. Blend to point interpolation in exterior air.
+            // Discretize the moving-frame equations directly in that case;
+            // the carrier factors belong only to the delayed two-site rule.
+            // The specimen and air reference must use the same convention.
+            bool subpixel2D = scene.SubpixelInterfaces && grid.Nx > 1 && grid.Ny > 1;
+            _inPlane = _exterior;
+            if (subpixel2D && g._plane > 1)
+            {
+                // An unpatterned substrate still carries the diffracted
+                // harmonics. Recover the transverse curl gradually in its
+                // interior. Leave the tangential E stencil compact at the
+                // interfaces, including the bottom of any embedded feature.
+                _inPlane = (double[])_exterior.Clone();
+                double start = Math.Max(0, scene.Structures.Max(o => o.Height / 2 - o.Z));
+                for (int k = grid.Top + 1; k < grid.Bottom; k++)
+                {
+                    double depth = (k - grid.Top) * g._dz;
+                    double gap = Math.Min(depth - start, scene.Thickness - depth);
+                    if (gap < .5 * g._dz) continue;
+                    double t = Math.Min(1, gap / PulseWavelength);
+                    _inPlane[k] = t * t * (3 - 2 * t);
+                }
+            }
+            double Translation(double air) => subpixel2D ? (2 + air) / 3 : air;
             static double Sinc(double p) => p == 0 ? 1 : Math.Sin(p) / p;
-            double px = grid.Nx == 1 ? 0 : Math.PI * g._incident.X * g._dx / PulseWavelength;
-            double py = grid.Ny == 1 ? 0 : Math.PI * g._incident.Y * g._dy / PulseWavelength;
+            double px = subpixel2D || grid.Nx == 1 ? 0 : Math.PI * g._incident.X * g._dx / PulseWavelength;
+            double py = subpixel2D || grid.Ny == 1 ? 0 : Math.PI * g._incident.Y * g._dy / PulseWavelength;
             _dxRate = Math.Cos(px) / g._dx;
             _dyRate = Math.Cos(py) / g._dy;
-            _a = g._incident.Y * Sinc(py);
-            _b = -g._incident.X * Sinc(px);
-            double lo = 1 - _a * _a - _b * _b;
-            _inv = 1 / lo;
-            _wx = g._nx == 1 ? 0 : .25 * _b * _b;
-            _wy = g._ny == 1 ? 0 : .25 * _a * _a;
-            _inverseDiagonal = 1 / (lo + 2 * (_wx + _wy));
-            _weights = Relaxation(lo, lo + 4 * (_wx + _wy));
+            double lo = g._incident.Normal * g._incident.Normal;
+            double hi = 1 - (g._nx == 1 ? g._incident.X * g._incident.X : 0)
+                - (g._ny == 1 ? g._incident.Y * g._incident.Y : 0);
+            _weights = Relaxation(lo, Math.Max(lo, hi));
+            _coupling = _exterior.Select(mix => new Coupling(
+                new Axis(g._incident.Y, Sinc(py), Translation(mix), g._ny),
+                new Axis(-g._incident.X, Sinc(px), Translation(mix), g._nx))).ToArray();
             _rhs = new Vector128<double>[g._plane];
             _start = new Vector128<double>[g._plane];
             _other = new Vector128<double>[g._plane];
@@ -99,6 +123,28 @@ internal sealed partial class NanoFdtd
             _sigmaH = g._decayH.Select(Rate).ToArray();
             _inverseStretchE = Enumerable.Range(0, g._nz).Select(k => InverseStretch(k)).ToArray();
             _inverseStretchH = Enumerable.Range(0, g._nz).Select(k => InverseStretch(k + .5)).ToArray();
+        }
+
+        // The derivative and the retarded-time translation must have the
+        // same accuracy. Linear Yee averaging alone multiplies s by cos(Gh/2)
+        // even in the fourth-order air buffer, shifting a grazing channel.
+        // The outer stencil [-1,9,9,-1]/16 has error O((Gh)^4).
+        private readonly struct Axis(double slope, double sinc, double mix, int count)
+        {
+            public readonly double Angle = slope * (sinc + mix * (1 - sinc));
+            public readonly double Far = count == 1 ? 0 : -slope * mix / 16;
+            public double Near => .5 * Angle - Far;
+            public double HalfSquare => count == 1 ? 0 : .5 * Angle * Angle;
+            public double Weight1 => Near * Near + 2 * Near * Far;
+            public double Weight2 => 2 * Near * Far;
+            public double Weight3 => Far * Far;
+        }
+
+        private readonly struct Coupling(Axis y, Axis x)
+        {
+            public readonly Axis Y = y, X = x;
+            public readonly double Inverse = 1 / (1 - y.Angle * y.Angle - x.Angle * x.Angle);
+            public readonly double Scale = 1 / (1 - y.Angle * y.Angle - x.Angle * x.Angle + y.HalfSquare + x.HalfSquare);
         }
 
         private sealed class Dispersion(Pole pole, int component, int[] sites)
@@ -141,6 +187,7 @@ internal sealed partial class NanoFdtd
                 double dt = _g._dt / stage;
                 Curl(input, output, dt);
                 foreach (var d in _dispersion) d.Update(input, _rate, dt, stage == 4, stage == 1);
+                _g._interfaces.Update(input, _rate, dt, stage == 4, stage == 1, false);
                 Integrate(output, dt);
             }
             if (pulse == 0) return;
@@ -148,11 +195,12 @@ internal sealed partial class NanoFdtd
             // time matrix as for the curls, including the induced Hz increment.
             double x = pulse * (sPolarized ? -_sin : _cos);
             double y = pulse * (sPolarized ? _cos : _sin);
-            double hz = -(_a * x + _b * y) * _inv;
+            var source = _coupling[_g._source];
+            double hz = -(source.Y.Angle * x + source.X.Angle * y) * source.Inverse;
             for (int i = _g._source * _g._plane; i < (_g._source + 1) * _g._plane; i++)
             {
-                _g._ex[i] += x - _a * hz;
-                _g._ey[i] += y - _b * hz;
+                _g._ex[i] += x - source.Y.Angle * hz;
+                _g._ey[i] += y - source.X.Angle * hz;
                 _g._hz[i] += hz;
             }
         }
@@ -178,6 +226,9 @@ internal sealed partial class NanoFdtd
                 double x = _dxRate + mix * (1.125 / g._dx - _dxRate);
                 double y = _dyRate + mix * (1.125 / g._dy - _dyRate);
                 double farX = mix / (24 * g._dx), farY = mix / (24 * g._dy);
+                double transverse = _inPlane[k];
+                double tx = transverse / (24 * g._dx), ty = transverse / (24 * g._dy);
+                double cx = x + 3 * (tx - farX), cy = y + 3 * (ty - farY);
                 double se = _sigmaE[k], sh = _sigmaH[k];
                 for (int j = 0, i = k * plane; j < plane; j++, i++)
                 {
@@ -191,11 +242,27 @@ internal sealed partial class NanoFdtd
                         output[8][i] = g._psiHx[i] - dt * sh * zy;
                         output[9][i] = g._psiHy[i] - dt * sh * zx;
                     }
-                    bx[i] = zy - y * (ez[py] - ez[i]);
-                    by[i] = x * (ez[px] - ez[i]) - zx;
-                    rz[i] = x * (hy[i] - hy[mx]) - y * (hx[i] - hx[my]);
+                    // Ez is tangential to the sidewalls of the extruded
+                    // material regions. Correct its transverse derivatives
+                    // only in smooth neighbourhoods, and use the negative
+                    // transpose on H. The in-plane components can jump
+                    // across these walls, so they use a separate stencil.
+                    if (mix == 0 && LongitudinalWeights is { } w)
+                    {
+                        int ppx = px + g._xp[j + g._xp[j]], ppy = py + g._yp[j + g._yp[j]];
+                        int mmx = mx + g._xm[j + g._xm[j]], mmy = my + g._ym[j + g._ym[j]];
+                        bx[i] = zy - y * Forward(ez, w, my, i, py, ppy);
+                        by[i] = x * Forward(ez, w, mx, i, px, ppx) - zx;
+                        rz[i] = x * Backward(hy, w, mmx, mx, i, px) - y * Backward(hx, w, mmy, my, i, py);
+                    }
+                    else
+                    {
+                        bx[i] = zy - y * (ez[py] - ez[i]);
+                        by[i] = x * (ez[px] - ez[i]) - zx;
+                        rz[i] = x * (hy[i] - hy[mx]) - y * (hx[i] - hx[my]);
+                    }
                     rx[i] = ry[i] = bz[i] = 0;
-                    if (mix > 0)
+                    if (transverse > 0)
                     {
                         if (g._nx > 1)
                         {
@@ -204,8 +271,8 @@ internal sealed partial class NanoFdtd
                             rz[i] -= farX * (hy[px] - hy[mm]);
                             if (k != 0)
                             {
-                                ry[i] = farX * (hz[px] - hz[mm]);
-                                bz[i] = farX * (ey[pp] - ey[mx]);
+                                ry[i] = tx * (hz[px] - hz[mm]);
+                                bz[i] = tx * (ey[pp] - ey[mx]);
                             }
                         }
                         if (g._ny > 1)
@@ -215,8 +282,8 @@ internal sealed partial class NanoFdtd
                             rz[i] += farY * (hx[py] - hx[mm]);
                             if (k != 0)
                             {
-                                rx[i] = -farY * (hz[py] - hz[mm]);
-                                bz[i] -= farY * (ex[pp] - ex[my]);
+                                rx[i] = -ty * (hz[py] - hz[mm]);
+                                bz[i] -= ty * (ex[pp] - ex[my]);
                             }
                         }
                     }
@@ -229,9 +296,9 @@ internal sealed partial class NanoFdtd
                         output[6][i] = g._psiEx[i] - dt * se * zy;
                         output[7][i] = g._psiEy[i] - dt * se * zx;
                     }
-                    rx[i] += y * (hz[i] - hz[my]) - zy;
-                    ry[i] += zx - x * (hz[i] - hz[mx]);
-                    bz[i] += y * (ex[py] - ex[i]) - x * (ey[px] - ey[i]);
+                    rx[i] += cy * (hz[i] - hz[my]) - zy;
+                    ry[i] += zx - cx * (hz[i] - hz[mx]);
+                    bz[i] += cy * (ex[py] - ex[i]) - cx * (ey[px] - ey[i]);
                 }
             }
         }
@@ -249,18 +316,31 @@ internal sealed partial class NanoFdtd
             var bx = _rate[3]; var by = _rate[4]; var bz = _rate[5];
             var ex = output[0]; var ey = output[1]; var ez = output[2];
             var hx = output[3]; var hy = output[4]; var hz = output[5];
-            double a = .5 * _a, b = .5 * _b;
             int n = g._plane;
             for (int k = 0; k < g._nz - 1; k++)
             {
+                ref readonly var c = ref _coupling[k];
+                double a = c.Y.Near, b = c.X.Near;
                 for (int j = 0, i = k * n; j < n; j++, i++)
                 {
                     double h = bz[i] - a * (rx[i] + rx[i + g._yp[j]]) - b * (ry[i] + ry[i + g._xp[j]]);
                     double e = rz[i] + a * (bx[i] + bx[i + g._ym[j]]) + b * (by[i] + by[i + g._xm[j]]);
+                    if (c.Y.Far != 0)
+                    {
+                        int p = j + g._yp[j], m = j + g._ym[j];
+                        h -= c.Y.Far * (rx[i + g._ym[j]] + rx[i + g._yp[j] + g._yp[p]]);
+                        e += c.Y.Far * (bx[i + g._yp[j]] + bx[i + g._ym[j] + g._ym[m]]);
+                    }
+                    if (c.X.Far != 0)
+                    {
+                        int p = j + g._xp[j], m = j + g._xm[j];
+                        h -= c.X.Far * (ry[i + g._xm[j]] + ry[i + g._xp[j] + g._xp[p]]);
+                        e += c.X.Far * (by[i + g._xp[j]] + by[i + g._xm[j] + g._xm[m]]);
+                    }
                     _rhs[j] = Vector128.Create(h, e) * dt;
-                    _start[j] = _rhs[j] * _inv;
+                    _start[j] = _rhs[j] * c.Inverse;
                 }
-                var z = SolveNormalRates();
+                var z = SolveNormalRates(in c);
                 for (int j = 0, i = k * n; j < n; j++, i++)
                 {
                     double h = z[j][0], e = z[j][1];
@@ -268,10 +348,36 @@ internal sealed partial class NanoFdtd
                     ey[i] = g._ey[i] + dt * ry[i] - b * (h + z[j + g._xm[j]][0]);
                     hx[i] = g._hx[i] + dt * bx[i] + a * (e + z[j + g._yp[j]][1]);
                     hy[i] = g._hy[i] + dt * by[i] + b * (e + z[j + g._xp[j]][1]);
+                    if (c.Y.Far != 0)
+                    {
+                        int p = j + g._yp[j], m = j + g._ym[j];
+                        ex[i] -= c.Y.Far * (z[p][0] + z[m + g._ym[m]][0]);
+                        hx[i] += c.Y.Far * (z[m][1] + z[p + g._yp[p]][1]);
+                    }
+                    if (c.X.Far != 0)
+                    {
+                        int p = j + g._xp[j], m = j + g._xm[j];
+                        ey[i] -= c.X.Far * (z[p][0] + z[m + g._xm[m]][0]);
+                        hy[i] += c.X.Far * (z[m][1] + z[p + g._xp[p]][1]);
+                    }
                     hz[i] = g._hz[i] + h;
                     ez[i] = g._ez[i] + e;
                 }
             }
+        }
+
+        // C^T C minus half the squared angle, so that the relaxation
+        // polynomial uses the centre of the spectrum for either stencil.
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        private static Vector128<double> Apply(Vector128<double>[] z, int j, Axis c, int[] plus, int[] minus)
+        {
+            int p = j + plus[j], m = j + minus[j];
+            var v = (z[p] + z[m]) * c.Weight1;
+            if (c.Far == 0) return v;
+            p += plus[p]; m += minus[m];
+            v += (z[p] + z[m]) * c.Weight2;
+            v += (z[p + plus[p]] + z[m + minus[m]]) * c.Weight3;
+            return v + z[j] * (2 * (c.Near * c.Near + c.Far * c.Far) - c.HalfSquare);
         }
 
         // S = I - a² Ay^T Ay - b² Ax^T Ax. Its eigenvalues lie in [lo,hi].
@@ -296,7 +402,7 @@ internal sealed partial class NanoFdtd
         }
 
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        private Vector128<double>[] SolveNormalRates()
+        private Vector128<double>[] SolveNormalRates(in Coupling c)
         {
             var current = _start;
             var previous = _other;
@@ -306,9 +412,9 @@ internal sealed partial class NanoFdtd
                 for (int j = 0; j < current.Length; j++)
                 {
                     var sum = _rhs[j];
-                    if (_wx != 0) sum += (current[j + g._xm[j]] + current[j + g._xp[j]]) * _wx;
-                    if (_wy != 0) sum += (current[j + g._ym[j]] + current[j + g._yp[j]]) * _wy;
-                    var next = sum * _inverseDiagonal;
+                    if (c.X.HalfSquare != 0) sum += Apply(current, j, c.X, g._xp, g._xm);
+                    if (c.Y.HalfSquare != 0) sum += Apply(current, j, c.Y, g._yp, g._ym);
+                    var next = sum * c.Scale;
                     previous[j] = weight == 1 ? next : next + (next - previous[j]) * (weight - 1);
                 }
                 (current, previous) = (previous, current);

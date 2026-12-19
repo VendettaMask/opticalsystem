@@ -98,8 +98,13 @@ internal sealed partial class MicroOpticsWindow
         _spectrum.SetCursor(sample?.Wavelength);
         _expandedSpectrum.SetCursor(sample?.Wavelength);
         IReadOnlyList<NanoDiffractionOrder> orders = sample is { Resolved: true } ? sample.Orders : [];
-        _angleSummary.Text = sample == null ? Text("请选择波长。") : !sample.Resolved ? Text("未收敛") :
+        _angleSummary.Text = sample == null ? Text("请选择波长。") :
+            !sample.Resolved ? NanoSpectrum.UnresolvedLabel(sample) :
             $"{Text("接收 T")}  {sample.DetectedTransmission:P3}      {Text("接收 R")}  {sample.DetectedReflection:P3}";
+        if (sample?.Cutoff?.VerifiedStepNm is double step)
+            _angleSummary.Text = string.Format(Text("FDFD 网格 {0} nm    {1}"), step.ToString("G4"), _angleSummary.Text);
+        if (sample?.Cutoff?.VerifiedFourierOrder is int order)
+            _angleSummary.Text = string.Format(Text("RCWA 阶数 ±{0}    {1}"), order, _angleSummary.Text);
         ToolTip.SetTip(_angleSummary, _angleSummary.Text);
         _anglePlot.Show(orders, _scene);
         _angleTable.ItemsSource = orders.Select(o => new

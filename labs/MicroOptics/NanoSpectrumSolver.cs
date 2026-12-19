@@ -2,22 +2,53 @@ namespace OpticalSystemDesign.MicroOptics;
 
 public enum NanoSolver { Rcwa, Fdtd }
 
+// Only present in the spectral interval of a Rayleigh threshold. The actual
+// time-domain result stays available even when it fails its pulse checks.
+public sealed record NanoCutoffReview(NanoSpectrumSample Pulse, double? VerifiedStepNm)
+{
+    public int? VerifiedFourierOrder { get; internal init; }
+    public bool Verified => VerifiedStepNm != null || VerifiedFourierOrder != null;
+}
+
+// These are two independently propagated pulses, before any cutoff treatment.
+// The bound includes both polarizations and any subset of propagating orders.
+public sealed record NanoMeshReview(double CoarseStepNm, double FineStepNm, NanoSpectrumSample Coarse,
+    NanoSpectrumSample Fine, double MaximumPowerChange, bool NearCutoff)
+{
+    public bool TimeStable => Coarse.Resolved && Fine.Resolved;
+    public bool Consistent => !NearCutoff && TimeStable && MaximumPowerChange <= .01;
+}
+
 public sealed record NanoSpectrumSample(int Wavelength, double Transmission, double Reflection, double PowerBalance,
     bool Resolved = true)
 {
     public IReadOnlyList<NanoDiffractionOrder> Orders { get; private init; } = [];
+    public NanoCutoffReview? Cutoff { get; internal init; }
+    public NanoMeshReview? MeshReview { get; internal init; }
+    // A scan can include frequency-domain checks. This returns the original
+    // solver output and its own time-window flag, including at rejected points.
+    public NanoSpectrumSample OriginalSample() => Cutoff?.Pulse ?? MeshReview?.Fine ?? this;
     public double DetectedTransmission => Orders.Where(o => o.InTransmissionCone).Sum(o => o.Transmission);
     public double DetectedReflection => Orders.Where(o => o.InReflectionCone).Sum(o => o.Reflection);
 
-    public NanoSpectrumSample WithDetectors(NanoScene scene) => WithOrders(scene, Orders);
+    public NanoSpectrumSample WithDetectors(NanoScene scene) => WithOrders(scene, Orders) with
+    {
+        Cutoff = Cutoff is { } check ? check with { Pulse = check.Pulse.WithDetectors(scene) } : null,
+        MeshReview = MeshReview is { } mesh ? mesh with
+        {
+            Fine = mesh.Fine.WithDetectors(scene),
+            Coarse = mesh.Coarse.WithDetectors(scene)
+        } : null
+    };
 
     internal NanoSpectrumSample WithOrders(NanoScene scene, IEnumerable<NanoDiffractionOrder> orders) =>
         this with { Orders = Array.AsReadOnly(orders.Select(o => o.WithDetectors(scene)).ToArray()) };
 
     public bool Equals(NanoSpectrumSample? other) => other != null && Wavelength == other.Wavelength &&
         Transmission.Equals(other.Transmission) && Reflection.Equals(other.Reflection) &&
-        PowerBalance.Equals(other.PowerBalance) && Resolved == other.Resolved && Orders.SequenceEqual(other.Orders);
-    public override int GetHashCode() => HashCode.Combine(Wavelength, Transmission, Reflection, PowerBalance, Resolved);
+        PowerBalance.Equals(other.PowerBalance) && Resolved == other.Resolved && Cutoff == other.Cutoff &&
+        MeshReview == other.MeshReview && Orders.SequenceEqual(other.Orders);
+    public override int GetHashCode() => HashCode.Combine(Wavelength, Transmission, Reflection, PowerBalance, Resolved, Cutoff, MeshReview);
 }
 
 public readonly record struct NanoProgress(int Completed, int Total);

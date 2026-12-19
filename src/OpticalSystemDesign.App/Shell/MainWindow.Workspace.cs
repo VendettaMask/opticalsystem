@@ -47,7 +47,7 @@ public sealed partial class MainWindow
             args.Handled = true;
             try
             {
-                await SaveProjectAsync();
+                await TrySaveProjectAsync(StorageProvider, saveAs: args.KeyModifiers.HasFlag(KeyModifiers.Shift));
             }
             catch (Exception exception)
             {
@@ -68,7 +68,9 @@ public sealed partial class MainWindow
         var modeName = nonSequential
             ? UiLocalization.Text("非序列模式")
             : UiLocalization.Text("顺序模式");
-        var name = nonSequential ? Path.GetFileName(snapshot.Path) ?? snapshot.NonSequential.Name : snapshot.Name;
+        var name = nonSequential ? snapshot.NonSequential.Name : snapshot.Name;
+        if (snapshot.Path is { } path && (nonSequential || path.EndsWith(".zmx", StringComparison.OrdinalIgnoreCase)))
+            name = Path.GetFileName(path);
         Title = $"{name}{dirtyMarker} - {modeName} - Optical System Design";
         var counts = nonSequential
             ? $"{UiLocalization.Count(snapshot.NonSequential.ObjectCount, "对象")}   |   "

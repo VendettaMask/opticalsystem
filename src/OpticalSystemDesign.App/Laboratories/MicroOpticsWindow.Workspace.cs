@@ -117,13 +117,22 @@ internal sealed partial class MicroOpticsWindow
         foreach (var viewport in _views)
             viewport.Selected = (i, a, b) => { _column = a; _row = b; SelectNode("object", i, false); };
         BuildAnglePage();
-        foreach (var (key, label) in new[] { ("Wavelength", "波长 (nm)"), ("Transmission", "透射率"), ("Reflection", "反射率"),
-            ("PowerBalance", "1 − T − R"), ("DetectedTransmission", "接收 T"), ("DetectedReflection", "接收 R") })
+        foreach (var (key, label) in new[] { ("Wavelength", "波长 (nm)"), ("Method", "计算方法"),
+            ("Transmission", "透射率"), ("Reflection", "反射率"), ("PowerBalance", "1 − T − R"),
+            ("DetectedTransmission", "接收 T"), ("DetectedReflection", "接收 R"),
+            ("MeshCheck", "网格核验"), ("PowerChange", "功率差上限"),
+            ("CoarseT", "粗网格 T"), ("CoarseR", "粗网格 R"),
+            ("PulseT", "时域 T"), ("PulseR", "时域 R"), ("PulseCheck", "时域检查") })
             _previewTable.Columns.Add(new DataGridTextColumn
             {
                 Header = Text(label),
-                Binding = new Binding(key) { StringFormat = key == "Wavelength" ? "{0}" : "{0:G6}" },
-                MinWidth = 96,
+                Binding = new Binding(key)
+                {
+                    StringFormat = key is "Wavelength" or "Method" or "PulseCheck" or "MeshCheck" ? "{0}" :
+                        key == "PowerChange" ? "{0:P3}" : "{0:G6}"
+                },
+                IsVisible = !IsPulseColumn(key) && !IsMeshColumn(key),
+                MinWidth = key is "Method" or "MeshCheck" or "PowerChange" ? 144 : 96,
                 Width = new DataGridLength(1, DataGridLengthUnitType.Star)
             });
         var upper = Rows("Auto,*", TabsBand(_viewTabs), _canvas);

@@ -22,6 +22,32 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
     private readonly IWorkspaceEventStream _events;
     private readonly ObservableCollection<MeritOperandEditorRow> _rows = new();
     private readonly DataGrid _grid;
+    private CopiedOperands? _clipboard;
+
+    // Internal references follow the copied block even after the originals are removed.
+    // External references follow their existing targets through insertions and deletions.
+    private sealed class CopiedOperands(MeritOperandEditorRow[] selected)
+    {
+        internal readonly MeritOperandRowDto[] Rows = selected.Select(row => row.ToDto()).ToArray();
+        private readonly Dictionary<int, int> _offsets = selected.Select((row, offset) => (row.Index, offset))
+            .ToDictionary(pair => pair.Index, pair => pair.offset);
+        private readonly Dictionary<int, int> _external = selected.SelectMany(row => row.ReferencedRows())
+            .Except(selected.Select(row => row.Index)).ToDictionary(number => number);
+
+        internal int Target(int number, int start) => _offsets.TryGetValue(number, out var offset)
+            ? start + offset + 1 : _external.GetValueOrDefault(number, number);
+
+        internal bool RemapExternal(Func<int, int> map)
+        {
+            foreach (var key in _external.Keys)
+            {
+                var next = map(_external[key]);
+                if (next == 0) return false;
+                _external[key] = next;
+            }
+            return true;
+        }
+    }
     private readonly OperandRowAppearance _rowAppearance;
     private readonly string[] _operandCodes;
     private readonly IReadOnlyDictionary<string, MeritOperandTypeDto> _operandTypes;
@@ -77,8 +103,12 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         _grid = CreateGrid();
         _rowAppearance = new(_grid);
 
-        var addButton = CommandButton("action-add", "添加");
-        addButton.Click += (_, _) => AddOperand();
+        OperandRowContextMenu.Attach(_grid, _events, item => (item as MeritOperandEditorRow)?.Index,
+            insert: index => InsertOperand(index), delete: indices => RemoveOperands(indices.Select(i => _rows[i]).ToArray()),
+            copy: indices => _clipboard = new(indices.Select(i => _rows[i]).ToArray()),
+            paste: indices => InsertOperand(indices.Length == 0 ? 0 : indices[^1] + 1, _clipboard),
+            pasteCount: _ => _clipboard?.Rows.Length ?? 0,
+            isEmpty: () => _rows.Count == 0);
         var removeButton = CommandButton("action-delete", "删除");
         removeButton.Click += (_, _) => RemoveSelected();
         var upButton = CommandButton("action-move-up", "上移");
@@ -116,7 +146,6 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
             Orientation = Orientation.Horizontal,
             Children =
             {
-                addButton,
                 removeButton,
                 upButton,
                 downButton,
@@ -200,6 +229,7 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         var grid = new DataGrid
         {
             ItemsSource = _rows,
+            Background = Brushes.Transparent,
             AutoGenerateColumns = false,
             CanUserReorderColumns = true,
             CanUserResizeColumns = true,
@@ -247,6 +277,9 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
             var picker = new ComboBox
             {
                 ItemsSource = _operandCodes,
+                Classes = { OperandRowAppearance.TypeEditorClass },
+                Background = Brushes.Transparent,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Left
             };
             picker.Bind(ComboBox.SelectedItemProperty, new Binding(nameof(MeritOperandEditorRow.Type))
@@ -274,6 +307,7 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         {
             if (!_disposed)
             {
+                if (args.FileSwitched) _clipboard = null;
                 Refresh();
             }
         });
@@ -289,7 +323,7 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         _refreshing = true;
         try
         {
-            var selectedIndex = (_grid.SelectedItem as MeritOperandEditorRow)?.Index ?? -1;
+            var selected = _grid.SelectedItems.OfType<MeritOperandEditorRow>().Select(row => row.Index).ToHashSet();
             var data = _optimization.GetMeritFunction();
             _rows.Clear();
             foreach (var operand in data)
@@ -299,14 +333,14 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
                     _operandTypes.GetValueOrDefault(operand.Type)));
             }
 
-            _grid.SelectedItem = _rows.FirstOrDefault(row => row.Index == selectedIndex);
+            OperandRowContextMenu.SelectRows(_grid, _rows.Where(row => selected.Contains(row.Index)));
             var activeRows = _rows.Where(row => row.Enabled && !row.IsBlank).ToArray();
             var merit = activeRows
                 .Where(row => double.IsFinite(row.Contribution))
                 .Sum(row => row.Contribution);
             var errors = activeRows.Count(row => !string.IsNullOrWhiteSpace(row.Error));
             _summary.Text = _rows.Count == 0
-                ? "评价函数为空。可添加操作数，或生成默认 RMS 点列/波前评价函数。"
+                ? "评价函数为空。右键单击表格插入操作数，或使用优化向导。"
                 : $"操作数：{activeRows.Length}　评价函数：{NumericDisplayFormatter.Format(merit)}"
                   + (errors > 0 ? $"　错误：{errors}" : string.Empty);
             UpdateVariableSummary();
@@ -321,26 +355,35 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         }
     }
 
-    private void AddOperand()
+    private void InsertOperand(int index, CopiedOperands? copy = null)
     {
-        _rows.Add(new MeritOperandEditorRow(new MeritOperandRowDto(
-            _rows.Count + 1,
-            true,
-            "RSCE",
-            0,
-            1,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            1,
-            0,
-            0,
-            string.Empty), _operandTypes.GetValueOrDefault("RSCE")));
-        _grid.SelectedItem = _rows[^1];
+        if (_disposed || _refreshing || !_grid.CommitEdit(DataGridEditingUnit.Cell, true)
+            || !_grid.CommitEdit(DataGridEditingUnit.Row, true)) return;
+        var sources = copy?.Rows ?? [new MeritOperandRowDto(index + 1, true, "RSCE",
+            0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, string.Empty)];
+        if (index < _rows.Count)
+        {
+            int Shift(int number) => number > index && number <= _rows.Count ? number + sources.Length : number;
+            foreach (var row in _rows) row.RemapRowReferences(Shift);
+            _clipboard?.RemapExternal(Shift);
+        }
+        var inserted = new List<MeritOperandEditorRow>(sources.Length);
+        foreach (var source in sources)
+        {
+            var position = index + inserted.Count;
+            var row = new MeritOperandEditorRow(source with { Index = position + 1 }, _operandTypes.GetValueOrDefault(source.Type));
+            if (copy is not null) row.RemapRowReferences(number => copy.Target(number, index));
+            _rows.Insert(position, row);
+            inserted.Add(row);
+        }
+        OperandRowContextMenu.SelectRows(_grid, inserted);
         PersistRows();
+        // The workspace notification rebuilds the editor rows after persistence.
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (!_disposed && index < _rows.Count && _grid.SelectedItems.Contains(_rows[index]))
+                _grid.ScrollIntoView(_rows[index], null);
+        });
     }
 
     private async Task ShowWizardAsync()
@@ -361,11 +404,27 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
             selected = new[] { row };
         }
 
-        foreach (var operand in selected)
+        RemoveOperands(selected);
+    }
+
+    private void RemoveOperands(MeritOperandEditorRow[] selected)
+    {
+        if (_disposed || _refreshing || selected.Length == 0) return;
+        var removed = selected.Select(row => row.Index).ToHashSet();
+        if (_rows.Any(row => !removed.Contains(row.Index) && row.ReferencedRows().Any(removed.Contains)))
         {
-            _rows.Remove(operand);
+            _operationStatus.MarkFailed(UiLocalization.Text("该操作数正被其他行引用，请先修改引用。"));
+            return;
         }
 
+        var nextIndex = removed.Min() - 1;
+        var newNumbers = new int[_rows.Count + 1];
+        foreach (var operand in selected) _rows.Remove(operand);
+        for (var i = 0; i < _rows.Count; i++) newNumbers[_rows[i].Index] = i + 1;
+        int Shift(int number) => number > 0 && number < newNumbers.Length ? newNumbers[number] : number;
+        foreach (var row in _rows) row.RemapRowReferences(Shift);
+        if (_clipboard?.RemapExternal(Shift) == false) _clipboard = null;
+        _grid.SelectedIndex = Math.Min(nextIndex, _rows.Count - 1);
         PersistRows();
     }
 

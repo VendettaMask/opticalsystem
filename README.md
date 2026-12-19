@@ -44,9 +44,18 @@
 
 ---
 
+## What's new in the December 19 preview
+
+- **Edit several operands at once.** Shift-click row numbers to select a range or Ctrl-click to pick separate rows. Right-click the selection to copy, paste, or delete it. The merit and tolerance editors insert copies in table order. The multi-configuration editor writes values to compatible rows and preserves their parameter bindings. [Editing guide](docs/USER_GUIDE.md#用右键插入复制粘贴或删除操作数)
+- **Check a spectrum near a diffraction cutoff.** In Micro-Optics, set the incidence angle, inspect the outgoing orders by angle, and compare FDTD results at two grid spacings. Subpixel material averaging and the two-grid check are independent options. The data table retains the original time-domain powers for comparison. [Solver settings and limits](docs/USER_GUIDE.md#微纳光学设计)
+- **Trace stray light back to its source.** In non-sequential mode, scan point source transmittance (PST) by angle, refine the scan around a peak, and inspect the paths that contribute to it. [PST workflow](docs/USER_GUIDE.md#非序列-pst-扫描与溯源)
+- **Identify an imported lens by filename.** Opening or importing a sequential ZMX file shows the original filename and extension in the window title and keeps the lens title stored in the file.
+
+[Download the preview](https://github.com/VendettaMask/opticalsystem/releases/tag/v1.0.4-test.20261219) · [Release notes](packaging/windows/RELEASE_NOTES.md)
+
 ## Desktop workbench
 
-Dock, split, or float the lens editor, 2D and 3D layouts, and analysis views. The **Laboratory** menu includes AI Initial Structure, Optical Coating Design, Camera Imaging Simulation, Optical Assembly, and [Optomechanics & stray light](docs/USER_GUIDE.md#光机与杂散光实验室). All five run in the desktop application and share its C#/.NET optical core.
+Dock, split, or float the lens editor, 2D and 3D layouts, and analysis views. The **Laboratory** menu includes AI Initial Structure, Optical Coating Design, Camera Imaging Simulation, Optical Assembly, [Optomechanics & stray light](docs/USER_GUIDE.md#光机与杂散光实验室), and [Micro-Optics](docs/USER_GUIDE.md#微纳光学设计).
 
 The interface supports Simplified Chinese, English, and Japanese. Choose from Light, Dark, Lumen, Isekai, and Pixel themes. Isekai uses an English interface and the Almendra typeface. All themes use the project's [custom scientific SVG icons](docs/LOCAL_ICONS.md).
 

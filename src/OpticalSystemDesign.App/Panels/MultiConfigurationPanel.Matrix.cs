@@ -144,12 +144,14 @@ public sealed partial class MultiConfigurationPanel
                 cell.DetachedFromVisualTree += (_, _) => _matrixCells.RemoveAll(item => ReferenceEquals(item.Cell, cell));
                 cell.PointerPressed += (_, e) =>
                 {
+                    if (!e.GetCurrentPoint(cell).Properties.IsLeftButtonPressed) return;
                     if (_operandDraft || _pickupDraft)
                     {
                         _operandMessage.Text = "请先应用或还原当前单元格输入。";
                         e.Handled = true;
                         return;
                     }
+                    if ((e.KeyModifiers & (KeyModifiers.Shift | KeyModifiers.Control | KeyModifiers.Meta)) != 0) return;
                     _operandGrid.SelectedItem = cell.DataContext;
                     _operandConfiguration.Text = (index + 1).ToString(CultureInfo.InvariantCulture);
                     RefreshMatrixSelection();
@@ -181,14 +183,16 @@ public sealed partial class MultiConfigurationPanel
     private void RefreshMatrixSelection()
     {
         int.TryParse(_operandConfiguration.Text, out var editing);
+        var selectedRows = _operandGrid.SelectedItems.OfType<OperandDisplay>().ToHashSet();
         foreach (var (cell, _, index) in _matrixCells)
         {
             var row = cell.DataContext as OperandDisplay;
             var selected = ReferenceEquals(row, _operandGrid.SelectedItem) && index + 1 == editing;
-            cell.BindThemeResource(Border.BackgroundProperty, selected ? ThemeResourceBindings.SelectionBackground
+            var highlighted = selected || selectedRows.Count > 1 && row is not null && selectedRows.Contains(row);
+            cell.BindThemeResource(Border.BackgroundProperty, highlighted ? ThemeResourceBindings.SelectionBackground
                 : OperandRowColors.Background(row?.ColorIndex ?? -1));
             cell.BindThemeResource(Border.BorderBrushProperty, selected ? ThemeResourceBindings.TextAccent : ThemeResourceBindings.Border);
-            ((TextBlock)cell.Child!).BindThemeResource(TextBlock.ForegroundProperty, selected ? ThemeResourceBindings.SelectionForeground : ThemeResourceBindings.TextPrimary);
+            ((TextBlock)cell.Child!).BindThemeResource(TextBlock.ForegroundProperty, highlighted ? ThemeResourceBindings.SelectionForeground : ThemeResourceBindings.TextPrimary);
         }
         // Keep the original text columns (including clipboard and keyboard
         // behaviour) and tint their actual native cell surfaces across the row.
@@ -202,9 +206,13 @@ public sealed partial class MultiConfigurationPanel
                 if (column.GetCellContent(nativeRow) is not { } content) continue;
                 if (content.GetVisualAncestors().OfType<DataGridCell>().FirstOrDefault() is { } nativeCell)
                     nativeCell.BindThemeResource(TemplatedControl.BackgroundProperty, background);
-                if (content is TextBlock text)
-                    text.BindThemeResource(TextBlock.ForegroundProperty, nativeRow.IsSelected
-                        ? ThemeResourceBindings.SelectionForeground : ThemeResourceBindings.TextPrimary);
+                if (content is not TextBlock text) continue;
+                // THIC and the selection fill can be very close in the light theme.
+                var numberColumn = column == _operandGrid.Columns[0];
+                var marked = numberColumn && row.Row is not null && selectedRows.Count > 1 && selectedRows.Contains(row);
+                if (numberColumn) text.FontWeight = marked ? FontWeight.Bold : FontWeight.Normal;
+                text.BindThemeResource(TextBlock.ForegroundProperty, marked ? ThemeResourceBindings.TextAccent
+                    : nativeRow.IsSelected ? ThemeResourceBindings.SelectionForeground : ThemeResourceBindings.TextPrimary);
             }
         }
     }

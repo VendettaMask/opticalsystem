@@ -261,7 +261,8 @@ public sealed partial class MainWindow
             RibbonGroup("文件",
                 RibbonButton("new", "file-new", "新建"),
                 RibbonButton("open", "file-open", "打开"),
-                RibbonButton("save-as", "file-save", "保存"))
+                RibbonButton("save", "file-save", "保存"),
+                RibbonButton("save-as", "file-save", "另存为"))
         };
         if (includeSequentialCommands)
         {

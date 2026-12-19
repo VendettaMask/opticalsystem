@@ -418,12 +418,36 @@ internal sealed partial class MicroOpticsWindow
                     };
                     target.Children.Add(autoMesh);
                     Box("step", "网格间距", m.MeshStep);
+                    var subpixel = new CheckBox
+                    {
+                        Name = "nano-subpixel",
+                        Content = Text("亚网格材料边界"),
+                        Margin = PropertyMargin,
+                        IsChecked = m.SubpixelInterfaces
+                    };
+                    var checkMesh = new CheckBox
+                    {
+                        Name = "nano-check-mesh",
+                        Content = Text("双网格收敛核验"),
+                        Margin = PropertyMargin,
+                        IsChecked = m.CheckMesh
+                    };
+                    ToolTip.SetTip(subpixel, Text("按网格内材料占比计算色散响应。关闭后使用原始点采样。"));
+                    ToolTip.SetTip(checkMesh, Text("运行两次 FDTD，逐偏振比较透射和反射功率，允许差值为 1 个百分点。"));
+                    target.Children.Add(subpixel);
+                    target.Children.Add(checkMesh);
                     var step = _fields["step"];
                     var preview = Label("");
                     preview.Name = "nano-mesh-preview";
                     preview.Margin = new(15, 5);
                     target.Children.Add(preview);
-                    NanoScene ReadMesh() => m with { MeshStep = Read("step"), AutoMesh = autoMesh.IsChecked == true };
+                    NanoScene ReadMesh() => m with
+                    {
+                        MeshStep = Read("step"),
+                        AutoMesh = autoMesh.IsChecked == true,
+                        SubpixelInterfaces = subpixel.IsChecked == true,
+                        CheckMesh = checkMesh.IsChecked == true
+                    };
                     void UpdatePreview()
                     {
                         if (!_fields.TryGetValue("step", out var current) || current != step) return;
@@ -432,6 +456,9 @@ internal sealed partial class MicroOpticsWindow
                             var mesh = NanoSpectrumSolver.PlanMesh(ReadMesh());
                             string spacing = $"X {mesh.Dx:G5}   Y {mesh.Dy:G5}   Z {mesh.Step:G5}";
                             preview.Text = string.Join(Environment.NewLine, Text("实际间距") + " (nm)", spacing);
+                            if (mesh.CoarseStep is double coarse)
+                                preview.Text += Environment.NewLine + string.Format(Text("双网格 Z {0} → {1} nm"),
+                                    coarse.ToString("G5"), mesh.Step.ToString("G5"));
                             if (mesh.Limited)
                                 preview.Text = string.Join(Environment.NewLine, preview.Text,
                                     Text("受计算量限制，未达到目标间距。"), $"{mesh.Target:G4} nm");
@@ -440,6 +467,7 @@ internal sealed partial class MicroOpticsWindow
                     }
                     step.TextChanged += (_, _) => UpdatePreview();
                     autoMesh.IsCheckedChanged += (_, _) => UpdatePreview();
+                    checkMesh.IsCheckedChanged += (_, _) => UpdatePreview();
                     UpdatePreview();
                     help = "自动模式将输入值作为间距上限，按材料和结构尺寸细化。关闭后按指定的 Z 间距计算，X、Y 方向适配周期。";
                     _readInspector = ReadMesh;

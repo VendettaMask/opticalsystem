@@ -86,10 +86,13 @@ public sealed class MeritOperandRowThemeTests
                         Capture(window, "merit-rows-Isekai-200.png", 2);
                     }
                     var row = Row(2);
-                    var point = row.TranslatePoint(new Point(220, row.Bounds.Height / 2), window)!.Value;
+                    var typePicker = row.GetVisualDescendants().OfType<ComboBox>().Single();
+                    var point = typePicker.TranslatePoint(new Point(26, typePicker.Bounds.Height / 2), window)!.Value;
                     window.MouseMove(point); Render(window);
                     Assert.True(row.IsPointerOver);
+                    Assert.True(typePicker.IsPointerOver);
                     AssertPaint();
+                    AssertPixels(window, grid);
                     grid.SelectedItem = items[2];
                     grid.Focus(); Render(window); AssertPaint();
                     AssertPixels(window, grid);
@@ -192,6 +195,13 @@ public sealed class MeritOperandRowThemeTests
                     Render(window);
                     Assert.True(Row(3).IsPointerOver);
                     AssertPaint();
+                    grid.CurrentColumn = grid.Columns[2];
+                    grid.Focus();
+                    Assert.True(grid.BeginEdit());
+                    Render(window);
+                    AssertPixels(window, grid, [2]);
+                    grid.CancelEdit(DataGridEditingUnit.Row);
+                    Render(window);
                 }
 
                 var original = Solid(Row(0).Background);
@@ -317,14 +327,19 @@ public sealed class MeritOperandRowThemeTests
                 _ => null
             };
             if (code is null) continue;
-            foreach (var column in columns ?? [0, 2, 14]) // Index, parameter/type and empty comment cells.
+            foreach (var column in columns ?? [0, 1, 2, 14]) // Include the surface inside the type picker.
             {
                 var content = grid.Columns[column].GetCellContent(row);
                 var cell = content?.GetVisualAncestors().OfType<DataGridCell>().FirstOrDefault();
                 if (cell is null) continue;
                 // The last tolerance column stretches past the vertical scrollbar.
                 var sampleX = columns is not null && column == 9 ? 28 : cell.Bounds.Width - 8;
-                var point = cell.TranslatePoint(new Point(sampleX, 4), window)!.Value;
+                var point = content switch
+                {
+                    ComboBox picker => picker.TranslatePoint(new Point(8, 8), window)!.Value,
+                    TextBox editor => editor.TranslatePoint(new Point(editor.Bounds.Width - 10, editor.Bounds.Height / 2), window)!.Value,
+                    _ => cell.TranslatePoint(new Point(sampleX, 4), window)!.Value
+                };
                 if (point.Y < 145 || point.Y >= window.Bounds.Height - 45 || point.X < gridOrigin.X
                     || point.X >= gridOrigin.X + grid.Bounds.Width - 20) continue;
                 var actual = pixels.GetPixel((int)point.X, (int)point.Y);

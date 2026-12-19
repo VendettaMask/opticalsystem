@@ -14,7 +14,10 @@ internal sealed partial class NanoFdtd
     private readonly double[] _ex, _ey, _ez, _hx, _hy, _hz;
     private readonly double[] _psiEx, _psiEy, _psiHx, _psiHy, _decayE, _decayH;
     private readonly int[] _xp, _xm, _yp, _ym;
+    private readonly double[][]? _transverseWeights;
     private readonly Oscillator[] _poles;
+    private readonly Interfaces _interfaces = new();
+    private readonly double[][] _electric;
     private readonly NanoDirection _incident;
     private readonly Oblique? _oblique;
     private readonly bool _modalTransform;
@@ -73,8 +76,9 @@ internal sealed partial class NanoFdtd
         }
     }
 
-    private NanoFdtd(NanoUnitCell cell, Grid grid, bool reference)
+    private NanoFdtd(NanoUnitCell cell, Grid grid, bool reference, CancellationToken token)
     {
+        token.ThrowIfCancellationRequested();
         var s = cell.Scene;
         _incident = s.Incident;
         _dz = grid.Mesh.Step;
@@ -84,7 +88,10 @@ internal sealed partial class NanoFdtd
         _ny = reference ? 1 : grid.Ny;
         _nz = grid.Nz;
         _plane = _nx * _ny;
-        _modalTransform = grid.Nx * grid.Ny > 1;
+        // The air normalization and both polarizations must use the same
+        // filtering, even though the air simulation itself has one XY site.
+        _modalTransform = grid.Nx * grid.Ny > 1 &&
+            (s.IncidenceDegrees != 0 || (s.SubpixelInterfaces && grid.Nx > 1 && grid.Ny > 1));
         _source = grid.Source;
         _front = grid.Front;
         _back = grid.Back;
@@ -94,6 +101,7 @@ internal sealed partial class NanoFdtd
 
         int length = _nz * _plane;
         _ex = new double[length]; _ey = new double[length]; _ez = new double[length];
+        _electric = [_ex, _ey, _ez];
         _hx = new double[length]; _hy = new double[length]; _hz = new double[length];
         _psiEx = new double[length]; _psiEy = new double[length];
         _psiHx = new double[length]; _psiHy = new double[length];
@@ -122,19 +130,66 @@ internal sealed partial class NanoFdtd
         var poles = new List<Oscillator>();
         if (!reference)
         {
-            // Sample each electric component at its own Yee edge. No averaging
-            // across interfaces or substitution of an effective slab.
-            void AddMedium(double[] field, double ox, double oy, double oz)
+            double correction = 0;
+            if (s.SubpixelInterfaces && _nx > 1 && _ny > 1)
             {
+                if (_oblique == null) _transverseWeights = new double[3][];
+                // The leading relative Yee phase error scales as (kh)^2.
+                // Use the full correction on coarse grids. Below the optical
+                // sampling target, taper it with this error estimate: the
+                // mixed material and time updates remain second order.
+                double spacing = Math.Max(_dx, _dy), target = OpticalStep(cell);
+                correction = Math.Min(1, spacing * spacing / (target * target)) / 24;
+            }
+            void AddMedium(int component, double ox, double oy, double oz)
+            {
+                // On an axial incidence plane the s field occupies one
+                // family of Yee edges. Put an edge of that family on the
+                // cell centre regardless of the parity of the grid. Move
+                // the whole lattice, including Ez, by the same offset.
+                if (_oblique != null && correction > 0)
+                {
+                    if (_incident.X == 0)
+                    {
+                        ox += .5 * (1 - _nx % 2);
+                        oy += .5 * (_ny % 2);
+                    }
+                    else if (_incident.Y == 0)
+                    {
+                        ox += .5 * (_nx % 2);
+                        oy += .5 * (1 - _ny % 2);
+                    }
+                }
+                var field = _electric[component];
+                var media = correction > 0 && (_oblique == null || component == 2) ? new int[length] : null;
+                Span<double> fill = stackalloc double[Fits.Length];
                 var sites = new List<int>[] { [], [], [], [] };
                 for (int k = _front; k <= bottom; k++)
                     for (int j = 0; j < _plane; j++)
                     {
                         double x = (j % _nx + ox) * _dx - cell.X / 2;
                         double y = (j / _nx + oy) * _dy - cell.Y / 2;
-                        if (cell.MaterialAt(x, y, (top - k - .5 - oz) * _dz) is { } material)
-                            sites[(int)material].Add(k * _plane + j);
+                        int index = k * _plane + j;
+                        if ((index & 1023) == 0) token.ThrowIfCancellationRequested();
+                        if (s.SubpixelInterfaces)
+                        {
+                            // Put the upper substrate face on the tangential E plane.
+                            double normal = FillEdge(cell, x, y, (top - k - oz) * _dz, _dx, _dy, _dz, component, fill);
+                            int pure = fill.IndexOf(1d);
+                            if (media != null)
+                                media[index] = pure >= 0 ? pure + 1 : fill.ContainsAnyExcept(0d) ? -1 : 0;
+                            if (pure >= 0) sites[pure].Add(index);
+                            else if (fill.ContainsAnyExcept(0d)) _interfaces.Add(index, component, fill, normal);
+                        }
+                        else if (cell.MaterialAt(x, y, (top - k - .5 - oz) * _dz) is { } material)
+                            sites[(int)material].Add(index);
                     }
+                if (media != null)
+                {
+                    var weights = TransverseWeights(media, component, correction, token);
+                    if (_oblique == null) _transverseWeights![component] = weights;
+                    else _oblique.LongitudinalWeights = weights;
+                }
                 for (int i = 0; i < sites.Length; i++)
                 {
                     if (sites[i].Count == 0) continue;
@@ -146,12 +201,45 @@ internal sealed partial class NanoFdtd
                     }
                 }
             }
-            AddMedium(_ex, .5, 0, 0);
-            AddMedium(_ey, 0, .5, 0);
-            AddMedium(_ez, 0, 0, .5);
+            AddMedium(0, .5, 0, 0);
+            AddMedium(1, 0, .5, 0);
+            AddMedium(2, 0, 0, .5);
         }
         _poles = poles.ToArray();
     }
+
+    // Apply the fourth-order correction only to second differences of E
+    // wholly inside one medium. A mixed edge (negative label) has no
+    // smooth neighbourhood. Ex is differentiated along Y, Ey along X and
+    // Ez along both. Use the same Ez mask on both axes.
+    private double[] TransverseWeights(int[] media, int component, double correction, CancellationToken token)
+    {
+        var weights = new double[media.Length];
+        for (int i = 0; i < media.Length; i++)
+        {
+            if ((i & 4095) == 0) token.ThrowIfCancellationRequested();
+            int j = i % _plane, m = media[i];
+            if (m < 0) continue;
+            if (component != 0 && (media[i + _xp[j]] != m || media[i + _xm[j]] != m)) continue;
+            if (component != 1 && (media[i + _yp[j]] != m || media[i + _ym[j]] != m)) continue;
+            weights[i] = correction;
+        }
+        return weights;
+    }
+
+    // At full weight this is the staggered (27,-1)/24 derivative.
+    // With variable weights the backward operator must be the negative
+    // transpose, including at the last smooth edge before an interface.
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static double Forward(double[] e, double[] w, int m, int i, int p, int pp)
+    {
+        double d = e[p] - e[i];
+        return d + w[i] * (d - (e[i] - e[m])) + w[p] * (d - (e[pp] - e[p]));
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static double Backward(double[] h, double[] w, int mm, int m, int i, int p) =>
+        (1 + 2 * w[i]) * (h[i] - h[m]) - w[m] * (h[m] - h[mm]) - w[p] * (h[p] - h[i]);
 
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private void AdvanceH()
@@ -169,6 +257,15 @@ internal sealed partial class NanoFdtd
                     zy += _psiHx[i] = b * _psiHx[i] + (b - 1) * zy;
                     zx += _psiHy[i] = b * _psiHy[i] + (b - 1) * zx;
                 }
+                if (_transverseWeights is { } w)
+                {
+                    int mx = i + _xm[j], my = i + _ym[j];
+                    int ppx = px + _xp[j + _xp[j]], ppy = py + _yp[j + _yp[j]];
+                    _hx[i] += zy - y * Forward(_ez, w[2], my, i, py, ppy);
+                    _hy[i] += x * Forward(_ez, w[2], mx, i, px, ppx) - zx;
+                    _hz[i] += y * Forward(_ex, w[0], my, i, py, ppy) - x * Forward(_ey, w[1], mx, i, px, ppx);
+                    continue;
+                }
                 _hx[i] += zy - y * (_ez[py] - _ez[i]);
                 _hy[i] += x * (_ez[px] - _ez[i]) - zx;
                 _hz[i] += y * (_ex[py] - _ex[i]) - x * (_ey[px] - _ey[i]);
@@ -180,6 +277,7 @@ internal sealed partial class NanoFdtd
     private void AdvanceE()
     {
         foreach (var pole in _poles) pole.Prepare();
+        _interfaces.Update(_electric, _electric, _dt, true, true, true);
         double x = _dt / _dx, y = _dt / _dy, z = _dt / _dz;
         for (int k = 1; k < _nz - 1; k++)
         {
@@ -192,6 +290,15 @@ internal sealed partial class NanoFdtd
                 {
                     zy += _psiEx[i] = b * _psiEx[i] + (b - 1) * zy;
                     zx += _psiEy[i] = b * _psiEy[i] + (b - 1) * zx;
+                }
+                if (_transverseWeights is { } w)
+                {
+                    int px = i + _xp[j], py = i + _yp[j];
+                    int mmx = mx + _xm[j + _xm[j]], mmy = my + _ym[j + _ym[j]];
+                    _ex[i] += y * Backward(_hz, w[0], mmy, my, i, py) - zy;
+                    _ey[i] += zx - x * Backward(_hz, w[1], mmx, mx, i, px);
+                    _ez[i] += x * Backward(_hy, w[2], mmx, mx, i, px) - y * Backward(_hx, w[2], mmy, my, i, py);
+                    continue;
                 }
                 _ex[i] += y * (_hz[i] - _hz[my]) - zy;
                 _ey[i] += zx - x * (_hz[i] - _hz[mx]);

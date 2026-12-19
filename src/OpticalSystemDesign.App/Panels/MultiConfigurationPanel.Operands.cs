@@ -61,6 +61,8 @@ public sealed partial class MultiConfigurationPanel
     private readonly TextBlock _operandValueLabel = Label("值");
     private readonly TextBlock _operandMessage = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 6) };
     private long _operandRevision;
+    private MultiConfigurationOperandBindingDto? _insertedBinding;
+    private MultiConfigurationOperandRowDto[] _copiedOperands = [];
     private bool _operandDraft;
     private bool _loadingOperand;
     private MultiConfigurationOperandBindingDto? _editingBinding;
@@ -140,21 +142,23 @@ public sealed partial class MultiConfigurationPanel
         var toolbar = new WrapPanel { Orientation = Orientation.Horizontal };
         toolbar.Children.Add(Label("类型")); toolbar.Children.Add(_operandKind);
         toolbar.Children.Add(Label("表面/编号")); toolbar.Children.Add(_operandSurface);
-        toolbar.Children.Add(ActionButton("新增行", "AddMultiConfigurationOperand", () =>
-        {
-            if (_operandKind.SelectedItem is not ParameterChoice choice) throw new InvalidOperationException("请选择行类型。");
-            var target = choice.Global || choice.IsDrawing && _operandSurface.Text?.Trim() == "0" ? 0 : PositiveInteger(_operandSurface.Text, "表面号");
-            var rows = Bindings(); rows.Add(new(choice.Kind, target));
-            _configurations.ReplaceOperandRows(rows, _events.Revision);
-            _operandGrid.SelectedItem = null;
-        }));
+        OperandRowContextMenu.Attach(_operandGrid, _events, item => (item as OperandDisplay)?.Row?.Number,
+            insert: index => ExecuteOperandAction("InsertMultiConfigurationOperand", () => InsertOperand(index)),
+            delete: indices => ExecuteOperandAction("RemoveMultiConfigurationOperand", () => RemoveOperands(indices)),
+            copy: indices =>
+            {
+                var rows = DisplayedOperands();
+                _copiedOperands = indices.Select(i => rows[i]).ToArray();
+            },
+            paste: indices => ExecuteOperandAction("PasteMultiConfigurationOperand",
+                () => _configurations.PasteOperandValues(PasteTargets(indices), _operandRevision)),
+            pasteCount: indices => PasteTargets(indices).Length, pasteValues: true);
+        toolbar.Children.Add(ActionButton("新增行", "AddMultiConfigurationOperand", () => InsertOperand(null)));
         toolbar.Children.Add(ActionButton("上移", "MoveMultiConfigurationOperandUp", () => MoveOperand(-1)));
         toolbar.Children.Add(ActionButton("下移", "MoveMultiConfigurationOperandDown", () => MoveOperand(1)));
-        toolbar.Children.Add(ActionButton("删除行", "RemoveMultiConfigurationOperand", () =>
-        {
-            var selected = SelectedOperand(); var rows = Bindings(); rows.RemoveAt(selected.Row!.Number - 1);
-            _configurations.ReplaceOperandRows(rows, _operandRevision);
-        }));
+        toolbar.Children.Add(ActionButton("删除行", "RemoveMultiConfigurationOperand", () => RemoveOperands(
+            _operandGrid.SelectedItems.OfType<OperandDisplay>().Where(item => item.Row is not null)
+                .Select(item => item.Row!.Number - 1).Order().ToArray())));
         _operandBindingControls.AddRange(toolbar.Children.OfType<Button>().Where(b => b.Name != "AddMultiConfigurationOperand"));
         var editor = new WrapPanel { Orientation = Orientation.Horizontal };
         editor.Children.Add(Label("配置号")); editor.Children.Add(_operandConfiguration);
@@ -242,6 +246,49 @@ public sealed partial class MultiConfigurationPanel
     private static int PositiveInteger(string? text, string label) =>
         int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value > 0
             ? value : throw new ArgumentException($"{label}必须是从 1 开始的整数。");
+
+    private void InsertOperand(int? index)
+    {
+        if (_operandKind.SelectedItem is not ParameterChoice choice) throw new InvalidOperationException("请选择行类型。");
+        var target = choice.Global || choice.IsDrawing && _operandSurface.Text?.Trim() == "0"
+            ? 0 : PositiveInteger(_operandSurface.Text, "表面号");
+        var rows = Bindings();
+        var binding = new MultiConfigurationOperandBindingDto(choice.Kind, target);
+        rows.Insert(index ?? rows.Count, binding);
+        _configurations.ReplaceOperandRows(rows, _operandRevision);
+        _insertedBinding = binding;
+    }
+
+    private MultiConfigurationOperandRowDto[] DisplayedOperands() => _operandGrid.ItemsSource!.Cast<OperandDisplay>()
+        .Select(item => item.Row).OfType<MultiConfigurationOperandRowDto>().ToArray();
+
+    private (int Row, MultiConfigurationOperandRowDto Source)[] PasteTargets(int[] indices)
+    {
+        if (indices.Length == 0 || _copiedOperands.Length == 0 || _operandRevision != _events.Revision) return [];
+        // A single target starts a contiguous block. An explicit selection may be non-contiguous.
+        if (indices.Length == 1 && _copiedOperands.Length > 1)
+            indices = Enumerable.Range(indices[0], _copiedOperands.Length).ToArray();
+        if (_copiedOperands.Length != 1 && _copiedOperands.Length != indices.Length) return [];
+        var rows = DisplayedOperands();
+        var changes = new (int, MultiConfigurationOperandRowDto)[indices.Length];
+        for (var i = 0; i < indices.Length; i++)
+        {
+            var source = _copiedOperands[_copiedOperands.Length == 1 ? 0 : i];
+            var target = indices[i];
+            if (target >= rows.Length || !rows[target].CanPasteValuesFrom(source)) return [];
+            changes[i] = (target + 1, source);
+        }
+        return changes;
+    }
+
+    private void RemoveOperands(int[] indices)
+    {
+        if (indices.Length == 0) return;
+        var rows = Bindings();
+        for (var i = indices.Length - 1; i >= 0; i--) rows.RemoveAt(indices[i]);
+        _configurations.ReplaceOperandRows(rows, _operandRevision);
+    }
+
     private void MoveOperand(int delta)
     {
         var selected = SelectedOperand(); var rows = Bindings(); var index = selected.Row!.Number - 1; var next = index + delta;
@@ -258,6 +305,8 @@ public sealed partial class MultiConfigurationPanel
             return;
         }
         var selectedDisplay = _operandGrid.SelectedItem as OperandDisplay;
+        var selectedBindings = _operandGrid.SelectedItems.OfType<OperandDisplay>()
+            .Where(item => item.Row is not null).Select(item => item.Binding).ToHashSet();
         var rows = _configurations.GetOperandRows();
         var state = _configurations.GetNavigationState();
         _refreshingOperandTable = true;
@@ -278,8 +327,20 @@ public sealed partial class MultiConfigurationPanel
             .Prepend(new OperandDisplay(null, "APER", aperture.Select(v => v.ToString("G12", CultureInfo.InvariantCulture)).ToArray(), aperture)).ToArray();
         _operandRevision = _events.Revision;
         _operandGrid.ItemsSource = display;
-        _operandGrid.SelectedItem = selectedDisplay is null ? display.FirstOrDefault(row => row.Binding is not null) ?? display[0]
-            : display.FirstOrDefault(row => row.Binding == selectedDisplay.Binding) ?? display.FirstOrDefault(row => row.Binding is not null) ?? display[0];
+        var selectedBinding = _insertedBinding ?? selectedDisplay?.Binding;
+        _operandGrid.SelectedItem = (selectedDisplay is null && _insertedBinding is null ? null
+            : display.FirstOrDefault(row => row.Binding == selectedBinding))
+            ?? display.FirstOrDefault(row => row.Binding is not null) ?? display[0];
+        if (_insertedBinding is null && selectedBindings.Count > 1)
+        {
+            var remaining = display.Where(item => item.Row is not null && selectedBindings.Contains(item.Binding)).ToArray();
+            if (remaining.Length > 0) OperandRowContextMenu.SelectRows(_operandGrid, remaining);
+        }
+        if (_insertedBinding is not null)
+        {
+            _insertedBinding = null;
+            _operandGrid.ScrollIntoView(_operandGrid.SelectedItem, null);
+        }
         if (!int.TryParse(_operandConfiguration.Text, out var editing) || editing < 1 || editing > state.Count)
             _operandConfiguration.Text = (state.ActiveIndex + 1).ToString(CultureInfo.InvariantCulture);
         _refreshingOperandTable = false;

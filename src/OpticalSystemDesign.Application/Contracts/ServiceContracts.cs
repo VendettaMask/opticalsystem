@@ -383,6 +383,8 @@ public interface IMultiConfigurationService
 
     IReadOnlyList<MultiConfigurationOperandRowDto> GetOperandRows();
     void ReplaceOperandRows(IReadOnlyList<MultiConfigurationOperandBindingDto> rows, long expectedRevision);
+    void PasteOperandValues(int oneBasedRow, MultiConfigurationOperandRowDto source, long expectedRevision);
+    void PasteOperandValues(IReadOnlyList<(int Row, MultiConfigurationOperandRowDto Source)> changes, long expectedRevision);
     void SetOperandValue(int oneBasedRow, int configurationIndex, double value, long expectedRevision);
     void SetOperandTextValue(int oneBasedRow, int configurationIndex, string value, long expectedRevision);
     void SetOperandVariable(int oneBasedRow, int configurationIndex, bool enabled, long expectedRevision);

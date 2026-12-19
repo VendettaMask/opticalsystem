@@ -19,6 +19,7 @@ using OpticalSystemDesign.Core.Serialization;
 using OpticalSystemDesign.Core.Services;
 using OpticalSystemDesign.Core.Tolerancing;
 using ContractMeritFunctionPreset = OpticalSystemDesign.Application.Contracts.MeritFunctionPreset;
+using MultiConfigurationOperandRowDto = OpticalSystemDesign.Application.Contracts.MultiConfigurationOperandRowDto;
 
 namespace OpticalSystemDesign.Application.Runtime;
 
@@ -53,6 +54,27 @@ public partial class WorkbenchRuntime
 
     public void ReplaceMultiConfigurationOperands(IReadOnlyList<MultiConfigurationOperand> rows) =>
         MutateConfigurationOperands(candidate => candidate.ReplaceOperandRows(rows));
+
+    // Apply the whole block to one candidate, so any rejected cell leaves every configuration intact.
+    internal void PasteMultiConfigurationOperandValues(IReadOnlyList<(int Row, MultiConfigurationOperandRowDto Source)> changes) =>
+        MutateConfigurationOperands(candidate =>
+        {
+            foreach (var (row, source) in changes)
+            {
+                var binding = candidate.OperandRows[row - 1];
+                for (var i = 0; i < candidate.Configurations.Count; i++)
+                {
+                    // Keep linked columns attached if the base edit already propagated the new value.
+                    var optic = candidate.Configurations[i];
+                    if (binding.IsNumeric)
+                    {
+                        if (binding.Read(optic) != source.Values[i]) candidate.SetOperandValue(row, i, source.Values[i]);
+                    }
+                    else if (binding.ReadText(optic) != source.TextValues![i])
+                        candidate.SetOperandTextValue(row, i, source.TextValues[i]);
+                }
+            }
+        });
 
     public void SetMultiConfigurationOperandValue(int row, int configurationIndex, double value) =>
         MutateConfigurationOperands(candidate => candidate.SetOperandValue(row, configurationIndex, value));

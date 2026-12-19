@@ -91,7 +91,7 @@ internal sealed partial class NanoFdtd
 
     private Ports[] Transform(Trace trace, CancellationToken token, bool shorter = false)
     {
-        if (_oblique != null && _modalTransform) return ModalTransform(trace, token, shorter);
+        if (_modalTransform) return ModalTransform(trace, token, shorter);
         var output = new Ports[Count];
         for (int i = 0; i < Count; i++)
         {
@@ -120,24 +120,29 @@ internal sealed partial class NanoFdtd
         return output;
     }
 
-    internal static NanoSpectrumSample[] Scan(NanoUnitCell cell, IProgress<NanoProgress>? progress, CancellationToken token)
+    private static int Polarizations(NanoUnitCell cell)
+    {
+        // A symmetry-related polarization can swap individual orders even
+        // when it leaves hemispherical power unchanged.
+        bool equivalentAxes = cell.Scene.IncidenceDegrees == 0 && cell.X == cell.Y && cell.X <= FirstNm &&
+            cell.Objects.All(s => s.SizeX == s.SizeY && s.X == s.Y);
+        return equivalentAxes ? 1 : 2;
+    }
+
+    private static NanoSpectrumSample[] Simulate(NanoUnitCell cell, Grid plan, PolarizedPower? power,
+        IProgress<NanoProgress>? progress, CancellationToken token)
     {
         bool oblique = cell.Scene.IncidenceDegrees != 0;
         var direction = cell.Scene.Incident;
-        // A symmetry-related polarization can swap individual orders even
-        // when it leaves hemispherical power unchanged.
-        bool equivalentAxes = !oblique && cell.X == cell.Y && cell.X <= FirstNm &&
-            cell.Objects.All(s => s.SizeX == s.SizeY && s.X == s.Y);
-        int passes = equivalentAxes ? 1 : 2;
-        var plan = Plan(cell);
-        var grid = new NanoFdtd(cell, plan, false);
+        int passes = Polarizations(cell);
+        var grid = new NanoFdtd(cell, plan, false, token);
         int total = grid._steps * passes;
         // Independent p and s pulses can run together on modest grids. Avoid
         // doubling the peak working set for the largest permitted structures.
         NanoFdtd? second = null;
         if (oblique && grid._ex.Length <= 100000 && Environment.ProcessorCount >= 2)
         {
-            second = new NanoFdtd(cell, plan, false);
+            second = new NanoFdtd(cell, plan, false, token);
             int[] steps = [0, 0];
             Parallel.For(0, 2, new ParallelOptions { CancellationToken = token }, pass =>
             {
@@ -164,13 +169,13 @@ internal sealed partial class NanoFdtd
             // time. Match dz and dt, and normalize p and s independently.
             if (pass == 0 || oblique)
             {
-                var reference = new NanoFdtd(cell, plan, true);
+                var reference = new NanoFdtd(cell, plan, true, token);
                 reference.Propagate(pass == 1, null, token);
                 var air = reference._traces.Single();
                 incident = reference.Transform(air, token);
                 earlyIncident = reference.Transform(air, token, true);
             }
-            if (pass != 0) grid = second ?? new NanoFdtd(cell, plan, false);
+            if (pass != 0) grid = second ?? new NanoFdtd(cell, plan, false, token);
             if (second == null)
                 grid.Propagate(pass == 1, step => progress?.Report(new(pass * grid._steps + step, total)), token);
             var fullOrders = new Dictionary<(int, int), (double T, double R)[]>();
@@ -230,6 +235,7 @@ internal sealed partial class NanoFdtd
             }
             var full = MeasurePower(incident, false);
             var early = MeasurePower(earlyIncident, true);
+            power?.Passes.Add(fullOrders);
             for (int i = 0; i < Count; i++)
             {
                 t[i] += full.T[i] / passes;
@@ -247,7 +253,6 @@ internal sealed partial class NanoFdtd
             samples[i] = new NanoSpectrumSample(FirstNm + i, t[i], r[i], 1 - t[i] - r[i], stable[i])
                 .WithOrders(cell.Scene, orders[i]);
         }
-        progress?.Report(new(total, total));
         return samples;
     }
 }

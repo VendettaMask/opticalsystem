@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f7be3110-5c79-4710-8189-f03c9340ea95" name="allen@DESKTOP-SET3SNR 2026-12-19 19:17:40" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-19T19:17:40.3665233+08:00" queuing="2026-12-19T19:17:40.3665235+08:00" start="2026-12-19T19:17:32.3623278+08:00" finish="2026-12-19T19:17:41.2758734+08:00" />
+  <TestSettings name="default" id="b2298e38-db04-40e2-8a26-a8070fdd9de0">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-19_19_17_40" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d95c7956-bd26-480e-99ef-b18c66b8cc5b" testId="d1c9396f-27e3-c171-7bcc-b6b7d71771fa" testName="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritTypePickersShareBothEdgesAndFollowColumnWidth" computerName="DESKTOP-SET3SNR" duration="00:00:00.8626422" startTime="2026-12-19T19:17:40.3544078+08:00" endTime="2026-12-19T19:17:41.1978301+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d95c7956-bd26-480e-99ef-b18c66b8cc5b" />
+    <UnitTestResult executionId="57b22673-59c1-420b-bac1-9dc23b794db4" testId="9b9e0ea8-0abe-08e2-c4b7-6ee6caa7638f" testName="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritCopyPastesAnIndependentOperandBelowTheClickedRowAndDeleteProtectsReferences" computerName="DESKTOP-SET3SNR" duration="00:00:04.3009680" startTime="2026-12-19T19:17:36.0418775+08:00" endTime="2026-12-19T19:17:40.3339339+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57b22673-59c1-420b-bac1-9dc23b794db4" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritCopyPastesAnIndependentOperandBelowTheClickedRowAndDeleteProtectsReferences" storage="d:\projects\opticalsystem\artifacts\validation\picker-test-37dfc01ef0474c489d6843d962ddcdbc\opticalsystemdesign.tests.dll" id="9b9e0ea8-0abe-08e2-c4b7-6ee6caa7638f">
+      <Execution id="57b22673-59c1-420b-bac1-9dc23b794db4" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\artifacts\validation\picker-test-37dfc01ef0474c489d6843d962ddcdbc\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OperandInsertionMenuTests" name="MeritCopyPastesAnIndependentOperandBelowTheClickedRowAndDeleteProtectsReferences" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritTypePickersShareBothEdgesAndFollowColumnWidth" storage="d:\projects\opticalsystem\artifacts\validation\picker-test-37dfc01ef0474c489d6843d962ddcdbc\opticalsystemdesign.tests.dll" id="d1c9396f-27e3-c171-7bcc-b6b7d71771fa">
+      <Execution id="d95c7956-bd26-480e-99ef-b18c66b8cc5b" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\artifacts\validation\picker-test-37dfc01ef0474c489d6843d962ddcdbc\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OperandInsertionMenuTests" name="MeritTypePickersShareBothEdgesAndFollowColumnWidth" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="d1c9396f-27e3-c171-7bcc-b6b7d71771fa" executionId="d95c7956-bd26-480e-99ef-b18c66b8cc5b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9b9e0ea8-0abe-08e2-c4b7-6ee6caa7638f" executionId="57b22673-59c1-420b-bac1-9dc23b794db4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:01.30]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.38]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:02.40]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:07.59]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

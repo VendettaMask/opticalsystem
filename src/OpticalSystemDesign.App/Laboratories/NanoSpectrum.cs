@@ -22,6 +22,9 @@ internal sealed class NanoSpectrum : NanoDrawing
     private string _placeholder = "";
     internal IReadOnlyList<NanoSpectrumSample> Data { get; private set; } = [];
 
+    internal static string UnresolvedLabel(NanoSpectrumSample sample) => sample.Cutoff != null ? Text("截止未核验") :
+        sample.MeshReview is { TimeStable: true, Consistent: false } ? Text("网格差异超限") : Text("未收敛");
+
     internal void ShowSpectrum(IReadOnlyList<NanoSpectrumSample> samples, double wavelength, string placeholder)
     {
         Data = samples;
@@ -98,6 +101,13 @@ internal sealed class NanoSpectrum : NanoDrawing
                 if (drawing) path.EndFigure(false);
             }
             dc.DrawGeometry(null, pair.Item1, curve);
+            var marker = new Pen(pair.Item1.Brush, 1.2);
+            foreach (var sample in Data)
+                if (sample.Cutoff?.Verified == true)
+                {
+                    double y = Y(pair.Item2 ? sample.Transmission : sample.Reflection);
+                    dc.DrawEllipse(Background, marker, new Point(X(sample.Wavelength), y), 2.2, 2.2);
+                }
         }
         if (h >= 142) Write(dc, Text("波长 (nm)"), plot.Center.X, h - 18, 14, .5);
         if (legend)
@@ -113,9 +123,12 @@ internal sealed class NanoSpectrum : NanoDrawing
         if (_readout && _cursor is int nmReadout)
         {
             var p = Data[nmReadout - FirstNm];
-            var box = new Rect(plot.X + 6, plot.Y + 4, 234, 23);
+            bool checkedPoint = p.Cutoff?.Verified == true;
+            var box = new Rect(plot.X + 6, plot.Y + 4, checkedPoint ? 292 : 234, 23);
             dc.DrawRectangle(Background, grid, box);
-            var label = p.Resolved ? $"T {p.Transmission:P1}    R {p.Reflection:P1}" : Text("未收敛");
+            var label = p.Resolved ? $"T {p.Transmission:P1}    R {p.Reflection:P1}" :
+                UnresolvedLabel(p);
+            if (checkedPoint) label = (p.Cutoff!.VerifiedFourierOrder != null ? "RCWA   " : "FDFD   ") + label;
             Write(dc, $"{_cursor} nm    {label}", box.X + 7, box.Center.Y);
         }
     }

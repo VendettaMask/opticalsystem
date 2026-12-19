@@ -834,6 +834,12 @@
     "Japanese": "F/# 許容差 / %"
   },
   {
+    "Source": "FDFD 网格 {0} nm    {1}",
+    "Chinese": "FDFD 网格 {0} nm    {1}",
+    "English": "FDFD mesh {0} nm    {1}",
+    "Japanese": "FDFD 格子 {0} nm    {1}"
+  },
+  {
     "Source": "FDTD 光源应在反射监视面上方，监视面应高于结构，间隔至少两个网格。",
     "Chinese": "FDTD 光源应在反射监视面上方，监视面应高于结构，间隔至少两个网格。",
     "English": "Place the FDTD source above the reflection monitor and the monitor above the structure, each at least two cells apart.",
@@ -1786,6 +1792,12 @@
     "Chinese": "RCWA 矩阵接近奇异，请检查周期和傅里叶阶数。",
     "English": "Nearly singular RCWA matrix. Check periods and Fourier order.",
     "Japanese": "RCWA 行列が特異に近いため、周期とフーリエ次数を確認してください。"
+  },
+  {
+    "Source": "RCWA 阶数 ±{0}    {1}",
+    "Chinese": "RCWA 阶数 ±{0}    {1}",
+    "English": "RCWA orders ±{0}    {1}",
+    "Japanese": "RCWA 次数 ±{0}    {1}"
   },
   {
     "Source": "RMS / 最大半径上限",
@@ -5088,6 +5100,12 @@
     "Japanese": "2D ホイヘンス MTF"
   },
   {
+    "Source": "二维截止点采用多阶 RCWA 核验，未通过的点留空。原始 FDTD 功率见数据表。",
+    "Chinese": "二维截止点采用多阶 RCWA 核验，未通过的点留空。原始 FDTD 功率见数据表。",
+    "English": "2D cutoffs use RCWA at multiple orders. Unverified points are blank. See the table for raw FDTD powers.",
+    "Japanese": "2次元のカットオフは複数の次数の RCWA で検証します。未検証の点は空欄です。元の FDTD パワーは表に表示します。"
+  },
+  {
     "Source": "二维热力图",
     "Chinese": "二维热力图",
     "English": "2D Heatmap",
@@ -5140,6 +5158,12 @@
     "Chinese": "亚波长 · 400 nm",
     "English": "Subwavelength · 400 nm",
     "Japanese": "サブ波長 · 400 nm"
+  },
+  {
+    "Source": "亚网格材料边界",
+    "Chinese": "亚网格材料边界",
+    "English": "Subpixel interfaces",
+    "Japanese": "サブピクセル材料境界"
   },
   {
     "Source": "交互",
@@ -10500,6 +10524,12 @@
     "Japanese": "クリップボードを利用できないため貼り付けませんでした。再試行するか、直接入力してください。"
   },
   {
+    "Source": "副本",
+    "Chinese": "副本",
+    "English": "Copy",
+    "Japanese": "コピー"
+  },
+  {
     "Source": "副本口径已重估",
     "Chinese": "副本口径已重估",
     "English": "Copy apertures refit",
@@ -10558,6 +10588,12 @@
     "Chinese": "功率对照需要偏振追迹和非相干探测。",
     "English": "Power comparison requires polarized tracing and incoherent detection.",
     "Japanese": "パワー比較には偏光追跡と非コヒーレント検出が必要です。"
+  },
+  {
+    "Source": "功率差上限",
+    "Chinese": "功率差上限",
+    "English": "Power Δ bound",
+    "Japanese": "パワー差上限"
   },
   {
     "Source": "功能大类 › 操作数族 › 具体操作数",
@@ -11772,6 +11808,24 @@
     "Japanese": "ダブルパス干渉縞"
   },
   {
+    "Source": "双网格 Z {0} → {1} nm",
+    "Chinese": "双网格 Z {0} → {1} nm",
+    "English": "Two grids Z {0} → {1} nm",
+    "Japanese": "二つの格子 Z {0} → {1} nm"
+  },
+  {
+    "Source": "双网格 {0} → {1} nm，通过 {2}/{3} 点。详情见数据表。",
+    "Chinese": "双网格 {0} → {1} nm，通过 {2}/{3} 点。详情见数据表。",
+    "English": "Mesh {0} → {1} nm. {2}/{3} points passed. See the table.",
+    "Japanese": "格子 {0} → {1} nm。{2}/{3} 点が合格しました。詳細は表を参照してください。"
+  },
+  {
+    "Source": "双网格收敛核验",
+    "Chinese": "双网格收敛核验",
+    "English": "Check mesh convergence",
+    "Japanese": "2 格子で収束を確認"
+  },
+  {
     "Source": "双角度光源",
     "Chinese": "双角度光源",
     "English": "Two-angle source",
@@ -12130,6 +12184,12 @@
     "Chinese": "口径与光阑",
     "English": "Apertures and Stop",
     "Japanese": "口径と絞り"
+  },
+  {
+    "Source": "另存为",
+    "Chinese": "另存为",
+    "English": "Save As",
+    "Japanese": "名前を付けて保存"
   },
   {
     "Source": "另存为默认",
@@ -16146,6 +16206,12 @@
     "Japanese": "プロジェクトの指定波長"
   },
   {
+    "Source": "工程文件名必须以 .staropt 结尾。",
+    "Chinese": "工程文件名必须以 .staropt 结尾。",
+    "English": "The project file name must end in .staropt.",
+    "Japanese": "プロジェクトのファイル名は .staropt で終わる必要があります。"
+  },
+  {
     "Source": "工程根目录",
     "Chinese": "工程根目录",
     "English": "Project root",
@@ -18348,10 +18414,22 @@
     "Japanese": "切断正規分布の平均は最大値の半分で、標準偏差は最大値の八分の一です。"
   },
   {
+    "Source": "截止区",
+    "Chinese": "截止区",
+    "English": "Near cutoff",
+    "Japanese": "カットオフ付近"
+  },
+  {
     "Source": "截止强度",
     "Chinese": "截止强度",
     "English": "Intensity cutoff",
     "Japanese": "打切り強度"
+  },
+  {
+    "Source": "截止未核验",
+    "Chinese": "截止未核验",
+    "English": "Cutoff unverified",
+    "Japanese": "カットオフ未検証"
   },
   {
     "Source": "截止波段 (nm)，例 490-510;590-610",
@@ -18364,6 +18442,30 @@
     "Chinese": "截止深度 OD（0–12）",
     "English": "Blocking Depth OD (0–12)",
     "Japanese": "阻止深度 OD（0–12）"
+  },
+  {
+    "Source": "截止点另行核验，计算方法见表。",
+    "Chinese": "截止点另行核验，计算方法见表。",
+    "English": "Cutoffs are checked separately. See the method column.",
+    "Japanese": "カットオフ付近は別途検証します。計算方法の列を参照してください。"
+  },
+  {
+    "Source": "截止附近未能核验，相关波长留空。原始 FDTD 功率见数据表。",
+    "Chinese": "截止附近未能核验，相关波长留空。原始 FDTD 功率见数据表。",
+    "English": "Wavelengths unverified near cutoff are blank. See the table for raw FDTD powers.",
+    "Japanese": "カットオフ付近の未検証の波長は空欄です。元の FDTD パワーは表に表示します。"
+  },
+  {
+    "Source": "截止附近采用 FDFD，原始 FDTD 功率见数据表。",
+    "Chinese": "截止附近采用 FDFD，原始 FDTD 功率见数据表。",
+    "English": "FDFD near cutoff. The table includes raw FDTD powers.",
+    "Japanese": "カットオフ付近は FDFD です。元の FDTD パワーは表に表示します。"
+  },
+  {
+    "Source": "截止附近采用 FDFD，未通过核验的波长留空。原始 FDTD 功率见数据表。",
+    "Chinese": "截止附近采用 FDFD，未通过核验的波长留空。原始 FDTD 功率见数据表。",
+    "English": "FDFD near cutoff. Unverified wavelengths are blank. See the table for raw FDTD powers.",
+    "Japanese": "カットオフ付近は FDFD です。未検証の波長は空欄です。元の FDTD パワーは表に表示します。"
   },
   {
     "Source": "截止频率 (cycles/mm)",
@@ -19542,6 +19644,12 @@
     "Japanese": "構成記述から新しい処方を生成"
   },
   {
+    "Source": "按网格内材料占比计算色散响应。关闭后使用原始点采样。",
+    "Chinese": "按网格内材料占比计算色散响应。关闭后使用原始点采样。",
+    "English": "Use material fractions for the dispersive response. Turn off for point sampling.",
+    "Japanese": "材料の体積比から分散応答を計算します。オフでは点サンプリングを使います。"
+  },
+  {
     "Source": "按计划跳过恢复",
     "Chinese": "按计划跳过恢复",
     "English": "Recovery Skipped by Plan",
@@ -19978,6 +20086,12 @@
     "Chinese": "提高表面曲线和网格的绘图采样密度，不改变光线追迹精度。",
     "English": "Increase drawing samples for surface curves and meshes without changing ray-trace accuracy.",
     "Japanese": "面の曲線とメッシュの描画サンプル密度を上げます。光線追跡精度は変わりません。"
+  },
+  {
+    "Source": "插入操作数",
+    "Chinese": "插入操作数",
+    "English": "Insert Operand",
+    "Japanese": "オペランドを挿入"
   },
   {
     "Source": "搜索",
@@ -21258,6 +21372,12 @@
     "Japanese": "このファイルを読み込めません。"
   },
   {
+    "Source": "无法将所复制的值粘贴到此配置行。",
+    "Chinese": "无法将所复制的值粘贴到此配置行。",
+    "English": "The copied values are incompatible with this configuration row.",
+    "Japanese": "コピーした値をこの構成行に貼り付けることができません。"
+  },
+  {
     "Source": "无法打开 IMA/BIM 图像：{0}",
     "Chinese": "无法打开 IMA/BIM 图像：{0}",
     "English": "Cannot open IMA/BIM image: {0}",
@@ -21472,6 +21592,24 @@
     "Chinese": "旧算法记录仅供查看和导出；新实验统一使用 AutoLens。",
     "English": "Legacy algorithm records are available for viewing and export; new runs use AutoLens.",
     "Japanese": "旧アルゴリズムの記録は表示と出力のみ可能です。新しい実行には AutoLens を使用します。"
+  },
+  {
+    "Source": "时域 R",
+    "Chinese": "时域 R",
+    "English": "Pulse R",
+    "Japanese": "時間領域 R"
+  },
+  {
+    "Source": "时域 T",
+    "Chinese": "时域 T",
+    "English": "Pulse T",
+    "Japanese": "時間領域 T"
+  },
+  {
+    "Source": "时域检查",
+    "Chinese": "时域检查",
+    "English": "Pulse check",
+    "Japanese": "時間領域の検査"
   },
   {
     "Source": "时长 (fs)",
@@ -28824,10 +28962,28 @@
     "Japanese": "太字斜体"
   },
   {
+    "Source": "粗网格 R",
+    "Chinese": "粗网格 R",
+    "English": "Coarse R",
+    "Japanese": "粗格子 R"
+  },
+  {
+    "Source": "粗网格 T",
+    "Chinese": "粗网格 T",
+    "English": "Coarse T",
+    "Japanese": "粗格子 T"
+  },
+  {
     "Source": "粘贴",
     "Chinese": "粘贴",
     "English": "Paste",
     "Japanese": "貼り付け"
+  },
+  {
+    "Source": "粘贴各配置值",
+    "Chinese": "粘贴各配置值",
+    "English": "Paste Values for All Configurations",
+    "Japanese": "全構成の値を貼り付け"
   },
   {
     "Source": "粘贴膜层",
@@ -29800,6 +29956,18 @@
     "Chinese": "网格尺寸",
     "English": "Grid size",
     "Japanese": "グリッドサイズ"
+  },
+  {
+    "Source": "网格差异超限",
+    "Chinese": "网格差异超限",
+    "English": "Mesh mismatch",
+    "Japanese": "格子差が許容値超過"
+  },
+  {
+    "Source": "网格核验",
+    "Chinese": "网格核验",
+    "English": "Mesh check",
+    "Japanese": "格子検証"
   },
   {
     "Source": "网格梯度折射率面",
@@ -32214,10 +32382,10 @@
     "Japanese": "評価関数"
   },
   {
-    "Source": "评价函数为空。可添加操作数，或生成默认 RMS 点列/波前评价函数。",
-    "Chinese": "评价函数为空。可添加操作数，或生成默认 RMS 点列/波前评价函数。",
-    "English": "Merit function is empty. Add operands or generate the default RMS spot/wavefront merit function.",
-    "Japanese": "評価関数が空です。オペランドを追加するか、既定のRMSスポット・波面評価関数を生成してください。"
+    "Source": "评价函数为空。右键单击表格插入操作数，或使用优化向导。",
+    "Chinese": "评价函数为空。右键单击表格插入操作数，或使用优化向导。",
+    "English": "The merit function is empty. Right-click the table to insert an operand or use the optimization wizard.",
+    "Japanese": "評価関数が空です。表を右クリックしてオペランドを挿入するか、最適化ウィザードを使用してください。"
   },
   {
     "Source": "评价函数编辑器",
@@ -32368,6 +32536,12 @@
     "Chinese": "该参数由拾取或求解控制。",
     "English": "This parameter is controlled by a pickup or solve.",
     "Japanese": "このパラメータはピックアップまたはソルブで制御されています。"
+  },
+  {
+    "Source": "该操作数正被其他行引用，请先修改引用。",
+    "Chinese": "该操作数正被其他行引用，请先修改引用。",
+    "English": "Other rows reference this operand. Update their references before deleting it.",
+    "Japanese": "他の行がこのオペランドを参照しています。削除する前に参照先を変更してください。"
   },
   {
     "Source": "该数值由求解控制，请修改驱动参数。",
@@ -33802,6 +33976,12 @@
     "Chinese": "运行",
     "English": "Run",
     "Japanese": "実行"
+  },
+  {
+    "Source": "运行两次 FDTD，逐偏振比较透射和反射功率，允许差值为 1 个百分点。",
+    "Chinese": "运行两次 FDTD，逐偏振比较透射和反射功率，允许差值为 1 个百分点。",
+    "English": "Run FDTD twice. Compare transmission and reflection for each polarization within 1 percentage point.",
+    "Japanese": "FDTD を二度実行し、偏光ごとに透過率と反射率の差が 1 ポイント以内か確認します。"
   },
   {
     "Source": "运行仿真",

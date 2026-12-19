@@ -99,6 +99,22 @@ internal sealed class MultiConfigurationService : WorkbenchServiceBase, IMultiCo
                 (MultiConfigurationOperandKind)row.Kind, row.SurfaceNumber, row.Parameter)).ToArray());
         });
 
+    public void PasteOperandValues(int oneBasedRow, MultiConfigurationOperandRowDto source, long expectedRevision) =>
+        PasteOperandValues([(oneBasedRow, source)], expectedRevision);
+
+    public void PasteOperandValues(IReadOnlyList<(int Row, MultiConfigurationOperandRowDto Source)> changes, long expectedRevision) =>
+        MutateTransactional(WorkspaceChangeCategory.Configuration, () =>
+        {
+            if (expectedRevision != Workspace.Revision) throw new InvalidOperationException("工程已变化，请刷新多配置行表后重试。");
+            var rows = GetOperandRows();
+            var targets = new HashSet<int>();
+            if (changes.Count == 0 || changes.Any(change =>
+                change.Row < 1 || change.Row > rows.Count || !targets.Add(change.Row)
+                || !rows[change.Row - 1].CanPasteValuesFrom(change.Source)))
+                throw new InvalidOperationException("无法将所复制的值粘贴到此配置行。");
+            Runtime.PasteMultiConfigurationOperandValues(changes);
+        });
+
     public void SetOperandValue(int oneBasedRow, int configurationIndex, double value, long expectedRevision) =>
         MutateTransactional(WorkspaceChangeCategory.Configuration, () =>
         {

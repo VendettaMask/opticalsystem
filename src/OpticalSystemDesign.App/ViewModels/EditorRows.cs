@@ -372,6 +372,23 @@ public sealed class MeritOperandEditorRow : INotifyPropertyChanged
     private readonly bool _preserveMissingData6;
     public bool HasZemaxParameters => _typeMetadata?.Parameters is { Count: >= 6 and <= 8 };
 
+    // The integer slots can also hold surface, configuration and wavelength
+    // numbers. Only remap references into this merit table.
+    private bool IsRowReference(string slot) => !CompatibilityOnly && HasZemaxParameters &&
+        _typeMetadata!.Parameters!.Any(p => p.Slot == slot && p.ValueKind is "RowReference" or "RowRangeEnd");
+
+    internal IEnumerable<int> ReferencedRows()
+    {
+        if (IsRowReference("Int1") && Parameter1 > 0) yield return CheckedInteger(Parameter1);
+        if (IsRowReference("Int2") && Parameter2 > 0) yield return CheckedInteger(Parameter2);
+    }
+
+    internal void RemapRowReferences(Func<int, int> map)
+    {
+        if (IsRowReference("Int1")) Parameter1 = map(CheckedInteger(Parameter1));
+        if (IsRowReference("Int2")) Parameter2 = map(CheckedInteger(Parameter2));
+    }
+
     public void ApplyTypeMetadata(MeritOperandTypeDto? metadata)
     {
         _typeMetadata = metadata;

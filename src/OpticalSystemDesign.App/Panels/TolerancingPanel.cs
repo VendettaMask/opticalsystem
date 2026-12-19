@@ -38,6 +38,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
     private readonly ObservableCollection<ToleranceOperandEditorRow> _operands = new();
     private readonly HashSet<ToleranceOperandEditorRow> _trackedOperands = new();
     private readonly DataGrid _operandGrid = CreateGrid();
+    private ToleranceOperandDto[] _copiedOperands = [];
     private readonly OperandRowAppearance _rowAppearance;
     private readonly ComboBox _kindPicker = new() { MinWidth = 180 };
     private readonly ComboBox _surfacePicker = new() { MinWidth = 180 };
@@ -119,6 +120,11 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
         var wizardButton = CommandButton("tolerance-wizard", "公差向导");
         wizardButton.Click += async (_, _) => await ShowWizardAsync();
+        OperandRowContextMenu.Attach(_operandGrid, _events, item => (item as ToleranceOperandEditorRow)?.Index,
+            insert: index => InsertOperand(index), delete: RemoveOperands,
+            copy: indices => _copiedOperands = indices.Select(i => _operands[i].ToDto()).ToArray(),
+            paste: indices => InsertOperand(indices.Length == 0 ? 0 : indices[^1] + 1, _copiedOperands),
+            pasteCount: _ => _copiedOperands.Length, isEmpty: () => _operands.Count == 0);
         var addButton = CommandButton("action-add", "添加");
         addButton.Click += (_, _) => AddOperand();
         var removeButton = CommandButton("action-delete", "删除");
@@ -217,10 +223,18 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
     private void ConfigureGrids()
     {
-        _operandGrid.SelectionMode = DataGridSelectionMode.Single;
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "#", Binding = new Binding(nameof(ToleranceOperandEditorRow.Index)), Width = Pixels(46), IsReadOnly = true });
         _operandGrid.Columns.Add(new DataGridCheckBoxColumn { Header = "启用", Binding = TwoWay(nameof(ToleranceOperandEditorRow.Enabled)), Width = Pixels(56) });
-        _operandGrid.Columns.Add(new DataGridTextColumn { Header = "类型", Binding = TwoWay(nameof(ToleranceOperandEditorRow.Code)), Width = Pixels(82) });
+        var typeColumn = new DataGridTextColumn { Header = "类型", Binding = TwoWay(nameof(ToleranceOperandEditorRow.Code)), Width = Pixels(82) };
+        _operandGrid.Columns.Add(typeColumn);
+        _operandGrid.PreparingCellForEdit += (_, args) =>
+        {
+            if (args.Column == typeColumn && args.EditingElement is TextBox editor)
+            {
+                editor.Classes.Add(OperandRowAppearance.TypeEditorClass);
+                editor.Background = Brushes.Transparent;
+            }
+        };
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "表面", Binding = TwoWay(nameof(ToleranceOperandEditorRow.SurfaceNumber)), Width = Pixels(62) });
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "终止面", Binding = TwoWay(nameof(ToleranceOperandEditorRow.EndSurfaceNumber)), Width = Pixels(72) });
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "参数", Binding = TwoWay(nameof(ToleranceOperandEditorRow.ParameterIndex)), Width = Pixels(62) });
@@ -477,33 +491,40 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _summary.Text = $"公差向导已生成 {generated.Count} 个操作数。";
     }
 
-    private void AddOperand()
+    private void AddOperand() => InsertOperand(_operands.Count);
+
+    private void InsertOperand(int index, ToleranceOperandDto[]? copies = null)
     {
+        if (_disposed || !_operandGrid.CommitEdit(DataGridEditingUnit.Cell, true)
+            || !_operandGrid.CommitEdit(DataGridEditingUnit.Row, true)) return;
         var surface = (_surfacePicker.SelectedItem as SurfaceEditorRow)?.Number
             ?? Math.Min(1, Math.Max(0, _prescription.GetSurfaces().Count - 1));
-        var row = new ToleranceOperandEditorRow(new ToleranceOperandDto(
-            _operands.Count + 1,
+        var sources = copies ?? [new ToleranceOperandDto(
+            index + 1,
             true,
             ToleranceOperandKind.Thickness,
             surface,
             -0.05,
             0.05,
             ToleranceDistribution.Normal,
-            "手动添加"));
-        _operands.Add(row);
-        _operandGrid.SelectedItem = row;
+            "手动添加")];
+        var inserted = sources.Select((source, offset) =>
+            new ToleranceOperandEditorRow(source with { Index = index + offset + 1 })).ToArray();
+        for (var i = 0; i < inserted.Length; i++) _operands.Insert(index + i, inserted[i]);
+        for (var i = index + inserted.Length; i < _operands.Count; i++) _operands[i].Index = i + 1;
+        OperandRowContextMenu.SelectRows(_operandGrid, inserted);
+        _operandGrid.ScrollIntoView(inserted[0], null);
     }
 
-    private void RemoveSelected()
-    {
-        if (_operandGrid.SelectedItem is not ToleranceOperandEditorRow row)
-        {
-            return;
-        }
+    private void RemoveSelected() => RemoveOperands(_operandGrid.SelectedItems.OfType<ToleranceOperandEditorRow>()
+        .Select(row => row.Index - 1).Order().ToArray());
 
-        _operands.Remove(row);
+    private void RemoveOperands(int[] indices)
+    {
+        if (_disposed || indices.Length == 0) return;
+        for (var i = indices.Length - 1; i >= 0; i--) _operands.RemoveAt(indices[i]);
         Renumber();
-        _operandGrid.SelectedItem = _operands.FirstOrDefault();
+        _operandGrid.SelectedIndex = Math.Min(indices[0], _operands.Count - 1);
     }
 
     private void LoadSelectedOperand()
@@ -871,6 +892,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
     private void ResetToleranceDocument()
     {
+        _copiedOperands = [];
         _suppressDirtyTracking = true;
         try
         {
@@ -1510,6 +1532,8 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
     {
         var grid = new DataGrid
         {
+            // Keep the empty area hit-testable for pasting after deleting every row.
+            Background = Brushes.Transparent,
             AutoGenerateColumns = false,
             CanUserReorderColumns = true,
             CanUserResizeColumns = true,

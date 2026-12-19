@@ -19,7 +19,9 @@ internal sealed partial class MicroOpticsWindow
             {
                 var mesh = NanoSpectrumSolver.PlanMesh(_scene);
                 string mode = _scene.AutoMesh ? Text("自动细化网格") : Text("网格间距");
-                return $"FDTD · {mode} Z {mesh.Step:G5} nm · {_scene.TimeWindowFs:G5} fs" +
+                string step = mesh.CoarseStep is double coarse ? $"{coarse:G5} → {mesh.Step:G5}" : $"{mesh.Step:G5}";
+                return $"FDTD · {mode} Z {step} nm · {_scene.TimeWindowFs:G5} fs" +
+                    (_scene.SubpixelInterfaces ? " · " + Text("亚网格材料边界") : "") +
                     (mesh.Limited ? " · " + Text("受计算量限制，未达到目标间距。") : "");
             }
             catch (InvalidDataException) { return "FDTD"; } // The calculation reports the full diagnostic.
@@ -107,8 +109,7 @@ internal sealed partial class MicroOpticsWindow
             var samples = await Task.Run(() => NanoSpectrumSolver.Calculate(scene, scene.Solver, scene.FourierOrder,
                 progress, cancellation.Token), cancellation.Token);
             cancellation.Token.ThrowIfCancellationRequested();
-            if (Current()) PublishSpectrum(samples, samples.All(s => s.Resolved)
-                ? "光谱计算完成，共 301 个波长点。" : "留空的波长未通过检查。请延长采样时间或细化网格。");
+            if (Current()) PublishSpectrum(samples, SpectrumStatus(samples));
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         {
@@ -133,19 +134,63 @@ internal sealed partial class MicroOpticsWindow
         }
     }
 
+    private static bool IsPulseColumn(string? key) => key is "Method" or "PulseT" or "PulseR" or "PulseCheck";
+    private static bool IsMeshColumn(string? key) => key is "CoarseT" or "CoarseR" or "PowerChange" or "MeshCheck";
+
+    private static string SpectrumStatus(NanoSpectrumSample[] samples)
+    {
+        if (samples.FirstOrDefault()?.MeshReview is { } mesh)
+        {
+            int verified = samples.Count(s => s.MeshReview!.Consistent && s.Cutoff == null);
+            int cutoff = samples.Count(s => s.Cutoff != null);
+            var message = string.Format(Text("双网格 {0} → {1} nm，通过 {2}/{3} 点。详情见数据表。"),
+                mesh.CoarseStepNm.ToString("G5"), mesh.FineStepNm.ToString("G5"), verified, samples.Length - cutoff);
+            return cutoff == 0 ? message : message + " " + Text("截止点另行核验，计算方法见表。");
+        }
+        bool complete = samples.All(s => s.Resolved);
+        if (samples.Any(s => s.Cutoff?.VerifiedFourierOrder != null))
+            return "二维截止点采用多阶 RCWA 核验，未通过的点留空。原始 FDTD 功率见数据表。";
+        if (samples.Any(s => s.Cutoff?.VerifiedStepNm != null))
+            return complete ? "截止附近采用 FDFD，原始 FDTD 功率见数据表。" :
+                "截止附近采用 FDFD，未通过核验的波长留空。原始 FDTD 功率见数据表。";
+        if (samples.Any(s => s.Cutoff != null))
+            return "截止附近未能核验，相关波长留空。原始 FDTD 功率见数据表。";
+        return complete ? "光谱计算完成，共 301 个波长点。" : "留空的波长未通过检查。请延长采样时间或细化网格。";
+    }
+
     private void PublishSpectrum(NanoSpectrumSample[] samples, string status, bool keepWavelength = false)
     {
         _spectrumStatus = status;
         _spectrum.ShowSpectrum(samples, _scene.Wavelength, status);
         _expandedSpectrum.ShowSpectrum(samples, _scene.Wavelength, status);
-        _previewTable.ItemsSource = samples.All(s => s.Resolved) ? samples : samples.Select(s => new
+        bool mesh = samples.Any(s => s.MeshReview != null);
+        bool reviewed = mesh || samples.Any(s => s.Cutoff != null);
+        foreach (var column in _previewTable.Columns.OfType<DataGridTextColumn>())
+            if (column.Binding is Avalonia.Data.Binding binding)
+            {
+                if (IsPulseColumn(binding.Path)) column.IsVisible = reviewed;
+                if (IsMeshColumn(binding.Path)) column.IsVisible = mesh;
+            }
+        _previewTable.ItemsSource = !reviewed && samples.All(s => s.Resolved) ? samples : samples.Select(s => new
         {
             s.Wavelength,
+            Method = !s.Resolved ? NanoSpectrum.UnresolvedLabel(s) :
+                s.Cutoff?.VerifiedFourierOrder is int order ? $"RCWA ±{order}" : s.Cutoff?.VerifiedStepNm is double step
+                ? $"FDFD {step:G4} nm" : _scene.Solver == NanoSolver.Fdtd ? "FDTD" : "RCWA",
             Transmission = s.Resolved ? s.Transmission : (double?)null,
             Reflection = s.Resolved ? s.Reflection : (double?)null,
             DetectedTransmission = s.Resolved ? s.DetectedTransmission : (double?)null,
             DetectedReflection = s.Resolved ? s.DetectedReflection : (double?)null,
-            PowerBalance = s.Resolved ? s.PowerBalance : (double?)null
+            PowerBalance = s.Resolved ? s.PowerBalance : (double?)null,
+            PulseT = s.MeshReview?.Fine.Transmission ?? s.Cutoff?.Pulse.Transmission,
+            PulseR = s.MeshReview?.Fine.Reflection ?? s.Cutoff?.Pulse.Reflection,
+            PulseCheck = s.MeshReview == null && s.Cutoff == null ? "" :
+                Text((s.MeshReview?.TimeStable ?? s.OriginalSample().Resolved) ? "通过" : "未收敛"),
+            CoarseT = s.MeshReview?.Coarse.Transmission,
+            CoarseR = s.MeshReview?.Coarse.Reflection,
+            PowerChange = s.MeshReview?.MaximumPowerChange,
+            MeshCheck = s.MeshReview == null ? "" : s.Cutoff != null ? Text("截止区") :
+                s.Resolved ? Text("通过") : NanoSpectrum.UnresolvedLabel(s)
         }).ToArray();
         UpdateAngleData(status, keepWavelength);
         if (!_inGrating) Report(status, ModeLabel);

@@ -14,6 +14,7 @@ namespace OpticalSystemDesign.App.Panels;
 
 internal sealed class OperandRowAppearance : IDisposable
 {
+    internal const string TypeEditorClass = "operand-type-editor";
     private readonly DataGrid _grid;
     private readonly Dictionary<DataGridRow, RowAppearance> _rows = new();
 
@@ -23,6 +24,14 @@ internal sealed class OperandRowAppearance : IDisposable
         // Some theme cell surfaces are opaque; reveal the classified row underneath.
         grid.Styles.Add(new Style(s => s.OfType<DataGridCell>())
         { Setters = { new Setter(DataGridCell.BackgroundProperty, Brushes.Transparent) } });
+        // The closed picker and the inline type editor paint their own surface
+        // on hover and focus. Keep the row visible without tinting the popup.
+        grid.Styles.Add(new Style(s => s.OfType<ComboBox>().Class(TypeEditorClass)
+            .Template().OfType<Border>().Name("Background"))
+        { Setters = { new Setter(Border.BackgroundProperty, Brushes.Transparent) } });
+        grid.Styles.Add(new Style(s => s.OfType<TextBox>().Class(TypeEditorClass)
+            .Template().OfType<Border>().Name("PART_BorderElement"))
+        { Setters = { new Setter(Border.BackgroundProperty, Brushes.Transparent) } });
         // Fluent paints an opaque rectangle above Row.Background. Bind that real surface,
         // for both frozen and scrolling cells, rather than only colouring the container.
         grid.Styles.Add(new Style(s => s.OfType<DataGridRow>().Class("operand-color-row")

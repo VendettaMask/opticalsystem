@@ -41,6 +41,7 @@ public sealed partial class MultiConfigurationPanel : UserControl, IDisposable
             if (_disposed) return;
             if (args.FileSwitched)
             {
+                _copiedOperands = [];
                 _operandDraft = false;
                 _pickupDraft = false;
                 _operandMessage.Text = string.Empty;

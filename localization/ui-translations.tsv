@@ -119,6 +119,10 @@ n/k 表格	n/k Table	n/k表
 保存镀膜实验	Save Coating Experiment	コーティング実験を保存
 保存非序列光线数据库	Save NSC Ray Database	非順序光線データベースを保存
 保存项目	Save Project	プロジェクトを保存
+另存为	Save As	名前を付けて保存
+副本	Copy	コピー
+工程文件名必须以 .staropt 结尾。	The project file name must end in .staropt.	プロジェクトのファイル名は .staropt で終わる必要があります。
+插入操作数	Insert Operand	オペランドを挿入
 保存默认布局	Save Default Layout	既定レイアウトを保存
 保留并关闭	Keep and Close	保持して閉じる
 候选已应用，可在主窗口撤销。重新打开设计页可使用更新后的场景。	Candidate applied; undo is available in the main window. Reopen the design page to use the updated scene.	候補を適用しました。主ウィンドウで元に戻せます。設計ページを開き直すと更新したシーンを使用できます。
@@ -1156,7 +1160,7 @@ n² = n0Squared + nr2·r² + … + nr12·r¹²；基准值是折射率的平方�
 要移动光阑，请选择另一个表面并将其设为光阑。	To move the stop, select another surface and set it as the stop.	絞りを移動するには、別の面を選択して絞りに設定してください。
 警告：正在把过期光线显示在新场景中，仅供对比。	Warning: stale rays are displayed in the new scene for comparison only.	警告：新しいシーンに古い光線を比較用として表示しています。
 计算已完成，请查看逐项指标。	Calculation completed; review individual metrics.	計算が完了しました。各評価指標を確認してください。
-评价函数为空。可添加操作数，或生成默认 RMS 点列/波前评价函数。	Merit function is empty. Add operands or generate the default RMS spot/wavefront merit function.	評価関数が空です。オペランドを追加するか、既定のRMSスポット・波面評価関数を生成してください。
+评价函数为空。右键单击表格插入操作数，或使用优化向导。	The merit function is empty. Right-click the table to insert an operand or use the optimization wizard.	評価関数が空です。表を右クリックしてオペランドを挿入するか、最適化ウィザードを使用してください。
 请先计算当前输入的平均 / s / p 光谱	Calculate Average / s / p Spectra for Current Inputs First	先に現在入力の平均 / s / pスペクトルを計算してください
 输入图 · sRGB 解码后预览	Input Image · Preview after sRGB Decoding	入力画像 · sRGBデコード後プレビュー
 选中方案使用独立追加预算继续优化，继承原始搜索形式。	Continue optimizing the selected design with an independent extra budget, retaining its original search form.	選択設計を独立した追加予算で最適化し、元の探索形式を継承します。

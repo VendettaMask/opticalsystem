@@ -2342,6 +2342,14 @@ public sealed record MultiConfigurationOperandRowDto(int Number, MultiConfigurat
     public IReadOnlyList<string>? TextValues { get; init; }
     public int? ParameterNumber { get; init; }
     public IReadOnlyList<string>? Units { get; init; }
+
+    public bool CanPasteValuesFrom(MultiConfigurationOperandRowDto source) =>
+        source.Kind == Kind && source.Parameter == Parameter &&
+        (source.Units ?? []).SequenceEqual(Units ?? []) &&
+        Pickups.All(pickup => pickup is null) &&
+        (Kind == MultiConfigurationParameterKind.Material
+            ? source.TextValues?.Count == Variables.Count
+            : source.Values.Count == Variables.Count);
 }
 public sealed record MultiConfigurationPickupDto(int SourceRow, int SourceConfigurationIndex, double Scale = 1, double Offset = 0);
 public sealed record MultiConfigurationOperandBindingDto(MultiConfigurationParameterKind Kind, int SurfaceNumber, string? Parameter = null);

@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="6c00efbc-a067-428d-9ce7-2a8e9f34a512" name="allen@DESKTOP-SET3SNR 2026-12-19 19:12:39" runUser="DESKTOP-SET3SNR\allen" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-19T19:12:39.0299083+08:00" queuing="2026-12-19T19:12:39.0299103+08:00" start="2026-12-19T19:11:53.8016594+08:00" finish="2026-12-19T19:13:20.7433072+08:00" />
+  <TestSettings name="default" id="cf471a53-8e3a-46e8-aed6-3f11e34ed34d">
+    <Deployment runDeploymentRoot="allen_DESKTOP-SET3SNR_2026-12-19_19_12_39" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="410f2d6a-9fcd-41c3-920f-ef6d0ee04ca9" testId="a593afb4-5da9-64d8-430e-db5607f35e4e" testName="OpticalSystemDesign.Tests.OperandInsertionMenuTests.ToleranceInsertionSelectsAndRenumbersWithoutReplacingExistingOperands" computerName="DESKTOP-SET3SNR" duration="00:00:06.7081545" startTime="2026-12-19T19:12:56.3454821+08:00" endTime="2026-12-19T19:13:03.0702207+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="410f2d6a-9fcd-41c3-920f-ef6d0ee04ca9" />
+    <UnitTestResult executionId="398116f3-edb3-4b39-985d-802df2beb26d" testId="eb1bc206-17cd-f5db-25e8-a5c1392dead4" testName="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 2, above: True)" computerName="DESKTOP-SET3SNR" duration="00:00:10.4095548" startTime="2026-12-19T19:12:28.4370392+08:00" endTime="2026-12-19T19:12:38.8467257+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="398116f3-edb3-4b39-985d-802df2beb26d" />
+    <UnitTestResult executionId="968009df-0a43-4385-99f5-b8658227c31a" testId="4e31feda-c572-f7ea-89cd-be894d71c9b2" testName="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 5, above: False)" computerName="DESKTOP-SET3SNR" duration="00:00:04.9063134" startTime="2026-12-19T19:12:51.0185737+08:00" endTime="2026-12-19T19:12:55.9307238+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="968009df-0a43-4385-99f5-b8658227c31a" />
+    <UnitTestResult executionId="3a9b0c20-b019-4efa-8863-46d6510f11ad" testId="b172740e-f710-ac75-09e4-590ae52c5545" testName="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 0, above: True)" computerName="DESKTOP-SET3SNR" duration="00:00:06.4460097" startTime="2026-12-19T19:12:44.5454517+08:00" endTime="2026-12-19T19:12:51.0166397+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3a9b0c20-b019-4efa-8863-46d6510f11ad" />
+    <UnitTestResult executionId="8585f6d4-ffca-4fc1-ae6d-d7d0bc600db9" testId="23823293-fe99-f3f6-fe16-a9a4a732dfd1" testName="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 1, above: False)" computerName="DESKTOP-SET3SNR" duration="00:00:05.6829193" startTime="2026-12-19T19:12:38.9824982+08:00" endTime="2026-12-19T19:12:44.5391534+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8585f6d4-ffca-4fc1-ae6d-d7d0bc600db9" />
+    <UnitTestResult executionId="d794f513-a3ea-40c5-bf90-6416e4a24636" testId="a00b9563-4e1c-f6b4-fba9-58e48d475b40" testName="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MultiConfigurationInsertionUsesOperandNumbersExcludingAperture" computerName="DESKTOP-SET3SNR" duration="00:00:07.2079360" startTime="2026-12-19T19:13:03.0719078+08:00" endTime="2026-12-19T19:13:10.2798006+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d794f513-a3ea-40c5-bf90-6416e4a24636" />
+    <UnitTestResult executionId="57c7c50b-6199-475b-9488-1b46c6ea3874" testId="34d12ba2-18eb-f5d5-199c-12851688c104" testName="OpticalSystemDesign.Tests.OperandInsertionMenuTests.RightClickInAnEditingCellKeepsItsValueAndIgnoresRequestsOffTheRow" computerName="DESKTOP-SET3SNR" duration="00:00:04.0978125" startTime="2026-12-19T19:13:10.2822707+08:00" endTime="2026-12-19T19:13:14.3785806+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57c7c50b-6199-475b-9488-1b46c6ea3874" />
+    <UnitTestResult executionId="91831453-ceef-4030-98f1-7b56f2ebb415" testId="6d175038-36e7-bd76-6ee8-67c792f230aa" testName="OpticalSystemDesign.Tests.OperandInsertionMenuTests.PasteConfigurationValuesIsAtomicAndRespectsCellBindings" computerName="DESKTOP-SET3SNR" duration="00:00:00.4093131" startTime="2026-12-19T19:12:55.9360911+08:00" endTime="2026-12-19T19:12:56.3446832+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="91831453-ceef-4030-98f1-7b56f2ebb415" />
+    <UnitTestResult executionId="bb8d7ff2-3e34-4cfe-852b-92f43ba964b5" testId="9b9e0ea8-0abe-08e2-c4b7-6ee6caa7638f" testName="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritCopyPastesAnIndependentOperandBelowTheClickedRowAndDeleteProtectsReferences" computerName="DESKTOP-SET3SNR" duration="00:00:06.1131226" startTime="2026-12-19T19:13:14.3804789+08:00" endTime="2026-12-19T19:13:20.4927327+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb8d7ff2-3e34-4cfe-852b-92f43ba964b5" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritCopyPastesAnIndependentOperandBelowTheClickedRowAndDeleteProtectsReferences" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="9b9e0ea8-0abe-08e2-c4b7-6ee6caa7638f">
+      <Execution id="bb8d7ff2-3e34-4cfe-852b-92f43ba964b5" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OperandInsertionMenuTests" name="MeritCopyPastesAnIndependentOperandBelowTheClickedRowAndDeleteProtectsReferences" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MultiConfigurationInsertionUsesOperandNumbersExcludingAperture" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a00b9563-4e1c-f6b4-fba9-58e48d475b40">
+      <Execution id="d794f513-a3ea-40c5-bf90-6416e4a24636" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OperandInsertionMenuTests" name="MultiConfigurationInsertionUsesOperandNumbersExcludingAperture" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OperandInsertionMenuTests.PasteConfigurationValuesIsAtomicAndRespectsCellBindings" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="6d175038-36e7-bd76-6ee8-67c792f230aa">
+      <Execution id="91831453-ceef-4030-98f1-7b56f2ebb415" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OperandInsertionMenuTests" name="PasteConfigurationValuesIsAtomicAndRespectsCellBindings" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 2, above: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="eb1bc206-17cd-f5db-25e8-a5c1392dead4">
+      <Execution id="398116f3-edb3-4b39-985d-802df2beb26d" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OperandInsertionMenuTests" name="MeritInsertionUsesTheRightClickedRowAndPreservesReferences" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 0, above: True)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="b172740e-f710-ac75-09e4-590ae52c5545">
+      <Execution id="3a9b0c20-b019-4efa-8863-46d6510f11ad" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OperandInsertionMenuTests" name="MeritInsertionUsesTheRightClickedRowAndPreservesReferences" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OperandInsertionMenuTests.RightClickInAnEditingCellKeepsItsValueAndIgnoresRequestsOffTheRow" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="34d12ba2-18eb-f5d5-199c-12851688c104">
+      <Execution id="57c7c50b-6199-475b-9488-1b46c6ea3874" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OperandInsertionMenuTests" name="RightClickInAnEditingCellKeepsItsValueAndIgnoresRequestsOffTheRow" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 1, above: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="23823293-fe99-f3f6-fe16-a9a4a732dfd1">
+      <Execution id="8585f6d4-ffca-4fc1-ae6d-d7d0bc600db9" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OperandInsertionMenuTests" name="MeritInsertionUsesTheRightClickedRowAndPreservesReferences" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OperandInsertionMenuTests.ToleranceInsertionSelectsAndRenumbersWithoutReplacingExistingOperands" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="a593afb4-5da9-64d8-430e-db5607f35e4e">
+      <Execution id="410f2d6a-9fcd-41c3-920f-ef6d0ee04ca9" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OperandInsertionMenuTests" name="ToleranceInsertionSelectsAndRenumbersWithoutReplacingExistingOperands" />
+    </UnitTest>
+    <UnitTest name="OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 5, above: False)" storage="d:\projects\opticalsystem\tests\opticalsystemdesign.tests\bin\release\net10.0\opticalsystemdesign.tests.dll" id="4e31feda-c572-f7ea-89cd-be894d71c9b2">
+      <Execution id="968009df-0a43-4385-99f5-b8658227c31a" />
+      <TestMethod codeBase="D:\Projects\opticalsystem\tests\OpticalSystemDesign.Tests\bin\Release\net10.0\OpticalSystemDesign.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OpticalSystemDesign.Tests.OperandInsertionMenuTests" name="MeritInsertionUsesTheRightClickedRowAndPreservesReferences" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a593afb4-5da9-64d8-430e-db5607f35e4e" executionId="410f2d6a-9fcd-41c3-920f-ef6d0ee04ca9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eb1bc206-17cd-f5db-25e8-a5c1392dead4" executionId="398116f3-edb3-4b39-985d-802df2beb26d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4e31feda-c572-f7ea-89cd-be894d71c9b2" executionId="968009df-0a43-4385-99f5-b8658227c31a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b172740e-f710-ac75-09e4-590ae52c5545" executionId="3a9b0c20-b019-4efa-8863-46d6510f11ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="23823293-fe99-f3f6-fe16-a9a4a732dfd1" executionId="8585f6d4-ffca-4fc1-ae6d-d7d0bc600db9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a00b9563-4e1c-f6b4-fba9-58e48d475b40" executionId="d794f513-a3ea-40c5-bf90-6416e4a24636" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="34d12ba2-18eb-f5d5-199c-12851688c104" executionId="57c7c50b-6199-475b-9488-1b46c6ea3874" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6d175038-36e7-bd76-6ee8-67c792f230aa" executionId="91831453-ceef-4030-98f1-7b56f2ebb415" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9b9e0ea8-0abe-08e2-c4b7-6ee6caa7638f" executionId="bb8d7ff2-3e34-4cfe-852b-92f43ba964b5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="9" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.77]   Discovering: OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:32.57]   Discovered:  OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:00:32.80]   Starting:    OpticalSystemDesign.Tests&#xD;
+[xUnit.net 00:01:24.98]   Finished:    OpticalSystemDesign.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

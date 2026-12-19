@@ -41,7 +41,8 @@ public sealed partial class MainWindow
         RegisterNonSequentialExamples();
         _actions.Register("open", "打开光学系统", "文件", OpenAsync);
         _actions.Register("import-zemax", "导入 Zemax ZMX", "文件", ImportZemaxAsync);
-        _actions.Register("save-as", "保存项目", "文件", SaveProjectAsync);
+        _actions.Register("save", "保存项目", "文件", () => TrySaveProjectAsync(StorageProvider));
+        _actions.Register("save-as", "另存为", "文件", () => TrySaveProjectAsync(StorageProvider, saveAs: true));
         _actions.Register("create-project-archive", "创建工程归档", "文件", CreateProjectArchiveAsync);
         _actions.Register("restore-project-archive", "恢复工程归档", "文件", RestoreProjectArchiveAsync);
         _actions.Register("export-cad", "导出 CAD（STEP）", "文件", ExportCadAsync);
