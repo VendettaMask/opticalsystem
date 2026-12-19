@@ -16,7 +16,7 @@ if [[ "$group" == s4 ]]; then
     tar -xzf "$work/S4.tar.gz" --strip-components=1 -C "$work"
     make -C "$work" objdir
     make -C "$work" -j2 build/S4
-    scripts=(inputs/*-nv*.lua)
+    scripts=(inputs/ring*.lua)
     for file in "${scripts[@]}"; do
         id=$(basename "$file" .lua)
         echo "S4 $id"
@@ -41,7 +41,7 @@ run_one() {
 }
 export root work
 export -f run_one
-awk -v g="$group" '$1==g {print $2,$3,$4}' inputs/cases.txt > "$work/list"
+awk -v g="$group" '$1==g {print $2,$3,$4}' inputs/controls.txt > "$work/list"
 test -s "$work/list"
 xargs -a "$work/list" -n3 -P2 bash -eu -o pipefail -c 'run_one "$@"' _
 test "$(find results -name '*.csv' | wc -l)" = "$(wc -l < "$work/list")"
