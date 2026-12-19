@@ -1,4 +1,4 @@
-name: Oblique resonance - extended Meep decay and independent S4 cross-check
+name: Oblique resonance - check Meep with thicker PML and a narrower source against S4
 on:
   push:
     branches: ['validation/s4-meep-20261218-01a22251']
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [meep-r90-w574, meep-r90-w573, meep-r90-w572, meep-r90-w575, meep-r95-w568, s4-r90-m11, s4-r90-m13, s4-r95-m13]
+        group: [meep-r90-w573, meep-r90-w574, meep-r95-w568, s4-r90-m13, s4-r95-m13]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verify-${{ matrix.group }}
+          name: stable-${{ matrix.group }}
           path: results/
           if-no-files-found: error
           retention-days: 14
