@@ -1,5 +1,6 @@
 using System.Text.Json;
 using OpticalSystemDesign.Core.Analysis;
+using OpticalSystemDesign.Validation;
 
 namespace OpticalSystemDesign.ZemaxComparison.Normalization;
 
@@ -21,7 +22,7 @@ public static partial class ExtendedResultNormalizer
     private static NumericResult? ZemaxSystemReport(string path, CanonicalAnalysisRequest r)
     {
         if (!IsSystemReport(r)) return null;
-        using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(Path.GetDirectoryName(path)!, "model.json")));
+        using var doc = JsonDocument.Parse(EvidenceFiles.ReadAllText(Path.Combine(Path.GetDirectoryName(path)!, "model.json")));
         var model = doc.RootElement; var surfaces = model.GetProperty("surfaces").EnumerateArray().ToArray();
         var result = new NumericResult { Semantics = "Common report numbers from native LDE/SystemData and explicit MFE operands; includes the object surface in SurfaceCount." };
         result.Scalars.Add(new("SurfaceCount", model.GetProperty("surfaceCount").GetInt32(), "Dimensionless"));
@@ -30,7 +31,7 @@ public static partial class ExtendedResultNormalizer
         result.Scalars.Add(new("PrimaryWavelengthMicrometers", waves[r.Wavelength - 1].GetProperty("data").GetProperty("Wavelength").GetDouble(), "Micrometer"));
         if (r.CanonicalAnalysisKey == "System Data Report")
         {
-            using var data = JsonDocument.Parse(File.ReadAllText(path)); var scalars = data.RootElement.GetProperty("scalars");
+            using var data = JsonDocument.Parse(EvidenceFiles.ReadAllText(path)); var scalars = data.RootElement.GetProperty("scalars");
             foreach (var key in new[] { "EffectiveFocalLength", "FNumber", "EntrancePupilDiameter", "ExitPupilDiameter" })
                 result.Scalars.Add(new(key, scalars.GetProperty(key).GetDouble(), key == "FNumber" ? "Dimensionless" : "Millimeter"));
         }

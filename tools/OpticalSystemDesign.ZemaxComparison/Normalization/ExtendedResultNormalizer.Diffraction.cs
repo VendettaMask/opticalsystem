@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using OpticalSystemDesign.Core.Analysis;
+using OpticalSystemDesign.Validation;
 
 namespace OpticalSystemDesign.ZemaxComparison.Normalization;
 
@@ -33,14 +34,14 @@ public static partial class ExtendedResultNormalizer
         var result = new NumericResult { Semantics = "Native scalar diffraction/OTF export with explicit selected settings; no fitted intensity or coordinate correction." };
         if (ExtendedAnalysisContracts.IsPsfProfile(key))
         {
-            var rows = File.ReadAllLines(Path.ChangeExtension(path, ".txt")).Select(l => Regex.Match(l, @"^\s*(\d+)\s+(" + Number + @")\s+(" + Number + @")\s*$")).Where(m => m.Success)
+            var rows = EvidenceFiles.ReadAllLines(Path.ChangeExtension(path, ".txt")).Select(l => Regex.Match(l, @"^\s*(\d+)\s+(" + Number + @")\s+(" + Number + @")\s*$")).Where(m => m.Success)
                 .Select(m => new[] { double.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture), Parse(m.Groups[2].Value), Parse(m.Groups[3].Value) }).ToArray();
             Require(rows.Length >= 2 && rows.Select((v, i) => v[0] == i).All(v => v), "Native profile sample indices are missing or discontinuous");
             result.Series.Add(PhysicalNormalization.Convert(new("curve:0", "Native X profile", rows.Select(v => v[1]).ToArray(), rows.Select(v => v[2]).ToArray(), DiffractionAxis(r, native: true), DiffractionValueAxis(key)),
                 DiffractionAxis(r), DiffractionValueAxis(key), result.Transformations));
             return result;
         }
-        using var doc = JsonDocument.Parse(File.ReadAllText(path)); var groups = doc.RootElement.GetProperty("dataSeries");
+        using var doc = JsonDocument.Parse(EvidenceFiles.ReadAllText(path)); var groups = doc.RootElement.GetProperty("dataSeries");
         Require(groups.GetArrayLength() == (key.Contains("vs Field", StringComparison.Ordinal) ? 6 : 1), "Native MTF group count differs from explicit selected scope");
         var index = 0;
         foreach (var g in groups.EnumerateArray())

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using OpticalSystemDesign.Core.Analysis;
+using OpticalSystemDesign.Validation;
 
 namespace OpticalSystemDesign.ZemaxComparison.Normalization;
 
@@ -16,7 +17,7 @@ public static partial class ExtendedResultNormalizer
     private static NumericResult? ZemaxAngleScan(string path, CanonicalAnalysisRequest r)
     {
         if (!IsAngleScan(r.CanonicalAnalysisKey)) return null;
-        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        using var doc = JsonDocument.Parse(EvidenceFiles.ReadAllText(path));
         Require(r.FieldDefinition is "ObjectHeight" or "Angle", "Angle-ray inputs require a supported field definition");
         var expected = r.CanonicalAnalysisKey.EndsWith("Pupil", StringComparison.Ordinal)
             ? Enumerable.Range(0, 33).Select(i => new[] { 0d, 0d, 0d, -1 + i / 16d }).ToArray()

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using OpticalSystemDesign.Core.Analysis;
+using OpticalSystemDesign.Validation;
 
 namespace OpticalSystemDesign.ZemaxComparison.Normalization;
 
@@ -53,12 +54,12 @@ public static partial class ExtendedResultNormalizer
         var result = new NumericResult { Semantics = "Native configured energy/field contract. No fitted normalization." };
         if (key == "Zernike")
         {
-            var rows = File.ReadAllLines(Path.ChangeExtension(path, ".txt")).Select(l => Regex.Match(l, @"^\s*Z\s*(\d+)\s+(" + Number + @")\b")).Where(m => m.Success).ToArray();
+            var rows = EvidenceFiles.ReadAllLines(Path.ChangeExtension(path, ".txt")).Select(l => Regex.Match(l, @"^\s*Z\s*(\d+)\s+(" + Number + @")\b")).Where(m => m.Success).ToArray();
             Require(rows.Length == 37 && rows.Select((m, i) => Parse(m.Groups[1].Value) == i + 1).All(v => v), "Expected 37 sequential native Fringe coefficients");
             result.Series.Add(new("fringe", "Native Fringe coefficients", rows.Select(m => Parse(m.Groups[1].Value)).ToArray(), rows.Select(m => Parse(m.Groups[2].Value)).ToArray(), new("CoefficientIndex", "Dimensionless"), new("WaveCoefficient", "Wave")));
             return result;
         }
-        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        using var doc = JsonDocument.Parse(EvidenceFiles.ReadAllText(path));
         if (key == "RMS Field Map")
         {
             var grids = doc.RootElement.GetProperty("dataGrids"); Require(grids.GetArrayLength() == 1, "Expected one native RMS grid"); var g = grids[0];

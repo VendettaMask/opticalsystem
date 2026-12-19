@@ -1,4 +1,5 @@
 using System.Text.Json;
+using OpticalSystemDesign.Validation;
 using OpticalSystemDesign.ZemaxComparison.Zemax;
 
 namespace OpticalSystemDesign.ZemaxComparison.Normalization;
@@ -23,8 +24,8 @@ internal static class AfocalPsfContract
     {
         ValidateRequest(request);
         var path = Path.Combine(Path.GetDirectoryName(dataPath)!, "captured-settings.json");
-        if (!File.Exists(path)) throw new InvalidDataException("Afocal PSF captured settings are missing.");
-        using var document = JsonDocument.Parse(File.ReadAllText(path));
+        if (!EvidenceFiles.Exists(path)) throw new InvalidDataException("Afocal PSF captured settings are missing.");
+        using var document = JsonDocument.Parse(EvidenceFiles.ReadAllText(path));
         var root = document.RootElement;
         var properties = root.GetProperty("properties");
         var selectors = root.GetProperty("selectors");

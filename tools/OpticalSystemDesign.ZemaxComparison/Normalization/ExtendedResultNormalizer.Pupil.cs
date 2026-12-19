@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using OpticalSystemDesign.Core.Analysis;
+using OpticalSystemDesign.Validation;
 
 namespace OpticalSystemDesign.ZemaxComparison.Normalization;
 
@@ -60,7 +61,7 @@ public static partial class ExtendedResultNormalizer
         var key = r.CanonicalAnalysisKey;
         if (key is not ("Footprint Diagram" or "Jones Pupil" or "Contrast Loss Map")) return null;
         var result = new NumericResult { Semantics = "Audited native pupil report/grid, retained settings and explicit common-output boundary." };
-        var text = File.ReadAllText(Path.ChangeExtension(path, ".txt"));
+        var text = EvidenceFiles.ReadAllText(Path.ChangeExtension(path, ".txt"));
         if (key == "Footprint Diagram")
         {
             Require(Regex.IsMatch(text, @"(?:表面|Surface)\s*[:：]\s*" + (r.SurfaceCount - 1) + @"\b"), "Native footprint surface differs");
@@ -82,7 +83,7 @@ public static partial class ExtendedResultNormalizer
             result.Transformations.Add("Compare Y-input field magnitudes projected onto local image X/Y against native Ex/Ey; no full Jones-matrix or phase-equivalence claim.");
             return result;
         }
-        using var doc = JsonDocument.Parse(File.ReadAllText(path)); var grids = doc.RootElement.GetProperty("dataGrids");
+        using var doc = JsonDocument.Parse(EvidenceFiles.ReadAllText(path)); var grids = doc.RootElement.GetProperty("dataGrids");
         Require(grids.GetArrayLength() == 4, "Native contrast output needs four ordered phase/loss grids");
         for (var axis = 0; axis < 2; axis++)
         {

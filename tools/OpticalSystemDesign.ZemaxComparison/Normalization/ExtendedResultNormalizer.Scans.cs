@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using OpticalSystemDesign.Core.Analysis;
+using OpticalSystemDesign.Validation;
 
 namespace OpticalSystemDesign.ZemaxComparison.Normalization;
 
@@ -35,14 +36,14 @@ public static partial class ExtendedResultNormalizer
     private static NumericResult? ZemaxRmsScan(string path, CanonicalAnalysisRequest r)
     {
         if (!ExtendedAnalysisContracts.IsRmsScan(r.CanonicalAnalysisKey)) return null;
-        using var doc = JsonDocument.Parse(File.ReadAllText(path)); var groups = doc.RootElement.GetProperty("dataSeries");
+        using var doc = JsonDocument.Parse(EvidenceFiles.ReadAllText(path)); var groups = doc.RootElement.GetProperty("dataSeries");
         Require(groups.GetArrayLength() == 1, "Expected one native RMS scan group");
         var x = groups[0].GetProperty("x").EnumerateArray().Select(v => v.GetDouble()).ToArray();
         var rows = groups[0].GetProperty("y").EnumerateArray().Select(row => row.EnumerateArray().Select(v => v.GetDouble()).ToArray()).ToArray();
         var width = r.CanonicalAnalysisKey == "RMS vs Focus" ? r.FieldCount : 1;
         Require(rows.Length == x.Length && rows.All(row => row.Length == width), "Native RMS scan curve count differs");
         var result = new NumericResult { Semantics = "Native configured RMS data; normalized field or physical wavelength/focus axis; no fitted normalization." };
-        var text = File.ReadAllText(Path.ChangeExtension(path, ".txt"));
+        var text = EvidenceFiles.ReadAllText(Path.ChangeExtension(path, ".txt"));
         var centroid = r.CanonicalAnalysisKey is "RMS vs Field" or "RMS vs Wavelength";
         var reference = centroid ? @"(?:质心|中心|Centroid)" : @"(?:主光线|Chief Ray)";
         Require(Regex.IsMatch(text, @"(?:参考|Reference)\s*:\s*" + reference, RegexOptions.IgnoreCase), "Actual native RMS reference differs from canonical request (26.1 enum-name/readback mismatch)");

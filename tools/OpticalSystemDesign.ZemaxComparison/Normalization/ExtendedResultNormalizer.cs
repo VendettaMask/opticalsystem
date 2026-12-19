@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using OpticalSystemDesign.Core.Analysis;
+using OpticalSystemDesign.Validation;
 
 namespace OpticalSystemDesign.ZemaxComparison.Normalization;
 
@@ -95,12 +96,12 @@ public static partial class ExtendedResultNormalizer
         if (ZemaxDiffraction(path, r) is { } diffraction) return diffraction;
         if (ZemaxEnergy(path, r) is { } energy) return energy;
         if (ZemaxPupil(path, r) is { } pupil) return pupil;
-        using var doc = JsonDocument.Parse(File.ReadAllText(path)); var root = doc.RootElement;
+        using var doc = JsonDocument.Parse(EvidenceFiles.ReadAllText(path)); var root = doc.RootElement;
         var result = new NumericResult { Semantics = $"Native {r.CanonicalAnalysisKey}; explicit captured settings; wavelength scope: {r.WavelengthScope}." };
         if (r.CanonicalAnalysisKey is "Seidel Coefficients" or "Seidel Diagram")
         {
             var textPath = Path.Combine(Path.GetDirectoryName(path)!, r.CanonicalAnalysisKey == "Seidel Diagram" ? "coefficients.txt" : "data.txt");
-            var text = File.ReadAllText(textPath);
+            var text = EvidenceFiles.ReadAllText(textPath);
             AddCoefficients(result, ParseSeidelTable(text));
             if (r.CanonicalAnalysisKey == "Seidel Coefficients")
             {

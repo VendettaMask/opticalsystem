@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using OpticalSystemDesign.Core.Analysis;
 using OpticalSystemDesign.Core.Backend;
+using OpticalSystemDesign.Validation;
 
 namespace OpticalSystemDesign.ZemaxComparison.Normalization;
 
@@ -62,7 +63,7 @@ public static partial class ExtendedResultNormalizer
     {
         if (!GeometryKeys.Contains(r.CanonicalAnalysisKey)) return null;
         var result = new NumericResult { Semantics = "Native geometric output. Report settings are verified before numerical acceptance." };
-        var text = File.ReadAllText(Path.ChangeExtension(path, ".txt"));
+        var text = EvidenceFiles.ReadAllText(Path.ChangeExtension(path, ".txt"));
         switch (r.CanonicalAnalysisKey)
         {
             case "Single Ray Trace":
@@ -75,10 +76,10 @@ public static partial class ExtendedResultNormalizer
                 var firstNativeSurface = Enumerable.Range(1, r.SurfaceCount - 1).Except(nativeOmitted).First();
                 var rayRows = NativeRealRayRows(text, firstNativeSurface);
                 var modelPath = Path.Combine(Path.GetDirectoryName(path)!, "model.json");
-                Require(omitted.Length == 0 || File.Exists(modelPath), "Ignored native rows require a captured surface model");
-                if (File.Exists(modelPath))
+                Require(omitted.Length == 0 || EvidenceFiles.Exists(modelPath), "Ignored native rows require a captured surface model");
+                if (EvidenceFiles.Exists(modelPath))
                 {
-                    using var model = JsonDocument.Parse(File.ReadAllText(modelPath));
+                    using var model = JsonDocument.Parse(EvidenceFiles.ReadAllText(modelPath));
                     var signs = NativeReflectionConvention.PropagationSigns(model.RootElement, nativeOmitted);
                     NativeReflectionConvention.ConvertRayReport(rayRows, signs, model.RootElement);
                     if (signs.Any(sign => sign < 0)) result.Transformations.Add(
@@ -129,7 +130,7 @@ public static partial class ExtendedResultNormalizer
                 Require(gridRows.Select(row => (row[0], row[1])).Distinct().Count() == 169, "Native grid contains duplicate lattice coordinates");
                 AddGridDistortion(result, gridRows.Select(row => row[7]).ToArray(), gridRows.Select(row => row[8]).ToArray(), 13); break;
             case "Full Field Aberration":
-                using (var doc = JsonDocument.Parse(File.ReadAllText(path)))
+                using (var doc = JsonDocument.Parse(EvidenceFiles.ReadAllText(path)))
                 {
                     var grids = doc.RootElement.GetProperty("dataGrids"); Require(grids.GetArrayLength() == 1, "Expected native defocus grid");
                     var g = grids[0]; var n = g.GetProperty("nx").GetInt32(); var m = g.GetProperty("ny").GetInt32();
