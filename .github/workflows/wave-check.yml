@@ -1,4 +1,4 @@
-name: Meep long tail and cutoff boundary check
+name: Resonance and two-dimensional Rayleigh thresholds - Meep and S4
 on:
   push:
     branches: ['validation/s4-meep-20261218-01a22251']
@@ -8,16 +8,23 @@ jobs:
   reference:
     name: Reference (${{ matrix.group }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
-        group: [pilot, depth20, depth10]
+        group: [s4, n10, n20, n6, posts10479, posts10480, posts10481, posts20, tilt10450, tilt10452, tilt10550, tilt10569, tilt20]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Solve polarized S4 spectra
+        if: matrix.group == 's4'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y g++ make liblua5.2-dev liblapack-dev libblas-dev libopenblas-dev
+          bash run-reference.sh s4
       - name: Solve in a Debian container with the serial Meep executable
+        if: matrix.group != 's4'
         run: |
           docker run --rm -v "$PWD:/case" -w /case debian:bookworm-slim bash -euc '
             apt-get -qq update
@@ -27,7 +34,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: oblique-depth-${{ matrix.group }}
+          name: spectra-${{ matrix.group }}
           path: results/
           if-no-files-found: error
           retention-days: 14
