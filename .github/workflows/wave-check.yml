@@ -1,4 +1,4 @@
-name: Pillar resonance late flux and radius controls
+name: Resolve S4 truncations independently for oblique resonances
 on:
   push:
     branches: ['validation/s4-meep-20261218-01a22251']
@@ -12,29 +12,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [s4, long10566, long10567, long10568, long10569, long10570, long20]
+        group: [lor7, lor9, check0, check1, lor13, nv11, table9]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Solve polarized S4 spectra
-        if: matrix.group == 's4'
         run: |
           sudo apt-get update -qq
           sudo apt-get install --no-install-recommends -y g++ make liblua5.2-dev liblapack-dev libblas-dev libopenblas-dev
-          bash run-reference.sh s4
-      - name: Solve in a Debian container with the serial Meep executable
-        if: matrix.group != 's4'
-        run: |
-          docker run --rm -v "$PWD:/case" -w /case debian:bookworm-slim bash -euc '
-            apt-get -qq update
-            apt-get -y --no-install-recommends install meep
-            bash run-reference.sh "$1"
-          ' runner "${{ matrix.group }}"
+          bash run-reference.sh "${{ matrix.group }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: decay-${{ matrix.group }}
+          name: basis-${{ matrix.group }}
           path: results/
           if-no-files-found: error
           retention-days: 14
