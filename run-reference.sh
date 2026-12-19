@@ -9,14 +9,14 @@ root=$PWD
 mkdir results
 work=$(mktemp -d "$root/work.XXXXXX")
 group=${1:-all}
-if [[ "$group" == s4 ]]; then
+if [[ "$group" == s4-* ]]; then
     echo "$revision" > results/s4-revision.txt
     curl -fsSL --retry 3 "https://codeload.github.com/victorliu/S4/tar.gz/$revision" -o "$work/S4.tar.gz"
     echo "$sha256  $work/S4.tar.gz" | sha256sum -c -
     tar -xzf "$work/S4.tar.gz" --strip-components=1 -C "$work"
     make -C "$work" objdir
     make -C "$work" -j2 build/S4
-    scripts=(inputs/*.lua)
+    scripts=("inputs/$group.lua")
     for file in "${scripts[@]}"; do
         id=$(basename "$file" .lua)
         echo "S4 $id"
@@ -24,7 +24,7 @@ if [[ "$group" == s4 ]]; then
         test -s "results/$id-S4.csv"
     done
 fi
-[[ "$group" != s4 ]] || exit 0
+[[ "$group" != s4-* ]] || exit 0
 meep --version > "results/$group-version.txt" 2>&1
 run_one() {
     local id=$1 pol=$2 nm=$3

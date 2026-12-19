@@ -1,4 +1,4 @@
-name: Post-fix Meep repeat and independent S4 order check on second radius
+name: Oblique resonance - sub-nm S4 order sensitivity
 on:
   push:
     branches: ['validation/s4-meep-20261218-01a22251']
@@ -12,19 +12,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [s4, point568, point574]
+        group: [s4-r90-m13, s4-r90-m15, s4-r95-m15]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Solve polarized S4 spectra
-        if: matrix.group == 's4'
+        if: startsWith(matrix.group, 's4-')
         run: |
           sudo apt-get update -qq
           sudo apt-get install --no-install-recommends -y g++ make liblua5.2-dev liblapack-dev libblas-dev libopenblas-dev
-          bash run-reference.sh s4
+          bash run-reference.sh "${{ matrix.group }}"
       - name: Solve in a Debian container with the serial Meep executable
-        if: matrix.group != 's4'
+        if: ${{ !startsWith(matrix.group, 's4-') }}
         run: |
           docker run --rm -v "$PWD:/case" -w /case debian:bookworm-slim bash -euc '
             apt-get -qq update
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: points-${{ matrix.group }}
+          name: survey-${{ matrix.group }}
           path: results/
           if-no-files-found: error
           retention-days: 14
