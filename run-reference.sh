@@ -16,7 +16,7 @@ if [[ "$group" == s4 ]]; then
     tar -xzf "$work/S4.tar.gz" --strip-components=1 -C "$work"
     make -C "$work" objdir
     make -C "$work" -j2 build/S4
-    scripts=(inputs/*.lua)
+    scripts=(inputs/*-nv*.lua)
     for file in "${scripts[@]}"; do
         id=$(basename "$file" .lua)
         echo "S4 $id"

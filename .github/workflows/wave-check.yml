@@ -1,4 +1,4 @@
-name: Resonance and two-dimensional Rayleigh thresholds - Meep and S4
+name: Off-grid Meep air control and S4 normal-vector cross-check
 on:
   push:
     branches: ['validation/s4-meep-20261218-01a22251']
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [s4, n10, n20, n6, posts10479, posts10480, posts10481, posts20, tilt10450, tilt10452, tilt10550, tilt10569, tilt20]
+        group: [s4, n6]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: spectra-${{ matrix.group }}
+          name: check-${{ matrix.group }}
           path: results/
           if-no-files-found: error
           retention-days: 14
