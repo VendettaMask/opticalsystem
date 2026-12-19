@@ -51,6 +51,8 @@
 - **Trace stray light back to its source.** In non-sequential mode, scan point source transmittance (PST) by angle, refine the scan around a peak, and inspect the paths that contribute to it. [PST workflow](docs/USER_GUIDE.md#非序列-pst-扫描与溯源)
 - **Identify an imported lens by filename.** Opening or importing a sequential ZMX file shows the original filename and extension in the window title and keeps the lens title stored in the file.
 
+**Known limitation in build `dd6ae0c2`.** For a 90 nm radius pillar at 30° incidence and 90° azimuth on a 20 nm grid, FDTD gives 66.96% transmittance at 572 nm. The reference is 73.15%. The 6.19 percentage point difference exceeds the 5 point tolerance for this case. Refine the mesh and cross-check narrow resonances with an independent method.
+
 [Download the preview](https://github.com/VendettaMask/opticalsystem/releases/tag/v1.0.4-test.20261219) · [Release notes](packaging/windows/RELEASE_NOTES.md)
 
 ## Desktop workbench
