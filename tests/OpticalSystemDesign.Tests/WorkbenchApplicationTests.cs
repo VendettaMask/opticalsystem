@@ -168,7 +168,8 @@ public sealed class WorkbenchApplicationTests
             application.Materials.GetGlasses(),
             glass => glass.Manufacturer == "CDGM" && glass.Name == "BAF7");
 
-        Assert.Equal(275, cdgm.GlassCount);
+        Assert.Equal(352, cdgm.GlassCount);
+        Assert.Equal(cdgm.GlassCount, application.Materials.GetGlasses().Count(glass => glass.Manufacturer == "CDGM"));
         Assert.Equal("zemax formula 1", baf7.Formula);
         Assert.Equal(10, baf7.DispersionCoefficients.Count);
         Assert.Equal(2.5436416, baf7.DispersionCoefficients[0], precision: 10);

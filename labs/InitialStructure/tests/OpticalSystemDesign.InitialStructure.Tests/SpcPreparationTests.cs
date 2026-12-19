@@ -45,7 +45,10 @@ public sealed class SpcPreparationTests
     public async Task PreparationStopsAcrossParentHessianBothBranchesAndPhysicalUpdatesThenResumesExactly()
     {
         var plan = Plan(); var baseline = SeedPreparationSearch.Run(SeedPreparationSearch.Create("continuous", plan, true), _ => { });
-        Assert.Equal(SeedPreparationStatus.Completed, baseline.Status); Assert.Equal(2, baseline.Result!.Spc!.QualifiedBranchIds.Length);
+        Assert.Equal(SeedPreparationStatus.Completed, baseline.Status);
+        var spc = baseline.Result!.Spc!;
+        Assert.True(spc.QualifiedBranchIds.Length == 2, string.Join(Environment.NewLine, spc.Branches.Select(b =>
+            $"{b.Id}: {b.Outcome}, stop={b.NullOptimizationStopReason}, certified={b.NullMinimum?.Certified}, physical={b.Assessment?.Failure}")));
         var directory = Path.Combine(Path.GetTempPath(), "spc-resume-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(directory);
         var path = Path.Combine(directory, "run.preparation.json"); var store = new SeedPreparationCheckpointStore();
         var state = SeedPreparationSearch.Create("resumed", plan, true) with { Revision = 1 };

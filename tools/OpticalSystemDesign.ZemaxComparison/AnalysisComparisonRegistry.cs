@@ -23,6 +23,7 @@ public static partial class AnalysisComparisonRegistry
 Single Ray Trace|RayTrace|contract
 Non-Sequential Ray Trace|NSCSingleRayTrace
 Non-Sequential Detector Viewer|DetectorViewer
+Non-Sequential PST Scan|
 First Order|SystemData|first-order
 Seidel Coefficients|SeidelCoefficients|contract
 Seidel Diagram|SeidelDiagram|contract

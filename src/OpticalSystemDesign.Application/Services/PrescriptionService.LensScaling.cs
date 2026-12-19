@@ -1,4 +1,6 @@
 using OpticalSystemDesign.Application.Contracts;
+using OpticalSystemDesign.Application.Formatting;
+using OpticalSystemDesign.Application.Mapping;
 using OpticalSystemDesign.Core;
 using OpticalSystemDesign.Core.Domain;
 using OpticalSystemDesign.Core.Multiconfig;
@@ -13,7 +15,7 @@ internal sealed partial class PrescriptionService
         lock (Gate)
         {
             var document = Runtime.CaptureDocument();
-            return new(Workspace.Revision, Runtime.CurrentOptic.LensLengthUnit,
+            return new(Workspace.Revision, Runtime.CurrentOptic.LensLengthUnit.ToDto(),
                 Runtime.Surfaces.Select(s => new LensScaleSurfaceDto(s.Number, s.Label)).ToArray(), document.Configurations.Count);
         }
     }
@@ -31,10 +33,10 @@ internal sealed partial class PrescriptionService
             {
                 if (request.TargetUnit is not { } target) return LensScaler.Scale(optic, request.Factor, request.FirstSurface, request.LastSurface);
                 var converted = optic.Clone();
-                converted.LensLengthUnit = target;
+                converted.LensLengthUnit = target.ToCore();
                 return converted;
             }).ToArray();
-            if (request.TargetUnit.HasValue ? original.Configurations.All(o => o.LensLengthUnit == request.TargetUnit.Value) : request.Factor == 1) return;
+            if (request.TargetUnit.HasValue ? original.Configurations.All(o => o.LensLengthUnit == request.TargetUnit.Value.ToCore()) : request.Factor == 1) return;
             var pickups = original.OperandPickups?.Select(p =>
             {
                 if (request.TargetUnit.HasValue) return p;

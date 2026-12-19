@@ -166,7 +166,7 @@ public sealed class NonSequentialFilamentTests(Xunit.Abstractions.ITestOutputHel
         using var source = new MemoryStream(bytes, 52, originalLength);
         using var inflater = new BrotliStream(source, CompressionMode.Decompress);
         var json = System.Text.Json.Nodes.JsonNode.Parse(inflater)!;
-        Assert.Equal(39, json["FormatVersion"]!.GetValue<int>());
+        Assert.InRange(json["FormatVersion"]!.GetValue<int>(), 39, StarOptProjectStore.ProjectFormatVersion);
         json["FormatVersion"] = 38;
         var payload = System.Text.Encoding.UTF8.GetBytes(json.ToJsonString());
         using var compressed = new MemoryStream();
@@ -175,7 +175,7 @@ public sealed class NonSequentialFilamentTests(Xunit.Abstractions.ITestOutputHel
         System.Buffers.Binary.BinaryPrimitives.WriteInt32LittleEndian(header.AsSpan(12), payload.Length);
         System.Buffers.Binary.BinaryPrimitives.WriteInt32LittleEndian(header.AsSpan(16), checked((int)compressed.Length));
         System.Security.Cryptography.SHA256.HashData(payload).CopyTo(header, 20);
-        Assert.Contains("version 39", Assert.Throws<InvalidDataException>(() => StarOptProjectStore.Deserialize(
+        Assert.Contains("require STAROPT project version", Assert.Throws<InvalidDataException>(() => StarOptProjectStore.Deserialize(
             header.Concat(compressed.ToArray()).Concat(bytes[(52 + originalLength)..]).ToArray())).Message);
     }
 }

@@ -371,7 +371,7 @@ public sealed class CameraImagingWindowTests
         }, CancellationToken.None);
     }
 
-    private static void ExpandParameters(CameraImagingWindow window)
+    internal static void ExpandParameters(CameraImagingWindow window)
     {
         var settings = window.GetLogicalDescendants().OfType<ScrollViewer>().Single(c => c.Name == "CameraSettings");
         foreach (var group in settings.GetLogicalDescendants().OfType<Expander>()) group.IsExpanded = true;

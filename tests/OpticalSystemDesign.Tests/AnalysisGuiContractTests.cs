@@ -1728,7 +1728,7 @@ public sealed class AnalysisGuiContractTests
             new[]
             {
                 "追迹控制", "单光线追迹", "探测器查看器", "清空探测器",
-                "光线数据库查看器", "路径分析", "非序列 3D 布局"
+                "光线数据库查看器", "路径分析", "非序列 3D 布局", "PST 扫描与溯源"
             },
             MainWindow.NonSequentialAnalysisRibbonCommands.Select(command => command.Label));
         Assert.Equal(
@@ -1737,7 +1737,7 @@ public sealed class AnalysisGuiContractTests
                 "non-sequential-trace-control", "analysis-non-sequential-ray-trace",
                 "analysis-non-sequential-detector-viewer", "non-sequential-clear-detectors",
                 "non-sequential-ray-database-viewer", "non-sequential-path-analysis",
-                "non-sequential-3d-layout"
+                "non-sequential-3d-layout", "analysis-non-sequential-pst-scan"
             },
             MainWindow.NonSequentialAnalysisRibbonMenus.SelectMany(menu => menu.CommandIds));
         Assert.Equal(

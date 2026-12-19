@@ -31,11 +31,18 @@ public sealed class IconThemeIdentityTests
                         actual[$"{themeName}/{name}/{size}"] = RenderHash(name, themeName, size);
             Assert.Equal(2124, actual.Count); // 236 semantic drawings at three sizes in three existing themes.
             var location = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_ICON_IDENTITY_EVIDENCE_DIR");
-            Assert.False(string.IsNullOrEmpty(location));
-            Directory.CreateDirectory(location!);
-            var path = Path.Combine(location!, "unchanged-theme-baseline.json");
+            var root = new DirectoryInfo(AppContext.BaseDirectory);
+            while (root is not null && !File.Exists(Path.Combine(root.FullName, "OpticalSystemDesign.slnx")))
+                root = root.Parent;
+            var path = Path.Combine(root?.FullName ?? throw new DirectoryNotFoundException("Repository root required."),
+                "validation/rechecks/2026-11-03/icon-theme-identity/unchanged-theme-baseline.json");
+            if (!string.IsNullOrWhiteSpace(location)) Directory.CreateDirectory(location);
             if (Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_WRITE_ICON_BASELINE") == "1")
-                File.WriteAllText(path, JsonSerializer.Serialize(actual, new JsonSerializerOptions { WriteIndented = true }));
+            {
+                ArgumentException.ThrowIfNullOrWhiteSpace(location);
+                File.WriteAllText(Path.Combine(location, "unchanged-theme-baseline.json"),
+                    JsonSerializer.Serialize(actual, new JsonSerializerOptions { WriteIndented = true }));
+            }
             else
             {
                 var baselinePath = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_ICON_BASELINE_FILE") ?? path;
@@ -46,7 +53,8 @@ public sealed class IconThemeIdentityTests
                     "surface-sag-section", "surface-curvature-section", "surface-slope-section", "surface-phase",
                     "surface-phase-slope", "surface-phase-section", "surface-phase-slope-section" };
                 Assert.All(actual.Keys.Except(expected.Keys), key => Assert.Contains(key.Split('/')[1], added.Concat(surfaceAdded)));
-                File.WriteAllText(Path.Combine(location!, "unchanged-theme-final.json"), JsonSerializer.Serialize(actual));
+                if (!string.IsNullOrWhiteSpace(location))
+                    File.WriteAllText(Path.Combine(location, "unchanged-theme-final.json"), JsonSerializer.Serialize(actual));
             }
         }, CancellationToken.None);
     }

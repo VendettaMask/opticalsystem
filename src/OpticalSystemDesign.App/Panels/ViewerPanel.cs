@@ -12,7 +12,7 @@ using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Formatting;
-using OpticalSystemDesign.Core.Visualization;
+using LayoutRayPattern = OpticalSystemDesign.Application.Contracts.LayoutRayPatternDto;
 
 namespace OpticalSystemDesign.App.Panels;
 

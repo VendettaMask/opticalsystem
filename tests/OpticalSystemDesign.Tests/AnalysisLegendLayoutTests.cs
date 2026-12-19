@@ -383,7 +383,7 @@ public sealed class AnalysisLegendLayoutTests
         var host = Assert.Single(tabs.GetVisualDescendants().OfType<ResponsiveAnalysisPlotHost>());
         var page = Assert.IsType<UniformDiagramPage>(host.Child);
         var layout = Assert.IsAssignableFrom<Grid>(legend.Parent);
-        Assert.Same(page.Children[0], layout);
+        Assert.Same(page.Plot, layout);
         var legendBounds = Bounds(legend, layout);
         Assert.InRange(legendBounds.Top, 11.9, 12.1);
         Assert.InRange(layout.Bounds.Width - legendBounds.Right, 11.9, 12.1);

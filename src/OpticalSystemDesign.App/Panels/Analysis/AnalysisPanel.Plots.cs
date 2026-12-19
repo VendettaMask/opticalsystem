@@ -408,6 +408,8 @@ public sealed partial class AnalysisPanel
                 VerticalAlignment = VerticalAlignment.Bottom,
                 Margin = new Thickness(0, 0, 0, 3)
             };
+            if (configurationMatrix && panes[column].MatrixCell is { } identity)
+                UiLocalization.BindLanguage(header, () => header.Text = UiLocalization.Text($"结构 {identity.ConfigurationNumber}"));
             Grid.SetColumn(header, column + 1);
             matrix.Children.Add(header);
         }

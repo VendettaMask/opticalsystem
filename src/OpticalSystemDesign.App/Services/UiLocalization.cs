@@ -156,6 +156,9 @@ internal static partial class UiLocalization
             && int.TryParse(source[3..surfaceSeparator], NumberStyles.None, CultureInfo.InvariantCulture, out _)
             && LocalCatalog.TryGet(source[(surfaceSeparator + 2)..], language, out var surfaceType))
             return (language == Japanese ? "面 " : "Surface ") + source[3..(surfaceSeparator + 2)] + surfaceType;
+        // Camera validation messages contain two independently translated
+        // strings. A generic template would keep the error in the source language.
+        if (language != Chinese && TryTranslateCameraStatus(source, language, out var cameraStatus)) return cameraStatus;
         if (LocalCatalog.TryTemplate(source, language, out local)) return local;
         if (language == Chinese) return source;
 
@@ -168,6 +171,10 @@ internal static partial class UiLocalization
         if (source.Contains('\n'))
             return string.Join(Environment.NewLine, source.Replace("\r\n", "\n", StringComparison.Ordinal)
                 .Split('\n').Select(line => Text(line, language)));
+        // Split a row of metrics before treating its first colon as a single
+        // label. Otherwise the remaining fields keep their source language.
+        if (source.Contains(" · ", StringComparison.Ordinal))
+            return string.Join(" · ", source.Split(" · ", StringSplitOptions.None).Select(part => Text(part, language)));
         var metricSeparator = source.IndexOf(": ", StringComparison.Ordinal);
         if (metricSeparator > 0 && Texts.TryGetValue(source[..metricSeparator], out translation))
             return (language == Japanese ? translation.Japanese : translation.English) + source[metricSeparator..];
@@ -207,15 +214,6 @@ internal static partial class UiLocalization
                 var localized = language == Japanese ? translation.Japanese : translation.English;
                 return localized + source[acceleratorStart..];
             }
-        }
-
-        // Cards assemble summaries from canonical fragments at runtime. Translate only the
-        // recognized fragments so numeric values, units and imported text remain untouched.
-        if (TryTranslateCameraStatus(source, language, out var cameraStatus)) return cameraStatus;
-
-        if (source.Contains(" · ", StringComparison.Ordinal))
-        {
-            return string.Join(" · ", source.Split(" · ", StringSplitOptions.None).Select(part => Text(part, language)));
         }
 
         if (source.StartsWith("表面 ", StringComparison.Ordinal)
@@ -1092,6 +1090,10 @@ internal static partial class UiLocalization
         Add("色散图", "Dispersion Diagram", "分散図");
         Add("玻璃图", "Glass Map", "ガラスマップ");
         Add("无热化玻璃图", "Athermal Glass Map", "アサーマルガラスマップ");
+        Add("透过率", "Transmittance", "透過率");
+        Add("方向（0..3）", "Orientation (0..3)", "方向（0..3）");
+        Add("方向（0..4）", "Orientation (0..4)", "方向（0..4）");
+        Add("绕 Z 倾角 (deg)", "Tilt About Z (deg)", "Z 軸周りの傾き (deg)");
         Add("内部透过率 vs. 波长", "Internal Transmittance vs. Wavelength", "内部透過率 vs. 波長");
         Add("色散 vs. 波长", "Dispersion vs. Wavelength", "分散 vs. 波長");
         Add("镜头库", "Lens Library", "レンズライブラリ");

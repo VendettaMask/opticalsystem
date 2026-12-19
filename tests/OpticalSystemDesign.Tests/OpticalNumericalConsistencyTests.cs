@@ -220,7 +220,7 @@ public sealed class OpticalNumericalConsistencyTests
     [Theory]
     [InlineData("Non-Sequential Ray Trace", AnalysisOutcome.NotApplicable)]
     [InlineData("Non-Sequential Detector Viewer", AnalysisOutcome.NotApplicable)]
-    [InlineData("Incoherent Irradiance", AnalysisOutcome.Unavailable)]
+    [InlineData("Non-Sequential PST Scan", AnalysisOutcome.Unavailable)]
     public void StatusPagesKeepTypedOutcomeAcrossRuntimeAndDto(string name, AnalysisOutcome expected)
     {
         var runtime = new WorkbenchRuntime(Baseline());
@@ -230,6 +230,16 @@ public sealed class OpticalNumericalConsistencyTests
         var dto = WorkbenchMapper.ToAnalysisViewDto(result);
         Assert.Equal(expected.ToString(), dto.Outcome.ToString());
         Assert.Equal(result.OutcomeReason, dto.OutcomeReason);
+    }
+
+    [Fact]
+    public void IncoherentIrradianceReturnsAnImageAcrossRuntimeAndDto()
+    {
+        var view = new WorkbenchRuntime(Baseline()).BuildAnalysisView("Incoherent Irradiance");
+        Assert.Equal(AnalysisOutcome.Success, view.Outcome);
+        var dto = WorkbenchMapper.ToAnalysisViewDto(view);
+        Assert.Equal(view.Outcome.ToString(), dto.Outcome.ToString());
+        Assert.NotEmpty(dto.Series.Concat(dto.PlotPanes.SelectMany(p => p.Series)).SelectMany(s => s.Points));
     }
 
     private static Optic Baseline() => OpticalFormatCatalog.Import(EvidenceFiles.ReadAllText(

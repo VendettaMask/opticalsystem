@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
-using OpticalSystemDesign.Core.Domain;
 using OpticalSystemDesign.Core.Tolerancing;
+using LensLengthUnit = OpticalSystemDesign.Application.Contracts.LensLengthUnitDto;
 
 namespace OpticalSystemDesign.Application.Contracts;
 
@@ -1640,7 +1640,7 @@ public sealed record VisualizationRequestDto(
     bool IncludeStaleNonSequentialRays = false,
     int? ConfigurationIndex = null,
     bool IncludeAllConfigurations = false,
-    Core.Visualization.LayoutRayPattern RayPattern = Core.Visualization.LayoutRayPattern.PupilRing,
+    LayoutRayPatternDto RayPattern = LayoutRayPatternDto.PupilRing,
     bool TraceMixedSystem = false,
     int NonSequentialDisplayBranchLimit = 800);
 

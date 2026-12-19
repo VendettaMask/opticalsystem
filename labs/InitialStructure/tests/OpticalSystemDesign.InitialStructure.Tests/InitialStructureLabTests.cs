@@ -346,7 +346,7 @@ public sealed class InitialStructureLabTests
             specification,
             manifest.Candidates.Reverse());
 
-        Assert.Equal("3", manifest.Algorithm.Version);
+        Assert.Equal("4", manifest.Algorithm.Version);
         Assert.Equal(
             manifest.Candidates.Select(candidate => candidate.CandidateId),
             reordered.Select(candidate => candidate.CandidateId));

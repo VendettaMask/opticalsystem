@@ -38,7 +38,7 @@ public static partial class DiffractionEngine
             // A polychromatic grid uses the system reference cone at every
             // wavelength. Separate monochromatic cones change rim samples even
             // when their PSFs share the same nominal image pitch.
-            var referenceF = WorkingFNumber(optic, field, reference, optic.RayAimingEnabled);
+            var referenceF = CumulativeGridFNumber(optic, field, reference);
             var commonPitch = longest.Micrometers * referenceF / Math.Sqrt(pupilSampling);
             var automaticStretch = Math.Sqrt(pupilSampling / 32d);
             var referenceSphere = CumulativeEnergyReferenceSphere(optic, field, reference);
@@ -248,6 +248,10 @@ public static partial class DiffractionEngine
             ExplicitCoordinateStepY = step * aspect.Y
         };
     }
+
+    private static double CumulativeGridFNumber(Optic optic, (double Hx, double Hy) field, Wavelength wave) =>
+        CombineWorkingFNumbers(WorkingFNumbers(optic, field, wave, optic.RayAimingEnabled,
+            WorkingApertureReduction.CumulativeRms, strictFullPupil: false), optic.UseExitPupilFNumber && !optic.ImageSpaceAfocal);
 
     private static PupilGridSpecification DenseMonochromaticCumulativePupil(Optic optic,
         (double Hx, double Hy) field, Wavelength wave, int sampling, double imagePitch, double scaleRms,

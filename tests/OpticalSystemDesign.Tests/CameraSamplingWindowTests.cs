@@ -29,6 +29,7 @@ public sealed class CameraSamplingWindowTests
             try
             {
                 window.Show(); Assert.True(await window.OpenExperimentFromPathAsync(path));
+                CameraImagingWindowTests.ExpandParameters(window);
                 window.GetVisualDescendants().OfType<ComboBox>().Single(c => c.Name == "camera-sampling-axis").SelectedIndex = (int)CameraSamplingAxis.Pupil;
                 await window.RunSamplingAsync();
                 var c = Assert.Single(window.SamplingReport!.Comparisons); Assert.Equal(3, c.FurtherRefinements!.Count);
@@ -63,6 +64,7 @@ public sealed class CameraSamplingWindowTests
             try
             {
                 window.Show(); Assert.True(await window.OpenExperimentFromPathAsync(path));
+                CameraImagingWindowTests.ExpandParameters(window);
                 var originalB = window.Result; var originalA = window.Comparison;
                 Assert.NotNull(window.SamplingReport);
                 var controls = window.GetVisualDescendants().OfType<Control>().ToArray();

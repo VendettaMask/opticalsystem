@@ -3,7 +3,8 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
-using OpticalSystemDesign.Core.Domain;
+using OpticalSystemDesign.Application.Formatting;
+using LensLengthUnit = OpticalSystemDesign.Application.Contracts.LensLengthUnitDto;
 
 namespace OpticalSystemDesign.App.Panels;
 
@@ -112,7 +113,7 @@ public sealed partial class ViewerPanel
             ["FieldNumber"] = ((SelectedValue(_fieldPicker) ?? -1) + 1).ToString(CultureInfo.InvariantCulture),
             ["WavelengthNumber"] = ((SelectedValue(_wavelengthPicker) ?? -1) + 1).ToString(CultureInfo.InvariantCulture),
             ["RayCount"] = Number(_rayCount.Value),
-            ["RayPattern"] = ((OpticalSystemDesign.Core.Visualization.LayoutRayPattern)_rayPatternPicker.SelectedIndex).ToString(),
+            ["RayPattern"] = ((OpticalSystemDesign.Application.Contracts.LayoutRayPatternDto)_rayPatternPicker.SelectedIndex).ToString(),
             ["ColorMode"] = _colorModePicker.SelectedIndex switch { 1 => "Wavelength", 2 => "Configuration", 3 => "WaveNumber", _ => "Field" },
             ["DeleteVignetted"] = (_deleteVignetted.IsChecked == true).ToString(),
             ["YStretch"] = Number(_yStretch.Value),

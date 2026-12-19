@@ -51,12 +51,14 @@ public sealed class AnalysisToolbarArtworkTests
             {
                 window.Show(); Tick(window);
                 var buttons = page.GetVisualDescendants().OfType<DropDownButton>().ToArray();
-                Assert.Equal(11, buttons.Length);
+                var menus = WorkbenchAnalysisCatalog.RibbonMenus
+                    .OrderBy(menu => Array.IndexOf(WorkbenchAnalysisCatalog.RibbonGroupOrder, menu.Group)).ToArray();
+                Assert.Equal(menus.Length, buttons.Length);
                 Assert.Equal(3, page.GetVisualDescendants().OfType<Border>().Count(b => b.Name == "RibbonGroupDivider"));
                 Assert.Equal(Avalonia.Controls.Primitives.ScrollBarVisibility.Hidden, page.HorizontalScrollBarVisibility);
                 for (var index = 0; index < buttons.Length; index++)
                 {
-                    var button = buttons[index]; var menu = WorkbenchAnalysisCatalog.RibbonMenus[index];
+                    var button = buttons[index]; var menu = menus[index];
                     var grid = Assert.IsType<Grid>(button.Content);
                     var icon = Assert.Single(grid.Children.OfType<AnalysisCategoryIcon>());
                     Assert.Equal(menu.IconName, icon.SemanticName);
@@ -103,7 +105,7 @@ public sealed class AnalysisToolbarArtworkTests
                     Assert.False(flyout.IsOpen);
                 }
                 // Exercise the retained command binding, independently of menu opening.
-                var mtf = Assert.IsType<MenuFlyout>(buttons[5].Flyout);
+                var mtf = Assert.IsType<MenuFlyout>(buttons[Array.FindIndex(menus, menu => menu.CommandIds.Contains("analysis-mtf"))].Flyout);
                 mtf.Items.OfType<MenuItem>().First().RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
                 Assert.Equal(new[] { "analysis-mtf" }, executed);
                 var nsc = MainWindow.BuildAnalysisMenuButton(WorkbenchAnalysisCatalog.NonSequentialRibbonMenus[0], actions);

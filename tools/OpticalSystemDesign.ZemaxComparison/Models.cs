@@ -163,7 +163,7 @@ public static class JsonFiles
             throw;
         }
     }
-    public static T Read<T>(string path) => JsonSerializer.Deserialize<T>(File.ReadAllText(path), Options)
+    public static T Read<T>(string path) => JsonSerializer.Deserialize<T>(Validation.EvidenceFiles.ReadAllText(path), Options)
         ?? throw new InvalidDataException(path);
     public static string Slug(string key) => string.Join('-', key.ToLowerInvariant().Split(
         [' ', '/', '\\', '.', ':', '<', '>', '"', '|', '?', '*'], StringSplitOptions.RemoveEmptyEntries));

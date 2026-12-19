@@ -27,7 +27,7 @@ public sealed class CameraBridgeRegressionTests
             using var app = WorkbenchApplication.Create("cooke"); var window = new CameraImagingWindow(app);
             try
             {
-                window.Show(); window.UpdateLayout();
+                window.Show(); CameraImagingWindowTests.ExpandParameters(window);
                 T Find<T>(string name) where T : Control => window.GetVisualDescendants().OfType<T>().Single(c => c.Name == "camera-" + name);
                 Find<ComboBox>("source").SelectedIndex = (int)CameraSource.Scene3D;
                 Find<ComboBox>("size").SelectedIndex = 4;

@@ -190,7 +190,7 @@ public sealed class LensScalingTests
         Assert.True(app.Documents.Redo()); Near(first.Radius * 2, app.Prescription.GetSurfaces()[1].Radius);
         var beforeUnits = app.Documents.GetSnapshot();
         settings = app.Prescription.GetLensScaleSettings();
-        app.Prescription.ScaleLens(new(1, 0, settings.Surfaces[^1].Number, LensLengthUnit.Centimeter), settings.Revision);
+        app.Prescription.ScaleLens(new(1, 0, settings.Surfaces[^1].Number, LensLengthUnitDto.Centimeter), settings.Revision);
         Near(beforeUnits.EffectiveFocalLength, app.Documents.GetSnapshot().EffectiveFocalLength);
         var row = new SurfaceEditorRow(app.Prescription.GetSurfaces()[1]);
         Near(first.Radius * 2, row.Radius);
@@ -201,7 +201,7 @@ public sealed class LensScalingTests
         try
         {
             await app.Documents.SaveAsync(path); app.Documents.NewBlank(); await app.Documents.OpenAsync(path);
-            Assert.Equal(LensLengthUnit.Centimeter, app.Prescription.GetLensScaleSettings().Unit);
+            Assert.Equal(LensLengthUnitDto.Centimeter, app.Prescription.GetLensScaleSettings().Unit);
             Near(first.Radius * 2, app.Prescription.GetSurfaces()[1].Radius);
         }
         finally { if (File.Exists(path)) File.Delete(path); }
@@ -265,11 +265,11 @@ public sealed class LensScalingTests
     }
 
     [Theory]
-    [InlineData(LensLengthUnit.Millimeter, 1)]
-    [InlineData(LensLengthUnit.Centimeter, 10)]
-    [InlineData(LensLengthUnit.Meter, 1000)]
-    [InlineData(LensLengthUnit.Inch, 25.4)]
-    public void UnitEntryAndOverflowValidationUseActualPhysicalLengths(LensLengthUnit unit, double millimeters)
+    [InlineData(LensLengthUnitDto.Millimeter, 1)]
+    [InlineData(LensLengthUnitDto.Centimeter, 10)]
+    [InlineData(LensLengthUnitDto.Meter, 1000)]
+    [InlineData(LensLengthUnitDto.Inch, 25.4)]
+    public void UnitEntryAndOverflowValidationUseActualPhysicalLengths(LensLengthUnitDto unit, double millimeters)
     {
         using var app = WorkbenchApplication.Create("cooke");
         var row = new SurfaceEditorRow(app.Prescription.GetSurfaces()[1] with { LensLengthUnit = unit });

@@ -28,6 +28,7 @@ public sealed class AboutWindowTests
         await session.Dispatch(async () =>
         {
             ThemeApplicationService.Apply(Avalonia.Application.Current!, theme);
+            using var language = UiLocalization.UseLanguage(UiLocalization.Chinese);
             DisplayTypography.Configure(new AppSettings { FontSize = fontSize });
             using var stream = AssetLoader.Open(new Uri("avares://OpticalSystemDesign.App/Assets/Author.jpg"));
             using var portrait = new Bitmap(stream);
@@ -91,7 +92,9 @@ public sealed class AboutWindowTests
             {
                 splash.Show();
                 splash.UpdateLayout();
-                Assert.Contains(splash.GetVisualDescendants().OfType<TextBlock>(), text => text.Text == $"Version {ProductVersionInfo.Current}");
+                var version = UiLocalization.Text($"Version {ProductVersionInfo.Current}");
+                Assert.Contains(ProductVersionInfo.Current, version);
+                Assert.Contains(splash.GetVisualDescendants().OfType<TextBlock>(), text => text.Text == version);
             }
             finally { splash.Close(); }
         }, CancellationToken.None);

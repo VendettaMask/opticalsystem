@@ -9,7 +9,7 @@ using OpticalSystemDesign.App;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Services;
-using OpticalSystemDesign.Core.Domain;
+using LensLengthUnit = OpticalSystemDesign.Application.Contracts.LensLengthUnitDto;
 
 namespace OpticalSystemDesign.Tests;
 

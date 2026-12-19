@@ -162,7 +162,7 @@ internal sealed class SplashWindow : Window
                 },
                 new TextBlock
                 {
-                    Text = $"Version {ProductVersionInfo.Current}",
+                    Text = UiLocalization.Text($"Version {ProductVersionInfo.Current}"),
                     FontSize = DisplayTypography.RibbonText,
                     Foreground = new SolidColorBrush(Color.FromRgb(125, 132, 142))
                 }

@@ -336,7 +336,7 @@ public sealed class SequentialExampleWorkspaceTests
         var example = SequentialExampleCatalog.Examples.Single(x => x.Name.Contains("a diffraction limited system", StringComparison.OrdinalIgnoreCase));
         using var app = WorkbenchApplication.Create();
         await app.Documents.OpenAsync(example.FilePath);
-        Assert.Equal(Core.Domain.LensLengthUnit.Meter, app.Documents.GetSnapshot().LensLengthUnit);
+        Assert.Equal(OpticalSystemDesign.Application.Contracts.LensLengthUnitDto.Meter, app.Documents.GetSnapshot().LensLengthUnit);
         var report = await app.Analyses.RunAsync(new(Guid.NewGuid(), 1, "Prescription Report", new Dictionary<string, string>()));
         Assert.Contains("because geometric calculations", report.View.ReportText);
         Assert.Contains("长度单位：m ", report.View.ReportText);

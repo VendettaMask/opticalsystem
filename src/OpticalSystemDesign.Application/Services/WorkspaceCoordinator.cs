@@ -1,5 +1,6 @@
 using System.Runtime.ExceptionServices;
 using OpticalSystemDesign.Application.Contracts;
+using OpticalSystemDesign.Application.Mapping;
 using OpticalSystemDesign.Application.Runtime;
 using OpticalSystemDesign.Core;
 using OpticalSystemDesign.Core.Capabilities;
@@ -88,7 +89,7 @@ internal sealed class WorkspaceCoordinator : IWorkspaceEventStream, IDisposable
                 optic.Fields.Count,
                 optic.Wavelengths.Count,
                 EstimateParaxial(optic.Paraxial.EstimateEntrancePupilDiameter),
-                Revision != Interlocked.Read(ref _savedRevision), optic.LensLengthUnit,
+                Revision != Interlocked.Read(ref _savedRevision), optic.LensLengthUnit.ToDto(),
                 optic.Aperture.Kind is Core.Apertures.ApertureKind.EntrancePupilDiameter or Core.Apertures.ApertureKind.FloatByStopSize)
             {
                 NonSequential = new(scene.Name, scene.Objects.Count, scene.Wavelengths.Count, scene.ZemaxSource is not null)

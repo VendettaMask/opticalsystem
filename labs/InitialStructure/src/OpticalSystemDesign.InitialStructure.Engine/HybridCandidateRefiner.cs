@@ -90,8 +90,10 @@ internal sealed class HybridCandidateRefiner
         var parameterization = new CandidateParameterization(specification, parent);
         var dimension = parameterization.Dimension;
         var requestedPopulationSize = Math.Clamp(dimension + 2, 4, 12);
-        var populationSize = Math.Min(requestedPopulationSize, evaluationBudget);
-        if (populationSize < 4)
+        // Reserve the independent validation before allocating scores. A parent
+        // and two probes still give a valid bounded search without a DE round.
+        var populationSize = Math.Min(requestedPopulationSize, evaluationBudget - 1);
+        if (evaluationBudget < MinimumFamilyBudget)
         {
             return new FamilyRefinementResult(null, null, 0);
         }
@@ -109,7 +111,7 @@ internal sealed class HybridCandidateRefiner
             rayDensity: 4, cancellationToken);
         var evaluations = 1;
 
-        for (var index = 1; index < populationSize && CanSpendSearch(1); index++)
+        for (var index = 1; index < populationSize; index++)
         {
             population[index] = Jitter(parentVector, ref random);
             scores[index] = CandidateObjective.Evaluate(
@@ -121,22 +123,16 @@ internal sealed class HybridCandidateRefiner
             evaluations++;
         }
 
-        var initializedCount = population.Count(vector => vector is not null);
-        if (initializedCount < 4)
-        {
-            return new FamilyRefinementResult(null, null, evaluations);
-        }
-
         var usedDifferentialEvolution = false;
-        while (CanSpendSearch(initializedCount))
+        while (populationSize >= 4 && CanSpendSearch(populationSize))
         {
             cancellationToken.ThrowIfCancellationRequested();
             var nextPopulation = population.Select(vector => (double[])vector.Clone()).ToArray();
             var nextScores = (double[])scores.Clone();
-            for (var targetIndex = 0; targetIndex < initializedCount; targetIndex++)
+            for (var targetIndex = 0; targetIndex < populationSize; targetIndex++)
             {
                 var indices = SelectDistinctIndices(
-                    initializedCount,
+                    populationSize,
                     targetIndex,
                     ref random);
                 var forcedDimension = random.NextInt32(dimension);

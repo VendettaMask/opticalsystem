@@ -8,7 +8,7 @@ internal static partial class UiLocalization
     private static bool TryTranslateCameraStatus(string source, string language, out string result)
     {
         foreach (var prefix in CameraStatusPrefixes)
-            if (source.StartsWith(prefix, StringComparison.Ordinal))
+            if (source.Length > prefix.Length && source.StartsWith(prefix, StringComparison.Ordinal))
             {
                 result = Text(prefix, language) + Text(source[prefix.Length..], language);
                 return true;

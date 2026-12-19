@@ -10,7 +10,8 @@ using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.ViewModels;
 using OpticalSystemDesign.Application.Contracts;
-using OpticalSystemDesign.Core.Domain;
+using OpticalSystemDesign.Application.Formatting;
+using LensLengthUnit = OpticalSystemDesign.Application.Contracts.LensLengthUnitDto;
 
 namespace OpticalSystemDesign.App.Panels;
 

@@ -120,7 +120,7 @@ public sealed class CoordinateBreakPanelTests
             {
                 await File.WriteAllTextAsync(source, "MODE SEQ\nUNIT CM\nENPD 1\nSURF 0\nDISZ INFINITY\nSURF 1\nTYPE COORDBRK\nPARM 1 1\nDISZ 1\nSURF 2\n");
                 await app.Documents.OpenAsync(source);
-                app.Prescription.ScaleLens(new(1, 0, 2, LensLengthUnit.Centimeter), app.Events.Revision);
+                app.Prescription.ScaleLens(new(1, 0, 2, LensLengthUnitDto.Centimeter), app.Events.Revision);
                 await app.Documents.SaveAsync(project);
                 using var panel = new LensEditorPanel(app.Prescription, app.Events, new SurfaceSelectionService());
                 var window = new Window { Width = 1200, Height = 900, Content = panel };

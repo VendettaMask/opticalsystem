@@ -532,7 +532,7 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         for (var index = 0; index < _parameterColumns.Length; index++)
         {
             var label = row?.ParameterLabel(index) ?? $"参数 {index + 1}";
-            _parameterColumns[index].Header = string.IsNullOrWhiteSpace(label) ? "—" : label;
+            _parameterColumns[index].Header = string.IsNullOrWhiteSpace(label) ? "—" : UiLocalization.Text(label);
             _parameterColumns[index].IsVisible = row is null ? index < 7
                 : !string.IsNullOrWhiteSpace(label) && (row.IsParameterEditable(index)
                     || !label.Equals("Unused", StringComparison.OrdinalIgnoreCase));

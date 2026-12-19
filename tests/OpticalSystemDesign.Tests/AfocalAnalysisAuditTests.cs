@@ -23,8 +23,6 @@ namespace OpticalSystemDesign.Tests;
 public sealed class AfocalAnalysisAuditTests
 {
     [Theory]
-    [InlineData("Geometric Image Analysis", false)]
-    [InlineData("Geometric Image Analysis", true)]
     [InlineData("Geometric Bitmap Image Analysis", false)]
     [InlineData("Geometric Bitmap Image Analysis", true)]
     [InlineData("Partially Coherent Image Analysis", false)]
@@ -39,6 +37,23 @@ public sealed class AfocalAnalysisAuditTests
         Assert.Equal(ImageSimulationEngine.AfocalImageReason, result.OutcomeReason);
         Assert.Equal("AfocalAngularImageMappingNotImplemented", result.Values[FocalImageDomain.ResultKey]);
         Assert.Empty(result.PlotSeries);
+    }
+
+    [Fact]
+    public void GeometricImageTracesTheFiniteSurfaceInAnAfocalSystem()
+    {
+        foreach (var illumination in new[] { false, true })
+        {
+            var result = new WorkbenchRuntime(Riflescope()).BuildAnalysisData("Geometric Image Analysis",
+                new Dictionary<string, string> { ["RelativeIllumination"] = illumination.ToString() });
+            Assert.Equal(Outcome.Success, result.Outcome);
+            Assert.NotEmpty(result.PlotSeries);
+            Assert.All(result.PlotSeries.SelectMany(series => series.Points), point =>
+            {
+                Assert.True(double.IsFinite(point.X));
+                Assert.True(double.IsFinite(point.Y));
+            });
+        }
     }
 
     [Fact]

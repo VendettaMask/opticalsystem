@@ -115,15 +115,22 @@ public sealed class UniformDiagramExportTests
                 var scene = panel.GetVisualDescendants().OfType<OpticSceneControl>().Single();
                 Assert.NotNull(scene.Scene);
                 var sheet = Assert.Single(panel.GetVisualDescendants().OfType<UniformDiagramPage>());
-                var original = Geometry(sheet);
                 var axes = scene.OrientationAxesForRendering();
                 foreach (var size in new[] { (420, 420), (1000, 800), (1600, 1100) })
                 {
                     window.Width = size.Item1; window.Height = size.Item2;
                     await Settle(window);
+                    var original = Geometry(sheet);
                     using var image = panel.CaptureViewerImage();
                     Assert.Equal(new PixelSize(1920, 1080), image.PixelSize);
-                    Assert.Equal(new Size(1200, 900), sheet.Bounds.Size);
+                    if (dimension == SceneDimension.TwoDimensional)
+                    {
+                        Assert.True(sheet.FitsDrawingToViewport);
+                        var frame = panel.GetVisualDescendants().OfType<AnalysisImageFrame>().Single();
+                        Assert.Equal((double)size.Item1 / size.Item2, (sheet.Bounds.Width + 2 * frame.DrawingInset)
+                            / (sheet.Bounds.Height + 2 * frame.DrawingInset), 6);
+                    }
+                    else Assert.Equal(new Size(1200, 900), sheet.Bounds.Size);
                     Assert.Equal(original, Geometry(sheet));
                     Assert.Equal(axes, scene.OrientationAxesForRendering());
                     ExportImageAssertions.HasCompleteBorder(image);

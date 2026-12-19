@@ -46,7 +46,7 @@ public sealed class FieldCurvaturePlotAlignmentTests
             };
             var root = Assert.IsAssignableFrom<Control>(typeof(AnalysisPanel)
                 .GetMethod("BuildPanePlot", BindingFlags.Static | BindingFlags.NonPublic)!
-                .Invoke(null, [panes, 2, false, true]));
+                .Invoke(null, [panes, 2, false, true, false]));
             var window = new Window { Content = root };
             try
             {
@@ -58,7 +58,7 @@ public sealed class FieldCurvaturePlotAlignmentTests
                     var plots = root.GetVisualDescendants().OfType<AnalysisPlotControl>().ToArray();
                     AssertAligned(plots, root);
                     Assert.All(plots, plot => Assert.Same(series, Assert.Single(plot.Series)));
-                    Assert.Equal(title, Assert.Single(root.GetVisualDescendants().OfType<TextBlock>(),
+                    Assert.Equal(UiLocalization.Text(title), Assert.Single(root.GetVisualDescendants().OfType<TextBlock>(),
                         text => !string.IsNullOrWhiteSpace(text.Text)).Text);
                     var height = PlotBounds(plots[0], root).Height;
                     if (previousHeight.HasValue) Assert.NotEqual(previousHeight.Value, height);

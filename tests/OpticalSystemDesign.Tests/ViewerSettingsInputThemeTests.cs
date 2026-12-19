@@ -74,6 +74,7 @@ public sealed class ViewerSettingsInputThemeTests
                     var editors = numbers.Cast<Control>().Concat(pickers).ToArray();
                     var form = Assert.IsAssignableFrom<Grid>(editors[0].Parent);
                     Assert.Equal(22, form.Children.Count);
+                    Assert.Equal(7, form.ColumnDefinitions.Count);
                     // Six compact rows now use 32 DIP controls rather than the former 30 DIP height.
                     Assert.True(form.Bounds.Height <= 224);
                     Assert.All(editors, editor =>
@@ -117,12 +118,16 @@ public sealed class ViewerSettingsInputThemeTests
                 AvaloniaHeadlessPlatform.ForceRenderTimerTick();
                 window.UpdateLayout();
                 var narrowForm = Assert.IsAssignableFrom<Grid>(numbers[0].Parent);
-                // Resizing the viewport preserves the original drawing sheet.
-                // Constrain the actual form to exercise its compact input layout.
+                // The 2D screen follows its viewport aspect, including the theme frame.
+                // Its settings form still uses native control sizes.
                 var sheet = viewer.GetVisualDescendants().OfType<UniformDiagramPage>().Single();
+                var viewport = viewer.GetVisualDescendants().OfType<ResponsiveAnalysisPlotHost>().Single();
+                var frame = viewport.GetVisualDescendants().OfType<AnalysisImageFrame>().Single();
                 Assert.Equal(UniformDiagramPage.SheetWidth, sheet.Bounds.Width);
-                Assert.Equal(UniformDiagramPage.SheetHeight, sheet.Bounds.Height);
-                Assert.Equal(7, narrowForm.ColumnDefinitions.Count);
+                Assert.True(sheet.FitsDrawingToViewport);
+                Assert.Equal(window.Width / window.Height,
+                    (sheet.Bounds.Width + 2 * frame.DrawingInset) / (sheet.Bounds.Height + 2 * frame.DrawingInset), 6);
+                Assert.Equal(3, narrowForm.ColumnDefinitions.Count);
                 narrowForm.Width = 280;
                 window.UpdateLayout();
                 AvaloniaHeadlessPlatform.ForceRenderTimerTick();

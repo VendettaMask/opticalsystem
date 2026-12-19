@@ -94,7 +94,12 @@ public sealed class AfocalCentroidEnergyPointwiseTests(ITestOutputHelper output)
         var settings = new Dictionary<string, string>(request.WorkbenchSettings) { ["UseNativeAfocalReferenceRay"] = "False" };
         var physical = runtime.BuildAnalysisData("Encircled Energy", settings);
         Assert.Equal("PhysicalCoordinates", physical.Values["ReferenceConvention"]);
-        Assert.Equal("ClosedCumulative", physical.Values["ZeroRadiusPlotConvention"]);
+        // The angular reference and native plot sampling are independent settings.
+        Assert.Equal("OpenBoundary", physical.Values["ZeroRadiusPlotConvention"]);
+        var cumulative = runtime.BuildAnalysisData("Encircled Energy",
+            new Dictionary<string, string>(settings) { ["ZemaxCompatibleOutput"] = "False" });
+        Assert.Equal("PhysicalCoordinates", cumulative.Values["ReferenceConvention"]);
+        Assert.Equal("ClosedCumulative", cumulative.Values["ZeroRadiusPlotConvention"]);
         var direct = new EncircledEnergyAnalysis(optic, 32, "uniform", 401, request.Wavelength, "centroid",
             double.Parse(settings["MaximumDistanceMicrometers"], CultureInfo.InvariantCulture), false)
         { ZemaxCompatibleOutput = true }.GenerateData();

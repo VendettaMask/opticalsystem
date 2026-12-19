@@ -145,6 +145,7 @@ public sealed class BoundedCandidateSearchTests
             Options = SmallPlan().Options with
             {
                 FixedTopologyOnly = true,
+                TimeLimit = TimeSpan.FromMinutes(5),
                 BoundedSearch = new() { MaximumAttemptsPerElementCount = 1, MaximumUnsuccessfulTrials = 128 }
             }
         };

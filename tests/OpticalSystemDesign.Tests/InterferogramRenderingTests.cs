@@ -41,6 +41,8 @@ public sealed class InterferogramRenderingTests
         await session.Dispatch(async () =>
         {
             ThemeApplicationService.Apply(Avalonia.Application.Current!, theme);
+            using var language = UiLocalization.UseLanguage(UiLocalization.Chinese);
+            ImageExportResolution.Configure(new() { DiagramAspectRatio = DiagramSheetLayout.Standard });
             var tabs = (TabControl)typeof(AnalysisPanel).GetMethod("BuildResultContent", BindingFlags.Static | BindingFlags.NonPublic)!
                 .Invoke(null, [view, document, time, null])!;
             var tab = (TabItem)((object[])tabs.ItemsSource!)[0];

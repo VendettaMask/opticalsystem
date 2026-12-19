@@ -133,7 +133,11 @@ internal sealed class LocalUiCatalog
             var valid = true;
             for (var index = 0; index < indices.Length; index++)
             {
-                var value = match.Groups[index + 1].Value;
+                // Empty arguments are valid, but an absent capture must never
+                // clear an optical result in a translated report.
+                var group = match.Groups[index + 1];
+                if (!group.Success) { valid = false; break; }
+                var value = group.Value;
                 if (values.TryGetValue(indices[index], out var previous) && previous != value) { valid = false; break; }
                 values[indices[index]] = value;
             }

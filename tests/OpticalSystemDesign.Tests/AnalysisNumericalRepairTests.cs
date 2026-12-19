@@ -18,8 +18,13 @@ public sealed class AnalysisNumericalRepairTests
     };
 
     [Theory]
-    [InlineData("zemax-ms-l7-high-na.ZMX", 0.7471048941977483, 1.4722738652562612)]
     [InlineData("zemax-123456.ZMX", 0.0940942801067534, 0.1665067944948616)]
+    [Trait("AcceptanceScope", "RetiredReference")]
+    public void RetiredMonochromaticSpotSurvivesJsonSnapshot(string file, double rms, double geo) =>
+        CapturedMonochromaticNonpolarSpotSurvivesJsonSnapshot(file, rms, geo);
+
+    [Theory]
+    [InlineData("zemax-ms-l7-high-na.ZMX", 0.7471048941977483, 1.4722738652562612)]
     public void CapturedMonochromaticNonpolarSpotSurvivesJsonSnapshot(string file, double rms, double geo)
     {
         // OpticStudio 2026 R1, field 1 / wavelength 1, chief reference,

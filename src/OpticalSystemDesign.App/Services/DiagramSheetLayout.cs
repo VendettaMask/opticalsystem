@@ -4,6 +4,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using Avalonia.Threading;
 
 namespace OpticalSystemDesign.App.Services;
 
@@ -22,13 +23,30 @@ public static class DiagramSheetLayout
 
     internal static void BindViewportScale(Control control, Action<bool> apply)
     {
+        // The preference is global, but a preview belongs to its own UI thread.
+        // A queued notification must not update a view after it is detached.
+        var dispatcher = Dispatcher.UIThread;
+        var attached = false;
+        void OnScaleChanged(bool fit)
+        {
+            if (control.CheckAccess()) apply(fit);
+            else dispatcher.Post(() =>
+            {
+                if (attached) apply(FitToWindow);
+            });
+        }
         apply(FitToWindow);
         control.AttachedToVisualTree += (_, _) =>
         {
-            ViewportScaleChanged += apply;
+            attached = true;
+            ViewportScaleChanged += OnScaleChanged;
             apply(FitToWindow);
         };
-        control.DetachedFromVisualTree += (_, _) => ViewportScaleChanged -= apply;
+        control.DetachedFromVisualTree += (_, _) =>
+        {
+            attached = false;
+            ViewportScaleChanged -= OnScaleChanged;
+        };
     }
 
     internal static ScrollViewer CreateBitmapViewport(Image image, Control? content = null)

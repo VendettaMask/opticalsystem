@@ -11,6 +11,7 @@ using Avalonia.VisualTree;
 using OpticalSystemDesign.App;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
+using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core.FileIO;
@@ -110,10 +111,19 @@ public sealed class NonSequentialExampleTests
     public async Task NonSequentialFileRibbonOpensNativeScenesAndSourceObjectTables(
         string theme, string language, double scaling, bool sourceView)
     {
+        // The second birefringence example is now natively traceable. Exercise
+        // source editing with a real import that still requires the source table.
+        var example = sourceView
+            ? NonSequentialExampleCatalog.Examples.First(e =>
+                ZemaxNonSequentialReader.Read(e.FilePath) is { CanApply: false, CanOpenSource: true })
+            : NonSequentialExampleCatalog.Examples[0];
+        var expected = ZemaxNonSequentialReader.Read(example.FilePath);
+        var group = NonSequentialExampleCatalog.Groups.Single(g => g.Name == example.Category);
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
         await session.Dispatch(async () =>
         {
             using var files = new TemporaryFiles();
+            var previousLanguage = UiLocalization.CurrentLanguage;
             using var application = WorkbenchApplication.Create();
             application.NonSequential.AddObject(NonSequentialObjectKind.SourceRay);
             var settings = new AppSettings
@@ -140,15 +150,15 @@ public sealed class NonSequentialExampleTests
                 var flyout = Assert.IsType<MenuFlyout>(button.Flyout);
                 Assert.Equal(16, flyout.Items.Count);
                 flyout.ShowAt(button); Tick(window);
-                var category = flyout.Items.Cast<MenuItem>().First();
+                var category = flyout.Items.Cast<MenuItem>().Single(c =>
+                    Equals(c.Header, UiLocalization.Text(group.DisplayName)));
                 category.IsSubMenuOpen = true; Tick(window);
-                var index = sourceView ? 1 : 0;
-                var item = category.Items.Cast<MenuItem>().ElementAt(index);
-                var example = NonSequentialExampleCatalog.Examples[index];
+                var item = category.Items.Cast<MenuItem>().Single(i =>
+                    AutomationProperties.GetAutomationId(i) == "ribbon-" + example.ActionId);
                 var categoryRoot = TopLevel.GetTopLevel(category)!;
                 var exampleRoot = TopLevel.GetTopLevel(item)!;
                 categoryRoot.SetRenderScaling(scaling); exampleRoot.SetRenderScaling(scaling); Tick(window);
-                Assert.Equal(UiLocalization.Text(NonSequentialExampleCatalog.Groups.First().DisplayName), category.Header);
+                Assert.Equal(UiLocalization.Text(group.DisplayName), category.Header);
                 item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
                 flyout.Hide();
                 Assert.Equal(OpticalWorkbenchMode.NonSequential, application.Modes.CurrentMode);
@@ -157,9 +167,10 @@ public sealed class NonSequentialExampleTests
                 var scene = application.NonSequential.GetDocument();
                 if (sourceView)
                 {
-                    Assert.Equal(4, scene.ZemaxSource!.Design.Objects.Count);
+                    Assert.Equal(expected.SourceSha256, scene.ZemaxSource!.Sha256, ignoreCase: true);
+                    Assert.Equal(expected.Objects.Count, scene.ZemaxSource.Design.Objects.Count);
                     var table = Assert.Single(window.GetVisualDescendants().OfType<DataGrid>(), g => g.Name == "nsc-source-objects");
-                    Assert.Equal(4, table.ItemsSource.Cast<object>().Count());
+                    Assert.Equal(expected.Objects.Count, table.ItemsSource.Cast<object>().Count());
                     var column = window.GetVisualDescendants().OfType<ComboBox>().Single(c => c.Name == "nsc-source-column");
                     Assert.NotNull(column.SelectedItem);
                     var value = window.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-source-value");
@@ -178,7 +189,13 @@ public sealed class NonSequentialExampleTests
                 Assert.True(application.Documents.Undo());
                 Assert.Equal(originalScene, application.NonSequential.GetDesignSceneIdentity());
             }
-            finally { foreach (var child in window.OwnedWindows.ToArray()) child.Close(); window.Close(); }
+            finally
+            {
+                foreach (var child in window.OwnedWindows.ToArray()) child.Close();
+                window.Close();
+                ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+                UiLocalization.Apply(previousLanguage);
+            }
         }, CancellationToken.None);
     }
 

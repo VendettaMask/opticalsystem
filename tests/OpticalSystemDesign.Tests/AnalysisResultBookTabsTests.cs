@@ -89,7 +89,7 @@ public sealed class AnalysisResultBookTabsTests
                 window.KeyRelease(Key.Right, RawInputModifiers.None, PhysicalKey.ArrowRight, null); Settle(window);
                 Assert.Equal(1, tabs.SelectedIndex); Assert.NotNull(data.Content);
                 tabs.SelectedIndex = 2; Settle(window);
-                Assert.Equal(result.View.ReportText, Assert.IsType<TextBox>(report.Content).Text);
+                Assert.Equal(UiLocalization.AnalysisReport(result.View.ReportText), Assert.IsType<TextBox>(report.Content).Text);
                 tabs.SelectedIndex = 0; Settle(window);
                 Assert.Same(sheet, host.Child);
                 if (toggle is not null) { Assert.False(toggle.IsChecked); toggle.IsChecked = true; Settle(window); }

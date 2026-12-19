@@ -1,5 +1,6 @@
 using System.Text.Json;
 using OpticalSystemDesign.Application.Contracts;
+using OpticalSystemDesign.Application.Mapping;
 using OpticalSystemDesign.Application.Runtime;
 using OpticalSystemDesign.Core;
 using OpticalSystemDesign.Core.Analysis;
@@ -58,7 +59,7 @@ internal sealed partial class PrescriptionService : WorkbenchServiceBase, IPresc
                 RadiusSolve = Runtime.GetRadiusSolve(surface.Number),
                 ThicknessSolve = Runtime.GetThicknessSolve(surface.Number),
                 SemiDiameterSolve = Runtime.GetSemiDiameterSolve(surface.Number),
-                LensLengthUnit = Runtime.CurrentOptic.LensLengthUnit
+                LensLengthUnit = Runtime.CurrentOptic.LensLengthUnit.ToDto()
             }).ToArray();
         }
     }
@@ -95,7 +96,7 @@ internal sealed partial class PrescriptionService : WorkbenchServiceBase, IPresc
                 first,
                 second,
                 optic.ImageSpaceAfocal,
-                optic.LensLengthUnit);
+                optic.LensLengthUnit.ToDto());
         }
     }
 

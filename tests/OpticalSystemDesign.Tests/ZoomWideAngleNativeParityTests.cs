@@ -141,19 +141,23 @@ public sealed class ZoomWideAngleNativeParityTests
     [Theory]
     [InlineData("wide-angle-lens-200-degree-field")]
     [InlineData("wide-angle-lens-210-degree-field")]
-    public void TransverseFtanReferenceReportsUnavailableWithoutFoldingTheField(string slug)
+    public void TransverseFtanStopsBeforeThePoleAndRejectsFullRangeCalibration(string slug)
     {
         using var archive = OpenReference();
         var optic = new ZemaxZmxImporter().ImportConfigurationSet(Read(archive, $"run/sources/{slug}.zmx")).Configurations[0];
         var options = new JsonSerializerOptions { NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals };
         var before = JsonSerializer.Serialize(optic.ToSnapshot(), options);
-        foreach (var type in new[] { "F-Tan(Theta)", "Calibrated F-Tan(Theta)" })
-        {
-            var error = Assert.Throws<OpticalSystemDesign.Core.Analysis.AnalysisDataUnavailableException>(() =>
-                new OpticalSystemDesign.Core.Analysis.FieldCurvatureAndDistortionAnalysis(optic, distortionType: type).GenerateData());
-            Assert.Contains("select F-Theta", error.Reason);
-            Assert.Equal(before, JsonSerializer.Serialize(optic.ToSnapshot(), options));
-        }
+        var result = new OpticalSystemDesign.Core.Analysis.FieldCurvatureAndDistortionAnalysis(optic,
+            distortionType: "F-Tan(Theta)").GenerateData();
+        var series = result.PlotPanes!.SelectMany(pane => pane.Series).ToArray();
+        Assert.NotEmpty(series);
+        Assert.All(series, curve => Assert.Equal(89, curve.Points[^1].Y));
+        Assert.Equal(optic.Fields.Max(f => double.Hypot(f.X, f.Y)), result.Values["Distortion.DefinedMaximumFieldDegrees"]);
+        var error = Assert.Throws<OpticalSystemDesign.Core.Analysis.AnalysisDataUnavailableException>(() =>
+            new OpticalSystemDesign.Core.Analysis.FieldCurvatureAndDistortionAnalysis(optic,
+                distortionType: "Calibrated F-Tan(Theta)").GenerateData());
+        Assert.Contains("select F-Theta", error.Reason);
+        Assert.Equal(before, JsonSerializer.Serialize(optic.ToSnapshot(), options));
     }
 
     private static void Compare(double actual, double expected, double absolute)

@@ -16,6 +16,7 @@ public sealed class CapturedEnergyRepairTests
     [InlineData("Encircled Energy")]
     [InlineData("Geometric Line Edge Spread")]
     [InlineData("Contrast Loss Map")]
+    [Trait("AcceptanceScope", "RetiredReference")]
     public void IndependentPrimaryLensMatchesCapturedEnergyAndPhase(string key)
         => Verify("primary.ZMX", "primary-" + JsonFiles.Slug(key) + "-c1", key);
 

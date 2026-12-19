@@ -298,6 +298,7 @@ public sealed class LayeringArchitectureTests
         var engineeringOrThemeFiles = new HashSet<string>(StringComparer.Ordinal)
         {
             "Controls/AnalysisPlotControl.cs",
+            "Controls/AnalysisPlotControl.PixelImages.cs",
             "Controls/LinearRoiImageView.cs",
             "Controls/DielectricGlassMaterial.cs",
             "Controls/FoucaultPlotControl.cs",
@@ -305,10 +306,20 @@ public sealed class LayeringArchitectureTests
             "Controls/LocalIcon.cs",
             "Controls/OpticSceneControl.cs",
             "Controls/OpticSceneControl.SurfaceDrawing.cs",
+            "Controls/OpticSceneControl.Handles.cs",
+            "Controls/OpticSceneControl.Mesh.cs",
+            "Controls/SceneMeshDrawOperation.cs",
+            "Controls/PolarizationInputControl.cs",
+            "Controls/RaySourcePlot.cs",
             "Controls/SeidelDiagramControl.cs",
             "Controls/SpectralColorMap.cs",
             "Controls/WavefrontSurfaceControl.cs",
             "Laboratories/AssemblyReticleView.cs",
+            "Laboratories/GratingPlot.cs",
+            "Laboratories/NanoDrawing.cs",
+            "Laboratories/NanoViewport.cs",
+            "Laboratories/StrayLightPlot.cs",
+            "Laboratories/StrayLightPlot.Picking.cs",
             "Laboratories/CoatingDesign/CoatingStackGeometryPlot.cs",
             "Laboratories/CoatingDesign/MainWindow.Geometry.cs",
             "Laboratories/CoatingDesign/SpectrumPlot.cs",
@@ -327,7 +338,7 @@ public sealed class LayeringArchitectureTests
             "Manufacturing/"
         };
         var directColorPattern = new System.Text.RegularExpressions.Regex(
-            @"\bColor\.From(?:Rgb|Argb)\s*\(|\bBrushes\.(?!Transparent\b)|\bColors\.(?!Transparent\b)",
+            @"\bColor\.From(?:Rgb|Argb)\s*\(|\bBrushes\.(?!Transparent\b)|(?:\bAvalonia\.Media\.|(?<![.\w]))Colors\.(?!Transparent\b)",
             System.Text.RegularExpressions.RegexOptions.Compiled);
         var violations = EvidenceFiles.EnumerateFiles(appRoot, "*.cs", SearchOption.AllDirectories)
             .Select(path => (Path: path, RelativePath: Path.GetRelativePath(appRoot, path).Replace('\\', '/')))

@@ -183,7 +183,7 @@ internal sealed partial class StrayLightWindow
             if (view.Bounds.Width <= 0) return;
             var required = items.Sum(item => new FormattedText(item.Header?.ToString() ?? "",
                 System.Globalization.CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
-                new Typeface(item.FontFamily, item.FontStyle, FontWeight.SemiBold), item.FontSize, Brushes.Black).Width
+            new Typeface(item.FontFamily, item.FontStyle, FontWeight.SemiBold), item.FontSize, Brushes.Transparent).Width
                 + item.Padding.Left + item.Padding.Right + 4);
             selector.IsVisible = view.Bounds.Width < required;
             if (headers != null) headers.IsVisible = !selector.IsVisible;
@@ -401,7 +401,7 @@ internal sealed partial class StrayLightWindow
     private void FitDimensions()
     {
         var size = new FormattedText(_dimensionDetails, System.Globalization.CultureInfo.CurrentCulture,
-            FlowDirection.LeftToRight, new Typeface(_dimensions.FontFamily), _dimensions.FontSize, Brushes.Black);
+            FlowDirection.LeftToRight, new Typeface(_dimensions.FontFamily), _dimensions.FontSize, Brushes.Transparent);
         _dimensions.Text = size.Width <= _dimensions.Bounds.Width ? _dimensionDetails : _direction;
     }
 

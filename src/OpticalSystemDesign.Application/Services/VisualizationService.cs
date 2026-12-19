@@ -1,5 +1,6 @@
 using System.Text.Json;
 using OpticalSystemDesign.Application.Contracts;
+using OpticalSystemDesign.Application.Mapping;
 using OpticalSystemDesign.Application.Runtime;
 using OpticalSystemDesign.Core;
 using OpticalSystemDesign.Core.Analysis;
@@ -80,7 +81,7 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
                     new VisualizationSelectorOptionDto(
                         index,
                         $"{wavelength.Label}  {wavelength.Nanometers:0.####} nm")).ToArray(),
-                navigation.Count, navigation.ActiveIndex, optic.LensLengthUnit);
+                navigation.Count, navigation.ActiveIndex, optic.LensLengthUnit.ToDto());
         }
     }
 
@@ -111,6 +112,7 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
             sourceRevision = Workspace.Revision;
             summary = Workspace.GetDocumentSnapshot();
             nonSequentialSnapshot = _modes?.CurrentMode == OpticalWorkbenchMode.NonSequential
+                || request.TraceMixedSystem && Runtime.CurrentNonSequentialDocument.ZemaxSource is not null
                 ? Runtime.CurrentNonSequentialDocument.Clone()
                 : null;
             snapshot = Optic.FromSnapshot((nonSequentialSnapshot is null
@@ -281,7 +283,7 @@ internal sealed class VisualizationService : WorkbenchServiceBase, IVisualizatio
             request.UpperPupil,
             request.DeleteVignetted,
             request.MarginalAndChiefOnly,
-            request.RayPattern);
+            request.RayPattern.ToCore());
         if (request.Dimension == SceneDimension.TwoDimensional)
         {
             var scene = builder.Build(options: options);

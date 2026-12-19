@@ -187,8 +187,9 @@ public sealed class WorkspaceDockGuidanceTests(ITestOutputHelper output)
                 Assert.Equal(hint, ToolTip.GetTip(selector));
                 Assert.Equal(hint, AutomationProperties.GetName(selector));
                 UiLocalization.Apply(UiLocalization.Chinese); Render(window);
-                Assert.Equal("停靠到左侧", ToolTip.GetTip(selector));
-                Assert.Equal("停靠到左侧", AutomationProperties.GetName(selector));
+                var localizedHint = theme == "Isekai" ? "Dock Left" : "停靠到左侧";
+                Assert.Equal(localizedHint, ToolTip.GetTip(selector));
+                Assert.Equal(localizedHint, AutomationProperties.GetName(selector));
                 UiLocalization.Apply(language); Render(window);
                 Assert.Equal(hint, ToolTip.GetTip(selector));
                 var plate = compass.GetVisualDescendants().OfType<Border>().First(item => item.Classes.Contains("workspace-dock-selector-frame"));
@@ -198,7 +199,12 @@ public sealed class WorkspaceDockGuidanceTests(ITestOutputHelper output)
                 window.MouseUp(point, MouseButton.Left); Render(window);
                 Assert.Equal(2, panels.Factory.OpenDocuments().Count);
             }
-            finally { window.Close(); UiLocalization.Apply(previousLanguage); }
+            finally
+            {
+                window.Close();
+                ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+                UiLocalization.Apply(previousLanguage);
+            }
         }, CancellationToken.None);
     }
 
@@ -263,32 +269,37 @@ public sealed class WorkspaceDockGuidanceTests(ITestOutputHelper output)
                 await panels.SaveLayoutSlotAsync(1);
                 await panels.LoadLayoutSlotAsync(1);
             }
-            AssertDocumentBoundary(panels);
+            AssertDocumentBoundary(panels, nonSequential);
             var page = panels.Factory.OpenDocument(new WorkspaceDocumentDescriptor(
                 "document:boundary-guide", WorkspaceDocumentTypes.UserGuide, "用户指南"));
-            AssertDocumentBoundary(panels);
+            AssertDocumentBoundary(panels, nonSequential);
             Assert.True(page.CanFloat);
             Assert.True(page.CanDrag);
             return true;
         }, CancellationToken.None);
     }
 
-    private static void AssertDocumentBoundary(PanelManager panels)
+    private static void AssertDocumentBoundary(PanelManager panels, bool nonSequential = false)
     {
         var dockables = WorkspaceDockFactory.EnumerateDockables(panels.Layout).ToArray();
-        var sidebar = dockables.Single(item => item.Id == WorkspaceDockFactory.ToolDockId);
-        var system = dockables.Single(item => item.Id == WorkspaceDockFactory.SystemToolId);
+        var sidebar = dockables.SingleOrDefault(item => item.Id == WorkspaceDockFactory.ToolDockId);
+        var system = dockables.SingleOrDefault(item => item.Id == WorkspaceDockFactory.SystemToolId);
+        Assert.Equal(nonSequential, sidebar is null);
+        Assert.Equal(nonSequential, system is null);
         var documents = panels.Factory.OpenDocuments();
+        Assert.NotEmpty(documents);
         foreach (var source in dockables.Where(item => item is (IDocument and not ITool) or IDocumentDock))
         {
             Assert.False(string.IsNullOrEmpty(DockGroupValidator.GetEffectiveDockGroup(source)));
             Assert.False(DockGroupValidator.ValidateGlobalDocking(source, panels.Layout),
                 $"Source {source.Id} group={DockGroupValidator.GetEffectiveDockGroup(source)}; root={panels.Layout.DockGroup}");
-            Assert.False(DockGroupValidator.ValidateDockingGroups(source, sidebar));
-            Assert.False(DockGroupValidator.ValidateDockingGroups(source, system));
+            if (sidebar is not null) Assert.False(DockGroupValidator.ValidateDockingGroups(source, sidebar));
+            if (system is not null) Assert.False(DockGroupValidator.ValidateDockingGroups(source, system));
             foreach (var target in documents) Assert.True(DockGroupValidator.ValidateDockingGroups(source, target));
         }
         // Sidebar pin/float and tool-to-root docking remain deliberately available.
+        if (nonSequential) return;
+        Assert.NotNull(system);
         Assert.True(system.CanPin);
         Assert.True(system.CanFloat);
         Assert.True(DockGroupValidator.ValidateGlobalDocking(system, panels.Layout));

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-23",
+  "updated": "2026-12-19",
   "decision": "User confirmed that current numerical acceptance uses the 95 menu example lenses. Out-of-scope historical lens comparisons are retired, never reported as passes. Generic physics, import, persistence and export guards remain active.",
   "currentCorpus": {
     "index": "src/OpticalSystemDesign.App/Assets/SequentialExamples/index.json",
@@ -68,6 +68,40 @@
         {
           "archive": "tests/OpticalSystemDesign.Tests/Fixtures/fft-cumulative-polychromatic128-zemax-2026-r1.zip",
           "entry": "0852-poly128/source.zmx"
+        },
+        {
+          "archive": "tests/OpticalSystemDesign.Tests/Fixtures/fft-cumulative-poly128-boundary-zemax-2026-r1.zip",
+          "entry": "0852-poly128/source.zmx"
+        }
+      ]
+    },
+    {
+      "sha256": "24e4ed54721ba2e3320702f3fa488fe2ff96e50aeb298dc41b424d09ac3d22f6",
+      "reason": "Retired 123456 source, identical to archived 0852-poly128 except for the WAVM weights isolating wavelength 1.",
+      "captures": [
+        {
+          "archive": "tests/OpticalSystemDesign.Tests/Fixtures/fft-cumulative-poly128-boundary-zemax-2026-r1.zip",
+          "entry": "0852-isolate-w1/source.zmx"
+        }
+      ]
+    },
+    {
+      "sha256": "2a1eb4a0a27360724aaf00c307eaae43c77020fc427c97eaab7171b730560bf1",
+      "reason": "Retired 123456 source, identical to archived 0852-poly128 except for the WAVM weights isolating wavelength 2.",
+      "captures": [
+        {
+          "archive": "tests/OpticalSystemDesign.Tests/Fixtures/fft-cumulative-poly128-boundary-zemax-2026-r1.zip",
+          "entry": "0852-isolate-w2/source.zmx"
+        }
+      ]
+    },
+    {
+      "sha256": "64c694ed2347b72cfc234f11eca2c8f4c242afdb4149a6d74c50cd818e9f7f2c",
+      "reason": "Retired 123456 source, identical to archived 0852-poly128 except for the WAVM weights isolating wavelength 3.",
+      "captures": [
+        {
+          "archive": "tests/OpticalSystemDesign.Tests/Fixtures/fft-cumulative-poly128-boundary-zemax-2026-r1.zip",
+          "entry": "0852-isolate-w3/source.zmx"
         }
       ]
     },
@@ -119,6 +153,24 @@
     }
   ],
   "retiredTests": [
+    {
+      "file": "tests/OpticalSystemDesign.ZemaxComparison.Tests/CapturedEnergyRepairTests.cs",
+      "type": "CapturedEnergyRepairTests",
+      "method": "IndependentPrimaryLensMatchesCapturedEnergyAndPhase",
+      "reason": "energy-repair/primary.ZMX matches retired source 0cd65a2f823baf5079f20f91d8310765899a182a6be72ddac53ede943f2bf75b byte for byte. The independent MS-L7 controls stay active."
+    },
+    {
+      "file": "tests/OpticalSystemDesign.Tests/AnalysisNumericalRepairTests.cs",
+      "type": "AnalysisNumericalRepairTests",
+      "method": "RetiredMonochromaticSpotSurvivesJsonSnapshot",
+      "reason": "Explicit 123456 spot comparison split from the MS-L7 numerical test. Both generic snapshot metadata controls remain active."
+    },
+    {
+      "file": "tests/OpticalSystemDesign.Tests/Polychromatic128BoundaryEnergyTests.cs",
+      "type": "Polychromatic128BoundaryEnergyTests",
+      "method": "RetiredLensCapturedCurves",
+      "reason": "Separate the archived 123456 source and its three weight-only variants by byte identity. Keep both series for every source."
+    },
     {
       "file": "tests/OpticalSystemDesign.Tests/ChromaticFocusOperandTests.cs",
       "type": "ChromaticFocusOperandTests",

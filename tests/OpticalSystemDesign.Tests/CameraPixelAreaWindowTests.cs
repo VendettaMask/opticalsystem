@@ -29,7 +29,8 @@ public sealed class CameraPixelAreaWindowTests
             var window = new CameraImagingWindow(app) { Width = 760, Height = 680 };
             try
             {
-                window.Show(); var controls = window.GetVisualDescendants().OfType<Control>().ToArray();
+                window.Show(); CameraImagingWindowTests.ExpandParameters(window);
+                var controls = window.GetVisualDescendants().OfType<Control>().ToArray();
                 Assert.True(await window.ImportSensorFromPathAsync(Path.Combine(CameraSensorFileTests.Examples, "generic-sensor.camera-sensor.json")));
                 var sampling = controls.OfType<ComboBox>().Single(c => c.Name == "camera-pixel-sampling");
                 var qe = controls.OfType<ComboBox>().Single(c => c.Name == "camera-qe-area");

@@ -709,7 +709,7 @@ public sealed class OpticalSystemDesignParityTests
             .BuildRaySegments(sourceRay, tirHistory)[1];
 
         Assert.Equal(LayoutRaySegmentType.TotalInternalReflection, tirSegment.SegmentType);
-        Assert.Equal(LayoutRayInteractionType.Refractive, tirSegment.InteractionType);
+        Assert.Equal(LayoutRayInteractionType.Reflective, tirSegment.InteractionType);
         Assert.True(scene.ZMax > scene.ZMin);
         Assert.True(scene.YExtent > 0);
     }
@@ -1146,7 +1146,8 @@ public sealed class OpticalSystemDesignParityTests
         Assert.DoesNotContain("Through Focus MTF", optic.Analyses.Names);
         Assert.Contains("Transmission vs. Wavelength", optic.Analyses.Names);
         Assert.Contains("Phase vs. Angle", optic.Analyses.Names);
-        Assert.Equal(86, optic.Analyses.Names.Count);
+        Assert.Contains("Non-Sequential PST Scan", optic.Analyses.Names);
+        Assert.Equal(102, optic.Analyses.Names.Count);
         Assert.Equal("Spot Diagram", optic.Analyses.Create("Spot Diagram").GenerateData().Name);
     }
 
@@ -1838,7 +1839,12 @@ public sealed class OpticalSystemDesignParityTests
 
         foreach (var name in optic.Analyses.Names)
         {
-            var data = optic.Analyses.Create(name).GenerateData();
+            // The plane propagator requires parallel planes. Keep the rejection
+            // on the powered demo and check its data contract on a valid path.
+            if (name == "Physical Optics Propagation")
+                Assert.Throws<NotSupportedException>(() => optic.Analyses.Create(name).GenerateData());
+            var source = name == "Physical Optics Propagation" ? PhysicalOpticsPropagationTests.Planes(1) : optic;
+            var data = source.Analyses.Create(name).GenerateData();
 
             Assert.Equal(name, data.Name);
             Assert.NotEmpty(data.Values);
@@ -1951,14 +1957,7 @@ public sealed class OpticalSystemDesignParityTests
             var restored = OpticalFormatCatalog.Import(text, extension);
 
             Assert.Equal(optic.SurfaceGroup.Items.Count, restored.SurfaceGroup.Items.Count);
-            if (extension == ".zmx")
-            {
-                Assert.Equal(optic.Name, restored.Name);
-            }
-            else
-            {
-                Assert.Equal("Imported", restored.Name[..8]);
-            }
+            Assert.Equal(optic.Name, restored.Name);
             Assert.Equal(optic.SurfaceGroup.Items[1].IsStop, restored.SurfaceGroup.Items[1].IsStop);
             Assert.Equal(optic.SurfaceGroup.Items[2].Radius, restored.SurfaceGroup.Items[2].Radius, precision: 5);
             Assert.Equal(optic.SurfaceGroup.Items[2].Thickness, restored.SurfaceGroup.Items[2].Thickness, precision: 12);

@@ -56,8 +56,14 @@ public sealed class AutonomousDesignReviewTests
         { Assert.Equal(5, f.ClearSemiDiameterMillimeters); Assert.Equal(5, f.MechanicalSemiDiameterMillimeters); });
         var compiled = TopologyCompiler.Compile(final.Topology, state.Plan.Constraints);
         Assert.True(compiled.MatchesOpticFingerprint(final.Assessment.OpticFingerprint));
+        Assert.True(TopologyValidator.MatchesProtocol(compiled, state.Plan.Targets, final.Assessment.ProtocolFingerprint));
         var independent = TopologyValidator.Validate(compiled, state.Plan.Targets);
-        Assert.Equal(ContentFingerprint.Compute(final.Assessment with { OpticFingerprint = compiled.OpticFingerprint }),
+        Assert.True(independent is { Completed: true, MeetsTargets: true }, independent.Failure);
+        Assert.Equal(ContentFingerprint.Compute(final.Assessment with
+        {
+            OpticFingerprint = compiled.OpticFingerprint,
+            ProtocolFingerprint = TopologyValidator.GetProtocolFingerprint(compiled, state.Plan.Targets)
+        }),
             ContentFingerprint.Compute(independent));
         Assert.All(independent.Fields, f => Assert.Equal(f.CheckAttemptedRays, f.CheckValidRays));
         var native = await AutonomousDesignFiles.ExportAsync(new(final.Id, null, final.Topology, final.Assessment, 0), state.Plan.Constraints, files.Path("qualified.staropt"));

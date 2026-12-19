@@ -129,7 +129,9 @@ public sealed class SpcBranchTests
         var parent = Assert.Single(result.Parents);
         Assert.True(parent.ParentStationarity!.Certified); Assert.True(parent.Saddle!.Certified);
         Assert.Equal(1, parent.Saddle.StableNegativeDirections); Assert.True(parent.Saddle.Fine.Eigenvalues[0] < -parent.Saddle.CurvatureUncertainty);
-        Assert.Equal(2, result.QualifiedBranchIds.Length);
+        Assert.True(result.QualifiedBranchIds.Length == 2, string.Join(Environment.NewLine, result.Branches.Select(b =>
+            $"{b.Id}: {b.Outcome}, stop={b.NullOptimizationStopReason}, stationary={b.NullInteriorStationary}, "
+            + $"certified={b.NullMinimum?.Certified}, physical={b.Assessment?.Failure}, stages={string.Join(',', b.Stages.Select(s => s.Outcome))}")));
         Assert.Equal(new[] { -1, 1 }, result.Branches.Select(b => b.Sign));
         foreach (var branch in result.Branches)
         {

@@ -2,7 +2,7 @@ using Avalonia.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.ViewModels;
 using OpticalSystemDesign.Application.Formatting;
-using OpticalSystemDesign.Core.Domain;
+using LensLengthUnit = OpticalSystemDesign.Application.Contracts.LensLengthUnitDto;
 
 namespace OpticalSystemDesign.App.Panels;
 

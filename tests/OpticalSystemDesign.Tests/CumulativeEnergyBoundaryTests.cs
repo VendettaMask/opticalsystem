@@ -15,6 +15,7 @@ public sealed class CumulativeEnergyBoundaryTests
     public static IEnumerable<object[]> RemainingNativeCurves()
     {
         var existing = MultiLensEncircledEnergyTests.NativeCurves()
+            .Concat(MultiLensEncircledEnergyTests.RetiredNativeCurves())
             .Select(row => (Id: (string)row[0], Series: (int)row[1])).ToHashSet();
         foreach (var (name, files) in new[] { ("Matrix", Matrix.Value), ("Directional", Directional.Value), ("Boundary", Boundary.Value) })
         {

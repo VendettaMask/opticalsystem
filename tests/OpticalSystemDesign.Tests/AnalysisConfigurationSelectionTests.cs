@@ -18,8 +18,7 @@ public sealed class AnalysisConfigurationSelectionTests
         using var app = WorkbenchApplication.Create(key == "Relative Illumination" ? "cooke" : null);
         if (key == "Relative Illumination")
         {
-            // The imported Zoom's image-cosine envelope is unavailable even
-            // for one configuration; retain that failure in a separate guard.
+            // Keep a repeated-configuration control alongside the real Zoom below.
             app.MultiConfiguration.Add(); app.MultiConfiguration.Add();
         }
         else await app.Documents.OpenAsync(ConfigurationMatrixAnalysisTests.ZoomPath());
@@ -30,14 +29,21 @@ public sealed class AnalysisConfigurationSelectionTests
     }
 
     [Fact]
-    public async Task AllPreservesAnUnavailableIndividualAnalysisWithoutInventingAnIlluminationCurve()
+    public async Task ZoomIlluminationOverlayMatchesEachIndependentlyComputedConfiguration()
     {
         using var app = WorkbenchApplication.Create();
         await app.Documents.OpenAsync(ConfigurationMatrixAnalysisTests.ZoomPath());
-        var single = await Assert.ThrowsAsync<AnalysisDataUnavailableException>(() => Run(app, "Relative Illumination", "Current"));
-        var all = await Assert.ThrowsAsync<InvalidOperationException>(() => Run(app, "Relative Illumination", "All"));
-        Assert.Contains(single.Message, all.Message);
-        Assert.Contains("结构 1", all.Message);
+        var all = await Run(app, "Relative Illumination", "All");
+        Assert.Equal(OpticalSystemDesign.Application.Contracts.AnalysisOutcome.Success, all.View.Outcome);
+        for (var i = 1; i <= 3; i++)
+        {
+            var single = await Run(app, "Relative Illumination", i.ToString());
+            var curves = all.View.Series.Where(s => s.ConfigurationNumber == i).ToArray();
+            Assert.NotEmpty(curves);
+            Assert.Equal(single.View.Series.Count, curves.Length);
+            foreach (var pair in curves.Zip(single.View.Series))
+                Assert.Equal(pair.Second.Points, pair.First.Points);
+        }
     }
 
     [Theory]

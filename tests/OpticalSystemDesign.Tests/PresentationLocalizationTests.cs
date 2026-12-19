@@ -32,6 +32,20 @@ public sealed class PresentationLocalizationTests
     }
 
     [Fact]
+    public void MultilineSfrTemplatesPreserveMeasurementsAndAdjacentArguments()
+    {
+        const string report = "Lens · 修订 72 · Field 3 · 587.6 nm · ROI (12, 31)\nMTF50：0.11；MTF10：0.22\n"
+            + "拟合边缘 5.001°，残差 0.005 px；PSF 截取能量 99.2%；SFR 与窗口含像元 MTF 最大差 0.012\n"
+            + "完整瞳孔对照：通过\n采样检查：通过（门限 0.013）\nSFR 0.019";
+        var text = UiLocalization.Text(report, UiLocalization.English);
+        Assert.Contains("revision 72", text);
+        Assert.Contains("587.6 nm", text);
+        Assert.Contains("0.012", text);
+        Assert.Contains("SFR 0.019", text);
+        Assert.Equal(report, UiLocalization.Text(text, UiLocalization.Chinese));
+    }
+
+    [Fact]
     public void InterpolatedTemplatesRetainOpaqueArgumentsFormatsAndEscapedBraces()
     {
         using var language = UiLocalization.UseLanguage(UiLocalization.English);

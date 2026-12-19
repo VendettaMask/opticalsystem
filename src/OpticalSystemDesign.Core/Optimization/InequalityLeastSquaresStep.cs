@@ -113,6 +113,9 @@ public static class InequalityLeastSquaresStep
         double Dot(int i, double[] v) { var sum = 0.0; for (var j = 0; j < n; j++) sum += a[i, j] * v[j]; return sum; }
         var whiteUnconstrained = Forward(q.Select(v => -v).ToArray());
         var unconstrained = Backward(whiteUnconstrained);
+        var coordinateScale = Math.Sqrt(unconstrained.Sum(v => v * v));
+        var gradientScale = Math.Sqrt(q.Sum(v => v * v));
+        var modelScale = Math.Abs(q.Zip(unconstrained, (a, b) => a * b).Sum());
         var whiteNormals = Enumerable.Range(0, m).Select(i => Forward(Enumerable.Range(0, n).Select(j => a[i, j]).ToArray())).ToArray();
         var step = new double[n]; var active = new List<int>(); var converged = false; var iteration = 0;
         var epsilon = Math.BitIncrement(1.0) - 1;
@@ -127,7 +130,7 @@ public static class InequalityLeastSquaresStep
                 for (var k = 0; k < n; k++) model += .5 * step[j] * h[j, k] * step[k];
             }
             var signature = string.Join(',', active.Order());
-            if (visited.TryGetValue(signature, out var previous) && model >= previous - 64 * epsilon * (1 + Math.Abs(previous))) break;
+            if (visited.TryGetValue(signature, out var previous) && model >= previous - 64 * epsilon * Math.Max(modelScale, Math.Abs(previous))) break;
             visited[signature] = model;
             var optimum = unconstrained.ToArray(); var multipliers = Array.Empty<double>();
             if (active.Count > 0)
@@ -156,10 +159,10 @@ public static class InequalityLeastSquaresStep
             }
             var direction = optimum.Zip(step, (v, p) => v - p).ToArray();
             var norm = Math.Sqrt(direction.Sum(v => v * v));
-            if (norm <= precision * (1 + Math.Sqrt(step.Sum(v => v * v))))
+            if (norm <= precision * Math.Max(coordinateScale, Math.Sqrt(step.Sum(v => v * v))))
             {
                 var drop = Enumerable.Range(0, multipliers.Length).OrderBy(i => multipliers[i]).FirstOrDefault(-1);
-                if (drop < 0 || multipliers[drop] >= -precision * (1 + multipliers.Max(Math.Abs))) { converged = true; break; }
+                if (drop < 0 || multipliers[drop] >= -precision * Math.Max(gradientScale, multipliers.Max(Math.Abs))) { converged = true; break; }
                 active.RemoveAt(drop); continue;
             }
             var alpha = 1.0; var blocking = -1;

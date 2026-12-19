@@ -30,6 +30,7 @@ public sealed class CameraSceneDiffractionWindowTests
             try
             {
                 window.Show(); Assert.True(await window.OpenExperimentFromPathAsync(path));
+                CameraImagingWindowTests.ExpandParameters(window);
                 var controls = window.GetVisualDescendants().OfType<Control>().ToArray();
                 ComboBox Choice(string name) => controls.OfType<ComboBox>().Single(c => c.Name == "camera-" + name);
                 NumericUpDown Number(string name) => controls.OfType<NumericUpDown>().Single(c => c.Name == "camera-" + name);

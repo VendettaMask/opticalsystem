@@ -66,7 +66,7 @@ public sealed class SurfaceSolveUiTests
         RightClick(window, Cell(panel, 2, "SemiDiameterSolveCell"));
         var content = FlyoutContent(panel, "_semiDiameterSolveFlyout");
         var kind = Find<ComboBox>(content, "SemiDiameterSolveKind");
-        Assert.Equal(new[] { "自动", "固定", "拾取" }, kind.Items.Cast<string>());
+        Assert.Equal(new[] { "自动", "固定", "拾取", "最大" }, kind.Items.Cast<string>());
         Assert.Equal("固定", kind.SelectedItem);
         Click(Find<Button>(content, "ApplySemiDiameterSolveContent"));
         Layout(window);

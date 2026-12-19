@@ -167,7 +167,7 @@ public sealed class NonSequentialRayTracerTests
         Assert.Equal(OpticalWorkbenchMode.NonSequential, application.Modes.CurrentMode);
         Assert.Equal(OpticalWorkbenchMode.Sequential, modeChange?.PreviousMode);
         Assert.Equal(OpticalWorkbenchMode.NonSequential, modeChange?.CurrentMode);
-        Assert.Equal(new[] { "非序列单光线追迹", "探测器查看器" }, application.Analyses.AnalysisNames);
+        Assert.Equal(new[] { "非序列单光线追迹", "探测器查看器", "PST 扫描与溯源" }, application.Analyses.AnalysisNames);
         var sourceId = application.NonSequential.AddObject(ContractKind.SourceRay);
         var detectorId = application.NonSequential.AddObject(ContractKind.DetectorRectangle);
         var detector = application.NonSequential.GetDocument().Objects.Single(item => item.Id == detectorId);

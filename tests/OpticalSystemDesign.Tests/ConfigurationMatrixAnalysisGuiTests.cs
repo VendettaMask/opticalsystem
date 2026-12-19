@@ -35,8 +35,8 @@ public sealed class ConfigurationMatrixAnalysisGuiTests
         {
             var previous = UiLocalization.CurrentLanguage;
             UiLocalization.InstallGlobalHooks();
-            UiLocalization.Apply(language);
             ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+            UiLocalization.Apply(language);
             using var app = WorkbenchApplication.Create();
             await app.Documents.OpenAsync(ConfigurationMatrixAnalysisTests.ZoomPath());
             var result = await ConfigurationMatrixAnalysisTests.Run(app);

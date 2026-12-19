@@ -2116,7 +2116,7 @@ public static partial class DiffractionEngine
         return inverseSquared <= 0 ? 10000 : Math.Min(10000, 1 / Math.Sqrt(inverseSquared));
     }
 
-    private enum WorkingApertureReduction { RootMeanSquare, Arithmetic, NonparallelArithmetic, PsfFourierExtent }
+    private enum WorkingApertureReduction { RootMeanSquare, Arithmetic, NonparallelArithmetic, PsfFourierExtent, CumulativeRms }
 
     public static (double Tangential, double Sagittal) WorkingFNumbers(
         Optic optic,
@@ -2198,6 +2198,13 @@ public static partial class DiffractionEngine
         var allowMissingEdge = reduction == WorkingApertureReduction.PsfFourierExtent && pupilZone == 1;
         if (!TryWorkingPupilDirections(optic, field, wavelength, aimAtStop, pupilZone, out var directions, allowMissingEdge))
             return false;
+        if (reduction == WorkingApertureReduction.CumulativeRms)
+        {
+            // The dot product below represents cos(theta) only for unit vectors.
+            // Even a last-bit length error can move a discrete FFT rim node.
+            for (var i = 0; i < directions.Length; i++)
+                directions[i] /= directions[i].Length;
+        }
         var chief = directions[0];
         var imageIndex = optic.SurfaceGroup.Items[^1].MaterialAfter.RefractiveIndex(wavelength.Nanometers);
         var directional = reduction == WorkingApertureReduction.NonparallelArithmetic;

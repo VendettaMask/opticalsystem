@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.VisualTree;
 using OpticalSystemDesign.App.Panels;
+using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.ViewModels;
 using OpticalSystemDesign.Application.Services;
 
@@ -35,7 +36,14 @@ public sealed class SurfacePointEditorTests
                 var grid = panel.GetVisualDescendants().OfType<DataGrid>().Single();
                 var rows = grid.ItemsSource.Cast<MeritOperandEditorRow>().ToArray();
                 grid.SelectedItem = rows[0];
-                Assert.True(grid.Columns[9].IsVisible); Assert.Contains(code == "TSAG" ? "Tilt About Z" : "Orientation", grid.Columns[9].Header?.ToString());
+                Assert.True(grid.Columns[9].IsVisible);
+                Assert.Equal(UiLocalization.Text(code switch
+                {
+                    "TSAG" => "Tilt About Z (deg)",
+                    "SSLP" => "Orientation (0..4)",
+                    _ => "Orientation (0..3)"
+                }),
+                    grid.Columns[9].Header?.ToString());
                 Assert.True(rows[0].IsParameterEditable(7)); Assert.Equal(2, rows[0].Parameter8);
                 grid.SelectedItem = rows[1]; Assert.False(grid.Columns[9].IsVisible);
                 grid.SelectedItem = rows[2]; Assert.False(grid.Columns[9].IsVisible);

@@ -99,7 +99,7 @@ public sealed class ObjectivesResidualPrecisionTests
         {
             var path = Path.GetFullPath(Path.Combine(folder, file.GetProperty("path").GetString()!));
             Assert.StartsWith(Path.GetFullPath(folder) + Path.DirectorySeparatorChar, path);
-            Assert.Equal(file.GetProperty("bytes").GetInt64(), new FileInfo(path).Length);
+            Assert.Equal(file.GetProperty("bytes").GetInt64(), new FileInfo(EvidenceFiles.Resolve(path)).Length);
             Assert.Equal(file.GetProperty("sha256").GetString(), Convert.ToHexStringLower(SHA256.HashData(EvidenceFiles.ReadAllBytes(path))));
         }
     }

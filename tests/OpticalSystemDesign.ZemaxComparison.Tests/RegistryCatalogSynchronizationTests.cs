@@ -12,6 +12,10 @@ public sealed class RegistryCatalogSynchronizationTests
         Assert.Equal(new AnalysisCatalog(new Optic()).Names.Order(),
             AnalysisComparisonRegistry.Entries.Select(e => e.CanonicalAnalysisKey).Order());
         Assert.Equal(SupportStatus.AdapterNotImplemented, AnalysisComparisonRegistry.Get("Interferogram").Support);
+        var pst = AnalysisComparisonRegistry.Get("Non-Sequential PST Scan");
+        Assert.Equal("NonSequential", pst.Mode);
+        Assert.Equal(SupportStatus.WorkbenchOnly, pst.Support);
+        Assert.Null(pst.ZemaxAnalysisType);
     }
 
     [Theory]

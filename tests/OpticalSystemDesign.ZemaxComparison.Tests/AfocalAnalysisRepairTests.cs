@@ -127,16 +127,17 @@ public sealed class AfocalAnalysisRepairTests
     [Theory]
     [InlineData(1)]
     [InlineData(2)]
-    public async Task MixedModeNumericTraceSurvivesUnavailableLayout(int configuration)
+    public async Task MixedModeNumericTraceIncludesTheSupportedLayout(int configuration)
     {
         var optic = (await WorkbenchExecutor.Import(Path.Combine(Sources, "Afocal/Binocular_System.ZMX"))).Configurations[configuration - 1];
         var data = new SingleRayTraceAnalysis(optic, py: .8, wavelengthNumber: 2).GenerateData();
         Assert.Equal(AnalysisOutcome.Success, data.Outcome);
         Assert.NotNull(data.Table);
         Assert.NotEmpty((double[][])data.Values["RealRayData"]);
-        Assert.False((bool)data.Values["LayoutAvailable"]);
-        Assert.NotEmpty((string)data.Values["LayoutUnavailableReason"]);
-        Assert.Empty(data.PlotSeries);
+        Assert.True((bool)data.Values["LayoutAvailable"]);
+        Assert.Empty((string)data.Values["LayoutUnavailableReason"]);
+        Assert.NotEmpty(data.PlotSeries);
+        Assert.Contains(data.PlotSeries, series => series.Points.Count >= 2);
         Assert.False((bool)new FirstOrderAnalysis(optic).GenerateData().Values["CardinalParametersApplicable"]);
     }
 }
