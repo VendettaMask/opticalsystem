@@ -1,30 +1,32 @@
-name: Check Meep periodic Yee components on owned cell faces
+name: Validate the same finite Fourier bases in S4
 on:
   push:
     branches: ['validation/s4-meep-20261218-01a22251']
 permissions:
   contents: read
 jobs:
-  tensor:
+  reference:
+    name: Reference (${{ matrix.group }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [s4-low]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Evaluate the material tensor on the Yee lattice
+      - name: Solve polarized S4 spectra
+        if: startsWith(matrix.group, 's4-')
         run: |
-          mkdir results
-          docker run --rm -v "$PWD/inputs:/inputs:ro" -v "$PWD/results:/out" -w /out debian:bookworm-slim bash -euc '
-            apt-get -qq update
-            apt-get -y --no-install-recommends install python3-meep python3-scipy python3-matplotlib python3-h5py
-            dpkg-query -W python3-meep "libmeep*" "libctl*" > versions.txt
-            python3 /inputs/seams.py
-          '
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y g++ make liblua5.2-dev liblapack-dev libblas-dev libopenblas-dev
+          bash run-reference.sh "${{ matrix.group }}"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: periodic-yee
+          name: rcwa-${{ matrix.group }}
           path: results/
           if-no-files-found: error
           retention-days: 14
-
