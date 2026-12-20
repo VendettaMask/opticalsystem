@@ -1,4 +1,4 @@
-name: Oblique resonance - check Meep with thicker PML and a narrower source against S4
+name: Pillar grid refinement - Meep 50 60 80 100 and S4 orders 13 15
 on:
   push:
     branches: ['validation/s4-meep-20261218-01a22251']
@@ -8,11 +8,11 @@ jobs:
   reference:
     name: Reference (${{ matrix.group }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        group: [meep-r90-w573, meep-r90-w574, meep-r95-w568, s4-r90-m13, s4-r95-m13]
+        group: [meep-r95-w568, meep-r90-w573, meep-r90-w574, s4-r95-m13, s4-r90-m13, s4-r95-m15, s4-r90-m15]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stable-${{ matrix.group }}
+          name: grid-${{ matrix.group }}
           path: results/
           if-no-files-found: error
           retention-days: 14

@@ -3,7 +3,7 @@ local eps = {
 [568]={Titania={5.8732894575142058,7.5163916612000419e-06},Silica={2.1289329716028158,0}},
 [569]={Titania={5.8701731278775231,7.477568024039306e-06},Silica={2.1288197751607618,0}},
 }
-for _,nm in ipairs({567,568,569}) do
+for _,nm in ipairs({568}) do
 local S=S4.NewSimulation()
 S:SetLattice({0.3,0},{0,0.3})
 S:SetLatticeTruncation('Parallelogramic')
