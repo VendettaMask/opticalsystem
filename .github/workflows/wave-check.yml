@@ -1,4 +1,4 @@
-name: Check Meep flux planes at resolution 80
+name: Test Meep axial translation by one grid cell at resolution 80
 on:
   push:
     branches: ['validation/s4-meep-20261218-01a22251']
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: port-${{ matrix.group }}
+          name: shift-${{ matrix.group }}
           path: results/
           if-no-files-found: error
           retention-days: 14
