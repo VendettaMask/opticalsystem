@@ -49,5 +49,7 @@
   wavelengths input-front input-back front-sample back-sample)
 )
 (report)
-(run-until 170)
+(run-until 85)
+(report)
+(run-until 85)
 (report)
