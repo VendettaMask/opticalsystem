@@ -1,4 +1,4 @@
-name: Validate the same finite Fourier bases in S4
+name: Validate S4 at the RCWA optical table and finite Fourier bases
 on:
   push:
     branches: ['validation/s4-meep-20261218-01a22251']
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rcwa-${{ matrix.group }}
+          name: table-${{ matrix.group }}
           path: results/
           if-no-files-found: error
           retention-days: 14
