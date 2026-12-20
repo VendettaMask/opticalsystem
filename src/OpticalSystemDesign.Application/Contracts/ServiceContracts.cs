@@ -235,6 +235,9 @@ public interface IPrescriptionService
 
     /// <summary>Inserts above/below the specified row and returns the new surface number.</summary>
     int InsertSurface(int surfaceNumber, bool after);
+    int CopiedSurfaceCount { get; }
+    void CopySurfaces(IReadOnlyList<int> surfaceNumbers, long expectedRevision);
+    int PasteSurfaces(int insertionNumber, long expectedRevision);
 
     void RemoveSurface(int surfaceNumber);
 
@@ -313,6 +316,8 @@ public interface ICadExportService
         CancellationToken cancellationToken = default);
 }
 
+public sealed record LocalOptimizationPreviewDto(int TargetCount, int VariableCount, double Merit, bool UsesDefault);
+
 public interface IOptimizationService
 {
     IReadOnlyList<ConstructionHologramDto> GetConstructionHolograms() => [];
@@ -359,6 +364,12 @@ public interface IOptimizationService
         string optimizerName,
         int maxIterations,
         CancellationToken cancellationToken = default);
+
+    Task<LocalOptimizationPreviewDto> PreviewLocalOptimizationAsync(CancellationToken cancellationToken = default);
+
+    /// <param name="maxIterations">Null selects convergence-driven automatic iterations.</param>
+    Task<OptimizationRunResultDto> RunLocalOptimizationAsync(string optimizerName, int? maxIterations,
+        int processorCount, Action<double>? report, CancellationToken cancellationToken = default);
 }
 
 public interface ITolerancingService

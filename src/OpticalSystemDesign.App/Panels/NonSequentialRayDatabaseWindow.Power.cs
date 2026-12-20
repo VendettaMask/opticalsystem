@@ -77,7 +77,7 @@ internal sealed partial class NonSequentialRayDatabaseWindow
             Grid.SetRow(child, content.Children.Count);
             content.Children.Add(child);
         }
-        tab.Content = new Grid { Children = { content, _powerOperation.CreateProgressOverlay("功率对照") } };
+        tab.Content = _powerOperation.WithProgress(content, "功率对照");
         UiLocalization.BindLanguage(tab, () =>
         {
             tab.Header = UiLocalization.Text("功率对照");

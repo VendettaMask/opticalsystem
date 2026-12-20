@@ -646,6 +646,8 @@ public sealed partial class OpticalSurface : NotifyObject
         {
             Number = Number,
             Label = Label,
+            SurfaceColor = SurfaceColor,
+            Drawing = Drawing,
             Radius = Radius,
             Thickness = Thickness,
             Material = Material,

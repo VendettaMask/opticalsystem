@@ -72,7 +72,7 @@ internal sealed class PerformanceTestWindow : Window
         DockPanel.SetDock(commands, Avalonia.Controls.Dock.Bottom);
         root.Children.Add(header);
         root.Children.Add(commands);
-        root.Children.Add(_result);
+        root.Children.Add(_status.WithProgress(_result, "性能检验"));
         Content = root;
         ThemeChrome.ApplyDialogDecoration(this);
     }

@@ -81,11 +81,27 @@ public sealed class SurfaceGroup
         }
     }
 
-    private void RemapCoordinateReferencesForInsert(int number)
+    private void RemapCoordinateReferencesForInsert(int number, int count = 1)
     {
-        if (_owner is not null) SequentialCoordinateEditing.RemapMeritReferences(_owner, n => n >= number ? n + 1 : n);
-        SequentialCoordinateEditing.RemapReferences(Items, n => n >= number ? n + 1 : n);
-        if (_owner is not null && _owner.GlobalReferenceSurfaceNumber >= number) _owner.GlobalReferenceSurfaceNumber++;
+        int Remap(int n) => n >= number ? n + count : n;
+        if (_owner is not null) SequentialCoordinateEditing.RemapMeritReferences(_owner, Remap);
+        SequentialCoordinateEditing.RemapReferences(Items, Remap);
+        if (_owner is not null && _owner.GlobalReferenceSurfaceNumber >= number) _owner.GlobalReferenceSurfaceNumber += count;
+    }
+
+    internal void InsertCopies(int number, IReadOnlyList<OpticalSurface> copies)
+    {
+        RemapCoordinateReferencesForInsert(number, copies.Count);
+        _suppressRenumber = true;
+        try
+        {
+            for (var i = 0; i < copies.Count; i++)
+                Items.Insert(number + i, copies[i]);
+        }
+        finally { _suppressRenumber = false; }
+        for (var i = number - 1; i < number + copies.Count; i++)
+            SynchronizeFollowingMedia(i);
+        Renumber();
     }
 
     private OpticalSurface InsertDefaultSurfaceCore(int surfaceNumber)

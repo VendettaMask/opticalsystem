@@ -691,15 +691,30 @@ public sealed class MtfTolerancingPanelTests
                 window.Show();
                 var grid = Field<DataGrid>(panel, "_operandGrid");
                 var row = Assert.IsType<ToleranceOperandEditorRow>(grid.SelectedItem);
-                row.Code = "TIRR";
+                window.UpdateLayout();
+                Assert.True(grid.Bounds.Width >= panel.Bounds.Width - 26);
+                Assert.DoesNotContain(panel.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == UiLocalization.Text("操作数属性"));
+                Assert.DoesNotContain(panel.GetVisualDescendants().OfType<Button>(), b => Equals(b.Content, UiLocalization.Text("应用到当前行")));
+                Assert.False(Field<DataGridColumn>(panel, "_fringeWavelength").IsVisible);
+                CaptureFrame(window, "tolerance-table-light-840.png");
+                Assert.True(grid.Columns[8].ActualWidth >= 110);
+                window.Width = 1360;
+                CaptureFrame(window, "tolerance-table-light-1360.png");
+                SelectChoice(window, grid, ToleranceOperandKind.FringeIrregularity);
+                Assert.Equal("TIRR", row.Code);
                 row.SurfaceNumber = 1;
-                var wavelength = Field<NumericUpDown>(panel, "_testWavelength");
-                Assert.True(wavelength.IsEffectivelyVisible);
-                Assert.Equal(.6328m, wavelength.Value);
-                wavelength.Value = .5461m;
-                var apply = panel.GetVisualDescendants().OfType<Button>()
-                    .Single(button => Equals(button.Content, "应用到当前行"));
-                apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                var wavelength = Field<DataGridColumn>(panel, "_fringeWavelength");
+                Assert.True(wavelength.IsVisible);
+                Assert.Equal(.6328, row.FringeWavelength);
+                grid.ScrollIntoView(row, wavelength);
+                window.UpdateLayout();
+                grid.CurrentColumn = wavelength;
+                grid.Focus();
+                Assert.True(grid.BeginEdit());
+                window.UpdateLayout();
+                Assert.IsType<TextBox>(wavelength.GetCellContent(row)).Text = "0.5461";
+                Assert.True(grid.CommitEdit(DataGridEditingUnit.Cell, true));
+                Assert.True(grid.CommitEdit(DataGridEditingUnit.Row, true));
                 Assert.Equal(.5461, row.ToDto().TestWavelengthMicrometers);
                 Assert.Contains("0.5461", panel.BuildToleranceReportText());
 
@@ -736,33 +751,30 @@ public sealed class MtfTolerancingPanelTests
                 window.Show();
                 var grid = Field<DataGrid>(panel, "_operandGrid");
                 var row = Assert.IsType<ToleranceOperandEditorRow>(grid.SelectedItem);
-                var minimumTerm = Field<NumericUpDown>(panel, "_minimumTerm");
-                var maximumTerm = Field<NumericUpDown>(panel, "_maximumTerm");
-                var wavelength = Field<NumericUpDown>(panel, "_testWavelength");
-                var apply = panel.GetVisualDescendants().OfType<Button>()
-                    .Single(button => Equals(button.Content, "应用到当前行"));
+                var minimumTerm = Field<DataGridColumn>(panel, "_firstTerm");
+                var maximumTerm = Field<DataGridColumn>(panel, "_lastTerm");
+                var wavelength = Field<DataGridColumn>(panel, "_fringeWavelength");
 
                 row.Code = "TEZI";
                 row.SurfaceNumber = 1;
-                Assert.True(minimumTerm.IsEffectivelyVisible);
-                Assert.False(wavelength.IsEffectivelyVisible);
-                minimumTerm.Value = 4;
-                maximumTerm.Value = 231;
-                Field<NumericUpDown>(panel, "_maximum").Value = .001m;
-                apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.True(minimumTerm.IsVisible && maximumTerm.IsVisible);
+                Assert.False(wavelength.IsVisible);
+                row.FirstTerm = 4;
+                row.LastTerm = 231;
+                row.Maximum = .001;
                 Assert.Equal(4, row.MinimumZernikeTerm);
                 Assert.Equal(231, row.MaximumZernikeTerm);
                 Assert.Equal(-.001, row.Minimum);
 
                 row.Code = "ISOA";
-                Assert.False(minimumTerm.IsEffectivelyVisible);
-                Assert.False(wavelength.IsEffectivelyVisible);
-                Field<ComboBox>(panel, "_isoUnitPicker").SelectedIndex = (int)IsoSurfaceFormUnit.Fringes;
-                Assert.True(wavelength.IsEffectivelyVisible);
-                Assert.False(Field<ComboBox>(panel, "_distributionPicker").IsEnabled);
-                wavelength.Value = .5461m;
-                Field<NumericUpDown>(panel, "_maximum").Value = 2;
-                apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.False(minimumTerm.IsVisible || maximumTerm.IsVisible);
+                Assert.False(wavelength.IsVisible);
+                Assert.True(Field<DataGridColumn>(panel, "_isoUnit").IsVisible);
+                SelectChoice(window, grid, IsoSurfaceFormUnit.Fringes);
+                Assert.True(wavelength.IsVisible);
+                Assert.Equal(ToleranceDistribution.Normal, row.Distribution);
+                row.FringeWavelength = .5461;
+                row.Maximum = 2;
                 Assert.Equal(IsoSurfaceFormUnit.Fringes, row.ToDto().IsoUnit);
                 Assert.Equal(.5461, row.ToDto().TestWavelengthMicrometers);
                 Assert.Equal(-2, row.Minimum);
@@ -812,21 +824,19 @@ public sealed class MtfTolerancingPanelTests
                 var row = Assert.IsType<ToleranceOperandEditorRow>(Field<DataGrid>(panel, "_operandGrid").SelectedItem);
                 row.Code = "ISOC";
                 row.SurfaceNumber = 1;
-                var statistics = Field<ComboBox>(panel, "_isoStatisticsPicker");
-                Assert.True(statistics.IsEffectivelyVisible);
-                Assert.False(Field<ComboBox>(panel, "_distributionPicker").IsEffectivelyVisible);
-                Assert.False(Field<NumericUpDown>(panel, "_minimumTerm").IsEffectivelyVisible);
-                statistics.SelectedIndex = (int)IsoSurfaceFormStatistics.TruncatedGaussian;
-                Field<ComboBox>(panel, "_isoUnitPicker").SelectedIndex = (int)IsoSurfaceFormUnit.Fringes;
-                Field<NumericUpDown>(panel, "_testWavelength").Value = .5461m;
-                Field<NumericUpDown>(panel, "_maximum").Value = 2;
-                var apply = panel.GetVisualDescendants().OfType<Button>().Single(button => Equals(button.Content, "应用到当前行"));
-                apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                var grid = Field<DataGrid>(panel, "_operandGrid");
+                Assert.False(Field<DataGridColumn>(panel, "_firstTerm").IsVisible);
+                SelectChoice(window, grid, IsoSurfaceFormStatistics.TruncatedGaussian);
+                SelectChoice(window, grid, IsoSurfaceFormUnit.Fringes);
+                row.FringeWavelength = .5461;
+                row.Maximum = 2;
 
                 Assert.Equal(IsoSurfaceFormStatistics.TruncatedGaussian, row.IsoStatistics);
                 Assert.Equal(-2, row.Minimum);
                 Assert.Equal(IsoSurfaceFormUnit.Fringes, row.IsoUnit);
                 Assert.Equal(.5461, row.TestWavelengthMicrometers);
+                window.Width = 1440;
+                CaptureFrame(window, "tolerance-table-iso.png");
                 Assert.Contains("截断正态", panel.BuildToleranceReportText());
                 Assert.Contains("P–V (fringes)", panel.BuildToleranceReportText());
                 row.Code = "ISOD";
@@ -879,6 +889,17 @@ public sealed class MtfTolerancingPanelTests
             operands[0].Comment = "制造扰动已修改";
             Assert.Null(panel.GetType().GetField("_lastResult", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(panel));
         }, CancellationToken.None);
+    }
+
+    private static void SelectChoice<T>(Window window, DataGrid grid, T value) where T : struct, Enum
+    {
+        Dispatcher.UIThread.RunJobs();
+        window.UpdateLayout();
+        var picker = grid.GetVisualDescendants().OfType<ComboBox>().Single(c =>
+            c.ItemsSource?.GetType() == typeof(T[]) && c.IsEffectivelyVisible);
+        Assert.True(picker.IsEffectivelyVisible);
+        picker.SelectedItem = value;
+        window.UpdateLayout();
     }
 
     private static void CaptureFrame(Window window, string name, string? directory = null)

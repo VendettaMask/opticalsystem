@@ -68,6 +68,36 @@ public sealed partial class OperandInsertionMenuTests
     }
 
     [Fact]
+    public async Task MeritMoveCommandsFollowTheClickedOperandAndUpdateReferences()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(OperandInsertionMenuTests));
+        await session.Dispatch(() =>
+        {
+            using var app = WorkbenchApplication.Create("cooke");
+            MeritOperandRowDto Row(int n, string type, int a, int b) =>
+                new(n, false, type, a, 1, b, 0, 0, 0, 0, 0, 1, 0, 0, "", ZemaxInt1: a, ZemaxInt2: b);
+            app.Optimization.SetMeritFunction([Row(1, "EFFL", 0, 0), Row(2, "FNUM", 0, 0), Row(3, "DIFF", 1, 2)]);
+            using var panel = new OptimizationPanel(app.Prescription, app.Optimization, app.Events);
+            var window = new Window { Content = panel, Width = 1050, Height = 450 };
+            try
+            {
+                window.Show(); Layout(window);
+                var grid = panel.GetVisualDescendants().OfType<DataGrid>().Single();
+                var menu = RightClick(window, grid, 0);
+                Assert.False(Command(menu, "上移").IsEnabled);
+                Choose(window, menu, "下移");
+                var moved = app.Optimization.GetMeritFunction();
+                Assert.Equal("FNUM", moved[0].Type);
+                Assert.Equal(2, moved[2].ZemaxInt1);
+                Assert.Equal(1, moved[2].ZemaxInt2);
+                Choose(window, RightClick(window, grid, 1), "上移");
+                Assert.Equal("EFFL", app.Optimization.GetMeritFunction()[0].Type);
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
     public async Task EmptyMeritTableCanInsertItsFirstOperandWithoutAnAddButton()
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(OperandInsertionMenuTests));
@@ -81,8 +111,8 @@ public sealed partial class OperandInsertionMenuTests
             {
                 window.Show(); Layout(window);
                 var grid = panel.GetVisualDescendants().OfType<DataGrid>().Single();
-                Assert.DoesNotContain(panel.GetVisualDescendants().OfType<TextBlock>(),
-                    label => label.Text == UiLocalization.Text("添加"));
+                Assert.InRange(grid.TranslatePoint(default, panel)!.Value.Y, 0, 1);
+                Assert.DoesNotContain(panel.GetVisualDescendants().OfType<NumericUpDown>(), c => c.IsVisible);
                 Assert.Empty(grid.ItemsSource!.Cast<object>());
                 var point = grid.TranslatePoint(new Point(grid.Bounds.Width / 2, grid.Bounds.Height / 2), window)!.Value;
                 var hit = window.InputHitTest(point);
@@ -386,6 +416,7 @@ public sealed partial class OperandInsertionMenuTests
             Assert.Equal(index, grid.SelectedIndex);
             string[] names = ["上插入", "下插入", "复制",
                 grid.Name == "MultiConfigurationOperands" ? "粘贴各配置值" : "粘贴", "删除"];
+            if (item is MeritOperandEditorRow) names = [.. names[..2], "上移", "下移", .. names[2..]];
             Assert.Equal(names.Select(name => UiLocalization.Text(name)),
                 menu.Items.OfType<MenuItem>().Select(item => item.Header));
         }

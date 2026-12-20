@@ -159,7 +159,7 @@ internal sealed partial class MicroOpticsWindow
             _rcwaButton = Add("rcwa", "RCWA", () => RunSpectrum(NanoSolver.Rcwa));
             _fdtdButton = Add("solver", "FDTD", () => RunSpectrum(NanoSolver.Fdtd));
             ToolTip.SetTip(_rcwaButton, Text("切换到 RCWA 并计算光谱。在仿真区域设置傅里叶阶数。"));
-            ToolTip.SetTip(_fdtdButton, Text("切换到 FDTD 并计算光谱。在网格中设置间距。"));
+            ToolTip.SetTip(_fdtdButton, Text("在仿真区域选择逐波长 Bloch FDTD 或宽带脉冲，在网格中设置间距。"));
         }
         void RunTools()
         {

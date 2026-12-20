@@ -98,7 +98,7 @@ public sealed class ReferenceWorkbenchLayoutTests
                 foreach (var input in sidebar.GetVisualDescendants().OfType<ComboBox>().Where(input => input.IsEffectivelyVisible))
                     Assert.True(input.TranslatePoint(new Point(input.Bounds.Width, 0), sidebarViewport)!.Value.X <= sidebarViewport.Bounds.Width + 1);
                 Assert.InRange(sidebar.Bounds.Width, 236, 280);
-                Assert.Equal(7, sections.Children.Count);
+                Assert.Equal(6, sections.Children.Count);
                 var grid = Assert.Single(editor.GetVisualDescendants().OfType<DataGrid>());
                 Assert.Equal(snapshot.SurfaceCount, grid.ItemsSource!.Cast<object>().Count());
                 Assert.True(grid.Columns.Count >= 12); // Keep columns omitted from the illustrative mockup too.

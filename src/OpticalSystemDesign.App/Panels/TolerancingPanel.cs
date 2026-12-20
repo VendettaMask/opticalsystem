@@ -5,7 +5,6 @@ using System.Globalization;
 using System.Text;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -14,11 +13,9 @@ using Avalonia.Threading;
 using OpticalSystemDesign.App;
 using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
-using OpticalSystemDesign.App.ViewModels;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Formatting;
 using OpticalSystemDesign.Application.Services;
-using OpticalSystemDesign.Core.Analysis;
 using OpticalSystemDesign.Core.Tolerancing;
 
 namespace OpticalSystemDesign.App.Panels;
@@ -40,31 +37,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
     private readonly DataGrid _operandGrid = CreateGrid();
     private ToleranceOperandDto[] _copiedOperands = [];
     private readonly OperandRowAppearance _rowAppearance;
-    private readonly ComboBox _kindPicker = new() { MinWidth = 180 };
-    private readonly ComboBox _surfacePicker = new() { MinWidth = 180 };
-    private readonly ComboBox _endSurfacePicker = new() { MinWidth = 180 };
-    private readonly NumericUpDown _testWavelength = Number(
-        (decimal)SurfaceFringePerturbation.DefaultTestWavelengthMicrometers, 0.001m, 1000m, 0.0001m, 150);
-    private StackPanel? _testWavelengthRow;
-    private StackPanel? _endSurfaceRow;
-    private StackPanel? _parameterRow;
-    private StackPanel? _minimumRow;
-    private StackPanel? _minimumTermRow;
-    private StackPanel? _maximumTermRow;
-    private StackPanel? _isoUnitRow;
-    private StackPanel? _isoStatisticsRow;
-    private StackPanel? _distributionRow;
-    private readonly TextBlock _formUnits = new() { TextWrapping = TextWrapping.Wrap, IsVisible = false };
-    private readonly NumericUpDown _minimumTerm = Number(2, 2, ZernikeFitEngine.MaximumStandardTerm, 1, 150);
-    private readonly NumericUpDown _maximumTerm = Number(11, 3, ZernikeFitEngine.MaximumStandardTerm, 1, 150);
-    private readonly ComboBox _isoUnitPicker = Picker(0, "nm", "双程条纹", "µm");
-    private readonly ComboBox _isoStatisticsPicker = Picker(0, "固定最大值", "截断正态");
-    private readonly NumericUpDown _parameterIndex = Number(1, 0, 256, 1, 150);
-    private readonly ComboBox _distributionPicker = Picker(0, "正态（公差极限为 ±2σ）", "均匀");
-    private readonly CheckBox _enabled = new() { Content = "启用", IsChecked = true };
-    private readonly NumericUpDown _minimum = Number(-0.1m, -1_000_000, 1_000_000, 0.01m, 150);
-    private readonly NumericUpDown _maximum = Number(0.1m, -1_000_000, 1_000_000, 0.01m, 150);
-    private readonly TextBox _comment = new() { MinWidth = 180 };
     private readonly ComboBox _criterion = Picker(0, "RMS 点列半径", "RMS 波前", "指定频率 MTF", "系统评价函数");
     private readonly NumericUpDown _trials = Number(20, 0, 10_000, 20, 96);
     private readonly NumericUpDown _seed = Number(1234, 0, 2_000_000_000, 1, 104);
@@ -81,7 +53,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
     internal ToleranceCriterion ResultCriterion { get; private set; }
     private double _resultYieldLimit;
     internal string ResultMessage => _summary.Text ?? "";
-    private ToleranceOperandEditorRow? _selectedOperandForEditor;
     private ToleranceAnalysisMode _analysisMode = ToleranceAnalysisMode.Sensitivity;
     private ToleranceDistribution? _distributionOverride;
     private int _maxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount);
@@ -99,7 +70,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
     private string? _currentTolerancePath;
     private bool _hasUnsavedChanges;
     private bool _suppressDirtyTracking;
-    private bool _updatingEditor;
     private bool _disposed;
 
     public TolerancingPanel(
@@ -116,7 +86,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _operands.CollectionChanged += OnOperandsCollectionChanged;
         _rowAppearance = new(_operandGrid);
         ConfigureGrids();
-        ConfigureEditor();
 
         var wizardButton = CommandButton("tolerance-wizard", "公差向导");
         wizardButton.Click += async (_, _) => await ShowWizardAsync();
@@ -130,7 +99,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         var removeButton = CommandButton("action-delete", "删除");
         removeButton.Click += (_, _) => RemoveSelected();
         var validateButton = CommandButton("action-accept", "验证");
-        validateButton.Click += (_, _) => Validate(showSuccess: true);
+        validateButton.Click += (_, _) => { if (CommitOperandEdit()) Validate(showSuccess: true); };
         var saveButton = CommandButton("file-save", "保存公差");
         saveButton.Click += async (_, _) => await SaveToleranceFileAsync();
         var loadButton = CommandButton("file-open", "载入公差");
@@ -152,20 +121,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             }
         };
 
-        var editor = BuildOperandEditor();
-        var editorScroller = new ScrollViewer
-        {
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
-            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
-            Content = editor
-        };
-        var editorLayout = new ResponsiveTwoPaneGrid(
-            _operandGrid,
-            editorScroller,
-            "3*,10,320",
-            "*,10,*",
-            breakpoint: 800);
-
         var content = new Grid
         {
             RowDefinitions = new RowDefinitions("Auto,*,Auto"),
@@ -173,8 +128,9 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             Margin = new Thickness(12)
         };
         content.Children.Add(toolbar);
-        Grid.SetRow(editorLayout, 1);
-        content.Children.Add(editorLayout);
+        var work = _operationStatus.WithProgress(_operandGrid, "公差分析");
+        Grid.SetRow(work, 1);
+        content.Children.Add(work);
         var summaryBorder = new Border
         {
             Padding = new Thickness(10, 8),
@@ -182,12 +138,13 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             Child = _summary
         };
         summaryBorder.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
+        // The results viewer still reads ResultMessage while the editor shows the same phase on the card.
+        ResultPresentationChanged += (_, _) => summaryBorder.IsVisible = _operationStatus.Kind != OperationStatusKind.Running;
         Grid.SetRow(summaryBorder, 2);
         content.Children.Add(summaryBorder);
         Content = content;
 
         _events.Changed += OnWorkspaceChanged;
-        RefreshSurfaces();
         AddOperand();
         AttachDirtyTracking();
         _hasUnsavedChanges = false;
@@ -214,7 +171,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         }
         _trackedOperands.Clear();
 
-        TrackSelectedOperand(null);
         _runCancellation?.Cancel();
         _runCancellation?.Dispose();
         _operationStatus.Dispose();
@@ -225,72 +181,26 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
     {
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "#", Binding = new Binding(nameof(ToleranceOperandEditorRow.Index)), Width = Pixels(46), IsReadOnly = true });
         _operandGrid.Columns.Add(new DataGridCheckBoxColumn { Header = "启用", Binding = TwoWay(nameof(ToleranceOperandEditorRow.Enabled)), Width = Pixels(56) });
-        var typeColumn = new DataGridTextColumn { Header = "类型", Binding = TwoWay(nameof(ToleranceOperandEditorRow.Code)), Width = Pixels(82) };
-        _operandGrid.Columns.Add(typeColumn);
-        _operandGrid.PreparingCellForEdit += (_, args) =>
-        {
-            if (args.Column == typeColumn && args.EditingElement is TextBox editor)
-            {
-                editor.Classes.Add(OperandRowAppearance.TypeEditorClass);
-                editor.Background = Brushes.Transparent;
-            }
-        };
+        _operandGrid.Columns.Add(CreateTypeColumn());
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "表面", Binding = TwoWay(nameof(ToleranceOperandEditorRow.SurfaceNumber)), Width = Pixels(62) });
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "终止面", Binding = TwoWay(nameof(ToleranceOperandEditorRow.EndSurfaceNumber)), Width = Pixels(72) });
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "参数", Binding = TwoWay(nameof(ToleranceOperandEditorRow.ParameterIndex)), Width = Pixels(62) });
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "最小偏差", Binding = TwoWay(nameof(ToleranceOperandEditorRow.Minimum)), Width = Pixels(110) });
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "最大偏差", Binding = TwoWay(nameof(ToleranceOperandEditorRow.Maximum)), Width = Pixels(110) });
-        _operandGrid.Columns.Add(new DataGridTextColumn { Header = "统计", Binding = TwoWay(nameof(ToleranceOperandEditorRow.DistributionText)), Width = Pixels(90) });
-        _operandGrid.Columns.Add(new DataGridTextColumn { Header = "备注", Binding = TwoWay(nameof(ToleranceOperandEditorRow.Comment)), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
-        _operandGrid.SelectionChanged += (_, _) => LoadSelectedOperand();
-        _operandGrid.ItemsSource = _operands;
-
-
-    }
-
-    private void ConfigureEditor()
-    {
-        _kindPicker.ItemsSource = Enum.GetValues<ToleranceOperandKind>()
-            .Select(kind => new ToleranceKindChoice(kind, ToleranceOperandEditorRow.CodeFor(kind), KindName(kind)))
-            .ToArray();
-        _kindPicker.ItemTemplate = new FuncDataTemplate<ToleranceKindChoice>((choice, _) =>
+        _operandGrid.Columns.Add(CreateStatisticsColumn());
+        AddSurfaceFormColumns();
+        _operandGrid.Columns.Add(new DataGridTextColumn { Header = "备注", Binding = TwoWay(nameof(ToleranceOperandEditorRow.Comment)), MinWidth = 92, Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+        // Keep the star-sized comment column from squeezing pickers and numeric fields into slivers.
+        foreach (var column in _operandGrid.Columns.Where(c => c.Width.UnitType == DataGridLengthUnitType.Pixel))
         {
-            var name = new TextBlock { Text = choice.Name, TextWrapping = TextWrapping.Wrap };
-            UiLocalization.LocalizeChoiceLabel(name);
-            return new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                Spacing = 6,
-                Children = { new TextBlock { Text = choice.Code }, name }
-            };
-        });
-        _kindPicker.SelectedIndex = 0;
+            var minimum = Math.Min(column.Width.Value, 90);
+            if (!(column.MinWidth >= minimum)) column.MinWidth = minimum;
+        }
+        _operandGrid.ItemsSource = _operands;
     }
 
     private void AttachDirtyTracking()
     {
-        _enabled.IsCheckedChanged += (_, _) => MarkDirtyFromEditor();
-        _kindPicker.SelectionChanged += (_, _) =>
-        {
-            UpdateSurfaceFormEditor();
-            MarkDirtyFromEditor();
-        };
-        _isoUnitPicker.SelectionChanged += (_, _) =>
-        {
-            UpdateSurfaceFormEditor();
-            MarkDirtyFromEditor();
-        };
-        _minimumTerm.ValueChanged += (_, _) => MarkDirtyFromEditor();
-        _maximumTerm.ValueChanged += (_, _) => MarkDirtyFromEditor();
-        _isoStatisticsPicker.SelectionChanged += (_, _) => MarkDirtyFromEditor();
-        _testWavelength.ValueChanged += (_, _) => MarkDirtyFromEditor();
-        _surfacePicker.SelectionChanged += (_, _) => MarkDirtyFromEditor();
-        _endSurfacePicker.SelectionChanged += (_, _) => MarkDirtyFromEditor();
-        _parameterIndex.ValueChanged += (_, _) => MarkDirtyFromEditor();
-        _distributionPicker.SelectionChanged += (_, _) => MarkDirtyFromEditor();
-        _minimum.ValueChanged += (_, _) => MarkDirtyFromEditor();
-        _maximum.ValueChanged += (_, _) => MarkDirtyFromEditor();
-        _comment.TextChanged += (_, _) => MarkDirtyFromEditor();
         _criterion.SelectionChanged += (_, _) => MarkDirty();
         _trials.ValueChanged += (_, _) => MarkDirty();
         _seed.ValueChanged += (_, _) => MarkDirty();
@@ -298,17 +208,9 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _yieldLimit.ValueChanged += (_, _) => MarkDirty();
     }
 
-    private void MarkDirtyFromEditor()
-    {
-        if (_selectedOperandForEditor is not null)
-        {
-            MarkDirty();
-        }
-    }
-
     private void MarkDirty()
     {
-        if (!_suppressDirtyTracking && !_updatingEditor)
+        if (!_suppressDirtyTracking)
         {
             _hasUnsavedChanges = true;
             if (_lastResult is not null || _operationStatus.Kind == OperationStatusKind.Running)
@@ -322,6 +224,8 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
     private void OnOperandsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs args)
     {
+        RefreshSurfaceFormColumns(args.Action == NotifyCollectionChangedAction.Add
+            ? args.NewItems!.Cast<ToleranceOperandEditorRow>() : null);
         if (args.Action == NotifyCollectionChangedAction.Reset)
         {
             foreach (var operand in _trackedOperands)
@@ -363,100 +267,20 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
     private void OnOperandPropertyChanged(object? sender, PropertyChangedEventArgs args)
     {
+        if (args.PropertyName is nameof(ToleranceOperandEditorRow.Kind) or nameof(ToleranceOperandEditorRow.IsoUnit))
+            RefreshSurfaceFormColumns();
         if (args.PropertyName != nameof(ToleranceOperandEditorRow.Index))
         {
             MarkDirty();
         }
     }
 
-    private Border BuildOperandEditor()
+    private bool CommitOperandEdit()
     {
-        var applyButton = new Button
-        {
-            Content = "应用到当前行",
-            HorizontalAlignment = HorizontalAlignment.Right,
-            MinWidth = 120
-        };
-        applyButton.Click += (_, _) => ApplySelectedOperand();
-        _endSurfaceRow = Labeled("元件终止面", _endSurfacePicker);
-        _parameterRow = Labeled("非球面参数序号", _parameterIndex);
-        _minimumRow = Labeled("最小偏差", _minimum);
-        _minimumTermRow = Labeled("Zernike 起始项", _minimumTerm);
-        _maximumTermRow = Labeled("Zernike 终止项", _maximumTerm);
-        _isoUnitRow = Labeled("ISO 面形单位", _isoUnitPicker);
-        _isoStatisticsRow = Labeled("ISO 统计模型", _isoStatisticsPicker);
-        Avalonia.Automation.AutomationProperties.SetName(_isoStatisticsPicker, "ISO 统计模型");
-        ToolTip.SetTip(_isoStatisticsPicker, "截断正态的均值为最大值的一半，标准差为最大值的八分之一。");
-        _distributionRow = Labeled("统计分布", _distributionPicker);
-        _testWavelengthRow = Labeled("条纹检测波长 (µm)", _testWavelength);
-        _testWavelengthRow.Children.Add(new TextBlock { Text = "偏差单位为双程干涉条纹数。", TextWrapping = TextWrapping.Wrap });
-        UpdateSurfaceFormEditor();
-        Avalonia.Automation.AutomationProperties.SetName(_testWavelength, "条纹检测波长 (µm)");
-        var panel = new StackPanel
-        {
-            Spacing = 8,
-            Children =
-            {
-                new TextBlock { Text = "操作数属性", FontSize = DisplayTypography.SectionTitle, FontWeight = FontWeight.SemiBold },
-                _enabled,
-                Labeled("类型", _kindPicker),
-                Labeled("表面", _surfacePicker),
-                _endSurfaceRow,
-                _parameterRow,
-                _minimumTermRow,
-                _maximumTermRow,
-                _isoUnitRow,
-                _isoStatisticsRow,
-                _testWavelengthRow,
-                _formUnits,
-                _minimumRow,
-                Labeled("最大偏差", _maximum),
-                _distributionRow,
-                Labeled("备注", _comment),
-                applyButton
-            }
-        };
-        var border = new Border
-        {
-            Padding = new Thickness(12),
-            Child = panel
-        };
-        SettingsPanelChrome.ApplySurfaceCardStyle(border, shadow: false);
-        return border;
-    }
-
-    private void UpdateSurfaceFormEditor()
-    {
-        var kind = (_kindPicker.SelectedItem as ToleranceKindChoice)?.Kind ?? ToleranceOperandKind.Radius;
-        var usesFringes = ToleranceOperandEditorRow.UsesFringes(kind, (IsoSurfaceFormUnit)_isoUnitPicker.SelectedIndex);
-        var usesTerms = kind.UsesZernikeTerms();
-        var isIso = kind.UsesIsoUnits();
-        var isForm = kind.SurfaceFormModeFor().HasValue;
-        var maximumTerm = kind == ToleranceOperandKind.FringeZernikeIrregularity
-            ? ZernikeFitEngine.MaximumFringeTerm : ZernikeFitEngine.MaximumStandardTerm;
-        _minimumTerm.Maximum = maximumTerm;
-        _maximumTerm.Maximum = maximumTerm;
-        if (_testWavelengthRow is not null) _testWavelengthRow.IsVisible = usesFringes;
-        if (_endSurfaceRow is not null) _endSurfaceRow.IsVisible = !isForm && !usesFringes;
-        if (_parameterRow is not null) _parameterRow.IsVisible = !isForm && !usesFringes;
-        if (_minimumRow is not null) _minimumRow.IsVisible = !isForm;
-        if (_minimumTermRow is not null) _minimumTermRow.IsVisible = usesTerms;
-        if (_maximumTermRow is not null) _maximumTermRow.IsVisible = usesTerms;
-        if (_isoUnitRow is not null) _isoUnitRow.IsVisible = isIso;
-        if (_isoStatisticsRow is not null) _isoStatisticsRow.IsVisible = kind.UsesIsoStatistics();
-        if (_distributionRow is not null) _distributionRow.IsVisible = !kind.UsesIsoStatistics();
-        _distributionPicker.IsEnabled = !isIso;
-        if (isIso) _distributionPicker.SelectedIndex = 0;
-        _formUnits.IsVisible = isForm;
-        _formUnits.Text = kind switch
-        {
-            ToleranceOperandKind.StandardZernikeIrregularity => "输入面形 RMS (mm)，最小偏差自动取反。",
-            ToleranceOperandKind.IsoPower => "输入面形峰谷值，最小偏差自动取反。使用截断正态分布。",
-            ToleranceOperandKind.IsoIrregularityPv or ToleranceOperandKind.IsoRotationalIrregularityPv =>
-                "输入面形峰谷值，最小偏差自动取反。",
-            ToleranceOperandKind.IsoIrregularityRms => "输入去均值面形 RMS，最小偏差自动取反。",
-            _ => "输入最大偏差，最小偏差自动取反。"
-        };
+        if (_operandGrid.CommitEdit(DataGridEditingUnit.Cell, true)
+            && _operandGrid.CommitEdit(DataGridEditingUnit.Row, true)) return true;
+        _summary.Text = UiLocalization.Text("请先修正公差表中的输入，或按 Esc 还原。");
+        return false;
     }
 
     private async Task ShowWizardAsync()
@@ -495,9 +319,8 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
     private void InsertOperand(int index, ToleranceOperandDto[]? copies = null)
     {
-        if (_disposed || !_operandGrid.CommitEdit(DataGridEditingUnit.Cell, true)
-            || !_operandGrid.CommitEdit(DataGridEditingUnit.Row, true)) return;
-        var surface = (_surfacePicker.SelectedItem as SurfaceEditorRow)?.Number
+        if (_disposed || !CommitOperandEdit()) return;
+        var surface = (_operandGrid.SelectedItem as ToleranceOperandEditorRow)?.SurfaceNumber
             ?? Math.Min(1, Math.Max(0, _prescription.GetSurfaces().Count - 1));
         var sources = copies ?? [new ToleranceOperandDto(
             index + 1,
@@ -527,128 +350,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _operandGrid.SelectedIndex = Math.Min(indices[0], _operands.Count - 1);
     }
 
-    private void LoadSelectedOperand()
-    {
-        if (_updatingEditor)
-        {
-            return;
-        }
-
-        if (_operandGrid.SelectedItem is not ToleranceOperandEditorRow row)
-        {
-            TrackSelectedOperand(null);
-            return;
-        }
-
-        TrackSelectedOperand(row);
-        LoadOperandIntoEditor(row);
-    }
-
-    private void TrackSelectedOperand(ToleranceOperandEditorRow? row)
-    {
-        if (ReferenceEquals(_selectedOperandForEditor, row))
-        {
-            return;
-        }
-
-        if (_selectedOperandForEditor is not null)
-        {
-            _selectedOperandForEditor.PropertyChanged -= OnSelectedOperandChanged;
-        }
-
-        _selectedOperandForEditor = row;
-        if (_selectedOperandForEditor is not null)
-        {
-            _selectedOperandForEditor.PropertyChanged += OnSelectedOperandChanged;
-        }
-    }
-
-    private void OnSelectedOperandChanged(object? sender, PropertyChangedEventArgs args)
-    {
-        if (_updatingEditor
-            || _operandGrid.SelectedItem is not ToleranceOperandEditorRow row
-            || !ReferenceEquals(sender, row))
-        {
-            return;
-        }
-
-        LoadOperandIntoEditor(row);
-    }
-
-    private void LoadOperandIntoEditor(ToleranceOperandEditorRow row)
-    {
-        _updatingEditor = true;
-        try
-        {
-            _enabled.IsChecked = row.Enabled;
-            _kindPicker.SelectedItem = _kindPicker.ItemsSource?
-                .Cast<ToleranceKindChoice>()
-                .FirstOrDefault(item => item.Kind == row.Kind);
-            _surfacePicker.SelectedItem = _surfacePicker.ItemsSource?
-                .Cast<SurfaceEditorRow>()
-                .FirstOrDefault(item => item.Number == row.SurfaceNumber);
-            _endSurfacePicker.SelectedItem = _endSurfacePicker.ItemsSource?
-                .Cast<SurfaceEditorRow>()
-                .FirstOrDefault(item => item.Number == row.EndSurfaceNumber);
-            _parameterIndex.Value = row.ParameterIndex;
-            _minimumTerm.Value = row.MinimumZernikeTerm;
-            _maximumTerm.Value = row.MaximumZernikeTerm;
-            _isoUnitPicker.SelectedIndex = (int)row.IsoUnit;
-            _isoStatisticsPicker.SelectedIndex = (int)row.IsoStatistics;
-            _testWavelength.Value = ToDecimal(row.TestWavelengthMicrometers
-                ?? SurfaceFringePerturbation.DefaultTestWavelengthMicrometers);
-            _minimum.Value = ToDecimal(row.Minimum);
-            _maximum.Value = ToDecimal(row.Maximum);
-            _distributionPicker.SelectedIndex = row.Distribution == ToleranceDistribution.Uniform ? 1 : 0;
-            _comment.Text = row.Comment;
-            UpdateSurfaceFormEditor();
-        }
-        finally
-        {
-            _updatingEditor = false;
-        }
-    }
-
-    private void ApplySelectedOperand()
-    {
-        if (_operandGrid.SelectedItem is not ToleranceOperandEditorRow selected
-            || _kindPicker.SelectedItem is not ToleranceKindChoice kind
-            || _surfacePicker.SelectedItem is not SurfaceEditorRow surface)
-        {
-            return;
-        }
-
-        _updatingEditor = true;
-        try
-        {
-            selected.Enabled = _enabled.IsChecked == true;
-            selected.Kind = kind.Kind;
-            selected.SurfaceNumber = surface.Number;
-            selected.EndSurfaceNumber = (_endSurfacePicker.SelectedItem as SurfaceEditorRow)?.Number ?? -1;
-            selected.ParameterIndex = IntValue(_parameterIndex, 0);
-            selected.MinimumZernikeTerm = IntValue(_minimumTerm, 2);
-            selected.MaximumZernikeTerm = IntValue(_maximumTerm, 11);
-            selected.IsoUnit = (IsoSurfaceFormUnit)_isoUnitPicker.SelectedIndex;
-            selected.IsoStatistics = (IsoSurfaceFormStatistics)_isoStatisticsPicker.SelectedIndex;
-            selected.TestWavelengthMicrometers = ToleranceOperandEditorRow.UsesFringes(kind.Kind, selected.IsoUnit)
-                ? DoubleValue(_testWavelength, SurfaceFringePerturbation.DefaultTestWavelengthMicrometers)
-                : null;
-            selected.Maximum = DoubleValue(_maximum, 0.1);
-            selected.Minimum = kind.Kind.SurfaceFormModeFor().HasValue ? -selected.Maximum : DoubleValue(_minimum, -0.1);
-            selected.Distribution = _distributionPicker.SelectedIndex == 1
-                ? ToleranceDistribution.Uniform
-                : ToleranceDistribution.Normal;
-            selected.Comment = _comment.Text?.Trim() ?? string.Empty;
-        }
-        finally
-        {
-            _updatingEditor = false;
-        }
-
-        LoadOperandIntoEditor(selected);
-        Validate(showSuccess: false);
-    }
-
     private bool Validate(bool showSuccess)
     {
         var rows = _operands.Select(row => row.ToDto()).ToArray();
@@ -662,7 +363,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             return false;
         }
 
-        if (showSuccess)
+        if (showSuccess && _operationStatus.Kind != OperationStatusKind.Running)
         {
             _operationStatus.MarkSynced("验证通过");
             _summary.Text = $"验证通过：{_operands.Count(row => row.Enabled && row.Kind != ToleranceOperandKind.Compensator)} 个公差，"
@@ -674,6 +375,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
     public async Task<bool> ShowAnalysisDialogAsync(Window owner)
     {
+        if (_operationStatus.Kind == OperationStatusKind.Running) return false;
         var window = new TolerancingRunWindow(CurrentRunOptions(), _prescription.GetFields(),
             _prescription.GetSurfaces(), _prescription.GetWavelengths(), _multiConfiguration?.GetRows(),
             _multiConfiguration?.GetOperandRows(), _tolerancing.CaptureMeritTable);
@@ -726,7 +428,8 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
     internal async Task<bool> RunAsync(TolerancingRunOptions options)
     {
-        ApplySelectedOperand();
+        if (_disposed || _operationStatus.Kind == OperationStatusKind.Running) return false;
+        if (!CommitOperandEdit()) return false;
         if (options.ConfigurationSettings is null && !Validate(showSuccess: false))
         {
             throw new InvalidOperationException(_summary.Text ?? "公差数据验证失败。");
@@ -743,7 +446,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _runCancellation = new CancellationTokenSource();
         var cancellationToken = _runCancellation.Token;
         var generation = ++_generation;
-        _operationStatus.Start("正在运行公差分析…", () => _runCancellation?.Cancel());
         _summary.Text = options.Mode == ToleranceAnalysisMode.SkipSensitivity
             ? "正在运行 Monte Carlo 公差分析…"
             : options.Mode is ToleranceAnalysisMode.InverseLimit or ToleranceAnalysisMode.InverseIncrement
@@ -751,6 +453,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             : options.MonteCarloRuns == 0
                 ? "正在运行灵敏度公差分析…"
                 : "正在运行灵敏度和 Monte Carlo 公差分析…";
+        _operationStatus.Start(_summary.Text, _runCancellation.Cancel);
         ResultPresentationChanged?.Invoke(this, EventArgs.Empty);
         try
         {
@@ -763,7 +466,8 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             }
 
             var result = await _tolerancing.RunAsync(CreateRequest(options, rows), cancellationToken);
-            if (_disposed || cancellationToken.IsCancellationRequested || generation != _generation)
+            cancellationToken.ThrowIfCancellationRequested();
+            if (_disposed || generation != _generation)
             {
                 return false;
             }
@@ -883,7 +587,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _generation++;
         _runCancellation?.Cancel();
         InvalidateResults("当前系统已改变，之前的公差分析结果已作废。");
-        RefreshSurfaces();
         if (args.Category == WorkspaceChangeCategory.Document && args.FileSwitched)
         {
             ResetToleranceDocument();
@@ -896,7 +599,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _suppressDirtyTracking = true;
         try
         {
-            TrackSelectedOperand(null);
             _currentTolerancePath = null;
             _operands.Clear();
             AddOperand();
@@ -942,8 +644,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
     {
         try
         {
-            ApplySelectedOperand();
-            if (!Validate(showSuccess: false))
+            if (!CommitOperandEdit() || !Validate(showSuccess: false))
             {
                 return false;
             }
@@ -1040,7 +741,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             _suppressDirtyTracking = true;
             try
             {
-                TrackSelectedOperand(null);
                 _operands.Clear();
                 foreach (var operand in document.Operands)
                 {
@@ -1087,6 +787,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
     private async Task ExportReportAsync()
     {
+        if (!CommitOperandEdit()) return;
         try
         {
             var topLevel = TopLevel.GetTopLevel(this);
@@ -1423,19 +1124,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         return builder.ToString().TrimEnd();
     }
 
-    private void RefreshSurfaces()
-    {
-        var selected = (_surfacePicker.SelectedItem as SurfaceEditorRow)?.Number;
-        var selectedEnd = (_endSurfacePicker.SelectedItem as SurfaceEditorRow)?.Number;
-        var surfaces = _prescription.GetSurfaces().Select(surface => new SurfaceEditorRow(surface)).ToArray();
-        _surfacePicker.ItemsSource = surfaces;
-        _endSurfacePicker.ItemsSource = surfaces;
-        _surfacePicker.SelectedItem = surfaces.FirstOrDefault(surface => surface.Number == selected)
-            ?? surfaces.ElementAtOrDefault(Math.Min(1, Math.Max(0, surfaces.Length - 1)));
-        _endSurfacePicker.SelectedItem = surfaces.FirstOrDefault(surface => surface.Number == selectedEnd)
-            ?? surfaces.ElementAtOrDefault(Math.Min(2, Math.Max(0, surfaces.Length - 1)));
-    }
-
     private void Renumber()
     {
         for (var index = 0; index < _operands.Count; index++)
@@ -1553,23 +1241,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         Mode = BindingMode.TwoWay
     };
 
-    private static TextBlock Label(string text) => new()
-    {
-        Text = text,
-        VerticalAlignment = VerticalAlignment.Center,
-        Margin = new Thickness(10, 0, 4, 0)
-    };
-
-    private static StackPanel Labeled(string label, Control input) => new()
-    {
-        Spacing = 3,
-        Children =
-        {
-            new TextBlock { Text = label, FontWeight = FontWeight.SemiBold },
-            input
-        }
-    };
-
     private static decimal ToDecimal(double value) =>
         (decimal)Math.Clamp(value, -1_000_000, 1_000_000);
 
@@ -1578,7 +1249,5 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
     private static int IntValue(NumericUpDown input, int fallback) =>
         input.Value.HasValue ? decimal.ToInt32(input.Value.Value) : fallback;
-
-    private sealed record ToleranceKindChoice(ToleranceOperandKind Kind, string Code, string Name);
 
 }

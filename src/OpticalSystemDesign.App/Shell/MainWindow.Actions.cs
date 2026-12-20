@@ -92,6 +92,9 @@ public sealed partial class MainWindow
             () => AlreadyActive(OpticalWorkbenchMode.NonSequential));
         _actions.Register("show-system", "显示系统属性", "面板", () => _panels.Show(WorkspacePanelId.SystemProperties));
         _actions.Register("display-settings", "显示格式设置", "设置", ShowDisplaySettingsAsync);
+        _actions.Register("compute-settings", "计算设置", "设置", () =>
+            new ComputeSettingsWindow(_settings, _application.Modes.CurrentMode == OpticalWorkbenchMode.Sequential
+                ? _application.Prescription : null).ShowDialog(this));
         _actions.Register("folder-locations", "文件夹位置", "设置", ShowFolderLocations);
         _actions.Register("scale-lens", "镜头缩放", "设置", ShowLensScaleAsync, RequiresSequential);
         _actions.Register("performance-test", "性能检验", "诊断", ShowPerformanceTestAsync, RequiresSequential);
@@ -171,7 +174,18 @@ public sealed partial class MainWindow
             "run-optimization",
             "执行优化",
             "优化",
-            () => RunRibbonOptimizationAsync("Damped Least Squares", 80, "阻尼最小二乘优化"));
+            ShowLocalOptimizationAsync);
+        _actions.Register("merit-macros", "ZPL 评价宏", "优化",
+            () => new MeritMacroWindow(_application.Optimization, _application.Events).ShowDialog(this));
+        _actions.Register("user-operand-programs", "UDOC 程序", "优化",
+            () => new UserOperandProgramsWindow(_application.Optimization, _settings).ShowDialog(this));
+        _actions.Register("construction-hologram", "全息构建光路", "优化",
+            () => new ConstructionHologramWindow(_application.Optimization, _application.Events).ShowDialog(this));
+        _actions.Register("recalculate-merit", "重新计算", "优化", () =>
+        {
+            _panels.Show(WorkspacePanelId.Optimization);
+            _panels.Factory.OptimizationEditor.RefreshDisplaySettings();
+        });
         _actions.Register(
             "clear-optimization-variables",
             "移除所有变量",

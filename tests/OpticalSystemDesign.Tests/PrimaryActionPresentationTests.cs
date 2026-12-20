@@ -29,7 +29,7 @@ public sealed class PrimaryActionPresentationTests
 
     [Theory]
     [InlineData("wizard", "生成评价函数")]
-    [InlineData("optimization", "执行优化")]
+    [InlineData("optimization", "开始")]
     [InlineData("tolerance-run", "运行")]
     [InlineData("tolerance-wizard", "确定")]
     [InlineData("slider", "应用")]
@@ -37,10 +37,15 @@ public sealed class PrimaryActionPresentationTests
     [InlineData("catalog", "搜索")]
     public Task PagesUseOnePrimaryActionWithoutPromotingSecondaryCommands(string page, string action) => Run(app =>
     {
+        if (page == "optimization")
+        {
+            app.Prescription.UpdateSurface(app.Prescription.GetSurfaces()[1] with { RadiusVariable = true });
+            app.Optimization.SetMeritFunction([new(1, true, "EFFL", 1, 1, 1, 0, 0, 0, 0, 80, 1, 0, 0, "")]);
+        }
         Control content = page switch
         {
             "wizard" => new OptimizationWizardWindow(app.Prescription, app.Optimization),
-            "optimization" => new OptimizationPanel(app.Prescription, app.Optimization, app.Events),
+            "optimization" => new LocalOptimizationWindow(app.Optimization, OptimizationArchiveInput.Default),
             "tolerance-run" => new TolerancingRunWindow(TolerancingRunWindow.DefaultOptions()),
             "tolerance-wizard" => new ToleranceWizardWindow(app.Prescription),
             "slider" => new OptimizationVariableSliderWindow(app.Prescription),
@@ -62,6 +67,11 @@ public sealed class PrimaryActionPresentationTests
                 Assert.True(catalog.CatalogLoadTask.IsCompleted);
             }
             var button = Assert.Single(window.GetVisualDescendants().OfType<Button>(), b => b.Classes.Contains("accent"));
+            if (content is LocalOptimizationWindow)
+            {
+                for (var i = 0; i < 500 && !button.IsEnabled; i++) { Thread.Sleep(10); Tick(window); }
+                Assert.True(button.IsEnabled);
+            }
             Assert.Equal(action, Caption(button));
             Equal("#2F65CC", Presenter(button).Background);
             Equal("#FFFFFF", Presenter(button).Foreground);
@@ -237,7 +247,7 @@ public sealed class PrimaryActionPresentationTests
         var directory = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_ACTION_CAPTURE_DIR");
         if (string.IsNullOrWhiteSpace(directory)) return;
         Directory.CreateDirectory(directory);
-        using var bitmap = new RenderTargetBitmap(new PixelSize((int)window.Width * 2, (int)window.Height * 2), new Vector(192, 192));
+        using var bitmap = new RenderTargetBitmap(PixelSize.FromSize(window.Bounds.Size, 2), new Vector(192, 192));
         bitmap.Render(window); bitmap.Save(Path.Combine(directory, name + ".png"), PngBitmapEncoderOptions.Default);
     }
 }

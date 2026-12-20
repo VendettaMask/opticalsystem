@@ -139,6 +139,15 @@ public sealed partial class MultiConfiguration
         RemapOperandSurfaces(number => number >= surfaceNumber ? number + 1 : number);
     }
 
+    public void InsertSurfaces(int surfaceNumber, SurfaceBlock block)
+    {
+        ValidateCompatibleSurfaceStructures();
+        foreach (var configuration in Configurations) block.InsertInto(configuration, surfaceNumber);
+        int Remap(int n) => n >= surfaceNumber ? n + block.Count : n;
+        RemapBrokenLinks(n => Remap(n));
+        RemapOperandSurfaces(Remap);
+    }
+
     public void RemoveSurface(int surfaceNumber)
     {
         ValidateCompatibleSurfaceStructures();

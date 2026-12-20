@@ -45,7 +45,7 @@ internal sealed partial class MicroOpticsWindow
         _angleSummary.Name = "nano-angle-summary";
         _angleWavelength.SelectionChanged += (_, _) => RefreshAngleReadout();
         _spectrum.SelectedWavelength = _expandedSpectrum.SelectedWavelength =
-            nm => _angleWavelength.SelectedIndex = nm - FirstNm;
+            nm => _angleWavelength.SelectedItem = nm;
         foreach (var (key, label, minWidth) in new[]
         {
             ("Order", "(m, n)", 62), ("Theta", "θ (°)", 68), ("Phi", "φ (°)", 68),
@@ -84,9 +84,12 @@ internal sealed partial class MicroOpticsWindow
             _anglePlot.Show([], _scene);
             return;
         }
-        if (!keepWavelength)
-            _angleWavelength.SelectedIndex = _scene.Wavelength is >= FirstNm and <= LastNm
-                ? (int)Math.Round(_scene.Wavelength) - FirstNm : -1;
+        var data = _spectrum.Data;
+        int? previous = keepWavelength ? _angleWavelength.SelectedItem as int? : null;
+        _angleWavelength.ItemsSource = data.Select(s => s.Wavelength).ToArray();
+        double chosen = previous ?? _scene.Wavelength;
+        _angleWavelength.SelectedIndex = chosen >= data[0].Wavelength && chosen <= data[^1].Wavelength
+            ? (int)Math.Round(chosen) - data[0].Wavelength : data.Count == NanoSpectrumSolver.Count ? -1 : 0;
         RefreshAngleReadout();
     }
 

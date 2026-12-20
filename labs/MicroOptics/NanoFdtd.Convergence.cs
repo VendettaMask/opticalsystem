@@ -53,6 +53,8 @@ internal sealed partial class NanoFdtd
     internal static NanoSpectrumSample[] Scan(NanoUnitCell cell, IProgress<NanoProgress>? progress, CancellationToken token)
     {
         var (fine, coarse) = PlanPair(cell);
+        if (cell.Scene.BlochBand is { } band)
+            return ScanBloch(cell, band, fine, coarse, progress, token);
         NanoSpectrumSample[]? prior = null;
         var initial = new PolarizedPower();
         var refined = new PolarizedPower();

@@ -436,13 +436,14 @@ public sealed class LayeringArchitectureTests
         var requiredPanels = new[]
         {
             "Panels/AnalysisPanel.cs",
-            "Panels/OptimizationPanel.cs",
+            "Panels/LocalOptimizationWindow.cs",
             "Panels/TolerancingPanel.cs"
         };
         foreach (var relativePath in requiredPanels)
         {
             var source = EvidenceFiles.ReadAllText(Path.Combine(appRoot, relativePath.Replace('/', Path.DirectorySeparatorChar)));
             Assert.Contains("OperationStatusBar", source);
+            Assert.Contains("_operationStatus.WithProgress(", source);
             Assert.Contains("_operationStatus.Start(", source);
             Assert.Contains("Cancel()", source);
             Assert.Contains("_operationStatus.MarkFailed(", source);

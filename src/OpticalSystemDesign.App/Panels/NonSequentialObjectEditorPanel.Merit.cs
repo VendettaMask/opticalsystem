@@ -105,7 +105,7 @@ internal sealed class NonSequentialMeritWindow : Window
         content.Children.Add(_grid);
         content.Children.Add(detail);
         content.Children.Add(footer);
-        Content = new Grid { Children = { content, _operation.CreateProgressOverlay("原始评价函数") } };
+        Content = _operation.WithProgress(content, "原始评价函数");
         UiLocalization.BindLanguage(this, () =>
         {
             Title = UiLocalization.Text("原始评价函数（只读）") + " · " + fileName;

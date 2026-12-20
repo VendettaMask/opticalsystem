@@ -21,7 +21,7 @@ namespace OpticalSystemDesign.Tests;
 public sealed class CompactSidebarTests
 {
     [Fact]
-    public async Task AdvancedGpuSwitchPersistsAcrossModesWithoutEditingThePrescription()
+    public async Task ComputeSettingsPersistAcrossModesWithoutEditingThePrescription()
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(CompactSidebarTests));
         await session.Dispatch(async () =>
@@ -31,8 +31,10 @@ public sealed class CompactSidebarTests
             var previousDirectory = Environment.GetEnvironmentVariable(directoryKey);
             var settings = new AppSettings { UseGpuAcceleration = false };
             using var app = WorkbenchApplication.Create("cooke");
-            using var sequential = new SystemPropertiesPanel(app.Prescription, app.Materials, app.Events, settings);
-            using var scene = new NonSequentialModePanel(app.NonSequential, app.Events, settings);
+            using var sequential = new SystemPropertiesPanel(app.Prescription, app.Materials, app.Events);
+            using var scene = new NonSequentialModePanel(app.NonSequential, app.Events);
+            var compute = new ComputeSettingsWindow(settings, app.Prescription);
+            var sceneCompute = new ComputeSettingsWindow(settings, null);
             using var psf = new AnalysisPanel(app.Analyses, app.Visualization, app.Documents, app.Events, settings, "PSF",
                 initialSettings: new Dictionary<string, string> { ["Sampling"] = "64 x 64", ["Display"] = "128 x 128" },
                 rememberSettings: false);
@@ -49,27 +51,24 @@ public sealed class CompactSidebarTests
             {
                 Environment.SetEnvironmentVariable(directoryKey, directory.Path);
                 window.Show(); Tick(window);
-                static Border ExpandAdvanced(Control panel)
-                {
-                    var header = panel.GetVisualDescendants().OfType<Button>().Single(button =>
-                        button.Classes.Contains("system-section-header") && button.GetVisualDescendants().OfType<TextBlock>()
-                            .Any(text => text.Text == UiLocalization.Text("高级")));
-                    header.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    return header.GetVisualAncestors().OfType<Border>().First(border => border.Classes.Contains("system-property-section"));
-                }
-                var advanced = ExpandAdvanced(sequential);
-                var sceneAdvanced = ExpandAdvanced(scene);
-                Tick(window);
-                var toggle = advanced.GetVisualDescendants().OfType<CheckBox>().Single();
-                var otherToggle = sceneAdvanced.GetVisualDescendants().OfType<CheckBox>().Single();
-                var device = advanced.GetVisualDescendants().OfType<TextBlock>().Single(text => text.Name == "DetectedAnalysisGpu");
+                Assert.DoesNotContain(window.GetVisualDescendants().OfType<Control>(), c =>
+                    c.Name is "UseGpuAcceleration" or "DetectedAnalysisGpu" or "ComputeBackend" or "settings-folder-locations");
+                Assert.DoesNotContain(window.GetVisualDescendants().OfType<TextBlock>(), c =>
+                    c.Text == UiLocalization.Text("高级") || c.Text == UiLocalization.Text("计算后端"));
+                var revision = app.Events.Revision;
+                compute.Show(); Tick(compute);
+                sceneCompute.Show(); Tick(sceneCompute);
+                var toggle = compute.GetVisualDescendants().OfType<CheckBox>().Single();
+                var otherToggle = sceneCompute.GetVisualDescendants().OfType<CheckBox>().Single();
+                var device = compute.GetVisualDescendants().OfType<TextBlock>().Single(text => text.Name == "DetectedAnalysisGpu");
                 Assert.True(toggle.IsEffectivelyVisible);
                 Assert.Equal("UseGpuAcceleration", toggle.Name);
-                var backend = advanced.GetVisualDescendants().OfType<ComboBox>().Single();
-                Assert.True(backend.TranslatePoint(default, advanced)!.Value.Y < toggle.TranslatePoint(default, advanced)!.Value.Y);
+                var backend = compute.GetVisualDescendants().OfType<ComboBox>().Single();
+                Assert.Equal(app.Prescription.GetSystemSettings().Backend, backend.SelectedItem);
+                Assert.Empty(sceneCompute.GetVisualDescendants().OfType<ComboBox>());
+                Assert.True(backend.TranslatePoint(default, compute)!.Value.Y < toggle.TranslatePoint(default, compute)!.Value.Y);
                 Assert.False(toggle.IsChecked);
                 Assert.Equal("CPU", device.Text);
-                var revision = app.Events.Revision;
                 var firstRun = psf.RunForGuiCaptureAsync();
                 analysisWindow.Show();
                 Assert.True(await firstRun);
@@ -98,12 +97,14 @@ public sealed class CompactSidebarTests
                 toggle.IsChecked = true;
                 Assert.False(toggle.IsChecked);
                 Assert.False(settings.UseGpuAcceleration);
-                Assert.Contains(advanced.GetVisualDescendants().OfType<TextBlock>(), text =>
+                Assert.Contains(compute.GetVisualDescendants().OfType<TextBlock>(), text =>
                     text.IsVisible && text.Text?.StartsWith(UiLocalization.Text("保存设置失败：")) == true);
                 Assert.Equal(revision, app.Events.Revision);
             }
             finally
             {
+                sceneCompute.Close();
+                compute.Close();
                 analysisWindow.Close();
                 window.Close();
                 Environment.SetEnvironmentVariable(directoryKey, previousDirectory);
@@ -213,8 +214,8 @@ public sealed class CompactSidebarTests
                     Assert.True(editor.Bounds.Width >= 70, $"{label.Text}: input width {editor.Bounds.Width}");
                 }
                 foreach (var label in new[] { "X 瞳孔偏移", "Y 瞳孔偏移", "瞳孔旋转 (°)" })
-                    Assert.Equal(app.Prescription.GetFields().Count, rows.Count(g => ((TextBlock)g.Children[0]).Text == label));
-                var aperture = rows.Single(g => ((TextBlock)g.Children[0]).Text == "孔径值");
+                    Assert.Equal(app.Prescription.GetFields().Count, rows.Count(g => ((TextBlock)g.Children[0]).Text == UiLocalization.Text(label)));
+                var aperture = rows.Single(g => ((TextBlock)g.Children[0]).Text == UiLocalization.Text("孔径值"));
                 var input = Assert.IsType<NumericUpDown>(aperture.Children[1]);
                 var original = input.Value;
                 input.BringIntoView(); Tick(window);
@@ -307,7 +308,7 @@ public sealed class CompactSidebarTests
                     button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Tick(window);
                 NumericUpDown Input(string name) => Assert.IsType<NumericUpDown>(panel.GetVisualDescendants().OfType<Grid>()
-                    .First(g => g.Children.Count == 2 && g.Children[0] is TextBlock label && label.Text == name).Children[1]);
+                    .First(g => g.Children.Count == 2 && g.Children[0] is TextBlock label && label.Text == UiLocalization.Text(name)).Children[1]);
                 Input("X 瞳孔偏移").Value = .125m; Tick(window);
                 Input("Y 瞳孔偏移").Value = -.25m; Tick(window);
                 Input("瞳孔旋转 (°)").Value = 37m; Tick(window);

@@ -53,6 +53,7 @@ public sealed partial class LensEditorPanel : UserControl, IDisposable, IDisplay
         _surfaceSelection = surfaceSelection;
         _configurations = configurations;
         _grid = CreateGrid();
+        _selectionOverlay = new SurfaceSelectionOverlay(_grid);
         var options = prescription.GetOptions();
         _geometryPicker.ItemsSource = options.GeometryKinds.Select(SurfaceEditorRow.SurfaceTypeForGeometry).Distinct().ToArray();
         _aperturePicker.ItemsSource = options.PhysicalApertureKinds;
@@ -71,7 +72,7 @@ public sealed partial class LensEditorPanel : UserControl, IDisposable, IDisplay
         root.BindThemeResource(Panel.BackgroundProperty, ThemeResourceBindings.Surface);
         DockPanel.SetDock(componentSection, Avalonia.Controls.Dock.Top);
         root.Children.Add(componentSection);
-        root.Children.Add(_grid);
+        root.Children.Add(CreateSurfaceTable());
         Content = root;
 
         _grid.SelectionChanged += (_, _) => LoadComponentSelection();
@@ -179,7 +180,10 @@ public sealed partial class LensEditorPanel : UserControl, IDisposable, IDisplay
             // A committed edit can queue a row refresh. Select the refreshed rows afterwards.
             Dispatcher.UIThread.Post(() =>
             {
-                if (!_disposed) grid.SelectAll();
+                if (_disposed) return;
+                SetRowSelection(true);
+                grid.Focus();
+                grid.SelectAll();
             }, DispatcherPriority.Background);
         };
         grid.Styles.Add(new Style(s => s.OfType<DataGridColumnHeader>()
@@ -283,6 +287,9 @@ public sealed partial class LensEditorPanel : UserControl, IDisposable, IDisplay
         if (_thicknessSolveRevision != _events.Revision) CloseThicknessSolve();
         if (_semiDiameterSolveRevision != _events.Revision) CloseSemiDiameterSolve();
 
+        if (!preserveSelection) SetRowSelection(false);
+        var selectedRows = _selectionOverlay.IsVisible && _grid.SelectedItems.Count > 1
+            ? SelectedNumbers().ToHashSet() : null;
         var selectedNumber = preserveSelection
             ? (_grid.SelectedItem as SurfaceEditorRow)?.Number
             : null;
@@ -294,6 +301,10 @@ public sealed partial class LensEditorPanel : UserControl, IDisposable, IDisplay
         _grid.ItemsSource = rows;
         _grid.SelectedItem = rows.FirstOrDefault(row => row.Number == selectedNumber)
             ?? rows.ElementAtOrDefault(Math.Min(1, Math.Max(0, rows.Length - 1)));
+        if (selectedRows is not null)
+            foreach (var row in rows)
+                if (row.Number != selectedNumber && selectedRows.Contains(row.Number))
+                    _grid.SelectedItems.Add(row);
         LoadComponentSelection();
         RefreshConfigurationNavigation();
     }

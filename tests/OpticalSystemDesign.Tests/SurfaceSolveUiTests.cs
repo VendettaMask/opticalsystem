@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using OpticalSystemDesign.App.Panels;
@@ -19,7 +20,38 @@ public sealed class SurfaceSolveUiTests
 {
     public static AppBuilder BuildAvaloniaApp() =>
         AppBuilder.Configure<global::OpticalSystemDesign.App.App>()
-            .UseHeadless(new AvaloniaHeadlessPlatformOptions());
+            .UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+
+    [Fact]
+    public Task SolveMarkersStayCenteredOnSelectedAndUnselectedRows() => Run((app, panel, window) =>
+    {
+        var row = app.Prescription.GetSurfaces()[2];
+        app.Prescription.UpdateSurface(row with { RadiusVariable = true, ThicknessVariable = true });
+        Layout(window);
+        RightClick(window, Cell(panel, 2, "SemiDiameterSolveCell"));
+        Click(Find<Button>(FlyoutContent(panel, "_semiDiameterSolveFlyout"), "ApplySemiDiameterSolveContent"));
+        Layout(window);
+        foreach (var selected in new[] { 2, 1 })
+        {
+            Grid(panel).SelectedIndex = selected;
+            Layout(window);
+            foreach (var (name, text) in new[] { ("Radius", "V"), ("Thickness", "V"), ("SemiDiameter", "U") })
+            {
+                var marker = Marker(panel, 2, name + "SolveButton");
+                Assert.Equal(text, marker.Content);
+                var label = marker.GetVisualDescendants().OfType<TextBlock>().Single();
+                var center = label.TranslatePoint(new Rect(label.Bounds.Size).Center, marker)!.Value;
+                Assert.InRange(Math.Abs(center.Y - marker.Bounds.Height / 2), 0, 1);
+                Assert.InRange(Math.Abs(center.X - marker.Bounds.Width / 2), 0, 1);
+            }
+        }
+        if (Environment.GetEnvironmentVariable("OSD_OPERAND_TYPE_CAPTURE_DIR") is { } path)
+        {
+            using var image = window.CaptureRenderedFrame();
+            Assert.NotNull(image);
+            image.Save(Path.Combine(path, "lens-markers.png"), PngBitmapEncoderOptions.Default);
+        }
+    });
 
     [Fact]
     public Task ThicknessUsesInlineVAndPMarkersWithoutASeparateVariableColumn() => Run((app, panel, window) =>

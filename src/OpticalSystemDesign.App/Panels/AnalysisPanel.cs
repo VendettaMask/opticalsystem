@@ -14,6 +14,7 @@ using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Formatting;
+using OpticalSystemDesign.Application.Services;
 
 namespace OpticalSystemDesign.App.Panels;
 
@@ -149,8 +150,7 @@ public sealed partial class AnalysisPanel : UserControl, IDisposable, IDisplaySe
             ClipToBounds = true,
             Children =
             {
-                _resultHost,
-                _operationStatus.CreateProgressOverlay(AnalysisName),
+                _operationStatus.WithProgress(_resultHost, WorkbenchAnalysisCatalog.DisplayName(AnalysisKey)),
                 _settingsHost
             }
         };
@@ -293,8 +293,8 @@ public sealed partial class AnalysisPanel : UserControl, IDisposable, IDisplaySe
                         MarginalAndChiefOnly: true),
                     cancellationToken)
                 : null);
+            cancellationToken.ThrowIfCancellationRequested();
             if (_disposed
-                || cancellationToken.IsCancellationRequested
                 || result.InstanceId != InstanceId
                 || result.Generation != _generation)
             {
@@ -303,6 +303,8 @@ public sealed partial class AnalysisPanel : UserControl, IDisposable, IDisplaySe
 
             await Dispatcher.UIThread.InvokeAsync(() =>
             {
+                if (_disposed || generation != _generation) return;
+                cancellationToken.ThrowIfCancellationRequested();
                 if (result.SourceRevision != _events.Revision)
                 {
                     _operationStatus.MarkStale("结果已过期，请同步");

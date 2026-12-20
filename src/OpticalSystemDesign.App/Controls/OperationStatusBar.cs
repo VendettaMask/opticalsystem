@@ -65,6 +65,7 @@ internal sealed class OperationStatusBar : DockPanel, IDisposable
     private bool _disposed;
     private bool _cancelRequested;
     private Border? _overlay;
+    private TaskProgressHost? _taskHost;
     private ProgressBar? _overlayProgress;
     private TextBlock? _overlayMessage;
     private TextBlock? _elapsed;
@@ -145,51 +146,26 @@ internal sealed class OperationStatusBar : DockPanel, IDisposable
         return _overlay;
     }
 
-    /// <summary>Shared, native-size calculation card, outside the scientific drawing/export tree.</summary>
-    public Control CreateProgressOverlay(string title)
+    /// <summary>Attach once to the work area, outside the scientific drawing/export tree.</summary>
+    public Control WithProgress(Control body, string title)
     {
         if (_overlay is not null) throw new InvalidOperationException("A progress overlay already exists.");
         _message.MaxWidth = 240;
         _message.TextTrimming = TextTrimming.CharacterEllipsis;
-        _overlayMessage = new TextBlock { Name = "AnalysisProgressMessage", TextWrapping = TextWrapping.Wrap };
-        _overlayProgress = new ProgressBar { Name = "AnalysisProgress", IsIndeterminate = true, Height = 6 };
-        _elapsed = UiLocalization.Preserve(new TextBlock { Name = "AnalysisElapsed", TextWrapping = TextWrapping.Wrap });
-        _elapsed.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextMuted);
-        _overlayCancel = new Button
+        _overlayProgress = new ProgressBar
         {
-            Name = "CancelAnalysis",
-            Content = "中止",
-            HorizontalAlignment = HorizontalAlignment.Center,
-            MinHeight = 32
+            Name = "AnalysisProgress", IsIndeterminate = true, Height = 6, Minimum = 0
         };
+        _taskHost = new TaskProgressHost(body, title, _overlayProgress);
+        _overlay = _taskHost.Overlay;
+        _overlayMessage = _taskHost.Message;
+        _elapsed = _taskHost.Elapsed;
+        _overlayCancel = _taskHost.Cancel;
         _overlayCancel.Click += (_, _) => RequestCancellation();
-        var heading = new TextBlock { Text = title, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap };
-        var card = new Border
-        {
-            Name = "AnalysisProgressCard",
-            MaxWidth = 400,
-            Padding = new Thickness(20),
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-            Child = new StackPanel
-            {
-                Spacing = 12,
-                Children = { heading, _overlayMessage, _overlayProgress, _elapsed, _overlayCancel }
-            }
-        };
-        SettingsPanelChrome.ApplySurfaceCardStyle(card);
-        _overlay = new Border
-        {
-            Name = "AnalysisProgressOverlay",
-            IsVisible = false,
-            Background = Brushes.Transparent,
-            Padding = new Thickness(12),
-            Child = card
-        };
-        return _overlay;
+        return _taskHost;
     }
 
-    private void RequestCancellation()
+    internal void RequestCancellation()
     {
         if (Kind != OperationStatusKind.Running || _cancelAction is null || _cancelRequested) return;
         _cancelRequested = true;
@@ -203,37 +179,45 @@ internal sealed class OperationStatusBar : DockPanel, IDisposable
     private void UpdateElapsed()
     {
         if (_elapsed is null || Kind != OperationStatusKind.Running) return;
-        var seconds = (int)System.Diagnostics.Stopwatch.GetElapsedTime(_startedAt).TotalSeconds;
-        _elapsed.Text = UiLocalization.Format("已用时 {0} 秒", seconds);
+        var elapsed = System.Diagnostics.Stopwatch.GetElapsedTime(_startedAt);
+        // A dispatcher tick can land just before a whole second. Re-align to the
+        // stopwatch instead of leaving the previous second on screen for another tick.
+        _elapsedTimer.Interval = TimeSpan.FromMilliseconds(Math.Max(16, 1000 - elapsed.Milliseconds));
+        _elapsed.Text = elapsed.TotalHours >= 1
+            ? $"{(int)elapsed.TotalHours:D2}:{elapsed.Minutes:D2}:{elapsed.Seconds:D2}"
+            : $"{elapsed.Minutes:D2}:{elapsed.Seconds:D2}";
     }
 
-    public void Start(string message, Action? cancelAction)
+    public void Start(string message, Action? cancelAction, string? title = null)
     {
+        if (_disposed) return;
         Kind = OperationStatusKind.Running;
         _cancelRequested = false;
         _startedAt = System.Diagnostics.Stopwatch.GetTimestamp();
         _cancelAction = cancelAction;
         _message.Text = UiLocalization.Text(message);
+        _message.IsVisible = _taskHost is null;
         _message.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextAccent);
         _progress.IsVisible = false;
         _progress.IsIndeterminate = true;
         if (_overlay is not null) _overlay.IsVisible = false;
-        if (_overlayProgress is not null) _overlayProgress.IsIndeterminate = true;
-        if (_overlayMessage is not null) _overlayMessage.Text = _message.Text;
-        if (_overlayCancel is not null)
+        _taskHost?.Reset(title, cancelAction is not null);
+        if (_overlayProgress is not null)
         {
-            _overlayCancel.IsVisible = cancelAction is not null;
-            _overlayCancel.IsEnabled = true;
+            _overlayProgress.Value = 0;
+            _overlayProgress.IsIndeterminate = true;
         }
+        if (_overlayMessage is not null) _overlayMessage.Text = _message.Text;
+        if (_overlayCancel is not null) _overlayCancel.IsEnabled = true;
         UpdateElapsed();
-        _elapsedTimer.Start();
+        if (_elapsed is not null) _elapsedTimer.Start();
         _longRunningHint.IsVisible = false;
         _cancel.IsEnabled = true;
         _cancel.IsVisible = cancelAction is not null && _overlay is null;
         _progressTimer.Stop();
         _progressTimer.Start();
         _longRunningTimer.Stop();
-        _longRunningTimer.Start();
+        if (_taskHost is null) _longRunningTimer.Start();
     }
 
     public void MarkSynced(string message)
@@ -293,6 +277,7 @@ internal sealed class OperationStatusBar : DockPanel, IDisposable
     {
         Kind = kind;
         _cancelAction = null;
+        _message.IsVisible = true;
         _message.Text = message;
         _message.BindThemeResource(TextBlock.ForegroundProperty, foregroundResource);
         _progressTimer.Stop();

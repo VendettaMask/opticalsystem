@@ -26,10 +26,10 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
     {
         Index = source.Index;
         Enabled = source.Enabled;
-        Kind = source.Kind;
+        _kind = source.Kind;
         SurfaceNumber = source.SurfaceNumber;
         Minimum = source.Minimum;
-        Maximum = source.Maximum;
+        _maximum = source.Maximum;
         Distribution = source.Distribution;
         Comment = source.Comment;
         EndSurfaceNumber = source.EndSurfaceNumber;
@@ -62,8 +62,19 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
         {
             if (SetField(ref _kind, value, nameof(Kind)))
             {
+                if (value.SurfaceFormModeFor().HasValue) Minimum = -Maximum;
+                if (value.UsesIsoUnits()) Distribution = ToleranceDistribution.Normal;
+                if (value == ToleranceOperandKind.FringeZernikeIrregularity)
+                {
+                    MaximumZernikeTerm = Math.Min(MaximumZernikeTerm, OpticalSystemDesign.Core.Analysis.ZernikeFitEngine.MaximumFringeTerm);
+                    MinimumZernikeTerm = Math.Min(MinimumZernikeTerm, MaximumZernikeTerm);
+                }
                 OnPropertyChanged(nameof(Code));
                 OnPropertyChanged(nameof(DistributionText));
+                OnPropertyChanged(nameof(HasIsoUnit));
+                OnPropertyChanged(nameof(FringeWavelength));
+                OnPropertyChanged(nameof(FirstTerm));
+                OnPropertyChanged(nameof(LastTerm));
             }
         }
     }
@@ -104,25 +115,62 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
     public double? TestWavelengthMicrometers
     {
         get => _testWavelengthMicrometers;
-        set => SetField(ref _testWavelengthMicrometers, value, nameof(TestWavelengthMicrometers));
+        set
+        {
+            if (SetField(ref _testWavelengthMicrometers, value, nameof(TestWavelengthMicrometers)))
+                OnPropertyChanged(nameof(FringeWavelength));
+        }
     }
 
     public int MinimumZernikeTerm
     {
         get => _minimumZernikeTerm;
-        set => SetField(ref _minimumZernikeTerm, value, nameof(MinimumZernikeTerm));
+        set
+        {
+            if (SetField(ref _minimumZernikeTerm, value, nameof(MinimumZernikeTerm)))
+                OnPropertyChanged(nameof(FirstTerm));
+        }
     }
 
     public int MaximumZernikeTerm
     {
         get => _maximumZernikeTerm;
-        set => SetField(ref _maximumZernikeTerm, value, nameof(MaximumZernikeTerm));
+        set
+        {
+            if (SetField(ref _maximumZernikeTerm, value, nameof(MaximumZernikeTerm)))
+                OnPropertyChanged(nameof(LastTerm));
+        }
     }
 
     public IsoSurfaceFormUnit IsoUnit
     {
         get => _isoUnit;
-        set => SetField(ref _isoUnit, value, nameof(IsoUnit));
+        set
+        {
+            if (SetField(ref _isoUnit, value, nameof(IsoUnit)))
+                OnPropertyChanged(nameof(FringeWavelength));
+        }
+    }
+
+    // Mixed tables leave cells blank when the corresponding parameter does not apply.
+    public bool HasIsoUnit => Kind.UsesIsoUnits();
+    public double? FringeWavelength
+    {
+        get => UsesFringes(Kind, IsoUnit)
+            ? TestWavelengthMicrometers ?? SurfaceFringePerturbation.DefaultTestWavelengthMicrometers : null;
+        set { if (UsesFringes(Kind, IsoUnit)) TestWavelengthMicrometers = value; }
+    }
+
+    public int? FirstTerm
+    {
+        get => Kind.UsesZernikeTerms() ? MinimumZernikeTerm : null;
+        set { if (Kind.UsesZernikeTerms() && value.HasValue) MinimumZernikeTerm = value.Value; }
+    }
+
+    public int? LastTerm
+    {
+        get => Kind.UsesZernikeTerms() ? MaximumZernikeTerm : null;
+        set { if (Kind.UsesZernikeTerms() && value.HasValue) MaximumZernikeTerm = value.Value; }
     }
 
     public IsoSurfaceFormStatistics IsoStatistics
@@ -144,7 +192,11 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
     public double Maximum
     {
         get => _maximum;
-        set => SetField(ref _maximum, value, nameof(Maximum));
+        set
+        {
+            if (SetField(ref _maximum, value, nameof(Maximum)) && Kind.SurfaceFormModeFor().HasValue)
+                Minimum = -value;
+        }
     }
 
     public ToleranceDistribution Distribution

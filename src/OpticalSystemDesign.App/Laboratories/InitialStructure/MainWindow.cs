@@ -168,7 +168,8 @@ public sealed partial class MainWindow : Window
         _main.Margin = new Thickness(8);
         _mainScroll.Content = _main;
         _mainScroll.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
-        Grid.SetRow(_mainScroll, 1); root.Children.Add(_mainScroll);
+        var workspace = _operationStatus.WithProgress(_mainScroll, "初始结构设计");
+        Grid.SetRow(workspace, 1); root.Children.Add(workspace);
         var footer = new StackPanel { Spacing = 3, Margin = new Thickness(10, 5) };
         _status.FontSize = DisplayTypography.BodySmall;
         _status.TextWrapping = TextWrapping.NoWrap; _status.TextTrimming = TextTrimming.CharacterEllipsis;

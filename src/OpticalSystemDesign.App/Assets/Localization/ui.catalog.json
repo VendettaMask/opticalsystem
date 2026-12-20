@@ -612,6 +612,12 @@
     "Japanese": "Bayer配列"
   },
   {
+    "Source": "Bloch FDTD 波段须为 450–750 nm 内的递增整数，单点可填相同波长。",
+    "Chinese": "Bloch FDTD 波段须为 450–750 nm 内的递增整数，单点可填相同波长。",
+    "English": "Use whole wavelengths from 450 to 750 nm in ascending order. Equal endpoints select a single wavelength.",
+    "Japanese": "450～750 nm の整数を昇順で入力してください。単一波長では同じ値を指定できます。"
+  },
+  {
     "Source": "C# 自动求导：共享 Core 导数、渐进口径、真实玻璃匹配后精修。GPU 加速瞄准、正式追迹、批量梯度与密集物理验收；使用原采样和验收标准，未宣称与原版数值等效。",
     "Chinese": "C# 自动求导：共享 Core 导数、渐进口径、真实玻璃匹配后精修。GPU 加速瞄准、正式追迹、批量梯度与密集物理验收；使用原采样和验收标准，未宣称与原版数值等效。",
     "English": "C# automatic differentiation uses shared Core derivatives, progressive apertures and real-glass refinement. GPU accelerates aiming, formal tracing, batched gradients and dense physical validation with the original sampling and acceptance criteria. No upstream numerical-equivalence claim.",
@@ -1786,6 +1792,12 @@
     "Chinese": "RCWA 功率校验未通过，请检查结构和傅里叶阶数。",
     "English": "RCWA power check failed. Check the structure and Fourier order.",
     "Japanese": "RCWA パワー検査に失敗しました。構造とフーリエ次数を確認してください。"
+  },
+  {
+    "Source": "RCWA 层本征模未收敛，请检查材料和傅里叶阶数。",
+    "Chinese": "RCWA 层本征模未收敛，请检查材料和傅里叶阶数。",
+    "English": "RCWA layer modes did not converge. Check materials and Fourier order.",
+    "Japanese": "RCWA の層の固有モードが収束しませんでした。材料とフーリエ次数を確認してください。"
   },
   {
     "Source": "RCWA 矩阵接近奇异，请检查周期和傅里叶阶数。",
@@ -3366,10 +3378,34 @@
     "Japanese": "p 偏光 · 点線"
   },
   {
+    "Source": "p 总时长 (fs)",
+    "Chinese": "p 总时长 (fs)",
+    "English": "p time (fs)",
+    "Japanese": "p 総時間 (fs)"
+  },
+  {
+    "Source": "p 网格差上限",
+    "Chinese": "p 网格差上限",
+    "English": "p mesh Δ bound",
+    "Japanese": "p 格子差上限"
+  },
+  {
     "Source": "s 偏振 · 虚线",
     "Chinese": "s 偏振 · 虚线",
     "English": "s polarization · dashed",
     "Japanese": "s 偏光 · 破線"
+  },
+  {
+    "Source": "s 总时长 (fs)",
+    "Chinese": "s 总时长 (fs)",
+    "English": "s time (fs)",
+    "Japanese": "s 総時間 (fs)"
+  },
+  {
+    "Source": "s 网格差上限",
+    "Chinese": "s 网格差上限",
+    "English": "s mesh Δ bound",
+    "Japanese": "s 格子差上限"
   },
   {
     "Source": "{0}\n{1}\n恢复到编辑器，不覆盖原实验文件。未完成的厚度输入也会保留。",
@@ -5664,6 +5700,12 @@
     "Japanese": "最適化失敗：{0}"
   },
   {
+    "Source": "优化完成",
+    "Chinese": "优化完成",
+    "English": "Optimization complete",
+    "Japanese": "最適化完了"
+  },
+  {
     "Source": "优化表面",
     "Chinese": "优化表面",
     "English": "Optimize Surface",
@@ -5674,6 +5716,12 @@
     "Chinese": "优化设置",
     "English": "Optimization Settings…",
     "Japanese": "最適化設定…"
+  },
+  {
+    "Source": "优化设置无效。",
+    "Chinese": "优化设置无效。",
+    "English": "Invalid optimization settings.",
+    "Japanese": "最適化設定が無効です。"
   },
   {
     "Source": "优化选项",
@@ -6202,6 +6250,12 @@
     "Chinese": "保存三维相机场景",
     "English": "Save 3D Camera Scene",
     "Japanese": "3Dカメラシーンを保存"
+  },
+  {
+    "Source": "保存优化设置",
+    "Chinese": "保存优化设置",
+    "English": "Save Optimization Settings",
+    "Japanese": "最適化設定を保存"
   },
   {
     "Source": "保存传感器参数/模板",
@@ -7458,6 +7512,30 @@
     "Japanese": "素子"
   },
   {
+    "Source": "元件 X 倾斜",
+    "Chinese": "元件 X 倾斜",
+    "English": "Element X tilt",
+    "Japanese": "素子の X 傾き"
+  },
+  {
+    "Source": "元件 X 偏心",
+    "Chinese": "元件 X 偏心",
+    "English": "Element X decenter",
+    "Japanese": "素子の X 偏心"
+  },
+  {
+    "Source": "元件 Y 倾斜",
+    "Chinese": "元件 Y 倾斜",
+    "English": "Element Y tilt",
+    "Japanese": "素子の Y 傾き"
+  },
+  {
+    "Source": "元件 Y 偏心",
+    "Chinese": "元件 Y 偏心",
+    "English": "Element Y decenter",
+    "Japanese": "素子の Y 偏心"
+  },
+  {
     "Source": "元件 {0}",
     "Chinese": "元件 {0}",
     "English": "Element {0}",
@@ -8502,6 +8580,12 @@
     "Japanese": "301 波長のスペクトルを計算しました。"
   },
   {
+    "Source": "光谱计算完成，共 {0} 个波长点。",
+    "Chinese": "光谱计算完成，共 {0} 个波长点。",
+    "English": "Spectrum complete with {0} wavelength points.",
+    "Japanese": "スペクトル計算完了。波長点数は {0} です。"
+  },
+  {
     "Source": "光谱计算已停止。",
     "Chinese": "光谱计算已停止。",
     "English": "Spectrum calculation stopped.",
@@ -9504,6 +9588,12 @@
     "Japanese": "内径₂ (mm)"
   },
   {
+    "Source": "内核数目",
+    "Chinese": "内核数目",
+    "English": "Cores",
+    "Japanese": "コア数"
+  },
+  {
     "Source": "内置 S.T.A.R.Labs",
     "Chinese": "内置 S.T.A.R.Labs",
     "English": "Built-in S.T.A.R.Labs",
@@ -10152,12 +10242,6 @@
     "Japanese": "解像度プリセット"
   },
   {
-    "Source": "切换到 FDTD 并计算光谱。在网格中设置间距。",
-    "Chinese": "切换到 FDTD 并计算光谱。在网格中设置间距。",
-    "English": "Run FDTD. Set the grid spacing in Mesh.",
-    "Japanese": "FDTD で計算します。格子間隔はメッシュで設定します。"
-  },
-  {
     "Source": "切换到 RCWA 并计算光谱。在仿真区域设置傅里叶阶数。",
     "Chinese": "切换到 RCWA 并计算光谱。在仿真区域设置傅里叶阶数。",
     "English": "Run RCWA. Set the Fourier order in Simulation region.",
@@ -10216,6 +10300,12 @@
     "Chinese": "初始结构设计",
     "English": "Initial design",
     "Japanese": "初期構成設計"
+  },
+  {
+    "Source": "初始评价函数",
+    "Chinese": "初始评价函数",
+    "English": "Initial merit",
+    "Japanese": "初期メリット値"
   },
   {
     "Source": "删片",
@@ -10650,6 +10740,12 @@
     "Japanese": "レイアウトスロット2を読み込み"
   },
   {
+    "Source": "动量梯度下降",
+    "Chinese": "动量梯度下降",
+    "English": "Momentum Gradient Descent",
+    "Japanese": "慣性付き勾配降下法"
+  },
+  {
     "Source": "勾选变量后填写优化上下限，当前值必须在范围内。仅优化当前配置的已选系数；色散和积分设置保持固定。",
     "Chinese": "勾选变量后填写优化上下限，当前值必须在范围内。仅优化当前配置的已选系数；色散和积分设置保持固定。",
     "English": "Select Variable and enter optimization bounds; the current value must be within range. Only selected coefficients in the current configuration are optimized; dispersion and integration settings stay fixed.",
@@ -11008,6 +11104,12 @@
     "Chinese": "厚度 (mm)",
     "English": "Thickness (mm)",
     "Japanese": "厚さ (mm)"
+  },
+  {
+    "Source": "厚度/间隔",
+    "Chinese": "厚度/间隔",
+    "English": "Thickness / spacing",
+    "Japanese": "厚さ / 間隔"
   },
   {
     "Source": "厚度上偏差",
@@ -13284,6 +13386,12 @@
     "Japanese": "3D モデルに表示"
   },
   {
+    "Source": "在仿真区域选择逐波长 Bloch FDTD 或宽带脉冲，在网格中设置间距。",
+    "Chinese": "在仿真区域选择逐波长 Bloch FDTD 或宽带脉冲，在网格中设置间距。",
+    "English": "Select wavelength-by-wavelength Bloch FDTD or a broadband pulse in Simulation Region. Set spacing in Mesh.",
+    "Japanese": "シミュレーション領域で波長別 Bloch FDTD または広帯域パルスを選び、メッシュで間隔を設定します。"
+  },
+  {
     "Source": "在几何参数中修改棱镜截面。",
     "Chinese": "在几何参数中修改棱镜截面。",
     "English": "Edit the prism profile in the geometry section.",
@@ -14164,6 +14272,12 @@
     "Chinese": "失效",
     "English": "Invalid",
     "Japanese": "無効"
+  },
+  {
+    "Source": "失败",
+    "Chinese": "失败",
+    "English": "Failed",
+    "Japanese": "失敗"
   },
   {
     "Source": "失败处方保留但不再派发结构分支；达到预算或限定尝试即停止",
@@ -15780,6 +15894,12 @@
     "Japanese": "寸法：mm"
   },
   {
+    "Source": "局部优化",
+    "Chinese": "局部优化",
+    "English": "Local Optimization",
+    "Japanese": "局所最適化"
+  },
+  {
     "Source": "局部优化算法",
     "Chinese": "局部优化算法",
     "English": "Local Optimizer",
@@ -15946,6 +16066,12 @@
     "Chinese": "居中近轴量对非常光采用普通光折射率",
     "English": "Centered model uses ordinary index for extraordinary rays",
     "Japanese": "中心近軸モデルは異常光線に常光線の屈折率を適用"
+  },
+  {
+    "Source": "展开",
+    "Chinese": "展开",
+    "English": "Expand",
+    "Japanese": "展開"
   },
   {
     "Source": "展开完整参数与计算记录",
@@ -16156,6 +16282,12 @@
     "Chinese": "工程已变化，请重新检查运行。",
     "English": "The project changed; run the check again.",
     "Japanese": "プロジェクトが変更されました。再度テスト実行してください。"
+  },
+  {
+    "Source": "工程已变化，请重新选择表面。",
+    "Chinese": "工程已变化，请重新选择表面。",
+    "English": "The project has changed. Select the surfaces again.",
+    "Japanese": "プロジェクトが変更されました。面を選択し直してください。"
   },
   {
     "Source": "工程已变化；当前输入已保留，请还原输入后重新编辑。",
@@ -16650,6 +16782,12 @@
     "Japanese": "経過時間 {0} 秒"
   },
   {
+    "Source": "已粘贴表面。",
+    "Chinese": "已粘贴表面。",
+    "English": "Surfaces pasted.",
+    "Japanese": "面を貼り付けました。"
+  },
+  {
     "Source": "已绑定 {0}（{1} 行）",
     "Chinese": "已绑定 {0}（{1} 行）",
     "English": "Bound to {0} ({1} rows)",
@@ -16726,6 +16864,18 @@
     "Chinese": "已达到时间上限，已完成的方案和过程已保存。",
     "English": "Time limit reached; completed designs and progress saved.",
     "Japanese": "時間上限に達しました。完了した設計と進捗を保存しました。"
+  },
+  {
+    "Source": "已达到自动迭代安全上限",
+    "Chinese": "已达到自动迭代安全上限",
+    "English": "Automatic iteration safety limit reached",
+    "Japanese": "自動反復の安全上限に到達"
+  },
+  {
+    "Source": "已达到设定迭代次数",
+    "Chinese": "已达到设定迭代次数",
+    "English": "Requested iteration limit reached",
+    "Japanese": "設定した反復回数に到達"
   },
   {
     "Source": "已选 {0} 个对象 · 基准对象 {1}",
@@ -17322,6 +17472,12 @@
     "Japanese": "オンのときは左ドラッグで平行移動し、オフのときは回転します。中ボタン、右ボタン、または Shift キーと左ボタンのドラッグでも平行移動できます。"
   },
   {
+    "Source": "开始",
+    "Chinese": "开始",
+    "English": "Start",
+    "Japanese": "開始"
+  },
+  {
     "Source": "开始匹配",
     "Chinese": "开始匹配",
     "English": "Start Matching",
@@ -17350,6 +17506,12 @@
     "Chinese": "开始新任务时先重新构造并完整验收；失败保存并停止，继续已有任务不重复冷启动",
     "English": "New tasks reconstruct and fully validate first; failure saves and stops. Resuming a task does not repeat cold construction.",
     "Japanese": "新規タスクは再構築と完全検証を先に実行します。不適合なら保存して停止し、既存タスクの再開では再構築しません。"
+  },
+  {
+    "Source": "开始时将使用默认的 RMS 光斑评价函数。",
+    "Chinese": "开始时将使用默认的 RMS 光斑评价函数。",
+    "English": "Starting will use the default RMS spot merit function.",
+    "Japanese": "開始時に既定の RMS スポット評価関数を使用します。"
   },
   {
     "Source": "开始检验",
@@ -17788,6 +17950,12 @@
     "Chinese": "当前记录已收录，搜索状态未改变",
     "English": "Current record added; search state is unchanged",
     "Japanese": "現在の記録を追加しました。探索状態は変更していません"
+  },
+  {
+    "Source": "当前评价函数",
+    "Chinese": "当前评价函数",
+    "English": "Current merit",
+    "Japanese": "現在のメリット値"
   },
   {
     "Source": "当前软件版本无效，无法比较版本。",
@@ -18934,6 +19102,12 @@
     "Chinese": "执行工程内保存的受支持 ZPL 宏，并按 OPTRETURN 返回槽读取结果",
     "English": "Execute supported ZPL macros stored in the project and read OPTRETURN result slots",
     "Japanese": "プロジェクト内の対応 ZPL マクロを実行し、OPTRETURN の戻り値を取得"
+  },
+  {
+    "Source": "执行时间",
+    "Chinese": "执行时间",
+    "English": "Elapsed time",
+    "Japanese": "経過時間"
   },
   {
     "Source": "执行概况",
@@ -20368,6 +20542,12 @@
     "Chinese": "收紧至零",
     "English": "Reduced to zero",
     "Japanese": "ゼロまで縮小"
+  },
+  {
+    "Source": "收起",
+    "Chinese": "收起",
+    "English": "Collapse",
+    "Japanese": "折りたたむ"
   },
   {
     "Source": "收起操作数属性",
@@ -23154,6 +23334,12 @@
     "Japanese": "未収束"
   },
   {
+    "Source": "未收敛时自动延长时窗",
+    "Chinese": "未收敛时自动延长时窗",
+    "English": "Extend until settled",
+    "Japanese": "未収束時に時間窓を自動延長"
+  },
+  {
     "Source": "未注册的老国标字段：{0}",
     "Chinese": "未注册的老国标字段：{0}",
     "English": "Unregistered legacy GB field: {0}",
@@ -24156,6 +24342,12 @@
     "Japanese": "GRIN 多面体には、自己交差のない閉じた向き付け可能な POB 多様体が必要です。"
   },
   {
+    "Source": "梯度已达到容差",
+    "Chinese": "梯度已达到容差",
+    "English": "Gradient tolerance reached",
+    "Japanese": "勾配が許容値に到達"
+  },
+  {
     "Source": "梯度折射率分布",
     "Chinese": "梯度折射率分布",
     "English": "GRIN Profile",
@@ -24582,10 +24774,22 @@
     "Japanese": "物体側の発光面から全線形画素を追跡中…"
   },
   {
+    "Source": "正在优化…",
+    "Chinese": "正在优化…",
+    "English": "Optimizing…",
+    "Japanese": "最適化中…"
+  },
+  {
     "Source": "正在保存工程…",
     "Chinese": "正在保存工程…",
     "English": "Saving project…",
     "Japanese": "プロジェクトを保存しています…"
+  },
+  {
+    "Source": "正在停止…",
+    "Chinese": "正在停止…",
+    "English": "Stopping…",
+    "Japanese": "停止中…"
   },
   {
     "Source": "正在停止并保存，完成后关闭窗口。",
@@ -25128,6 +25332,12 @@
     "Japanese": "正弦条件"
   },
   {
+    "Source": "正态",
+    "Chinese": "正态",
+    "English": "Normal",
+    "Japanese": "正規分布"
+  },
+  {
     "Source": "正态 1σ",
     "Chinese": "正态 1σ",
     "English": "Normal 1σ",
@@ -25282,6 +25492,12 @@
     "Chinese": "步长数",
     "English": "Number of Steps",
     "Japanese": "ステップ数"
+  },
+  {
+    "Source": "步长过小或评价值持续无明显改善",
+    "Chinese": "步长过小或评价值持续无明显改善",
+    "English": "Step too small or merit improvement has stalled",
+    "Japanese": "ステップが小さいかメリット値の改善が停滞"
   },
   {
     "Source": "段",
@@ -25678,6 +25894,12 @@
     "Chinese": "没有可联动的重合球面。",
     "English": "There are no coincident spherical surfaces to move.",
     "Japanese": "一緒に移動できる一致した球面がありません。"
+  },
+  {
+    "Source": "没有可调变量",
+    "Chinese": "没有可调变量",
+    "English": "No adjustable variables",
+    "Japanese": "調整可能な変数はありません"
   },
   {
     "Source": "没有可追迹的正权重波长。",
@@ -28524,6 +28746,12 @@
     "Japanese": "ヌルオブジェクト"
   },
   {
+    "Source": "空闲",
+    "Chinese": "空闲",
+    "English": "Idle",
+    "Japanese": "待機中"
+  },
+  {
     "Source": "空间",
     "Chinese": "空间",
     "English": "Space",
@@ -29386,6 +29614,12 @@
     "Chinese": "终止入射角 (°)",
     "English": "End incidence angle (°)",
     "Japanese": "終了入射角 (°)"
+  },
+  {
+    "Source": "终止波长",
+    "Chinese": "终止波长",
+    "English": "End wavelength",
+    "Japanese": "終了波長"
   },
   {
     "Source": "终止波长 (nm)",
@@ -30420,6 +30654,12 @@
     "Japanese": "自動表示範囲"
   },
   {
+    "Source": "自动更新",
+    "Chinese": "自动更新",
+    "English": "Auto update",
+    "Japanese": "自動更新"
+  },
+  {
     "Source": "自动模式将输入值作为间距上限，按材料和结构尺寸细化。关闭后按指定的 Z 间距计算，X、Y 方向适配周期。",
     "Chinese": "自动模式将输入值作为间距上限，按材料和结构尺寸细化。关闭后按指定的 Z 间距计算，X、Y 方向适配周期。",
     "English": "Automatic mode uses the input as a maximum and refines by material and feature size. Manual mode fixes the Z step. X and Y steps fit the periods.",
@@ -30436,6 +30676,12 @@
     "Chinese": "自动范围",
     "English": "Automatic Range",
     "Japanese": "自動範囲"
+  },
+  {
+    "Source": "自动迭代会根据收敛情况停止，安全上限为 1000 次。内核数目限制并行计算。自动更新显示运行中的评价值。停止会丢弃本次试算。保存和载入仅处理优化设置。",
+    "Chinese": "自动迭代会根据收敛情况停止，安全上限为 1000 次。内核数目限制并行计算。自动更新显示运行中的评价值。停止会丢弃本次试算。保存和载入仅处理优化设置。",
+    "English": "Auto uses convergence checks with a safety limit of 1000 iterations. Cores limits parallel work. Auto update shows the current merit. Stop discards the trial. Save and Load apply only to optimization settings.",
+    "Japanese": "自動では収束状況に応じて停止し、安全のため上限を1000回とします。コア数は並列度の上限です。自動更新で実行中のメリット値を表示します。停止すると今回の試行は破棄されます。保存と読み込みは最適化設定のみが対象です。"
   },
   {
     "Source": "自动选择装入方向",
@@ -30882,6 +31128,12 @@
     "Japanese": "補償後の評価値"
   },
   {
+    "Source": "补偿器",
+    "Chinese": "补偿器",
+    "English": "Compensator",
+    "Japanese": "補償器"
+  },
+  {
     "Source": "补偿器范围必须包含 0，且最小偏差小于最大偏差。",
     "Chinese": "补偿器范围必须包含 0，且最小偏差小于最大偏差。",
     "English": "The compensator range must include 0, with minimum deviation below maximum deviation.",
@@ -30964,6 +31216,30 @@
     "Chinese": "表面",
     "English": "Surface",
     "Japanese": "面"
+  },
+  {
+    "Source": "表面 X 倾斜",
+    "Chinese": "表面 X 倾斜",
+    "English": "Surface X tilt",
+    "Japanese": "面の X 傾き"
+  },
+  {
+    "Source": "表面 X 偏心",
+    "Chinese": "表面 X 偏心",
+    "English": "Surface X decenter",
+    "Japanese": "面の X 偏心"
+  },
+  {
+    "Source": "表面 Y 倾斜",
+    "Chinese": "表面 Y 倾斜",
+    "English": "Surface Y tilt",
+    "Japanese": "面の Y 傾き"
+  },
+  {
+    "Source": "表面 Y 偏心",
+    "Chinese": "表面 Y 偏心",
+    "English": "Surface Y decenter",
+    "Japanese": "面の Y 偏心"
   },
   {
     "Source": "表面 {0}",
@@ -31956,6 +32232,12 @@
     "Japanese": "共役位置を計算し、頂点像または曲率中心像を選択してください。"
   },
   {
+    "Source": "计算初始值…",
+    "Chinese": "计算初始值…",
+    "English": "Evaluating…",
+    "Japanese": "初期値を計算中…"
+  },
+  {
     "Source": "计算半宽 (mm)",
     "Chinese": "计算半宽 (mm)",
     "English": "Grid half-width (mm)",
@@ -32080,6 +32362,12 @@
     "Chinese": "计算设备状态",
     "English": "Compute Device Status",
     "Japanese": "計算デバイスの状態"
+  },
+  {
+    "Source": "计算设置",
+    "Chinese": "计算设置",
+    "English": "Compute Settings",
+    "Japanese": "計算設定"
   },
   {
     "Source": "计算说明",
@@ -32370,6 +32658,18 @@
     "Japanese": "評価値の変化"
   },
   {
+    "Source": "评价值已达到目标",
+    "Chinese": "评价值已达到目标",
+    "English": "Merit target reached",
+    "Japanese": "メリット値が目標に到達"
+  },
+  {
+    "Source": "评价值持续无明显改善",
+    "Chinese": "评价值持续无明显改善",
+    "English": "Merit improvement has stalled",
+    "Japanese": "メリット値の改善が停滞"
+  },
+  {
     "Source": "评价准则 {0}    试验 {1} 次    最差试验 {2}",
     "Chinese": "评价准则 {0}    试验 {1} 次    最差试验 {2}",
     "English": "Criterion {0}    {1} trials    Worst trial {2}",
@@ -32628,6 +32928,12 @@
     "Japanese": "公差データエディタからこの設定を開いてください。"
   },
   {
+    "Source": "请先修正公差表中的输入，或按 Esc 还原。",
+    "Chinese": "请先修正公差表中的输入，或按 Esc 还原。",
+    "English": "Correct the tolerance table entry or press Esc to revert it.",
+    "Japanese": "公差表の入力を修正するか、Esc キーで元に戻してください。"
+  },
+  {
     "Source": "请先修正当前单元格的输入，或按 Esc 还原后再切换结构。",
     "Chinese": "请先修正当前单元格的输入，或按 Esc 还原后再切换结构。",
     "English": "Correct the current cell or press Esc to restore it before switching configurations.",
@@ -32662,6 +32968,12 @@
     "Chinese": "请先在多配置编辑器添加厚度行。",
     "English": "Add a thickness row in the Multi-Configuration Editor first.",
     "Japanese": "先に多重構成エディタで厚さ行を追加してください。"
+  },
+  {
+    "Source": "请先复制表面。",
+    "Chinese": "请先复制表面。",
+    "English": "Copy surfaces first.",
+    "Japanese": "先に面をコピーしてください。"
   },
   {
     "Source": "请先完成仿真或打开完整实验。",
@@ -32760,6 +33072,12 @@
     "Japanese": "先に評価スペクトルを計算してください"
   },
   {
+    "Source": "请先设置优化变量和评价函数。",
+    "Chinese": "请先设置优化变量和评价函数。",
+    "English": "Set optimization variables and a merit function first.",
+    "Japanese": "先に最適化変数と評価関数を設定してください。"
+  },
+  {
     "Source": "请先设置优化变量（表面、物理膜层或多配置单元格）。",
     "Chinese": "请先设置优化变量（表面、物理膜层或多配置单元格）。",
     "English": "Define optimization variables first (surfaces, physical layers or multi-configuration cells).",
@@ -32824,6 +33142,12 @@
     "Chinese": "请切换到顺序模式并打开镜头",
     "English": "Switch to sequential mode and open a lens",
     "Japanese": "順次モードに切り替えてレンズを開いてください"
+  },
+  {
+    "Source": "请同时选择坐标间断引用的表面。",
+    "Chinese": "请同时选择坐标间断引用的表面。",
+    "English": "Also select the surfaces referenced by the coordinate break.",
+    "Japanese": "座標ブレークが参照する面も選択してください。"
   },
   {
     "Source": "请在顺序模式下运行性能检验。",
@@ -33108,6 +33432,12 @@
     "Japanese": "波長を選択してください。"
   },
   {
+    "Source": "请选择物面与像面之间的表面。",
+    "Chinese": "请选择物面与像面之间的表面。",
+    "English": "Select surfaces between the object and image planes.",
+    "Japanese": "物体面と像面の間の面を選択してください。"
+  },
+  {
     "Source": "请选择至少一个参与公差的配置。",
     "Chinese": "请选择至少一个参与公差的配置。",
     "English": "Select at least one configuration for tolerancing.",
@@ -33252,6 +33582,12 @@
     "Japanese": "重心基準波面"
   },
   {
+    "Source": "贪心随机扰动搜索",
+    "Chinese": "贪心随机扰动搜索",
+    "English": "Greedy Random Perturbation",
+    "Japanese": "貪欲ランダム摂動法"
+  },
+  {
     "Source": "赛德尔图",
     "Chinese": "赛德尔图",
     "English": "Seidel Diagram",
@@ -33334,6 +33670,12 @@
     "Chinese": "起始方位角 γ (°)",
     "English": "Starting azimuth γ (°)",
     "Japanese": "開始方位角 γ (°)"
+  },
+  {
+    "Source": "起始波长",
+    "Chinese": "起始波长",
+    "English": "Start wavelength",
+    "Japanese": "開始波長"
   },
   {
     "Source": "起始波长 (nm)",
@@ -33616,6 +33958,12 @@
     "Chinese": "载入{0}设置",
     "English": "Load {0} Settings",
     "Japanese": "{0}設定を読み込む"
+  },
+  {
+    "Source": "载入优化设置",
+    "Chinese": "载入优化设置",
+    "English": "Load Optimization Settings",
+    "Japanese": "最適化設定を読み込む"
   },
   {
     "Source": "载入光谱",
@@ -34798,6 +35146,18 @@
     "Chinese": "逐波段模式已改变。",
     "English": "Band mode changed.",
     "Japanese": "帯域別モードが変更されました。"
+  },
+  {
+    "Source": "逐波长 Bloch FDTD",
+    "Chinese": "逐波长 Bloch FDTD",
+    "English": "Bloch FDTD per wavelength",
+    "Japanese": "波長別 Bloch FDTD"
+  },
+  {
+    "Source": "逐波长模式固定入射角。起止波长相同可只算一点。自动延长时，每个偏振最多计算到初始时长的 6 倍。",
+    "Chinese": "逐波长模式固定入射角。起止波长相同可只算一点。自动延长时，每个偏振最多计算到初始时长的 6 倍。",
+    "English": "The angle stays fixed. Use equal endpoints for one wavelength. Automatic extension allows up to 6 times the initial duration per polarization.",
+    "Japanese": "入射角を固定します。単一波長では開始と終了を同じ値にします。自動延長では偏光ごとに初期時間の6倍まで計算します。"
   },
   {
     "Source": "逐表面偏振覆盖尚未实现。偏振相关分析使用现有 Jones / Fresnel 模型，不在此提供无效的勾选项。",
@@ -36058,6 +36418,12 @@
     "Chinese": "阻尼最小二乘 (DLS)",
     "English": "Damped Least Squares (DLS)",
     "Japanese": "減衰最小二乗 (DLS)"
+  },
+  {
+    "Source": "阻尼最小二乘法",
+    "Chinese": "阻尼最小二乘法",
+    "English": "Damped Least Squares",
+    "Japanese": "減衰最小二乗法"
   },
   {
     "Source": "阿贝数",

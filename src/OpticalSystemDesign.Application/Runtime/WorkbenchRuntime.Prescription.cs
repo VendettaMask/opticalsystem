@@ -144,6 +144,19 @@ public partial class WorkbenchRuntime
         return insertedSurfaceNumber;
     }
 
+    internal void PasteSurfaces(int insertionNumber, SurfaceBlock block)
+    {
+        CaptureCurrentState();
+        SyncActiveConfigurationFromCurrent();
+        _multiConfiguration.InsertSurfaces(insertionNumber, block);
+        if (!_multiConfiguration.Configurations.Any(optic => ReferenceEquals(optic, CurrentOptic)))
+            block.InsertInto(CurrentOptic, insertionNumber);
+        SyncActiveConfigurationFromCurrent();
+        SetStatus("已粘贴表面。");
+        SurfaceDataChanged?.Invoke(this, EventArgs.Empty);
+        OpticChanged?.Invoke(this, EventArgs.Empty);
+    }
+
     public void RemoveSurface(OpticalSurface? surface)
     {
         if (surface is null)

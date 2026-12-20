@@ -145,7 +145,7 @@ public sealed partial class MainWindow : Window
         var root = new Grid { RowDefinitions = new RowDefinitions("Auto,*,Auto") };
         main.Margin = new Thickness(8, 8, 8, 0);
         _operationStatus.Margin = new Thickness(12, 8, 12, 8);
-        Put(root, commandBar, 0); Put(root, main, 1); Put(root, _operationStatus, 2);
+        Put(root, commandBar, 0); Put(root, _operationStatus.WithProgress(main, "镀膜设计"), 1); Put(root, _operationStatus, 2);
         Content = MainWindowTitleBar.Wrap(this, root);
         KeyDown += HandleWorkspaceKey;
         AddHandler(KeyDownEvent, HandleEditorHistoryKey, Avalonia.Interactivity.RoutingStrategies.Tunnel);
@@ -524,7 +524,9 @@ public sealed partial class MainWindow : Window
         SetBusy(true); _status.Text = "正在计算；可取消或修改输入。";
         var progress = new Progress<DesignProgress>(p =>
         {
-            if (revision == _uiRevision) _status.Text = $"{p.Stage}：{p.Evaluations}" + (p.BestMerit.HasValue ? $"，评价值 {NumericDisplayFormatter.Format(p.BestMerit.Value)}" : "");
+            if (!_busy || revision != _uiRevision) return;
+            _status.Text = $"{p.Stage}：{p.Evaluations}" + (p.BestMerit.HasValue ? $"，评价值 {NumericDisplayFormatter.Format(p.BestMerit.Value)}" : "");
+            _operationStatus.ReportProgress(0, 0, _status.Text);
         });
         try
         {
@@ -555,7 +557,7 @@ public sealed partial class MainWindow : Window
         _busy = value;
         UpdatePlotState();
         _operationStatus.IsVisible = value;
-        if (value) _operationStatus.Start("正在计算镀膜设计…", CancelCurrentOperation);
+        if (value) _operationStatus.Start("正在计算…", CancelCurrentOperation);
         else _operationStatus.MarkIdle(_status.Text ?? "计算已结束");
         foreach (var control in _computeControls) ControlAvailability.Set(control, !value, "已有后台计算，请等待完成或先取消。");
     }

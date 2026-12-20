@@ -9,7 +9,19 @@ internal static partial class UiLocalization
         add("XY 周期 · 正入射 · 450–750 nm", "XY periodic · Normal incidence · 450–750 nm", "XY 周期 · 垂直入射 · 450–750 nm");
         add("当前输出光谱与角度，尚未保存场分布。", "Spectra and angles are available. Field maps are not recorded.", "スペクトルと角度を出力します。電磁場分布は記録されません。");
         add("切换到 RCWA 并计算光谱。在仿真区域设置傅里叶阶数。", "Run RCWA. Set the Fourier order in Simulation region.", "RCWA で計算します。フーリエ次数は解析領域で設定します。");
-        add("切换到 FDTD 并计算光谱。在网格中设置间距。", "Run FDTD. Set the grid spacing in Mesh.", "FDTD で計算します。格子間隔はメッシュで設定します。");
+        add("在仿真区域选择逐波长 Bloch FDTD 或宽带脉冲，在网格中设置间距。", "Select wavelength-by-wavelength Bloch FDTD or a broadband pulse in Simulation Region. Set spacing in Mesh.", "シミュレーション領域で波長別 Bloch FDTD または広帯域パルスを選び、メッシュで間隔を設定します。");
+        add("逐波长 Bloch FDTD", "Bloch FDTD per wavelength", "波長別 Bloch FDTD");
+        add("RCWA 层本征模未收敛，请检查材料和傅里叶阶数。", "RCWA layer modes did not converge. Check materials and Fourier order.", "RCWA の層の固有モードが収束しませんでした。材料とフーリエ次数を確認してください。");
+        add("起始波长", "Start wavelength", "開始波長");
+        add("终止波长", "End wavelength", "終了波長");
+        add("未收敛时自动延长时窗", "Extend until settled", "未収束時に時間窓を自動延長");
+        add("p 总时长 (fs)", "p time (fs)", "p 総時間 (fs)");
+        add("s 总时长 (fs)", "s time (fs)", "s 総時間 (fs)");
+        add("逐波长模式固定入射角。起止波长相同可只算一点。自动延长时，每个偏振最多计算到初始时长的 6 倍。",
+            "The angle stays fixed. Use equal endpoints for one wavelength. Automatic extension allows up to 6 times the initial duration per polarization.",
+            "入射角を固定します。単一波長では開始と終了を同じ値にします。自動延長では偏光ごとに初期時間の6倍まで計算します。");
+        add("Bloch FDTD 波段须为 450–750 nm 内的递增整数，单点可填相同波长。", "Use whole wavelengths from 450 to 750 nm in ascending order. Equal endpoints select a single wavelength.", "450～750 nm の整数を昇順で入力してください。単一波長では同じ値を指定できます。");
+        add("光谱计算完成，共 {0} 个波长点。", "Spectrum complete with {0} wavelength points.", "スペクトル計算完了。波長点数は {0} です。");
         add("XY 无限周期。阵列数量和基底宽度仅影响预览。网格、边距、光源和监视面高度用于 FDTD。", "Infinite XY array. Counts and substrate width affect only the preview. Mesh, margins and source and monitor heights apply to FDTD.", "XY 無限周期。配列数と基板幅は表示用です。格子間隔、余白、光源とモニターの高さは FDTD で使用します。");
         add("角度探测", "Angular detection", "角度検出");
         add("入射角 θ", "Incidence θ", "入射角 θ");
@@ -50,6 +62,8 @@ internal static partial class UiLocalization
         add("网格差异超限", "Mesh mismatch", "格子差が許容値超過");
         add("网格核验", "Mesh check", "格子検証");
         add("功率差上限", "Power Δ bound", "パワー差上限");
+        add("p 网格差上限", "p mesh Δ bound", "p 格子差上限");
+        add("s 网格差上限", "s mesh Δ bound", "s 格子差上限");
         add("粗网格 T", "Coarse T", "粗格子 T");
         add("粗网格 R", "Coarse R", "粗格子 R");
         add("截止区", "Near cutoff", "カットオフ付近");

@@ -46,8 +46,7 @@ public sealed partial class PanelManager : IDisposable
         Func<string, Task<bool>>? openProjectAsync = null,
         Func<IReadOnlyList<AppAction>>? userGuideActions = null,
         Func<string, Task<bool>>? openStockLensAsync = null,
-        Func<Func<Task>, Task>? runWorkspaceLoad = null,
-        Action? openFolderLocations = null)
+        Func<Func<Task>, Task>? runWorkspaceLoad = null)
     {
         _application = application;
         _settings = settings;
@@ -55,8 +54,7 @@ public sealed partial class PanelManager : IDisposable
         _runWorkspaceLoad = runWorkspaceLoad ?? (operation => operation());
         Factory = new WorkspaceDockFactory(application, settings, openProjectAsync, userGuideActions, openStockLensAsync)
         {
-            OpenDetectorViewer = ShowNonSequentialDetectorViewer,
-            OpenFolderLocations = openFolderLocations
+            OpenDetectorViewer = ShowNonSequentialDetectorViewer
         };
         Layout = Factory.CreateLayout();
         Factory.InitLayout(Layout);

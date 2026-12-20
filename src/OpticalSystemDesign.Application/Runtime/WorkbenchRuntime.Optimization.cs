@@ -159,7 +159,8 @@ public partial class WorkbenchRuntime
         : parameter[0] is 'p' or 's' ? OptimizationVariableKind.PhaseCoefficient
         : SurfaceShapeParameters.IsAdditionalVariableName(parameter) ? OptimizationVariableKind.SurfaceParameter : OptimizationVariableKind.AsphereCoefficient;
 
-    public OptimizerResult OptimizeMarkedVariables(string optimizerName, int maxIterations)
+    public OptimizerResult OptimizeMarkedVariables(string optimizerName, int maxIterations, Action<double>? report = null,
+        bool autoIterations = false)
     {
         var bindings = MarkedOptimizationBindings();
         if (bindings.Count == 0) throw new InvalidOperationException("请先设置至少一个优化变量（表面、GRIN 系数、物理膜层或多配置单元格）。");
@@ -183,6 +184,8 @@ public partial class WorkbenchRuntime
                 _multiConfiguration.DetachPropertyLink(binding.ConfigurationIndex, binding.SurfaceNumber, binding.Property);
             void Changed() => SynchronizeOptimizationState(_multiConfiguration, bindings, _activeConfigurationIndex);
             var problem = CurrentOptic.CreateOptimizationProblem();
+            problem.MeritProgress = report;
+            problem.AutoIterations = autoIterations;
             foreach (var binding in bindings)
             {
                 var optic = _multiConfiguration.Configurations[binding.ConfigurationIndex];

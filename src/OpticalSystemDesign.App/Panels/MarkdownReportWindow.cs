@@ -123,13 +123,13 @@ internal sealed partial class MarkdownReportWindow : Window
         Add(new TextBlock { Text = "导出系统概览、布局和所选分析。Word 和 PDF 默认采用精简图文排版，可选附加详细计算记录。文件名自动包含时间。", TextWrapping = TextWrapping.Wrap }, 0);
         Add(formatRow, 1); Add(directoryRow, 2); Add(layout, 3); Add(columns, 4); Add(_operationStatus, 5); Add(_status, 6); Add(actions, 7);
         var shell = new Grid { ClipToBounds = true };
-        shell.Children.Add(_renderHost); shell.Children.Add(root); Content = shell;
+        shell.Children.Add(_renderHost); shell.Children.Add(_operationStatus.WithProgress(root, "光学设计报告导出")); Content = shell;
         _editable.AddRange([_format, _directory, browse, _twoD, _threeD, _allConfigurations, _pdfDetails, _export]);
         _export.Click += async (_, _) => await ExportAsync();
         Closing += (_, args) =>
         {
             if (_cancellation is null) return;
-            args.Cancel = true; _cancellation.Cancel(); _status.Text = UiLocalization.Text("正在取消导出");
+            args.Cancel = true; _operationStatus.RequestCancellation();
         };
         UiLocalization.Attach(this); DisplayTypography.Apply(this);
         if (_analyses.Count > 0) EditParameters(_analyses.FirstOrDefault(item => item.Value.IsChecked == true).Key ?? _analyses.Keys.First());
@@ -246,6 +246,7 @@ internal sealed partial class MarkdownReportWindow : Window
             var renderer = new ReportImageRenderer(_renderHost);
             var progress = new Progress<ReportExportProgress>(value =>
             {
+                if (_cancellation != cancellation) return;
                 _operationStatus.ReportProgress(value.Completed, value.Total,
                     $"{value.Completed}/{value.Total} — {UiLocalization.Text(value.Item)}");
             });

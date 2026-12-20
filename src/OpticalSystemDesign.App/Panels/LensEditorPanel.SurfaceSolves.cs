@@ -104,6 +104,7 @@ public sealed partial class LensEditorPanel
             Background = Brushes.Transparent,
             BorderThickness = new Thickness(1, 0, 0, 0),
             HorizontalContentAlignment = HorizontalAlignment.Center,
+            VerticalContentAlignment = VerticalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Stretch,
             IsEnabled = enabled
         };

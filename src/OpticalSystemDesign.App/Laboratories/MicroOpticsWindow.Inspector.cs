@@ -479,13 +479,53 @@ internal sealed partial class MicroOpticsWindow
                     target.Children.Add(range);
                     Section("FDTD"); Box("margin", "边距", m.Margin);
                     Box("time-fs", "时长 (fs)", m.TimeWindowFs, false);
+                    var bloch = new CheckBox
+                    {
+                        Name = "nano-bloch",
+                        Content = Text("逐波长 Bloch FDTD"),
+                        Margin = PropertyMargin,
+                        IsChecked = m.BlochBand != null
+                    };
+                    target.Children.Add(bloch);
+                    var extend = new CheckBox
+                    {
+                        Name = "nano-bloch-extend",
+                        Content = Text("未收敛时自动延长时窗"),
+                        Margin = PropertyMargin,
+                        IsChecked = m.BlochBand?.AutoExtend ?? true
+                    };
+                    target.Children.Add(extend);
+                    int nm = (int)Math.Round(Math.Clamp(m.Wavelength, NanoSpectrumSolver.FirstNm, NanoSpectrumSolver.LastNm));
+                    Box("bloch-first", "起始波长", m.BlochBand?.FirstNm ?? nm);
+                    Box("bloch-last", "终止波长", m.BlochBand?.LastNm ?? nm);
+                    var first = _fields["bloch-first"];
+                    var last = _fields["bloch-last"];
+                    void ToggleBand() => first.IsEnabled = last.IsEnabled = extend.IsEnabled = bloch.IsChecked == true;
+                    bloch.IsCheckedChanged += (_, _) => ToggleBand();
+                    ToggleBand();
+                    help = "逐波长模式固定入射角。起止波长相同可只算一点。自动延长时，每个偏振最多计算到初始时长的 6 倍。";
                     _readInspector = () =>
                     {
                         double order = Read("order");
                         if (order < 1 || order > m.MaxFourierOrder || order != Math.Truncate(order))
                             throw new InvalidDataException(m.MaxFourierOrder == 25
                                 ? "一维光栅的 RCWA 傅里叶阶数须为 1 到 25。" : "RCWA 傅里叶阶数须为 1 到 5。");
-                        return m with { FourierOrder = (int)order, Margin = Read("margin"), TimeWindowFs = Read("time-fs") };
+                        int Wavelength(string id)
+                        {
+                            var value = Read(id);
+                            if (value != Math.Truncate(value) || value is < NanoSpectrumSolver.FirstNm or > NanoSpectrumSolver.LastNm)
+                                throw new InvalidDataException("Bloch FDTD 波段须为 450–750 nm 内的递增整数，单点可填相同波长。");
+                            return (int)value;
+                        }
+                        return m with
+                        {
+                            FourierOrder = (int)order,
+                            Margin = Read("margin"),
+                            TimeWindowFs = Read("time-fs"),
+                            Solver = bloch.IsChecked == true && m.BlochBand == null ? NanoSolver.Fdtd : m.Solver,
+                            BlochBand = bloch.IsChecked == true
+                                ? new(Wavelength("bloch-first"), Wavelength("bloch-last"), extend.IsChecked == true) : null
+                        };
                     };
                     break;
                 default:

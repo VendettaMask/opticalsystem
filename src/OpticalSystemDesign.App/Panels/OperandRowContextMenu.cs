@@ -19,7 +19,8 @@ internal static class OperandRowContextMenu
     // Commands use zero-based operand indices in table order, never display-only rows such as APER.
     internal static void Attach(DataGrid grid, IWorkspaceEventStream events,
         Func<object?, int?> rowNumber, Action<int> insert, Action<int[]> delete, Action<int[]> copy,
-        Action<int[]> paste, Func<int[], int> pasteCount, bool pasteValues = false, Func<bool>? isEmpty = null)
+        Action<int[]> paste, Func<int[], int> pasteCount, bool pasteValues = false, Func<bool>? isEmpty = null,
+        Action<int, int>? move = null)
     {
         grid.SelectionMode = DataGridSelectionMode.Extended;
         var above = UiLocalization.BindMenuItem(new MenuItem(), "上插入");
@@ -28,7 +29,10 @@ internal static class OperandRowContextMenu
         var pasteItem = new MenuItem();
         var deleteItem = new MenuItem();
         var first = UiLocalization.BindMenuItem(new MenuItem(), "插入操作数");
-        Control[] rowCommands = [above, below, new Separator(), copyItem, pasteItem, new Separator(), deleteItem];
+        var up = UiLocalization.BindMenuItem(new MenuItem(), "上移");
+        var down = UiLocalization.BindMenuItem(new MenuItem(), "下移");
+        Control[] moves = move is null ? [] : [up, down];
+        Control[] rowCommands = [above, below, .. moves, new Separator(), copyItem, pasteItem, new Separator(), deleteItem];
         var menu = new ContextMenu
         {
             Placement = PlacementMode.Pointer,
@@ -89,6 +93,11 @@ internal static class OperandRowContextMenu
             anchor = number - 1;
             selection = Selected();
             if (!selection.Contains(anchor)) return;
+            if (move is not null)
+            {
+                up.IsEnabled = selection.Length == 1 && anchor > 0;
+                down.IsEnabled = selection.Length == 1 && anchor + 1 < grid.ItemsSource!.Cast<object>().Count();
+            }
             revision = events.Revision;
             pasteRows = pasteCount(selection);
             pasteItem.IsEnabled = pasteRows > 0;
@@ -103,6 +112,8 @@ internal static class OperandRowContextMenu
         };
         above.Click += (_, _) => Run(_ => insert(anchor));
         below.Click += (_, _) => Run(_ => insert(anchor + 1));
+        up.Click += (_, _) => Run(_ => move?.Invoke(anchor, -1));
+        down.Click += (_, _) => Run(_ => move?.Invoke(anchor, 1));
         copyItem.Click += (_, _) => Run(copy);
         pasteItem.Click += (_, _) => Run(indices => { if (pasteCount(indices) > 0) paste(indices); });
         deleteItem.Click += (_, _) => Run(delete);

@@ -20,6 +20,8 @@ public static class ThemeResourceBindings
     public const string LensEditorHeaderBackground = "OpticalSystemDesignLensEditorHeaderBackgroundBrush";
     public const string RibbonPageBackground = "OpticalSystemDesignRibbonPageBackgroundBrush";
     public const string StatusBarBackground = "OpticalSystemDesignStatusBarBackgroundBrush";
+    public const string TaskSurface = "OpticalSystemDesignTaskSurfaceBrush";
+    public const string TaskSignal = "OpticalSystemDesignTaskSignalBrush";
     public const string Border = "OpticalSystemDesignBorderBrush";
     public const string DockPreviewFill = "OpticalSystemDesignDockPreviewFillBrush";
     public const string DockPreviewBorder = "OpticalSystemDesignDockPreviewBorderBrush";

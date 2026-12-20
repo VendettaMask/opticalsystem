@@ -141,27 +141,29 @@ internal sealed partial class NanoFdtd
                 double spacing = Math.Max(_dx, _dy), target = OpticalStep(cell);
                 correction = Math.Min(1, spacing * spacing / (target * target)) / 24;
             }
+            // Start with Hz on the unit-cell centre, then move the entire
+            // Yee lattice by half a step along the in-plane ray. On either
+            // principal axis this centres the s-polarized E edge for both
+            // odd and even grids. Rotate the offset continuously between
+            // axes, keeping both pulses and every component on one lattice.
+            double originX = 0, originY = 0;
+            double alongX = 0, alongY = 0;
+            if (_oblique != null && correction > 0)
+            {
+                var (sin, cos) = double.SinCosPi(s.AzimuthDegrees / 180);
+                double sign = Math.Sign(s.IncidenceDegrees);
+                originX = .5 * (1 - _nx % 2 + sign * cos);
+                originY = .5 * (1 - _ny % 2 + sign * sin);
+                alongX = cos * cos;
+                alongY = sin * sin;
+            }
             void AddMedium(int component, double ox, double oy, double oz)
             {
-                // On an axial incidence plane the s field occupies one
-                // family of Yee edges. Put an edge of that family on the
-                // cell centre regardless of the parity of the grid. Move
-                // the whole lattice, including Ez, by the same offset.
-                if (_oblique != null && correction > 0)
-                {
-                    if (_incident.X == 0)
-                    {
-                        ox += .5 * (1 - _nx % 2);
-                        oy += .5 * (_ny % 2);
-                    }
-                    else if (_incident.Y == 0)
-                    {
-                        ox += .5 * (_nx % 2);
-                        oy += .5 * (1 - _ny % 2);
-                    }
-                }
+                ox += originX;
+                oy += originY;
                 var field = _electric[component];
                 var media = correction > 0 && (_oblique == null || component == 2) ? new int[length] : null;
+                List<double>? mixtures = media != null && _oblique != null ? [] : null;
                 Span<double> fill = stackalloc double[Fits.Length];
                 var sites = new List<int>[] { [], [], [], [] };
                 for (int k = _front; k <= bottom; k++)
@@ -176,19 +178,27 @@ internal sealed partial class NanoFdtd
                             // Put the upper substrate face on the tangential E plane.
                             double normal = FillEdge(cell, x, y, (top - k - oz) * _dz, _dx, _dy, _dz, component, fill);
                             int pure = fill.IndexOf(1d);
-                            if (media != null)
-                                media[index] = pure >= 0 ? pure + 1 : fill.ContainsAnyExcept(0d) ? -1 : 0;
-                            if (pure >= 0) sites[pure].Add(index);
-                            else if (fill.ContainsAnyExcept(0d)) _interfaces.Add(index, component, fill, normal);
+                            if (pure >= 0)
+                            {
+                                if (media != null) media[index] = pure + 1;
+                                sites[pure].Add(index);
+                            }
+                            else if (fill.ContainsAnyExcept(0d))
+                            {
+                                if (media != null) media[index] = ~(mixtures?.Count ?? 0);
+                                mixtures?.AddRange(fill);
+                                _interfaces.Add(index, component, fill, normal);
+                            }
                         }
                         else if (cell.MaterialAt(x, y, (top - k - .5 - oz) * _dz) is { } material)
                             sites[(int)material].Add(index);
                     }
                 if (media != null)
                 {
-                    var weights = TransverseWeights(media, component, correction, token);
-                    if (_oblique == null) _transverseWeights![component] = weights;
-                    else _oblique.LongitudinalWeights = weights;
+                    if (_oblique == null)
+                        _transverseWeights![component] = TransverseWeights(media, component, correction, token);
+                    else
+                        _oblique.LongitudinalWeights = ObliqueWeights(media, mixtures!, correction, alongX, alongY, token);
                 }
                 for (int i = 0; i < sites.Length; i++)
                 {
@@ -208,7 +218,41 @@ internal sealed partial class NanoFdtd
         _poles = poles.ToArray();
     }
 
-    // Apply the fourth-order correction only to second differences of E
+    // In retarded time the transverse delay couples Ez to H along the
+    // incident azimuth. At a pure Ez site extend the smooth stencil in
+    // that direction in proportion to the common material fraction in
+    // its four neighbours. Keep the compact stencil at mixed centres
+    // and across a complete material change. Air has material label zero.
+    private (double[] X, double[] Y) ObliqueWeights(int[] media, List<double> mixtures,
+        double correction, double alongX, double alongY, CancellationToken token)
+    {
+        double Fraction(int label, int medium)
+        {
+            if (label >= 0) return label == medium ? 1 : 0;
+            int start = ~label;
+            if (medium > 0) return mixtures[start + medium - 1];
+            double air = 1;
+            for (int p = 0; p < Fits.Length; p++) air -= mixtures[start + p];
+            return Math.Max(0, air);
+        }
+
+        var x = new double[media.Length];
+        var y = new double[media.Length];
+        for (int i = 0; i < media.Length; i++)
+        {
+            if ((i & 4095) == 0) token.ThrowIfCancellationRequested();
+            int j = i % _plane, m = media[i];
+            if (m < 0) continue;
+            double share = Math.Min(
+                Math.Min(Fraction(media[i + _xm[j]], m), Fraction(media[i + _xp[j]], m)),
+                Math.Min(Fraction(media[i + _ym[j]], m), Fraction(media[i + _yp[j]], m)));
+            x[i] = correction * (share == 1 ? 1 : share * alongX);
+            y[i] = correction * (share == 1 ? 1 : share * alongY);
+        }
+        return (x, y);
+    }
+
+    // At normal incidence apply the correction only to second differences of E
     // wholly inside one medium. A mixed edge (negative label) has no
     // smooth neighbourhood. Ex is differentiated along Y, Ey along X and
     // Ez along both. Use the same Ez mask on both axes.

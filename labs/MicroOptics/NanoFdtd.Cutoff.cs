@@ -27,6 +27,7 @@ internal sealed partial class NanoFdtd
             for (int nm = Math.Max(FirstNm, (int)Math.Ceiling(cutoff - width - 1e-9));
                 nm <= Math.Min(LastNm, cutoff + width + 1e-9); nm++) near.Add(nm);
         }
+        near.RemoveWhere(nm => nm < samples[0].Wavelength || nm > samples[^1].Wavelength);
         if (near.Count == 0) return;
 
         if (!cell.UniformX && !cell.UniformY)
@@ -54,7 +55,7 @@ internal sealed partial class NanoFdtd
         foreach (int nm in near.Order())
         {
             token.ThrowIfCancellationRequested();
-            int i = nm - FirstNm;
+            int i = nm - samples[0].Wavelength;
             var pulse = samples[i];
             samples[i] = pulse with { Resolved = false, Cutoff = new(pulse, null) };
             if (meshes.Count < 2) continue;
@@ -74,6 +75,8 @@ internal sealed partial class NanoFdtd
                         double t = orders.Sum(o => o.Transmission), r = orders.Sum(o => o.Reflection);
                         samples[i] = new NanoSpectrumSample(nm, t, r, 1 - t - r)
                         {
+                            Polarized = new(current.P.Sum(o => o.Transmission), current.P.Sum(o => o.Reflection),
+                                current.S.Sum(o => o.Transmission), current.S.Sum(o => o.Reflection)),
                             Cutoff = new(pulse, mesh.Spacing)
                         }.WithOrders(cell.Scene, orders);
                         break;
@@ -114,7 +117,7 @@ internal sealed partial class NanoFdtd
         foreach (int nm in near.Order())
         {
             token.ThrowIfCancellationRequested();
-            int i = nm - FirstNm;
+            int i = nm - samples[0].Wavelength;
             var pulse = samples[i];
             samples[i] = pulse with { Resolved = false, Cutoff = new(pulse, null) };
             if (!fits) continue;

@@ -4,6 +4,28 @@ using SvdFactor = OpticalSystemDesign.Core.Analysis.JacobiSvd.Factorization;
 
 namespace OpticalSystemDesign.Core.Optimization;
 
+internal static class OptimizationProgress
+{
+    // Relative to the initial local search scale, not a length in lens units.
+    internal const double RelativeStepTolerance = 1e-7;
+    // Use the whole window so a string of small but sustained improvements
+    // is not mistaken for a plateau. Merit is already a squared residual.
+    internal static bool Stalled(List<double> history, int window)
+    {
+        if (history.Count <= window) return false;
+        var low = history[^1];
+        var high = low;
+        for (var i = history.Count - 1 - window; i < history.Count - 1; i++)
+        {
+            low = Math.Min(low, history[i]);
+            high = Math.Max(high, history[i]);
+        }
+        return high - low <= Tolerance(high);
+    }
+
+    internal static double Tolerance(double merit) => 1e-16 + 1e-9 * Math.Abs(merit);
+}
+
 public sealed class DampedLeastSquaresOptimizer : IOptimizer
 {
     public string Name => "Damped Least Squares";
@@ -27,7 +49,7 @@ public sealed class LeastSquaresOptimizer : IOptimizer
             OptimizerCatalog.CompatibilityWarning("Least Squares", Name));
 }
 
-internal static class DampedLeastSquaresSearch
+internal static partial class DampedLeastSquaresSearch
 {
     public static OptimizerResult Run(OptimizationProblem problem, string name, int maxIterations)
     {
@@ -37,20 +59,35 @@ internal static class DampedLeastSquaresSearch
         var current = problem.ScaledVariableVector();
         var evaluation = problem.EvaluateAtScaled(current);
         var initial = ReportedMerit(evaluation);
+        problem.MeritProgress?.Invoke(initial);
         var best = initial;
         var bestScaled = current.ToArray();
         var history = new List<double> { initial };
-        var lambda = 1e-3;
+        var damping = new Damping();
+        var scales = new double[current.Length];
+        Jacobian? secant = null;
+        var canReuse = !problem.HasValueJacobianEvaluator && !problem.BoundActiveSetEnabled
+            && evaluation.ConstraintResiduals.Length == 0 && current.Length > 1;
+        var slowSteps = 0;
+        CurvatureModel? curvature = null;
+        var updates = 0;
         var iterations = 0;
         var stagnantIterations = 0;
         var stopReason = "MaximumIterations";
         double? finalGradientNorm = null;
         var invalidTrials = 0;
 
-        for (; iterations < maxIterations; iterations++)
+        while (iterations < maxIterations)
         {
             ComputationCancellation.ThrowIfCancellationRequested();
-            var jacobian = EstimateJacobian(problem, current, evaluation);
+            var approximate = secant is not null;
+            var jacobian = secant ?? EstimateJacobian(problem, current, evaluation);
+            secant = null;
+            if (!approximate)
+            {
+                updates = 0;
+                UpdateScales(jacobian.Objective, scales);
+            }
             if (problem.BoundActiveSetEnabled && evaluation.ConstraintResiduals.Length == 0)
             {
                 var actual = problem.VariableVectorFromScaled(current);
@@ -68,20 +105,36 @@ internal static class DampedLeastSquaresSearch
             OptimizationGuards.RequireFiniteState(gradientNorm, "Optimization gradient norm");
             if (gradientNorm <= 1e-10 && evaluation.ConstraintError <= 1e-16)
             {
+                if (approximate) continue; // Confirm convergence with fresh derivatives.
                 stopReason = "GradientTolerance";
                 break;
             }
 
             var accepted = false;
+            var smallStep = false;
             var iterationStart = best;
-            for (var attempt = 0; attempt < 6; attempt++)
+            if (curvature is not null && curvature.TryAccelerate(problem, current, evaluation,
+                jacobian.Objective, ref invalidTrials, out var position, out var trial))
             {
-                var step = SolveConstrainedStep(jacobian, evaluation, lambda);
+                current = position;
+                evaluation = trial;
+                best = ReportedMerit(trial);
+                bestScaled = current.ToArray();
+                accepted = true;
+            }
+            else if (curvature is { Exhausted: true })
+            {
+                curvature = null;
+                slowSteps = 0;
+            }
+            for (var attempt = 0; !accepted && attempt < 6; attempt++)
+            {
+                var step = SolveConstrainedStep(jacobian, evaluation, scales, damping.Value);
 
                 var stepNorm = Math.Sqrt(step.Sum(value => value * value));
                 if (stepNorm <= 1e-9 * (1 + Math.Sqrt(current.Sum(value => value * value))))
                 {
-                    stagnantIterations = 4;
+                    smallStep = true;
                     break;
                 }
 
@@ -89,6 +142,9 @@ internal static class DampedLeastSquaresSearch
                     .Select((value, index) => value + step[index])
                     .ToArray();
                 var actualCandidate = ToActualScaledVector(problem, candidate);
+                // Use the displacement after projecting onto bounds for both the
+                // predicted decrease and the secant equation.
+                for (var i = 0; i < step.Length; i++) step[i] = actualCandidate[i] - current[i];
                 OptimizationEvaluation candidateEvaluation;
                 try
                 {
@@ -97,32 +153,53 @@ internal static class DampedLeastSquaresSearch
                 catch (OptimizationEvaluationException)
                 {
                     invalidTrials++;
-                    lambda = Math.Min(1e12, lambda * 10);
+                    if (approximate) break;
+                    damping.Reject();
                     continue;
                 }
                 var candidateMerit = ReportedMerit(candidateEvaluation);
                 if (double.IsFinite(candidateMerit)
                     && Accept(evaluation, candidateEvaluation))
                 {
+                    var gain = GainRatio(jacobian, evaluation, candidateEvaluation, step);
+                    damping.Accept(gain);
+                    if (canReuse && curvature is null)
+                    {
+                        // The relative improvement trigger does not change any stopping tolerance.
+                        slowSteps = candidateMerit > .98 * best ? slowSteps + 1 : 0;
+                        if (slowSteps >= 3) curvature = new CurvatureModel(scales);
+                    }
+                    if (canReuse && curvature is null && updates < 2 * step.Length - 1 && gain is >= 0.75 and <= 1.25
+                        && TrySecant(jacobian.Objective, evaluation.ObjectiveResiduals,
+                            candidateEvaluation.ObjectiveResiduals, step))
+                    {
+                        secant = jacobian;
+                        updates++;
+                    }
                     current = actualCandidate;
                     evaluation = candidateEvaluation;
                     best = candidateMerit;
                     bestScaled = current.ToArray();
-                    lambda = Math.Max(1e-12, lambda / 3);
                     accepted = true;
                     break;
                 }
 
-                lambda = Math.Min(1e12, lambda * 10);
+                if (approximate) break;
+                damping.Reject();
             }
 
+            // A rejected approximate direction is not evidence of stagnation.
+            // Rebuild at this same point and retry without changing damping.
+            if (approximate && !accepted) continue;
+            if (!accepted) slowSteps = 0;
+            iterations++;
             history.Add(best);
+            problem.MeritProgress?.Invoke(best);
             var meaningful = iterationStart - best > 1e-10 * Math.Max(1, Math.Abs(iterationStart));
             stagnantIterations = accepted && meaningful ? 0 : stagnantIterations + 1;
-            if (stagnantIterations >= 4)
+            if (smallStep || (problem.AutoIterations ? OptimizationProgress.Stalled(history, 6) : stagnantIterations >= 4))
             {
                 stopReason = "StepOrMeritStagnation";
-                iterations++;
                 break;
             }
         }
@@ -130,7 +207,7 @@ internal static class DampedLeastSquaresSearch
         problem.SetScaledVariableVector(bestScaled);
         return OptimizationResults.Create(
             name,
-            "damped-least-squares/2",
+            "damped-least-squares/3",
             stopReason,
             initial,
             best,
@@ -166,6 +243,19 @@ internal static class DampedLeastSquaresSearch
             var actualStep = 0.0;
             for (var attempt = 0; attempt < 3; attempt++)
             {
+                if (TryCentralProbe(problem, origin, scaledStep, out var minus, out var plus, out actualStep))
+                {
+                    ValidateLengths(baseline, minus);
+                    ValidateLengths(baseline, plus);
+                    if (HasDerivativeSignal(minus, plus) || attempt == 2)
+                    {
+                        objectiveColumns[column] = Derivative(minus.ObjectiveResiduals, plus.ObjectiveResiduals, actualStep);
+                        constraintColumns[column] = Derivative(minus.ConstraintResiduals, plus.ConstraintResiduals, actualStep);
+                        return;
+                    }
+                    scaledStep *= 10;
+                    continue;
+                }
                 (perturbedEvaluation, actualStep) = FindValidProbe(problem, origin, column, scaledStep);
                 ValidateLengths(baseline, perturbedEvaluation);
                 if (HasDerivativeSignal(baseline, perturbedEvaluation) || attempt == 2)
@@ -186,25 +276,7 @@ internal static class DampedLeastSquaresSearch
                 actualStep);
         }
 
-        if (problem.SupportsParallelResidualEvaluation && origin.Count > 1)
-        {
-            Parallel.For(
-                0,
-                origin.Count,
-                new ParallelOptions { MaxDegreeOfParallelism = Math.Min(origin.Count, Environment.ProcessorCount) },
-                column =>
-                {
-                    using var parallelism = ComputationParallelism.SuppressNestedParallelism();
-                    EvaluateColumn(column);
-                });
-        }
-        else
-        {
-            for (var column = 0; column < origin.Count; column++)
-            {
-                EvaluateColumn(column);
-            }
-        }
+        problem.EvaluateBatch(origin.Count, EvaluateColumn);
 
         var objective = new double[baseline.ObjectiveResiduals.Length, origin.Count];
         var constraints = new double[baseline.ConstraintResiduals.Length, origin.Count];
@@ -222,6 +294,31 @@ internal static class DampedLeastSquaresSearch
         }
 
         return new Jacobian(objective, constraints);
+    }
+
+    // A single variable has no other columns to evaluate alongside it. Use both
+    // sides of the derivative when feasible, regardless of the worker limit.
+    internal static bool TryCentralProbe(OptimizationProblem problem, IReadOnlyList<double> origin,
+        double step, out OptimizationEvaluation minus, out OptimizationEvaluation plus, out double width)
+    {
+        minus = plus = default!;
+        width = 0;
+        if (origin.Count != 1 || !problem.SupportsParallelResidualEvaluation) return false;
+        var left = ToActualScaledVector(problem, [origin[0] - Math.Abs(step)]);
+        var right = ToActualScaledVector(problem, [origin[0] + Math.Abs(step)]);
+        var distance = Math.Min(origin[0] - left[0], right[0] - origin[0]);
+        if (distance <= 1e-12) return false;
+        var samples = new OptimizationEvaluation?[2];
+        problem.EvaluateBatch(2, i =>
+        {
+            try { samples[i] = problem.EvaluateAtScaled([origin[0] + (i == 0 ? -distance : distance)]); }
+            catch (OptimizationEvaluationException) { /* Retry with a one-sided probe. */ }
+        });
+        if (samples[0] is not { } lower || samples[1] is not { } upper) return false;
+        minus = lower;
+        plus = upper;
+        width = 2 * distance;
+        return true;
     }
 
     private static (OptimizationEvaluation Evaluation, double Step) FindValidProbe(
@@ -270,30 +367,21 @@ internal static class DampedLeastSquaresSearch
         int column)
     {
         var variable = problem.Variables[column];
-        var values = problem.VariableVectorFromScaled(origin);
-        var current = values[column];
-        var span = variable.UpperBound - variable.LowerBound;
-        if (span == 0) return 0;
-        var physicalStep = Math.Clamp(
-            Math.Max(
-                Math.Sqrt(2.2204460492503131e-16) * (1 + Math.Abs(current)),
-                variable.StepHint * 1e-3),
-            span * 1e-7,
-            span * 1e-2);
-        var target = current + physicalStep <= variable.UpperBound
-            ? current + physicalStep
-            : current - physicalStep;
-        var scaledTarget = variable.Scaler.ToScaled(Math.Clamp(
-            target,
-            variable.LowerBound,
-            variable.UpperBound));
-        var step = scaledTarget - origin[column];
-        return Math.Abs(step) > 1e-12 ? step : -1e-6;
+        if (variable.LowerBound == variable.UpperBound) return 0;
+        const double epsilon = 2.2204460492503131e-16;
+        var lower = variable.Scaler.ToScaled(variable.LowerBound);
+        var upper = variable.Scaler.ToScaled(variable.UpperBound);
+        var center = origin[column];
+        var central = origin.Count == 1 && problem.SupportsParallelResidualEvaluation;
+        var relative = central ? Math.Cbrt(epsilon) : Math.Sqrt(epsilon);
+        var step = Math.Min(relative * Math.Max(1, Math.Abs(center)), .01 * Math.Abs(upper - lower));
+        return center + step <= Math.Max(lower, upper) ? step : -step;
     }
 
     private static double[] SolveConstrainedStep(
         Jacobian jacobian,
         OptimizationEvaluation evaluation,
+        double[] scales,
         double lambda)
     {
         var variableCount = jacobian.Objective.GetLength(1);
@@ -311,14 +399,7 @@ internal static class DampedLeastSquaresSearch
 
         for (var column = 0; column < variableCount; column++)
         {
-            var normSquared = 0.0;
-            for (var row = 0; row < objectiveRows; row++)
-            {
-                normSquared += jacobian.Objective[row, column] * jacobian.Objective[row, column];
-            }
-
-            augmented[objectiveRows + column, column] =
-                Math.Sqrt(lambda) * Math.Max(1e-6, Math.Sqrt(normSquared));
+            augmented[objectiveRows + column, column] = Math.Sqrt(lambda) * scales[column];
         }
 
         if (evaluation.ConstraintResiduals.Length == 0)
@@ -528,10 +609,11 @@ public sealed class CoordinatePatternSearchOptimizer : IOptimizer
         ArgumentNullException.ThrowIfNull(problem);
         OptimizationLimits.RequireIterationCount(maxIterations);
         var evaluationStart = problem.FunctionEvaluationCount;
-        var initial = problem.SumSquared();
+        var initial = problem.StartingMerit();
+        problem.MeritProgress?.Invoke(initial);
         var best = initial;
         var bestVector = problem.VariableVector();
-        var stepByVariable = problem.Variables.Select(variable => Math.Max(1e-9, variable.StepHint)).ToArray();
+        var stepScale = 1.0;
         var history = new List<double> { initial };
 
         var iterations = 0;
@@ -544,52 +626,25 @@ public sealed class CoordinatePatternSearchOptimizer : IOptimizer
             var improved = false;
             for (var variableIndex = 0; variableIndex < problem.Variables.Count; variableIndex++)
             {
-                var variable = problem.Variables[variableIndex];
-                var original = variable.Value;
-                var step = stepByVariable[variableIndex];
-                var candidates = new[] { original - step, original + step, original - (2 * step), original + (2 * step) };
-                foreach (var candidate in candidates)
-                {
-                    variable.Value = candidate;
-                    var merit = problem.SumSquared();
-                    if (merit < best)
-                    {
-                        best = merit;
-                        bestVector = problem.VariableVector();
-                        original = variable.Value;
-                        improved = true;
-                    }
-                }
-
-                variable.Value = original;
-            }
-
-            var meaningfulImprovement = iterationStart - best
-                > 1e-9 * Math.Max(1, Math.Abs(iterationStart));
-            if (!improved || !meaningfulImprovement)
-            {
-                if (!improved)
-                {
-                    for (var index = 0; index < stepByVariable.Length; index++)
-                    {
-                        stepByVariable[index] *= 0.5;
-                    }
-                }
-
-                stagnantIterations++;
-                if (stagnantIterations >= 6)
-                {
-                    stopReason = "StepOrMeritStagnation";
-                    iterations++;
-                    break;
-                }
-            }
-            else
-            {
-                stagnantIterations = 0;
+                var step = Math.Max(1e-9, problem.Variables[variableIndex].StepHint) * stepScale;
+                improved |= TryOffsets(problem, variableIndex, [-step, step, -2 * step, 2 * step],
+                    ref bestVector, ref best);
             }
 
             history.Add(best);
+            problem.MeritProgress?.Invoke(best);
+            var meaningful = iterationStart - best > 1e-9 * Math.Max(1, Math.Abs(iterationStart));
+            stagnantIterations = meaningful ? 0 : stagnantIterations + 1;
+            if (!improved || (problem.AutoIterations && OptimizationProgress.Stalled(history, 1)))
+                stepScale *= 0.5;
+            if (problem.AutoIterations
+                ? best == 0 || (stepScale <= OptimizationProgress.RelativeStepTolerance && OptimizationProgress.Stalled(history, 4))
+                : stagnantIterations >= 6)
+            {
+                stopReason = best == 0 && problem.AutoIterations ? "MeritTolerance" : "StepOrMeritStagnation";
+                iterations++;
+                break;
+            }
         }
 
         problem.SetVariableVector(bestVector);
@@ -603,6 +658,35 @@ public sealed class CoordinatePatternSearchOptimizer : IOptimizer
             bestVector,
             history,
             problem.FunctionEvaluationCount - evaluationStart);
+    }
+
+    // A coordinate depends on the previous winner. Only its alternatives are
+    // independent. Reduce in generation order, including when merits are tied.
+    internal static bool TryOffsets(OptimizationProblem problem, int axis, double[] offsets,
+        ref double[] bestVector, ref double best)
+    {
+        var variable = problem.Variables[axis];
+        var trials = new List<double[]>(offsets.Length);
+        foreach (var offset in offsets)
+        {
+            var coordinate = Math.Clamp(bestVector[axis] + offset, variable.LowerBound, variable.UpperBound);
+            if (coordinate == bestVector[axis] || trials.Any(point => point[axis] == coordinate)) continue;
+            var point = bestVector.ToArray();
+            point[axis] = coordinate;
+            trials.Add(point);
+        }
+        if (trials.Count == 0) return false;
+        var merits = problem.EvaluateCandidates(trials);
+        var winner = -1;
+        for (var i = 0; i < trials.Count; i++)
+        {
+            if (merits[i] >= best) continue;
+            best = merits[i];
+            winner = i;
+        }
+        if (winner >= 0) bestVector = trials[winner];
+        if (!problem.SupportsParallelResidualEvaluation) problem.SetVariableVector(bestVector);
+        return winner >= 0;
     }
 }
 
@@ -639,18 +723,19 @@ public sealed class NelderMeadOptimizer : IOptimizer
             .Where(axis => problem.Variables[axis].LowerBound < problem.Variables[axis].UpperBound).ToArray();
         var dimension = activeAxes.Length;
         problem.SetVariableVector(problem.VariableVector());
-        var initial = problem.SumSquared();
         if (dimension == 0)
         {
+            var unchanged = problem.StartingMerit();
+            problem.MeritProgress?.Invoke(unchanged);
             return OptimizationResults.Create(
                 Name,
                 "nelder-mead/2",
                 "NoVariables",
-                initial,
-                initial,
+                unchanged,
+                unchanged,
                 0,
                 problem.VariableVector(),
-                new[] { initial },
+                new[] { unchanged },
                 problem.FunctionEvaluationCount - evaluationStart);
         }
 
@@ -668,7 +753,9 @@ public sealed class NelderMeadOptimizer : IOptimizer
             simplex.Add(vertex);
         }
 
-        var values = simplex.Select(vertex => Evaluate(problem, vertex)).ToList();
+        var values = problem.EvaluateCandidates(simplex).ToList();
+        var initial = values[0];
+        problem.MeritProgress?.Invoke(initial);
         var history = new List<double> { values.Min() };
         var iterations = 0;
         var stagnantIterations = 0;
@@ -698,11 +785,11 @@ public sealed class NelderMeadOptimizer : IOptimizer
             }
 
             var reflected = Combine(centroid, worst, 1.0);
-            var reflectedValue = Evaluate(problem, reflected);
+            var reflectedValue = problem.EvaluateCandidate(reflected);
             if (reflectedValue < values[0])
             {
                 var expanded = Combine(centroid, worst, 2.0);
-                var expandedValue = Evaluate(problem, expanded);
+                var expandedValue = problem.EvaluateCandidate(expanded);
                 simplex[^1] = expandedValue < reflectedValue ? expanded : reflected;
                 values[^1] = Math.Min(expandedValue, reflectedValue);
             }
@@ -715,7 +802,7 @@ public sealed class NelderMeadOptimizer : IOptimizer
             {
                 var outside = reflectedValue < values[^1];
                 var contracted = Combine(centroid, worst, outside ? 0.5 : -0.5);
-                var contractedValue = Evaluate(problem, contracted);
+                var contractedValue = problem.EvaluateCandidate(contracted);
                 if (outside ? contractedValue <= reflectedValue : contractedValue < values[^1])
                 {
                     simplex[^1] = contracted;
@@ -723,16 +810,33 @@ public sealed class NelderMeadOptimizer : IOptimizer
                 }
                 else
                 {
-                    for (var vertexIndex = 1; vertexIndex < simplex.Count; vertexIndex++)
+                    var shrunk = simplex.Skip(1).Select(vertex => Shrink(best, vertex)).ToArray();
+                    var scores = problem.EvaluateCandidates(shrunk);
+                    for (var i = 0; i < shrunk.Length; i++)
                     {
-                        simplex[vertexIndex] = Shrink(best, simplex[vertexIndex]);
-                        values[vertexIndex] = Evaluate(problem, simplex[vertexIndex]);
+                        simplex[i + 1] = shrunk[i];
+                        values[i + 1] = scores[i];
                     }
                 }
             }
 
             history.Add(values.Min());
-            var currentBest = values.Min();
+            problem.MeritProgress?.Invoke(history[^1]);
+            var currentBest = history[^1];
+            if (problem.AutoIterations)
+            {
+                // The best vertex can stay put while the rest of the simplex moves.
+                if (currentBest == 0 || (OptimizationProgress.Stalled(history, 4)
+                    && values.Max() - currentBest <= OptimizationProgress.Tolerance(currentBest)
+                    && activeAxes.All(axis => simplex.Max(v => v[axis]) - simplex.Min(v => v[axis])
+                        <= OptimizationProgress.RelativeStepTolerance * problem.Variables[axis].StepHint)))
+                {
+                    stopReason = currentBest == 0 ? "MeritTolerance" : "MeritStagnation";
+                    iterations++;
+                    break;
+                }
+                continue;
+            }
             var tolerance = 1e-10 * Math.Max(1, Math.Abs(previousBest));
             if (previousBest - currentBest <= tolerance)
             {
@@ -754,7 +858,7 @@ public sealed class NelderMeadOptimizer : IOptimizer
 
         var bestIndex = values.IndexOf(values.Min());
         var bestVector = simplex[bestIndex];
-        var final = Evaluate(problem, bestVector);
+        var final = values[bestIndex];
         problem.SetVariableVector(bestVector);
         return OptimizationResults.Create(
             Name,
@@ -766,16 +870,6 @@ public sealed class NelderMeadOptimizer : IOptimizer
             problem.VariableVector(),
             history,
             problem.FunctionEvaluationCount - evaluationStart);
-    }
-
-    private static double Evaluate(OptimizationProblem problem, double[] vector)
-    {
-        for (var axis = 0; axis < vector.Length; axis++)
-            vector[axis] = Math.Clamp(vector[axis], problem.Variables[axis].LowerBound, problem.Variables[axis].UpperBound);
-        problem.SetVariableVector(vector);
-        // Stored simplex geometry must match the coordinates actually evaluated.
-        problem.VariableVector().CopyTo(vector, 0);
-        return problem.SumSquared();
     }
 
     private static double[] Combine(IReadOnlyList<double> centroid, IReadOnlyList<double> worst, double factor)
@@ -803,9 +897,11 @@ public sealed class NelderMeadOptimizer : IOptimizer
 
 public sealed class GreedyRandomPerturbationOptimizer : IOptimizer
 {
-    private readonly int _randomSeed;
+    private readonly int? _randomSeed;
 
-    public GreedyRandomPerturbationOptimizer(int randomSeed = 12345)
+    public GreedyRandomPerturbationOptimizer() { }
+
+    public GreedyRandomPerturbationOptimizer(int randomSeed)
     {
         _randomSeed = randomSeed;
     }
@@ -817,46 +913,62 @@ public sealed class GreedyRandomPerturbationOptimizer : IOptimizer
         ArgumentNullException.ThrowIfNull(problem);
         OptimizationLimits.RequireIterationCount(maxIterations);
         var evaluationStart = problem.FunctionEvaluationCount;
-        var random = new Random(_randomSeed);
-        var initial = problem.SumSquared();
+        var seed = _randomSeed ?? Random.Shared.Next();
+        var random = new Random(seed);
+        var initial = problem.StartingMerit();
+        problem.MeritProgress?.Invoke(initial);
         var best = initial;
         var bestVector = problem.VariableVector();
         var history = new List<double> { initial };
 
-        for (var iteration = 0; iteration < maxIterations; iteration++)
+        var iterations = 0;
+        var stopReason = "MaximumIterations";
+        var radius = 1.0;
+        for (; iterations < maxIterations; iterations++)
         {
             ComputationCancellation.ThrowIfCancellationRequested();
-            var temperature = 1.0 - ((double)iteration / Math.Max(1, maxIterations));
+            var previous = best;
+            if (!problem.AutoIterations)
+                radius = Math.Max(0.02, 1.0 - (double)iterations / maxIterations);
             for (var index = 0; index < problem.Variables.Count; index++)
             {
                 var variable = problem.Variables[index];
-                var span = Math.Max(1e-9, variable.UpperBound - variable.LowerBound);
-                var candidate = bestVector.ToArray();
-                candidate[index] += (random.NextDouble() - 0.5) * span * Math.Max(0.02, temperature);
-                problem.SetVariableVector(candidate);
-                var merit = problem.SumSquared();
-                if (merit < best)
-                {
-                    best = merit;
-                    bestVector = problem.VariableVector();
-                }
+                var span = variable.UpperBound - variable.LowerBound;
+                if (span == 0) continue;
+                // Generate the same batch for a given seed on any worker count.
+                // Include local trials when the physical bounds are very wide.
+                var wide = 0.5 * span * radius;
+                var local = Math.Min(variable.StepHint * radius, wide);
+                CoordinatePatternSearchOptimizer.TryOffsets(problem, index,
+                    [-random.NextDouble() * wide, random.NextDouble() * wide,
+                     -random.NextDouble() * local, random.NextDouble() * local],
+                    ref bestVector, ref best);
             }
 
             history.Add(best);
+            problem.MeritProgress?.Invoke(best);
+            if (!problem.AutoIterations) continue;
+            if (previous - best <= OptimizationProgress.Tolerance(previous)) radius *= 0.5;
+            if (best == 0 || (radius <= OptimizationProgress.RelativeStepTolerance && OptimizationProgress.Stalled(history, 4)))
+            {
+                stopReason = best == 0 ? "MeritTolerance" : "StepOrMeritStagnation";
+                iterations++;
+                break;
+            }
         }
 
         problem.SetVariableVector(bestVector);
         return OptimizationResults.Create(
             Name,
-            "greedy-random-perturbation/1",
-            "MaximumIterations",
+            "greedy-random-perturbation/2",
+            stopReason,
             initial,
             best,
-            maxIterations,
+            iterations,
             bestVector,
             history,
             problem.FunctionEvaluationCount - evaluationStart,
-            randomSeed: _randomSeed);
+            randomSeed: seed);
     }
 }
 
@@ -886,7 +998,8 @@ internal static class GradientSearch
         ArgumentNullException.ThrowIfNull(problem);
         OptimizationLimits.RequireIterationCount(maxIterations);
         var evaluationStart = problem.FunctionEvaluationCount;
-        var initial = problem.SumSquared();
+        var initial = problem.StartingMerit();
+        problem.MeritProgress?.Invoke(initial);
         var best = initial;
         var bestVector = problem.ScaledVariableVector();
         var history = new List<double> { initial };
@@ -900,8 +1013,7 @@ internal static class GradientSearch
         for (; iterations < maxIterations; iterations++)
         {
             ComputationCancellation.ThrowIfCancellationRequested();
-            problem.SetScaledVariableVector(bestVector);
-            var current = problem.ScaledVariableVector();
+            var current = bestVector;
             var gradient = EstimateGradient(problem, current, best);
             var gradientNorm = Math.Sqrt(gradient.Sum(component => component * component));
             finalGradientNorm = gradientNorm;
@@ -931,13 +1043,13 @@ internal static class GradientSearch
                     candidate[index] = current[index] + (localRate * direction[index]);
                 }
 
-                problem.SetScaledVariableVector(candidate);
-                var merit = problem.SumSquared();
+                var actual = problem.VariableVectorFromScaled(candidate);
+                var merit = problem.EvaluateCandidate(actual);
                 if (merit < best)
                 {
                     var improvement = best - merit;
                     best = merit;
-                    bestVector = problem.ScaledVariableVector();
+                    bestVector = actual.Select((value, i) => problem.Variables[i].Scaler.ToScaled(value)).ToArray();
                     accepted = true;
                     stagnantIterations = improvement <= 1e-10 * Math.Max(1, Math.Abs(best))
                         ? stagnantIterations + 1
@@ -950,13 +1062,15 @@ internal static class GradientSearch
 
             if (!accepted)
             {
-                problem.SetScaledVariableVector(bestVector);
+                if (!problem.SupportsParallelResidualEvaluation) problem.SetScaledVariableVector(bestVector);
                 learningRate *= 0.5;
                 stagnantIterations++;
             }
 
             history.Add(best);
-            if (stagnantIterations >= 4 || learningRate <= 1e-6)
+            problem.MeritProgress?.Invoke(best);
+            if ((problem.AutoIterations ? OptimizationProgress.Stalled(history, 12) : stagnantIterations >= 4)
+                || learningRate <= 1e-6)
             {
                 stopReason = "StepOrMeritStagnation";
                 iterations++;
@@ -984,21 +1098,25 @@ internal static class GradientSearch
         double originMerit)
     {
         var gradient = new double[origin.Count];
-        for (var index = 0; index < origin.Count; index++)
+        const double step = 1e-4;
+        if (DampedLeastSquaresSearch.TryCentralProbe(problem, origin, step, out var minus, out var plus, out var width))
         {
-            ComputationCancellation.ThrowIfCancellationRequested();
-            const double step = 1e-4;
+            gradient[0] = ((plus.Merit + plus.ConstraintError) - (minus.Merit + minus.ConstraintError)) / width;
+            return gradient;
+        }
+        problem.EvaluateBatch(origin.Count, index =>
+        {
             var candidate = origin.ToArray();
             var direction = origin[index] >= 1 ? -1 : 1;
             candidate[index] += direction * step;
-            problem.SetScaledVariableVector(candidate);
-            var actual = problem.ScaledVariableVector()[index] - origin[index];
-            gradient[index] = Math.Abs(actual) <= 1e-12
-                ? 0
-                : (problem.SumSquared() - originMerit) / actual;
-        }
+            var vector = problem.VariableVectorFromScaled(candidate);
+            if (Math.Abs(problem.Variables[index].Scaler.ToScaled(vector[index]) - origin[index]) <= 1e-12) return;
+            var merit = problem.EvaluateCandidate(vector);
+            var displacement = problem.Variables[index].Scaler.ToScaled(vector[index]) - origin[index];
+            gradient[index] = Math.Abs(displacement) <= 1e-12 ? 0 : (merit - originMerit) / displacement;
+        });
 
-        problem.SetScaledVariableVector(origin);
+        if (!problem.SupportsParallelResidualEvaluation) problem.SetScaledVariableVector(origin);
         return gradient;
     }
 }

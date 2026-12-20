@@ -32,7 +32,8 @@ public sealed partial class MainWindow
     private Control BuildShell()
     {
         _ribbonHost.Content = BuildRibbon();
-        var host = WindowLoadingOperations.Wrap(this, BuildShellLayout(_ribbonHost, _panels.WorkspaceGrid, BuildStatusBar()));
+        var workspace = _optimizationProgress.WithProgress(_panels.WorkspaceGrid, "优化");
+        var host = WindowLoadingOperations.Wrap(this, BuildShellLayout(_ribbonHost, workspace, BuildStatusBar()));
         host.RunningChanged += (_, _) => _commandSearch.IsEnabled = !host.IsRunning;
         return host;
     }
@@ -93,6 +94,12 @@ public sealed partial class MainWindow
                             "optimization-wizard",
                             "优化向导"),
                         RibbonButton("run-optimization", "action-run", "执行优化"),
+                        RibbonButton("recalculate-merit", "action-recalculate", "重新计算")),
+                    RibbonGroup("评价函数",
+                        RibbonButton("merit-macros", "file-code", "ZPL 评价宏"),
+                        RibbonButton("user-operand-programs", "blocks", "UDOC 程序"),
+                        RibbonButton("construction-hologram", "ray-path-analysis", "全息构建光路")),
+                    RibbonGroup("变量",
                         RibbonButton(
                             "clear-optimization-variables",
                             "optimization-variables-clear",
@@ -218,6 +225,7 @@ public sealed partial class MainWindow
                 RibbonButton("enter-non-sequential-mode", "nonsequential-mode", "非序列模式")),
             RibbonGroup("系统",
                 system,
+                RibbonButton("compute-settings", "settings-general", "计算设置"),
                 RibbonButton("folder-locations", "file-open", "文件夹位置"),
                 RibbonButton("show-lens-editor", "lens-prescription", "镜头数据"),
                 RibbonButton("show-multiconfig", "configuration-matrix", "多重结构")),

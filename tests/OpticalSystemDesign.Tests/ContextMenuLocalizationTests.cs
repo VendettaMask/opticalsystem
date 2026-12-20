@@ -117,7 +117,7 @@ public sealed class ContextMenuLocalizationTests
                 {
                     lensMenu.Open(Field<DataGrid>(lens, "_grid")); layerMenu.Open(); Tick(window); Tick(coating);
                     UiLocalization.Apply(language); Tick(window); Tick(coating);
-                    AssertMenu(lensMenu, "下插入", "上插入", "下插入坐标间断", "上插入坐标间断", "删除");
+                    AssertMenu(lensMenu, "下插入", "上插入", "下插入坐标间断", "上插入坐标间断", "复制", "粘贴", "删除");
                     AssertMenu(layerMenu, "撤销", "重做", "复制", "删除", "所选上移", "所选下移", "复制到剪贴板", "剪切膜层", "粘贴膜层",
                         "全选", "反转层序", "固定所选", "释放所选", "批量厚度", "批量替换材料", "堆栈公式", "表面与评价设置");
                     lensMenu.Close(); layerMenu.Close();

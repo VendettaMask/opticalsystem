@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.ViewModels;
@@ -15,6 +16,10 @@ public sealed partial class LensEditorPanel
     private readonly MenuItem _deleteSurface = new() { Header = "删除" };
     private readonly MenuItem _insertCoordinateAboveMenu = new() { Header = "上插入坐标间断" };
     private readonly MenuItem _insertCoordinateBelowMenu = new() { Header = "下插入坐标间断" };
+    private static readonly KeyModifiers SurfaceShortcutModifier = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
+    private readonly MenuItem _copySurfaces = new() { InputGesture = new KeyGesture(Key.C, SurfaceShortcutModifier) };
+    private readonly MenuItem _pasteSurfaces = new() { InputGesture = new KeyGesture(Key.V, SurfaceShortcutModifier) };
+    private int[] _surfaceContextSelection = [];
     private int? _surfaceContextNumber;
     private long _surfaceContextRevision;
 
@@ -25,7 +30,11 @@ public sealed partial class LensEditorPanel
         UiLocalization.BindMenuItem(_deleteSurface, "删除");
         UiLocalization.BindMenuItem(_insertCoordinateBelowMenu, "下插入坐标间断");
         UiLocalization.BindMenuItem(_insertCoordinateAboveMenu, "上插入坐标间断");
-        _surfaceContextMenu.ItemsSource = new[] { _insertSurfaceBelow, _insertSurfaceAbove, _insertCoordinateBelowMenu, _insertCoordinateAboveMenu, _deleteSurface };
+        UiLocalization.BindMenuItem(_copySurfaces, "复制");
+        UiLocalization.BindMenuItem(_pasteSurfaces, "粘贴");
+        _surfaceContextMenu.ItemsSource = new[] { _insertSurfaceBelow, _insertSurfaceAbove, _insertCoordinateBelowMenu, _insertCoordinateAboveMenu, _copySurfaces, _pasteSurfaces, _deleteSurface };
+        _copySurfaces.Click += (_, _) => TransferSurfaces(_surfaceContextSelection, _surfaceContextRevision, paste: false);
+        _pasteSurfaces.Click += (_, _) => TransferSurfaces(_surfaceContextSelection, _surfaceContextRevision, paste: true);
         _insertSurfaceBelow.Click += (_, _) => EditContextSurface(after: true);
         _insertSurfaceAbove.Click += (_, _) => EditContextSurface(after: false);
         _deleteSurface.Click += (_, _) => EditContextSurface(after: null);
@@ -75,16 +84,56 @@ public sealed partial class LensEditorPanel
         if (!_grid.CommitEdit(DataGridEditingUnit.Cell, true)
             || !_grid.CommitEdit(DataGridEditingUnit.Row, true)) return;
         _grid.Focus();
-        _grid.SelectedItem = row;
+        if (!_grid.SelectedItems.Contains(row)) _grid.SelectedItem = row;
+        SetRowSelection(true);
+        _surfaceContextSelection = SelectedNumbers();
         _surfaceContextNumber = row.Number;
         _surfaceContextRevision = _events.Revision;
         var imageNumber = _prescription.GetSurfaces().Count - 1;
         _insertSurfaceBelow.IsEnabled = row.Number >= 0 && row.Number < imageNumber;
         _insertSurfaceAbove.IsEnabled = row.Number > 0 && row.Number <= imageNumber;
         _deleteSurface.IsEnabled = row.Number > 0 && row.Number < imageNumber;
+        _copySurfaces.IsEnabled = _surfaceContextSelection.Any(n => n > 0 && n < imageNumber);
+        _pasteSurfaces.IsEnabled = _prescription.CopiedSurfaceCount > 0;
         _insertCoordinateAboveMenu.IsEnabled = _insertSurfaceAbove.IsEnabled;
         _insertCoordinateBelowMenu.IsEnabled = _insertSurfaceBelow.IsEnabled;
         _surfaceContextMenu.Open(_grid);
+    }
+
+    private void TransferSurfaces(int[] selection, long revision, bool paste)
+    {
+        ClearSurfaceContext();
+        if (_disposed || revision != _events.Revision || selection.Length == 0) return;
+        var image = _grid.ItemsSource!.Cast<SurfaceEditorRow>().Count() - 1;
+        try
+        {
+            if (!paste)
+            {
+                var interior = selection.Where(n => n > 0 && n < image).ToArray();
+                if (interior.Length > 0) _prescription.CopySurfaces(interior, revision);
+                return;
+            }
+            if (_prescription.CopiedSurfaceCount == 0) return;
+            var start = Math.Min(image, selection[^1] + 1);
+            var count = _prescription.PasteSurfaces(start, revision);
+            var pastedRevision = _events.Revision;
+            // The workspace refresh replaces ItemsSource and restores the current cell.
+            // Apply the new range after that refresh and the context menu's focus return.
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (_disposed || pastedRevision != _events.Revision) return;
+                var inserted = _grid.ItemsSource!.Cast<SurfaceEditorRow>().Skip(start).Take(count).ToArray();
+                if (inserted.Length != count) return;
+                SetRowSelection(true);
+                _grid.Focus();
+                _grid.ScrollIntoView(inserted[0], null);
+                OperandRowContextMenu.SelectRows(_grid, inserted);
+            }, DispatcherPriority.Background);
+        }
+        catch (Exception error) when (error is ArgumentException or InvalidOperationException or NotSupportedException)
+        {
+            _componentSummary.Text = UiLocalization.Format("未应用：{0}", UiLocalization.Text(error.Message));
+        }
     }
 
     private void EditContextSurface(bool? after)
@@ -146,5 +195,6 @@ public sealed partial class LensEditorPanel
     {
         _surfaceContextMenu.Close();
         _surfaceContextNumber = null;
+        _surfaceContextSelection = [];
     }
 }

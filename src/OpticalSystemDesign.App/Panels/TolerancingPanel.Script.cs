@@ -9,7 +9,7 @@ public sealed partial class TolerancingPanel
 {
     private async Task ImportToleranceScriptAsync()
     {
-        if (TopLevel.GetTopLevel(this) is not Window owner) return;
+        if (TopLevel.GetTopLevel(this) is not Window owner || !CommitOperandEdit()) return;
         try
         {
             var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions

@@ -68,10 +68,10 @@ public sealed class SettingsRibbonTests
                     var tabs = Ribbon();
                     Assert.Equal(1, tabs.SelectedIndex);
                     var buttons = tabs.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("ribbon-command")).ToArray();
-                    string[] ids = ["enter-sequential-mode", "enter-non-sequential-mode", "show-system", "folder-locations",
+                    string[] ids = ["enter-sequential-mode", "enter-non-sequential-mode", "show-system", "compute-settings", "folder-locations",
                         "show-lens-editor", "show-multiconfig", "scale-lens", "display-settings", "performance-test", "language"];
                     Assert.Equal(ids.Select(id => "ribbon-" + id), buttons.Select(AutomationProperties.GetAutomationId));
-                    Assert.Equal(new[] { !sequential, sequential, true, true, sequential, sequential, sequential,
+                    Assert.Equal(new[] { !sequential, sequential, true, true, true, sequential, sequential, sequential,
                         true, sequential, theme != "Isekai" }, buttons.Select(b => b.IsEffectivelyEnabled));
                     foreach (var b in buttons)
                     {
@@ -100,6 +100,34 @@ public sealed class SettingsRibbonTests
                     return buttons;
                 }
                 static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                void CheckComputeSettings(Button command, bool sequential)
+                {
+                    Click(command);
+                    Tick();
+                    var dialog = Assert.Single(main.OwnedWindows.OfType<ComputeSettingsWindow>());
+                    try
+                    {
+                        dialog.UpdateLayout();
+                        Assert.Equal(UiLocalization.Text("计算设置"), dialog.Title);
+                        if (language != "zh-CN") Assert.NotEqual("计算设置", dialog.Title);
+                        var controls = dialog.GetVisualDescendants().OfType<Control>().ToArray();
+                        Assert.Equal(sequential, controls.Any(c => c.Name == "ComputeBackend"));
+                        var toggle = controls.OfType<CheckBox>().Single(c => c.Name == "UseGpuAcceleration");
+                        Assert.Equal(UiLocalization.Text("自动使用 GPU"), toggle.Content);
+                        Assert.True(toggle.IsEffectivelyVisible);
+                        var device = controls.OfType<TextBlock>().Single(c => c.Name == "DetectedAnalysisGpu");
+                        Assert.False(string.IsNullOrWhiteSpace(device.Text));
+                        Assert.InRange(device.TranslatePoint(default, dialog)!.Value.X + device.Bounds.Width, 1, dialog.Bounds.Width);
+                        if (Environment.GetEnvironmentVariable("OPTICAL_SETTINGS_CAPTURE") is { } folder)
+                        {
+                            using var frame = new RenderTargetBitmap(PixelSize.FromSize(dialog.Bounds.Size, 2), new Vector(192, 192));
+                            frame.Render(dialog);
+                            frame.Save(Path.Combine(folder, $"compute-{theme}-{app.Modes.CurrentMode}.png"), PngBitmapEncoderOptions.Default);
+                        }
+                    }
+                    finally { dialog.Close(); }
+                    Tick();
+                }
                 try
                 {
                     main.Show();
@@ -107,12 +135,14 @@ public sealed class SettingsRibbonTests
                     Ribbon().SelectedIndex = 1;
                     Tick();
                     var first = Commands(true);
+                    CheckComputeSettings(first[3], true);
                     var positions = first.Select(b => (b.TranslatePoint(default, main), b.Bounds.Size)).ToArray();
                     var labels = first.Select(AutomationProperties.GetName).ToArray();
                     var icons = first.Select(b => b.GetVisualDescendants().OfType<LocalIcon>().Single().IconName).ToArray();
                     Click(first[1]);
                     await AwaitMode(OpticalWorkbenchMode.NonSequential);
                     var second = Commands(false);
+                    CheckComputeSettings(second[3], false);
                     Assert.Equal(labels, second.Select(AutomationProperties.GetName));
                     Assert.Equal(icons, second.Select(b => b.GetVisualDescendants().OfType<LocalIcon>().Single().IconName));
                     Assert.Equal(positions, second.Select(b => (b.TranslatePoint(default, main), b.Bounds.Size)));

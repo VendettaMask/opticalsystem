@@ -155,7 +155,7 @@ public sealed class MaterialAnalysisPanel : UserControl, IDisposable
         toolbarFrame.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
         Grid.SetRow(toolbarFrame, 0);
         content.Children.Add(toolbarFrame);
-        content.Children.Add(new Grid { Children = { body, _operationStatus.CreateProgressOverlay(Title(kind)) } });
+        content.Children.Add(_operationStatus.WithProgress(body, Title(kind)));
         Grid.SetRow(content.Children[^1], 1);
 
         Content = MaterialLibraryPanel.DatabasePage(

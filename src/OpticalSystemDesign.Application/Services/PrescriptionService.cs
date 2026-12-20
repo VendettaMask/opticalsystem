@@ -207,6 +207,33 @@ internal sealed partial class PrescriptionService : WorkbenchServiceBase, IPresc
         WorkspaceChangeCategory.Surface,
         () => Runtime.InsertSurface(surfaceNumber, after));
 
+    private SurfaceBlock? _copiedSurfaces;
+
+    public int CopiedSurfaceCount
+    {
+        get { lock (Gate) return _copiedSurfaces?.Count ?? 0; }
+    }
+
+    public void CopySurfaces(IReadOnlyList<int> surfaceNumbers, long expectedRevision)
+    {
+        lock (Gate)
+        {
+            if (expectedRevision != Workspace.Revision)
+                throw new InvalidOperationException("工程已变化，请重新选择表面。");
+            _copiedSurfaces = new SurfaceBlock(Runtime.CurrentOptic, surfaceNumbers);
+        }
+    }
+
+    public int PasteSurfaces(int insertionNumber, long expectedRevision) =>
+        MutateTransactional(WorkspaceChangeCategory.Surface, () =>
+        {
+            if (expectedRevision != Workspace.Revision)
+                throw new InvalidOperationException("工程已变化，请重新选择表面。");
+            var block = _copiedSurfaces ?? throw new InvalidOperationException("请先复制表面。");
+            Runtime.PasteSurfaces(insertionNumber, block);
+            return block.Count;
+        });
+
     public void RemoveSurface(int surfaceNumber) => MutateTransactional(
         WorkspaceChangeCategory.Surface,
         () => Runtime.RemoveSurface(FindSurface(surfaceNumber)));

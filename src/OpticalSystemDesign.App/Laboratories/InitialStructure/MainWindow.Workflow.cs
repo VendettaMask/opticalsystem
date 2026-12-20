@@ -38,12 +38,7 @@ public sealed partial class MainWindow
         Hook(_openButton, OpenRunAsync);
         Hook(_refineButton, RefineAsync);
         Hook(_exportButton, ExportAsync);
-        _cancelButton.Click += (_, _) =>
-        {
-            _runCancellation?.Cancel();
-            _cancelButton.IsEnabled = false;
-            _status.Text = "正在结束当前批次并保存，请稍候。";
-        };
+        _cancelButton.Click += (_, _) => _operationStatus.RequestCancellation();
         _compareAButton.Click += (_, _) => SetComparison(true);
         _compareBButton.Click += (_, _) => SetComparison(false);
         _clearComparisonButton.Click += (_, _) => { _comparisonA = _comparisonB = null; RefreshComparison(); UpdateCommands(); };
@@ -98,7 +93,7 @@ public sealed partial class MainWindow
     {
         _busy = true; _resumeRefreshGeneration++; UpdateCommands();
         _operationFailed = false;
-        _operationStatus.Start("正在处理初始结构…", () => _runCancellation?.Cancel());
+        _operationStatus.Start("正在计算…", null);
         try { await action(); }
         catch (InitialStructureSpecificationException exception) { _operationFailed = true; _status.Text = "参数需要调整：" + string.Join("；", exception.Errors); }
         catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException or InvalidOperationException
@@ -258,6 +253,12 @@ public sealed partial class MainWindow
         var generation = _runGeneration;
         UpdateCommands();
         _status.Text = checkpoint?.Origin is not null ? "正在细化选中方案，原实验保持不变…" : checkpoint is null ? "正在准备原版随机起点…" : "正在恢复原有剩余预算…";
+        _operationStatus.Start(_status.Text, () =>
+        {
+            cancellation.Cancel();
+            _cancelButton.IsEnabled = false;
+            _status.Text = "正在结束当前批次并保存，请稍候。";
+        });
         var result = await Task.Run(() => new FlatStartSearchService().RunAsync(specification, options, cancellation.Token, checkpoint,
             async (saved, token) =>
             {
@@ -322,6 +323,10 @@ public sealed partial class MainWindow
             _status.Text = _runCancellation?.IsCancellationRequested == true ? "正在结束当前批次并保存…"
                 : checkpoint.NextRootIndex < checkpoint.RootPlan.Count ? $"正在搜索初始形式 {checkpoint.NextRootIndex}/{checkpoint.RootPlan.Count}，已找到 {accepted} 个达标方案。"
                 : $"正在细化方案，已完成 {checkpoint.Trials.Count(trial => trial.State == FamilyTrialState.Completed)} 轮；已找到 {accepted} 个达标方案。";
+            if (checkpoint.NextRootIndex < checkpoint.RootPlan.Count)
+                _operationStatus.ReportProgress(checkpoint.NextRootIndex, checkpoint.RootPlan.Count, _status.Text);
+            else
+                _operationStatus.ReportProgress(0, 0, _status.Text);
         }
         MaterialMessages(checkpoint.Options, checkpoint.UsableGlassNames, checkpoint.Diagnostics);
         if (checkpoint.Trials.Any(trial => trial.State is FamilyTrialState.Failed or FamilyTrialState.Interrupted))

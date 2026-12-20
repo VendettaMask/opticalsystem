@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
 using Avalonia.Controls.Templates;
@@ -17,7 +18,6 @@ namespace OpticalSystemDesign.App.Panels;
 
 public sealed partial class OptimizationPanel : UserControl, IDisposable, IDisplaySettingsAware
 {
-    private readonly IPrescriptionService _prescription;
     private readonly IOptimizationService _optimization;
     private readonly IWorkspaceEventStream _events;
     private readonly ObservableCollection<MeritOperandEditorRow> _rows = new();
@@ -52,32 +52,12 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
     private readonly string[] _operandCodes;
     private readonly IReadOnlyDictionary<string, MeritOperandTypeDto> _operandTypes;
     private readonly DataGridColumn[] _parameterColumns = new DataGridColumn[8];
-    private readonly ComboBox _optimizerPicker = new() { MinWidth = 165, SelectedIndex = 0 };
-    private readonly NumericUpDown _iterationsInput = new()
-    {
-        Minimum = 1,
-        Maximum = 1000,
-        Increment = 10,
-        Value = 30,
-        Width = 88,
-        ShowButtonSpinner = false
-    };
     private readonly TextBlock _summary = new()
     {
-        VerticalAlignment = VerticalAlignment.Center
-    };
-    private readonly TextBlock _variables = new()
-    {
+        TextWrapping = TextWrapping.Wrap,
         VerticalAlignment = VerticalAlignment.Center
     };
     private readonly OperationStatusBar _operationStatus = new();
-    private readonly TextBlock _result = new()
-    {
-        TextWrapping = TextWrapping.Wrap,
-        Margin = new Avalonia.Thickness(8, 4)
-    };
-    private CancellationTokenSource? _runCancellation;
-    private int _generation;
     private bool _refreshing;
     private bool _disposed;
 
@@ -87,7 +67,6 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         IWorkspaceEventStream events,
         AppSettings? settings = null)
     {
-        _prescription = prescription;
         _optimization = optimization;
         _events = events;
         foreach (var binding in settings?.UserOperandPrograms ?? [])
@@ -99,7 +78,6 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         var operandTypes = optimization.GetMeritOperandTypes();
         _operandCodes = operandTypes.Select(type => type.Code).ToArray();
         _operandTypes = operandTypes.ToDictionary(type => type.Code, StringComparer.OrdinalIgnoreCase);
-        _optimizerPicker.ItemsSource = optimization.OptimizerNames;
         _grid = CreateGrid();
         _rowAppearance = new(_grid);
 
@@ -108,98 +86,20 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
             copy: indices => _clipboard = new(indices.Select(i => _rows[i]).ToArray()),
             paste: indices => InsertOperand(indices.Length == 0 ? 0 : indices[^1] + 1, _clipboard),
             pasteCount: _ => _clipboard?.Rows.Length ?? 0,
-            isEmpty: () => _rows.Count == 0);
-        var removeButton = CommandButton("action-delete", "删除");
-        removeButton.Click += (_, _) => RemoveSelected();
-        var upButton = CommandButton("action-move-up", "上移");
-        upButton.Click += (_, _) => MoveSelected(-1);
-        var downButton = CommandButton("action-move-down", "下移");
-        downButton.Click += (_, _) => MoveSelected(1);
-        var wizardButton = CommandButton("optimization-wizard", "优化向导");
-        wizardButton.Click += async (_, _) => await ShowWizardAsync();
-        var refreshButton = CommandButton("action-recalculate", "重新计算");
-        refreshButton.Click += (_, _) => Refresh();
-        var macrosButton = CommandButton("merit-function-editor", "ZPL 评价宏");
-        macrosButton.Click += async (_, _) =>
-        {
-            if (TopLevel.GetTopLevel(this) is Window owner)
-                await new MeritMacroWindow(_optimization, _events).ShowDialog(owner);
-        };
-        var runButton = CommandButton("action-run", "执行优化");
-        var constructionButton = CommandButton("merit-function-editor", "全息构建光路");
-        constructionButton.Click += async (_, _) =>
-        {
-            if (TopLevel.GetTopLevel(this) is Window owner)
-                await new ConstructionHologramWindow(_optimization, _events).ShowDialog(owner);
-        };
-        var userProgramsButton = CommandButton("merit-function-editor", "UDOC 程序");
-        userProgramsButton.Click += async (_, _) =>
-        {
-            if (TopLevel.GetTopLevel(this) is Window owner)
-                await new UserOperandProgramsWindow(_optimization, settings).ShowDialog(owner);
-        };
-        runButton.Classes.Add("accent");
-        runButton.Click += async (_, _) => await RunAsync();
+            isEmpty: () => _rows.Count == 0, move: MoveOperand);
 
-        var editToolbar = new WrapPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Children =
-            {
-                removeButton,
-                upButton,
-                downButton,
-                Separator(),
-                wizardButton,
-                macrosButton,
-                userProgramsButton,
-                constructionButton,
-                refreshButton
-            }
-        };
-        var runToolbar = new WrapPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Children =
-            {
-                new TextBlock { Text = "算法", VerticalAlignment = VerticalAlignment.Center },
-                _optimizerPicker,
-                new TextBlock { Text = "迭代", VerticalAlignment = VerticalAlignment.Center },
-                _iterationsInput,
-                runButton,
-                _variables,
-                _operationStatus
-            }
-        };
-        var toolbar = new StackPanel
-        {
-            Spacing = 6,
-            Children = { editToolbar, runToolbar, _summary }
-        };
-        var commandBar = new Border
-        {
-            BorderThickness = new Avalonia.Thickness(0, 0, 0, 1),
-            Padding = new Avalonia.Thickness(10, 6),
-            Child = toolbar
-        };
-        var resultBorder = new Border
-        {
-            BorderThickness = new Avalonia.Thickness(0, 1, 0, 0),
-            Child = _result
-        };
         _summary.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.MutedText);
-        _variables.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.MutedText);
-        commandBar.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
-        commandBar.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
-        resultBorder.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
-        resultBorder.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
-        var root = new DockPanel();
+        var footer = new Border
+        {
+            BorderThickness = new Thickness(0, 1, 0, 0),
+            Padding = new Thickness(10, 5),
+            Child = new WrapPanel { ItemSpacing = 12, Children = { _summary, _operationStatus } }
+        };
+        footer.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
+        footer.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
+        DockPanel.SetDock(footer, Avalonia.Controls.Dock.Bottom);
+        var root = new DockPanel { Children = { footer, _grid } };
         root.BindThemeResource(Panel.BackgroundProperty, ThemeResourceBindings.Workspace);
-        DockPanel.SetDock(commandBar, Avalonia.Controls.Dock.Top);
-        DockPanel.SetDock(resultBorder, Avalonia.Controls.Dock.Bottom);
-        root.Children.Add(commandBar);
-        root.Children.Add(resultBorder);
-        root.Children.Add(_grid);
         Content = root;
 
         _events.Changed += OnWorkspaceChanged;
@@ -214,10 +114,7 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         }
 
         _disposed = true;
-        _generation++;
         _events.Changed -= OnWorkspaceChanged;
-        _runCancellation?.Cancel();
-        _runCancellation?.Dispose();
         _operationStatus.Dispose();
         _rowAppearance.Dispose();
     }
@@ -307,7 +204,7 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         {
             if (!_disposed)
             {
-                if (args.FileSwitched) _clipboard = null;
+                if (args.FileSwitched) { _clipboard = null; LastResult = null; }
                 Refresh();
             }
         });
@@ -343,11 +240,6 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
                 ? "评价函数为空。右键单击表格插入操作数，或使用优化向导。"
                 : $"操作数：{activeRows.Length}　评价函数：{NumericDisplayFormatter.Format(merit)}"
                   + (errors > 0 ? $"　错误：{errors}" : string.Empty);
-            UpdateVariableSummary();
-            if (_optimizerPicker.SelectedItem is null && _optimization.OptimizerNames.Count > 0)
-            {
-                _optimizerPicker.SelectedIndex = 0;
-            }
         }
         finally
         {
@@ -386,26 +278,6 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         });
     }
 
-    private async Task ShowWizardAsync()
-    {
-        if (TopLevel.GetTopLevel(this) is not Window owner)
-        {
-            return;
-        }
-
-        await new OptimizationWizardWindow(_prescription, _optimization).ShowDialog<bool>(owner);
-    }
-
-    private void RemoveSelected()
-    {
-        var selected = _grid.SelectedItems.Cast<MeritOperandEditorRow>().ToArray();
-        if (selected.Length == 0 && _grid.SelectedItem is MeritOperandEditorRow row)
-        {
-            selected = new[] { row };
-        }
-
-        RemoveOperands(selected);
-    }
 
     private void RemoveOperands(MeritOperandEditorRow[] selected)
     {
@@ -428,22 +300,15 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         PersistRows();
     }
 
-    private void MoveSelected(int offset)
+    private void MoveOperand(int index, int offset)
     {
-        if (_grid.SelectedItem is not MeritOperandEditorRow row)
-        {
-            return;
-        }
-
-        var currentIndex = _rows.IndexOf(row);
-        var nextIndex = Math.Clamp(currentIndex + offset, 0, _rows.Count - 1);
-        if (currentIndex == nextIndex)
-        {
-            return;
-        }
-
-        _rows.Move(currentIndex, nextIndex);
-        _grid.SelectedItem = row;
+        var next = index + offset;
+        if (index < 0 || index >= _rows.Count || next < 0 || next >= _rows.Count) return;
+        int Shift(int number) => number == index + 1 ? next + 1 : number == next + 1 ? index + 1 : number;
+        foreach (var row in _rows) row.RemapRowReferences(Shift);
+        _clipboard?.RemapExternal(Shift);
+        _rows.Move(index, next);
+        _grid.SelectedIndex = next;
         PersistRows();
     }
 
@@ -462,79 +327,6 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
         _optimization.SetMeritFunction(_rows.Select(row => row.ToDto()).ToArray());
     }
 
-    private async Task RunAsync()
-    {
-        if (SelectedVariables().Count == 0)
-        {
-            _operationStatus.MarkFailed("缺少可优化变量");
-            _result.Text = "请先设置优化变量（表面、物理膜层或多配置单元格）。";
-            return;
-        }
-
-        if (_rows.All(row => !row.Enabled || row.IsBlank))
-        {
-            _operationStatus.MarkFailed("缺少启用的评价函数操作数");
-            _result.Text = "请先添加至少一个启用的评价函数操作数。";
-            return;
-        }
-
-        _runCancellation?.Cancel();
-        _runCancellation?.Dispose();
-        _runCancellation = new CancellationTokenSource();
-        var cancellationToken = _runCancellation.Token;
-        var generation = ++_generation;
-        var optimizer = _optimizerPicker.SelectedItem as string
-            ?? _optimization.OptimizerNames.FirstOrDefault()
-            ?? "Damped Least Squares";
-        var iterations = _iterationsInput.Value.HasValue
-            ? decimal.ToInt32(_iterationsInput.Value.Value)
-            : 80;
-        _result.Text = "正在根据当前评价函数优化…";
-        _operationStatus.Start("正在优化…", () => _runCancellation?.Cancel());
-
-        try
-        {
-            var result = await _optimization.OptimizeVariablesAsync(
-                optimizer,
-                iterations,
-                cancellationToken);
-            if (_disposed || cancellationToken.IsCancellationRequested || generation != _generation)
-            {
-                return;
-            }
-
-            _result.Text =
-                $"{result.Message}　评价函数：{NumericDisplayFormatter.Format(result.InitialMerit)} → {NumericDisplayFormatter.Format(result.FinalMerit)}　" +
-                $"迭代：{result.Iterations}　函数评价：{result.FunctionEvaluations}　停止原因：{result.StopReason}";
-            _operationStatus.MarkSynced("优化完成");
-            Refresh();
-        }
-        catch (OperationCanceledException)
-        {
-            if (!_disposed && generation == _generation)
-            {
-                _operationStatus.MarkStale("优化已取消");
-            }
-        }
-        catch (Exception exception)
-        {
-            if (!_disposed && generation == _generation)
-            {
-                _operationStatus.MarkFailed($"优化失败：{exception.Message}");
-                _result.Text = $"优化失败：{exception.Message}";
-            }
-        }
-    }
-
-    private void UpdateVariableSummary()
-    {
-        var selectedVariables = SelectedVariables();
-        _variables.Text = selectedVariables.Count == 0
-            ? "未设置变量"
-            : $"变量 {selectedVariables.Count} 个";
-    }
-
-    private IReadOnlyList<string> SelectedVariables() => _optimization.GetMarkedVariables().Select(variable => variable.Name).ToArray();
 
     private static DataGridTextColumn TextColumn(string header, string property, double width, bool readOnly = false) => new()
     {
@@ -596,24 +388,6 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
                 : !string.IsNullOrWhiteSpace(label) && (row.IsParameterEditable(index)
                     || !label.Equals("Unused", StringComparison.OrdinalIgnoreCase));
         }
-    }
-
-    private static Button CommandButton(string iconName, string text) => new()
-    {
-        Content = new LocalIconLabel(iconName, text),
-        MinWidth = 74
-    };
-
-    private static Separator Separator()
-    {
-        var separator = new Separator
-        {
-            Width = 1,
-            Height = 28,
-            Margin = new Avalonia.Thickness(4, 0)
-        };
-        separator.BindThemeResource(Avalonia.Controls.Separator.BackgroundProperty, ThemeResourceBindings.Border);
-        return separator;
     }
 
 }

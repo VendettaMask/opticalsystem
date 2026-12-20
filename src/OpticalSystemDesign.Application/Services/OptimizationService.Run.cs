@@ -53,16 +53,57 @@ internal sealed partial class OptimizationService
         }, cancellationToken);
     }
 
-    public Task<OptimizationRunResultDto> OptimizeVariablesAsync(
-        string optimizerName, int maxIterations, CancellationToken cancellationToken = default)
+    private static bool NeedsDefault(WorkbenchRuntime worker) => worker.CurrentOptic.MeritFunctionOperands
+        .All(row => !row.Enabled || MeritFunctionCatalog.CanonicalType(row.Type) is "BLNK" or "DMFS");
+
+    public Task<LocalOptimizationPreviewDto> PreviewLocalOptimizationAsync(CancellationToken cancellationToken = default)
     {
-        OptimizationLimits.RequireIterationCount(maxIterations);
+        cancellationToken.ThrowIfCancellationRequested();
+        LoadedOpticalDocument document;
+        lock (Gate) document = Runtime.CaptureDocument();
+        return Task.Run(() =>
+        {
+            using var scope = ComputationCancellation.Push(cancellationToken);
+            var worker = WorkbenchRuntime.CreateComputationRuntime(document);
+            var useDefault = NeedsDefault(worker);
+            var rows = useDefault ? MeritFunctionCatalog.CreateDefaultRmsSpot(worker.CurrentOptic).ToArray()
+                : worker.CurrentOptic.MeritFunctionOperands.ToArray();
+            var context = worker.CreateMeritConfigurationContext();
+            var problem = worker.CurrentOptic.CreateOptimizationProblem();
+            var operands = MeritFunctionCatalog.CreateOperands(context, rows);
+            foreach (var operand in operands) problem.AddOperand(operand);
+            problem.SetIndependentValueEvaluator(_ => MeritFunctionCatalog.EvaluateOptimizationValues(context, rows));
+            var evaluation = problem.EvaluateAtScaled([]);
+            return new LocalOptimizationPreviewDto(operands.Count, worker.GetMarkedOptimizationVariables().Count,
+                evaluation.Merit + evaluation.ConstraintError, useDefault);
+        }, cancellationToken);
+    }
+
+    public Task<OptimizationRunResultDto> OptimizeVariablesAsync(
+        string optimizerName, int maxIterations, CancellationToken cancellationToken = default) =>
+        OptimizeAsync(optimizerName, maxIterations, null, null, cancellationToken);
+
+    public Task<OptimizationRunResultDto> RunLocalOptimizationAsync(string optimizerName, int? maxIterations,
+        int processorCount, Action<double>? report, CancellationToken cancellationToken = default)
+    {
+        if (processorCount < 1 || processorCount > Environment.ProcessorCount)
+            throw new ArgumentOutOfRangeException(nameof(processorCount));
+        return OptimizeAsync(optimizerName, maxIterations, processorCount, report, cancellationToken);
+    }
+
+    private Task<OptimizationRunResultDto> OptimizeAsync(string optimizerName, int? maxIterations,
+        int? processorCount, Action<double>? report, CancellationToken cancellationToken)
+    {
+        var budget = OptimizationLimits.RequireIterationCount(maxIterations ?? OptimizationLimits.MaximumIterations);
         return RunOnSnapshotAsync<OptimizationRunResultDto>(worker =>
         {
             var selected = worker.GetMarkedOptimizationVariables();
             if (selected.Count == 0)
                 throw new InvalidOperationException("请先设置优化变量（表面、GRIN 系数、物理膜层或多配置单元格）。");
-            var result = worker.OptimizeMarkedVariables(optimizerName, maxIterations);
+            using var limit = processorCount.HasValue ? ComputationParallelism.LimitWorkers(processorCount.Value) : null;
+            if (processorCount.HasValue && NeedsDefault(worker))
+                worker.GenerateDefaultMeritFunction(MeritFunctionPreset.RmsSpot);
+            var result = worker.OptimizeMarkedVariables(optimizerName, budget, report, autoIterations: maxIterations is null);
             LogOptimizationResult(result);
             return () =>
             {

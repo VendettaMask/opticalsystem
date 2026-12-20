@@ -34,6 +34,8 @@ public sealed record NanoStructure(string Name, NanoShape Shape, NanoMaterial Ma
     }
 }
 
+public sealed record NanoBlochBand(int FirstNm, int LastNm, bool AutoExtend = true);
+
 public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double BaseY, double Thickness,
     NanoMaterial BaseMaterial, double SourceZ, double MonitorZ, double Margin, double MeshStep, double Wavelength)
 {
@@ -45,6 +47,9 @@ public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double 
     public bool SubpixelInterfaces { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool CheckMesh { get; init; }
+    // Null keeps the broadband pulse recorded by earlier projects.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NanoBlochBand? BlochBand { get; init; }
     public double TimeWindowFs { get; init; } = 600;
     public double IncidenceDegrees { get; init; }
     public double AzimuthDegrees { get; init; }
@@ -72,6 +77,9 @@ public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double 
 
     public NanoScene Validate()
     {
+        if (BlochBand is { } band && (band.FirstNm < NanoSpectrumSolver.FirstNm ||
+            band.LastNm > NanoSpectrumSolver.LastNm || band.FirstNm > band.LastNm))
+            throw new InvalidDataException("Bloch FDTD 波段须为 450–750 nm 内的递增整数，单点可填相同波长。");
         if (!double.IsFinite(IncidenceDegrees) || Math.Abs(IncidenceDegrees) >= 90)
             throw new InvalidDataException("入射角必须在 −90° 与 90° 之间。");
         if (!double.IsFinite(AzimuthDegrees) || Math.Abs(AzimuthDegrees) > 360)

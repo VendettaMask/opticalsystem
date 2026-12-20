@@ -120,7 +120,11 @@ internal sealed partial class MicroOpticsWindow
         foreach (var (key, label) in new[] { ("Wavelength", "波长 (nm)"), ("Method", "计算方法"),
             ("Transmission", "透射率"), ("Reflection", "反射率"), ("PowerBalance", "1 − T − R"),
             ("DetectedTransmission", "接收 T"), ("DetectedReflection", "接收 R"),
+            ("Polarized.PT", "p · T"), ("Polarized.PR", "p · R"),
+            ("Polarized.ST", "s · T"), ("Polarized.SR", "s · R"),
+            ("BlochReview.P.DurationFs", "p 总时长 (fs)"), ("BlochReview.S.DurationFs", "s 总时长 (fs)"),
             ("MeshCheck", "网格核验"), ("PowerChange", "功率差上限"),
+            ("PPowerChange", "p 网格差上限"), ("SPowerChange", "s 网格差上限"),
             ("CoarseT", "粗网格 T"), ("CoarseR", "粗网格 R"),
             ("PulseT", "时域 T"), ("PulseR", "时域 R"), ("PulseCheck", "时域检查") })
             _previewTable.Columns.Add(new DataGridTextColumn
@@ -129,10 +133,12 @@ internal sealed partial class MicroOpticsWindow
                 Binding = new Binding(key)
                 {
                     StringFormat = key is "Wavelength" or "Method" or "PulseCheck" or "MeshCheck" ? "{0}" :
-                        key == "PowerChange" ? "{0:P3}" : "{0:G6}"
+                        key == "PowerChange" || IsPolarizedMeshColumn(key) ? "{0:P3}" : "{0:G6}"
                 },
-                IsVisible = !IsPulseColumn(key) && !IsMeshColumn(key),
-                MinWidth = key is "Method" or "MeshCheck" or "PowerChange" ? 144 : 96,
+                IsVisible = !IsPulseColumn(key) && !IsMeshColumn(key) && !IsPolarizedMeshColumn(key) &&
+                    !key.StartsWith("BlochReview.", StringComparison.Ordinal),
+                MinWidth = key is "Method" or "MeshCheck" or "PowerChange" || IsPolarizedMeshColumn(key) ||
+                    key.StartsWith("BlochReview.", StringComparison.Ordinal) ? 144 : 96,
                 Width = new DataGridLength(1, DataGridLengthUnitType.Star)
             });
         var upper = Rows("Auto,*", TabsBand(_viewTabs), _canvas);

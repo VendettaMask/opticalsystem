@@ -41,6 +41,36 @@ internal sealed partial class NanoFdtd
 
     internal static Grid Plan(NanoUnitCell cell) => PlanPair(cell).Fine;
 
+    private static bool CanFoldX(NanoUnitCell cell, int nx) =>
+        nx >= 4 && nx % 2 == 0 && cell.Scene.Incident.X == 0 && cell.Objects.All(o => o.X == 0);
+
+    // Equivalent encodings of a periodic spacing can straddle an integer
+    // cell count. An extra transverse row changes both the sampling lattice
+    // and its mirror planes. Snap only roundoff, never a physical offset.
+    private static double GridCount(double length, double step)
+    {
+        double count = length / step;
+        double nearest = Math.Round(count);
+        return nearest >= 1 && Math.Abs(count - nearest) <= 4 * (Math.BitIncrement(nearest) - nearest)
+            ? nearest : count;
+    }
+
+    private static double PeriodicSpacing(NanoUnitCell cell, double step)
+    {
+        if (cell.Scene.BlochBand == null) return step;
+        if (!cell.UniformX)
+        {
+            double n = GridCount(cell.X, step);
+            if (double.IsInteger(n)) return cell.X / n;
+        }
+        if (!cell.UniformY)
+        {
+            double n = GridCount(cell.Y, step);
+            if (double.IsInteger(n)) return cell.Y / n;
+        }
+        return step;
+    }
+
     // Reuse the last automatic refinement when possible. Otherwise compare
     // the requested spacing with half that spacing, with identical limits.
     internal static (Grid Fine, Grid? Coarse) PlanPair(NanoUnitCell cell)
@@ -50,7 +80,7 @@ internal sealed partial class NanoFdtd
         if (!scene.CheckMesh) return (primary, null);
         double step = primary.Mesh.Step;
         Grid fine = primary, coarse = primary;
-        if (scene.AutoMesh && step * 2 <= scene.MeshStep)
+        if (scene.AutoMesh && step * 2 <= PeriodicSpacing(cell, scene.MeshStep))
         {
             // An earlier grid may have failed the source separation or feature checks.
             try
@@ -61,8 +91,18 @@ internal sealed partial class NanoFdtd
         }
         if (coarse == fine)
         {
-            fine = PlanSingle(new NanoUnitCell(scene with { AutoMesh = false, MeshStep = step / 2 }));
-            fine = fine with { Mesh = fine.Mesh with { Target = primary.Mesh.Target } };
+            try
+            {
+                fine = PlanSingle(new NanoUnitCell(scene with { AutoMesh = false, MeshStep = step / 2 }));
+                fine = fine with { Mesh = fine.Mesh with { Target = primary.Mesh.Target } };
+            }
+            catch (InvalidDataException) when (scene.BlochBand != null)
+            {
+                // A resolved input spacing may not fit another factor of two.
+                // Keep that spacing for the actual result and require a valid
+                // 2h control. Never test against an arbitrarily close mesh.
+                coarse = PlanSingle(new NanoUnitCell(scene with { AutoMesh = false, MeshStep = step * 2 }));
+            }
         }
         // Threshold settling can extend either record. Hold the sampling
         // duration fixed across space refinements (within one time step).
@@ -77,7 +117,7 @@ internal sealed partial class NanoFdtd
     private static Grid PlanSingle(NanoUnitCell cell)
     {
         var s = cell.Scene;
-        double dz = s.MeshStep;
+        double dz = PeriodicSpacing(cell, s.MeshStep);
         if (dz > FirstNm / 10d)
             throw new InvalidDataException("FDTD 网格过粗，无法解析结构或最短波长，请减小网格间距。");
         double target = s.AutoMesh ? TargetStep(cell) : dz;
@@ -118,20 +158,26 @@ internal sealed partial class NanoFdtd
     {
         var s = cell.Scene;
         var incident = s.Incident;
-        double nx = cell.UniformX ? 1 : Math.Ceiling(cell.X / dz);
-        double ny = cell.UniformY ? 1 : Math.Ceiling(cell.Y / dz);
+        double Rows(double length) => Math.Ceiling(s.BlochBand == null ? length / dz : GridCount(length, dz));
+        double nx = cell.UniformX ? 1 : Rows(cell.X);
+        double ny = cell.UniformY ? 1 : Rows(cell.Y);
         double dx = cell.UniformX ? dz : cell.X / nx;
         double dy = cell.UniformY ? dz : cell.Y / ny;
         var orders = TraceOrders((int)nx, (int)ny, dx, dy, incident);
-        bool stretch = s.IncidenceDegrees != 0 && orders.Count > 1;
+        bool bloch = s.BlochBand != null;
+        bool stretch = !bloch && s.IncidenceDegrees != 0 && orders.Count > 1;
         // Attenuation through a stretched z layer scales with normal
         // wavenumber. Extend the absorber at high tilt without stiffening it.
         double pml = Math.Ceiling((stretch ? 2 : 1) * Pml * Math.Max(1, .85 / incident.Normal));
+        if (bloch) pml = Math.Max(pml, Math.Ceiling(480 / dz));
         double padding = Math.Max(8, Math.Ceiling(s.Margin / dz));
         double top = Math.Ceiling(s.SourceZ / dz) + pml + padding;
         double bottom = Math.Ceiling(-cell.Interfaces[^1] / dz) + top;
         double nz = bottom + 2 * padding + pml + 2;
-        if (nx * ny * nz > 800000 || nz > 10000)
+        // Count the two bounding vertices as well as the interior sites.
+        // The monitor still projects over the entire period below.
+        double rows = bloch && nx <= int.MaxValue && CanFoldX(cell, (int)nx) ? nx / 2 + 1 : nx;
+        if (rows * ny * nz > 800000 || nz > 10000)
             throw new InvalidDataException("FDTD 网格超出本机计算上限，请调整网格间距或仿真区域。");
         int source = (int)top - (int)Math.Ceiling(s.SourceZ / dz);
         int front = (int)top - (int)Math.Ceiling(s.MonitorZ / dz);
@@ -140,7 +186,9 @@ internal sealed partial class NanoFdtd
         double dt = Math.Min(8, .85 / Math.Sqrt(1 / (dx * dx) + 1 / (dy * dy) + 1 / (dz * dz) + .0025));
         // Reference and specimen must use exactly the same step, including
         // the transverse resolution of the specimen in the CFL estimate.
-        if (s.IncidenceDegrees != 0)
+        if (bloch)
+            dt = .4 * Math.Min(dz, Math.Min(dx, dy));
+        else if (s.IncidenceDegrees != 0)
             dt = Oblique.TimeStep(incident, cell.UniformX ? 0 : 1 / dx, cell.UniformY ? 0 : 1 / dy, 1 / dz);
         // Allow propagation to the lower monitor in addition to the sampling window.
         double flight = FlightAllowance(back, source, dz);
@@ -162,7 +210,7 @@ internal sealed partial class NanoFdtd
             double available = Math.Floor(Math.Min(240000, 12e9 / (nx * ny * nz))) * dt;
             duration = Math.Max(duration, Math.Min(flight + settle, available));
         }
-        if (duration / dt > (s.IncidenceDegrees == 0 ? 80000 : 240000) || nx * ny * nz * duration / dt > 12e9)
+        if (duration / dt > (s.IncidenceDegrees == 0 ? 80000 : 240000) || rows * ny * nz * duration / dt > 12e9)
         {
             if (s.IncidenceDegrees != 0)
                 throw new InvalidDataException("斜入射 FDTD 时间步数超出上限，请减小入射角、缩短采样时长或调整网格。");

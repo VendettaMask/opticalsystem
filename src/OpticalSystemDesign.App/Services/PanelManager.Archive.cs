@@ -19,15 +19,18 @@ public sealed partial class PanelManager
 
 public sealed partial class WorkspaceDockFactory
 {
+    internal OptimizationArchiveInput LocalSettings { get; set; } = OptimizationArchiveInput.Default;
     internal async Task<IReadOnlyList<ProjectArchiveFileDto>> CaptureArchiveAsync(string directory, CancellationToken token)
     {
         var files = new List<ProjectArchiveFileDto>();
         var panel = TolerancingPanels().FirstOrDefault();
         if (panel is not null) files.AddRange(await panel.CaptureArchiveAsync(directory, token));
         var optimization = _content.Values.OfType<OptimizationPanel>().FirstOrDefault();
-        if (optimization is not null) files.AddRange(await optimization.CaptureArchiveAsync(directory, token));
+        if (optimization is not null) files.AddRange(await optimization.CaptureArchiveAsync(directory, LocalSettings, token));
         return files;
     }
-    internal void OpenArchiveOptimization(string path) => (_content.Values.OfType<OptimizationPanel>().FirstOrDefault()
-        ?? throw new InvalidOperationException("Optimization editor is not open.")).OpenArchiveInput(path);
+    internal OptimizationPanel OptimizationEditor => _content.Values.OfType<OptimizationPanel>().FirstOrDefault()
+        ?? throw new InvalidOperationException("Optimization editor is not open.");
+    internal void OpenArchiveOptimization(string path) =>
+        LocalSettings = ProjectArchiveArtifacts.Read<OptimizationArchiveInput>(path).Validate(_application.Optimization);
 }

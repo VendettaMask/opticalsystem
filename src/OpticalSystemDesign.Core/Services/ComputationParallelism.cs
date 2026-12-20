@@ -3,6 +3,20 @@ namespace OpticalSystemDesign.Core.Services;
 public static class ComputationParallelism
 {
     private static readonly AsyncLocal<int> SuppressionDepth = new();
+    private static readonly AsyncLocal<int?> WorkerLimit = new();
+
+    public static IDisposable LimitWorkers(int count)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(count, 1);
+        var previous = WorkerLimit.Value;
+        WorkerLimit.Value = Math.Min(previous ?? count, count);
+        return new LimitScope(previous);
+    }
+
+    private sealed class LimitScope(int? previous) : IDisposable
+    {
+        public void Dispose() => WorkerLimit.Value = previous;
+    }
 
     public static IDisposable SuppressNestedParallelism()
     {
@@ -11,7 +25,8 @@ public static class ComputationParallelism
     }
 
     internal static int ResolveMaxDegreeOfParallelism(int requested) =>
-        SuppressionDepth.Value > 0 ? 1 : requested;
+        SuppressionDepth.Value > 0 ? 1 : WorkerLimit.Value is not { } limit ? requested
+            : requested < 1 ? limit : Math.Min(requested, limit);
 
     private sealed class SuppressionScope : IDisposable
     {

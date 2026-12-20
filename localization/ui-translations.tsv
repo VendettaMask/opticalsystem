@@ -1,4 +1,17 @@
 # Source<TAB>English<TAB>Japanese[<TAB>Chinese for English source keys]. Literal \n is a line break.
+计算设置	Compute Settings	計算設定
+正态	Normal	正規分布
+厚度/间隔	Thickness / spacing	厚さ / 間隔
+表面 X 偏心	Surface X decenter	面の X 偏心
+表面 Y 偏心	Surface Y decenter	面の Y 偏心
+表面 X 倾斜	Surface X tilt	面の X 傾き
+表面 Y 倾斜	Surface Y tilt	面の Y 傾き
+元件 X 偏心	Element X decenter	素子の X 偏心
+元件 Y 偏心	Element Y decenter	素子の Y 偏心
+元件 X 倾斜	Element X tilt	素子の X 傾き
+元件 Y 倾斜	Element Y tilt	素子の Y 傾き
+补偿器	Compensator	補償器
+请先修正公差表中的输入，或按 Esc 还原。	Correct the tolerance table entry or press Esc to revert it.	公差表の入力を修正するか、Esc キーで元に戻してください。
 镜头与装配	Lens and assembly	レンズと組み立て
 镜筒尺寸与配合	Barrel dimensions and fit	鏡筒寸法とはめあい
 遮光罩与表面	Hood and surface finish	フードと表面処理
@@ -564,6 +577,8 @@ n/k 表格	n/k Table	n/k表
 正在准备…	Preparing…	準備中…
 正在初始化光学工作区...	Initializing Optical Workspace...	光学ワークスペースを初期化中...
 正在取消…	Cancelling…	中止中…
+收起	Collapse	折りたたむ
+展开	Expand	展開
 正在后台加载库存镜头目录…	Loading stock lens catalog in the background…	在庫レンズカタログをバックグラウンドで読み込み中…
 正在后台扫描库存镜头目录…	Scanning stock lens catalog in the background…	在庫レンズカタログをバックグラウンドで走査中…
 正在打开并重算材料快照…	Opening and recalculating material snapshots…	材料スナップショットを開いて再計算中…
@@ -664,8 +679,42 @@ n/k 表格	n/k Table	n/k表
 立即应用当前筛选；筛选控件本身也会自动更新结果。	Apply current filters now; filter controls also update results automatically.	現在のフィルターを直ちに適用します。フィルター操作でも結果を自動更新します。
 筛选表达式	Filter Expression	フィルター式
 算法	Algorithm	アルゴリズム
+保存优化设置	Save Optimization Settings	最適化設定を保存
+初始评价函数	Initial merit	初期メリット値
+当前评价函数	Current merit	現在のメリット値
+动量梯度下降	Momentum Gradient Descent	慣性付き勾配降下法
+计算初始值…	Evaluating…	初期値を計算中…
+局部优化	Local Optimization	局所最適化
+开始	Start	開始
+开始时将使用默认的 RMS 光斑评价函数。	Starting will use the default RMS spot merit function.	開始時に既定の RMS スポット評価関数を使用します。
+空闲	Idle	待機中
+内核数目	Cores	コア数
+请先设置优化变量和评价函数。	Set optimization variables and a merit function first.	先に最適化変数と評価関数を設定してください。
+失败	Failed	失敗
+贪心随机扰动搜索	Greedy Random Perturbation	貪欲ランダム摂動法
+优化设置无效。	Invalid optimization settings.	最適化設定が無効です。
+优化完成	Optimization complete	最適化完了
+载入优化设置	Load Optimization Settings	最適化設定を読み込む
+正在停止…	Stopping…	停止中…
+正在优化…	Optimizing…	最適化中…
+执行时间	Elapsed time	経過時間
+自动迭代会根据收敛情况停止，安全上限为 1000 次。内核数目限制并行计算。自动更新显示运行中的评价值。停止会丢弃本次试算。保存和载入仅处理优化设置。	Auto uses convergence checks with a safety limit of 1000 iterations. Cores limits parallel work. Auto update shows the current merit. Stop discards the trial. Save and Load apply only to optimization settings.	自動では収束状況に応じて停止し、安全のため上限を1000回とします。コア数は並列度の上限です。自動更新で実行中のメリット値を表示します。停止すると今回の試行は破棄されます。保存と読み込みは最適化設定のみが対象です。
+梯度已达到容差	Gradient tolerance reached	勾配が許容値に到達
+评价值已达到目标	Merit target reached	メリット値が目標に到達
+评价值持续无明显改善	Merit improvement has stalled	メリット値の改善が停滞
+步长过小或评价值持续无明显改善	Step too small or merit improvement has stalled	ステップが小さいかメリット値の改善が停滞
+已达到自动迭代安全上限	Automatic iteration safety limit reached	自動反復の安全上限に到達
+已达到设定迭代次数	Requested iteration limit reached	設定した反復回数に到達
+没有可调变量	No adjustable variables	調整可能な変数はありません
+自动更新	Auto update	自動更新
+阻尼最小二乘法	Damped Least Squares	減衰最小二乗法
 类型参数	Type Parameters	タイプ別パラメータ
 粘贴	Paste	貼り付け
+已粘贴表面。	Surfaces pasted.	面を貼り付けました。
+请选择物面与像面之间的表面。	Select surfaces between the object and image planes.	物体面と像面の間の面を選択してください。
+请同时选择坐标间断引用的表面。	Also select the surfaces referenced by the coordinate break.	座標ブレークが参照する面も選択してください。
+工程已变化，请重新选择表面。	The project has changed. Select the surfaces again.	プロジェクトが変更されました。面を選択し直してください。
+请先复制表面。	Copy surfaces first.	先に面をコピーしてください。
 精度等级	Accuracy Level	精度レベル
 系数	Coefficient	係数
 系统增益 (DN/e⁻)	System Gain (DN/e⁻)	システムゲイン (DN/e⁻)

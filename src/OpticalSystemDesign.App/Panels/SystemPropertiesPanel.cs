@@ -24,7 +24,6 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
     private readonly StackPanel _wavelengthsHost = new() { Spacing = 5 };
     private readonly HashSet<int> _expandedFields = new();
     private readonly HashSet<int> _expandedWavelengths = new();
-    private readonly ComboBox _backendPicker = new();
     private readonly ComboBox _apertureKindPicker = new();
     private readonly ComboBox _fieldDefinitionPicker = new();
     private readonly CheckBox _objectSpaceTelecentric = new()
@@ -82,9 +81,7 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
     public SystemPropertiesPanel(
         IPrescriptionService prescription,
         IMaterialCatalogService materials,
-        IWorkspaceEventStream events,
-        AppSettings? settings = null,
-        Action? openFolderLocations = null)
+        IWorkspaceEventStream events)
     {
         _prescription = prescription;
         _materials = materials;
@@ -111,8 +108,7 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
                 Section("波长", "wavelength-settings", BuildWavelengthSection(addWavelength)),
                 Section("偏振", "polarization-settings", BuildPolarizationSection()),
                 Section("材料库", "materials-library", BuildMaterialLibrarySection()),
-                Section("环境", "environment-settings", BuildEnvironmentSection()),
-                Section("高级", "settings-general", BuildAdvancedSection(settings ?? AppSettings.Load(), _backendPicker, openFolderLocations))
+                Section("环境", "environment-settings", BuildEnvironmentSection())
             }
         };
         sections.Classes.Add("system-property-sections");
@@ -159,9 +155,6 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
     private void ConfigurePickers()
     {
         var options = _prescription.GetOptions();
-        _backendPicker.ItemsSource = options.Backends;
-        UiLocalization.BindChoices(_backendPicker);
-        _backendPicker.SelectionChanged += (_, _) => ScheduleSystemUpdate();
         _apertureKindPicker.ItemsSource = options.ApertureKinds;
         UiLocalization.BindChoices(_apertureKindPicker);
         _apertureKindPicker.SelectionChanged += (_, _) =>
@@ -473,64 +466,6 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
         _moveGlassCatalogUp.IsEnabled = selectedIndex > 0;
         _moveGlassCatalogDown.IsEnabled = selectedIndex >= 0
             && selectedIndex < current.Count - 1;
-    }
-
-    internal static Control BuildAdvancedSection(AppSettings settings, ComboBox? backendPicker = null, Action? openFolderLocations = null)
-    {
-        var toggle = new CheckBox
-        {
-            Name = "UseGpuAcceleration",
-            Content = "自动使用 GPU",
-            IsChecked = settings.UseGpuAcceleration
-        };
-        ToolTip.SetTip(toggle, UiLocalization.Text("分析计算从下次运行起生效，窗口绘图在重启后生效。"));
-        var device = new TextBlock { Name = "DetectedAnalysisGpu", TextWrapping = TextWrapping.Wrap };
-        var error = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap };
-        var form = Form(("硬件加速", toggle), ("计算设备", device), ("", error));
-        if (backendPicker is not null)
-            form.Children.Insert(0, LabeledRow("计算后端", backendPicker));
-        if (openFolderLocations is not null)
-        {
-            var folders = CommandButton("file-open", "文件夹位置", 0);
-            folders.Name = "settings-folder-locations";
-            folders.HorizontalAlignment = HorizontalAlignment.Stretch;
-            folders.Click += (_, _) => openFolderLocations();
-            form.Children.Add(folders);
-        }
-
-        async void RefreshGpuSettings(object? sender, EventArgs args)
-        {
-            error.IsVisible = false;
-            toggle.IsChecked = settings.UseGpuAcceleration;
-            if (!settings.UseGpuAcceleration)
-            {
-                device.Text = "CPU";
-                return;
-            }
-
-            device.Text = UiLocalization.Text("正在检测 GPU…");
-            var name = await Task.Run(() => OpticalSystemDesign.Core.Analysis.AnalysisGpuSession.AvailableDevice);
-            if (settings.UseGpuAcceleration)
-                device.Text = name ?? UiLocalization.Text("GPU 不可用，自动模式使用 CPU。");
-        }
-
-        form.Loaded += (_, _) =>
-        {
-            settings.GpuAccelerationChanged += RefreshGpuSettings;
-            RefreshGpuSettings(null, EventArgs.Empty);
-        };
-        form.Unloaded += (_, _) => settings.GpuAccelerationChanged -= RefreshGpuSettings;
-        toggle.IsCheckedChanged += (_, _) =>
-        {
-            var enabled = toggle.IsChecked == true;
-            if (enabled != settings.UseGpuAcceleration && !settings.TrySetGpuAcceleration(enabled, out var reason))
-            {
-                toggle.IsChecked = settings.UseGpuAcceleration;
-                error.Text = UiLocalization.Text("保存设置失败：") + reason;
-                error.IsVisible = true;
-            }
-        };
-        return form;
     }
 
     private static StackPanel Form(params (string Label, Control Input)[] rows)
@@ -1044,11 +979,8 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
         }
 
         _refreshing = true;
-        var options = _prescription.GetOptions();
         var settings = _prescription.GetSystemSettings();
         var environment = _prescription.GetEnvironmentSettings();
-        _backendPicker.ItemsSource = options.Backends;
-        _backendPicker.SelectedItem = settings.Backend;
         _apertureKindPicker.SelectedItem = settings.ApertureKind;
         _apertureValue.Value = (decimal)(settings.ApertureValue / ApertureUnitScale(settings.ApertureKind, settings.LensLengthUnit));
         UpdateApertureValueState();
@@ -1084,7 +1016,6 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
     private void ApplySystemControls()
     {
         var current = _prescription.GetSystemSettings();
-        var backendName = _backendPicker.SelectedItem as string ?? current.Backend;
         var apertureKind = _apertureKindPicker.SelectedItem as string
             ?? current.ApertureKind;
         var value = _apertureValue.Value.HasValue
@@ -1102,7 +1033,7 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
             : DecimalValue(_secondApodizationParameter, current.SecondApodizationParameter);
 
         ApplyLocalChange(() => _prescription.UpdateSystemSettings(new SystemSettingsDto(
-            backendName,
+            current.Backend,
             apertureKind,
             value,
             fieldDefinition,

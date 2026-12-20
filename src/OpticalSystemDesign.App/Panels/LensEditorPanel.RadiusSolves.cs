@@ -27,38 +27,19 @@ public sealed partial class LensEditorPanel
             _prescription.UpdateSurface(row.ToDto());
         });
         editor.IsReadOnly = row.RadiusSolve.Kind == RadiusSolveKind.Pickup;
-        var marker = new Button
-        {
-            Name = "RadiusSolveButton",
-            // Opening is non-mutating; react on press before a pending numeric
-            // commit refreshes this row and detaches the release target.
-            ClickMode = ClickMode.Press,
-            Content = row.RadiusSolve.Kind switch
+        var marker = CreateSolveMarker(
+            "RadiusSolveButton",
+            row.RadiusSolve.Kind switch
             {
                 RadiusSolveKind.Variable => "V",
                 RadiusSolveKind.Pickup => "P",
                 _ => string.Empty
             },
-            Width = 24,
-            MinWidth = 24,
-            MinHeight = 0,
-            Padding = new Thickness(0),
-            CornerRadius = new CornerRadius(0),
-            Background = Brushes.Transparent,
-            BorderThickness = new Thickness(1, 0, 0, 0),
-            HorizontalContentAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Stretch,
-            IsEnabled = row.CanOptimize && row.GeometryComputable
-        };
-        marker.BindThemeResource(Button.BorderBrushProperty, ThemeResourceBindings.Border);
-        ToolTip.SetTip(marker, $"表面 {row.Number} 的曲率求解：{SolveLabel(row.RadiusSolve.Kind)}");
-        Avalonia.Automation.AutomationProperties.SetName(marker, $"表面 {row.Number} 曲率求解类型");
-        marker.Click += (_, _) => BeginRadiusSolve(row.Number);
-        var cell = new Grid { Name = "RadiusSolveCell", ColumnDefinitions = new ColumnDefinitions("*,24") };
-        Grid.SetColumn(marker, 1);
-        cell.Children.Add(editor);
-        cell.Children.Add(marker);
-        return cell;
+            row.CanOptimize && row.GeometryComputable,
+            $"表面 {row.Number} 的曲率求解：{SolveLabel(row.RadiusSolve.Kind)}",
+            $"表面 {row.Number} 曲率求解类型",
+            () => BeginRadiusSolve(row.Number));
+        return SolveCell("RadiusSolveCell", editor, marker);
     }
 
     private void BeginRadiusSolve(int number)

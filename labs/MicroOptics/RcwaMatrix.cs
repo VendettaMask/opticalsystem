@@ -5,7 +5,7 @@ namespace OpticalSystemDesign.MicroOptics;
 
 // Dense complex systems of a single Fourier truncation. Row-major storage,
 // no external BLAS dependency or nested thread pools in the wavelength loop.
-internal sealed class RcwaMatrix(int size)
+internal sealed partial class RcwaMatrix(int size)
 {
     private readonly Complex[] _a = new Complex[checked(size * size)];
     internal int Size => size;

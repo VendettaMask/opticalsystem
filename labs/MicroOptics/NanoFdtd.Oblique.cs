@@ -22,7 +22,7 @@ internal sealed partial class NanoFdtd
         private readonly double[][] _base, _stage, _rate;
         private readonly double[] _sigmaE, _sigmaH, _inverseStretchE, _inverseStretchH;
         private readonly List<Dispersion> _dispersion = [];
-        internal double[]? LongitudinalWeights { private get; set; }
+        internal (double[] X, double[] Y)? LongitudinalWeights { private get; set; }
 
         internal static double TimeStep(NanoDirection ray, double x, double y, double z)
         {
@@ -59,6 +59,26 @@ internal sealed partial class NanoFdtd
                     double t = Math.Clamp(gap / padding, 0, 1);
                     _exterior[k] = t * t * (3 - 2 * t);
                 }
+            bool subpixel2D = scene.SubpixelInterfaces && grid.Nx > 1 && grid.Ny > 1;
+            _inPlane = _exterior;
+            if (subpixel2D && g._plane > 1)
+            {
+                // An unpatterned substrate still carries the diffracted
+                // harmonics. Recover the transverse curl gradually in its
+                // interior over one shortest free-space wavelength, a
+                // physical distance independent of the mesh and air margin.
+                // Keep the compact stencil where a voxel meets an interface.
+                _inPlane = (double[])_exterior.Clone();
+                double start = Math.Max(0, scene.Structures.Max(o => o.Height / 2 - o.Z));
+                for (int k = grid.Top + 1; k < grid.Bottom; k++)
+                {
+                    double depth = (k - grid.Top) * g._dz;
+                    double gap = Math.Min(depth - start, scene.Thickness - depth);
+                    if (gap < .5 * g._dz) continue;
+                    double t = Math.Min(1, gap / NanoSpectrumSolver.FirstNm);
+                    _inPlane[k] = t * t * (3 - 2 * t);
+                }
+            }
             // A two-site average attenuates each lateral harmonic G by
             // cos(G*h/2). For subpixel 2D cells integrate the cubic interpolant
             // of the time derivative across the Yee interval instead:
@@ -67,25 +87,6 @@ internal sealed partial class NanoFdtd
             // Discretize the moving-frame equations directly in that case;
             // the carrier factors belong only to the delayed two-site rule.
             // The specimen and air reference must use the same convention.
-            bool subpixel2D = scene.SubpixelInterfaces && grid.Nx > 1 && grid.Ny > 1;
-            _inPlane = _exterior;
-            if (subpixel2D && g._plane > 1)
-            {
-                // An unpatterned substrate still carries the diffracted
-                // harmonics. Recover the transverse curl gradually in its
-                // interior. Leave the tangential E stencil compact at the
-                // interfaces, including the bottom of any embedded feature.
-                _inPlane = (double[])_exterior.Clone();
-                double start = Math.Max(0, scene.Structures.Max(o => o.Height / 2 - o.Z));
-                for (int k = grid.Top + 1; k < grid.Bottom; k++)
-                {
-                    double depth = (k - grid.Top) * g._dz;
-                    double gap = Math.Min(depth - start, scene.Thickness - depth);
-                    if (gap < .5 * g._dz) continue;
-                    double t = Math.Min(1, gap / PulseWavelength);
-                    _inPlane[k] = t * t * (3 - 2 * t);
-                }
-            }
             double Translation(double air) => subpixel2D ? (2 + air) / 3 : air;
             static double Sinc(double p) => p == 0 ? 1 : Math.Sin(p) / p;
             double px = subpixel2D || grid.Nx == 1 ? 0 : Math.PI * g._incident.X * g._dx / PulseWavelength;
@@ -251,9 +252,9 @@ internal sealed partial class NanoFdtd
                     {
                         int ppx = px + g._xp[j + g._xp[j]], ppy = py + g._yp[j + g._yp[j]];
                         int mmx = mx + g._xm[j + g._xm[j]], mmy = my + g._ym[j + g._ym[j]];
-                        bx[i] = zy - y * Forward(ez, w, my, i, py, ppy);
-                        by[i] = x * Forward(ez, w, mx, i, px, ppx) - zx;
-                        rz[i] = x * Backward(hy, w, mmx, mx, i, px) - y * Backward(hx, w, mmy, my, i, py);
+                        bx[i] = zy - y * Forward(ez, w.Y, my, i, py, ppy);
+                        by[i] = x * Forward(ez, w.X, mx, i, px, ppx) - zx;
+                        rz[i] = x * Backward(hy, w.X, mmx, mx, i, px) - y * Backward(hx, w.Y, mmy, my, i, py);
                     }
                     else
                     {

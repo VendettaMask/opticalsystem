@@ -1462,7 +1462,7 @@ public sealed class OpticalSystemDesignParityTests
             .Optimize(problem, maxIterations: 3);
 
         Assert.Equal("Greedy Random Perturbation", result.Algorithm);
-        Assert.Equal("greedy-random-perturbation/1", result.AlgorithmVersion);
+        Assert.Equal("greedy-random-perturbation/2", result.AlgorithmVersion);
         Assert.Equal("MaximumIterations", result.StopReason);
         Assert.True(result.FunctionEvaluations > 0);
         Assert.Equal(77, result.RandomSeed);

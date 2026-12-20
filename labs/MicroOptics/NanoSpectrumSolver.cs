@@ -15,9 +15,21 @@ public sealed record NanoCutoffReview(NanoSpectrumSample Pulse, double? Verified
 public sealed record NanoMeshReview(double CoarseStepNm, double FineStepNm, NanoSpectrumSample Coarse,
     NanoSpectrumSample Fine, double MaximumPowerChange, bool NearCutoff)
 {
+    // Keep the individual order bounds. An unpolarized average can hide
+    // opposite changes in p and s, especially at a narrow resonance.
+    public double? PPowerChange { get; internal init; }
+    public double? SPowerChange { get; internal init; }
     public bool TimeStable => Coarse.Resolved && Fine.Resolved;
     public bool Consistent => !NearCutoff && TimeStable && MaximumPowerChange <= .01;
 }
+
+public sealed record NanoPolarizedFlux(double PT, double PR, double ST, double SR);
+
+// The requested record is preserved even when the fields need more time to
+// settle. Duration is the total integration time, including the flight allowance.
+public sealed record NanoBlochWindow(int Steps, double DurationFs, double InitialT, double InitialR,
+    double FieldChange, double PowerChange, bool Stable);
+public sealed record NanoBlochReview(int RequestedSteps, NanoBlochWindow P, NanoBlochWindow S);
 
 public sealed record NanoSpectrumSample(int Wavelength, double Transmission, double Reflection, double PowerBalance,
     bool Resolved = true)
@@ -25,6 +37,8 @@ public sealed record NanoSpectrumSample(int Wavelength, double Transmission, dou
     public IReadOnlyList<NanoDiffractionOrder> Orders { get; private init; } = [];
     public NanoCutoffReview? Cutoff { get; internal init; }
     public NanoMeshReview? MeshReview { get; internal init; }
+    public NanoPolarizedFlux? Polarized { get; internal init; }
+    public NanoBlochReview? BlochReview { get; internal init; }
     // A scan can include frequency-domain checks. This returns the original
     // solver output and its own time-window flag, including at rejected points.
     public NanoSpectrumSample OriginalSample() => Cutoff?.Pulse ?? MeshReview?.Fine ?? this;
@@ -47,11 +61,18 @@ public sealed record NanoSpectrumSample(int Wavelength, double Transmission, dou
     public bool Equals(NanoSpectrumSample? other) => other != null && Wavelength == other.Wavelength &&
         Transmission.Equals(other.Transmission) && Reflection.Equals(other.Reflection) &&
         PowerBalance.Equals(other.PowerBalance) && Resolved == other.Resolved && Cutoff == other.Cutoff &&
-        MeshReview == other.MeshReview && Orders.SequenceEqual(other.Orders);
-    public override int GetHashCode() => HashCode.Combine(Wavelength, Transmission, Reflection, PowerBalance, Resolved, Cutoff, MeshReview);
+        MeshReview == other.MeshReview && Polarized == other.Polarized && BlochReview == other.BlochReview &&
+        Orders.SequenceEqual(other.Orders);
+    public override int GetHashCode() => HashCode.Combine(Wavelength, Transmission, Reflection, PowerBalance,
+        Resolved, Cutoff, MeshReview, HashCode.Combine(Polarized, BlochReview));
 }
 
-public readonly record struct NanoProgress(int Completed, int Total);
+public readonly record struct NanoProgress(int Completed, int Total)
+{
+    public int? Wavelength { get; init; }
+    public bool IsS { get; init; }
+    public double ElapsedFs { get; init; }
+}
 
 public static class NanoSpectrumSolver
 {
@@ -62,6 +83,18 @@ public static class NanoSpectrumSolver
         Calculate(scene, scene.Solver, scene.FourierOrder, cancellation: cancellation);
 
     public static NanoMeshPlan PlanMesh(NanoScene scene) => NanoFdtd.Plan(new NanoUnitCell(scene)).Mesh;
+
+    internal static NanoSpectrumSample Combine(NanoScene scene, int nm, DiffractionPower[][] powers, bool resolved)
+    {
+        var orders = powers[0].Zip(powers[1], (a, b) => new NanoDiffractionOrder(a.M, a.N, a.Direction,
+            .5 * (a.Transmission + b.Transmission), .5 * (a.Reflection + b.Reflection), false, false)).ToArray();
+        double t = orders.Sum(o => o.Transmission), r = orders.Sum(o => o.Reflection);
+        return new NanoSpectrumSample(nm, t, r, 1 - t - r, resolved)
+        {
+            Polarized = new(powers[0].Sum(o => o.Transmission), powers[0].Sum(o => o.Reflection),
+                powers[1].Sum(o => o.Transmission), powers[1].Sum(o => o.Reflection))
+        }.WithOrders(scene, orders);
+    }
 
     public static NanoSpectrumSample[] Calculate(NanoScene scene, NanoSolver solver, int? order = null,
         IProgress<NanoProgress>? progress = null, CancellationToken cancellation = default)

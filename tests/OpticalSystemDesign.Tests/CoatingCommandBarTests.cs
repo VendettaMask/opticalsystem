@@ -31,7 +31,7 @@ public sealed class CoatingCommandBarTests
     public async Task SingleThemeCommandBarKeepsMenuActionsAndBusyCancellation(string theme, string language, int width, int fontSize)
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(CoatingCommandBarTests));
-        await session.Dispatch(() =>
+        await session.Dispatch(async () =>
         {
             var settingsDirectory = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_SETTINGS_DIRECTORY");
             var captureRoot = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_COATING_CHROME_CAPTURE_DIR")
@@ -74,7 +74,9 @@ public sealed class CoatingCommandBarTests
                 busy.Invoke(window, [true]); Tick(window);
                 Assert.All(commands, item => Assert.False(item.IsEnabled));
                 Assert.True(status.IsVisible);
-                var cancel = status.GetVisualDescendants().OfType<Button>().Single(button => button.IsVisible);
+                await Task.Delay(650); Tick(window);
+                var cancel = window.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "CancelAnalysis");
+                Assert.True(cancel.IsEffectivelyVisible);
                 var revision = typeof(CoatingWindow).GetField("_uiRevision", BindingFlags.Instance | BindingFlags.NonPublic)!;
                 var before = (long)revision.GetValue(window)!;
                 cancel.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(window);

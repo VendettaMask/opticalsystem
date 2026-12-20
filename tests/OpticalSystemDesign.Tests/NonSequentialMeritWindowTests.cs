@@ -222,8 +222,9 @@ public sealed class NonSequentialMeritWindowTests
                 if (close) dialog.Close();
                 else
                 {
-                    var button = dialog.GetVisualDescendants().OfType<Button>().Single(control => control.Name == "CancelAnalysis");
-                    for (var attempt = 0; attempt < 200 && !button.IsEffectivelyVisible; attempt++) { await Task.Delay(10); Tick(dialog); }
+                    var overlay = dialog.GetVisualDescendants().OfType<Border>().Single(control => control.Name == "AnalysisProgressOverlay");
+                    for (var attempt = 0; attempt < 200 && !overlay.IsEffectivelyVisible; attempt++) { await Task.Delay(10); Tick(dialog); }
+                    var button = overlay.GetVisualDescendants().OfType<Button>().Single(control => control.Name == "CancelAnalysis");
                     Assert.True(button.IsEffectivelyVisible);
                     button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     await Task.Yield();

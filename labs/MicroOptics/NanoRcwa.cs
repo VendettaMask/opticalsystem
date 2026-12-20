@@ -6,8 +6,8 @@ namespace OpticalSystemDesign.MicroOptics;
 internal readonly record struct DiffractionPower(int M, int N, double Transmission, double Reflection, NanoDirection Direction);
 
 /// <summary>Full-vector Fourier modal solution with transverse Bloch momentum, exp(-i omega t).
-/// The longitudinal Maxwell system is integrated by a rational matrix exponential
-/// and scattering doubling, without growing evanescent transfer matrices.</summary>
+/// Each patterned layer is diagonalized and its outgoing Bloch modes are
+/// cascaded with the adjacent scattering matrices.</summary>
 internal sealed class NanoRcwa
 {
     private readonly record struct Harmonic(int M, int N, double X, double Y);
@@ -63,8 +63,10 @@ internal sealed class NanoRcwa
         _layers = cell.Interfaces.Zip(cell.Interfaces.Skip(1), (top, bottom) =>
         {
             var z = (top + bottom) / 2;
-            return new Layer(top - bottom, cell.Background(z), regions.Where((_, i) =>
-                Math.Abs(z - cell.Objects[i].Z) < cell.Objects[i].Height / 2).ToArray());
+            var host = cell.Background(z);
+            var active = regions.Where((region, i) => region.Material != host &&
+                Math.Abs(z - cell.Objects[i].Z) < cell.Objects[i].Height / 2).ToArray();
+            return new Layer(top - bottom, host, active);
         }).Reverse().ToArray();
     }
 
@@ -128,34 +130,85 @@ internal sealed class NanoRcwa
         return shape;
     }
 
-    private static (RcwaMatrix R, RcwaMatrix T) Scatter(RcwaMatrix p, RcwaMatrix q, double phase, double bound,
-        CancellationToken cancellation)
+    // Use the same magnetic eigenproblem as S4, rotated into the
+    // tangential V=(Hy,-Hx) basis and normalized by the vacuum wavenumber.
+    // dE/dz = i P V, dV/dz = i Q E. Only exp(+i q d) is ever formed.
+    private static (RcwaMatrix R, RcwaMatrix T) Scatter(RcwaMatrix p, RcwaMatrix q, double phase,
+        Complex[]? uniform, CancellationToken cancellation)
     {
-        // The [4/4] Pade approximation on a thin slice is converted directly
-        // to even/odd scattering blocks in the common E +/- (Hy,-Hx) port basis.
-        int steps = Math.Max(0, (int)Math.Ceiling(Math.Log2(phase * bound / .24)));
-        if (steps > 32) throw new InvalidDataException("RCWA 光学厚度过大，请检查波长和尺寸单位。");
-        double h = Math.ScaleB(phase, -steps);
-        var eye = RcwaMatrix.Identity(p.Size);
-        RcwaMatrix Port(RcwaMatrix a, RcwaMatrix b)
+        int n = p.Size;
+        if (uniform != null)
         {
-            var square = (a * b).Scale(-h * h);
-            var even = eye.Combine(3d / 28, square).Combine(1d / 1680, square * square);
-            var odd = (a.Combine(1d / 42, square * a)).Scale(Complex.ImaginaryOne * (.5 * h));
-            return (even - odd).Solve(even + odd);
+            // In a uniform layer PQ = QP = (eps - kt^2) I for each
+            // harmonic. Keep the analytic sin(qd)/q limit at grazing.
+            var left = new RcwaMatrix(n);
+            var right = new RcwaMatrix(n);
+            var propagation = new RcwaMatrix(n);
+            for (int i = 0; i < n; i++)
+            {
+                var kz = Outgoing(uniform[i]);
+                var f = Complex.Exp(Complex.ImaginaryOne * phase * kz);
+                var s = kz.Magnitude * phase < 1e-6
+                    ? .5 * Complex.ImaginaryOne * phase * f * (1 - uniform[i] * (phase * phase / 6))
+                    : (f * f - 1) / (4 * kz);
+                propagation[i, i] = f;
+                for (int j = 0; j < n; j++)
+                {
+                    left[i, j] = -s * (p[i, j] + q[i, j]);
+                    right[i, j] = s * (q[i, j] - p[i, j]);
+                }
+                left[i, i] += .5 * (1 + f * f);
+            }
+            var solved = left.Solve(RcwaMatrix.Identity(n));
+            return (right * solved, propagation * solved);
         }
-        var plus = Port(q, p);
-        var minus = Port(p, q);
-        var r = (plus - minus).Scale(.5);
-        var t = (plus + minus).Scale(.5);
-        for (int i = 0; i < steps; i++)
+
+        var (squared, magnetic) = (q * p).Modes(cancellation);
+        var electric = p * magnetic;
+        var forward = new Complex[n];
+        for (int j = 0; j < n; j++)
+        {
+            var kz = Outgoing(squared[j]);
+            forward[j] = Complex.Exp(Complex.ImaginaryOne * phase * kz);
+            // Scale both fields by kz instead of dividing the electric
+            // mode by kz. This leaves the scattering blocks unchanged.
+            for (int i = 0; i < n; i++) magnetic[i, j] *= kz;
+        }
+
+        // Match the two interfaces of a z-invariant layer simultaneously.
+        // Symmetric/antisymmetric input gives R+T and R-T. The auxiliary
+        // unit-admittance ports cancel when adjoining layers are cascaded.
+        RcwaMatrix Match(int parity)
         {
             cancellation.ThrowIfCancellationRequested();
-            var f = (eye - r * r).Solve(t);
-            r += t * (r * f);
-            t *= f;
+            var incident = new RcwaMatrix(n);
+            var outgoing = new RcwaMatrix(n);
+            for (int j = 0; j < n; j++)
+            {
+                var f = parity * forward[j];
+                for (int i = 0; i < n; i++)
+                {
+                    var e = (1 + f) * electric[i, j];
+                    var h = (1 - f) * magnetic[i, j];
+                    incident[j, i] = e + h;
+                    outgoing[j, i] = e - h;
+                }
+            }
+            return incident.Solve(outgoing).Transpose();
         }
-        return (r, t);
+        var even = Match(1);
+        var odd = Match(-1);
+        return ((even + odd).Scale(.5), (even - odd).Scale(.5));
+    }
+
+    private static Complex Outgoing(Complex squared)
+    {
+        // Passive exp(-i omega t) convention. A roundoff-sized imaginary
+        // part must not reverse a propagating mode of a lossless layer.
+        if (Math.Abs(squared.Imaginary) <= 1e-13 * Math.Abs(squared.Real))
+            squared = new(squared.Real, 0);
+        var root = Complex.Sqrt(squared);
+        return root.Imaginary < 0 ? -root : root;
     }
 
     private void CheckOrders(int wavelength)
@@ -187,7 +240,6 @@ internal sealed class NanoRcwa
         var y = _waves.Select(h => _incident.Y + h.Y * wavelength).ToArray();
         var k2 = x.Zip(y, (a, b) => a * a + b * b).ToArray();
         var materials = Enum.GetValues<NanoMaterial>().Select(m => NanoOpticalConstants.Permittivity(m, wavelength)).ToArray();
-        double bound = Math.Sqrt(materials.Max(v => v.Magnitude) + k2.Max());
         var stacks = _bases.Select(b => Air(b, x, y, k2)).ToArray();
         var loads = stacks.Select(a => (R: a, T: RcwaMatrix.Identity(a.Size) + a)).ToArray();
         foreach (var layer in _layers)
@@ -233,7 +285,9 @@ internal sealed class NanoRcwa
                                 if (l == r) q[i, j] -= weight * (a == 0 ? -y[l] : x[l]) * (b == 0 ? -y[l] : x[l]);
                             }
                     }
-                var (reflection, transmission) = Scatter(p, q, 2 * Math.PI * layer.Depth / wavelength, bound, cancellation);
+                var uniform = layer.Regions.Length == 0
+                    ? basis.Select(mode => host - k2[mode.Terms[0].Index]).ToArray() : null;
+                var (reflection, transmission) = Scatter(p, q, 2 * Math.PI * layer.Depth / wavelength, uniform, cancellation);
                 var load = loads[k];
                 var through = (RcwaMatrix.Identity(p.Size) - reflection * load.R).Solve(transmission);
                 loads[k] = (reflection + transmission * (load.R * through), load.T * through);
@@ -321,13 +375,14 @@ internal sealed class NanoRcwa
 
     internal static NanoSpectrumSample SampleFromOrders(NanoScene scene, int nm, DiffractionPower[][] powers)
     {
-        var orders = powers[0].Zip(powers[1], (a, b) => new NanoDiffractionOrder(a.M, a.N, a.Direction,
-            .5 * (a.Transmission + b.Transmission), .5 * (a.Reflection + b.Reflection), false, false)).ToArray();
-        double t = orders.Sum(o => o.Transmission);
-        double r = orders.Sum(o => o.Reflection);
-        if (!double.IsFinite(t + r) || t + r > 1 + 1e-7)
-            throw new ArithmeticException("RCWA 功率校验未通过，请检查结构和傅里叶阶数。");
-        return new NanoSpectrumSample(nm, t, r, 1 - t - r).WithOrders(scene, orders);
+        var result = Combine(scene, nm, powers, true);
+        foreach (var polarization in powers)
+        {
+            double power = polarization.Sum(o => o.Transmission + o.Reflection);
+            if (!double.IsFinite(power) || power > 1 + 1e-7)
+                throw new ArithmeticException("RCWA 功率校验未通过，请检查结构和傅里叶阶数。");
+        }
+        return result;
     }
 
     internal NanoSpectrumSample[] Scan(IProgress<NanoProgress>? progress, CancellationToken token)

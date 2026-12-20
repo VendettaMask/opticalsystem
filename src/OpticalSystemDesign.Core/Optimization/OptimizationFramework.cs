@@ -275,6 +275,7 @@ public sealed class OptimizationProblem
     private Func<IReadOnlyList<double>, double[]>? _independentValueEvaluator;
     private Func<IReadOnlyList<double>, double[,]?>? _valueJacobianEvaluator;
     public long AnalyticJacobianEvaluations { get; private set; }
+    internal bool HasValueJacobianEvaluator => _valueJacobianEvaluator is not null;
     public bool BoundActiveSetEnabled { get; private set; }
     public void EnableBoundActiveSet() => BoundActiveSetEnabled = true;
     private long _functionEvaluationCount;
@@ -288,6 +289,78 @@ public sealed class OptimizationProblem
     public bool SupportsParallelResidualEvaluation => _independentValueEvaluator is not null;
 
     public long FunctionEvaluationCount => Interlocked.Read(ref _functionEvaluationCount);
+
+    // The solver publishes only accepted values, never finite-difference probes.
+    public Action<double>? MeritProgress { get; set; }
+
+    /// <summary>Use convergence-driven stopping within the solver's iteration budget.</summary>
+    public bool AutoIterations { get; set; }
+
+    // Only independent evaluators can run concurrently. Ordinary operands may close
+    // over the very same mutable variables as the optimizer.
+    internal void EvaluateBatch(int count, Action<int> evaluate)
+    {
+        var workers = SupportsParallelResidualEvaluation
+            ? ComputationParallelism.ResolveMaxDegreeOfParallelism(Math.Min(count, Environment.ProcessorCount))
+            : 1;
+        if (count <= 1 || workers <= 1)
+        {
+            for (var i = 0; i < count; i++)
+            {
+                ComputationCancellation.ThrowIfCancellationRequested();
+                evaluate(i);
+            }
+            return;
+        }
+
+        // Break still lets all earlier indices finish. Surface the same first
+        // failing operand as a serial sweep, even when several rays miss.
+        var failures = new ExceptionDispatchInfo?[count];
+        Parallel.For(0, count, new ParallelOptions { MaxDegreeOfParallelism = workers }, (i, loop) =>
+        {
+            using var scope = ComputationParallelism.SuppressNestedParallelism();
+            try
+            {
+                ComputationCancellation.ThrowIfCancellationRequested();
+                evaluate(i);
+            }
+            catch (Exception error)
+            {
+                failures[i] = ExceptionDispatchInfo.Capture(error);
+                loop.Break();
+            }
+        });
+        ComputationCancellation.ThrowIfCancellationRequested();
+        foreach (var failure in failures) failure?.Throw();
+    }
+
+    internal double EvaluateCandidate(double[] vector)
+    {
+        for (var i = 0; i < vector.Length; i++)
+            vector[i] = Math.Clamp(OptimizationGuards.RequireFiniteArgument(vector[i], nameof(vector)),
+                _variables[i].LowerBound, _variables[i].UpperBound);
+        if (_independentValueEvaluator is not null)
+        {
+            Interlocked.Increment(ref _functionEvaluationCount);
+            var evaluation = BuildEvaluation(_independentValueEvaluator(vector));
+            return evaluation.Merit + evaluation.ConstraintError;
+        }
+
+        SetVariableVector(vector);
+        // A setter can coerce its input. Keep the actual point for the next step.
+        VariableVector().CopyTo(vector, 0);
+        return SumSquared();
+    }
+
+    internal double[] EvaluateCandidates(IReadOnlyList<double[]> candidates)
+    {
+        var merits = new double[candidates.Count];
+        EvaluateBatch(candidates.Count, i => merits[i] = EvaluateCandidate(candidates[i]));
+        return merits;
+    }
+
+    internal double StartingMerit() => SupportsParallelResidualEvaluation
+        ? EvaluateCandidate(VariableVector()) : SumSquared();
 
     public void AddVariable(IOptimizationVariable variable)
     {

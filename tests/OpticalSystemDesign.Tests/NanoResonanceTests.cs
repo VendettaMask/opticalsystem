@@ -28,6 +28,7 @@ public sealed class NanoResonanceTests
             Assert.Single(s.Orders);
             Assert.InRange(s.Transmission + s.Reflection, .995, 1.001);
         });
+        // S4 ±13, validation/rechecks/2026-12-19/micro-fdtd-narrow.
         // The s-polarized dip falls between two integer wavelengths.
         // Check both flanks so a shifted dip cannot pass on recovery alone.
         Assert.Equal(573, band.MinBy(s => s.Transmission)!.Wavelength);
@@ -52,16 +53,19 @@ public sealed class NanoResonanceTests
         // Meep record place the sampled minimum at the same wavelength.
         double[] meep = [.73931, .62941, .33475, .65707, .68295];
         Assert.Equal(568, band.MinBy(s => s.Transmission)!.Wavelength);
-        Assert.InRange(band[2].Transmission, .29, .44);
-        Assert.InRange(band.Zip(meep, (s, t) => Math.Abs(s.Transmission - t)).Average(), 0, .08);
+        // Extended Meep s record (ct = 1020 µm), same p/s convention.
+        Assert.InRange(Math.Abs(band[2].Transmission - .334365), 0, .01);
+        Assert.InRange(band.Zip(meep, (s, t) => Math.Abs(s.Transmission - t)).Average(), 0, .04);
         // The lower resonance shifts by one sample between S4 orders 9 and 11.
         var lower = samples.Where(s => s.Wavelength is >= 530 and <= 540).ToArray();
         Assert.All(lower, s => Assert.True(s.Resolved && s.Cutoff == null));
         Assert.InRange(lower.MinBy(s => s.Transmission)!.Wavelength, 533, 534);
     }
 
-    [Fact]
-    public void ObliqueSubpixelCurlRespectsTheLatticeAxesAndPeriod()
+    [Theory]
+    [InlineData(90)]
+    [InlineData(37)]
+    public void ObliqueSubpixelCurlRespectsTheLatticeAxesAndPeriod(double azimuth)
     {
         var post = NanoStructure.Pillars with { Radius = 32, PitchX = 100, PitchY = 120, Height = 80, Z = 40 };
         var scene = NanoScene.Example with
@@ -70,7 +74,7 @@ public sealed class NanoResonanceTests
             AutoMesh = false,
             SubpixelInterfaces = true,
             IncidenceDegrees = 30,
-            AzimuthDegrees = 90,
+            AzimuthDegrees = azimuth,
             Thickness = 100,
             SourceZ = 300,
             MonitorZ = 180,
@@ -78,11 +82,16 @@ public sealed class NanoResonanceTests
         };
         var rotated = scene with
         {
-            AzimuthDegrees = 180,
+            AzimuthDegrees = azimuth + 90,
             Structures = [post with { PitchX = post.PitchY, PitchY = post.PitchX }]
         };
-        Assert.Equal(0, scene.Incident.X);
-        Assert.Equal(0, rotated.Incident.Y);
+        Assert.Equal(-scene.Incident.Y, rotated.Incident.X, 14);
+        Assert.Equal(scene.Incident.X, rotated.Incident.Y, 14);
+        if (azimuth == 90)
+        {
+            Assert.Equal(0, scene.Incident.X);
+            Assert.Equal(0, rotated.Incident.Y);
+        }
         var original = NanoSpectrumSolver.Calculate(scene, NanoSolver.Fdtd);
         var swapped = NanoSpectrumSolver.Calculate(rotated, NanoSolver.Fdtd);
         foreach (int nm in new[] { 490, 535, 568, 650, 700 })

@@ -9,7 +9,7 @@ public sealed partial class TolerancingPanel
 {
     internal async Task<IReadOnlyList<ProjectArchiveFileDto>> CaptureArchiveAsync(string directory, CancellationToken token)
     {
-        ApplySelectedOperand();
+        if (!CommitOperandEdit()) throw new InvalidOperationException(_summary.Text);
         var files = new List<ProjectArchiveFileDto>
         {
             await ProjectArchiveArtifacts.WriteAsync(directory, "settings/tolerances.startol.json", "tolerances", BuildStudyFile(), token: token)
@@ -24,7 +24,7 @@ public sealed partial class TolerancingPanel
         _suppressDirtyTracking = true;
         try
         {
-            TrackSelectedOperand(null); _operands.Clear();
+            _operands.Clear();
             foreach (var operand in document.Operands) _operands.Add(new ToleranceOperandEditorRow(operand));
             Renumber(); _criterion.SelectedIndex = (int)document.Criterion;
             _trials.Value = document.Trials; _seed.Value = document.Seed;

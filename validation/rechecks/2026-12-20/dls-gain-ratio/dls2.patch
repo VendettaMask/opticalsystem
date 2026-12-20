@@ -1,0 +1,205 @@
+--- a/src/OpticalSystemDesign.Core/Optimization/NumericalOptimizers.cs
++++ b/src/OpticalSystemDesign.Core/Optimization/NumericalOptimizers.cs
+@@ -63,31 +63,17 @@ internal static partial class DampedLeastSquaresSearch
+         var best = initial;
+         var bestScaled = current.ToArray();
+         var history = new List<double> { initial };
+-        var damping = new Damping();
+-        var scales = new double[current.Length];
+-        Jacobian? secant = null;
+-        var canReuse = !problem.HasValueJacobianEvaluator && !problem.BoundActiveSetEnabled
+-            && evaluation.ConstraintResiduals.Length == 0 && current.Length > 1;
+-        var slowSteps = 0;
+-        CurvatureModel? curvature = null;
+-        var updates = 0;
++        var lambda = 1e-3;
+         var iterations = 0;
+         var stagnantIterations = 0;
+         var stopReason = "MaximumIterations";
+         double? finalGradientNorm = null;
+         var invalidTrials = 0;
+
+-        while (iterations < maxIterations)
++        for (; iterations < maxIterations; iterations++)
+         {
+             ComputationCancellation.ThrowIfCancellationRequested();
+-            var approximate = secant is not null;
+-            var jacobian = secant ?? EstimateJacobian(problem, current, evaluation);
+-            secant = null;
+-            if (!approximate)
+-            {
+-                updates = 0;
+-                UpdateScales(jacobian.Objective, scales);
+-            }
++            var jacobian = EstimateJacobian(problem, current, evaluation);
+             if (problem.BoundActiveSetEnabled && evaluation.ConstraintResiduals.Length == 0)
+             {
+                 var actual = problem.VariableVectorFromScaled(current);
+@@ -105,7 +91,6 @@ internal static partial class DampedLeastSquaresSearch
+             OptimizationGuards.RequireFiniteState(gradientNorm, "Optimization gradient norm");
+             if (gradientNorm <= 1e-10 && evaluation.ConstraintError <= 1e-16)
+             {
+-                if (approximate) continue; // Confirm convergence with fresh derivatives.
+                 stopReason = "GradientTolerance";
+                 break;
+             }
+@@ -113,23 +98,9 @@ internal static partial class DampedLeastSquaresSearch
+             var accepted = false;
+             var smallStep = false;
+             var iterationStart = best;
+-            if (curvature is not null && curvature.TryAccelerate(problem, current, evaluation,
+-                jacobian.Objective, ref invalidTrials, out var position, out var trial))
+-            {
+-                current = position;
+-                evaluation = trial;
+-                best = ReportedMerit(trial);
+-                bestScaled = current.ToArray();
+-                accepted = true;
+-            }
+-            else if (curvature is { Exhausted: true })
+-            {
+-                curvature = null;
+-                slowSteps = 0;
+-            }
+-            for (var attempt = 0; !accepted && attempt < 6; attempt++)
++            for (var attempt = 0; attempt < 6; attempt++)
+             {
+-                var step = SolveConstrainedStep(jacobian, evaluation, scales, damping.Value);
++                var step = SolveConstrainedStep(jacobian, evaluation, lambda);
+
+                 var stepNorm = Math.Sqrt(step.Sum(value => value * value));
+                 if (stepNorm <= 1e-9 * (1 + Math.Sqrt(current.Sum(value => value * value))))
+@@ -142,9 +113,6 @@ internal static partial class DampedLeastSquaresSearch
+                     .Select((value, index) => value + step[index])
+                     .ToArray();
+                 var actualCandidate = ToActualScaledVector(problem, candidate);
+-                // Use the displacement after projecting onto bounds for both the
+-                // predicted decrease and the secant equation.
+-                for (var i = 0; i < step.Length; i++) step[i] = actualCandidate[i] - current[i];
+                 OptimizationEvaluation candidateEvaluation;
+                 try
+                 {
+@@ -153,46 +121,25 @@ internal static partial class DampedLeastSquaresSearch
+                 catch (OptimizationEvaluationException)
+                 {
+                     invalidTrials++;
+-                    if (approximate) break;
+-                    damping.Reject();
++                    lambda = Math.Min(1e12, lambda * 10);
+                     continue;
+                 }
+                 var candidateMerit = ReportedMerit(candidateEvaluation);
+                 if (double.IsFinite(candidateMerit)
+                     && Accept(evaluation, candidateEvaluation))
+                 {
+-                    var gain = GainRatio(jacobian, evaluation, candidateEvaluation, step);
+-                    damping.Accept(gain);
+-                    if (canReuse && curvature is null)
+-                    {
+-                        // The relative improvement trigger does not change any stopping tolerance.
+-                        slowSteps = candidateMerit > .98 * best ? slowSteps + 1 : 0;
+-                        if (slowSteps >= 3) curvature = new CurvatureModel(scales);
+-                    }
+-                    if (canReuse && curvature is null && updates < 2 * step.Length - 1 && gain is >= 0.75 and <= 1.25
+-                        && TrySecant(jacobian.Objective, evaluation.ObjectiveResiduals,
+-                            candidateEvaluation.ObjectiveResiduals, step))
+-                    {
+-                        secant = jacobian;
+-                        updates++;
+-                    }
+                     current = actualCandidate;
+                     evaluation = candidateEvaluation;
+                     best = candidateMerit;
+                     bestScaled = current.ToArray();
++                    lambda = Math.Max(1e-12, lambda / 3);
+                     accepted = true;
+                     break;
+                 }
+
+-                if (approximate) break;
+-                damping.Reject();
++                lambda = Math.Min(1e12, lambda * 10);
+             }
+
+-            // A rejected approximate direction is not evidence of stagnation.
+-            // Rebuild at this same point and retry without changing damping.
+-            if (approximate && !accepted) continue;
+-            if (!accepted) slowSteps = 0;
+-            iterations++;
+             history.Add(best);
+             problem.MeritProgress?.Invoke(best);
+             var meaningful = iterationStart - best > 1e-10 * Math.Max(1, Math.Abs(iterationStart));
+@@ -200,6 +147,7 @@ internal static partial class DampedLeastSquaresSearch
+             if (smallStep || (problem.AutoIterations ? OptimizationProgress.Stalled(history, 6) : stagnantIterations >= 4))
+             {
+                 stopReason = "StepOrMeritStagnation";
++                iterations++;
+                 break;
+             }
+         }
+@@ -207,7 +155,7 @@ internal static partial class DampedLeastSquaresSearch
+         problem.SetScaledVariableVector(bestScaled);
+         return OptimizationResults.Create(
+             name,
+-            "damped-least-squares/3",
++            "damped-least-squares/2",
+             stopReason,
+             initial,
+             best,
+@@ -367,21 +315,30 @@ internal static partial class DampedLeastSquaresSearch
+         int column)
+     {
+         var variable = problem.Variables[column];
+-        if (variable.LowerBound == variable.UpperBound) return 0;
+-        const double epsilon = 2.2204460492503131e-16;
+-        var lower = variable.Scaler.ToScaled(variable.LowerBound);
+-        var upper = variable.Scaler.ToScaled(variable.UpperBound);
+-        var center = origin[column];
+-        var central = origin.Count == 1 && problem.SupportsParallelResidualEvaluation;
+-        var relative = central ? Math.Cbrt(epsilon) : Math.Sqrt(epsilon);
+-        var step = Math.Min(relative * Math.Max(1, Math.Abs(center)), .01 * Math.Abs(upper - lower));
+-        return center + step <= Math.Max(lower, upper) ? step : -step;
++        var values = problem.VariableVectorFromScaled(origin);
++        var current = values[column];
++        var span = variable.UpperBound - variable.LowerBound;
++        if (span == 0) return 0;
++        var physicalStep = Math.Clamp(
++            Math.Max(
++                Math.Sqrt(2.2204460492503131e-16) * (1 + Math.Abs(current)),
++                variable.StepHint * 1e-3),
++            span * 1e-7,
++            span * 1e-2);
++        var target = current + physicalStep <= variable.UpperBound
++            ? current + physicalStep
++            : current - physicalStep;
++        var scaledTarget = variable.Scaler.ToScaled(Math.Clamp(
++            target,
++            variable.LowerBound,
++            variable.UpperBound));
++        var step = scaledTarget - origin[column];
++        return Math.Abs(step) > 1e-12 ? step : -1e-6;
+     }
+
+     private static double[] SolveConstrainedStep(
+         Jacobian jacobian,
+         OptimizationEvaluation evaluation,
+-        double[] scales,
+         double lambda)
+     {
+         var variableCount = jacobian.Objective.GetLength(1);
+@@ -399,7 +356,14 @@ internal static partial class DampedLeastSquaresSearch
+
+         for (var column = 0; column < variableCount; column++)
+         {
+-            augmented[objectiveRows + column, column] = Math.Sqrt(lambda) * scales[column];
++            var normSquared = 0.0;
++            for (var row = 0; row < objectiveRows; row++)
++            {
++                normSquared += jacobian.Objective[row, column] * jacobian.Objective[row, column];
++            }
++
++            augmented[objectiveRows + column, column] =
++                Math.Sqrt(lambda) * Math.Max(1e-6, Math.Sqrt(normSquared));
+         }
+
+         if (evaluation.ConstraintResiduals.Length == 0)
