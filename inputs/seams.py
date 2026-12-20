@@ -3,6 +3,7 @@ import csv
 from pathlib import Path
 import meep as mp
 
+
 def export(nm, n, writer):
     pillar, base = 5.854919556808243, 2.1282629695403115
     grid = n / 0.3
@@ -19,6 +20,7 @@ def export(nm, n, writer):
     sim = mp.Simulation(
         cell_size=mp.Vector3(0.3, 0.3, 2.4),
         resolution=grid, dimensions=3, eps_averaging=True,
+        k_point=mp.Vector3(0, 500 / nm, 0), ensure_periodicity=True,
         geometry=[
             mp.Block(size=mp.Vector3(mp.inf, mp.inf, 0.3),
                      center=mp.Vector3(0, 0, -0.45), material=mp.Medium(epsilon=base)),
@@ -34,10 +36,16 @@ def export(nm, n, writer):
                 for axis, (component, direction) in enumerate(
                     [(mp.Ex, mp.X), (mp.Ey, mp.Y), (mp.Ez, mp.Z)]
                 ):
-                    p = mp.ivec(2*x + int(axis == 0), 2*y + int(axis == 1), 2*z + int(axis == 2))
+                    # The native Yee cell owns its high face. Use its equivalent
+                    # periodic site when the requested component is on the low face.
+                    i, j = 2*x + int(axis == 0), 2*y + int(axis == 1)
+                    p = mp.ivec(n if i == -n else i, n if j == -n else j, 2*z + int(axis == 2))
                     diag = sim.structure.get_chi1inv(component, direction, p).real
                     xy = sim.structure.get_chi1inv(component, mp.Y, p).real if axis == 0 else 0
+                    assert 0 < diag <= 1.000000001, (x,y,z,axis,diag)
                     if x == y == 0 and z == 0:
+                        assert abs(diag - 1/pillar) < 1e-12
+                    if z == 0 and x == -n // 2 and y == -4:
                         assert abs(diag - 1/pillar) < 1e-12
                     writer.writerow((nm, n, z, y, x, axis, diag, xy))
     sim.reset_meep()
